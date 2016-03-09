@@ -1,0 +1,50 @@
+@extends('auth.main')
+@section('form')
+<div class="cls-content">
+    <div class="cls-content-sm panel">
+        <div class="panel-body">
+            <p class="pad-btm">Ingresa a tu cuenta</p>
+            <form action="login" method="POST">
+                {!! csrf_field() !!}
+                <div class="form-group">
+                    <div class="input-group">
+                        <div class="input-group-addon"><i class="fa fa-bars"></i></div>
+                        <select name="tipoUsuario" id="tipoUsuario" class="form-control">
+                            <option value="1">Alumno</option>
+                            <option value="2">Autoridad</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <div class="input-group">
+                        <div class="input-group-addon"><i class="fa fa-user"></i></div>
+                        <input type="text" class="form-control" name="usuario" placeholder="Usuario"
+                               value="{{old('usuario')}}">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <div class="input-group">
+                        <div class="input-group-addon"><i class="fa fa-asterisk"></i></div>
+                        <input type="password" class="form-control" name="password" placeholder="Password">
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-xs-8 text-left checkbox">
+                        <label class="form-checkbox form-icon">
+                            <input type="checkbox" name="remember" value="{{old('remember')}}">Recordarme
+                        </label>
+                    </div>
+                    <div class="col-xs-4">
+                        <div class="form-group text-right">
+                            <button class="btn btn-primary text-uppercase" type="submit">Ingresar</button>
+                        </div>
+                    </div>
+                </div>
+            </form>
+            @if(Session::has('message'))
+                @include('messages.alertMessage',['message' => Session::get('message'), 'type' => 'danger'])
+            @endif
+        </div>
+    </div>
+</div>
+@endsection

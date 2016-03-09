@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta id="token" name="token" value="{{csrf_token()}}">
+    <title>@yield('pagetitle','SIGA Unasam')</title>
+
+    {{--CSS--}}
+    <link href="{{elixir('css/main.css')}}" rel="stylesheet">
+    @yield('css')
+    <link id="theme" href="{{asset('css/themes/type-a/theme-ocean.min.css')}}" rel="stylesheet">
+    {{--Pace--}}
+    <link href="{{asset('css/pace.min.css')}}" rel="stylesheet">
+    <script src="{{asset('js/pace.min.js')}}"></script>
+</head>
+<body class="nifty-ready">
+<div id="container" class="effect @yield('containerclass','') mainnav-lg">
+    {{--Navegacion--}}
+    @include('layout.header')
+
+    <div class="boxed">
+        <div id="content-container">
+            {{--Titulo de la Pagina--}}
+            <div id="page-title">
+                @yield('title')
+            </div>
+            <ol class="breadcrumb">
+                @yield('breadcrumb')
+            </ol>
+            {{--Contenido Principal--}}
+            <div id="page-content">
+                @yield('content')
+            </div>
+        </div>
+
+        {{--Sidebar--}}
+        @include('layout.sidebar')
+        {{--Aside--}}
+        @include('layout.aside')
+    </div>
+
+    {{--Footer--}}
+    @include('layout.footer')
+    {{--Boton Arriba--}}
+    <button id="scroll-top" class="btn"><i class="fa fa-chevron-up"></i></button>
+</div>
+
+{{--Scripts--}}
+<script src="{{elixir('js/main.js')}}"></script>
+@yield('js')
+</body>
+</html>
