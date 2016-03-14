@@ -11,55 +11,71 @@
 
 {{--Content--}}
 @section('content')
-    <div class="panel panel-bordered-mint panel-mint">
+    <div class="panel panel-bordered-mint panel-mint" id="ficha">
         <div id="ficha-wizard">
             {{-- Wizard heading --}}
             @include('pages.ficha.wizard_heading')
-
+            <hr>
             {{--Wizard body--}}
             <form id="ficha-wizard-form">
                 <div class="panel-body">
                     <div class="tab-content">
                         {{--Datos generales--}}
                         <div id="datos-generales" class="tab-pane active in">
+                            <h3>Estudiante</h3>
+
+                            <div class="col-md-4">
+                                <div class="form-group">
+                                    <label for="apellido_paterno" class="control-label">Apellido paterno</label>
+                                    <input type="text" class="form-control" id="apellido_paterno"
+                                           name="apellido_paterno"
+                                           v-model="apellido_paterno" placeholder="Apellido paterno" readonly>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="form-group">
+                                    <label for="apellido_materno" class="control-label">Apellido materno</label>
+                                    <input type="text" class="form-control" id="apellido_materno"
+                                           name="apellido_materno"
+                                           v-model="apellido_materno" placeholder="Apellido materno" readonly>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="form-group">
+                                    <label for="nombre" class="control-label">Nombre</label>
+                                    <input type="text" class="form-control" id="nombre" name="nombre" v-model="nombre"
+                                           placeholder="Nombre"
+                                           readonly>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="facultad" class="control-label">Facultad</label>
+                                    <input type="text" class="form-control" id="facultad" name="facultad"
+                                           v-model="facultad"
+                                           placeholder="Facultad" readonly>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="escuela" class="control-label">Escuela</label>
+                                    <input type="text" class="form-control" id="escuela" name="escuela"
+                                           v-model="escuela" placeholder="Escuela"
+                                           readonly>
+                                </div>
+                            </div>
+
                             @include('pages.ficha.datos_generales')
                         </div>
 
                         <!--Second tab-->
-                        <div id="demo-cir-tab2" class="tab-pane fade">
-                            <div class="form-group">
-                                <label class="col-md-3 control-label">First name</label>
-
-                                <div class="col-md-7">
-                                    <input type="text" placeholder="First name" name="firstName" class="form-control">
-                                </div>
-                            </div>
-                            <div class="form-group">
-                                <label class="col-md-3 control-label">Last name</label>
-
-                                <div class="col-md-7">
-                                    <input type="text" placeholder="Last name" name="lastName" class="form-control">
-                                </div>
-                            </div>
+                        <div id="datos_familia" class="tab-pane fade">
+                            @include('pages.ficha.datos_familia')
                         </div>
 
                         <!--Third tab-->
-                        <div id="demo-cir-tab3" class="tab-pane">
-                            <div class="form-group">
-                                <label class="col-md-3 control-label">Phone Number</label>
-
-                                <div class="col-md-7">
-                                    <input type="text" placeholder="Phone number" name="phoneNumber"
-                                           class="form-control">
-                                </div>
-                            </div>
-                            <div class="form-group">
-                                <label class="col-md-3 control-label">Address</label>
-
-                                <div class="col-md-7">
-                                    <input type="text" placeholder="Address" name="address" class="form-control">
-                                </div>
-                            </div>
+                        <div id="situacion_economica" class="tab-pane">
+                            @include('pages.ficha.situacion_economica')
                         </div>
 
                         <!--Fourth tab-->
@@ -83,19 +99,18 @@
                     </div>
                 </div>
             </form>
+            <pre>@{{ $data | json }}</pre>
         </div>
         <!--===================================================-->
         <!-- End Circular Form Wizard -->
 
     </div>
-    </div>
 @endsection
 {{--Custom Imports--}}
 @section('css')
-    <link rel="stylesheet" href="{{asset('css/plugins/bootstrap.validator.css')}}">
+    <link rel="stylesheet" href="{{asset('css/plugins/wizard_components.css')}}">
 @endsection
 @section('js')
-    <script src="{{asset('js/plugins/bootstrap.wizard.js')}}"></script>
-    <script src="{{asset('js/plugins/bootstrap.validator.js')}}"></script>
-    <script src="{{asset('js/paginas/ficha.js')}}"></script>
+    <script src="{{asset('js/plugins/wizard_components.js')}}"></script>
+    <script src="{{elixir('js/ficha.js')}}"></script>
 @endsection

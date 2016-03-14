@@ -18,21 +18,23 @@ elixir(function (mix) {
     /**
      * Scripts y estilos generales
      */
-    mix.scripts(['jquery.min.js', 'fastclick.min.js', 'bootstrap.min.js', 'nifty.min.js'], 'public/js/main.js')
+    mix.scripts(['jquery.min.js', 'fastclick.min.js', 'bootstrap.min.js', 'nifty.min.js', 'vue.js', 'vue-resource.js'], 'public/js/main.js')
         .styles(['fonts.css', 'bootstrap.min.css', 'nifty.min.css', 'font-awesome.min.css', 'animate.css'], 'public/css/main.css');
 
     /**
      * Plugins
      */
 
+    mix.styles(['plugins/bootstrap-datepicker.css'], 'public/css/plugins/wizard_components.css')
+        .scripts(['plugins/bootstrap.wizard.js','plugins/bootstrap-datepicker.js'], 'public/js/plugins/wizard_components.js');
     /**
      * Scripts por página
      */
-
+    mix.browserify('pages/ficha.js', 'public/js/ficha.js');
 
     /**
      * Versiones
      */
 
-    mix.version(['js/main.js', 'js/plugins/datatables.js', 'js/pages/matriculacursos.js', 'css/main.css', 'css/plugins/datatables.css']);
+    mix.version(['js/main.js', 'js/plugins/datatables.js', 'js/pages/matriculacursos.js', 'css/main.css', 'css/plugins/datatables.css','js/ficha.js']);
 });

@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Modalidad;
 use Illuminate\Http\Request;
 
 use App\Http\Requests;
@@ -15,7 +16,8 @@ class FichaSocioeconomicaController extends Controller
      */
     public function index()
     {
-        return view ('pages.ficha.index');
+        $modalidades = Modalidad::all();
+        return view ('pages.ficha.index', compact('modalidades'));
     }
 
     /**
@@ -25,7 +27,8 @@ class FichaSocioeconomicaController extends Controller
      */
     public function create()
     {
-        return view ('pages.ficha.create');
+        $modalidades = Modalidad::all();
+        return view ('pages.ficha.create', compact('modalidades'));
     }
 
     /**
