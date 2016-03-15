@@ -82,7 +82,14 @@ new Vue({
             }],
             observaciones: '',
             trabajo_estable: 1,
-            trabajo_eventual: 0
+            trabajo_eventual: 0,
+            trabajo: '',
+            lugar: '',
+            ingreso: 0,
+            observacion_trabajo: '',
+            lugar_alimentos: '',
+            pension: 0
+
         }
     },
     methods: {

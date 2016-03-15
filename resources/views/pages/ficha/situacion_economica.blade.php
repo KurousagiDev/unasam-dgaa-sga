@@ -73,3 +73,79 @@
         </div>
     </div>
 </div>
+<div class="row">
+    <div class="col-md-4">
+        <div class="form-group">
+            <label for="lugar_alimentos" class="control-label">Observaciones</label>
+            <input id="lugar_alimentos" list="lugares_alimentos" class="form-control"
+                   v-model="situacion_economica.lugar_alimentos">
+            <datalist id="lugares_alimentos">
+                <option value="Su hogar">
+                <option value="Pension familiar">
+                <option value="Parientes">
+                <option value="Restaurante">
+                <option value="Comedor popular">
+                <option value="Comedor universitario">
+                <option value="Prepara sus alimentos">
+            </datalist>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="form-group" :class="{'has-error': !situacion_economica.pension}">
+            <label for="situacion_economica.pension" class="control-label">Pension que percibe</label>
+            <input type="number" min="0" step="0.01" class="form-control" id="situacion_economica.pension"
+                   name="situacion_economica.pension" v-model="situacion_economica.pension"
+                   placeholder="Situacion economica.pension">
+        </div>
+    </div>
+</div>
+<div class="row">
+    <h5>Distribución de gastos</h5>
+</div>
+<div class="row">
+    <div class="col-md-4">
+        <div class="form-group">
+            <label for="se_gasto_alquiler" class="control-label">Gasto alquiler</label>
+            <input type="number" min="0" step="0.01" class="form-control" id="se_gasto_alquiler"
+                   name="se_gasto_alquiler" v-model="situacion_economica.gasto_alquiler" placeholder="Gasto alquiler">
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="form-group">
+            <label for="se_gasto_alimentacion" class="control-label">Gasto alimentacion</label>
+            <input type="number" min="0" step="0.01" class="form-control" id="se_gasto_alimentacion"
+                   name="se_gasto_alimentacion" v-model="situacion_economica.gasto_alimentacion"
+                   placeholder="Gasto alimentacion">
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="form-group">
+            <label for="se_gasto_agua_luz" class="control-label">Gasto agua luz</label>
+            <input type="number" min="0" step="0.01" class="form-control" id="se_gasto_agua_luz"
+                   name="se_gasto_agua_luz" v-model="situacion_economica.gasto_agua_luz" placeholder="Gasto agua luz">
+        </div>
+    </div>
+</div>
+<div class="row">
+    <div class="col-md-4">
+        <div class="form-group">
+            <label for="se_gasto_pasaje" class="control-label">Gasto pasaje</label>
+            <input type="number" min="0" step="0.01" class="form-control" id="se_gasto_pasaje" name="se_gasto_pasaje"
+                   v-model="situacion_economica.gasto_pasaje" placeholder="Gasto pasaje">
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="form-group">
+            <label for="se_gasto_estudio" class="control-label">Gasto estudio</label>
+            <input type="number" min="0" step="0.01" class="form-control" id="se_gasto_estudio" name="se_gasto_estudio"
+                   v-model="situacion_economica.gasto_estudio" placeholder="Gasto estudio">
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="form-group">
+            <label for="se_gasto_otro" class="control-label">Gasto otro</label>
+            <input type="number" min="0" step="0.01" class="form-control" id="se_gasto_otro" name="se_gasto_otro"
+                   v-model="situacion_economica.gasto_otro" placeholder="Gasto otro">
+        </div>
+    </div>
+</div>
