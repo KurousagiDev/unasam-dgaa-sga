@@ -12,12 +12,13 @@
 {{--Content--}}
 @section('content')
     <div class="row">
-        <div class="col-md-12">
+        <div class="col-md-12" id="ficha_index">
             <div class="panel panel-primary panel-bordered-primary">
                 <div class="panel-heading">
                     <h3 class="panel-title">Fichas</h3>
                 </div>
                 <div class="panel-body">
+                    <input type="hidden" id="fichas" value="{{$fichas}}">
                     <table class="table table-bordered table-hover" id="fichas_table">
                         <thead>
                         <tr>
@@ -31,30 +32,54 @@
                         </thead>
                         <tbody>
                         @foreach($fichas as $ficha)
-                            <tr class="{{$ficha->estado=='Pendiente'?($ficha->estado=='Denegado'?'danger':'warning'):'success'}}">
-                                <td>{{ucfirst($ficha->alumno->apellido_paterno)}} {{ucfirst($ficha->alumno->apellido_materno)}} {{ucwords($ficha->alumno->nombre)}}</td>
-                                <td>{{$ficha->observaciones}}</td>
-                                <td>{{$ficha->estado}}</td>
-                                <td>{{$ficha->created_at}}</td>
-                                <td>{{$ficha->updated_at}}</td>
-                                <td>
-                                    <div class="btn-group">
-                                        @if ($ficha->estado != 'Aprobado')
-                                            <a href="#"
-                                               class="btn btn-success btn-xs btn-labeled fa fa-check">Aprobar</a>
-                                            <a href="#"
-                                               class="btn btn-danger btn-xs btn-labeled fa fa-remove">Denegar</a>
+                            @if ($ficha->estado == 'Aprobado')
+                                <tr class="success">
+                            @elseif ($ficha->estado == 'Denegado')
+                                <tr class="danger">
+                            @else
+                                <tr class="warning" id="ficha{{$ficha->id}}">
+                                    @endif
+                                    <td>{{ucfirst($ficha->alumno->apellido_paterno)}} {{ucfirst($ficha->alumno->apellido_materno)}} {{ucwords($ficha->alumno->nombre)}}</td>
+                                    <td>{{$ficha->observaciones}}</td>
+                                    <td>
+                                        @if ($ficha->estado == 'Aprobado')
+                                            <span class="label label-success">{{$ficha->estado}}</span>
+                                        @elseif ($ficha->estado == 'Denegado')
+                                            <span class="label label-danger">{{$ficha->estado}}</span>
+                                        @else
+                                            <span class="label label-warning">{{$ficha->estado}}</span>
                                         @endif
-                                        <a href="#" class="btn btn-info btn-xs btn-labeled fa fa-external-link">
-                                            Ver ficha
-                                        </a>
-                                        <a href="#" class="btn btn-purple btn-xs btn-labeled fa fa-line-chart">
-                                            Reporte
-                                        </a>
-                                    </div>
-                                </td>
-                            </tr>
-                        @endforeach
+                                    </td>
+                                    <td>{{$ficha->created_at}}</td>
+                                    <td>{{$ficha->updated_at}}</td>
+                                    <td>
+                                        <div class="btn-group">
+                                            @if ($ficha->estado != 'Aprobado')
+
+                                                <button v-on:click="aprobar({{$ficha->id}})"
+                                                        class="btn btn-success btn-xs btn-labeled fa fa-check">
+                                                    Aprobar
+                                                </button>
+
+                                                <button v-on:click="denegar({{$ficha->id}})"
+                                                        class="btn btn-danger btn-xs btn-labeled fa fa-remove">
+                                                    Denegar
+                                                </button>
+                                            @endif
+                                            <a href="#"
+                                               class="btn btn-info btn-xs btn-labeled fa fa-external-link">
+                                                Ver ficha
+                                            </a>
+                                            @if ($ficha->estado != 'Denegado')
+                                                <a href="#"
+                                                   class="btn btn-purple btn-xs btn-labeled fa fa-line-chart">
+                                                    Reporte
+                                                </a>
+                                            @endif
+                                        </div>
+                                    </td>
+                                </tr>
+                                @endforeach
                         </tbody>
                     </table>
                 </div>
@@ -68,6 +93,7 @@
 @endsection
 @section('js')
     <script src="{{asset('js/plugins/datatables.js')}}"></script>
+    <script src="{{elixir('js/ficha_admin.js')}}"></script>
     <script>
         $(document).ready(function () {
             $.niftyNav('collapse');

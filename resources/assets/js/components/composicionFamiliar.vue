@@ -65,17 +65,17 @@
             </td>
             <td>
                 <div class="form-group">
-                    <input type="text" class="form-control" v-model="ocupacion" placeholder="Ocupacion">
+                    <input type="text" class="form-control" v-model="familiar.ocupacion" placeholder="Ocupacion">
                 </div>
             </td>
             <td>
                 <div class="form-group">
-                    <input type="text" class="form-control" v-model="centro_trabajo" placeholder="Centro trabajo">
+                    <input type="text" class="form-control" v-model="familiar.centro_trabajo" placeholder="Centro trabajo">
                 </div>
             </td>
             <td>
                 <div class="form-group">
-                    <input type="number" step="0.1" class="form-control" v-model="ingresos" placeholder="Ingresos">
+                    <input type="number" step="0.1" class="form-control" v-model="familiar.ingresos" placeholder="Ingresos">
                 </div>
             </td>
             <td>

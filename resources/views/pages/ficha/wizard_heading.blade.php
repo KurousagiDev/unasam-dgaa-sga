@@ -46,7 +46,7 @@
         {{--Situación de salud--}}
         <li class="col-xs-2">
             <a data-toggle="tab" href="#situacion_salud" title="" class="add-tooltip"
-               data-original-title="Situacion de dalud">
+               data-original-title="Situacion de salud">
 													<span class="icon-wrap icon-wrap-sm icon-circle bg-success">
 														<i class="wz-icon fa fa-heart fa-2x"></i>
 														<i class="wz-icon-done fa fa-check fa-2x"></i>

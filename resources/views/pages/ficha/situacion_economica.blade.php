@@ -54,7 +54,7 @@
     <div class="col-md-3">
         <div class="form-group">
             <label for="lugar_se" class="control-label">Lugar</label>
-            <input type="text" class="form-control" id="lugar_se" name="lugar_se" v-model="situacion_economica.lugar"
+            <input type="text" class="form-control" id="lugar_se" name="lugar_se" v-model="situacion_economica.lugar_trabajo"
                    placeholder="Lugar">
         </div>
     </div>
@@ -131,7 +131,7 @@
         <div class="form-group">
             <label for="se_gasto_pasaje" class="control-label">Gasto pasaje</label>
             <input type="number" min="0" step="0.01" class="form-control" id="se_gasto_pasaje" name="se_gasto_pasaje"
-                   v-model="situacion_economica.gasto_pasaje" placeholder="Gasto pasaje">
+                   v-model="situacion_economica.gasto_pasajes" placeholder="Gasto pasaje">
         </div>
     </div>
     <div class="col-md-4">

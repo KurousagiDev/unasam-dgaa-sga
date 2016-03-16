@@ -26,10 +26,11 @@ class FichaSocioeconomicaController extends Controller
      *
      * @return \Illuminate\Http\Response
      */
-    public function create()
+    public function create(Alumno $alumno)
     {
+
         $modalidades = Modalidad::all();
-        return view('pages.ficha.create', compact('modalidades'));
+        return view('pages.ficha.create', compact('modalidades', 'alumno'));
     }
 
     /**
@@ -69,12 +70,22 @@ class FichaSocioeconomicaController extends Controller
      * Update the specified resource in storage.
      *
      * @param  \Illuminate\Http\Request $request
-     * @param  int $id
+     * @param  Ficha $ficha
      * @return \Illuminate\Http\Response
      */
-    public function update(Request $request, $id)
+    public function update(Request $request, Ficha $ficha)
     {
-        //
+        $this->validate($request, [
+            'estado' => 'in:Aprobado,Denegado'
+        ]);
+
+        if ($ficha->estado != 'Pendiente') {
+            return response([
+                'message' => 'La ficha no se puede aprobar pues no esta en estado Pendiente'
+            ], 403);
+        }
+
+        $ficha->update($request->all());
     }
 
     /**
@@ -86,5 +97,10 @@ class FichaSocioeconomicaController extends Controller
     public function destroy($id)
     {
         //
+    }
+
+    public function aprobarFicha()
+    {
+
     }
 }

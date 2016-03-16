@@ -17,7 +17,8 @@
             @include('pages.ficha.wizard_heading')
             <hr>
             {{--Wizard body--}}
-            <form id="ficha-wizard-form">
+            <form id="ficha-wizard-form" v-ajax complete="Ficha guardada!" method="POST"
+                  action="{{route('alumno.ficha.store', $alumno)}}" novalidate>
                 <div class="panel-body">
                     <div class="tab-content">
                         {{--Datos generales--}}
@@ -28,7 +29,7 @@
                                 <div class="form-group">
                                     <label for="apellido_paterno" class="control-label">Apellido paterno</label>
                                     <input type="text" class="form-control" id="apellido_paterno"
-                                           name="apellido_paterno"
+                                           value="{{ucfirst($alumno->apellido_paterno)}}"
                                            v-model="apellido_paterno" placeholder="Apellido paterno" readonly>
                                 </div>
                             </div>
@@ -36,31 +37,31 @@
                                 <div class="form-group">
                                     <label for="apellido_materno" class="control-label">Apellido materno</label>
                                     <input type="text" class="form-control" id="apellido_materno"
-                                           name="apellido_materno"
+                                           value="{{ucfirst($alumno->apellido_materno)}}"
                                            v-model="apellido_materno" placeholder="Apellido materno" readonly>
                                 </div>
                             </div>
                             <div class="col-md-4">
                                 <div class="form-group">
                                     <label for="nombre" class="control-label">Nombre</label>
-                                    <input type="text" class="form-control" id="nombre" name="nombre" v-model="nombre"
-                                           placeholder="Nombre"
+                                    <input type="text" class="form-control" id="nombre" v-model="nombre"
+                                           placeholder="Nombre" value="{{ucfirst($alumno->nombre)}}"
                                            readonly>
                                 </div>
                             </div>
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label for="facultad" class="control-label">Facultad</label>
-                                    <input type="text" class="form-control" id="facultad" name="facultad"
-                                           v-model="facultad"
+                                    <input type="text" class="form-control" id="facultad"
+                                           v-model="facultad" value="{{$alumno->escuela->facultad->nombre}}"
                                            placeholder="Facultad" readonly>
                                 </div>
                             </div>
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label for="escuela" class="control-label">Escuela</label>
-                                    <input type="text" class="form-control" id="escuela" name="escuela"
-                                           v-model="escuela" placeholder="Escuela"
+                                    <input type="text" class="form-control" id="escuela"
+                                           v-model="escuela" placeholder="Escuela" value="{{$alumno->escuela->nombre}}"
                                            readonly>
                                 </div>
                             </div>
@@ -90,10 +91,10 @@
                             @include('pages.ficha.situacion_salud')
                         </div>
 
-                        {{--Situacion vivienda--}}
+                        {{--Observaciones--}}
 
                         <div id="observaciones" class="tab-pane">
-                            @include('pages.ficha.situacion_economica')
+                            @include('pages.ficha.observaciones')
                         </div>
                     </div>
                 </div>
@@ -103,14 +104,15 @@
                     <div class="box-inline">
                         <button type="button" class="previous btn btn-primary disabled">Anterior</button>
                         <button type="button" class="next btn btn-primary">Siguiente</button>
-                        <button type="button" class="finish btn btn-warning" disabled="" style="display: none;">Finalizar
+                        <button type="submit" class="finish btn btn-warning" disabled="" style="display: none;">
+                            Finalizar
                         </button>
                     </div>
                 </div>
             </form>
             <pre>@{{ $data | json }}</pre>
         </div>
-       </div>
+    </div>
 @endsection
 {{--Custom Imports--}}
 @section('css')

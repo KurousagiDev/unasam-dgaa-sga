@@ -9,8 +9,24 @@ class Alumno extends Authenticatable
     public $incrementing = false;
 
     protected $casts = [
-        'id' => 'string'
+        'id' => 'string',
+        'escuela_id' => 'string'
     ];
+
+
+    protected $dates = [
+        'fecha_nacimiento'
+    ];
+
+    public function escuela()
+    {
+        return $this->belongsTo(\App\Escuela::class);
+    }
+
+    public function fichas()
+    {
+        return $this->belongsTo(\App\Ficha::class);
+    }
 
     public function getApellidoPaternoAttribute($value)
     {

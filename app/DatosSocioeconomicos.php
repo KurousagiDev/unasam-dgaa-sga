@@ -8,5 +8,7 @@ class DatosSocioeconomicos extends Model
 {
     protected $table = 'datos_socioeconomicos';
 
-
+    protected $guarded = [
+        'id',
+    ];
 }

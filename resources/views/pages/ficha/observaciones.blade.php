@@ -4,8 +4,8 @@
 <div class="row">
     <div class="col-md-12">
         <div class="form-group">
-            <label for="ficha.observaciones" class="control-label">Ficha.observaciones</label>
-            <input type="text" class="form-control" id="ficha.observaciones" name="ficha.observaciones" v-model="ficha.observaciones" placeholder="Ficha.observaciones">
+            <label for="ficha_observaciones" class="control-label">Observaciones finales</label>
+            <textarea v-model="ficha.observaciones" id="ficha_observaciones" rows="5" class="form-control"></textarea>
         </div>
     </div>
 </div>

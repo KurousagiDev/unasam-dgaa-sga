@@ -17,5 +17,7 @@ Route::group(['middleware' => ['web']], function () {
 });
 
 Route::group(['middleware' => ['web']], function () {
+
     Route::resource('ficha', 'FichaSocioeconomicaController');
+    Route::resource('alumno.ficha', 'FichaAlumnoController');
 });

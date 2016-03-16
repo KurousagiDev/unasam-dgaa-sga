@@ -47,14 +47,16 @@
                                 </span>
                             </a>
                         </li>
-                        <li id="ficha_create">
-                            <a href="{{route('ficha.create')}}">
-                                <i class="fa fa-plus"></i>
+                        @if (guard()=='alumno')
+                            <li id="ficha_create">
+                                <a href="{{route('alumno.ficha.create', user())}}">
+                                    <i class="fa fa-plus"></i>
                                 <span class="menu-title">
                                      <strong>Nueva ficha socioeconómica</strong>
                                 </span>
-                            </a>
-                        </li>
+                                </a>
+                            </li>
+                        @endif
                         <li id="ficha_report">
                             <a href="{{route('ficha.index')}}">
                                 <i class="fa fa-area-chart"></i>
