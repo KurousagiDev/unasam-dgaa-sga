@@ -36,11 +36,12 @@ $('#ficha-wizard').bootstrapWizard({
 });
 
 import familiares from '../components/composicionFamiliar.vue';
+import ingresofamiliar from '../components/ingresoFamiliar.vue';
 import saludfamiliar from '../components/saludFamiliar.vue';
 
 new Vue({
     el: '#ficha',
-    components: {familiares, saludfamiliar},
+    components: {familiares, saludfamiliar, ingresofamiliar},
     ready: function () {
         $.niftyNav('collapse');
         this.datepicker('#fecha_ingreso_comedor');
@@ -89,7 +90,14 @@ new Vue({
             observacion_trabajo: '',
             lugar_alimentos: '',
             pension: 0
-
+        },
+        situacion_salud: {
+            salud_familiar: [{
+                enfermedad: '',
+                parentesco: 'Padre',
+                lugar_atencion: '',
+                gastos_tratamiento: ''
+            }]
         }
     },
     methods: {

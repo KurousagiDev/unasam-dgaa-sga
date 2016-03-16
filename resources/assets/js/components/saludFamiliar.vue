@@ -10,29 +10,35 @@
     <table class="table table-bordered table-hover">
         <thead>
         <tr>
-            <th width="25%">Parentesco</th>
-            <th width="50%">Ocupación</th>
-            <th width="15%">Ingreso económico</th>
-            <th width="10%">Control</th>
+            <th>Parentesco</th>
+            <th>Enfermedad</th>
+            <th>Lugar de atención actual</th>
+            <th>Gastos en tratamiento</th>
+            <th>Control</th>
         </tr>
         </thead>
         <tbody>
         <tr v-for="persona in datos">
             <td>
                 <div class="form-group">
-                    <input type="text" class="form-control" v-model="persona.parentesco" placeholder="Parentesco"
-                           :readonly="persona.parentesco == 'Padre' || persona.parentesco == 'Madre'">
+                    <input type="text" class="form-control" v-model="persona.parentesco" placeholder="Parentesco">
                 </div>
             </td>
             <td>
                 <div class="form-group">
-                    <input type="text" class="form-control" v-model="persona.ocupacion" placeholder="Ocupacion">
+                    <input type="text" class="form-control" v-model="persona.enfermedad" placeholder="Enfermedad">
                 </div>
             </td>
             <td>
                 <div class="form-group">
-                    <input type="number" step="0.01" min="0" class="form-control" v-model="persona.ingreso"
-                           placeholder="Ingreso economico">
+                    <input type="text" class="form-control" v-model="persona.lugar_atencion"
+                           placeholder="Lugar atencion">
+                </div>
+            </td>
+            <td>
+                <div class="form-group">
+                    <input type="number" step="0.01" min="0" class="form-control" v-model="persona.gastos_tratamiento"
+                           placeholder="Gastos">
                 </div>
             </td>
             <td>
@@ -49,8 +55,9 @@
             agregarFila: function (object) {
                 object.push({
                     parentesco: '',
-                    ocupacion: '',
-                    ingreso: ''
+                    enfermedad: '',
+                    lugar_atencion: '',
+                    gastos_tratamiento: 0
                 });
             },
             destroyFila: function (object, field) {

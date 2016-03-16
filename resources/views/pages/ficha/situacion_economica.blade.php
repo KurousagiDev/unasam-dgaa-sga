@@ -6,7 +6,7 @@
 </div>
 <div class="row">
     <div class="col-md-12">
-        <saludfamiliar :datos="situacion_economica.dependencia_economica"></saludfamiliar>
+        <ingresofamiliar :datos="situacion_economica.dependencia_economica"></ingresofamiliar>
     </div>
 </div>
 <div class="row">
@@ -76,7 +76,7 @@
 <div class="row">
     <div class="col-md-4">
         <div class="form-group">
-            <label for="lugar_alimentos" class="control-label">Observaciones</label>
+            <label for="lugar_alimentos" class="control-label">Lugar donde toma sus alimentos</label>
             <input id="lugar_alimentos" list="lugares_alimentos" class="form-control"
                    v-model="situacion_economica.lugar_alimentos">
             <datalist id="lugares_alimentos">

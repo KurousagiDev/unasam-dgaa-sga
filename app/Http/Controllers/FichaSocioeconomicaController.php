@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Ficha;
 use App\Modalidad;
 use Illuminate\Http\Request;
 
@@ -16,8 +17,8 @@ class FichaSocioeconomicaController extends Controller
      */
     public function index()
     {
-        $modalidades = Modalidad::all();
-        return view ('pages.ficha.index', compact('modalidades'));
+
+        return view('pages.ficha.index')->withFichas(Ficha::all());
     }
 
     /**
@@ -28,13 +29,13 @@ class FichaSocioeconomicaController extends Controller
     public function create()
     {
         $modalidades = Modalidad::all();
-        return view ('pages.ficha.create', compact('modalidades'));
+        return view('pages.ficha.create', compact('modalidades'));
     }
 
     /**
      * Store a newly created resource in storage.
      *
-     * @param  \Illuminate\Http\Request  $request
+     * @param  \Illuminate\Http\Request $request
      * @return \Illuminate\Http\Response
      */
     public function store(Request $request)
@@ -45,7 +46,7 @@ class FichaSocioeconomicaController extends Controller
     /**
      * Display the specified resource.
      *
-     * @param  int  $id
+     * @param  int $id
      * @return \Illuminate\Http\Response
      */
     public function show($id)
@@ -56,7 +57,7 @@ class FichaSocioeconomicaController extends Controller
     /**
      * Show the form for editing the specified resource.
      *
-     * @param  int  $id
+     * @param  int $id
      * @return \Illuminate\Http\Response
      */
     public function edit($id)
@@ -67,8 +68,8 @@ class FichaSocioeconomicaController extends Controller
     /**
      * Update the specified resource in storage.
      *
-     * @param  \Illuminate\Http\Request  $request
-     * @param  int  $id
+     * @param  \Illuminate\Http\Request $request
+     * @param  int $id
      * @return \Illuminate\Http\Response
      */
     public function update(Request $request, $id)
@@ -79,7 +80,7 @@ class FichaSocioeconomicaController extends Controller
     /**
      * Remove the specified resource from storage.
      *
-     * @param  int  $id
+     * @param  int $id
      * @return \Illuminate\Http\Response
      */
     public function destroy($id)

@@ -68,43 +68,49 @@
                             @include('pages.ficha.datos_generales')
                         </div>
 
-                        <!--Second tab-->
+                        {{--Datos de la familia--}}
                         <div id="datos_familia" class="tab-pane fade">
                             @include('pages.ficha.datos_familia')
                         </div>
 
-                        <!--Third tab-->
+                        {{--Situacion economica--}}
                         <div id="situacion_economica" class="tab-pane">
                             @include('pages.ficha.situacion_economica')
                         </div>
 
-                        <!--Fourth tab-->
-                        <div id="demo-cir-tab4" class="tab-pane  mar-btm text-center">
-                            <h4>Thank you</h4>
+                        {{--Situacion vivienda--}}
 
-                            <p class="text-muted">Lorem ipsum dolor sit amet, consectetuer adipiscing elit, sed diam
-                                nonummy nibh euismod tincidunt ut laoreet dolore magna aliquam erat volutpat. </p>
+                        <div id="situacion_vivienda" class="tab-pane">
+                            @include('pages.ficha.situacion_vivienda')
                         </div>
 
+                        {{--Situacion salud--}}
+
+                        <div id="situacion_salud" class="tab-pane">
+                            @include('pages.ficha.situacion_salud')
+                        </div>
+
+                        {{--Situacion vivienda--}}
+
+                        <div id="observaciones" class="tab-pane">
+                            @include('pages.ficha.situacion_economica')
+                        </div>
                     </div>
                 </div>
 
                 <!--Footer button-->
                 <div class="panel-footer text-right">
                     <div class="box-inline">
-                        <button type="button" class="previous btn btn-primary disabled">Previous</button>
-                        <button type="button" class="next btn btn-primary">Next</button>
-                        <button type="button" class="finish btn btn-warning" disabled="" style="display: none;">Finish
+                        <button type="button" class="previous btn btn-primary disabled">Anterior</button>
+                        <button type="button" class="next btn btn-primary">Siguiente</button>
+                        <button type="button" class="finish btn btn-warning" disabled="" style="display: none;">Finalizar
                         </button>
                     </div>
                 </div>
             </form>
             <pre>@{{ $data | json }}</pre>
         </div>
-        <!--===================================================-->
-        <!-- End Circular Form Wizard -->
-
-    </div>
+       </div>
 @endsection
 {{--Custom Imports--}}
 @section('css')
