@@ -2,7 +2,7 @@ Vue.http.headers.common['X-CSRF-TOKEN'] = $('#token').attr('value');
 
 Vue.mixin({
     methods: {
-        notify($type, $title, $text) {
+        notify: function ($type, $title, $text) {
             $.niftyNoty({
                 type: $type,
                 container: "floating",
