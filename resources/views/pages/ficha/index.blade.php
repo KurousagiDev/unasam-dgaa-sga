@@ -67,7 +67,7 @@
                                                 Denegar
                                             </button>
                                         @endif
-                                        <a href="#"
+                                        <a href="{{route('alumno.ficha.show', [user(),$ficha])}}"
                                            class="btn btn-info btn-xs btn-labeled fa fa-external-link">
                                             Ver ficha
                                         </a>
