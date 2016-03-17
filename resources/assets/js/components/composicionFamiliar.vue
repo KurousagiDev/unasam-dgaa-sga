@@ -1,7 +1,7 @@
 <template>
     <div class="toolbar">
         <div class="table-toolbar-left">
-            <button class="btn btn-primary btn-labeled fa fa-plus" v-on:click.prevent="agregarFila(datos)">
+            <button class="btn btn-primary btn-labeled fa fa-plus" v-on:click.prevent="agregarFila(datos, tipo)">
                 Agregar familiar
             </button>
         </div>
@@ -70,12 +70,14 @@
             </td>
             <td>
                 <div class="form-group">
-                    <input type="text" class="form-control" v-model="familiar.centro_trabajo" placeholder="Centro trabajo">
+                    <input type="text" class="form-control" v-model="familiar.centro_trabajo"
+                           placeholder="Centro trabajo">
                 </div>
             </td>
             <td>
                 <div class="form-group">
-                    <input type="number" step="0.1" class="form-control" v-model="familiar.ingresos" placeholder="Ingresos">
+                    <input type="number" step="0.1" class="form-control" v-model="familiar.ingresos"
+                           placeholder="Ingresos">
                 </div>
             </td>
             <td>
@@ -87,9 +89,10 @@
 </template>
 <script>
     export default{
-        props: ['datos'],
+        props: ['datos', 'tipo'],
         methods: {
-            agregarFila: function (datos) {
+            agregarFila: function (datos, tipo) {
+                console.log(tipo);
                 datos.push({
                     nombre_completo: '',
                     parentesco: '',
@@ -99,7 +102,8 @@
                     grado_instruccion: 'Secundaria',
                     ocupacion: '',
                     centro_trabajo: '',
-                    ingresos: ''
+                    ingresos: '',
+                    tipo: tipo
                 });
             },
             destroy: function (familiar) {

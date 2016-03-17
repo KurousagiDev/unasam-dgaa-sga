@@ -76,7 +76,11 @@ new Vue({
             telefono_huaraz: '',
             domicilio_padres: '',
             referencia_padres: '',
-            telefono_padres: ''
+            telefono_padres: '',
+            lugar_nacimiento_caserio: '',
+            lugar_nacimiento_provincia: '',
+            lugar_nacimiento_distrito: '',
+            lugar_nacimiento_departamento: ''
         },
         familiares_directos: [{
             nombre_completo: '',
@@ -87,7 +91,8 @@ new Vue({
             grado_instruccion: 'Secundaria',
             ocupacion: '',
             centro_trabajo: '',
-            ingresos: ''
+            ingresos: '',
+            tipo: 1
         }],
         familiares_estudiante: [{
             nombre_completo: '',
@@ -98,7 +103,8 @@ new Vue({
             grado_instruccion: 'Secundaria',
             ocupacion: '',
             centro_trabajo: '',
-            ingresos: ''
+            ingresos: '',
+            tipo: 2
         }],
         situacion_economica: {
             dependencia_economica: [{

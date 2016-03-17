@@ -6,14 +6,15 @@
 </div>
 <div class="row">
     <div class="col-md-12">
-        <familiares :datos="familiares_directos"></familiares>
+        <familiares :datos="familiares_directos" tipo="1"></familiares>
     </div>
 </div>
 <div class="row">
     <div class="col-md-4">
         <div class="form-group" :class="{'has-error': !datos_socioeconomicos.observacion}">
             <label for="observacion_ds" class="control-label">N° Hectareas de terreno</label>
-            <input type="text" class="form-control" id="observacion_ds" name="observacion_ds" v-model="datos_socioeconomicos.observacion"
+            <input type="text" class="form-control" id="observacion_ds" name="observacion_ds"
+                   v-model="datos_socioeconomicos.observacion"
                    placeholder="Observaciones: N° Hectareas de terreno">
         </div>
     </div>
@@ -30,7 +31,7 @@
     <h4>Composición familiar <span class="text-bold">Esposa(o) e hijos</span></h4>
 </div>
 <div class="row">
-    <familiares :datos="familiares_estudiante"></familiares>
+    <familiares :datos="familiares_estudiante" tipo="2"></familiares>
 </div>
 <div class="row">
     <div class="col-md-4">

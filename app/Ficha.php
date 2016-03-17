@@ -41,4 +41,9 @@ class Ficha extends Model
     {
         return $this->hasMany(\App\DependenciaEconomica::class);
     }
+
+    public function salud_familiar()
+    {
+        return $this->hasMany(\App\SaludFamiliar::class);
+    }
 }

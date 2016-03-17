@@ -25,7 +25,7 @@ class Alumno extends Authenticatable
 
     public function fichas()
     {
-        return $this->belongsTo(\App\Ficha::class);
+        return $this->hasMany(\App\Ficha::class);
     }
 
     public function getApellidoPaternoAttribute($value)
