@@ -11,4 +11,9 @@ class DatosSocioeconomicos extends Model
     protected $guarded = [
         'id',
     ];
+
+    public function  modalidad()
+    {
+        return $this->belongsTo(\App\Modalidad::class);
+    }
 }

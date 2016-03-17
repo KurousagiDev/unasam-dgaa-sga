@@ -30,16 +30,16 @@ class Alumno extends Authenticatable
 
     public function getApellidoPaternoAttribute($value)
     {
-        return strtolower($value);
+        return ucfirst(strtolower($value));
     }
 
     public function getApellidoMaternoAttribute($value)
     {
-        return strtolower($value);
+        return ucfirst(strtolower($value));
     }
 
     public function getNombreAttribute($value)
     {
-        return strtolower($value);
+        return ucwords(strtolower($value));
     }
 }

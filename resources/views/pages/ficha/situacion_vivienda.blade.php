@@ -65,7 +65,7 @@
         <div class="form-group">
             <label for="referencia_sv" class="control-label">Referencia</label>
             <input type="text" 
-                   class="form-control" id="referencia_sv" name="referencia_sv" v-model="situacion_vivienda.referencia"
+                   class="form-control" id="referencia_sv" name="referencia_sv" v-model="situacion_vivienda.ubicacion_ref"
                    placeholder="Referencia">
         </div>
     </div>

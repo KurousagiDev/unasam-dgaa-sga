@@ -33,7 +33,7 @@
     </div>
     <div class="col-md-3">
         <div class="form-group">
-            <label class="control-label">Trabajo estable: </label><br>
+            <label class="control-label">Trabajo eventual: </label><br>
             <label class="form-radio form-icon btn btn-info btn-labeled active">
                 <input type="radio" value="1" name="trabajo_eventual" v-model="situacion_economica.trabajo_eventual"> Sí
             </label>

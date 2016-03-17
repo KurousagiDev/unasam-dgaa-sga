@@ -32,54 +32,55 @@
                         </thead>
                         <tbody>
                         @foreach($fichas as $ficha)
-                            @if ($ficha->estado == 'Aprobado')
-                                <tr class="success">
-                            @elseif ($ficha->estado == 'Denegado')
-                                <tr class="danger">
-                            @else
-                                <tr class="warning" id="ficha{{$ficha->id}}">
+                            {{-- @if ($ficha->estado == 'Aprobado')
+                                  <tr class="success">
+                              @elseif ($ficha->estado == 'Denegado')
+                                  <tr class="danger">
+                              @else
+                                  <tr class="warning" id="ficha{{$ficha->id}}">
+                                      @endif--}}
+                            <tr id="ficha{{$ficha->id}}">
+                                <td>{{ucfirst($ficha->alumno->apellido_paterno)}} {{ucfirst($ficha->alumno->apellido_materno)}} {{ucwords($ficha->alumno->nombre)}}</td>
+                                <td>{{$ficha->observaciones}}</td>
+                                <td>
+                                    @if ($ficha->estado == 'Aprobado')
+                                        <span class="label label-success">{{$ficha->estado}}</span>
+                                    @elseif ($ficha->estado == 'Denegado')
+                                        <span class="label label-danger">{{$ficha->estado}}</span>
+                                    @else
+                                        <span class="label label-warning">{{$ficha->estado}}</span>
                                     @endif
-                                    <td>{{ucfirst($ficha->alumno->apellido_paterno)}} {{ucfirst($ficha->alumno->apellido_materno)}} {{ucwords($ficha->alumno->nombre)}}</td>
-                                    <td>{{$ficha->observaciones}}</td>
-                                    <td>
-                                        @if ($ficha->estado == 'Aprobado')
-                                            <span class="label label-success">{{$ficha->estado}}</span>
-                                        @elseif ($ficha->estado == 'Denegado')
-                                            <span class="label label-danger">{{$ficha->estado}}</span>
-                                        @else
-                                            <span class="label label-warning">{{$ficha->estado}}</span>
+                                </td>
+                                <td>{{$ficha->created_at}}</td>
+                                <td>{{$ficha->updated_at}}</td>
+                                <td>
+                                    <div class="btn-group">
+                                        @if ($ficha->estado != 'Aprobado')
+
+                                            <button v-on:click="aprobar({{$ficha->id}})"
+                                                    class="btn btn-success btn-xs btn-labeled fa fa-check">
+                                                Aprobar
+                                            </button>
+
+                                            <button v-on:click="denegar({{$ficha->id}})"
+                                                    class="btn btn-danger btn-xs btn-labeled fa fa-remove">
+                                                Denegar
+                                            </button>
                                         @endif
-                                    </td>
-                                    <td>{{$ficha->created_at}}</td>
-                                    <td>{{$ficha->updated_at}}</td>
-                                    <td>
-                                        <div class="btn-group">
-                                            @if ($ficha->estado != 'Aprobado')
-
-                                                <button v-on:click="aprobar({{$ficha->id}})"
-                                                        class="btn btn-success btn-xs btn-labeled fa fa-check">
-                                                    Aprobar
-                                                </button>
-
-                                                <button v-on:click="denegar({{$ficha->id}})"
-                                                        class="btn btn-danger btn-xs btn-labeled fa fa-remove">
-                                                    Denegar
-                                                </button>
-                                            @endif
+                                        <a href="#"
+                                           class="btn btn-info btn-xs btn-labeled fa fa-external-link">
+                                            Ver ficha
+                                        </a>
+                                        @if ($ficha->estado != 'Denegado')
                                             <a href="#"
-                                               class="btn btn-info btn-xs btn-labeled fa fa-external-link">
-                                                Ver ficha
+                                               class="btn btn-purple btn-xs btn-labeled fa fa-line-chart">
+                                                Reporte
                                             </a>
-                                            @if ($ficha->estado != 'Denegado')
-                                                <a href="#"
-                                                   class="btn btn-purple btn-xs btn-labeled fa fa-line-chart">
-                                                    Reporte
-                                                </a>
-                                            @endif
-                                        </div>
-                                    </td>
-                                </tr>
-                                @endforeach
+                                        @endif
+                                    </div>
+                                </td>
+                            </tr>
+                        @endforeach
                         </tbody>
                     </table>
                 </div>

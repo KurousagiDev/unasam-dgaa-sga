@@ -16,4 +16,9 @@ class Escuela extends Model
     {
         return $this->belongsTo(\App\Facultad::class);
     }
+
+    public function getNombreAttribute($value)
+    {
+        return ucfirst(strtolower($value));
+    }
 }
