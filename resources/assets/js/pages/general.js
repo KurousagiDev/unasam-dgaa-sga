@@ -1,4 +1,5 @@
 Vue.http.headers.common['X-CSRF-TOKEN'] = $('#token').attr('value');
+Vue.config.devtools = true;
 
 Vue.mixin({
     methods: {
@@ -49,11 +50,14 @@ Vue.directive('ajax', {
     },
 
     onError: function (response) {
+
+        for (var firsterror in response.data) break;
+
         $.niftyNoty({
             type: "danger",
             container: "floating",
             title: "Error!",
-            message: response.data.message,
+            message: response.data[firsterror],
             closeBtn: true,
             timer: 4000
         });

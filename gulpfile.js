@@ -18,8 +18,8 @@ elixir(function (mix) {
     /**
      * Scripts y estilos generales
      */
-    mix.scripts(['jquery.min.js', 'fastclick.min.js', 'bootstrap.min.js', 'nifty.min.js', 'vue.js', 'vue-resource.js', 'pages/general.js'], 'public/js/main.js')
-        .styles(['fonts.css', 'bootstrap.min.css', 'nifty.min.css', 'font-awesome.min.css', 'animate.css'], 'public/css/main.css');
+    mix.scripts(['jquery.min.js', 'fastclick.min.js', 'bootstrap.min.js', 'nifty.min.js', 'vue.js', 'vue-resource.js', 'vue-validator.js', 'pages/general.js'], 'public/js/main.js')
+        .styles(['fonts.css', 'bootstrap.min.css', 'nifty.min.css'], 'public/css/main.css');
 
     /**
      * Plugins

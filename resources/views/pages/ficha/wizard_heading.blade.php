@@ -37,7 +37,7 @@
         <li class="col-xs-2">
             <a data-toggle="tab" href="#situacion_vivienda" title="" class="add-tooltip"
                data-original-title="Situación de vivienda">
-													<span class="icon-wrap icon-wrap-sm icon-circle bg-warning">
+													<span class="icon-wrap icon-wrap-sm icon-circle bg-purple">
 														<i class="wz-icon fa fa-home fa-2x"></i>
 														<i class="wz-icon-done fa fa-check fa-2x"></i>
 													</span>
@@ -47,7 +47,7 @@
         <li class="col-xs-2">
             <a data-toggle="tab" href="#situacion_salud" title="" class="add-tooltip"
                data-original-title="Situacion de salud">
-													<span class="icon-wrap icon-wrap-sm icon-circle bg-success">
+													<span class="icon-wrap icon-wrap-sm icon-circle bg-danger">
 														<i class="wz-icon fa fa-heart fa-2x"></i>
 														<i class="wz-icon-done fa fa-check fa-2x"></i>
 													</span>

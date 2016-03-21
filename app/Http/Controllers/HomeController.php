@@ -19,7 +19,7 @@ class HomeController extends Controller
 
     public function __construct()
     {
-        $this->middleware('auth');
+        $this->middleware('auth:admin,alumno');
     }
 
 
@@ -31,6 +31,6 @@ class HomeController extends Controller
     public function index()
     {
 
-       return view('pages.inicio');
+        return view('pages.inicio');
     }
 }

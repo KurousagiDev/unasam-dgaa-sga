@@ -11,12 +11,13 @@
 
 {{--Content--}}
 @section('content')
-    <div class="panel panel-bordered-mint panel-mint" id="ficha">
+    <div class="panel panel-bordered-info panel-info" id="ficha">
         <div id="ficha-wizard">
             {{-- Wizard heading --}}
             @include('pages.ficha.wizard_heading')
             <hr>
             {{--Wizard body--}}
+
             <form id="ficha-wizard-form" v-ajax complete="Ficha guardada!" method="POST"
                   action="{{route('alumno.ficha.store', $alumno)}}" novalidate>
                 <div class="panel-body">
@@ -30,7 +31,7 @@
                                     <label for="apellido_paterno" class="control-label">Apellido paterno</label>
                                     <input type="text" class="form-control" id="apellido_paterno"
                                            value="{{ucfirst($alumno->apellido_paterno)}}"
-                                           v-model="apellido_paterno" placeholder="Apellido paterno" readonly>
+                                           placeholder="Apellido paterno" readonly>
                                 </div>
                             </div>
                             <div class="col-md-4">
@@ -38,13 +39,13 @@
                                     <label for="apellido_materno" class="control-label">Apellido materno</label>
                                     <input type="text" class="form-control" id="apellido_materno"
                                            value="{{ucfirst($alumno->apellido_materno)}}"
-                                           v-model="apellido_materno" placeholder="Apellido materno" readonly>
+                                           placeholder="Apellido materno" readonly>
                                 </div>
                             </div>
                             <div class="col-md-4">
                                 <div class="form-group">
                                     <label for="nombre" class="control-label">Nombre</label>
-                                    <input type="text" class="form-control" id="nombre" v-model="nombre"
+                                    <input type="text" class="form-control" id="nombre"
                                            placeholder="Nombre" value="{{ucfirst($alumno->nombre)}}"
                                            readonly>
                                 </div>
@@ -53,7 +54,7 @@
                                 <div class="form-group">
                                     <label for="facultad" class="control-label">Facultad</label>
                                     <input type="text" class="form-control" id="facultad"
-                                           v-model="facultad" value="{{$alumno->escuela->facultad->nombre}}"
+                                           value="{{$alumno->escuela->facultad->nombre}}"
                                            placeholder="Facultad" readonly>
                                 </div>
                             </div>
@@ -61,7 +62,7 @@
                                 <div class="form-group">
                                     <label for="escuela" class="control-label">Escuela</label>
                                     <input type="text" class="form-control" id="escuela"
-                                           v-model="escuela" placeholder="Escuela" value="{{$alumno->escuela->nombre}}"
+                                           placeholder="Escuela" value="{{$alumno->escuela->nombre}}"
                                            readonly>
                                 </div>
                             </div>
@@ -102,15 +103,20 @@
                 <!--Footer button-->
                 <div class="panel-footer text-right">
                     <div class="box-inline">
-                        <button type="button" class="previous btn btn-primary disabled">Anterior</button>
-                        <button type="button" class="next btn btn-primary">Siguiente</button>
-                        <button type="submit" class="finish btn btn-warning" disabled="" style="display: none;">
+                        <button type="button" class="previous btn btn-purple disabled btn-labeled fa fa-arrow-left">
+                            Anterior
+                        </button>
+                        <button type="button" class="next btn btn-purple btn-labeled fa fa-arrow-right">Siguiente
+                        </button>
+                        <button type="submit" class="finish btn btn-warning btn-labeled fa fa-save" disabled=""
+                                style="display: none;">
                             Finalizar
                         </button>
                     </div>
                 </div>
             </form>
-            <pre>@{{ $data | json }}</pre>
+
+            <pre>@{{ $situacionEconomicaValidator | json }}</pre>
         </div>
     </div>
 @endsection

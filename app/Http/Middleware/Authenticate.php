@@ -10,20 +10,31 @@ class Authenticate
     /**
      * Handle an incoming request.
      *
-     * @param  \Illuminate\Http\Request  $request
-     * @param  \Closure  $next
-     * @param  string|null  $guard
+     * @param  \Illuminate\Http\Request $request
+     * @param  \Closure $next
+     * @param  array|null $guards
      * @return mixed
      */
-    public function handle($request, Closure $next, $guard = null)
+    public function handle($request, Closure $next, ...$guards)
     {
-        if (Auth::guard($guard)->guest()) {
+        $counter = 0;
+        foreach ($guards as $guard) {
+            if (Auth::guard($guard)->guest()) {
+                $counter++;
+            }
+        }
+
+        if ($counter == count($guards)) {
+            foreach ($guards as $guard) {
+                Auth::guard($guard)->logout();
+            }
             if ($request->ajax() || $request->wantsJson()) {
                 return response('Unauthorized.', 401);
             } else {
                 return redirect()->guest('login');
             }
         }
+
 
         return $next($request);
     }

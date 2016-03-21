@@ -10,6 +10,7 @@
     {{--CSS--}}
     <link href="{{elixir('css/main.css')}}" rel="stylesheet">
     @yield('css')
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.5.0/css/font-awesome.min.css">
     <link id="theme" href="{{asset('css/themes/type-a/theme-ocean.min.css')}}" rel="stylesheet">
     {{--Pace--}}
     <link href="{{asset('css/pace.min.css')}}" rel="stylesheet">

@@ -24,9 +24,10 @@
         <tbody>
         <tr v-for="familiar in datos">
             <td>
-                <div class="form-group">
+                <div class="form-group" :class="{'has-error': !familiar.nombre_completo}">
                     <input type="text" class="form-control" v-model="familiar.nombre_completo"
-                           placeholder="Nombre completo" required>
+                           placeholder="Nombre completo"
+                          required>
                 </div>
             </td>
             <td>

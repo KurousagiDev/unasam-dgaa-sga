@@ -21,3 +21,14 @@ Route::group(['middleware' => ['web']], function () {
     Route::resource('ficha', 'FichaSocioeconomicaController');
     Route::resource('alumno.ficha', 'FichaAlumnoController');
 });
+
+/**
+ * APIs
+ */
+
+Route::group(['middleware' => ['web']], function () {
+
+    Route::get('departamento', 'UbigeoController@departamento');
+    Route::get('provincia/{departamento}', 'UbigeoController@provincia');
+    Route::get('distrito/{provincia}', 'UbigeoController@distrito');
+});

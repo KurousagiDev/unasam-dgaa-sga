@@ -35,13 +35,14 @@ $('#ficha-wizard').bootstrapWizard({
     }
 });
 
+import ubigeo from '../components/ubigeo.vue';
 import familiares from '../components/composicionFamiliar.vue';
 import ingresofamiliar from '../components/ingresoFamiliar.vue';
 import saludfamiliar from '../components/saludFamiliar.vue';
 
 new Vue({
     el: '#ficha',
-    components: {familiares, saludfamiliar, ingresofamiliar},
+    components: {familiares, saludfamiliar, ingresofamiliar, ubigeo},
     ready: function () {
         $.niftyNav('collapse');
         this.datepicker('#fecha_ingreso_comedor');
@@ -49,10 +50,12 @@ new Vue({
         this.datepicker('#fecha_nacimiento');
     },
     data: {
-        dni: '',
-        es_varon: '',
-        fecha_nacimiento: '',
-
+        alumno: {
+            dni: '',
+            es_varon: '',
+            fecha_nacimiento: '',
+            correo: '',
+        },
         datos_socioeconomicos: {
             colegio_procedencia: '',
             egreso_secundaria: '',
@@ -77,10 +80,7 @@ new Vue({
             domicilio_padres: '',
             referencia_padres: '',
             telefono_padres: '',
-            lugar_nacimiento_caserio: '',
-            lugar_nacimiento_provincia: '',
-            lugar_nacimiento_distrito: '',
-            lugar_nacimiento_departamento: ''
+            lugar_nacimiento_caserio: ''
         },
         familiares_directos: [{
             nombre_completo: '',
@@ -170,6 +170,11 @@ new Vue({
             $(field).datepicker({
                 language: "es"
             });
+        }
+    },
+    computed: {
+        tieneTrabajo: function () {
+            return this.situacion_economica.trabajo_eventual == 0 && this.situacion_economica.trabajo_estable == 0;
         }
     }
 });
