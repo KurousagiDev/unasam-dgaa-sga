@@ -52,11 +52,10 @@
             </div>
         </div>
         <div class="col-md-4">
-            <div class="form-group" :class="{'has-error': !datos_socioeconomicos.fecha_ingreso_comedor}">
+            <div class="form-group">
                 <label for="fecha_ingreso_comedor" class="control-label">Fecha de ingreso al comedor</label>
                 <input type="text" class="form-control" id="fecha_ingreso_comedor" name="fecha_ingreso_comedor"
-                       v-model="datos_socioeconomicos.fecha_ingreso_comedor" placeholder="Fecha de ingreso al comedor"
-                       v-validate:datos_socioeconomicos[fecha_ingreso_comedor]="{required: true}">
+                       v-model="datos_socioeconomicos.fecha_ingreso_comedor" placeholder="Fecha de ingreso al comedor">
             </div>
         </div>
     </div>
@@ -104,12 +103,38 @@
         </div>
     </div>
     <div class="row">
+        <div class="col-md-4">
+            <div class="form-group" :class="{'has-error': !datos_socioeconomicos.domicilio_origen}">
+                <label for="domicilio_origen" class="control-label">Domicilio_origen</label>
+                <input type="text" class="form-control" id="domicilio_origen"
+                       v-model="datos_socioeconomicos.domicilio_origen" placeholder="Domicilio lugar de origen"
+                       v-validate:datos_socioeconomicos[domicilio_origen]="{required: true}">
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="form-group" :class="{'has-error': !datos_socioeconomicos.referencia_origen}">
+                <label for="referencia_origen" class="control-label">Referencia_origen</label>
+                <input type="text" class="form-control" id="referencia_origen"
+                       v-model="datos_socioeconomicos.referencia_origen" placeholder="Referencia lugar de origen"
+                       v-validate:datos_socioeconomicos[referencia_origen]="{required: true}">
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="form-group" :class="{'has-error': !datos_socioeconomicos.telefono_origen}">
+                <label for="telefono_origen" class="control-label">Telefono_origen</label>
+                <input type="text" class="form-control" id="telefono_origen"
+                       v-model="datos_socioeconomicos.telefono_origen" placeholder="Telefono lugar de origen"
+                       v-validate:datos_socioeconomicos[telefono_origen]="{required: true}">
+            </div>
+        </div>
+    </div>
+    <div class="row">
         <div class="col-md-12">
             <label for="lugar_nacimiento" class="control-label"><p class="text-bold">Lugar de nacimiento</p></label>
         </div>
     </div>
     <div class="row">
-        <ubigeo></ubigeo>
+        <ubigeo datos="datos_socioeconomicos"></ubigeo>
         <div class="col-md-3">
             <div class="form-group">
                 <input type="text" class="form-control" id="lugar_nacimiento_caserio"

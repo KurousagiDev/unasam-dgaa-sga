@@ -116,7 +116,7 @@
                 </div>
             </form>
 
-            <pre>@{{ $situacionEconomicaValidator | json }}</pre>
+            <pre>@{{ $data | json }}</pre>
         </div>
     </div>
 @endsection
