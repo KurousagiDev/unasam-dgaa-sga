@@ -78,10 +78,10 @@ return [
 
         'sqlsrv' => [
             'driver'   => 'sqlsrv',
-            'host'     => env('DB_HOST', 'localhost'),
-            'database' => env('DB_DATABASE', 'forge'),
-            'username' => env('DB_USERNAME', 'forge'),
-            'password' => env('DB_PASSWORD', ''),
+            'host'     => env('DB_HOST_MSSQL', 'localhost'),
+            'database' => env('DB_DATABASE_MSSQL', 'forge'),
+            'username' => env('DB_USERNAME_MSSQL', 'forge'),
+            'password' => env('DB_PASSWORD_MSSQL', ''),
             'charset'  => 'utf8',
             'prefix'   => '',
         ],

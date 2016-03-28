@@ -54,7 +54,7 @@
                                 <div class="form-group">
                                     <label for="facultad" class="control-label">Facultad</label>
                                     <input type="text" class="form-control" id="facultad"
-                                           value="{{$alumno->escuela->facultad->nombre}}"
+                                           value="{{$alumno->escuelas->facultad->nombre}}"
                                            placeholder="Facultad" readonly>
                                 </div>
                             </div>
@@ -62,7 +62,7 @@
                                 <div class="form-group">
                                     <label for="escuela" class="control-label">Escuela</label>
                                     <input type="text" class="form-control" id="escuela"
-                                           placeholder="Escuela" value="{{$alumno->escuela->nombre}}"
+                                           placeholder="Escuela" value="{{$alumno->escuelas->nombre}}"
                                            readonly>
                                 </div>
                             </div>

@@ -2,56 +2,34 @@
 
 namespace App;
 
-use Carbon\Carbon;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 
 class Alumno extends Authenticatable
 {
-    public $incrementing = false;
+    protected $connection = 'sqlsrv';
+    protected $primaryKey = 'alumno';
+    public $timestamps = false;
 
-    protected $casts = [
-        'id' => 'string',
-        'escuela_id' => 'string'
+    protected $visible = [
+        'id', 'NombreCompleto', 'Curricula', 'Escuela', 'escuelas', 'Direccion', 'Dni', 'Telefono', 'Celular', 'Email', 'pago'
     ];
 
-
-    protected $dates = [
-        'fecha_nacimiento'
+    protected $fillable = [
+        'Dni', 'Direccion', 'Telefono', 'Celular', 'Email', 'PaginaWeb', 'pago'
     ];
 
     /**
-     * Formatea la fecha de nacimiento en una petición.
-     *
-     * @param $value
-     * @return string
-     */
-    public function getFechaNacimientoAttribute($value)
-    {
-        return Carbon::parse($value)->format('d/m/Y');
-    }
-
-    /**
-     * Formatea la fecha de nacimiento en su ingreso a la BD;
-     *
-     * @param $value
-     */
-    public function setFechaNacimientoAttribute ($value)
-    {
-        $this->attributes['fecha_nacimiento'] = Carbon::createFromFormat('d/m/Y', $value)->format('Y-m-d');
-    }
-
-    /**
-     * Retorna la escuela del estudiante
+     * La escuela a la que pertenece el alumno
      *
      * @return \Illuminate\Database\Eloquent\Relations\BelongsTo
      */
-    public function escuela()
+    public function escuelas()
     {
-        return $this->belongsTo(\App\Escuela::class);
+        return $this->belongsTo(\App\Escuela::class, 'Escuela');
     }
 
     /**
-     * Retorna las fichas socioeconomicas el estudiante.
+     * Retorna las fichas del alumno
      *
      * @return \Illuminate\Database\Eloquent\Relations\HasMany
      */
@@ -61,35 +39,44 @@ class Alumno extends Authenticatable
     }
 
     /**
-     * Formatea el apellido paterno del alumno en una petición.
+     * Casts
      *
-     * @param $value
+     * @var array
+     */
+    protected $casts = [
+        'id' => 'string',
+        'alumno' => 'string',
+        'Activo' => 'boolean',
+        'pago' => 'boolean'
+    ];
+
+    /**
+     * Formatea los nombres del estudiante
+     *
+     * @param $nombre
      * @return string
      */
-    public function getApellidoPaternoAttribute($value)
+    public function getNombreAttribute($nombre)
     {
-        return ucfirst(strtolower($value));
+        return ucwords(strtolower($nombre));
     }
 
     /**
-     * Formatea el apellido materno del alumno en una petición.
+     * Formatea el nombre completo del estudiante
      *
-     * @param $value
+     * @param $nombre
      * @return string
      */
-    public function getApellidoMaternoAttribute($value)
+    public function getNombrecompletoAttribute($nombre)
     {
-        return ucfirst(strtolower($value));
+        return ucwords(strtolower($nombre));
     }
 
-    /**
-     * Formatea los nombres del alumno en una petición.
-     *
-     * @param $value
-     * @return string
-     */
-    public function getNombreAttribute($value)
+    public function rendimientos($semestre)
     {
-        return ucwords(strtolower($value));
+        return $this->hasMany('App\Rendimiento', 'Alumno')
+            ->where('Escuela', $this->Escuela)
+            ->where('Semestre', $semestre)
+            ->where('Curricula', $this->Curricula);
     }
 }
