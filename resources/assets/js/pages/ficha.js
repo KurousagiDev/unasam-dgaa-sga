@@ -49,6 +49,7 @@ new Vue({
         this.datepicker('#fecha_nacimiento');
     },
     data: {
+        situacion_orfandad: 4,
         alumno: {
             Dni: '',
             Varon: '',

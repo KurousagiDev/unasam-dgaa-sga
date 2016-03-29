@@ -28,6 +28,7 @@ class StoreFichaRequest extends Request
             'alumno.Varon' => 'in:0,1|required',
             'alumno.FechaNacimiento' => 'required',
             'alumno.Email' => 'required',
+            'situacion_orfandad' => 'required',
             'datos_socioeconomicos.colegio_procedencia' => 'required',
             'datos_socioeconomicos.egreso_secundaria' => 'required',
             'datos_socioeconomicos.ubicacion_colegio' => 'required',

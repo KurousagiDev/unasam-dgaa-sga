@@ -13,7 +13,6 @@ use App\Modalidad;
 use App\SituacionEconomica;
 use App\SituacionSalud;
 use App\SituacionVivienda;
-use Carbon\Carbon;
 use Illuminate\Http\Request;
 
 use App\Http\Requests;
@@ -40,7 +39,9 @@ class FichaAlumnoController extends Controller
      */
     public function create(Alumno $alumno)
     {
-
+        if ($alumno->fichas->where('semestre', '2016-1')->count()) {
+            return redirect(route('alumno.ficha.index', $alumno))->with('mensaje', 'Ya tienes registrada una ficha en el semestre 2016-1');
+        }
         $departamentos = Departamento::all();
         $distritos = Distrito::all();
         $modalidades = Modalidad::all();
@@ -54,7 +55,20 @@ class FichaAlumnoController extends Controller
 
     public function show(Alumno $alumno, Ficha $ficha)
     {
-        return view('pages.ficha.show', compact('ficha', 'alumno'));
+        $resumen = [
+            'procedencia' => $this->puntajeProcedencia($ficha),
+            'carga' => $this->puntajeCargaFamiliar($ficha),
+            'orfandad' => $this->puntajeOrfandad($ficha),
+            'economica' => $this->puntajeSituacionEconomica($ficha),
+            'dependencia' => $this->puntajeDependenciaEconomica($ficha),
+            'pension' => $this->puntajePension($ficha),
+            'vivienda' => $this->puntajeVivienda($ficha),
+        ];
+
+        $clase = $this->obtenerClase(array_sum(array_flatten($resumen)) + 36);
+
+
+        return view('pages.ficha.show', compact('ficha', 'alumno', 'resumen', 'clase'));
     }
 
     private function guardarFicha(Alumno $alumno, Request $request)
@@ -67,7 +81,7 @@ class FichaAlumnoController extends Controller
         $ficha = $alumno->fichas()->save(new Ficha([
             'datos_socioenomonicos_id' => $datos_socioeconomicos->id, 'situacion_economica_id' => $situacion_economica->id,
             'situacion_salud_id' => $situacion_salud->id, 'situacion_vivienda_id' => $situacion_vivienda->id,
-            'observaciones' => $request->get('observaciones')
+            'observaciones' => $request->get('observaciones'), 'situacion_orfandad' => $request->get('situacion_orfandad')
         ]));
 
         $familiares_directos = array_map(function ($array) use ($ficha) {
@@ -87,6 +101,144 @@ class FichaAlumnoController extends Controller
         $ficha->composicion_familiar()->insert($familiares_estudiante);
         $ficha->dependencia_economica()->insert($dependencia_economica);
         $ficha->salud_familiar()->insert($salud_familiar);
+    }
+
+    private function puntajeProcedencia(Ficha $ficha)
+    {
+        if ($ficha->datos_generales->distrito_id == 19) {
+            return 14;
+        }
+        if ($ficha->datos_generales->departamento_id != 2) {
+            return 16;
+        }
+        if ($ficha->datos_generales->distrito->tipo == 'Lejano') {
+            return 20;
+        }
+
+        return 18;
+
+    }
+
+    private function puntajeCargaFamiliar(Ficha $ficha)
+    {
+        $hermanos = $ficha->datos_generales->hermanos_dependientes + $ficha->datos_generales->hermanos_independientes;
+
+        if ($hermanos >= 5) {
+            return 20;
+        }
+        if ($hermanos >= 3) {
+            return 18;
+        }
+        return 16;
+
+    }
+
+    private function puntajeOrfandad(Ficha $ficha)
+    {
+        switch ($ficha->situacion_orfandad) {
+            case 1:
+                return 20;
+                break;
+            case 2:
+                return 18;
+                break;
+            case 3:
+                return 16;
+                break;
+            case 4:
+                return 14;
+                break;
+            default:
+                return 14;
+        }
+    }
+
+    private function puntajeSituacionEconomica(Ficha $ficha)
+    {
+        $ingreso = $ficha->dependencia_economica->sum('ingreso');
+
+        if ($ingreso < 500) {
+            return 20;
+        }
+        if ($ingreso < 700) {
+            return 18;
+        }
+        if ($ingreso < 900) {
+            return 16;
+        }
+        if ($ingreso < 1100) {
+            return 14;
+        }
+        return 12;
+    }
+
+    private function puntajeDependenciaEconomica(Ficha $ficha)
+    {
+        $dependencia = $ficha->dependencia_economica->count();
+        $familiares = $ficha->dependencia_economica->whereIn('parentesco', ['Padre', 'Madre'])->count();
+
+        if ($dependencia == 0 && $ficha->situacion_economica->trabajo_estable) {
+            return 12;
+        }
+        if ($dependencia == 0 && $ficha->situacion_economica->trabajo_eventual) {
+            return 20;
+        }
+        if ($dependencia != 0 && $familiares == 0) {
+            return 18;
+        }
+        if ($dependencia != 0 && $familiares == 2) {
+            return 16;
+        }
+        if ($dependencia != 0 && $familiares == 1) {
+            return 14;
+        }
+        return 12;
+
+    }
+
+    private function puntajePension(Ficha $ficha)
+    {
+        $pension = $ficha->situacion_economica->pension;
+
+        if ($pension < 100) {
+            return 20;
+        }
+        if ($pension < 150) {
+            return 18;
+        }
+        if ($pension < 200) {
+            return 16;
+        }
+        if ($pension < 250) {
+            return 14;
+        }
+        return 12;
+    }
+
+    private function puntajeVivienda(Ficha $ficha)
+    {
+        $vivienda = $ficha->situacion_vivienda->forma_ocupacion;
+        if ($vivienda == 'Alquilada') {
+            return 20;
+        }
+        if ($vivienda == 'Amigos') {
+            return 18;
+        }
+        if ($vivienda == 'Parientes') {
+            return 16;
+        }
+        return 14;
+    }
+
+    public function obtenerClase($puntaje)
+    {
+        if ($puntaje < 144) {
+            return 'A';
+        }
+        if ($puntaje < 162) {
+            return 'B';
+        }
+        return 'C';
     }
 
 }

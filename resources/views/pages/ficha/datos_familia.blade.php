@@ -38,7 +38,7 @@
         <div class="col-md-4">
             <div class="form-group" :class="{'has-error': !datos_socioeconomicos.hermanos_dependientes}">
                 <label for="hermanos_dependientes" class="control-label">N° de hermanos dependientes</label>
-                <input type="number"  class="form-control" id="hermanos_dependientes" name="hermanos_dependientes"
+                <input type="number" class="form-control" id="hermanos_dependientes" name="hermanos_dependientes"
                        v-model="datos_socioeconomicos.hermanos_dependientes" placeholder="N° de hermanos dependientes"
                        v-validate:hermanos_dependientes="{required: true, min:0}" value="0">
             </div>
@@ -48,7 +48,7 @@
                 <label for="hermanos_independientes" class="control-label">N° de hermanos independientes</label>
                 <input type="number" class="form-control" id="hermanos_independientes" name="hermanos_independientes"
                        v-model="datos_socioeconomicos.hermanos_independientes"
-                       v-validate:hermanos_independientes="{required: true, min:0}"  value="0"
+                       v-validate:hermanos_independientes="{required: true, min:0}" value="0"
                        placeholder="N° de hermanos independientes">
             </div>
         </div>
@@ -56,7 +56,7 @@
             <div class="form-group" :class="{'has-error': !datos_socioeconomicos.hermanos_unasam}">
                 <label for="hermanos_unasam" class="control-label">N° de hermanos en la UNASAM</label>
                 <input type="number" class="form-control" id="hermanos_unasam" name="hermanos_unasam"
-                       v-model="datos_socioeconomicos.hermanos_unasam"  value="0"
+                       v-model="datos_socioeconomicos.hermanos_unasam" value="0"
                        v-validate:hermanos_unasam="{required: true, min:0}"
                        placeholder="N° de hermanos en la UNASAM">
             </div>
@@ -71,7 +71,15 @@
             </div>
         </div>
         <div class="col-md-5">
-
+            <div class="form-group">
+                <label for="observaciones_familia" class="control-label">Situación de orfandad</label>
+                <select v-model="situacion_orfandad" class="form-control">
+                    <option value="1">Huerfano de padres o Independizado</option>
+                    <option value="2">Huerfano de padre o madre</option>
+                    <option value="3">Aunsencia de padre o madre por separación</option>
+                    <option value="4">Con padres</option>
+                </select>
+            </div>
         </div>
         <div class="col-md-1">
             <div v-if="$datosFamiliaValidator.valid">

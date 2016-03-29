@@ -90,5 +90,16 @@
             $.niftyNav('collapse');
             $("#fichas_table").dataTable({});
         });
+
+        @if (Session::get('mensaje'))
+        $.niftyNoty({
+            type: 'danger',
+            container: "floating",
+            title: 'No se puede crear una nueva ficha',
+            message: '{{Session::get('mensaje')}}',
+            closeBtn: true,
+            timer: 3000
+        });
+        @endif
     </script>
 @endsection

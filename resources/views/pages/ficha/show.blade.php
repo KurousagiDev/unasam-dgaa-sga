@@ -360,7 +360,7 @@
                 <div class="panel-heading">
                     <h3 class="panel-title">IV. SITUACIÓN DE VIVIENDA</h3>
                 </div>
-                <div class="panel-body"  style="page-break-after: always;">
+                <div class="panel-body" style="page-break-after: always;">
                     <h4>Vivienda Familiar</h4>
 
                     <div class="row">
@@ -423,7 +423,7 @@
                         </div>
                         <div class="col-xs-3">
                             <p>
-                                <span class="text-bold">Pisos: </span>{{$ficha->situacion_vivienda->pisos}}
+                                <span clahss="text-bold">Pisos: </span>{{$ficha->situacion_vivienda->pisos}}
                             </p>
                         </div>
                         <div class="col-xs-3">
@@ -524,6 +524,55 @@
                         <p>
                             {{$ficha->observaciones}}
                         </p>
+                    </div>
+                </div>
+                <div class="panel-heading">
+                    <h3 class="panel-title">VII. RESUMEN</h3>
+                </div>
+                <div class="panel-body">
+                    <div class="row">
+                        <div class="col-xs-3">
+                            <p>
+                                <span class="text-bold">Procedencia del estudiante: </span>{{$resumen['procedencia']}}
+                            </p>
+                        </div>
+                        <div class="col-xs-3">
+                            <p>
+                                <span class="text-bold">Carga familiar de los padres: </span>{{$resumen['carga']}}
+                            </p>
+                        </div>
+                        <div class="col-xs-3">
+                            <p>
+                                <span class="text-bold">Situación de orfandad: </span>{{$resumen['orfandad']}}
+                            </p>
+                        </div>
+                        <div class="col-xs-3">
+                            <p>
+                                <span class="text-bold">Situación económica familiar: </span>{{$resumen['economica']}}
+                            </p>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-xs-3">
+                            <p>
+                                <span class="text-bold">Dependencia económica del estudiante: </span>{{$resumen['dependencia']}}
+                            </p>
+                        </div>
+                        <div class="col-xs-3">
+                            <p>
+                                <span class="text-bold">Pensión mensual que recibe el estudiante: </span>{{$resumen['pension']}}
+                            </p>
+                        </div>
+                        <div class="col-xs-3">
+                            <p>
+                                <span class="text-bold">Vivienda del estudiante: </span>{{$resumen['vivienda']}}
+                            </p>
+                        </div>
+                        <div class="col-xs-3">
+                            <p>
+                                <span class="text-bold">Clasificación del estudiante: </span>{{$clase}}
+                            </p>
+                        </div>
                     </div>
                 </div>
             </div>
