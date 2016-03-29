@@ -2,6 +2,7 @@
 
 namespace App;
 
+use Carbon\Carbon;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 
 class Alumno extends Authenticatable
@@ -18,6 +19,9 @@ class Alumno extends Authenticatable
         'Dni', 'Direccion', 'Telefono', 'Celular', 'Email', 'PaginaWeb', 'pago'
     ];
 
+    protected $dates = [
+        'FechaNacimiento'
+    ];
     /**
      * La escuela a la que pertenece el alumno
      *
@@ -50,6 +54,7 @@ class Alumno extends Authenticatable
         'pago' => 'boolean'
     ];
 
+
     /**
      * Formatea los nombres del estudiante
      *
@@ -71,6 +76,29 @@ class Alumno extends Authenticatable
     {
         return ucwords(strtolower($nombre));
     }
+
+    /**
+     * Formatea la fecha de nacimiento en una petición.
+     *
+     * @param $value
+     * @return string
+     */
+
+    public function getFechanacimientoAttribute($value)
+    {
+        return Carbon::parse($value)->format('d/m/Y');
+    }
+
+    /**
+     * Formatea la fecha de nacimiento en su ingreso a la BD;
+     *
+     * @param $value
+     */
+    public function setFechanacimientoAttribute ($value)
+    {
+        $this->attributes['FechaNacimiento'] = Carbon::createFromFormat('d/m/Y', $value)->format('Y-m-d');
+    }
+
 
     public function rendimientos($semestre)
     {

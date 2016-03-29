@@ -6,12 +6,14 @@ namespace App\Http\Controllers;
 use App\Alumno;
 use App\DatosSocioeconomicos;
 use App\Departamento;
+use App\Distrito;
 use App\Ficha;
 use App\Http\Requests\StoreFichaRequest;
 use App\Modalidad;
 use App\SituacionEconomica;
 use App\SituacionSalud;
 use App\SituacionVivienda;
+use Carbon\Carbon;
 use Illuminate\Http\Request;
 
 use App\Http\Requests;
@@ -38,9 +40,11 @@ class FichaAlumnoController extends Controller
      */
     public function create(Alumno $alumno)
     {
+
         $departamentos = Departamento::all();
+        $distritos = Distrito::all();
         $modalidades = Modalidad::all();
-        return view('pages.ficha.create', compact('modalidades', 'alumno', 'departamentos'));
+        return view('pages.ficha.create', compact('modalidades', 'alumno', 'departamentos', 'distritos'));
     }
 
     public function store(Alumno $alumno, StoreFichaRequest $request)
@@ -62,7 +66,7 @@ class FichaAlumnoController extends Controller
 
         $ficha = $alumno->fichas()->save(new Ficha([
             'datos_socioenomonicos_id' => $datos_socioeconomicos->id, 'situacion_economica_id' => $situacion_economica->id,
-            'situacion_salud_id' => $situacion_salud->id, 'situacion_vivienda_id' => $situacion_vivienda,
+            'situacion_salud_id' => $situacion_salud->id, 'situacion_vivienda_id' => $situacion_vivienda->id,
             'observaciones' => $request->get('observaciones')
         ]));
 

@@ -24,6 +24,7 @@
                         <tr>
                             <th>Alumno</th>
                             <th>Observaciones</th>
+                            <th>Semestre</th>
                             <th>Estado</th>
                             <th>Fecha de registro</th>
                             <th>Ultima modificacion</th>
@@ -40,8 +41,9 @@
                                   <tr class="warning" id="ficha{{$ficha->id}}">
                                       @endif--}}
                             <tr id="ficha{{$ficha->id}}">
-                                <td>{{ucfirst($ficha->alumno->apellido_paterno)}} {{ucfirst($ficha->alumno->apellido_materno)}} {{ucwords($ficha->alumno->nombre)}}</td>
-                                <td>{{$ficha->observaciones}}</td>
+                                <td>{{$ficha->alumno->NombreCompleto}}</td>
+                                <td>{{$ficha->observaciones or '------'}}</td>
+                                <td>{{$ficha->semestre}}</td>
                                 <td>
                                     @if ($ficha->estado == 'Aprobado')
                                         <span class="label label-success">{{$ficha->estado}}</span>
@@ -55,18 +57,6 @@
                                 <td>{{$ficha->updated_at}}</td>
                                 <td>
                                     <div class="btn-group">
-                                        @if ($ficha->estado != 'Aprobado')
-
-                                            <button v-on:click="aprobar({{$ficha->id}})"
-                                                    class="btn btn-success btn-xs btn-labeled fa fa-check">
-                                                Aprobar
-                                            </button>
-
-                                            <button v-on:click="denegar({{$ficha->id}})"
-                                                    class="btn btn-danger btn-xs btn-labeled fa fa-remove">
-                                                Denegar
-                                            </button>
-                                        @endif
                                         <a href="{{route('alumno.ficha.show', [user(),$ficha])}}"
                                            class="btn btn-info btn-xs btn-labeled fa fa-external-link">
                                             Ver ficha

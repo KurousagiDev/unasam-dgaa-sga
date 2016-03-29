@@ -41,13 +41,13 @@
                     <div class="row">
                         <div class="col-xs-4">
                             <p><span class="text-bold">Apellidos y Nombres: </span>
-                                {{$alumno->apellido_paterno}} {{$alumno->apellido_materno}} {{$alumno->nombre}}</p>
+                                {{$alumno->NombreCompleto}}</p>
                         </div>
                         <div class="col-xs-4">
-                            <p><span class="text-bold">Facultad: </span>{{$alumno->escuela->facultad->nombre}}</p>
+                            <p><span class="text-bold">Facultad: </span>{{$alumno->escuelas->facultad->nombre}}</p>
                         </div>
                         <div class="col-xs-4">
-                            <p><span class="text-bold">Escuela: </span> {{$alumno->escuela->nombre}}</p>
+                            <p><span class="text-bold">Escuela: </span> {{$alumno->escuelas->nombre}}</p>
                         </div>
                     </div>
                     <div class="row">
@@ -92,24 +92,24 @@
                         </div>
                         <div class="col-xs-4">
                             <p>
-                                <span class="text-bold">DNI: </span> {{$alumno->dni}}
+                                <span class="text-bold">DNI: </span> {{$alumno->Dni}}
                             </p>
                         </div>
                     </div>
                     <div class="row">
                         <div class="col-xs-4">
                             <p>
-                                <span class="text-bold">Fecha de nacimiento: </span> {{$alumno->fecha_nacimiento}}
+                                <span class="text-bold">Fecha de nacimiento: </span> {{$alumno->FechaNacimiento}}
                             </p>
                         </div>
                         <div class="col-xs-4">
                             <p>
-                                <span class="text-bold">Edad: </span> {{$alumno->fecha_nacimiento->diff(Carbon::now())->y}}
+                                <span class="text-bold">Edad: </span> {{Carbon::parse($alumno->FechaNacimiento)->diff(Carbon::now())->y}}
                             </p>
                         </div>
                         <div class="col-xs-4">
                             <p>
-                                <span class="text-bold">Sexo: </span> {{$alumno->es_varon?'Masculino':'Femenino'}}
+                                <span class="text-bold">Sexo: </span> {{$alumno->Varon?'Masculino':'Femenino'}}
                             </p>
                         </div>
                     </div>
@@ -268,6 +268,262 @@
                                 <span class="text-bold">Observaciones: </span>{{$ficha->situacion_economica->observaciones}}
                             </p>
                         </div>
+                    </div>
+
+                    <h5>Situación económica del alumno</h5>
+
+                    <div class="row">
+                        <div class="col-xs-3">
+                            <p>
+                                <span class="text-bold">Trabajo estable: </span>{{$ficha->situacion_economica->trabajo_estable?'Sí':'No'}}
+                            </p>
+                        </div>
+                        <div class="col-xs-3">
+                            <p>
+                                <span class="text-bold">Trabajo eventual: </span>{{$ficha->situacion_economica->trabajo_eventual?'Sí':'No'}}
+                            </p>
+                        </div>
+                        <div class="col-xs-6">
+                            <p>
+                                <span class="text-bold">Trabajo: </span>{{$ficha->situacion_economica->trabajo}}
+                            </p>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-xs-3">
+                            <p>
+                                <span class="text-bold">Lugar: </span>{{$ficha->situacion_economica->lugar_trabajo}}
+                            </p>
+                        </div>
+                        <div class="col-xs-3">
+                            <p>
+                                <span class="text-bold">Ingreso: </span>{{$ficha->situacion_economica->ingreso}}
+                            </p>
+                        </div>
+                        <div class="col-xs-6">
+                            <p>
+                                <span class="text-bold">Observaciones: </span>{{$ficha->situacion_economica->observacion_trabajo}}
+                            </p>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-xs-4">
+                            <p>
+                                <span class="text-bold">Toma sus alimentos en: </span>{{$ficha->situacion_economica->lugar_alimentos}}
+                            </p>
+                        </div>
+                        <div class="col-xs-4">
+                            <p>
+                                <span class="text-bold">Pension económica que recibe: </span>{{$ficha->situacion_economica->pension}}
+                            </p>
+                        </div>
+                    </div>
+                    <h5>
+                        Distribución de gastos
+                    </h5>
+
+                    <div class="row">
+                        <div class="col-xs-4">
+                            <p>
+                                <span class="text-bold">Alquiler de cuarto: </span>{{$ficha->situacion_economica->gasto_alquiler}}
+                            </p>
+                        </div>
+                        <div class="col-xs-4">
+                            <p>
+                                <span class="text-bold">Alimentación: </span>{{$ficha->situacion_economica->gasto_alimentacion}}
+                            </p>
+                        </div>
+                        <div class="col-xs-4">
+                            <p>
+                                <span class="text-bold">Agua y luz: </span>{{$ficha->situacion_economica->gasto_agua_luz}}
+                            </p>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-xs-4">
+                            <p>
+                                <span class="text-bold">Pasajes: </span>{{$ficha->situacion_economica->gasto_pasaje}}
+                            </p>
+                        </div>
+                        <div class="col-xs-4">
+                            <p>
+                                <span class="text-bold">Útiles de estudio: </span>{{$ficha->situacion_economica->gasto_estudio}}
+                            </p>
+                        </div>
+                        <div class="col-xs-4">
+                            <p>
+                                <span class="text-bold">Otros: </span>{{$ficha->situacion_economica->gasto_otro}}
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="panel-heading">
+                    <h3 class="panel-title">IV. SITUACIÓN DE VIVIENDA</h3>
+                </div>
+                <div class="panel-body"  style="page-break-after: always;">
+                    <h4>Vivienda Familiar</h4>
+
+                    <div class="row">
+                        <div class="col-xs-3">
+                            <p>
+                                <span class="text-bold">Tipo: </span>{{$ficha->situacion_vivienda->tipo_vivienda_familiar}}
+                            </p>
+                        </div>
+                        <div class="col-xs-3">
+                            <p>
+                                <span class="text-bold">Tenencia: </span>{{$ficha->situacion_vivienda->tenencia}}
+                            </p>
+                        </div>
+                        <div class="col-xs-3">
+                            <p>
+                                <span class="text-bold">Material de Construcción: </span>{{$ficha->situacion_vivienda->material}}
+                            </p>
+                        </div>
+                        <div class="col-xs-3">
+                            <p>
+                                <span class="text-bold">Ubicación: </span>{{$ficha->situacion_vivienda->ubicacion}}
+                                , {{$ficha->situacion_vivienda->ubicacion_ref}}
+                            </p>
+                        </div>
+                    </div>
+                    <h5>Número de Piezas</h5>
+
+                    <div class="row">
+                        <div class="col-xs-3">
+                            <p>
+                                <span class="text-bold">Dormitorio: </span>{{$ficha->situacion_vivienda->piezas_dormitorio}}
+                            </p>
+                        </div>
+                        <div class="col-xs-3">
+                            <p>
+                                <span class="text-bold">Sala: </span>{{$ficha->situacion_vivienda->piezas_sala}}
+                            </p>
+                        </div>
+                        <div class="col-xs-3">
+                            <p>
+                                <span class="text-bold">Comedor: </span>{{$ficha->situacion_vivienda->piezas_comedor}}
+                            </p>
+                        </div>
+                        <div class="col-xs-3">
+                            <p>
+                                <span class="text-bold">Baños: </span>{{$ficha->situacion_vivienda->piezas_bano}}
+                            </p>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-xs-3">
+                            <p>
+                                <span class="text-bold">Cocina: </span>{{$ficha->situacion_vivienda->piezas_cocina}}
+                            </p>
+                        </div>
+                        <div class="col-xs-3">
+                            <p>
+                                <span class="text-bold">Otros: </span>{{$ficha->situacion_vivienda->piezas_otros}}
+                            </p>
+                        </div>
+                        <div class="col-xs-3">
+                            <p>
+                                <span class="text-bold">Pisos: </span>{{$ficha->situacion_vivienda->pisos}}
+                            </p>
+                        </div>
+                        <div class="col-xs-3">
+                            <p>
+                                <span class="text-bold">Habitantes: </span>{{$ficha->situacion_vivienda->habitantes}}
+                            </p>
+                        </div>
+                    </div>
+                    <h5>Servicios</h5>
+
+                    <div class="row">
+                        <div class="col-xs-4">
+                            <p>
+                                <span class="text-bold">Agua: </span>{{$ficha->situacion_vivienda->agua}}
+                            </p>
+                        </div>
+                        <div class="col-xs-4">
+                            <p>
+                                <span class="text-bold">Desagüe: </span>{{$ficha->situacion_vivienda->desague}}
+                            </p>
+                        </div>
+                        <div class="col-xs-4">
+                            <p>
+                                <span class="text-bold">Alumbrado: </span>{{$ficha->situacion_vivienda->alumbrado}}
+                            </p>
+                        </div>
+                    </div>
+
+                    <h4>Vivienda del estudiante</h4>
+
+                    <div class="row">
+                        <div class="col-xs-4">
+                            <p>
+                                <span class="text-bold">Vive en casa: </span>{{$ficha->situacion_vivienda->lugar_vivienda}}
+                            </p>
+                        </div>
+                        <div class="col-xs-4">
+                            <p>
+                                <span class="text-bold">Forma de ocuparla: </span>{{$ficha->situacion_vivienda->forma_ocupacion}}
+                            </p>
+                        </div>
+                        <div class="col-xs-4">
+                            <p>
+                                <span class="text-bold">Tipo: </span>{{$ficha->situacion_vivienda->tipo_vivienda_estudiante}}
+                            </p>
+                        </div>
+
+                    </div>
+                </div>
+                <div class="panel-heading">
+                    <h3 class="panel-title">V. SITUACIÓN DE SALUD</h3>
+                </div>
+                <div class="panel-body">
+                    <h4>Salud del Estudiante</h4>
+
+                    <div class="row">
+                        <div class="col-xs-6">
+                            <p>
+                                <span class="text-bold">Enfermedades: </span>{{$ficha->situacion_salud->enfermedades}}
+                            </p>
+                        </div>
+                        <div class="col-xs-6">
+                            <p>
+                                <span class="text-bold">Accidentes: </span>{{$ficha->situacion_salud->accidentes}}
+                            </p>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-xs-12">
+                            <table class="table table-bordered">
+                                <thead>
+                                <tr>
+                                    <th>Parentesco</th>
+                                    <th>Enfermedad</th>
+                                    <th>Lugar de atención</th>
+                                    <th>Gastos en tratamiento</th>
+                                </tr>
+                                </thead>
+                                <tbody>
+                                @foreach($ficha->salud_familiar as $salud)
+                                    <tr>
+                                        <td>{{$salud->parentesco}}</td>
+                                        <td>{{$salud->enfermedad}}</td>
+                                        <td>{{$salud->lugar_atencion}}</td>
+                                        <td>{{$salud->gastos_tratamiento}}</td>
+                                    </tr>
+                                @endforeach
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                <div class="panel-heading">
+                    <h3 class="panel-title">VI. OBSERVACIONES</h3>
+                </div>
+                <div class="panel-body">
+                    <div class="col-xs-12">
+                        <p>
+                            {{$ficha->observaciones}}
+                        </p>
                     </div>
                 </div>
             </div>

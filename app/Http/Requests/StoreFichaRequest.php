@@ -24,9 +24,10 @@ class StoreFichaRequest extends Request
     public function rules()
     {
         return [
-            'alumno.dni' => 'size:8|required',
-            'alumno.es_varon' => 'in:0,1|required',
-            'alumno.fecha_nacimiento' => 'required',
+            'alumno.Dni' => 'size:8|required',
+            'alumno.Varon' => 'in:0,1|required',
+            'alumno.FechaNacimiento' => 'required',
+            'alumno.Email' => 'required',
             'datos_socioeconomicos.colegio_procedencia' => 'required',
             'datos_socioeconomicos.egreso_secundaria' => 'required',
             'datos_socioeconomicos.ubicacion_colegio' => 'required',
@@ -41,7 +42,6 @@ class StoreFichaRequest extends Request
             'datos_socioeconomicos.telefono_origen' => 'required',
             'datos_socioeconomicos.distrito_id' => 'required',
             'datos_socioeconomicos.departamento_id' => 'required',
-            'datos_socioeconomicos.provincia_id' => 'required',
             'familiares_directos.*.nombre_completo' => 'required',
             'familiares_directos.*.parentesco' => 'required',
             'familiares_directos.*.lugar_nacimiento' => 'required',
@@ -60,8 +60,15 @@ class StoreFichaRequest extends Request
             'familiares_estudiante.*.ingresos' => 'required|numeric',
             'situacion_economica.dependencia_economica.*.parentesco' => 'required',
             'situacion_economica.dependencia_economica.*.ocupacion' => 'required',
-            'situacion_economica.dependencia_economica.*.ingreso' => 'required',
-
+            'situacion_economica.dependencia_economica.*.ingreso' => 'required'
         ];
+    }
+
+    /**
+     * Persist the form.
+     */
+    public function persist()
+    {
+        var_dump($this->all());
     }
 }

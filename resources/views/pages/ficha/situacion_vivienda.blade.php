@@ -161,7 +161,7 @@
                 </datalist>
             </div>
         </div>
-        <div class="col-md-3">
+        <div class="col-md-4">
             <div class="form-group">
                 <label for="alumbrado_sv" class="control-label">Alumbrado</label>
                 <input id="alumbrado_sv" list="alumbrado_svl" class="form-control"
@@ -170,6 +170,43 @@
                     <option value="Eléctrico">
                     <option value="Vela">
                 </datalist>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-4">
+            <div class="form-group" :class="{'has-error': !situacion_vivienda.lugar_vivienda}">
+                <label for="lugar_vivienda" class="control-label">Vive en casa</label>
+                <select class="form-control" id="lugar_vivienda_sv" v-model="situacion_vivienda.lugar_vivienda"
+                        placeholder="Lugar_vivienda">
+                    <option>Parientes</option>
+                    <option>Padres</option>
+                    <option>Alquilada</option>
+                    <option>Amigos</option>
+                </select>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="form-group" :class="{'has-error': !situacion_vivienda.forma_ocupacion}">
+                <label for="forma_ocupacion_sv" class="control-label">Forma ocupacion</label>
+                <select class="form-control" id="forma_ocupacion_sv" v-model="situacion_vivienda.forma_ocupacion">
+                    <option>Una familia</option>
+                    <option>Hermano(s)</option>
+                    <option>Solo</option>
+                    <option>Varios Estudiantes</option>
+                </select>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="form-group" :class="{'has-error': !situacion_vivienda.tipo_vivienda_estudiante}">
+                <label for="tipo_vivienda_estudiante_sv" class="control-label">Tipo vivienda estudiante</label>
+                <select class="form-control" id="tipo_vivienda_estudiante_sv"
+                        v-model="situacion_vivienda.tipo_vivienda_estudiante">
+                    <option>Independiente</option>
+                    <option>Quinta</option>
+                    <option>Callejon</option>
+                    <option>Corralon</option>
+                </select>
             </div>
         </div>
         <div class="col-md-1">

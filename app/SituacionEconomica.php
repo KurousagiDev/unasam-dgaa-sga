@@ -11,4 +11,9 @@ class SituacionEconomica extends Model
     protected $guarded = [
         'id', 'dependencia_economica'
     ];
+
+    protected $casts = [
+        'trabajo_estable' => 'boolean',
+        'trabajo_eventual' => 'boolean'
+    ];
 }

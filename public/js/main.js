@@ -15036,7 +15036,8 @@ Vue.directive('ajax', {
     },
 
     onError: function (response) {
-
+        console.log(response);
+        console.log(response.data);
         for (var firsterror in response.data) break;
 
         $.niftyNoty({

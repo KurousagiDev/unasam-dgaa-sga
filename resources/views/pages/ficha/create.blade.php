@@ -30,7 +30,7 @@
                                 <div class="form-group">
                                     <label for="apellido_paterno" class="control-label">Apellido paterno</label>
                                     <input type="text" class="form-control" id="apellido_paterno"
-                                           value="{{ucfirst($alumno->apellido_paterno)}}"
+                                           value="{{ucfirst($alumno->ApellidoPaterno)}}"
                                            placeholder="Apellido paterno" readonly>
                                 </div>
                             </div>
@@ -38,7 +38,7 @@
                                 <div class="form-group">
                                     <label for="apellido_materno" class="control-label">Apellido materno</label>
                                     <input type="text" class="form-control" id="apellido_materno"
-                                           value="{{ucfirst($alumno->apellido_materno)}}"
+                                           value="{{ucfirst($alumno->ApellidoMaterno)}}"
                                            placeholder="Apellido materno" readonly>
                                 </div>
                             </div>
@@ -46,7 +46,7 @@
                                 <div class="form-group">
                                     <label for="nombre" class="control-label">Nombre</label>
                                     <input type="text" class="form-control" id="nombre"
-                                           placeholder="Nombre" value="{{ucfirst($alumno->nombre)}}"
+                                           placeholder="Nombre" value="{{ucfirst($alumno->Nombre)}}"
                                            readonly>
                                 </div>
                             </div>
@@ -115,8 +115,6 @@
                     </div>
                 </div>
             </form>
-
-            <pre>@{{ $data | json }}</pre>
         </div>
     </div>
 @endsection

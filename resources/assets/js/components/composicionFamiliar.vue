@@ -32,18 +32,26 @@
             </td>
             <td>
                 <div class="form-group">
-                    <input type="text" class="form-control" v-model="familiar.parentesco"
-                           placeholder="Parentesco" required>
+                    <select v-model="familiar.parentesco" class="form-control">
+                        <option value="Padre" v-if="tipo == 1" selected>Padre</option>
+                        <option value="Madre" v-if="tipo == 1">Madre</option>
+                        <option value="Hermano" v-if="tipo == 1">Hermano</option>
+                        <option value="Hermana" v-if="tipo == 1">Hermana</option>
+                        <option value="Esposo" v-if="tipo == 2">Esposo</option>
+                        <option value="Esposa" v-if="tipo == 2" selected>Esposa</option>
+                        <option value="Hijo" v-if="tipo == 2">Hijo</option>
+                        <option value="Hija" v-if="tipo == 2">Hija</option>
+                    </select>
                 </div>
             </td>
             <td>
-                <div class="form-group">
-                    <input type="text" class="form-control" v-model="familiar.lugar_nacimiento"
+                <div class="form-group" :class="{'has-error': !familiar.lugar_nacimiento}">
+                    <input type="text" class="form-control" v-model="familiar."
                            placeholder="Lugar nacimiento" required>
                 </div>
             </td>
             <td>
-                <div class="form-group">
+                <div class="form-group" :class="{'has-error': !familiar.edad}">
                     <input type="number" class="form-control" v-model="familiar.edad" placeholder="Edad">
                 </div>
             </td>
@@ -59,7 +67,7 @@
                 </div>
             </td>
             <td>
-                <div class="form-group">
+                <div class="form-group" :class="{'has-error': !familiar.grado_instruccion}">
                     <input type="text" class="form-control" v-model="familiar.grado_instruccion"
                            placeholder="Grado instruccion">
                 </div>
@@ -76,7 +84,7 @@
                 </div>
             </td>
             <td>
-                <div class="form-group">
+                <div class="form-group" :class="{'has-error': !familiar.ingresos}">
                     <input type="number" step="0.1" class="form-control" v-model="familiar.ingresos"
                            placeholder="Ingresos">
                 </div>

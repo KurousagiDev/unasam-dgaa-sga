@@ -8,7 +8,7 @@ class Ficha extends Model
 {
 
     protected $fillable = [
-        'observaciones', 'estado'
+        'observaciones', 'estado', 'datos_socioenomonicos_id', 'situacion_economica_id', 'situacion_salud_id', 'situacion_vivienda_id'
     ];
 
 
@@ -51,6 +51,16 @@ class Ficha extends Model
     public function situacion_economica()
     {
         return $this->belongsTo(\App\SituacionEconomica::class, 'situacion_economica_id');
+    }
+
+    /**
+     * Retorna la situación de salud de la ficha.
+     *
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo
+     */
+    public function situacion_salud()
+    {
+        return $this->belongsTo(\App\SituacionSalud::class, 'situacion_salud_id');
     }
 
     /**
