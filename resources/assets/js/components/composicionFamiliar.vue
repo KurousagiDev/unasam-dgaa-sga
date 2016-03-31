@@ -46,7 +46,7 @@
             </td>
             <td>
                 <div class="form-group" :class="{'has-error': !familiar.lugar_nacimiento}">
-                    <input type="text" class="form-control" v-model="familiar."
+                    <input type="text" class="form-control" v-model="familiar.lugar_nacimiento"
                            placeholder="Lugar nacimiento" required>
                 </div>
             </td>
