@@ -78,7 +78,7 @@ class FichaAlumnoController extends Controller
             'vivienda' => $this->puntajeVivienda($ficha),
         ];
 
-        $clase = $this->obtenerClase(array_sum(array_flatten($resumen)) + 36);
+        $clase = $this->obtenerClase(array_sum(array_flatten($resumen)) + 38);
 
 
         return view('pages.ficha.show', compact('ficha', 'alumno', 'resumen', 'clase'));
