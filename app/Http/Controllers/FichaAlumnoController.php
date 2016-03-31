@@ -28,6 +28,9 @@ class FichaAlumnoController extends Controller
 
     public function index(Alumno $alumno)
     {
+        if (user()->cannot('manage', [$alumno, guard()])) {
+            abort(403);
+        }
         return view('pages.ficha.index')->withFichas($alumno->fichas);
     }
 
@@ -55,11 +58,16 @@ class FichaAlumnoController extends Controller
 
     public function store(Alumno $alumno, StoreFichaRequest $request)
     {
+
         $this->guardarFicha($alumno, $request);
     }
 
     public function show(Alumno $alumno, Ficha $ficha)
     {
+        if (user()->cannot('manage', [$alumno, guard()])) {
+            abort(403);
+        }
+
         $resumen = [
             'procedencia' => $this->puntajeProcedencia($ficha),
             'carga' => $this->puntajeCargaFamiliar($ficha),
