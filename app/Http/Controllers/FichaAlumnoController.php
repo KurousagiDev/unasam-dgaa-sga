@@ -39,9 +39,9 @@ class FichaAlumnoController extends Controller
      */
     public function create(Alumno $alumno)
     {
-        if (user()->cannot('manage', [$alumno, guard()])) {
-            abort(403);
-        }
+        //if (user()->cannot('manage', [$alumno, guard()])) {
+        //    abort(403);
+       // }
 
         if ($alumno->fichas->where('semestre', '2016-1')->count()) {
             return redirect(route('alumno.ficha.index', $alumno))->with('mensaje', 'Ya tienes registrada una ficha en el semestre 2016-1');
