@@ -230,7 +230,7 @@ class FichaAlumnoController extends Controller
 
     private function puntajeVivienda(Ficha $ficha)
     {
-        $vivienda = $ficha->situacion_vivienda->forma_ocupacion;
+        $vivienda = $ficha->situacion_vivienda->lugar_vivienda;
         if ($vivienda == 'Alquilada') {
             return 20;
         }
