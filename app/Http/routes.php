@@ -14,12 +14,17 @@
 Route::group(['middleware' => ['web']], function () {
     Route::auth();
     Route::get('/', 'HomeController@index');
+    Route::get('/test');
 });
 
 Route::group(['middleware' => ['web']], function () {
 
     Route::resource('ficha', 'FichaSocioeconomicaController');
     Route::resource('alumno.ficha', 'FichaAlumnoController');
+});
+
+Route::group(['middleware' => ['web', 'auth:admin']], function () {
+    Route::resource('semestre', 'SemestreController');
 });
 
 /**

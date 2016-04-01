@@ -2,10 +2,10 @@
 
 namespace App\Http\Controllers\Auth;
 
+use App\User;
 use Auth;
 use Illuminate\Support\Facades\Session;
 use App\Alumno;
-use App\Usuario;
 use Symfony\Component\HttpFoundation\Request;
 use Validator;
 use Redirect;
@@ -47,7 +47,7 @@ class AuthController extends Controller
         } else {
             $auth = auth()->guard('admin');
             Session::put('guard', 'admin');
-            $usuario = Usuario::where('id', $request->get('usuario'))->where('Password', $request->get('password'))->first();
+            $usuario = User::where('username', $request->get('usuario'))->where('password', $request->get('password'))->first();
         }
         if (!is_null($usuario)) {
             $auth->login($usuario, $request->get('remember') == 1);

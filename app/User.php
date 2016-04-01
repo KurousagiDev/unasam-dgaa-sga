@@ -12,7 +12,7 @@ class User extends Authenticatable
      * @var array
      */
     protected $fillable = [
-        'name', 'email', 'password',
+        'username', 'nivel', 'password',
     ];
 
     /**
@@ -20,8 +20,27 @@ class User extends Authenticatable
      *
      * @var array
      */
-     
+
     protected $hidden = [
         'password', 'remember_token',
     ];
+
+    /**
+     * User casts
+     *
+     * @var array
+     */
+    protected $casts = [
+        'nivel' => 'integer'
+    ];
+
+    /**
+     * Retorna los roles del usuario
+     *
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsToMany
+     */
+    public function roles()
+    {
+        return $this->belongsToMany(\App\Role::class);
+    }
 }

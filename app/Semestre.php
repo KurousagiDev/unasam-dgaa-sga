@@ -1,0 +1,21 @@
+<?php
+
+namespace App;
+
+use Illuminate\Database\Eloquent\Model;
+
+class Semestre extends Model
+{
+    protected $connection = 'sqlsrv';
+    protected $primaryKey = 'Semestre';
+    protected $table = 'Semestre';
+    public $timestamps = false;
+
+    protected $casts = [
+        'Semestre' => 'string'
+    ];
+
+    protected $visible = [
+        'Semestre'
+    ];
+}

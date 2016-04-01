@@ -12,7 +12,10 @@ class Ficha extends Model
         'situacion_economica_id', 'situacion_salud_id', 'situacion_vivienda_id'
     ];
 
-
+    public function scopeSemestre ()
+    {
+    }
+    
     /**
      * Retorna el alumno al que le corresponde la ficha.
      *

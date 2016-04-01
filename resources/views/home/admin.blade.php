@@ -1,0 +1,17 @@
+<div class="col-md-6 col-lg-6">
+
+    <div class="panel media pad-all">
+        <div class="media-left">
+            <a href="{{route('ficha.index')}}">
+									<span class="icon-wrap icon-wrap-sm icon-bar bg-danger">
+									<i class="fa fa-search fa-2x"></i>
+									</span>
+            </a>
+        </div>
+        <div class="media-body">
+            <p class="text-2x mar-no text-thin">Ver las fichas</p>
+
+        </div>
+    </div>
+
+</div>

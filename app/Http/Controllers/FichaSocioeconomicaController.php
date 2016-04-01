@@ -10,15 +10,26 @@ use App\Http\Requests;
 
 class FichaSocioeconomicaController extends Controller
 {
+
+    public function __construct()
+    {
+        $this->middleware('bienestar');
+    }
+
     /**
      * Display a listing of the resource.
      *
+     * @param Request $request
      * @return \Illuminate\Http\Response
      */
-    public function index()
+    public function index(Request $request)
     {
-
-        return view('pages.ficha.index')->withFichas(Ficha::all());
+        if ($request->ajax()) {
+            return response([
+                'fichas' => Ficha::with('alumno')->where('semestre', $request->get('semestre'))->get()
+            ], 200);
+        }
+        return view('pages.ficha.admin_index');
     }
 
     /**

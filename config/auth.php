@@ -44,6 +44,10 @@ return [
             'driver' => 'session',
             'provider' => 'admins',
         ],
+        'docente' => [
+            'driver' => 'session',
+            'provider' => 'docentes',
+        ],
         'api' => [
             'driver' => 'token',
             'provider' => 'users',
@@ -74,7 +78,11 @@ return [
         ],
         'admins' => [
             'driver' => 'eloquent',
-            'model' => App\Usuario::class,
+            'model' => App\User::class,
+        ],
+        'docente' => [
+            'driver' => 'eloquent',
+            'model' => App\Trabajador::class,
         ],
 
     ],
