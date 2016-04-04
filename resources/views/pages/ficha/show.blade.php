@@ -571,6 +571,7 @@
                         <div class="col-xs-3">
                             <p>
                                 <span class="text-bold">Creditos Matriculados en el ciclo inmediato </span>{{$matriculados}}
+                                ({{$matriculados1}}) 2016-1
                             </p>
                         </div>
                     </div>
@@ -578,6 +579,7 @@
                         <div class="col-xs-3">
                             <p>
                                 <span class="text-bold">Creditos Aprobados en el ciclo anterior </span>{{$aprobados}}
+                                ({{$aprobados1}}) {{$semestreAnterior}}
                             </p>
                         </div>
                         <div class="col-xs-3">

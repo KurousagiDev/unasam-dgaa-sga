@@ -97,16 +97,16 @@ FROM Rendimiento R INNER JOIN Curso C ON R.Curso = C.Curso AND R.Escuela = C.Esc
 WHERE R.Semestre = ? AND R.Alumno = ?
 AND R.Escuela = ? AND R.Curricula = ? AND R.Promedio >= ?", [$semestreAnterior, $alumno->id, $alumno->Escuela, $alumno->Curricula, 11]);
 
-        $matriculados = isset($creditosMatriculados[0]->suma) ? $creditosMatriculados[0]->suma : 0;
-        $aprobados = isset($creditosAprobadosAnterior[0]->suma) ? $creditosAprobadosAnterior[0]->suma : 0;
+        $matriculados1 = isset($creditosMatriculados[0]->suma) ? $creditosMatriculados[0]->suma : 0;
+        $aprobados1 = isset($creditosAprobadosAnterior[0]->suma) ? $creditosAprobadosAnterior[0]->suma : 0;
 
-        $matriculados = $this->puntajeMatriculados($matriculados);
-        $aprobados = $this->puntajeAprobados($aprobados);
+        $matriculados = $this->puntajeMatriculados($matriculados1);
+        $aprobados = $this->puntajeAprobados($aprobados1);
 
         $clase = $this->obtenerClase(array_sum(array_flatten($resumen)) + $matriculados + $aprobados);
 
 
-        return view('pages.ficha.show', compact('ficha', 'alumno', 'resumen', 'clase', 'matriculados', 'aprobados'));
+        return view('pages.ficha.show', compact('ficha', 'alumno', 'resumen', 'clase', 'semestreAnterior', 'matriculados', 'aprobados', 'matriculados1', 'aprobados1'));
     }
 
     private function guardarFicha(Alumno $alumno, Request $request)
