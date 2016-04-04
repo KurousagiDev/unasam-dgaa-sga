@@ -19,12 +19,12 @@ class HomeController extends Controller
 
     public function __construct()
     {
-        $this->middleware('auth:admin,alumno');
+        $this->middleware('auth:admin,alumno,docente');
     }
 
 
     /**
-     * Muestra la p�gina principal
+     * Muestra la página principal
      *
      * @return \Illuminate\Contracts\View\Factory|\Illuminate\View\View
      */

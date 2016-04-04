@@ -228,10 +228,10 @@ AND R.Escuela = ? AND R.Curricula = ? AND R.Promedio >= ?", [$semestreAnterior, 
         if ($dependencia != 0 && $familiares == 0) {
             return 18;
         }
-        if ($dependencia != 0 && $familiares == 2) {
+        if ($dependencia != 0 && $familiares == 1) {
             return 16;
         }
-        if ($dependencia != 0 && $familiares == 1) {
+        if ($dependencia != 0 && $familiares == 2) {
             return 14;
         }
         return 12;
@@ -242,16 +242,16 @@ AND R.Escuela = ? AND R.Curricula = ? AND R.Promedio >= ?", [$semestreAnterior, 
     {
         $pension = $ficha->situacion_economica->pension;
 
-        if ($pension < 100) {
+        if ($pension <= 100) {
             return 20;
         }
-        if ($pension < 150) {
+        if ($pension <= 150) {
             return 18;
         }
-        if ($pension < 200) {
+        if ($pension <= 200) {
             return 16;
         }
-        if ($pension < 250) {
+        if ($pension <= 250) {
             return 14;
         }
         return 12;
@@ -299,7 +299,7 @@ AND R.Escuela = ? AND R.Curricula = ? AND R.Promedio >= ?", [$semestreAnterior, 
         if ($puntaje < 144) {
             return 'A';
         }
-        if ($puntaje < 162) {
+        if ($puntaje < 164) {
             return 'B';
         }
         return 'C';

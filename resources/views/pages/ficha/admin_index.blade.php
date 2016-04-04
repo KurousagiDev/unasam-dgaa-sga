@@ -23,7 +23,7 @@
                             <div class="form-group">
                                 <label for="semestre" class="control-label">Semestre</label>
                                 <select class="form-control" id="semestre" v-model="semestre_activo"
-                                        v-on:change="fetchFichas(semestre_activo)">
+                                        v-on:change="changeSemestre(semestre_activo)">
                                     <option v-for="semestre in semestres | orderBy 'Semestre' -1"
                                             :value="semestre.Semestre">@{{ semestre.Semestre }}
                                     </option>
@@ -40,7 +40,6 @@
                                 <th>Semestre</th>
                                 <th>Estado</th>
                                 <th>Fecha de registro</th>
-                                <th>Ultima modificacion</th>
                                 <th>Control</th>
                             </tr>
                             </thead>

@@ -13,13 +13,12 @@ new Vue({
                         "pageLength": 25,
                         "lengthMenu": [10, 25, 50, 75, 100],
                         "language": {
-                            "url": "//cdn.datatables.net/plug-ins/1.10.9/i18n/Spanish.json",
+                            "url": "//cdn.datatables.net/plug-ins/1.10.9/i18n/Spanish.json"
                         }
                     });
                 });
             });
         });
-
     },
     data: {
         semestres: [],
@@ -45,18 +44,12 @@ new Vue({
                 if (callback) {
                     callback();
                 }
-                else {
-                    $('#fichas_table').DataTable().destroy();
-                    $('#fichas_table').DataTable({
-                        "responsive": true,
-                        "pageLength": 25,
-                        "lengthMenu": [10, 25, 50, 75, 100],
-                        "language": {
-                            "url": "//cdn.datatables.net/plug-ins/1.10.9/i18n/Spanish.json",
-                        }
-                    });
-                }
             });
+        },
+        changeSemestre: function () {
+            $('#fichas_table').DataTable().clear();
+            $('#fichas_table').DataTable().destroy();
+            this.fetchFichas(this.semestre_activo);
         }
     }
 });

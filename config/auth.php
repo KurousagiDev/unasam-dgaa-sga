@@ -80,7 +80,7 @@ return [
             'driver' => 'eloquent',
             'model' => App\User::class,
         ],
-        'docente' => [
+        'docentes' => [
             'driver' => 'eloquent',
             'model' => App\Trabajador::class,
         ],

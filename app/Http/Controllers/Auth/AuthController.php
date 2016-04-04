@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Auth;
 
+use App\Trabajador;
 use App\User;
 use Auth;
 use Illuminate\Support\Facades\Session;
@@ -41,16 +42,19 @@ class AuthController extends Controller
     {
         if ($request->get('tipoUsuario') == 1) {
             $auth = auth()->guard('alumno');
-            config()->set('variables.guard', 'alumno');
             Session::put('guard', 'alumno');
             $usuario = Alumno::where('id', $request->get('usuario'))->where('password', $request->get('password'))->first();
+        } elseif ($request->get('tipoUsuario') == 2) {
+            $auth = auth()->guard('docente');
+            Session::put('guard', 'docente');
+            $usuario = Trabajador::where('Dni', $request->get('usuario'))->where('Password', $request->get('password'))->first();
         } else {
             $auth = auth()->guard('admin');
             Session::put('guard', 'admin');
             $usuario = User::where('username', $request->get('usuario'))->where('password', $request->get('password'))->first();
         }
         if (!is_null($usuario)) {
-            $auth->login($usuario, $request->get('remember') == 1);
+          $auth->login($usuario, $request->get('remember') == 1);
             return redirect('/');
         } else {
             Session::flash('message', 'Credenciales incorrectas');

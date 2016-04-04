@@ -11,7 +11,8 @@
                         <div class="input-group-addon"><i class="fa fa-bars"></i></div>
                         <select name="tipoUsuario" id="tipoUsuario" class="form-control">
                             <option value="1">Alumno</option>
-                            <option value="2">Autoridad</option>
+                            <option value="2">Docente</option>
+                            <option value="3">Autoridad</option>
                         </select>
                     </div>
                 </div>
