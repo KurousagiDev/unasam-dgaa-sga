@@ -199,16 +199,16 @@ AND R.Escuela = ? AND R.Curricula = ? AND R.Promedio >= ?", [$semestreAnterior, 
     {
         $ingreso = $ficha->dependencia_economica->sum('ingreso');
 
-        if ($ingreso < 500) {
+        if ($ingreso <= 500) {
             return 20;
         }
-        if ($ingreso < 700) {
+        if ($ingreso <= 700) {
             return 18;
         }
-        if ($ingreso < 900) {
+        if ($ingreso <= 900) {
             return 16;
         }
-        if ($ingreso < 1100) {
+        if ($ingreso <= 1100) {
             return 14;
         }
         return 12;
