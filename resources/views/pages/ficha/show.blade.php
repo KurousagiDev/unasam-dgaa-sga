@@ -584,7 +584,7 @@
                         </div>
                         <div class="col-xs-3">
                             <p>
-                                <span class="text-bold">Clasificación del estudiante: </span>{{$clase}}
+                                <span class="text-bold">Clasificación del estudiante: </span>{{$clase}} ({{$total}} ptos)
                             </p>
                         </div>
                     </div>

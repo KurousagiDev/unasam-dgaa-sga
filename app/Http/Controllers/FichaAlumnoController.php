@@ -105,8 +105,10 @@ AND R.Escuela = ? AND R.Curricula = ? AND R.Promedio >= ?", [$semestreAnterior, 
 
         $clase = $this->obtenerClase(array_sum(array_flatten($resumen)) + $matriculados + $aprobados);
 
+        $total = array_sum(array_flatten($resumen)) + $matriculados + $aprobados;
 
-        return view('pages.ficha.show', compact('ficha', 'alumno', 'resumen', 'clase', 'semestreAnterior', 'matriculados', 'aprobados', 'matriculados1', 'aprobados1'));
+
+        return view('pages.ficha.show', compact('total', 'ficha', 'alumno', 'resumen', 'clase', 'semestreAnterior', 'matriculados', 'aprobados', 'matriculados1', 'aprobados1'));
     }
 
     private function guardarFicha(Alumno $alumno, Request $request)
