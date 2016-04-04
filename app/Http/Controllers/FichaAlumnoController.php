@@ -320,6 +320,7 @@ AND R.Escuela = ? AND R.Curricula = ? AND R.Promedio >= ?", [$semestreAnterior, 
             return 'B';
         }
         return 'C';
+
     }
 
 }
