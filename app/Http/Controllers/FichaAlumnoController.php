@@ -107,8 +107,10 @@ AND R.Escuela = ? AND R.Curricula = ? AND R.Promedio >= ?", [$semestreAnterior, 
 
         $total = array_sum(array_flatten($resumen)) + $matriculados + $aprobados;
 
+        $promedios = DB::connection('sqlsrv')->select("exec spIT_CAPromedioAnteriorNuevisimo ?,?,?,?", [$alumno->alumno, $alumno->Escuela, $alumno->Curricula, '2016-1'])[0];
 
-        return view('pages.ficha.show', compact('total', 'ficha', 'alumno', 'resumen', 'clase', 'semestreAnterior', 'matriculados', 'aprobados', 'matriculados1', 'aprobados1'));
+
+        return view('pages.ficha.show', compact('promedios', 'total', 'ficha', 'alumno', 'resumen', 'clase', 'semestreAnterior', 'matriculados', 'aprobados', 'matriculados1', 'aprobados1'));
     }
 
     private function guardarFicha(Alumno $alumno, Request $request)

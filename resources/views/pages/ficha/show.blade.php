@@ -533,7 +533,8 @@
                     <div class="row">
                         <div class="col-xs-3">
                             <p>
-                                <span class="text-bold">Procedencia del estudiante: </span>{{$resumen['procedencia']}} ptos
+                                <span class="text-bold">Procedencia del estudiante: </span>{{$resumen['procedencia']}}
+                                ptos
                             </p>
                         </div>
                         <div class="col-xs-3">
@@ -548,19 +549,22 @@
                         </div>
                         <div class="col-xs-3">
                             <p>
-                                <span class="text-bold">Situación económica familiar: </span>{{$resumen['economica']}} ptos
+                                <span class="text-bold">Situación económica familiar: </span>{{$resumen['economica']}}
+                                ptos
                             </p>
                         </div>
                     </div>
                     <div class="row">
                         <div class="col-xs-3">
                             <p>
-                                <span class="text-bold">Dependencia económica del estudiante: </span>{{$resumen['dependencia']}} ptos
+                                <span class="text-bold">Dependencia económica del estudiante: </span>{{$resumen['dependencia']}}
+                                ptos
                             </p>
                         </div>
                         <div class="col-xs-3">
                             <p>
-                                <span class="text-bold">Pensión mensual que recibe el estudiante: </span>{{$resumen['pension']}} ptos
+                                <span class="text-bold">Pensión mensual que recibe el estudiante: </span>{{$resumen['pension']}}
+                                ptos
                             </p>
                         </div>
                         <div class="col-xs-3">
@@ -570,7 +574,8 @@
                         </div>
                         <div class="col-xs-3">
                             <p>
-                                <span class="text-bold">Creditos Matriculados en el ciclo inmediato </span>{{$matriculados}} ptos
+                                <span class="text-bold">Creditos Matriculados en el ciclo inmediato </span>{{$matriculados}}
+                                ptos
                                 ({{$matriculados1}} créditos) 2016-1
                             </p>
                         </div>
@@ -578,13 +583,20 @@
                     <div class="row">
                         <div class="col-xs-3">
                             <p>
-                                <span class="text-bold">Creditos Aprobados en el ciclo anterior </span>{{$aprobados}} ptos
+                                <span class="text-bold">Creditos Aprobados en el ciclo anterior </span>{{$aprobados}}
+                                ptos
                                 ({{$aprobados1}} créditos) {{$semestreAnterior}}
                             </p>
                         </div>
                         <div class="col-xs-3">
                             <p>
-                                <span class="text-bold">Clasificación del estudiante: </span>{{$clase}} ({{$total}} ptos)
+                                <span class="text-bold">Promedio ponderado del estudiante </span>{{number_format($promedios->promediosemestreanterior,2)}}
+                            </p>
+                        </div>
+                        <div class="col-xs-3">
+                            <p>
+                                <span class="text-bold">Clasificación del estudiante: </span>{{$clase}} ({{$total}}
+                                ptos)
                             </p>
                         </div>
                     </div>
