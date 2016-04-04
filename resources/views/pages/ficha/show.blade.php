@@ -533,53 +533,53 @@
                     <div class="row">
                         <div class="col-xs-3">
                             <p>
-                                <span class="text-bold">Procedencia del estudiante: </span>{{$resumen['procedencia']}}
+                                <span class="text-bold">Procedencia del estudiante: </span>{{$resumen['procedencia']}} ptos
                             </p>
                         </div>
                         <div class="col-xs-3">
                             <p>
-                                <span class="text-bold">Carga familiar de los padres: </span>{{$resumen['carga']}}
+                                <span class="text-bold">Carga familiar de los padres: </span>{{$resumen['carga']}} ptos
                             </p>
                         </div>
                         <div class="col-xs-3">
                             <p>
-                                <span class="text-bold">Situación de orfandad: </span>{{$resumen['orfandad']}}
+                                <span class="text-bold">Situación de orfandad: </span>{{$resumen['orfandad']}} ptos
                             </p>
                         </div>
                         <div class="col-xs-3">
                             <p>
-                                <span class="text-bold">Situación económica familiar: </span>{{$resumen['economica']}}
-                            </p>
-                        </div>
-                    </div>
-                    <div class="row">
-                        <div class="col-xs-3">
-                            <p>
-                                <span class="text-bold">Dependencia económica del estudiante: </span>{{$resumen['dependencia']}}
-                            </p>
-                        </div>
-                        <div class="col-xs-3">
-                            <p>
-                                <span class="text-bold">Pensión mensual que recibe el estudiante: </span>{{$resumen['pension']}}
-                            </p>
-                        </div>
-                        <div class="col-xs-3">
-                            <p>
-                                <span class="text-bold">Vivienda del estudiante: </span>{{$resumen['vivienda']}}
-                            </p>
-                        </div>
-                        <div class="col-xs-3">
-                            <p>
-                                <span class="text-bold">Creditos Matriculados en el ciclo inmediato </span>{{$matriculados}}
-                                ({{$matriculados1}}) 2016-1
+                                <span class="text-bold">Situación económica familiar: </span>{{$resumen['economica']}} ptos
                             </p>
                         </div>
                     </div>
                     <div class="row">
                         <div class="col-xs-3">
                             <p>
-                                <span class="text-bold">Creditos Aprobados en el ciclo anterior </span>{{$aprobados}}
-                                ({{$aprobados1}}) {{$semestreAnterior}}
+                                <span class="text-bold">Dependencia económica del estudiante: </span>{{$resumen['dependencia']}} ptos
+                            </p>
+                        </div>
+                        <div class="col-xs-3">
+                            <p>
+                                <span class="text-bold">Pensión mensual que recibe el estudiante: </span>{{$resumen['pension']}} ptos
+                            </p>
+                        </div>
+                        <div class="col-xs-3">
+                            <p>
+                                <span class="text-bold">Vivienda del estudiante: </span>{{$resumen['vivienda']}} ptos
+                            </p>
+                        </div>
+                        <div class="col-xs-3">
+                            <p>
+                                <span class="text-bold">Creditos Matriculados en el ciclo inmediato </span>{{$matriculados}} ptos
+                                ({{$matriculados1}} créditos) 2016-1
+                            </p>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-xs-3">
+                            <p>
+                                <span class="text-bold">Creditos Aprobados en el ciclo anterior </span>{{$aprobados}} ptos
+                                ({{$aprobados1}} créditos) {{$semestreAnterior}}
                             </p>
                         </div>
                         <div class="col-xs-3">
