@@ -10,6 +10,8 @@ use App\Distrito;
 use App\Ficha;
 use App\Http\Requests\StoreFichaRequest;
 use App\Modalidad;
+use App\Rendimiento;
+use DB;
 use App\SituacionEconomica;
 use App\SituacionSalud;
 use App\SituacionVivienda;
@@ -78,10 +80,33 @@ class FichaAlumnoController extends Controller
             'vivienda' => $this->puntajeVivienda($ficha),
         ];
 
-        $clase = $this->obtenerClase(array_sum(array_flatten($resumen)) + 38);
+        DB::enableQueryLog();
+
+        $semestreAnterior = DB::connection('sqlsrv')->select("SELECT DISTINCT TOP 1 Semestre
+FROM Rendimiento WHERE Semestre < ? AND Alumno = ? AND Curricula = ? AND Escuela = ? ORDER BY Semestre DESC",
+            ['2016-1', $alumno->id, $alumno->Curricula, $alumno->Escuela])[0]->Semestre;
 
 
-        return view('pages.ficha.show', compact('ficha', 'alumno', 'resumen', 'clase'));
+        $creditosMatriculados = DB::connection('sqlsrv')->select("SELECT SUM(C.Numerocreditos) AS 'suma'
+FROM Rendimiento R INNER JOIN Curso C ON R.Curso = C.Curso AND R.Escuela = C.Escuela AND R.Curricula = C.Curricula
+WHERE R.Semestre = ? AND R.Alumno = ?
+AND R.Escuela = ? AND R.Curricula = ? AND R.Promedio >= ?", ['2016-1', $alumno->id, $alumno->Escuela, $alumno->Curricula, 0]);
+
+        $creditosAprobadosAnterior = DB::connection('sqlsrv')->select("SELECT SUM(C.Numerocreditos) AS 'suma'
+FROM Rendimiento R INNER JOIN Curso C ON R.Curso = C.Curso AND R.Escuela = C.Escuela AND R.Curricula = C.Curricula
+WHERE R.Semestre = ? AND R.Alumno = ?
+AND R.Escuela = ? AND R.Curricula = ? AND R.Promedio >= ?", [$semestreAnterior, $alumno->id, $alumno->Escuela, $alumno->Curricula, 11]);
+
+        $matriculados = isset($creditosMatriculados[0]->suma) ? $creditosMatriculados[0]->suma : 0;
+        $aprobados = isset($creditosAprobadosAnterior[0]->suma) ? $creditosAprobadosAnterior[0]->suma : 0;
+
+        $matriculados = $this->puntajeMatriculados($matriculados);
+        $aprobados = $this->puntajeAprobados($aprobados);
+
+        $clase = $this->obtenerClase(array_sum(array_flatten($resumen)) + $matriculados + $aprobados);
+
+
+        return view('pages.ficha.show', compact('ficha', 'alumno', 'resumen', 'clase', 'matriculados', 'aprobados'));
     }
 
     private function guardarFicha(Alumno $alumno, Request $request)
@@ -241,6 +266,28 @@ class FichaAlumnoController extends Controller
             return 16;
         }
         return 14;
+    }
+
+    private function puntajeMatriculados($value)
+    {
+        if ($value >= 19) {
+            return 20;
+        }
+        if ($value >= 16) {
+            return 18;
+        }
+        return 16;
+    }
+
+    private function puntajeAprobados($value)
+    {
+        if ($value >= 20) {
+            return 20;
+        }
+        if ($value >= 16) {
+            return 18;
+        }
+        return 16;
     }
 
     public function obtenerClase($puntaje)

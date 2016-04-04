@@ -570,6 +570,18 @@
                         </div>
                         <div class="col-xs-3">
                             <p>
+                                <span class="text-bold">Creditos Matriculados en el ciclo inmediato </span>{{$matriculados}}
+                            </p>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-xs-3">
+                            <p>
+                                <span class="text-bold">Creditos Aprobados en el ciclo anterior </span>{{$aprobados}}
+                            </p>
+                        </div>
+                        <div class="col-xs-3">
+                            <p>
                                 <span class="text-bold">Clasificación del estudiante: </span>{{$clase}}
                             </p>
                         </div>
