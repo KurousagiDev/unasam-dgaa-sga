@@ -104,7 +104,7 @@
                         </div>
                         <div class="col-xs-4">
                             <p>
-                                <span class="text-bold">Edad: </span> {{Carbon::parse($alumno->FechaNacimiento)->diff(Carbon::now())->y}}
+                                {{--  <span class="text-bold">Edad: </span> {{Carbon::parse($alumno->FechaNacimiento)->diff(Carbon::now())->y}} --}}
                             </p>
                         </div>
                         <div class="col-xs-4">
