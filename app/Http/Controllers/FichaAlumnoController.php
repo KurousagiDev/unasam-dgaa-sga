@@ -84,7 +84,9 @@ class FichaAlumnoController extends Controller
 
         $semestreAnterior = DB::connection('sqlsrv')->select("SELECT DISTINCT TOP 1 Semestre
 FROM Rendimiento WHERE Semestre < ? AND Alumno = ? AND Curricula = ? AND Escuela = ? ORDER BY Semestre DESC",
-            ['2016-1', $alumno->id, $alumno->Curricula, $alumno->Escuela])[0]->Semestre;
+            ['2016-1', $alumno->id, $alumno->Curricula, $alumno->Escuela]);
+
+        $semestreAnterior = isset($semestreAnterior[0]->Semestre) ? $semestreAnterior[0]->Semestre : '2016-1';
 
 
         $creditosMatriculados = DB::connection('sqlsrv')->select("SELECT SUM(C.Numerocreditos) AS 'suma'
@@ -103,9 +105,14 @@ AND R.Escuela = ? AND R.Curricula = ? AND R.Promedio >= ?", [$semestreAnterior, 
         $matriculados = $this->puntajeMatriculados($matriculados1);
         $aprobados = $this->puntajeAprobados($aprobados1);
 
-        $clase = $this->obtenerClase(array_sum(array_flatten($resumen)) + $matriculados + $aprobados);
+        if ($alumno->esCachimbo()) {
+            $clase = $this->obtenerClase(array_sum(array_flatten($resumen)), $alumno);
+            $total = array_sum(array_flatten($resumen));
+        } else {
+            $clase = $this->obtenerClase(array_sum(array_flatten($resumen)) + $matriculados + $aprobados, $alumno);
+            $total = array_sum(array_flatten($resumen)) + $matriculados + $aprobados;
+        }
 
-        $total = array_sum(array_flatten($resumen)) + $matriculados + $aprobados;
 
         $promedios = DB::connection('sqlsrv')->select("exec spIT_CAPromedioAnteriorNuevisimo ?,?,?,?", [$alumno->alumno, $alumno->Escuela, $alumno->Curricula, '2016-1'])[0];
 
@@ -294,8 +301,18 @@ AND R.Escuela = ? AND R.Curricula = ? AND R.Promedio >= ?", [$semestreAnterior, 
         return 16;
     }
 
-    public function obtenerClase($puntaje)
+    public function obtenerClase($puntaje, Alumno $alumno)
     {
+        if ($alumno->esCachimbo()) {
+            if ($puntaje < 99) {
+                return 'A';
+            }
+            if ($puntaje < 123) {
+                return 'B';
+            }
+            return 'C';
+        }
+
         if ($puntaje < 144) {
             return 'A';
         }

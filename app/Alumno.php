@@ -22,6 +22,7 @@ class Alumno extends Authenticatable
     protected $dates = [
         'FechaNacimiento'
     ];
+
     /**
      * La escuela a la que pertenece el alumno
      *
@@ -94,17 +95,28 @@ class Alumno extends Authenticatable
      *
      * @param $value
      */
-    public function setFechanacimientoAttribute ($value)
+    public function setFechanacimientoAttribute($value)
     {
         $this->attributes['FechaNacimiento'] = Carbon::createFromFormat('d/m/Y', $value)->format('Y-m-d');
     }
 
 
-    public function rendimientos($semestre)
+    public function rendimientos($semestre = null)
     {
+        if ($semestre) {
+            return $this->hasMany('App\Rendimiento', 'Alumno')
+                ->where('Escuela', $this->Escuela)
+                ->where('Semestre', $semestre)
+                ->where('Curricula', $this->Curricula);
+        }
         return $this->hasMany('App\Rendimiento', 'Alumno')
             ->where('Escuela', $this->Escuela)
-            ->where('Semestre', $semestre)
             ->where('Curricula', $this->Curricula);
+
+    }
+
+    public function esCachimbo()
+    {
+        return $this->rendimientos->where('Promedio','>=','11')->count() == 0;
     }
 }
