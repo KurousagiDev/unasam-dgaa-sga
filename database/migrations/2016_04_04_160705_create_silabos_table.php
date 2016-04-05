@@ -32,5 +32,6 @@ class CreateSilabosTable extends Migration
     public function down()
     {
         Schema::drop('silabos');
+
     }
 }
