@@ -17,7 +17,8 @@ class CreateSilabosTable extends Migration
             $table->string('semestre', 6);
             $table->string('curso', 6);
             $table->string('curricula', 2);
-            $table->string('nombre', 2);
+            $table->string('nombre');
+            $table->string('slug')->unique();
             $table->integer('escuela_id')->unsigned();
             $table->foreign('escuela_id')->references('id')->on('escuelas');
             $table->timestamps();

@@ -17,10 +17,20 @@ Route::group(['middleware' => ['web']], function () {
     Route::get('/test');
 });
 
-Route::group(['middleware' => ['web']], function () {
 
+/**
+ * Bienestar
+ */
+Route::group(['middleware' => ['web']], function () {
     Route::resource('ficha', 'FichaSocioeconomicaController');
     Route::resource('alumno.ficha', 'FichaAlumnoController');
+});
+
+/**
+ * Silabos docentes
+ */
+Route::group(['middleware' => ['web']], function () {
+    Route::resource('silabo', 'SilaboController');
 });
 
 Route::group(['middleware' => ['web', 'auth:admin']], function () {

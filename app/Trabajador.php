@@ -15,5 +15,14 @@ class Trabajador extends Authenticatable
         'Trabajador' => 'string'
     ];
 
+    public function carga($semestre = null)
+    {
+        if ($semestre) {
+            return $this->hasMany(\App\CargaLectiva::class, 'Trabajador', 'Trabajador')
+                ->where('Semestre', $semestre);
+        }
+
+        return $this->hasMany(\App\CargaLectiva::class, 'Trabajador', 'Trabajador');
+    }
 
 }

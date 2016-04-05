@@ -8,8 +8,13 @@ class Silabo extends Model
 {
 
     protected $fillable = [
-        'semestre', 'curricula', 'curso'
+        'semestre', 'curricula', 'curso', 'nombre', 'slug'
     ];
+
+    public function getRouteKeyName()
+    {
+        return 'slug';
+    }
 
 }
 
