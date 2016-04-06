@@ -36,10 +36,17 @@
                         <small>@{{ curso.Nombre }}</small>
                     </h4>
                     <form v-if="escuela" action="/silabo" method="POST">
-                        <div class="form-group">
-                            <label for="silabo" class="control-label">Silabo</label>
-                            <input type="file" class="form-control" id="silabo" name="silabo"
-                                   placeholder="Silabo" value="asdasd">
+                        {{csrf_field()}}
+                        <div class="col-md-10">
+                            <div class="form-group">
+                                <label for="silabo" class="control-label">Silabo</label>
+                                <input type="file" class="form-control" id="silabo" name="silabo"
+                                       placeholder="Silabo" value="asdasd">
+                            </div>
+                        </div>
+                        <div class="col-md-2">
+                            <label class="control-label">&nbsp;</label><br>
+                            <button type="submit" class="btn btn-primary btn-labeled fa fa-upload">Subir</button>
                         </div>
                     </form>
                     <object v-if="silabo" :data="'/res/' + silabo.nombre + '.pdf'" type="application/pdf" width="100%"

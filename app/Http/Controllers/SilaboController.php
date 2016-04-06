@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\CursoProgramado;
 use App\Escuela;
 use App\Silabo;
 use Illuminate\Http\Request;
@@ -46,7 +47,21 @@ class SilaboController extends Controller
     public function create()
     {
         $cursos = user()->cursoprogramado(config('settings')->semestre)->get();
-        return view('pages.silabo.create', compact('cursos'));
+        $semestres = user()->cursoprogramado()->select('Semestre')->distinct()->get()->lists('Semestre');
+        $cursos->map(function ($curso, $key) {
+            return [
+                $curso->escuela = $curso->Escuela,
+                $curso->nombre_docente = $curso->Nombredocente,
+                $curso->nombre_curso = $curso->datoscurso->Nombre,
+                $curso->curricula = $curso->Curricula,
+                $curso->curso = trim($curso->Curso),
+                $curso->docente = $curso->Trabajador,
+                $curso->slug = str_slug($curso->datoscurso->Nombre),
+
+            ];
+        });
+        dd(json_encode($cursos));
+        return view('pages.silabo.create', compact('cursos', 'semestres'));
     }
 
     /**

@@ -10,6 +10,10 @@ class CursoProgramado extends Model
     protected $table = 'CursoProgramado';
     protected $primaryKey = 'CursoProgramado';
 
+    protected $visible = [
+        'escuela', 'nombre_docente', 'nombre_curso', 'curricula', 'curso'
+    ];
+
     public function datoscurso()
     {
         return $this->hasOne(\App\Curso::class, 'Curso', 'Curso')

@@ -19,6 +19,6 @@ class Escuela extends Model
 
     public function getNombreAttribute($value)
     {
-        return ucfirst(strtolower($value));
+        return ucfirst(mb_strtolower($value, 'UTF-8'));
     }
 }
