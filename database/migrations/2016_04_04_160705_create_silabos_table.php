@@ -20,7 +20,6 @@ class CreateSilabosTable extends Migration
             $table->string('nombre');
             $table->string('slug')->unique();
             $table->integer('escuela_id')->unsigned();
-            $table->foreign('escuela_id')->references('id')->on('escuelas');
             $table->timestamps();
         });
     }

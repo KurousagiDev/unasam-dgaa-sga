@@ -2,10 +2,12 @@
 
 namespace App\Http\Controllers;
 
+use App\Escuela;
 use App\Silabo;
 use Illuminate\Http\Request;
 
 use App\Http\Requests;
+use Illuminate\Support\Facades\DB;
 
 class SilaboController extends Controller
 {
@@ -20,8 +22,19 @@ class SilaboController extends Controller
      *
      * @return \Illuminate\Http\Response
      */
-    public function index()
+    public function index(Request $request)
     {
+        if ($request->ajax()) {
+            return response([
+                'escuela' => Escuela::find($request->get('Escuela')),
+                'silabo' => Silabo::where([
+                    'escuela_id' => $request->get('Escuela'),
+                    'curricula' => $request->get('Curricula'),
+                    'curso' => trim($request->get('Curso')),
+                    'semestre' => config('settings')->semestre
+                ])->first()
+            ], 200);
+        }
         return view('pages.silabo.index');
     }
 
@@ -32,7 +45,8 @@ class SilaboController extends Controller
      */
     public function create()
     {
-        return view('pages.silabo.create');
+        $cursos = user()->cursoprogramado(config('settings')->semestre)->get();
+        return view('pages.silabo.create', compact('cursos'));
     }
 
     /**

@@ -18,7 +18,7 @@ class Curso extends Model
     ];
 
     protected $visible = [
-        'Curso', 'Nombre', 'Ciclo', 'TipoCurso', 'NumeroCreditos', 'ciclo'
+        'Escuela', 'Curso', 'Curricula', 'Nombre'
     ];
 
     /*
@@ -26,5 +26,11 @@ class Curso extends Model
        {
            return $this->hasOne('App\Ciclo', 'Ciclo', 'Ciclo');
        }
-   */
+
+    public function getCursoAttribute ($value)
+    {
+        return utf8_encode($value);
+    }*/
+
+
 }

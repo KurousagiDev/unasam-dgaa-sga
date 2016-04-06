@@ -82,7 +82,7 @@ return [
             'database' => env('DB_DATABASE_MSSQL', 'forge'),
             'username' => env('DB_USERNAME_MSSQL', 'forge'),
             'password' => env('DB_PASSWORD_MSSQL', ''),
-            'charset'  => 'utf8',
+         //  'charset'  => 'utf8',
             'prefix'   => '',
         ],
 
