@@ -1,5 +1,5 @@
 @extends('layout.principal')
-@section('pagetitle', 'Ficha socioeconómica')
+@section('pagetitle', 'Silabo')
 
 {{--Cabecera--}}
 @section('title')
@@ -42,7 +42,8 @@
                                    placeholder="Silabo" value="asdasd">
                         </div>
                     </form>
-                    <object v-if="silabo" :data="'/res/' + silabo.nombre + '.pdf'" type="application/pdf" width="100%" height="600px">
+                    <object v-if="silabo" :data="'/res/' + silabo.nombre + '.pdf'" type="application/pdf" width="100%"
+                            height="600px">
                         <p>Alternative text - include a link <a href="myfile.pdf">to the PDF!</a></p>
                     </object>
                 </div>

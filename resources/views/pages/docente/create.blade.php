@@ -1,0 +1,41 @@
+@extends('layout.principal')
+@section('pagetitle', 'Ficha docente')
+
+{{--Cabecera--}}
+@section('title')
+    <h1 class="page-header text-overflow">Ficha del docente</h1>
+@endsection
+@section('breadcrumb')
+    <li><a href="{{url('/')}}">Inicio</a></li>
+@endsection
+
+{{--Content--}}
+@section('content')
+    <div class="panel panel-bordered-primary panel-primary" id="app">
+        <div class="panel-heading">
+            <h3 class="panel-title">
+                Ficha del docente
+            </h3>
+        </div>
+        <div class="panel-body">
+            @include('pages.docente.datos_personales')
+            @include('pages.docente.informacion_unasam')
+            @include('pages.docente.grados_titulos')
+        </div>
+    </div>
+@endsection
+{{--Custom Imports--}}
+@section('css')
+
+@endsection
+@section('js')
+    <script>
+        new Vue({
+            el: '#app',
+            data: {
+                docente: ''
+            },
+            methods: {}
+        });
+    </script>
+@endsection

@@ -31,6 +31,7 @@ Route::group(['middleware' => ['web']], function () {
  */
 Route::group(['middleware' => ['web']], function () {
     Route::resource('silabo', 'SilaboController');
+    Route::resource('docente', 'DocenteController');
 });
 
 Route::group(['middleware' => ['web', 'auth:admin']], function () {
