@@ -17,9 +17,7 @@ class Curso extends Model
         'NumeroCreditos' => 'integer'
     ];
 
-    protected $visible = [
-        'Escuela', 'Curso', 'Curricula', 'Nombre'
-    ];
+
 
     /*
        public function ciclo()

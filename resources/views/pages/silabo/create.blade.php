@@ -20,14 +20,24 @@
         <div class="panel-body">
             <div class="row">
                 <div class="col-md-4">
-                    <div class="list-group">
-                        @foreach($cursos as $curso)
-                            <a class="list-group-item" v-on:click='showSilabo({{$curso->datoscurso}})'>
-                                {{$curso->datoscurso->Nombre}}
-                                <br>
-                                {{$curso->escuela->nombre}}
-                            </a>
+                    <label for="semestres" class="control-label">Semestre: </label>
+                    <select class="form-control" id="semestres" v-model="semestre" v-on:change="showCursos(semestre)">
+                        @foreach($semestres as $key => $semestre)
+                            <option value="{{$semestre}}" {{$key == 0?'selected':''}}>{{$semestre}}</option>
                         @endforeach
+                    </select>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-4">
+                    <input type="hidden" id="cursos" value="{{$cursos}}">
+
+                    <div class="list-group">
+                        <a v-for="curso in cursos" class="list-group-item" v-on:click='showSilabo(curso)'>
+                            @{{ curso.nombre_curso }}
+                            <br>
+                            @{{ curso.nombre_escuela }}
+                        </a>
                     </div>
                 </div>
                 <div class="col-md-8">
@@ -35,6 +45,7 @@
                         <br>
                         <small>@{{ curso.Nombre }}</small>
                     </h4>
+
                     <form v-if="escuela" action="/silabo" method="POST">
                         {{csrf_field()}}
                         <div class="col-md-10">
@@ -49,6 +60,21 @@
                             <button type="submit" class="btn btn-primary btn-labeled fa fa-upload">Subir</button>
                         </div>
                     </form>
+                    {{--
+                    <form id="demo-dropzone" action="/silabo" method="POST" class="dropzone dz-clickable">
+                        {{csrf_field()}}
+                        <div class="dz-default dz-message">
+                            <div class="dz-icon icon-wrap icon-circle icon-wrap-md">
+                                <i class="fa fa-cloud-upload fa-3x"></i>
+                            </div>
+                            <div>
+                                <p class="dz-text">Arrastra aquí los archivos para subir</p>
+
+                                <p class="text-muted">o haz click aquií para selccionarlo manualmente</p>
+                            </div>
+                        </div>
+                    </form>
+                    --}}
                     <object v-if="silabo" :data="'/res/' + silabo.nombre + '.pdf'" type="application/pdf" width="100%"
                             height="600px">
                         <p>Alternative text - include a link <a href="myfile.pdf">to the PDF!</a></p>
@@ -60,26 +86,38 @@
 @endsection
 {{--Custom Imports--}}
 @section('css')
-
+    <link rel="stylesheet" href="{{asset('css/plugins/dropzone.css')}}">
 @endsection
 @section('js')
+    <script src="{{asset('js/plugins/dropzone.js')}}"></script>
     <script>
         new Vue({
             el: '#app',
             data: {
-                curso: '',
-                escuela: '',
-                silabo: ''
+                cursos: '',
+                semestre: ''
+            },
+            ready: function () {
+                this.cursos = JSON.parse($('#cursos').val());
             },
             methods: {
+                showCursos: function (semestre) {
+                    this.$http.get('/silabo', {
+                        semestre: semestre
+                    }).then(function (response) {
+                        console.log(response.data);
+                        this.cursos = response.data;
+                    });
+                },
                 showSilabo: function (curso) {
-                    this.$http.get('/silabo', curso).then(function (response) {
+                    this.$http.get('/silabo/', curso).then(function (response) {
                         this.escuela = response.data.escuela;
                         this.silabo = response.data.silabo;
                     });
                     this.curso = curso;
                 }
             }
-        });
+        })
+        ;
     </script>
 @endsection
