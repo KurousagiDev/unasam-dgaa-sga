@@ -20,12 +20,15 @@
         <div class="panel-body">
             <div class="row">
                 <div class="col-md-4">
-                    <label for="semestres" class="control-label">Semestre: </label>
-                    <select class="form-control" id="semestres" v-model="semestre" v-on:change="showCursos(semestre)">
-                        @foreach($semestres as $key => $semestre)
-                            <option value="{{$semestre}}" {{$key == 0?'selected':''}}>{{$semestre}}</option>
-                        @endforeach
-                    </select>
+                    <div class="form-group">
+                        <label for="semestres" class="control-label">Semestre: </label>
+                        <select class="form-control" id="semestres" v-model="semestre"
+                                v-on:change="showCursos(semestre)">
+                            @foreach($semestres as $key => $semestre)
+                                <option value="{{$semestre}}" {{$key == 0?'selected':''}}>{{$semestre}}</option>
+                            @endforeach
+                        </select>
+                    </div>
                 </div>
             </div>
             <div class="row">
@@ -41,18 +44,18 @@
                     </div>
                 </div>
                 <div class="col-md-8">
-                    <h4 v-if="escuela" class="panel-title">@{{escuela.nombre}}
+                    <h4 v-if="curso" class="panel-title">@{{curso.nombre_escuela}}
                         <br>
-                        <small>@{{ curso.Nombre }}</small>
+                        <small>@{{ curso.nombre_curso }}</small>
                     </h4>
 
-                    <form v-if="escuela" action="/silabo" method="POST">
+                    <form v-if="curso" action="/silabo" method="POST">
                         {{csrf_field()}}
                         <div class="col-md-10">
                             <div class="form-group">
                                 <label for="silabo" class="control-label">Silabo</label>
                                 <input type="file" class="form-control" id="silabo" name="silabo"
-                                       placeholder="Silabo" value="asdasd">
+                                       placeholder="Silabo">
                             </div>
                         </div>
                         <div class="col-md-2">
@@ -75,7 +78,8 @@
                         </div>
                     </form>
                     --}}
-                    <object v-if="silabo" :data="'/res/' + silabo.nombre + '.pdf'" type="application/pdf" width="100%"
+                    <object v-if="curso.silabo" :data="'/res/' + curso.silabo.nombre + '.pdf'" type="application/pdf"
+                            width="100%"
                             height="600px">
                         <p>Alternative text - include a link <a href="myfile.pdf">to the PDF!</a></p>
                     </object>
@@ -95,7 +99,8 @@
             el: '#app',
             data: {
                 cursos: '',
-                semestre: ''
+                semestre: '',
+                curso: ''
             },
             ready: function () {
                 this.cursos = JSON.parse($('#cursos').val());
@@ -110,14 +115,9 @@
                     });
                 },
                 showSilabo: function (curso) {
-                    this.$http.get('/silabo/', curso).then(function (response) {
-                        this.escuela = response.data.escuela;
-                        this.silabo = response.data.silabo;
-                    });
-                    this.curso = curso;
+                    this.curso = curso
                 }
             }
-        })
-        ;
+        });
     </script>
 @endsection
