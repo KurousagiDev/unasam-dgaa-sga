@@ -18,9 +18,12 @@
             </h3>
         </div>
         <div class="panel-body">
-            @include('pages.docente.datos_personales')
-            @include('pages.docente.informacion_unasam')
-            @include('pages.docente.grados_titulos')
+            <form action="{{route('docente.store')}}" method="POST" v-ajax complete="Completado">
+                {{csrf_field()}}
+                @include('pages.docente.datos_personales')
+                @include('pages.docente.informacion_unasam')
+                @include('pages.docente.grados_titulos')
+            </form>
         </div>
     </div>
 @endsection
