@@ -37,6 +37,8 @@
 
                     <div class="list-group">
                         <a v-for="curso in cursos" class="list-group-item" v-on:click='showSilabo(curso)'>
+                            <span v-if="!curso.silabo" class="badge badge-danger">Falta silabo</span>
+                            <span v-if="curso.silabo" class="badge badge-success">Correcto</span>
                             @{{ curso.nombre_curso }}
                             <br>
                             @{{ curso.nombre_escuela }}
@@ -44,25 +46,28 @@
                     </div>
                 </div>
                 <div class="col-md-8">
-                    <h4 v-if="curso" class="panel-title">@{{curso.nombre_escuela}}
-                        <br>
-                        <small>@{{ curso.nombre_curso }}</small>
-                    </h4>
-
-                    <form v-if="curso" action="/silabo" method="POST">
-                        {{csrf_field()}}
-                        <div class="col-md-10">
-                            <div class="form-group">
-                                <label for="silabo" class="control-label">Silabo</label>
-                                <input type="file" class="form-control" id="silabo" name="silabo"
-                                       placeholder="Silabo">
+                    <div class="row">
+                        <h4 v-if="curso" class="panel-title">@{{curso.nombre_escuela}}
+                            <br>
+                            <small>@{{ curso.nombre_curso }}</small>
+                        </h4>
+                    </div>
+                    <div class="row">
+                        <form v-if="curso" action="/silabo" method="POST">
+                            {{csrf_field()}}
+                            <div class="col-md-10">
+                                <div class="form-group">
+                                    <label for="silabo" class="control-label">Silabo</label>
+                                    <input type="file" class="form-control" id="silabo" name="silabo"
+                                           placeholder="Silabo">
+                                </div>
                             </div>
-                        </div>
-                        <div class="col-md-2">
-                            <label class="control-label">&nbsp;</label><br>
-                            <button type="submit" class="btn btn-primary btn-labeled fa fa-upload">Subir</button>
-                        </div>
-                    </form>
+                            <div class="col-md-2">
+                                <label class="control-label">&nbsp;</label><br>
+                                <button type="submit" class="btn btn-primary btn-labeled fa fa-upload">Subir</button>
+                            </div>
+                        </form>
+                    </div>
                     {{--
                     <form id="demo-dropzone" action="/silabo" method="POST" class="dropzone dz-clickable">
                         {{csrf_field()}}
@@ -78,11 +83,18 @@
                         </div>
                     </form>
                     --}}
-                    <object v-if="curso.silabo" :data="'/res/' + curso.silabo.nombre + '.pdf'" type="application/pdf"
-                            width="100%"
-                            height="600px">
-                        <p>Alternative text - include a link <a href="myfile.pdf">to the PDF!</a></p>
-                    </object>
+                    <div class="row">
+                        <object v-if="curso.silabo" :data="'/res/' + curso.silabo.nombre + '.pdf'"
+                                type="application/pdf"
+                                width="100%"
+                                height="600px">
+                            <p>Alternative text - include a link <a href="myfile.pdf">to the PDF!</a></p>
+                        </object>
+                    </div>
+                    <div class="row">
+                        <p v-if="!curso.silabo" class="text-danger text-2x">No se encontró un silabo para este curso</p>
+                    </div>
+
                 </div>
             </div>
         </div>
