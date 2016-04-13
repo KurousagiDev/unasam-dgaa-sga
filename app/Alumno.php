@@ -3,10 +3,13 @@
 namespace App;
 
 use Carbon\Carbon;
+use Fenos\Notifynder\Notifable;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 
 class Alumno extends Authenticatable
 {
+    use Notifable;
+
     protected $connection = 'sqlsrv';
     protected $primaryKey = 'alumno';
     public $timestamps = false;
@@ -117,6 +120,6 @@ class Alumno extends Authenticatable
 
     public function esCachimbo()
     {
-        return $this->rendimientos->whereLoose('Promedio','>=','11')->count() == 0;
+        return $this->rendimientos->whereLoose('Promedio', '>=', '11')->count() == 0;
     }
 }

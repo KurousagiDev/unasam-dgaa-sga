@@ -149,6 +149,13 @@ return [
         Illuminate\View\ViewServiceProvider::class,
 
         /*
+         * Custom Providers
+         */
+
+        Fenos\Notifynder\NotifynderServiceProvider::class,
+        Way\Generators\GeneratorsServiceProvider::class,
+        Xethron\MigrationsGenerator\MigrationsGeneratorServiceProvider::class,
+        /*
          * Application Service Providers...
          */
         App\Providers\AppServiceProvider::class,
@@ -156,8 +163,7 @@ return [
         App\Providers\EventServiceProvider::class,
         App\Providers\RouteServiceProvider::class,
         App\Providers\SettingsServiceProvider::class,
-        Way\Generators\GeneratorsServiceProvider::class,
-        Xethron\MigrationsGenerator\MigrationsGeneratorServiceProvider::class,
+
 
     ],
 
@@ -204,7 +210,12 @@ return [
         'URL' => Illuminate\Support\Facades\URL::class,
         'Validator' => Illuminate\Support\Facades\Validator::class,
         'View' => Illuminate\Support\Facades\View::class,
+
+        /*
+         * Custom Aliases
+         */
         'Carbon' => Carbon\Carbon::class,
+        'Notifynder' => Fenos\Notifynder\Facades\Notifynder::class,
     ],
 
 ];

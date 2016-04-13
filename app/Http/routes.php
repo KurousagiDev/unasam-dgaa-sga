@@ -14,7 +14,7 @@
 Route::group(['middleware' => ['web']], function () {
     Route::auth();
     Route::get('/', 'HomeController@index');
-    Route::get('/test');
+    Route::get('/test', 'MailtestController@send');
 });
 
 
