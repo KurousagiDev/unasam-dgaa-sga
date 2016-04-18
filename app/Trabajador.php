@@ -2,6 +2,7 @@
 
 namespace App;
 
+use Carbon\Carbon;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 
 class Trabajador extends Authenticatable
@@ -15,13 +16,18 @@ class Trabajador extends Authenticatable
         'Trabajador' => 'string'
     ];
 
+    public function getFechanacimientoAttribute($value)
+    {
+        return Carbon::parse($value)->format('d/m/Y');
+    }
+
 
     public function cursoprogramado($semestre = null)
     {
         if ($semestre) {
             return $this->hasMany(\App\CursoProgramado::class, 'Trabajador', 'Trabajador')
                 ->where('Semestre', $semestre)
-                ->whereIn('tipo',['P','N']);
+                ->whereIn('tipo', ['P', 'N']);
         }
 
         return $this->hasMany(\App\CursoProgramado::class, 'Trabajador', 'Trabajador');

@@ -23,22 +23,17 @@
                 @include('pages.docente.datos_personales')
                 @include('pages.docente.informacion_unasam')
                 @include('pages.docente.grados_titulos')
+
+                <button type="submit" class="btn btn-primary btn-labeled fa fa-save">Guardar</button>
             </form>
         </div>
     </div>
 @endsection
 {{--Custom Imports--}}
 @section('css')
-
+    <link rel="stylesheet" href="{{asset('css/plugins/bootstrap-datepicker.css')}}">
 @endsection
 @section('js')
-    <script>
-        new Vue({
-            el: '#app',
-            data: {
-                docente: ''
-            },
-            methods: {}
-        });
-    </script>
+    <script src="{{asset('js//plugins/bootstrap-datepicker.js')}}"></script>
+    <script src="{{elixir('js/docente.js')}}"></script>
 @endsection

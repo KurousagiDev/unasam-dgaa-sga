@@ -24,6 +24,9 @@ class AddSeccionToSilabo extends Migration
      */
     public function down()
     {
-        //
+        Schema::table('silabos', function(Blueprint $table)
+        {
+            $table->dropColumn('seccion');
+        });
     }
 }

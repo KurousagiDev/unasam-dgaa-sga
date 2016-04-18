@@ -16,7 +16,7 @@ class SilaboController extends Controller
 
     public function __construct()
     {
-        $this->middleware('auth:docente,admin');
+        //$this->middleware('auth:alumno, docente,admin');
     }
 
     /**
@@ -26,10 +26,14 @@ class SilaboController extends Controller
      */
     public function index(Request $request)
     {
+        $alumno = user();
+
         if ($request->ajax()) {
+
             $semestre = $request->get('semestre');
             $cursos = user()->cursoprogramado($request->get('semestre'))->get();
-            $cursos->map(function ($curso, $key) use ($semestre) {
+
+            $cursos->map(function ($curso) use ($semestre) {
                 return [
                     $curso->escuela_id = $curso->Escuela,
                     $curso->nombre_docente = $curso->Nombredocente,
@@ -42,6 +46,7 @@ class SilaboController extends Controller
                         'escuela_id' => $curso->Escuela,
                         'curricula' => $curso->Curricula,
                         'curso' => trim($curso->Curso),
+                        'seccion' => $curso->Seccion,
                         'semestre' => $semestre
                     ])->first()
                 ];
@@ -80,7 +85,6 @@ class SilaboController extends Controller
                 ])->first()
             ];
         });
-        //dd(json_encode($cursos));
         return view('pages.silabo.create', compact('cursos', 'semestres'));
     }
 
@@ -92,16 +96,31 @@ class SilaboController extends Controller
      */
     public function store(Request $request)
     {
+        $this->validate($request, [
+            'silabo' => 'required',
+            'curso' => 'required|json',
+            'semestre' => 'required|size:6'
+        ]);
+
         $curso = json_decode($request->get('curso'));
         $semestre = $request->get('semestre');
         $nombre = str_slug($curso->nombre_curso);
 
-        $silabo = ['semestre' => $semestre,
+        $silabo = [
+            'semestre' => $semestre,
             'curso' => $curso->curso,
             'seccion' => $curso->seccion,
             'curricula' => $curso->curricula,
             'escuela_id' => $curso->escuela_id,
-            'slug' => $nombre];
+            'docente' => $curso->docente,
+            'slug' => $nombre
+        ];
+
+
+        /* if (user()->can('create', $silabo)) {
+             abort(403);
+         }
+ */
 
         $slug = str_slug(implode('-', $silabo));
 
@@ -110,6 +129,7 @@ class SilaboController extends Controller
 
         Silabo::create($silabo);
         Storage::disk('silabos')->put($slug . '.pdf', File::get($request->file('silabo')));
+
         return back();
     }
 
@@ -121,15 +141,17 @@ class SilaboController extends Controller
      */
     public function show(Request $request, Silabo $silabo)
     {
-        dd($silabo);
+        $curso = json_decode($request->get('curso'));
+
         if ($request->ajax()) {
             return response([
                 'escuela' => Escuela::find($request->get('Escuela')),
                 'silabo' => Silabo::where([
-                    'escuela_id' => $request->get('Escuela'),
-                    'curricula' => $request->get('Curricula'),
-                    'curso' => trim($request->get('Curso')),
-                    'semestre' => config('settings')->semestre
+                    'escuela_id' => $curso->Escuela,
+                    'curricula' => $curso->Curricula,
+                    'curso' => trim($curso->Curso),
+                    'seccion' => $curso->Seccion,
+                    'semestre' => $request->get('semestre')
                 ])->first()
             ], 200);
         }

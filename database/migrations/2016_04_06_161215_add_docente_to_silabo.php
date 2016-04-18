@@ -24,6 +24,9 @@ class AddDocenteToSilabo extends Migration
      */
     public function down()
     {
-        //
+        Schema::table('silabos', function(Blueprint $table)
+        {
+            $table->dropColumn('docente');
+        });
     }
 }

@@ -25,6 +25,6 @@ class AddForeignKeysToSilabo extends Migration
      */
     public function down()
     {
-        //
+
     }
 }

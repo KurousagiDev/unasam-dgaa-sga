@@ -26,10 +26,9 @@ class AlumnoPolicy
         } else {
             return $usuario == $alumno;
         }
-
     }
 
-    public function before($user, $ability = 'manage')
+    public function before($user, $ability)
     {
         if ($user->Nivelito == 8) {
             return true;

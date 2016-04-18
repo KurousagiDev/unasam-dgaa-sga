@@ -1,0 +1,57 @@
+<?php
+
+namespace App;
+
+use Carbon\Carbon;
+use Illuminate\Database\Eloquent\Model;
+
+class Docente extends Model
+{
+
+    protected $guarded = [
+        'id', 'created_at', 'updated_at'
+    ];
+
+    /**
+     * Formatea fechas para su ingreso a la BD
+     */
+    public function setFechaNacimientoAttribute($value)
+    {
+        $this->attributes['fecha_nacimiento'] = Carbon::createFromFormat('d/m/Y', $value)->format('Y-m-d');
+    }
+
+    public function setFechaResolucionIngresoAttribute($value)
+    {
+        $this->attributes['fecha_resolucion_ingreso'] = Carbon::createFromFormat('d/m/Y', $value)->format('Y-m-d');
+    }
+
+    public function setFechaIngresoUnasamAttribute($value)
+    {
+        $this->attributes['fecha_ingreso_unasam'] = Carbon::createFromFormat('d/m/Y', $value)->format('Y-m-d');
+    }
+
+    /**
+     * Formatea fechas para su salida de la BD
+     */
+    public function getFechaNacimientoAttribute($value)
+    {
+        return Carbon::parse($value)->format('d/m/Y');
+    }
+
+    public function getFechaResolucionIngresoAttribute($value)
+    {
+        return Carbon::parse($value)->format('d/m/Y');
+    }
+
+    public function getFechaIngresoUnasamAttribute($value)
+    {
+        return Carbon::parse($value)->format('d/m/Y');
+    }
+
+    public function titulos()
+    {
+        return $this->hasMany(\App\Titulo::class);
+    }
+
+
+}

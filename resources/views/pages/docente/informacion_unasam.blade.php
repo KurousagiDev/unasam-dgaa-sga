@@ -2,26 +2,26 @@
 <hr>
 <div class="row">
     <div class="col-md-4">
-        <div class="form-group" :class="{'has-error': !informacion.fecha_ingreso}">
+        <div class="form-group" :class="{'has-error': !docente.fecha_ingreso}">
             <label for="informacion_fecha_ingreso" class="control-label">Fecha de ingreso a la labor docente en la
                 UNASAM</label>
             <input type="text" class="form-control" id="informacion_fecha_ingreso" name="informacion_fecha_ingreso"
-                   v-model="informacion.fecha_ingreso" placeholder="Fecha de ingreso">
+                   v-model="docente.fecha_ingreso_unasam" placeholder="Fecha de ingreso">
         </div>
     </div>
     <div class="col-md-4">
-        <div class="form-group" :class="{'has-error': !informacion.resolucion_ingreso}">
+        <div class="form-group" :class="{'has-error': !docente.resolucion_ingreso}">
             <label for="informacion_resolucion_ingreso" class="control-label">Resolución de ingreso</label>
             <input type="text" class="form-control" id="informacion_resolucion_ingreso"
-                   name="informacion_resolucion_ingreso" v-model="informacion.resolucion_ingreso"
+                   name="informacion_resolucion_ingreso" v-model="docente.num_resolucion_ingreso"
                    placeholder="Resolución de ingreso">
         </div>
     </div>
     <div class="col-md-4">
-        <div class="form-group" :class="{'has-error': !informacion.fecha_resolucion}">
+        <div class="form-group" :class="{'has-error': !docente.fecha_resolucion}">
             <label for="informacion_fecha_resolucion" class="control-label">Fecha de la resolución</label>
             <input type="text" class="form-control" id="informacion_fecha_resolucion"
-                   name="informacion_fecha_resolucion" v-model="informacion.fecha_resolucion" placeholder="Fecha">
+                   name="informacion_fecha_resolucion" v-model="docente.fecha_resolucion_ingreso" placeholder="Fecha">
         </div>
     </div>
 </div>
@@ -29,7 +29,7 @@
     <div class="col-md-4">
         <div class="form-group">
             <label for="regimen_dedicacion_sv" class="control-label">Regimen de dedicación</label>
-            <select class="form-control" id="regimen_dedicacion_sv" v-model="informacion.regimen_dedicacion">
+            <select class="form-control" id="regimen_dedicacion_sv" v-model="docente.dedicacion">
                 <option selected>Tiempo completo</option>
                 <option>Dedicación exclusiva</option>
                 <option>Tiempo parcial</option>
@@ -39,7 +39,7 @@
     <div class="col-md-4">
         <div class="form-group">
             <label for="categoria_sv" class="control-label">Categoria</label>
-            <select class="form-control" id="categoria_sv" v-model="informacion.categoria">
+            <select class="form-control" id="categoria_sv" v-model="docente.categoria">
                 <option selected>Auxiliar</option>
                 <option>Asociado</option>
                 <option>Principal</option>
@@ -51,13 +51,13 @@
 
         <div class="form-block">
             <label class="form-checkbox form-icon form-text">
-                <input type="checkbox" v-model="informacion.nivel_pregrado">Pregrado
+                <input type="checkbox" v-model="docente.docencia_pregrado">Pregrado
             </label>
             <label class="form-checkbox form-icon form-text">
-                <input type="checkbox" v-model="informacion.nivel_maestria">Postgrado - Maestría
+                <input type="checkbox" v-model="docente.docencia_postgrado_maestria">Postgrado - Maestría
             </label>
             <label class="form-checkbox form-icon form-text">
-                <input type="checkbox" v-model="informacion.nivel_doctorado">Postgrado - Doctorado
+                <input type="checkbox" v-model="docente.docencia_postgrado_doctorado">Postgrado - Doctorado
             </label>
         </div>
     </div>
