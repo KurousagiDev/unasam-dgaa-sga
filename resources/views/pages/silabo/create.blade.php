@@ -29,17 +29,13 @@
                             @endforeach
                         </select>
                     </div>
-                </div>
-            </div>
-            <div class="row">
-                <div class="col-md-4">
                     <input type="hidden" id="cursos" value="{{$cursos}}">
 
                     <div class="list-group">
-                        <a v-for="curso in cursos" class="list-group-item" v-on:click='showSilabo(curso)'>
+                        <a v-for="curso in cursos" class="list-group-item" href="#" v-on:click='showSilabo(curso)'>
                             <span v-if="!curso.silabo" class="badge badge-danger">Falta silabo</span>
                             <span v-if="curso.silabo" class="badge badge-success">Correcto</span>
-                            @{{ curso.nombre_curso }}
+                            @{{ curso.nombre_curso }} - Sección @{{ curso.seccion }}
                             <br>
                             @{{ curso.nombre_escuela }}
                         </a>
@@ -53,11 +49,13 @@
                         </h4>
                     </div>
                     <div class="row">
-                        <form v-if="curso" action="/silabo" method="POST">
+                        <form v-if="curso" action="/silabo" method="POST" enctype="multipart/form-data">
                             {{csrf_field()}}
                             <div class="col-md-10">
                                 <div class="form-group">
                                     <label for="silabo" class="control-label">Silabo</label>
+                                    <input type="hidden" v-model="curso | json" name="curso">
+                                    <input type="hidden" v-model="semestre" name="semestre">
                                     <input type="file" class="form-control" id="silabo" name="silabo"
                                            placeholder="Silabo">
                                 </div>
@@ -68,27 +66,12 @@
                             </div>
                         </form>
                     </div>
-                    {{--
-                    <form id="demo-dropzone" action="/silabo" method="POST" class="dropzone dz-clickable">
-                        {{csrf_field()}}
-                        <div class="dz-default dz-message">
-                            <div class="dz-icon icon-wrap icon-circle icon-wrap-md">
-                                <i class="fa fa-cloud-upload fa-3x"></i>
-                            </div>
-                            <div>
-                                <p class="dz-text">Arrastra aquí los archivos para subir</p>
-
-                                <p class="text-muted">o haz click aquií para selccionarlo manualmente</p>
-                            </div>
-                        </div>
-                    </form>
-                    --}}
                     <div class="row">
-                        <object v-if="curso.silabo" :data="'/res/' + curso.silabo.nombre + '.pdf'"
+                        <object v-if="curso.silabo" id="silabo-container"
+                                :data="'/res/silabos/' + curso.silabo.nombre + '.pdf'"
                                 type="application/pdf"
                                 width="100%"
                                 height="600px">
-                            <p>Alternative text - include a link <a href="myfile.pdf">to the PDF!</a></p>
                         </object>
                     </div>
                     <div class="row">
@@ -127,7 +110,8 @@
                     });
                 },
                 showSilabo: function (curso) {
-                    this.curso = curso
+                    this.curso = curso;
+                    $('#silabo-container').load(curso.silabo);
                 }
             }
         });

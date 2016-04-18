@@ -48,10 +48,9 @@ return [
             'root' => storage_path('app'),
         ],
 
-        'public' => [
+        'silabos' => [
             'driver' => 'local',
-            'root' => storage_path('app/public'),
-            'visibility' => 'public',
+            'root' => public_path('res/silabos'),
         ],
 
         's3' => [

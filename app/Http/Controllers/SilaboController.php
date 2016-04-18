@@ -8,7 +8,8 @@ use App\Silabo;
 use Illuminate\Http\Request;
 
 use App\Http\Requests;
-use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Facades\File;
 
 class SilaboController extends Controller
 {
@@ -69,10 +70,12 @@ class SilaboController extends Controller
                 $curso->curricula = $curso->Curricula,
                 $curso->curso = trim($curso->Curso),
                 $curso->docente = $curso->Trabajador,
+                $curso->seccion = $curso->Seccion,
                 $curso->silabo = Silabo::where([
                     'escuela_id' => $curso->Escuela,
                     'curricula' => $curso->Curricula,
                     'curso' => trim($curso->Curso),
+                    'seccion' => $curso->Seccion,
                     'semestre' => config('settings')->semestre
                 ])->first()
             ];
@@ -89,9 +92,25 @@ class SilaboController extends Controller
      */
     public function store(Request $request)
     {
-        return response([
-            'message' => 'Correcto'
-        ], 200);
+        $curso = json_decode($request->get('curso'));
+        $semestre = $request->get('semestre');
+        $nombre = str_slug($curso->nombre_curso);
+
+        $silabo = ['semestre' => $semestre,
+            'curso' => $curso->curso,
+            'seccion' => $curso->seccion,
+            'curricula' => $curso->curricula,
+            'escuela_id' => $curso->escuela_id,
+            'slug' => $nombre];
+
+        $slug = str_slug(implode('-', $silabo));
+
+        $silabo['slug'] = $slug;
+        $silabo['nombre'] = $slug;
+
+        Silabo::create($silabo);
+        Storage::disk('silabos')->put($slug . '.pdf', File::get($request->file('silabo')));
+        return back();
     }
 
     /**

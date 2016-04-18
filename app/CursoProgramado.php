@@ -11,7 +11,7 @@ class CursoProgramado extends Model
     protected $primaryKey = 'CursoProgramado';
 
     protected $visible = [
-        'escuela_id', 'nombre_docente', 'nombre_curso', 'curricula', 'curso', 'nombre_escuela', 'docente', 'silabo'
+        'escuela_id', 'nombre_docente', 'nombre_curso', 'curricula', 'curso', 'nombre_escuela', 'docente', 'silabo', 'seccion'
     ];
 
     public function datoscurso()
