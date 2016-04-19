@@ -3,7 +3,7 @@
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Database\Migrations\Migration;
 
-class CreateConfiguracionsTable extends Migration
+class AddForeignKeysToSilabo extends Migration
 {
     /**
      * Run the migrations.
@@ -12,11 +12,9 @@ class CreateConfiguracionsTable extends Migration
      */
     public function up()
     {
-        Schema::create('configuraciones', function (Blueprint $table) {
-            $table->increments('id');
-            $table->string('semestre', 6);
-            $table->tinyInteger('activo');
-            $table->timestamps();
+        Schema::table('silabos', function(Blueprint $table)
+        {
+            $table->foreign('escuela_id')->references('id')->on('escuelas');
         });
     }
 
@@ -27,6 +25,6 @@ class CreateConfiguracionsTable extends Migration
      */
     public function down()
     {
-        Schema::drop('configuracions');
+
     }
 }
