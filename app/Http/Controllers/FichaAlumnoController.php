@@ -84,8 +84,9 @@ class FichaAlumnoController extends Controller
 
         $semestreAnterior = DB::connection('sqlsrv')->select("SELECT DISTINCT TOP 1 Semestre
 FROM Rendimiento WHERE Semestre < ? AND Alumno = ? AND Curricula = ? AND Escuela = ? ORDER BY Semestre DESC",
-            ['2016-1', $alumno->id, $alumno->Curricula, $alumno->Escuela])[0]->Semestre;
+            ['2016-1', $alumno->id, $alumno->Curricula, $alumno->Escuela]);
 
+        $semestreAnterior = isset($semestreAnterior[0]->Semestre) ? $semestreAnterior[0]->Semestre : '2016-1';
 
         $creditosMatriculados = DB::connection('sqlsrv')->select("SELECT SUM(C.Numerocreditos) AS 'suma'
 FROM Rendimiento R INNER JOIN Curso C ON R.Curso = C.Curso AND R.Escuela = C.Escuela AND R.Curricula = C.Curricula
@@ -103,9 +104,13 @@ AND R.Escuela = ? AND R.Curricula = ? AND R.Promedio >= ?", [$semestreAnterior, 
         $matriculados = $this->puntajeMatriculados($matriculados1);
         $aprobados = $this->puntajeAprobados($aprobados1);
 
-        $clase = $this->obtenerClase(array_sum(array_flatten($resumen)) + $matriculados + $aprobados);
-
-        $total = array_sum(array_flatten($resumen)) + $matriculados + $aprobados;
+        if ($alumno->esCachimbo()) {
+            $clase = $this->obtenerClase(array_sum(array_flatten($resumen)),$alumno);
+            $total = array_sum(array_flatten($resumen));
+        } else {
+            $clase = $this->obtenerClase(array_sum(array_flatten($resumen)) + $matriculados + $aprobados,$alumno);
+            $total = array_sum(array_flatten($resumen)) + $matriculados + $aprobados;
+        }
 
         $promedios = DB::connection('sqlsrv')->select("exec spIT_CAPromedioAnteriorNuevisimo ?,?,?,?", [$alumno->alumno, $alumno->Escuela, $alumno->Curricula, '2016-1'])[0];
 
@@ -199,16 +204,16 @@ AND R.Escuela = ? AND R.Curricula = ? AND R.Promedio >= ?", [$semestreAnterior, 
     {
         $ingreso = $ficha->dependencia_economica->sum('ingreso');
 
-        if ($ingreso < 500) {
+        if ($ingreso <= 500) {
             return 20;
         }
-        if ($ingreso < 700) {
+        if ($ingreso <= 700) {
             return 18;
         }
-        if ($ingreso < 900) {
+        if ($ingreso <= 900) {
             return 16;
         }
-        if ($ingreso < 1100) {
+        if ($ingreso <= 1100) {
             return 14;
         }
         return 12;
@@ -228,10 +233,10 @@ AND R.Escuela = ? AND R.Curricula = ? AND R.Promedio >= ?", [$semestreAnterior, 
         if ($dependencia != 0 && $familiares == 0) {
             return 18;
         }
-        if ($dependencia != 0 && $familiares == 2) {
+        if ($dependencia != 0 && $familiares == 1) {
             return 16;
         }
-        if ($dependencia != 0 && $familiares == 1) {
+        if ($dependencia != 0 && $familiares == 2) {
             return 14;
         }
         return 12;
@@ -242,16 +247,16 @@ AND R.Escuela = ? AND R.Curricula = ? AND R.Promedio >= ?", [$semestreAnterior, 
     {
         $pension = $ficha->situacion_economica->pension;
 
-        if ($pension < 100) {
+        if ($pension <= 100) {
             return 20;
         }
-        if ($pension < 150) {
+        if ($pension <= 150) {
             return 18;
         }
-        if ($pension < 200) {
+        if ($pension <= 200) {
             return 16;
         }
-        if ($pension < 250) {
+        if ($pension <= 250) {
             return 14;
         }
         return 12;
@@ -294,12 +299,22 @@ AND R.Escuela = ? AND R.Curricula = ? AND R.Promedio >= ?", [$semestreAnterior, 
         return 16;
     }
 
-    public function obtenerClase($puntaje)
+   public function obtenerClase($puntaje, Alumno $alumno)
     {
+        if ($alumno->esCachimbo()) {
+            if ($puntaje < 99) {
+                return 'A';
+            }
+            if ($puntaje < 123) {
+                return 'B';
+            }
+            return 'C';
+        }
+
         if ($puntaje < 144) {
             return 'A';
         }
-        if ($puntaje < 162) {
+        if ($puntaje < 164) {
             return 'B';
         }
         return 'C';

@@ -1,9 +1,9 @@
 {
-  "css/main.css": "css/main-1a52bcb4f8.css",
-  "css/plugins/datatables.css": "css/plugins/datatables-1b19a3d35a.css",
-  "js/ficha.js": "js/ficha-b6ccc9a946.js",
-  "js/ficha_admin.js": "js/ficha_admin-ca4096e207.js",
-  "js/main.js": "js/main-a0dcda822d.js",
-  "js/pages/matriculacursos.js": "js/pages/matriculacursos-0405aee320.js",
-  "js/plugins/datatables.js": "js/plugins/datatables-ddd764842d.js"
+  "css/main.css": "css/main-58f019e641.css",
+  "css/plugins/datatables.css": "css/plugins/datatables-008b3f50db.css",
+  "js/ficha.js": "js/ficha-d84a925ac5.js",
+  "js/ficha_admin.js": "js/ficha_admin-fd96b809be.js",
+  "js/main.js": "js/main-47d8f67544.js",
+  "js/pages/matriculacursos.js": "js/pages/matriculacursos-355e078ee9.js",
+  "js/plugins/datatables.js": "js/plugins/datatables-4730333fbe.js"
 }

@@ -100,11 +100,22 @@ class Alumno extends Authenticatable
     }
 
 
-    public function rendimientos($semestre)
+ 	public function rendimientos($semestre = null)
     {
+        if ($semestre) {
+            return $this->hasMany('App\Rendimiento', 'Alumno')
+                ->where('Escuela', $this->Escuela)
+                ->where('Semestre', $semestre)
+                ->where('Curricula', $this->Curricula);
+        }
         return $this->hasMany('App\Rendimiento', 'Alumno')
             ->where('Escuela', $this->Escuela)
-            ->where('Semestre', $semestre)
             ->where('Curricula', $this->Curricula);
+
+    }
+
+    public function esCachimbo()
+    {
+          return $this->rendimientos->where('Promedio','>','10')->count() == 0;
     }
 }
