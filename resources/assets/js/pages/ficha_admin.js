@@ -16,6 +16,7 @@ new Vue({
                             "url": "//cdn.datatables.net/plug-ins/1.10.9/i18n/Spanish.json"
                         }
                     });
+
                 });
             });
         });
@@ -47,8 +48,8 @@ new Vue({
             });
         },
         changeSemestre: function () {
-            $('#fichas_table').DataTable().clear();
-            $('#fichas_table').DataTable().destroy();
+            // $('#fichas_table').DataTable().clear();
+            //  $('#fichas_table').DataTable().destroy();
             this.fetchFichas(this.semestre_activo);
         }
     }

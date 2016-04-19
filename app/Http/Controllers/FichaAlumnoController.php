@@ -66,7 +66,7 @@ class FichaAlumnoController extends Controller
 
     public function show(Alumno $alumno, Ficha $ficha)
     {
-        if (user()->cannot('manage', [$alumno, guard()])) {
+        if (user()->cannot('ver-ficha', [$alumno, guard()])) {
             abort(403);
         }
 
@@ -80,7 +80,6 @@ class FichaAlumnoController extends Controller
             'vivienda' => $this->puntajeVivienda($ficha),
         ];
 
-        DB::enableQueryLog();
 
         $semestreAnterior = DB::connection('sqlsrv')->select("SELECT DISTINCT TOP 1 Semestre
 FROM Rendimiento WHERE Semestre < ? AND Alumno = ? AND Curricula = ? AND Escuela = ? ORDER BY Semestre DESC",

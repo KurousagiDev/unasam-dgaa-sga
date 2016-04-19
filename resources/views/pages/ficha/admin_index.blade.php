@@ -20,15 +20,15 @@
                 <div class="panel-body">
                     <div class="row">
                         <div class="col-md-3">
-                            <div class="form-group">
-                                <label for="semestre" class="control-label">Semestre</label>
-                                <select class="form-control" id="semestre" v-model="semestre_activo"
-                                        v-on:change="changeSemestre(semestre_activo)">
-                                    <option v-for="semestre in semestres | orderBy 'Semestre' -1"
-                                            :value="semestre.Semestre">@{{ semestre.Semestre }}
-                                    </option>
-                                </select>
-                            </div>
+                            {{--   <div class="form-group">
+                                   <label for="semestre" class="control-label">Semestre</label>
+                                   <select class="form-control" id="semestre" v-model="semestre_activo"
+                                           v-on:change="changeSemestre(semestre_activo)">
+                                       <option v-for="semestre in semestres | orderBy 'Semestre' -1"
+                                               :value="semestre.Semestre">@{{ semestre.Semestre }}
+                                       </option>
+                                   </select>
+                               </div>--}}
                         </div>
                     </div>
                     <div class="row">
@@ -44,7 +44,7 @@
                             </tr>
                             </thead>
                             <tbody>
-                            <tr is="fichas" :fichas="fichas">
+                            <tr is="fichas" v-for="ficha in fichas" :ficha="ficha">
 
                             </tr>
                             </tbody>
@@ -63,15 +63,6 @@
     <script src="{{asset('js/plugins/datatables.js')}}"></script>
     <script src="{{elixir('js/ficha_admin.js')}}"></script>
     <script>
-        @if (Session::get('mensaje'))
-        $.niftyNoty({
-            type: 'danger',
-            container: "floating",
-            title: 'No se puede crear una nueva ficha',
-            message: '{{Session::get('mensaje')}}',
-            closeBtn: true,
-            timer: 3000
-        });
-        @endif
+
     </script>
 @endsection

@@ -28,6 +28,15 @@ class AlumnoPolicy
         }
     }
 
+    public function verFicha($usuario, Alumno $alumno, $guard = null)
+    {
+        if ($guard == 'admin' && user()->roles->contains('id', '1')) {
+            return true;
+        } else {
+            return $usuario == $alumno;
+        }
+    }
+
     public function before($user, $ability)
     {
         if ($user->Nivelito == 8) {
