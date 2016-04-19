@@ -26,6 +26,7 @@ class FichaSocioeconomicaController extends Controller
     public function index(Request $request)
     {
         if ($request->ajax()) {
+            dd(Ficha::with('alumno')->where('semestre', $request->get('semestre'))->get());
             return response([
                 'fichas' => Ficha::with('alumno')->where('semestre', $request->get('semestre'))->get()
             ], 200);
