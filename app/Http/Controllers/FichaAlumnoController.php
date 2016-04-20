@@ -60,7 +60,7 @@ class FichaAlumnoController extends Controller
 
     public function store(Alumno $alumno, StoreFichaRequest $request)
     {
-
+        $alumno->update($request->get('alumno'));
         $this->guardarFicha($alumno, $request);
     }
 
