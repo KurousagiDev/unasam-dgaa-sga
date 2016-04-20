@@ -124,7 +124,7 @@
                 <div class="panel-heading">
                     <h3 class="panel-title">II. DATOS GENERALES DE LA FAMILIA</h3>
                 </div>
-                <div class="panel-body" style="page-break-after: always;">
+                <div class="panel-body" {{--style="page-break-after: always;"--}}>
                     <h5>Padres y hermanos</h5>
 
                     <div class="row">
