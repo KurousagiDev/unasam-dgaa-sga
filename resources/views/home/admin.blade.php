@@ -9,7 +9,7 @@
             </a>
         </div>
         <div class="media-body">
-            <p class="text-2x mar-no text-thin">Ver las fichas</p>
+            <p class="text-2x mar-no text-thin">Ver las fichas registradas</p>
 
         </div>
     </div>
