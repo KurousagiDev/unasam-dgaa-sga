@@ -35,6 +35,7 @@
                         <table class="table table-bordered table-hover" id="fichas_table">
                             <thead>
                             <tr>
+                                <th>Código</th>
                                 <th>Alumno</th>
                                 <th>Observaciones</th>
                                 <th>Semestre</th>
@@ -46,6 +47,7 @@
                             <tbody>
                             @foreach($fichas as $ficha)
                                 <tr>
+                                    <td>{{$ficha->alumno->id}}</td>
                                     <td>{{$ficha->alumno->NombreCompleto}}</td>
                                     <td>{{$ficha->observaciones}}</td>
                                     <td>{{$ficha->semestre}}</td>
