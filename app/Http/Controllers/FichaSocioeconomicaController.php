@@ -31,7 +31,7 @@ class FichaSocioeconomicaController extends Controller
                 'fichas' => Ficha::with('alumno')->where('semestre', $request->get('semestre'))->take(2)
             ], 200);
         }
-        return view('pages.ficha.admin_index');
+        return view('pages.ficha.adminindex')->withFichas(Ficha::all());
     }
 
     /**
