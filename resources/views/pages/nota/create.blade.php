@@ -39,7 +39,7 @@
                             </td>
                             @foreach($variables as $key2=>$variable)
                                 <td>
-                                    <div class="form-group">
+                                    <div class="form-group mar-no pad-no">
                                         <input type="text" class="form-control" value="0"
                                                name="notas[{{$key}}][notas][{{$key2}}][valor]"
                                                placeholder="">
