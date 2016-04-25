@@ -3,7 +3,7 @@
 
 {{--Cabecera--}}
 @section('title')
-    <h1 class="page-header text-overflow">Registrar nueva ficha</h1>
+    <h1 class="page-header text-overflow">Registrar silabo</h1>
 @endsection
 @section('breadcrumb')
     <li><a href="{{url('/')}}">Inicio</a></li>

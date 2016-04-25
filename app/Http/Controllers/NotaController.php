@@ -1,0 +1,130 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Alumno;
+use App\CursoProgramado;
+use App\Formula;
+use App\Nota;
+use App\Rendimiento;
+use Illuminate\Http\Request;
+
+use App\Http\Requests;
+
+class NotaController extends Controller
+{
+    /**
+     * Display a listing of the resource.
+     *
+     * @return \Illuminate\Http\Response
+     */
+    public function index()
+    {
+        $cursos = user()->cursoprogramado(config('settings')->semestre)->get();
+        $semestres = user()->cursoprogramado()->select('Semestre')->orderBy('Semestre', 'desc')->distinct()->get()->lists('Semestre');
+        $cursos->map(function ($curso, $key) {
+            return [
+                $curso->escuela_id = $curso->Escuela,
+                $curso->nombre_docente = $curso->Nombredocente,
+                $curso->nombre_escuela = $curso->escuela->nombre,
+                $curso->nombre_curso = $curso->datoscurso->Nombre,
+                $curso->curricula = $curso->Curricula,
+                $curso->curso = trim($curso->Curso),
+                $curso->docente = $curso->Trabajador,
+                $curso->seccion = $curso->Seccion,
+                $curso->curso_programado_id = $curso->CursoProgramado
+            ];
+        });
+        return view('pages.nota.index', compact('cursos', 'semestres'));
+    }
+
+    /**
+     * Show the form for creating a new resource.
+     *
+     * @param Request $request
+     * @return \Illuminate\Http\Response
+     */
+    public function create(Request $request)
+    {
+        $curso = CursoProgramado::findOrFail($request->get('curso'));
+        $semestre = $request->get('semestre');
+        $alumnos = Rendimiento::select('Alumno')->where([
+            'Curso' => $curso->Curso, 'Escuela' => $curso->Escuela, 'Curricula' => $curso->Curricula, 'Semestre' => $semestre,
+            'TipoAprobado' => 'M'
+        ])->lists('Alumno');
+
+        $alumnos = Alumno::whereIn('Alumno', $alumnos)->get();
+        // dd($alumnos);
+        $variables = Formula::where('curso_programado_id', $request->get('curso'))->get();
+        // dd($variables);
+        return view('pages.nota.create', compact('curso', 'semestre', 'variables', 'alumnos'));
+    }
+
+    /**
+     * Store a newly created resource in storage.
+     *
+     * @param  \Illuminate\Http\Request $request
+     * @return \Illuminate\Http\Response
+     */
+    public function store(Request $request)
+    {
+        //dd($request->all());
+        foreach ($request->get('notas') as $detalle) {
+
+            foreach ($detalle['notas'] as $nota) {
+                Nota::create([
+                    'alumno' => $detalle['alumno'],
+                    'formula_id' => $nota['formula_id'],
+                    'valor' => $nota['valor']
+                ]);
+            }
+        }
+
+        return redirect(route('nota.index'));
+    }
+
+    /**
+     * Display the specified resource.
+     *
+     * @param  int $id
+     * @return \Illuminate\Http\Response
+     */
+    public function show($id)
+    {
+        //
+    }
+
+    /**
+     * Show the form for editing the specified resource.
+     *
+     * @param  int $id
+     * @return \Illuminate\Http\Response
+     */
+    public function edit($id)
+    {
+        //
+    }
+
+    /**
+     * Update the specified resource in storage.
+     *
+     * @param  \Illuminate\Http\Request $request
+     * @param  int $id
+     * @return \Illuminate\Http\Response
+     */
+    public function update(Request $request, $id)
+    {
+        //
+    }
+
+    /**
+     * Remove the specified resource from storage.
+     *
+     * @param  int $id
+     * @return \Illuminate\Http\Response
+     */
+    public function destroy($id)
+    {
+        //
+    }
+}

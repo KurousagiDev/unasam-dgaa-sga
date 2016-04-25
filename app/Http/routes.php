@@ -34,6 +34,15 @@ Route::group(['middleware' => ['web']], function () {
     Route::resource('docente', 'DocenteController');
 });
 
+/**
+ * Formulas y Notas
+ */
+
+Route::group(['middleware' => ['web']], function () {
+    Route::resource('formula', 'FormulaController');
+    Route::resource('nota', 'NotaController');
+});
+
 Route::group(['middleware' => ['web', 'auth:admin']], function () {
     Route::resource('semestre', 'SemestreController');
 });

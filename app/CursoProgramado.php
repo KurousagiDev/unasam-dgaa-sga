@@ -11,7 +11,8 @@ class CursoProgramado extends Model
     protected $primaryKey = 'CursoProgramado';
 
     protected $visible = [
-        'escuela_id', 'nombre_docente', 'nombre_curso', 'curricula', 'curso', 'nombre_escuela', 'docente', 'silabo', 'seccion'
+        'escuela_id', 'nombre_docente', 'nombre_curso', 'curricula', 'curso', 'nombre_escuela',
+        'docente', 'silabo', 'seccion', 'variables', 'curso_programado_id'
     ];
 
     public function datoscurso()
@@ -24,5 +25,10 @@ class CursoProgramado extends Model
     public function escuela()
     {
         return $this->hasOne(\App\Escuela::class, 'id', 'Escuela');
+    }
+
+    public function formula()
+    {
+        return $this->hasMany(\App\Formula::class, 'curso_programado_id', 'CursoProgramado');
     }
 }

@@ -22,4 +22,5 @@ class Rendimiento extends Model
             ->where('Escuela', $this->Escuela)
             ->where('Curricula', $this->Curricula);
     }
+
 }
