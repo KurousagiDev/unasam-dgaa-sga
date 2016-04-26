@@ -20,8 +20,8 @@
         <div class="panel-body">
             <form action="{{route('nota.store')}}" method="POST">
                 {{csrf_field()}}
-                <table class="table table-bordered table-hover">
-                    <thead>
+                <table class="table table-bordered table-hover table-striped">
+                    <thead class="bg-gray">
                     <tr>
                         <td>Alumno</td>
                         @foreach($variables as $variable)
@@ -40,9 +40,9 @@
                             @foreach($variables as $key2=>$variable)
                                 <td>
                                     <div class="form-group mar-no pad-no">
-                                        <input type="text" class="form-control" value="0"
+                                        <input type="number" class="form-control" value="0"
                                                name="notas[{{$key}}][notas][{{$key2}}][valor]"
-                                               placeholder="">
+                                               min="0" max="21" required>
                                     </div>
                                     <input type="hidden" value="{{$variable->id}}"
                                            name="notas[{{$key}}][notas][{{$key2}}][formula_id]">

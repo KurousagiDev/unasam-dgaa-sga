@@ -20,7 +20,7 @@
         <div class="panel-body">
             <div class="row">
                 <div class="col-md-4">
-                    <div class="form-group">
+                    <div class="input-group">
                         <label for="semestres" class="control-label">Semestre: </label>
                         <select class="form-control" id="semestres" v-model="semestre"
                                 v-on:change="showCursos(semestre)">
@@ -37,12 +37,18 @@
 
                     <div class="list-group">
                         <a v-for="curso in cursos" class="list-group-item" href="#" v-on:click='showFormula(curso)'>
-                            <span v-if="!curso.formula" class="badge badge-danger">Falta fórmula</span>
-                            <span v-if="curso.formula" class="badge badge-success">Correcto</span>
+                            <span v-if="curso.nuevo" class="badge badge-danger">Falta fórmula</span>
+                            <span v-if="!curso.nuevo" class="badge badge-success">Correcto</span>
                             @{{ curso.nombre_curso }} - Sección @{{ curso.seccion }}
                             <br>
                             @{{ curso.nombre_escuela }}
                         </a>
+                    </div>
+                    <div class="form-group pull-right">
+                        <button v-if="curso" class="btn btn-primary btn-labeled fa fa-save"
+                                v-on:click="guardarFormulas()">
+                            Guardar
+                        </button>
                     </div>
                 </div>
 
@@ -51,13 +57,18 @@
                         <h4 class="panel-title">@{{curso.nombre_escuela}}
                             <br>
                             <small>@{{ curso.nombre_curso }}</small>
+                            <button class="pull-right btn btn-default btn-hover-mint btn-labeled fa fa-plus"
+                                    v-on:click="addCriterio()">
+                                Agregar criterio
+                            </button>
                         </h4>
+
                     </div>
 
                     <div class="row">
                         <div class="col-md-12">
-                            <table class="table table-bordered">
-                                <thead>
+                            <table class="table table-bordered table-striped">
+                                <thead class="bg-gray-dark">
                                 <tr>
                                     <td>Variable</td>
                                     <td>Descripción</td>
@@ -70,7 +81,7 @@
                                     <td>
                                         <div class="form-group mar-no">
                                             <input type="text" class="form-control input-sm" v-model="variable.variable"
-                                                   placeholder="Variable">
+                                                   placeholder="Variable" maxlength="2">
                                         </div>
                                     </td>
                                     <td>
@@ -106,9 +117,6 @@
                     </div>
                 </div>
             </div>
-            <div class="row">
-                <pre>@{{ $data  | json }}</pre>
-            </div>
         </div>
     </div>
 @endsection
@@ -139,9 +147,11 @@
                             {variable: 'EF', descripcion: 'Examen final', peso: 2},
                             {variable: 'PP', descripcion: 'Promedio de prácticas', peso: 1},
                             {variable: 'PT', descripcion: 'Promedio de trabajos', peso: 1}
-                        ]
+                        ];
+                        this.cursos[curso].nuevo = true;
                     }
                 }
+                this.showFormula(this.cursos[0]);
             },
             methods: {
                 showCursos: function (semestre) {
@@ -160,6 +170,7 @@
                                 ]
                             }
                         }
+                        this.showFormula(this.cursos[0]);
                     });
                 },
                 showFormula: function (curso) {
@@ -172,6 +183,17 @@
                 },
                 tieneVariables: function (curso) {
                     return !this.cursos[curso].variables || this.cursos[curso].variables.length == 0;
+                },
+                guardarFormulas: function () {
+                    this.$http.post('/formula', {
+                        curso_programado_id: this.curso.curso_programado_id,
+                        variables: this.curso.variables
+                    }).then(function () {
+                        this.curso.nuevo = false;
+                    });
+                },
+                addCriterio: function () {
+                    this.variables.push({});
                 }
             }
         });

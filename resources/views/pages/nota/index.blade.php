@@ -37,8 +37,10 @@
 
                         <div class="list-group">
                             <a v-for="curso in cursos" class="list-group-item" href="#" v-on:click='showFormula(curso)'>
-                                <span v-if="!curso.formula" class="badge badge-danger">Falta fórmula</span>
-                                <span v-if="curso.formula" class="badge badge-success">Correcto</span>
+                                <span v-if="!curso.notas.length > 0" class="badge badge-danger">Faltan notas</span>
+                                <span v-if="!curso.variables.length > 0"
+                                      class="badge badge-warning">Falta fórmula</span>
+                                <span v-else class="badge badge-success">Notas ingresadas</span>
                                 @{{ curso.nombre_curso }} - Sección @{{ curso.seccion }}
                                 <br>
                                 @{{ curso.nombre_escuela }}
@@ -48,19 +50,40 @@
 
                     <div class="col-md-8" v-if="curso">
                         <div class="row">
-                            <h4 class="panel-title">@{{curso.nombre_escuela}}
-                                <br>
-                                <small>@{{ curso.nombre_curso }}</small>
-                            </h4>
-                        </div>
-                        <div class="row">
                             <form action="{{route('nota.create')}}">
                                 <input type="hidden" v-model="curso.curso_programado_id" name="curso">
                                 <input type="hidden" v-model="semestre" name="semestre">
-                                <button type="submit" class="btn btn-success btn-labeled fa fa-external-link">
-                                    Ingresar notas
-                                </button>
+                                <h4 class="panel-title">@{{curso.nombre_escuela}}
+                                    <br>
+                                    <small>@{{ curso.nombre_curso }}</small>
+                                    <button type="submit"
+                                            class=" pull-right btn btn-success btn-labeled fa fa-external-link">
+                                        Ingresar notas
+                                    </button>
+                                </h4>
                             </form>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <table v-show="curso.notas.length > 0" width="100%"
+                                       class="table table-striped table-hover table-bordered">
+                                    <thead>
+                                    <tr>
+                                        <th class="25%">Alumno</th>
+                                        <th class="text-center"
+                                            v-for="variable in curso.variables">@{{ variable.variable }}</th>
+                                        <th class="text-center">Promedio</th>
+                                    </tr>
+                                    </thead>
+                                    <tbody>
+                                    <tr v-for="grupo in curso.notas">
+                                        <td>@{{ grupo.alumno.id }}</td>
+                                        <td v-for="nota in grupo">@{{ nota.valor }}</td>
+                                        <td></td>
+                                    </tr>
+                                    </tbody>
+                                </table>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -97,6 +120,10 @@
                     });
                 },
                 showFormula: function (curso) {
+                    if (!curso.variables.length > 0) {
+                        this.notify('warning', 'Cuidado', 'Falta ingresar la fórmula de este curso');
+                        return;
+                    }
                     this.curso = curso;
                 }
             }

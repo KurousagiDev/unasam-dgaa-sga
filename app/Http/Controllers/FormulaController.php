@@ -53,7 +53,14 @@ class FormulaController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        foreach ($request->get('variables') as $variable) {
+            Formula::create([
+                'curso_programado_id' => $request->get('curso_programado_id'),
+                'variable' => $variable['variable'],
+                'peso' => $variable['peso'],
+                'descripcion' => $variable['descripcion']
+            ]);
+        }
     }
 
     /**

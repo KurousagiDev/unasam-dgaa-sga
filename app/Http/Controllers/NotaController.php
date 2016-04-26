@@ -32,9 +32,15 @@ class NotaController extends Controller
                 $curso->curso = trim($curso->Curso),
                 $curso->docente = $curso->Trabajador,
                 $curso->seccion = $curso->Seccion,
-                $curso->curso_programado_id = $curso->CursoProgramado
+                $curso->curso_programado_id = $curso->CursoProgramado,
+                $curso->variables = Formula::where('curso_programado_id', $curso->CursoProgramado)->get(),
+                $curso->notas = Nota::with('formula.cursoprogramado', 'alumno')
+                        ->whereIn('formula_id', Formula::where('curso_programado_id', $curso->CursoProgramado)
+                        ->lists('id'))->get()->chunk($curso->variables->count()>0?$curso->variables->count():1)
             ];
         });
+
+
         return view('pages.nota.index', compact('cursos', 'semestres'));
     }
 
@@ -68,7 +74,6 @@ class NotaController extends Controller
      */
     public function store(Request $request)
     {
-        //dd($request->all());
         foreach ($request->get('notas') as $detalle) {
 
             foreach ($detalle['notas'] as $nota) {
