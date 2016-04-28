@@ -60,12 +60,12 @@ class NotaController extends Controller
         ])->lists('Alumno');
 
         $alumnos = Alumno::whereIn('Alumno', $alumnos)->get();
-        //dd($alumnos);
+
         $variables = Formula::where('curso_programado_id', $request->get('curso'))->where('variable_id', 0)->get();
         $variables->map(function ($variable) {
             $variable->detalles = Formula::where('variable_id', $variable->id)->where('tipo', 1)->get();
         });
-        //dd($variables);
+
 
         $notas = collect([]);
         foreach ($alumnos as $alumno) {
