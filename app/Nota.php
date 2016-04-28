@@ -10,6 +10,10 @@ class Nota extends Model
         'alumno', 'valor', 'formula_id'
     ];
 
+    protected $casts = [
+        'nombre_alumno' => 'string'
+    ];
+
     public function formula()
     {
         return $this->belongsTo(\App\Formula::class);

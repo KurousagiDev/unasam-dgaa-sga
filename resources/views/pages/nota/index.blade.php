@@ -40,7 +40,7 @@
                                 <span v-if="!curso.notas.length > 0" class="badge badge-danger">Faltan notas</span>
                                 <span v-if="!curso.variables.length > 0"
                                       class="badge badge-warning">Falta fórmula</span>
-                                <span v-else class="badge badge-success">Notas ingresadas</span>
+                                <span v-if="curso.notas.length > 0" class="badge badge-success">Notas ingresadas</span>
                                 @{{ curso.nombre_curso }} - Sección @{{ curso.seccion }}
                                 <br>
                                 @{{ curso.nombre_escuela }}
@@ -50,18 +50,25 @@
 
                     <div class="col-md-8" v-if="curso">
                         <div class="row">
-                            <form action="{{route('nota.create')}}">
-                                <input type="hidden" v-model="curso.curso_programado_id" name="curso">
-                                <input type="hidden" v-model="semestre" name="semestre">
                                 <h4 class="panel-title">@{{curso.nombre_escuela}}
                                     <br>
                                     <small>@{{ curso.nombre_curso }}</small>
-                                    <button type="submit"
-                                            class=" pull-right btn btn-success btn-labeled fa fa-external-link">
-                                        Ingresar notas
-                                    </button>
                                 </h4>
-                            </form>
+                                <form action="{{route('nota.create')}}">
+                                    <input type="hidden" v-model="curso.curso_programado_id" name="curso">
+                                    <input type="hidden" v-model="semestre" name="semestre">
+                                    <div class="col-md-12">
+                                        <button type="submit"
+                                                class="btn btn-success btn-labeled fa fa-edit">
+                                            Ingresar notas
+                                        </button>
+                                        <a :href="'nota/' + curso.curso_programado_id"
+                                           class="btn btn-mint btn-labeled fa fa-external-link">
+                                            Ver registro
+                                        </a>
+                                    </div>
+
+                                </form>
                         </div>
                         <div class="row">
                             <div class="col-md-12">
@@ -87,9 +94,7 @@
                         </div>
                     </div>
                 </div>
-                <div class="row">
-                    <pre>@{{ $data  | json }}</pre>
-                </div>
+
             </div>
         </div>
     </div>

@@ -29,18 +29,21 @@ class FormulaController extends Controller
         $cursos = user()->cursoprogramado(config('settings')->semestre)->get();
         $semestres = user()->cursoprogramado()->select('Semestre')->orderBy('Semestre', 'desc')->distinct()->get()->lists('Semestre');
         $cursos->map(function ($curso, $key) {
-            return [
-                $curso->escuela_id = $curso->Escuela,
-                $curso->nombre_docente = $curso->Nombredocente,
-                $curso->nombre_escuela = $curso->escuela->nombre,
-                $curso->nombre_curso = $curso->datoscurso->Nombre,
-                $curso->curricula = $curso->Curricula,
-                $curso->curso = trim($curso->Curso),
-                $curso->docente = $curso->Trabajador,
-                $curso->seccion = $curso->Seccion,
-                $curso->curso_programado_id = $curso->CursoProgramado,
-                $curso->variables = Formula::where('curso_programado_id', $curso->CursoProgramado)->get()
-            ];
+            $curso->escuela_id = $curso->Escuela;
+            $curso->nombre_docente = $curso->Nombredocente;
+            $curso->nombre_escuela = $curso->escuela->nombre;
+            $curso->nombre_curso = $curso->datoscurso->Nombre;
+            $curso->curricula = $curso->Curricula;
+            $curso->curso = trim($curso->Curso);
+            $curso->docente = $curso->Trabajador;
+            $curso->seccion = $curso->Seccion;
+            $curso->curso_programado_id = $curso->CursoProgramado;
+            $curso->variables = Formula::where('curso_programado_id', $curso->CursoProgramado)->where('tipo', 0)->get();
+            $curso->variables->map(function ($variable) {
+                $variable->detalles = Formula::where('variable_id', $variable->id)->where('tipo', 1)->get();
+                $variable->visible = 0;
+            });
+            return $curso;
         });
         return view('pages.formula.create', compact('cursos', 'semestres'));
     }
@@ -53,14 +56,34 @@ class FormulaController extends Controller
      */
     public function store(Request $request)
     {
+        Formula::where('curso_programado_id', $request->get('curso_programado_id'))->delete();
+
         foreach ($request->get('variables') as $variable) {
-            Formula::create([
+            $formula = Formula::create([
                 'curso_programado_id' => $request->get('curso_programado_id'),
                 'variable' => $variable['variable'],
                 'peso' => $variable['peso'],
-                'descripcion' => $variable['descripcion']
+                'descripcion' => $variable['descripcion'],
+                'tipo' => !$variable['detalles'] ? 1 : 0,
+                'variable_id' => 0
             ]);
+            $peso = 0;
+            foreach ($variable['detalles'] as $detalle) {
+                $peso = $peso + $detalle['peso'];
+            }
+            foreach ($variable['detalles'] as $detalle) {
+                Formula::create([
+                    'curso_programado_id' => $request->get('curso_programado_id'),
+                    'variable' => $detalle['variable'],
+                    'peso' => $detalle['peso'] * $formula->peso / $peso,
+                    'descripcion' => $detalle['descripcion'],
+                    'tipo' => 1,
+                    'variable_id' => $formula->id
+                ]);
+            }
         }
+
+        return response(['message' => 'Formula agregada'], 200);
     }
 
     /**

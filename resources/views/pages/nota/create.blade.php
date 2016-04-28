@@ -18,45 +18,52 @@
             </h3>
         </div>
         <div class="panel-body">
-            <form action="{{route('nota.store')}}" method="POST">
+            <form action="{{route('nota.store')}}" method="POST" v-ajax complete="Completado">
                 {{csrf_field()}}
-                <table class="table table-bordered table-hover table-striped">
-                    <thead class="bg-gray">
-                    <tr>
-                        <td>Alumno</td>
-                        @foreach($variables as $variable)
-                            <td>{{$variable->descripcion}}</td>
-                        @endforeach
+                <input type="hidden" id="variables" value="{{$variables}}">
+                <input type="hidden" id="alumnos" value="{{$alumnos}}">
+                <input type="hidden" id="notas" value="{{$notas}}">
+                <table class="table table-bordered table-hover">
+                    <thead>
+                    <tr class="text-bold">
+                        <td width="25%">Alumno</td>
+                        <template v-for="variable in variables">
+                            <td v-for="detalle in variable.detalles">@{{detalle.variable}}</td>
+                            <td>@{{variable.descripcion}}</td>
+                        </template>
+                        <td>Promedio final</td>
                     </tr>
                     </thead>
                     <tbody>
-
-                    @foreach($alumnos as $key=>$alumno)
-                        <tr>
-                            <td>
-                                {{$alumno->NombreCompleto}}
-                                <input type="hidden" value="{{$alumno->id}}" name="notas[{{$key}}][alumno]">
-                            </td>
-                            @foreach($variables as $key2=>$variable)
-                                <td>
-                                    <div class="form-group mar-no pad-no">
-                                        <input type="number" class="form-control" value="0"
-                                               name="notas[{{$key}}][notas][{{$key2}}][valor]"
-                                               min="0" max="21" required>
+                    <template v-for="nota in notas">
+                        <tr :class="{'success': getPromedioFinal(nota)>=11}">
+                            <td>@{{ nota.nombre_alumno }}</td>
+                            <template v-for="variable in nota.variables">
+                                <td v-for="detalle in variable.detalles" width="8%">
+                                    <div class="form-group mar-no" v-if="detalle.tipo == 1">
+                                        <input type="number" class="form-control" v-model="detalle.valor" value="0"
+                                               :placeholder="detalle.descripcion" min="0" max="20" required>
                                     </div>
-                                    <input type="hidden" value="{{$variable->id}}"
-                                           name="notas[{{$key}}][notas][{{$key2}}][formula_id]">
                                 </td>
-                            @endforeach
+                                <td>
+                                    <div class="form-group  mar-no" v-if="variable.tipo == 1">
+                                        <input type="number" class="form-control" v-model="variable.valor" value="0"
+                                               :placeholder="variable.descripcion" min="0" max="20" required>
+                                    </div>
+                                    <p v-else class="text-right text-bold">
+                                        @{{ promedioVariable(variable.detalles).toFixed(2) }}
+                                    </p>
+                                </td>
+                            </template>
+                            <td class="bg-gray">
+                                <p class="text-right text-bold"> @{{ getPromedioFinal(nota).toFixed(2) }}</p>
+                            </td>
                         </tr>
-                    @endforeach
+                    </template>
                     </tbody>
-
                 </table>
-                <button type="submit" class="btn btn-primary btn-labeled fa fa-save">Guardar</button>
-            <pre>
-                @{{ $data | json }}
-            </pre>
+                <button type="submit" class="btn btn-primary btn-labeled fa fa-save" v-on:click="saveNotas()">Guardar
+                </button>
             </form>
         </div>
     </div>
@@ -68,7 +75,43 @@
     <script>
         new Vue({
             el: '#app',
-            data: {}
+            data: {
+                variables: [],
+                alumnos: [],
+                notas: []
+            },
+            ready: function () {
+                this.variables = JSON.parse($('#variables').val());
+                this.alumnos = JSON.parse($('#alumnos').val());
+                this.notas = JSON.parse($('#notas').val());
+            },
+            methods: {
+                promedioVariable: function (variable) {
+                    var peso = 0;
+                    var valor = 0;
+                    for (var i in variable) {
+                        peso = parseFloat(variable[i].peso) + peso;
+                        valor = valor + (variable[i].peso * variable[i].valor)
+                    }
+                    return valor / peso;
+                },
+                getPromedioFinal: function (nota) {
+                    var variables = nota.variables;
+                    for (var i in nota.variables) {
+                        // console.log(promedioVariable(variables[i].detalles));
+                        if (variables[i].tipo == 1) {
+                        }
+                        else {
+                            variables[i].valor = this.promedioVariable(variables[i].detalles);
+                        }
+                    }
+                    return this.promedioVariable(nota.variables);
+                },
+                saveNotas: function () {
+
+                }
+            }
+
         });
     </script>
 @endsection

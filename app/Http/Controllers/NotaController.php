@@ -35,8 +35,8 @@ class NotaController extends Controller
                 $curso->curso_programado_id = $curso->CursoProgramado,
                 $curso->variables = Formula::where('curso_programado_id', $curso->CursoProgramado)->get(),
                 $curso->notas = Nota::with('formula.cursoprogramado', 'alumno')
-                        ->whereIn('formula_id', Formula::where('curso_programado_id', $curso->CursoProgramado)
-                        ->lists('id'))->get()->chunk($curso->variables->count()>0?$curso->variables->count():1)
+                    ->whereIn('formula_id', Formula::where('curso_programado_id', $curso->CursoProgramado)
+                        ->lists('id'))->get()->chunk($curso->variables->count() > 0 ? $curso->variables->count() : 1)
             ];
         });
 
@@ -60,10 +60,27 @@ class NotaController extends Controller
         ])->lists('Alumno');
 
         $alumnos = Alumno::whereIn('Alumno', $alumnos)->get();
-        // dd($alumnos);
-        $variables = Formula::where('curso_programado_id', $request->get('curso'))->get();
-        // dd($variables);
-        return view('pages.nota.create', compact('curso', 'semestre', 'variables', 'alumnos'));
+        //dd($alumnos);
+        $variables = Formula::where('curso_programado_id', $request->get('curso'))->where('variable_id', 0)->get();
+        $variables->map(function ($variable) {
+            $variable->detalles = Formula::where('variable_id', $variable->id)->where('tipo', 1)->get();
+        });
+        //dd($variables);
+
+        $notas = collect([]);
+        foreach ($alumnos as $alumno) {
+            $nota = new Nota;
+            $nota->alumno = $alumno->id;
+            $nota->nombre_alumno = $alumno->NombreCompleto;
+            $nota->variables = collect([]);
+            foreach ($variables as $variable) {
+                $nota->variables->push($variable);
+            }
+            $notas->push($nota);
+        }
+
+        //  dd(json_encode($notas));
+        return view('pages.nota.create', compact('curso', 'semestre', 'variables', 'alumnos', 'notas'));
     }
 
     /**
@@ -74,14 +91,23 @@ class NotaController extends Controller
      */
     public function store(Request $request)
     {
-        foreach ($request->get('notas') as $detalle) {
-
-            foreach ($detalle['notas'] as $nota) {
-                Nota::create([
-                    'alumno' => $detalle['alumno'],
-                    'formula_id' => $nota['formula_id'],
-                    'valor' => $nota['valor']
-                ]);
+        //  dd($request->all());
+        foreach ($request->get('notas') as $variables) {
+            foreach ($variables['variables'] as $variable) {
+                if ($variable['tipo'] == 1) {
+                    Nota::create([
+                        'alumno' =>$variables['alumno'],
+                        'formula_id' => $variable['id'],
+                        'valor' => $variable['valor']
+                    ]);
+                }
+                foreach ($variable['detalles'] as $nota) {
+                    Nota::create([
+                        'alumno' => $variables['alumno'],
+                        'formula_id' => $nota['id'],
+                        'valor' => $nota['valor']
+                    ]);
+                }
             }
         }
 

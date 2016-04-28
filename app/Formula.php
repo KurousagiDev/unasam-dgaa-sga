@@ -7,7 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 class Formula extends Model
 {
     protected $fillable = [
-        'curso_programado_id', 'variable', 'peso', 'descripcion'
+        'curso_programado_id', 'variable', 'peso', 'descripcion', 'tipo', 'variable_id'
     ];
 
     public function cursoprogramado()
