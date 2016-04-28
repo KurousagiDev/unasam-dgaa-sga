@@ -45,7 +45,7 @@
                                                :placeholder="detalle.descripcion" min="0" max="20" required>
                                     </div>
                                 </td>
-                                <td>
+                                <td class="bg-gray-light">
                                     <div class="form-group  mar-no" v-if="variable.tipo == 1">
                                         <input type="number" class="form-control" v-model="variable.valor" value="0"
                                                :placeholder="variable.descripcion" min="0" max="20" required>

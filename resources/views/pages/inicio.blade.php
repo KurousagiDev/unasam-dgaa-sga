@@ -14,6 +14,10 @@
         @if(guard()=='admin')
             @include('home.admin')
         @endif
+
+        @if(guard()=='docente')
+            @include('home.docente')
+        @endif
     </div>
 @endsection
 @section('js')

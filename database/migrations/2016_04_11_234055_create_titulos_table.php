@@ -14,7 +14,7 @@ class CreateTitulosTable extends Migration
     {
         Schema::create('docente_titulos', function (Blueprint $table) {
             $table->increments('id');
-            $table->enum('nivel', ['Maestría', 'Doctorado', 'PostDoctorado']);
+            $table->enum('nivel', ['Maestría', 'Doctorado', 'PostDoc']);
             $table->boolean('estudios_concluidos');
             $table->boolean('graduado');
             $table->string('titulo');

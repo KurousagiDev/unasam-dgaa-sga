@@ -2,7 +2,7 @@
 <hr>
 <div class="row">
     <div class="col-md-4">
-        <div class="form-group" :class="{'has-error': !docente.ApellidoPaterno}">
+        <div class="form-group" :class="{'has-error': !docente.apellido_paterno}">
             <label for="docente_ApellidoPaterno" class="control-label">Apellido Paterno</label>
             <input type="text" class="form-control" id="docente_ApellidoPaterno"
                    name="docente_ApellidoPaterno" v-model="docente.apellido_paterno"
@@ -10,7 +10,7 @@
         </div>
     </div>
     <div class="col-md-4">
-        <div class="form-group" :class="{'has-error': !docente.ApellidoMaterno}">
+        <div class="form-group" :class="{'has-error': !docente.apellido_materno}">
             <label for="docente_ApellidoMaterno" class="control-label">Apellido Materno</label>
             <input type="text" class="form-control" id="docente_ApellidoMaterno"
                    name="docente_ApellidoMaterno" v-model="docente.apellido_materno"
@@ -18,7 +18,7 @@
         </div>
     </div>
     <div class="col-md-4">
-        <div class="form-group" :class="{'has-error': !docente.Nombre}">
+        <div class="form-group" :class="{'has-error': !docente.nombres}">
             <label for="docente_Nombre" class="control-label">Nombre</label>
             <input type="text" class="form-control" id="docente_Nombre" name="docente_Nombre"
                    v-model="docente.nombres" placeholder="Nombre" value="{{$docente->Nombre}}">
@@ -27,7 +27,7 @@
 </div>
 <div class="row">
     <div class="col-md-3">
-        <div class="form-group" :class="{'has-error': !docente.Dni}">
+        <div class="form-group" :class="{'has-error': !docente.dni}">
             <label for="docente_Dni" class="control-label">Dni</label>
             <input type="text" class="form-control" id="docente_Dni" name="docente_Dni"
                    v-model="docente.dni"
@@ -35,21 +35,21 @@
         </div>
     </div>
     <div class="col-md-3">
-        <div class="form-group" :class="{'has-error': !docente.Email}">
+        <div class="form-group" :class="{'has-error': !docente.email}">
             <label for="docente_Email" class="control-label">Email</label>
             <input type="email" class="form-control" id="docente_Email" name="docente_Email"
                    v-model="docente.email" placeholder="Email" value="{{$docente->Email}}">
         </div>
     </div>
     <div class="col-md-3">
-        <div class="form-group" :class="{'has-error': !docente.Telefono}">
+        <div class="form-group" :class="{'has-error': !docente.telefono}">
             <label for="docente_Telefono" class="control-label">Telefono</label>
             <input type="text" class="form-control" id="docente_Telefono" name="docente_Telefono"
                    v-model="docente.telefono" placeholder="Telefono" value="{{$docente->Telefono}}">
         </div>
     </div>
     <div class="col-md-3">
-        <div class="form-group" :class="{'has-error': !docente.Celular}">
+        <div class="form-group" :class="{'has-error': !docente.celular}">
             <label for="docente_Celular" class="control-label">Celular</label>
             <input type="text" class="form-control" id="docente_Celular" name="docente_Celular"
                    v-model="docente.celular" placeholder="Celular" value="{{$docente->Celular}}">
@@ -66,7 +66,7 @@
         </div>
     </div>
     <div class="col-md-4">
-        <div class="form-group" :class="{'has-error': !docente.FechaNacimiento}">
+        <div class="form-group" :class="{'has-error': !docente.fecha_nacimiento}">
             <label for="docente_fechanacimiento" class="control-label">Fecha de Nacimiento</label>
             <input type="text" class="form-control" id="docente_fechanacimiento"
                    name="docente_fechanacimiento"

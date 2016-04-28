@@ -1,0 +1,59 @@
+<div class="col-md-6 col-lg-6">
+    <div class="panel media pad-all">
+        <div class="media-left">
+            <a href="{{route('docente.create')}}">
+				<span class="icon-wrap icon-wrap-sm icon-bar bg-purple">
+					<i class="fa fa-edit fa-2x"></i>
+				</span>
+            </a>
+        </div>
+        <div class="media-body">
+            <p class="text-2x mar-no text-thin">Registrar nueva ficha de datos</p>
+        </div>
+    </div>
+</div>
+
+<div class="col-md-6 col-lg-6">
+    <div class="panel media pad-all">
+        <div class="media-left">
+            <a href="{{route('silabo.create')}}">
+				<span class="icon-wrap icon-wrap-sm icon-bar bg-info">
+					<i class="fa fa-file-pdf-o fa-2x"></i>
+				</span>
+            </a>
+        </div>
+        <div class="media-body">
+            <p class="text-2x mar-no text-thin">Subir mis sílabos</p>
+        </div>
+    </div>
+</div>
+
+<div class="col-md-6 col-lg-6">
+    <div class="panel media pad-all">
+        <div class="media-left">
+            <a href="{{route('formula.create')}}">
+				<span class="icon-wrap icon-wrap-sm icon-bar bg-mint">
+					<i class="fa fa-subscript fa-2x"></i>
+				</span>
+            </a>
+        </div>
+        <div class="media-body">
+            <p class="text-2x mar-no text-thin">Ingresar mis fórmulas de evaluación</p>
+        </div>
+    </div>
+</div>
+
+<div class="col-md-6 col-lg-6">
+    <div class="panel media pad-all">
+        <div class="media-left">
+            <a href="{{route('nota.index')}}">
+				<span class="icon-wrap icon-wrap-sm icon-bar bg-warning">
+					<i class="fa fa-sort-numeric-desc fa-2x"></i>
+				</span>
+            </a>
+        </div>
+        <div class="media-body">
+            <p class="text-2x mar-no text-thin">Ingreso de notas</p>
+        </div>
+    </div>
+</div>

@@ -38,7 +38,7 @@ class FormulaController extends Controller
             $curso->docente = $curso->Trabajador;
             $curso->seccion = $curso->Seccion;
             $curso->curso_programado_id = $curso->CursoProgramado;
-            $curso->variables = Formula::where('curso_programado_id', $curso->CursoProgramado)->where('tipo', 0)->get();
+            $curso->variables = Formula::where('curso_programado_id', $curso->CursoProgramado)->where('variable_id', 0)->get();
             $curso->variables->map(function ($variable) {
                 $variable->detalles = Formula::where('variable_id', $variable->id)->where('tipo', 1)->get();
                 $variable->visible = 0;
