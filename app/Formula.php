@@ -14,4 +14,9 @@ class Formula extends Model
     {
         return $this->belongsTo(\App\CursoProgramado::class, 'curso_programado_id', 'CursoProgramado');
     }
+
+    public function notas()
+    {
+        return $this->hasMany(\App\Nota::class);
+    }
 }

@@ -96,7 +96,7 @@ class NotaController extends Controller
             foreach ($variables['variables'] as $variable) {
                 if ($variable['tipo'] == 1) {
                     Nota::create([
-                        'alumno' =>$variables['alumno'],
+                        'alumno' => $variables['alumno'],
                         'formula_id' => $variable['id'],
                         'valor' => $variable['valor']
                     ]);
@@ -117,12 +117,39 @@ class NotaController extends Controller
     /**
      * Display the specified resource.
      *
-     * @param  int $id
+     * @param  int $curso
      * @return \Illuminate\Http\Response
      */
-    public function show($id)
+    public function show($curso)
     {
-        //
+        $curso_programado = CursoProgramado::find($curso);
+        $formulas = Formula::where('curso_programado_id', $curso)->lists('id');
+        $alumnos = Nota::whereIn('formula_id', $formulas)->select('alumno')->distinct()->lists('alumno');
+        $alumnos = Alumno::whereIn('Alumno', $alumnos)->get();
+        $variables = Formula::where('curso_programado_id', $curso)->get();
+        $variables->map(function ($variable) {
+            $variable->detalles = Formula::where('variable_id', $variable->id)->where('tipo', 1)->get();
+        });
+        // dd($alumnos);
+        $notas = collect([]);
+        foreach ($alumnos as $alumno) {
+            $nota = new Nota;
+            $nota->alumno = $alumno->id;
+            $nota->nombre_alumno = $alumno->NombreCompleto;
+            $nota->variables = collect([]);
+            foreach ($variables as $variable) {
+                if ($variable->tipo == '1') {
+                    $variable->valor = Nota::where('alumno', $alumno->id)->where('formula_id', $variable->id)->first();
+                }
+                $nota->variables->push($variable);
+            }
+            $notas->push($nota);
+        }
+
+        dd($notas);
+
+
+        dd($alumnos);
     }
 
     /**
@@ -131,7 +158,8 @@ class NotaController extends Controller
      * @param  int $id
      * @return \Illuminate\Http\Response
      */
-    public function edit($id)
+    public
+    function edit($id)
     {
         //
     }
@@ -143,7 +171,8 @@ class NotaController extends Controller
      * @param  int $id
      * @return \Illuminate\Http\Response
      */
-    public function update(Request $request, $id)
+    public
+    function update(Request $request, $id)
     {
         //
     }
@@ -154,7 +183,8 @@ class NotaController extends Controller
      * @param  int $id
      * @return \Illuminate\Http\Response
      */
-    public function destroy($id)
+    public
+    function destroy($id)
     {
         //
     }

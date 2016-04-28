@@ -164,6 +164,12 @@ return [
         App\Providers\RouteServiceProvider::class,
         App\Providers\SettingsServiceProvider::class,
 
+        /**
+         * Custom Providers...
+         */
+
+        Reportico\Reportico\ReporticoServiceProvider::class
+
 
     ],
 
@@ -216,6 +222,7 @@ return [
          */
         'Carbon' => Carbon\Carbon::class,
         'Notifynder' => Fenos\Notifynder\Facades\Notifynder::class,
+
     ],
 
 ];

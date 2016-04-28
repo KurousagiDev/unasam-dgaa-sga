@@ -67,30 +67,7 @@
                                             Ver registro
                                         </a>
                                     </div>
-
                                 </form>
-                        </div>
-                        <div class="row">
-                            <div class="col-md-12">
-                                <table v-show="curso.notas.length > 0" width="100%"
-                                       class="table table-striped table-hover table-bordered">
-                                    <thead>
-                                    <tr>
-                                        <th class="25%">Alumno</th>
-                                        <th class="text-center"
-                                            v-for="variable in curso.variables">@{{ variable.variable }}</th>
-                                        <th class="text-center">Promedio</th>
-                                    </tr>
-                                    </thead>
-                                    <tbody>
-                                    <tr v-for="grupo in curso.notas">
-                                        <td>@{{ grupo.alumno.id }}</td>
-                                        <td v-for="nota in grupo">@{{ nota.valor }}</td>
-                                        <td></td>
-                                    </tr>
-                                    </tbody>
-                                </table>
-                            </div>
                         </div>
                     </div>
                 </div>
