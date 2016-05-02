@@ -91,7 +91,32 @@ class NotaController extends Controller
      */
     public function store(Request $request)
     {
-        //  dd($request->all());
+/*
+        $notas = $request->get('notas');
+        $curso = $request->get('variables')[0]['curso_programado_id'];
+
+        foreach ($notas as $key => $nota) {
+
+            $notas[$key] = array_except($nota, ['nombre_alumno']);
+
+            foreach ($notas[$key]['variables'] as $key2 => $variable) {
+                $notas[$key]['variables'][$key2] = array_except($variable, ['curso_programado_id', 'tipo', 'variable_id', 'descripcion']);
+                foreach ($notas[$key]['variables'][$key2]['detalles'] as $key3 => $detalle) {
+                    $notas[$key]['variables'][$key2]['detalles'][$key3] = array_except($detalle, ['curso_programado_id', 'tipo', 'variable_id', 'descripcion']);
+                }
+            }
+
+            $nota = New Nota;
+            Nota::create([
+                'alumno' => $notas[$key]['alumno'],
+                'valor' => json_encode($notas[$key]['variables']),
+                'curso_programado_id' => $curso
+            ]);
+        }
+
+        dd(json_encode($notas));
+*/
+
         foreach ($request->get('notas') as $variables) {
             foreach ($variables['variables'] as $variable) {
                 if ($variable['tipo'] == 1) {
@@ -146,10 +171,6 @@ class NotaController extends Controller
             $notas->push($nota);
         }
 
-        dd($notas);
-
-
-        dd($alumnos);
     }
 
     /**
@@ -158,8 +179,7 @@ class NotaController extends Controller
      * @param  int $id
      * @return \Illuminate\Http\Response
      */
-    public
-    function edit($id)
+    public function edit($id)
     {
         //
     }
@@ -171,8 +191,7 @@ class NotaController extends Controller
      * @param  int $id
      * @return \Illuminate\Http\Response
      */
-    public
-    function update(Request $request, $id)
+    public function update(Request $request, $id)
     {
         //
     }
@@ -183,8 +202,7 @@ class NotaController extends Controller
      * @param  int $id
      * @return \Illuminate\Http\Response
      */
-    public
-    function destroy($id)
+    public function destroy($id)
     {
         //
     }

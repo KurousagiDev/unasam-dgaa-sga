@@ -56,6 +56,13 @@ class FormulaController extends Controller
      */
     public function store(Request $request)
     {
+
+        $this->validate($request, [
+            'variables.*.peso' => 'required',
+            'variables.*.variable' => 'required',
+            'variables.*.descripcion' => 'required'
+        ]);
+
         Formula::where('curso_programado_id', $request->get('curso_programado_id'))->delete();
 
         foreach ($request->get('variables') as $variable) {

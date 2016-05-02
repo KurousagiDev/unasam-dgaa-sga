@@ -20,7 +20,7 @@
         <div class="panel-body">
             <div class="row">
                 <div class="col-md-4">
-                    <div class="input-group">
+                    <div class="form-group">
                         <label for="semestres" class="control-label">Semestre: </label>
                         <select class="form-control" id="semestres" v-model="semestre"
                                 v-on:change="showCursos(semestre)">
@@ -59,127 +59,128 @@
                             <br>
                             <small>@{{ curso.nombre_curso }}</small>
                             <button class="pull-right btn btn-default btn-hover-mint btn-labeled fa fa-plus"
-                                    v-on:click="addCriterio()">
+                                    v-on:click.prevent="addCriterio()">
                                 Agregar criterio
                             </button>
                         </h4>
 
                     </div>
-
-                    <div class="row">
-                        <div class="col-md-12">
-                            <table class="table table-bordered">
-                                <thead class="bg-gray">
-                                <tr class="text-bold">
-                                    <td>Variable</td>
-                                    <td>Descripción</td>
-                                    <td>Peso</td>
-                                    <td>Control</td>
-                                </tr>
-                                </thead>
-                                <tbody>
-                                <template v-for="variable in variables">
-                                    <tr>
-                                        <td>
-                                            <div class="form-group mar-no">
-                                                <input type="text" class="form-control input-sm"
-                                                       v-model="variable.variable"
-                                                       placeholder="Variable" maxlength="3">
-                                            </div>
-                                        </td>
-                                        <td>
-                                            <div class="form-group mar-no">
-                                                <input type="text" class="form-control input-sm"
-                                                       v-model="variable.descripcion"
-                                                       placeholder="Descripcion">
-                                            </div>
-                                        </td>
-                                        <td>
-                                            <div class="form-group mar-no">
-                                                <input type="number" class="form-control input-sm"
-                                                       v-model="variable.peso"
-                                                        {{--   :readonly="variable.detalles.length > 0"
-                                                        :value="sumarPesosVariable(variable.detalles)" --}}
-                                                       placeholder="Peso" min="0">
-                                            </div>
-                                        </td>
-                                        <td>
-                                            <button data-original-title="Eliminar" data-toggle="tooltip"
-                                                    v-on:click="destroy(variable)"
-                                                    class="add-tooltip btn btn-icon btn-default btn-hover-danger fa fa-remove">
-                                            </button>
-                                            <button data-original-title="Ver detalles" data-toggle="tooltip"
-                                                    v-on:click="toggleDetalles(variable)"
-                                                    class="add-tooltip btn btn-default btn-hover-primary btn-icon fa fa-list"
-                                                    :class="{'btn-default' : !variable.visible, 'btn-info' : variable.visible, 'btn-success': !variable.visible && variable.detalles.length > 0}">
-                                            </button>
-                                        </td>
-                                    </tr>
-                                    <tr class="bg-primary mar-no pad-no" v-if="variable.visible">
-                                        <td colspan="2">
-                                            <p class="text-bold">Composición de la variable</p>
-                                        </td>
-                                        <td colspan="2">
-                                            <button v-on:click="addDetalle(variable)"
-                                                    class="add-tooltip btn btn-labeled btn-default btn-hover-mint fa fa-plus">
-                                                Añadir componente
-                                            </button>
-                                        </td>
-                                    </tr>
-                                    <tr v-if="variable.visible && variable.detalles.length>0">
-                                        <td colspan="4">
-                                            <table class="table">
-                                                <tbody>
-                                                <tr v-for="detalle in variable.detalles">
-                                                    <td>
-                                                        <div class="form-group mar-no">
-                                                            <input type="text" class="form-control input-sm"
-                                                                   v-model="detalle.variable"
-                                                                   placeholder="Variable" maxlength="2">
-                                                        </div>
-                                                    </td>
-                                                    <td>
-                                                        <div class="form-group mar-no">
-                                                            <input type="text" class="form-control  input-sm"
-                                                                   v-model="detalle.descripcion"
-                                                                   placeholder="Descripcion">
-                                                        </div>
-                                                    </td>
-                                                    <td>
-                                                        <div class="form-group mar-no">
-                                                            <input type="number" class="form-control input-sm"
-                                                                   v-model="detalle.peso"
-                                                                   placeholder="Peso" min="0">
-                                                        </div>
-                                                    </td>
-                                                    <td>
-                                                        <button data-original-title="Eliminar" data-toggle="tooltip"
-                                                                v-on:click="destroyDetalle(variable.detalles, detalle)"
-                                                                class="add-tooltip btn btn-icon btn-default btn-hover-danger fa fa-remove">
-                                                        </button>
-                                                    </td>
-                                                </tr>
-                                                </tbody>
-                                            </table>
-                                        </td>
-                                    </tr>
-                                    <tr class="bg-primary mar-no pad-no"
-                                        v-if="variable.visible && variable.detalles.length>0">
-                                        <td colspan="4">
-                                        </td>
-                                    </tr>
-                                </template>
-                                </tbody>
-                            </table>
-                        </div>
-
+                    <form id="form">
                         <div class="row">
+                            <div class="col-md-12">
+                                <table class="table table-bordered">
+                                    <thead class="bg-gray">
+                                    <tr class="text-bold">
+                                        <td>Variable</td>
+                                        <td>Descripción</td>
+                                        <td>Peso</td>
+                                        <td>Control</td>
+                                    </tr>
+                                    </thead>
+                                    <tbody>
+                                    <template v-for="variable in variables">
+                                        <tr>
+                                            <td>
+                                                <div class="form-group mar-no">
+                                                    <input type="text" class="form-control input-sm"
+                                                           v-model="variable.variable"
+                                                           placeholder="Variable" maxlength="4" required>
+                                                </div>
+                                            </td>
+                                            <td>
+                                                <div class="form-group mar-no">
+                                                    <input type="text" class="form-control input-sm"
+                                                           v-model="variable.descripcion"
+                                                           placeholder="Descripcion" required>
+                                                </div>
+                                            </td>
+                                            <td>
+                                                <div class="form-group mar-no">
+                                                    <input type="number" class="form-control input-sm"
+                                                           v-model="variable.peso"
+                                                            {{--   :readonly="variable.detalles.length > 0"
+                                                            :value="sumarPesosVariable(variable.detalles)" --}}
+                                                           placeholder="Peso" min="0" step="0.01" required>
+                                                </div>
+                                            </td>
+                                            <td>
+                                                <button data-original-title="Eliminar" data-toggle="tooltip"
+                                                        v-on:click.prevent="destroy(variable)"
+                                                        class="add-tooltip btn btn-icon btn-default btn-hover-danger fa fa-remove">
+                                                </button>
+                                                <button data-original-title="Ver detalles" data-toggle="tooltip"
+                                                        v-on:click.prevent="toggleDetalles(variable)"
+                                                        class="add-tooltip btn btn-default btn-hover-primary btn-icon fa fa-list"
+                                                        :class="{'btn-default' : !variable.visible, 'btn-info' : variable.visible, 'btn-success': !variable.visible && variable.detalles.length > 0}">
+                                                </button>
+                                            </td>
+                                        </tr>
+                                        <tr class="bg-primary mar-no pad-no" v-show="variable.visible">
+                                            <td colspan="2">
+                                                <p class="mar-no text-bold">Composición de la variable</p>
+                                            </td>
+                                            <td colspan="2">
+                                                <button v-on:click.prevent="addDetalle(variable)"
+                                                        class="mar-no add-tooltip btn btn-xs btn-labeled btn-default btn-hover-mint fa fa-plus">
+                                                    Añadir componente
+                                                </button>
+                                            </td>
+                                        </tr>
+                                        <tr class="bg-gray-dark" v-show="variable.visible && variable.detalles.length>0">
+                                            <td colspan="4">
+                                                <table class="table">
+                                                    <tbody>
+                                                    <tr v-for="detalle in variable.detalles">
+                                                        <td>
+                                                            <div class="form-group mar-no">
+                                                                <input type="text" class="form-control input-sm"
+                                                                       v-model="detalle.variable"
+                                                                       placeholder="Variable" maxlength="4" required>
+                                                            </div>
+                                                        </td>
+                                                        <td>
+                                                            <div class="form-group mar-no">
+                                                                <input type="text" class="form-control  input-sm"
+                                                                       v-model="detalle.descripcion"
+                                                                       placeholder="Descripcion" required>
+                                                            </div>
+                                                        </td>
+                                                        <td>
+                                                            <div class="form-group mar-no">
+                                                                <input type="number" class="form-control input-sm"
+                                                                       v-model="detalle.peso"
+                                                                       placeholder="Peso" min="0" step="0.01" required>
+                                                            </div>
+                                                        </td>
+                                                        <td>
+                                                            <button data-original-title="Eliminar" data-toggle="tooltip"
+                                                                    v-on:click.prevent="destroyDetalle(variable.detalles, detalle)"
+                                                                    class="add-tooltip btn btn-icon btn-default btn-hover-danger fa fa-remove">
+                                                            </button>
+                                                        </td>
+                                                    </tr>
+                                                    </tbody>
+                                                </table>
+                                            </td>
+                                        </tr>
+                                        <tr class="bg-primary mar-no pad-no"
+                                            v-if="variable.visible && variable.detalles.length>0">
+                                            <td colspan="4">
+                                            </td>
+                                        </tr>
+                                    </template>
+                                    </tbody>
+                                </table>
+                            </div>
 
-                        </div>
-                        <div class="row">
+                            <div class="row">
 
+                            </div>
+                            <div class="row">
+
+                            </div>
                         </div>
-                    </div>
+                    </form>
                 </div>
             </div>
         </div>
@@ -190,6 +191,7 @@
 @endsection
 @section('js')
     <script src="{{asset('js/plugins/lodash.js')}}"></script>
+    <script src="{{asset('js/plugins/bootbox.js')}}"></script>
     <script>
         var variables = [
             {variable: 'EP', descripcion: 'Examen parcial', peso: 2, detalles: []},
@@ -207,10 +209,22 @@
                 semestre: '',
                 curso: '',
                 variables: [
-                    {variable: 'EP', descripcion: 'Examen parcial', peso: 2, detalles: []},
-                    {variable: 'EF', descripcion: 'Examen final', peso: 2, detalles: []},
-                    {variable: 'PP', descripcion: 'Promedio de prácticas', peso: 1, detalles: []},
-                    {variable: 'PT', descripcion: 'Promedio de trabajos', peso: 1, detalles: []}
+                    {
+                        variable: 'PP', descripcion: 'Promedio de prácticas', peso: 1,
+                        detalles: [], visible: false
+                    },
+                    {
+                        variable: 'PT', descripcion: 'Promedio de trabajos', peso: 1,
+                        detalles: [], visible: false
+                    },
+                    {
+                        variable: 'EP', descripcion: 'Examen parcial', peso: 2,
+                        detalles: [], visible: false
+                    },
+                    {
+                        variable: 'EF', descripcion: 'Examen final', peso: 2,
+                        detalles: [], visible: false
+                    }
                 ]
             },
             ready: function () {
@@ -218,16 +232,22 @@
                 for (var curso in this.cursos) {
                     if (this.tieneVariables(curso)) {
                         this.cursos[curso].variables = [
-                            {variable: 'EP', descripcion: 'Examen parcial', peso: 2, detalles: [], visible: false},
-                            {variable: 'EF', descripcion: 'Examen final', peso: 2, detalles: [], visible: false},
                             {
-                                variable: 'PP',
-                                descripcion: 'Promedio de prácticas',
-                                peso: 1,
-                                detalles: [],
-                                visible: false
+                                variable: 'PP', descripcion: 'Promedio de prácticas', peso: 1,
+                                detalles: [], visible: false
                             },
-                            {variable: 'PT', descripcion: 'Promedio de trabajos', peso: 1, detalles: [], visible: false}
+                            {
+                                variable: 'PT', descripcion: 'Promedio de trabajos', peso: 1,
+                                detalles: [], visible: false
+                            },
+                            {
+                                variable: 'EP', descripcion: 'Examen parcial', peso: 2,
+                                detalles: [], visible: false
+                            },
+                            {
+                                variable: 'EF', descripcion: 'Examen final', peso: 2,
+                                detalles: [], visible: false
+                            }
                         ];
                         this.cursos[curso].nuevo = true;
                     }
@@ -245,19 +265,19 @@
                             if (this.tieneVariables(curso)) {
                                 this.cursos[curso].variables = [
                                     {
-                                        variable: 'EP', descripcion: 'Examen parcial', peso: 2,
-                                        detalles: [], visible: false
-                                    },
-                                    {
-                                        variable: 'EF', descripcion: 'Examen final', peso: 2,
-                                        detalles: [], visible: false
-                                    },
-                                    {
                                         variable: 'PP', descripcion: 'Promedio de prácticas', peso: 1,
                                         detalles: [], visible: false
                                     },
                                     {
                                         variable: 'PT', descripcion: 'Promedio de trabajos', peso: 1,
+                                        detalles: [], visible: false
+                                    },
+                                    {
+                                        variable: 'EP', descripcion: 'Examen parcial', peso: 2,
+                                        detalles: [], visible: false
+                                    },
+                                    {
+                                        variable: 'EF', descripcion: 'Examen final', peso: 2,
                                         detalles: [], visible: false
                                     }
                                 ]
@@ -288,13 +308,30 @@
                     return !this.cursos[curso].variables || this.cursos[curso].variables.length == 0;
                 },
                 guardarFormulas: function () {
-                    this.$http.post('/formula', {
-                        curso_programado_id: this.curso.curso_programado_id,
-                        variables: this.curso.variables
-                    }).then(function () {
-                        this.curso.nuevo = false;
-                        this.notify('success', 'Completado', 'Formula guardada');
+                    var self = this;
+
+                    if (!$('#form')[0].checkValidity()) {
+                        this.notify('warning', 'No guardado', 'Esta intentando guardar variables vacías.');
+                        $('<input type="submit">').hide().appendTo('#form').click().remove();
+                        return;
+                    }
+
+                    bootbox.confirm("¿Está seguro de que desea guardar los cambios? Esto eliminará cualquier nota ya ingresada en este curso.", function (result) {
+                        if (result) {
+                            self.$http.post('/formula', {
+                                curso_programado_id: self.curso.curso_programado_id,
+                                variables: self.curso.variables
+                            }).then(function () {
+                                self.curso.nuevo = false;
+                                self.notify('success', 'Completado', 'Formula guardada');
+                            });
+                        }
+                        else {
+                            self.notify('warning', 'No guardado', 'Cancelado');
+                        }
                     });
+
+
                 },
                 addCriterio: function () {
                     this.variables.push({

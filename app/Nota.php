@@ -6,6 +6,8 @@ use Illuminate\Database\Eloquent\Model;
 
 class Nota extends Model
 {
+    //protected $table = 'notas2';
+
     protected $fillable = [
         'alumno', 'valor', 'formula_id'
     ];

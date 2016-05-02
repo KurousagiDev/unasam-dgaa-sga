@@ -23,7 +23,5 @@
 @section('js')
     <script>
         $('#Home').addClass('active');
-
-
     </script>
 @endsection

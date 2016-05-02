@@ -19,7 +19,6 @@
         </div>
         <div class="panel-body">
             <form action="{{route('nota.store')}}" method="POST" v-ajax complete="Completado">
-                {{csrf_field()}}
                 <input type="hidden" id="variables" value="{{$variables}}">
                 <input type="hidden" id="alumnos" value="{{$alumnos}}">
                 <input type="hidden" id="notas" value="{{$notas}}">
@@ -36,7 +35,7 @@
                     </thead>
                     <tbody>
                     <template v-for="nota in notas">
-                        <tr :class="{'success': getPromedioFinal(nota)>=11}">
+                        <tr :class="{'success': getPromedioFinal(nota)>=10.5}">
                             <td>@{{ nota.nombre_alumno }}</td>
                             <template v-for="variable in nota.variables">
                                 <td v-for="detalle in variable.detalles" width="8%">
@@ -45,7 +44,7 @@
                                                :placeholder="detalle.descripcion" min="0" max="20" required>
                                     </div>
                                 </td>
-                                <td class="bg-gray-light">
+                                <td class="bg-gray">
                                     <div class="form-group  mar-no" v-if="variable.tipo == 1">
                                         <input type="number" class="form-control" v-model="variable.valor" value="0"
                                                :placeholder="variable.descripcion" min="0" max="20" required>
@@ -55,14 +54,16 @@
                                     </p>
                                 </td>
                             </template>
-                            <td class="bg-gray">
-                                <p class="text-right text-bold"> @{{ getPromedioFinal(nota).toFixed(2) }}</p>
+                            <td class="bg-gray-dark">
+                                <p class="text-right text-bold"> @{{ getPromedioFinal(nota).toFixed(2) }}
+                                    | @{{ Math.round(getPromedioFinal(nota).toFixed(2)) }}</p>
                             </td>
                         </tr>
                     </template>
                     </tbody>
                 </table>
-                <button type="submit" class="btn btn-primary btn-labeled fa fa-save" v-on:click="saveNotas()">Guardar
+                <button type="submit" id="submitButton" class="btn btn-primary btn-labeled fa fa-save"
+                        data-target="#app">Guardar
                 </button>
             </form>
         </div>
@@ -84,6 +85,7 @@
                 this.variables = JSON.parse($('#variables').val());
                 this.alumnos = JSON.parse($('#alumnos').val());
                 this.notas = JSON.parse($('#notas').val());
+                $('#submitButton').niftyOverlay();
             },
             methods: {
                 promedioVariable: function (variable) {
@@ -107,8 +109,14 @@
                     }
                     return this.promedioVariable(nota.variables);
                 },
-                saveNotas: function () {
-
+                submit: function () {
+                    $('#submitButton').niftyOverlay('show');
+                },
+                reset: function () {
+                    $('#submitButton').niftyOverlay('hide');
+                },
+                error: function () {
+                    $('#submitButton').niftyOverlay('hide');
                 }
             }
 

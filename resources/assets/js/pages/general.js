@@ -32,7 +32,10 @@ Vue.directive('ajax', {
             .then(this.onComplete.bind(this))
             .catch(this.onError.bind(this));
 
+        this.vm.submit();
+
         e.preventDefault();
+
     },
 
     onComplete: function () {
@@ -52,6 +55,7 @@ Vue.directive('ajax', {
     onError: function (response) {
         console.log(response);
         console.log(response.data);
+
         for (var firsterror in response.data) break;
 
         $.niftyNoty({
@@ -62,6 +66,7 @@ Vue.directive('ajax', {
             closeBtn: true,
             timer: 4000
         });
+        this.vm.error();
     },
 
     getRequestType: function () {
