@@ -32,5 +32,13 @@ new Vue({
         nivel: ''
     },
     components: {grados},
-    methods: {},
+    methods: {
+        reset: function () {
+
+        },
+        submit: function () {
+        },
+        error: function () {
+        }
+    }
 });

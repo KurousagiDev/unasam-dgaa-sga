@@ -122,4 +122,5 @@ class Alumno extends Authenticatable
     {
         return $this->rendimientos->whereLoose('Promedio', '>=', '11')->count() == 0;
     }
+
 }

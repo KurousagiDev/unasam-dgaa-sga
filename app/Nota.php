@@ -9,7 +9,7 @@ class Nota extends Model
     //protected $table = 'notas2';
 
     protected $fillable = [
-        'alumno', 'valor', 'formula_id'
+        'alumno', 'valor', 'formula_id', 'curso_programado_id'
     ];
 
     protected $casts = [

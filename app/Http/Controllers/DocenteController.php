@@ -38,6 +38,7 @@ class DocenteController extends Controller
      */
     public function store(Request $request)
     {
+      //  dd($request->all());
         $docente = $request->get('docente');
         $docente['semestre'] = config('settings')->semestre;
 
