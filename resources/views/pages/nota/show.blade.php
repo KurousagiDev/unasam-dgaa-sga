@@ -122,16 +122,18 @@
                                     <td v-for="detalle in variable.detalles" width="8%"
                                         style="padding-bottom: 1px; padding-top: 1px;">
                                         <div class="form-group mar-no" v-if="detalle.tipo == 1">
-                                            <input type="hidden" class="form-control" v-model="detalle.valor" value="11"
+                                            <input type="hidden" class="form-control" v-model="detalle.valor"
+                                                   :value="randomNumber()"
                                                    :placeholder="detalle.descripcion" min="0" max="20" required>
                                             @{{ detalle.valor }}
                                         </div>
                                     </td>
                                     <td style="padding-bottom: 1px; padding-top: 1px;"
-                                        class="bg-gray-ligth pad-no">
+                                        class="bg-gray-ligth pad-no"
+                                        :class="{'danger' : variable.valor < 11 || promedioVariable(variable.detalles).toFixed(2)  < 11}">
                                         <div class="form-group mar-no" v-if="variable.tipo == 1">
                                             <input type="hidden" class="form-control" v-model="variable.valor"
-                                                   value="11"
+                                                   :value="randomNumber()"
                                                    :placeholder="variable.descripcion" min="0" max="20" required>
                                             @{{ variable.valor }}
                                         </div>
@@ -189,6 +191,9 @@
                     }
                     return this.promedioVariable(nota.variables);
                 },
+                randomNumber: function () {
+                    return Math.round(Math.random() * 20);
+                }
             }
         });
     </script>
