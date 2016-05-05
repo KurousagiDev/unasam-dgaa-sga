@@ -168,7 +168,7 @@ return [
          * Custom Providers...
          */
 
-        Reportico\Reportico\ReporticoServiceProvider::class
+       // Reportico\Reportico\ReporticoServiceProvider::class
 
 
     ],
