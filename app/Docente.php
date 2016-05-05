@@ -53,5 +53,10 @@ class Docente extends Model
         return $this->hasMany(\App\Titulo::class);
     }
 
+    public function departamento()
+    {
+        return $this->belongsTo(\App\DepartamentoAcademico::class, 'departamento_academico', 'DepartamentoAcademico');
+    }
+
 
 }

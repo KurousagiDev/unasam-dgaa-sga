@@ -6,7 +6,7 @@
             <label for="informacion_fecha_ingreso" class="control-label">Fecha de ingreso a la labor docente en la
                 UNASAM</label>
             <input type="text" class="form-control" id="informacion_fecha_ingreso" name="informacion_fecha_ingreso"
-                   v-model="docente.fecha_ingreso_unasam" placeholder="Fecha de ingreso">
+                   v-model="docente.fecha_ingreso_unasam" placeholder="Fecha de ingreso" value="{{$docente->FechaIngreso}}">
         </div>
     </div>
     <div class="col-md-4">

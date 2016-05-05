@@ -21,6 +21,10 @@ class Trabajador extends Authenticatable
         return Carbon::parse($value)->format('d/m/Y');
     }
 
+    public function getFechaingresoAttribute($value)
+    {
+        return Carbon::parse($value)->format('d/m/Y');
+    }
 
     public function cursoprogramado($semestre = null)
     {

@@ -3,7 +3,6 @@
 namespace App\Http\Controllers;
 
 use App\Docente;
-use App\Titulo;
 use Illuminate\Http\Request;
 
 use App\Http\Requests;
@@ -17,7 +16,7 @@ class DocenteController extends Controller
      */
     public function index()
     {
-
+        return view('pages.docente.index')->withFichas(Docente::all());
     }
 
     /**
