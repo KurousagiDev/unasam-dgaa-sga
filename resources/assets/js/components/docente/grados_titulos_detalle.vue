@@ -4,10 +4,10 @@
             <div class="form-group">
                 <label class="control-label">¿Estudios concluidos?</label>
                 <label class="form-radio form-icon form-text">
-                    <input type="radio" value="1" name="" v-model="grados.estudios_concluidos">Sí
+                    <input type="radio" value="1" name="grados_estudios_concluidos_{{* index}}" v-model="grados.estudios_concluidos">Sí
                 </label>
                 <label class="form-radio form-icon active form-text">
-                    <input type="radio" value="0" name="" v-model="grados.estudios_concluidos" checked>No
+                    <input type="radio" value="0" name="grados_estudios_concluidos_{{* index}}" v-model="grados.estudios_concluidos" checked>No
                 </label>
             </div>
         </div>
@@ -27,15 +27,14 @@
             <div class="form-group" :class="{'has-error': !grados.maestria_en}">
                 <label for="grados_maestria_en" class="control-label">Título en</label>
                 <input type="text" class="form-control" id="grados_maestria_en" name="grados_maestria_en"
-                       v-model="grados.titulo" placeholder="Maestria en">
+                       v-model="grados.titulo" placeholder="Titulo en">
             </div>
         </div>
         <div class="col-md-6">
             <div class="form-group" :class="{'has-error': !grados.mencion}">
                 <label for="grados_mencion" class="control-label">Mencion</label>
                 <input type="text" class="form-control" id="grados_mencion" name="grados_mencion"
-                       v-model="grados.mencion"
-                       placeholder="Mencion">
+                       v-model="grados.mencion" placeholder="Mencion">
             </div>
         </div>
     </div>
@@ -51,7 +50,7 @@
             <div class="form-group">
                 <label for="grados_pais" class="control-label">Pais en el que se le otorgó el grado</label>
                 <input type="text" class="form-control" id="grados_pais" name="grados_pais" v-model="grados.pais_titulo"
-                       placeholder="Pais">
+                       placeholder="País">
             </div>
         </div>
         <div class="col-md-2">
@@ -69,7 +68,7 @@
 </style>
 <script>
     export default{
-        props: ['grados'],
+        props: ['grados','index'],
         data: function () {
             return {}
         }
