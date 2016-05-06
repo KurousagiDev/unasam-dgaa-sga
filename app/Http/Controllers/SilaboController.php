@@ -106,7 +106,7 @@ class SilaboController extends Controller
         $curso = json_decode($request->get('curso'));
         $semestre = $request->get('semestre');
         $nombre = str_slug($curso->nombre_curso);
-        if ($curso->silabo->id) {
+        if (isset($curso->silabo->id)) {
             Silabo::find($curso->silabo->id)->delete();
         }
         $silabo = [
