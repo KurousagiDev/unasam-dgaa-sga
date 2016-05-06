@@ -79,12 +79,12 @@
             el: '#app',
             data: {
                 variables: [],
-                alumnos: [],
+              //  alumnos: [],
                 notas: []
             },
             ready: function () {
                 this.variables = JSON.parse($('#variables').val());
-                this.alumnos = JSON.parse($('#alumnos').val());
+            //    this.alumnos = JSON.parse($('#alumnos').val());
                 this.notas = JSON.parse($('#notas').val());
                 $('#submitButton').niftyOverlay();
             },
