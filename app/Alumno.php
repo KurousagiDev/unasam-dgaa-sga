@@ -111,7 +111,7 @@ class Alumno extends Authenticatable
      */
     public function getNombrecompletoAttribute($nombre)
     {
-        return utf8_encode($nombre);
+        return ($nombre);
     }
 
     /**
