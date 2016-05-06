@@ -33,6 +33,7 @@
             </div>
             <div class="row">
                 <div class="col-md-4">
+                    {{dd($cursos)}}
                     <input type="hidden" id="cursos" value="{{$cursos}}">
 
                     <div class="list-group">
@@ -198,8 +199,8 @@
             {variable: 'EF', descripcion: 'Examen final', peso: 2, detalles: []},
             {variable: 'PP', descripcion: 'Promedio de prácticas', peso: 1, detalles: []},
             {variable: 'PT', descripcion: 'Promedio de trabajos', peso: 1, detalles: []}
-        ]
-        console.log(_.sumBy(variables, 'peso'));
+        ];
+
     </script>
     <script>
         new Vue({
