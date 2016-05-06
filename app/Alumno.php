@@ -71,6 +71,18 @@ class Alumno extends Authenticatable
     }
 
     /**
+     * Formatea la direccion del estudiante
+     *
+     * @param $direccion
+     * @return string
+     * @internal param $nombre
+     */
+    public function getDireccionAttribute($direccion)
+    {
+        return utf8_encode($direccion);
+    }
+
+    /**
      * Formatea el nombre completo del estudiante
      *
      * @param $nombre
