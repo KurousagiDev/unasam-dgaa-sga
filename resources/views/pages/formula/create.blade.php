@@ -34,7 +34,7 @@
             <div class="row">
                 <div class="col-md-4">
                     {{dd($cursos)}}
-                    <input type="hidden" id="cursos" value="{{$cursos}}">
+
 
                     <div class="list-group">
                         <a v-for="curso in cursos" class="list-group-item" href="#" v-on:click='showFormula(curso)'>
