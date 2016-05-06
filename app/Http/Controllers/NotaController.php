@@ -72,7 +72,7 @@ class NotaController extends Controller
         foreach ($alumnos as $alumno) {
             $nota = new Nota;
             $nota->alumno = $alumno->id;
-            $nota->nombre_alumno = $alumno->NombreCompleto;
+            $nota->nombre_alumno = utf8_encode($alumno->NombreCompleto);
             $nota->variables = collect([]);
             foreach ($variables as $variable) {
                 $nota->variables->push($variable);
