@@ -19,8 +19,10 @@
         </div>
         <div class="panel-body">
             <form action="{{route('nota.store')}}" method="POST" v-ajax complete="Completado">
+                {{dd($alumnos)}}
                 <input type="hidden" id="variables" value="{{$variables}}">
 
+                <input type="hidden" id="notas" value="{{$notas}}">
                 <table class="table table-bordered table-hover">
                     <thead>
                     <tr class="text-bold">
