@@ -67,7 +67,7 @@ class Alumno extends Authenticatable
      */
     public function getNombreAttribute($nombre)
     {
-        return ucwords(strtolower($nombre));
+        return utf8_encode($nombre);
     }
 
     /**
@@ -78,7 +78,7 @@ class Alumno extends Authenticatable
      */
     public function getNombrecompletoAttribute($nombre)
     {
-        return utf8_encode(ucwords(strtolower($nombre)));
+        return utf8_encode($nombre);
     }
 
     /**
