@@ -69,6 +69,27 @@ class Alumno extends Authenticatable
     {
         return utf8_encode($nombre);
     }
+ /**
+     * Formatea los nombres del estudiante
+     *
+     * @param $nombre
+     * @return string
+     */
+    public function getApellidopaternoAttribute($nombre)
+    {
+        return utf8_encode($nombre);
+    }
+
+    /**
+     * Formatea los nombres del estudiante
+     *
+     * @param $nombre
+     * @return string
+     */
+    public function getApellidomaternoAttribute($nombre)
+    {
+        return utf8_encode($nombre);
+    }
 
     /**
      * Formatea la direccion del estudiante
