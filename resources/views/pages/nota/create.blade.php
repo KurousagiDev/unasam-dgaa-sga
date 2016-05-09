@@ -42,13 +42,13 @@
                                 <td v-for="detalle in variable.detalles" width="8%">
                                     <div class="form-group mar-no" v-if="detalle.tipo == 1">
                                         <input type="number" class="form-control" v-model="detalle.valor" value="0"
-                                               :placeholder="detalle.descripcion" min="0" max="20" required>
+                                               :placeholder="detalle.descripcion" min="0" step="0.01" max="20" required>
                                     </div>
                                 </td>
                                 <td class="bg-gray">
                                     <div class="form-group  mar-no" v-if="variable.tipo == 1">
                                         <input type="number" class="form-control" v-model="variable.valor" value="0"
-                                               :placeholder="variable.descripcion" min="0" max="20" required>
+                                               :placeholder="variable.descripcion" min="0" max="20" step="0.01" required>
                                     </div>
                                     <p v-else class="text-right text-bold">
                                         @{{ promedioVariable(variable.detalles).toFixed(2) }}

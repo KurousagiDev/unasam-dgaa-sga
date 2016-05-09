@@ -136,7 +136,7 @@ class NotaController extends Controller
             }
         }
 
-        return redirect(route('nota.index'));
+        //return redirect(route('nota.index'));
     }
 
     /**
