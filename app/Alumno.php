@@ -15,7 +15,7 @@ class Alumno extends Authenticatable
     public $timestamps = false;
 
     protected $visible = [
-        'id',
+        'id', 'NombreCompleto', 'Curricula', 'Escuela', 'escuelas',
     ];
 
     protected $fillable = [
