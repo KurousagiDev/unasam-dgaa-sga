@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Docente;
+use PDF;
 use Illuminate\Http\Request;
 
 use App\Http\Requests;
@@ -76,7 +77,9 @@ class DocenteController extends Controller
      */
     public function show($id)
     {
-        //
+
+        $pdf = PDF::loadView('report.test');
+        return $pdf->stream();
     }
 
     /**

@@ -169,6 +169,7 @@ return [
          */
 
        // Reportico\Reportico\ReporticoServiceProvider::class
+        Barryvdh\DomPDF\ServiceProvider::class,
 
 
     ],
@@ -222,6 +223,8 @@ return [
          */
         'Carbon' => Carbon\Carbon::class,
         'Notifynder' => Fenos\Notifynder\Facades\Notifynder::class,
+        'PDF' => Barryvdh\DomPDF\Facade::class,
+
 
     ],
 
