@@ -1,11 +1,32 @@
-<li id="ficha_create">
-    <a href="{{route('docente.create')}}">
-        <i class="fa fa-plus"></i>
-        <span class="menu-title">
-              <strong>Registrar ficha de datos</strong>
-        </span>
+<li>
+    <a href="#">
+        <i class="fa fa-bar-chart"></i>
+        <span class="menu-title">Fichas de datos</span>
+        <i class="arrow"></i>
     </a>
+
+    <ul class="collapse">
+        <li id="ficha_create">
+            <a href="{{route('docente.create')}}">
+                <i class="fa fa-plus"></i>
+        <span class="menu-title">
+              Registrar nueva
+        </span>
+            </a>
+        </li>
+        <li id="ficha_create">
+            <a href="{{route('docente.index')}}">
+                <i class="fa fa-search"></i>
+        <span class="menu-title">
+              Ver fichas
+        </span>
+            </a>
+        </li>
+
+    </ul>
 </li>
+
+
 <li id="ficha_index">
     <a href="{{route('silabo.create')}}">
         <i class="fa fa-book"></i>

@@ -58,5 +58,10 @@ class Docente extends Model
         return $this->belongsTo(\App\DepartamentoAcademico::class, 'departamento_academico', 'DepartamentoAcademico');
     }
 
+    public function scopeTieneficha($query)
+    {
+        return $query->where('dni', user()->Dni)->where('semestre', config('settings')->semestre);
+    }
+
 
 }

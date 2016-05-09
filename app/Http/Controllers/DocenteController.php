@@ -6,6 +6,7 @@ use App\Docente;
 use Illuminate\Http\Request;
 
 use App\Http\Requests;
+use Illuminate\Support\Facades\Session;
 
 class DocenteController extends Controller
 {
@@ -16,7 +17,18 @@ class DocenteController extends Controller
      */
     public function index()
     {
-        return view('pages.docente.index')->withFichas(Docente::all());
+        $docentes = Docente::orderBy('dni','Desc');
+
+        if (guard() == 'docente') {
+            $docentes = $docentes->where('dni', user()->Dni);
+        }
+        if (guard() == 'admin'){
+            $docentes = $docentes->where('semestre', config('settings')->semestre);
+        }
+
+        $docentes = $docentes->get();
+
+        return view('pages.docente.index')->withFichas($docentes);
     }
 
     /**
@@ -26,6 +38,12 @@ class DocenteController extends Controller
      */
     public function create()
     {
+        //dd(Docente::tieneficha()->get());
+        if (!Docente::tieneficha()->get()->isEmpty()) {
+            Session::flash('message', 'Ya existe una ficha de datos registrada para este semestre');
+            Session::flash('type', 'warning');
+            return redirect(route('docente.index'))->with(['message', 'type']);
+        }
         return view('pages.docente.create')->withDocente(user());
     }
 
@@ -37,7 +55,7 @@ class DocenteController extends Controller
      */
     public function store(Request $request)
     {
-      //  dd($request->all());
+        //  dd($request->all());
         $docente = $request->get('docente');
         $docente['semestre'] = config('settings')->semestre;
 
@@ -87,11 +105,21 @@ class DocenteController extends Controller
     /**
      * Remove the specified resource from storage.
      *
-     * @param  int $id
+     * @param Docente $docente
      * @return \Illuminate\Http\Response
+     * @throws \Exception
+     * @internal param int $id
      */
-    public function destroy($id)
+    public function destroy(Docente $docente)
     {
-        //
+        if ($docente->semestre != config('settings')->semestre) {
+            Session::flash('message', 'No se puede eliminar una ficha de otro semestre');
+            Session::flash('type', 'danger');
+            return redirect(route('docente.index'))->with(['message', 'type']);
+        }
+        $docente->delete();
+        Session::flash('message', 'Eliminado. Ya puede registrar una nueva ficha de datos');
+        Session::flash('type', 'success');
+        return redirect(route('docente.index'))->with(['message', 'type']);
     }
 }

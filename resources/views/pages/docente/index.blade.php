@@ -31,22 +31,24 @@
                         </thead>
                         <tbody>
                         @foreach($fichas as $ficha)
-
                             <tr>
                                 <td>{{$ficha->apellido_paterno}} {{$ficha->apellido_materno}} {{$ficha->nombres}}</td>
                                 <td>{{$ficha->dni}}</td>
                                 <td>{{$ficha->departamento->Descripcion}}</td>
                                 <td>{{$ficha->semestre}}</td>
                                 <td>
-                                    @can('view', $ficha)
-                                    <a href="{{route('docente.show', $ficha)}}" data-original-title="Ver ficha"
-                                       class="add-tooltip btn btn-xs btn-info btn-icon fa fa-search"></a>
-                                    @else
-                                        {{user()->Dni}} == {{$ficha->dni}}
-                                    @endcan
+                                    <form action="{{route('docente.destroy', $ficha)}}" method="POST">
+                                        {{csrf_field()}}
+                                        {{method_field('DELETE')}}
+                                        <a href="{{route('docente.show', $ficha)}}" data-original-title="Ver ficha"
+                                           class="add-tooltip btn btn-info btn-icon fa fa-search"></a>
+                                        @if($ficha->semestre == config('settings')->semestre)
+                                            <button type="submit" data-original-title="Eliminar"
+                                                    class="add-tooltip btn btn-danger btn-icon fa fa-remove"></button>
+                                        @endif
+                                    </form>
                                 </td>
                             </tr>
-
                         @endforeach
                         </tbody>
                     </table>
@@ -61,5 +63,15 @@
 @endsection
 @section('js')
     <script>
+        @if(Session::has('message'))
+            $.niftyNoty({
+            type: '{{Session::get('type')}}',
+            container: "floating",
+            title: '',
+            message: '{{Session::get('message')}}',
+            closeBtn: true,
+            timer: 3000
+        });
+        @endif
     </script>
 @endsection
