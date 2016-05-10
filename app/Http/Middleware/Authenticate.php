@@ -31,7 +31,7 @@ class Authenticate
             if ($request->ajax() || $request->wantsJson()) {
                 return response('Unauthorized.', 401);
             } else {
-                abort(403);
+                return redirect('/login');
             }
         }
 
