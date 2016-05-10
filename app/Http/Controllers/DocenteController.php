@@ -13,10 +13,11 @@ use Illuminate\Support\Facades\Session;
 class DocenteController extends Controller
 {
 
-    public function __construct ()
+    public function __construct()
     {
         $this->middleware('auth:admin,docente');
     }
+
     /**
      * Display a listing of the resource.
      *
@@ -24,12 +25,12 @@ class DocenteController extends Controller
      */
     public function index()
     {
-        $docentes = Docente::orderBy('dni','Desc');
+        $docentes = Docente::orderBy('dni', 'Desc');
 
         if (guard() == 'docente') {
             $docentes = $docentes->where('dni', user()->Dni);
         }
-        if (guard() == 'admin'){
+        if (guard() == 'admin') {
             $docentes = $docentes->where('semestre', config('settings')->semestre);
         }
 
@@ -79,13 +80,18 @@ class DocenteController extends Controller
      * Display the specified resource.
      *
      * @param  Docente $docente
+     * @param Request $request
      * @return \Illuminate\Http\Response
      */
-    public function show(Docente $docente)
+    public function show(Docente $docente, Request $request)
     {
         $pdf = App::make('snappy.pdf.wrapper');
         $pdf->loadView('report.test', ['docente' => $docente]);
-        return $pdf->inline();
+        $filename = 'Ficha de datos - ' . $docente->nombre_completo() . ' - ' . $docente->semestre . '.pdf';
+        if ($request->get('op') == 'download') {
+            return $pdf->download($filename);
+        }
+        return $pdf->inline($filename);
     }
 
     /**

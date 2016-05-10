@@ -57,7 +57,3 @@ Route::group(['middleware' => ['web']], function () {
     Route::get('provincia/{departamento}', 'UbigeoController@provincia');
     Route::get('distrito/{provincia}', 'UbigeoController@distrito');
 });
-
-Route::get('test', function () {
-    return view('report.test')->withDocente(\App\Docente::first());
-});

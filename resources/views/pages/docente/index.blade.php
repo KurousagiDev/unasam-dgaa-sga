@@ -40,8 +40,10 @@
                                     <form action="{{route('docente.destroy', $ficha)}}" method="POST">
                                         {{csrf_field()}}
                                         {{method_field('DELETE')}}
-                                        <a href="{{route('docente.show', $ficha)}}" data-original-title="Ver ficha"
+                                        <a href="{{route('docente.show', ['docente' => $ficha])}}" data-original-title="Ver ficha"
                                            class="add-tooltip btn btn-info btn-icon fa fa-search"></a>
+                                        <a href="{{route('docente.show', ['docente' => $ficha, 'op' => 'download'])}}" data-original-title="Descargar"
+                                           class="add-tooltip btn btn-mint btn-icon fa fa-download"></a>
                                         @if($ficha->semestre == config('settings')->semestre)
                                             <button type="submit" data-original-title="Eliminar"
                                                     class="add-tooltip btn btn-danger btn-icon fa fa-remove"></button>
