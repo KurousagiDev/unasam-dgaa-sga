@@ -34,7 +34,7 @@
                             <tr>
                                 <td>{{$ficha->apellido_paterno}} {{$ficha->apellido_materno}} {{$ficha->nombres}}</td>
                                 <td>{{$ficha->dni}}</td>
-                                <td>{{$ficha->departamento->Descripcion}}</td>
+                                <td>{{$ficha->departamento?$ficha->departamento->Descripcion:'No registrado'}}</td>
                                 <td>{{$ficha->semestre}}</td>
                                 <td>
                                     <form action="{{route('docente.destroy', $ficha)}}" method="POST">
