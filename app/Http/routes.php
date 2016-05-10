@@ -59,5 +59,5 @@ Route::group(['middleware' => ['web']], function () {
 });
 
 Route::get('test', function () {
-    return view('report.test');
+    return view('report.test')->withDocente(\App\Docente::first());
 });

@@ -63,5 +63,9 @@ class Docente extends Model
         return $query->where('dni', user()->Dni)->where('semestre', config('settings')->semestre);
     }
 
+    public function nombre_completo()
+    {
+        return $this->apellido_paterno . ' ' . $this->apellido_materno . ' ' . $this->nombres;
+    }
 
 }

@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Docente;
 use PDF;
 use Illuminate\Http\Request;
+use App;
 
 use App\Http\Requests;
 use Illuminate\Support\Facades\Session;
@@ -72,14 +73,14 @@ class DocenteController extends Controller
     /**
      * Display the specified resource.
      *
-     * @param  int $id
+     * @param  Docente $docente
      * @return \Illuminate\Http\Response
      */
-    public function show($id)
+    public function show(Docente $docente)
     {
-
-        $pdf = PDF::loadView('report.test');
-        return $pdf->stream();
+        $pdf = App::make('snappy.pdf.wrapper');
+        $pdf->loadView('report.test', ['docente' => $docente]);
+        return $pdf->inline();
     }
 
     /**
