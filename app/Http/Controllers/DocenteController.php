@@ -86,7 +86,7 @@ class DocenteController extends Controller
     public function show(Docente $docente, Request $request)
     {
         $pdf = App::make('snappy.pdf.wrapper');
-        $pdf->loadView('docente.show', ['docente' => $docente]);
+        $pdf->loadView('pages.docente.show', ['docente' => $docente]);
         $filename = 'Ficha de datos - ' . $docente->nombre_completo() . ' - ' . $docente->semestre . '.pdf';
         if ($request->get('op') == 'download') {
             return $pdf->download($filename);
