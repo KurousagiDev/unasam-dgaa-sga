@@ -43,9 +43,21 @@ Route::group(['middleware' => ['web']], function () {
     Route::resource('nota', 'NotaController');
 });
 
+/**
+ * Maestros
+ */
 Route::group(['middleware' => ['web', 'auth:admin']], function () {
     Route::resource('semestre', 'SemestreController');
 });
+
+/**
+ * Trabajadores
+ */
+
+Route::group(['middleware' => ['web', 'auth:admin,docente']], function () {
+    Route::resource('trabajador', 'TrabajadorController');
+});
+
 
 /**
  * APIs
