@@ -49,5 +49,6 @@ class Kernel extends HttpKernel
         'guest' => \App\Http\Middleware\RedirectIfAuthenticated::class,
         'throttle' => \Illuminate\Routing\Middleware\ThrottleRequests::class,
         'bienestar' => \App\Http\Middleware\EsPersonalBienestar::class,
+        'administrador' => \App\Http\Middleware\EsAdministradorSistema::class,
     ];
 }

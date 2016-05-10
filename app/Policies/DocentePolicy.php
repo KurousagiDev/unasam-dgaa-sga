@@ -18,12 +18,15 @@ class DocentePolicy
 
     public function view($usuario, Docente $docente)
     {
-
-        return true;
         if (guard() == 'admin') {
-            return true;
+            return $usuario->departamentos->contains('id', $docente->departamento_academico);
         }
 
         return $usuario->Dni == $docente->dni;
+    }
+
+    public function before($user, $ability)
+    {
+        return $user->administrador();
     }
 }

@@ -43,4 +43,15 @@ class User extends Authenticatable
     {
         return $this->belongsToMany(\App\Role::class);
     }
+
+
+    /**
+     * Retorna si el modelo es un administrador
+     *
+     * @return bool
+     */
+    public function administrador()
+    {
+        return $this->roles->contains('id', '15');
+    }
 }

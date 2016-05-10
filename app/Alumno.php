@@ -156,4 +156,14 @@ class Alumno extends Authenticatable
         return $this->rendimientos->whereLoose('Promedio', '>=', '11')->count() == 0;
     }
 
+    /**
+     * Retorna si el modelo es un administrador
+     *
+     * @return bool
+     */
+    public function administrador ()
+    {
+        return false;
+    }
+
 }

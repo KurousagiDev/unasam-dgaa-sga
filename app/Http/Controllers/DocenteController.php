@@ -12,6 +12,11 @@ use Illuminate\Support\Facades\Session;
 
 class DocenteController extends Controller
 {
+
+    public function __construct ()
+    {
+        $this->middleware('auth:admin,docente');
+    }
     /**
      * Display a listing of the resource.
      *

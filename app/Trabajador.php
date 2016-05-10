@@ -37,4 +37,15 @@ class Trabajador extends Authenticatable
         return $this->hasMany(\App\CursoProgramado::class, 'Trabajador', 'Trabajador');
     }
 
+    /**
+     * Retorna si el modelo es un administrador
+     *
+     * @return bool
+     */
+    public function administrador ()
+    {
+        return false;
+    }
+
+
 }
