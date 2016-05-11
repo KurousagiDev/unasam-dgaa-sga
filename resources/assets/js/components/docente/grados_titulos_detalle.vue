@@ -24,10 +24,10 @@
     </div>
     <div class="row">
         <div class="col-md-6">
-            <div class="form-group" :class="{'has-error': !grados.maestria_en}">
-                <label for="grados_maestria_en" class="control-label">Título en</label>
+            <div class="form-group" :class="{'has-error': !grados.titulo}">
+                <label for="grados_maestria_en" class="control-label">{{nivel}} en</label>
                 <input type="text" class="form-control" id="grados_maestria_en" name="grados_maestria_en"
-                       v-model="grados.titulo" placeholder="Titulo en">
+                       v-model="grados.titulo" placeholder="{{nivel}} en">
             </div>
         </div>
         <div class="col-md-6">
@@ -40,7 +40,7 @@
     </div>
     <div class="row">
         <div class="col-md-6">
-            <div class="form-group" :class="{'has-error': !grados.universidad}">
+            <div class="form-group" :class="{'has-error': !grados.universidad_titulo}">
                 <label for="grados_universidad" class="control-label">Universidad que otorgó</label>
                 <input type="text" class="form-control" id="grados_universidad" name="grados_universidad"
                        v-model="grados.universidad_titulo" placeholder="Universidad que otorgó">
@@ -52,7 +52,7 @@
                 <input type="text" class="form-control" id="grados_pais" name="grados_pais" v-model="grados.pais_titulo"
                        placeholder="País">
             </div>
-        </div>
+    </div>
         <div class="col-md-2">
             <div class="form-group" v-if="grados.graduado">
                 <label for="grados_anio" class="control-label">Año de graduación</label>
@@ -68,7 +68,7 @@
 </style>
 <script>
     export default{
-        props: ['grados','index'],
+        props: ['grados','index' ,'nivel'],
         data: function () {
             return {}
         }

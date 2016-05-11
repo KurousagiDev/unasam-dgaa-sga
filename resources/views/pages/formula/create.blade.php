@@ -71,10 +71,11 @@
                                 <table class="table table-bordered">
                                     <thead class="bg-gray">
                                     <tr class="text-bold">
-                                        <td>Variable</td>
-                                        <td>Descripción</td>
-                                        <td>Peso</td>
-                                        <td>Control</td>
+                                        <td width="10%">Variable</td>
+                                        <td width="30%">Descripción</td>
+                                        <td width="10%">Peso</td>
+                                        <td width="25%">Fecha</td>
+                                        <td width="25%">Control</td>
                                     </tr>
                                     </thead>
                                     <tbody>
@@ -101,6 +102,13 @@
                                                             {{--   :readonly="variable.detalles.length > 0"
                                                             :value="sumarPesosVariable(variable.detalles)" --}}
                                                            placeholder="Peso" min="0" step="0.01" required>
+                                                </div>
+                                            </td>
+                                            <td>
+                                                <div class="form-group">
+                                                    <input type="text" class="datepicker form-control"
+                                                           v-model="variable.fecha_programada"
+                                                           placeholder="Fecha programada" required>
                                                 </div>
                                             </td>
                                             <td>
@@ -188,9 +196,12 @@
 @endsection
 {{--Custom Imports--}}
 @section('css')
+    <link rel="stylesheet" href="{{asset('css/plugins/bootstrap-datepicker.css')}}">
+
 @endsection
 @section('js')
     <script src="{{asset('js/plugins/lodash.js')}}"></script>
+    <script src="{{asset('js/plugins/bootstrap-datepicker.js')}}"></script>
     <script src="{{asset('js/plugins/bootbox.js')}}"></script>
     <script>
         var variables = [
@@ -228,6 +239,9 @@
                 ]
             },
             ready: function () {
+
+
+
                 this.cursos = JSON.parse($('#cursos').val());
                 for (var curso in this.cursos) {
                     if (this.tieneVariables(curso)) {
@@ -256,6 +270,7 @@
             },
             methods: {
                 showCursos: function (semestre) {
+
                     this.$http.get('/silabo', {
                         semestre: semestre
                     }).then(function (response) {
@@ -287,8 +302,19 @@
                     });
                 },
                 showFormula: function (curso) {
+                    this.setFecha(curso, function () {
+                        setTimeout(function (){
+                            $(".datepicker").datepicker();
+                        }, 500);
+                    });
+
+
+                },
+                setFecha: function (curso, callback) {
                     this.curso = curso;
                     this.variables = curso.variables;
+                    console.log('Asignacion de curso');
+                    callback();
                 },
                 destroy: function (variable) {
                     this.variables.$remove(variable);
@@ -330,8 +356,6 @@
                             self.notify('warning', 'No guardado', 'Cancelado');
                         }
                     });
-
-
                 },
                 addCriterio: function () {
                     this.variables.push({

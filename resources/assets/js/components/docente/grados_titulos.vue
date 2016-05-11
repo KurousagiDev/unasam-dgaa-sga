@@ -15,7 +15,9 @@
 
         </div>
     </div>
-    <detalle-grado v-for="detalle in grados | filterBy nivel in 'nivel'" v-if="grados.length > 0" :grados="detalle" :index="grados.length">
+    <detalle-grado v-for="detalle in grados | filterBy nivel in 'nivel'" v-if="grados.length > 0"
+                   :nivel="nivel"
+                   :grados="detalle" :index="grados.length">
         <button class="btn btn-danger btn-xs btn-labeled fa fa-remove" @click.prevent="removeDetalle(detalle)">Quitar
         </button>
     </detalle-grado>

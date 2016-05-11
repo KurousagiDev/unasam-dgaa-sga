@@ -1335,7 +1335,7 @@ html {
 
 body {
     font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
-    font-size: 10px;
+    font-size: 14px;
     line-height: 1.42857143;
     color: #333;
     background-color: #fff
@@ -1458,27 +1458,27 @@ hr {
 }
 
 .h1, h1 {
-    font-size: 32px
+    font-size: 36px
 }
 
 .h2, h2 {
-    font-size: 26px
+    font-size: 30px
 }
 
 .h3, h3 {
-    font-size: 20px
+    font-size: 24px
 }
 
 .h4, h4 {
-    font-size: 14px
+    font-size: 18px
 }
 
 .h5, h5 {
-    font-size: 10px
+    font-size: 14px
 }
 
 .h6, h6 {
-    font-size: 8px
+    font-size: 12px
 }
 
 p {

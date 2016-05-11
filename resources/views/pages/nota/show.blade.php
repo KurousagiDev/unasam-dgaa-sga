@@ -157,7 +157,10 @@
 @endsection
 
 @section('js')
-    <script src="{{elixir('js/main.js')}}"></script>
+    <script>
+
+        <?php include(public_path() . '/js/main.js');?>
+    </script>
     <script>
         new Vue({
             el: '#app',

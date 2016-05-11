@@ -7,6 +7,7 @@ use App\CursoProgramado;
 use App\Escuela;
 use App\Formula;
 use App\Nota;
+use App;
 use App\Rendimiento;
 use Illuminate\Http\Request;
 
@@ -180,6 +181,20 @@ class NotaController extends Controller
         }
         //  dd($formulas);
         $curso = $curso_programado->datoscurso;
+
+
+        $pdf = App::make('snappy.pdf.wrapper');
+        $pdf->setOption('enable-javascript', true);
+        $pdf->setOption('javascript-delay', 5000);
+        $pdf->setOption('enable-smart-shrinking', true);
+        $pdf->setOption('no-stop-slow-scripts', true);
+
+        $pdf->loadView('pages.nota.show', compact('notas', 'curso', 'escuela', 'curso_programado', 'variables'))->setPaper('a4')->setOrientation('landscape');
+        $filename = 'Notas.pdf';
+
+
+        return $pdf->inline($filename);
+
         return view('pages.nota.show', compact('notas', 'curso', 'escuela', 'curso_programado', 'variables'));
     }
 
