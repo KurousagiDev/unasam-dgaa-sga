@@ -31,7 +31,7 @@ class Trabajador extends Authenticatable
         if ($semestre) {
             return $this->hasMany(\App\CursoProgramado::class, 'Trabajador', 'Trabajador')
                 ->where('Semestre', $semestre)
-                ->whereIn('tipo', ['P', 'N']);
+                ->whereIn('tipo', ['P', 'N', 'H']);
         }
 
         return $this->hasMany(\App\CursoProgramado::class, 'Trabajador', 'Trabajador');
