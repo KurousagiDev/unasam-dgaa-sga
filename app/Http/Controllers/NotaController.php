@@ -170,7 +170,7 @@ class NotaController extends Controller
             foreach ($variables as $variable) {
                 if ($variable->tipo == '1') {
                     $variable->valor = Nota::where('alumno', $alumno->id)->where('formula_id', $variable->id)->first()->valor;
-                    foreach ($variable->detalles as $detalle){
+                    foreach ($variable->detalles as $detalle) {
                         $detalle->valor = Nota::where('alumno', $alumno->id)->where('formula_id', $detalle->id)->first()->valor;
                     }
                 }
@@ -185,15 +185,20 @@ class NotaController extends Controller
 
         $pdf = App::make('snappy.pdf.wrapper');
         $pdf->setOption('enable-javascript', true);
-        $pdf->setOption('javascript-delay', 5000);
+        $pdf->setOption('javascript-delay', 2000);
         $pdf->setOption('enable-smart-shrinking', true);
         $pdf->setOption('no-stop-slow-scripts', true);
+
+
 
         $pdf->loadView('pages.nota.show', compact('notas', 'curso', 'escuela', 'curso_programado', 'variables'))->setPaper('a4')->setOrientation('landscape');
         $filename = 'Notas.pdf';
 
 
-       // return $pdf->inline($filename);
+        return $pdf->stream($filename);
+
+        // ->loadHTML(view('frontend.food-nutrition.food.pdf', get_defined_vars())
+
 
         return view('pages.nota.show', compact('notas', 'curso', 'escuela', 'curso_programado', 'variables'));
     }

@@ -1,4 +1,4 @@
-$('#ficha-wizard').bootstrapWizard({
+    $('#ficha-wizard').bootstrapWizard({
     tabClass: 'wz-steps',
     nextSelector: '.next',
     previousSelector: '.previous',

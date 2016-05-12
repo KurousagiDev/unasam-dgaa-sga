@@ -1,0 +1,54 @@
+<template>
+    <tr style="page-break-inside: avoid;">
+        <td style="padding-bottom: 2px; padding-top: 2px;">
+            {{index+1}}
+        </td>
+        <td style="padding-bottom: 3px; padding-top: 3px; vertical-align:middle"
+            class="pad-no">{{ nota.nombre_alumno }}
+        </td>
+        <td is="detalle" v-for="variable in nota.variables" :variable="variable">
+
+        </td>
+        <td style="padding-bottom: 1px; padding-top: 1px;">
+            <p class="text-right text-bold mar-no">{{ Math.round(getPromedioFinal(nota).toFixed(2)) }}</p>
+        </td>
+    </tr>
+    <tr v-if="index!=0 && (index%30 == 0)">
+        <td colspan="3">___________________</td>
+    </tr>
+    <tr v-if="index!=0 && (index%30 == 0)">
+        <td colspan="3">Docente</td>
+    </tr>
+</template>
+<script>
+    import detalle from './detalle.vue';
+    export default{
+        props: ['nota','index'],
+        components: {
+            'detalle': detalle
+        },
+        methods: {
+            promedioVariable: function (variable) {
+                var peso = 0;
+                var valor = 0;
+                for (var i in variable) {
+                    peso = parseFloat(variable[i].peso) + peso;
+                    valor = valor + (variable[i].peso * variable[i].valor)
+                }
+                return valor / peso;
+            },
+            getPromedioFinal: function (nota) {
+                var variables = nota.variables;
+                for (var i in nota.variables) {
+                   //  console.log(promedioVariable(variables[i].detalles));
+                    if (variables[i].tipo == 1) {
+                    }
+                    else {
+                        variables[i].valor = this.promedioVariable(variables[i].detalles);
+                    }
+                }
+                return this.promedioVariable(nota.variables);
+            }
+        }
+    }
+</script>

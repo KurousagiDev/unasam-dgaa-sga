@@ -1,0 +1,43 @@
+<template>
+    <td v-for="detalle in variable.detalles" width="8%"
+        style="padding-bottom: 1px; padding-top: 1px; vertical-align:middle">
+        <div class="form-group mar-no" v-if="detalle.tipo == 1">
+            <input type="hidden" class="form-control" v-model="detalle.valor"
+                   :value="randomNumber()"
+                   :placeholder="detalle.descripcion" min="0" max="20" required>
+            {{ detalle.valor }}
+        </div>
+    </td>
+    <td style="padding-bottom: 1px; padding-top: 1px; vertical-align:middle"
+        class="bg-gray-ligth pad-no">
+        <div class="form-group mar-no" v-if="variable.tipo == 1">
+            <input type="hidden" class="form-control" v-model="variable.valor"
+                   :value="randomNumber()"
+                   :placeholder="variable.descripcion" min="0" max="20" required>
+            {{ variable.valor }}
+        </div>
+        <p v-else class="text-right text-bold  pad-no mar-no">
+            {{ promedioVariable(variable.detalles).toFixed(2) }}
+        </p>
+    </td>
+</template>
+<script>
+    export default{
+        props: ['variable'],
+        methods: {
+            promedioVariable: function (variable) {
+                var peso = 0;
+                var valor = 0;
+                for (var i in variable) {
+                    peso = parseFloat(variable[i].peso) + peso;
+                    valor = valor + (variable[i].peso * variable[i].valor)
+                }
+                return valor / peso;
+            },
+
+            randomNumber: function () {
+                return Math.round(Math.random() * 20);
+            }
+        }
+    }
+</script>

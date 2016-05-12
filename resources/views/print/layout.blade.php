@@ -7,6 +7,8 @@
     <style>
         <?php include(public_path() . '/css/main.css');?>
         <?php include(public_path() . '/css/bootstrap.min.css');?>
+        thead {display: table-header-group}
+        tfoot {display: table-row-group}
     </style>
 
 </head>
