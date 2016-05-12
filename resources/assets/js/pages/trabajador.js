@@ -14,6 +14,9 @@ new Vue({
         },
         valid: function () {
             return this.validPassword && this.validLength
+        },
+        submit: function () {
+
         }
     }
 });

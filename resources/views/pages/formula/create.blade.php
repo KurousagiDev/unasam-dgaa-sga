@@ -46,7 +46,7 @@
                         </a>
                     </div>
                     <div class="form-group pull-right">
-                        <button v-if="curso" class="btn btn-primary btn-labeled fa fa-save"
+                        <button v-if="curso && variables.length > 0" class="btn btn-primary btn-labeled fa fa-save"
                                 v-on:click="guardarFormulas()">
                             Guardar
                         </button>
@@ -106,7 +106,7 @@
                                             </td>
                                             <td>
                                                 <div class="form-group">
-                                                    <input type="text" class="datepicker form-control"
+                                                    <input style="height: 30px;" type="text" class="datepicker form-control"
                                                            v-model="variable.fecha_programada"
                                                            placeholder="Fecha programada" required>
                                                 </div>
@@ -124,7 +124,7 @@
                                             </td>
                                         </tr>
                                         <tr class="bg-primary mar-no pad-no" v-show="variable.visible">
-                                            <td colspan="2">
+                                            <td colspan="3">
                                                 <p class="mar-no text-bold">Composición de la variable</p>
                                             </td>
                                             <td colspan="2">
@@ -135,7 +135,7 @@
                                             </td>
                                         </tr>
                                         <tr class="bg-gray-dark" v-show="variable.visible && variable.detalles.length>0">
-                                            <td colspan="4">
+                                            <td colspan="5">
                                                 <table class="table">
                                                     <tbody>
                                                     <tr v-for="detalle in variable.detalles">
@@ -161,6 +161,14 @@
                                                             </div>
                                                         </td>
                                                         <td>
+                                                            <div class="form-group">
+                                                                <input style="height: 30px;" type="text" class="datepicker form-control"
+                                                                       v-model="detalle.fecha_programada"
+                                                                       placeholder="Fecha programada" required>
+                                                            </div>
+                                                        </td>
+
+                                                        <td>
                                                             <button data-original-title="Eliminar" data-toggle="tooltip"
                                                                     v-on:click.prevent="destroyDetalle(variable.detalles, detalle)"
                                                                     class="add-tooltip btn btn-icon btn-default btn-hover-danger fa fa-remove">
@@ -173,7 +181,7 @@
                                         </tr>
                                         <tr class="bg-primary mar-no pad-no"
                                             v-if="variable.visible && variable.detalles.length>0">
-                                            <td colspan="4">
+                                            <td colspan="5">
                                             </td>
                                         </tr>
                                     </template>
@@ -326,6 +334,9 @@
                     variable.detalles.push({
                         variable: '', descripcion: '', peso: 1
                     });
+                    setTimeout(function (){
+                        $(".datepicker").datepicker();
+                    }, 500);
                 },
                 toggleDetalles: function (variable) {
                     variable.visible = !variable.visible;

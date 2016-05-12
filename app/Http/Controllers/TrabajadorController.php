@@ -66,12 +66,30 @@ class TrabajadorController extends Controller
      * Update the specified resource in storage.
      *
      * @param  \Illuminate\Http\Request $request
-     * @param  int $id
+     * @param  Trabajador $trabajador
      * @return \Illuminate\Http\Response
      */
-    public function update(Request $request, $id)
+    public function update(Request $request, Trabajador $trabajador)
     {
-        //
+        $this->validate($request, [
+            'password' => 'confirmed|required',
+            'currentPassword' => 'required'
+        ]);
+
+
+        if(trim($trabajador->password) != $request->get('currentPassword')){
+            return response([
+                'message' => 'El password ingresado no concuerda con su password actual'
+            ],403);
+        }
+
+        $trabajador->update([
+            'password' => $request->get('password')
+        ]);
+
+        return response([
+            'message' => 'Password cambiado correctamente'
+        ],200);
     }
 
     /**

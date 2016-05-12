@@ -18,6 +18,7 @@
             </div>
             <div class="panel-body">
                 <form action="{{route('trabajador.update', $trabajador)}}" method="POST" v-ajax complete="Completado">
+                    {{method_field('PATCH')}}
                     <div class="form-group has-feedback"
                          :class="{'has-success': validPassword }">
                         <label for="password" class="control-label">Nuevo password</label>
@@ -35,12 +36,13 @@
                               :class="validPassword?'fa-check':'fa-archive'"></span>
                         <small class="help-block" v-if="!validPassword">Los password no concuerdan</small>
                     </div>
+                    <hr>
                     <div class="form-group" :class="{'has-error': !currentPassword}">
                         <label for="currentPassword" class="control-label">Password actual</label>
-                        <input type="text" class="form-control" id="currentPassword" v-model="currentPassword"
+                        <input type="password" class="form-control" id="currentPassword" v-model="currentPassword"
                                placeholder="Password actual">
                     </div>
-                    <div class="form-group">
+                    <div class="form-group" v-if="valid">
                         <button type="submit" class="btn btn-hover-primary btn-default btn-labeled fa fa-save">
                             Guardar
                         </button>
@@ -56,7 +58,7 @@
 @endsection
 @section('js')
     <script src="{{asset('js//plugins/bootstrap-datepicker.js')}}"></script>
-    <script src="{{asset('js/trabajador.js')}}">
+    <script src="{{elixir('js/trabajador.js')}}">
 
     </script>
 @endsection

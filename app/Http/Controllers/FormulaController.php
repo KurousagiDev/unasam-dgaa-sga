@@ -71,6 +71,7 @@ class FormulaController extends Controller
                 'variable' => $variable['variable'],
                 'peso' => $variable['peso'],
                 'descripcion' => $variable['descripcion'],
+                'fecha_programada' => $variable['fecha_programada'],
                 'tipo' => !$variable['detalles'] ? 1 : 0,
                 'variable_id' => 0
             ]);
@@ -84,6 +85,7 @@ class FormulaController extends Controller
                     'variable' => $detalle['variable'],
                     'peso' => $detalle['peso'] * $formula->peso / $peso,
                     'descripcion' => $detalle['descripcion'],
+                    'fecha_programada' => $detalle['fecha_programada'],
                     'tipo' => 1,
                     'variable_id' => $formula->id
                 ]);

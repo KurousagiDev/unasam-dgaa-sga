@@ -58,6 +58,15 @@ Route::group(['middleware' => ['web', 'auth:admin,docente']], function () {
     Route::resource('trabajador', 'TrabajadorController');
 });
 
+/**
+ * Manual
+ */
+
+Route::group(['middleware' => ['web', 'auth:admin,docente']], function () {
+    Route::get('manual', function () {
+        return redirect(asset('res/ManualDocenteSIGA.pdf'));
+    })->name('manual.show');
+});
 
 /**
  * APIs

@@ -26,6 +26,7 @@ Vue.directive('ajax', {
     },
 
     onSubmit: function (e) {
+        e.preventDefault();
         var requestType = this.getRequestType();
         this.vm
             .$http[requestType](this.el.action, this.vm.$data)
@@ -34,7 +35,6 @@ Vue.directive('ajax', {
 
         this.vm.submit();
 
-        e.preventDefault();
 
     },
 
@@ -53,8 +53,6 @@ Vue.directive('ajax', {
     },
 
     onError: function (response) {
-        console.log(response);
-        console.log(response.data);
 
         for (var firsterror in response.data) break;
 

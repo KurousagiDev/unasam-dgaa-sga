@@ -2,12 +2,13 @@
 
 namespace App;
 
+use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Model;
 
 class Formula extends Model
 {
     protected $fillable = [
-        'curso_programado_id', 'variable', 'peso', 'descripcion', 'tipo', 'variable_id'
+        'curso_programado_id', 'variable', 'peso', 'descripcion', 'tipo', 'variable_id', 'fecha_programada'
     ];
 
     protected $hidden = [
@@ -22,5 +23,19 @@ class Formula extends Model
     public function notas()
     {
         return $this->hasMany(\App\Nota::class);
+    }
+
+    /**
+     * Formatea fechas para su salida de la BD
+     */
+    public function setFechaProgramadaAttribute($value)
+    {
+        $this->attributes['fecha_programada'] = Carbon::createFromFormat('d/m/Y', $value)->format('Y-m-d');
+    }
+
+
+    public function getFechaProgramadaAttribute($value)
+    {
+        return Carbon::parse($value)->format('d/m/Y');
     }
 }

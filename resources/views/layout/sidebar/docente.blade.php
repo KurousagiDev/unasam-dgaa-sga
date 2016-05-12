@@ -51,4 +51,21 @@
            </span>
     </a>
 </li>
+<li id="trabajador_edit">
+    <a href="{{route('trabajador.edit', user())}}">
+        <i class="fa fa-lock"></i>
+           <span class="menu-title">
+              <strong>Cambiar mi contraseña</strong>
+           </span>
+    </a>
+</li>
+<li id="manual_show">
+    <a href="{{route('manual.show')}}">
+        <i class="fa fa-book"></i>
+           <span class="menu-title">
+              <strong>Ver manual de usuario</strong>
+           </span>
+    </a>
+</li>
+
 

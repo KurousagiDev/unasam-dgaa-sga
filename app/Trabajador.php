@@ -12,6 +12,11 @@ class Trabajador extends Authenticatable
     protected $primaryKey = 'Trabajador';
     public $timestamps = false;
 
+
+    protected $fillable = [
+        'password'
+    ];
+
     protected $casts = [
         'Trabajador' => 'string'
     ];
@@ -42,7 +47,7 @@ class Trabajador extends Authenticatable
      *
      * @return bool
      */
-    public function administrador ()
+    public function administrador()
     {
         return false;
     }
