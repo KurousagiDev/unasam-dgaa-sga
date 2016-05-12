@@ -193,7 +193,7 @@ class NotaController extends Controller
         $filename = 'Notas.pdf';
 
 
-        return $pdf->inline($filename);
+       // return $pdf->inline($filename);
 
         return view('pages.nota.show', compact('notas', 'curso', 'escuela', 'curso_programado', 'variables'));
     }

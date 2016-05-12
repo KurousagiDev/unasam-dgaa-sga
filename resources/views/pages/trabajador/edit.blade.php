@@ -58,7 +58,5 @@
 @endsection
 @section('js')
     <script src="{{asset('js//plugins/bootstrap-datepicker.js')}}"></script>
-    <script src="{{elixir('js/trabajador.js')}}">
-
-    </script>
+    <script src="{{elixir('js/trabajador.js')}}"></script>
 @endsection
