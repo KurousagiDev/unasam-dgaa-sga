@@ -51,7 +51,7 @@
     <div class="col-md-3">
         <div class="form-group" :class="{'has-error': !docente.celular}">
             <label for="docente_Celular" class="control-label">Celular</label>
-            <input type="text" class="form-control" id="docente_Celular" name="docente_Celular" required
+            <input type="text" class="form-control" id="docente_Celular" name="docente_Celular"
                    v-model="docente.celular" placeholder="Celular" value="{{$docente->Celular}}">
         </div>
     </div>

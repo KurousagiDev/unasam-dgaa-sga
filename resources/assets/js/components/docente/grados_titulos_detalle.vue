@@ -26,14 +26,14 @@
         <div class="col-md-6">
             <div class="form-group" :class="{'has-error': !grados.titulo}">
                 <label for="grados_maestria_en" class="control-label">{{nivel}} en</label>
-                <input type="text" class="form-control" id="grados_maestria_en" name="grados_maestria_en"
+                <input type="text" class="form-control" id="grados_maestria_en" name="grados_maestria_en" required
                        v-model="grados.titulo" placeholder="{{nivel}} en">
             </div>
         </div>
         <div class="col-md-6">
             <div class="form-group" :class="{'has-error': !grados.mencion}">
                 <label for="grados_mencion" class="control-label">Mencion</label>
-                <input type="text" class="form-control" id="grados_mencion" name="grados_mencion"
+                <input type="text" class="form-control" id="grados_mencion" name="grados_mencion" required
                        v-model="grados.mencion" placeholder="Mencion">
             </div>
         </div>
@@ -42,14 +42,14 @@
         <div class="col-md-6">
             <div class="form-group" :class="{'has-error': !grados.universidad_titulo}">
                 <label for="grados_universidad" class="control-label">Universidad que otorgó</label>
-                <input type="text" class="form-control" id="grados_universidad" name="grados_universidad"
+                <input type="text" class="form-control" id="grados_universidad" name="grados_universidad" required
                        v-model="grados.universidad_titulo" placeholder="Universidad que otorgó">
             </div>
         </div>
         <div class="col-md-4">
             <div class="form-group">
                 <label for="grados_pais" class="control-label">Pais en el que se le otorgó el grado</label>
-                <input type="text" class="form-control" id="grados_pais" name="grados_pais" v-model="grados.pais_titulo"
+                <input type="text" class="form-control" id="grados_pais" name="grados_pais" v-model="grados.pais_titulo" required
                        placeholder="País">
             </div>
     </div>
