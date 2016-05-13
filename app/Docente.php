@@ -9,7 +9,7 @@ class Docente extends Model
 {
 
     protected $guarded = [
-        'id', 'created_at', 'updated_at'
+        'id', 'created_at', 'updated_at', 'grados'
     ];
 
     /**
@@ -49,6 +49,11 @@ class Docente extends Model
     }
 
     public function titulos()
+    {
+        return $this->hasMany(\App\Titulo::class);
+    }
+
+    public function grados()
     {
         return $this->hasMany(\App\Titulo::class);
     }

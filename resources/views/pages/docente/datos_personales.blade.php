@@ -73,4 +73,15 @@
                    v-model="docente.fecha_nacimiento" value="{{$docente->FechaNacimiento}}">
         </div>
     </div>
+    <div class="col-md-4">
+        <div class="form-group">
+            <label for="estado_civil_sv" class="control-label">Estado_civil</label>
+            <select class="form-control" id="estado_civil_sv" v-model="docente.estado_civil" placeholder="Estado_civil">
+                <option value="Soltero">Soltero</option>
+                <option value="Casado">Casado</option>
+                <option value="Viudo">Viudo</option>
+                <option value="Divorciado">Divorciado</option>
+            </select>
+        </div>
+    </div>
 </div>

@@ -45,6 +45,8 @@
                                         <a href="{{route('docente.show', ['docente' => $ficha, 'op' => 'download'])}}" data-original-title="Descargar"
                                            class="add-tooltip btn btn-mint btn-icon fa fa-download"></a>
                                         @if($ficha->semestre == config('settings')->semestre)
+                                            <a href="{{route('docente.edit', $ficha)}}" data-original-title="Modificar"
+                                               class="add-tooltip btn btn-primary btn-icon fa fa-edit"></a>
                                             <button type="submit" data-original-title="Eliminar"
                                                     class="add-tooltip btn btn-danger btn-icon fa fa-remove"></button>
                                         @endif

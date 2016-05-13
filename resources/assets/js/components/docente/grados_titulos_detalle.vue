@@ -3,11 +3,8 @@
         <div class="col-md-4">
             <div class="form-group">
                 <label class="control-label">¿Estudios concluidos?</label>
-                <label class="form-radio form-icon form-text">
-                    <input type="radio" value="1" name="grados_estudios_concluidos_{{* index}}" v-model="grados.estudios_concluidos">Sí
-                </label>
-                <label class="form-radio form-icon active form-text">
-                    <input type="radio" value="0" name="grados_estudios_concluidos_{{* index}}" v-model="grados.estudios_concluidos" checked>No
+                <label class="form-checkbox form-icon form-text">
+                    <input type="checkbox" v-model="grados.estudios_concluidos">Concluídos
                 </label>
             </div>
         </div>

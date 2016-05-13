@@ -72,12 +72,12 @@ class DocenteController extends Controller
 
         $docente['semestre'] = config('settings')->semestre;
 
-        if (!Docente::where('trabajador', $docente['trabajador'])->where('semestre', config('settings')->semestre)->get()->isEmpty()){
+        if (!Docente::where('trabajador', $docente['trabajador'])->where('semestre', config('settings')->semestre)->get()->isEmpty()) {
             return response([
                 'message' => 'Ya se registró!'
-            ],403);
+            ], 403);
         }
-            $docente = Docente::create($docente);
+        $docente = Docente::create($docente);
 
         foreach ($request->get('grados') as $grado) {
             $docente->titulos()->create($grado);
@@ -107,24 +107,33 @@ class DocenteController extends Controller
     /**
      * Show the form for editing the specified resource.
      *
-     * @param  int $id
+     * @param  Docente $docente
      * @return \Illuminate\Http\Response
      */
-    public function edit($id)
+    public function edit(Docente $docente)
     {
-        //
+        return view('pages.docente.edit')->withDocente($docente->load('grados'));
     }
 
     /**
      * Update the specified resource in storage.
      *
      * @param  \Illuminate\Http\Request $request
-     * @param  int $id
+     * @param  Docente $docente
      * @return \Illuminate\Http\Response
      */
-    public function update(Request $request, $id)
+    public function update(Request $request, Docente $docente)
     {
         //
+      //  $docente->delete();
+
+        $docente->update($request->get('docente'));
+
+        $docente->titulos()->delete();
+
+        foreach ($request->get('grados') as $grado) {
+            $docente->titulos()->create($grado);
+        }
     }
 
     /**

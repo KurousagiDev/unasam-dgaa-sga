@@ -30,8 +30,8 @@
     <div class="col-md-4">
         <div class="form-group">
             <label for="regimen_dedicacion_sv" class="control-label">Regimen de dedicación</label>
-            <select class="form-control" id="regimen_dedicacion_sv" v-model="docente.dedicacion">
-                <option selected>Tiempo completo</option>
+            <select class="form-control" id="regimen_dedicacion_sv" v-model="docente.dedicacion" required>
+                <option>Tiempo completo</option>
                 <option>Dedicación exclusiva</option>
                 <option>Tiempo parcial</option>
             </select>
@@ -40,8 +40,8 @@
     <div class="col-md-4">
         <div class="form-group">
             <label for="categoria_sv" class="control-label">Categoria</label>
-            <select class="form-control" id="categoria_sv" v-model="docente.categoria">
-                <option selected>Auxiliar</option>
+            <select class="form-control" id="categoria_sv" v-model="docente.categoria" required>
+                <option>Auxiliar</option>
                 <option>Asociado</option>
                 <option>Principal</option>
             </select>
@@ -65,13 +65,13 @@
 </div>
 <div class="row">
     <div class="col-md-3">
-        <div class="form-group" :class="{'has-error': !dina}">
+        <div class="form-group" :class="{'has-error': !docente.dina}">
             <label for="dina" class="control-label">¿Se encuentra inscrito en el DINA?</label>
 
             <div class="form-group">
                 <label for="a_sv" class="control-label"></label>
-                <select class="form-control" id="a_sv" v-model="docente.dina" placeholder="DINA">
-                    <option value="1" selected>Sí</option>
+                <select class="form-control" id="a_sv" v-model="docente.dina" placeholder="DINA" required>
+                    <option value="1">Sí</option>
                     <option value="0">No</option>
                 </select>
             </div>
