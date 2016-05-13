@@ -5,7 +5,7 @@
     <title>{{$docente->nombre_completo() . ' - Ficha de datos'}}</title>
     <style>
         <?php include(public_path() . '/css/main.css');?>
-        <?php include(public_path() . '/css/bootstrap.min.css');?>
+        <?php include(public_path() . '/css/bootstrap.css');?>
     </style>
 </head>
 <body>
