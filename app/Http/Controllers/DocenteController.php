@@ -72,7 +72,12 @@ class DocenteController extends Controller
 
         $docente['semestre'] = config('settings')->semestre;
 
-        $docente = Docente::create($docente);
+        if (!Docente::where('trabajador', $docente['trabajador'])->where('semestre', config('settings')->semestre)->get()->isEmpty()){
+            return response([
+                'message' => 'Ya se registró!'
+            ],403);
+        }
+            $docente = Docente::create($docente);
 
         foreach ($request->get('grados') as $grado) {
             $docente->titulos()->create($grado);
