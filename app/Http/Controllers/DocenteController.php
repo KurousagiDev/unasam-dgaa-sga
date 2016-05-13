@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Docente;
+use App\Http\Requests\StoreDocenteRequest;
 use PDF;
 use Illuminate\Http\Request;
 use App;
@@ -28,7 +29,7 @@ class DocenteController extends Controller
         $docentes = Docente::orderBy('dni', 'Desc');
 
         if (guard() == 'docente') {
-            $docentes = $docentes->where('dni', user()->Dni);
+            $docentes = $docentes->where('trabajador', user()->Trabajador);
         }
         if (guard() == 'admin') {
             $docentes = $docentes->where('semestre', config('settings')->semestre);
@@ -58,10 +59,10 @@ class DocenteController extends Controller
     /**
      * Store a newly created resource in storage.
      *
-     * @param  \Illuminate\Http\Request $request
+     * @param StoreDocenteRequest|Request $request
      * @return \Illuminate\Http\Response
      */
-    public function store(Request $request)
+    public function store(StoreDocenteRequest $request)
     {
         //  dd($request->all());
         $docente = $request->get('docente');
@@ -90,10 +91,10 @@ class DocenteController extends Controller
      * Display the specified resource.
      *
      * @param  Docente $docente
-     * @param Request $request
+     * @param StoreDocenteRequest|Request $request
      * @return \Illuminate\Http\Response
      */
-    public function show(Docente $docente, Request $request)
+    public function show(Docente $docente,  StoreDocenteRequest $request)
     {
         $pdf = App::make('snappy.pdf.wrapper');
         $pdf->loadView('pages.docente.show', ['docente' => $docente])->setPaper('a4');
@@ -108,9 +109,10 @@ class DocenteController extends Controller
      * Show the form for editing the specified resource.
      *
      * @param  Docente $docente
+     * @param StoreDocenteRequest $request
      * @return \Illuminate\Http\Response
      */
-    public function edit(Docente $docente)
+    public function edit(Docente $docente, StoreDocenteRequest $request)
     {
         return view('pages.docente.edit')->withDocente($docente->load('grados'));
     }
@@ -118,11 +120,11 @@ class DocenteController extends Controller
     /**
      * Update the specified resource in storage.
      *
-     * @param  \Illuminate\Http\Request $request
+     * @param StoreDocenteRequest|Request $request
      * @param  Docente $docente
      * @return \Illuminate\Http\Response
      */
-    public function update(Request $request, Docente $docente)
+    public function update(StoreDocenteRequest $request, Docente $docente)
     {
         //
       //  $docente->delete();
