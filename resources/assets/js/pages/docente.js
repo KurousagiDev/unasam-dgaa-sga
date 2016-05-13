@@ -34,7 +34,7 @@ new Vue({
     components: {grados},
     methods: {
         reset: function () {
-
+            window.location = "/docente";
         },
         submit: function () {
         },
