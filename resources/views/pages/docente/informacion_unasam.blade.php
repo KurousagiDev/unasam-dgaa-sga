@@ -67,10 +67,11 @@
     <div class="col-md-3">
         <div class="form-group" :class="{'has-error': !dina}">
             <label for="dina" class="control-label">¿Se encuentra inscrito en el DINA?</label>
+
             <div class="form-group">
                 <label for="a_sv" class="control-label"></label>
                 <select class="form-control" id="a_sv" v-model="docente.dina" placeholder="DINA">
-                    <option value="1">Sí</option>
+                    <option value="1" selected>Sí</option>
                     <option value="0">No</option>
                 </select>
             </div>

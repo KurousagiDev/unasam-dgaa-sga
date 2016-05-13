@@ -67,6 +67,7 @@ class DocenteController extends Controller
         $docente = $request->get('docente');
         if (guard() == 'docente') {
             $docente['trabajador'] == user()->Trabajador;
+            $docente['departamento_academico'] == user()->DepartamentoAcademico;
         }
 
         $docente['semestre'] = config('settings')->semestre;
