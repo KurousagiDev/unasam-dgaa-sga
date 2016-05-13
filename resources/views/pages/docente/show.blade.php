@@ -61,7 +61,7 @@
     </div>
     <div class="row">
         <div class="col-xs-4">
-            <p><span class="text-bold">Estado civil: </span>{{$docente->estado_civil}}</p>
+            {{--<p><span class="text-bold">Estado civil: </span>{{$docente->estado_civil}}</p>--}}
         </div>
         <div class="col-xs-4">
             <p><span class="text-bold">Email: </span>{{$docente->email}}</p>
