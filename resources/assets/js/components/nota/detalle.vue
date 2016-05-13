@@ -34,7 +34,6 @@
                 }
                 return valor / peso;
             },
-
             randomNumber: function () {
                 return Math.round(Math.random() * 20);
             }
