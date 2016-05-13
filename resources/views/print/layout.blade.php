@@ -6,7 +6,7 @@
     {{--<link href="{{public_path() . '/css/main.css'}}" rel="stylesheet">--}}
     <style>
         <?php include(public_path() . '/css/main.css');?>
-        <?php include(public_path() . '/css/bootstrap.min.css');?>
+        <?php include(public_path() . '/css/bootstrap.css');?>
         thead {display: table-header-group}
         tfoot {display: table-row-group}
     </style>
