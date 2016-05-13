@@ -6,14 +6,14 @@
             <label for="informacion_fecha_ingreso" class="control-label">Fecha de ingreso a la labor docente en la
                 UNASAM</label>
             <input type="text" class="form-control" id="informacion_fecha_ingreso" name="informacion_fecha_ingreso"
-                   v-model="docente.fecha_ingreso_unasam" placeholder="Fecha de ingreso"
+                   v-model="docente.fecha_ingreso_unasam" placeholder="Fecha de ingreso" required
                    value="{{$docente->FechaIngreso}}">
         </div>
     </div>
     <div class="col-md-4">
         <div class="form-group" :class="{'has-error': !docente.num_resolucion_ingreso}">
             <label for="informacion_resolucion_ingreso" class="control-label">Resolución de ingreso</label>
-            <input type="text" class="form-control" id="informacion_resolucion_ingreso"
+            <input type="text" class="form-control" id="informacion_resolucion_ingreso" required
                    name="informacion_resolucion_ingreso" v-model="docente.num_resolucion_ingreso"
                    placeholder="Resolución de ingreso">
         </div>
@@ -21,7 +21,7 @@
     <div class="col-md-4">
         <div class="form-group" :class="{'has-error': !docente.fecha_resolucion_ingreso}">
             <label for="informacion_fecha_resolucion" class="control-label">Fecha de la resolución</label>
-            <input type="text" class="form-control" id="informacion_fecha_resolucion"
+            <input type="text" class="form-control" id="informacion_fecha_resolucion" required
                    name="informacion_fecha_resolucion" v-model="docente.fecha_resolucion_ingreso" placeholder="Fecha">
         </div>
     </div>
