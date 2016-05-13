@@ -65,6 +65,10 @@ class DocenteController extends Controller
     {
         //  dd($request->all());
         $docente = $request->get('docente');
+        if (guard() == 'docente') {
+            $docente['trabajador'] == user()->Trabajador;
+        }
+
         $docente['semestre'] = config('settings')->semestre;
 
         $docente = Docente::create($docente);
