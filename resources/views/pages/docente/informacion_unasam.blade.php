@@ -6,7 +6,8 @@
             <label for="informacion_fecha_ingreso" class="control-label">Fecha de ingreso a la labor docente en la
                 UNASAM</label>
             <input type="text" class="form-control" id="informacion_fecha_ingreso" name="informacion_fecha_ingreso"
-                   v-model="docente.fecha_ingreso_unasam" placeholder="Fecha de ingreso" value="{{$docente->FechaIngreso}}">
+                   v-model="docente.fecha_ingreso_unasam" placeholder="Fecha de ingreso"
+                   value="{{$docente->FechaIngreso}}">
         </div>
     </div>
     <div class="col-md-4">
@@ -59,6 +60,19 @@
             <label class="form-checkbox form-icon form-text">
                 <input type="checkbox" v-model="docente.docencia_postgrado_doctorado">Postgrado - Doctorado
             </label>
+        </div>
+    </div>
+</div>
+<div class="row">
+    <div class="form-group" :class="{'has-error': !dina}">
+        <label for="dina" class="control-label">¿Se encuentra inscrito en el DINA?</label>
+
+        <div class="form-group">
+            <label for="a_sv" class="control-label"></label>
+            <select class="form-control" id="a_sv" v-model="docente.dina" placeholder="DINA">
+                <option value="1">Sí</option>
+                <option value="0">No</option>
+            </select>
         </div>
     </div>
 </div>

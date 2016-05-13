@@ -21,6 +21,7 @@
             <form action="{{route('docente.store')}}" method="POST" v-ajax complete="Completado">
                 {{csrf_field()}}
                 <input type="hidden" v-model="docente.departamento_academico" value="{{$docente->DepartamentoAcademico}}">
+                <input type="hidden" v-model="docente.trabajador" value="{{$docente->Trabajador}}">
                 @include('pages.docente.datos_personales')
                 @include('pages.docente.informacion_unasam')
                 @include('pages.docente.grados_titulos')

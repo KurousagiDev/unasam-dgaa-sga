@@ -30,7 +30,6 @@ Route::group(['middleware' => ['web']], function () {
  * Silabos docentes
  */
 Route::group(['middleware' => ['web']], function () {
-    Route::resource('silabo', 'SilaboController');
     Route::resource('docente', 'DocenteController');
 });
 
@@ -38,7 +37,8 @@ Route::group(['middleware' => ['web']], function () {
  * Formulas y Notas
  */
 
-Route::group(['middleware' => ['web']], function () {
+Route::group(['middleware' => ['web', 'fichadocente']], function () {
+    Route::resource('silabo', 'SilaboController');
     Route::resource('formula', 'FormulaController');
     Route::resource('nota', 'NotaController');
 });
