@@ -54,7 +54,7 @@
                                     <br>
                                     <small>@{{ curso.nombre_curso }}</small>
                                 </h4>
-                                <form action="{{route('nota.create')}}">
+                                <form action="{{route('nota.create')}}" target="_blank">
                                     <input type="hidden" v-model="curso.curso_programado_id" name="curso">
                                     <input type="hidden" v-model="semestre" name="semestre">
                                     <div class="col-md-12">
