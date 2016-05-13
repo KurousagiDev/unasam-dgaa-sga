@@ -42,7 +42,7 @@
               <strong>Registrar fórmulas</strong>
            </span>
     </a>
-</li>
+</li>{{--
 <li id="nota_index">
     <a href="{{route('nota.index')}}">
         <i class="fa fa-sort-numeric-desc"></i>
@@ -51,6 +51,7 @@
            </span>
     </a>
 </li>
+--}}
 <li id="trabajador_edit">
     <a href="{{route('trabajador.edit', user())}}">
         <i class="fa fa-lock"></i>
