@@ -53,8 +53,8 @@
               </a>--}}
         </div>
         <div class="media-body">
-            <p class="text-2x mar-no text-thin">El ingreso de notas se habilitará a partir del día 14/04/2016 <br>
-            {{Carbon::setLocale('es')}} ({{ Carbon::parse('2016-05-14 18:00:00')->diffForHumans()}})
+            <p class="text-2x mar-no text-thin">El ingreso de notas se habilitará a partir del día 15/04/2016 <br>
+            {{Carbon::setLocale('es')}} ({{ Carbon::parse('2016-05-15 18:00:00')->diffForHumans()}})
             </p>
         </div>
     </div>
