@@ -13,10 +13,10 @@
             <p class="text-right text-bold mar-no">{{ Math.round(getPromedioFinal(nota).toFixed(2)) }}</p>
         </td>
     </tr>
-    <tr v-if="index==27 || (index>1 && (index%30 == 0))">
+    <tr v-if="index==27 || (index>2 && (index%30 == 0))">
         <td style="padding-top: 65px" colspan="2" class="text-center">______________________________</td>
     </tr>
-    <tr v-if="index==27 || (index>1 && (index%30 == 0))">
+    <tr v-if="index==27 || (index>2 && (index%30 == 0))">
         <td colspan="2" class="text-center">{{docente}}</td>
     </tr>
 </template>
