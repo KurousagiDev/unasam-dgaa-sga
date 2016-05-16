@@ -16,7 +16,8 @@
             <div class="panel-control">
                 Ordenar por: @{{ criterio=='alumno'?'Código':'Nombres y apellidos' }}
                 <div class="btn-group">
-                    <button data-toggle="dropdown" class="dropdown-toggle btn btn-hover-mint btn-success" aria-expanded="false">
+                    <button data-toggle="dropdown" class="dropdown-toggle btn btn-hover-mint btn-success"
+                            aria-expanded="false">
                         <i class="fa fa-gear fa-lg"></i>
                     </button>
                     <ul class="dropdown-menu dropdown-menu-right">
@@ -39,8 +40,8 @@
                 <table class="table table-bordered table-hover">
                     <thead>
                     <tr class="text-bold">
-                        <td width="10%">Código</td>
-                        <td width="25%">Alumno</td>
+                        <td width="7%">Código</td>
+                        <td width="20%">Alumno</td>
                         <template v-for="variable in variables">
                             <td v-for="detalle in variable.detalles">
                                 @{{detalle.variable}}
@@ -59,7 +60,6 @@
                                    data-title="<h4>@{{ variable.descripcion }}</h4><p style='width:150px'>Modificable hasta:
                                    <br> @{{ variable.modificable_hasta }}
                                    @{{ fechaPasada(variable.modificable_hasta)?' <br> Si desea modificar estas notas, solicite autorización de su director de escuela.':'' }}
-
                                            </p>"
                                    data-original-title="" title=""></a>
                             </td>
@@ -70,22 +70,25 @@
                     <tbody>
                     <template v-for="nota in notas | orderBy criterio">
                         <tr :class="{'success': getPromedioFinal(nota)>=10.5}">
-                            <td>@{{ nota.alumno }}</td>
-                            <td>@{{ nota.nombre_alumno }}</td>
+                            <td style="font-size: 10px; padding-top: 4px; padding-bottom: 4px">@{{ nota.alumno }}</td>
+                            <td style="font-size: 10px; padding-top: 4px; padding-bottom: 4px">@{{ nota.nombre_alumno }}</td>
                             <template v-for="variable in nota.variables">
-                                <td v-for="detalle in variable.detalles" width="8%">
+                                <td style="padding-top: 3px; padding-bottom: 3px" v-for="detalle in variable.detalles"
+                                    width="8%">
                                     <div class="form-group mar-no" v-if="detalle.tipo == 1">
-                                        <input type="number" class="form-control" v-model="detalle.valor"
-                                               :value="detalle.valor == 21?'No ingresado':detalle.valor"
+                                        <input type="number" class="form-control pad-no" v-model="detalle.valor"
+                                               :value="detalle.valor >= 21?'border: solid':detalle.valor"
                                                :disabled="fechaPasada(detalle.modificable_hasta)"
+                                               style="padding-top: 2px; padding-bottom: 2px; margin-bottom: 2px; margin-top: 2px"
                                                :placeholder="detalle.variable" min="0" step="0.01" max="20">
                                     </div>
                                 </td>
-                                <td class="bg-gray">
-                                    <div class="form-group  mar-no" v-if="variable.tipo == 1">
-                                        <input type="number" class="form-control" v-model="variable.valor"
-                                               :value="variable.valor == 21?'No ingresado':variable.valor"
+                                <td style="padding-top: 3px; padding-bottom: 3px" class="bg-gray">
+                                    <div class="form-group mar-no" v-if="variable.tipo == 1">
+                                        <input type="number" class="form-control pad-no" v-model="variable.valor"
+                                               :value="variable.valor >= 21?'No ingresado':variable.valor"
                                                :disabled="fechaPasada(variable.modificable_hasta)"
+                                               style="padding-top: 2px; padding-bottom: 2px; margin-bottom: 2px; margin-top: 2px"
                                                :placeholder="variable.variable" min="0" max="20" step="0.01">
                                     </div>
                                     <p v-else class="text-right text-bold">
@@ -93,8 +96,8 @@
                                     </p>
                                 </td>
                             </template>
-                            <td class="bg-gray-dark">
-                                <p class="text-right text-bold"> @{{ getPromedioFinal(nota).toFixed(2) }}
+                            <td style="padding-top: 1px; padding-bottom: 1px" class="bg-gray-dark">
+                                <p class="text-right text-bold  mar-no"> @{{ getPromedioFinal(nota).toFixed(2) }}
                                     | @{{ Math.round(getPromedioFinal(nota).toFixed(2)) }}</p>
                             </td>
                         </tr>
