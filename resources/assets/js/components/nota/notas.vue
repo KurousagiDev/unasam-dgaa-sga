@@ -1,6 +1,6 @@
 <template>
-    <table class="table table-bordered table-hover" style="font-size: 10px">
-        <thead style="display: table-header-group">
+    <table class="table table-bordered table-hover" style="font-size: 9px">
+        <thead style="display: table-header-group; height: 45px">
         <tr style="page-break-inside: avoid;" class="text-bold">
             <td width="5%">N°</td>
             <td width="25%">Alumno</td>
