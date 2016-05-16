@@ -3,7 +3,7 @@
         <td style="padding-bottom: 2px; padding-top: 2px;">
             {{index+1}}
         </td>
-        <td style="padding-bottom: 3px; padding-top: 3px; vertical-align:middle"
+        <td style="padding-bottom: 2px; padding-top: 2px; vertical-align:middle"
             class="pad-no">{{ nota.nombre_alumno }}
         </td>
         <td is="detalle" v-for="variable in nota.variables" :variable="variable">
