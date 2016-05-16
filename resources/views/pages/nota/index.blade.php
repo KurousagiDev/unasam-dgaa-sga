@@ -50,30 +50,27 @@
 
                     <div class="col-md-8" v-if="curso">
                         <div class="row">
-                                <h4 class="panel-title">@{{curso.nombre_escuela}}
-                                    <br>
-                                    <small>@{{ curso.nombre_curso }}</small>
-                                </h4>
-                                <form action="{{route('nota.create')}}" target="_blank">
-                                    <input type="hidden" v-model="curso.curso_programado_id" name="curso">
-                                    <input type="hidden" v-model="semestre" name="semestre">
-                                    <div class="col-md-12">
-                                        <button type="submit"
-                                                class="btn btn-success btn-labeled fa fa-edit">
-                                            Ingresar notas
-                                        </button>
-                                        <a :href="'nota/' + curso.curso_programado_id" target="_blank"
-                                           class="btn btn-mint btn-labeled fa fa-external-link">
-                                            Ver registro
-                                        </a>
-                                    </div>
-                                </form>
+                            <h4 class="panel-title">@{{curso.nombre_escuela}}
+                                <br>
+                                <small>@{{ curso.nombre_curso }}</small>
+                            </h4>
+
+                            <a  :href="'nota/' + curso.curso_programado_id + '/edit'" target="_blank"
+                               class="btn btn-info btn-labeled fa fa-external-link">
+                                Ingresar notas
+                            </a>
+                            <a :href="'nota/' + curso.curso_programado_id" target="_blank"
+                               class="btn btn-mint btn-labeled fa fa-external-link">
+                                Ver registro
+                            </a>
                         </div>
+
                     </div>
                 </div>
-
             </div>
+
         </div>
+    </div>
     </div>
 @endsection
 {{--Custom Imports--}}

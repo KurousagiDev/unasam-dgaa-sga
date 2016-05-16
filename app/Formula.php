@@ -8,11 +8,15 @@ use Illuminate\Database\Eloquent\Model;
 class Formula extends Model
 {
     protected $fillable = [
-        'curso_programado_id', 'variable', 'peso', 'descripcion', 'tipo', 'variable_id', 'fecha_programada'
+        'curso_programado_id', 'variable', 'peso', 'descripcion', 'tipo', 'variable_id', 'fecha_programada', 'id'
     ];
 
     protected $hidden = [
         'created_at', 'updated_at'
+    ];
+
+    protected $dates = [
+        'modificable_hasta'
     ];
 
     public function cursoprogramado()

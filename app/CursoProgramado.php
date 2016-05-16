@@ -13,7 +13,7 @@ class CursoProgramado extends Model
     protected $visible = [
         'Curso',
         'escuela_id', 'nombre_docente', 'nombre_curso', 'curricula', 'curso', 'nombre_escuela',
-        'docente', 'silabo', 'seccion', 'variables', 'curso_programado_id', 'notas'
+        'docente', 'silabo', 'seccion', 'variables', 'curso_programado_id', 'notas', 'formula'
     ];
 
     public function datoscurso()

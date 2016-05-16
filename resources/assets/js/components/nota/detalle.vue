@@ -3,18 +3,17 @@
         style="padding-bottom: 1px; padding-top: 1px; vertical-align:middle">
         <div class="form-group mar-no" v-if="detalle.tipo == 1">
             <input type="hidden" class="form-control" v-model="detalle.valor"
-                   :value="randomNumber()"
+
                    :placeholder="detalle.descripcion" min="0" max="20" required>
-            {{ detalle.valor }}
+            {{ detalle.valor==21?'--':detalle.valor}}
         </div>
     </td>
     <td style="padding-bottom: 1px; padding-top: 1px; vertical-align:middle"
         class="bg-gray-ligth pad-no">
         <div class="form-group mar-no" v-if="variable.tipo == 1">
             <input type="hidden" class="form-control" v-model="variable.valor"
-                   :value="randomNumber()"
                    :placeholder="variable.descripcion" min="0" max="20" required>
-            {{ variable.valor }}
+            {{ variable.valor==21?'--':variable.valor}}
         </div>
         <p v-else class="text-right text-bold  pad-no mar-no">
             {{ promedioVariable(variable.detalles).toFixed(2) }}
@@ -29,6 +28,9 @@
                 var peso = 0;
                 var valor = 0;
                 for (var i in variable) {
+                    if (variable[i].valor == 21) {
+                        return 0;
+                    }
                     peso = parseFloat(variable[i].peso) + peso;
                     valor = valor + (variable[i].peso * variable[i].valor)
                 }

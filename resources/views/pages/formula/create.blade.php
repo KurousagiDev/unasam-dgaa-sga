@@ -35,6 +35,7 @@
                 <div class="col-md-4">
                     <input type="hidden" id="cursos" value="{{$cursos}}">
 
+
                     <div class="list-group">
                         <a v-for="curso in cursos" class="list-group-item" href="#" v-on:click='showFormula(curso)'>
                             <span v-if="curso.nuevo" class="badge badge-danger">Falta fórmula</span>
@@ -45,11 +46,38 @@
                             @{{ curso.nombre_escuela }}
                         </a>
                     </div>
-                    <div class="form-group pull-right">
-                        <button v-if="curso && variables.length > 0" class="btn btn-primary btn-labeled fa fa-save"
-                                v-on:click="guardarFormulas()">
-                            Guardar
-                        </button>
+                    <div class="row">
+                        <div class="col-md-8" {{--v-if="curso.nuevo"--}}>
+                            <div class="row">
+                                <p class="text-center text-bold">
+                                    <ins> @{{ getFormulaText(curso.variables) }}</ins>
+                                    <br>
+                                    @{{ sumarPesosVariable(curso.variables) }}
+                                </p>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <p v-for="variable in curso.variables" class="text-center">
+                                        <span class="text-bold"> @{{ variable.variable }}
+                                            : @{{ variable.descripcion }}</span><br>
+                                        <ins> @{{ getFormulaText(variable.detalles) }}</ins>
+                                        <br>
+                                        <span v-if="variable.detalles.length > 0">@{{ sumarPesosVariable(variable.detalles) }}</span>
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4 pull-right">
+                            <div class="form-group">
+                                <button v-if="curso && variables.length > 0 {{--&& curso.nuevo--}}"
+                                        class="btn btn-primary btn-labeled fa fa-save"
+                                        v-on:click="guardarFormulas()">
+                                    Guardar
+                                </button>
+                                <a :href="'/formula/' + curso.curso_programado_id + '/edit'"
+                                   class="btn btn-mint btn-labeled fa fa-edit" v-if="!curso.nuevo">Modificar</a>
+                            </div>
+                        </div>
                     </div>
                 </div>
 
@@ -59,13 +87,12 @@
                             <br>
                             <small>@{{ curso.nombre_curso }}</small>
                             <button class="pull-right btn btn-default btn-hover-mint btn-labeled fa fa-plus"
-                                    v-on:click.prevent="addCriterio()">
+                                    v-on:click.prevent="addCriterio()" {{--v-if="curso.nuevo"--}}>
                                 Agregar criterio
                             </button>
                         </h4>
-
                     </div>
-                    <form id="form">
+                    <form id="form" {{--v-if="curso.nuevo"--}}>
                         <div class="row">
                             <div class="col-md-12">
                                 <table class="table table-bordered">
@@ -73,9 +100,9 @@
                                     <tr class="text-bold">
                                         <td width="10%">Variable</td>
                                         <td width="30%">Descripción</td>
-                                        <td width="10%">Peso</td>
+                                        <td width="20%">Peso</td>
                                         <td width="25%">Fecha</td>
-                                        <td width="25%">Control</td>
+                                        <td width="15%">Control</td>
                                     </tr>
                                     </thead>
                                     <tbody>
@@ -106,7 +133,8 @@
                                             </td>
                                             <td>
                                                 <div class="form-group">
-                                                    <input style="height: 30px;" type="text" class="datepicker form-control"
+                                                    <input style="height: 30px;" type="text"
+                                                           class="datepicker form-control"
                                                            v-model="variable.fecha_programada"
                                                            placeholder="Fecha programada" required>
                                                 </div>
@@ -134,7 +162,8 @@
                                                 </button>
                                             </td>
                                         </tr>
-                                        <tr class="bg-gray-dark" v-show="variable.visible && variable.detalles.length>0">
+                                        <tr class="bg-gray-dark"
+                                            v-show="variable.visible && variable.detalles.length>0">
                                             <td colspan="5">
                                                 <table class="table">
                                                     <tbody>
@@ -162,7 +191,8 @@
                                                         </td>
                                                         <td>
                                                             <div class="form-group">
-                                                                <input style="height: 30px;" type="text" class="datepicker form-control"
+                                                                <input style="height: 30px;" type="text"
+                                                                       class="datepicker form-control"
                                                                        v-model="detalle.fecha_programada"
                                                                        placeholder="Fecha programada" required>
                                                             </div>
@@ -197,6 +227,26 @@
                             </div>
                         </div>
                     </form>
+                    <div class="col-md-12" v-if="1==0" {{--v-else--}}>
+                        <div class="row">
+                            <p class="text-center text-bold text-2x">
+                                <ins> @{{ getFormulaText(curso.variables) }}</ins>
+                                <br>
+                                @{{ sumarPesosVariable(curso.variables) }}
+                            </p>
+                        </div>
+                        <div class="row">
+                            <p v-for="variable in curso.variables">
+                                <span class="text-bold text-center">
+                                    @{{ variable.variable }}: @{{ variable.descripcion }}
+                                </span><br>
+                                <ins> @{{ getFormulaText(variable.detalles) }}</ins>
+                                <br>
+                                <span class="text-center"
+                                      v-if="variable.detalles.length > 0">@{{ sumarPesosVariable(variable.detalles) }}</span>
+                            </p>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
@@ -247,7 +297,6 @@
                 ]
             },
             ready: function () {
-
 
 
                 this.cursos = JSON.parse($('#cursos').val());
@@ -311,7 +360,7 @@
                 },
                 showFormula: function (curso) {
                     this.setFecha(curso, function () {
-                        setTimeout(function (){
+                        setTimeout(function () {
                             $(".datepicker").datepicker();
                         }, 500);
                     });
@@ -321,7 +370,6 @@
                 setFecha: function (curso, callback) {
                     this.curso = curso;
                     this.variables = curso.variables;
-                    console.log('Asignacion de curso');
                     callback();
                 },
                 destroy: function (variable) {
@@ -334,7 +382,7 @@
                     variable.detalles.push({
                         variable: '', descripcion: '', peso: 1
                     });
-                    setTimeout(function (){
+                    setTimeout(function () {
                         $(".datepicker").datepicker();
                     }, 500);
                 },
@@ -376,9 +424,29 @@
                 },
                 sumarPesosVariable: function (variables) {
                     var suma = _.sumBy(variables, function (o) {
-                        return parseInt(o.peso);
+                        return parseFloat(o.peso);
                     });
-                    return suma;
+                    return suma.toFixed(1);
+                },
+                getFormulaText: function (variables) {
+                    var formula = '';
+                    for (index in variables) {
+                        var curso = variables[index];
+                        var peso;
+                        if (curso.peso % 1 != 0) {
+                            peso = parseFloat(curso.peso).toFixed(2);
+                        }
+                        else {
+                            peso = curso.peso
+                        }
+                        if (index == 0) {
+                            formula = formula + peso + '(' + curso.variable + ')';
+                        }
+                        else {
+                            formula = formula + ' + ' + peso + '(' + curso.variable + ')';
+                        }
+                    }
+                    return formula;
                 }
             }
         });

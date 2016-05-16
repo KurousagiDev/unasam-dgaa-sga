@@ -3,6 +3,10 @@
 namespace App\Http\Controllers;
 
 use App\Formula;
+use App\CursoProgramado;
+use App\Nota;
+use App\Rendimiento;
+use Carbon\Carbon;
 use Illuminate\Http\Request;
 
 use App\Http\Requests;
@@ -92,6 +96,30 @@ class FormulaController extends Controller
             }
         }
 
+        $curso = CursoProgramado::findOrFail($request->get('curso_programado_id'));
+
+        $alumnos = Rendimiento::select('Alumno')->where([
+            'Curso' => $curso->Curso, 'Escuela' => $curso->Escuela, 'Curricula' => $curso->Curricula, 'Semestre' => $curso->Semestre,
+            'TipoAprobado' => 'M'
+        ])->lists('Alumno');
+
+        $variables = Formula::where('curso_programado_id', $request->get('curso_programado_id'))->where('tipo', 1)->get();
+
+        $notas = [];
+        foreach ($alumnos as $alumno) {
+            foreach ($variables as $variable) {
+                $nota = [
+                    'valor' => '21',
+                    'alumno' => $alumno,
+                    'created_at' => Carbon::now()->toDateString(),
+                    'updated_at' => Carbon::now()->toDateString(),
+                    'formula_id' => $variable->id
+                ];
+                array_push($notas, $nota);
+            }
+        }
+
+        Nota::insert($notas);
         return response(['message' => 'Formula agregada'], 200);
     }
 
@@ -114,7 +142,7 @@ class FormulaController extends Controller
      */
     public function edit($id)
     {
-        //
+        return view('pages.formula.edit');
     }
 
     /**

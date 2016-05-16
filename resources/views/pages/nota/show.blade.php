@@ -73,7 +73,7 @@
                                     @if($key==0)
                                         {{$variable->peso . '(' . $variable->variable . ')' }}
                                     @else
-                                        {{$variable->peso . ' + (' . $variable->variable . ')' }}
+                                        {{' + ' . $variable->peso . '(' . $variable->variable . ')' }}
                                     @endif
                                 @endforeach
                                 __________________________________________
@@ -87,8 +87,8 @@
                         </tr>
                         <tr>
                             <td>Matriculados</td>
-                            <td style="text-align: center">{{$notas->count()}}</td>
-                            <td></td>
+                            <td style="text-align: center">@{{ notas.length }}</td>
+                            <td> 100% </td>
                         </tr>
                         <tr>
                             <td>Aprobados</td>

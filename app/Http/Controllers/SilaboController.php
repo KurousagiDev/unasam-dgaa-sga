@@ -97,11 +97,10 @@ class SilaboController extends Controller
     public function store(Request $request)
     {
         $this->validate($request, [
-            'silabo' => 'required',
+            'silabo' => 'required|mimes:pdf',
             'curso' => 'required|json',
             'semestre' => 'required|size:6'
         ]);
-
 
         $curso = json_decode($request->get('curso'));
         $semestre = $request->get('semestre');

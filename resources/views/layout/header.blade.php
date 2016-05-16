@@ -75,7 +75,7 @@
                                          src="{{asset('images/av1.png')}}" alt="Profile Picture">
 								</span>
                         <div class="username hidden-xs">
-                                {{ucwords(strtolower(user()->NombreCompleto))}}
+                                {{utf8_encode(ucwords(strtolower(user()->NombreCompleto)))}}
                         </div>
                     </a>
 

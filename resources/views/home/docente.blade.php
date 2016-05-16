@@ -46,15 +46,15 @@
 <div class="col-md-6 col-lg-6">
     <div class="panel media pad-all">
         <div class="media-left">
-            {{--  <a href="{{route('nota.index')}}">
+            <a href="{{route('nota.index')}}">
                   <span class="icon-wrap icon-wrap-sm icon-bar bg-warning">
                       <i class="fa fa-sort-numeric-desc fa-2x"></i>
                   </span>
-              </a>--}}
+            </a>
         </div>
         <div class="media-body">
-            <p class="text-2x mar-no text-thin">El ingreso de notas se habilitará a partir del día 15/04/2016 <br>
-            {{Carbon::setLocale('es')}} ({{ Carbon::parse('2016-05-15 18:00:00')->diffForHumans()}})
+            <p class="text-2x mar-no text-thin">
+                Ingreso de notas
             </p>
         </div>
     </div>

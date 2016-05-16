@@ -32,6 +32,9 @@
                 var peso = 0;
                 var valor = 0;
                 for (var i in variable) {
+                    if (variable[i].valor == 21) {
+                        return 0;
+                    }
                     peso = parseFloat(variable[i].peso) + peso;
                     valor = valor + (variable[i].peso * variable[i].valor)
                 }
@@ -47,7 +50,12 @@
                         variables[i].valor = this.promedioVariable(variables[i].detalles);
                     }
                 }
-                return this.promedioVariable(nota.variables);
+
+                var promedio = this.promedioVariable(nota.variables);
+                if (promedio > 20 || promedio < 0) {
+                    return '--'
+                }
+                return promedio;
             }
         }
     }
