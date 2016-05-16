@@ -6,7 +6,7 @@
             <a href="/login">
                 <div class="media-left">
 
-									<span class="icon-wrap icon-wrap-sm icon-bar bg-purple">
+									<span class="icon-wrap icon-wrap-sm icon-bar bg-mint">
 									<i class="fa fa-edit fa-2x"></i>
 									</span>
 
@@ -20,7 +20,7 @@
         </div>
     </div>
 
-    <div class="col-md-5 col-md-offset-1">
+    <div class="col-md-5 ">
         <div class="panel media pad-all">
             <a href="http://190.40.3.6">
                 <div class="media-left">
