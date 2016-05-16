@@ -13,9 +13,22 @@
 @section('content')
     <div class="panel panel-bordered-primary panel-primary" id="app">
         <div class="panel-heading">
+            <div class="panel-control">
+                Ordenar por: @{{ criterio=='alumno'?'Código':'Nombres y apellidos' }}
+                <div class="btn-group">
+                    <button data-toggle="dropdown" class="dropdown-toggle btn btn-hover-mint btn-success" aria-expanded="false">
+                        <i class="fa fa-gear fa-lg"></i>
+                    </button>
+                    <ul class="dropdown-menu dropdown-menu-right">
+                        <li><a href="#" v-on:click="setCriterioOrden('nombre_alumno')">Nombres</a></li>
+                        <li><a href="#" v-on:click="setCriterioOrden('alumno')">Códigos</a></li>
+                    </ul>
+                </div>
+            </div>
             <h3 class="panel-title">
                 {{$curso->datoscurso->Nombre}}
             </h3>
+
         </div>
         <div class="panel-body">
             <form action="{{route('nota.update', $curso)}}" method="POST" v-ajax complete="Completado">
@@ -26,6 +39,7 @@
                 <table class="table table-bordered table-hover">
                     <thead>
                     <tr class="text-bold">
+                        <td width="10%">Código</td>
                         <td width="25%">Alumno</td>
                         <template v-for="variable in variables">
                             <td v-for="detalle in variable.detalles">
@@ -54,8 +68,9 @@
                     </tr>
                     </thead>
                     <tbody>
-                    <template v-for="nota in notas">
+                    <template v-for="nota in notas | orderBy criterio">
                         <tr :class="{'success': getPromedioFinal(nota)>=10.5}">
+                            <td>@{{ nota.alumno }}</td>
                             <td>@{{ nota.nombre_alumno }}</td>
                             <template v-for="variable in nota.variables">
                                 <td v-for="detalle in variable.detalles" width="8%">
@@ -98,12 +113,14 @@
 @endsection
 @section('js')
     <script>
+        $.niftyNav('collapse');
         new Vue({
             el: '#app',
             data: {
                 variables: [],
                 //  alumnos: [],
-                notas: []
+                notas: [],
+                criterio: 'nombre_alumno'
             },
             ready: function () {
                 this.variables = JSON.parse($('#variables').val());
@@ -143,6 +160,9 @@
                         }
                     }
                     return this.promedioVariable(nota.variables);
+                },
+                setCriterioOrden: function (criterio) {
+                    this.criterio = criterio;
                 },
                 submit: function () {
                     $('#submitButton').niftyOverlay('show');
