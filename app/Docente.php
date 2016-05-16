@@ -12,6 +12,12 @@ class Docente extends Model
         'id', 'created_at', 'updated_at', 'grados'
     ];
 
+    protected $casts = [
+        'docencia_pregrado' => 'boolean',
+        'docencia_postgrado_maestria' => 'boolean',
+        'docencia_postgrado_doctorado' => 'boolean'
+    ];
+
     /**
      * Formatea fechas para su ingreso a la BD
      */
