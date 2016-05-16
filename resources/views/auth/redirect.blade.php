@@ -1,0 +1,43 @@
+@extends('auth.main')
+@section('form')
+
+    <div class="col-md-5 col-md-offset-1">
+        <div class="panel media pad-all">
+            <a href="/login">
+                <div class="media-left">
+
+									<span class="icon-wrap icon-wrap-sm icon-bar bg-purple">
+									<i class="fa fa-edit fa-2x"></i>
+									</span>
+
+                </div>
+                <div class="media-body">
+                    <p class="text-2x mar-no text-thin" style="color: #000000">SIGA Unasam</p>
+
+                    <p class="mar-no text-thin" style="color: #000000">Silabos, Fórmulas, Notas, Bienestar universitario, ...</p>
+                </div>
+            </a>
+        </div>
+    </div>
+
+    <div class="col-md-5 col-md-offset-1">
+        <div class="panel media pad-all">
+            <a href="http://190.40.3.6">
+                <div class="media-left">
+
+									<span class="icon-wrap icon-wrap-sm icon-bar bg-danger">
+									<i class="fa fa-book fa-2x"></i>
+									</span>
+
+                </div>
+                <div class="media-body">
+                    <p class="text-2x mar-no text-thin" style="color: #000000">Ir al SIGA Original</p>
+
+                    <p class="mar-no text-thin" style="color: #000000">Para consulta de datos, horarios, rci, ficha de
+                        matrícula.</p>
+
+                </div>
+            </a>
+        </div>
+    </div>
+@endsection
