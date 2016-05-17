@@ -36,6 +36,6 @@
     <link rel="stylesheet" href="{{asset('css/plugins/bootstrap-datepicker.css')}}">
 @endsection
 @section('js')
-    <script src="{{asset('js//plugins/bootstrap-datepicker.js')}}"></script>
+    <script src="{{asset('js/plugins/bootstrap-datepicker.js')}}"></script>
     <script src="{{elixir('js/docente.js')}}"></script>
 @endsection
