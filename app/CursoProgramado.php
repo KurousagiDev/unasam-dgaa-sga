@@ -28,7 +28,7 @@ class CursoProgramado extends Model
         return $this->hasOne(\App\Escuela::class, 'id', 'Escuela');
     }
 
-    public function formula()
+    public function formulas()
     {
         return $this->hasMany(\App\Formula::class, 'curso_programado_id', 'CursoProgramado');
     }
