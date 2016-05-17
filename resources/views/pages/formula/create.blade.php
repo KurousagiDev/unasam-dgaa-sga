@@ -133,7 +133,7 @@
                                             </td>
                                             <td>
                                                 <div class="form-group">
-                                                    <input style="height: 30px;" type="text"
+                                                    <input style="height: 30px;" type="text" v-if="variable.detalles.length < 1"
                                                            class="datepicker form-control"
                                                            v-model="variable.fecha_programada"
                                                            placeholder="Fecha programada" required>
