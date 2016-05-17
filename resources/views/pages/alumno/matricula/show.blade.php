@@ -34,12 +34,15 @@
                 </div>
                 <div class="row">
                     <div class="form-group">
-                        <div class="col-xs-6">
+                        <div class="col-xs-4">
                             <p class="text-center"><strong>Alumno: </strong>{{$alumno->NombreCompleto}}</p>
                         </div>
-                        <div class="col-xs-6">
+                        <div class="col-xs-4">
+                            <p class="text-center"><strong>Código: </strong>{{$alumno->id}}</p>
+                        </div>
+                        <div class="col-xs-4">
                             <p class="text-center">
-                                <strong>Escuela: </strong>{{$alumno->escuelas()->first()->Descripcion}}
+                                <strong>Escuela: </strong>{{$alumno->escuelas()->first()->nombre}}
                             </p>
                         </div>
                     </div>
