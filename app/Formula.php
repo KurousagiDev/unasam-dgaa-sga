@@ -29,6 +29,11 @@ class Formula extends Model
         return $this->hasMany(\App\Nota::class);
     }
 
+    public function notasAlumno($alumno)
+    {
+        return $this->hasMany(\App\Nota::class)->where('alumno', $alumno);
+    }
+
     /**
      * Formatea fechas para su salida de la BD
      */

@@ -58,7 +58,8 @@ class MatriculaController extends Controller
         if (user()->cannot('manage', [$alumno, guard()])) {
             abort(403);
         }
-        $cursos = Rendimiento::where('Alumno', $alumno->id)->where('Semestre', $semestre->Semestre)->get();
+        $cursos = Rendimiento::where('Alumno', $alumno->id)->where('Semestre', $semestre->Semestre)
+            ->where('TipoMatricula', 'M')->get();
 
 
         return PDF::loadView('pages.alumno.matricula.show', compact('cursos', 'alumno', 'semestre'))->stream();

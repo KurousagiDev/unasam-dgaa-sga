@@ -35,6 +35,10 @@ class Alumno extends Authenticatable
     {
         return $this->belongsTo(\App\Escuela::class, 'Escuela');
     }
+    public function escuela()
+    {
+        return $this->belongsTo(\App\Escuela::class, 'Escuela');
+    }
 
     /**
      * Retorna las fichas del alumno
