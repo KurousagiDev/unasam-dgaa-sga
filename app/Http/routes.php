@@ -10,17 +10,28 @@
 | kernel and includes session state, CSRF protection, and more.
 |
 */
-
+/**
+ * Rutas generales
+ */
 Route::group(['middleware' => ['web']], function () {
     Route::auth();
     Route::get('/', 'HomeController@index');
-    Route::get('/test', 'MailtestController@send');
-
     Route::get('/landing', function () {
         return view('auth.redirect');
     });
 });
 
+/**
+ * Alumnos
+ */
+
+Route::group(['middleware' => ['web', 'auth:admin,alumno']], function () {
+    Route::resource('alumno', 'AlumnoController');
+
+    Route::resource('alumno.matricula', 'MatriculaController');
+    Route::resource('alumno.rci', 'AlumnoController');
+    Route::resource('alumno.horario', 'AlumnoController');
+});
 
 /**
  * Bienestar
@@ -78,7 +89,10 @@ Route::group(['middleware' => ['web', 'auth:admin,docente']], function () {
 
 Route::group(['middleware' => ['web']], function () {
 
+    Route::resource('posts', 'PostsController');
     Route::get('departamento', 'UbigeoController@departamento');
     Route::get('provincia/{departamento}', 'UbigeoController@provincia');
     Route::get('distrito/{provincia}', 'UbigeoController@distrito');
 });
+
+

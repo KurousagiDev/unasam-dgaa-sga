@@ -27,13 +27,12 @@ Vue.directive('ajax', {
 
     onSubmit: function (e) {
         e.preventDefault();
+        this.vm.submit();
         var requestType = this.getRequestType();
         this.vm
             .$http[requestType](this.el.action, this.vm.$data)
             .then(this.onComplete.bind(this))
             .catch(this.onError.bind(this));
-
-        this.vm.submit();
 
 
     },
@@ -43,8 +42,8 @@ Vue.directive('ajax', {
             $.niftyNoty({
                 type: "success",
                 container: "floating",
-                title: this.params.complete,
-                message: this.complete,
+                title: 'Correcto',
+                message: this.params.complete,
                 closeBtn: true,
                 timer: 4000
             });

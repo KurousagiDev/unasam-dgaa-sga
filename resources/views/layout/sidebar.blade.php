@@ -38,7 +38,6 @@
                             </a>
                         </li>
                         <li class="list-divider"></li>
-                        <li class="list-header">Navegación</li>
                         @if (guard()=='alumno')
                             @include('layout.sidebar.alumno')
                         @endif

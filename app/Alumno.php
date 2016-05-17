@@ -19,7 +19,7 @@ class Alumno extends Authenticatable
     ];
 
     protected $fillable = [
-        'Dni', 'Direccion', 'Telefono', 'Celular', 'Email', 'PaginaWeb', 'pago'
+        'Dni', 'Direccion', 'Telefono', 'Celular', 'Email', 'PaginaWeb', 'pago', 'FechaNacimiento'
     ];
 
     protected $dates = [
@@ -133,7 +133,7 @@ class Alumno extends Authenticatable
      */
     public function setFechanacimientoAttribute($value)
     {
-        $this->attributes['FechaNacimiento'] = Carbon::createFromFormat('d/m/Y', $value)->format('Y-m-d');
+        $this->attributes['FechaNacimiento'] = Carbon::createFromFormat('d/m/Y', $value)->format('Y-d-m');
     }
 
 
@@ -151,9 +151,14 @@ class Alumno extends Authenticatable
 
     }
 
+    /**
+     * Retorna si el alumno es cachimbo.
+     *
+     * @return bool
+     */
     public function esCachimbo()
     {
-        return $this->rendimientos->whereLoose('Promedio', '>=', '11')->count() == 0;
+        return $this->rendimientos->where('Promedio', '>=', 11)->count() == 0;
     }
 
     /**
