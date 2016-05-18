@@ -60,7 +60,7 @@ class MatriculaController extends Controller
         }
 
         $cursos = Rendimiento::where('Alumno', $alumno->id)->where('Semestre', $semestre->Semestre)
-            ->where('TipoMatricula', 'M')->get();
+            ->where('TipoAprobado', 'M')->get();
 
 
         return PDF::loadView('pages.alumno.matricula.show', compact('cursos', 'alumno', 'semestre'))->stream();
