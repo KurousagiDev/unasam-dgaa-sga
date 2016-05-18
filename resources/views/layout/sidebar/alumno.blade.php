@@ -26,7 +26,7 @@
         <li>
             <a href="{{route('alumno.matricula.show', [user()->id, config('settings')->semestre])}}">Ficha
                 de Matricula</a></li>
-        <li><a href="">Boleta de Notas</a></li>
+        <li><a href="{{route('alumno.notas', [user()->id, config('settings')->semestre])}}">Boleta de Notas</a></li>
         <li>
             <a href="#">Consolidado de Notas<i class="arrow"></i></a>
             <ul class="collapse" aria-expanded="false">

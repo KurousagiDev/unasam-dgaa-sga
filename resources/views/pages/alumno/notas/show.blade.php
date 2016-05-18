@@ -84,7 +84,8 @@
                                                 <span style="display: none">
                                                 {{$sum = 0}}
                                                     @foreach($curso->formulas->whereLoose('variable_id', $formula->id) as $detalle)
-                                                        {{$sum = $sum + $detalle->notaAlumno($alumno->id)->first()->valor>20?0:$detalle->notaAlumno($alumno->id)->first()->valor * $detalle->peso}}
+                                                        {{$valor = $detalle->notaAlumno($alumno->id)->first()->valor>20?0:$detalle->notaAlumno($alumno->id)->first()->valor * $detalle->peso}}
+                                                        {{$sum = $sum + $valor}}
                                                     @endforeach
                                                 </span>
                                                 {{$sum / $curso->formulas->whereLoose('variable_id', $formula->id)->sum('peso')}}
@@ -94,17 +95,17 @@
                                 @endforeach
                                 </tbody>
                                 <tfoot>
-                                    <tr>
-                                        <td></td>
-                                        <td></td>
-                                        <td></td>
-                                        <td class="text-bold">Promedio Final</td>
-                                        <td class="text-bold">
-                                            @if($formulas->whereLoose('tipo','1')->whereLoose('curso_programado_id', $curso->CursoProgramado)->sum('peso')!=0)
-                                           {{round($formulas->whereLoose('tipo','1')->whereLoose('curso_programado_id', $curso->CursoProgramado)->sum('nota')/$formulas->whereLoose('tipo','1')->whereLoose('curso_programado_id', $curso->CursoProgramado)->sum('peso'))}}
-                                            @endif
-                                        </td>
-                                    </tr>
+                                <tr>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                    <td class="text-bold">Promedio Final</td>
+                                    <td class="text-bold">
+                                        @if($formulas->whereLoose('tipo','1')->whereLoose('curso_programado_id', $curso->CursoProgramado)->sum('peso')!=0)
+                                            {{round($formulas->whereLoose('tipo','1')->whereLoose('curso_programado_id', $curso->CursoProgramado)->sum('nota')/$formulas->whereLoose('tipo','1')->whereLoose('curso_programado_id', $curso->CursoProgramado)->sum('peso'))}}
+                                        @endif
+                                    </td>
+                                </tr>
                                 </tfoot>
                             </table>
                         </div>
