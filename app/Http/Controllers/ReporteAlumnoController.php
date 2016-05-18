@@ -31,6 +31,7 @@ class ReporteAlumnoController extends Controller
             $formula->nota = $formula->valor * $formula->peso;
         });
         //dd($formulas);
-        return PDF::loadView('pages.alumno.notas.show', compact('notas', 'semestre', 'alumno', 'cursos', 'formulas'))->stream();
+        return PDF::loadView('pages.alumno.notas.show', compact('notas', 'semestre', 'alumno', 'cursos', 'formulas'))
+            ->stream('Boleta de notas - ' . $alumno->id);
     }
 }

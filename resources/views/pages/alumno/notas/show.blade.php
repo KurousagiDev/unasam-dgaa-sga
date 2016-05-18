@@ -10,7 +10,8 @@
                      style="float: left;"
                      width="50px" height="50px" alt="Unasam">
 
-                <h3 class="text-center">Universidad Nacional Santiago Antúnez de Mayolo</h3>
+                <h3 class="text-center">Universidad Nacional Santiago Antúnez de Mayolo <br>
+                <small>"Una nueva universidad para el desarrollo"</small></h3>
             </div>
         </div>
         <div class="panel">
