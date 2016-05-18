@@ -32,6 +32,7 @@ class ReporteAlumnoController extends Controller
         });
         //dd($formulas);
         return PDF::loadView('pages.alumno.notas.show', compact('notas', 'semestre', 'alumno', 'cursos', 'formulas'))
+            ->setPaper('a4')
             ->stream('Boleta de notas - ' . $alumno->id);
     }
 }
