@@ -8,7 +8,7 @@ use Illuminate\Database\Eloquent\Model;
 class Formula extends Model
 {
     protected $fillable = [
-        'curso_programado_id', 'variable', 'peso', 'descripcion', 'tipo', 'variable_id', 'fecha_programada', 'id'
+        'curso_programado_id', 'variable', 'peso', 'descripcion', 'tipo', 'variable_id', 'fecha_programada', 'id', 'valor','nota'
     ];
 
     protected $hidden = [
@@ -29,10 +29,11 @@ class Formula extends Model
         return $this->hasMany(\App\Nota::class);
     }
 
-    public function notasAlumno($alumno)
+    public function notaAlumno($alumno)
     {
         return $this->hasMany(\App\Nota::class)->where('alumno', $alumno);
     }
+
 
     /**
      * Formatea fechas para su salida de la BD

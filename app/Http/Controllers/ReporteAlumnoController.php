@@ -8,6 +8,7 @@ use App\Rendimiento;
 use App\Formula;
 use App\Nota;
 use App\Semestre;
+use PDF;
 use Illuminate\Http\Request;
 
 use App\Http\Requests;
@@ -20,16 +21,16 @@ class ReporteAlumnoController extends Controller
         $cursos_programados = Rendimiento::cursosProgramados($alumno, $semestre)->pluck('CursoProgramado');
 
         $cursos = CursoProgramado::whereIn('CursoProgramado', $cursos_programados)->get();
+
+
         $formulas = Formula::whereIn('curso_programado_id', $cursos_programados)->where('tipo', '1')->get();
         $notas = Nota::whereIn('formula_id', $formulas->pluck('id'))->where('alumno', $alumno->id)->get();
 
         $formulas->map(function ($formula) use ($notas, $alumno) {
             $formula->valor = $notas->whereLoose('alumno', $alumno->id)->whereLoose('formula_id', $formula->id)->first()->valor;
+            $formula->nota = $formula->valor * $formula->peso;
         });
-
-
-        dd($formulas);
-
-        return view('reports.alumno.notas', compact('notas'));
+        //dd($formulas);
+        return PDF::loadView('pages.alumno.notas.show', compact('notas', 'semestre', 'alumno', 'cursos', 'formulas'))->stream();
     }
 }
