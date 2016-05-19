@@ -49,7 +49,7 @@ class FichaAlumnoController extends Controller
         }
 
 
-        if ($alumno->fichas->where('semestre', '2016-1')->count()) {
+        if ($alumno->fichas->where('semestre', config('settings')->semestre)->count()) {
             return redirect(route('alumno.ficha.index', $alumno))->with('mensaje', 'Ya tienes registrada una ficha en el semestre 2016-1');
         }
         $departamentos = Departamento::all();

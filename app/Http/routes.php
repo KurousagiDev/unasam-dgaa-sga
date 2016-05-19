@@ -29,10 +29,11 @@ Route::group(['middleware' => ['web', 'auth:admin,alumno']], function () {
     Route::resource('alumno', 'AlumnoController');
     Route::resource('alumno.matricula', 'MatriculaController');
 
-    Route::get('alumno/{alumno}/notas/{semestre}','ReporteAlumnoController@notas')->name('alumno.notas');
+    Route::get('alumno/{alumno}/notas/{semestre}', 'ReporteAlumnoController@notas')->name('alumno.notas');
 
     Route::resource('alumno.rci', 'AlumnoController');
     Route::resource('alumno.horario', 'AlumnoController');
+    Route::resource('alumno.encuesta', 'EncuestaController');
 });
 
 /**

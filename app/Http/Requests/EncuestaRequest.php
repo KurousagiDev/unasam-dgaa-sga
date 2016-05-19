@@ -1,0 +1,44 @@
+<?php
+
+namespace App\Http\Requests;
+
+use App\Http\Requests\Request;
+use App\Rendimiento;
+
+class EncuestaRequest extends Request
+{
+    /**
+     * Determine if the user is authorized to make this request.
+     *
+     * @return bool
+     */
+    public function authorize()
+    {
+        $alumno = $this->route('alumno');
+
+        if (user()->cannot('manage', [$alumno, guard()])) {
+            return false;
+        }
+
+        if ($this->request->has('curso')) {
+            $rendimiento = Rendimiento::findOrFail($this->request->get('curso'));
+            if (!$rendimiento->Encuesta) {
+                return $rendimiento->Alumno == $alumno->alumno;
+            }
+            return false;
+        }
+        return true;
+    }
+
+    /**
+     * Get the validation rules that apply to the request.
+     *
+     * @return array
+     */
+    public function rules()
+    {
+        return [
+            //
+        ];
+    }
+}

@@ -65,25 +65,36 @@
 
 {{--Encuesta--}}
 <li>
-    <a href="{{url('encuesta',[user()])}}">
+    <a href="{{route('alumno.encuesta.index',[user()])}}">
         <i class="fa fa-check-circle-o"></i>
-        <span class="menu-title">Encuesta</span>
-    </a>
-</li>
-<li id="ficha_index">
-    <a href="{{route('alumno.ficha.index', user())}}">
-        <i class="fa fa-list"></i>
-                                <span class="menu-title">
-                                     <strong>Ver fichas</strong>
-                                </span>
+        <span class="menu-title">Encuesta estudiantil</span>
     </a>
 </li>
 
-<li id="ficha_create">
-    <a href="{{route('alumno.ficha.create', user())}}">
-        <i class="fa fa-plus"></i>
-                                <span class="menu-title">
-                                     <strong>Nueva ficha socioeconómica</strong>
-                                </span>
+<li>
+    <a href="#">
+        <i class="fa fa-file-text-o"></i>
+        <span class="menu-title">Fichas socioeconómicas</span>
+        <i class="arrow"></i>
     </a>
+
+    <ul class="collapse">
+        <li id="ficha_index">
+            <a href="{{route('alumno.ficha.index', user())}}">
+                <i class="fa fa-files-o"></i>
+                <span class="menu-title">
+                    <strong>Ver mis fichas</strong>
+                </span>
+            </a>
+        </li>
+
+        <li id="ficha_create">
+            <a href="{{route('alumno.ficha.create', user())}}">
+                <i class="fa fa-plus"></i>
+                <span class="menu-title">
+                    <strong>Nueva ficha</strong>
+                </span>
+            </a>
+        </li>
+    </ul>
 </li>

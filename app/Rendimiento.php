@@ -11,6 +11,10 @@ class Rendimiento extends Model
     protected $primaryKey = 'Rendimiento';
     public $timestamps = false;
 
+    protected $casts = [
+        'Encuesta' => 'boolean'
+    ];
+
     /**
      * Informacion del Curso a Matricular
      *
