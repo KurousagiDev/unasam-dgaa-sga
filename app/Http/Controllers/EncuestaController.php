@@ -38,9 +38,9 @@ class EncuestaController extends Controller
 
         $preguntas = DB::connection('sqlsrv')->select("spIT_CAPreguntas ?,?", array($rendimiento->Semestre, 'N'));
 
-        $preguntas->map(function($pregunta){
+        array_map(function($pregunta){
             return $pregunta->descripcion = utf8_encode($pregunta->descripicon);
-        });
+        }, $preguntas);
         dd($preguntas);
         return view('pages.alumno.encuesta.create', compact('alumno', 'rendimiento', 'preguntas'));
     }
