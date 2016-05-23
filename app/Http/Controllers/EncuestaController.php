@@ -36,7 +36,8 @@ class EncuestaController extends Controller
     {
         $rendimiento = Rendimiento::findOrFail($request->get('curso'));
 
-        $preguntas = json_encode(DB::connection('sqlsrv')->select("spIT_CAPreguntas ?,?", array($rendimiento->Semestre, 'N')));
+        $preguntas = DB::connection('sqlsrv')->select("spIT_CAPreguntas ?,?", array($rendimiento->Semestre, 'N'));
+
         dd($preguntas);
         return view('pages.alumno.encuesta.create', compact('alumno', 'rendimiento', 'preguntas'));
     }
