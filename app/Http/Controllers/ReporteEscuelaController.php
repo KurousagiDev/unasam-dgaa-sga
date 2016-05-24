@@ -22,7 +22,7 @@ INNER JOIN Curso C ON R.Curso = C.Curso AND R.Escuela = C.Escuela AND R.Curricul
 WHERE R.Semestre > ? AND R.Promedio < 11 AND R.Escuela = ?
 GROUP BY A.NombreCompleto, R.Alumno, R.Curso, C.Nombre, R.Escuela, E.Descripcion, R.Curricula, R.Sede
 HAVING COUNT(Semestre) >= 3
-ORDER BY E.Descripcion, A.NombreCompleto', ['2015-1', $request->get('escuela')]);
+ORDER BY E.Descripcion, A.NombreCompleto', ['2015-1', sprintf("%02d", $request->get('escuela'))]);
 
             array_map(function ($alumno) {
                 return $alumno->nombres = utf8_encode($alumno->nombres);
