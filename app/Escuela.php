@@ -12,6 +12,10 @@ class Escuela extends Model
         'facultad_id' => 'string'
     ];
 
+    protected $visible = [
+        'id', 'nombre'
+    ];
+
     public function facultad()
     {
         return $this->belongsTo(\App\Facultad::class);
@@ -20,5 +24,10 @@ class Escuela extends Model
     public function getNombreAttribute($value)
     {
         return ucfirst(mb_strtolower($value, 'UTF-8'));
+    }
+
+    public function users()
+    {
+        return $this->belongsToMany(\App\User::class);
     }
 }

@@ -44,6 +44,9 @@
                         @if (guard()=='docente')
                             @include('layout.sidebar.docente')
                         @endif
+                        @if (guard()=='admin')
+                            @include('layout.sidebar.autoridad')
+                        @endif
                     </ul>
                 </div>
                 <div class="nano-pane" style="display: none;">

@@ -22,7 +22,7 @@ class AlumnoPolicy
     public function manage($usuario, Alumno $alumno, $guard = null)
     {
         if ($guard == 'admin') {
-            return $usuario->Escuela == $alumno->Escuela;
+            return $usuario->escuelas->contains('id', $alumno->Escuela);
         } else {
             return $usuario == $alumno;
         }

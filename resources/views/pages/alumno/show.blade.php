@@ -38,7 +38,10 @@
                     <p><span class="text-bold">Email:</span>{{$alumno->Email}}</p>
                 </div>
                 <div class="panel-footer">
-                    <a href="{{route('alumno.edit',$alumno)}}" class="btn btn-mint btn-labeled fa fa-edit">Editar información</a>
+                    @if(guard()=='alumno')
+                        <a href="{{route('alumno.edit',$alumno)}}" class="btn btn-mint btn-labeled fa fa-edit">Editar
+                            información</a>
+                    @endif
                 </div>
             </div>
         </div>

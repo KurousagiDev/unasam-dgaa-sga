@@ -44,6 +44,16 @@ class User extends Authenticatable
         return $this->belongsToMany(\App\Role::class);
     }
 
+    /**
+     * Retorna las escuelas del usuario
+     *
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsToMany
+     */
+    public function escuelas()
+    {
+        return $this->belongsToMany(\App\Escuela::class);
+    }
+
 
     /**
      * Retorna si el modelo es un administrador
@@ -53,5 +63,15 @@ class User extends Authenticatable
     public function administrador()
     {
         return $this->roles->contains('id', '15');
+    }
+
+    /**
+     * Retorna si el modelo es personal de bienestar
+     *
+     * @return mixed
+     */
+    public function esPersonalBienestar()
+    {
+        return $this->roles->contains('id', '1');
     }
 }

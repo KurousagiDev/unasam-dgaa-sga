@@ -1,15 +1,35 @@
+@if (user()->esPersonalBienestar())
+    <div class="col-md-6 col-lg-6">
+
+        <div class="panel media pad-all">
+            <div class="media-left">
+                <a href="{{route('ficha.index')}}">
+									<span class="icon-wrap icon-wrap-sm icon-bar bg-danger">
+									<i class="fa fa-search fa-2x"></i>
+									</span>
+                </a>
+            </div>
+            <div class="media-body">
+                <p class="text-2x mar-no text-thin">Ver las fichas registradas</p>
+
+            </div>
+        </div>
+
+    </div>
+@endif
+
 <div class="col-md-6 col-lg-6">
 
     <div class="panel media pad-all">
         <div class="media-left">
-            <a href="{{route('ficha.index')}}">
-									<span class="icon-wrap icon-wrap-sm icon-bar bg-danger">
-									<i class="fa fa-search fa-2x"></i>
+            <a href="{{route('report.terceravez')}}">
+									<span class="icon-wrap icon-wrap-sm icon-bar bg-info">
+									<i class="fa fa-briefcase fa-2x"></i>
 									</span>
             </a>
         </div>
         <div class="media-body">
-            <p class="text-2x mar-no text-thin">Ver las fichas registradas</p>
+            <p class="text-2x mar-no text-thin">Alumnos matriculados por tercera vez</p>
 
         </div>
     </div>
