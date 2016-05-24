@@ -25,7 +25,9 @@ HAVING COUNT(Semestre) >= 3
 ORDER BY E.Descripcion, A.NombreCompleto', ['2015-1', sprintf("%02d", $request->get('escuela'))]);
 
             array_map(function ($alumno) {
-                return $alumno->nombres = utf8_encode($alumno->nombres);
+                $alumno->nombres = utf8_encode($alumno->nombres);
+                $alumno->curso = utf8_encode($alumno->curso);
+                return $alumno;
             }, $alumnos);
 
             return response([
