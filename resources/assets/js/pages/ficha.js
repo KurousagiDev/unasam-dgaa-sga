@@ -175,6 +175,12 @@ new Vue({
         },
         reset: function () {
             window.location = "/";
+        },
+        submit: function () {
+            
+        },
+        error: function () {
+            
         }
     },
     computed: {

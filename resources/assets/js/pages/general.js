@@ -33,8 +33,6 @@ Vue.directive('ajax', {
             .$http[requestType](this.el.action, this.vm.$data)
             .then(this.onComplete.bind(this))
             .catch(this.onError.bind(this));
-
-
     },
 
     onComplete: function () {
