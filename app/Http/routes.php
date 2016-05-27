@@ -19,21 +19,10 @@ Route::group(['middleware' => ['web']], function () {
     Route::get('/landing', function () {
         return view('auth.redirect');
     });
-    Route::get('/test', function () {
-        $usuarios = DB::connection('sqlsrv')->table('Usuario')->where('Nivelito', '3')->get();
-        foreach ($usuarios as $usuario) {
-            $user = DB::table('users')->insertGetId([
-                'username' => trim($usuario->Usuario),
-                'password' => trim($usuario->Password),
-                'nivel' => 3,
-                'NombreCompleto' => trim($usuario->NombreCompleto),
-                'created_at' => '2016-05-05',
-                'updated_at' => '2016-05-05'
-            ]);
-            $user = \App\User::find($user);
-            $user->escuelas()->attach($usuario->Escuela);
-        }
+    Route::get('/gracias', function () {
+        return view('pages.gracias');
     });
+    Route::resource('inscripcion','InscripcionController');
 });
 
 /**

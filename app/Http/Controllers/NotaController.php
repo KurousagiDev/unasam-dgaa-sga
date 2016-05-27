@@ -180,6 +180,7 @@ class NotaController extends Controller
         $variables->map(function ($variable) {
             $variable->detalles = Formula::where('variable_id', $variable->id)->where('tipo', 1)->get()->toArray();
         });
+
         if ($notas_bd->count() == 0) {
 
             $vars = Formula::where('curso_programado_id', $cursoProgramado)->where('tipo', 1)->get();
