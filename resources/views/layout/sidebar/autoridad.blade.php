@@ -16,3 +16,11 @@
            </span>
     </a>
 </li>
+<li id="silabos_report">
+    <a href="{{route('report.silabo', user()->escuelas->first())}}">
+        <i class="fa fa-book"></i>
+           <span class="menu-title">
+              <strong>Docentes que subieron su silabo</strong>
+           </span>
+    </a>
+</li>
