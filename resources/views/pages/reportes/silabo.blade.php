@@ -15,7 +15,7 @@
             <div class="panel-body">
                 <div class="row">
                     <div class="col-md-12">
-                        <table class="table table-bordered table-striped dataTable" id=silabos>
+                        <table class="table table-bordered table-striped dataTable" id="silabos">
                             <thead>
                             <tr>
                                 <th>Código</th>
