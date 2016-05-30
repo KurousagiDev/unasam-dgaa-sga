@@ -16,5 +16,14 @@ class Silabo extends Model
         return 'slug';
     }
 
+    public function curso_programado()
+    {
+        return $this->belongsTo(CursoProgramado::class, 'curso', 'Curso')
+            ->where('Escuela', $this->escuela_id)
+            ->where('Curricula', $this->curricula)
+            ->where('Seccion', $this->seccion)
+            ->where('Semestre', $this->semestre);
+    }
+
 }
 

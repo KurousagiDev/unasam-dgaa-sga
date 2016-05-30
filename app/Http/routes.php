@@ -19,6 +19,9 @@ Route::group(['middleware' => ['web']], function () {
     Route::get('/landing', function () {
         return view('auth.redirect');
     });
+    Route::get('/gracias', function () {
+        return view('pages.gracias');
+    });
     Route::get('/test', function () {
         $usuarios = DB::connection('sqlsrv')->table('Usuario')->where('Nivelito', '3')->get();
         foreach ($usuarios as $usuario) {
@@ -34,6 +37,7 @@ Route::group(['middleware' => ['web']], function () {
             $user->escuelas()->attach($usuario->Escuela);
         }
     });
+    Route::resource('inscripcion','InscripcionController');
 });
 
 /**
@@ -56,6 +60,7 @@ Route::group(['middleware' => ['web', 'auth:admin,alumno']], function () {
  */
 Route::group(['middleware' => ['web', 'auth:admin']], function () {
     Route::get('terceravez', 'ReporteEscuelaController@terceravez')->name('report.terceravez');
+    Route::get('escuela/{escuela}/silabo', 'ReporteEscuelaController@silabo')->name('report.silabo');
 });
 
 /**

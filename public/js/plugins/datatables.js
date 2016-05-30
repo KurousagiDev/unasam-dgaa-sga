@@ -367,4 +367,2887 @@ a){var c=d.cells(a,":hidden").eq(0).map(function(a){var c=e(d.column(a.column).h
 function(){return this});l.register("responsive.recalc()",function(){this.iterator("table",function(d){d._responsive&&(d._responsive._resizeAuto(),d._responsive._resize())})});l.register("responsive.index()",function(d){d=e(d);return{column:d.data("dtr-index"),row:d.parent().data("dtr-index")}});h.version="1.0.2";e.fn.dataTable.Responsive=h;e.fn.DataTable.Responsive=h;e(o).on("init.dt.dtr",function(d,a){if(e(a.nTable).hasClass("responsive")||e(a.nTable).hasClass("dt-responsive")||a.oInit.responsive||
 i.defaults.responsive){var c=a.oInit.responsive;!1!==c&&new h(a,e.isPlainObject(c)?c:{})}});return h};"function"===typeof define&&define.amd?define(["jquery","datatables"],l):"object"===typeof exports?l(require("jquery"),require("datatables")):jQuery&&!jQuery.fn.dataTable.Responsive&&l(jQuery,jQuery.fn.dataTable)})(window,document);
 
+/*! Buttons for DataTables 1.1.1
+ * ©2015 SpryMedia Ltd - datatables.net/license
+ */
+
+(function( factory ){
+    if ( typeof define === 'function' && define.amd ) {
+        // AMD
+        define( ['jquery', 'datatables.net'], function ( $ ) {
+            return factory( $, window, document );
+        } );
+    }
+    else if ( typeof exports === 'object' ) {
+        // CommonJS
+        module.exports = function (root, $) {
+            if ( ! root ) {
+                root = window;
+            }
+
+            if ( ! $ || ! $.fn.dataTable ) {
+                $ = require('datatables.net')(root, $).$;
+            }
+
+            return factory( $, root, root.document );
+        };
+    }
+    else {
+        // Browser
+        factory( jQuery, window, document );
+    }
+}(function( $, window, document, undefined ) {
+    'use strict';
+    var DataTable = $.fn.dataTable;
+
+
+// Used for namespacing events added to the document by each instance, so they
+// can be removed on destroy
+    var _instCounter = 0;
+
+// Button namespacing counter for namespacing events on individual buttons
+    var _buttonCounter = 0;
+
+    var _dtButtons = DataTable.ext.buttons;
+
+    /**
+     * [Buttons description]
+     * @param {[type]}
+     * @param {[type]}
+     */
+    var Buttons = function( dt, config )
+    {
+        // Allow a boolean true for defaults
+        if ( config === true ) {
+            config = {};
+        }
+
+        // For easy configuration of buttons an array can be given
+        if ( $.isArray( config ) ) {
+            config = { buttons: config };
+        }
+
+        this.c = $.extend( true, {}, Buttons.defaults, config );
+
+        // Don't want a deep copy for the buttons
+        if ( config.buttons ) {
+            this.c.buttons = config.buttons;
+        }
+
+        this.s = {
+            dt: new DataTable.Api( dt ),
+            buttons: [],
+            subButtons: [],
+            listenKeys: '',
+            namespace: 'dtb'+(_instCounter++)
+        };
+
+        this.dom = {
+            container: $('<'+this.c.dom.container.tag+'/>')
+                .addClass( this.c.dom.container.className )
+        };
+
+        this._constructor();
+    };
+
+
+    $.extend( Buttons.prototype, {
+        /* * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * *
+         * Public methods
+         */
+
+        /**
+         * Get the action of a button
+         * @param  {int|string} Button index
+         * @return {function}
+         *//**
+         * Set the action of a button
+         * @param  {int|string} Button index
+         * @param  {function} Function to set
+         * @return {Buttons} Self for chaining
+         */
+        action: function ( idx, action )
+        {
+            var button = this._indexToButton( idx ).conf;
+
+            if ( action === undefined ) {
+                return button.action;
+            }
+
+            button.action = action;
+
+            return this;
+        },
+
+        /**
+         * Add an active class to the button to make to look active or get current
+         * active state.
+         * @param  {int|string} Button index
+         * @param  {boolean} [flag] Enable / disable flag
+         * @return {Buttons} Self for chaining or boolean for getter
+         */
+        active: function ( idx, flag ) {
+            var button = this._indexToButton( idx );
+            var klass = this.c.dom.button.active;
+
+            if ( flag === undefined ) {
+                return button.node.hasClass( klass );
+            }
+
+            button.node.toggleClass( klass, flag === undefined ? true : flag );
+
+            return this;
+        },
+
+        /**
+         * Add a new button
+         * @param {int|string} Button index for where to insert the button
+         * @param {object} Button configuration object, base string name or function
+         * @return {Buttons} Self for chaining
+         */
+        add: function ( idx, config )
+        {
+            if ( typeof idx === 'string' && idx.indexOf('-') !== -1 ) {
+                var idxs = idx.split('-');
+                this.c.buttons[idxs[0]*1].buttons.splice( idxs[1]*1, 0, config );
+            }
+            else {
+                this.c.buttons.splice( idx*1, 0, config );
+            }
+
+            this.dom.container.empty();
+            this._buildButtons( this.c.buttons );
+
+            return this;
+        },
+
+        /**
+         * Get the container node for the buttons
+         * @return {jQuery} Buttons node
+         */
+        container: function ()
+        {
+            return this.dom.container;
+        },
+
+        /**
+         * Disable a button
+         * @param  {int|string} Button index
+         * @return {Buttons} Self for chaining
+         */
+        disable: function ( idx ) {
+            var button = this._indexToButton( idx );
+            button.node.addClass( this.c.dom.button.disabled );
+
+            return this;
+        },
+
+        /**
+         * Destroy the instance, cleaning up event handlers and removing DOM
+         * elements
+         * @return {Buttons} Self for chaining
+         */
+        destroy: function ()
+        {
+            // Key event listener
+            $('body').off( 'keyup.'+this.s.namespace );
+
+            // Individual button destroy (so they can remove their own events if
+            // needed
+            var buttons = this.s.buttons;
+            var subButtons = this.s.subButtons;
+            var i, ien, j, jen;
+
+            for ( i=0, ien=buttons.length ; i<ien ; i++ ) {
+                this.removePrep( i );
+
+                for ( j=0, jen=subButtons[i].length ; j<jen ; j++ ) {
+                    this.removePrep( i+'-'+j );
+                }
+            }
+
+            this.removeCommit();
+
+            // Container
+            this.dom.container.remove();
+
+            // Remove from the settings object collection
+            var buttonInsts = this.s.dt.settings()[0];
+
+            for ( i=0, ien=buttonInsts.length ; i<ien ; i++ ) {
+                if ( buttonInsts.inst === this ) {
+                    buttonInsts.splice( i, 1 );
+                    break;
+                }
+            }
+
+            return this;
+        },
+
+        /**
+         * Enable / disable a button
+         * @param  {int|string} Button index
+         * @param  {boolean} [flag=true] Enable / disable flag
+         * @return {Buttons} Self for chaining
+         */
+        enable: function ( idx, flag )
+        {
+            if ( flag === false ) {
+                return this.disable( idx );
+            }
+
+            var button = this._indexToButton( idx );
+            button.node.removeClass( this.c.dom.button.disabled );
+
+            return this;
+        },
+
+        /**
+         * Get the instance name for the button set selector
+         * @return {string} Instance name
+         */
+        name: function ()
+        {
+            return this.c.name;
+        },
+
+        /**
+         * Get a button's node
+         * @param  {int|string} Button index
+         * @return {jQuery} Button element
+         */
+        node: function ( idx )
+        {
+            var button = this._indexToButton( idx );
+            return button.node;
+        },
+
+        /**
+         * Tidy up any buttons that have been scheduled for removal. This is
+         * required so multiple buttons can be removed without upsetting the button
+         * indexes while removing them.
+         * @param  {int|string} Button index
+         * @return {Buttons} Self for chaining
+         */
+        removeCommit: function ()
+        {
+            var buttons = this.s.buttons;
+            var subButtons = this.s.subButtons;
+            var i, ien, j;
+
+            for ( i=buttons.length-1 ; i>=0 ; i-- ) {
+                if ( buttons[i] === null ) {
+                    buttons.splice( i, 1 );
+                    subButtons.splice( i, 1 );
+                    this.c.buttons.splice( i, 1 );
+                }
+            }
+
+            for ( i=0, ien=subButtons.length ; i<ien ; i++ ) {
+                for ( j=subButtons[i].length-1 ; j>=0 ; j-- ) {
+                    if ( subButtons[i][j] === null ) {
+                        subButtons[i].splice( j, 1 );
+                        this.c.buttons[i].buttons.splice( j, 1 );
+                    }
+                }
+            }
+
+            return this;
+        },
+
+        /**
+         * Scheduled a button for removal. This is required so multiple buttons can
+         * be removed without upsetting the button indexes while removing them.
+         * @return {Buttons} Self for chaining
+         */
+        removePrep: function ( idx )
+        {
+            var button;
+            var dt = this.s.dt;
+
+            if ( typeof idx === 'number' || idx.indexOf('-') === -1 ) {
+                // Top level button
+                button = this.s.buttons[ idx*1 ];
+
+                if ( button.conf.destroy ) {
+                    button.conf.destroy.call( dt.button(idx), dt, button, button.conf );
+                }
+
+                button.node.remove();
+                this._removeKey( button.conf );
+                this.s.buttons[ idx*1 ] = null;
+            }
+            else {
+                // Collection button
+                var idxs = idx.split('-');
+                button = this.s.subButtons[ idxs[0]*1 ][ idxs[1]*1 ];
+
+                if ( button.conf.destroy ) {
+                    button.conf.destroy.call( dt.button(idx), dt, button, button.conf );
+                }
+
+                button.node.remove();
+                this._removeKey( button.conf );
+                this.s.subButtons[ idxs[0]*1 ][ idxs[1]*1 ] = null;
+            }
+
+            return this;
+        },
+
+        /**
+         * Get the text for a button
+         * @param  {int|string} Button index
+         * @return {string} Button text
+         *//**
+         * Set the text for a button
+         * @param  {int|string|function} Button index
+         * @param  {string} Text
+         * @return {Buttons} Self for chaining
+         */
+        text: function ( idx, label )
+        {
+            var button = this._indexToButton( idx );
+            var buttonLiner = this.c.dom.collection.buttonLiner;
+            var linerTag = typeof idx === 'string' && idx.indexOf( '-' ) !== -1 && buttonLiner && buttonLiner.tag ?
+                buttonLiner.tag :
+                this.c.dom.buttonLiner.tag;
+            var dt = this.s.dt;
+            var text = function ( opt ) {
+                return typeof opt === 'function' ?
+                    opt( dt, button.node, button.conf ) :
+                    opt;
+            };
+
+            if ( label === undefined ) {
+                return text( button.conf.text );
+            }
+
+            button.conf.text = label;
+
+            if ( linerTag ) {
+                button.node.children( linerTag ).html( text(label) );
+            }
+            else {
+                button.node.html( text(label) );
+            }
+
+            return this;
+        },
+
+        /**
+         * Calculate button index from a node
+         * @param  {node} Button node (_not_ a jQuery object)
+         * @return {string} Index. Undefined if not found
+         */
+        toIndex: function ( node )
+        {
+            var i, ien, j, jen;
+            var buttons = this.s.buttons;
+            var subButtons = this.s.subButtons;
+
+            // Loop the main buttons first
+            for ( i=0, ien=buttons.length ; i<ien ; i++ ) {
+                if ( buttons[i].node[0] === node ) {
+                    return i+'';
+                }
+            }
+
+            // Then the sub-buttons
+            for ( i=0, ien=subButtons.length ; i<ien ; i++ ) {
+                for ( j=0, jen=subButtons[i].length ; j<jen ; j++ ) {
+                    if ( subButtons[i][j].node[0] === node ) {
+                        return i+'-'+j;
+                    }
+                }
+            }
+        },
+
+
+        /* * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * *
+         * Constructor
+         */
+
+        /**
+         * Buttons constructor
+         * @private
+         */
+        _constructor: function ()
+        {
+            var that = this;
+            var dt = this.s.dt;
+            var dtSettings = dt.settings()[0];
+
+            if ( ! dtSettings._buttons ) {
+                dtSettings._buttons = [];
+            }
+
+            dtSettings._buttons.push( {
+                inst: this,
+                name: this.c.name
+            } );
+
+            this._buildButtons( this.c.buttons );
+
+            dt.on( 'destroy', function () {
+                that.destroy();
+            } );
+
+            // Global key event binding to listen for button keys
+            $('body').on( 'keyup.'+this.s.namespace, function ( e ) {
+                if ( ! document.activeElement || document.activeElement === document.body ) {
+                    // SUse a string of characters for fast lookup of if we need to
+                    // handle this
+                    var character = String.fromCharCode(e.keyCode).toLowerCase();
+
+                    if ( that.s.listenKeys.toLowerCase().indexOf( character ) !== -1 ) {
+                        that._keypress( character, e );
+                    }
+                }
+            } );
+        },
+
+
+        /* * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * *
+         * Private methods
+         */
+
+        /**
+         * Add a new button to the key press listener
+         * @param {object} Resolved button configuration object
+         * @private
+         */
+        _addKey: function ( conf )
+        {
+            if ( conf.key ) {
+                this.s.listenKeys += $.isPlainObject( conf.key ) ?
+                    conf.key.key :
+                    conf.key;
+            }
+        },
+
+        /**
+         * Create buttons from an array of buttons
+         * @param  {array} Buttons to create
+         * @param  {jQuery} Container node into which the created button should be
+         *   inserted.
+         * @param  {int} Counter for sub-buttons to be stored in a collection
+         * @private
+         */
+        _buildButtons: function ( buttons, container, collectionCounter )
+        {
+            var dt = this.s.dt;
+            var buttonCounter = 0;
+
+            if ( ! container ) {
+                container = this.dom.container;
+                this.s.buttons = [];
+                this.s.subButtons = [];
+            }
+
+            for ( var i=0, ien=buttons.length ; i<ien ; i++ ) {
+                var conf = this._resolveExtends( buttons[i] );
+
+                if ( ! conf ) {
+                    continue;
+                }
+
+                // If the configuration is an array, then expand the buttons at this
+                // point
+                if ( $.isArray( conf ) ) {
+                    this._buildButtons( conf, container, collectionCounter );
+                    continue;
+                }
+
+                var button = this._buildButton(
+                    conf,
+                    collectionCounter!==undefined ? true : false
+                );
+
+                if ( ! button ) {
+                    continue;
+                }
+
+                var buttonNode = button.node;
+                container.append( button.inserter );
+
+                if ( collectionCounter === undefined ) {
+                    this.s.buttons.push( {
+                        node:     buttonNode,
+                        conf:     conf,
+                        inserter: button.inserter
+                    } );
+                    this.s.subButtons.push( [] );
+                }
+                else {
+                    this.s.subButtons[ collectionCounter ].push( {
+                        node:     buttonNode,
+                        conf:     conf,
+                        inserter: button.inserter
+                    } );
+                }
+
+                if ( conf.buttons ) {
+                    var collectionDom = this.c.dom.collection;
+                    conf._collection = $('<'+collectionDom.tag+'/>')
+                        .addClass( collectionDom.className );
+
+                    this._buildButtons( conf.buttons, conf._collection, buttonCounter );
+                }
+
+                // init call is made here, rather than buildButton as it needs to
+                // have been added to the buttons / subButtons array first
+                if ( conf.init ) {
+                    conf.init.call( dt.button( buttonNode ), dt, buttonNode, conf );
+                }
+
+                buttonCounter++;
+            }
+        },
+
+        /**
+         * Create an individual button
+         * @param  {object} config            Resolved button configuration
+         * @param  {boolean} collectionButton `true` if a collection button
+         * @return {jQuery} Created button node (jQuery)
+         * @private
+         */
+        _buildButton: function ( config, collectionButton )
+        {
+            var that = this;
+            var buttonDom = this.c.dom.button;
+            var linerDom = this.c.dom.buttonLiner;
+            var collectionDom = this.c.dom.collection;
+            var dt = this.s.dt;
+            var text = function ( opt ) {
+                return typeof opt === 'function' ?
+                    opt( dt, button, config ) :
+                    opt;
+            };
+
+            if ( collectionButton && collectionDom.button ) {
+                buttonDom = collectionDom.button;
+            }
+
+            if ( collectionButton && collectionDom.buttonLiner ) {
+                linerDom = collectionDom.buttonLiner;
+            }
+
+            // Make sure that the button is available based on whatever requirements
+            // it has. For example, Flash buttons require Flash
+            if ( config.available && ! config.available( dt, config ) ) {
+                return false;
+            }
+
+            var button = $('<'+buttonDom.tag+'/>')
+                .addClass( buttonDom.className )
+                .attr( 'tabindex', this.s.dt.settings()[0].iTabIndex )
+                .attr( 'aria-controls', this.s.dt.table().node().id )
+                .on( 'click.dtb', function (e) {
+                    e.preventDefault();
+
+                    if ( ! button.hasClass( buttonDom.disabled ) && config.action ) {
+                        config.action.call( dt.button( button ), e, dt, button, config );
+                    }
+
+                    button.blur();
+                } )
+                .on( 'keyup.dtb', function (e) {
+                    if ( e.keyCode === 13 ) {
+                        if ( ! button.hasClass( buttonDom.disabled ) && config.action ) {
+                            config.action.call( dt.button( button ), e, dt, button, config );
+                        }
+                    }
+                } );
+
+            if ( linerDom.tag ) {
+                button.append(
+                    $('<'+linerDom.tag+'/>')
+                        .html( text( config.text ) )
+                        .addClass( linerDom.className )
+                );
+            }
+            else {
+                button.html( text( config.text ) );
+            }
+
+            if ( config.enabled === false ) {
+                button.addClass( buttonDom.disabled );
+            }
+
+            if ( config.className ) {
+                button.addClass( config.className );
+            }
+
+            if ( config.titleAttr ) {
+                button.attr( 'title', config.titleAttr );
+            }
+
+            if ( ! config.namespace ) {
+                config.namespace = '.dt-button-'+(_buttonCounter++);
+            }
+
+            var buttonContainer = this.c.dom.buttonContainer;
+            var inserter;
+            if ( buttonContainer && buttonContainer.tag ) {
+                inserter = $('<'+buttonContainer.tag+'/>')
+                    .addClass( buttonContainer.className )
+                    .append( button );
+            }
+            else {
+                inserter = button;
+            }
+
+            this._addKey( config );
+
+            return {
+                node: button,
+                inserter: inserter
+            };
+        },
+
+        /**
+         * Get a button's host information from a button index
+         * @param  {int|string} Button index
+         * @return {object} Button information - object contains `node` and `conf`
+         *   properties
+         * @private
+         */
+        _indexToButton: function ( idx )
+        {
+            if ( typeof idx === 'number' || idx.indexOf('-') === -1 ) {
+                return this.s.buttons[ idx*1 ];
+            }
+
+            var idxs = idx.split('-');
+            return this.s.subButtons[ idxs[0]*1 ][ idxs[1]*1 ];
+        },
+
+        /**
+         * Handle a key press - determine if any button's key configured matches
+         * what was typed and trigger the action if so.
+         * @param  {string} The character pressed
+         * @param  {object} Key event that triggered this call
+         * @private
+         */
+        _keypress: function ( character, e )
+        {
+            var i, ien, j, jen;
+            var buttons = this.s.buttons;
+            var subButtons = this.s.subButtons;
+            var run = function ( conf, node ) {
+                if ( ! conf.key ) {
+                    return;
+                }
+
+                if ( conf.key === character ) {
+                    node.click();
+                }
+                else if ( $.isPlainObject( conf.key ) ) {
+                    if ( conf.key.key !== character ) {
+                        return;
+                    }
+
+                    if ( conf.key.shiftKey && ! e.shiftKey ) {
+                        return;
+                    }
+
+                    if ( conf.key.altKey && ! e.altKey ) {
+                        return;
+                    }
+
+                    if ( conf.key.ctrlKey && ! e.ctrlKey ) {
+                        return;
+                    }
+
+                    if ( conf.key.metaKey && ! e.metaKey ) {
+                        return;
+                    }
+
+                    // Made it this far - it is good
+                    node.click();
+                }
+            };
+
+            // Loop the main buttons first
+            for ( i=0, ien=buttons.length ; i<ien ; i++ ) {
+                run( buttons[i].conf, buttons[i].node );
+            }
+
+            // Then the sub-buttons
+            for ( i=0, ien=subButtons.length ; i<ien ; i++ ) {
+                for ( j=0, jen=subButtons[i].length ; j<jen ; j++ ) {
+                    run( subButtons[i][j].conf, subButtons[i][j].node );
+                }
+            }
+        },
+
+        /**
+         * Remove a key from the key listener for this instance (to be used when a
+         * button is removed)
+         * @param  {object} Button configuration
+         */
+        _removeKey: function ( conf )
+        {
+            if ( conf.key ) {
+                var character = $.isPlainObject( conf.key ) ?
+                    conf.key.key :
+                    conf.key;
+
+                // Remove only one character, as multiple buttons could have the
+                // same listening key
+                var a = this.s.listenKeys.split('');
+                var idx = $.inArray( character, a );
+                a.splice( idx, 1 );
+                this.s.listenKeys = a.join('');
+            }
+        },
+
+        /**
+         * Resolve a button configuration
+         * @param  {string|function|object} Button config to resolve
+         * @return {object} Button configuration
+         */
+        _resolveExtends: function ( conf )
+        {
+            var dt = this.s.dt;
+            var i, ien;
+            var toConfObject = function ( base ) {
+                var loop = 0;
+
+                // Loop until we have resolved to a button configuration, or an
+                // array of button configurations (which will be iterated
+                // separately)
+                while ( ! $.isPlainObject(base) && ! $.isArray(base) ) {
+                    if ( base === undefined ) {
+                        return;
+                    }
+
+                    if ( typeof base === 'function' ) {
+                        base = base( dt, conf );
+
+                        if ( ! base ) {
+                            return false;
+                        }
+                    }
+                    else if ( typeof base === 'string' ) {
+                        if ( ! _dtButtons[ base ] ) {
+                            throw 'Unknown button type: '+base;
+                        }
+
+                        base = _dtButtons[ base ];
+                    }
+
+                    loop++;
+                    if ( loop > 30 ) {
+                        // Protect against misconfiguration killing the browser
+                        throw 'Buttons: Too many iterations';
+                    }
+                }
+
+                return $.isArray( base ) ?
+                    base :
+                    $.extend( {}, base );
+            };
+
+            conf = toConfObject( conf );
+
+            while ( conf && conf.extend ) {
+                // Use `toConfObject` in case the button definition being extended
+                // is itself a string or a function
+                if ( ! _dtButtons[ conf.extend ] ) {
+                    throw 'Cannot extend unknown button type: '+conf.extend;
+                }
+
+                var objArray = toConfObject( _dtButtons[ conf.extend ] );
+                if ( $.isArray( objArray ) ) {
+                    return objArray;
+                }
+                else if ( ! objArray ) {
+                    // This is a little brutal as it might be possible to have a
+                    // valid button without the extend, but if there is no extend
+                    // then the host button would be acting in an undefined state
+                    return false;
+                }
+
+                // Stash the current class name
+                var originalClassName = objArray.className;
+
+                conf = $.extend( {}, objArray, conf );
+
+                // The extend will have overwritten the original class name if the
+                // `conf` object also assigned a class, but we want to concatenate
+                // them so they are list that is combined from all extended buttons
+                if ( originalClassName && conf.className !== originalClassName ) {
+                    conf.className = originalClassName+' '+conf.className;
+                }
+
+                // Buttons to be added to a collection  -gives the ability to define
+                // if buttons should be added to the start or end of a collection
+                var postfixButtons = conf.postfixButtons;
+                if ( postfixButtons ) {
+                    if ( ! conf.buttons ) {
+                        conf.buttons = [];
+                    }
+
+                    for ( i=0, ien=postfixButtons.length ; i<ien ; i++ ) {
+                        conf.buttons.push( postfixButtons[i] );
+                    }
+
+                    conf.postfixButtons = null;
+                }
+
+                var prefixButtons = conf.prefixButtons;
+                if ( prefixButtons ) {
+                    if ( ! conf.buttons ) {
+                        conf.buttons = [];
+                    }
+
+                    for ( i=0, ien=prefixButtons.length ; i<ien ; i++ ) {
+                        conf.buttons.splice( i, 0, prefixButtons[i] );
+                    }
+
+                    conf.prefixButtons = null;
+                }
+
+                // Although we want the `conf` object to overwrite almost all of
+                // the properties of the object being extended, the `extend`
+                // property should come from the object being extended
+                conf.extend = objArray.extend;
+            }
+
+            return conf;
+        }
+    } );
+
+
+
+    /* * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * *
+     * Statics
+     */
+
+    /**
+     * Show / hide a background layer behind a collection
+     * @param  {boolean} Flag to indicate if the background should be shown or
+     *   hidden
+     * @param  {string} Class to assign to the background
+     * @static
+     */
+    Buttons.background = function ( show, className, fade ) {
+        if ( fade === undefined ) {
+            fade = 400;
+        }
+
+        if ( show ) {
+            $('<div/>')
+                .addClass( className )
+                .css( 'display', 'none' )
+                .appendTo( 'body' )
+                .fadeIn( fade );
+        }
+        else {
+            $('body > div.'+className)
+                .fadeOut( fade, function () {
+                    $(this).remove();
+                } );
+        }
+    };
+
+    /**
+     * Instance selector - select Buttons instances based on an instance selector
+     * value from the buttons assigned to a DataTable. This is only useful if
+     * multiple instances are attached to a DataTable.
+     * @param  {string|int|array} Instance selector - see `instance-selector`
+     *   documentation on the DataTables site
+     * @param  {array} Button instance array that was attached to the DataTables
+     *   settings object
+     * @return {array} Buttons instances
+     * @static
+     */
+    Buttons.instanceSelector = function ( group, buttons )
+    {
+        if ( ! group ) {
+            return $.map( buttons, function ( v ) {
+                return v.inst;
+            } );
+        }
+
+        var ret = [];
+        var names = $.map( buttons, function ( v ) {
+            return v.name;
+        } );
+
+        // Flatten the group selector into an array of single options
+        var process = function ( input ) {
+            if ( $.isArray( input ) ) {
+                for ( var i=0, ien=input.length ; i<ien ; i++ ) {
+                    process( input[i] );
+                }
+                return;
+            }
+
+            if ( typeof input === 'string' ) {
+                if ( input.indexOf( ',' ) !== -1 ) {
+                    // String selector, list of names
+                    process( input.split(',') );
+                }
+                else {
+                    // String selector individual name
+                    var idx = $.inArray( $.trim(input), names );
+
+                    if ( idx !== -1 ) {
+                        ret.push( buttons[ idx ].inst );
+                    }
+                }
+            }
+            else if ( typeof input === 'number' ) {
+                // Index selector
+                ret.push( buttons[ input ].inst );
+            }
+        };
+
+        process( group );
+
+        return ret;
+    };
+
+    /**
+     * Button selector - select one or more buttons from a selector input so some
+     * operation can be performed on them.
+     * @param  {array} Button instances array that the selector should operate on
+     * @param  {string|int|node|jQuery|array} Button selector - see
+     *   `button-selector` documentation on the DataTables site
+     * @return {array} Array of objects containing `inst` and `idx` properties of
+     *   the selected buttons so you know which instance each button belongs to.
+     * @static
+     */
+    Buttons.buttonSelector = function ( insts, selector )
+    {
+        var ret = [];
+        var run = function ( selector, inst ) {
+            var i, ien, j, jen;
+            var buttons = [];
+
+            $.each( inst.s.buttons, function (i, v) {
+                if ( v !== null ) {
+                    buttons.push( {
+                        node: v.node[0],
+                        name: v.conf.name
+                    } );
+                }
+            } );
+
+            $.each( inst.s.subButtons, function (i, v) {
+                $.each( v, function (j, w) {
+                    if ( w !== null ) {
+                        buttons.push( {
+                            node: w.node[0],
+                            name: w.conf.name
+                        } );
+                    }
+                } );
+            } );
+
+            var nodes = $.map( buttons, function (v) {
+                return v.node;
+            } );
+
+            if ( $.isArray( selector ) || selector instanceof $ ) {
+                for ( i=0, ien=selector.length ; i<ien ; i++ ) {
+                    run( selector[i], inst );
+                }
+                return;
+            }
+
+            if ( selector === null || selector === undefined || selector === '*' ) {
+                // Select all
+                for ( i=0, ien=buttons.length ; i<ien ; i++ ) {
+                    ret.push( {
+                        inst: inst,
+                        idx: inst.toIndex( buttons[i].node )
+                    } );
+                }
+            }
+            else if ( typeof selector === 'number' ) {
+                // Main button index selector
+                ret.push( {
+                    inst: inst,
+                    idx: selector
+                } );
+            }
+            else if ( typeof selector === 'string' ) {
+                if ( selector.indexOf( ',' ) !== -1 ) {
+                    // Split
+                    var a = selector.split(',');
+
+                    for ( i=0, ien=a.length ; i<ien ; i++ ) {
+                        run( $.trim(a[i]), inst );
+                    }
+                }
+                else if ( selector.match( /^\d+(\-\d+)?$/ ) ) {
+                    // Sub-button index selector
+                    ret.push( {
+                        inst: inst,
+                        idx: selector
+                    } );
+                }
+                else if ( selector.indexOf( ':name' ) !== -1 ) {
+                    // Button name selector
+                    var name = selector.replace( ':name', '' );
+
+                    for ( i=0, ien=buttons.length ; i<ien ; i++ ) {
+                        if ( buttons[i].name === name ) {
+                            ret.push( {
+                                inst: inst,
+                                idx: inst.toIndex( buttons[i].node )
+                            } );
+                        }
+                    }
+                }
+                else {
+                    // jQuery selector on the nodes
+                    $( nodes ).filter( selector ).each( function () {
+                        ret.push( {
+                            inst: inst,
+                            idx: inst.toIndex( this )
+                        } );
+                    } );
+                }
+            }
+            else if ( typeof selector === 'object' && selector.nodeName ) {
+                // Node selector
+                var idx = $.inArray( selector, nodes );
+
+                if ( idx !== -1 ) {
+                    ret.push( {
+                        inst: inst,
+                        idx: inst.toIndex( nodes[ idx ] )
+                    } );
+                }
+            }
+        };
+
+
+        for ( var i=0, ien=insts.length ; i<ien ; i++ ) {
+            var inst = insts[i];
+
+            run( selector, inst );
+        }
+
+        return ret;
+    };
+
+
+    /**
+     * Buttons defaults. For full documentation, please refer to the docs/option
+     * directory or the DataTables site.
+     * @type {Object}
+     * @static
+     */
+    Buttons.defaults = {
+        buttons: [ 'copy', 'excel', 'csv', 'pdf', 'print' ],
+        name: 'main',
+        tabIndex: 0,
+        dom: {
+            container: {
+                tag: 'div',
+                className: 'dt-buttons'
+            },
+            collection: {
+                tag: 'div',
+                className: 'dt-button-collection'
+            },
+            button: {
+                tag: 'a',
+                className: 'dt-button',
+                active: 'active',
+                disabled: 'disabled'
+            },
+            buttonLiner: {
+                tag: 'span',
+                className: ''
+            }
+        }
+    };
+
+    /**
+     * Version information
+     * @type {string}
+     * @static
+     */
+    Buttons.version = '1.1.1';
+
+
+    $.extend( _dtButtons, {
+        collection: {
+            text: function ( dt, button, config ) {
+                return dt.i18n( 'buttons.collection', 'Collection' );
+            },
+            className: 'buttons-collection',
+            action: function ( e, dt, button, config ) {
+                var background;
+                var host = button;
+                var hostOffset = host.offset();
+                var tableContainer = $( dt.table().container() );
+                var multiLevel = false;
+
+                // Remove any old collection
+                if ( $('div.dt-button-background').length ) {
+                    multiLevel = $('div.dt-button-collection').offset();
+                    $(document).trigger( 'click.dtb-collection' );
+                }
+
+                config._collection
+                    .addClass( config.collectionLayout )
+                    .css( 'display', 'none' )
+                    .appendTo( 'body' )
+                    .fadeIn( config.fade );
+
+                var position = config._collection.css( 'position' );
+
+                if ( multiLevel && position === 'absolute' ) {
+                    config._collection.css( {
+                        top: multiLevel.top + 5, // magic numbers for a little offset
+                        left: multiLevel.left + 5
+                    } );
+                }
+                else if ( position === 'absolute' ) {
+                    config._collection.css( {
+                        top: hostOffset.top + host.outerHeight(),
+                        left: hostOffset.left
+                    } );
+
+                    var listRight = hostOffset.left + config._collection.outerWidth();
+                    var tableRight = tableContainer.offset().left + tableContainer.width();
+                    if ( listRight > tableRight ) {
+                        config._collection.css( 'left', hostOffset.left - ( listRight - tableRight ) );
+                    }
+                }
+                else {
+                    // Fix position - centre on screen
+                    var top = config._collection.height() / 2;
+                    if ( top > $(window).height() / 2 ) {
+                        top = $(window).height() / 2;
+                    }
+
+                    config._collection.css( 'marginTop', top*-1 );
+                }
+
+                if ( config.background ) {
+                    Buttons.background( true, config.backgroundClassName, config.fade );
+                }
+
+                // Need to break the 'thread' for the collection button being
+                // activated by a click - it would also trigger this event
+                setTimeout( function () {
+                    // This is bonkers, but if we don't have a click listener on the
+                    // background element, iOS Safari will ignore the body click
+                    // listener below. An empty function here is all that is
+                    // required to make it work...
+                    $('div.dt-button-background').on( 'click.dtb-collection', function () {} );
+
+                    $('body').on( 'click.dtb-collection', function (e) {
+                        if ( ! $(e.target).parents().andSelf().filter( config._collection ).length ) {
+                            config._collection
+                                .fadeOut( config.fade, function () {
+                                    config._collection.detach();
+                                } );
+
+                            $('div.dt-button-background').off( 'click.dtb-collection' );
+                            Buttons.background( false, config.backgroundClassName, config.fade );
+
+                            $('body').off( 'click.dtb-collection' );
+                        }
+                    } );
+                }, 10 );
+            },
+            background: true,
+            collectionLayout: '',
+            backgroundClassName: 'dt-button-background',
+            fade: 400
+        },
+        copy: function ( dt, conf ) {
+            if ( _dtButtons.copyHtml5 ) {
+                return 'copyHtml5';
+            }
+            if ( _dtButtons.copyFlash && _dtButtons.copyFlash.available( dt, conf ) ) {
+                return 'copyFlash';
+            }
+        },
+        csv: function ( dt, conf ) {
+            // Common option that will use the HTML5 or Flash export buttons
+            if ( _dtButtons.csvHtml5 && _dtButtons.csvHtml5.available( dt, conf ) ) {
+                return 'csvHtml5';
+            }
+            if ( _dtButtons.csvFlash && _dtButtons.csvFlash.available( dt, conf ) ) {
+                return 'csvFlash';
+            }
+        },
+        excel: function ( dt, conf ) {
+            // Common option that will use the HTML5 or Flash export buttons
+            if ( _dtButtons.excelHtml5 && _dtButtons.excelHtml5.available( dt, conf ) ) {
+                return 'excelHtml5';
+            }
+            if ( _dtButtons.excelFlash && _dtButtons.excelFlash.available( dt, conf ) ) {
+                return 'excelFlash';
+            }
+        },
+        pdf: function ( dt, conf ) {
+            // Common option that will use the HTML5 or Flash export buttons
+            if ( _dtButtons.pdfHtml5 && _dtButtons.pdfHtml5.available( dt, conf ) ) {
+                return 'pdfHtml5';
+            }
+            if ( _dtButtons.pdfFlash && _dtButtons.pdfFlash.available( dt, conf ) ) {
+                return 'pdfFlash';
+            }
+        },
+        pageLength: function ( dt, conf ) {
+            var lengthMenu = dt.settings()[0].aLengthMenu;
+            var vals = $.isArray( lengthMenu[0] ) ? lengthMenu[0] : lengthMenu;
+            var lang = $.isArray( lengthMenu[0] ) ? lengthMenu[1] : lengthMenu;
+            var text = function ( dt ) {
+                return dt.i18n( 'buttons.pageLength', {
+                    "-1": 'Show all rows',
+                    _:    'Show %d rows'
+                }, dt.page.len() );
+            };
+
+            return {
+                extend: 'collection',
+                text: text,
+                className: 'buttons-page-length',
+                buttons: $.map( vals, function ( val, i ) {
+                    return {
+                        text: lang[i],
+                        action: function ( e, dt, button, conf ) {
+                            dt.page.len( val ).draw();
+                            $('div.dt-button-background').click();
+                        },
+                        init: function ( dt, node, conf ) {
+                            var that = this;
+                            var fn = function () {
+                                that.active( dt.page.len() === val );
+                            };
+
+                            dt.on( 'length.dt'+conf.namespace, fn );
+                            fn();
+                        },
+                        destroy: function ( dt, node, conf ) {
+                            dt.off( 'length.dt'+conf.namespace );
+                        }
+                    };
+                } ),
+                init: function ( dt, node, conf ) {
+                    var that = this;
+                    dt.on( 'length.dt'+conf.namespace, function () {
+                        that.text( text( dt ) );
+                    } );
+                },
+                destroy: function ( dt, node, conf ) {
+                    dt.off( 'length.dt'+conf.namespace );
+                }
+            };
+        }
+    } );
+
+
+    /* * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * *
+     * DataTables API
+     *
+     * For complete documentation, please refer to the docs/api directory or the
+     * DataTables site
+     */
+
+// Buttons group and individual button selector
+    DataTable.Api.register( 'buttons()', function ( group, selector ) {
+        // Argument shifting
+        if ( selector === undefined ) {
+            selector = group;
+            group = undefined;
+        }
+
+        return this.iterator( true, 'table', function ( ctx ) {
+            if ( ctx._buttons ) {
+                return Buttons.buttonSelector(
+                    Buttons.instanceSelector( group, ctx._buttons ),
+                    selector
+                );
+            }
+        }, true );
+    } );
+
+// Individual button selector
+    DataTable.Api.register( 'button()', function ( group, selector ) {
+        // just run buttons() and truncate
+        var buttons = this.buttons( group, selector );
+
+        if ( buttons.length > 1 ) {
+            buttons.splice( 1, buttons.length );
+        }
+
+        return buttons;
+    } );
+
+// Active buttons
+    DataTable.Api.registerPlural( 'buttons().active()', 'button().active()', function ( flag ) {
+        if ( flag === undefined ) {
+            return this.map( function ( set ) {
+                return set.inst.active( set.idx );
+            } );
+        }
+
+        return this.each( function ( set ) {
+            set.inst.active( set.idx, flag );
+        } );
+    } );
+
+// Get / set button action
+    DataTable.Api.registerPlural( 'buttons().action()', 'button().action()', function ( action ) {
+        if ( action === undefined ) {
+            return this.map( function ( set ) {
+                return set.inst.action( set.idx );
+            } );
+        }
+
+        return this.each( function ( set ) {
+            set.inst.action( set.idx, action );
+        } );
+    } );
+
+// Enable / disable buttons
+    DataTable.Api.register( ['buttons().enable()', 'button().enable()'], function ( flag ) {
+        return this.each( function ( set ) {
+            set.inst.enable( set.idx, flag );
+        } );
+    } );
+
+// Disable buttons
+    DataTable.Api.register( ['buttons().disable()', 'button().disable()'], function () {
+        return this.each( function ( set ) {
+            set.inst.disable( set.idx );
+        } );
+    } );
+
+// Get button nodes
+    DataTable.Api.registerPlural( 'buttons().nodes()', 'button().node()', function () {
+        var jq = $();
+
+        // jQuery will automatically reduce duplicates to a single entry
+        $( this.each( function ( set ) {
+            jq = jq.add( set.inst.node( set.idx ) );
+        } ) );
+
+        return jq;
+    } );
+
+// Get / set button text (i.e. the button labels)
+    DataTable.Api.registerPlural( 'buttons().text()', 'button().text()', function ( label ) {
+        if ( label === undefined ) {
+            return this.map( function ( set ) {
+                return set.inst.text( set.idx );
+            } );
+        }
+
+        return this.each( function ( set ) {
+            set.inst.text( set.idx, label );
+        } );
+    } );
+
+// Trigger a button's action
+    DataTable.Api.registerPlural( 'buttons().trigger()', 'button().trigger()', function () {
+        return this.each( function ( set ) {
+            set.inst.node( set.idx ).trigger( 'click' );
+        } );
+    } );
+
+// Get the container elements for the button sets selected
+    DataTable.Api.registerPlural( 'buttons().containers()', 'buttons().container()', function () {
+        var jq = $();
+
+        // jQuery will automatically reduce duplicates to a single entry
+        $( this.each( function ( set ) {
+            jq = jq.add( set.inst.container() );
+        } ) );
+
+        return jq;
+    } );
+
+// Add a new button
+    DataTable.Api.register( 'button().add()', function ( idx, conf ) {
+        if ( this.length === 1 ) {
+            this[0].inst.add( idx, conf );
+        }
+
+        return this.button( idx );
+    } );
+
+// Destroy the button sets selected
+    DataTable.Api.register( 'buttons().destroy()', function ( idx ) {
+        this.pluck( 'inst' ).unique().each( function ( inst ) {
+            inst.destroy();
+        } );
+
+        return this;
+    } );
+
+// Remove a button
+    DataTable.Api.registerPlural( 'buttons().remove()', 'buttons().remove()', function () {
+        // Need to split into prep and commit so the indexes remain constant during the remove
+        this.each( function ( set ) {
+            set.inst.removePrep( set.idx );
+        } );
+
+        this.pluck( 'inst' ).unique().each( function ( inst ) {
+            inst.removeCommit();
+        } );
+
+        return this;
+    } );
+
+// Information box that can be used by buttons
+    var _infoTimer;
+    DataTable.Api.register( 'buttons.info()', function ( title, message, time ) {
+        var that = this;
+
+        if ( title === false ) {
+            $('#datatables_buttons_info').fadeOut( function () {
+                $(this).remove();
+            } );
+            clearTimeout( _infoTimer );
+            _infoTimer = null;
+
+            return this;
+        }
+
+        if ( _infoTimer ) {
+            clearTimeout( _infoTimer );
+        }
+
+        if ( $('#datatables_buttons_info').length ) {
+            $('#datatables_buttons_info').remove();
+        }
+
+        title = title ? '<h2>'+title+'</h2>' : '';
+
+        $('<div id="datatables_buttons_info" class="dt-button-info"/>')
+            .html( title )
+            .append( $('<div/>')[ typeof message === 'string' ? 'html' : 'append' ]( message ) )
+            .css( 'display', 'none' )
+            .appendTo( 'body' )
+            .fadeIn();
+
+        if ( time !== undefined && time !== 0 ) {
+            _infoTimer = setTimeout( function () {
+                that.buttons.info( false );
+            }, time );
+        }
+
+        return this;
+    } );
+
+// Get data from the table for export - this is common to a number of plug-in
+// buttons so it is included in the Buttons core library
+    DataTable.Api.register( 'buttons.exportData()', function ( options ) {
+        if ( this.context.length ) {
+            return _exportData( new DataTable.Api( this.context[0] ), options );
+        }
+    } );
+
+
+    var _exportTextarea = $('<textarea/>')[0];
+    var _exportData = function ( dt, inOpts )
+    {
+        var config = $.extend( true, {}, {
+            rows:           null,
+            columns:        '',
+            modifier:       {
+                search: 'applied',
+                order:  'applied'
+            },
+            orthogonal:     'display',
+            stripHtml:      true,
+            stripNewlines:  true,
+            decodeEntities: true,
+            trim:           true,
+            format:         {
+                header: function ( d ) {
+                    return strip( d );
+                },
+                footer: function ( d ) {
+                    return strip( d );
+                },
+                body: function ( d ) {
+                    return strip( d );
+                }
+            }
+        }, inOpts );
+
+        var strip = function ( str ) {
+            if ( typeof str !== 'string' ) {
+                return str;
+            }
+
+            if ( config.stripHtml ) {
+                str = str.replace( /<.*?>/g, '' );
+            }
+
+            if ( config.trim ) {
+                str = str.replace( /^\s+|\s+$/g, '' );
+            }
+
+            if ( config.stripNewlines ) {
+                str = str.replace( /\n/g, ' ' );
+            }
+
+            if ( config.decodeEntities ) {
+                _exportTextarea.innerHTML = str;
+                str = _exportTextarea.value;
+            }
+
+            return str;
+        };
+
+
+        var header = dt.columns( config.columns ).indexes().map( function (idx, i) {
+            return config.format.header( dt.column( idx ).header().innerHTML, idx );
+        } ).toArray();
+
+        var footer = dt.table().footer() ?
+            dt.columns( config.columns ).indexes().map( function (idx, i) {
+                var el = dt.column( idx ).footer();
+                return config.format.footer( el ? el.innerHTML : '', idx );
+            } ).toArray() :
+            null;
+
+        var rowIndexes = dt.rows( config.rows, config.modifier ).indexes().toArray();
+        var cells = dt
+            .cells( rowIndexes, config.columns )
+            .render( config.orthogonal )
+            .toArray();
+        var columns = header.length;
+        var rows = columns > 0 ? cells.length / columns : 0;
+        var body = new Array( rows );
+        var cellCounter = 0;
+
+        for ( var i=0, ien=rows ; i<ien ; i++ ) {
+            var row = new Array( columns );
+
+            for ( var j=0 ; j<columns ; j++ ) {
+                row[j] = config.format.body( cells[ cellCounter ], j, i );
+                cellCounter++;
+            }
+
+            body[i] = row;
+        }
+
+        return {
+            header: header,
+            footer: footer,
+            body:   body
+        };
+    };
+
+
+    /* * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * *
+     * DataTables interface
+     */
+
+// Attach to DataTables objects for global access
+    $.fn.dataTable.Buttons = Buttons;
+    $.fn.DataTable.Buttons = Buttons;
+
+
+
+// DataTables creation - check if the buttons have been defined for this table,
+// they will have been if the `B` option was used in `dom`, otherwise we should
+// create the buttons instance here so they can be inserted into the document
+// using the API. Listen for `init` for compatibility with pre 1.10.10, but to
+// be removed in future.
+    $(document).on( 'init.dt plugin-init.dt', function (e, settings, json) {
+        if ( e.namespace !== 'dt' ) {
+            return;
+        }
+
+        var opts = settings.oInit.buttons || DataTable.defaults.buttons;
+
+        if ( opts && ! settings._buttons ) {
+            new Buttons( settings, opts ).container();
+        }
+    } );
+
+// DataTables `dom` feature option
+    DataTable.ext.feature.push( {
+        fnInit: function( settings ) {
+            var api = new DataTable.Api( settings );
+            var opts = api.init().buttons || DataTable.defaults.buttons;
+
+            return new Buttons( api, opts ).container();
+        },
+        cFeature: "B"
+    } );
+
+
+    return Buttons;
+}));
+/*!
+ * Column visibility buttons for Buttons and DataTables.
+ * 2015 SpryMedia Ltd - datatables.net/license
+ */
+
+(function( factory ){
+    if ( typeof define === 'function' && define.amd ) {
+        // AMD
+        define( ['jquery', 'datatables.net', 'datatables.net-buttons'], function ( $ ) {
+            return factory( $, window, document );
+        } );
+    }
+    else if ( typeof exports === 'object' ) {
+        // CommonJS
+        module.exports = function (root, $) {
+            if ( ! root ) {
+                root = window;
+            }
+
+            if ( ! $ || ! $.fn.dataTable ) {
+                $ = require('datatables.net')(root, $).$;
+            }
+
+            if ( ! $.fn.dataTable.Buttons ) {
+                require('datatables.net-buttons')(root, $);
+            }
+
+            return factory( $, root, root.document );
+        };
+    }
+    else {
+        // Browser
+        factory( jQuery, window, document );
+    }
+}(function( $, window, document, undefined ) {
+    'use strict';
+    var DataTable = $.fn.dataTable;
+
+
+    $.extend( DataTable.ext.buttons, {
+        // A collection of column visibility buttons
+        colvis: function ( dt, conf ) {
+            return {
+                extend: 'collection',
+                text: function ( dt ) {
+                    return dt.i18n( 'buttons.colvis', 'Column visibility' );
+                },
+                className: 'buttons-colvis',
+                buttons: [ {
+                    extend: 'columnsToggle',
+                    columns: conf.columns
+                } ]
+            };
+        },
+
+        // Selected columns with individual buttons - toggle column visibility
+        columnsToggle: function ( dt, conf ) {
+            var columns = dt.columns( conf.columns ).indexes().map( function ( idx ) {
+                return {
+                    extend: 'columnToggle',
+                    columns: idx
+                };
+            } ).toArray();
+
+            return columns;
+        },
+
+        // Single button to toggle column visibility
+        columnToggle: function ( dt, conf ) {
+            return {
+                extend: 'columnVisibility',
+                columns: conf.columns
+            };
+        },
+
+        // Selected columns with individual buttons - set column visibility
+        columnsVisibility: function ( dt, conf ) {
+            var columns = dt.columns( conf.columns ).indexes().map( function ( idx ) {
+                return {
+                    extend: 'columnVisibility',
+                    columns: idx,
+                    visibility: conf.visibility
+                };
+            } ).toArray();
+
+            return columns;
+        },
+
+        // Single button to set column visibility
+        columnVisibility: {
+            columns: undefined, // column selector
+            text: function ( dt, button, conf ) {
+                return conf._columnText( dt, conf.columns );
+            },
+            className: 'buttons-columnVisibility',
+            action: function ( e, dt, button, conf ) {
+                var col = dt.columns( conf.columns );
+                var curr = col.visible();
+
+                col.visible( conf.visibility !== undefined ?
+                        conf.visibility :
+                        ! (curr.length ? curr[0] : false )
+                );
+            },
+            init: function ( dt, button, conf ) {
+                var that = this;
+                var col = dt.column( conf.columns );
+
+                dt
+                    .on( 'column-visibility.dt'+conf.namespace, function (e, settings, column, state) {
+                        if ( column === conf.columns ) {
+                            that.active( state );
+                        }
+                    } )
+                    .on( 'column-reorder.dt'+conf.namespace, function (e, settings, details) {
+                        // Don't rename buttons based on column name if the button
+                        // controls more than one column!
+                        if ( dt.columns( conf.columns ).count() !== 1 ) {
+                            return;
+                        }
+
+                        if ( typeof conf.columns === 'number' ) {
+                            conf.columns = details.mapping[ conf.columns ];
+                        }
+
+                        var col = dt.column( conf.columns );
+
+                        that.text( conf._columnText( dt, conf.columns ) );
+                        that.active( col.visible() );
+                    } );
+
+                this.active( col.visible() );
+            },
+            destroy: function ( dt, button, conf ) {
+                dt
+                    .off( 'column-visibility.dt'+conf.namespace )
+                    .off( 'column-reorder.dt'+conf.namespace );
+            },
+
+            _columnText: function ( dt, col ) {
+                // Use DataTables' internal data structure until this is presented
+                // is a public API. The other option is to use
+                // `$( column(col).node() ).text()` but the node might not have been
+                // populated when Buttons is constructed.
+                var idx = dt.column( col ).index();
+                return dt.settings()[0].aoColumns[ idx ].sTitle
+                    .replace(/\n/g," ")        // remove new lines
+                    .replace( /<.*?>/g, "" )   // strip HTML
+                    .replace(/^\s+|\s+$/g,""); // trim
+            }
+        },
+
+
+        colvisRestore: {
+            className: 'buttons-colvisRestore',
+
+            text: function ( dt ) {
+                return dt.i18n( 'buttons.colvisRestore', 'Restore visibility' );
+            },
+
+            init: function ( dt, button, conf ) {
+                conf._visOriginal = dt.columns().indexes().map( function ( idx ) {
+                    return dt.column( idx ).visible();
+                } ).toArray();
+            },
+
+            action: function ( e, dt, button, conf ) {
+                dt.columns().every( function ( i ) {
+                    // Take into account that ColReorder might have disrupted our
+                    // indexes
+                    var idx = dt.colReorder && dt.colReorder.transpose ?
+                        dt.colReorder.transpose( i, 'toOriginal' ) :
+                        i;
+
+                    this.visible( conf._visOriginal[ idx ] );
+                } );
+            }
+        },
+
+
+        colvisGroup: {
+            className: 'buttons-colvisGroup',
+
+            action: function ( e, dt, button, conf ) {
+                dt.columns( conf.show ).visible( true );
+                dt.columns( conf.hide ).visible( false );
+            },
+
+            show: [],
+
+            hide: []
+        }
+    } );
+
+
+    return DataTable.Buttons;
+}));
+(function(g){"function"===typeof define&&define.amd?define(["jquery","datatables.net","datatables.net-buttons"],function(d){return g(d,window,document)}):"object"===typeof exports?module.exports=function(d,f){d||(d=window);if(!f||!f.fn.dataTable)f=require("datatables.net")(d,f).$;f.fn.dataTable.Buttons||require("datatables.net-buttons")(d,f);return g(f,d,d.document)}:g(jQuery,window,document)})(function(g,d,f,k){var l=g.fn.dataTable,j;if("undefined"!==typeof navigator&&/MSIE [1-9]\./.test(navigator.userAgent))j=
+void 0;else{var v=d.document,o=v.createElementNS("http://www.w3.org/1999/xhtml","a"),D="download"in o,p=d.webkitRequestFileSystem,w=d.requestFileSystem||p||d.mozRequestFileSystem,E=function(a){(d.setImmediate||d.setTimeout)(function(){throw a;},0)},q=0,r=function(a){var b=function(){"string"===typeof a?(d.URL||d.webkitURL||d).revokeObjectURL(a):a.remove()};d.chrome?b():setTimeout(b,500)},s=function(a,b,e){for(var b=[].concat(b),c=b.length;c--;){var d=a["on"+b[c]];if("function"===typeof d)try{d.call(a,
+e||a)}catch(h){E(h)}}},y=function(a){return/^\s*(?:text\/\S*|application\/xml|\S*\/\S*\+xml)\s*;.*charset\s*=\s*utf-8/i.test(a.type)?new Blob(["﻿",a],{type:a.type}):a},A=function(a,b){var a=y(a),e=this,c=a.type,x=!1,h,g,z=function(){s(e,["writestart","progress","write","writeend"])},f=function(){if(x||!h)h=(d.URL||d.webkitURL||d).createObjectURL(a);g?g.location.href=h:d.open(h,"_blank")===k&&"undefined"!==typeof safari&&(d.location.href=h);e.readyState=e.DONE;z();r(h)},n=function(a){return function(){if(e.readyState!==
+e.DONE)return a.apply(this,arguments)}},i={create:!0,exclusive:!1},j;e.readyState=e.INIT;b||(b="download");if(D)h=(d.URL||d.webkitURL||d).createObjectURL(a),o.href=h,o.download=b,c=v.createEvent("MouseEvents"),c.initMouseEvent("click",!0,!1,d,0,0,0,0,0,!1,!1,!1,!1,0,null),o.dispatchEvent(c),e.readyState=e.DONE,z(),r(h);else{d.chrome&&(c&&"application/octet-stream"!==c)&&(j=a.slice||a.webkitSlice,a=j.call(a,0,a.size,"application/octet-stream"),x=!0);p&&"download"!==b&&(b+=".download");if("application/octet-stream"===
+c||p)g=d;w?(q+=a.size,w(d.TEMPORARY,q,n(function(c){c.root.getDirectory("saved",i,n(function(c){var d=function(){c.getFile(b,i,n(function(b){b.createWriter(n(function(c){c.onwriteend=function(a){g.location.href=b.toURL();e.readyState=e.DONE;s(e,"writeend",a);r(b)};c.onerror=function(){var a=c.error;a.code!==a.ABORT_ERR&&f()};["writestart","progress","write","abort"].forEach(function(a){c["on"+a]=e["on"+a]});c.write(a);e.abort=function(){c.abort();e.readyState=e.DONE};e.readyState=e.WRITING}),f)}),
+f)};c.getFile(b,{create:false},n(function(a){a.remove();d()}),n(function(a){a.code===a.NOT_FOUND_ERR?d():f()}))}),f)}),f)):f()}},i=A.prototype;"undefined"!==typeof navigator&&navigator.msSaveOrOpenBlob?j=function(a,b){return navigator.msSaveOrOpenBlob(y(a),b)}:(i.abort=function(){this.readyState=this.DONE;s(this,"abort")},i.readyState=i.INIT=0,i.WRITING=1,i.DONE=2,i.error=i.onwritestart=i.onprogress=i.onwrite=i.onabort=i.onerror=i.onwriteend=null,j=function(a,b){return new A(a,b)})}var t=function(a,
+b){var e="*"===a.filename&&"*"!==a.title&&a.title!==k?a.title:a.filename;-1!==e.indexOf("*")&&(e=e.replace("*",g("title").text()));e=e.replace(/[^a-zA-Z0-9_\u00A1-\uFFFF\.,\-_ !\(\)]/g,"");return b===k||!0===b?e+a.extension:e},F=function(a){a=a.title;return-1!==a.indexOf("*")?a.replace("*",g("title").text()):a},u=function(a){return a.newline?a.newline:navigator.userAgent.match(/Windows/)?"\r\n":"\n"},B=function(a,b){for(var e=u(b),c=a.buttons.exportData(b.exportOptions),d=b.fieldBoundary,h=b.fieldSeparator,
+f=RegExp(d,"g"),g=b.escapeChar!==k?b.escapeChar:"\\",i=function(a){for(var b="",c=0,e=a.length;c<e;c++)0<c&&(b+=h),b+=d?d+(""+a[c]).replace(f,g+d)+d:a[c];return b},n=b.header?i(c.header)+e:"",j=b.footer?e+i(c.footer):"",l=[],m=0,o=c.body.length;m<o;m++)l.push(i(c.body[m]));return{str:n+l.join(e)+j,rows:l.length}},C=function(){return-1!==navigator.userAgent.indexOf("Safari")&&-1===navigator.userAgent.indexOf("Chrome")&&-1===navigator.userAgent.indexOf("Opera")},m={"_rels/.rels":'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">\t<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>',
+"xl/_rels/workbook.xml.rels":'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">\t<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/></Relationships>',"[Content_Types].xml":'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">\t<Default Extension="xml" ContentType="application/xml"/>\t<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>\t<Default Extension="jpeg" ContentType="image/jpeg"/>\t<Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>\t<Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/></Types>',
+"xl/workbook.xml":'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">\t<fileVersion appName="xl" lastEdited="5" lowestEdited="5" rupBuild="24816"/>\t<workbookPr showInkAnnotation="0" autoCompressPictures="0"/>\t<bookViews>\t\t<workbookView xWindow="0" yWindow="0" windowWidth="25600" windowHeight="19020" tabRatio="500"/>\t</bookViews>\t<sheets>\t\t<sheet name="Sheet1" sheetId="1" r:id="rId1"/>\t</sheets></workbook>',
+"xl/worksheets/sheet1.xml":'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" mc:Ignorable="x14ac" xmlns:x14ac="http://schemas.microsoft.com/office/spreadsheetml/2009/9/ac">\t<sheetData>\t\t__DATA__\t</sheetData></worksheet>'};l.ext.buttons.copyHtml5={className:"buttons-copy buttons-html5",
+text:function(a){return a.i18n("buttons.copy","Copy")},action:function(a,b,d,c){a=B(b,c);c=a.str;d=g("<div/>").css({height:1,width:1,overflow:"hidden",position:"fixed",top:0,left:0});c=g("<textarea readonly/>").val(c).appendTo(d);if(f.queryCommandSupported("copy")){d.appendTo("body");c[0].focus();c[0].select();try{f.execCommand("copy");d.remove();b.buttons.info(b.i18n("buttons.copyTitle","Copy to clipboard"),b.i18n("buttons.copySuccess",{1:"Copied one row to clipboard",_:"Copied %d rows to clipboard"},
+a.rows),2E3);return}catch(i){}}a=g("<span>"+b.i18n("buttons.copyKeys","Press <i>ctrl</i> or <i>⌘</i> + <i>C</i> to copy the table data<br>to your system clipboard.<br><br>To cancel, click this message or press escape.")+"</span>").append(d);b.buttons.info(b.i18n("buttons.copyTitle","Copy to clipboard"),a,0);c[0].focus();c[0].select();var h=g(a).closest(".dt-button-info"),j=function(){h.off("click.buttons-copy");g(f).off(".buttons-copy");b.buttons.info(!1)};h.on("click.buttons-copy",j);g(f).on("keydown.buttons-copy",
+function(a){27===a.keyCode&&j()}).on("copy.buttons-copy cut.buttons-copy",function(){j()})},exportOptions:{},fieldSeparator:"\t",fieldBoundary:"",header:!0,footer:!1};l.ext.buttons.csvHtml5={className:"buttons-csv buttons-html5",available:function(){return d.FileReader!==k&&d.Blob},text:function(a){return a.i18n("buttons.csv","CSV")},action:function(a,b,d,c){u(c);a=B(b,c).str;b=c.charset;!1!==b?(b||(b=f.characterSet||f.charset),b&&(b=";charset="+b)):b="";j(new Blob([a],{type:"text/csv"+b}),t(c))},
+filename:"*",extension:".csv",exportOptions:{},fieldSeparator:",",fieldBoundary:'"',escapeChar:'"',charset:null,header:!0,footer:!1};l.ext.buttons.excelHtml5={className:"buttons-excel buttons-html5",available:function(){return d.FileReader!==k&&d.JSZip!==k&&!C()},text:function(a){return a.i18n("buttons.excel","Excel")},action:function(a,b,e,c){a="";b=b.buttons.exportData(c.exportOptions);e=function(a){for(var b=[],c=0,d=a.length;c<d;c++){if(null===a[c]||a[c]===k)a[c]="";b.push("number"===typeof a[c]||
+a[c].match&&a[c].match(/^-?[0-9\.]+$/)&&"0"!==a[c].charAt(0)?'<c t="n"><v>'+a[c]+"</v></c>":'<c t="inlineStr"><is><t>'+(!a[c].replace?a[c]:a[c].replace(/&(?!amp;)/g,"&amp;").replace(/[\x00-\x1F\x7F-\x9F]/g,""))+"</t></is></c>")}return"<row>"+b.join("")+"</row>"};c.header&&(a+=e(b.header));for(var f=0,h=b.body.length;f<h;f++)a+=e(b.body[f]);c.footer&&(a+=e(b.footer));var b=new d.JSZip,e=b.folder("_rels"),f=b.folder("xl"),h=b.folder("xl/_rels"),g=b.folder("xl/worksheets");b.file("[Content_Types].xml",
+m["[Content_Types].xml"]);e.file(".rels",m["_rels/.rels"]);f.file("workbook.xml",m["xl/workbook.xml"]);h.file("workbook.xml.rels",m["xl/_rels/workbook.xml.rels"]);g.file("sheet1.xml",m["xl/worksheets/sheet1.xml"].replace("__DATA__",a));j(b.generate({type:"blob"}),t(c))},filename:"*",extension:".xlsx",exportOptions:{},header:!0,footer:!1};l.ext.buttons.pdfHtml5={className:"buttons-pdf buttons-html5",available:function(){return d.FileReader!==k&&d.pdfMake},text:function(a){return a.i18n("buttons.pdf",
+"PDF")},action:function(a,b,e,c){u(c);a=b.buttons.exportData(c.exportOptions);b=[];c.header&&b.push(g.map(a.header,function(a){return{text:"string"===typeof a?a:a+"",style:"tableHeader"}}));for(var f=0,e=a.body.length;f<e;f++)b.push(g.map(a.body[f],function(a){return{text:"string"===typeof a?a:a+"",style:f%2?"tableBodyEven":"tableBodyOdd"}}));c.footer&&b.push(g.map(a.footer,function(a){return{text:"string"===typeof a?a:a+"",style:"tableFooter"}}));a={pageSize:c.pageSize,pageOrientation:c.orientation,
+content:[{table:{headerRows:1,body:b},layout:"noBorders"}],styles:{tableHeader:{bold:!0,fontSize:11,color:"white",fillColor:"#2d4154",alignment:"center"},tableBodyEven:{},tableBodyOdd:{fillColor:"#f3f3f3"},tableFooter:{bold:!0,fontSize:11,color:"white",fillColor:"#2d4154"},title:{alignment:"center",fontSize:15},message:{}},defaultStyle:{fontSize:10}};c.message&&a.content.unshift({text:c.message,style:"message",margin:[0,0,0,12]});c.title&&a.content.unshift({text:F(c,!1),style:"title",margin:[0,0,
+0,12]});c.customize&&c.customize(a);a=d.pdfMake.createPdf(a);"open"===c.download&&!C()?a.open():a.getBuffer(function(a){a=new Blob([a],{type:"application/pdf"});j(a,t(c))})},title:"*",filename:"*",extension:".pdf",exportOptions:{},orientation:"portrait",pageSize:"A4",header:!0,footer:!1,message:null,customize:null,download:"download"};return l.Buttons});
+
+/*!
+ * Print button for Buttons and DataTables.
+ * 2015 SpryMedia Ltd - datatables.net/license
+ */
+
+(function (factory) {
+    if (typeof define === 'function' && define.amd) {
+        // AMD
+        define(['jquery', 'datatables.net', 'datatables.net-buttons'], function ($) {
+            return factory($, window, document);
+        });
+    }
+    else if (typeof exports === 'object') {
+        // CommonJS
+        module.exports = function (root, $) {
+            if (!root) {
+                root = window;
+            }
+
+            if (!$ || !$.fn.dataTable) {
+                $ = require('datatables.net')(root, $).$;
+            }
+
+            if (!$.fn.dataTable.Buttons) {
+                require('datatables.net-buttons')(root, $);
+            }
+
+            return factory($, root, root.document);
+        };
+    }
+    else {
+        // Browser
+        factory(jQuery, window, document);
+    }
+}(function ($, window, document, undefined) {
+    'use strict';
+    var DataTable = $.fn.dataTable;
+
+
+    var _link = document.createElement('a');
+
+    /**
+     * Convert a `link` tag's URL from a relative to an absolute address so it will
+     * work correctly in the popup window which has no base URL.
+     *
+     * @param  {node}     el Element to convert
+     */
+    var _relToAbs = function (el) {
+        var url;
+        var clone = $(el).clone()[0];
+        var linkHost;
+
+        if (clone.nodeName.toLowerCase() === 'link') {
+            _link.href = clone.href;
+            linkHost = _link.host;
+
+            // IE doesn't have a trailing slash on the host
+            // Chrome has it on the pathname
+            if (linkHost.indexOf('/') === -1 && _link.pathname.indexOf('/') !== 0) {
+                linkHost += '/';
+            }
+
+            clone.href = _link.protocol + "//" + linkHost + _link.pathname + _link.search;
+        }
+
+        return clone.outerHTML;
+    };
+
+
+    DataTable.ext.buttons.print = {
+        className: 'buttons-print',
+
+        text: function (dt) {
+            return dt.i18n('buttons.print', 'Print');
+        },
+
+        action: function (e, dt, button, config) {
+            var data = dt.buttons.exportData(config.exportOptions);
+            var addRow = function (d, tag) {
+                var str = '<tr>';
+
+                for (var i = 0, ien = d.length; i < ien; i++) {
+                    str += '<' + tag + '>' + d[i] + '</' + tag + '>';
+                }
+
+                return str + '</tr>';
+            };
+
+            // Construct a table for printing
+            var html = '<table class="' + dt.table().node().className + '">';
+
+            if (config.header) {
+                html += '<thead>' + addRow(data.header, 'th') + '</thead>';
+            }
+
+            html += '<tbody>';
+            for (var i = 0, ien = data.body.length; i < ien; i++) {
+                html += addRow(data.body[i], 'td');
+            }
+            html += '</tbody>';
+
+            if (config.footer) {
+                html += '<tfoot>' + addRow(data.footer, 'th') + '</tfoot>';
+            }
+
+            // Open a new window for the printable table
+            var win = window.open('', '');
+            var title = config.title;
+
+            if (typeof title === 'function') {
+                title = title();
+            }
+
+            if (title.indexOf('*') !== -1) {
+                title = title.replace('*', $('title').text());
+            }
+
+            win.document.close();
+
+            // Inject the title and also a copy of the style and link tags from this
+            // document so the table can retain its base styling. Note that we have
+            // to use string manipulation as IE won't allow elements to be created
+            // in the host document and then appended to the new window.
+            var head = '<title>' + title + '</title>';
+            $('style, link').each(function () {
+                head += _relToAbs(this);
+            });
+
+            $(win.document.head).html(head);
+
+            // Inject the table and other surrounding information
+            $(win.document.body).html(
+                '<h1>' + title + '</h1>' +
+                '<div>' + config.message + '</div>' +
+                html
+            );
+
+            if (config.customize) {
+                config.customize(win);
+            }
+
+            setTimeout(function () {
+                if (config.autoPrint) {
+                    win.print(); // blocking - so close will not
+                    win.close(); // execute until this is done
+                }
+            }, 250);
+        },
+
+        title: '*',
+
+        message: '',
+
+        exportOptions: {},
+
+        header: true,
+
+        footer: false,
+
+        autoPrint: true,
+
+        customize: null
+    };
+
+
+    return DataTable.Buttons;
+}));
+/*!
+ * Flash export buttons for Buttons and DataTables.
+ * 2015 SpryMedia Ltd - datatables.net/license
+ *
+ * ZeroClipbaord - MIT license
+ * Copyright (c) 2012 Joseph Huckaby
+ */
+
+(function( factory ){
+    if ( typeof define === 'function' && define.amd ) {
+        // AMD
+        define( ['jquery', 'datatables.net', 'datatables.net-buttons'], function ( $ ) {
+            return factory( $, window, document );
+        } );
+    }
+    else if ( typeof exports === 'object' ) {
+        // CommonJS
+        module.exports = function (root, $) {
+            if ( ! root ) {
+                root = window;
+            }
+
+            if ( ! $ || ! $.fn.dataTable ) {
+                $ = require('datatables.net')(root, $).$;
+            }
+
+            if ( ! $.fn.dataTable.Buttons ) {
+                require('datatables.net-buttons')(root, $);
+            }
+
+            return factory( $, root, root.document );
+        };
+    }
+    else {
+        // Browser
+        factory( jQuery, window, document );
+    }
+}(function( $, window, document, undefined ) {
+    'use strict';
+    var DataTable = $.fn.dataTable;
+
+
+    /* * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * *
+     * ZeroClipboard dependency
+     */
+
+    /*
+     * ZeroClipboard 1.0.4 with modifications
+     * Author: Joseph Huckaby
+     * License: MIT
+     *
+     * Copyright (c) 2012 Joseph Huckaby
+     */
+    var ZeroClipboard_TableTools = {
+        version: "1.0.4-TableTools2",
+        clients: {}, // registered upload clients on page, indexed by id
+        moviePath: '', // URL to movie
+        nextId: 1, // ID of next movie
+
+        $: function(thingy) {
+            // simple DOM lookup utility function
+            if (typeof(thingy) == 'string') {
+                thingy = document.getElementById(thingy);
+            }
+            if (!thingy.addClass) {
+                // extend element with a few useful methods
+                thingy.hide = function() { this.style.display = 'none'; };
+                thingy.show = function() { this.style.display = ''; };
+                thingy.addClass = function(name) { this.removeClass(name); this.className += ' ' + name; };
+                thingy.removeClass = function(name) {
+                    this.className = this.className.replace( new RegExp("\\s*" + name + "\\s*"), " ").replace(/^\s+/, '').replace(/\s+$/, '');
+                };
+                thingy.hasClass = function(name) {
+                    return !!this.className.match( new RegExp("\\s*" + name + "\\s*") );
+                };
+            }
+            return thingy;
+        },
+
+        setMoviePath: function(path) {
+            // set path to ZeroClipboard.swf
+            this.moviePath = path;
+        },
+
+        dispatch: function(id, eventName, args) {
+            // receive event from flash movie, send to client
+            var client = this.clients[id];
+            if (client) {
+                client.receiveEvent(eventName, args);
+            }
+        },
+
+        register: function(id, client) {
+            // register new client to receive events
+            this.clients[id] = client;
+        },
+
+        getDOMObjectPosition: function(obj) {
+            // get absolute coordinates for dom element
+            var info = {
+                left: 0,
+                top: 0,
+                width: obj.width ? obj.width : obj.offsetWidth,
+                height: obj.height ? obj.height : obj.offsetHeight
+            };
+
+            if ( obj.style.width !== "" ) {
+                info.width = obj.style.width.replace("px","");
+            }
+
+            if ( obj.style.height !== "" ) {
+                info.height = obj.style.height.replace("px","");
+            }
+
+            while (obj) {
+                info.left += obj.offsetLeft;
+                info.top += obj.offsetTop;
+                obj = obj.offsetParent;
+            }
+
+            return info;
+        },
+
+        Client: function(elem) {
+            // constructor for new simple upload client
+            this.handlers = {};
+
+            // unique ID
+            this.id = ZeroClipboard_TableTools.nextId++;
+            this.movieId = 'ZeroClipboard_TableToolsMovie_' + this.id;
+
+            // register client with singleton to receive flash events
+            ZeroClipboard_TableTools.register(this.id, this);
+
+            // create movie
+            if (elem) {
+                this.glue(elem);
+            }
+        }
+    };
+
+    ZeroClipboard_TableTools.Client.prototype = {
+
+        id: 0, // unique ID for us
+        ready: false, // whether movie is ready to receive events or not
+        movie: null, // reference to movie object
+        clipText: '', // text to copy to clipboard
+        fileName: '', // default file save name
+        action: 'copy', // action to perform
+        handCursorEnabled: true, // whether to show hand cursor, or default pointer cursor
+        cssEffects: true, // enable CSS mouse effects on dom container
+        handlers: null, // user event handlers
+        sized: false,
+        sheetName: '', // default sheet name for excel export
+
+        glue: function(elem, title) {
+            // glue to DOM element
+            // elem can be ID or actual DOM element object
+            this.domElement = ZeroClipboard_TableTools.$(elem);
+
+            // float just above object, or zIndex 99 if dom element isn't set
+            var zIndex = 99;
+            if (this.domElement.style.zIndex) {
+                zIndex = parseInt(this.domElement.style.zIndex, 10) + 1;
+            }
+
+            // find X/Y position of domElement
+            var box = ZeroClipboard_TableTools.getDOMObjectPosition(this.domElement);
+
+            // create floating DIV above element
+            this.div = document.createElement('div');
+            var style = this.div.style;
+            style.position = 'absolute';
+            style.left = '0px';
+            style.top = '0px';
+            style.width = (box.width) + 'px';
+            style.height = box.height + 'px';
+            style.zIndex = zIndex;
+
+            if ( typeof title != "undefined" && title !== "" ) {
+                this.div.title = title;
+            }
+            if ( box.width !== 0 && box.height !== 0 ) {
+                this.sized = true;
+            }
+
+            // style.backgroundColor = '#f00'; // debug
+            if ( this.domElement ) {
+                this.domElement.appendChild(this.div);
+                this.div.innerHTML = this.getHTML( box.width, box.height ).replace(/&/g, '&amp;');
+            }
+        },
+
+        positionElement: function() {
+            var box = ZeroClipboard_TableTools.getDOMObjectPosition(this.domElement);
+            var style = this.div.style;
+
+            style.position = 'absolute';
+            //style.left = (this.domElement.offsetLeft)+'px';
+            //style.top = this.domElement.offsetTop+'px';
+            style.width = box.width + 'px';
+            style.height = box.height + 'px';
+
+            if ( box.width !== 0 && box.height !== 0 ) {
+                this.sized = true;
+            } else {
+                return;
+            }
+
+            var flash = this.div.childNodes[0];
+            flash.width = box.width;
+            flash.height = box.height;
+        },
+
+        getHTML: function(width, height) {
+            // return HTML for movie
+            var html = '';
+            var flashvars = 'id=' + this.id +
+                '&width=' + width +
+                '&height=' + height;
+
+            if (navigator.userAgent.match(/MSIE/)) {
+                // IE gets an OBJECT tag
+                var protocol = location.href.match(/^https/i) ? 'https://' : 'http://';
+                html += '<object classid="clsid:D27CDB6E-AE6D-11cf-96B8-444553540000" codebase="'+protocol+'download.macromedia.com/pub/shockwave/cabs/flash/swflash.cab#version=10,0,0,0" width="'+width+'" height="'+height+'" id="'+this.movieId+'" align="middle"><param name="allowScriptAccess" value="always" /><param name="allowFullScreen" value="false" /><param name="movie" value="'+ZeroClipboard_TableTools.moviePath+'" /><param name="loop" value="false" /><param name="menu" value="false" /><param name="quality" value="best" /><param name="bgcolor" value="#ffffff" /><param name="flashvars" value="'+flashvars+'"/><param name="wmode" value="transparent"/></object>';
+            }
+            else {
+                // all other browsers get an EMBED tag
+                html += '<embed id="'+this.movieId+'" src="'+ZeroClipboard_TableTools.moviePath+'" loop="false" menu="false" quality="best" bgcolor="#ffffff" width="'+width+'" height="'+height+'" name="'+this.movieId+'" align="middle" allowScriptAccess="always" allowFullScreen="false" type="application/x-shockwave-flash" pluginspage="http://www.macromedia.com/go/getflashplayer" flashvars="'+flashvars+'" wmode="transparent" />';
+            }
+            return html;
+        },
+
+        hide: function() {
+            // temporarily hide floater offscreen
+            if (this.div) {
+                this.div.style.left = '-2000px';
+            }
+        },
+
+        show: function() {
+            // show ourselves after a call to hide()
+            this.reposition();
+        },
+
+        destroy: function() {
+            // destroy control and floater
+            var that = this;
+
+            if (this.domElement && this.div) {
+                $(this.div).remove();
+
+                this.domElement = null;
+                this.div = null;
+
+                $.each( ZeroClipboard_TableTools.clients, function ( id, client ) {
+                    if ( client === that ) {
+                        delete ZeroClipboard_TableTools.clients[ id ];
+                    }
+                } );
+            }
+        },
+
+        reposition: function(elem) {
+            // reposition our floating div, optionally to new container
+            // warning: container CANNOT change size, only position
+            if (elem) {
+                this.domElement = ZeroClipboard_TableTools.$(elem);
+                if (!this.domElement) {
+                    this.hide();
+                }
+            }
+
+            if (this.domElement && this.div) {
+                var box = ZeroClipboard_TableTools.getDOMObjectPosition(this.domElement);
+                var style = this.div.style;
+                style.left = '' + box.left + 'px';
+                style.top = '' + box.top + 'px';
+            }
+        },
+
+        clearText: function() {
+            // clear the text to be copy / saved
+            this.clipText = '';
+            if (this.ready) {
+                this.movie.clearText();
+            }
+        },
+
+        appendText: function(newText) {
+            // append text to that which is to be copied / saved
+            this.clipText += newText;
+            if (this.ready) { this.movie.appendText(newText) ;}
+        },
+
+        setText: function(newText) {
+            // set text to be copied to be copied / saved
+            this.clipText = newText;
+            if (this.ready) { this.movie.setText(newText) ;}
+        },
+
+        setFileName: function(newText) {
+            // set the file name
+            this.fileName = newText;
+            if (this.ready) {
+                this.movie.setFileName(newText);
+            }
+        },
+
+        setSheetName: function(newText) {
+            // set sheet name, for excel
+            this.sheetName = newText;
+            if (this.ready) {
+                this.movie.setSheetName(newText);
+            }
+        },
+
+        setAction: function(newText) {
+            // set action (save or copy)
+            this.action = newText;
+            if (this.ready) {
+                this.movie.setAction(newText);
+            }
+        },
+
+        addEventListener: function(eventName, func) {
+            // add user event listener for event
+            // event types: load, queueStart, fileStart, fileComplete, queueComplete, progress, error, cancel
+            eventName = eventName.toString().toLowerCase().replace(/^on/, '');
+            if (!this.handlers[eventName]) {
+                this.handlers[eventName] = [];
+            }
+            this.handlers[eventName].push(func);
+        },
+
+        setHandCursor: function(enabled) {
+            // enable hand cursor (true), or default arrow cursor (false)
+            this.handCursorEnabled = enabled;
+            if (this.ready) {
+                this.movie.setHandCursor(enabled);
+            }
+        },
+
+        setCSSEffects: function(enabled) {
+            // enable or disable CSS effects on DOM container
+            this.cssEffects = !!enabled;
+        },
+
+        receiveEvent: function(eventName, args) {
+            var self;
+
+            // receive event from flash
+            eventName = eventName.toString().toLowerCase().replace(/^on/, '');
+
+            // special behavior for certain events
+            switch (eventName) {
+                case 'load':
+                    // movie claims it is ready, but in IE this isn't always the case...
+                    // bug fix: Cannot extend EMBED DOM elements in Firefox, must use traditional function
+                    this.movie = document.getElementById(this.movieId);
+                    if (!this.movie) {
+                        self = this;
+                        setTimeout( function() { self.receiveEvent('load', null); }, 1 );
+                        return;
+                    }
+
+                    // firefox on pc needs a "kick" in order to set these in certain cases
+                    if (!this.ready && navigator.userAgent.match(/Firefox/) && navigator.userAgent.match(/Windows/)) {
+                        self = this;
+                        setTimeout( function() { self.receiveEvent('load', null); }, 100 );
+                        this.ready = true;
+                        return;
+                    }
+
+                    this.ready = true;
+                    this.movie.clearText();
+                    this.movie.appendText( this.clipText );
+                    this.movie.setFileName( this.fileName );
+                    this.movie.setAction( this.action );
+                    this.movie.setHandCursor( this.handCursorEnabled );
+                    break;
+
+                case 'mouseover':
+                    if (this.domElement && this.cssEffects) {
+                        //this.domElement.addClass('hover');
+                        if (this.recoverActive) {
+                            this.domElement.addClass('active');
+                        }
+                    }
+                    break;
+
+                case 'mouseout':
+                    if (this.domElement && this.cssEffects) {
+                        this.recoverActive = false;
+                        if (this.domElement.hasClass('active')) {
+                            this.domElement.removeClass('active');
+                            this.recoverActive = true;
+                        }
+                        //this.domElement.removeClass('hover');
+                    }
+                    break;
+
+                case 'mousedown':
+                    if (this.domElement && this.cssEffects) {
+                        this.domElement.addClass('active');
+                    }
+                    break;
+
+                case 'mouseup':
+                    if (this.domElement && this.cssEffects) {
+                        this.domElement.removeClass('active');
+                        this.recoverActive = false;
+                    }
+                    break;
+            } // switch eventName
+
+            if (this.handlers[eventName]) {
+                for (var idx = 0, len = this.handlers[eventName].length; idx < len; idx++) {
+                    var func = this.handlers[eventName][idx];
+
+                    if (typeof(func) == 'function') {
+                        // actual function reference
+                        func(this, args);
+                    }
+                    else if ((typeof(func) == 'object') && (func.length == 2)) {
+                        // PHP style object + method, i.e. [myObject, 'myMethod']
+                        func[0][ func[1] ](this, args);
+                    }
+                    else if (typeof(func) == 'string') {
+                        // name of function
+                        window[func](this, args);
+                    }
+                } // foreach event handler defined
+            } // user defined handler for event
+        }
+    };
+
+    ZeroClipboard_TableTools.hasFlash = function ()
+    {
+        try {
+            var fo = new ActiveXObject('ShockwaveFlash.ShockwaveFlash');
+            if (fo) {
+                return true;
+            }
+        }
+        catch (e) {
+            if (
+                navigator.mimeTypes &&
+                navigator.mimeTypes['application/x-shockwave-flash'] !== undefined &&
+                navigator.mimeTypes['application/x-shockwave-flash'].enabledPlugin
+            ) {
+                return true;
+            }
+        }
+
+        return false;
+    };
+
+// For the Flash binding to work, ZeroClipboard_TableTools must be on the global
+// object list
+    window.ZeroClipboard_TableTools = ZeroClipboard_TableTools;
+
+
+
+    /* * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * *
+     * Local (private) functions
+     */
+
+    /**
+     * If a Buttons instance is initlaised before it is placed into the DOM, Flash
+     * won't be able to bind to it, so we need to wait until it is available, this
+     * method abstracts that out.
+     *
+     * @param {ZeroClipboard} flash ZeroClipboard instance
+     * @param {jQuery} node  Button
+     */
+    var _glue = function ( flash, node )
+    {
+        var id = node.attr('id');
+
+        if ( node.parents('html').length ) {
+            flash.glue( node[0], '' );
+        }
+        else {
+            setTimeout( function () {
+                _glue( flash, node );
+            }, 500 );
+        }
+    };
+
+    /**
+     * Get the file name for an exported file.
+     *
+     * @param {object}  config       Button configuration
+     * @param {boolean} incExtension Include the file name extension
+     */
+    var _filename = function ( config, incExtension )
+    {
+        // Backwards compatibility
+        var filename = config.filename === '*' && config.title !== '*' && config.title !== undefined ?
+            config.title :
+            config.filename;
+
+        if ( typeof filename === 'function' ) {
+            filename = filename();
+        }
+
+        if ( filename.indexOf( '*' ) !== -1 ) {
+            filename = filename.replace( '*', $('title').text() );
+        }
+
+        // Strip characters which the OS will object to
+        filename = filename.replace(/[^a-zA-Z0-9_\u00A1-\uFFFF\.,\-_ !\(\)]/g, "");
+
+        return incExtension === undefined || incExtension === true ?
+        filename+config.extension :
+            filename;
+    };
+
+    /**
+     * Get the sheet name for Excel exports.
+     *
+     * @param {object}  config       Button configuration
+     */
+    var _sheetname = function ( config )
+    {
+        var sheetName = 'Sheet1';
+
+        if ( config.sheetName ) {
+            sheetName = config.sheetName.replace(/[\[\]\*\/\\\?\:]/g, '');
+        }
+
+        return sheetName;
+    };
+
+    /**
+     * Get the title for an exported file.
+     *
+     * @param {object}  config  Button configuration
+     */
+    var _title = function ( config )
+    {
+        var title = config.title;
+
+        if ( typeof title === 'function' ) {
+            title = title();
+        }
+
+        return title.indexOf( '*' ) !== -1 ?
+            title.replace( '*', $('title').text() ) :
+            title;
+    };
+
+    /**
+     * Set the flash text. This has to be broken up into chunks as the Javascript /
+     * Flash bridge has a size limit. There is no indication in the Flash
+     * documentation what this is, and it probably depends upon the browser.
+     * Experimentation shows that the point is around 50k when data starts to get
+     * lost, so an 8K limit used here is safe.
+     *
+     * @param {ZeroClipboard} flash ZeroClipboard instance
+     * @param {string}        data  Data to send to Flash
+     */
+    var _setText = function ( flash, data )
+    {
+        var parts = data.match(/[\s\S]{1,8192}/g) || [];
+
+        flash.clearText();
+        for ( var i=0, len=parts.length ; i<len ; i++ )
+        {
+            flash.appendText( parts[i] );
+        }
+    };
+
+    /**
+     * Get the newline character(s)
+     *
+     * @param {object}  config Button configuration
+     * @return {string}        Newline character
+     */
+    var _newLine = function ( config )
+    {
+        return config.newline ?
+            config.newline :
+            navigator.userAgent.match(/Windows/) ?
+                '\r\n' :
+                '\n';
+    };
+
+    /**
+     * Combine the data from the `buttons.exportData` method into a string that
+     * will be used in the export file.
+     *
+     * @param  {DataTable.Api} dt     DataTables API instance
+     * @param  {object}        config Button configuration
+     * @return {object}               The data to export
+     */
+    var _exportData = function ( dt, config )
+    {
+        var newLine = _newLine( config );
+        var data = dt.buttons.exportData( config.exportOptions );
+        var boundary = config.fieldBoundary;
+        var separator = config.fieldSeparator;
+        var reBoundary = new RegExp( boundary, 'g' );
+        var escapeChar = config.escapeChar !== undefined ?
+            config.escapeChar :
+            '\\';
+        var join = function ( a ) {
+            var s = '';
+
+            // If there is a field boundary, then we might need to escape it in
+            // the source data
+            for ( var i=0, ien=a.length ; i<ien ; i++ ) {
+                if ( i > 0 ) {
+                    s += separator;
+                }
+
+                s += boundary ?
+                boundary + ('' + a[i]).replace( reBoundary, escapeChar+boundary ) + boundary :
+                    a[i];
+            }
+
+            return s;
+        };
+
+        var header = config.header ? join( data.header )+newLine : '';
+        var footer = config.footer && data.footer ? newLine+join( data.footer ) : '';
+        var body = [];
+
+        for ( var i=0, ien=data.body.length ; i<ien ; i++ ) {
+            body.push( join( data.body[i] ) );
+        }
+
+        return {
+            str: header + body.join( newLine ) + footer,
+            rows: body.length
+        };
+    };
+
+
+// Basic initialisation for the buttons is common between them
+    var flashButton = {
+        available: function () {
+            return ZeroClipboard_TableTools.hasFlash();
+        },
+
+        init: function ( dt, button, config ) {
+            // Insert the Flash movie
+            ZeroClipboard_TableTools.moviePath = DataTable.Buttons.swfPath;
+            var flash = new ZeroClipboard_TableTools.Client();
+
+            flash.setHandCursor( true );
+            flash.addEventListener('mouseDown', function(client) {
+                config._fromFlash = true;
+                dt.button( button[0] ).trigger();
+                config._fromFlash = false;
+            } );
+
+            _glue( flash, button );
+
+            config._flash = flash;
+        },
+
+        destroy: function ( dt, button, config ) {
+            config._flash.destroy();
+        },
+
+        fieldSeparator: ',',
+
+        fieldBoundary: '"',
+
+        exportOptions: {},
+
+        title: '*',
+
+        filename: '*',
+
+        extension: '.csv',
+
+        header: true,
+
+        footer: false
+    };
+
+
+    /* * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * *
+     * DataTables options and methods
+     */
+
+// Set the default SWF path
+    DataTable.Buttons.swfPath = '//cdn.datatables.net/buttons/1.0.0/swf/flashExport.swf';
+
+// Method to allow Flash buttons to be resized when made visible - as they are
+// of zero height and width if initialised hidden
+    DataTable.Api.register( 'buttons.resize()', function () {
+        $.each( ZeroClipboard_TableTools.clients, function ( i, client ) {
+            if ( client.domElement !== undefined && client.domElement.parentNode ) {
+                client.positionElement();
+            }
+        } );
+    } );
+
+
+    /* * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * *
+     * Button definitions
+     */
+
+// Copy to clipboard
+    DataTable.ext.buttons.copyFlash = $.extend( {}, flashButton, {
+        className: 'buttons-copy buttons-flash',
+
+        text: function ( dt ) {
+            return dt.i18n( 'buttons.copy', 'Copy' );
+        },
+
+        action: function ( e, dt, button, config ) {
+            // Check that the trigger did actually occur due to a Flash activation
+            if ( ! config._fromFlash ) {
+                return;
+            }
+
+            var flash = config._flash;
+            var data = _exportData( dt, config );
+            var output = config.customize ?
+                config.customize( data.str, config ) :
+                data.str;
+
+            flash.setAction( 'copy' );
+            _setText( flash, output );
+
+            dt.buttons.info(
+                dt.i18n( 'buttons.copyTitle', 'Copy to clipboard' ),
+                dt.i18n( 'buttons.copyInfo', {
+                    _: 'Copied %d rows to clipboard',
+                    1: 'Copied 1 row to clipboard'
+                }, data.rows ),
+                3000
+            );
+        },
+
+        fieldSeparator: '\t',
+
+        fieldBoundary: ''
+    } );
+
+// CSV save file
+    DataTable.ext.buttons.csvFlash = $.extend( {}, flashButton, {
+        className: 'buttons-csv buttons-flash',
+
+        text: function ( dt ) {
+            return dt.i18n( 'buttons.csv', 'CSV' );
+        },
+
+        action: function ( e, dt, button, config ) {
+            // Set the text
+            var flash = config._flash;
+            var data = _exportData( dt, config );
+            var output = config.customize ?
+                config.customize( data.str, config ) :
+                data.str;
+
+            flash.setAction( 'csv' );
+            flash.setFileName( _filename( config ) );
+            _setText( flash, output );
+        },
+
+        escapeChar: '"'
+    } );
+
+// Excel save file - this is really a CSV file using UTF-8 that Excel can read
+    DataTable.ext.buttons.excelFlash = $.extend( {}, flashButton, {
+        className: 'buttons-excel buttons-flash',
+
+        text: function ( dt ) {
+            return dt.i18n( 'buttons.excel', 'Excel' );
+        },
+
+        action: function ( e, dt, button, config ) {
+            // Set the text
+            var xml = '';
+            var flash = config._flash;
+            var data = dt.buttons.exportData( config.exportOptions );
+            var addRow = function ( row ) {
+                var cells = [];
+
+                for ( var i=0, ien=row.length ; i<ien ; i++ ) {
+                    if ( row[i] === null || row[i] === undefined ) {
+                        row[i] = '';
+                    }
+
+                    cells.push( typeof row[i] === 'number' || (row[i].match && $.trim(row[i]).match(/^-?\d+(\.\d+)?$/) && row[i].charAt(0) !== '0') ?
+                        '<c t="n"><v>'+row[i]+'</v></c>' :
+                        '<c t="inlineStr"><is><t>'+(
+                            ! row[i].replace ?
+                                row[i] :
+                                row[i]
+                                    .replace(/&(?!amp;)/g, '&amp;')
+                                    .replace(/</g, '&lt;')
+                                    .replace(/>/g, '&gt;')
+                                    .replace(/[\x00-\x1F\x7F-\x9F]/g, ''))+ // remove control characters
+                        '</t></is></c>'                                    // they are not valid in XML
+                    );
+                }
+
+                return '<row>'+cells.join('')+'</row>';
+            };
+
+            if ( config.header ) {
+                xml += addRow( data.header );
+            }
+
+            for ( var i=0, ien=data.body.length ; i<ien ; i++ ) {
+                xml += addRow( data.body[i] );
+            }
+
+            if ( config.footer ) {
+                xml += addRow( data.footer );
+            }
+
+            flash.setAction( 'excel' );
+            flash.setFileName( _filename( config ) );
+            flash.setSheetName( _sheetname( config ) );
+            _setText( flash, xml );
+
+        },
+
+        extension: '.xlsx'
+    } );
+
+// PDF export
+    DataTable.ext.buttons.pdfFlash = $.extend( {}, flashButton, {
+        className: 'buttons-pdf buttons-flash',
+
+        text: function ( dt ) {
+            return dt.i18n( 'buttons.pdf', 'PDF' );
+        },
+
+        action: function ( e, dt, button, config ) {
+            // Set the text
+            var flash = config._flash;
+            var data = dt.buttons.exportData( config.exportOptions );
+            var totalWidth = dt.table().node().offsetWidth;
+
+            // Calculate the column width ratios for layout of the table in the PDF
+            var ratios = dt.columns( config.columns ).indexes().map( function ( idx ) {
+                return dt.column( idx ).header().offsetWidth / totalWidth;
+            } );
+
+            flash.setAction( 'pdf' );
+            flash.setFileName( _title( config ) );
+
+            _setText( flash, JSON.stringify( {
+                title:       _filename(config, false),
+                message:     config.message,
+                colWidth:    ratios.toArray(),
+                orientation: config.orientation,
+                size:        config.pageSize,
+                header:      config.header ? data.header : null,
+                footer:      config.footer ? data.footer : null,
+                body:        data.body
+            } ) );
+        },
+
+        extension: '.pdf',
+
+        orientation: 'portrait',
+
+        pageSize: 'A4',
+
+        message: '',
+
+        newline: '\n'
+    } );
+
+
+    return DataTable.Buttons;
+}));
 //# sourceMappingURL=datatables.js.map

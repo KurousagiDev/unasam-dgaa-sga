@@ -142,7 +142,26 @@ class FormulaController extends Controller
      */
     public function edit($id)
     {
-        return view('pages.formula.edit');
+        $curso = CursoProgramado::findOrFail($id);
+
+
+        $curso->escuela_id = $curso->Escuela;
+        $curso->nombre_docente = utf8_encode($curso->Nombredocente);
+        $curso->nombre_escuela = $curso->escuela->nombre;
+        $curso->nombre_curso = $curso->datoscurso->Nombre;
+        $curso->curricula = $curso->Curricula;
+        $curso->curso = trim($curso->Curso);
+        $curso->docente = $curso->Trabajador;
+        $curso->seccion = $curso->Seccion;
+        $curso->curso_programado_id = $curso->CursoProgramado;
+        $curso->variables = Formula::where('curso_programado_id', $curso->CursoProgramado)->where('variable_id', 0)->get();
+        $curso->variables->map(function ($variable) {
+            $variable->detalles = Formula::where('variable_id', $variable->id)->where('tipo', 1)->get();
+            $variable->visible = 0;
+        });
+
+
+        return view('pages.formula.edit', compact('curso'));
     }
 
     /**
@@ -154,17 +173,93 @@ class FormulaController extends Controller
      */
     public function update(Request $request, $id)
     {
-        //
+        $variable = $request->get('variable');
+        $curso = CursoProgramado::findOrFail($id);
+
+        $alumnos = Rendimiento::select('Alumno')->where([
+            'Curso' => $curso->Curso, 'Escuela' => $curso->Escuela, 'Curricula' => $curso->Curricula, 'Semestre' => $curso->Semestre,
+            'TipoAprobado' => 'M'
+        ])->lists('Alumno');
+
+        if ($request->get('tipo') == 1) {
+            $var = Formula::create([
+                'curso_programado_id' => $id, 'variable' => $variable['variable'], 'descripcion' => $variable['descripcion'],
+                'peso' => $variable['peso'], 'fecha_programada' => $variable['fecha_programada'], 'tipo' => 1,
+                'modificable_hasta' => Carbon::createFromFormat('d/m/Y', $variable['fecha_programada'])->addDays(10)->toDateString(),
+                'variable_id' => $request->get('padre')
+            ]);
+
+
+            $inserts = [];
+            foreach ($alumnos as $alumno) {
+                array_push($inserts, [
+                    'alumno' => $alumno,
+                    'formula_id' => $var->id,
+                    'created_at' => Carbon::now()->toDateString(),
+                    'updated_at' => Carbon::now()->toDateString(),
+                    'valor' => 21
+                ]);
+            }
+            Nota::insert($inserts);
+
+            return response([
+                'message' => 'Detalle agregado',
+                'variable' => $var
+            ], 200);
+        } else {
+            $var = Formula::create([
+                'curso_programado_id' => $id, 'variable' => $variable['variable'], 'descripcion' => $variable['descripcion'],
+                'peso' => $variable['peso'], 'fecha_programada' => $variable['fecha_programada'], 'tipo' => 0,
+                'modificable_hasta' => Carbon::createFromFormat('d/m/Y', $variable['fecha_programada'])->addDays(10)->toDateString(),
+                'variable_id' => 0
+            ]);
+
+            $peso = 0;
+            foreach ($variable['detalles'] as $detalle) {
+                $peso = $peso + $detalle['peso'];
+            }
+            foreach ($variable['detalles'] as $detalle) {
+                $det = Formula::create([
+                    'curso_programado_id' => $id,
+                    'variable' => $detalle['variable'],
+                    'peso' => $detalle['peso'] * $var->peso / $peso,
+                    'descripcion' => $detalle['descripcion'],
+                    'fecha_programada' => $detalle['fecha_programada'],
+                    'tipo' => 1,
+                    'variable_id' => $var->id
+                ]);
+                $inserts = [];
+                foreach ($alumnos as $alumno) {
+                    array_push($inserts, [
+                        'alumno' => $alumno,
+                        'formula_id' => $det->id,
+                        'created_at' => Carbon::now()->toDateString(),
+                        'updated_at' => Carbon::now()->toDateString(),
+                        'valor' => 21
+                    ]);
+                }
+                Nota::insert($inserts);
+            }
+            return response([
+                'message' => 'Detalle agregado',
+                'variable' => $var
+            ], 200);
+
+        }
+        dd($request->all());
     }
 
     /**
      * Remove the specified resource from storage.
      *
-     * @param  int $id
+     * @param  Formula $formula
      * @return \Illuminate\Http\Response
      */
-    public function destroy($id)
+    public function destroy(Formula $formula)
     {
-        //
+        $formula->delete();
+        return response([
+            'message' => 'Criterio eliminado'
+        ], 200);
     }
 }

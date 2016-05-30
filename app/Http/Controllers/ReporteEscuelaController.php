@@ -3,6 +3,8 @@
 namespace App\Http\Controllers;
 
 use App\Escuela;
+use App\Formula;
+use App\Silabo;
 use DB;
 use Illuminate\Http\Request;
 
@@ -35,5 +37,19 @@ ORDER BY E.Descripcion, A.NombreCompleto', ['2015-1', sprintf("%02d", $request->
             ], 200);
         }
         return view('pages.reportes.veces.tercera')->withEscuelas(user()->escuelas);
+    }
+
+    public function silabo(Escuela $escuela)
+    {
+        $silabos = Silabo::where('semestre', config('settings')->semestre)->where('escuela_id', $escuela->id)->get();
+
+        return view('pages.reportes.silabo', compact('silabos', 'escuela'));
+    }
+
+    public function formula(Escuela $escuela)
+    {
+        $formulas = Formula::where('semestre', config('settings')->semestre)->where('escuela_id', $escuela->id)->get();
+
+        return view('pages.reportes.formula', compact('formulas'));
     }
 }

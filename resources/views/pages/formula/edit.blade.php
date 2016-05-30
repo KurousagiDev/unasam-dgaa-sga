@@ -19,15 +19,301 @@
         </div>
         <div class="panel-body">
             <h4>
-                La edición de fórmulas será habilitada el 17/05/2016
-                <br>
-                {{Carbon::setLocale('es')}} ({{ Carbon::parse('2016-05-17 18:00:00')->diffForHumans()}})
+                La edición de fórmulas será cerrada el 27/05/2016 {{Carbon::setLocale('es')}}
+                ({{ Carbon::parse('2016-05-27 23:59:59')->diffForHumans()}})
             </h4>
+            <input type="hidden" id="curso" value="{{$curso}}">
+
+            <div class="row">
+                <h4 class="panel-title">@{{curso.nombre_escuela}}
+                    <br>
+                    <small>@{{ curso.nombre_curso }}</small>
+                    <button class="pull-right btn btn-default btn-hover-mint btn-labeled fa fa-plus"
+                            v-on:click.prevent="addCriterio()">
+                        Agregar criterio
+                    </button>
+                </h4>
+            </div>
+            <form id="form">
+                <div class="row">
+                    <div class="col-md-12">
+                        <table class="table table-bordered">
+                            <thead class="bg-gray">
+                            <tr class="text-bold">
+                                <td width="10%">Variable</td>
+                                <td width="30%">Descripción</td>
+                                <td width="20%">Peso</td>
+                                <td width="25%">Fecha</td>
+                                <td width="15%">Control</td>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            <template v-for="variable in curso.variables">
+                                <tr>
+                                    <td>
+                                        <div class="form-group mar-no">
+                                            <input type="text" class="form-control input-sm"
+                                                   v-model="variable.variable"
+                                                   placeholder="Variable" maxlength="4" required>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="form-group mar-no">
+                                            <input type="text" class="form-control input-sm"
+                                                   v-model="variable.descripcion"
+                                                   placeholder="Descripcion" required>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="form-group mar-no">
+                                            <input type="number" class="form-control input-sm"
+                                                   v-model="variable.peso"
+                                                   placeholder="Peso" min="0" step="0.01" required>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="form-group">
+                                            <input style="height: 30px;"
+                                                   type="text"{{-- v-if="variable.detalles.length < 1" --}}
+                                                   class="datepicker form-control"
+                                                   v-model="variable.fecha_programada"
+                                                   placeholder="Fecha programada" required>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <button data-original-title="Guardar variable" data-toggle="tooltip"
+                                                v-on:click.prevent="saveCriterio(variable, 0, 0)" v-if="!variable.id"
+                                                class="add-tooltip btn btn-icon btn-default btn-hover-pink fa fa-check">
+                                        </button>
+                                        <button data-original-title="Eliminar" data-toggle="tooltip"
+                                                v-on:click.prevent="destroy(variable)"
+                                                class="add-tooltip btn btn-icon btn-default btn-hover-danger fa fa-remove">
+                                        </button>
+                                        <button data-original-title="Ver detalles" data-toggle="tooltip"
+                                                v-on:click.prevent="toggleDetalles(variable)"
+                                                class="add-tooltip btn btn-default btn-hover-primary btn-icon fa fa-list"
+                                                :class="{'btn-default' : !variable.visible, 'btn-info' : variable.visible, 'btn-success': !variable.visible && variable.detalles.length > 0}">
+                                        </button>
+                                    </td>
+                                </tr>
+                                <tr class="bg-primary mar-no pad-no" v-show="variable.visible">
+                                    <td colspan="3">
+                                        <p class="mar-no text-bold">Composición de la variable</p>
+                                    </td>
+                                    <td colspan="2">
+                                        <button v-on:click.prevent="addDetalle(variable)"
+                                                class="mar-no add-tooltip btn btn-xs btn-labeled btn-default btn-hover-mint fa fa-plus">
+                                            Añadir componente
+                                        </button>
+                                    </td>
+                                </tr>
+                                <tr class="bg-gray-dark"
+                                    v-show="variable.visible && variable.detalles.length>0">
+                                    <td colspan="5">
+                                        <table class="table">
+                                            <tbody>
+                                            <tr v-for="detalle in variable.detalles">
+                                                <td>
+                                                    <div class="form-group mar-no">
+                                                        <input type="text" class="form-control input-sm"
+                                                               v-model="detalle.variable"
+                                                               placeholder="Variable" maxlength="4" required>
+                                                    </div>
+                                                </td>
+                                                <td>
+                                                    <div class="form-group mar-no">
+                                                        <input type="text" class="form-control  input-sm"
+                                                               v-model="detalle.descripcion"
+                                                               placeholder="Descripcion" required>
+                                                    </div>
+                                                </td>
+                                                <td>
+                                                    <div class="form-group mar-no">
+                                                        <input type="number" class="form-control input-sm"
+                                                               v-model="detalle.peso"
+                                                               placeholder="Peso" min="0" step="0.01" required>
+                                                    </div>
+                                                </td>
+                                                <td>
+                                                    <div class="form-group">
+                                                        <input style="height: 30px;" type="text"
+                                                               class="datepicker form-control"
+                                                               v-model="detalle.fecha_programada"
+                                                               placeholder="Fecha programada" required>
+                                                    </div>
+                                                </td>
+
+                                                <td>
+                                                    <button data-original-title="Guardar variable" data-toggle="tooltip"
+                                                            v-on:click.prevent="saveCriterio(detalle, 1, variable.id)"
+                                                            v-if="!detalle.id && variable.id"
+                                                            class="add-tooltip btn btn-icon btn-default btn-hover-pink fa fa-check">
+                                                    </button>
+                                                    <button data-original-title="Eliminar" data-toggle="tooltip"
+                                                            v-on:click.prevent="destroyDetalle(variable.detalles, detalle)"
+                                                            class="add-tooltip btn btn-icon btn-default btn-hover-danger fa fa-remove">
+                                                    </button>
+                                                </td>
+                                            </tr>
+                                            </tbody>
+                                        </table>
+                                    </td>
+                                </tr>
+                                <tr class="bg-primary mar-no pad-no"
+                                    v-if="variable.visible && variable.detalles.length>0">
+                                    <td colspan="5">
+                                    </td>
+                                </tr>
+                            </template>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="row">
+
+                    </div>
+                    <div class="row">
+
+                    </div>
+                </div>
+            </form>
         </div>
     </div>
 @endsection
 {{--Custom Imports--}}
 @section('css')
+    <link rel="stylesheet" href="{{asset('css/plugins/bootstrap-datepicker.css')}}">
+
 @endsection
 @section('js')
+    <script src="{{asset('js/plugins/lodash.js')}}"></script>
+    <script src="{{asset('js/plugins/bootstrap-datepicker.js')}}"></script>
+    <script src="{{asset('js/plugins/bootbox.js')}}"></script>
+
+    <script>
+        new Vue({
+            el: '#app',
+            data: {
+                curso: {}
+            },
+            ready: function () {
+                this.curso = JSON.parse($('#curso').val());
+                $("#curso").remove();
+                setTimeout(function () {
+                    $(".datepicker").datepicker();
+                }, 500);
+            },
+            methods: {
+                destroy: function (variable) {
+                    var self = this;
+                    if (variable.id) {
+                        bootbox.confirm("¿Confirma eliminar este criterio y todas las notas asignadas a este?", function (result) {
+                            if (result) {
+                                self.$http.delete('/formula/' + variable.id).then(function (response) {
+                                    self.curso.variables.$remove(variable);
+                                    self.notify('success', 'Eliminado', response.data.message);
+                                }).catch(function () {
+                                    self.notify('danger', 'Error', 'No se pudo eliminar');
+                                });
+                            }
+                            else {
+                                self.notify('warning', 'No guardado', 'Cancelado');
+                            }
+                        });
+                        return;
+                    }
+
+                    this.curso.variables.$remove(variable);
+                },
+                destroyDetalle: function (variable, detalle) {
+                    var self = this;
+                    if (detalle.id) {
+                        bootbox.confirm("¿Confirma eliminar este criterio y todas las notas asignadas a este?", function (result) {
+                            if (result) {
+                                self.$http.delete('/formula/' + detalle.id).then(function (response) {
+                                    variable.$remove(detalle);
+                                    self.notify('success', 'Eliminado', response.data.message);
+                                }).catch(function () {
+                                    self.notify('danger', 'Error', 'No se pudo eliminar');
+                                });
+                            }
+                            else {
+                                self.notify('warning', 'No guardado', 'Cancelado');
+                            }
+                        });
+                        return;
+                    }
+                    variable.$remove(detalle);
+                },
+                addDetalle: function (variable) {
+                    variable.detalles.push({
+                        variable: '', descripcion: '', peso: 1
+                    });
+                    setTimeout(function () {
+                        $(".datepicker").datepicker();
+                    }, 500);
+                },
+                toggleDetalles: function (variable) {
+                    variable.visible = !variable.visible;
+                },
+                tieneVariables: function (curso) {
+                    return !this.cursos[curso].variables || this.cursos[curso].variables.length == 0;
+                },
+                addCriterio: function () {
+                    this.curso.variables.push({
+                        variable: '', descripcion: '', peso: 1,
+                        detalles: [], visible: false
+                    });
+                    setTimeout(function () {
+                        $(".datepicker").datepicker();
+                    }, 500);
+                },
+                sumarPesosVariable: function (variables) {
+                    var suma = _.sumBy(variables, function (o) {
+                        return parseFloat(o.peso);
+                    });
+                    return suma.toFixed(1);
+                },
+                getFormulaText: function (variables) {
+                    var formula = '';
+                    for (index in variables) {
+                        var curso = variables[index];
+                        var peso;
+                        if (curso.peso % 1 != 0) {
+                            peso = parseFloat(curso.peso).toFixed(2);
+                        }
+                        else {
+                            peso = curso.peso
+                        }
+                        if (index == 0) {
+                            formula = formula + peso + '(' + curso.variable + ')';
+                        }
+                        else {
+                            formula = formula + ' + ' + peso + '(' + curso.variable + ')';
+                        }
+                    }
+                    return formula;
+                },
+                saveCriterio: function (variable, tipo, padre) {
+                    var self = this;
+                    bootbox.confirm("¿Confirma que desea añadir este nuevo criterio?", function (result) {
+                        if (result) {
+                            self.$http.put('/formula/' + self.curso.curso_programado_id, {
+                                'variable': variable, 'tipo': tipo, 'padre': padre
+                            }).then(function (response) {
+                                self.curso.variables.$remove(variable);
+                                self.notify('success', 'Eliminado', response.data.message);
+                                self.curso.variables.push(response.data.variable);
+                            }).catch(function () {
+                                self.notify('danger', 'Error', 'No se pudo eliminar');
+                            });
+                        }
+                        else {
+                            self.notify('warning', 'No guardado', 'Cancelado');
+                        }
+                    });
+                }
+            }
+        });
+    </script>
 @endsection

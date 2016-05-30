@@ -17,8 +17,8 @@ class CreateEscuelaUserTable extends Migration
             $table->integer('escuela_id')->unsigned();
             $table->integer('user_id')->unsigned()->index('fk_user_user_escuela');
             $table->primary(['escuela_id','user_id']);
-            $table->foreign('escuela_id')->references('id')->on('escuela');
-            $table->foreign('user_id')->references('id')->on('user');
+          //  $table->foreign('escuela_id')->references('id')->on('escuela');
+         //   $table->foreign('user_id')->references('id')->on('user');
         });
     }
 

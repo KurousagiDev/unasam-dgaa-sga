@@ -47,7 +47,7 @@
                         </a>
                     </div>
                     <div class="row">
-                        <div class="col-md-8" {{--v-if="curso.nuevo"--}}>
+                        <div class="col-md-8" v-if="curso.nuevo">
                             <div class="row">
                                 <p class="text-center text-bold">
                                     <ins> @{{ getFormulaText(curso.variables) }}</ins>
@@ -69,7 +69,7 @@
                         </div>
                         <div class="col-md-4 pull-right">
                             <div class="form-group">
-                                <button v-if="curso && variables.length > 0 {{--&& curso.nuevo--}}"
+                                <button v-if="curso && variables.length > 0 && curso.nuevo"
                                         class="btn btn-primary btn-labeled fa fa-save"
                                         v-on:click="guardarFormulas()">
                                     Guardar
@@ -87,12 +87,12 @@
                             <br>
                             <small>@{{ curso.nombre_curso }}</small>
                             <button class="pull-right btn btn-default btn-hover-mint btn-labeled fa fa-plus"
-                                    v-on:click.prevent="addCriterio()" {{--v-if="curso.nuevo"--}}>
+                                    v-on:click.prevent="addCriterio()" v-if="curso.nuevo">
                                 Agregar criterio
                             </button>
                         </h4>
                     </div>
-                    <form id="form" {{--v-if="curso.nuevo"--}}>
+                    <form id="form" v-if="curso.nuevo">
                         <div class="row">
                             <div class="col-md-12">
                                 <table class="table table-bordered">
@@ -133,7 +133,8 @@
                                             </td>
                                             <td>
                                                 <div class="form-group">
-                                                    <input style="height: 30px;" type="text" v-if="variable.detalles.length < 1"
+                                                    <input style="height: 30px;"
+                                                           type="text"{{-- v-if="variable.detalles.length < 1" --}}
                                                            class="datepicker form-control"
                                                            v-model="variable.fecha_programada"
                                                            placeholder="Fecha programada" required>
@@ -227,7 +228,7 @@
                             </div>
                         </div>
                     </form>
-                    <div class="col-md-12" v-if="1==0" {{--v-else--}}>
+                    <div class="col-md-12"  v-else>
                         <div class="row">
                             <p class="text-center text-bold text-2x">
                                 <ins> @{{ getFormulaText(curso.variables) }}</ins>
@@ -421,6 +422,9 @@
                         variable: '', descripcion: '', peso: 1,
                         detalles: [], visible: false
                     });
+                    setTimeout(function () {
+                        $(".datepicker").datepicker();
+                    }, 500);
                 },
                 sumarPesosVariable: function (variables) {
                     var suma = _.sumBy(variables, function (o) {
