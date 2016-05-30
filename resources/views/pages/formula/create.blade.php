@@ -87,12 +87,12 @@
                             <br>
                             <small>@{{ curso.nombre_curso }}</small>
                             <button class="pull-right btn btn-default btn-hover-mint btn-labeled fa fa-plus"
-                                    v-on:click.prevent="addCriterio()" v-if="curso.nuevo">
+                                    v-on:click.prevent="addCriterio()">
                                 Agregar criterio
                             </button>
                         </h4>
                     </div>
-                    <form id="form" v-if="curso.nuevo">
+                    <form id="form">
                         <div class="row">
                             <div class="col-md-12">
                                 <table class="table table-bordered">
@@ -228,7 +228,7 @@
                             </div>
                         </div>
                     </form>
-                    <div class="col-md-12"  v-else>
+                    <div class="col-md-12" >
                         <div class="row">
                             <p class="text-center text-bold text-2x">
                                 <ins> @{{ getFormulaText(curso.variables) }}</ins>
