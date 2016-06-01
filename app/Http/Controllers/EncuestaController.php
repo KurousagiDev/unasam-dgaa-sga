@@ -56,6 +56,10 @@ class EncuestaController extends Controller
      */
     public function store(Alumno $alumno, EncuestaRequest $request)
     {
+        return response([
+            'message' => 'La encuesta ha finalizado'
+        ], 403);
+
         $this->validate($request, [
             'preguntas.*.respuesta' => 'required|min:1|max:5|numeric'
         ]);
