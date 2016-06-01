@@ -127,9 +127,10 @@
                         </div>
 
                     </div>
-                    <button class="btn btn-primary btn-lg btn-block" type="submit">
+                    <button class="btn btn-primary btn-lg btn-block" type="submit" v-if="autoridades.length > 0">
                         <i class="fa fa-save fa-fw"></i> Inscribirme
                     </button>
+                    <p v-else class="text-danger text-bold">Necesita agregar al menos una autoridad para poder inscribirse</p>
                 </form>
             </div>
         </div>
