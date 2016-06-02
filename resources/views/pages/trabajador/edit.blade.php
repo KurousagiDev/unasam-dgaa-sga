@@ -42,7 +42,7 @@
                         <input type="password" class="form-control" id="currentPassword" v-model="currentPassword"
                                placeholder="Password actual">
                     </div>
-                    <div class="form-group" v-if="valid">
+                    <div class="form-group">
                         <button type="submit" class="btn btn-hover-primary btn-default btn-labeled fa fa-save">
                             Guardar
                         </button>
