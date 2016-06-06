@@ -58,7 +58,7 @@ class NotaController extends Controller
         $curso = CursoProgramado::findOrFail($request->get('curso'));
         $semestre = $request->get('semestre');
         $alumnos = Rendimiento::select('Alumno')->where([
-            'Curso' => $curso->Curso, 'Escuela' => $curso->Escuela, 'Curricula' => $curso->Curricula, 'Semestre' => $semestre,
+            'Curso' => $curso->Curso, 'Seccion' =>  $curso->Seccion, 'Escuela' => $curso->Escuela, 'Curricula' => $curso->Curricula, 'Semestre' => $semestre,
             'TipoAprobado' => 'M'
         ])->lists('Alumno');
 
