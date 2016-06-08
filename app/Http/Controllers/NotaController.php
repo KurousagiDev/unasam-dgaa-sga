@@ -129,7 +129,7 @@ class NotaController extends Controller
         $formulas = Formula::where('curso_programado_id', $curso)->lists('id');
         $notas_bd = Nota::whereIn('formula_id', $formulas)->get();
         $alumnos = Nota::whereIn('formula_id', $formulas)->select('alumno')->distinct()->lists('alumno');
-        $alumnos = Alumno::whereIn('Alumno', $alumnos)->get();
+        $alumnos = Alumno::whereIn('Alumno', $alumnos)->orderBy('NombreCompleto')->get();
         $escuela = Escuela::find($curso_programado->Escuela);
         $variables = Formula::where('curso_programado_id', $curso)->where('variable_id', 0)->get();
         $variables->map(function ($variable) {
