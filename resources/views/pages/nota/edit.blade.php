@@ -68,7 +68,7 @@
                     </tr>
                     </thead>
                     <tbody>
-                    <template v-for="nota in notas | orderBy criterio">
+                    <template v-for="nota in notas">
                         <tr :class="{'success': getPromedioFinal(nota)>=10.5}">
                             <td style="font-size: 10px; padding-top: 4px; padding-bottom: 4px">@{{ nota.alumno }}</td>
                             <td style="font-size: 10px; padding-top: 4px; padding-bottom: 4px">@{{ nota.nombre_alumno }}</td>
