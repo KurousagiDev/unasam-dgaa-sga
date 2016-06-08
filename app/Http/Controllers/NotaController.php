@@ -174,7 +174,7 @@ class NotaController extends Controller
             'TipoAprobado' => 'M'
         ])->lists('Alumno');
 
-        $alumnos = Alumno::whereIn('Alumno', $alumnos)->get();
+        $alumnos = Alumno::whereIn('Alumno', $alumnos)->orderBy('NombreCompleto')->get();
 
         $variables = Formula::where('curso_programado_id', $cursoProgramado)->where('variable_id', 0)->get();
         $variables->map(function ($variable) {
