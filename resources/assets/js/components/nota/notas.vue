@@ -2,9 +2,9 @@
     <table class="table table-bordered table-hover" style="font-size: 9px">
         <thead style="display: table-header-group;">
         <tr style="page-break-inside: avoid;  vertical-align: middle; text-align: center" class="text-bold">
-            <td rowspan="2" width="5%" style="vertical-align: middle">N°</td>
-            <td rowspan="2" width="10%" style="vertical-align: middle">Código</td>
-            <td rowspan="2" width="20%" style="vertical-align: middle">Alumno</td>
+            <td rowspan="2" width="3%" style="vertical-align: middle">N°</td>
+            <td rowspan="2" width="8%" style="vertical-align: middle">Código</td>
+            <td rowspan="2" width="25%" style="vertical-align: middle">Alumno</td>
             <td is="titulos2" v-for="variable in variables" :variable="variable">
 
             </td>
