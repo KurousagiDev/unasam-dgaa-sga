@@ -90,7 +90,7 @@
                     </tr>
                     <tr>
                         <td>Matriculados</td>
-                        <td style="text-align: center">@{{ notas.length }}</td>
+                        <td style="text-align: center">@{{ (notas.length - 1)*25 + notas[notas.length-1].length }}</td>
                         <td> 100%</td>
                     </tr>
                     <tr>
