@@ -6,7 +6,7 @@
     <div class="container-fluid" style="font-size: 9px" id="app">
         <input type="hidden" id="notas" value="{{$notas}}">
         <input type="hidden" id="variables" value="{{$variables}}">
-        <template v-for="(pagina, nota) in notas" >
+        <template v-for="(pagina, nota) in notas">
             <div class="row">
                 <div class="col-xs-12">
                     <h3 class="text-center">Universidad Nacional Santiago Antúnez de Mayolo</h3>
@@ -58,58 +58,53 @@
                 </div>
             </div>
             <div class="row" style="page-break-after: always">
-                <div class="panel">
-                    <div class="panel-body">
-                        <notas :notas="nota" :variables="variables" docente="{{user()->NombreCompleto}}"></notas>
-                        <table class="table table-bordered" style="font-size: 9px">
-                            <tbody>
-                            <tr>
-                                <td class="bold" style="width:117px;text-align: center;vertical-align: middle"
-                                    rowspan="4">
-                                    INFORMACIÓN<br>ESTADÍSTICA
-                                </td>
-                                <td class="bold" style="width:126px;text-align: center">DESCRIPCIÓN</td>
-                                <td class="bold" style="width:69px;text-align: center">Cantidad</td>
-                                <td class="bold" style="width:22px;text-align: center">%</td>
-                                <td class="bold" style="width:275px;text-align: center; font-size: 11px" rowspan="4">
-                                    FÓRMULA<br><br><br>
-                                    @foreach($variables as $key=>$variable)
-                                        @if($key==0)
-                                            {{$variable->peso . '(' . $variable->variable . ')' }}
-                                        @else
-                                            {{' + ' . $variable->peso . '(' . $variable->variable . ')' }}
-                                        @endif
-                                    @endforeach
-                                    __________________________________________
-                                    <br>
-                                    {{$variables->sum('peso')}}
-                                </td>
-                                <td class="bold" style="width:259px;text-align: center; vertical-align: bottom"
-                                    rowspan="4"><br>
-                                    <br><br>______________________________________<br>
-                                    {{user()->NombreCompleto}}
-                                </td>
-                            </tr>
-                            <tr>
-                                <td>Matriculados</td>
-                                <td style="text-align: center">@{{ notas.length }}</td>
-                                <td> 100%</td>
-                            </tr>
-                            <tr>
-                                <td>Aprobados</td>
-                                <td></td>
-                                <td></td>
-                            </tr>
-                            <tr>
-                                <td>Desaprobados</td>
-                                <td></td>
-                                <td></td>
-                            </tr>
-                            </tbody>
-                        </table>
-
-                    </div>
-                </div>
+                <notas :notas="nota" :variables="variables" docente="{{user()->NombreCompleto}}"></notas>
+                <table class="table table-bordered" style="font-size: 9px">
+                    <tbody>
+                    <tr>
+                        <td class="bold" style="width:117px;text-align: center;vertical-align: middle"
+                            rowspan="4">
+                            INFORMACIÓN<br>ESTADÍSTICA
+                        </td>
+                        <td class="bold" style="width:126px;text-align: center">DESCRIPCIÓN</td>
+                        <td class="bold" style="width:69px;text-align: center">Cantidad</td>
+                        <td class="bold" style="width:22px;text-align: center">%</td>
+                        <td class="bold" style="width:275px;text-align: center; font-size: 11px" rowspan="4">
+                            FÓRMULA<br><br><br>
+                            @foreach($variables as $key=>$variable)
+                                @if($key==0)
+                                    {{$variable->peso . '(' . $variable->variable . ')' }}
+                                @else
+                                    {{' + ' . $variable->peso . '(' . $variable->variable . ')' }}
+                                @endif
+                            @endforeach
+                            __________________________________________
+                            <br>
+                            {{$variables->sum('peso')}}
+                        </td>
+                        <td class="bold" style="width:259px;text-align: center; vertical-align: bottom"
+                            rowspan="4"><br>
+                            <br><br>______________________________________<br>
+                            {{user()->NombreCompleto}}
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>Matriculados</td>
+                        <td style="text-align: center">@{{ notas.length }}</td>
+                        <td> 100%</td>
+                    </tr>
+                    <tr>
+                        <td>Aprobados</td>
+                        <td></td>
+                        <td></td>
+                    </tr>
+                    <tr>
+                        <td>Desaprobados</td>
+                        <td></td>
+                        <td></td>
+                    </tr>
+                    </tbody>
+                </table>
             </div>
         </template>
     </div>
