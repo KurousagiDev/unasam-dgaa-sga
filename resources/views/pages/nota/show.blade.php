@@ -61,7 +61,7 @@
                 <div class="panel">
                     <div class="panel-body">
                         <notas :notas="nota" :variables="variables" docente="{{user()->NombreCompleto}}"></notas>
-                        <table class="table table-bordered">
+                        <table class="table table-bordered" style="font-size: 10px">
                             <tbody>
                             <tr>
                                 <td class="bold" style="width:117px;text-align: center;vertical-align: middle"
