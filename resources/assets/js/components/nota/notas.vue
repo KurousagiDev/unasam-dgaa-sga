@@ -2,17 +2,23 @@
     <table class="table table-bordered table-hover" style="font-size: 9px">
         <thead style="display: table-header-group;">
         <tr style="page-break-inside: avoid;  vertical-align: middle; text-align: center" class="text-bold">
-            <td width="5%">N°</td>
-            <td width="25%">Alumno</td>
+            <td rowspan="2" width="5%" style="vertical-align: middle">N°</td>
+            <td rowspan="2" width="10%" style="vertical-align: middle">Código</td>
+            <td rowspan="2" width="20%" style="vertical-align: middle">Alumno</td>
+            <td is="titulos2" v-for="variable in variables" :variable="variable">
+
+            </td>
+            <td rowspan="2" style="vertical-align: middle">Promedio final</td>
+        </tr>
+        <tr style="page-break-inside: avoid;  vertical-align: middle; text-align: center" class="text-bold">
             <td is="titulos" v-for="variable in variables" :variable="variable">
 
             </td>
-            <td>Promedio final</td>
         </tr>
         </thead>
         <tbody>
         <tr style="page-break-inside: avoid;"
-            is="nota" v-for="nota in notas" :nota="nota" :index="$index" :docente="docente">
+            is="nota" v-for="nota in notas | orderBy nota.nombre_alumno" :nota="nota" :index="$index" :docente="docente">
         </tr>
         </tbody>
     </table>
@@ -23,11 +29,13 @@
 </style>
 <script>
     import titulos from './variables.vue';
+    import titulos2 from './variables2.vue';
     import nota from './notaVariable.vue';
     export default{
         props: ['notas', 'variables', 'docente'],
         components: {
             'titulos': titulos,
+            'titulos2': titulos2,
             'nota': nota
         }
     }

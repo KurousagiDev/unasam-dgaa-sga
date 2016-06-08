@@ -3,6 +3,9 @@
         <td style="padding-bottom: 1.5px; padding-top: 1.5px;">
             {{index+1}}
         </td>
+        <td style="padding-bottom: 1.5px; padding-top: 1.5px;">
+            {{nota.alumno}}
+        </td>
         <td style="padding-bottom: 1.5px; padding-top: 1.5px; vertical-align:middle"
             class="pad-no">{{ nota.nombre_alumno }}
         </td>
