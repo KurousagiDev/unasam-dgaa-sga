@@ -29,10 +29,14 @@ new Vue({
             fecha_resolucion_ingreso: ''
         },
         grados: [],
+        idiomas: [],
         nivel: ''
     },
     components: {grados},
     methods: {
+        addIdioma: function () {
+            this.idiomas.push({});
+        },
         reset: function () {
             window.location = "/docente";
         },
@@ -51,6 +55,7 @@ new Vue({
         $('#informacion_fecha_resolucion').datepicker();
         this.docente = JSON.parse($('#docente').val());
         this.grados = JSON.parse($('#grados').val());
+        this.idiomas = JSON.parse($('#idiomas').val());
     },
     data: {
         docente: {
@@ -75,10 +80,14 @@ new Vue({
             fecha_resolucion_ingreso: ''
         },
         grados: [],
+        idiomas: [],
         nivel: ''
     },
     components: {grados},
     methods: {
+        addIdioma: function () {
+            this.idiomas.push({});
+        },
         reset: function () {
             window.location = "/docente";
         },

@@ -25,7 +25,7 @@
                 @include('pages.docente.datos_personales')
                 @include('pages.docente.informacion_unasam')
                 @include('pages.docente.grados_titulos')
-
+                @include('pages.docente.idiomas')
                 <button type="submit" class="btn btn-primary btn-labeled fa fa-save">Guardar</button>
             </form>
         </div>

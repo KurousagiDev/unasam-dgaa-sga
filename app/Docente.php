@@ -58,6 +58,10 @@ class Docente extends Model
     {
         return $this->hasMany(\App\Titulo::class);
     }
+    public function idiomas()
+    {
+        return $this->hasMany(\App\DocenteIdioma::class);
+    }
 
     public function grados()
     {

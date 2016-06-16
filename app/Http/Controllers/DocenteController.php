@@ -83,6 +83,9 @@ class DocenteController extends Controller
         foreach ($request->get('grados') as $grado) {
             $docente->titulos()->create($grado);
         }
+        foreach ($request->get('idiomas') as $idioma) {
+            $docente->idiomas()->create($idioma);
+        }
 
         return response(['message' => 'Guardado correctamente'], 200);
     }
@@ -132,9 +135,13 @@ class DocenteController extends Controller
         $docente->update($request->get('docente'));
 
         $docente->titulos()->delete();
+        $docente->idiomas()->delete();
 
         foreach ($request->get('grados') as $grado) {
             $docente->titulos()->create($grado);
+        }
+        foreach ($request->get('idiomas') as $idioma) {
+            $docente->idiomas()->create($idioma);
         }
     }
 

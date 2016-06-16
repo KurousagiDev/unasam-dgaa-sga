@@ -64,17 +64,75 @@
     </div>
 </div>
 <div class="row">
-    <div class="col-md-3">
+    <div class="col-md-4">
+        ¿Actualmente es integrante en algún proyecto de investigación?
+        <div class="form-group">
+            <label class="form-checkbox form-icon btn btn-labeled active form-text"
+                   :class="docente.tiene_proyecto?'btn-info':'btn-danger'">
+                <input type="checkbox"
+                       v-model="docente.tiene_proyecto">@{{ docente.tiene_proyecto?'Sí soy miembro':'No soy miembro' }}
+            </label>
+        </div>
+    </div>
+</div>
+<div class="row">
+    <div class="col-md-4">
+        <div class="form-group" :class="{'has-error': !docente.fuente_financiamiento && docente.tiene_proyecto}">
+            <label for="fuente" class="control-label">Fuente de financiamiento</label>
+            <select class="form-control" v-model="docente.fuente_financiamiento" :readonly="!docente.tiene_proyecto">
+                <option value="Canon">Canon</option>
+                <option value="RO">RO</option>
+                <option value="RDR">RDR</option>
+            </select>
+        </div>
+    </div>
+    <div class="col-md-4">
         <div class="form-group" :class="{'has-error': !docente.dina}">
             <label for="dina" class="control-label">¿Se encuentra inscrito en el DINA?</label>
+            <select class="form-control" id="a_sv" v-model="docente.dina" placeholder="DINA" required>
+                <option value="1">Sí</option>
+                <option value="0">No</option>
+            </select>
 
-            <div class="form-group">
-                <label for="a_sv" class="control-label"></label>
-                <select class="form-control" id="a_sv" v-model="docente.dina" placeholder="DINA" required>
-                    <option value="1">Sí</option>
-                    <option value="0">No</option>
-                </select>
-            </div>
+        </div>
+    </div>
+</div>
+<div class="row">
+    <div class="col-md-12">
+        <div class="form-group" :class="{'has-error': !docente.titulo_proyecto && docente.tiene_proyecto}">
+            <label for="titulo_proyecto" class="control-label">Titulo</label>
+            <input type="text" class="form-control" id="titulo_proyecto" v-model="docente.titulo_proyecto"
+                   placeholder="Titulo del proyecto" :readonly="!docente.tiene_proyecto">
+        </div>
+    </div>
+</div>
+<div class="row">
+    <div class="col-md-4">
+        ¿Actualmente ocupa algún cargo administrativo en la UNASAM?
+        <div class="form-group">
+            <label class="form-checkbox form-icon btn btn-labeled active form-text"
+                   :class="docente.tiene_cargo_administrativo?'btn-info':'btn-danger'">
+                <input type="checkbox"
+                       v-model="docente.tiene_cargo_administrativo">@{{ docente.tiene_cargo_administrativo?'Sí ocupo un cargo':'No ocupo un cargo' }}
+            </label>
+        </div>
+    </div>
+</div>
+<div class="row">
+    <div class="col-md-12">
+        <div class="form-group" :class="{'has-error': !docente.cargo && docente.tiene_cargo_administrativo}">
+            <label for="cargo" class="control-label">Cargo</label>
+            <input type="text" class="form-control" id="cargo" v-model="docente.cargo"
+                   placeholder="Cargo" :readonly="!docente.tiene_cargo_administrativo">
+        </div>
+    </div>
+</div>
+<div class="row">
+    <div class="col-md-12">
+        <div class="form-group" :class="{'has-error': !docente.dependencia && docente.tiene_cargo_administrativo}">
+            <label for="cargo" class="control-label">Dependencia</label>
+            <input type="text" class="form-control" id="dependencia" v-model="docente.dependencia"
+                   placeholder="Dependencia" :readonly="!docente.tiene_cargo_administrativo">
         </div>
     </div>
 </div>
