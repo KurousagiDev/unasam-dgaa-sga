@@ -75,7 +75,7 @@
                                 <td style="font-size: 10px; padding-top: 4px; padding-bottom: 4px">@{{ nota.alumno }}</td>
                                 <td style="font-size: 10px; padding-top: 4px; padding-bottom: 4px">@{{ nota.nombre_alumno }}</td>
                                 <template v-for="variable in nota.variables">
-                                    <td style="padding-top: 3px; padding-bottom: 3px; width: 100px"
+                                    <td style="padding-top: 3px; padding-bottom: 3px; width: 101px"
                                         v-for="detalle in variable.detalles">
                                         <div class="form-group mar-no" v-if="detalle.tipo == 1">
                                             <input type="number" class="form-control pad-no" v-model="detalle.valor"
