@@ -29,7 +29,7 @@
     <div class="row" style="font-size: 9px">
         <div class="col-xs-8">
             <p>
-                <span class="text-bold">Esta información será utilizada par acciones de Licenciamiento Institucional de la UNASAM</span>
+                <span class="text-bold">Esta información será utilizada para acciones de Licenciamiento Institucional de la UNASAM</span>
                 <br>
                 Por favor escriba con letra legible o imprenta
             </p>
@@ -40,7 +40,7 @@
     </div>
     <hr>
     <div class="row">
-        <table class="table table-bordered" style="border: solid 1px">
+        <table class="table table-bordered" style="font-size: 8px">
             <tbody>
             <tr class="bg-gray-dark text-center">
                 <td colspan="12" class="text-bold">DATOS PERSONALES</td>
@@ -145,7 +145,7 @@
         </table>
         <br>
         <br>
-        <table class="table table-bordered">
+        <table class="table table-bordered" style="font-size: 8px">
             <tr>
                 <th colspan="12" class="bg-gray-dark">GRADOS Y TITULOS</th>
             </tr>

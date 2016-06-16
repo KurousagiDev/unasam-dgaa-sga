@@ -1,5 +1,5 @@
 <template>
-    <td v-for="detalle in variable.detalles" width="8%"
+    <td v-for="detalle in variable.detalles"
         style="padding-bottom: 1px; padding-top: 1px; vertical-align:middle">
         <div class="form-group mar-no" v-if="detalle.tipo == 1">
             <input type="hidden" class="form-control" v-model="detalle.valor"
