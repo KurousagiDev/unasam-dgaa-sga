@@ -44,6 +44,7 @@
                 <option>Auxiliar</option>
                 <option>Asociado</option>
                 <option>Principal</option>
+                <option>Jefe de práctica</option>
             </select>
         </div>
     </div>
@@ -62,6 +63,13 @@
             </label>
         </div>
     </div>
+</div>
+<div class="row">
+    <label for="Condicion" class="control-label">Condición:</label>
+    <select class="form-control" id="Condicion" v-model="docente.tipo_contrato">
+        <option value="Nombrado">Nombrado</option>
+        <option value="Contratado">Contratado</option>
+    </select>
 </div>
 <div class="row">
     <div class="col-md-4">
