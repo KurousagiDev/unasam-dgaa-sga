@@ -11,20 +11,27 @@
 <body>
 <div class="container" style="color: #0a0b0e">
     <div class="row">
-        <div class="col-xs-4">
-            <img src="{{ public_path() .'/images/unasam-logo-sm.jpg'}}" width="50px" height="50px" alt="Unasam">
-        </div>
-        <div class="col-xs-4 pull-right">
-            <h6 class="text-center">UNIVERSIDAD NACIONAL DE ANCASH<br> "SANTIAGO ANTÚNEZ DE MAYOLO"</h6>
+        <div class="col-xs-12">
+            <h5 class="text-center">
+                <img src="{{ public_path() .'/images/unasam-logo-sm.jpg'}}" width="50px" height="50px" alt="Unasam"
+                     style="float: left;">
+                UNIVERSIDAD NACIONAL "SANTIAGO ANTÚNEZ DE MAYOLO" <br>
+                Una Nueva Universidad Para el Desarrollo
+                <br>
+                <b>Vicerrectorado Académico</b>
+                <br>
+            </h5>
         </div>
     </div>
     <div class="row">
-        <h1 class="text-center">Ficha de datos docente</h1>
+        <h3 class="text-center"> LEGAJO DEL DOCENTE UNIVERSITARIO</h3>
     </div>
     <div class="row" style="font-size: 9px">
-        <div class="col-xs-4">
+        <div class="col-xs-8">
             <p>
-                <span class="text-bold">Usuario: </span>{{user()->NombreCompleto?user()->NombreCompleto:(user()->username?user()->username:'No definido')}}
+                <span class="text-bold">Esta información será utilizada par acciones de Licenciamiento Institucional de la UNASAM</span>
+                <br>
+                Por favor escriba con letra legible o imprenta
             </p>
         </div>
         <div class="col-xs-4  pull-right">
@@ -33,120 +40,162 @@
     </div>
     <hr>
     <div class="row">
-        <h4>
-            <ins>Datos generales</ins>
-        </h4>
-    </div>
-    <div class="row">
-        <div class="col-xs-4">
-            <p><span class="text-bold">Apellido paterno: </span>{{$docente->apellido_paterno}}</p>
-        </div>
-        <div class="col-xs-4">
-            <p><span class="text-bold">Apellido materno: </span>{{$docente->apellido_materno}}</p>
-        </div>
-        <div class="col-xs-4">
-            <p><span class="text-bold">Nombres: </span>{{$docente->nombres}}</p>
-        </div>
-    </div>
-    <div class="row">
-        <div class="col-xs-4">
-            <p><span class="text-bold">Fecha de nacimiento: </span>{{$docente->fecha_nacimiento}}</p>
-        </div>
-        <div class="col-xs-4">
-            <p><span class="text-bold">Dni: </span>{{$docente->dni}}</p>
-        </div>
-        <div class="col-xs-4">
-            <p><span class="text-bold">Nacionalidad: </span>{{$docente->nacionalidad}}</p>
-        </div>
-    </div>
-    <div class="row">
-        <div class="col-xs-4">
-            {{--<p><span class="text-bold">Estado civil: </span>{{$docente->estado_civil}}</p>--}}
-        </div>
-        <div class="col-xs-4">
-            <p><span class="text-bold">Email: </span>{{$docente->email}}</p>
-        </div>
-        <div class="col-xs-4">
-            <p><span class="text-bold">Telefono: </span>{{$docente->telefono}} <br> <span
-                        class="text-bold">Celular: </span>{{$docente->celular}}</p>
-        </div>
-    </div>
-    <div class="row">
-        <h4>
-            <ins>Información de la UNASAM</ins>
-        </h4>
-    </div>
-    <div class="row">
-        <div class="col-xs-4">
-            <p><span class="text-bold">Fecha de ingreso a la UNASAM: </span>{{$docente->fecha_ingreso_unasam}}</p>
-        </div>
-        <div class="col-xs-4">
-            <p><span class="text-bold">Num resolucion ingreso: </span>{{$docente->num_resolucion_ingreso}}</p>
-        </div>
-        <div class="col-xs-4">
-            <p><span class="text-bold">Fecha resolucion ingreso: </span>{{$docente->fecha_resolucion_ingreso}}</p>
-        </div>
-    </div>
-    <div class="row">
-        <div class="col-xs-4">
-            <p><span class="text-bold">Dedicación: </span>{{$docente->dedicacion}}</p>
-        </div>
-        <div class="col-xs-4">
-            <p><span class="text-bold">Categoría: </span>{{$docente->categoria}}</p>
-        </div>
-        <div class="col-xs-4">
-            <p><span class="text-bold">Ejerce la docencia en: </span><br>
-                {{$docente->docencia_pregrado?'Pregrado':''}}<br>
-                {{$docente->docencia_postgrado_maestria?'Postgrado - Maestria':''}}<br>
-                {{$docente->docencia_postgrado_doctorado?'Postgrado - Doctorado':''}}
-            </p>
-        </div>
-    </div>
-    <div class="row">
-        <h4>
-            <ins>Grados y Títulos</ins>
-        </h4>
-    </div>
-    <div class="row">
-        <div class="col-xs-4">
-            <p><span class="text-bold">Bachiller en: </span>{{$docente->bachiller}}</p>
-        </div>
-        <div class="col-xs-4">
-            <p><span class="text-bold">Título profesional: </span>{{$docente->titulo_profesional}}</p>
-        </div>
-        <div class="col-xs-4">
-            <p><span class="text-bold">Universidad que le otorgó: </span>{{$docente->universidad_titulo}}</p>
-        </div>
-    </div>
-    <div class="row">
-        <table class="table table-bordered">
-            <thead>
-            <tr>
-                <th>Nivel</th>
-                <th>Graduado</th>
-                <th>Título</th>
-                <th>Mención</th>
-                <th>Universidad</th>
-                <th>País</th>
-                <th>Año</th>
-            </tr>
-            </thead>
+        <table class="table table-bordered" style="border: solid 1px">
             <tbody>
+            <tr class="bg-gray-dark text-center">
+                <td colspan="12" class="text-bold">DATOS PERSONALES</td>
+            </tr>
+            <tr>
+                <td colspan="4" class="text-bold">APELLIDO PATERNO</td>
+                <td colspan="8">{{$docente->apellido_paterno}}</td>
+            </tr>
+            <tr>
+                <td colspan="4" class="text-bold">APELLIDO MATERNO</td>
+                <td colspan="8">{{$docente->apellido_materno}}</td>
+            </tr>
+            <tr>
+                <td colspan="4" class="text-bold">NOMBRES</td>
+                <td colspan="8">{{$docente->nombres}}</td>
+            </tr>
+            <tr>
+                <td colspan="2" class="text-bold">DNI</td>
+                <td colspan="2">{{$docente->dni}}</td>
+                <td colspan="2" class="text-bold">ESTADO CIVIL</td>
+                <td colspan="2">{{$docente->estado_civil}}</td>
+                <td colspan="2" class="text-bold">FECHA DE NACIMIENTO</td>
+                <td colspan="2">{{$docente->fecha_nacimiento}}</td>
+            </tr>
+            <tr>
+                <td colspan="4" class="text-bold">EMAIL</td>
+                <td colspan="8">{{$docente->email}}</td>
+            </tr>
+            <tr>
+                <td colspan="2" class="text-bold">TELÉFONO</td>
+                <td colspan="4">{{$docente->telefono}}</td>
+                <td colspan="2" class="text-bold">CELULAR</td>
+                <td colspan="4">{{$docente->celular}}</td>
+            </tr>
+            <tr class="bg-gray-dark text-center">
+                <td colspan="12" class="text-bold">INFORMACIÓN DE LA UNASAM</td>
+            </tr>
+            <tr>
+                <td colspan="4" class="text-bold">N° DE RESOLUCIÓN DE INGRESO</td>
+                <td colspan="4">{{$docente->num_resolucion_ingreso}}</td>
+                <td colspan="2" class="text-bold">FECHA</td>
+                <td colspan="2">{{$docente->fecha_resolucion_ingreso}}</td>
+            </tr>
+            <tr>
+                <td colspan="8" class="text-bold">FECHA DE INGRESO A LA LABOR DOCENTE EN LA UNASAM</td>
+                <td colspan="2" class="text-bold">FECHA</td>
+                <td colspan="2">{{$docente->fecha_ingreso_unasam}}</td>
+            </tr>
+            <tr class="bg-gray-dark text-center">
+                <td colspan="3">CONDICIÓN</td>
+                <td colspan="3">REGIMEN DE DEDICACIÓN</td>
+                <td colspan="3">CATEGORÍA</td>
+                <td colspan="3" style="font-size: 8px">NIVELES EN EL QUE EJERCE LA DOCENCIA</td>
+            </tr>
+            <tr>
+                <th colspan="2" rowspan="6">Nombrado</th>
+                <th rowspan="6"></th>
+                <th colspan="2" rowspan="4">Tiempo Completo</th>
+                <th rowspan="4"></th>
+                <th colspan="2" rowspan="3">Principal</th>
+                <th rowspan="3"></th>
+                <th colspan="2" rowspan="4">Pregrado</th>
+                <th rowspan="4"></th>
+            </tr>
+            <tr>
+            </tr>
+            <tr>
+            </tr>
+            <tr>
+                <td colspan="2" rowspan="3">Asociado</td>
+                <td rowspan="3"></td>
+            </tr>
+            <tr>
+                <td colspan="2" rowspan="4">Dedicación Exclusiva</td>
+                <td rowspan="4"></td>
+                <td colspan="2" rowspan="4">Postgrado - Maestría</td>
+                <td rowspan="4"></td>
+            </tr>
+            <tr>
+            </tr>
+            <tr>
+                <td colspan="2" rowspan="6">Contratado</td>
+                <td rowspan="6"></td>
+                <td colspan="2" rowspan="3">Auxiliar</td>
+                <td rowspan="3"></td>
+            </tr>
+            <tr>
+            </tr>
+            <tr>
+                <td colspan="2" rowspan="4">Tiempo Parcial</td>
+                <td rowspan="4"></td>
+                <td colspan="2" rowspan="4">Postgrado - Doctorado</td>
+                <td rowspan="4"></td>
+            </tr>
+            <tr>
+                <td colspan="2" rowspan="3">Jefe de práctica</td>
+                <td rowspan="3"></td>
+            </tr>
+            <tr></tr>
+            <tr></tr>
+            </tbody>
+        </table>
+        <table class="table table-bordered">
+            <tr>
+                <th colspan="12" class="bg-gray-dark">GRADOS Y TITULOS</th>
+            </tr>
+            <tr>
+                <td colspan="4">BACHILLER EN:</td>
+                <td colspan="8"></td>
+            </tr>
+            <tr>
+                <td colspan="4">TÍTULO PROFESIONAL</td>
+                <td colspan="8"></td>
+            </tr>
+            <tr>
+                <td colspan="4">UNIVERSIDAD QUE LE OTORGÓ</td>
+                <td colspan="8"></td>
+            </tr>
             @foreach($docente->titulos as $titulo)
                 <tr>
-                    <td>{{$titulo->nivel}}</td>
-                    <td>{{$titulo->graduado?'Sí':'No'}}</td>
-                    <td>{{$titulo->titulo}}</td>
-                    <td>{{$titulo->mencion}}</td>
-                    <td>{{$titulo->universidad_titulo}}</td>
-                    <td>{{$titulo->pais_titulo}}</td>
-                    <td>{{$titulo->anio_graduacion}}</td>
+                    <th colspan="12" class="bg-gray">Estudios de {{$titulo->nivel}}</th>
                 </tr>
-            </tbody>
+                <tr>
+                    <td colspan="4">¿Está actualmente estudiando?</td>
+                    <td colspan="8"></td>
+                </tr>
+                <tr>
+                    <td colspan="3">¿Estudios concluidos?</td>
+                    <td colspan="3"></td>
+                    <td colspan="3">Graduado</td>
+                    <td colspan="3"></td>
+                </tr>
+                <tr>
+                    <td colspan="4">{{$titulo->nivel}} en:</td>
+                    <td colspan="8"></td>
+                </tr>
+                <tr>
+                    <td colspan="4">Mención:</td>
+                    <td colspan="8"></td>
+                </tr>
+                <tr>
+                    <td colspan="5">Universidad que otorgó el grado:</td>
+                    <td colspan="7"></td>
+                </tr>
+                <tr>
+                    <td colspan="5">País en el que se otorgó el grado:</td>
+                    <td colspan="7"></td>
+                </tr>
+                <tr>
+                    <td colspan="4">Año de graduación</td>
+                    <td colspan="8"></td>
+                </tr>
             @endforeach
         </table>
     </div>
 </div>
-
 </body>
 </html>
