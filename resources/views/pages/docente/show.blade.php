@@ -143,6 +143,8 @@
             <tr></tr>
             </tbody>
         </table>
+        <br>
+        <br>
         <table class="table table-bordered">
             <tr>
                 <th colspan="12" class="bg-gray-dark">GRADOS Y TITULOS</th>
