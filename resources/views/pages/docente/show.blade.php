@@ -7,6 +7,16 @@
         <?php include(public_path() . '/css/main.css');?>
         <?php include(public_path() . '/css/bootstrap.css');?>
     </style>
+    <style>
+        @media print
+        {
+            table { page-break-after:auto }
+            tr    { page-break-inside:avoid; page-break-after:auto }
+            td    { page-break-inside:avoid; page-break-after:auto }
+            thead { display:table-header-group }
+            tfoot { display:table-footer-group }
+        }
+    </style>
 </head>
 <body>
 <div class="container" style="color: #0a0b0e">
