@@ -39,11 +39,11 @@
                 <input type="hidden" id="notas" value="{{$notas}}">
 
                 <div class="table-responsive">
-                    <table class="table table-bordered table-hover" style="width: 100%">
+                    <table class="table table-bordered table-hover">
                         <thead>
                         <tr class="text-bold">
-                            <td width="7%">Código</td>
-                            <td width="20%">Alumno</td>
+                            <td width="100px">Código</td>
+                            <td width="300px">Alumno</td>
                             <template v-for="variable in variables">
                                 <td v-for="detalle in variable.detalles" width="65px">
                                     @{{detalle.variable}}
