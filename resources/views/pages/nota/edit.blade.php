@@ -45,7 +45,7 @@
                             <td width="7%">Código</td>
                             <td width="20%">Alumno</td>
                             <template v-for="variable in variables">
-                                <td v-for="detalle in variable.detalles" width="20px">
+                                <td v-for="detalle in variable.detalles" width="65px">
                                     @{{detalle.variable}}
                                     <a href="#" class="add-tooltip fa fa-question-circle fa-lg unselectable"
                                        data-html="true"
