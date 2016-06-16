@@ -90,7 +90,7 @@
                                             <input type="number" class="form-control pad-no" v-model="variable.valor"
                                                    :value="variable.valor >= 21?'No ingresado':variable.valor"
                                                    :disabled="fechaPasada(variable.modificable_hasta)"
-                                                   style="padding-top: 2px; padding-bottom: 2px; margin-bottom: 2px; margin-top: 2px"
+                                                   style="padding-top: 2px; padding-bottom: 2px; margin-bottom: 2px; margin-top: 2px" width="65px"
                                                    :placeholder="variable.variable" min="0" max="20" step="0.01">
                                         </div>
                                         <p v-else class="text-right text-bold">
