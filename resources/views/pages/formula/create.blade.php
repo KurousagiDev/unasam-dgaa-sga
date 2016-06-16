@@ -74,8 +74,8 @@
                                         v-on:click="guardarFormulas()">
                                     Guardar
                                 </button>
-                                <a :href="'/formula/' + curso.curso_programado_id + '/edit'"
-                                   class="btn btn-mint btn-labeled fa fa-edit" v-if="!curso.nuevo">Modificar</a>
+                               {{-- <a :href="'/formula/' + curso.curso_programado_id + '/edit'"
+                                   class="btn btn-mint btn-labeled fa fa-edit" v-if="!curso.nuevo">Modificar</a> --}}
                             </div>
                         </div>
                     </div>
