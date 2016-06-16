@@ -37,73 +37,76 @@
                 <input type="hidden" id="variables" value="{{$variables}}">
 
                 <input type="hidden" id="notas" value="{{$notas}}">
-                <table class="table table-bordered table-hover">
-                    <thead>
-                    <tr class="text-bold">
-                        <td width="7%">Código</td>
-                        <td width="20%">Alumno</td>
-                        <template v-for="variable in variables">
-                            <td v-for="detalle in variable.detalles">
-                                @{{detalle.variable}}
-                                <a href="#" class="add-tooltip fa fa-question-circle fa-lg unselectable"
-                                   data-html="true"
-                                   data-title="<h4>@{{ detalle.descripcion }}</h4><p style='width:150px'>Modificable hasta:
+
+                <div class="table-responsive">
+                    <table class="table table-bordered table-hover">
+                        <thead>
+                        <tr class="text-bold">
+                            <td width="7%">Código</td>
+                            <td width="20%">Alumno</td>
+                            <template v-for="variable in variables">
+                                <td v-for="detalle in variable.detalles">
+                                    @{{detalle.variable}}
+                                    <a href="#" class="add-tooltip fa fa-question-circle fa-lg unselectable"
+                                       data-html="true"
+                                       data-title="<h4>@{{ detalle.descripcion }}</h4><p style='width:150px'>Modificable hasta:
                                    <br> @{{ detalle.modificable_hasta }}
-                                   @{{ fechaPasada(detalle.modificable_hasta)?' <br> Si desea modificar estas notas, solicite autorización de su director de escuela.':'' }}
-                                           </p>"
-                                   data-original-title="" title=""></a>
-                            </td>
-                            <td>@{{variable.descripcion}}
-                                <a v-if="variable.tipo==1" href="#"
-                                   class="add-tooltip fa fa-question-circle fa-lg unselectable"
-                                   data-html="true"
-                                   data-title="<h4>@{{ variable.descripcion }}</h4><p style='width:150px'>Modificable hasta:
-                                   <br> @{{ variable.modificable_hasta }}
-                                   @{{ fechaPasada(variable.modificable_hasta)?' <br> Si desea modificar estas notas, solicite autorización de su director de escuela.':'' }}
-                                           </p>"
-                                   data-original-title="" title=""></a>
-                            </td>
-                        </template>
-                        <td>Promedio final</td>
-                    </tr>
-                    </thead>
-                    <tbody>
-                    <template v-for="nota in notas">
-                        <tr :class="{'success': getPromedioFinal(nota)>=10.5}">
-                            <td style="font-size: 10px; padding-top: 4px; padding-bottom: 4px">@{{ nota.alumno }}</td>
-                            <td style="font-size: 10px; padding-top: 4px; padding-bottom: 4px">@{{ nota.nombre_alumno }}</td>
-                            <template v-for="variable in nota.variables">
-                                <td style="padding-top: 3px; padding-bottom: 3px" v-for="detalle in variable.detalles"
-                                    width="8%">
-                                    <div class="form-group mar-no" v-if="detalle.tipo == 1">
-                                        <input type="number" class="form-control pad-no" v-model="detalle.valor"
-                                               :value="detalle.valor >= 21?'border: solid':detalle.valor"
-                                               :disabled="fechaPasada(detalle.modificable_hasta)"
-                                               style="padding-top: 2px; padding-bottom: 2px; margin-bottom: 2px; margin-top: 2px"
-                                               :placeholder="detalle.variable" min="0" step="0.01" max="20">
-                                    </div>
+                                       @{{ fechaPasada(detalle.modificable_hasta)?' <br> Si desea modificar estas notas, solicite autorización de su director de escuela.':'' }}
+                                               </p>"
+                                       data-original-title="" title=""></a>
                                 </td>
-                                <td style="padding-top: 3px; padding-bottom: 3px" class="bg-gray">
-                                    <div class="form-group mar-no" v-if="variable.tipo == 1">
-                                        <input type="number" class="form-control pad-no" v-model="variable.valor"
-                                               :value="variable.valor >= 21?'No ingresado':variable.valor"
-                                               :disabled="fechaPasada(variable.modificable_hasta)"
-                                               style="padding-top: 2px; padding-bottom: 2px; margin-bottom: 2px; margin-top: 2px"
-                                               :placeholder="variable.variable" min="0" max="20" step="0.01">
-                                    </div>
-                                    <p v-else class="text-right text-bold">
-                                        @{{ promedioVariable(variable.detalles).toFixed(2) }}
-                                    </p>
+                                <td>@{{variable.descripcion}}
+                                    <a v-if="variable.tipo==1" href="#"
+                                       class="add-tooltip fa fa-question-circle fa-lg unselectable"
+                                       data-html="true"
+                                       data-title="<h4>@{{ variable.descripcion }}</h4><p style='width:150px'>Modificable hasta:
+                                   <br> @{{ variable.modificable_hasta }}
+                                       @{{ fechaPasada(variable.modificable_hasta)?' <br> Si desea modificar estas notas, solicite autorización de su director de escuela.':'' }}
+                                               </p>"
+                                       data-original-title="" title=""></a>
                                 </td>
                             </template>
-                            <td style="padding-top: 1px; padding-bottom: 1px" class="bg-gray-dark">
-                                <p class="text-right text-bold  mar-no"> @{{ getPromedioFinal(nota).toFixed(2) }}
-                                    | @{{ Math.round(getPromedioFinal(nota).toFixed(2)) }}</p>
-                            </td>
+                            <td>Promedio final</td>
                         </tr>
-                    </template>
-                    </tbody>
-                </table>
+                        </thead>
+                        <tbody>
+                        <template v-for="nota in notas">
+                            <tr :class="{'success': getPromedioFinal(nota)>=10.5}">
+                                <td style="font-size: 10px; padding-top: 4px; padding-bottom: 4px">@{{ nota.alumno }}</td>
+                                <td style="font-size: 10px; padding-top: 4px; padding-bottom: 4px">@{{ nota.nombre_alumno }}</td>
+                                <template v-for="variable in nota.variables">
+                                    <td style="padding-top: 3px; padding-bottom: 3px"
+                                        v-for="detalle in variable.detalles">
+                                        <div class="form-group mar-no" v-if="detalle.tipo == 1">
+                                            <input type="number" class="form-control pad-no" v-model="detalle.valor"
+                                                   :value="detalle.valor >= 21?'border: solid':detalle.valor"
+                                                   :disabled="fechaPasada(detalle.modificable_hasta)"
+                                                   style="padding-top: 2px; padding-bottom: 2px; margin-bottom: 2px; margin-top: 2px"
+                                                   :placeholder="detalle.variable" min="0" step="0.01" max="20">
+                                        </div>
+                                    </td>
+                                    <td style="padding-top: 3px; padding-bottom: 3px" class="bg-gray">
+                                        <div class="form-group mar-no" v-if="variable.tipo == 1">
+                                            <input type="number" class="form-control pad-no" v-model="variable.valor"
+                                                   :value="variable.valor >= 21?'No ingresado':variable.valor"
+                                                   :disabled="fechaPasada(variable.modificable_hasta)"
+                                                   style="padding-top: 2px; padding-bottom: 2px; margin-bottom: 2px; margin-top: 2px"
+                                                   :placeholder="variable.variable" min="0" max="20" step="0.01">
+                                        </div>
+                                        <p v-else class="text-right text-bold">
+                                            @{{ promedioVariable(variable.detalles).toFixed(2) }}
+                                        </p>
+                                    </td>
+                                </template>
+                                <td style="padding-top: 1px; padding-bottom: 1px" class="bg-gray-dark">
+                                    <p class="text-right text-bold  mar-no"> @{{ getPromedioFinal(nota).toFixed(2) }}
+                                        | @{{ Math.round(getPromedioFinal(nota).toFixed(2)) }}</p>
+                                </td>
+                            </tr>
+                        </template>
+                        </tbody>
+                    </table>
+                </div>
                 <button type="submit" id="submitButton" class="btn btn-primary btn-labeled fa fa-save"
                         data-target="#app">Guardar
                 </button>
