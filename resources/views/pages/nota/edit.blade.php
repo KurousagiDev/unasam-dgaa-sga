@@ -39,7 +39,7 @@
                 <input type="hidden" id="notas" value="{{$notas}}">
 
                 <div class="table-responsive">
-                    <table class="table table-bordered table-hover">
+                    <table class="table table-bordered table-hover" style="width: 100%">
                         <thead>
                         <tr class="text-bold">
                             <td width="7%">Código</td>
