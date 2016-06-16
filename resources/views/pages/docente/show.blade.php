@@ -196,6 +196,9 @@
                     <td colspan="8"></td>
                 </tr>
             @endforeach
+            <tr>
+                <td></td>
+            </tr>
         </table>
     </div>
 </div>
