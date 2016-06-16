@@ -176,15 +176,15 @@
             </tr>
             <tr>
                 <td colspan="4">BACHILLER EN:</td>
-                <td colspan="8"></td>
+                <td colspan="8">{{$docente->bachiller}}</td>
             </tr>
             <tr>
                 <td colspan="4">TÍTULO PROFESIONAL</td>
-                <td colspan="8"></td>
+                <td colspan="8">{{$docente->titulo_profesional}}</td>
             </tr>
             <tr>
                 <td colspan="4">UNIVERSIDAD QUE LE OTORGÓ</td>
-                <td colspan="8"></td>
+                <td colspan="8">{{$docente->universidad_titulo}}/td>
             </tr>
             @foreach($docente->titulos as $titulo)
                 <tr>
@@ -192,33 +192,33 @@
                 </tr>
                 <tr>
                     <td colspan="4">¿Está actualmente estudiando?</td>
-                    <td colspan="8"></td>
+                    <td colspan="8">Sí</td>
                 </tr>
                 <tr>
                     <td colspan="3">¿Estudios concluidos?</td>
-                    <td colspan="3"></td>
+                    <td colspan="3">{{$titulo->estudios_concluidos?'Sí':'No'}}</td>
                     <td colspan="3">Graduado</td>
-                    <td colspan="3"></td>
+                    <td colspan="3">{{$titulo->graduado?'Sí':'No'}}</td>
                 </tr>
                 <tr>
                     <td colspan="4">{{$titulo->nivel}} en:</td>
-                    <td colspan="8"></td>
+                    <td colspan="8">{{$titulo->titulo}}</td>
                 </tr>
                 <tr>
                     <td colspan="4">Mención:</td>
-                    <td colspan="8"></td>
+                    <td colspan="8">{{$titulo->mencion}}</td>
                 </tr>
                 <tr>
                     <td colspan="5">Universidad que otorgó el grado:</td>
-                    <td colspan="7"></td>
+                    <td colspan="7">{{$titulo->universidad_titulo}}</td>
                 </tr>
                 <tr>
                     <td colspan="5">País en el que se otorgó el grado:</td>
-                    <td colspan="7"></td>
+                    <td colspan="7">{{$titulo->pais_titulo}}</td>
                 </tr>
                 <tr>
                     <td colspan="4">Año de graduación</td>
-                    <td colspan="8"></td>
+                    <td colspan="8">{{$titulo->anio_graduacion}}</td>
                 </tr>
             @endforeach
         </table>
