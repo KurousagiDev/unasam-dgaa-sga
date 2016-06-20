@@ -76,7 +76,7 @@
         ¿Actualmente es integrante en algún proyecto de investigación?
         <div class="form-group">
             <label class="form-checkbox form-icon btn btn-labeled active form-text"
-                   :class="docente.tiene_proyecto?'btn-info':'btn-danger'">
+                   :class="docente.tiene_proyecto?'btn-info':'btn-primary'">
                 <input type="checkbox"
                        v-model="docente.tiene_proyecto">@{{ docente.tiene_proyecto?'Sí soy miembro':'No soy miembro' }}
             </label>
@@ -119,7 +119,7 @@
         ¿Actualmente ocupa algún cargo administrativo en la UNASAM?
         <div class="form-group">
             <label class="form-checkbox form-icon btn btn-labeled active form-text"
-                   :class="docente.tiene_cargo_administrativo?'btn-info':'btn-danger'">
+                   :class="docente.tiene_cargo_administrativo?'btn-info':'btn-primary'">
                 <input type="checkbox"
                        v-model="docente.tiene_cargo_administrativo">@{{ docente.tiene_cargo_administrativo?'Sí ocupo un cargo':'No ocupo un cargo' }}
             </label>
