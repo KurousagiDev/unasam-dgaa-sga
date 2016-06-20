@@ -87,7 +87,7 @@
     <div class="col-md-4">
         <div class="form-group" :class="{'has-error': !docente.fuente_financiamiento && docente.tiene_proyecto}">
             <label for="fuente" class="control-label">Fuente de financiamiento</label>
-            <select class="form-control" v-model="docente.fuente_financiamiento" :readonly="!docente.tiene_proyecto">
+            <select class="form-control" v-model="docente.fuente_financiamiento" :required="!docente.tiene_proyecto" :readonly="!docente.tiene_proyecto">
                 <option value="Canon">Canon</option>
                 <option value="RO">RO</option>
                 <option value="RDR">RDR</option>
@@ -110,7 +110,7 @@
         <div class="form-group" :class="{'has-error': !docente.titulo_proyecto && docente.tiene_proyecto}">
             <label for="titulo_proyecto" class="control-label">Titulo</label>
             <input type="text" class="form-control" id="titulo_proyecto" v-model="docente.titulo_proyecto"
-                   placeholder="Titulo del proyecto" :readonly="!docente.tiene_proyecto">
+                   placeholder="Titulo del proyecto" :readonly="!docente.tiene_proyecto" :required="!docente.tiene_proyecto">
         </div>
     </div>
 </div>
@@ -131,7 +131,7 @@
         <div class="form-group" :class="{'has-error': !docente.cargo && docente.tiene_cargo_administrativo}">
             <label for="cargo" class="control-label">Cargo</label>
             <input type="text" class="form-control" id="cargo" v-model="docente.cargo"
-                   placeholder="Cargo" :readonly="!docente.tiene_cargo_administrativo">
+                   placeholder="Cargo" :readonly="!docente.tiene_cargo_administrativo" :required="!docente.tiene_cargo_administrativo">
         </div>
     </div>
 </div>
@@ -140,7 +140,7 @@
         <div class="form-group" :class="{'has-error': !docente.dependencia && docente.tiene_cargo_administrativo}">
             <label for="cargo" class="control-label">Dependencia</label>
             <input type="text" class="form-control" id="dependencia" v-model="docente.dependencia"
-                   placeholder="Dependencia" :readonly="!docente.tiene_cargo_administrativo">
+                   placeholder="Dependencia" :readonly="!docente.tiene_cargo_administrativo" :required="!docente.tiene_cargo_administrativo">
         </div>
     </div>
 </div>
