@@ -26,7 +26,9 @@ new Vue({
             docencia_postgrado_maestria: false,
             docencia_postgrado_doctorado: false,
             docencia_pregrado: false,
-            fecha_resolucion_ingreso: ''
+            fecha_resolucion_ingreso: '',
+            tiene_cargo_administrativo: false,
+            tiene_proyecto: false
         },
         grados: [],
         idiomas: [],
