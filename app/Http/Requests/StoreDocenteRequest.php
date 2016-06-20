@@ -15,7 +15,7 @@ class StoreDocenteRequest extends Request
     {
         if ($docente = $this->route('docente')) {
             if (guard() == 'docente') {
-                return trim(user()->Trabajador) == $docente->trabajador;
+                return trim(user()->Trabajador) == trim($docente->trabajador);
             }
 
             if (guard() == 'admin') {
