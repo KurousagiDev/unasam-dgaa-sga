@@ -74,8 +74,8 @@
                                         v-on:click="guardarFormulas()">
                                     Guardar
                                 </button>
-                               {{-- <a :href="'/formula/' + curso.curso_programado_id + '/edit'"
-                                   class="btn btn-mint btn-labeled fa fa-edit" v-if="!curso.nuevo">Modificar</a> --}}
+                                {{-- <a :href="'/formula/' + curso.curso_programado_id + '/edit'"
+                                    class="btn btn-mint btn-labeled fa fa-edit" v-if="!curso.nuevo">Modificar</a> --}}
                             </div>
                         </div>
                     </div>
@@ -228,10 +228,10 @@
                             </div>
                         </div>
                     </form>
-                    <div class="col-md-12" >
+                    <div class="col-md-12">
                         <div class="row">
                             <p class="text-center text-bold text-2x">
-                                <ins> @{{ getFormulaText(curso.variables) }}</ins>
+                                <ins> @{{ getFormulaText(curso.variables, false) }}</ins>
                                 <br>
                                 @{{ sumarPesosVariable(curso.variables) }}
                             </p>
@@ -241,10 +241,11 @@
                                 <span class="text-bold text-center">
                                     @{{ variable.variable }}: @{{ variable.descripcion }}
                                 </span><br>
-                                <ins> @{{ getFormulaText(variable.detalles) }}</ins>
+                                <ins> @{{ getFormulaText(variable.detalles, true) }}</ins>
                                 <br>
                                 <span class="text-center"
-                                      v-if="variable.detalles.length > 0">@{{ 100*sumarPesosVariable(variable.detalles)/sumarPesosVariable(variable.detalles) }}%</span>
+                                      v-if="variable.detalles.length > 0">@{{ 100*sumarPesosVariable(variable.detalles)/sumarPesosVariable(variable.detalles) }}
+                                    %</span>
                             </p>
                         </div>
                     </div>
@@ -432,7 +433,7 @@
                     });
                     return suma.toFixed(2);
                 },
-                getFormulaText: function (variables) {
+                getFormulaText: function (variables, bool) {
                     var formula = '';
                     var porcentaje = this.sumarPesosVariable(variables);
                     for (index in variables) {
@@ -444,11 +445,21 @@
                         else {
                             peso = curso.peso
                         }
-                        if (index == 0) {
-                            formula = formula + (peso*porcentaje*100) + '%' + '(' + curso.variable + ')';
+                        if (bool) {
+                            if (index == 0) {
+                                formula = formula + (peso * porcentaje * 100) + '%' + '(' + curso.variable + ')';
+                            }
+                            else {
+                                formula = formula + ' + ' + (peso * porcentaje * 100) + '%' + '(' + curso.variable + ')';
+                            }
                         }
                         else {
-                            formula = formula + ' + ' + (peso*porcentaje*100) + '%' + '(' + curso.variable + ')';
+                            if (index == 0) {
+                                formula = formula + peso + '(' + curso.variable + ')';
+                            }
+                            else {
+                                formula = formula + peso + '(' + curso.variable + ')';
+                            }
                         }
                     }
                     return formula;
