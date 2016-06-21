@@ -458,7 +458,7 @@
                                 formula = formula + peso + '(' + curso.variable + ')';
                             }
                             else {
-                                formula = formula + peso + '(' + curso.variable + ') +';
+                                formula = formula + ' + ' + peso + '(' + curso.variable + ')';
                             }
                         }
                     }
