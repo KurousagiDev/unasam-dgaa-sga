@@ -1,7 +1,7 @@
 <template>
     <tr style="page-break-inside: avoid;">
         <td style="padding-bottom: 1.5px; padding-top: 1.5px;">
-            {{index+1}}
+            {{pagina*25 + index+1}}
         </td>
         <td style="padding-bottom: 1.5px; padding-top: 1.5px;">
             {{nota.alumno}}
@@ -28,7 +28,7 @@
 <script>
     import detalle from './detalle.vue';
     export default{
-        props: ['nota', 'index', 'docente'],
+        props: ['nota', 'index', 'docente', 'pagina'],
         components: {
             'detalle': detalle
         },

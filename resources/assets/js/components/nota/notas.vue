@@ -18,7 +18,7 @@
         </thead>
         <tbody>
         <tr style="page-break-inside: avoid;"
-            is="nota" v-for="nota in notas | orderBy nota.nombre_alumno" :nota="nota" :index="$index" :docente="docente">
+            is="nota" v-for="nota in notas | orderBy nota.nombre_alumno" :nota="nota" :index="$index" :docente="docente" :pagina="pagina">
         </tr>
         </tbody>
     </table>
@@ -32,7 +32,7 @@
     import titulos2 from './variables2.vue';
     import nota from './notaVariable.vue';
     export default{
-        props: ['notas', 'variables', 'docente'],
+        props: ['notas', 'variables', 'docente', 'pagina'],
         components: {
             'titulos': titulos,
             'titulos2': titulos2,
