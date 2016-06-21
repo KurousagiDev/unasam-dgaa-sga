@@ -434,6 +434,7 @@
                 },
                 getFormulaText: function (variables) {
                     var formula = '';
+                    var porcentaje = this.sumarPesosVariable(variables);
                     for (index in variables) {
                         var curso = variables[index];
                         var peso;
@@ -444,10 +445,10 @@
                             peso = curso.peso
                         }
                         if (index == 0) {
-                            formula = formula + peso + '(' + curso.variable + ')';
+                            formula = formula + (peso*porcentaje*100) + '%' + '(' + curso.variable + ')';
                         }
                         else {
-                            formula = formula + ' + ' + peso + '(' + curso.variable + ')';
+                            formula = formula + ' + ' + (peso*porcentaje*100) + '%' + '(' + curso.variable + ')';
                         }
                     }
                     return formula;
