@@ -430,7 +430,7 @@
                     var suma = _.sumBy(variables, function (o) {
                         return parseFloat(o.peso);
                     });
-                    return suma.toFixed(1);
+                    return suma.toFixed(2);
                 },
                 getFormulaText: function (variables) {
                     var formula = '';
