@@ -244,7 +244,7 @@
                                 <ins> @{{ getFormulaText(variable.detalles) }}</ins>
                                 <br>
                                 <span class="text-center"
-                                      v-if="variable.detalles.length > 0">@{{ sumarPesosVariable(variable.detalles) }}</span>
+                                      v-if="variable.detalles.length > 0">@{{ 100*sumarPesosVariable(variable.detalles)/sumarPesosVariable(variable.detalles) }}%</span>
                             </p>
                         </div>
                     </div>
