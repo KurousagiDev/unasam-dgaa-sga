@@ -447,10 +447,10 @@
                         }
                         if (bool) {
                             if (index == 0) {
-                                formula = formula + (peso * porcentaje * 100) + '%' + '(' + curso.variable + ')';
+                                formula = formula + '(' + curso.variable + ')';
                             }
                             else {
-                                formula = formula + ' + ' + (peso * porcentaje * 100) + '%' + '(' + curso.variable + ')';
+                                formula = formula + ' + ' + '(' + curso.variable + ')';
                             }
                         }
                         else {
@@ -458,7 +458,7 @@
                                 formula = formula + peso + '(' + curso.variable + ')';
                             }
                             else {
-                                formula = formula + peso + '+ (' + curso.variable + ')';
+                                formula = formula + peso + '(' + curso.variable + ') +';
                             }
                         }
                     }
