@@ -38,7 +38,7 @@
 
                 <input type="hidden" id="notas" value="{{$notas}}">
 
-                <div class="table-responsive">
+                <div class="table table-responsive">
                     <table class="table table-bordered table-hover">
                         <thead>
                         <tr class="text-bold">
@@ -66,7 +66,7 @@
                                        data-original-title="" title=""></a>
                                 </th>
                             </template>
-                            <th>PF</th>
+                            <th>P. Final</th>
                         </tr>
                         </thead>
                         <tbody>
