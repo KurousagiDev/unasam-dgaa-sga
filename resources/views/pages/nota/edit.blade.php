@@ -42,10 +42,10 @@
                     <table class="table table-bordered table-hover">
                         <thead>
                         <tr class="text-bold">
-                            <td width="100px">Código</td>
-                            <td width="300px">Alumno</td>
+                            <th width="100px">Código</th>
+                            <th width="300px">Alumno</th>
                             <template v-for="variable in variables">
-                                <td v-for="detalle in variable.detalles" width="65px">
+                                <th v-for="detalle in variable.detalles" width="65px">
                                     @{{detalle.variable}}
                                     <a href="#" class="add-tooltip fa fa-question-circle fa-lg unselectable"
                                        data-html="true"
@@ -54,8 +54,8 @@
                                        @{{ fechaPasada(detalle.modificable_hasta)?' <br> Si desea modificar estas notas, solicite autorización de su director de escuela.':'' }}
                                                </p>"
                                        data-original-title="" title=""></a>
-                                </td>
-                                <td>@{{variable.descripcion}}
+                                </th>
+                                <th>@{{variable.descripcion}}
                                     <a v-if="variable.tipo==1" href="#"
                                        class="add-tooltip fa fa-question-circle fa-lg unselectable"
                                        data-html="true"
@@ -64,9 +64,9 @@
                                        @{{ fechaPasada(variable.modificable_hasta)?' <br> Si desea modificar estas notas, solicite autorización de su director de escuela.':'' }}
                                                </p>"
                                        data-original-title="" title=""></a>
-                                </td>
+                                </th>
                             </template>
-                            <td>Promedio final</td>
+                            <th>PF</th>
                         </tr>
                         </thead>
                         <tbody>
