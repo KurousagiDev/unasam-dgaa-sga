@@ -46,7 +46,8 @@
                             <th width="300px">Alumno</th>
                             <template v-for="variable in variables">
                                 <th v-for="detalle in variable.detalles" width="65px">
-                                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
+                                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>
                                     @{{detalle.variable}}
                                     <a href="#" class="add-tooltip fa fa-question-circle fa-lg unselectable"
                                        data-html="true"
