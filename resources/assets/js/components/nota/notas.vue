@@ -1,5 +1,5 @@
 <template>
-    <table class="table table-bordered table-hover" style="font-size: 9px">
+    <table class="table table-bordered table-hover" style="font-size: 8px">
         <thead style="display: table-header-group;">
         <tr style="page-break-inside: avoid;  vertical-align: middle; text-align: center" class="text-bold">
             <td rowspan="2" width="3%" style="vertical-align: middle">N°</td>
