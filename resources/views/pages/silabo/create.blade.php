@@ -77,7 +77,9 @@
                     <div class="row">
                         <p v-if="!curso.silabo" class="text-danger text-2x">No se encontró un silabo para este curso</p>
                     </div>
-
+                    <div class="row">
+                        <p v-if="!curso.silabo">* Debe subir un archivo en formato PDF.</p>
+                    </div>
                 </div>
             </div>
         </div>

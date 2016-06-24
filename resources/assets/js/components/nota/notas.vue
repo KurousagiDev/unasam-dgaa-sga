@@ -2,18 +2,18 @@
     <table class="table table-bordered table-hover" style="font-size: 8px">
         <thead style="display: table-header-group;">
         <tr style="page-break-inside: avoid;  vertical-align: middle; text-align: center" class="text-bold">
-            <td rowspan="2" width="3%" style="vertical-align: middle">N°</td>
-            <td rowspan="2" width="8%" style="vertical-align: middle">Código</td>
-            <td rowspan="2" width="300px" style="vertical-align: middle">Alumno</td>
-            <td is="titulos2" v-for="variable in variables" :variable="variable">
+            <th rowspan="2" width="3%" style="vertical-align: middle">N°</th>
+            <th rowspan="2" width="8%" style="vertical-align: middle">Código</th>
+            <th rowspan="2" width="300px" style="vertical-align: middle">Alumno</th>
+            <th is="titulos2" v-for="variable in variables" :variable="variable">
 
-            </td>
+            </th>
             <td rowspan="2" style="vertical-align: middle">Promedio final</td>
         </tr>
         <tr style="page-break-inside: avoid;  vertical-align: middle; text-align: center" class="text-bold">
-            <td is="titulos" v-for="variable in variables" :variable="variable">
+            <th is="titulos" v-for="variable in variables" :variable="variable">
 
-            </td>
+            </th>
         </tr>
         </thead>
         <tbody>

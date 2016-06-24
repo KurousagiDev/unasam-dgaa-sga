@@ -58,9 +58,8 @@
                 </div>
             </div>
             <div class="row" style="page-break-after: always">
-
-                    <notas :notas="nota" :pagina="pagina" :variables="variables" docente="{{user()->NombreCompleto}}"></notas>
-
+                <notas :notas="nota" :pagina="pagina" :variables="variables"
+                       docente="{{user()->NombreCompleto}}"></notas>
                 <table class="table table-bordered" style="font-size: 9px">
                     <tbody>
                     <tr>
