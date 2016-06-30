@@ -64,11 +64,16 @@
                                     Ver mi Preacta
                                 </a>
                                 <br>
-                                <p class="text-bold">¿Al imprimir su Preacta aparecen lso alumnos de ambos grupos?</p>
-                                <a :href="'nota/' + curso.curso_programado_id + '/repair'" target="_blank"
-                                   class="btn btn-warning btn-labeled fa fa-wrench">
-                                    Reparar mi Preacta
-                                </a>
+                                <br>
+                                <br>
+                                <div class="form-group">
+                                    <p class="text-bold">
+                                        ¿Al imprimir su Preacta aparecen los alumnos de ambas secciones?</p>
+                                    <a :href="'nota/' + curso.curso_programado_id + '/repair'"
+                                       class="btn btn-warning btn-labeled fa fa-wrench">
+                                        Reparar mi Preacta
+                                    </a>
+                                </div>
                             </div>
                         </div>
 
