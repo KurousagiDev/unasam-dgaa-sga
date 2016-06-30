@@ -249,8 +249,9 @@ class NotaController extends Controller
             'TipoAprobado' => 'M'
         ])->lists('Alumno');
         $formulas = Formula::where('curso_programado_id', $curso->CursoProgramado)->lists('id');
-        $notas =  Nota::whereNotIn('alumno', $alumnos)->whereIn('formula_id', $formulas)->get();
-        dd($notas);
+        $notas = Nota::whereNotIn('alumno', $alumnos)->whereIn('formula_id', $formulas)->get();
+        $notas->delete();
+        return redirect(route('nota.index'));
     }
 
     /**
