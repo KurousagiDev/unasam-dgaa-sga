@@ -100,7 +100,7 @@ class FormulaController extends Controller
 
         $alumnos = Rendimiento::select('Alumno')->where([
             'Curso' => $curso->Curso, 'Escuela' => $curso->Escuela, 'Curricula' => $curso->Curricula, 'Semestre' => $curso->Semestre,
-            'TipoAprobado' => 'M'
+            'TipoAprobado' => 'M', 'Seccion' => $curso->Seccion
         ])->lists('Alumno');
 
         $variables = Formula::where('curso_programado_id', $request->get('curso_programado_id'))->where('tipo', 1)->get();
