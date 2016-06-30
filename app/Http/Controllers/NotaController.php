@@ -283,7 +283,7 @@ class NotaController extends Controller
                     $notas[$key]['variables'][$key2]['valor'] = isset($nota_bd) ? $nota_bd->valor : 21;
                 } else {
                     foreach ($variable['detalles'] as $key3 => $detalle) {
-                        $notas[$key]['variables'][$key2]['detalles'][$key3]['valor'] = $nota_bd->valor ;
+                        $notas[$key]['variables'][$key2]['detalles'][$key3]['valor'] = isset($nota_bd)  ? $nota_bd->valor : 21;
                     }
                 }
             }
