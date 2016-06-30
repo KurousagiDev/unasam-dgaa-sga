@@ -281,7 +281,7 @@ class NotaController extends Controller
 
                 if ($variable['tipo'] == 1) {
                     $nota_bd = $notas_bd->whereLoose('formula_id', $variable['id'])->whereLoose('alumno', $nota['alumno'])->first();
-                    $notas[$key]['variables'][$key2]['valor'] = isset($nota_bd) ? $nota_bd->valor : 21;
+                    $notas[$key]['variables'][$key2]['valor'] = $nota_bd ? $nota_bd->valor : 21;
                 } else {
                     foreach ($variable['detalles'] as $key3 => $detalle) {
                         $nota_bd = $notas_bd->whereLoose('formula_id', $detalle['id'])->whereLoose('alumno', $nota['alumno'])->first();
