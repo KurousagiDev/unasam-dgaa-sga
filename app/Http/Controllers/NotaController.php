@@ -248,7 +248,9 @@ class NotaController extends Controller
             'Curso' => $curso->Curso, 'Seccion' => $curso->Seccion, 'Escuela' => $curso->Escuela, 'Curricula' => $curso->Curricula, 'Semestre' => $curso->Semestre,
             'TipoAprobado' => 'M'
         ])->lists('Alumno');
-        dd($alumnos);
+        $formulas = Formula::where('curso_programado_id', $curso->CursoProgramado)->lists('CursoProgramado');
+       $notas =  Nota::whereIn('alumno', $alumnos)->get();
+        dd($formulas);
     }
 
     /**
