@@ -27,6 +27,14 @@ class Rendimiento extends Model
             ->where('Curricula', $this->Curricula);
     }
 
+    /**
+     * Scope Rendimiento -> CursoProgramado
+     *
+     * @param $query
+     * @param Alumno $alumno
+     * @param Semestre $semestre
+     * @return mixed
+     */
     public function scopeCursosProgramados($query, Alumno $alumno, Semestre $semestre)
     {
         return $query->select('CursoProgramado.CursoProgramado')->distinct()->join('CursoProgramado', function ($join) {
