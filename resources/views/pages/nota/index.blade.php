@@ -54,15 +54,23 @@
                                 <br>
                                 <small>@{{ curso.nombre_curso }}</small>
                             </h4>
-
-                            <a  :href="'nota/' + curso.curso_programado_id + '/edit'" target="_blank"
-                               class="btn btn-info btn-labeled fa fa-external-link">
-                                Ingresar notas
-                            </a>
-                            <a :href="'nota/' + curso.curso_programado_id" target="_blank"
-                               class="btn btn-mint btn-labeled fa fa-external-link">
-                                Ver registro
-                            </a>
+                            <div class="col-md-6">
+                                <a :href="'nota/' + curso.curso_programado_id + '/edit'" target="_blank"
+                                   class="btn btn-info btn-labeled fa fa-external-link">
+                                    Ingresar notas
+                                </a>
+                                <a :href="'nota/' + curso.curso_programado_id" target="_blank"
+                                   class="btn btn-mint btn-labeled fa fa-external-link">
+                                    Ver registro
+                                </a>
+                            </div>
+                            <div class="col-md-6">
+                                <p>¿Al imprimir su PreActa aparecen lso alumnos de ambos grupos?</p>
+                                <a :href="'nota/' + curso.curso_programado_id + '/repair'" target="_blank"
+                                   class="btn btn-warning btn-labeled fa fa-external-link">
+                                   Reparar mi PreActa
+                                </a>
+                            </div>
                         </div>
 
                     </div>
