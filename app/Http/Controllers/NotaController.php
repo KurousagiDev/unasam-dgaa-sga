@@ -221,7 +221,7 @@ class NotaController extends Controller
      */
     public function update(Request $request, $curso)
     {
-        $curso = CursoProgramado::find($curso);
+
 
         $vars = Formula::where('curso_programado_id', $curso)->get();
 
@@ -239,6 +239,16 @@ class NotaController extends Controller
     public function destroy($id)
     {
         //
+    }
+
+    public function repair($curso)
+    {
+        $curso = CursoProgramado::find($curso);
+        $alumnos = Rendimiento::select('Alumno')->where([
+            'Curso' => $curso->Curso, 'Seccion' => $curso->Seccion, 'Escuela' => $curso->Escuela, 'Curricula' => $curso->Curricula, 'Semestre' => $curso->Semestre,
+            'TipoAprobado' => 'M'
+        ])->lists('Alumno');
+        dd($alumnos);
     }
 
     /**
@@ -268,10 +278,10 @@ class NotaController extends Controller
             foreach ($nota['variables'] as $key2 => $variable) {
                 $nota_bd = $notas_bd->whereLoose('formula_id', $variable['id'])->whereLoose('alumno', $nota['alumno'])->first();
                 if ($variable['tipo'] == 1) {
-                    $notas[$key]['variables'][$key2]['valor'] = $nota_bd?$nota_bd->valor:21;
+                    $notas[$key]['variables'][$key2]['valor'] = $nota_bd ? $nota_bd->valor : 21;
                 } else {
                     foreach ($variable['detalles'] as $key3 => $detalle) {
-                        $notas[$key]['variables'][$key2]['detalles'][$key3]['valor'] = $nota_bd?$nota_bd->valor:21;
+                        $notas[$key]['variables'][$key2]['detalles'][$key3]['valor'] = $nota_bd ? $nota_bd->valor : 21;
                     }
                 }
             }
@@ -311,6 +321,9 @@ class NotaController extends Controller
         return $ids;
     }
 
+    /**
+     * @param $vars
+     */
     private function updateFechaModificacionFormulas($vars)
     {
         $vars = Formula::whereIn('id', array_unique($vars))->get();
