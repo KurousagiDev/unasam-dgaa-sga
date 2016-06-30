@@ -61,14 +61,13 @@
                                 </a>
                                 <a :href="'nota/' + curso.curso_programado_id" target="_blank"
                                    class="btn btn-mint btn-labeled fa fa-external-link">
-                                    Ver registro
+                                    Ver mi Preacta
                                 </a>
-                            </div>
-                            <div class="col-md-6">
-                                <p>¿Al imprimir su PreActa aparecen lso alumnos de ambos grupos?</p>
+                                <br>
+                                <p class="text-bold">¿Al imprimir su Preacta aparecen lso alumnos de ambos grupos?</p>
                                 <a :href="'nota/' + curso.curso_programado_id + '/repair'" target="_blank"
-                                   class="btn btn-warning btn-labeled fa fa-external-link">
-                                   Reparar mi PreActa
+                                   class="btn btn-warning btn-labeled fa fa-wrench">
+                                    Reparar mi Preacta
                                 </a>
                             </div>
                         </div>
