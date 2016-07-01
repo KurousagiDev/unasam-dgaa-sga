@@ -80,7 +80,7 @@
                                         </td>
                                         <td style="padding-bottom: 0px;padding-top: 0px;">
                                             @if ($formula->tipo == 1)
-                                                {{$formula->notaAlumno($alumno->id)->first()->valor>20?'No ingresado':$formula->notaAlumno($alumno->id)->first()->valor}}
+                                                {{$formula->notaAlumno($alumno->id)->first()->valor>20?'No ingresado':($formula->notaAlumno($alumno->id)->first()?$formula->notaAlumno($alumno->id)->first()->valor:21)}}
                                             @else
                                                 <span style="display: none">
                                                 {{$sum = 0}}
