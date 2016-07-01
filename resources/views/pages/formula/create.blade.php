@@ -69,7 +69,7 @@
                         </div>
                         <div class="col-md-4 pull-right">
                             <div class="form-group">
-                                <button v-if="curso && variables.length > 0"
+                                <button v-if="curso.nuevo && curso && variables.length > 0"
                                         class="btn btn-primary btn-labeled fa fa-save"
                                         v-on:click="guardarFormulas()">
                                     Guardar
