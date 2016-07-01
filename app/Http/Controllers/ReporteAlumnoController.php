@@ -27,7 +27,8 @@ class ReporteAlumnoController extends Controller
         $notas = Nota::whereIn('formula_id', $formulas->pluck('id'))->where('alumno', $alumno->id)->get();
 
         $formulas->map(function ($formula) use ($notas, $alumno) {
-            $formula->valor = $notas->whereLoose('alumno', $alumno->id)->whereLoose('formula_id', $formula->id)->first()->valor;
+            $nota_bd = $notas->whereLoose('alumno', $alumno->id)->whereLoose('formula_id', $formula->id)->first();
+            $formula->valor = $nota_bd?$nota_bd->valor:21;
             $formula->nota = $formula->valor * $formula->peso;
         });
         //dd($formulas);
