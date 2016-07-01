@@ -69,15 +69,16 @@
                         </div>
                         <div class="col-md-4 pull-right">
                             <div class="form-group">
-                                <button v-if="curso && variables.length > 0"
+                                <button v-if="curso.nuevo && curso && variables.length > 0"
                                         class="btn btn-primary btn-labeled fa fa-save"
                                         v-on:click="guardarFormulas()">
                                     Guardar
                                 </button>
                                 <br>
                                 <br>
-                                <p v-if="!curso.nuevo" class="text-danger">Volver a guardar una fórmula ya guardada <b>eliminará todas las notas ya ingresadas.</b> La modificación de fórmulas se habilitará a partir del día 29/06/2016</p>
-                                <p v-if="curso.nuevo" class="text-red">Asegurese que su fórmula ingresada sea la correcta. <br>La fórmula ingresada no podrá ser modificada hasta el día 28/06/2016</p>
+                               {{--<p v-if="!curso.nuevo" class="text-danger">Volver a guardar una fórmula ya guardada <b>eliminará todas las notas ya ingresadas.</b> La modificación de fórmulas se habilitará a partir del día 29/06/2016</p>
+                              --}}
+                                <p v-if="curso.nuevo" class="text-red">Asegurese que su fórmula ingresada sea la correcta. <br>La fórmula ingresada no podrá ser modificada por un tiempo.</p>
                                 {{-- <a :href="'/formula/' + curso.curso_programado_id + '/edit'"
                                     class="btn btn-mint btn-labeled fa fa-edit" v-if="!curso.nuevo">Modificar</a> --}}
                             </div>
