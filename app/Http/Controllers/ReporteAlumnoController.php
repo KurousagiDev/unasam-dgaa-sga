@@ -37,3 +37,9 @@ class ReporteAlumnoController extends Controller
             ->stream('Boleta de notas - ' . $alumno->id);
     }
 }
+
+/**
+ * TODO
+ *
+ * Ficha del estudiante Titulo: Ficha de Datos Informativos del Estudiante
+ */

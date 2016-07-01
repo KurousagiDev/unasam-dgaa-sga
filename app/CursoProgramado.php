@@ -10,8 +10,13 @@ class CursoProgramado extends Model
     protected $table = 'CursoProgramado';
     protected $primaryKey = 'CursoProgramado';
 
+
+    protected $casts = [
+        'Escuela' => 'integer',
+        'escuela' => 'integer'
+    ];
     protected $visible = [
-        'Curso',
+        'Curso', 'escuela',
         'escuela_id', 'nombre_docente', 'nombre_curso', 'curricula', 'curso', 'nombre_escuela',
         'docente', 'silabo', 'seccion', 'variables', 'curso_programado_id', 'notas', 'formula'
     ];
@@ -31,5 +36,10 @@ class CursoProgramado extends Model
     public function formulas()
     {
         return $this->hasMany(\App\Formula::class, 'curso_programado_id', 'CursoProgramado');
+    }
+
+    public function getCursoAttribute ($value)
+    {
+        return trim($value);
     }
 }
