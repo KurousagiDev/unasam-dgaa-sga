@@ -143,8 +143,8 @@ class NotaController extends Controller
 
 
         $curso = Curso::where([
-            'Sede' => $curso_programado->Sede,
             'Escuela' => $curso_programado->Escuela,
+            'Curso' => $curso_programado->Curso,
             'Curricula' => $curso_programado->Curricula
         ])->first();
 
