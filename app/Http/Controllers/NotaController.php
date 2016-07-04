@@ -141,9 +141,13 @@ class NotaController extends Controller
         $notas = json_encode($notas);
 
 
-        $curso = $curso_programado->datoscurso;
+        $curso = Curso::where([
+            'Sede' => $curso_programado->Sede,
+            'Escuela' => $curso_programado->Escuela,
+            'Curricula' => $curso_programado->Curricula
+        ])->first();
 
-        dd($curso_programado);
+        dd($curso);
 
         $pdf = App::make('snappy.pdf.wrapper');
         $pdf->setOption('enable-javascript', true);
