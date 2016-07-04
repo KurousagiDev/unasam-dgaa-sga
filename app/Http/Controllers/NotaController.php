@@ -143,7 +143,7 @@ class NotaController extends Controller
 
         $curso = $curso_programado->datoscurso;
 
-        dd($curso);
+        dd($curso_programado);
 
         $pdf = App::make('snappy.pdf.wrapper');
         $pdf->setOption('enable-javascript', true);
