@@ -85,7 +85,7 @@
                                                 <span style="display: none">
                                                 {{$sum = 0}}
                                                     @foreach($curso->formulas->whereLoose('variable_id', $formula->id) as $detalle)
-                                                        {{$valor = $detalle->notaAlumno($alumno->id)->first()->valor>20?0:$detalle->notaAlumno($alumno->id)->first()->valor * $detalle->peso}}
+                                                        {{$valor = $detalle->notaAlumno($alumno->id)->first()->valor>20?0:($detalle->notaAlumno($alumno->id)->first()?$detalle->notaAlumno($alumno->id)->first()->valor:21) * $detalle->peso}}
                                                         {{$sum = $sum + $valor}}
                                                     @endforeach
                                                 </span>
