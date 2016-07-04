@@ -12,7 +12,6 @@ class CursoProgramado extends Model
 
 
     protected $casts = [
-        'Escuela' => 'integer',
         'escuela' => 'integer'
     ];
     protected $visible = [
