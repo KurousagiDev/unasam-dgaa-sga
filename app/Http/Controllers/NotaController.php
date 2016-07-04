@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Alumno;
+use App\Curso;
 use App\CursoProgramado;
 use App\Escuela;
 use App\Formula;
