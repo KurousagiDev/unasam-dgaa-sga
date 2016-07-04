@@ -146,7 +146,7 @@ class NotaController extends Controller
             'Escuela' => $curso_programado->Escuela,
             'Curso' => $curso_programado->Curso,
             'Curricula' => $curso_programado->Curricula
-        ])->first();
+        ])->firstOrFail();
 
         $pdf = App::make('snappy.pdf.wrapper');
         $pdf->setOption('enable-javascript', true);
