@@ -52,7 +52,7 @@
                         </tr>
                         <tr>
                             <td><b>Docente: </b></td>
-                            <td></td>
+                            <td>{{utf8_encode(user()->NombreCompleto)}}</td>
                         </tr>
                     </table>
                 </div>
