@@ -59,7 +59,7 @@
             </div>
             <div class="row" style="page-break-after: always">
                 <notas :notas="nota" :pagina="pagina" :variables="variables"
-                       docente="{{utf8_encode(user()->NombreCompleto)}}"></notas>
+                       docente="{{user()->NombreCompleto}}"></notas>
                 <table class="table table-bordered" style="font-size: 9px">
                     <tbody>
                     <tr>
@@ -86,7 +86,7 @@
                         <td class="bold" style="width:259px;text-align: center; vertical-align: bottom"
                             rowspan="4"><br>
                             <br><br>______________________________________<br>
-                            {{user()->NombreCompleto}}
+                            {{utf8_encode(user()->NombreCompleto)}}
                         </td>
                     </tr>
                     <tr>
