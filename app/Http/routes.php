@@ -62,6 +62,7 @@ Route::group(['middleware' => ['web']], function () {
  */
 Route::group(['middleware' => ['web']], function () {
     Route::resource('docente', 'DocenteController');
+    Route::resource('trabajador.docente', 'TrabajadorDocenteController');
 });
 
 /**

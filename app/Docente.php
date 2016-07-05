@@ -73,9 +73,9 @@ class Docente extends Model
         return $this->belongsTo(\App\DepartamentoAcademico::class, 'departamento_academico', 'DepartamentoAcademico');
     }
 
-    public function scopeTieneficha($query)
+    public function scopeTieneficha($query, $trabajador)
     {
-        return $query->where('dni', user()->Dni)->where('semestre', config('settings')->semestre);
+        return $query->where('trabajador', $trabajador->Trabajador)->where('semestre', config('settings')->semestre);
     }
 
     public function nombre_completo()
