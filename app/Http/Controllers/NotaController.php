@@ -346,4 +346,49 @@ class NotaController extends Controller
             }
         }
     }
+
+
+    /**
+     * Display the specified resource.
+     *
+     * @param  int $curso
+     * @return \Illuminate\Http\Response
+     */
+    public function show2($curso)
+    {
+        $curso_programado = CursoProgramado::find($curso);
+
+        $formulas = Formula::where('curso_programado_id', $curso)->lists('id');
+        $notas_bd = Nota::whereIn('formula_id', $formulas)->get();
+        $alumnos = Nota::whereIn('formula_id', $formulas)->select('alumno')->distinct()->lists('alumno');
+        $alumnos = Alumno::whereIn('Alumno', $alumnos)->orderBy('NombreCompleto')->get();
+        $escuela = Escuela::find($curso_programado->Escuela);
+        $variables = Formula::where('curso_programado_id', $curso)->where('variable_id', 0)->get();
+        $variables->map(function ($variable) {
+            $variable->detalles = Formula::where('variable_id', $variable->id)->where('tipo', 1)->get()->toArray();
+        });
+
+        $notas = $this->getNotas($alumnos, $variables, $notas_bd);
+        $notas = array_chunk($notas, 25);
+        $notas = json_encode($notas);
+
+
+        $curso = Curso::where([
+            'Escuela' => $curso_programado->Escuela,
+            'Curso' => $curso_programado->Curso,
+            'Curricula' => $curso_programado->Curricula
+        ])->firstOrFail();
+
+        $pdf = App::make('snappy.pdf.wrapper');
+        $pdf->setOption('enable-javascript', true);
+        $pdf->setOption('javascript-delay', 2000);
+        $pdf->setOption('enable-smart-shrinking', true);
+        $pdf->setOption('no-stop-slow-scripts', true);
+
+        $pdf->loadView('pages.nota.show2', compact('notas', 'curso', 'escuela', 'curso_programado', 'variables'))->setPaper('a4')->setOrientation('landscape');
+        $filename = 'Notas - ' . $curso->Nombre . '.pdf';
+
+        return $pdf->stream($filename);
+        //return view('pages.nota.show', compact('notas', 'curso', 'escuela', 'curso_programado', 'variables'));
+    }
 }

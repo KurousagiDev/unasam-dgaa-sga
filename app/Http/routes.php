@@ -73,6 +73,7 @@ Route::group(['middleware' => ['web', 'fichadocente']], function () {
     Route::resource('silabo', 'SilaboController');
     Route::resource('formula', 'FormulaController');
     Route::get('nota/{curso}/repair', 'NotaController@repair');
+    Route::get('nota/{curso}/show2', 'NotaController@show2');
     Route::resource('nota', 'NotaController');
 });
 
