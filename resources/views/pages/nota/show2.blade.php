@@ -49,14 +49,14 @@
                         </tr>
                         <tr>
                             <td><b>Docente: </b></td>
-                            <td>{{$curso_programado->Trabajador}}</td>
+                            <td>{{$curso_programado->Nombredocente}}</td>
                         </tr>
                     </table>
                 </div>
             </div>
             <div class="row" style="page-break-after: always">
                 <notas :notas="nota" :pagina="pagina" :variables="variables"
-                       docente="{{$curso_programado->Trabajador}}"></notas>
+                       docente="{{$curso_programado->Nombredocente}}"></notas>
                 <table class="table table-bordered" style="font-size: 9px">
                     <tbody>
                     <tr>
@@ -83,7 +83,7 @@
                         <td class="bold" style="width:259px;text-align: center; vertical-align: bottom"
                             rowspan="4"><br>
                             <br><br>______________________________________<br>
-                            {{utf8_encode($curso_programado->Trabajador)}}
+                            {{utf8_encode($curso_programado->Nombredocente)}}
                         </td>
                     </tr>
                     <tr>
