@@ -1,0 +1,395 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Alumno;
+use App\Curso;
+use App\CursoProgramado;
+use App\Escuela;
+use App\Formula;
+use App\Nota;
+use App\Trabajador;
+use App;
+use App\Rendimiento;
+use Carbon\Carbon;
+use Illuminate\Http\Request;
+
+use App\Http\Requests;
+
+class TrabajadorNotaController extends Controller
+{
+    /**
+     * Display a listing of the resource.
+     *
+     * @return \Illuminate\Http\Response
+     */
+    public function index(Trabajador $trabajador)
+    {
+        $cursos = $trabajador->cursoprogramado(config('settings')->semestre)->get();
+        $semestres = $trabajador->cursoprogramado()->select('Semestre')->orderBy('Semestre', 'desc')->distinct()->get()->lists('Semestre');
+        $cursos->map(function ($curso, $key) {
+            return [
+                $curso->escuela_id = $curso->Escuela,
+                $curso->nombre_docente = utf8_encode($curso->Nombredocente),
+                $curso->nombre_escuela = $curso->escuela->nombre,
+                $curso->nombre_curso = $curso->datoscurso->Nombre,
+                $curso->curricula = $curso->Curricula,
+                $curso->curso = trim($curso->Curso),
+                $curso->docente = $curso->Trabajador,
+                $curso->seccion = $curso->Seccion,
+                $curso->curso_programado_id = $curso->CursoProgramado,
+                $curso->variables = Formula::where('curso_programado_id', $curso->CursoProgramado)->get(),
+                $curso->notas = Nota::with('formula.cursoprogramado')
+                    ->whereIn('formula_id', Formula::where('curso_programado_id', $curso->CursoProgramado)
+                        ->lists('id'))->get()->chunk($curso->variables->count() > 0 ? $curso->variables->count() : 1)
+            ];
+        });
+
+
+        return view('pages.nota.index', compact('cursos', 'semestres'));
+    }
+
+    /**
+     * Show the form for creating a new resource.
+     *
+     * @param Request $request
+     * @return \Illuminate\Http\Response
+     */
+    public function create(Request $request)
+    {
+        $curso = CursoProgramado::findOrFail($request->get('curso'));
+        $semestre = $request->get('semestre');
+        $alumnos = Rendimiento::select('Alumno')->where([
+            'Curso' => $curso->Curso, 'Seccion' => $curso->Seccion, 'Escuela' => $curso->Escuela, 'Curricula' => $curso->Curricula, 'Semestre' => $semestre,
+            'TipoAprobado' => 'M'
+        ])->lists('Alumno');
+
+        $alumnos = Alumno::whereIn('Alumno', $alumnos)->get();
+
+        $variables = Formula::where('curso_programado_id', $request->get('curso'))->where('variable_id', 0)->get();
+        $variables->map(function ($variable) {
+            $variable->detalles = Formula::where('variable_id', $variable->id)->where('tipo', 1)->get();
+        });
+
+
+        $notas = collect([]);
+        foreach ($alumnos as $alumno) {
+            $nota = new Nota;
+            $nota->alumno = $alumno->id;
+            $nota->nombre_alumno = $alumno->NombreCompleto;
+            $nota->variables = collect([]);
+            foreach ($variables as $variable) {
+                $nota->variables->push($variable);
+            }
+            $notas->push($nota);
+        }
+
+        //  dd(json_encode($notas));
+        return view('pages.nota.create', compact('curso', 'semestre', 'variables', 'alumnos', 'notas'));
+    }
+
+    /**
+     * Store a newly created resource in storage.
+     *
+     * @param  \Illuminate\Http\Request $request
+     * @return \Illuminate\Http\Response
+     */
+    public function store(Request $request)
+    {
+        foreach ($request->get('notas') as $variables) {
+            foreach ($variables['variables'] as $variable) {
+                if ($variable['tipo'] == 1) {
+                    Nota::create([
+                        'alumno' => $variables['alumno'],
+                        'formula_id' => $variable['id'],
+                        'valor' => $variable['valor']
+                    ]);
+                }
+                foreach ($variable['detalles'] as $nota) {
+                    Nota::create([
+                        'alumno' => $variables['alumno'],
+                        'formula_id' => $nota['id'],
+                        'valor' => $nota['valor']
+                    ]);
+                }
+            }
+        }
+
+        //return redirect(route('nota.index'));
+    }
+
+    /**
+     * Display the specified resource.
+     *
+     * @param  int $curso
+     * @return \Illuminate\Http\Response
+     */
+    public function show($curso)
+    {
+        $curso_programado = CursoProgramado::find($curso);
+
+        $formulas = Formula::where('curso_programado_id', $curso)->lists('id');
+        $notas_bd = Nota::whereIn('formula_id', $formulas)->get();
+        $alumnos = Nota::whereIn('formula_id', $formulas)->select('alumno')->distinct()->lists('alumno');
+        $alumnos = Alumno::whereIn('Alumno', $alumnos)->orderBy('NombreCompleto')->get();
+        $escuela = Escuela::find($curso_programado->Escuela);
+        $variables = Formula::where('curso_programado_id', $curso)->where('variable_id', 0)->get();
+        $variables->map(function ($variable) {
+            $variable->detalles = Formula::where('variable_id', $variable->id)->where('tipo', 1)->get()->toArray();
+        });
+
+        $notas = $this->getNotas($alumnos, $variables, $notas_bd);
+        $notas = array_chunk($notas, 25);
+        $notas = json_encode($notas);
+
+
+        $curso = Curso::where([
+            'Escuela' => $curso_programado->Escuela,
+            'Curso' => $curso_programado->Curso,
+            'Curricula' => $curso_programado->Curricula
+        ])->firstOrFail();
+
+        $pdf = App::make('snappy.pdf.wrapper');
+        $pdf->setOption('enable-javascript', true);
+        $pdf->setOption('javascript-delay', 2000);
+        $pdf->setOption('enable-smart-shrinking', true);
+        $pdf->setOption('no-stop-slow-scripts', true);
+
+        $pdf->loadView('pages.nota.show', compact('notas', 'curso', 'escuela', 'curso_programado', 'variables'))->setPaper('a4')->setOrientation('landscape');
+        $filename = 'Notas - ' . $curso->Nombre . '.pdf';
+
+        return $pdf->stream($filename);
+        //return view('pages.nota.show', compact('notas', 'curso', 'escuela', 'curso_programado', 'variables'));
+    }
+
+    /**
+     * Show the form for editing the specified resource.
+     *
+     * @param string $cursoProgramado
+     * @return \Illuminate\Http\Response
+     * @internal param int $id
+     */
+    public function edit($cursoProgramado)
+    {
+        $formulas = Formula::where('curso_programado_id', $cursoProgramado)->lists('id');
+        $notas_bd = Nota::whereIn('formula_id', $formulas)->get();
+
+        $curso = CursoProgramado::find($cursoProgramado);
+        $alumnos = Rendimiento::select('Alumno')->where([
+            'Curso' => $curso->Curso, 'Seccion' => $curso->Seccion, 'Escuela' => $curso->Escuela, 'Curricula' => $curso->Curricula, 'Semestre' => $curso->Semestre,
+            'TipoAprobado' => 'M'
+        ])->lists('Alumno');
+
+        $alumnos = Alumno::whereIn('Alumno', $alumnos)->orderBy('NombreCompleto')->get();
+
+        $variables = Formula::where('curso_programado_id', $cursoProgramado)->where('variable_id', 0)->get();
+        $variables->map(function ($variable) {
+            $variable->detalles = Formula::where('variable_id', $variable->id)->where('tipo', 1)->get()->toArray();
+        });
+
+        if ($notas_bd->count() == 0) {
+
+            $vars = Formula::where('curso_programado_id', $cursoProgramado)->where('tipo', 1)->get();
+
+            $inserts = [];
+            foreach ($alumnos as $alumno) {
+                foreach ($vars as $variable) {
+                    array_push($inserts, [
+                        'alumno' => $alumno->alumno,
+                        'formula_id' => $variable->id,
+                        'created_at' => Carbon::now()->toDateString(),
+                        'updated_at' => Carbon::now()->toDateString(),
+                        'valor' => 21
+                    ]);
+                }
+            }
+            Nota::insert($inserts);
+            $notas_bd = Nota::whereIn('formula_id', $formulas)->get();
+
+        }
+
+
+        $notas = $this->getNotas($alumnos, $variables, $notas_bd);
+
+        $notas = json_encode($notas);
+
+
+        //  dd(json_encode($notas));
+        return view('pages.nota.edit', compact('curso', 'semestre', 'variables', 'alumnos', 'notas'));
+    }
+
+    /**
+     * Update the specified resource in storage.
+     *
+     * @param  \Illuminate\Http\Request $request
+     * @param  string $curso
+     * @return \Illuminate\Http\Response
+     */
+    public function update(Request $request, $curso)
+    {
+
+
+        $vars = Formula::where('curso_programado_id', $curso)->get();
+
+        $ids = $this->updateNotas($request, $vars);
+
+        $this->updateFechaModificacionFormulas($ids);
+    }
+
+    /**
+     * Remove the specified resource from storage.
+     *
+     * @param  int $id
+     * @return \Illuminate\Http\Response
+     */
+    public function destroy($id)
+    {
+        //
+    }
+
+    public function repair($curso)
+    {
+        $curso = CursoProgramado::find($curso);
+        $alumnos = Rendimiento::select('Alumno')->where([
+            'Curso' => $curso->Curso, 'Seccion' => $curso->Seccion, 'Escuela' => $curso->Escuela, 'Curricula' => $curso->Curricula, 'Semestre' => $curso->Semestre,
+            'TipoAprobado' => 'M'
+        ])->lists('Alumno');
+        $formulas = Formula::where('curso_programado_id', $curso->CursoProgramado)->lists('id');
+        $notas = Nota::whereNotIn('alumno', $alumnos)->whereIn('formula_id', $formulas)->delete();
+        return redirect(route('nota.index'));
+    }
+
+    /**
+     * @param $alumnos
+     * @param $variables
+     * @param $notas_bd
+     * @return array
+     */
+    public function getNotas($alumnos, $variables, $notas_bd)
+    {
+        $notas = [];
+
+        foreach ($alumnos as $key => $alumno) {
+            $nota = [];
+            $nota['alumno'] = $alumno->id;
+            $nota['nombre_alumno'] = $alumno->NombreCompleto;
+            $nota['variables'] = [];
+
+            foreach ($variables as $key2 => $variable) {
+                array_push($nota['variables'], $variable->toArray());
+            }
+
+            array_push($notas, $nota);
+        }
+
+        foreach ($notas as $key => $nota) {
+            foreach ($nota['variables'] as $key2 => $variable) {
+
+                if ($variable['tipo'] == 1) {
+                    $nota_bd = $notas_bd->whereLoose('formula_id', $variable['id'])->whereLoose('alumno', $nota['alumno'])->first();
+                    $notas[$key]['variables'][$key2]['valor'] = $nota_bd ? $nota_bd->valor : 21;
+                } else {
+                    foreach ($variable['detalles'] as $key3 => $detalle) {
+                        $nota_bd = $notas_bd->whereLoose('formula_id', $detalle['id'])->whereLoose('alumno', $nota['alumno'])->first();
+                        $notas[$key]['variables'][$key2]['detalles'][$key3]['valor'] = $nota_bd ? $nota_bd->valor : 21;
+                        $nota_bd = 0;
+                    }
+                }
+            }
+        }
+        return $notas;
+    }
+
+    /**
+     * @param Request $request
+     * @param $vars
+     * @return array
+     */
+    public function updateNotas($request, $vars)
+    {
+        $ids = [];
+        foreach ($request->get('notas') as $variables) {
+            foreach ($variables['variables'] as $variable) {
+                if ($variable['tipo'] == 1) {
+                    if ($variable['valor'] != '' && $vars->whereLoose('id', $variable['id'])->first()->modificable_hasta->isFuture()) {
+                        Nota::where('alumno', $variables['alumno'])->where('formula_id', $variable['id'])->update([
+                            'valor' => $variable['valor']
+                        ]);
+                        array_push($ids, $variable['id']);
+                    }
+                }
+
+                foreach ($variable['detalles'] as $nota) {
+                    if ($nota['valor'] != '' && $vars->whereLoose('id', $nota['id'])->first()->modificable_hasta->isFuture()) {
+                        Nota::where('alumno', $variables['alumno'])->where('formula_id', $nota['id'])->update([
+                            'valor' => $nota['valor']
+                        ]);
+                        array_push($ids, $nota['id']);
+                    }
+                }
+            }
+        }
+        return $ids;
+    }
+
+    /**
+     * @param $vars
+     */
+    private function updateFechaModificacionFormulas($vars)
+    {
+        $vars = Formula::whereIn('id', array_unique($vars))->get();
+        foreach ($vars as $var) {
+            if ($var->modificado == 0) {
+                Formula::where('id', $var->id)->update([
+                    'modificado' => true,
+                    'modificable_hasta' => Carbon::parse(Nota::where('formula_id', $var->id)->max('updated_at'))->addDays(2)->toDateTimeString()
+                ]);
+            }
+        }
+    }
+
+
+    /**
+     * Display the specified resource.
+     *
+     * @param  int $curso
+     * @return \Illuminate\Http\Response
+     */
+    public function show2($curso)
+    {
+        $curso_programado = CursoProgramado::find($curso);
+
+        $formulas = Formula::where('curso_programado_id', $curso)->lists('id');
+        $notas_bd = Nota::whereIn('formula_id', $formulas)->get();
+        $alumnos = Nota::whereIn('formula_id', $formulas)->select('alumno')->distinct()->lists('alumno');
+        $alumnos = Alumno::whereIn('Alumno', $alumnos)->orderBy('NombreCompleto')->get();
+        $escuela = Escuela::find($curso_programado->Escuela);
+        $variables = Formula::where('curso_programado_id', $curso)->where('variable_id', 0)->get();
+        $variables->map(function ($variable) {
+            $variable->detalles = Formula::where('variable_id', $variable->id)->where('tipo', 1)->get()->toArray();
+        });
+
+        $notas = $this->getNotas($alumnos, $variables, $notas_bd);
+        $notas = array_chunk($notas, 25);
+        $notas = json_encode($notas);
+
+
+        $curso = Curso::where([
+            'Escuela' => $curso_programado->Escuela,
+            'Curso' => $curso_programado->Curso,
+            'Curricula' => $curso_programado->Curricula
+        ])->firstOrFail();
+
+        $pdf = App::make('snappy.pdf.wrapper');
+        $pdf->setOption('enable-javascript', true);
+        $pdf->setOption('javascript-delay', 2000);
+        $pdf->setOption('enable-smart-shrinking', true);
+        $pdf->setOption('no-stop-slow-scripts', true);
+
+        $pdf->loadView('pages.nota.show2', compact('notas', 'curso', 'escuela', 'curso_programado', 'variables'))->setPaper('a4')->setOrientation('landscape');
+        $filename = 'Notas - ' . $curso->Nombre . ' - Seccion ' . $curso_programado->Seccion .'.pdf';
+
+        return $pdf->stream($filename);
+        //return view('pages.nota.show', compact('notas', 'curso', 'escuela', 'curso_programado', 'variables'));
+    }
+}

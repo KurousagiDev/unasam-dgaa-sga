@@ -71,7 +71,9 @@ Route::group(['middleware' => ['web']], function () {
 
 Route::group(['middleware' => ['web', 'fichadocente']], function () {
     Route::resource('silabo', 'SilaboController');
+    Route::resource('trabajador.silabo', 'TrabajadorSilaboController');
     Route::resource('formula', 'FormulaController');
+    Route::resource('trabajador.formula', 'TrabajadorFormulaController');
     Route::get('nota/{curso}/repair', 'NotaController@repair');
     Route::get('nota/{curso}/show2', 'NotaController@show2');
     Route::resource('nota', 'NotaController');
