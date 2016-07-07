@@ -48,7 +48,7 @@ class DocenteController extends Controller
     public function create()
     {
         //dd(Docente::tieneficha()->get());
-        if (!Docente::tieneficha()->get()->isEmpty()) {
+        if (!Docente::tieneficha(user())->get()->isEmpty()) {
             Session::flash('message', 'Ya existe una ficha de datos registrada para este semestre');
             Session::flash('type', 'warning');
             return redirect(route('docente.index'))->with(['message', 'type']);
