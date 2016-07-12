@@ -1,6 +1,7 @@
 /vendor
 /node_modules
 /public/storage
+/public/res
 /public/css/bootstrap.min.css
 Homestead.yaml
 Homestead.json
