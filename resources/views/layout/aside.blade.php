@@ -7,6 +7,6 @@
             <div class="nano-pane" style="display: block;">
                 <div class="nano-slider" style="height: 20px; transform: translate(0px, 0px);"></div>
             </div>
-        </div>s
+        </div>
     </div>
 </aside>

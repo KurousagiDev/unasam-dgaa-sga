@@ -95,6 +95,15 @@ Route::group(['middleware' => ['web', 'auth:admin,docente']], function () {
 });
 
 /**
+ * Directores de Departamento
+ */
+
+Route::group(['middleware' => ['web', 'auth:admin']], function () {
+    Route::get('departamento/{departamentoacademico}/formula', 'ReporteDirectorDepartamentoController@formula')->name('director_departamento.formula');
+    Route::resource('revisionformula', 'RevisionFormulaController');
+});
+
+/**
  * Manual
  */
 

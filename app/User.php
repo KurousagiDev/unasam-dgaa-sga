@@ -41,7 +41,7 @@ class User extends Authenticatable
      */
     public function roles()
     {
-        return $this->belongsToMany(\App\Role::class);
+        return $this->belongsToMany(Role::class);
     }
 
     /**
@@ -51,7 +51,17 @@ class User extends Authenticatable
      */
     public function escuelas()
     {
-        return $this->belongsToMany(\App\Escuela::class);
+        return $this->belongsToMany(Escuela::class);
+    }
+
+    /**
+     * Retorna los departamentos académicos del usuario
+     *
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsToMany
+     */
+    public function departamentos()
+    {
+        return $this->belongsToMany(DepartamentoAcademico::class, 'departamento_academico_user');
     }
 
 

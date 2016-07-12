@@ -6,10 +6,19 @@ use Illuminate\Database\Eloquent\Model;
 
 class DepartamentoAcademico extends Model
 {
-    protected $connection = 'sqlsrv';
-    protected $table = 'DepartamentoAcademico';
-    protected $primaryKey = 'DepartamentoAcademico';
-    public $timestamps = false;
+    protected $table = 'departamentos_academicos';
 
+    protected $fillable = [
+        'nombre', 'facultad_id', 'activo', 'id'
+    ];
 
+    public function facultad()
+    {
+        return $this->belongsTo(Facultad::class);
+    }
+
+    public function trabajadores ()
+    {
+        return $this->hasMany(Trabajador::class, 'DepartamentoAcademico');
+    }
 }

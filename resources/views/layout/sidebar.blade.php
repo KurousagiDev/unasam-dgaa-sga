@@ -1,24 +1,24 @@
 <nav id="mainnav-container" class="hidden-print">
     <div id="mainnav">
-        <div id="mainnav-shortcut">
-            <ul class="list-unstyled">
-                <li class="col-xs-6">
-                    <a class="shortcut-grid"
-                       href="{{url('/')}}">
-                        <i class="fa fa-home"></i>
-                    </a>
-                </li>
-                <li class="col-xs-6">
-                    <a class="shortcut-grid"
-                       href="{{url('logout')}}">
-                        <i class="fa fa-sign-out"></i>
-                    </a>
-                </li>
-            </ul>
-        </div>
         <div id="mainnav-menu-wrap">
             <div class="nano has-scrollbar">
                 <div class="nano-content" tabindex="0" style="right: -17px;">
+                    <div id="mainnav-shortcut">
+                        <ul class="list-unstyled">
+                            <li class="col-xs-6">
+                                <a class="shortcut-grid"
+                                   href="{{url('/')}}">
+                                    <i class="fa fa-home"></i>
+                                </a>
+                            </li>
+                            <li class="col-xs-6">
+                                <a class="shortcut-grid"
+                                   href="{{url('logout')}}">
+                                    <i class="fa fa-sign-out"></i>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
                     <ul id="mainnav-menu" class="list-group">
                         <li class="list-header">Navegación</li>
                         <li id="Home">

@@ -28,7 +28,7 @@ class AddForeignKeysToSaludFamiliarTable extends Migration {
 	{
 		Schema::table('salud_familiar', function(Blueprint $table)
 		{
-			$table->dropForeign('fk_ficha_salud');
+			$table->dropForeign('	fk_ficha_salud');
 		});
 	}
 

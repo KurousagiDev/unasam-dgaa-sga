@@ -2,29 +2,32 @@
 
 namespace App\Http\Controllers;
 
-use App\CursoProgramado;
-use App\Silabo;
+use App\User;
+use DB;
 use Illuminate\Http\Request;
 
 use App\Http\Requests;
+
 
 class TestController extends Controller
 {
     public function test()
     {
-        $cursos = CursoProgramado::select([
-            'Escuela as escuela', 'Curricula as curricula', 'Curso as curso'
-        ])->where('Semestre', '2016-1')->orderBy('Escuela', 'Desc')->get()->toArray();
 
-        $silabos = Silabo::select([
-            'escuela_id as escuela', 'curricula', 'curso'
-        ])->where('semestre', '2016-1')->orderBy('escuela_id', 'Desc')->get()->toArray();
+        $usuarios = DB::connection('sqlsrv')->table('Usuario')->where('Nivelito', '2')->get();
+        foreach ($usuarios as $usuario) {
+            $user = User::create([
+                'username' => trim($usuario->Usuario),
+                'password' => trim($usuario->Password),
+                'nivel' => 2,
+                'NombreCompleto' => trim($usuario->NombreCompleto),
+                'created_at' => '2016-05-05',
+                'updated_at' => '2016-05-05'
+            ]);
+            $user->departamentos()->attach($usuario->Departamento);
+        }
 
-        // $diferencia = $cursos->diff($silabos);
 
-        dd(array_diff($cursos, $silabos));
-
-
-        return view('test', compact('cursos', 'silabos'));
+       // return view('test', compact('cursos', 'silabos'));
     }
 }
