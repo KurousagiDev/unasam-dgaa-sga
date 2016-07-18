@@ -49,7 +49,7 @@ class ReporteDirectorDepartamentoController extends Controller
 //dd($docentes->first());
         // dd($docentes->take(6)->toJson());
         //  $docentes = '';
-        $docentes = $docentes->take(12);
+        $docentes = $docentes->take(6);
         return view('pages.director_departamento.formula.index', compact('departamentos', 'departamentoacademico', 'docentes'));
     }
 }
