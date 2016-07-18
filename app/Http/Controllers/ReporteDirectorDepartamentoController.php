@@ -27,9 +27,10 @@ class ReporteDirectorDepartamentoController extends Controller
             $docente->ApellidoMaterno = utf8_encode($docente->ApellidoMaterno);
             $docente->Direccion = utf8_encode($docente->Direccion);
             $docente->cursos = $docente->cursoprogramado($semestre)->get();
-            $docente->cursos->map(function($curso){
-              //  $curso->datos = $curso->datoscurso;
-               // $curso->Nombre = utf8_encode($curso->Nombre);
+            $docente->cursos->map(function ($curso) {
+                $curso->datos = $curso->datoscurso;
+                $curso->datoscurso->Nombre = utf8_encode($curso->datoscurso->Nombre);
+                // $curso->Nombre = utf8_encode($curso->Nombre);
                 $curso->revisado = $curso->checkIfFormulaRevisada();
                 $curso->completado = $curso->checkIfFormulaCorrecta();
                 $curso->silabo = Silabo::where([
@@ -46,8 +47,8 @@ class ReporteDirectorDepartamentoController extends Controller
         });
         $departamentos = DepartamentoAcademico::all();
 //dd($docentes->first());
-            dd($docentes->take(6)->toJson());
-      //  $docentes = '';
+        dd($docentes->take(6)->toJson());
+        //  $docentes = '';
 
         return view('pages.director_departamento.formula.index', compact('departamentos', 'departamentoacademico', 'docentes'));
     }
