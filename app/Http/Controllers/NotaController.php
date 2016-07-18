@@ -126,11 +126,11 @@ class NotaController extends Controller
     public function show($curso)
     {
         $curso_programado = CursoProgramado::find($curso);
-       /* $curso = $this->compararNumeroAlumnos($curso_programado);
-        if (!$curso->correcto) {
-            $this->reparaAlumnos($curso);
+        $curso_programado = $this->compararNumeroAlumnos($curso_programado);
+        if (!$curso_programado->correcto) {
+            $this->reparaAlumnos($curso_programado);
         }
-*/
+
         $formulas = Formula::where('curso_programado_id', $curso)->lists('id');
         $notas_bd = Nota::whereIn('formula_id', $formulas)->get();
         $alumnos = Nota::whereIn('formula_id', $formulas)->select('alumno')->distinct()->lists('alumno');

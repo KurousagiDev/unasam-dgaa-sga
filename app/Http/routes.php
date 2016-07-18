@@ -47,6 +47,7 @@ Route::group(['middleware' => ['web', 'auth:admin,alumno']], function () {
 Route::group(['middleware' => ['web', 'auth:admin']], function () {
     Route::get('terceravez', 'ReporteEscuelaController@terceravez')->name('report.terceravez');
     Route::get('escuela/{escuela}/silabo', 'ReporteEscuelaController@silabo')->name('report.silabo');
+    Route::get('alumno/{alumno}/reporte/cuartamatricula', 'ReporteAlumnoController@cuartaMatricula')->name('report.cuartaMatricula');
 });
 
 /**

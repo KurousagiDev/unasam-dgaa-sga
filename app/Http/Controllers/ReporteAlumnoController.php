@@ -28,13 +28,40 @@ class ReporteAlumnoController extends Controller
 
         $formulas->map(function ($formula) use ($notas, $alumno) {
             $nota_bd = $notas->whereLoose('alumno', $alumno->id)->whereLoose('formula_id', $formula->id)->first();
-            $formula->valor = $nota_bd?$nota_bd->valor:21;
+            $formula->valor = $nota_bd ? $nota_bd->valor : 21;
             $formula->nota = $formula->valor * $formula->peso;
         });
         //dd($formulas);
         return PDF::loadView('pages.alumno.notas.show', compact('notas', 'semestre', 'alumno', 'cursos', 'formulas'))
             ->setPaper('a4')
             ->stream('Boleta de notas - ' . $alumno->id);
+    }
+
+
+    public function cuartaMatricula(Alumno $alumno)
+    {
+        $matriculas = Rendimiento::select('Semestre')->where('Alumno', $alumno->alumno)->where('TipoAprobado', 'M')
+            ->where('Curricula', $alumno->Curricula)->where('Escuela', $alumno->Escuela)
+            ->where('Semestre', 'not like', '%-0')->distinct()->get();
+
+        $cursosDesaprobados = Rendimiento::select('Escuela', 'Curricula', 'Curso')
+            ->where('Alumno', $alumno->alumno)->where('TipoAprobado', 'M')
+            ->where('Curricula', $alumno->Curricula)->where('Escuela', $alumno->Escuela)
+            ->where('Vez', '>', '1')->distinct()->get();
+$query = "SELECT DISTINCT Escuela, Curricula, Curso FROM Rendimiento WHERE Alumno = '00.0018.N.AC' and [TipoAprobado] = 'M' and [Curricula] = '04' and [Escuela] = '09' AND (Vez > 1 OR (Vez = 1 AND Promedio < 11 AND Semestre != '2016-1'));
+";
+        dd($cursosDesaprobados);
+
+        $semestres = (object)[
+            'minimo' => $matriculas->min('Semestre'),
+            'maximo' => $matriculas->max('Semestre'),
+            'total_semestres' => $matriculas->count(),
+            'total_anios' => (int)round($matriculas->count() / 2)
+        ];
+
+        return PDF::loadView('pages.reportes.ficha_cuarta_matricula', compact('alumno', 'semestres'))
+            ->setPaper('a4')
+            ->stream('Ficha de datos de cuarta matrícula - ' . $alumno->NombreCompleto);
     }
 }
 
