@@ -27,6 +27,7 @@ class ReporteDirectorDepartamentoController extends Controller
             $docente->cursos = $docente->cursoprogramado($semestre)->get();
             $docente->cursos->map(function($curso){
                 $curso->datos = $curso->datoscurso;
+                $curso->Nombre = utf8_encode($curso->Nombre);
                 $curso->revisado = $curso->checkIfFormulaRevisada();
                 $curso->completado = $curso->checkIfFormulaCorrecta();
                 $curso->silabo = Silabo::where([
@@ -43,7 +44,7 @@ class ReporteDirectorDepartamentoController extends Controller
         });
         $departamentos = DepartamentoAcademico::all();
 //dd($docentes->first());
-            dd($docentes);
+           // dd($docentes);
       //  $docentes = '';
 
         return view('pages.director_departamento.formula.index', compact('departamentos', 'departamentoacademico', 'docentes'));
