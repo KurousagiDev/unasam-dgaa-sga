@@ -18,7 +18,7 @@ class Trabajador extends Authenticatable
     ];
 
     protected $hidden = [
-        'ApellidoPaterno', 'ApellidoMaterno', 'NombreCompleto'
+        'ApellidoPaterno', 'ApellidoMaterno'
     ];
     protected $casts = [
         'Trabajador' => 'string'
