@@ -17,21 +17,39 @@
 
     </div>
 @endif
+@if (user()->nivel == 3)
+    <div class="col-md-6 col-lg-6">
 
-<div class="col-md-6 col-lg-6">
-
-    <div class="panel media pad-all">
-        <div class="media-left">
-            <a href="{{route('report.terceravez')}}">
+        <div class="panel media pad-all">
+            <div class="media-left">
+                <a href="{{route('report.terceravez')}}">
 									<span class="icon-wrap icon-wrap-sm icon-bar bg-info">
 									<i class="fa fa-briefcase fa-2x"></i>
 									</span>
-            </a>
-        </div>
-        <div class="media-body">
-            <p class="text-2x mar-no text-thin">Alumnos matriculados por tercera vez</p>
+                </a>
+            </div>
+            <div class="media-body">
+                <p class="text-2x mar-no text-thin">Alumnos matriculados por tercera vez</p>
 
+            </div>
         </div>
     </div>
+@endif
+@if (user()->nivel == 2)
+    <div class="col-md-6 col-lg-6">
 
-</div>
+        <div class="panel media pad-all">
+            <div class="media-left">
+                <a href="{{route('director_departamento.formula', user()->departmentos->first())}}">
+									<span class="icon-wrap icon-wrap-sm icon-bar bg-info">
+									<i class="fa fa-briefcase fa-2x"></i>
+									</span>
+                </a>
+            </div>
+            <div class="media-body">
+                <p class="text-2x mar-no text-thin">Silabos y fórmulas docentes</p>
+
+            </div>
+        </div>
+    </div>
+@endif
