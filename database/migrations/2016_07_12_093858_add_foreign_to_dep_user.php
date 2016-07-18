@@ -14,7 +14,7 @@ class AddForeignToDepUser extends Migration
     {
         Schema::table('departamento_academico_user', function(Blueprint $table)
         {
-            $table->foreign('departamento_academico_id', 'fk_dep_user_dep')->references('id')->on('departamento_academico')->onUpdate('NO ACTION')->onDelete('NO ACTION');
+      //      $table->foreign('departamento_academico_id', 'fk_dep_user_dep')->references('id')->on('departamento_academico')->onUpdate('NO ACTION')->onDelete('NO ACTION');
             $table->foreign('user_id', 'fk_dep_user_user')->references('id')->on('user')->onUpdate('NO ACTION')->onDelete('NO ACTION');
         });
     }
