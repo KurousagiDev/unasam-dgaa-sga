@@ -29,7 +29,7 @@ class ReporteDirectorDepartamentoController extends Controller
             $docente->cursos = $docente->cursoprogramado($semestre)->get();
             $docente->cursos->map(function ($curso) {
                 $curso->datos = $curso->datoscurso;
-                //$curso->datoscurso->Nombre = utf8_encode($curso->datoscurso->Nombre);
+                $curso->datos->Nombre = utf8_encode($curso->datoscurso->Nombre);
                 // $curso->Nombre = utf8_encode($curso->Nombre);
                 $curso->revisado = $curso->checkIfFormulaRevisada();
                 $curso->completado = $curso->checkIfFormulaCorrecta();
