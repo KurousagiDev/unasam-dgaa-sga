@@ -28,7 +28,7 @@
 @endif
 @if (user()->nivel == 2)
     <li id="tercera">
-        <a href="{{route('director_departamento.formula', user()->departmentos->first())}}">
+        <a href="{{route('director_departamento.formula', user()->departamentos->first())}}">
             <i class="fa fa-briefcase"></i>
            <span class="menu-title">
               <strong>Formulas docentes</strong>

@@ -40,7 +40,7 @@
 
         <div class="panel media pad-all">
             <div class="media-left">
-                <a href="{{route('director_departamento.formula', user()->departmentos->first())}}">
+                <a href="{{route('director_departamento.formula', user()->departamentos->first())}}">
 									<span class="icon-wrap icon-wrap-sm icon-bar bg-info">
 									<i class="fa fa-briefcase fa-2x"></i>
 									</span>
