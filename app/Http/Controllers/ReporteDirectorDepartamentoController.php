@@ -21,6 +21,8 @@ class ReporteDirectorDepartamentoController extends Controller
             ->where('semestre', $semestre)->distinct()->lists('TrabajadorTeoria');
         $docentes = Trabajador::whereIn('Trabajador', $docentes)->get();
         $docentes->map(function ($docente) use ($semestre) {
+            $docente->NombreCompleto = utf8_encode($docente->NombreCompleto);
+            $docente->Nombre = utf8_encode($docente->Nombre);
             $docente->cursos = $docente->cursoprogramado($semestre)->get();
             $docente->cursos->map(function($curso){
                 $curso->datos = $curso->datoscurso;
@@ -40,7 +42,7 @@ class ReporteDirectorDepartamentoController extends Controller
         });
         $departamentos = DepartamentoAcademico::all();
 //dd($docentes->first());
-            dd($docentes->toJson());
+           // dd($docentes->toJson());
       //  $docentes = '';
 
         return view('pages.director_departamento.formula.index', compact('departamentos', 'departamentoacademico', 'docentes'));
