@@ -40,7 +40,7 @@ class ReporteDirectorDepartamentoController extends Controller
         });
         $departamentos = DepartamentoAcademico::all();
 //dd($docentes->first());
-
+            dd($departamentoacademico);
         return view('pages.director_departamento.formula.index', compact('departamentos', 'departamentoacademico', 'docentes'));
     }
 }
