@@ -45,11 +45,11 @@ class ReporteDirectorDepartamentoController extends Controller
             });
             return $docente;
         });
-        $departamentos = DepartamentoAcademico::all();
+        $departamentos = user()->departamentos;
 //dd($docentes->first());
         // dd($docentes->take(6)->toJson());
         //  $docentes = '';
-        $docentes = $docentes->take(6);
+        $docentes = $docentes->take(8);
         return view('pages.director_departamento.formula.index', compact('departamentos', 'departamentoacademico', 'docentes'));
     }
 }
