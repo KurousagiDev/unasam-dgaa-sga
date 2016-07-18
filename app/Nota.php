@@ -16,6 +16,8 @@ class Nota extends Model
         'nombre_alumno' => 'string'
     ];
 
+    protected $dates = ['deleted_at'];
+
     public function formula()
     {
         return $this->belongsTo(\App\Formula::class);

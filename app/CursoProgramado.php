@@ -17,7 +17,8 @@ class CursoProgramado extends Model
         'completado' => 'boolean'
     ];
     protected $visible = [
-        'Curso', 'escuela', 'revisado', 'CursoProgramado', 'completado', 'datos',
+        'Curso', 'escuela', 'revisado', 'CursoProgramado', 'completado', 'datos', 'correcto', 'alumnos_matriculados',
+        'alumnos_con_notas',
         'escuela_id', 'nombre_docente', 'nombre_curso', 'curricula', 'curso', 'nombre_escuela',
         'docente', 'silabo', 'seccion', 'variables', 'curso_programado_id', 'notas', 'formula'
     ];
@@ -57,6 +58,7 @@ class CursoProgramado extends Model
         }
         return $result->completado;
     }
+
     public function checkIfFormulaRevisada()
     {
         $result = RevisionFormula::where('curso_programado_id', $this->CursoProgramado)->first();
