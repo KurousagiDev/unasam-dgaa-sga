@@ -48,4 +48,11 @@ class Rendimiento extends Model
             ->where('Rendimiento.TipoAprobado', 'M');
     }
 
+
+ public function scopeCursosDesaprobadosAlumno($query, Alumno $alumno, $semestre)
+    {
+        return $query->select('Escuela', 'Curricula', 'Curso')
+            ->where('Alumno', $alumno->alumno)->where('TipoAprobado', 'M')
+            ->whereRaw("(Vez > 1 OR (Vez = 1 AND Promedio < 11 AND Semestre != '".$semestre."'))");
+    }
 }

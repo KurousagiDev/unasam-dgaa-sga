@@ -44,22 +44,31 @@ class ReporteAlumnoController extends Controller
             ->where('Curricula', $alumno->Curricula)->where('Escuela', $alumno->Escuela)
             ->where('Semestre', 'not like', '%-0')->distinct()->get();
 
-        $cursosDesaprobados = Rendimiento::select('Escuela', 'Curricula', 'Curso')
-            ->where('Alumno', $alumno->alumno)->where('TipoAprobado', 'M')
-            ->where('Curricula', $alumno->Curricula)->where('Escuela', $alumno->Escuela)
-            ->where('Vez', '>', '1')->distinct()->get();
-$query = "SELECT DISTINCT Escuela, Curricula, Curso FROM Rendimiento WHERE Alumno = '00.0018.N.AC' and [TipoAprobado] = 'M' and [Curricula] = '04' and [Escuela] = '09' AND (Vez > 1 OR (Vez = 1 AND Promedio < 11 AND Semestre != '2016-1'));
-";
-        dd($cursosDesaprobados);
+        
+        $cursosDesaprobadosTotal = Rendimiento::cursosDesaprobadosAlumno($alumno, config('settings')->semestre)->distinct()->get();
 
-        $semestres = (object)[
+        $vecesDesaprobado = Rendimiento::cursosDesaprobadosAlumno($alumno, config('settings')->semestre)->where('Curricula', $alumno->Curricula)
+        ->where('Escuela', $alumno->Escuela)->get();
+
+        
+        $cursosDesaprobados = Rendimiento::cursosDesaprobadosAlumno($alumno, config('settings')->semestre)->where('Curricula', $alumno->Curricula)
+        ->where('Escuela', $alumno->Escuela)->distinct()->get();
+
+       //dd($vecesDesaprobado->count());
+        $cursos = DB::connection('sqlsrv')->select('spIT_CAReporteCurricularIntegral ?,?,?', [$alumno->alumno, $alumno->Escuela, $alumno->Curricula]);
+        //dd($cursosDesaprobados);
+
+        $datos = (object)[
             'minimo' => $matriculas->min('Semestre'),
             'maximo' => $matriculas->max('Semestre'),
             'total_semestres' => $matriculas->count(),
-            'total_anios' => (int)round($matriculas->count() / 2)
+            'total_anios' => (int)round($matriculas->count() / 2),
+            'cursos_desaprobados' => $cursosDesaprobados->count(),
+            'cursos_desaprobados_total' => $cursosDesaprobadosTotal->count(),
+            'veces_desaprobado' => $vecesDesaprobado->count()
         ];
 
-        return PDF::loadView('pages.reportes.ficha_cuarta_matricula', compact('alumno', 'semestres'))
+        return PDF::loadView('pages.reportes.ficha_cuarta_matricula', compact('alumno', 'datos', 'cursos'))
             ->setPaper('a4')
             ->stream('Ficha de datos de cuarta matrícula - ' . $alumno->NombreCompleto);
     }
@@ -69,4 +78,6 @@ $query = "SELECT DISTINCT Escuela, Curricula, Curso FROM Rendimiento WHERE Alumn
  * TODO
  *
  * Ficha del estudiante Titulo: Ficha de Datos Informativos del Estudiante
+* DIR Escuela, Decanos, Deir de departamento
+* 1 creidot 1 teoria y 1 credito = 2 practica
  */
