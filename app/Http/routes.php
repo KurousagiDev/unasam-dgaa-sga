@@ -23,7 +23,11 @@ Route::group(['middleware' => ['web']], function () {
         return view('pages.gracias');
     });
     Route::get('/test', 'TestController@test');
-    Route::resource('inscripcion','InscripcionController');
+    Route::resource('inscripcion', 'InscripcionController');
+});
+
+Route::group(['middleware' => ['web', 'auth:admin,docente']], function () {
+    Route::resource('encuesta', 'EncuestaDocenteController');
 });
 
 /**
@@ -69,7 +73,7 @@ Route::group(['middleware' => ['web']], function () {
  * Formulas y Notas
  */
 
-Route::group(['middleware' => ['web', 'fichadocente']], function () {
+Route::group(['middleware' => ['web', 'fichadocente', 'encuesta']], function () {
     Route::resource('silabo', 'SilaboController');
     Route::resource('trabajador.silabo', 'TrabajadorSilaboController');
     Route::resource('formula', 'FormulaController');

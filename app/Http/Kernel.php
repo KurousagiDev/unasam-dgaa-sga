@@ -33,6 +33,9 @@ class Kernel extends HttpKernel
         'fichadocente' => [
             \App\Http\Middleware\CheckIfFichaDocenteExists::class
         ],
+        'encuesta' => [
+            \App\Http\Middleware\CheckIfEncuestaLlena::class
+        ],
 
         'api' => [
             'throttle:60,1',
