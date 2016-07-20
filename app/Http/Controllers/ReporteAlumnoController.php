@@ -44,18 +44,18 @@ class ReporteAlumnoController extends Controller
             ->where('Curricula', $alumno->Curricula)->where('Escuela', $alumno->Escuela)
             ->where('Semestre', 'not like', '%-0')->distinct()->get();
 
-        
+
         $cursosDesaprobadosTotal = Rendimiento::cursosDesaprobadosAlumno($alumno, config('settings')->semestre)->distinct()->get();
 
         $vecesDesaprobado = Rendimiento::cursosDesaprobadosAlumno($alumno, config('settings')->semestre)->where('Curricula', $alumno->Curricula)
-        ->where('Escuela', $alumno->Escuela)->get();
+            ->where('Escuela', $alumno->Escuela)->get();
 
-        
+
         $cursosDesaprobados = Rendimiento::cursosDesaprobadosAlumno($alumno, config('settings')->semestre)->where('Curricula', $alumno->Curricula)
-        ->where('Escuela', $alumno->Escuela)->distinct()->get();
+            ->where('Escuela', $alumno->Escuela)->distinct()->get();
 
-       //dd($vecesDesaprobado->count());
-        $cursos = DB::connection('sqlsrv')->select('spIT_CAReporteCurricularIntegral ?,?,?', [$alumno->alumno, $alumno->Escuela, $alumno->Curricula]);
+        //dd($vecesDesaprobado->count());
+        $cursos = collect(DB::connection('sqlsrv')->select('spIT_CAReporteCurricularIntegral ?,?,?', [$alumno->alumno, $alumno->Escuela, $alumno->Curricula]));
         //dd($cursosDesaprobados);
 
         $datos = (object)[
@@ -67,8 +67,14 @@ class ReporteAlumnoController extends Controller
             'cursos_desaprobados_total' => $cursosDesaprobadosTotal->count(),
             'veces_desaprobado' => $vecesDesaprobado->count()
         ];
+        $cursos_desaprobados = $cursos->filter(function ($curso) {
+            $jaladosMasDeUnaVez = $curso->vez > 1 && $curso->semestre != config('settings')->semestre;
+            $jaladosUnaVez = $curso->vez == 1 && $curso->semestre != config('settings')->semestre && !$curso->promedio;
+            return $jaladosMasDeUnaVez || $jaladosUnaVez;
 
-        return PDF::loadView('pages.reportes.ficha_cuarta_matricula', compact('alumno', 'datos', 'cursos'))
+        });
+
+        return PDF::loadView('pages.reportes.ficha_cuarta_matricula', compact('alumno', 'datos', 'cursos', 'cursos_desaprobados'))
             ->setPaper('a4')
             ->stream('Ficha de datos de cuarta matrícula - ' . $alumno->NombreCompleto);
     }
@@ -78,6 +84,6 @@ class ReporteAlumnoController extends Controller
  * TODO
  *
  * Ficha del estudiante Titulo: Ficha de Datos Informativos del Estudiante
-* DIR Escuela, Decanos, Deir de departamento
-* 1 creidot 1 teoria y 1 credito = 2 practica
+ * DIR Escuela, Decanos, Deir de departamento
+ * 1 creidot 1 teoria y 1 credito = 2 practica
  */

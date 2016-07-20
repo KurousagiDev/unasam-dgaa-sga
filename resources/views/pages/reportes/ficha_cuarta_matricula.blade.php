@@ -38,9 +38,17 @@
             }
         }
 
-        thead { display: table-header-group }
-        tfoot { display: table-row-group }
-        tr { page-break-inside: avoid }
+        thead {
+            display: table-header-group
+        }
+
+        tfoot {
+            display: table-row-group
+        }
+
+        tr {
+            page-break-inside: avoid
+        }
     </style>
 </head>
 <body style="font-size: 8px">
@@ -55,6 +63,37 @@
                 <br>
                 <b>Vicerrectorado Académico</b>
                 <br>
+                <?php
+                $ciclo = 'I     ';
+                $contador = 0;
+                $total = 0;
+                $totalCreditos = 0;
+                $totalCreditosSemestre = 0;
+                $totalCredObligatorios = 0;
+                $totalCredElectivos = 0;
+                $totalCredObligatoriosAprob = 0;
+                $totalCredElectivosAprob = 0;
+                $promedioSemestreAnterior = 0;
+                $promedioAcumulado = 0;
+                ?>
+                @foreach($cursos as $curso)
+                    {{--!Quitar PHP--}}
+                    <?php
+                    $contador++;
+                    if ($curso->promedio >= 11) {
+                        if ($curso->tipocurso != 'O')
+                            $totalCredElectivosAprob += $curso->numerocreditos;
+                        else
+                            $totalCredObligatoriosAprob += $curso->numerocreditos;
+                    }
+                    if ($contador == 1) {
+                        $ciclo = $curso->ciclo;
+                        $totalCredObligatorios = $curso->creditosobligatoriosx;
+                        $totalCredElectivos = $curso->creditoselectivosx;
+                        $promedioSemestreAnterior = $curso->promediosemestreanterior;
+                        $promedioAcumulado = $curso->promediogeneral;
+                    } ?>
+                @endforeach
             </h5>
         </div>
     </div>
@@ -107,91 +146,115 @@
     </div>
     <div class="row">
         <div class="col-xs-4">
-            <p><span class="text-bold">Número de cursos desaprobados en su currícula actual: </span>{{$datos->cursos_desaprobados}}</p>
+            <p>
+                <span class="text-bold">Número de cursos desaprobados en su currícula actual: </span>{{$datos->cursos_desaprobados}}
+            </p>
         </div>
         <div class="col-xs-4">
-            <p><span class="text-bold">Número de cursos desaprobados a lo largo de su carrera: </span>{{$datos->cursos_desaprobados_total}}</p>
+            <p>
+                <span class="text-bold">Número de cursos desaprobados a lo largo de su carrera: </span>{{$datos->cursos_desaprobados_total}}
+            </p>
         </div>
         <div class="col-xs-4">
-            <p><span class="text-bold">Número de veces totales que ha desaprobado: </span>{{$datos->veces_desaprobado}}</p>
+            <p><span class="text-bold">Número de veces totales que ha desaprobado: </span>{{$datos->veces_desaprobado}}
+            </p>
+        </div>
+    </div>
+    <div class="row">
+        <h5>Avance de su carrera: {{100*($totalCredObligatoriosAprob+$totalCredElectivosAprob)/($totalCredObligatorios+$totalCredElectivos)}}%</h5>
+    </div>
+    <div class="row">
+        <div class="col-xs-3">
+            Créditos Obligatorios Aprobados: {{$totalCredObligatoriosAprob}}
+        </div>
+        <div class="col-xs-3">
+            Créditos Electivos Aprobados: {{$totalCredElectivosAprob}}
+        </div>
+        <div class="col-xs-3">
+            Créditos Obligatorios Totales: {{$totalCredObligatorios}}
+        </div>
+        <div class="col-xs-3">
+            Créditos Electivos Totales: {{$totalCredElectivos}}
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-xs-12">
+            <div class="progress progress-md">
+                <div style="{{'width:'. 100*($totalCredObligatoriosAprob+$totalCredElectivosAprob)/($totalCredObligatorios+$totalCredElectivos)}}%"
+                     class="progress-bar progress-bar-success active"></div>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-xs-4">
+            <p><span class="text-bold">Total de cursos: </span>{{$cursos->count()}}</p>
+        </div>
+        <div class="col-xs-4">
+            <p>
+                <span class="text-bold">Créditos aprobados: </span>{{$totalCredObligatoriosAprob + $totalCredElectivosAprob}}
+            </p>
+        </div>
+        <div class="col-xs-4">
+            <p><span class="text-bold">Promedio ponderado acumulado: </span>{{$promedioAcumulado}}</p>
         </div>
     </div>
     <div class="row">
         <table class="table table-bordered">
             <thead>
-                <tr>
-                    <th>CODIGO</th>
-                    <th>NOMBRE DE LA ASIGNATURA</th>
-                    <th>Tipo</th>
-                    <th>Cre.</th>
-                    <th>Vez</th>
-                    <th>Con</th>
-                    <th>Sem</th>
-                    <th>Prom</th>
-                    <th>TA</th>
-                </tr>   
-            </thead>    
+            <tr>
+                <th>CODIGO</th>
+                <th>NOMBRE DE LA ASIGNATURA</th>
+                <th>Tipo</th>
+                <th>Cre.</th>
+                <th>Vez</th>
+                <th>Con</th>
+                <th>Sem</th>
+                <th>Prom</th>
+                <th>TA</th>
+            </tr>
+            </thead>
             <tbody>
-                <?php
-                        $ciclo = 'I     ';
-                        $contador = 0;
-                        $total = 0;
-                        $totalCreditos = 0;
-                        $totalCreditosSemestre = 0;
-                        $totalCredObligatorios = 0;
-                        $totalCredElectivos = 0;
-                        $totalCredObligatoriosAprob = 0;
-                        $totalCredElectivosAprob = 0;
-                        $promedioSemestreAnterior = 0;
-                        $promedioAcumulado = 0;
-                        ?>
-                        {{--Quitar PHP!--}}
-                        @foreach($cursos as $curso)
-                            {{--!Quitar PHP--}}
-                            <?php
-                            $contador++;
-                            if ($curso->promedio >= 11) {
-                                if ($curso->tipocurso != 'O')
-                                    $totalCredElectivosAprob += $curso->numerocreditos;
-                                else
-                                    $totalCredObligatoriosAprob += $curso->numerocreditos;
-                            }
-                            if ($contador == 1) {
-                                $ciclo = $curso->ciclo;
-                                $totalCredObligatorios = $curso->creditosobligatoriosx;
-                                $totalCredElectivos = $curso->creditoselectivosx;
-                                $promedioSemestreAnterior = $curso->promediosemestreanterior;
-                                $promedioAcumulado = $curso->promediogeneral;
-                            } ?>
 
-                            @if ($ciclo != $curso->ciclo)
-                                <?php $ciclo = $curso->ciclo ?>
-                                {{--Quitar PHP!--}}
-                                <tr>
-                                    <td></td>
-                                    <td></td>
-                                    <td></td>
-                                    <td></td>
-                                    <td></td>
-                                    <td></td>
-                                    <td></td>
-                                    <td></td>
-                                    <td></td>
-                                </tr>
-                            @endif
-                            <tr>
-                                <td style="padding-bottom: 0px;padding-top: 0px;">{{$curso->curso}}</td>
-                                <td style="padding-bottom: 0px;padding-top: 0px;">{{$curso->nombre}}</td>
-                                <td style="padding-bottom: 0px;padding-top: 0px;">{{$curso->tipocurso}}</td>
-                                <td style="padding-bottom: 0px;padding-top: 0px;">{{$curso->numerocreditos}}</td>
-                                <td style="padding-bottom: 0px;padding-top: 0px;">{{$curso->vez}}</td>
-                                <td style="padding-bottom: 0px;padding-top: 0px;">{{$curso->condicion}}</td>
-                                <td style="padding-bottom: 0px;padding-top: 0px;">{{$curso->semestre}}</td>
-                                <td style="padding-bottom: 0px;padding-top: 0px;">{{$curso->promedio}}</td>
-                                <td style="padding-bottom: 0px;padding-top: 0px;">{{$curso->tipoaprobado}}</td>
-                            </tr>
-                        @endforeach
-            </tbody>        
+            {{--Quitar PHP!--}}
+            @foreach($cursos_desaprobados as $curso)
+                {{--!Quitar PHP--}}
+                <?php
+                $contador++;
+                if ($curso->promedio >= 11) {
+                    if ($curso->tipocurso != 'O')
+                        $totalCredElectivosAprob += $curso->numerocreditos;
+                    else
+                        $totalCredObligatoriosAprob += $curso->numerocreditos;
+                }
+                if ($contador == 1) {
+                    $ciclo = $curso->ciclo;
+                    $totalCredObligatorios = $curso->creditosobligatoriosx;
+                    $totalCredElectivos = $curso->creditoselectivosx;
+                    $promedioSemestreAnterior = $curso->promediosemestreanterior;
+                    $promedioAcumulado = $curso->promediogeneral;
+                } ?>
+
+                @if ($ciclo != $curso->ciclo)
+                    <?php $ciclo = $curso->ciclo ?>
+                    {{--Quitar PHP!--}}
+                    <tr class="bg-gray">
+                        <td style="padding-bottom: 2px; padding-top: 2px">Ciclo</td>
+                        <td style="padding-bottom: 2px; padding-top: 2px">{{$ciclo}}</td>
+                    </tr>
+                @endif
+                <tr>
+                    <td style="padding-bottom: 0px;padding-top: 0px;">{{$curso->curso}}</td>
+                    <td style="padding-bottom: 0px;padding-top: 0px;">{{$curso->nombre}}</td>
+                    <td style="padding-bottom: 0px;padding-top: 0px;">{{$curso->tipocurso}}</td>
+                    <td style="padding-bottom: 0px;padding-top: 0px;">{{$curso->numerocreditos}}</td>
+                    <td style="padding-bottom: 0px;padding-top: 0px;">{{$curso->vez}}</td>
+                    <td style="padding-bottom: 0px;padding-top: 0px;">{{$curso->condicion}}</td>
+                    <td style="padding-bottom: 0px;padding-top: 0px;">{{$curso->semestre}}</td>
+                    <td style="padding-bottom: 0px;padding-top: 0px;">{{$curso->promedio}}</td>
+                    <td style="padding-bottom: 0px;padding-top: 0px;">{{$curso->tipoaprobado}}</td>
+                </tr>
+            @endforeach
+            </tbody>
         </table>
     </div>
 </div>
