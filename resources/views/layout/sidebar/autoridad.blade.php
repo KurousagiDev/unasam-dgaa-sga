@@ -7,6 +7,14 @@
            </span>
         </a>
     </li>
+    <li id="tercera">
+        <a href="{{route('report.terceravez')}}">
+            <i class="fa fa-briefcase"></i>
+           <span class="menu-title">
+              <strong>Alumnos desaprobados por número de veces</strong>
+           </span>
+        </a>
+    </li>
 @endif
 @if (user()->nivel == 3)
     <li id="tercera">

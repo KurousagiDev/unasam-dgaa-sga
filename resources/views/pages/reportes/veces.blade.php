@@ -9,23 +9,30 @@
     <div class="row">
         <div class="panel panel-primary panel-bordered-primary" id="app">
             <div class="panel-heading">
-                <h3 class="panel-title">Alumnos matriculados por 3ra vez</h3>
+                <h3 class="panel-title">Reporte de Alumnos Desaprobados por Número de Veces</h3>
             </div>
             <div class="panel-body">
                 <div class="row">
-                    <div class="col-md-12">
+                    <div class="col-md-6">
                         <div class="form-group">
                             <input type="hidden" id="escuelas" value="{{$escuelas}}">
-                            <label for="escuela" class="control-label">Semestre: </label>
-                            <select class="form-control" id="escuela" v-model="escuela"
-                                    v-on:change="getAlumnos(escuela)">
-                                <option value="@{{ escuela.id }}"
-                                        v-for="(index, escuela) in escuelas">@{{ escuela.nombre }}</option>
+                            <label for="escuela" class="control-label">Escuela: </label>
+                            <select class="form-control" id="escuela" v-model="escuela">
+                                <option :value="escuela.id"
+                                        v-for="(index, escuela) in escuelas | orderBy 'nombre'">@{{ escuela.nombre }}</option>
                             </select>
-
                         </div>
                     </div>
-
+                    <div class="col-md-4">
+                        <label for="veces" class="control-label">Número de veces</label>
+                        <select class="form-control" id="veces" v-model="vez">
+                            <option :value="vez" v-for="vez in veces">@{{ vez }}</option>
+                        </select>
+                    </div>
+                    <div class="col-md-2">
+                        <label>&nbsp;</label><br>
+                        <button class="btn btn-primary btn-labeled fa fa-search" v-on:click="getAlumnos()">Buscar</button>
+                    </div>
                 </div>
                 <div class="row">
                     <div class="col-md-12">
@@ -48,11 +55,13 @@
                                 <td>@{{ alumno.curso }}</td>
                                 <td>@{{ alumno.veces }}</td>
                                 <td>
-                                    <a :href="'/alumno/'+alumno.alumno" class="btn btn-xs btn-labeled btn-mint fa fa-external-link">Ver datos</a>
+                                    <a :href="'/alumno/'+alumno.alumno+'/reporte/cuartamatricula'"
+                                       class="btn btn-xs btn-labeled btn-mint fa fa-external-link">Ver datos</a>
                                 </td>
                             </tr>
                             </tbody>
                         </table>
+                        <h3 class="text-danger" v-if="alumnos.length == 0 && consultado">No se encontraron datos para su consulta</h3>
                     </div>
                 </div>
             </div>
@@ -65,18 +74,26 @@
             el: '#app',
             data: {
                 escuelas: [],
-                alumnos: []
+                alumnos: [],
+                escuela: '',
+                vez: 4,
+                veces: [2, 3, 4],
+                consultado: false
             },
             ready: function () {
                 this.escuelas = JSON.parse($("#escuelas").val());
                 $("#escuelas").remove();
+
+                this.escuela = this.escuelas[0].id;
             },
             methods: {
-                getAlumnos: function (escuela) {
-                    this.$http.get('/terceravez', {
-                        escuela: escuela
+                getAlumnos: function () {
+                    this.$http.get('/desaprobados', {
+                        escuela: this.escuela,
+                        veces: this.vez
                     }).then(function (response) {
-                        this.alumnos = response.data.alumnos
+                        this.alumnos = response.data.alumnos;
+                        this.consultado = true;
                     });
                 }
             }
