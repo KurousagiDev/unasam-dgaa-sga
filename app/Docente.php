@@ -70,7 +70,7 @@ class Docente extends Model
 
     public function departamento()
     {
-        return $this->belongsTo(\App\DepartamentoAcademico::class, 'departamento_academico', 'DepartamentoAcademico');
+        return $this->belongsTo(\App\DepartamentoAcademico::class, 'departamento_academico', 'id');
     }
 
     public function scopeTieneficha($query, $trabajador)

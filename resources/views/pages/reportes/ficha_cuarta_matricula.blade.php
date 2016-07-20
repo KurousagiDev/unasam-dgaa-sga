@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html>
+<head>
+    {{-- <link href="css/bootstrap.min.css" rel="stylesheet"> --}}
+    <title>{{$alumno->NombreCompleto . ' - Ficha de cuarta matrícula'}}</title>
+    <style>
+        <?php include(public_path() . '/css/main.css');?>
+        <?php include(public_path() . '/css/bootstrap.css');?>
+    </style>
+    <style>
+        @media print {
+            table {
+                page-break-inside: avoid;
+                page-break-after: auto
+            }
+
+            tr {
+                page-break-inside: avoid;
+                page-break-after: auto
+            }
+
+            th {
+                page-break-inside: avoid;
+                page-break-after: auto
+            }
+
+            td {
+                page-break-inside: avoid;
+                page-break-after: auto
+            }
+
+            thead {
+                display: table-header-group
+            }
+
+            tfoot {
+                display: table-footer-group
+            }
+        }
+
+        thead { display: table-header-group }
+        tfoot { display: table-row-group }
+        tr { page-break-inside: avoid }
+    </style>
+</head>
+<body style="font-size: 8px">
+<div class="container" style="color: #0a0b0e">
+    <div class="row">
+        <div class="col-xs-12">
+            <h5 class="text-center">
+                <img src="{{ public_path() .'/images/unasam-logo-sm.jpg'}}" width="50px" height="50px" alt="Unasam"
+                     style="float: left;">
+                UNIVERSIDAD NACIONAL "SANTIAGO ANTÚNEZ DE MAYOLO" <br>
+                Una Nueva Universidad Para el Desarrollo
+                <br>
+                <b>Vicerrectorado Académico</b>
+                <br>
+            </h5>
+        </div>
+    </div>
+    <div class="row">
+        <h3 class="text-center">Ficha de datos de cuarta matrícula del alumno</h3>
+    </div>
+    <div class="row" style="font-size: 9px">
+        <div class="col-xs-8">
+            <p><span class="text-bold">Usuario: </span>{{user()->NombreCompleto}}</p>
+        </div>
+        <div class="col-xs-4  pull-right">
+            <p class="text-right"><span class="text-bold">Fecha: </span>{{Carbon::now()}}</p>
+        </div>
+    </div>
+    <hr>
+    <div class="row">
+        <h4>DATOS GENERALES</h4>
+    </div>
+    <div class="row">
+        <div class="col-xs-4">
+            <p><span class="text-bold">Apellidos y nombres: </span>{{$alumno->NombreCompleto}}</p>
+        </div>
+        <div class="col-xs-4">
+            <p><span class="text-bold">Email: </span>{{$alumno->Email}}</p>
+        </div>
+        <div class="col-xs-4">
+            <p><span class="text-bold">Celular: </span>{{$alumno->Celular}} - {{$alumno->Telefono}} </p>
+        </div>
+    </div>
+    <div class="row">
+        <h4>DATOS DE MATRÍCULA</h4>
+    </div>
+    <div class="row">
+        <div class="col-xs-3">
+            <p><span class="text-bold">Primera Matrícula: </span>{{$datos->minimo}}</p>
+        </div>
+        <div class="col-xs-3">
+            <p><span class="text-bold">Última Matrícula: </span>{{$datos->maximo}}</p>
+        </div>
+        <div class="col-xs-3">
+            <p><span class="text-bold">Total de semestres: </span>{{$datos->total_semestres}}</p>
+        </div>
+        <div class="col-xs-3">
+            <p><span class="text-bold">Total de Años: </span>{{$datos->total_anios}}</p>
+        </div>
+    </div>
+
+    <div class="row">
+        <h4>RECORD ACADÉMICO</h4>
+    </div>
+    <div class="row">
+        <div class="col-xs-4">
+            <p><span class="text-bold">Número de cursos desaprobados en su currícula actual: </span>{{$datos->cursos_desaprobados}}</p>
+        </div>
+        <div class="col-xs-4">
+            <p><span class="text-bold">Número de cursos desaprobados a lo largo de su carrera: </span>{{$datos->cursos_desaprobados_total}}</p>
+        </div>
+        <div class="col-xs-4">
+            <p><span class="text-bold">Número de veces totales que ha desaprobado: </span>{{$datos->veces_desaprobado}}</p>
+        </div>
+    </div>
+    <div class="row">
+        <table class="table table-bordered">
+            <thead>
+                <tr>
+                    <th>CODIGO</th>
+                    <th>NOMBRE DE LA ASIGNATURA</th>
+                    <th>Tipo</th>
+                    <th>Cre.</th>
+                    <th>Vez</th>
+                    <th>Con</th>
+                    <th>Sem</th>
+                    <th>Prom</th>
+                    <th>TA</th>
+                </tr>   
+            </thead>    
+            <tbody>
+                <?php
+                        $ciclo = 'I     ';
+                        $contador = 0;
+                        $total = 0;
+                        $totalCreditos = 0;
+                        $totalCreditosSemestre = 0;
+                        $totalCredObligatorios = 0;
+                        $totalCredElectivos = 0;
+                        $totalCredObligatoriosAprob = 0;
+                        $totalCredElectivosAprob = 0;
+                        $promedioSemestreAnterior = 0;
+                        $promedioAcumulado = 0;
+                        ?>
+                        {{--Quitar PHP!--}}
+                        @foreach($cursos as $curso)
+                            {{--!Quitar PHP--}}
+                            <?php
+                            $contador++;
+                            if ($curso->promedio >= 11) {
+                                if ($curso->tipocurso != 'O')
+                                    $totalCredElectivosAprob += $curso->numerocreditos;
+                                else
+                                    $totalCredObligatoriosAprob += $curso->numerocreditos;
+                            }
+                            if ($contador == 1) {
+                                $ciclo = $curso->ciclo;
+                                $totalCredObligatorios = $curso->creditosobligatoriosx;
+                                $totalCredElectivos = $curso->creditoselectivosx;
+                                $promedioSemestreAnterior = $curso->promediosemestreanterior;
+                                $promedioAcumulado = $curso->promediogeneral;
+                            } ?>
+
+                            @if ($ciclo != $curso->ciclo)
+                                <?php $ciclo = $curso->ciclo ?>
+                                {{--Quitar PHP!--}}
+                                <tr>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                </tr>
+                            @endif
+                            <tr>
+                                <td style="padding-bottom: 0px;padding-top: 0px;">{{$curso->curso}}</td>
+                                <td style="padding-bottom: 0px;padding-top: 0px;">{{$curso->nombre}}</td>
+                                <td style="padding-bottom: 0px;padding-top: 0px;">{{$curso->tipocurso}}</td>
+                                <td style="padding-bottom: 0px;padding-top: 0px;">{{$curso->numerocreditos}}</td>
+                                <td style="padding-bottom: 0px;padding-top: 0px;">{{$curso->vez}}</td>
+                                <td style="padding-bottom: 0px;padding-top: 0px;">{{$curso->condicion}}</td>
+                                <td style="padding-bottom: 0px;padding-top: 0px;">{{$curso->semestre}}</td>
+                                <td style="padding-bottom: 0px;padding-top: 0px;">{{$curso->promedio}}</td>
+                                <td style="padding-bottom: 0px;padding-top: 0px;">{{$curso->tipoaprobado}}</td>
+                            </tr>
+                        @endforeach
+            </tbody>        
+        </table>
+    </div>
+</div>
+</body>
+</html>

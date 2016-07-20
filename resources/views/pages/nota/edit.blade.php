@@ -82,7 +82,7 @@
                                         <div class="form-group mar-no" v-if="detalle.tipo == 1">
                                             <input type="number" class="form-control pad-no" v-model="detalle.valor"
                                                    :value="detalle.valor >= 21?'border: solid':detalle.valor"
-                                                   :disabled="fechaPasada(detalle.modificable_hasta)"
+                                                   :disabled="fechaPasada(detalle)"
                                                    style="padding-top: 2px; padding-bottom: 2px; margin-bottom: 2px; margin-top: 2px"
                                                    :placeholder="detalle.variable" min="0" step="0.01" max="20">
                                         </div>
@@ -91,7 +91,7 @@
                                         <div class="form-group mar-no" v-if="variable.tipo == 1">
                                             <input type="number" class="form-control pad-no" v-model="variable.valor"
                                                    :value="variable.valor >= 21?'No ingresado':variable.valor"
-                                                   :disabled="fechaPasada(variable.modificable_hasta)"
+                                                   :disabled="fechaPasada(variable)"
                                                    style="padding-top: 2px; padding-bottom: 2px; margin-bottom: 2px; margin-top: 2px" width="65px"
                                                    :placeholder="variable.variable" min="0" max="20" step="0.01">
                                         </div>
@@ -149,12 +149,11 @@
                     }
                     return valor / peso;
                 },
-                fechaPasada: function (date) {
+                fechaPasada: function (variable) {
                     var current_date = new Date();
-                    var date = Date.parse(date);
-
-                    return date < current_date;
-
+                    var date = Date.parse(variable.modificable_hasta);
+                    console.log(date < current_date  || variable.modificable == 0);
+                    return (date < current_date  && variable.modificable == 0);
 
                 },
                 getPromedioFinal: function (nota) {

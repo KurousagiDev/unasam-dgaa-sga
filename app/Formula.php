@@ -4,11 +4,16 @@ namespace App;
 
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\SoftDeletes;
+
 
 class Formula extends Model
 {
+
+    use SoftDeletes;
+
     protected $fillable = [
-        'curso_programado_id', 'variable', 'peso', 'descripcion', 'tipo', 'variable_id', 'fecha_programada', 'id', 'valor','nota'
+        'curso_programado_id', 'variable', 'peso', 'descripcion', 'tipo', 'variable_id', 'fecha_programada', 'id', 'valor', 'nota'
     ];
 
     protected $hidden = [
@@ -18,6 +23,20 @@ class Formula extends Model
     protected $dates = [
         'modificable_hasta'
     ];
+
+    /**
+     * Boot.
+     * Itera softDeletes en las tablas hijo.
+     */
+    protected static function boot() {
+        parent::boot();
+
+        static::deleting(function($formula) {
+            foreach ($formula->notas()->get() as $nota) {
+                $nota->delete();
+            }
+        });
+    }
 
     public function cursoprogramado()
     {

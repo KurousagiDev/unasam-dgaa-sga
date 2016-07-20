@@ -51,6 +51,7 @@ Route::group(['middleware' => ['web', 'auth:admin,alumno']], function () {
 Route::group(['middleware' => ['web', 'auth:admin']], function () {
     Route::get('terceravez', 'ReporteEscuelaController@terceravez')->name('report.terceravez');
     Route::get('escuela/{escuela}/silabo', 'ReporteEscuelaController@silabo')->name('report.silabo');
+    Route::get('alumno/{alumno}/reporte/cuartamatricula', 'ReporteAlumnoController@cuartaMatricula')->name('report.cuartaMatricula');
 });
 
 /**
@@ -78,7 +79,8 @@ Route::group(['middleware' => ['web', 'fichadocente', 'encuesta']], function () 
     Route::resource('trabajador.silabo', 'TrabajadorSilaboController');
     Route::resource('formula', 'FormulaController');
     Route::resource('trabajador.formula', 'TrabajadorFormulaController');
-    Route::get('nota/{curso}/repair', 'NotaController@repair');
+    Route::get('nota/{curso}/repair', 'NotaController@repairSecciones');
+    Route::get('nota/{curso}/repair/alumnos', 'NotaController@repairNumeroAlumnos');
     Route::get('nota/{curso}/show2', 'NotaController@show2');
     Route::resource('nota', 'NotaController');
 });

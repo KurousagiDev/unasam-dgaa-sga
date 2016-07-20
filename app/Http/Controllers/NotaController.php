@@ -126,6 +126,10 @@ class NotaController extends Controller
     public function show($curso)
     {
         $curso_programado = CursoProgramado::find($curso);
+        $curso_programado = $this->compararNumeroAlumnos($curso_programado);
+        if (!$curso_programado->correcto) {
+            $this->reparaAlumnos($curso_programado);
+        }
 
         $formulas = Formula::where('curso_programado_id', $curso)->lists('id');
         $notas_bd = Nota::whereIn('formula_id', $formulas)->get();
@@ -174,6 +178,12 @@ class NotaController extends Controller
         $notas_bd = Nota::whereIn('formula_id', $formulas)->get();
 
         $curso = CursoProgramado::find($cursoProgramado);
+
+        $curso = $this->compararNumeroAlumnos($curso);
+        if (!$curso->correcto) {
+            $this->reparaAlumnos($curso);
+        }
+
         $alumnos = Rendimiento::select('Alumno')->where([
             'Curso' => $curso->Curso, 'Seccion' => $curso->Seccion, 'Escuela' => $curso->Escuela, 'Curricula' => $curso->Curricula, 'Semestre' => $curso->Semestre,
             'TipoAprobado' => 'M'
@@ -187,33 +197,11 @@ class NotaController extends Controller
         });
 
         if ($notas_bd->count() == 0) {
-
-            $vars = Formula::where('curso_programado_id', $cursoProgramado)->where('tipo', 1)->get();
-
-            $inserts = [];
-            foreach ($alumnos as $alumno) {
-                foreach ($vars as $variable) {
-                    array_push($inserts, [
-                        'alumno' => $alumno->alumno,
-                        'formula_id' => $variable->id,
-                        'created_at' => Carbon::now()->toDateString(),
-                        'updated_at' => Carbon::now()->toDateString(),
-                        'valor' => 21
-                    ]);
-                }
-            }
-            Nota::insert($inserts);
-            $notas_bd = Nota::whereIn('formula_id', $formulas)->get();
-
+            $notas_bd = $this->insertNotas($cursoProgramado, $alumnos, $formulas);
         }
 
+        $notas = json_encode($this->getNotas($alumnos, $variables, $notas_bd));
 
-        $notas = $this->getNotas($alumnos, $variables, $notas_bd);
-
-        $notas = json_encode($notas);
-
-
-        //  dd(json_encode($notas));
         return view('pages.nota.edit', compact('curso', 'semestre', 'variables', 'alumnos', 'notas'));
     }
 
@@ -246,7 +234,7 @@ class NotaController extends Controller
         //
     }
 
-    public function repair($curso)
+    public function repairSecciones($curso)
     {
         $curso = CursoProgramado::find($curso);
         $alumnos = Rendimiento::select('Alumno')->where([
@@ -255,6 +243,19 @@ class NotaController extends Controller
         ])->lists('Alumno');
         $formulas = Formula::where('curso_programado_id', $curso->CursoProgramado)->lists('id');
         $notas = Nota::whereNotIn('alumno', $alumnos)->whereIn('formula_id', $formulas)->delete();
+        return redirect(route('nota.index'));
+    }
+
+    public function repairNumeroAlumnos($curso)
+    {
+        $curso = CursoProgramado::find($curso);
+        $curso = $this->compararNumeroAlumnos($curso);
+        //  return $curso;
+        if ($curso->correcto) {
+            return redirect(route('nota.index'));
+        }
+        $this->reparaAlumnos($curso);
+
         return redirect(route('nota.index'));
     }
 
@@ -287,10 +288,12 @@ class NotaController extends Controller
                 if ($variable['tipo'] == 1) {
                     $nota_bd = $notas_bd->whereLoose('formula_id', $variable['id'])->whereLoose('alumno', $nota['alumno'])->first();
                     $notas[$key]['variables'][$key2]['valor'] = $nota_bd ? $nota_bd->valor : 21;
+                    $notas[$key]['variables'][$key2]['modificable'] = $nota_bd ? $nota_bd->modificable : 0;
                 } else {
                     foreach ($variable['detalles'] as $key3 => $detalle) {
                         $nota_bd = $notas_bd->whereLoose('formula_id', $detalle['id'])->whereLoose('alumno', $nota['alumno'])->first();
                         $notas[$key]['variables'][$key2]['detalles'][$key3]['valor'] = $nota_bd ? $nota_bd->valor : 21;
+                        $notas[$key]['variables'][$key2]['detalles'][$key3]['modificable'] = $nota_bd ? $nota_bd->modificable : 0;
                         $nota_bd = 0;
                     }
                 }
@@ -310,8 +313,9 @@ class NotaController extends Controller
         foreach ($request->get('notas') as $variables) {
             foreach ($variables['variables'] as $variable) {
                 if ($variable['tipo'] == 1) {
-                    if ($variable['valor'] != '' && $vars->whereLoose('id', $variable['id'])->first()->modificable_hasta->isFuture()) {
-                        Nota::where('alumno', $variables['alumno'])->where('formula_id', $variable['id'])->update([
+                    $nota = Nota::where('alumno', $variables['alumno'])->where('formula_id', $variable['id'])->first();
+                    if ($vars->whereLoose('id', $variable['id'])->first()->modificable_hasta->isFuture() || $nota->modificable) {
+                        $nota->update([
                             'valor' => $variable['valor']
                         ]);
                         array_push($ids, $variable['id']);
@@ -319,8 +323,10 @@ class NotaController extends Controller
                 }
 
                 foreach ($variable['detalles'] as $nota) {
-                    if ($nota['valor'] != '' && $vars->whereLoose('id', $nota['id'])->first()->modificable_hasta->isFuture()) {
-                        Nota::where('alumno', $variables['alumno'])->where('formula_id', $nota['id'])->update([
+                    $detalle = Nota::where('alumno', $variables['alumno'])->where('formula_id', $nota['id'])->first();
+
+                    if ($vars->whereLoose('id', $nota['id'])->first()->modificable_hasta->isFuture() || $detalle->modificable) {
+                        $detalle->update([
                             'valor' => $nota['valor']
                         ]);
                         array_push($ids, $nota['id']);
@@ -386,9 +392,81 @@ class NotaController extends Controller
         $pdf->setOption('no-stop-slow-scripts', true);
 
         $pdf->loadView('pages.nota.show2', compact('notas', 'curso', 'escuela', 'curso_programado', 'variables'))->setPaper('a4')->setOrientation('landscape');
-        $filename = 'Notas - ' . $curso->Nombre . ' - Seccion ' . $curso_programado->Seccion .'.pdf';
+        $filename = 'Notas - ' . $curso->Nombre . ' - Seccion ' . $curso_programado->Seccion . '.pdf';
 
         return $pdf->stream($filename);
         //return view('pages.nota.show', compact('notas', 'curso', 'escuela', 'curso_programado', 'variables'));
+    }
+
+    /**
+     * @param $cursoProgramado
+     * @param $alumnos
+     * @param $formulas
+     * @return mixed
+     */
+    public function insertNotas($cursoProgramado, $alumnos, $formulas)
+    {
+        $vars = Formula::where('curso_programado_id', $cursoProgramado)->where('tipo', 1)->get();
+
+        $inserts = [];
+        foreach ($alumnos as $alumno) {
+            foreach ($vars as $variable) {
+                array_push($inserts, [
+                    'alumno' => $alumno->alumno,
+                    'formula_id' => $variable->id,
+                    'created_at' => Carbon::now()->toDateString(),
+                    'updated_at' => Carbon::now()->toDateString(),
+                    'valor' => 21
+                ]);
+            }
+        }
+        Nota::insert($inserts);
+        $notas_bd = Nota::whereIn('formula_id', $formulas)->get();
+        return $notas_bd;
+    }
+
+    private function compararNumeroAlumnos($curso)
+    {
+        $alumnosMatriculados = Rendimiento::select('Alumno')->where([
+            'Curso' => $curso->Curso, 'Seccion' => $curso->Seccion, 'Escuela' => $curso->Escuela, 'Curricula' => $curso->Curricula, 'Semestre' => $curso->Semestre,
+            'TipoAprobado' => 'M'
+        ])->orderBy('Alumno')->lists('Alumno');
+        $formulas = Formula::where('curso_programado_id', $curso->CursoProgramado)->lists('id');
+
+        $alumnosConNotas = Nota::whereIn('alumno', $alumnosMatriculados)->whereIn('formula_id', $formulas)->select('alumno')
+            ->distinct()->orderBy('alumno')->lists('alumno');
+
+        $curso->alumnos_matriculados = $alumnosMatriculados;
+        $curso->alumnos_con_notas = $alumnosConNotas;
+        $curso->correcto = $alumnosConNotas == $alumnosMatriculados;
+
+        return $curso;
+    }
+
+    private function reparaAlumnos($curso)
+    {
+        $formulas = Formula::where('curso_programado_id', $curso->CursoProgramado)->lists('id');
+
+        $alumnosMatriculados = $curso->alumnos_matriculados->toArray();
+        $alumnosConNotas = $curso->alumnos_con_notas->toArray();
+        $alumnosMatriculadosSinNotas = array_diff($alumnosMatriculados, $alumnosConNotas);
+        $alumnosNoMatriculados = array_diff($alumnosConNotas, $alumnosMatriculados);
+
+        Nota::whereIn('formula_id', $formulas)->whereIn('alumno', $alumnosNoMatriculados)->delete();
+
+        $notas = [];
+        foreach ($formulas as $formula) {
+            foreach ($alumnosMatriculados as $alumno) {
+                array_push($notas, [
+                    'valor' => 21,
+                    'alumno' => $alumno,
+                    'formula_id' => $formula,
+                    'created_at' => Carbon::now()->toDateString(),
+                    'updated_at' => Carbon::now()->toDateString(),
+                    'modificable' => true
+                ]);
+            }
+        }
+        Nota::insert($notas);
     }
 }
