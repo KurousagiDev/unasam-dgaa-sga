@@ -210,7 +210,7 @@
                 <th>Con</th>
                 <th>Sem</th>
                 <th>Prom</th>
-                <th>TA</th>
+                <th>Mas de 3 veces</th>
             </tr>
             </thead>
             <tbody>
@@ -251,7 +251,7 @@
                     <td style="padding-bottom: 0px;padding-top: 0px;">{{$curso->condicion}}</td>
                     <td style="padding-bottom: 0px;padding-top: 0px;">{{$curso->semestre}}</td>
                     <td style="padding-bottom: 0px;padding-top: 0px;">{{$curso->promedio}}</td>
-                    <td style="padding-bottom: 0px;padding-top: 0px;">{{$curso->tipoaprobado}}</td>
+                    <td style="padding-bottom: 0px;padding-top: 0px;">{{$curso->vez>5?'Sí':'No'}}</td>
                 </tr>
             @endforeach
             </tbody>

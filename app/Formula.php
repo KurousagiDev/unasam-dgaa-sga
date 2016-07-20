@@ -24,6 +24,10 @@ class Formula extends Model
         'modificable_hasta'
     ];
 
+    protected $casts = [
+        'modificado' => 'boolean'
+    ];
+
     /**
      * Boot.
      * Itera softDeletes en las tablas hijo.

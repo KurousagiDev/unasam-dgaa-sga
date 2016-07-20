@@ -19,8 +19,8 @@
         </div>
         <div class="panel-body">
             <h4>
-                La edición de fórmulas será cerrada el 27/05/2016 {{Carbon::setLocale('es')}}
-                ({{ Carbon::parse('2016-05-27 23:59:59')->diffForHumans()}})
+                La edición de fórmulas será cerrada el 25/07/2016 {{Carbon::setLocale('es')}}
+                ({{ Carbon::parse('2016-07-25 23:59:59')->diffForHumans()}})
             </h4>
             <input type="hidden" id="curso" value="{{$curso}}">
 
@@ -42,9 +42,10 @@
                             <tr class="text-bold">
                                 <td width="10%">Variable</td>
                                 <td width="30%">Descripción</td>
-                                <td width="20%">Peso</td>
-                                <td width="25%">Fecha</td>
+                                <td width="10%">Peso</td>
+                                <td width="20%">Fecha</td>
                                 <td width="15%">Control</td>
+                                <td width="15%">Estado</td>
                             </tr>
                             </thead>
                             <tbody>
@@ -83,17 +84,31 @@
                                     <td>
                                         <button data-original-title="Guardar variable" data-toggle="tooltip"
                                                 v-on:click.prevent="saveCriterio(variable, 0, 0)" v-if="!variable.id"
-                                                class="add-tooltip btn btn-icon btn-default btn-hover-pink fa fa-check">
+                                                class="add-tooltip btn btn-icon btn-default btn-hover-success fa fa-check">
                                         </button>
-                                        <button data-original-title="Eliminar" data-toggle="tooltip"
-                                                v-on:click.prevent="destroy(variable)"
-                                                class="add-tooltip btn btn-icon btn-default btn-hover-danger fa fa-remove">
+                                        <button data-original-title="Actualizar variable" data-toggle="tooltip"
+                                                v-on:click.prevent="updateVariable(variable)" v-if="variable.id"
+                                                class="add-tooltip btn btn-icon btn-default btn-hover-info fa fa-refresh">
+                                        </button>
+                                        <button data-original-title="Convertir en Detalles" data-toggle="tooltip"
+                                                v-if="variable.modificado && variable.tipo == 1"
+                                                v-on:click.prevent=""
+                                                class="add-tooltip btn btn-icon btn-default btn-hover-mint fa fa-arrow-circle-down">
                                         </button>
                                         <button data-original-title="Ver detalles" data-toggle="tooltip"
+                                                v-if="!variable.modificado && variable.tipo == 1"
                                                 v-on:click.prevent="toggleDetalles(variable)"
                                                 class="add-tooltip btn btn-default btn-hover-primary btn-icon fa fa-list"
                                                 :class="{'btn-default' : !variable.visible, 'btn-info' : variable.visible, 'btn-success': !variable.visible && variable.detalles.length > 0}">
                                         </button>
+                                        <button data-original-title="Convertir en Detalles" data-toggle="tooltip"
+                                                v-if="!variable.id"
+                                                v-on:click.prevent="destroy(variable)"
+                                                class="add-tooltip btn btn-icon btn-default btn-hover-danger fa fa-close">
+                                        </button>
+                                    </td>
+                                    <td>
+                                        <span class="label" :class="variable.class || 'label-success'">@{{ variable.estado || 'Guardado'}}</span>
                                     </td>
                                 </tr>
                                 <tr class="bg-primary mar-no pad-no" v-show="variable.visible">
@@ -204,6 +219,25 @@
                 }, 500);
             },
             methods: {
+                updateVariable: function (variable) {
+                    var self = this;
+                    if (variable.id) {
+                        bootbox.confirm("¿Modificar los datos de esta variable?", function (result) {
+                            if (result) {
+                                self.$http.patch('/formula/' + variable.id, {
+                                    variable: variable
+                                }).then(function (response) {
+                                    self.notify('success', 'Variable Modificada', response.data.message);
+                                }).catch(function () {
+                                    self.notify('danger', 'Error', 'No se pudo eliminar');
+                                });
+                            }
+                            else {
+                                self.notify('warning', 'No guardado', 'Cancelado');
+                            }
+                        });
+                    }
+                },
                 destroy: function (variable) {
                     var self = this;
                     if (variable.id) {
@@ -225,26 +259,6 @@
 
                     this.curso.variables.$remove(variable);
                 },
-                destroyDetalle: function (variable, detalle) {
-                    var self = this;
-                    if (detalle.id) {
-                        bootbox.confirm("¿Confirma eliminar este criterio y todas las notas asignadas a este?", function (result) {
-                            if (result) {
-                                self.$http.delete('/formula/' + detalle.id).then(function (response) {
-                                    variable.$remove(detalle);
-                                    self.notify('success', 'Eliminado', response.data.message);
-                                }).catch(function () {
-                                    self.notify('danger', 'Error', 'No se pudo eliminar');
-                                });
-                            }
-                            else {
-                                self.notify('warning', 'No guardado', 'Cancelado');
-                            }
-                        });
-                        return;
-                    }
-                    variable.$remove(detalle);
-                },
                 addDetalle: function (variable) {
                     variable.detalles.push({
                         variable: '', descripcion: '', peso: 1
@@ -262,7 +276,7 @@
                 addCriterio: function () {
                     this.curso.variables.push({
                         variable: '', descripcion: '', peso: 1,
-                        detalles: [], visible: false
+                        detalles: [], visible: false, estado: 'No guardado', class: 'label-danger'
                     });
                     setTimeout(function () {
                         $(".datepicker").datepicker();
