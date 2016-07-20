@@ -17,6 +17,10 @@
                 <h3 class="panel-title">Encuesta</h3>
             </div>
             <div class="panel-body">
+                <div class="row">
+                    <h5>Por favor complete la encuesta, si ya lo hizo, active el botón "Declaro haber comlpetado la
+                        encuesta al final de la página. Gracias</h5>
+                </div>
                 <form action="{{route('encuesta.store')}}" method="POST">
                     {{csrf_field()}}
                     <div class="col-md-12">
