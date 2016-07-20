@@ -26,9 +26,9 @@
                             <tbody>
                             @foreach($silabos as $silabo)
                                 <tr>
-                                    <td>{{ $silabo->curso_programado->Curso}}</td>
-                                    <td>{{ $silabo->curso_programado->datoscurso->Nombre}}</td>
-                                    <td>{{ $silabo->curso_programado->Nombredocente}}</td>
+                                    <td>{{ $silabo->curso_programado?$silabo->curso_programado->Curso:''}}</td>
+                                    <td>{{ $silabo->curso_programado?$silabo->curso_programado->datoscurso->Nombre:''}}</td>
+                                    <td>{{ $silabo->curso_programado?$silabo->curso_programado->Nombredocente:''}}</td>
                                 </tr>
                             @endforeach
                             </tbody>
