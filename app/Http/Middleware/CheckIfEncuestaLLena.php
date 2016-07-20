@@ -1,0 +1,32 @@
+<?php
+
+namespace App\Http\Middleware;
+
+use App\Docente;
+use App\Encuesta;
+use Closure;
+
+class CheckIfEncuestaLlena
+{
+    /**
+     * Handle an incoming request.
+     *
+     * @param  \Illuminate\Http\Request $request
+     * @param  \Closure $next
+     * @return mixed
+     */
+    public function handle($request, Closure $next)
+    {
+        if (guard() == 'docente') {
+            if (Encuesta::where('user', user()->Trabajador)->get()->isEmpty()) {
+                return redirect(route('encuesta.index'));
+            }
+        }
+        if (guard() == 'admin') {
+            if (Encuesta::where('user', user()->id)->get()->isEmpty()) {
+                return redirect(route('encuesta.index'));
+            }
+        }
+        return $next($request);
+    }
+}
