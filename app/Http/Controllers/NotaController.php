@@ -326,10 +326,14 @@ class NotaController extends Controller
                     $detalle = Nota::where('alumno', $variables['alumno'])->where('formula_id', $nota['id'])->first();
 
                     if ($vars->whereLoose('id', $nota['id'])->first()->modificable_hasta->isFuture() || $detalle->modificable) {
-                        $detalle->update([
-                            'valor' => $nota['valor']
-                        ]);
-                        array_push($ids, $nota['id']);
+                        if ($detalle){
+                            $detalle->update([
+                                'valor' => $nota['valor']
+                            ]);
+                            array_push($ids, $nota['id']);
+                        }
+
+
                     }
                 }
             }
