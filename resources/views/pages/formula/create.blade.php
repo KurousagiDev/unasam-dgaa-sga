@@ -76,11 +76,12 @@
                                 </button>
                                 <br>
                                 <br>
-                               {{--<p v-if="!curso.nuevo" class="text-danger">Volver a guardar una fórmula ya guardada <b>eliminará todas las notas ya ingresadas.</b> La modificación de fórmulas se habilitará a partir del día 29/06/2016</p>
-                              --}}
-                                <p v-if="curso.nuevo" class="text-red">Asegurese que su fórmula ingresada sea la correcta. <br>La fórmula ingresada no podrá ser modificada por un tiempo.</p>
-                                {{-- <a :href="'/formula/' + curso.curso_programado_id + '/edit'"
-                                    class="btn btn-mint btn-labeled fa fa-edit" v-if="!curso.nuevo">Modificar</a> --}}
+                                {{--<p v-if="!curso.nuevo" class="text-danger">Volver a guardar una fórmula ya guardada <b>eliminará todas las notas ya ingresadas.</b> La modificación de fórmulas se habilitará a partir del día 29/06/2016</p>
+                               --}}
+                                <p v-if="curso.nuevo" class="text-red">Asegurese que su fórmula ingresada sea la
+                                    correcta. <br>La fórmula ingresada no podrá ser modificada por un tiempo.</p>
+                                <a :href="'/formula/' + curso.curso_programado_id + '/edit'"
+                                   class="btn btn-mint btn-labeled fa fa-edit" v-if="!curso.nuevo">Modificar</a>
                             </div>
                         </div>
                     </div>
