@@ -197,7 +197,7 @@ class FormulaController extends Controller
                 'modificable_hasta' => Carbon::createFromFormat('d/m/Y', $variable['fecha_programada'])->addDays(10)->toDateString(),
                 'variable_id' => $request->get('padre')
             ]);
-            Formula::find($request->get('padre'))->update([
+            Formula::where('id',($request->get('padre')))->first()->update([
                 'tipo' => 0
             ]);
             $inserts = [];
