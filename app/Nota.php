@@ -3,10 +3,11 @@
 namespace App;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Nota extends Model
 {
-    //protected $table = 'notas2';
+    use SoftDeletes;
 
     protected $fillable = [
         'alumno', 'valor', 'formula_id', 'curso_programado_id', 'modificado', 'modificable_hasta'

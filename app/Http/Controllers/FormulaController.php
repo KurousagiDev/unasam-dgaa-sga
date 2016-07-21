@@ -223,6 +223,19 @@ class FormulaController extends Controller
                 'variable_id' => 0
             ]);
 
+            if (count($variable['detalles']) == 0){
+                $inserts = [];
+                foreach ($alumnos as $alumno) {
+                    array_push($inserts, [
+                        'alumno' => $alumno,
+                        'formula_id' => $var->id,
+                        'created_at' => Carbon::now()->toDateString(),
+                        'updated_at' => Carbon::now()->toDateString(),
+                        'valor' => 21
+                    ]);
+                }
+                Nota::insert($inserts);
+            }
             $peso = 0;
             foreach ($variable['detalles'] as $detalle) {
                 $peso = $peso + $detalle['peso'];
