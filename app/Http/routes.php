@@ -77,6 +77,7 @@ Route::group(['middleware' => ['web']], function () {
 Route::group(['middleware' => ['web', 'fichadocente', 'encuesta']], function () {
     Route::resource('silabo', 'SilaboController');
     Route::resource('trabajador.silabo', 'TrabajadorSilaboController');
+    Route::post('formula/{formula}/criterio', 'FormulaController@guardarCriterio');
     Route::resource('formula', 'FormulaController');
     Route::resource('trabajador.formula', 'TrabajadorFormulaController');
     Route::get('nota/{curso}/repair', 'NotaController@repairSecciones');
