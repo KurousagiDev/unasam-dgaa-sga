@@ -101,7 +101,7 @@
                                                 class="add-tooltip btn btn-icon btn-default btn-hover-danger fa fa-close">
                                         </button>
                                         <button data-original-title="Ver detalles" data-toggle="tooltip"
-                                                v-if="!variable.modificado && variable.tipo != 1"
+                                                v-if="!(variable.modificado && variable.tipo == 1)"
                                                 v-on:click.prevent="toggleDetalles(variable)"
                                                 class="add-tooltip btn btn-default btn-hover-primary btn-icon fa fa-list"
                                                 :class="{'btn-default' : !variable.visible, 'btn-info' : variable.visible, 'btn-success': !variable.visible && variable.detalles.length > 0}">

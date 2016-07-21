@@ -197,7 +197,9 @@ class FormulaController extends Controller
                 'modificable_hasta' => Carbon::createFromFormat('d/m/Y', $variable['fecha_programada'])->addDays(10)->toDateString(),
                 'variable_id' => $request->get('padre')
             ]);
-
+            Formula::find($request->get('padre'))->update([
+                'tipo' => 0
+            ]);
             $inserts = [];
             foreach ($alumnos as $alumno) {
                 array_push($inserts, [
