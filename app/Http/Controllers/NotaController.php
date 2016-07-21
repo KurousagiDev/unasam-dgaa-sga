@@ -328,7 +328,7 @@ class NotaController extends Controller
                     if ($vars->whereLoose('id', $nota['id'])->first()->modificable_hasta->isFuture() || $detalle->modificable) {
                         if ($detalle){
                             $detalle->update([
-                                'valor' => $nota['valor']?$nota['valor']:21
+                                'valor' => isset($nota['valor'])?$nota['valor']:21
                             ]);
                             array_push($ids, $nota['id']);
                         }
