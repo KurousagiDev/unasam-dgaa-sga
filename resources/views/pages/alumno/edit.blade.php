@@ -13,7 +13,7 @@
 {{--Contenido--}}
 @section('content')
     <div class="row">
-        <div class="col-md-6">
+        <div class="col-md-4">
             <div class="panel panel-bordered-primary panel-primary" id="app">
                 <div class="panel-heading">
                     <h3 class="panel-title">{{$alumno->NombreCompleto}}</h3>

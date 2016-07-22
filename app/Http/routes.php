@@ -35,6 +35,7 @@ Route::group(['middleware' => ['web', 'auth:admin,docente']], function () {
  */
 
 Route::group(['middleware' => ['web', 'auth:admin,alumno']], function () {
+    Route::get('alumno/{alumno}/photo', 'AlumnoController@uploadPhoto')->name('alumno.photo');
     Route::resource('alumno', 'AlumnoController');
     Route::resource('alumno.matricula', 'MatriculaController');
 
