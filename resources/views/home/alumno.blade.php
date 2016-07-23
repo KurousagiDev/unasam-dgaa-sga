@@ -4,7 +4,7 @@
             <div class="row">
                 <div class="col-xs-8">
                     <img alt="Imagen de perfil" class="img-border-light mar-btm"
-                         src="res/fotos/{{user()->alumno}}.jpg"
+                         src="/res/fotos/{{user()->alumno}}.jpg"
                          onerror="{{'this.src="'.asset("images/av".(user()->Varon?'1':'6').".png".'"')}}"
                          width="240px" height="288px">
 

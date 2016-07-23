@@ -52,7 +52,10 @@ return [
             'driver' => 'local',
             'root' => public_path('res/silabos'),
         ],
-
+        'fotos' => [
+            'driver' => 'local',
+            'root' => public_path('res/fotos'),
+        ],
         's3' => [
             'driver' => 's3',
             'key' => 'your-key',

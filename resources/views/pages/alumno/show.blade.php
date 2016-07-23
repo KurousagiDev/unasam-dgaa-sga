@@ -13,35 +13,62 @@
 {{--Contenido--}}
 @section('content')
     <div class="row">
-        <div class="col-md-6">
-            <div class="panel panel-primary">
+        <div class="col-md-4">
+            <div class="panel panel-bordered-primary panel-primary" id="app">
                 <div class="panel-heading">
                     <h3 class="panel-title">{{$alumno->NombreCompleto}}</h3>
                 </div>
                 <div class="panel-body">
-                    <p><span class="text-bold">Nombre completo:</span>{{$alumno->NombreCompleto}}</p>
+                    <form action="{{route('alumno.update',$alumno)}}" method="POST" v-ajax complete="Datos modificados">
+                        {{method_field('PATCH')}}
+                        <div class="row">
+                            <label for="Dni" class="control-label">Dni <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" id="Dni" v-model="Dni" placeholder="Dni"
+                                   value="{{$alumno->Dni}}">
+                        </div>
 
-                    <p><span class="text-bold">Código:</span>{{$alumno->id}}</p>
-
-                    <p><span class="text-bold">Escuela:</span>{{$alumno->escuelas->Descripcion}}</p>
-
-                    <p><span class="text-bold">Curricula:</span>{{$alumno->Curricula}}</p>
-
-                    <p><span class="text-bold">Dni:</span>{{$alumno->Dni}}</p>
-
-                    <p><span class="text-bold">Direccion:</span>{{$alumno->Direccion}}</p>
-
-                    <p><span class="text-bold">Telefono:</span>{{$alumno->Telefono}}</p>
-
-                    <p><span class="text-bold">Celular:</span>{{$alumno->Celular}}</p>
-
-                    <p><span class="text-bold">Email:</span>{{$alumno->Email}}</p>
-                </div>
-                <div class="panel-footer">
-                    @if(guard()=='alumno')
-                        <a href="{{route('alumno.edit',$alumno)}}" class="btn btn-mint btn-labeled fa fa-edit">Editar
-                            información</a>
-                    @endif
+                        <div class="row">
+                            <label for="Direccion" class="control-label">Dirección <span
+                                        class="text-danger">*</span></label>
+                            <input type="text" class="form-control" id="Direccion" v-model="Direccion"
+                                   placeholder="Dirección" value="{{$alumno->Direccion}}">
+                        </div>
+                        <div class="row">
+                            <label for="Telefono" class="control-label">Teléfono <span
+                                        class="text-danger">*</span></label>
+                            <input type="numer" class="form-control" id="Telefono" v-model="Telefono"
+                                   placeholder="Teléfono" value="{{$alumno->Telefono}}">
+                        </div>
+                        <div class="row">
+                            <label for="Celular" class="control-label">Celular</label>
+                            <input type="number" class="form-control" id="Celular" v-model="Celular"
+                                   placeholder="Celular"
+                                   value="{{$alumno->Celular}}">
+                        </div>
+                        <div class="row">
+                            <label for="FechaNacimiento" class="control-label">Fecha de nacimiento: <span
+                                        class="text-danger">*</span></label>
+                            <input type="text" class="form-control" id="FechaNacimiento" v-model="FechaNacimiento"
+                                   placeholder="Fecha de nacimiento"
+                                   value="{{$alumno->FechaNacimiento}}">
+                        </div>
+                        <div class="row">
+                            <label for="Email" class="control-label">Email <span class="text-danger">*</span></label>
+                            <input type="email" class="form-control" id="Email" v-model="Email" placeholder="Email"
+                                   value="{{$alumno->Email}}">
+                        </div>
+                        <div class="row">
+                            <label for="PaginaWeb" class="control-label">Pagina Web</label>
+                            <input type="text" class="form-control" id="PaginaWeb" v-model="PaginaWeb"
+                                   placeholder="Pagina Web" value="{{$alumno->PaginaWeb}}">
+                        </div>
+                        <div class="row">
+                            <label class="control-label">&nbsp;</label><br>
+                            <button type="submit" :disabled="!visible"
+                                    class="btn btn-primary btn-labeled fa fa-floppy-o">Guardar
+                            </button>
+                        </div>
+                    </form>
                 </div>
             </div>
         </div>
@@ -49,10 +76,9 @@
 @endsection
 @section('containerclass','aside-in aside-left aside-bright')
 @section('aside')
-
     <div class="text-center pad-all">
         <div class="pad-ver">
-            <img src='{{asset("images/av".($alumno->Varon?'1':'6').".png")}}' class="img-lg img-border img-circle"
+            <img src='{{asset("res/fotos/".$alumno->alumno.".jpg")}}' class="img-lg img-border img-circle"
                  alt="Profile Picture">
         </div>
         <h4 class="text-lg text-overflow mar-no">{{ucwords(strtolower($alumno->ApellidoPaterno . ' ' .$alumno->Nombre))}}</h4>

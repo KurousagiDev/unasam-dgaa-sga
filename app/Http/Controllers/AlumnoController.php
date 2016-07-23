@@ -6,6 +6,10 @@ use Illuminate\Http\Request;
 
 use App\Http\Requests;
 use App\Alumno;
+use Illuminate\Support\Facades\File;
+use Illuminate\Support\Facades\Session;
+use Illuminate\Support\Facades\Storage;
+
 use App\Http\Controllers\Controller;
 
 class AlumnoController extends Controller
@@ -119,5 +123,12 @@ class AlumnoController extends Controller
     public function uploadPhoto(Alumno $alumno)
     {
         return view('pages.alumno.photo')->withAlumno($alumno);
+    }
+
+    public function savePhoto(Alumno $alumno, Request $request)
+    {
+        Storage::disk('fotos')->put($alumno->alumno . '.jpg', File::get($request->file('foto')));
+        Session::put('message', 'Foto subida');
+        return back();
     }
 }

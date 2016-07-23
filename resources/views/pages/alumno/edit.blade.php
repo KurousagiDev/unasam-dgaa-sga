@@ -78,7 +78,7 @@
 @section('aside')
     <div class="text-center pad-all">
         <div class="pad-ver">
-            <img src='{{asset("images/av".($alumno->Varon?'1':'6').".png")}}' class="img-lg img-border img-circle"
+            <img src='{{asset("res/fotos/".$alumno->alumno.".jpg")}}' class="img-lg img-border img-circle"
                  alt="Profile Picture">
         </div>
         <h4 class="text-lg text-overflow mar-no">{{ucwords(strtolower($alumno->ApellidoPaterno . ' ' .$alumno->Nombre))}}</h4>

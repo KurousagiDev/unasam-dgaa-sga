@@ -19,14 +19,19 @@
                     <h3 class="panel-title">Especificaciones</h3>
                 </div>
                 <div class="panel-body">
-                    <div class="row">
-                        <img src="/res/fotos/102.2502.061.jpg" alt="Loulou form Sos Chats Geneva"
-                             class="ui-draggable" id="imagen" width="240" height="280">
-                    </div>
-                    <input type="file" id="imgInp">
-                    <div class="row">
-                        <button></button>
-                    </div>
+                    <form action="{{route('alumno.photo.store', $alumno)}}" method="POST" enctype="multipart/form-data">
+                        {{csrf_field()}}
+                        <div class="row">
+                            <img src="/res/fotos/{{user()->alumno}}.jpg"
+                                 onerror="{{'this.src="'.asset("images/av".(user()->Varon?'1':'6').".png".'"')}}"
+                                 class="ui-draggable" id="image" width="240" height="280">
+                        </div>
+                        <input type="file" id="imgInp" class="btn" name="foto">
+
+                        <div class="row">
+                            <button type="submit" class="btn btn-primary btn-labeled fa fa-upload">Subir</button>
+                        </div>
+                    </form>
                 </div>
             </div>
         </div>
@@ -70,7 +75,7 @@
                 minCropBoxWidth: 240,
                 minCropBoxHeight: 288,
                 crop: function (e) {
-                                    
+
                 }
             });
 
@@ -80,16 +85,27 @@
                     var reader = new FileReader();
 
                     reader.onload = function (e) {
-                        $('#imagen').attr('src', e.target.result);
-                    }
+                        $('#image').attr('src', e.target.result);
+                    };
 
                     reader.readAsDataURL(input.files[0]);
                 }
             }
 
-            $("#imgInp").change(function(){
+            $("#imgInp").change(function () {
                 readURL(this);
             });
+
+            @if (Session::has('message'))
+                $.niftyNoty({
+                type: "success",
+                container: "floating",
+                title: "Completado",
+                message: '{{Session::get('message')}}',
+                closeBtn: true,
+                timer: 4000
+            });
+            @endif
         });
     </script>
 @endsection
