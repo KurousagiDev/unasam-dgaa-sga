@@ -16,7 +16,7 @@
         <div class="col-md-8">
             <div class="panel panel-bordered-primary panel-primary" id="app">
                 <div class="panel-heading">
-                    <h3 class="panel-title">Especificaciones</h3>
+                    <h3 class="panel-title">Subir foto</h3>
                 </div>
                 <div class="panel-body">
                     <form action="{{route('alumno.photo.store', $alumno)}}" method="POST" enctype="multipart/form-data">

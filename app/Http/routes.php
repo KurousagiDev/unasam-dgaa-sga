@@ -86,6 +86,7 @@ Route::group(['middleware' => ['web', 'fichadocente', 'encuesta']], function () 
     Route::get('nota/{curso}/repair/alumnos', 'NotaController@repairNumeroAlumnos');
     Route::get('nota/{curso}/show2', 'NotaController@show2');
     Route::resource('nota', 'NotaController');
+    Route::resource('sustitorio', 'SustitutorioController');
 });
 
 /**

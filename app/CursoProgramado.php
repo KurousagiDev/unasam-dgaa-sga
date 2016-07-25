@@ -32,12 +32,12 @@ class CursoProgramado extends Model
 
     public function escuela()
     {
-        return $this->hasOne(\App\Escuela::class, 'id', 'Escuela');
+        return $this->hasOne(Escuela::class, 'id', 'Escuela');
     }
 
     public function formulas()
     {
-        return $this->hasMany(\App\Formula::class, 'curso_programado_id', 'CursoProgramado');
+        return $this->hasMany(Formula::class, 'curso_programado_id', 'CursoProgramado');
     }
 
     public function getCursoAttribute($value)

@@ -21,11 +21,16 @@ class Nota extends Model
 
     public function formula()
     {
-        return $this->belongsTo(\App\Formula::class);
+        return $this->belongsTo(Formula::class);
+    }
+
+    public function sustitutorio()
+    {
+        return $this->hasOne(Sustitutorio::class);
     }
 
     public function alumno()
     {
-        return $this->belongsTo(\App\Alumno::class, 'alumno', 'alumno');
+        return $this->belongsTo(Alumno::class, 'alumno', 'alumno');
     }
 }

@@ -15,7 +15,8 @@ class Alumno extends Authenticatable
     public $timestamps = false;
 
     protected $visible = [
-        'id', 'NombreCompleto', 'Curricula', 'Escuela', 'escuelas', 'Direccion', 'Dni', 'Telefono', 'Celular', 'Email', 'pago'
+        'id', 'NombreCompleto', 'Curricula', 'Escuela', 'escuelas', 'Direccion',
+        'Dni', 'Telefono', 'Celular', 'Email', 'pago', 'alumno', 'aplazado', 'sustitutorio', 'variable'
     ];
 
     protected $fillable = [
@@ -35,6 +36,7 @@ class Alumno extends Authenticatable
     {
         return $this->belongsTo(\App\Escuela::class, 'Escuela');
     }
+
     public function escuela()
     {
         return $this->belongsTo(\App\Escuela::class, 'Escuela');
@@ -73,7 +75,8 @@ class Alumno extends Authenticatable
     {
         return utf8_encode($nombre);
     }
- /**
+
+    /**
      * Formatea los nombres del estudiante
      *
      * @param $nombre
@@ -147,7 +150,7 @@ class Alumno extends Authenticatable
             return $this->hasMany('App\Rendimiento', 'Alumno')
                 ->where('Escuela', $this->Escuela)
                 ->where('Semestre', $semestre)
-                ->where('TipoAprobado','M')
+                ->where('TipoAprobado', 'M')
                 ->where('Curricula', $this->Curricula);
         }
         return $this->hasMany('App\Rendimiento', 'Alumno')
@@ -171,7 +174,7 @@ class Alumno extends Authenticatable
      *
      * @return bool
      */
-    public function administrador ()
+    public function administrador()
     {
         return false;
     }
