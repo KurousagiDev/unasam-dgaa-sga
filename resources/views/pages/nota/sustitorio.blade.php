@@ -38,7 +38,7 @@
                             <div class="form-group">
                                 <select class="form-control" id="variable_sv" v-model="variable"
                                         v-on:change="updateVariables(variable)">
-                                    <option value="@{{ formula.id }}"
+                                    <option :value="formula.id"
                                             v-for="formula in formulas">@{{ formula.descripcion }}</option>
                                 </select>
                             </div>
@@ -65,7 +65,7 @@
                         <td class="pad-no">
                             <select class="form-control input-sm pad-no" id="variable_sv_sv" v-model="alumno.variable"
                                     placeholder="Variables">
-                                <option value="@{{ formula.id }}"
+                                <option :value="formula.id"
                                         v-for="formula in formulas">@{{ formula.descripcion }}</option>
                             </select>
                         </td>
@@ -94,12 +94,6 @@
                 variable: {}
             },
             ready: function () {
-                $('#curso').remove();
-                $('#alumnos').remove();
-                $('#formulas').remove();
-                $('#submitButton').niftyOverlay();
-            },
-            created: function () {
                 this.curso = JSON.parse($('#curso').val());
                 this.alumnos = JSON.parse($('#alumnos').val());
                 this.formulas = JSON.parse($('#formulas').val());
@@ -111,11 +105,21 @@
                     }
                     break;
                 }
+                $('#curso').remove();
+                $('#alumnos').remove();
+                $('#formulas').remove();
+                $('#submitButton').niftyOverlay();
+            },
+            created: function () {
+
+
             },
             methods: {
                 updateVariables: function (variable) {
+
                     for (alumno in this.alumnos) {
                         this.alumnos[alumno].variable = variable;
+                        console.log(this.alumnos[alumno].variable);
                     }
                 },
                 submit: function () {

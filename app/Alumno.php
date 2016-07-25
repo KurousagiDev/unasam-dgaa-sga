@@ -61,7 +61,8 @@ class Alumno extends Authenticatable
         'id' => 'string',
         'alumno' => 'string',
         'Activo' => 'boolean',
-        'pago' => 'boolean'
+        'pago' => 'boolean',
+        'variable' => 'integer'
     ];
 
 

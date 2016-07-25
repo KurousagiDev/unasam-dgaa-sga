@@ -54,7 +54,7 @@
                                 <br>
                                 <small>@{{ curso.nombre_curso }}</small>
                             </h4>
-                            <div class="col-md-6">
+                            <div class="col-md-12">
                                 <a :href="'nota/' + curso.curso_programado_id + '/edit'" target="_blank"
                                    class="btn btn-info btn-labeled fa fa-external-link">
                                     Ingresar notas
@@ -62,6 +62,10 @@
                                 <a :href="'nota/' + curso.curso_programado_id" target="_blank"
                                    class="btn btn-mint btn-labeled fa fa-external-link">
                                     Ver mi Preacta
+                                </a>
+                                <a :href="'sustitorio/' + curso.curso_programado_id + '/edit'" target="_blank"
+                                   class="btn btn-primary btn-labeled fa fa-external-link">
+                                    Sustiturios y aplazados
                                 </a>
                                 <br>
                                 <br>
