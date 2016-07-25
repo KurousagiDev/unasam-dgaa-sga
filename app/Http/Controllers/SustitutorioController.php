@@ -26,6 +26,7 @@ class SustitutorioController extends Controller
         //$alumnos = Sustitorio::where('curso', $curso->CursoProgramado)->get();
 
         foreach ($alumnos as $alumno) {
+            $alumno->NombreCompleto = utf8_encode($alumno->NombreCompleto);
             $notas = Nota::where('alumno', $alumno->alumno)->whereIn('formula_id', $curso->formulas->lists('id'))->get();
             $sustiturio = Sustitutorio::whereIn('nota_id', $notas->lists('id'))->first();
             if ($sustiturio) {
