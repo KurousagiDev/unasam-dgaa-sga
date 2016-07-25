@@ -21,7 +21,7 @@ class SustitutorioController extends Controller
             'Curso' => $curso->Curso, 'Seccion' => $curso->Seccion, 'Escuela' => $curso->Escuela, 'Curricula' => $curso->Curricula, 'Semestre' => $curso->Semestre,
             'TipoAprobado' => 'M'
         ])->lists('Alumno');
-        $formulas = $curso->formulas->whereLoose('tipo', '1')->whereLoose('variable_id', '!=', '0');
+        $formulas = $curso->formulas->whereLoose('tipo', '1')->whereLoose('variable_id', '0');
         $alumnos = Alumno::whereIn('Alumno', $alumnos)->orderBy('NombreCompleto')->get();
         //$alumnos = Sustitorio::where('curso', $curso->CursoProgramado)->get();
 
