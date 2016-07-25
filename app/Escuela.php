@@ -13,12 +13,12 @@ class Escuela extends Model
     ];
 
     protected $visible = [
-        'id', 'nombre'
+        'id', 'nombre', 'facultad'
     ];
 
     public function facultad()
     {
-        return $this->belongsTo(\App\Facultad::class);
+        return $this->belongsTo(Facultad::class);
     }
 
     public function getNombreAttribute($value)

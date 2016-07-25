@@ -53,3 +53,6 @@
         </div>
     </div>
 @endif
+@if(user()->administrador())
+    @include('home.admin.administrador')
+@endif

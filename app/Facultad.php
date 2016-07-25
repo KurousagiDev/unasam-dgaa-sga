@@ -13,6 +13,6 @@ class Facultad extends Model
 
     public function escuela()
     {
-        return $this->belongsTo(\App\Escuela::class);
+        return $this->hasOne(Escuela::class);
     }
 }

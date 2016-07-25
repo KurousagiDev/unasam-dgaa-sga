@@ -32,6 +32,7 @@ class Authenticate
                 return response('Unauthorized.', 401);
             } else {
                 return redirect('/landing');
+                //return abort(403);
             }
         }
 

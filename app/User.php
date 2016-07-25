@@ -72,7 +72,7 @@ class User extends Authenticatable
      */
     public function administrador()
     {
-        return $this->roles->contains('id', '15');
+        return $this->roles->contains('id', '100');
     }
 
     /**

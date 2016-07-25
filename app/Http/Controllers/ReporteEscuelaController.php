@@ -4,7 +4,9 @@ namespace App\Http\Controllers;
 
 use App\Escuela;
 use App\Formula;
+use App\Rendimiento;
 use App\Silabo;
+use App\Alumno;
 use DB;
 use Illuminate\Http\Request;
 
@@ -33,6 +35,26 @@ class ReporteEscuelaController extends Controller
             ], 200);
         }
         return view('pages.reportes.veces')->withEscuelas(user()->escuelas);
+    }
+
+    public function fotos(Request $request)
+    {
+        if ($request->wantsJson() || $request->ajax()) {
+            $escuela = $request->has('escuela') ? $request->get('escuela') : '25';
+
+            $alumnos = $this->getAlumnos($escuela);
+
+            array_map(function ($alumno) {
+                $alumno['NombreCompleto'] = utf8_encode($alumno['NombreCompleto']);
+                $alumno['Direccion'] = utf8_encode($alumno['Direccion']);
+                return $alumno;
+            }, $alumnos);
+
+            return response([
+                'alumnos' => $alumnos
+            ], 200);
+        }
+        return view('pages.admin.fotos')->withEscuelas(user()->escuelas->load('facultad'));
     }
 
     public function silabo(Escuela $escuela)
@@ -68,5 +90,20 @@ WHERE R.Semestre >= ? AND R.Promedio < 11 AND R.Escuela = ?
 GROUP BY A.NombreCompleto, R.Alumno, R.Curso, C.Nombre, R.Escuela, E.Descripcion, R.Curricula, R.Sede
 HAVING COUNT(Semestre) >= ?
 ORDER BY E.Descripcion, A.NombreCompleto', ['2015-1', sprintf("%02d", $escuela), $veces]);
+    }
+
+    /**
+     * @param $escuela
+     * @param $veces
+     * @return mixed
+     */
+    private function getAlumnos($escuela)
+    {
+        $alumnos = Rendimiento::where('Semestre', config('settings')->semestre)->where('Escuela', $escuela)
+            ->select('Alumno')->distinct()->lists('Alumno');
+
+        $alumnos = Alumno::whereIn('Alumno', $alumnos)->get()->toArray();
+      //  dd($alumnos);
+        return $alumnos;
     }
 }
