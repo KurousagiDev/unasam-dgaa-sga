@@ -67,7 +67,7 @@ Route::group(['middleware' => ['web']], function () {
 /**
  * Silabos docentes
  */
-Route::group(['middleware' => ['auth:admin,docente','web']], function () {
+Route::group(['middleware' => ['web', 'auth:admin,docente']], function () {
     Route::resource('docente', 'DocenteController');
     Route::resource('trabajador.docente', 'TrabajadorDocenteController');
 });
@@ -76,7 +76,7 @@ Route::group(['middleware' => ['auth:admin,docente','web']], function () {
  * Formulas y Notas
  */
 
-Route::group(['middleware' => ['web', 'fichadocente', 'encuesta']], function () {
+Route::group(['middleware' => ['web', 'auth:admin,docente', 'fichadocente', 'encuesta']], function () {
     Route::resource('silabo', 'SilaboController');
     Route::resource('trabajador.silabo', 'TrabajadorSilaboController');
     Route::post('formula/{formula}/criterio', 'FormulaController@guardarCriterio');
