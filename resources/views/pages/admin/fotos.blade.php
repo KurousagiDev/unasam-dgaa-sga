@@ -39,7 +39,7 @@
                                     <td>@{{ alumno.alumno }}</td>
                                     <td>@{{ alumno.NombreCompleto }}</td>
                                     <td>
-                                        <img :src="'/res/fotos/'+ alumno.alumno +'.jpg'">
+                                        <img :src="'/res/fotos/'+ alumno.alumno +'.jpg'" width="50px" height="50px">
                                     </td>
                                 </tr>
                                 </tbody>
