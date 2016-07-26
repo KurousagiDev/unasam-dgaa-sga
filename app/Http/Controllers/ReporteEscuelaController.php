@@ -17,8 +17,6 @@ class ReporteEscuelaController extends Controller
 {
     public function desaprobados(Request $request)
     {
-
-
         if ($request->wantsJson() || $request->ajax()) {
             $veces = $request->has('veces') ? $request->get('veces') : 3;
             $escuela = $request->has('escuela') ? $request->get('escuela') : '25';
@@ -38,7 +36,7 @@ class ReporteEscuelaController extends Controller
         return view('pages.reportes.veces')->withEscuelas(user()->escuelas);
     }
 
-    public function fotos_general(Request $request)
+    public function alumnos_escuela(Request $request)
     {
         if ($request->wantsJson() || $request->ajax()) {
             $escuela = $request->has('escuela') ? $request->get('escuela') : '25';
@@ -71,6 +69,18 @@ class ReporteEscuelaController extends Controller
         return view('pages.admin.fotos')->withEscuelas(user()->escuelas->load('facultad'))
             ->withSemestres($semestres);
     }
+
+    public function fotos_general(Request $request)
+    {
+        $revisado = $request->has('revisado') ? $request->get('revisado') : '0';
+        $correcto = $request->has('correcto') ? $request->get('correcto') : '0';
+//->where('foto_correcta', $correcto)
+        $alumnos = Foto::where('semestre', config('settings')->semestre)
+            ->where('revisado', $revisado)
+            ->with('alumno')->take(20)->get();
+        return view('pages.admin.fotos_general', compact('alumnos'));
+    }
+
 
     public function silabo(Escuela $escuela)
     {

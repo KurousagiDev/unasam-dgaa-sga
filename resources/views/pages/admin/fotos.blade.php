@@ -154,14 +154,15 @@
                                         <div class="col-xs-6 col-md-2">
                                             <label>&nbsp;</label><br>
                                             <button type="button" class="btn btn-danger btn-labeled fa fa-minus"
-                                                    data-dismiss="modal">
+                                                    v-on:click="aprobarFoto(alumno, false)">
                                                 Incorrecto
                                             </button>
                                         </div>
                                         <div class="col-xs-6 col-md-2">
                                             <label>&nbsp;</label><br>
                                             <button type="button" class="btn btn-info btn-labeled fa fa-check"
-                                                    data-dismiss="modal">
+                                                    v-on:click="aprobarFoto(alumno, true)">
+
                                                 Aprobar
                                             </button>
                                         </div>
@@ -288,6 +289,9 @@
                         return alumno.mensaje.length > 0;
                     }
                     return false;
+                },
+                aprobarFoto: function (alumno, estado) {
+
                 }
             }
         });

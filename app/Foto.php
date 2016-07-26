@@ -11,11 +11,17 @@ class Foto extends Model
     use SoftDeletes;
 
     protected $fillable = [
-        'tiene_foto', 'foto_correcta', 'alumno_id', 'semestre'
+        'notificar', 'foto_correcta', 'alumno_id', 'semestre', 'mensaje', 'revisado'
+    ];
+
+    protected $casts = [
+        'correcto' => 'boolean',
+        'notificar' => 'boolean',
+        'revisado' => 'boolean'
     ];
 
     public function alumno()
     {
-        return $this->belongsTo(Alumno::class, 'alumno_id', 'Alumno');
+        return $this->belongsTo(Alumno::class, 'alumno_id', 'alumno');
     }
 }

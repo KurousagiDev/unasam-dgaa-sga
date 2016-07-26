@@ -30,25 +30,27 @@
                     <a href="#" data-toggle="dropdown"
                        class="dropdown-toggle">
                         <i class="fa fa-bell fa-lg"></i>
-                        <span class="badge badge-header badge-danger"></span>
+                        <span class="badge badge-header badge-danger">{{Notifynder::entity(get_class(user()))->getNotRead(user()->getId(), 10)->count()}}</span>
                     </a>
                     {{--Menu Notificaciones--}}
                     <div class="dropdown-menu dropdown-menu-md with-arrow dropdown-menu-right">
                         <div class="pad-all bord-btm">
-                            <p class="text-lg text-muted text-thin mar-no">Tienes <> nuevas notificacion(es)</p>
+                            <p class="text-lg text-muted text-thin mar-no">Tienes {{Notifynder::entity(get_class(user()))->getNotRead(user()->getId(), 10)->count()}} nuevas notificacion(es)</p>
                         </div>
                         <div class="nano scrollable has-scrollbar" style="height: 0;">
                             <div class="nano-content" tabindex="0" style="right: -17px;">
                                 <ul class="head-list">
-                                    <li>
-                                        <a href="#">
-                                            <div class="clearfix">
-                                                <p class="pull-left"></p>
+                                    @foreach(Notifynder::entity(get_class(user()))->getNotRead(user()->getId(), 10) as $notificacion)
+                                        <li>
+                                            <a href="#">
+                                                <div class="clearfix">
+                                                    <p class="pull-left">{{$notificacion->extra->message}}</p>
 
-                                                <p class="pull-right"></p>
-                                            </div>
-                                        </a>
-                                    </li>
+                                                    <p class="pull-right">{{$notificacion->notify_body}}</p>
+                                                </div>
+                                            </a>
+                                        </li>
+                                    @endforeach
                                 </ul>
                             </div>
                             <div class="nano-pane" style="display: none;">
@@ -74,8 +76,9 @@
 									<img class="img-circle img-user media-object"
                                          src="{{asset('images/av1.png')}}" alt="Profile Picture">
 								</span>
+
                         <div class="username hidden-xs">
-                                {{utf8_encode(ucwords(strtolower(user()->NombreCompleto)))}}
+                            {{utf8_encode(ucwords(strtolower(user()->NombreCompleto)))}}
                         </div>
                     </a>
 

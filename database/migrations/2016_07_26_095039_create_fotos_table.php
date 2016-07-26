@@ -16,9 +16,10 @@ class CreateFotosTable extends Migration
             $table->increments('id');
             $table->string('alumno_id');
             $table->string('semestre')->default('2016-1');
-            $table->boolean('tiene_foto')->default(false);
+            $table->boolean('notificar')->default(false);
             $table->boolean('foto_correcta')->default(false);
             $table->boolean('revisado')->default(false);
+            $table->string('mensaje');
             $table->timestamps();
             $table->softDeletes();
         });

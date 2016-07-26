@@ -51,7 +51,8 @@ Route::group(['middleware' => ['web', 'auth:admin,alumno']], function () {
  * Reportes
  */
 Route::group(['middleware' => ['web', 'auth:admin']], function () {
-    Route::get('fotos', 'ReporteEscuelaController@fotos')->name('report.alumno.fotos');
+    Route::get('report/fotos', 'ReporteEscuelaController@fotos_general')->name('report.alumno.fotos');
+    Route::resource('foto', 'FotoController');
     Route::get('desaprobados', 'ReporteEscuelaController@desaprobados')->name('report.terceravez');
     Route::get('escuela/{escuela}/silabo', 'ReporteEscuelaController@silabo')->name('report.silabo');
     Route::get('alumno/{alumno}/reporte/cuartamatricula', 'ReporteAlumnoController@cuartaMatricula')->name('report.cuartaMatricula');

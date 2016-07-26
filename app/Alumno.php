@@ -198,4 +198,9 @@ class Alumno extends Authenticatable
         return false;
     }
 
+    public function getId ()
+    {
+        return $this->alumno;
+    }
+
 }

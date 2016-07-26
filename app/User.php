@@ -84,4 +84,9 @@ class User extends Authenticatable
     {
         return $this->roles->contains('id', '1');
     }
+
+    public function getId ()
+    {
+        return $this->id;
+    }
 }

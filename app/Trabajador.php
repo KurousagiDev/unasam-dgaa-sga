@@ -55,5 +55,8 @@ class Trabajador extends Authenticatable
         return false;
     }
 
-
+    public function getId ()
+    {
+        return $this->Trabajador;
+    }
 }
