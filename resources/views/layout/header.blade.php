@@ -102,6 +102,12 @@
                             </a>
                         </div>
                     </div>
+
+                </li>
+                <li>
+                    <a href="#" class="aside-toggle navbar-aside-icon">
+                        <i class="pci-ver-dots"></i>
+                    </a>
                 </li>
             </ul>
         </div>

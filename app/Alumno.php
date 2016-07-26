@@ -16,7 +16,7 @@ class Alumno extends Authenticatable
 
     protected $visible = [
         'id', 'NombreCompleto', 'Curricula', 'Escuela', 'escuelas', 'Direccion',
-        'Dni', 'Telefono', 'Celular', 'Email', 'pago', 'alumno', 'aplazado', 'sustitutorio', 'variable'
+        'Dni', 'Telefono', 'Celular', 'Email', 'pago', 'alumno', 'aplazado', 'sustitutorio', 'variable', 'fotos'
     ];
 
     protected $fillable = [
@@ -50,6 +50,17 @@ class Alumno extends Authenticatable
     public function fichas()
     {
         return $this->hasMany(\App\Ficha::class);
+    }
+
+    /**
+     * Retorna las fotos del usuario
+     *
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany
+     */
+
+    public function fotos()
+    {
+        return $this->hasMany(Foto::class, 'alumno_id', 'alumno');
     }
 
     /**
@@ -145,6 +156,12 @@ class Alumno extends Authenticatable
     }
 
 
+    /**
+     * Retorna las matrículas de los estudiantes
+     *
+     * @param null $semestre
+     * @return mixed
+     */
     public function rendimientos($semestre = null)
     {
         if ($semestre) {
@@ -159,6 +176,7 @@ class Alumno extends Authenticatable
             ->where('Curricula', $this->Curricula);
 
     }
+
 
     /**
      * Retorna si el alumno es cachimbo.

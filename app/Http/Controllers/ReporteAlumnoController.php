@@ -18,6 +18,7 @@ class ReporteAlumnoController extends Controller
 {
     public function notas(Alumno $alumno, Semestre $semestre)
     {
+        return;
         $cursos_programados = Rendimiento::cursosProgramados($alumno, $semestre)->pluck('CursoProgramado');
 
         $cursos = CursoProgramado::whereIn('CursoProgramado', $cursos_programados)->get();

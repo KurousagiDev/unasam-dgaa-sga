@@ -20,6 +20,7 @@ class EncuestaController extends Controller
      */
     public function index(Alumno $alumno, EncuestaRequest $request)
     {
+        return;
         $semestre = $request->has('semestre') ? $request->get('semestre') : config('settings')->semestre;
         Semestre::findOrFail($semestre);
         $cursos = $alumno->rendimientos($semestre)->get()->load('curso');

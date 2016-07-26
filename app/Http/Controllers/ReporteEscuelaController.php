@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Escuela;
 use App\Formula;
+use App\Foto;
 use App\Rendimiento;
 use App\Silabo;
 use App\Alumno;
@@ -37,7 +38,7 @@ class ReporteEscuelaController extends Controller
         return view('pages.reportes.veces')->withEscuelas(user()->escuelas);
     }
 
-    public function fotos(Request $request)
+    public function fotos_general(Request $request)
     {
         if ($request->wantsJson() || $request->ajax()) {
             $escuela = $request->has('escuela') ? $request->get('escuela') : '25';
@@ -55,6 +56,20 @@ class ReporteEscuelaController extends Controller
             ], 200);
         }
         return view('pages.admin.fotos')->withEscuelas(user()->escuelas->load('facultad'));
+    }
+
+    public function fotos(Request $request)
+    {
+        if ($request->wantsJson() || $request->ajax()) {
+            $escuela = $request->has('escuela') ? $request->get('escuela') : '25';
+            $alumnos = $this->getAlumnosConFoto($escuela);
+            return response([
+                'alumnos' => $alumnos
+            ], 200);
+        }
+        $semestres = Foto::select('semestre')->distinct()->lists('semestre');
+        return view('pages.admin.fotos')->withEscuelas(user()->escuelas->load('facultad'))
+            ->withSemestres($semestres);
     }
 
     public function silabo(Escuela $escuela)
@@ -103,7 +118,31 @@ ORDER BY E.Descripcion, A.NombreCompleto', ['2015-1', sprintf("%02d", $escuela),
             ->select('Alumno')->distinct()->lists('Alumno');
 
         $alumnos = Alumno::whereIn('Alumno', $alumnos)->get()->toArray();
-      //  dd($alumnos);
+        //  dd($alumnos);
+        return $alumnos;
+    }
+
+    /**
+     * @param $escuela
+     * @return mixed
+     */
+    private function getAlumnosConFoto($escuela)
+    {
+        $fotos = Foto::where('semestre', config('settings')->semestre)->select('alumno_id')->lists('alumno_id');
+
+        $alumnos = Rendimiento::where('Semestre', config('settings')->semestre)->where('Escuela', $escuela)
+            ->whereIn('Alumno', $fotos)
+            ->select('Alumno')->distinct()->lists('Alumno');
+
+        $alumnos = Alumno::whereIn('Alumno', $alumnos)->with(['fotos' => function ($query) {
+            $query->where('semestre', '=', config('settings')->semestre);
+        }])->get()->toArray();
+
+        array_map(function ($alumno) {
+            $alumno['NombreCompleto'] = utf8_encode($alumno['NombreCompleto']);
+            $alumno['Direccion'] = utf8_encode($alumno['Direccion']);
+            return $alumno;
+        }, $alumnos);
         return $alumnos;
     }
 }
