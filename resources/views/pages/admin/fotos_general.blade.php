@@ -90,8 +90,8 @@
                                             <strong>@{{ alumno.revisado?'Revisado':'No revisado' }}</strong>
                                         </div>
                                         <div class="alert"
-                                             :class="{'alert-danger' : !alumno.foto_correcta    , 'alert-mint' : alumno.foto_correcta}">
-                                            <strong>@{{ alumno.foto_correcta?'Foto aprobada':'Foto no aprobada' }}</strong>
+                                             :class="{'alert-danger' : alumno.foto_correcta == 0   , 'alert-mint' : alumno.foto_correcta == 1}">
+                                            <strong>@{{ alumno.foto_correcta==1?'Foto aprobada':'Foto no aprobada' }}</strong>
                                         </div>
                                     </td>
                                 </tr>
