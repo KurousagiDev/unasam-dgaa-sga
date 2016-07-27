@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Foto;
+use Fenos\Notifynder\Facades\Notifynder;
 use Illuminate\Http\Request;
 
 use App\Http\Requests;
@@ -139,5 +140,12 @@ class AlumnoController extends Controller
             'notificar' => true
         ]);
         return back();
+    }
+
+    public function showNoti($noti)
+    {
+      $notificacion=  Notifynder::findNotificationById($noti);
+        Notifynder::readOne($noti);
+        return view('pages.alumno.notificacion')->withNotificacion($notificacion);
     }
 }

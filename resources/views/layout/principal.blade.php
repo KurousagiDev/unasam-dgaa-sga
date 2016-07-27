@@ -53,14 +53,16 @@
 @yield('js')
 <script>
     @if(Notifynder::entity(get_class(user()))->countNotRead(user()->getId())>0)
+    @foreach (notifications(2) as $noti)
     $.niftyNoty({
-        type: '{{notifications(10)->first()->type}}',
-        container: "floating",
-        title: '{{notifications(10)->first()->title}}',
-        message: '{{notifications(10)->first()->message}}',
+        type: '{{$noti->extra->type}}',
+        container: "page",
+        title: '{{$noti->extra->title}}',
+        message: '{{$noti->extra->message}}',
         closeBtn: true,
-        timer: 3000
+        timer: 30000
     });
+    @endforeach
     @endif
 </script>
 </body>

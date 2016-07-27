@@ -35,16 +35,27 @@
                     {{--Menu Notificaciones--}}
                     <div class="dropdown-menu dropdown-menu-md with-arrow dropdown-menu-right">
                         <div class="pad-all bord-btm">
-                            <p class="text-lg text-muted text-thin mar-no">Tienes {{notifications(10)->count()}} nuevas notificacion(es)</p>
+                            <p class="text-lg text-muted text-thin mar-no">Tienes {{notifications(10)->count()}} nuevas
+                                notificacion(es)</p>
                         </div>
                         <div class="nano scrollable has-scrollbar" style="height: 0;">
                             <div class="nano-content" tabindex="0" style="right: -17px;">
                                 <ul class="head-list">
                                     @foreach(notifications(10) as $notificacion)
                                         <li>
-                                            <a href="#">
+                                            <a href="{{route('notificacion.show', $notificacion->id)}}">
                                                 <div class="clearfix">
-                                                    <p class="pull-left">{{$notificacion->extra->message}}</p>
+                                                    <p class="pull-left">
+                                                        @if($notificacion->extra->type == 'success')
+                                                            <span class="icon-wrap bg-success">
+									                        <i class="fa fa-check fa-lg"></i>
+									                        </span>
+                                                            @else
+                                                            <span class="icon-wrap bg-danger">
+									                        <i class="fa fa-close fa-lg"></i>
+									                        </span>
+                                                        @endif
+                                                    </p>
 
                                                     <p class="pull-right">{{$notificacion->notify_body}}</p>
                                                 </div>

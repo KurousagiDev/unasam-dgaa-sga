@@ -77,11 +77,11 @@ class FotoController extends Controller
         }
 
         $foto->update($request->get('foto'));
-
+        $tipo = $foto->foto_correcta ? 'success' : 'danger';
         if ($foto->notificar) {
-            Notifynder::category('user.following')->from('App\User', user()->id)->to('App\Alumno', $foto->alumno_id)
+            Notifynder::category('carnet.update')->from('App\User', user()->id)->to('App\Alumno', $foto->alumno_id)
                 ->extra([
-                    'message' => $foto->mensaje, 'title' => 'Importante', 'type' => 'success'
+                    'message' => $foto->mensaje, 'title' => 'Importante', 'type' => $tipo
                 ])->send();
         }
     }
