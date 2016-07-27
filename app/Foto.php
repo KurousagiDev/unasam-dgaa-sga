@@ -15,7 +15,7 @@ class Foto extends Model
     ];
 
     protected $casts = [
-        'correcto' => 'boolean',
+        'foto_correcta' => 'boolean',
         'notificar' => 'boolean',
         'revisado' => 'boolean'
     ];
