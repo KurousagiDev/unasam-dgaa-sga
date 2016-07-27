@@ -51,5 +51,17 @@
 {{--Scripts--}}
 <script src="{{elixir('js/main.js')}}"></script>
 @yield('js')
+<script>
+    @if(Notifynder::entity(get_class(user()))->countNotRead(user()->getId())>0)
+    $.niftyNoty({
+        type: '{{notifications(10)->first()->type}}',
+        container: "floating",
+        title: '{{notifications(10)->first()->title}}',
+        message: '{{notifications(10)->first()->message}}',
+        closeBtn: true,
+        timer: 3000
+    });
+    @endif
+</script>
 </body>
 </html>

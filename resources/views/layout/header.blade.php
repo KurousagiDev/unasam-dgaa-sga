@@ -30,17 +30,17 @@
                     <a href="#" data-toggle="dropdown"
                        class="dropdown-toggle">
                         <i class="fa fa-bell fa-lg"></i>
-                        <span class="badge badge-header badge-danger">{{Notifynder::entity(get_class(user()))->getNotRead(user()->getId(), 10)->count()}}</span>
+                        <span class="badge badge-header badge-danger">{{notifications(10)->count()}}</span>
                     </a>
                     {{--Menu Notificaciones--}}
                     <div class="dropdown-menu dropdown-menu-md with-arrow dropdown-menu-right">
                         <div class="pad-all bord-btm">
-                            <p class="text-lg text-muted text-thin mar-no">Tienes {{Notifynder::entity(get_class(user()))->getNotRead(user()->getId(), 10)->count()}} nuevas notificacion(es)</p>
+                            <p class="text-lg text-muted text-thin mar-no">Tienes {{notifications(10)->count()}} nuevas notificacion(es)</p>
                         </div>
                         <div class="nano scrollable has-scrollbar" style="height: 0;">
                             <div class="nano-content" tabindex="0" style="right: -17px;">
                                 <ul class="head-list">
-                                    @foreach(Notifynder::entity(get_class(user()))->getNotRead(user()->getId(), 10) as $notificacion)
+                                    @foreach(notifications(10) as $notificacion)
                                         <li>
                                             <a href="#">
                                                 <div class="clearfix">

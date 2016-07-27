@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Foto;
 use Illuminate\Http\Request;
 
 use App\Http\Requests;
@@ -129,6 +130,14 @@ class AlumnoController extends Controller
     {
         Storage::disk('fotos')->put($alumno->alumno . '.jpg', File::get($request->file('foto')));
         Session::put('message', 'Foto subida');
+        Foto::updateOrCreate(['alumno_id' => $alumno->alumno, 'semestre' => config('settings')->semestre], [
+            'alumno_id' => $alumno->alumno,
+            'semestre' => config('settings')->semestre,
+            'mensaje' => '',
+            'foto_correcta' => false,
+            'revisado' => false,
+            'notificar' => true
+        ]);
         return back();
     }
 }

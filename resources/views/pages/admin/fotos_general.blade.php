@@ -68,10 +68,8 @@
                                             <label for="mensaje" class="control-label">Notificación: </label>
                                             <textarea v-model="alumno.mensaje" id="mensaje" cols="30" rows="5"
                                                       class="form-control"></textarea>
-                                            <label class="form-checkbox form-icon"
-                                                   :class="{'active' : checkIfMessage(alumno)}">
-                                                <input type="checkbox" v-model="alumno.notificar"
-                                                       :checked="checkIfMessage(alumno)">
+                                            <label class="form-checkbox form-icon">
+                                                <input type="checkbox" v-model="alumno.notificar">
                                                 Enviar notificación
                                             </label>
                                         </div>

@@ -77,9 +77,13 @@ class FotoController extends Controller
         }
 
         $foto->update($request->get('foto'));
-        Notifynder::category('user.following')->from('App\User', user()->id)->to('App\Alumno', $foto->alumno_id)
-            ->extra(['message' => $foto->mensaje])->send();
 
+        if ($foto->notificar) {
+            Notifynder::category('user.following')->from('App\User', user()->id)->to('App\Alumno', $foto->alumno_id)
+                ->extra([
+                    'message' => $foto->mensaje, 'title' => 'Importante', 'type' => 'success'
+                ])->send();
+        }
     }
 
     /**
