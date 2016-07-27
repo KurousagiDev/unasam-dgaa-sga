@@ -80,7 +80,9 @@ class ReporteEscuelaController extends Controller
             ->with('alumno')->take(20)->get();
 
         $alumnos->map(function($alumno){
-            return $alumno->NombreCompleto = utf8_encode($alumno->NombreCompleto);
+            $alumno->alumno->NombreCompleto = utf8_encode($alumno->alumno->NombreCompleto);
+            $alumno->alumno->Direccion = utf8_encode($alumno->alumno->Direccion);
+            return $alumno;
         });
         return view('pages.admin.fotos_general', compact('alumnos'));
     }
