@@ -78,6 +78,10 @@ class ReporteEscuelaController extends Controller
         $alumnos = Foto::where('semestre', config('settings')->semestre)
             ->where('revisado', $revisado)
             ->with('alumno')->take(20)->get();
+
+        $alumnos->map(function($alumno){
+            return $alumno->NombreCompleto = utf8_encode($alumno->NombreCompleto);
+        });
         return view('pages.admin.fotos_general', compact('alumnos'));
     }
 
