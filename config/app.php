@@ -168,9 +168,10 @@ return [
          * Custom Providers...
          */
 
-       // Reportico\Reportico\ReporticoServiceProvider::class
-       // Barryvdh\DomPDF\ServiceProvider::class,
+        // Reportico\Reportico\ReporticoServiceProvider::class
+        // Barryvdh\DomPDF\ServiceProvider::class,
         Barryvdh\Snappy\ServiceProvider::class,
+        Chumper\Zipper\ZipperServiceProvider::class,
 
 
     ],
@@ -227,7 +228,7 @@ return [
         //'PDF' => Barryvdh\DomPDF\Facade::class,
         'PDF' => Barryvdh\Snappy\Facades\SnappyPdf::class,
         'Image' => Barryvdh\Snappy\Facades\SnappyImage::class,
-
+        'Zipper' => Chumper\Zipper\Zipper::class,
 
     ],
 

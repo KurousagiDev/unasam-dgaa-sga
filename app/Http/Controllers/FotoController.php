@@ -3,10 +3,14 @@
 namespace App\Http\Controllers;
 
 use App\Foto;
+use Chumper\Zipper\Facades\Zipper;
 use Fenos\Notifynder\Facades\Notifynder;
 use Illuminate\Http\Request;
 
 use App\Http\Requests;
+use Illuminate\Support\Facades\Response;
+use Illuminate\Support\Facades\Storage;
+use ZipArchive;
 
 class FotoController extends Controller
 {
@@ -95,5 +99,27 @@ class FotoController extends Controller
     public function destroy($id)
     {
         //
+    }
+
+    public function download()
+    {
+        $storage = Storage::disk('fotos');
+        $fotos = Foto::where('revisado', 1)->where('foto_correcta', 1)->get();
+        $archivos = $storage->allFiles('new');
+        $storage->delete($archivos);
+
+        foreach ($fotos as $foto) {
+            $nombre = '033_' . str_replace(".", "", $foto->alumno_id);
+            $escuela = $foto->alumno ? ($foto->alumno->escuela ? $foto->alumno->escuela->nombre : 'Sin escuela') : 'Sin Alumno';
+            $escuela = strtoupper($escuela);
+            $storage->copy($foto->alumno_id . '.jpg', 'new/' . $escuela . '/' . $nombre . '.jpg');
+        }
+        $files = glob('res/fotos/new/*');
+        $path = public_path() . "/res/fotos/new/test.zip";
+        $headers = [ 'Content-Type' => 'application/octet-stream' ];
+        Zipper::make('res/fotos/new/test.zip')->add($files);
+
+        return Response::download($path, 'fotos.zip', $headers);
+
     }
 }

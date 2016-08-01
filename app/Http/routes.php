@@ -146,4 +146,10 @@ Route::group(['middleware' => ['web']], function () {
     Route::get('distrito/{provincia}', 'UbigeoController@distrito');
 });
 
+Route::group(['middleware' => ['web']], function () {
+
+    Route::get('download/foto', 'FotoController@download');
+
+});
+
 
