@@ -10,6 +10,7 @@ use Illuminate\Http\Request;
 use App\Http\Requests;
 use Illuminate\Support\Facades\Response;
 use Illuminate\Support\Facades\Storage;
+use Intervention\Image\Facades\Image;
 use ZipArchive;
 
 class FotoController extends Controller
@@ -104,25 +105,33 @@ class FotoController extends Controller
     public function download()
     {
         $storage = Storage::disk('fotos');
-        $fotos = Foto::where('revisado', 1)->where('foto_correcta', 1)->get();
+        $fotos = Foto::all();
         $archivos = $storage->allFiles('new');
         $storage->delete($archivos);
 
         foreach ($fotos as $foto) {
             $codigo = str_replace(".", "", $foto->alumno_id);
+            $codigo = sprintf("%010d", $codigo);
 
-            $nombre = '033_' . str_replace(".", "", $foto->alumno_id);
+            $nombre = '033_' . str_replace(".", "", $codigo);
             $escuela = $foto->alumno ? ($foto->alumno->escuela ? $foto->alumno->escuela->nombre : 'Sin escuela') : 'Sin Alumno';
-            $escuela = strtoupper($escuela);
+            $escuela = strtoupper(str_replace(":", "-", $escuela));
+/*
+            $img = Image::make('res/fotos/' . $foto->alumno_id . '.jpg');
+            if ($img) {
+                $img->resize(240, 288);
+            }
+*/
             $storage->copy($foto->alumno_id . '.jpg', 'new/' . $escuela . '/' . $nombre . '.jpg');
         }
+
         $files = glob('res/fotos/new/*');
-        $path = public_path() . "/res/fotos/new/fotos.zip";
-        $headers = [ 'Content-Type' => 'application/octet-stream' ];
+        // $path = public_path() . "/res/fotos/new/fotos.zip";
+        //  $headers = [ 'Content-Type' => 'application/octet-stream' ];
         Zipper::make('res/fotos/new/fotos.zip')->add($files);
 
         return redirect('res/fotos/new/fotos.zip');
-       // return Response::download($path, 'fotos.zip', $headers);
+        // return Response::download($path, 'fotos.zip', $headers);
 
     }
 }
