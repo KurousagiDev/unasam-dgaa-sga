@@ -115,11 +115,12 @@ class FotoController extends Controller
             $storage->copy($foto->alumno_id . '.jpg', 'new/' . $escuela . '/' . $nombre . '.jpg');
         }
         $files = glob('res/fotos/new/*');
-        $path = public_path() . "/res/fotos/new/test.zip";
+        $path = public_path() . "/res/fotos/new/fotos.zip";
         $headers = [ 'Content-Type' => 'application/octet-stream' ];
-        Zipper::make('res/fotos/new/test.zip')->add($files);
+        Zipper::make('res/fotos/new/fotos.zip')->add($files);
 
-        return Response::download($path, 'fotos.zip', $headers);
+        return redirect('res/fotos/new/fotos.zip');
+       // return Response::download($path, 'fotos.zip', $headers);
 
     }
 }
