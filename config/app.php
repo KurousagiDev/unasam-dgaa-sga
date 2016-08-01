@@ -172,7 +172,7 @@ return [
         // Barryvdh\DomPDF\ServiceProvider::class,
         Barryvdh\Snappy\ServiceProvider::class,
         Chumper\Zipper\ZipperServiceProvider::class,
-
+        Intervention\Image\ImageServiceProvider::class,
 
     ],
 
@@ -227,7 +227,8 @@ return [
         'Notifynder' => Fenos\Notifynder\Facades\Notifynder::class,
         //'PDF' => Barryvdh\DomPDF\Facade::class,
         'PDF' => Barryvdh\Snappy\Facades\SnappyPdf::class,
-        'Image' => Barryvdh\Snappy\Facades\SnappyImage::class,
+        //'Image' => Barryvdh\Snappy\Facades\SnappyImage::class,
+        'Image' => Intervention\Image\Facades\Image::class,
         'Zipper' => Chumper\Zipper\Zipper::class,
 
     ],

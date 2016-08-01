@@ -109,6 +109,8 @@ class FotoController extends Controller
         $storage->delete($archivos);
 
         foreach ($fotos as $foto) {
+            $codigo = str_replace(".", "", $foto->alumno_id);
+
             $nombre = '033_' . str_replace(".", "", $foto->alumno_id);
             $escuela = $foto->alumno ? ($foto->alumno->escuela ? $foto->alumno->escuela->nombre : 'Sin escuela') : 'Sin Alumno';
             $escuela = strtoupper($escuela);
