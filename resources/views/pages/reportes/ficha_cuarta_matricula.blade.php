@@ -196,14 +196,14 @@
     </div>
     <div class="row">
         <div class="col-xs-12">
-            <div class="progress progress-sm">
+            <div class="progress progress-xs">
                 <div style="{{'width:'. 100*($totalCredObligatoriosAprob+$totalCredElectivosAprob)/($totalCredObligatorios+$totalCredElectivos)}}%"
                      class="progress-bar progress-bar-success active"></div>
             </div>
         </div>
         <div class="col-xs-12">
-            <div class="progress progress-sm">
-                <div style="{{'width:'. (100*($totalCredObligatoriosAprob+$totalCredElectivosAprob)/($totalCredObligatorios+$totalCredElectivos))*100/$datos->total_semestres*100/$alumno->escuela->duracion_semestres}}%"
+            <div class="progress progress-xs">
+                <div style="{{'width:'. (100*($totalCredObligatoriosAprob+$totalCredElectivosAprob)/($totalCredObligatorios+$totalCredElectivos))*100/($datos->total_semestres*100/$alumno->escuela->duracion_semestres)}}%"
                      class="progress-bar progress-bar-danger active"></div>
             </div>
         </div>
