@@ -150,11 +150,13 @@
             <p><span class="text-bold">Tiempo de permanencia real (semestres): </span>{{$datos->total_semestres}}</p>
         </div>
         <div class="col-xs-4">
-            <p><span class="text-bold">Tasa de permanencia: </span>{{$alumno->escuela?$datos->total_semestres*100/$alumno->escuela->duracion_semestres:'--'}}%</p>
+            <p>
+                <span class="text-bold">Tasa de permanencia: </span>{{$alumno->escuela?$datos->total_semestres*100/$alumno->escuela->duracion_semestres:'--'}}
+                %</p>
         </div>
     </div>
     <div class="row">
-        <h4>RECORD ACADÉMICO</h4>
+        <h4>ANÁLISIS DE RENDIMIENTO</h4>
     </div>
     <div class="row">
         <div class="col-xs-4">
@@ -168,7 +170,8 @@
             </p>
         </div>
         <div class="col-xs-4">
-            <p><span class="text-bold">Número de veces totales que ha desaprobado: </span>{{$datos->veces_desaprobado}}
+            <p>
+                <span class="text-bold">Número de veces totales que ha desaprobado: </span>{{$datos->veces_desaprobado - $datos->cursos_desaprobados}}
             </p>
         </div>
     </div>
@@ -200,6 +203,11 @@
         </div>
     </div>
     <div class="row">
+        <div class="col-xs-4">
+            <p>
+                <span class="text-bold">Ciclo Académico Actual: </span>{{$cursos_desaprobados->first()->ciclo}}
+            </p>
+        </div>
         <div class="col-xs-4">
             <p><span class="text-bold">Total de cursos: </span>{{$cursos->count()}}</p>
         </div>
