@@ -237,7 +237,7 @@
             <tbody>
 
             {{--Quitar PHP!--}}
-            @foreach($cursos_desaprobados as $curso)
+            @foreach($cursos_desaprobados as $index=>$curso)
                 {{--!Quitar PHP--}}
                 <?php
 
@@ -256,7 +256,7 @@
                 }
                 $contador++; ?>
 
-                @if ($ciclo != $curso->ciclo)
+                @if ($ciclo != $curso->ciclo || $index == 0)
                     <?php $ciclo = $curso->ciclo ?>
                     {{--Quitar PHP!--}}
                     <tr class="bg-gray">
