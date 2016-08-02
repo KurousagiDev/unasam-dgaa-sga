@@ -143,14 +143,14 @@
     <div class="row">
         <div class="col-xs-4">
             <p>
-                <span class="text-bold">Tiempo de permanencia esperada (semestres): </span>{{$alumno->escuela->DuracionSemestres}}
+                <span class="text-bold">Tiempo de permanencia esperada (semestres): </span>{{$alumno->escuela->duracion_semestres}}
             </p>
         </div>
         <div class="col-xs-4">
             <p><span class="text-bold">Tiempo de permanencia real (semestres): </span>{{$datos->total_semestres}}</p>
         </div>
         <div class="col-xs-4">
-            <p><span class="text-bold">Tasa de permanencia: </span>{{$datos->total_semestres*100}}%</p>
+            <p><span class="text-bold">Tasa de permanencia: </span>{{$alumno->escuela?$datos->total_semestres*100/$alumno->escuela->duracion_semestres:'--'}}%</p>
         </div>
     </div>
     <div class="row">
