@@ -177,7 +177,7 @@
     </div>
     <div class="row">
         <h5>Avance de su
-            carrera: {{100*($totalCredObligatoriosAprob+$totalCredElectivosAprob)/($totalCredObligatorios+$totalCredElectivos)}}
+            carrera: {{$avance = 100*($totalCredObligatoriosAprob+$totalCredElectivosAprob)/($totalCredObligatorios+$totalCredElectivos)}}
             %</h5>
     </div>
     <div class="row">
@@ -195,9 +195,9 @@
     <div class="row">
         <div class="col-xs-12">
             <div class="progress progress-xs">
-                <div style="{{'width:'. 100*($totalCredObligatoriosAprob+$totalCredElectivosAprob)/($totalCredObligatorios+$totalCredElectivos)}}%"
-                     class="progress-bar progress-bar-success active">{{100*($totalCredObligatoriosAprob+$totalCredElectivosAprob)/($totalCredObligatorios+$totalCredElectivos)}}
-                    %
+                <div style="{{'width:'. $avance}}%"
+                     class="progress-bar progress-bar-success active">
+                    {{$avance}}%
                 </div>
             </div>
         </div>
@@ -205,15 +205,16 @@
     <div class="row">
         <div class="col-xs-3">
             Porcentaje de
-            Eficiencia: {{(100*($totalCredObligatoriosAprob+$totalCredElectivosAprob)/($totalCredObligatorios+$totalCredElectivos))*100/($datos->total_semestres*100/$alumno->escuela->duracion_semestres)}}
+            Eficiencia: {{$eficiencia = (100*($totalCredObligatoriosAprob+$totalCredElectivosAprob)/($totalCredObligatorios+$totalCredElectivos))*100/($datos->total_semestres*100/$alumno->escuela->duracion_semestres)}}
+            %
         </div>
     </div>
     <div class="row">
         <div class="col-xs-12">
             <div class="progress progress-xs">
-                <div style="{{'width:'. (100*($totalCredObligatoriosAprob+$totalCredElectivosAprob)/($totalCredObligatorios+$totalCredElectivos))*100/($datos->total_semestres*100/$alumno->escuela->duracion_semestres)}}%"
-                     class="progress-bar progress-bar-danger active">{{(100*($totalCredObligatoriosAprob+$totalCredElectivosAprob)/($totalCredObligatorios+$totalCredElectivos))*100/($datos->total_semestres*100/$alumno->escuela->duracion_semestres)}}
-                    %
+                <div style="{{'width:'. $eficiencia}}%"
+                     class="progress-bar progress-bar-danger active">
+                    {{$eficiencia}}%
                 </div>
             </div>
         </div>
