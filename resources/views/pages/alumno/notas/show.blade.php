@@ -101,10 +101,10 @@
                                     <td></td>
                                     <td></td>
                                     <td class="text-bold">Promedio Final</td>
-                                    <td class="text-bold">
+                                    <td class="text-bold">{{--
                                         @if($formulas->whereLoose('tipo','1')->whereLoose('curso_programado_id', $curso->CursoProgramado)->sum('peso')!=0)
                                             {{round($formulas->whereLoose('tipo','1')->whereLoose('curso_programado_id', $curso->CursoProgramado)->sum('nota')/$formulas->whereLoose('tipo','1')->whereLoose('curso_programado_id', $curso->CursoProgramado)->sum('peso'))}}
-                                        @endif
+                                        @endif--}}
                                     </td>
                                 </tr>
                                 </tfoot>
