@@ -248,16 +248,16 @@
     <div class="row">
         <div class="col-xs-4">
             <p class="text-success">
-                <span class="text-bold">Costo normal por formación profesional ({{$alumno->escuela->duracion_anios}} años): </span>${{2500 * $alumno->escuela->duracion_anios}}
+                <span class="text-bold">Costo normal por formación profesional <br> ({{$alumno->escuela->duracion_anios}} años): </span>${{2500 * $alumno->escuela->duracion_anios}}
             </p>
         </div>
         <div class="col-xs-4">
-            <p class="text-success">
+            <p class="text-warning">
                 <span class="text-bold">Excedente del costo por formación profesional: </span>${{2500 * ($datos->total_anios - $alumno->escuela->duracion_anios)}}
             </p>
         </div>
         <div class="col-xs-4">
-            <p class="text-success">
+            <p class="text-danger">
                 <span class="text-bold">Costo total invertido por formación profesional: </span>${{2500 * $datos->total_anios}}
             </p>
         </div>
