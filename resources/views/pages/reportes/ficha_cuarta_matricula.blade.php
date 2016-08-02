@@ -203,20 +203,20 @@
         </div>
     </div>
     <div class="row">
-        <div class="col-xs-4">
+        <div class="col-xs-3">
             <p>
                 <span class="text-bold">Ciclo Académico Actual: </span>{{$cursos_desaprobados->whereLoose('condicion', '[P]')->first()->ciclo}}
             </p>
         </div>
-        <div class="col-xs-4">
+        <div class="col-xs-3">
             <p><span class="text-bold">Total de cursos: </span>{{$cursos->count()}}</p>
         </div>
-        <div class="col-xs-4">
+        <div class="col-xs-3">
             <p>
                 <span class="text-bold">Créditos aprobados: </span>{{$totalCredObligatoriosAprob + $totalCredElectivosAprob}}
             </p>
         </div>
-        <div class="col-xs-4">
+        <div class="col-xs-3">
             <p><span class="text-bold">Promedio ponderado acumulado: </span>{{$promedioAcumulado}}</p>
         </div>
     </div>
@@ -232,7 +232,6 @@
                 <th>Con</th>
                 <th>Sem</th>
                 <th>Prom</th>
-                <th>Mas de 3 veces</th>
             </tr>
             </thead>
             <tbody>
@@ -256,14 +255,12 @@
                     $promedioAcumulado = $curso->promediogeneral;
                 } ?>
 
-                @if ($ciclo != $curso->ciclo)
                     <?php $ciclo = $curso->ciclo ?>
                     {{--Quitar PHP!--}}
                     <tr class="bg-gray">
                         <td style="padding-bottom: 2px; padding-top: 2px">Ciclo</td>
                         <td style="padding-bottom: 2px; padding-top: 2px">{{$ciclo}}</td>
                     </tr>
-                @endif
                 <tr>
                     <td style="padding-bottom: 0px;padding-top: 0px;">{{$curso->curso}}</td>
                     <td style="padding-bottom: 0px;padding-top: 0px;">{{$curso->nombre}}</td>
@@ -273,7 +270,6 @@
                     <td style="padding-bottom: 0px;padding-top: 0px;">{{$curso->condicion}}</td>
                     <td style="padding-bottom: 0px;padding-top: 0px;">{{$curso->semestre}}</td>
                     <td style="padding-bottom: 0px;padding-top: 0px;">{{$curso->promedio}}</td>
-                    <td style="padding-bottom: 0px;padding-top: 0px;">{{$curso->vez>5?'Sí':'No'}}</td>
                 </tr>
             @endforeach
             </tbody>
