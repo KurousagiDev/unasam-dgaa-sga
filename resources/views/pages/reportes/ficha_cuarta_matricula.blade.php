@@ -222,7 +222,7 @@
     <div class="row">
         <div class="col-xs-3">
             <p>
-                <span class="text-bold">Ciclo Académico Actual: </span>{{$cursos_desaprobados->whereLoose('condicion', '[P]')->first()->ciclo}}
+                <span class="text-bold">Ciclo Académico Actual: </span>{{$cursos_desaprobados->whereLoose('condicion', '[P]')->first()?$cursos_desaprobados->whereLoose('condicion', '[P]')->first()->ciclo:'Terminado'}}
             </p>
         </div>
         <div class="col-xs-3">
