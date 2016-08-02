@@ -248,19 +248,21 @@
                         $totalCredObligatoriosAprob += $curso->numerocreditos;
                 }
                 if ($contador == 1) {
-                    $ciclo = $curso->ciclo;
+                  //  $ciclo = $curso->ciclo;
                     $totalCredObligatorios = $curso->creditosobligatoriosx;
                     $totalCredElectivos = $curso->creditoselectivosx;
                     $promedioSemestreAnterior = $curso->promediosemestreanterior;
                     $promedioAcumulado = $curso->promediogeneral;
                 } ?>
 
+                @if ($ciclo != $curso->ciclo)
                     <?php $ciclo = $curso->ciclo ?>
                     {{--Quitar PHP!--}}
                     <tr class="bg-gray">
                         <td style="padding-bottom: 2px; padding-top: 2px">Ciclo</td>
                         <td style="padding-bottom: 2px; padding-top: 2px">{{$ciclo}}</td>
                     </tr>
+                @endif
                 <tr>
                     <td style="padding-bottom: 0px;padding-top: 0px;">{{$curso->curso}}</td>
                     <td style="padding-bottom: 0px;padding-top: 0px;">{{$curso->nombre}}</td>
