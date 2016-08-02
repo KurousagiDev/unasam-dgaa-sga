@@ -240,7 +240,7 @@
             @foreach($cursos_desaprobados as $curso)
                 {{--!Quitar PHP--}}
                 <?php
-                $contador++;
+
                 if ($curso->promedio >= 11) {
                     if ($curso->tipocurso != 'O')
                         $totalCredElectivosAprob += $curso->numerocreditos;
@@ -253,7 +253,8 @@
                     $totalCredElectivos = $curso->creditoselectivosx;
                     $promedioSemestreAnterior = $curso->promediosemestreanterior;
                     $promedioAcumulado = $curso->promediogeneral;
-                } ?>
+                }
+                $contador++; ?>
 
                 @if ($ciclo != $curso->ciclo)
                     <?php $ciclo = $curso->ciclo ?>
