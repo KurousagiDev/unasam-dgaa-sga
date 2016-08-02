@@ -124,7 +124,7 @@
         </div>
     </div>
     <div class="row">
-        <h4>DATOS DE MATRÍCULA</h4>
+        <h4>ANÁLISIS DE PERMANENCIA</h4>
     </div>
     <div class="row">
         <div class="col-xs-3">
@@ -134,13 +134,25 @@
             <p><span class="text-bold">Última Matrícula: </span>{{$datos->maximo}}</p>
         </div>
         <div class="col-xs-3">
-            <p><span class="text-bold">Total de semestres: </span>{{$datos->total_semestres}}</p>
+            <p><span class="text-bold">Permanencia en semestres: </span>{{$datos->total_semestres}}</p>
         </div>
         <div class="col-xs-3">
-            <p><span class="text-bold">Total de Años: </span>{{$datos->total_anios}}</p>
+            <p><span class="text-bold">Permanencia en años: </span>{{$datos->total_anios}}</p>
         </div>
     </div>
-
+    <div class="row">
+        <div class="col-xs-4">
+            <p>
+                <span class="text-bold">Tiempo de permanencia esperada (semestres): </span>{{$alumno->escuela->DuracionSemestres}}
+            </p>
+        </div>
+        <div class="col-xs-4">
+            <p><span class="text-bold">Tiempo de permanencia real (semestres): </span>{{$datos->total_semestres}}</p>
+        </div>
+        <div class="col-xs-4">
+            <p><span class="text-bold">Tasa de permanencia: </span>{{$datos->total_semestres*100/$alumno->escuela->DuracionSemestres}}%</p>
+        </div>
+    </div>
     <div class="row">
         <h4>RECORD ACADÉMICO</h4>
     </div>
@@ -161,7 +173,9 @@
         </div>
     </div>
     <div class="row">
-        <h5>Avance de su carrera: {{100*($totalCredObligatoriosAprob+$totalCredElectivosAprob)/($totalCredObligatorios+$totalCredElectivos)}}%</h5>
+        <h5>Avance de su
+            carrera: {{100*($totalCredObligatoriosAprob+$totalCredElectivosAprob)/($totalCredObligatorios+$totalCredElectivos)}}
+            %</h5>
     </div>
     <div class="row">
         <div class="col-xs-3">

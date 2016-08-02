@@ -1,6 +1,6 @@
 <template>
     <td v-for="detalle in variable.detalles"
-        style="padding-bottom: 1px; padding-top: 1px; vertical-align:middle;  text-align: center">
+        style="padding-bottom: 1px; padding-top: 1px; vertical-align:middle;  text-align: right">
         <div class="form-group mar-no" v-if="detalle.tipo == 1">
             <input type="hidden" class="form-control" v-model="detalle.valor"
 
@@ -8,7 +8,7 @@
             {{ detalle.valor>=21?'--':detalle.valor}}
         </div>
     </td>
-    <td style="padding-bottom: 1px; padding-top: 1px; vertical-align:middle; text-align: center"
+    <td style="padding-bottom: 1px; padding-top: 1px; vertical-align:middle; text-align: right"
         class="bg-gray-ligth pad-no">
         <div class="form-group mar-no" v-if="variable.tipo == 1">
             <input type="hidden" class="form-control" v-model="variable.valor"
