@@ -247,8 +247,8 @@
                     else
                         $totalCredObligatoriosAprob += $curso->numerocreditos;
                 }
-                if ($contador == 1) {
-                  //  $ciclo = $curso->ciclo;
+                if ($contador == 0) {
+                    $ciclo = $curso->ciclo;
                     $totalCredObligatorios = $curso->creditosobligatoriosx;
                     $totalCredElectivos = $curso->creditoselectivosx;
                     $promedioSemestreAnterior = $curso->promediosemestreanterior;
