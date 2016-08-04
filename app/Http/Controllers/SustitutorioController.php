@@ -51,8 +51,8 @@ class SustitutorioController extends Controller
             $alumno->notas = $this->getNotas($alumno, $variables, $notas_bd);
             $parcial = collect($alumno->notas['variables'])->whereLoose('variable', 'EP')->first();
             $final = collect($alumno->notas['variables'])->whereLoose('variable', 'EF')->first();
-            $alumno->parcial = $parcial?$parcial->valor:'--';
-            $alumno->final = $final?$final->valor:'--';
+            $alumno->parcial = $parcial?$parcial['valor']:'--';
+            $alumno->final = $final?$final['valor']:'--';
         }
 
 
