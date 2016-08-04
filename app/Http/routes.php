@@ -34,7 +34,7 @@ Route::group(['middleware' => ['web', 'auth:admin,docente,alumno']], function ()
  * Alumnos
  */
 
-Route::group(['middleware' => ['web', 'auth:admin,alumno']], function () {
+Route::group(['middleware' => ['web', 'auth:admin,alumno', 'encuesta']], function () {
     Route::get('notificacion/{noti}', 'AlumnoController@showNoti')->name('notificacion.show');
     Route::get('alumno/{alumno}/photo', 'AlumnoController@uploadPhoto')->name('alumno.photo');
     Route::post('alumno/{alumno}/photo', 'AlumnoController@savePhoto')->name('alumno.photo.store');
