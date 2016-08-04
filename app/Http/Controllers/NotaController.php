@@ -166,7 +166,7 @@ class NotaController extends Controller
 
         return $pdf->stream($filename);
 
-       // return view('pages.nota.show2', compact('notas', 'curso', 'escuela', 'curso_programado', 'variables', 'trabajador'));
+        // return view('pages.nota.show2', compact('notas', 'curso', 'escuela', 'curso_programado', 'variables', 'trabajador'));
     }
 
     /**
@@ -278,7 +278,9 @@ class NotaController extends Controller
             $nota['alumno'] = $alumno->id;
             $nota['nombre_alumno'] = $alumno->NombreCompleto;
             $nota['variables'] = [];
-            $aplazado = Aplazado::where('alumno', $alumno->id)->where('curso_programado_id', $curso->CursoProgramado)->first();
+            if ($curso) {
+                $aplazado = Aplazado::where('alumno', $alumno->id)->where('curso_programado_id', $curso->CursoProgramado)->first();
+            }
             $nota['sustitutorio'] = $aplazado ? $aplazado->sustitutorio : '--';
             $nota['variable_sustituida'] = $aplazado ? $aplazado->variable : '--';
             $nota['aplazado'] = $aplazado ? $aplazado->aplazado : '--';
