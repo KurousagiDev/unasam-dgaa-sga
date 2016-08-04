@@ -49,6 +49,7 @@ class SustitutorioController extends Controller
                 $alumno->id = $sustiturio->id;
             }
             $alumno->notas = $this->getNotas($alumno, $variables, $notas_bd);
+          //  dd( $alumno->notas);
             $parcial = collect($alumno->notas['variables'])->whereLoose('variable', 'EP')->first();
             $final = collect($alumno->notas['variables'])->whereLoose('variable', 'EF')->first();
             $alumno->parcial = $parcial?$parcial['valor']:'--';
@@ -132,7 +133,7 @@ class SustitutorioController extends Controller
 
 
         $nota = [];
-        $nota['alumno'] = $alumno->id;
+        $nota['alumno'] = $alumno->alumno;
         $nota['variables'] = [];
 
         foreach ($variables as $key2 => $variable) {
