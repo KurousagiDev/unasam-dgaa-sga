@@ -26,7 +26,7 @@ Route::group(['middleware' => ['web']], function () {
     Route::resource('inscripcion', 'InscripcionController');
 });
 
-Route::group(['middleware' => ['web', 'auth:admin,docente']], function () {
+Route::group(['middleware' => ['web', 'auth:admin,docente,alumno']], function () {
     Route::resource('encuesta', 'EncuestaDocenteController');
 });
 

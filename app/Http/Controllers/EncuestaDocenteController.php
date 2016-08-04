@@ -16,6 +16,9 @@ class EncuestaDocenteController extends Controller
      */
     public function index()
     {
+        if(guard() == 'alumno'){
+            return view('pages.encuesta_alumno');
+        }
         return view('pages.encuesta');
     }
 
@@ -38,7 +41,7 @@ class EncuestaDocenteController extends Controller
     public function store(Request $request)
     {
         Encuesta::create([
-            'user' => guard() == 'admin' ? user()->id : user()->Trabajador,
+            'user' => user()->getId(),
             'completado' => true
         ]);
 

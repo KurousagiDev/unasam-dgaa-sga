@@ -27,6 +27,11 @@ class CheckIfEncuestaLlena
                 return redirect(route('encuesta.index'));
             }
         }
+        if (guard() == 'alumno') {
+            if (Encuesta::where('user', user()->getId())->get()->isEmpty()) {
+                return redirect(route('encuesta.index'));
+            }
+        }
         return $next($request);
     }
 }
