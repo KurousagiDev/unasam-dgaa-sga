@@ -56,8 +56,8 @@
                         <td>@{{ alumno.alumno }}</td>
                         <td>@{{ alumno.NombreCompleto }}</td>
                         <td>@{{ alumno.promedio_final = getPromedioFinal(alumno.notas).toFixed(2) }}</td>
-                        <td>@{{ alumno.parcial?alumno.parcial.valor:'No detectado, ver la nota en su PreActa' }}</td>
-                        <td>@{{ alumno.final?alumno.final.valor:'No detectado, ver la nota en su PreActa' }}</td>
+                        <td>@{{ alumno.parcial?(alumno.parcial.valor>20?'No ingresado':alumno.parcial.valor):'No detectado, ver la nota en su PreActa' }}</td>
+                        <td>@{{ alumno.final?(alumno.final.valor>20?'No ingresado':alumno.parcial.valor):'No detectado, ver la nota en su PreActa' }}</td>
                         <td>
                             <input type="number" class="form-control input-sm pad-no" v-model="alumno.sustitutorio"
                                    :value="alumno.sustitutorio >= 21?'No ingresado':alumno.sustitutorio"
