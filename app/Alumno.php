@@ -15,7 +15,7 @@ class Alumno extends Authenticatable
     public $timestamps = false;
 
     protected $visible = [
-        'id', 'NombreCompleto', 'Curricula', 'Escuela', 'escuelas', 'Direccion',
+        'id', 'NombreCompleto', 'Curricula', 'Escuela', 'escuelas', 'Direccion', 'notas', 'parcial', 'final',
         'Dni', 'Telefono', 'Celular', 'Email', 'pago', 'alumno', 'aplazado', 'sustitutorio', 'variable', 'fotos'
     ];
 
@@ -198,7 +198,7 @@ class Alumno extends Authenticatable
         return false;
     }
 
-    public function getId ()
+    public function getId()
     {
         return $this->alumno;
     }

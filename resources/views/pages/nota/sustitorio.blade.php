@@ -21,6 +21,8 @@
             <input type="hidden" id="curso" value="{{$curso}}">
             <input type="hidden" id="alumnos" value="{{$alumnos}}">
             <input type="hidden" id="formulas" value="{{$formulas}}">
+            {{-- <input type="hidden" id="variables" value="{{$variables}}">
+             <input type="hidden" id="notas" value="{{$notas}}">--}}
         </div>
         <div class="panel-body">
             <form action="{{route('sustitorio.update', $curso)}}" method="POST" v-ajax complete="Completado">
@@ -31,6 +33,9 @@
                         <th>N°</th>
                         <th>Código</th>
                         <th>Alumno</th>
+                        <th>Promedio</th>
+                        <th>Examen Parcial</th>
+                        <th>Examen Final</th>
                         <th>Sustitutorio</th>
                         <th>Aplazado</th>
                         <th>Variable a reemplazar <br>
@@ -50,6 +55,9 @@
                         <td>@{{ index+1 }}</td>
                         <td>@{{ alumno.alumno }}</td>
                         <td>@{{ alumno.NombreCompleto }}</td>
+                        <td>@{{ alumno.promedio_final = getPromedioFinal(alumno.notas).toFixed(2) }}</td>
+                        <td>@{{ alumno.parcial?alumno.parcial.valor:'No detectado, ver la nota en su PreActa' }}</td>
+                        <td>@{{ alumno.final?alumno.final.valor:'No detectado, ver la nota en su PreActa' }}</td>
                         <td>
                             <input type="number" class="form-control input-sm pad-no" v-model="alumno.sustitutorio"
                                    :value="alumno.sustitutorio >= 21?'No ingresado':alumno.sustitutorio"
@@ -85,18 +93,26 @@
 @section('js')
     <script>
         $.niftyNav('collapse');
+
         new Vue({
             el: '#app',
             data: {
                 curso: {},
                 alumnos: [],
                 formulas: [],
-                variable: {}
+                variable: {},
+
+                //  variables: [],
+                //   notas: []
             },
             ready: function () {
                 this.curso = JSON.parse($('#curso').val());
                 this.alumnos = JSON.parse($('#alumnos').val());
                 this.formulas = JSON.parse($('#formulas').val());
+                // this.variables = JSON.parse($('#variables').val());
+                //  this.notas = JSON.parse($('#notas').val());
+
+
                 for (formula in this.formulas) {
                     for (alumno in this.alumnos) {
                         if (!this.alumnos[alumno].variable) {
@@ -105,9 +121,13 @@
                     }
                     break;
                 }
+
                 $('#curso').remove();
                 $('#alumnos').remove();
                 $('#formulas').remove();
+                //  $('#variables').remove();
+                //  $('#notas').remove();
+
                 $('#submitButton').niftyOverlay();
             },
             created: function () {
@@ -116,10 +136,8 @@
             },
             methods: {
                 updateVariables: function (variable) {
-
                     for (alumno in this.alumnos) {
                         this.alumnos[alumno].variable = variable;
-                        console.log(this.alumnos[alumno].variable);
                     }
                 },
                 submit: function () {
@@ -131,6 +149,29 @@
                 },
                 error: function () {
                     $('#submitButton').niftyOverlay('hide');
+                },
+                promedioVariable: function (variable) {
+                    var peso = 0;
+                    var valor = 0;
+                    for (var i in variable) {
+                        if (variable[i].valor < 21 && variable[i].valor >= 0) {
+                            peso = parseFloat(variable[i].peso) + peso;
+                            valor = valor + (variable[i].peso * variable[i].valor)
+                        }
+                    }
+                    return valor / peso;
+                },
+                getPromedioFinal: function (nota) {
+                    var variables = nota.variables;
+                    for (var i in nota.variables) {
+                        // console.log(promedioVariable(variables[i].detalles));
+                        if (variables[i].tipo == 1) {
+                        }
+                        else {
+                            variables[i].valor = this.promedioVariable(variables[i].detalles);
+                        }
+                    }
+                    return this.promedioVariable(nota.variables);
                 }
             }
 
