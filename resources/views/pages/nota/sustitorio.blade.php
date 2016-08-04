@@ -67,7 +67,7 @@
                         <td>
                             <input type="number" class="form-control input-sm pad-no" v-model="alumno.aplazado"
                                    :value="alumno.aplazado >= 21?'No ingresado':alumno.aplazado"
-
+                                   :disabled="alumno.promedio_final < 8 || alumno.promedio_final > 20)"
                                    placeholder="Apl.">
                         </td>
                         <td class="pad-no">
