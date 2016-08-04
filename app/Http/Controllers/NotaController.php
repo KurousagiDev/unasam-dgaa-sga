@@ -278,12 +278,14 @@ class NotaController extends Controller
             $nota['alumno'] = $alumno->id;
             $nota['nombre_alumno'] = $alumno->NombreCompleto;
             $nota['variables'] = [];
+
             if ($curso) {
                 $aplazado = Aplazado::where('alumno', $alumno->id)->where('curso_programado_id', $curso->CursoProgramado)->first();
+                $nota['sustitutorio'] = $aplazado ? $aplazado->sustitutorio : '--';
+                $nota['variable_sustituida'] = $aplazado ? $aplazado->variable : '--';
+                $nota['aplazado'] = $aplazado ? $aplazado->aplazado : '--';
             }
-            $nota['sustitutorio'] = $aplazado ? $aplazado->sustitutorio : '--';
-            $nota['variable_sustituida'] = $aplazado ? $aplazado->variable : '--';
-            $nota['aplazado'] = $aplazado ? $aplazado->aplazado : '--';
+
             foreach ($variables as $key2 => $variable) {
                 array_push($nota['variables'], $variable->toArray());
             }
