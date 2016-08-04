@@ -25,7 +25,7 @@
                     {{csrf_field()}}
                     <div class="col-md-12">
                         <iframe src="https://docs.google.com/forms/d/e/1FAIpQLSeahX77B54c5ubzWGK2WH_Yhh5NUxpWo8tzn7CWI7XcpRLgpw/viewform?embedded=true"
-                                width="760" height="500" frameborder="0" marginheight="0" marginwidth="0">Loading...
+                                frameborder="0" marginheight="0" marginwidth="0">Loading...
                         </iframe>
                     </div>
                     <div class="col-md-12">
