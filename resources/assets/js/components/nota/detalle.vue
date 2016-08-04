@@ -13,7 +13,7 @@
         <div class="form-group mar-no" v-if="variable.tipo == 1">
             <input type="hidden" class="form-control" v-model="variable.valor"
                    :placeholder="variable.descripcion" min="0" max="20" required>
-            {{ variable.valor>=21?'--':variable.valor}}
+            {{* variable.valor>=21?'--':variable.valor}}
         </div>
         <p v-else class="text-right text-bold  pad-no mar-no">
             {{ promedioVariable(variable.detalles).toFixed(2) }}

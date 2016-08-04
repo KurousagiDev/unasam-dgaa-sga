@@ -60,7 +60,7 @@ class SustitutorioController extends Controller
         return view('pages.nota.sustitorio', compact('curso', 'alumnos', 'formulas'));
     }
 
-    public function create ($curso)
+    public function notaFinal ($curso)
     {
         $curso = CursoProgramado::findOrFail($curso);
 
@@ -93,13 +93,14 @@ class SustitutorioController extends Controller
                 $alumno->sustitutorio = $sustiturio->sustitutorio;
                 $alumno->variable = $sustiturio->nota->formula->id;
                 $alumno->id = $sustiturio->id;
+                $alumno->nota_id = $sustiturio->nota_id;
             }
             $alumno->notas = $this->getNotas($alumno, $variables, $notas_bd);
             //  dd(collect($alumno->notas['variables'])->whereLoose('variable', 'EP')->first()['valor']);
             $parcial = collect($alumno->notas['variables'])->whereLoose('variable', 'EP')->first();
             $final = collect($alumno->notas['variables'])->whereLoose('variable', 'EF')->first();
-            $alumno->parcial = $parcial?$parcial->valor:'--';
-            $alumno->final = $final?$final->valor:'--';
+            $alumno->parcial = $parcial?$parcial['valor']:'--';
+            $alumno->final = $final?$final['valor']:'--';
         }
 
 
@@ -148,11 +149,13 @@ class SustitutorioController extends Controller
             if ($variable['tipo'] == 1) {
                 $nota_bd = $notas_bd->whereLoose('formula_id', $variable['id'])->whereLoose('alumno', $nota['alumno'])->first();
                 $notas['variables'][$key2]['valor'] = $nota_bd ? $nota_bd->valor : 21;
+                $notas['variables'][$key2]['nota_id'] = $nota_bd ? $nota_bd->id : 0;
                 $notas['variables'][$key2]['modificable'] = $nota_bd ? $nota_bd->modificable : 0;
             } else {
                 foreach ($variable['detalles'] as $key3 => $detalle) {
                     $nota_bd = $notas_bd->whereLoose('formula_id', $detalle['id'])->whereLoose('alumno', $nota['alumno'])->first();
                     $notas['variables'][$key2]['detalles'][$key3]['valor'] = $nota_bd ? $nota_bd->valor : 21;
+                    $notas['variables'][$key2]['detalles'][$key3]['nota_id'] = $nota_bd ? $nota_bd->id : 21;
                     $notas['variables'][$key2]['detalles'][$key3]['modificable'] = $nota_bd ? $nota_bd->modificable : 0;
                     $nota_bd = 0;
                 }

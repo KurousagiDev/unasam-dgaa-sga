@@ -13,13 +13,15 @@
 
         </td>
         <td style="padding-bottom: 1px; padding-top: 1px;">
-            <p class="text-right text-bold mar-no">{{ nota.promedio_final =
+            <p class="text-right text-bold mar-no">{{* nota.promedio_final =
                 Math.round(getPromedioFinal(nota).toFixed(2)) }}</p>
         </td>
         <td style="padding-bottom: 1px; padding-top: 1px;"> {{nota.sustitutorio>20?'--':nota.sustitutorio}}
             ({{nota.variable_sustituida}})
         </td>
+        <td style="padding-bottom: 1px; padding-top: 1px;">{{ Math.round(getPromedioFinalReemplazo(nota, nota.sustitutorio, nota.nota_id).toFixed(2))}}</td>
         <td style="padding-bottom: 1px; padding-top: 1px;">{{nota.aplazado>20?'--':nota.aplazado}}</td>
+
     </tr>
     <!--
     <tr v-if="index==27 || (index>2 && (index%30 == 0))">
@@ -66,6 +68,28 @@
                     return '--'
                 }
                 return promedio;
+            },
+            getPromedioFinalReemplazo: function (nota, sustitutorio, nota_id) {
+                if (sustitutorio > 20){
+                    return;
+                }
+                var original = nota.variables;
+                console.log(nota.variables);
+                var vars = nota.variables;
+                for (var i in vars) {
+                    if (vars[i].tipo == 1) {
+                        if (vars[i].nota_id == nota_id){
+                            console.log('Var: ' + vars[i].nota_id);
+                            console.log('EX: ' + nota.variables[i].valor);
+                            console.log('EX1: ' + vars[i].valor);
+                            vars[i].valor = sustitutorio;
+                            console.log('NEW: ' + nota.variables[i].valor);
+                            console.log('NEW1: ' + vars[i].valor);
+                        }
+                    }
+                }
+                nota.variables = original;
+                return this.promedioVariable(vars);
             }
         }
     }

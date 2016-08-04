@@ -282,6 +282,7 @@ class NotaController extends Controller
             if ($curso) {
                 $aplazado = Aplazado::where('alumno', $alumno->id)->where('curso_programado_id', $curso->CursoProgramado)->first();
                 $nota['sustitutorio'] = $aplazado ? $aplazado->sustitutorio : '--';
+                $nota['nota_id'] = $aplazado ? $aplazado->nota_id : '0';
                 $nota['variable_sustituida'] = $aplazado ? $aplazado->variable : '--';
                 $nota['aplazado'] = $aplazado ? $aplazado->aplazado : '--';
             }
@@ -295,15 +296,16 @@ class NotaController extends Controller
 
         foreach ($notas as $key => $nota) {
             foreach ($nota['variables'] as $key2 => $variable) {
-
                 if ($variable['tipo'] == 1) {
                     $nota_bd = $notas_bd->whereLoose('formula_id', $variable['id'])->whereLoose('alumno', $nota['alumno'])->first();
                     $notas[$key]['variables'][$key2]['valor'] = $nota_bd ? $nota_bd->valor : 21;
+                    $notas[$key]['variables'][$key2]['nota_id'] = $nota_bd ? $nota_bd->id : 0;
                     $notas[$key]['variables'][$key2]['modificable'] = $nota_bd ? $nota_bd->modificable : 0;
                 } else {
                     foreach ($variable['detalles'] as $key3 => $detalle) {
                         $nota_bd = $notas_bd->whereLoose('formula_id', $detalle['id'])->whereLoose('alumno', $nota['alumno'])->first();
                         $notas[$key]['variables'][$key2]['detalles'][$key3]['valor'] = $nota_bd ? $nota_bd->valor : 21;
+                        $notas[$key]['variables'][$key2]['detalles'][$key3]['nota_id'] = $nota_bd ? $nota_bd->id : 21;
                         $notas[$key]['variables'][$key2]['detalles'][$key3]['modificable'] = $nota_bd ? $nota_bd->modificable : 0;
                         $nota_bd = 0;
                     }

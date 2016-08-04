@@ -33,9 +33,11 @@
                         <th>N°</th>
                         <th>Código</th>
                         <th>Alumno</th>
-                        <th>Promedio final</th>
+                        <th>Promedio</th>
                         <th>Sustitutorio</th>
                         <th>Aplazado</th>
+                        <th>Nota final</th>
+                        <th>Control</th>
                     </tr>
                     </thead>
                     <tbody>
@@ -44,17 +46,12 @@
                         <td>@{{ alumno.alumno }}</td>
                         <td>@{{ alumno.NombreCompleto }}</td>
                         <td>@{{ alumno.promedio_final = getPromedioFinal(alumno.notas).toFixed(2) }}</td>
+                        <td>@{{alumno.sustitutorio >= 21?'--':alumno.sustitutorio}}</td>
+                        <td>@{{alumno.aplazado >= 21?'--':alumno.aplazado}}</td>
+                        <td> @{{ getPromedioFinalReemplazo(alumno.notas, alumno.sustitutorio, alumno.nota_id) }} </td>
                         <td>
-                            <input type="number" class="form-control input-sm pad-no" v-model="alumno.sustitutorio"
-                                   :value="alumno.sustitutorio >= 21?'No ingresado':alumno.sustitutorio"
-                                   min="0" max="20" step="0.01"
-                                   placeholder="Sus.">
-                        </td>
-                        <td>
-                            <input type="number" class="form-control input-sm pad-no" v-model="alumno.aplazado"
-                                   :value="alumno.aplazado >= 21?'No ingresado':alumno.aplazado"
-                                   :disabled="alumno.promedio_final < 8"
-                                   placeholder="Apl.">
+                            <button class="btn btn-xs btn-mint">Aprobar</button>
+                            <button class="btn btn-xs btn-danger">Denegar</button>
                         </td>
                     </tr>
                     </tbody>
@@ -151,9 +148,30 @@
                         }
                     }
                     return this.promedioVariable(nota.variables);
+                },
+                getPromedioFinalReemplazo: function (nota, sustitutorio, nota_id) {
+                    if (sustitutorio > 20){
+                        return;
+                    }
+                    var original = nota.variables;
+                    console.log(nota.variables);
+                    var vars = nota.variables;
+                    for (var i in vars) {
+                        if (vars[i].tipo == 1) {
+                            if (vars[i].nota_id == nota_id){
+                                console.log('Var: ' + vars[i].nota_id);
+                                console.log('EX: ' + nota.variables[i].valor);
+                                console.log('EX1: ' + vars[i].valor);
+                                vars[i].valor = sustitutorio;
+                                console.log('NEW: ' + nota.variables[i].valor);
+                                console.log('NEW1: ' + vars[i].valor);
+                            }
+                        }
+                    }
+                    nota.variables = original;
+                    return this.promedioVariable(vars);
                 }
             }
-
         });
     </script>
 @endsection

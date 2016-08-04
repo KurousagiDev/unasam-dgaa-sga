@@ -89,6 +89,7 @@ Route::group(['middleware' => ['web', 'auth:admin,docente', 'fichadocente', 'enc
     Route::get('nota/{curso}/repair/alumnos', 'NotaController@repairNumeroAlumnos');
     Route::get('nota/{curso}/show2', 'NotaController@show2');
     Route::resource('nota', 'NotaController');
+    Route::get('sustitorio/{curso}/final', 'SustitutorioController@notaFinal');
     Route::resource('sustitorio', 'SustitutorioController');
 });
 
