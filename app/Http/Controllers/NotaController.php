@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Alumno;
+use App\Aplazado;
 use App\Curso;
 use App\CursoProgramado;
 use App\Escuela;
@@ -10,6 +11,7 @@ use App\Formula;
 use App\Nota;
 use App;
 use App\Rendimiento;
+use App\Trabajador;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 
@@ -141,7 +143,7 @@ class NotaController extends Controller
             $variable->detalles = Formula::where('variable_id', $variable->id)->where('tipo', 1)->get()->toArray();
         });
 
-        $notas = $this->getNotas($alumnos, $variables, $notas_bd);
+        $notas = $this->getNotas($alumnos, $variables, $notas_bd, $curso_programado);
         $notas = array_chunk($notas, 25);
         $notas = json_encode($notas);
 
@@ -151,6 +153,7 @@ class NotaController extends Controller
             'Curso' => $curso_programado->Curso,
             'Curricula' => $curso_programado->Curricula
         ])->firstOrFail();
+        $trabajador = Trabajador::where('Trabajador', $curso_programado->Trabajador)->first();
 
         $pdf = App::make('snappy.pdf.wrapper');
         $pdf->setOption('enable-javascript', true);
@@ -158,11 +161,12 @@ class NotaController extends Controller
         $pdf->setOption('enable-smart-shrinking', true);
         $pdf->setOption('no-stop-slow-scripts', true);
 
-        $pdf->loadView('pages.nota.show2', compact('notas', 'curso', 'escuela', 'curso_programado', 'variables'))->setPaper('a4')->setOrientation('landscape');
+        $pdf->loadView('pages.nota.show2', compact('notas', 'curso', 'escuela', 'curso_programado', 'variables', 'trabajador'))->setPaper('a4')->setOrientation('landscape');
         $filename = 'Notas - ' . $curso->Nombre . '.pdf';
 
         return $pdf->stream($filename);
-        //return view('pages.nota.show', compact('notas', 'curso', 'escuela', 'curso_programado', 'variables'));
+
+       // return view('pages.nota.show2', compact('notas', 'curso', 'escuela', 'curso_programado', 'variables', 'trabajador'));
     }
 
     /**
@@ -265,7 +269,7 @@ class NotaController extends Controller
      * @param $notas_bd
      * @return array
      */
-    public function getNotas($alumnos, $variables, $notas_bd)
+    public function getNotas($alumnos, $variables, $notas_bd, $curso = '')
     {
         $notas = [];
 
@@ -274,7 +278,10 @@ class NotaController extends Controller
             $nota['alumno'] = $alumno->id;
             $nota['nombre_alumno'] = $alumno->NombreCompleto;
             $nota['variables'] = [];
-
+            $aplazado = Aplazado::where('alumno', $alumno->id)->where('curso_programado_id', $curso->CursoProgramado)->first();
+            $nota['sustitutorio'] = $aplazado ? $aplazado->sustitutorio : 'No encontrado';
+            $nota['variable_sustituida'] = $aplazado ? $aplazado->variable : 'No encontrado';
+            $nota['aplazado'] = $aplazado ? $aplazado->aplazado : 'No encontrado';
             foreach ($variables as $key2 => $variable) {
                 array_push($nota['variables'], $variable->toArray());
             }
@@ -326,9 +333,9 @@ class NotaController extends Controller
                     $detalle = Nota::where('alumno', $variables['alumno'])->where('formula_id', $nota['id'])->first();
 
                     if ($vars->whereLoose('id', $nota['id'])->first()->modificable_hasta->isFuture() || $detalle->modificable) {
-                        if ($detalle){
+                        if ($detalle) {
                             $detalle->update([
-                                'valor' => isset($nota['valor'])?$nota['valor']:21
+                                'valor' => isset($nota['valor']) ? $nota['valor'] : 21
                             ]);
                             array_push($ids, $nota['id']);
                         }
