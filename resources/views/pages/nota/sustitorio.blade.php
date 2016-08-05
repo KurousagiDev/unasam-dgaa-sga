@@ -38,7 +38,6 @@
                         <th>Examen Final</th>
                         <th>Sustitutorio</th>
                         <th>Variable a reemplazar <br>
-
                             <div class="form-group">
                                 <select class="form-control" id="variable_sv" v-model="variable"
                                         v-on:change="updateVariables(variable)">

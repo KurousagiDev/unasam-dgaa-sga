@@ -10,6 +10,7 @@
         thead {display: table-header-group}
         tfoot {display: table-row-group}
     </style>
+    @yield('css')
 
 </head>
 <body>

@@ -3,10 +3,14 @@
 @section('title','PreActa')
 
 @section('content')
-    <div class="container-fluid" style="font-size: 9px" id="app">
+    <div class="container-fluid" style="font-size: 9px;" id="app">
         <input type="hidden" id="notas" value="{{$notas}}">
         <input type="hidden" id="variables" value="{{$variables}}">
-        <template v-for="(pagina, nota) in notas">
+
+        <div v-for="(pagina, nota) in notas">
+            {{--   <img src="{{ public_path() .'/images/preactanoificial3.png'}}" alt="Unasam"
+                    style="position: absolute; opacity: 0.3;">--}}
+
             <div class="row">
                 <div class="col-xs-12">
                     <h3 class="text-center">Universidad Nacional Santiago Antúnez de Mayolo</h3>
@@ -57,6 +61,11 @@
             <div class="row" style="page-break-after: always">
                 <notas :notas="nota" :pagina="pagina" :variables="variables"
                        docente="{{utf8_encode($curso_programado->Nombredocente)}}"></notas>
+                <div style="position: absolute; opacity: 0.4">
+                    <h1 class="text-warning">Aprobación Pendiente</h1>
+                    <h3>Las notas en esta preacta aun no han sido aprobadas por el docente y pueden estar sujetas a
+                        cambios</h3>
+                </div>
                 <table class="table table-bordered" style="font-size: 9px">
                     <tbody>
                     <tr>
@@ -103,11 +112,18 @@
                     </tr>
                     </tbody>
                 </table>
+
             </div>
-        </template>
+
+        </div>
     </div>
 @endsection
 
+@section('css')
+    <style>
+
+    </style>
+@endsection
 @section('js')
     <script>
         <?php include(public_path() . '/js/main.js');?>
