@@ -55,7 +55,7 @@
                         <td>@{{ index+1 }}</td>
                         <td>@{{ alumno.alumno }}</td>
                         <td>@{{ alumno.NombreCompleto }}</td>
-                        <td>@{{ alumno.promedio_final = getPromedioFinal(alumno.notas).toFixed(2) }}</td>
+                        <td>@{{ alumno.promedio_final = Math.round(getPromedioFinal(alumno.notas).toFixed(2)) }}</td>
                         <td>@{{ alumno.parcial }}</td>
                         <td>@{{ alumno.final }}</td>
                         <td>
@@ -67,7 +67,7 @@
                         <td>
                             <input type="number" class="form-control input-sm pad-no" v-model="alumno.aplazado"
                                    :value="alumno.aplazado >= 21?'No ingresado':alumno.aplazado"
-                                   :disabled="alumno.promedio_final < 8"
+                                   :disabled="alumno.promedio_final < 7.5"
                                    placeholder="Apl.">
                         </td>
                         <td class="pad-no">
