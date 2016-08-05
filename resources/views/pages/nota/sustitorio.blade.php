@@ -37,7 +37,6 @@
                         <th>Examen Parcial</th>
                         <th>Examen Final</th>
                         <th>Sustitutorio</th>
-                        <th>Aplazado</th>
                         <th>Variable a reemplazar <br>
 
                             <div class="form-group">
@@ -48,6 +47,8 @@
                                 </select>
                             </div>
                         </th>
+                        <th>Aplazado</th>
+
                     </tr>
                     </thead>
                     <tbody>
@@ -64,12 +65,6 @@
                                    min="0" max="20" step="0.01"
                                    placeholder="Sus.">
                         </td>
-                        <td>
-                            <input type="number" class="form-control input-sm pad-no" v-model="alumno.aplazado"
-                                   :value="alumno.aplazado >= 21?'No ingresado':alumno.aplazado"
-                                   :disabled="alumno.promedio_final < 7.5"
-                                   placeholder="Apl.">
-                        </td>
                         <td class="pad-no">
                             <select class="form-control input-sm pad-no" id="variable_sv_sv" v-model="alumno.variable"
                                     placeholder="Variables">
@@ -77,6 +72,13 @@
                                         v-for="formula in formulas">@{{ formula.descripcion }}</option>
                             </select>
                         </td>
+                        <td>
+                            <input type="number" class="form-control input-sm pad-no" v-model="alumno.aplazado"
+                                   :value="alumno.aplazado >= 21?'No ingresado':alumno.aplazado"
+                                   :disabled="alumno.promedio_final < 7.5"
+                                   placeholder="Apl.">
+                        </td>
+
                     </tr>
                     </tbody>
                 </table>
