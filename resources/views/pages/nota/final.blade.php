@@ -33,10 +33,12 @@
                         <th>N°</th>
                         <th>Código</th>
                         <th>Alumno</th>
-                        <th>Promedio</th>
-                        <th>Sustitutorio</th>
-                        <th>Aplazado</th>
-                        <th>Nota final</th>
+                        <th width="8%">P. Parcial</th>
+                        <th width="8%" >Susti.</th>
+                        <th width="8%">P. Sustituido</th>
+                        <th width="8%">Apla.</th>
+                        <th width="8%">Nota Final</th>
+                        <th>Estado</th>
                         <th>Control</th>
                     </tr>
                     </thead>
@@ -45,10 +47,23 @@
                         <td>@{{ index+1 }}</td>
                         <td>@{{ alumno.alumno }}</td>
                         <td>@{{ alumno.NombreCompleto }}</td>
-                        <td>@{{ alumno.promedio_final = getPromedioFinal(alumno.notas).toFixed(2) }}</td>
-                        <td>@{{alumno.sustitutorio >= 21?'--':alumno.sustitutorio}}</td>
-                        <td>@{{alumno.aplazado >= 21?'--':alumno.aplazado}}</td>
-                        <td> @{{ getPromedioFinalReemplazo(alumno.notas, alumno.sustitutorio, alumno.nota_id) }} </td>
+                        <td>@{{* alumno.promedio_final = Math.round(getPromedioFinal(alumno.notas).toFixed(2)) }}</td>
+                        <td>
+                            @{{alumno.sustitutorio > 20?'--':alumno.sustitutorio}}
+
+                        </td>
+                        <td>
+                            @{{ alumno.promedio_calculado = Math.round(getPromedioFinalReemplazo(alumno, alumno.sustitutorio, alumno.nota_id)) }}
+                        </td>
+                        <td>@{{alumno.aplazado > 20?'--':alumno.aplazado}}</td>
+                        <td>
+                            <input type="number" v-model="alumno.promedio_calculado_final" min="0" max="20"
+                                   value="@{{* calculaFinal(alumno)}}">
+                        </td>
+                        <td>
+                            <span v-if="parseInt(alumno.promedio_calculado_final) >= 11" class="label label-success">Aprobado</span>
+                            <span v-else class="label label-danger">Desaprobado</span>
+                        </td>
                         <td>
                             <button class="btn btn-xs btn-mint">Aprobar</button>
                             <button class="btn btn-xs btn-danger">Denegar</button>
@@ -149,27 +164,32 @@
                     }
                     return this.promedioVariable(nota.variables);
                 },
-                getPromedioFinalReemplazo: function (nota, sustitutorio, nota_id) {
-                    if (sustitutorio > 20){
-                        return;
+                getPromedioFinalReemplazo: function (alumno, sustitutorio, nota_id) {
+
+
+                    if (sustitutorio > 20) {
+                        return alumno.promedio_final;
                     }
+
+                    var nota = alumno.notas;
                     var original = nota.variables;
                     console.log(nota.variables);
                     var vars = nota.variables;
                     for (var i in vars) {
                         if (vars[i].tipo == 1) {
-                            if (vars[i].nota_id == nota_id){
-                                console.log('Var: ' + vars[i].nota_id);
-                                console.log('EX: ' + nota.variables[i].valor);
-                                console.log('EX1: ' + vars[i].valor);
+                            if (vars[i].nota_id == nota_id) {
                                 vars[i].valor = sustitutorio;
-                                console.log('NEW: ' + nota.variables[i].valor);
-                                console.log('NEW1: ' + vars[i].valor);
                             }
                         }
                     }
                     nota.variables = original;
                     return this.promedioVariable(vars);
+                },
+                calculaFinal: function (alumno) {
+                    if (alumno.aplazado <= 20) {
+                        return alumno.aplazado;
+                    }
+                    return alumno.promedio_calculado;
                 }
             }
         });

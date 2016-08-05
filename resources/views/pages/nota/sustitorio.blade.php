@@ -34,8 +34,7 @@
                         <th>Código</th>
                         <th>Alumno</th>
                         <th>Promedio final</th>
-                        <th>Examen Parcial</th>
-                        <th>Examen Final</th>
+                        <th v-for="formula in formulas">@{{ formula.descripcion }}</th>
                         <th>Sustitutorio</th>
                         <th>Variable a reemplazar <br>
                             <div class="form-group">
@@ -56,8 +55,7 @@
                         <td>@{{ alumno.alumno }}</td>
                         <td>@{{ alumno.NombreCompleto }}</td>
                         <td>@{{ alumno.promedio_final = Math.round(getPromedioFinal(alumno.notas).toFixed(2)) }}</td>
-                        <td>@{{ alumno.parcial }}</td>
-                        <td>@{{ alumno.final }}</td>
+                        <td v-for="formula in formulas">@{{ alumno[formula.variable] }}</td>
                         <td>
                             <input type="number" class="form-control input-sm pad-no" v-model="alumno.sustitutorio"
                                    :value="alumno.sustitutorio >= 21?'No ingresado':alumno.sustitutorio"

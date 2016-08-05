@@ -15,10 +15,9 @@ class CreatePreActasTable extends Migration
         Schema::create('pre_actas', function (Blueprint $table) {
             $table->increments('id');
             $table->integer('curso_programado_id')->unsigned();
-            $table->boolean('completado');
-            $table->boolean('aprobado_docente');
-            $table->boolean('aprobado_autoridad');
-            $table->boolean('mensaje_autoridad');
+            $table->boolean('aprobado_docente')->default(false);
+            $table->boolean('aprobado_autoridad')->default(true);
+            $table->string('mensaje_autoridad');
             $table->string('usuario_aprueba');
             $table->string('codigo');
             $table->timestamps();

@@ -22,6 +22,7 @@ class SustitutorioController extends Controller
         $formulas = Formula::where('curso_programado_id', $curso->CursoProgramado)->lists('id');
         $notas_bd = Nota::whereIn('formula_id', $formulas)->get();
 
+
         $alumnos = Rendimiento::select('Alumno')->where([
             'Curso' => $curso->Curso, 'Seccion' => $curso->Seccion, 'Escuela' => $curso->Escuela, 'Curricula' => $curso->Curricula, 'Semestre' => $curso->Semestre,
             'TipoAprobado' => 'M'
@@ -35,7 +36,7 @@ class SustitutorioController extends Controller
         });
 
 
-        $formulas = $curso->formulas->whereLoose('tipo', '1')->whereLoose('variable_id', '0')->whereInLoose('variable',['EP','EF','E','E1','E2']);
+        $formulas = $curso->formulas->whereLoose('tipo', '1')->whereInLoose('variable',['EP','EF','E','E1','E2']);
 
         foreach ($alumnos as $alumno) {
             $alumno->NombreCompleto = utf8_encode($alumno->NombreCompleto);
@@ -52,8 +53,14 @@ class SustitutorioController extends Controller
           //  dd( $alumno->notas);
             $parcial = collect($alumno->notas['variables'])->whereLoose('variable', 'EP')->first();
             $final = collect($alumno->notas['variables'])->whereLoose('variable', 'EF')->first();
-            $alumno->parcial = $parcial?$parcial['valor']:'--';
-            $alumno->final = $final?$final['valor']:'--';
+            $e = collect($alumno->notas['variables'])->whereLoose('variable', 'E')->first();
+            $e1 = collect($alumno->notas['variables'])->whereLoose('variable', 'E1')->first();
+            $e2 = collect($alumno->notas['variables'])->whereLoose('variable', 'E2')->first();
+            $alumno->EP = $parcial?$parcial['valor']:'--';
+            $alumno->EF = $final?$final['valor']:'--';
+            $alumno->E = $e?$e['valor']:'--';
+            $alumno->E1 = $e1?$e1['valor']:'--';
+            $alumno->E2 = $e2?$e2['valor']:'--';
         }
 
 
