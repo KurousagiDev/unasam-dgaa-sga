@@ -196,6 +196,7 @@
                             alumno.notas_sustituir.variables[i].valor = suma_nota / suma_pesos;
                         }
 
+                        //JIC
                     }
                     var suma_pesos = 0;
                     var suma_nota = 0;
