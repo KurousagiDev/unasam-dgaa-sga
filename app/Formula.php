@@ -13,7 +13,8 @@ class Formula extends Model
     use SoftDeletes;
 
     protected $fillable = [
-        'curso_programado_id', 'variable', 'peso', 'descripcion', 'tipo', 'variable_id', 'fecha_programada', 'id', 'valor', 'nota'
+        'curso_programado_id', 'variable', 'peso', 'descripcion', 'tipo', 'variable_id', 'fecha_programada', 'id',
+        'valor', 'nota', 'sustituible'
     ];
 
     protected $hidden = [
@@ -55,6 +56,11 @@ class Formula extends Model
     public function notaAlumno($alumno)
     {
         return $this->hasMany(\App\Nota::class)->where('alumno', $alumno);
+    }
+
+    public function nota ($alumno)
+    {
+        return $this->hasOne(\App\Nota::class)->where('alumno', $alumno);
     }
 
 

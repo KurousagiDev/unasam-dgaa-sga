@@ -79,7 +79,7 @@ Route::group(['middleware' => ['web', 'auth:admin,docente']], function () {
  * Formulas y Notas
  */
 
-Route::group(['middleware' => ['web', 'auth:admin,docente', 'fichadocente', 'encuesta']], function () {
+Route::group(['middleware' => ['web', 'auth:admin,docente', 'fichadocente']], function () {
     Route::resource('silabo', 'SilaboController');
     Route::resource('trabajador.silabo', 'TrabajadorSilaboController');
     Route::post('formula/{formula}/criterio', 'FormulaController@guardarCriterio');
