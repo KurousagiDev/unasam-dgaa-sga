@@ -40,4 +40,23 @@
             </a>
         </div>
     </div>
+
+    <div class="col-md-5 col-md-offset-1">
+        <div class="panel media pad-all">
+            <a href="http://104.196.102.19">
+                <div class="media-left">
+
+									<span class="icon-wrap icon-wrap-sm icon-bar bg-purple">
+									<i class="fa fa-book fa-2x"></i>
+									</span>
+
+                </div>
+                <div class="media-body">
+                    <p class="text-2x mar-no text-thin" style="color: #000000">Licenciamiento UNASAM</p>
+
+                    <p class="mar-no text-thin" style="color: #000000">Formatos para el licenciamiento de la Universidad</p>
+                </div>
+            </a>
+        </div>
+    </div>
 @endsection
