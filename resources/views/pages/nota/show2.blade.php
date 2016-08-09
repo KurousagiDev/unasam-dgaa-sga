@@ -96,7 +96,7 @@
                             sujetas a
                             cambios. <br>El docente no autoriza la impresión oficial de esta preacta ni su uso para
                             la
-                            impresión de las Actas finales.</h5>
+                            impresión de las Actas finales.</h4>
                     </div>
                 @endif
                 <table class="table table-bordered" style="font-size: 9px">

@@ -115,7 +115,7 @@ class ActaController extends Controller
 
         $curso->acta->detalles()->delete();
         foreach ($request->get('alumnos') as $alumno) {
-            $alumno['aplazado'] = $alumno['aplazado'] == '' ? 21 : $alumno['aplazado'];
+            $alumno['aplazado'] = isset($alumno['aplazado'])?($alumno['aplazado'] == '' ? 21 : $alumno['aplazado']):21;
             $alumno['promedio_sustituido'] = $alumno['promedio_sustituido'] == '' ? 21 : $alumno['promedio_sustituido'];
             $curso->acta->detalles()->create($alumno);
         }

@@ -83,13 +83,15 @@
                 <div class="row">
                     <div class="form-group">
                         <div class="col-md-3">
-                            <button type="submit" id="submitButton" class="btn btn-primary btn-labeled fa fa-save"
-                                    data-target="#app">Guardar
+                            <button type="submit" id="submitButton"
+                                    class="btn btn-primary btn-labeled btn-lg fa fa-save"
+                                    data-target="#app">Guardar notas
                             </button>
                         </div>
-                        <div class="col-md-3">
-                            <button type="submit" id="submitButton" class="btn btn-mint btn-labeled fa fa-check"
-                                    data-target="#app" v-on:click.prevent="finalizarActa()">Validar Notas
+                        <div class="col-md-3 col-md-offset-6 ">
+                            <button type="submit" id="submitButton"
+                                    class="btn btn-purple btn-labeled  btn-lg fa fa-check pull-right"
+                                    data-target="#app" v-on:click.prevent="finalizarActa()">Validar notas y finalizar preacta.
                             </button>
                         </div>
                     </div>
@@ -158,7 +160,7 @@
                     $('#submitButton').niftyOverlay('show');
                 },
                 reset: function () {
-                  location.reload;
+                    location.reload;
                     $('#submitButton').niftyOverlay('hide');
                 },
                 error: function () {
