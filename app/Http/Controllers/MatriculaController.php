@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Alumno;
+use App\Curso;
 use App\Semestre;
 use App\Rendimiento;
 use PDF;
@@ -17,9 +18,15 @@ class MatriculaController extends Controller
      *
      * @return \Illuminate\Http\Response
      */
-    public function index()
+    public function index(Alumno $alumno)
     {
-        //
+
+        $cursos = $alumno->rendimientos()->where('Promedio', '>', '10')->pluck('Curso');
+        $cursos_actuales = $alumno->rendimientos('2016-1')->pluck('Curso');
+        list($cursos_pendientes, $cursos_actuales) = $this->getCursos($alumno, $cursos, $cursos_actuales);
+
+        return view('pages.matricula.create', compact('cursos_pendientes', 'cursos_actuales'));
+
     }
 
     /**
@@ -64,7 +71,7 @@ class MatriculaController extends Controller
 
 
         return PDF::loadView('pages.alumno.matricula.show', compact('cursos', 'alumno', 'semestre'))->stream();
-       // return view('pages.alumno.matricula.show', compact('cursos', 'alumno', 'semestre'));
+        // return view('pages.alumno.matricula.show', compact('cursos', 'alumno', 'semestre'));
     }
 
     /**
@@ -99,5 +106,40 @@ class MatriculaController extends Controller
     public function destroy($id)
     {
         //
+    }
+
+    /**
+     * @param Alumno $alumno
+     * @param $cursos
+     * @param $cursos_actuales
+     * @return array
+     */
+    private function getCursos(Alumno $alumno, $cursos, $cursos_actuales)
+    {
+        $cursos = array_merge($cursos->toArray(), $cursos_actuales->toArray());
+
+        $cursos_pendientes = Curso::where('Escuela', $alumno->Escuela)->where('Curricula', $alumno->Curricula)
+            ->whereNotIn('Curso', $cursos)->with('ciclo')->get()->sortBy('ciclo.Valor');
+
+        $cursos_actuales = Curso::where('Escuela', $alumno->Escuela)->where('Curricula', $alumno->Curricula)
+            ->whereIn('Curso', $cursos_actuales)->get();
+
+        $cursos_pendientes->map(function ($curso) use ($alumno) {
+            $curso->valor = $curso->ciclo->Valor;
+            $curso->veces = $alumno->rendimientos()->where('Promedio', '<', '11')
+                ->where('Curso', $curso->Curso)->where('Semestre', '>=', '2015-1')->count();
+            return $curso;
+        });
+        $cursos_pendientes = $cursos_pendientes->filter(function ($curso) use ($cursos_pendientes) {
+            return $curso->valor <= $cursos_pendientes->min('valor') + 2;
+        });
+
+        $cursos_actuales->map(function ($curso) use ($alumno) {
+            $curso->valor = $curso->ciclo->Valor;
+            $curso->veces = $alumno->rendimientos()->where('Promedio', '<', '11')
+                ->where('Curso', $curso->Curso)->where('Semestre', '>=', '2015-1')->count();
+            return $curso;
+        });
+        return array($cursos_pendientes, $cursos_actuales);
     }
 }

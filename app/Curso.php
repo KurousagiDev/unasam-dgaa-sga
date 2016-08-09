@@ -18,12 +18,11 @@ class Curso extends Model
     ];
 
 
-    /*
-       public function ciclo()
-       {
-           return $this->hasOne('App\Ciclo', 'Ciclo', 'Ciclo');
-       }
-*/
+    public function ciclo()
+    {
+        return $this->hasOne(Ciclo::class, 'Ciclo', 'Ciclo');
+    }
+
 
     public function getNombreAttribute($value)
     {
