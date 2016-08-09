@@ -12,9 +12,9 @@
                  style="float: left; position: absolute">
             <div class="row">
                 <div class="col-xs-12">
-                    <h3 class="text-center">Universidad Nacional Santiago Antúnez de Mayolo <br>
-                    <small>Vicerrectorado Académico</small>
-                    <small>Oficina General de Estudios</small></h3>
+                    <h3 class="text-center">Universidad Nacional Santiago Antúnez de Mayolo <br></h3>
+                    <h4 class="text-center">Vicerrectorado Académico<br>
+                    Oficina General de Estudios</h4>
                 </div>
             </div>
             <div class="row">

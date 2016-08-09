@@ -70,7 +70,7 @@
                         <td>
                             <p style="display: none">@{{ alumno.promedio_original_final = calculaFinal(alumno) }}</p>
                             <input type="number" v-model="alumno.promedio_calculado_final" min="0" max="20"
-                                   class="form-control"
+                                   class="form-control" readonly
                                    :value="calculaFinal(alumno)">
                         </td>
                         <td>
