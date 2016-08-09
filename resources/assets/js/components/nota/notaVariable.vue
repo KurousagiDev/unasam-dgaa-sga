@@ -23,7 +23,8 @@
         <td style="padding-bottom: 1px; padding-top: 1px; text-align: right">{{ Math.round(getPromedioFinalReemplazo(nota, nota.sustitutorio, nota.nota_id).toFixed(2))}}</td>
     </tr>
     <!--
-    <tr v-if="index==27 || (index>2 && (index%30 == 0))">
+
+    <tr v-if="inde x==27 || (index>2 && (index%30 == 0))">
         <td style="padding-top: 65px" colspan="2" class="text-center">______________________________</td>
     </tr>
     <tr v-if="index==27 || (index>2 && (index%30 == 0))">
