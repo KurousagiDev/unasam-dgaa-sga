@@ -90,13 +90,13 @@
                     @endif
                 @else
                     <div style="position: absolute; opacity: 0.35">
-                        <h2 class="text-warning">Preacta sin validar</h2>
+                        <h3 class="text-warning">Preacta sin validar</h3>
 
-                        <h4>Las notas en esta preacta aun no han sido aprobadas por el docente y pueden estar
+                        <h5>Las notas en esta preacta aun no han sido aprobadas por el docente y pueden estar
                             sujetas a
                             cambios. <br>El docente no autoriza la impresión oficial de esta preacta ni su uso para
                             la
-                            impresión de las Actas finales.</h4>
+                            impresión de las Actas finales.</h5>
                     </div>
                 @endif
                 <table class="table table-bordered" style="font-size: 9px">
