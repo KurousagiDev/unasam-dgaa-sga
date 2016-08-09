@@ -18,7 +18,7 @@ class CursoProgramado extends Model
     ];
     protected $visible = [
         'Curso', 'escuela', 'revisado', 'CursoProgramado', 'completado', 'datos', 'correcto', 'alumnos_matriculados',
-        'alumnos_con_notas',
+        'alumnos_con_notas', 'Semestre', 'semestre', 'tiene_acta',
         'escuela_id', 'nombre_docente', 'nombre_curso', 'curricula', 'curso', 'nombre_escuela',
         'docente', 'silabo', 'seccion', 'variables', 'curso_programado_id', 'notas', 'formula'
     ];
@@ -38,6 +38,11 @@ class CursoProgramado extends Model
     public function formulas()
     {
         return $this->hasMany(Formula::class, 'curso_programado_id', 'CursoProgramado');
+    }
+
+    public function acta()
+    {
+        return $this->hasOne(Acta::class, 'curso_programado_id', 'CursoProgramado');
     }
 
     public function getCursoAttribute($value)
@@ -66,5 +71,16 @@ class CursoProgramado extends Model
             return false;
         }
         return $result->revisado;
+    }
+
+    public function scopeRendimientos ($query)
+    {
+        return $query->select('Rendimiento.Rendimiento')->distinct()->join('Rendimiento', function ($join) {
+            $join->on('CursoProgramado.Escuela', '=', 'Rendimiento.Escuela');
+            $join->on('CursoProgramado.Curricula', '=', 'Rendimiento.Curricula');
+            $join->on('CursoProgramado.Curso', '=', 'Rendimiento.Curso');
+            $join->on('CursoProgramado.Semestre', '=', 'Rendimiento.Semestre');
+            $join->on('CursoProgramado.Seccion', '=', "Rendimiento.Seccion");
+        })->where('Rendimiento.TipoAprobado', 'M');
     }
 }

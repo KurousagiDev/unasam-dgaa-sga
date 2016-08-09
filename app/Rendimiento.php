@@ -15,6 +15,10 @@ class Rendimiento extends Model
         'Encuesta' => 'boolean'
     ];
 
+    protected $fillable = [
+        'Promedio', 'PromedioAntes', 'Aplazado', 'EsAplazado'
+    ];
+
     /**
      * Informacion del Curso a Matricular
      *

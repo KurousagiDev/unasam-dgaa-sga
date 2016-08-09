@@ -40,7 +40,6 @@
                         <th width="8%">Apla.</th>
                         <th width="8%">Nota Final</th>
                         <th>Estado</th>
-                        <th>Control</th>
                     </tr>
                     </thead>
                     <tbody>
@@ -50,7 +49,11 @@
                         <td>@{{ alumno.NombreCompleto }}</td>
                         <td>@{{* alumno.promedio_final = Math.round(getPromedioFinal(alumno.notas).toFixed(2)) }}</td>
                         <td>
-                            @{{ alumno.sustitutorio }}
+                            <div class="form-group">
+                                <input type="number" class="form-control" v-model="alumno.sustitutorio"
+                                       placeholder="Sus."
+                                       :value="alumno.sustitutorio>20?'--':alumno.sustitutorio">
+                            </div>
                         </td>
                         <td>
                             <select v-model="alumno.nota_id" v-on:change="recoverPromedio(alumno)">
@@ -60,27 +63,37 @@
                             </select>
                         </td>
                         <td>
-                            @{{ Math.round(getPromedioFinalReemplazo(alumno, alumno.sustitutorio, alumno.nota_id)) }}
+                            @{{ alumno.promedio_sustituido = Math.round(getPromedioFinalReemplazo(alumno, alumno.sustitutorio, alumno.nota_id)) }}
                         </td>
-                        <td>@{{alumno.aplazado > 20?'--':alumno.aplazado}}</td>
+                        <td><input type="number" class="form-control" v-model="alumno.aplazado" placeholder="Apl."
+                                   :value="alumno.aplazado>20?'--':alumno.aplazado"></td>
                         <td>
+                            <p style="display: none">@{{ alumno.promedio_original_final = calculaFinal(alumno) }}</p>
                             <input type="number" v-model="alumno.promedio_calculado_final" min="0" max="20"
-                                   value="@{{* calculaFinal(alumno)}}">
+                                   class="form-control"
+                                   :value="calculaFinal(alumno)">
                         </td>
                         <td>
                             <span v-if="parseInt(alumno.promedio_calculado_final) >= 11" class="label label-success">Aprobado</span>
                             <span v-else class="label label-danger">Desaprobado</span>
                         </td>
-                        <td>
-                            <button class="btn btn-xs btn-mint">Aprobar</button>
-                            <button class="btn btn-xs btn-danger">Denegar</button>
-                        </td>
                     </tr>
                     </tbody>
                 </table>
-                <button type="submit" id="submitButton" class="btn btn-primary btn-labeled fa fa-save"
-                        data-target="#app">Guardar
-                </button>
+                <div class="row">
+                    <div class="form-group">
+                        <div class="col-md-3">
+                            <button type="submit" id="submitButton" class="btn btn-primary btn-labeled fa fa-save"
+                                    data-target="#app">Guardar
+                            </button>
+                        </div>
+                        <div class="col-md-3">
+                            <button type="submit" id="submitButton" class="btn btn-mint btn-labeled fa fa-check"
+                                    data-target="#app" v-on:click.prevent="finalizarActa()">Validar Notas
+                            </button>
+                        </div>
+                    </div>
+                </div>
             </form>
         </div>
     </div>
@@ -89,6 +102,8 @@
 @section('css')
 @endsection
 @section('js')
+    <script src="{{asset('js/plugins/bootbox.js')}}"></script>
+
     <script>
         $.niftyNav('collapse');
 
@@ -143,7 +158,7 @@
                     $('#submitButton').niftyOverlay('show');
                 },
                 reset: function () {
-                    location.reload();
+                  location.reload;
                     $('#submitButton').niftyOverlay('hide');
                 },
                 error: function () {
@@ -173,7 +188,6 @@
                     return this.promedioVariable(nota.variables);
                 },
                 getPromedioFinalReemplazo: function (alumno, sustitutorio, nota_id) {
-
                     for (var i in alumno.notas_sustituir.variables) {
                         var variables = alumno.notas_sustituir.variables;
                         if (variables[i].tipo == 1) {
@@ -183,8 +197,6 @@
                             var suma_nota = 0;
                             for (var j in variables[i].detalles) {
                                 if (nota_id == variables[i].detalles[j].nota_id) {
-                                    console.log(alumno.sustitutorio);
-                                    console.log(variables[i].detalles[j].valor);
                                     suma_pesos = suma_pesos + parseFloat(variables[i].detalles[j].peso);
                                     suma_nota = suma_nota + parseFloat(variables[i].detalles[j].peso) * parseFloat(alumno.sustitutorio);
                                 }
@@ -195,15 +207,13 @@
                             }
                             alumno.notas_sustituir.variables[i].valor = suma_nota / suma_pesos;
                         }
-
-                        //JIC
                     }
+
                     var suma_pesos = 0;
                     var suma_nota = 0;
                     for (var i in alumno.notas_sustituir.variables) {
-                        if (nota_id == variables[i].detalles[j].nota_id) {
-                            console.log(alumno.sustitutorio);
-                            console.log(variables[i].valor);
+                        var variables = alumno.notas_sustituir.variables;
+                        if (nota_id == variables[i].nota_id) {
                             suma_pesos = suma_pesos + parseFloat(variables[i].peso);
                             suma_nota = suma_nota + parseFloat(variables[i].peso) * parseFloat(alumno.sustitutorio);
                         }
@@ -211,20 +221,42 @@
                             suma_pesos = suma_pesos + parseFloat(variables[i].peso);
                             suma_nota = suma_nota + parseFloat(variables[i].peso) * parseFloat(variables[i].valor);
                         }
-                        var variables = alumno.notas_sustituir.variables;
                     }
-                    var promedio = suma_nota / suma_pesos;
 
+                    var promedio = suma_nota / suma_pesos;
                     return promedio;
                 },
                 calculaFinal: function (alumno) {
-                    if (alumno.aplazado <= 20) {
+                    var sustituido = Math.round(this.getPromedioFinalReemplazo(alumno, alumno.sustitutorio, alumno.nota_id));
+                    if (alumno.aplazado <= 20 && alumno.aplazado != "") {
                         return alumno.aplazado;
                     }
-                    return alumno.promedio_calculado;
+                    if (parseInt(sustituido)) {
+                        return sustituido;
+                    }
+                    return alumno.promedio_final;
                 },
                 recoverPromedio: function (alumno) {
-                    this.notas = alumno.notas;
+                    this.calculaFinal(alumno);
+                },
+                finalizarActa: function () {
+                    var self = this;
+                    bootbox.confirm("¿Está seguro de que desea validar esta preacta? Esto autoriza a la " +
+                            "Unidad de Registros y Certificaciones Académicas a Imprimir las actas finales del curso. " +
+                            "Las notas ingresadas no podrán ser modificadas.", function (result) {
+                        if (result) {
+                            self.$http.patch('/acta/' + self.curso.CursoProgramado, self.$data).then(function (response) {
+                                self.notify('success', 'Notas guardadas');
+                                window.location = "/nota";
+                            }).catch(function () {
+                                self.notify('danger', 'Error', '');
+                            });
+                        }
+                        else {
+                            self.notify('warning', 'No guardado', 'Cancelado');
+                        }
+                    });
+
                 }
             }
         });

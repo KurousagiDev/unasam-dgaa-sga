@@ -8,15 +8,14 @@
         <input type="hidden" id="variables" value="{{$variables}}">
 
         <div v-for="(pagina, nota) in notas">
-            {{--   <img src="{{ public_path() .'/images/preactanoificial3.png'}}" alt="Unasam"
-                    style="position: absolute; opacity: 0.3;">--}}
-
+            <img src="{{ public_path() .'/images/unasam-logo-sm.jpg'}}" width="50px" height="50px" alt="Unasam"
+                 style="float: left; position: absolute">
             <div class="row">
                 <div class="col-xs-12">
-                    <h3 class="text-center">Universidad Nacional Santiago Antúnez de Mayolo</h3>
+                    <h3 class="text-center">Universidad Nacional Santiago Antúnez de Mayolo <br>
+                    <small>Vicerrectorado Académico</small></h3>
                 </div>
             </div>
-
             <div class="row">
                 <div class="col-xs-12">
                 </div>
@@ -37,7 +36,7 @@
                 </div>
             </div>
             <div class="row">
-                <div class="col-md-4">
+                <div class="col-xs-4">
                     <table class="" style="width:100%">
                         <tr>
                             <td style='width:10%'><b>Sede: </b></td>
@@ -57,15 +56,49 @@
                         </tr>
                     </table>
                 </div>
+                <div class="col-xs-4 col-xs-offset-4">
+                    @if($curso_programado->acta)
+                        @if($curso_programado->acta->aprobado)
+                            <table class="pull-right">
+                                <tr>
+                                    <td><b>Fecha y hora de aprobación:</b></td>
+                                    <td class="text-right">  {{$curso_programado->acta->updated_at}}</td>
+                                </tr>
+                                <tr>
+                                    <td><b>Código:</b></td>
+                                    <td class="text-right">  {{$curso_programado->acta->codigo}}</td>
+                                </tr>
+                            </table>
+                        @endif
+                    @endif
+                </div>
             </div>
             <div class="row" style="page-break-after: always">
                 <notas :notas="nota" :pagina="pagina" :variables="variables"
                        docente="{{utf8_encode($curso_programado->Nombredocente)}}"></notas>
-                <div style="position: absolute; opacity: 0.4">
-                    <h1 class="text-warning">Aprobación Pendiente</h1>
-                    <h3>Las notas en esta preacta aun no han sido aprobadas por el docente y pueden estar sujetas a
-                        cambios</h3>
-                </div>
+                @if($curso_programado->acta)
+                    @if(!$curso_programado->acta->aprobado)
+                        <div style="position: absolute; opacity: 0.35">
+                            <h1 class="text-danger">Preacta sin validar</h1>
+
+                            <h3>Las notas en esta preacta aun no han sido aprobadas por el docente y pueden estar
+                                sujetas a
+                                cambios. <br>El docente no autoriza la impresión oficial de esta preacta ni su uso para
+                                la
+                                impresión de las Actas finales.</h3>
+                        </div>
+                    @endif
+                @else
+                    <div style="position: absolute; opacity: 0.35">
+                        <h1 class="text-warning">Preacta sin validar</h1>
+
+                        <h3>Las notas en esta preacta aun no han sido aprobadas por el docente y pueden estar
+                            sujetas a
+                            cambios. <br>El docente no autoriza la impresión oficial de esta preacta ni su uso para
+                            la
+                            impresión de las Actas finales.</h3>
+                    </div>
+                @endif
                 <table class="table table-bordered" style="font-size: 9px">
                     <tbody>
                     <tr>

@@ -14,7 +14,7 @@ use App\Http\Requests;
 
 class SustitutorioController extends Controller
 {
-    public function edit($curso)
+    public function notaFinal($curso)
     {
         $curso = CursoProgramado::findOrFail($curso);
 
@@ -67,10 +67,15 @@ class SustitutorioController extends Controller
         return view('pages.nota.sustitorio', compact('curso', 'alumnos', 'formulas'));
     }
 
-    public function notaFinal($curso)
+    public function edit($curso)
     {
         $curso = CursoProgramado::findOrFail($curso);
 
+        if($curso->acta){
+            if($curso->acta->aprobado) {
+                return response(['No puede modificar esta acta'],403);
+            }
+        }
 
         $formulas = Formula::where('curso_programado_id', $curso->CursoProgramado)->lists('id');
         $notas_bd = Nota::whereIn('formula_id', $formulas)->get();
@@ -132,7 +137,7 @@ class SustitutorioController extends Controller
                 Sustitutorio::updateOrCreate(['id' => isset($alumno['id']) ? $alumno['id'] : 0], [
                     'aplazado' => isset($alumno['aplazado']) ? ($alumno['aplazado'] == '' ? 21 : $alumno['aplazado']) : 21,
                     'sustitutorio' => isset($alumno['sustitutorio']) ? ($alumno['sustitutorio'] == '' ? 21 : $alumno['sustitutorio']) : 21,
-                    'nota_id' => $nota->id
+                    'nota_id' => isset($alumno['nota_id'])?$alumno['nota_id']:$alumno['sustituibles'][0]['id']
                 ]);
             }
         }

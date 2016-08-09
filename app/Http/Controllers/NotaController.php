@@ -39,6 +39,7 @@ class NotaController extends Controller
                 $curso->docente = $curso->Trabajador,
                 $curso->seccion = $curso->Seccion,
                 $curso->curso_programado_id = $curso->CursoProgramado,
+                $curso->tiene_acta = isset($curso->acta) ? ($curso->acta->aprobado ? 2 : 1) : 0,
                 $curso->variables = Formula::where('curso_programado_id', $curso->CursoProgramado)->get(),
                 $curso->notas = Nota::with('formula.cursoprogramado')
                     ->whereIn('formula_id', Formula::where('curso_programado_id', $curso->CursoProgramado)
@@ -182,6 +183,12 @@ class NotaController extends Controller
         $notas_bd = Nota::whereIn('formula_id', $formulas)->get();
 
         $curso = CursoProgramado::find($cursoProgramado);
+
+        if ($curso->acta) {
+            if ($curso->acta->aprobado) {
+                return response(['No puede modificar esta acta'], 403);
+            }
+        }
 
         $curso = $this->compararNumeroAlumnos($curso);
         if (!$curso->correcto) {

@@ -8,6 +8,10 @@ class Configuracion extends Model
 {
     protected $table = 'configuraciones';
 
+    protected $fillable = [
+        'actas'
+    ];
+
     /**
      * Devuelve el primer registro en estado activo, ordenado por semestre reciente.
      *

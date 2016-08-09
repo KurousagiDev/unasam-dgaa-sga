@@ -165,12 +165,9 @@
                     return this.promedioVariable(nota.variables);
                 },
                 getPromedioFinalReemplazo: function (alumno, sustitutorio, nota_id) {
-
-
                     if (sustitutorio > 20) {
                         return alumno.promedio_final;
                     }
-
                     var nota = alumno.notas;
                     var original = nota.variables;
                     console.log(nota.variables);
