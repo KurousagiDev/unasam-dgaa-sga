@@ -21,11 +21,25 @@
             <div class="row">
                 <div class="jumbotron text-main">
                     <h1>Estimado estudiante Santiaguino:</h1>
-                    <p>Se le invoca realizar la <b><i>PREMATRICULA</i></b>, de manera consciente y bajo responsabilidad personal de preinscribirse a las materias que
+
+                    <p>Se le invoca realizar la <b><i>PREMATRICULA</i></b>, de manera consciente y bajo responsabilidad
+                        personal de preinscribirse a las materias que
                         <b>espera matricularse y aprobar satisfactoriamente</b> en el semestre académico 2016-II</p>
+
                     <p><a role="button" class="btn btn-primary btn-lg">Acepto haber leído este aviso</a></p>
                 </div>
-
+            </div>
+            <div class="row">
+                <div class="col-sm-4">
+                    <p><b>Promedio ponderado: </b>{{$promedios->promediogeneral}}</p>
+                </div>
+                <div class="col-sm-4">
+                    <p><b>Promedio ponderado en el semestre anterior: </b>{{$promedios->promediosemestreanterior}}</p>
+                </div>
+            </div>
+            <div class="row">
+                <p class="text-success">Por el periodo de prematrícula, puede matricularse hasta a <b>24</b> créditos
+                </p>
             </div>
             <div class="row">
                 <div class="col-md-6">
@@ -47,7 +61,9 @@
                                 <td>{{$curso->Ciclo}}</td>
                                 <td>{{$curso->NumeroCreditos}}</td>
                                 <td>{{$curso->veces}}</td>
-                                <td><button class="btn btn-xs btn-primary">Seleccionar</button></td>
+                                <td>
+                                    <button class="btn btn-xs btn-primary">Seleccionar</button>
+                                </td>
                             </tr>
                         @endforeach
                         </tbody>
@@ -72,7 +88,9 @@
                                 <td>{{$curso->Ciclo}}</td>
                                 <td>{{$curso->NumeroCreditos}}</td>
                                 <td>{{$curso->veces}}</td>
-                                <td><button class="btn btn-xs btn-primary">Seleccionar</button></td>
+                                <td>
+                                    <button class="btn btn-xs btn-primary">Seleccionar</button>
+                                </td>
                             </tr>
                         @endforeach
                         </tbody>

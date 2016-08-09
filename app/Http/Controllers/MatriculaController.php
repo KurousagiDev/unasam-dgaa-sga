@@ -7,6 +7,7 @@ use App\Curso;
 use App\Semestre;
 use App\Rendimiento;
 use PDF;
+use DB;
 use Illuminate\Http\Request;
 
 use App\Http\Requests;
@@ -24,8 +25,11 @@ class MatriculaController extends Controller
         $cursos = $alumno->rendimientos()->where('Promedio', '>', '10')->pluck('Curso');
         $cursos_actuales = $alumno->rendimientos('2016-1')->pluck('Curso');
         list($cursos_pendientes, $cursos_actuales) = $this->getCursos($alumno, $cursos, $cursos_actuales);
+        $promedios = $promedios = DB::connection('sqlsrv')->select("exec spIT_CAPromedioAnteriorNuevisimo ?,?,?,?", [
+            $alumno->alumno, $alumno->Escuela, $alumno->Curricula, config('settings')->semestre
+        ])[0];
 
-        return view('pages.matricula.create', compact('cursos_pendientes', 'cursos_actuales'));
+        return view('pages.matricula.create', compact('cursos_pendientes', 'cursos_actuales', 'promedios'));
 
     }
 
