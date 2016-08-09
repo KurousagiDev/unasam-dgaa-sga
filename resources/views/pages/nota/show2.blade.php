@@ -79,20 +79,20 @@
                 @if($curso_programado->acta)
                     @if(!$curso_programado->acta->aprobado)
                         <div style="position: absolute; opacity: 0.35">
-                            <h1 class="text-danger">Preacta sin validar</h1>
+                            <h2 class="text-danger">Preacta sin validar</h2>
 
-                            <h3>Las notas en esta preacta aun no han sido aprobadas por el docente y pueden estar
+                            <h4>Las notas en esta preacta aun no han sido aprobadas por el docente y pueden estar
                                 sujetas a
                                 cambios. <br>El docente no autoriza la impresión oficial de esta preacta ni su uso para
                                 la
-                                impresión de las Actas finales.</h3>
+                                impresión de las Actas finales.</h4>
                         </div>
                     @endif
                 @else
                     <div style="position: absolute; opacity: 0.35">
-                        <h3 class="text-warning">Preacta sin validar</h3>
+                        <h2 class="text-warning">Preacta sin validar</h2>
 
-                        <h5>Las notas en esta preacta aun no han sido aprobadas por el docente y pueden estar
+                        <h4>Las notas en esta preacta aun no han sido aprobadas por el docente y pueden estar
                             sujetas a
                             cambios. <br>El docente no autoriza la impresión oficial de esta preacta ni su uso para
                             la
