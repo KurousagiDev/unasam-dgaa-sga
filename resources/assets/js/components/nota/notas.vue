@@ -9,9 +9,10 @@
 
             </th>
             <th rowspan="2" style="vertical-align: middle">Promedio</th>
-            <th  rowspan="2">Sust.</th>
-            <th  rowspan="2">P. Final</th>
-            <th  rowspan="2">Apl.</th>
+            <th rowspan="2">Sust.</th>
+
+            <th rowspan="2">Apl.</th>
+            <th rowspan="2">P. Final</th>
         </tr>
         <tr style="page-break-inside: avoid;  vertical-align: middle; text-align: center" class="text-bold">
             <th is="titulos" v-for="variable in variables" :variable="variable">
@@ -21,14 +22,20 @@
         </thead>
         <tbody>
         <tr style="page-break-inside: avoid;"
-            is="nota" v-for="nota in notas | orderBy nota.nombre_alumno" :nota="nota" :index="$index" :docente="docente" :pagina="pagina">
+            is="nota" v-for="nota in notas | orderBy nota.nombre_alumno" :nota="nota" :index="$index" :docente="docente"
+            :pagina="pagina">
         </tr>
         </tbody>
     </table>
 </template>
 <style>
-    thead {display: table-header-group}
-    tfoot {display: table-row-group}
+    thead {
+        display: table-header-group
+    }
+
+    tfoot {
+        display: table-row-group
+    }
 </style>
 <script>
     import titulos from './variables.vue';

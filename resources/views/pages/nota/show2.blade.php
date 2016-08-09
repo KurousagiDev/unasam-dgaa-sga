@@ -13,7 +13,8 @@
             <div class="row">
                 <div class="col-xs-12">
                     <h3 class="text-center">Universidad Nacional Santiago Antúnez de Mayolo <br>
-                    <small>Vicerrectorado Académico</small></h3>
+                    <small>Vicerrectorado Académico</small>
+                    <small>Oficina General de Estudios</small></h3>
                 </div>
             </div>
             <div class="row">
