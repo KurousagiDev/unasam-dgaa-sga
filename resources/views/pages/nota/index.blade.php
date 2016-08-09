@@ -90,7 +90,7 @@
 
         </div>
     </div>
-    </div>
+
 @endsection
 {{--Custom Imports--}}
 @section('css')
