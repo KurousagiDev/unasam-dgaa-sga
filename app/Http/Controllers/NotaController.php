@@ -334,12 +334,13 @@ class NotaController extends Controller
             foreach ($variables['variables'] as $variable) {
                 if ($variable['tipo'] == 1) {
                     $nota = Nota::where('alumno', $variables['alumno'])->where('formula_id', $variable['id'])->first();
+                    if($nota){
                     if ($vars->whereLoose('id', $variable['id'])->first()->modificable_hasta->isFuture() || $nota->modificable) {
                         $nota->update([
                             'valor' => $variable['valor']
                         ]);
                         array_push($ids, $variable['id']);
-                    }
+                    }}
                 }
 
                 foreach ($variable['detalles'] as $nota) {
