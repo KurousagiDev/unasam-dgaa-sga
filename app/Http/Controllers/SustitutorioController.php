@@ -116,7 +116,7 @@ class SustitutorioController extends Controller
             $alumno->sustituibles = collect([]);
             $alumno->notas_sustituir = $alumno->notas;
             foreach ($formulas as $formula) {
-                $nota_sustituible = $formula->nota($alumno->alumno)->first()?$formula->nota($alumno->alumno)->first():[];
+                $nota_sustituible = $formula->nota($alumno->alumno)->first()?$formula->nota($alumno->alumno)->first():collect([]);
                 $nota_sustituible->descripcion = $formula->descripcion;
                 $alumno->sustituibles->push($nota_sustituible);
             }
