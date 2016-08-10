@@ -25,7 +25,7 @@ class MatriculaController extends Controller
     public function index(Alumno $alumno, MatriculaRequest $request)
     {
 
-      return redirect(route('alumno.matricula.create', $alumno));
+        return redirect(route('alumno.matricula.create', $alumno));
     }
 
     /**
@@ -57,13 +57,14 @@ class MatriculaController extends Controller
                 return view('pages.matricula.create', compact('cursos_pendientes', 'cursos_actuales', 'promedios'));
             }
         }
-        if(!$matricula){
-        Matricula::create([
-            'Alumno' => $alumno->getId(),
-            'Escuela' => $alumno->Escuela,
-            'Semestre' => config('settings')->semestre,
-            'aviso' => false
-        ]);}
+        if (!$matricula) {
+            Matricula::create([
+                'Alumno' => $alumno->getId(),
+                'Escuela' => $alumno->Escuela,
+                'Semestre' => config('settings')->semestre,
+                'aviso' => false
+            ]);
+        }
         $cursos = $alumno->rendimientos()->where('Promedio', '>', '10')->pluck('Curso');
         $cursos_actuales = $alumno->rendimientos('2016-1')->pluck('Curso');
         list($cursos_pendientes, $cursos_actuales) = $this->getCursos($alumno, $cursos, $cursos_actuales);
@@ -78,7 +79,7 @@ class MatriculaController extends Controller
      * @param  \Illuminate\Http\Request $request
      * @return \Illuminate\Http\Response
      */
-    public function store( MatriculaRequest $request, Alumno $alumno)
+    public function store(MatriculaRequest $request, Alumno $alumno)
     {
 
         $matricula = Matricula::where([
@@ -196,8 +197,17 @@ class MatriculaController extends Controller
             $curso->bloqueado = $curso->veces > 0;
             return $curso;
         });
-        $cursos_pendientes = $cursos_pendientes->filter(function ($curso) use ($cursos_pendientes) {
-            return $curso->valor <= $cursos_pendientes->min('valor') + 2;
+        $minimos = $cursos_pendientes->pluck('valor');
+        $minimo = 12;
+        foreach ($minimos as $min) {
+            if ($min != 0) {
+                if($min<$minimo){
+                    $minimo = $min;
+                }
+            }
+        }
+        $cursos_pendientes = $cursos_pendientes->filter(function ($curso) use ($minimo) {
+            return $curso->valor <= $minimo + 2;
         });
 
         $cursos_actuales->map(function ($curso) use ($alumno) {
