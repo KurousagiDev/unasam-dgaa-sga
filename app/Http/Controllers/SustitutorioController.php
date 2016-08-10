@@ -117,7 +117,7 @@ class SustitutorioController extends Controller
             $alumno->notas_sustituir = $alumno->notas;
             foreach ($formulas as $formula) {
                 $nota_sustituible = $formula->nota($alumno->alumno)->first();
-                $nota_sustituible->descripcion = $formula?$formula->descripcion:'--';
+                $nota_sustituible->descripcion = '--';
                 $alumno->sustituibles->push($nota_sustituible);
             }
             //  dd($alumno);
