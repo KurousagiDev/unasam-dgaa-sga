@@ -207,7 +207,7 @@ class MatriculaController extends Controller
             }
         }
         $cursos_pendientes = $cursos_pendientes->filter(function ($curso) use ($minimo) {
-            return $curso->valor <= $minimo + 2;
+            return $curso->valor <= $minimo + 2 || $curso->valor == 13;
         });
 
         $cursos_actuales->map(function ($curso) use ($alumno) {
@@ -219,7 +219,7 @@ class MatriculaController extends Controller
             $curso->bloqueado = 0;
             return $curso;
         });
-      
+
         return array($cursos_pendientes, $cursos_actuales);
     }
 }
