@@ -70,7 +70,7 @@ class MatriculaController extends Controller
         list($cursos_pendientes, $cursos_actuales) = $this->getCursos($alumno, $cursos, $cursos_actuales);
 
 
-        return view('pages.matricula.create', compact('cursos_pendientes', 'cursos_actuales', 'promedios'));
+        return view('pages.matricula.create', compact('cursos_pendientes', 'cursos_actuales', 'promedios', 'alumno'));
     }
 
     /**
@@ -201,7 +201,7 @@ class MatriculaController extends Controller
         $minimo = 12;
         foreach ($minimos as $min) {
             if ($min != 0) {
-                if($min<$minimo){
+                if ($min < $minimo) {
                     $minimo = $min;
                 }
             }
