@@ -34,7 +34,7 @@ class CheckIfEncuestaLlena
             $cursos = user()->rendimientos()->where('Promedio', '>', '10')->pluck('Curso');
             $aprobados = Curso::where('Escuela', user()->Escuela)->where('Curricula', user()->Curricula)
                 ->whereIn('Curso', $cursos)->sum('NumeroCreditos');
-            dd($aprobados);
+           // dd($aprobados);
             if ($aprobados < 120) {
                 return $next($request);
             }
