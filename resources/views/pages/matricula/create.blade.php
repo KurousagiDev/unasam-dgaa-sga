@@ -57,7 +57,7 @@
             <div class="row">
                 <div class="col-md-6">
                     <h3>Pendientes</h3>
-                    <table class="table table-bordered table-condensed">
+                    <table class="table table-bordered table-condensed" style="font-size: 10px">
                         <thead>
                         <tr>
                             <th>Curso</th>
@@ -81,7 +81,7 @@
                 </div>
                 <div class="col-md-4">
                     <h3>Actuales</h3>
-                    <table class="table table-bordered table-condensed">
+                    <table class="table table-bordered table-condensed"  style="font-size: 10px">
                         <thead>
                         <tr>
                             <th>Curso</th>

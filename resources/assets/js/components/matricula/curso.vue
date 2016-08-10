@@ -58,7 +58,7 @@
                         'accion': 1
                     };
                 }
-                return {'class': 'mint', 'btn_class': 'btn-primary', 'btn_text': 'Seleccionar', 'accion': 1};
+                return {'class': 'mint', 'btn_class': 'btn-success', 'btn_text': 'Seleccionar', 'accion': 1};
             }
         }
     }
