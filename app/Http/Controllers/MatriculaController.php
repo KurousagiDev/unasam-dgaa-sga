@@ -54,7 +54,7 @@ class MatriculaController extends Controller
                     'Semestre' => config('settings')->semestre,
                     'tipo' => 'Actual'
                 ])->get();
-                return view('pages.matricula.create', compact('cursos_pendientes', 'cursos_actuales', 'promedios'));
+                return view('pages.matricula.create', compact('cursos_pendientes', 'cursos_actuales', 'promedios','alumno'));
             }
         }
         if (!$matricula) {
