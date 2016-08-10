@@ -57,12 +57,13 @@ class MatriculaController extends Controller
                 return view('pages.matricula.create', compact('cursos_pendientes', 'cursos_actuales', 'promedios'));
             }
         }
+        if(!$matricula){
         Matricula::create([
             'Alumno' => $alumno->getId(),
             'Escuela' => $alumno->Escuela,
             'Semestre' => config('settings')->semestre,
             'aviso' => false
-        ]);
+        ]);}
         $cursos = $alumno->rendimientos()->where('Promedio', '>', '10')->pluck('Curso');
         $cursos_actuales = $alumno->rendimientos('2016-1')->pluck('Curso');
         list($cursos_pendientes, $cursos_actuales) = $this->getCursos($alumno, $cursos, $cursos_actuales);
