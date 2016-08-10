@@ -15,12 +15,10 @@
         <div class="panel-body">
             <div class="row" v-if="aviso">
                 <div class="jumbotron text-main">
-                    <h1>Estimado estudiante Santiaguino:</h1>
-
+                    <h2>Estimado estudiante Santiaguino:</h2>
                     <p>Se le invoca realizar la <b><i>PREMATRICULA</i></b>, de manera consciente y bajo responsabilidad
                         personal de preinscribirse a las materias que
                         <b>espera matricularse y aprobar satisfactoriamente</b> en el semestre académico 2016-II</p>
-
                     <p>
                         <a role="button" class="btn btn-primary btn-sm" v-on:click="aceptarAviso()">
                             Ocultar
