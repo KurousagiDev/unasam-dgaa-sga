@@ -17,7 +17,7 @@
                 <div class="jumbotron text-main">
                     <h2>Estimado estudiante Santiaguino:</h2>
 
-                    <p>Se le invoca realizar la <b><i><s>PREMATRICULA</s> </i></b>, de manera consciente y bajo
+                    <p>Se le invoca realizar la <b><i>PREMATRICULA</i></b>, de manera consciente y bajo
                         responsabilidad
                         personal de preinscribirse a las materias que
                         <b>espera matricularse y aprobar satisfactoriamente</b> en el semestre académico 2016-II</p>
