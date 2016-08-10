@@ -197,12 +197,11 @@ class MatriculaController extends Controller
             $curso->bloqueado = $curso->veces > 0;
             return $curso;
         });
-        $minimos = $cursos_pendientes->pluck('valor');
         $minimo = 12;
-        foreach ($minimos as $min) {
-            if ($min != 0) {
-                if ($min < $minimo) {
-                    $minimo = $min;
+        foreach ($cursos_pendientes as $min) {
+            if ($min->valor != 0 && $min->TipoCurso == 'O') {
+                if ($min->valor < $minimo) {
+                    $minimo = $min->valor;
                 }
             }
         }
