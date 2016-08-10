@@ -187,6 +187,7 @@ class MatriculaController extends Controller
             ->whereIn('Curso', $cursos_actuales)->get();
 
         $cursos_pendientes->map(function ($curso) use ($alumno) {
+            $curso->Nombre = utf8_encode($curso->Nombre);
             $curso->valor = $curso->ciclo->Valor;
             $curso->veces = $alumno->rendimientos()->where('Promedio', '<', '11')
                 ->where('Curso', $curso->Curso)->where('Semestre', '>=', '2015-1')->count();
@@ -199,6 +200,7 @@ class MatriculaController extends Controller
         });
 
         $cursos_actuales->map(function ($curso) use ($alumno) {
+            $curso->Nombre = utf8_encode($curso->Nombre);
             $curso->valor = $curso->ciclo->Valor;
             $curso->veces = $alumno->rendimientos()->where('Promedio', '<', '11')
                 ->where('Curso', $curso->Curso)->where('Semestre', '>=', '2015-1')->count();
