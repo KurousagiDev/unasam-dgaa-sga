@@ -31,9 +31,9 @@ class CheckIfEncuestaLlena
             }
         }
         if (guard() == 'alumno') {
-            user()->rendimientos()->where('Promedio', '>', '10')->pluck('Curso');
+            $cursos = user()->rendimientos()->where('Promedio', '>', '10')->pluck('Curso');
             $aprobados = Curso::where('Escuela', user()->Escuela)->where('Curricula', user()->Curricula)
-                ->whereNotIn('Curso', user())->sum('NumeroCreditos');
+                ->whereNotIn('Curso', $cursos)->sum('NumeroCreditos');
             dd($aprobados);
             if ($aprobados < 120) {
                 return $next($request);
