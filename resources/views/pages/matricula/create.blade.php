@@ -69,7 +69,7 @@
                         </tr>
                         </thead>
                         <tbody>
-                        <tr v-for="curso in cursos_pendientes" is="curso" :curso="curso" :creditos="countCreditos()">
+                        <tr v-for="curso in cursos_pendientes | orderBy 'valor'" is="curso" :curso="curso" :creditos="countCreditos()">
 
                         </tr>
                         <tr>
@@ -93,7 +93,7 @@
                         </tr>
                         </thead>
                         <tbody>
-                        <tr v-for="curso in cursos_actuales" is="curso" :curso="curso">
+                        <tr v-for="curso in cursos_actuales | orderBy 'valor'" is="curso" :curso="curso">
 
                         </tr>
                         </tbody>

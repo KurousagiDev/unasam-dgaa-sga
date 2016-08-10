@@ -219,6 +219,7 @@ class MatriculaController extends Controller
             $curso->bloqueado = 0;
             return $curso;
         });
+      
         return array($cursos_pendientes, $cursos_actuales);
     }
 }
