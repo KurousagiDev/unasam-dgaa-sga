@@ -12,13 +12,16 @@
 {{--Content--}}
 @section('content')
     <div class="panel panel-bordered-primary panel-primary" id="app">
+        <input type="hidden" id="cursos_pendientes" value="{{$cursos_pendientes}}">
+        <input type="hidden" id="cursos_actuales" value="{{$cursos_actuales}}">
+
         <div class="panel-heading">
             <h3 class="panel-title">
                 Prematrícula
             </h3>
         </div>
         <div class="panel-body">
-            <div class="row">
+            <div class="row" v-if="aviso">
                 <div class="jumbotron text-main">
                     <h1>Estimado estudiante Santiaguino:</h1>
 
@@ -26,9 +29,19 @@
                         personal de preinscribirse a las materias que
                         <b>espera matricularse y aprobar satisfactoriamente</b> en el semestre académico 2016-II</p>
 
-                    <p><a role="button" class="btn btn-primary btn-lg">Acepto haber leído este aviso</a></p>
+                    <p>
+                        <a role="button" class="btn btn-primary btn-lg" v-on:click="aceptarAviso()">
+                            Acepto haber leído este aviso
+                        </a>
+                    </p>
                 </div>
             </div>
+            <div class="row" v-if="!aviso">
+                <a role="button" class="btn btn-primary btn-sm" v-on:click="aviso=true">
+                    Ver condiciones de prematricula
+                </a>
+            </div>
+
             <div class="row">
                 <div class="col-sm-4">
                     <p><b>Promedio ponderado: </b>{{$promedios->promediogeneral}}</p>
@@ -50,22 +63,19 @@
                             <th>Curso</th>
                             <th>Ciclo</th>
                             <th>Creditos</th>
+                            <th>Tipo</th>
                             <th>Veces</th>
                             <th>Control</th>
                         </tr>
                         </thead>
                         <tbody>
-                        @foreach($cursos_pendientes as $curso)
-                            <tr>
-                                <td>{{$curso->Nombre}}</td>
-                                <td>{{$curso->Ciclo}}</td>
-                                <td>{{$curso->NumeroCreditos}}</td>
-                                <td>{{$curso->veces}}</td>
-                                <td>
-                                    <button class="btn btn-xs btn-primary">Seleccionar</button>
-                                </td>
-                            </tr>
-                        @endforeach
+                        <tr v-for="curso in cursos_pendientes" is="curso" :curso="curso" :creditos="countCreditos()">
+
+                        </tr>
+                        <tr>
+                            <td colspan="5" class="text-bold">Total</td>
+                            <td>@{{ countCreditos() }}</td>
+                        </tr>
                         </tbody>
                     </table>
                 </div>
@@ -77,27 +87,20 @@
                             <th>Curso</th>
                             <th>Ciclo</th>
                             <th>Creditos</th>
+                            <th>TipoCurso</th>
                             <th>Veces</th>
                             <th>Control</th>
                         </tr>
                         </thead>
                         <tbody>
-                        @foreach($cursos_actuales as $curso)
-                            <tr>
-                                <td>{{$curso->Nombre}}</td>
-                                <td>{{$curso->Ciclo}}</td>
-                                <td>{{$curso->NumeroCreditos}}</td>
-                                <td>{{$curso->veces}}</td>
-                                <td>
-                                    <button class="btn btn-xs btn-primary">Seleccionar</button>
-                                </td>
-                            </tr>
-                        @endforeach
+                        <tr v-for="curso in cursos_actuales" is="curso" :curso="curso">
+
+                        </tr>
                         </tbody>
                     </table>
+                    <button class="btn btn-primary btn-lg" v-on:click="guardarCursos()">Finalizar PreMatricula</button>
                 </div>
             </div>
-
         </div>
     </div>
 
@@ -108,11 +111,6 @@
 
 @endsection
 @section('js')
-    <script src="{{asset('js/plugins/lodash.js')}}"></script>
-    <script>
-        new Vue({
-            el: '#app',
-
-        });
-    </script>
+    <script src="{{asset('js/plugins/bootbox.js')}}"></script>
+    <script src="{{elixir('js/matricula.js')}}"></script>
 @endsection

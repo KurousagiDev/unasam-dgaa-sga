@@ -46,15 +46,15 @@
 
 
 <li class="list-header">Procesos</li>
-
-{{--Matricula--}}
-<li>
-    <a href="{{route('alumno.matricula.create',[user()])}}">
-        <i class="fa fa-newspaper-o"></i>
-        <span class="menu-title">Matricula</span>
-    </a>
-</li>
-
+@if (in_array(user()->escuela->facultad->id, [10, 11, 3]))
+    {{--Matricula--}}
+    <li>
+        <a href="{{route('alumno.matricula.create',[user()])}}">
+            <i class="fa fa-newspaper-o"></i>
+            <span class="menu-title">PreMatricula</span>
+        </a>
+    </li>
+@endif
 {{--Horarios--}}
 <li>
     <a href="#">

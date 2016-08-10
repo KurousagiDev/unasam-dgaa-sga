@@ -4,6 +4,9 @@ namespace App\Http\Controllers;
 
 use App\Alumno;
 use App\Curso;
+use App\DetalleMatricula;
+use App\Http\Requests\MatriculaRequest;
+use App\Matricula;
 use App\Semestre;
 use App\Rendimiento;
 use PDF;
@@ -19,18 +22,10 @@ class MatriculaController extends Controller
      *
      * @return \Illuminate\Http\Response
      */
-    public function index(Alumno $alumno)
+    public function index(Alumno $alumno, MatriculaRequest $request)
     {
 
-        $cursos = $alumno->rendimientos()->where('Promedio', '>', '10')->pluck('Curso');
-        $cursos_actuales = $alumno->rendimientos('2016-1')->pluck('Curso');
-        list($cursos_pendientes, $cursos_actuales) = $this->getCursos($alumno, $cursos, $cursos_actuales);
-        $promedios = $promedios = DB::connection('sqlsrv')->select("exec spIT_CAPromedioAnteriorNuevisimo ?,?,?,?", [
-            $alumno->alumno, $alumno->Escuela, $alumno->Curricula, config('settings')->semestre
-        ])[0];
-
-        return view('pages.matricula.create', compact('cursos_pendientes', 'cursos_actuales', 'promedios'));
-
+      return redirect(route('alumno.matricula.create', $alumno));
     }
 
     /**
@@ -38,9 +33,42 @@ class MatriculaController extends Controller
      *
      * @return \Illuminate\Http\Response
      */
-    public function create()
+    public function create(Alumno $alumno, MatriculaRequest $request)
     {
-        //
+        $promedios = $promedios = DB::connection('sqlsrv')->select("exec spIT_CAPromedioAnteriorNuevisimo ?,?,?,?", [
+            $alumno->alumno, $alumno->Escuela, $alumno->Curricula, config('settings')->semestre
+        ])[0];
+        $matricula = Matricula::where(['Alumno' => $alumno->getId(), 'Escuela' => $alumno->Escuela, 'Semestre' => config('settings')->semestre,])->first();
+
+        if ($matricula) {
+            if ($matricula->aviso) {
+                $cursos_pendientes = DetalleMatricula::where([
+                    'Alumno' => $alumno->getId(),
+                    'Escuela' => $alumno->Escuela,
+                    'Semestre' => config('settings')->semestre,
+                    'tipo' => 'Pendiente'
+                ])->get();
+                $cursos_actuales = DetalleMatricula::where([
+                    'Alumno' => $alumno->getId(),
+                    'Escuela' => $alumno->Escuela,
+                    'Semestre' => config('settings')->semestre,
+                    'tipo' => 'Actual'
+                ])->get();
+                return view('pages.matricula.create', compact('cursos_pendientes', 'cursos_actuales', 'promedios'));
+            }
+        }
+        Matricula::create([
+            'Alumno' => $alumno->getId(),
+            'Escuela' => $alumno->Escuela,
+            'Semestre' => config('settings')->semestre,
+            'aviso' => false
+        ]);
+        $cursos = $alumno->rendimientos()->where('Promedio', '>', '10')->pluck('Curso');
+        $cursos_actuales = $alumno->rendimientos('2016-1')->pluck('Curso');
+        list($cursos_pendientes, $cursos_actuales) = $this->getCursos($alumno, $cursos, $cursos_actuales);
+
+
+        return view('pages.matricula.create', compact('cursos_pendientes', 'cursos_actuales', 'promedios'));
     }
 
     /**
@@ -49,9 +77,39 @@ class MatriculaController extends Controller
      * @param  \Illuminate\Http\Request $request
      * @return \Illuminate\Http\Response
      */
-    public function store(Request $request)
+    public function store( MatriculaRequest $request, Alumno $alumno)
     {
-        //
+
+        $matricula = Matricula::where([
+            'Alumno' => $alumno->getId(),
+            'Escuela' => $alumno->Escuela,
+            'Semestre' => config('settings')->semestre,
+        ])->first()->update([
+            'aviso' => 1
+        ]);
+
+        DetalleMatricula::where([
+            'Alumno' => $alumno->getId(),
+            'Escuela' => $alumno->Escuela,
+            'Semestre' => config('settings')->semestre,
+        ])->delete();
+        foreach ($request->get('cursos_pendientes') as $curso) {
+
+            $curso['Alumno'] = $alumno->getId();
+            $curso['Escuela'] = $alumno->Escuela;
+            $curso['Semestre'] = config('settings')->semestre;
+            $curso['tipo'] = 'Pendiente';
+            //  dd($curso);
+            DetalleMatricula::create($curso);
+        }
+        foreach ($request->get('cursos_actuales') as $curso) {
+            $curso['Alumno'] = $alumno->getId();
+            $curso['Escuela'] = $alumno->Escuela;
+            $curso['Semestre'] = config('settings')->semestre;
+            $curso['tipo'] = 'Actual';
+            DetalleMatricula::create($curso);
+        }
+
     }
 
     /**
@@ -132,6 +190,8 @@ class MatriculaController extends Controller
             $curso->valor = $curso->ciclo->Valor;
             $curso->veces = $alumno->rendimientos()->where('Promedio', '<', '11')
                 ->where('Curso', $curso->Curso)->where('Semestre', '>=', '2015-1')->count();
+            $curso->seleccionado = $curso->veces > 0;
+            $curso->bloqueado = $curso->veces > 0;
             return $curso;
         });
         $cursos_pendientes = $cursos_pendientes->filter(function ($curso) use ($cursos_pendientes) {
@@ -142,6 +202,8 @@ class MatriculaController extends Controller
             $curso->valor = $curso->ciclo->Valor;
             $curso->veces = $alumno->rendimientos()->where('Promedio', '<', '11')
                 ->where('Curso', $curso->Curso)->where('Semestre', '>=', '2015-1')->count();
+            $curso->seleccionado = 0;
+            $curso->bloqueado = 0;
             return $curso;
         });
         return array($cursos_pendientes, $cursos_actuales);

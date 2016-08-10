@@ -14,7 +14,30 @@ class CreateMatriculasTable extends Migration
     {
         Schema::create('matriculas', function (Blueprint $table) {
             $table->increments('id');
+            $table->string('Alumno');
+            $table->string('Escuela');
+            $table->string('Semestre');
+            $table->boolean('aviso');
             $table->timestamps();
+        });
+        Schema::create('detalle_matriculas', function (Blueprint $table) {
+            $table->increments('id');
+            $table->string('Alumno');
+            $table->string('Semestre');
+            $table->string('Curso');
+            $table->string('Curricula');
+            $table->string('Escuela');
+            $table->string('Nombre');
+            $table->string('NumeroCreditos');
+            $table->string('TipoCurso');
+            $table->string('veces');
+            $table->string('seleccionado');
+            $table->string('bloqueado');
+            $table->string('Ciclo');
+            $table->integer('valor');
+            $table->enum('tipo', ['Pendiente', 'Actual']);
+            $table->timestamps();
+            $table->softDeletes();
         });
     }
 
@@ -25,6 +48,7 @@ class CreateMatriculasTable extends Migration
      */
     public function down()
     {
+        Schema::drop('detalle_matriculas');
         Schema::drop('matriculas');
     }
 }

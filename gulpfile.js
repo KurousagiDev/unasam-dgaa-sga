@@ -35,12 +35,13 @@ elixir(function (mix) {
         .browserify('pages/docente.js', 'public/js/docente.js')
         .browserify('pages/trabajador.js', 'public/js/trabajador.js')
         .browserify('pages/notas.js', 'public/js/nota.js')
-        .browserify('pages/ficha_admin.js', 'public/js/ficha_admin.js');
+        .browserify('pages/ficha_admin.js', 'public/js/ficha_admin.js')
+        .browserify('pages/matricula.js', 'public/js/matricula.js');
 
     /**
      * Versiones
      */
 
     mix.version(['js/main.js', 'js/plugins/datatables.js', 'js/pages/matriculacursos.js', 'css/main.css', 'css/plugins/datatables.css',
-        'js/ficha.js', 'js/ficha_admin.js', 'js/docente.js', 'js/trabajador.js', 'js/nota.js']);
+        'js/ficha.js', 'js/ficha_admin.js', 'js/docente.js', 'js/trabajador.js', 'js/nota.js', 'js/matricula.js']);
 });

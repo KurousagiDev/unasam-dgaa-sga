@@ -2,6 +2,7 @@
 
 namespace App\Http\Middleware;
 
+use App\Curso;
 use App\Docente;
 use App\Encuesta;
 use Closure;
@@ -28,6 +29,12 @@ class CheckIfEncuestaLlena
             }
         }
         if (guard() == 'alumno') {
+            user()->rendimientos()->where('Promedio', '>', '10')->pluck('Curso');
+            $aprobados = Curso::where('Escuela', user()->Escuela)->where('Curricula', user()->Curricula)
+                ->whereNotIn('Curso', user())->sum('NumeroCreditos');
+            if ($aprobados < 120) {
+                return $next($request);
+            }
             if (Encuesta::where('user', user()->getId())->get()->isEmpty()) {
                 return redirect(route('encuesta.index'));
             }

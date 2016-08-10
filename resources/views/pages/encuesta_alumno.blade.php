@@ -18,13 +18,13 @@
             </div>
             <div class="panel-body">
                 <div class="row">
-                    <h5>Por favor complete la encuesta, si ya lo hizo, active el botón "Declaro haber comlpetado la
+                    <h5>Por favor complete la encuesta, si ya lo hizo, active el botón "Declaro haber completado la
                         encuesta al final de la página. Gracias</h5>
                 </div>
                 <form action="{{route('encuesta.store')}}" method="POST">
                     {{csrf_field()}}
                     <div class="col-md-12">
-                        <iframe src="https://docs.google.com/forms/d/e/1FAIpQLSeahX77B54c5ubzWGK2WH_Yhh5NUxpWo8tzn7CWI7XcpRLgpw/viewform?embedded=true"
+                        <iframe src="https://docs.google.com/forms/d/e/1FAIpQLSfV2Ojy2ekPlLX8Mv4cmTEVbifXcfUofyoq2gp7hdpnRb04fg/viewform?embedded=true"
                                 width="100%" height="550" frameborder="0" marginheight="0" marginwidth="0">Loading...
                         </iframe>
                     </div>
