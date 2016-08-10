@@ -4,7 +4,7 @@
         <tr style="page-break-inside: avoid;  vertical-align: middle; text-align: center" class="text-bold">
             <th rowspan="2" width="3%" style="vertical-align: middle">N°</th>
             <th rowspan="2" width="8%" style="vertical-align: middle">Código</th>
-            <th rowspan="2" width="300px" style="vertical-align: middle">Alumno</th>
+            <th rowspan="2" width="200px" style="vertical-align: middle">Alumno</th>
             <th is="titulos2" v-for="variable in variables" :variable="variable">
 
             </th>

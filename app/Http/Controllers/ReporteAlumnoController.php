@@ -22,6 +22,16 @@ class ReporteAlumnoController extends Controller
 
         $cursos = CursoProgramado::whereIn('CursoProgramado', $cursos_programados)->get();
 
+        $cursos->map(function ($curso) {
+            $variables = Formula::where('curso_programado_id', $curso->CursoProgramado)->where('variable_id', 0)->get();
+            $variables->map(function ($variable) {
+                $variable->detalles = Formula::where('variable_id', $variable->id)->where('tipo', 1)->get()->toArray();
+            });
+            $curso->variables = $variables;
+        });
+        dd($cursos);
+
+
 
         $formulas = Formula::whereIn('curso_programado_id', $cursos_programados)->where('tipo', '1')->get();
         $notas = Nota::whereIn('formula_id', $formulas->pluck('id'))->where('alumno', $alumno->id)->get();
@@ -31,7 +41,8 @@ class ReporteAlumnoController extends Controller
             $formula->valor = $nota_bd ? $nota_bd->valor : 21;
             $formula->nota = $formula->valor * $formula->peso;
         });
-        //dd($formulas);
+
+
         return PDF::loadView('pages.alumno.notas.show', compact('notas', 'semestre', 'alumno', 'cursos', 'formulas'))
             ->setPaper('a4')
             ->stream('Boleta de notas - ' . $alumno->id);
@@ -77,6 +88,49 @@ class ReporteAlumnoController extends Controller
         return PDF::loadView('pages.reportes.ficha_cuarta_matricula', compact('alumno', 'datos', 'cursos', 'cursos_desaprobados'))
             ->setPaper('a4')
             ->stream('Ficha de datos de cuarta matrícula - ' . $alumno->NombreCompleto);
+    }
+
+    public function getNotas($alumno, $variables, $notas_bd, $curso = '')
+    {
+        $notas = [];
+        $nota = [];
+        $nota['alumno'] = $alumno->id;
+        $nota['nombre_alumno'] = $alumno->NombreCompleto;
+        $nota['variables'] = [];
+        if ($curso) {
+            $aplazado = Aplazado::where('alumno', $alumno->id)->where('curso_programado_id', $curso->CursoProgramado)->first();
+            $nota['sustitutorio'] = $aplazado ? $aplazado->sustitutorio : '--';
+            $nota['nota_id'] = $aplazado ? $aplazado->nota_id : '0';
+            $nota['variable_sustituida'] = $aplazado ? $aplazado->variable : '--';
+            $nota['aplazado'] = $aplazado ? $aplazado->aplazado : '--';
+        }
+
+        foreach ($variables as $key2 => $variable) {
+            array_push($nota['variables'], $variable->toArray());
+        }
+
+        array_push($notas, $nota);
+
+
+        foreach ($notas as $key => $nota) {
+            foreach ($nota['variables'] as $key2 => $variable) {
+                if ($variable['tipo'] == 1) {
+                    $nota_bd = $notas_bd->whereLoose('formula_id', $variable['id'])->whereLoose('alumno', $nota['alumno'])->first();
+                    $notas[$key]['variables'][$key2]['valor'] = $nota_bd ? $nota_bd->valor : 21;
+                    $notas[$key]['variables'][$key2]['nota_id'] = $nota_bd ? $nota_bd->id : 0;
+                    $notas[$key]['variables'][$key2]['modificable'] = $nota_bd ? $nota_bd->modificable : 0;
+                } else {
+                    foreach ($variable['detalles'] as $key3 => $detalle) {
+                        $nota_bd = $notas_bd->whereLoose('formula_id', $detalle['id'])->whereLoose('alumno', $nota['alumno'])->first();
+                        $notas[$key]['variables'][$key2]['detalles'][$key3]['valor'] = $nota_bd ? $nota_bd->valor : 21;
+                        $notas[$key]['variables'][$key2]['detalles'][$key3]['nota_id'] = $nota_bd ? $nota_bd->id : 21;
+                        $notas[$key]['variables'][$key2]['detalles'][$key3]['modificable'] = $nota_bd ? $nota_bd->modificable : 0;
+                        $nota_bd = 0;
+                    }
+                }
+            }
+        }
+        return $notas;
     }
 }
 
