@@ -65,7 +65,7 @@
                         <td>
                             @{{ alumno.promedio_sustituido = Math.round(getPromedioFinalReemplazo(alumno, alumno.sustitutorio, alumno.nota_id)) }}
                         </td>
-                        <td><input type="number" class="form-control" v-model="alumno.aplazado" placeholder="Apl."
+                        <td><input type="number" class="form-control" v-model="alumno.aplazado" placeholder="Apl." :disabled="Math.round(getPromedioFinalReemplazo(alumno, alumno.sustitutorio, alumno.nota_id))>=8"
                                    :value="alumno.aplazado>20?'--':alumno.aplazado"></td>
                         <td>
                             <p style="display: none">@{{ alumno.promedio_original_final = calculaFinal(alumno) }}</p>

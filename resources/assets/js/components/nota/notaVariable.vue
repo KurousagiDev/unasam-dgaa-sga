@@ -82,12 +82,7 @@
                 for (var i in vars) {
                     if (vars[i].tipo == 1) {
                         if (vars[i].nota_id == nota_id){
-                            console.log('Var: ' + vars[i].nota_id);
-                            console.log('EX: ' + nota.variables[i].valor);
-                            console.log('EX1: ' + vars[i].valor);
                             vars[i].valor = sustitutorio;
-                            console.log('NEW: ' + nota.variables[i].valor);
-                            console.log('NEW1: ' + vars[i].valor);
                         }
                     }
                 }
