@@ -9,16 +9,19 @@
 
         <div class="panel-heading">
             <h3 class="panel-title">
-                Prematrícula
+                Formulario de PREMATRICULA
             </h3>
         </div>
         <div class="panel-body">
             <div class="row" v-if="aviso">
                 <div class="jumbotron text-main">
                     <h2>Estimado estudiante Santiaguino:</h2>
-                    <p>Se le invoca realizar la <b><i>PREMATRICULA</i></b>, de manera consciente y bajo responsabilidad
+
+                    <p>Se le invoca realizar la <b><i><s>PREMATRICULA</s> </i></b>, de manera consciente y bajo
+                        responsabilidad
                         personal de preinscribirse a las materias que
                         <b>espera matricularse y aprobar satisfactoriamente</b> en el semestre académico 2016-II</p>
+
                     <p>
                         <a role="button" class="btn btn-primary btn-sm" v-on:click="aceptarAviso()">
                             Ocultar
@@ -31,17 +34,17 @@
                     Ver condiciones de prematricula
                 </a>
             </div>
-<div class="row">
-    <div class="col-xs-4">
-        <p><b>Alumno:</b> {{$alumno->NombreCompleto}}</p>
-    </div>
-    <div class="col-xs-4">
-        <p><b>Escuela:</b> {{$alumno->escuela->nombre}}</p>
-    </div>
-    <div class="col-xs-4">
-        <p><b>Facultad:</b> {{$alumno->escuela->facultad->nombre}}</p>
-    </div>
-</div>
+            <div class="row">
+                <div class="col-xs-4">
+                    <p><b>Alumno:</b> {{$alumno->NombreCompleto}}</p>
+                </div>
+                <div class="col-xs-4">
+                    <p><b>Escuela:</b> {{$alumno->escuela->nombre}}</p>
+                </div>
+                <div class="col-xs-4">
+                    <p><b>Facultad:</b> {{$alumno->escuela->facultad->nombre}}</p>
+                </div>
+            </div>
             <div class="row">
                 <div class="col-sm-4">
                     <p><b>Promedio ponderado: </b>{{$promedios->promediogeneral}}</p>
@@ -69,7 +72,8 @@
                         </tr>
                         </thead>
                         <tbody>
-                        <tr v-for="curso in cursos_pendientes | orderBy 'valor'" is="curso" :curso="curso" :creditos="countCreditos()">
+                        <tr v-for="curso in cursos_pendientes | orderBy 'valor'" is="curso" :curso="curso"
+                            :creditos="countCreditos()">
 
                         </tr>
                         <tr>
@@ -81,7 +85,7 @@
                 </div>
                 <div class="col-md-4">
                     <h3>Actuales</h3>
-                    <table class="table table-bordered table-condensed"  style="font-size: 10px">
+                    <table class="table table-bordered table-condensed" style="font-size: 10px">
                         <thead>
                         <tr>
                             <th>Curso</th>

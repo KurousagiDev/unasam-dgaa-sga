@@ -35,7 +35,7 @@
                         }
                     }
                     this.curso.seleccionado = !this.curso.seleccionado;
-                    this.notify('success', 'Completado', 'Curso seleccionado');
+                   // this.notify('success', 'Completado', 'Curso seleccionado');
                     return;
                 }
             }
