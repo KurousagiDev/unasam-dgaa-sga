@@ -1,14 +1,6 @@
 @extends('layout.principal')
 @section('pagetitle', 'Prematrícula')
 
-{{--Cabecera--}}
-@section('title')
-    <h1 class="page-header text-overflow">Prematrícula</h1>
-@endsection
-@section('breadcrumb')
-    <li><a href="{{url('/')}}">Inicio</a></li>
-@endsection
-
 {{--Content--}}
 @section('content')
     <div class="panel panel-bordered-primary panel-primary" id="app">
@@ -30,8 +22,8 @@
                         <b>espera matricularse y aprobar satisfactoriamente</b> en el semestre académico 2016-II</p>
 
                     <p>
-                        <a role="button" class="btn btn-primary btn-lg" v-on:click="aceptarAviso()">
-                            Acepto haber leído este aviso
+                        <a role="button" class="btn btn-primary btn-sm" v-on:click="aceptarAviso()">
+                            Ocultar
                         </a>
                     </p>
                 </div>
@@ -41,7 +33,17 @@
                     Ver condiciones de prematricula
                 </a>
             </div>
-
+<div class="row">
+    <div class="col-xs-4">
+        <p><b>Alumno:</b> {{$alumno->NombreCompleto}}</p>
+    </div>
+    <div class="col-xs-4">
+        <p><b>Escuela:</b> {{$alumno->escuela->nombre}}</p>
+    </div>
+    <div class="col-xs-4">
+        <p><b>Facultad:</b> {{$alumno->escuela->facultad->nombre}}</p>
+    </div>
+</div>
             <div class="row">
                 <div class="col-sm-4">
                     <p><b>Promedio ponderado: </b>{{$promedios->promediogeneral}}</p>
