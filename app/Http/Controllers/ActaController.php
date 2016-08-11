@@ -109,6 +109,7 @@ class ActaController extends Controller
 
         $curso->acta()->update([
             'aprobado' => '1',
+            'correcto' => '1',
             'usuario_aprueba' => user()->getId(),
             'codigo' => $codigo
         ]);
