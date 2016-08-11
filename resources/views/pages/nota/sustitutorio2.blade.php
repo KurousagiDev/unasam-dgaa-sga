@@ -250,7 +250,7 @@
                             self.submit();
                             self.$http.patch('/acta/' + self.curso.CursoProgramado, self.$data + '/corregir').then(function (response) {
                                 self.notify('success', 'Notas guardadas');
-                                window.location = "/nota";
+                              //  window.location = "/nota";
                                 $('#submitButton').niftyOverlay('hide');
                             }).catch(function () {
                                 self.notify('danger', 'Error', '');
