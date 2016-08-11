@@ -248,7 +248,7 @@
                             "Las notas ingresadas no podrán ser modificadas.", function (result) {
                         if (result) {
                             self.submit();
-                            self.$http.patch('/acta/' + self.curso.CursoProgramado, self.$data + '/corregir').then(function (response) {
+                            self.$http.patch('/acta/' + self.curso.CursoProgramado+ '/corregir', self.$data ).then(function (response) {
                                 self.notify('success', 'Notas guardadas');
                               //  window.location = "/nota";
                                 $('#submitButton').niftyOverlay('hide');
