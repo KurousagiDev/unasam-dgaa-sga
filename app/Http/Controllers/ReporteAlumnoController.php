@@ -29,7 +29,7 @@ class ReporteAlumnoController extends Controller
             });
             $curso->variables = $variables;
         });
-        dd($cursos);
+    //    dd($cursos);
 
 
 
