@@ -96,6 +96,7 @@ class SustitutorioController extends Controller
         $formulas = $curso->formulas->whereLoose('sustituible', '1');
 
         foreach ($alumnos as $alumno) {
+            $alumno->Email = utf8_encode($alumno->Email);
             $alumno->NombreCompleto = utf8_encode($alumno->NombreCompleto);
             $alumno->Direccion = utf8_encode($alumno->Direccion);
             $notas_alumno = Nota::where('alumno', $alumno->alumno)->whereIn('formula_id', $curso->formulas->lists('id'))->get();
