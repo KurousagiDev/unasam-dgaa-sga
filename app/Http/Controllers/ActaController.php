@@ -113,7 +113,7 @@ class ActaController extends Controller
             'usuario_aprueba' => user()->getId(),
             'codigo' => $codigo
         ]);
-
+        //JIC
         $curso->acta->detalles()->delete();
         foreach ($request->get('alumnos') as $alumno) {
             $alumno['aplazado'] = isset($alumno['aplazado'])?($alumno['aplazado'] == '' ? 21 : $alumno['aplazado']):21;
