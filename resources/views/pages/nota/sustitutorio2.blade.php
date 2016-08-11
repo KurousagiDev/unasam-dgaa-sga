@@ -255,7 +255,6 @@
                             }).catch(function () {
                                 self.notify('danger', 'Error', '');
                                 self.notify('danger', 'No se pudieron guardar los sustitorios');
-
                             });
                         }
                         else {
