@@ -254,10 +254,14 @@
                                 $('#submitButton').niftyOverlay('hide');
                             }).catch(function () {
                                 self.notify('danger', 'Error', '');
+                                self.notify('danger', 'No se pudieron guardar los sustitorios');
+
                             });
                         }
                         else {
                             self.notify('warning', 'No guardado', 'Cancelado');
+                            self.notify('danger', 'No se pudieron guardar los sustitorios');
+
                         }
                     });
 

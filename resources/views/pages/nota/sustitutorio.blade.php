@@ -258,14 +258,17 @@
                                             $('#submitButton').niftyOverlay('hide');
                                         }).catch(function () {
                                             self.notify('danger', 'Error', '');
+                                            $('#submitButton').niftyOverlay('hide');
                                         });
                                     }
                                     else {
+                                        $('#submitButton').niftyOverlay('hide');
                                         self.notify('warning', 'No guardado', 'Cancelado');
                                     }
                                 });
                             })
                             .catch(function () {
+                                $('#submitButton').niftyOverlay('hide');
                                 self.notify('danger', 'No se pudieron guardar los sustitorios');
                             });
 
