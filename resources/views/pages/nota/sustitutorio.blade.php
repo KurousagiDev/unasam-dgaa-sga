@@ -25,7 +25,7 @@
              <input type="hidden" id="notas" value="{{$notas}}">--}}
         </div>
         <div class="panel-body">
-            <form action="{{route('sustitorio.update', $curso)}}" method="POST" v-ajax complete="Completado">
+            <form action="{{route('sustitorio.update', $curso)}}" method="POST" v-ajax complete="Completado" id="form_susti">
                 {{method_field('PUT')}}
                 <table class="table table-bordered table-condensed table-hover">
                     <thead>
@@ -243,21 +243,32 @@
                 },
                 finalizarActa: function () {
                     var self = this;
-                    bootbox.confirm("¿Está seguro de que desea validar esta preacta? Esto autoriza a la " +
-                            "Unidad de Registros y Certificaciones Académicas a Imprimir las actas finales del curso. " +
-                            "Las notas ingresadas no podrán ser modificadas.", function (result) {
-                        if (result) {
-                            self.$http.patch('/acta/' + self.curso.CursoProgramado, self.$data).then(function (response) {
-                                self.notify('success', 'Notas guardadas');
-                                window.location = "/nota";
-                            }).catch(function () {
-                                self.notify('danger', 'Error', '');
+                    this.submit();
+                    this.$http.put($("#form_susti").attr('action'), this.$data)
+                            .then(function () {
+                                $('#submitButton').niftyOverlay('hide');
+                                bootbox.confirm("¿Está seguro de que desea validar esta preacta? Esto autoriza a la " +
+                                        "Unidad de Registros y Certificaciones Académicas a Imprimir las actas finales del curso. " +
+                                        "Las notas ingresadas no podrán ser modificadas.", function (result) {
+                                    if (result) {
+                                        self.submit();
+                                        self.$http.patch('/acta/' + self.curso.CursoProgramado, self.$data).then(function (response) {
+                                            self.notify('success', 'Notas guardadas');
+                                            window.location = "/nota";
+                                            $('#submitButton').niftyOverlay('hide');
+                                        }).catch(function () {
+                                            self.notify('danger', 'Error', '');
+                                        });
+                                    }
+                                    else {
+                                        self.notify('warning', 'No guardado', 'Cancelado');
+                                    }
+                                });
+                            })
+                            .catch(function () {
+                                self.notify('danger', 'No se pudieron guardar los sustitorios');
                             });
-                        }
-                        else {
-                            self.notify('warning', 'No guardado', 'Cancelado');
-                        }
-                    });
+
 
                 }
             }
