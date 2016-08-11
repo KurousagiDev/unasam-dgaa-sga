@@ -18,10 +18,14 @@ class SustitutorioController extends Controller
     {
         $curso = CursoProgramado::findOrFail($curso);
 
+        if($curso->acta){
+            if($curso->acta->aprobado) {
+                return response(['No puede modificar esta acta'],403);
+            }
+        }
 
         $formulas = Formula::where('curso_programado_id', $curso->CursoProgramado)->lists('id');
         $notas_bd = Nota::whereIn('formula_id', $formulas)->get();
-
 
         $alumnos = Rendimiento::select('Alumno')->where([
             'Curso' => $curso->Curso, 'Seccion' => $curso->Seccion, 'Escuela' => $curso->Escuela, 'Curricula' => $curso->Curricula, 'Semestre' => $curso->Semestre,
@@ -36,9 +40,10 @@ class SustitutorioController extends Controller
         });
 
 
-        $formulas = $curso->formulas->whereLoose('tipo', '1')->whereInLoose('variable', ['EP', 'EF', 'E', 'E1', 'E2']);
+        $formulas = $curso->formulas->whereLoose('sustituible', '1');
 
         foreach ($alumnos as $alumno) {
+            $alumno->Email = utf8_encode($alumno->Email);
             $alumno->NombreCompleto = utf8_encode($alumno->NombreCompleto);
             $alumno->Direccion = utf8_encode($alumno->Direccion);
             $notas_alumno = Nota::where('alumno', $alumno->alumno)->whereIn('formula_id', $curso->formulas->lists('id'))->get();
@@ -48,23 +53,26 @@ class SustitutorioController extends Controller
                 $alumno->sustitutorio = $sustiturio->sustitutorio;
                 $alumno->variable = $sustiturio->nota->formula->id;
                 $alumno->id = $sustiturio->id;
+                $alumno->nota_id = $sustiturio->nota_id;
             }
             $alumno->notas = $this->getNotas($alumno, $variables, $notas_bd);
-            //  dd( $alumno->notas);
+            //  dd(collect($alumno->notas['variables'])->whereLoose('variable', 'EP')->first()['valor']);
             $parcial = collect($alumno->notas['variables'])->whereLoose('variable', 'EP')->first();
             $final = collect($alumno->notas['variables'])->whereLoose('variable', 'EF')->first();
-            $e = collect($alumno->notas['variables'])->whereLoose('variable', 'E')->first();
-            $e1 = collect($alumno->notas['variables'])->whereLoose('variable', 'E1')->first();
-            $e2 = collect($alumno->notas['variables'])->whereLoose('variable', 'E2')->first();
-            $alumno->EP = $parcial ? $parcial['valor'] : '--';
-            $alumno->EF = $final ? $final['valor'] : '--';
-            $alumno->E = $e ? $e['valor'] : '--';
-            $alumno->E1 = $e1 ? $e1['valor'] : '--';
-            $alumno->E2 = $e2 ? $e2['valor'] : '--';
+            $alumno->parcial = $parcial ? $parcial['valor'] : '--';
+            $alumno->final = $final ? $final['valor'] : '--';
+            $alumno->sustituibles = collect([]);
+            $alumno->notas_sustituir = $alumno->notas;
+            foreach ($formulas as $formula) {
+                $nota_sustituible = $formula->nota($alumno->alumno)->first()?$formula->nota($alumno->alumno)->first():collect([]);
+                $nota_sustituible->descripcion = $formula->descripcion;
+                $alumno->sustituibles->push($nota_sustituible);
+            }
+            //  dd($alumno);
         }
 
 
-        return view('pages.nota.sustitorio', compact('curso', 'alumnos', 'formulas'));
+        return view('pages.nota.sustitutorio2', compact('curso', 'alumnos', 'formulas'));
     }
 
     public function edit($curso)

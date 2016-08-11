@@ -11,7 +11,7 @@ class Acta extends Model
     use SoftDeletes;
 
     protected $fillable = [
-        'curso_programado_id', 'semestre', 'aprobado', 'codigo', 'usuario_aprueba'
+        'curso_programado_id', 'semestre', 'aprobado', 'codigo', 'usuario_aprueba', 'correcto'
     ];
     protected $casts = [
         'aprobado' => 'boolean'

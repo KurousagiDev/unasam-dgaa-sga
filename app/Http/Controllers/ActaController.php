@@ -143,4 +143,45 @@ class ActaController extends Controller
     {
         //
     }
+
+
+    /*
+     * Correcciones
+     */
+
+    public function corregir(Request $request, $curso)
+    {
+        $curso = CursoProgramado::findOrFail($curso);
+        $rendimientos = $curso->rendimientos()->where('CursoProgramado.CursoProgramado', $curso->CursoProgramado)->pluck('Rendimiento');
+        $rendimientos = Rendimiento::whereIn('Rendimiento', $rendimientos)->get();
+        if ($curso->acta) {
+            if ($curso->acta->aprobado) {
+                return response(['No puede modificar esta acta'], 403);
+            }
+        }
+        $codigo = $curso->Semestre . '-' . sprintf('%09d', $curso->CursoProgramado) . '-' . Carbon::now()->timestamp;
+        $curso->acta()->update([
+            'aprobado' => '1',
+            'correcto' => '1',
+        ]);
+
+        $curso->acta->detalles()->delete();
+        foreach ($request->get('alumnos') as $alumno) {
+            $alumno['aplazado'] = isset($alumno['aplazado'])?($alumno['aplazado'] == '' ? 21 : $alumno['aplazado']):21;
+            $alumno['promedio_sustituido'] = $alumno['promedio_sustituido'] == '' ? 21 : $alumno['promedio_sustituido'];
+            $curso->acta->detalles()->create($alumno);
+        }
+
+        foreach ($curso->acta->detalles as $nota) {
+            $rendimiento = $rendimientos->whereLoose('Alumno', $nota->alumno)->first();
+
+            $rendimiento->update([
+                'Promedio' => $nota->promedio_calculado_final,
+                'PromedioAntes' => $nota->promedio_original_final,
+                'Aplazado' => $nota->aplazado > 20 ? 'NP' : $nota->aplazado,
+                'EsAplazado' => $nota->aplazado > 20 ? '0' : '1'
+            ]);
+        }
+        return response(['message' => 'Finalizado', 200]);
+    }
 }
