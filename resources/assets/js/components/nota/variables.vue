@@ -1,5 +1,5 @@
 <template>
-    <td v-for="detalle in variable.detalles">{{detalle.variable}}</td>
+    <td style="padding: 2px" v-for="detalle in variable.detalles">{{detalle.variable}}</td>
 </template>
 <script>
     export default{

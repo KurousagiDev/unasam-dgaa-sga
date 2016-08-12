@@ -145,7 +145,7 @@ class NotaController extends Controller
         });
 
         $notas = $this->getNotas($alumnos, $variables, $notas_bd, $curso_programado);
-        $notas = array_chunk($notas, 23);
+        $notas = array_chunk($notas, 25);
         $notas = json_encode($notas);
 
 
@@ -167,7 +167,7 @@ class NotaController extends Controller
 
         return $pdf->stream($filename);
 
-        // return view('pages.nota.show2', compact('notas', 'curso', 'escuela', 'curso_programado', 'variables', 'trabajador'));
+      //   return view('pages.nota.show2', compact('notas', 'curso', 'escuela', 'curso_programado', 'variables', 'trabajador'));
     }
 
     /**

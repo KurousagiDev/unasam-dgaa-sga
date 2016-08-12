@@ -10,11 +10,12 @@
         <div v-for="(pagina, nota) in notas">
             <img src="{{ public_path() .'/images/unasam-logo-sm.jpg'}}" width="50px" height="50px" alt="Unasam"
                  style="float: left; position: absolute">
+
             <div class="row">
                 <div class="col-xs-12">
-                    <h3 class="text-center">Universidad Nacional Santiago Antúnez de Mayolo <br></h3>
-                    <h4 class="text-center">Vicerrectorado Académico<br>
-                    Oficina General de Estudios</h4>
+                    <h4 class="text-center">Universidad Nacional Santiago Antúnez de Mayolo <br></h4>
+                    <h5 class="text-center">Vicerrectorado Académico<br>
+                        Oficina General de Estudios</h5>
                 </div>
             </div>
             <div class="row">
@@ -107,10 +108,10 @@
                             rowspan="4">
                             INFORMACIÓN<br>ESTADÍSTICA
                         </td>
-                        <td class="bold" style="width:126px;text-align: center">DESCRIPCIÓN</td>
-                        <td class="bold" style="width:69px;text-align: center">Cantidad</td>
-                        <td class="bold" style="width:22px;text-align: center">%</td>
-                        <td class="bold" style="width:275px;text-align: center; font-size: 11px" rowspan="4">
+                        <td class="bold" style="width:126px;text-align: center;padding: 2px">DESCRIPCIÓN</td>
+                        <td class="bold" style="width:69px;text-align: center;padding: 2px">Cantidad</td>
+                        <td class="bold" style="width:22px;text-align: center;padding: 2px">%</td>
+                        <td class="bold" style="width:275px;text-align: center; font-size: 8px" rowspan="4">
                             FÓRMULA<br><br><br>
                             @foreach($variables as $key=>$variable)
                                 @if($key==0)
@@ -134,19 +135,19 @@
                         </td>
                     </tr>
                     <tr>
-                        <td>Matriculados</td>
-                        <td style="text-align: center">@{{ (notas.length - 1)*25 + notas[notas.length-1].length }}</td>
-                        <td> 100%</td>
+                        <td style="padding: 2px" class="text-center">Matriculados</td>
+                        <td style="text-align: center; padding: 2px">@{{ (notas.length - 1)*25 + notas[notas.length-1].length }}</td>
+                        <td style="text-align: center; padding: 2px"> 100%</td>
                     </tr>
                     <tr>
-                        <td>Aprobados</td>
-                        <td></td>
-                        <td></td>
+                        <td style="padding: 2px" class="text-center">Aprobados  <p style="display: none">@{{ countAprobados() }}</p></td>
+                        <td style="text-align: center; padding: 2px">@{{ aprobados }}</td>
+                        <td style="text-align: center; padding: 2px">@{{  ((aprobados*100)/((notas.length - 1)*25 + notas[notas.length-1].length)).toFixed(2) }}%</td>
                     </tr>
                     <tr>
-                        <td>Desaprobados</td>
-                        <td></td>
-                        <td></td>
+                        <td style="padding: 2px" class="text-center">Desaprobados</td>
+                        <td style="text-align: center; padding: 2px">@{{( (notas.length - 1)*25 + notas[notas.length-1].length) - aprobados }}</td>
+                        <td style="text-align: center; padding: 2px">@{{ (100 - ((aprobados*100)/((notas.length - 1)*25 + notas[notas.length-1].length)).toFixed(2)).toFixed(2) }}%</td>
                     </tr>
                     </tbody>
                 </table>

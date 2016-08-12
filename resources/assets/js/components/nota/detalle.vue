@@ -8,14 +8,14 @@
             {{ detalle.valor>=21?'--':detalle.valor}}
         </div>
     </td>
-    <td style="padding-bottom: 1px; padding-top: 1px; vertical-align:middle; text-align: right"
-        class="bg-gray-ligth pad-no">
-        <div class="form-group mar-no" v-if="variable.tipo == 1">
+    <td style="padding-bottom: 1px; padding-top: 1px; vertical-align:middle; text-align: right;"
+        class="bg-gray-light pad-no">
+        <div class="form-group mar-no" v-if="variable.tipo == 1" style="color: #1d1d1d">
             <input type="hidden" class="form-control" v-model="variable.valor"
                    :placeholder="variable.descripcion" min="0" max="20" required>
             {{* variable.valor>=21?'--':variable.valor}}
         </div>
-        <p v-else class="text-right text-bold  pad-no mar-no">
+        <p v-else class="text-right text-bold  pad-no mar-no" style="color: #1d1d1d">
             {{ promedioVariable(variable.detalles).toFixed(2) }}
         </p>
     </td>
