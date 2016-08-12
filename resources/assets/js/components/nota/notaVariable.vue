@@ -1,12 +1,12 @@
 <template>
     <tr style="page-break-inside: avoid;">
-        <td style="padding: 1.5px;">
-            {{pagina*23 + index+1}}
+        <td style="padding: 1.5px;" class="text-center">
+            {{pagina*25 + index+1}}
         </td>
-        <td style="padding-bottom: 1.5px; padding-top: 1.5px; width: 200px">
+        <td style="padding-bottom: 1px; padding-top: 1px; width: 200px">
             {{nota.alumno}}
         </td>
-        <td style="padding-bottom: 1.5px; padding-top: 1.5px; vertical-align:middle"
+        <td style="padding-bottom: 2px; padding-top: 2px; padding-left: 2px; vertical-align:middle"
             class="pad-no">{{ nota.nombre_alumno }}
         </td>
         <td is="detalle" v-for="variable in nota.variables" :variable="variable">

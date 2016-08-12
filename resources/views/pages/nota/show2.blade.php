@@ -108,9 +108,9 @@
                             rowspan="4">
                             INFORMACIÓN<br>ESTADÍSTICA
                         </td>
-                        <td class="bold" style="width:126px;text-align: center">DESCRIPCIÓN</td>
-                        <td class="bold" style="width:69px;text-align: center">Cantidad</td>
-                        <td class="bold" style="width:22px;text-align: center">%</td>
+                        <td class="bold" style="width:126px;text-align: center;padding: 2px">DESCRIPCIÓN</td>
+                        <td class="bold" style="width:69px;text-align: center;padding: 2px">Cantidad</td>
+                        <td class="bold" style="width:22px;text-align: center;padding: 2px">%</td>
                         <td class="bold" style="width:275px;text-align: center; font-size: 8px" rowspan="4">
                             FÓRMULA<br><br><br>
                             @foreach($variables as $key=>$variable)
@@ -131,19 +131,19 @@
                         </td>
                     </tr>
                     <tr>
-                        <td style="padding: 3px" class="text-center">Matriculados</td>
-                        <td style="text-align: center; padding: 3px">@{{ (notas.length - 1)*25 + notas[notas.length-1].length }}</td>
-                        <td style="text-align: center; padding: 3px"> 100%</td>
+                        <td style="padding: 2px" class="text-center">Matriculados</td>
+                        <td style="text-align: center; padding: 2px">@{{ (notas.length - 1)*25 + notas[notas.length-1].length }}</td>
+                        <td style="text-align: center; padding: 2px"> 100%</td>
                     </tr>
                     <tr>
-                        <td style="padding: 3px" class="text-center">Aprobados</td>
-                        <td style="text-align: center; padding: 3px">@{{ countAprobados() }}</td>
-                        <td style="text-align: center; padding: 3px"></td>
+                        <td style="padding: 2px" class="text-center">Aprobados</td>
+                        <td style="text-align: center; padding: 2px">@{{ countAprobados() }}</td>
+                        <td style="text-align: center; padding: 2px">@{{  (countAprobados()*100)/(notas.length - 1)*25 + notas[notas.length-1].length }}</td>
                     </tr>
                     <tr>
-                        <td style="padding: 3px" class="text-center">Desaprobados</td>
-                        <td style="text-align: center; padding: 3px">@{{( (notas.length - 1)*25 + notas[notas.length-1].length) - countAprobados() }}</td>
-                        <td style="text-align: center; padding: 3px"></td>
+                        <td style="padding: 2px" class="text-center">Desaprobados</td>
+                        <td style="text-align: center; padding: 2px">@{{( (notas.length - 1)*25 + notas[notas.length-1].length) - countAprobados() }}</td>
+                        <td style="text-align: center; padding: 2px">@{{ (((notas.length - 1)*25 + notas[notas.length-1].length) - countAprobados())*100)/(notas.length - 1)*25 + notas[notas.length-1].length }}</td>
                     </tr>
                     </tbody>
                 </table>
