@@ -15,8 +15,10 @@ new Vue({
         countAprobados: function () {
             var cont = 0;
             for (var i in this.notas) {
-                if (this.notas[i].p_final >= 11) {
-                    cont++
+                for (var j in this.notas[i]) {
+                    if (this.notas[i][j].p_final >= 11) {
+                        cont++;
+                    }
                 }
             }
             return cont;
