@@ -137,7 +137,7 @@
                     </tr>
                     <tr>
                         <td style="padding: 2px" class="text-center">Aprobados</td>
-                        <td style="text-align: center; padding: 2px">@{{ countAprobados() }}@{{ this.aprobados }}</td>
+                        <td style="text-align: center; padding: 2px">@{{ countAprobados() }}@{{ aprobados }}</td>
                         <td style="text-align: center; padding: 2px">@{{  ((countAprobados()*100)/((notas.length - 1)*25 + notas[notas.length-1].length)).toFixed(2) }}%</td>
                     </tr>
                     <tr>
