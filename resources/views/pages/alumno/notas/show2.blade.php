@@ -50,7 +50,6 @@
             @if($curso->variables)
                 <div class="row">
                     <table class="table table-bordered" style="font-size: 9px" width="100%">
-                        <thead>
                         <tr>
                             <th width="5%">N°</th>
                             <th width="10%">Criterio</th>
@@ -58,7 +57,6 @@
                             <th width="20%">Peso</th>
                             <th width="20%">Nota</th>
                         </tr>
-                        </thead>
                         <tbody>
                         @foreach($curso->variables as $key=>$variable)
                             <tr class="{{$variable->variable_id == 0?'bg-gray-dark text-bold':''}}">
