@@ -124,8 +124,12 @@
                             {{$variables->sum('peso')}}
                         </td>
                         <td class="bold" style="width:259px;text-align: center; vertical-align: bottom"
-                            rowspan="4"><br>
-                            <br><br>______________________________________<br>
+                            rowspan="4">
+                            <br>
+                            <br>
+                            <br><br>
+                            ______________________________________
+                            <br>
                             {{utf8_encode($trabajador->NombreCompleto)}}
                         </td>
                     </tr>
