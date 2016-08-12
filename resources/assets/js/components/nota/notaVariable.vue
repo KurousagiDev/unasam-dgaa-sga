@@ -73,7 +73,7 @@
                     return nota.aplazado;
                 }
                 if(sustitutorio > 20){
-                    return Math.round(getPromedioFinal(nota).toFixed(2));
+                    return Math.round(this.getPromedioFinal(nota).toFixed(2));
                 }
 
                 for (var i in nota.variables) {
