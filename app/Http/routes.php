@@ -19,9 +19,11 @@ Route::group(['middleware' => ['web']], function () {
     Route::get('/landing', function () {
         return view('auth.redirect');
     });
+
     Route::get('/gracias', function () {
         return view('pages.gracias');
     });
+
     Route::get('/test', 'TestController@test');
     Route::resource('inscripcion', 'InscripcionController');
 });
@@ -41,6 +43,7 @@ Route::group(['middleware' => ['web', 'auth:admin,alumno']], function () {
     Route::resource('alumno', 'AlumnoController');
 
     Route::get('alumno/{alumno}/notas/{semestre}', 'ReporteAlumnoController@notas')->name('alumno.notas');
+    Route::get('alumno/{alumno}/notas2/{semestre}', 'ReporteAlumnoController@notas2')->name('alumno.notas2');
 
     Route::resource('alumno.rci', 'AlumnoController');
     Route::resource('alumno.horario', 'AlumnoController');

@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Alumno;
+use App\Aplazado;
 use App\CursoProgramado;
 use App\Rendimiento;
 use App\Formula;
@@ -16,7 +17,7 @@ use Illuminate\Support\Facades\DB;
 
 class ReporteAlumnoController extends Controller
 {
-    public function notas(Alumno $alumno, Semestre $semestre)
+    public function notas2(Alumno $alumno, Semestre $semestre)
     {
         $cursos_programados = Rendimiento::cursosProgramados($alumno, $semestre)->pluck('CursoProgramado');
 
@@ -29,8 +30,7 @@ class ReporteAlumnoController extends Controller
             });
             $curso->variables = $variables;
         });
-    //    dd($cursos);
-
+        //    dd($cursos);
 
 
         $formulas = Formula::whereIn('curso_programado_id', $cursos_programados)->where('tipo', '1')->get();
@@ -90,6 +90,77 @@ class ReporteAlumnoController extends Controller
             ->stream('Ficha de datos de cuarta matrícula - ' . $alumno->NombreCompleto);
     }
 
+    public function notas(Alumno $alumno, Semestre $semestre)
+    {
+        $cursos_programados = Rendimiento::cursosProgramados($alumno, $semestre)->pluck('CursoProgramado');
+
+        $cursos = CursoProgramado::whereIn('CursoProgramado', $cursos_programados)->get();
+
+        $cursos->map(function ($curso) use ($alumno) {
+            $formulas = Formula::where('curso_programado_id', $curso->CursoProgramado)->lists('id');
+            $notas_bd = Nota::whereIn('formula_id', $formulas)->where('alumno', $alumno->getId())->get();
+
+            $variables = Formula::where('curso_programado_id', $curso->CursoProgramado)->where('variable_id', 0)->get();
+            $variables->map(function ($variable) {
+                $variable->detalles = Formula::where('variable_id', $variable->id)->where('tipo', 1)->get();
+                $variable->valor = 22;
+                return $variable;
+            });
+
+            $variables = $this->getNotas($alumno, $variables, $notas_bd)[0]['variables'];
+            $peso = 0;
+            $suma = 0;
+
+            foreach ($variables as $key => $variable) {
+                if ($variable['tipo'] == 0) {
+                    $peso = 0;
+                    $suma = 0;
+                    foreach ($variable['detalles'] as $detalle) {
+                        if($detalle->valor<=20){
+                        $peso = $peso + $detalle->peso;
+                        $suma = $suma + $detalle->peso * $detalle->valor;
+                        }
+                        else {
+                            $peso = $peso + $detalle->peso;
+                            $suma = $suma + $detalle->peso * 0;
+                        }
+                    }
+                    $variable['valor'] = $suma / $peso;
+                }
+                if( $variable['valor'] <= 20){
+                    $peso = $peso + $variable['peso'];
+                    $suma = $suma + $variable['peso'] * $variable['valor'];
+                }
+                else {
+                    $peso = $peso + $variable['peso'];
+                    $suma = $suma + $variable['peso'] * 0;
+                }
+            }
+
+
+            $curso->promedio = ($peso != 0) ? ($suma / $peso) : 'No calculable';
+
+
+            $curso->variables = $variables;
+            $curso->sustitutorio = Aplazado::where('alumno', $alumno->id)->where('curso_programado_id', $curso->CursoProgramado)->first();
+            return $curso;
+        });
+
+        $formulas = Formula::whereIn('curso_programado_id', $cursos_programados)->where('tipo', '1')->get();
+        $notas = Nota::whereIn('formula_id', $formulas->pluck('id'))->where('alumno', $alumno->id)->get();
+
+        $formulas->map(function ($formula) use ($notas, $alumno) {
+            $nota_bd = $notas->whereLoose('alumno', $alumno->id)->whereLoose('formula_id', $formula->id)->first();
+            $formula->valor = $nota_bd ? $nota_bd->valor : 21;
+            $formula->nota = $formula->valor * $formula->peso;
+        });
+
+
+        return PDF::loadView('pages.alumno.notas.show2', compact('notas', 'semestre', 'alumno', 'cursos', 'formulas'))
+            ->setPaper('a4')
+            ->stream('Boleta de notas - ' . $alumno->id);
+    }
+
     public function getNotas($alumno, $variables, $notas_bd, $curso = '')
     {
         $notas = [];
@@ -106,7 +177,7 @@ class ReporteAlumnoController extends Controller
         }
 
         foreach ($variables as $key2 => $variable) {
-            array_push($nota['variables'], $variable->toArray());
+            array_push($nota['variables'], $variable);
         }
 
         array_push($notas, $nota);
