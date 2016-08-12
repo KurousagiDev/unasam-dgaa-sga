@@ -141,7 +141,7 @@
                     </tr>
                     <tr>
                         <td style="padding: 3px">Desaprobados</td>
-                        <td></td>
+                        <td>@{{( (notas.length - 1)*25 + notas[notas.length-1].length) - countAprobados() }}</td>
                         <td></td>
                     </tr>
                     </tbody>
