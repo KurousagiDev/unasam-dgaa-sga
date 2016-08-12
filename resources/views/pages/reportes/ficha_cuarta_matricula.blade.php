@@ -2,7 +2,7 @@
 <html>
 <head>
     {{-- <link href="css/bootstrap.min.css" rel="stylesheet"> --}}
-    <title>{{$alumno->NombreCompleto . ' - Ficha de cuarta matrícula'}}</title>
+    <title>{{$alumno->NombreCompleto . ' - Análisis Académico del Estudiante'}}</title>
     <style>
         <?php include(public_path() . '/css/main.css');?>
         <?php include(public_path() . '/css/bootstrap.css');?>
@@ -98,7 +98,7 @@
         </div>
     </div>
     <div class="row">
-        <h3 class="text-center">Ficha de datos de cuarta matrícula del alumno</h3>
+        <h3 class="text-center">Ficha de Análisis Académico del Estudiante </h3>
     </div>
     <div class="row" style="font-size: 9px">
         <div class="col-xs-8">
