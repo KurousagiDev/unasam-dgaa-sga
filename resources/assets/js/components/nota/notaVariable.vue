@@ -16,12 +16,15 @@
             <p class="text-right text-bold mar-no" style="color: #1d1d1d">{{* nota.promedio_final =
                 Math.round(getPromedioFinal(nota).toFixed(2)) }}</p>
         </td>
-        <td style="padding-bottom: 1px; padding-top: 1px; text-align: right"> {{nota.sustitutorio>20?'--':nota.sustitutorio}}({{nota.variable_sustituida}})
+        <td style="padding-bottom: 1px; padding-top: 1px; text-align: right">
+            {{nota.sustitutorio>20?'--':nota.sustitutorio}}({{nota.variable_sustituida}})
         </td>
-        <td style="padding-bottom: 1px; padding-top: 1px; text-align: right">{{nota.aplazado>20?'--':nota.aplazado}}</td>
-        <td style="padding-bottom: 1px; padding-top: 1px; text-align: right"class="bg-gray-dark">
+        <td style="padding-bottom: 1px; padding-top: 1px; text-align: right">{{nota.aplazado>20?'--':nota.aplazado}}
+        </td>
+        <td style="padding-bottom: 1px; padding-top: 1px; text-align: right" class="bg-gray-dark">
             <p style="color: #000000" class="pad-no mar-no">
-                <b>{{ nota.p_final = Math.round(getPromedioFinalReemplazo(nota, nota.sustitutorio, nota.nota_id).toFixed(2))}}</b>
+                <b>{{ nota.p_final = Math.round(getPromedioFinalReemplazo(nota, nota.sustitutorio,
+                    nota.nota_id).toFixed(2))}}</b>
             </p>
         </td>
     </tr>
@@ -73,10 +76,10 @@
                 return promedio;
             },
             getPromedioFinalReemplazo: function (nota, sustitutorio, nota_id) {
-                if(parseFloat(nota.aplazado) <= 20){
+                if (parseFloat(nota.aplazado) <= 20) {
                     return parseFloat(nota.aplazado);
                 }
-                if(sustitutorio > 20){
+                if (sustitutorio > 20) {
                     return Math.round(this.getPromedioFinal(nota).toFixed(2));
                 }
 
@@ -93,8 +96,10 @@
                                 suma_nota = suma_nota + parseFloat(variables[i].detalles[j].peso) * parseFloat(sustitutorio);
                             }
                             else {
-                                suma_pesos = suma_pesos + parseFloat(variables[i].detalles[j].peso);
-                                suma_nota = suma_nota + parseFloat(variables[i].detalles[j].peso) * parseFloat(variables[i].detalles[j].valor);
+                                if (parseFloat(variables[i].detalles[j].valor >= 20)) {
+                                    suma_pesos = suma_pesos + parseFloat(variables[i].detalles[j].peso);
+                                    suma_nota = suma_nota + parseFloat(variables[i].detalles[j].peso) * parseFloat(variables[i].detalles[j].valor);
+                                }
                             }
                         }
                         nota.variables[i].valor = suma_nota / suma_pesos;
@@ -110,8 +115,10 @@
                         suma_nota = suma_nota + parseFloat(variables[i].peso) * parseFloat(sustitutorio);
                     }
                     else {
-                        suma_pesos = suma_pesos + parseFloat(variables[i].peso);
-                        suma_nota = suma_nota + parseFloat(variables[i].peso) * parseFloat(variables[i].valor);
+                        if (parseFloat(variables[i].valor >= 20)) {
+                            suma_pesos = suma_pesos + parseFloat(variables[i].peso);
+                            suma_nota = suma_nota + parseFloat(variables[i].peso) * parseFloat(variables[i].valor);
+                        }
                     }
                 }
                 var promedio = suma_nota / suma_pesos;
