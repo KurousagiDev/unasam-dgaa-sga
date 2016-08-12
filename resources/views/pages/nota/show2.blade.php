@@ -13,9 +13,9 @@
 
             <div class="row">
                 <div class="col-xs-12">
-                    <h3 class="text-center">Universidad Nacional Santiago Antúnez de Mayolo <br></h3>
-                    <h4 class="text-center">Vicerrectorado Académico<br>
-                        Oficina General de Estudios</h4>
+                    <h4 class="text-center">Universidad Nacional Santiago Antúnez de Mayolo <br></h4>
+                    <h5 class="text-center">Vicerrectorado Académico<br>
+                        Oficina General de Estudios</h5>
                 </div>
             </div>
             <div class="row">
@@ -137,7 +137,7 @@
                     </tr>
                     <tr>
                         <td style="padding: 2px" class="text-center">Aprobados</td>
-                        <td style="text-align: center; padding: 2px">@{{ countAprobados() }}</td>
+                        <td style="text-align: center; padding: 2px">@{{ countAprobados() }}@{{ this.aprobados }}</td>
                         <td style="text-align: center; padding: 2px">@{{  ((countAprobados()*100)/((notas.length - 1)*25 + notas[notas.length-1].length)).toFixed(2) }}%</td>
                     </tr>
                     <tr>
