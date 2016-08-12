@@ -9,7 +9,7 @@
         </div>
     </td>
     <td style="padding-bottom: 1px; padding-top: 1px; vertical-align:middle; text-align: right"
-        class="bg-gray-ligth pad-no">
+        class="bg-gray-light pad-no">
         <div class="form-group mar-no" v-if="variable.tipo == 1">
             <input type="hidden" class="form-control" v-model="variable.valor"
                    :placeholder="variable.descripcion" min="0" max="20" required>

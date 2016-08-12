@@ -12,7 +12,7 @@
         <td is="detalle" v-for="variable in nota.variables" :variable="variable">
 
         </td>
-        <td style="padding-bottom: 1px; padding-top: 1px; text-align: right">
+        <td style="padding-bottom: 1px; padding-top: 1px; text-align: right" class="bg-gray">
             <p class="text-right text-bold mar-no">{{* nota.promedio_final =
                 Math.round(getPromedioFinal(nota).toFixed(2)) }}</p>
         </td>
