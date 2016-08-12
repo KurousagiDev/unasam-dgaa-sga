@@ -120,6 +120,7 @@
                                     {{' + ' . $variable->peso . '(' . $variable->variable . ')' }}
                                 @endif
                             @endforeach
+                            <br>
                             __________________________________________
                             <br>
                             {{$variables->sum('peso')}}
@@ -128,7 +129,7 @@
                             rowspan="4">
                             <br>
                             <br>
-                            <br><br>
+                            <br>
                             ______________________________________
                             <br>
                             {{utf8_encode($trabajador->NombreCompleto)}}
