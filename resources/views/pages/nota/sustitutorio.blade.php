@@ -224,7 +224,6 @@
                             suma_nota = suma_nota + parseFloat(variables[i].peso) * parseFloat(variables[i].valor);
                         }
                     }
-
                     var promedio = suma_nota / suma_pesos;
                     return promedio;
                 },

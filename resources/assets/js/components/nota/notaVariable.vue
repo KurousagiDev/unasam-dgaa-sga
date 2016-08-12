@@ -70,24 +70,42 @@
                 return promedio;
             },
             getPromedioFinalReemplazo: function (nota, sustitutorio, nota_id) {
-                if (nota.aplazado <= 20){
-                    return nota.aplazado;
-                }
-                if (sustitutorio > 20){
-                    return nota.promedio_final;
-                }
-                var original = nota.variables;
-                console.log(nota.variables);
-                var vars = nota.variables;
-                for (var i in vars) {
-                    if (vars[i].tipo == 1) {
-                        if (vars[i].nota_id == nota_id){
-                            vars[i].valor = sustitutorio;
+                for (var i in nota.variables) {
+                    var variables = nota.variables;
+                    if (variables[i].tipo == 1) {
+                    }
+                    else {
+                        var suma_pesos = 0;
+                        var suma_nota = 0;
+                        for (var j in variables[i].detalles) {
+                            if (nota_id == variables[i].detalles[j].nota_id) {
+                                suma_pesos = suma_pesos + parseFloat(variables[i].detalles[j].peso);
+                                suma_nota = suma_nota + parseFloat(variables[i].detalles[j].peso) * parseFloat(sustitutorio);
+                            }
+                            else {
+                                suma_pesos = suma_pesos + parseFloat(variables[i].detalles[j].peso);
+                                suma_nota = suma_nota + parseFloat(variables[i].detalles[j].peso) * parseFloat(variables[i].detalles[j].valor);
+                            }
                         }
+                        nota.variables[i].valor = suma_nota / suma_pesos;
                     }
                 }
-                nota.variables = original;
-                return this.promedioVariable(vars);
+
+                var suma_pesos = 0;
+                var suma_nota = 0;
+                for (var i in nota.variables) {
+                    var variables = nota.variables;
+                    if (nota_id == variables[i].nota_id) {
+                        suma_pesos = suma_pesos + parseFloat(variables[i].peso);
+                        suma_nota = suma_nota + parseFloat(variables[i].peso) * parseFloat(sustitutorio);
+                    }
+                    else {
+                        suma_pesos = suma_pesos + parseFloat(variables[i].peso);
+                        suma_nota = suma_nota + parseFloat(variables[i].peso) * parseFloat(variables[i].valor);
+                    }
+                }
+                var promedio = suma_nota / suma_pesos;
+                return promedio;
             }
         }
     }
