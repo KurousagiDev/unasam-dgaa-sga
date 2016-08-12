@@ -8,7 +8,7 @@
             <th is="titulos2" v-for="variable in variables" :variable="variable">
 
             </th>
-            <th rowspan="2" style="vertical-align: middle">Promedio</th>
+            <th rowspan="2" style="vertical-align: middle">Prom.</th>
             <th rowspan="2">Sust.</th>
 
             <th rowspan="2">Apl.</th>

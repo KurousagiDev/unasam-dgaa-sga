@@ -19,7 +19,7 @@
         <td style="padding-bottom: 1px; padding-top: 1px; text-align: right"> {{nota.sustitutorio>20?'--':nota.sustitutorio}}({{nota.variable_sustituida}})
         </td>
         <td style="padding-bottom: 1px; padding-top: 1px; text-align: right">{{nota.aplazado>20?'--':nota.aplazado}}</td>
-        <td style="padding-bottom: 1px; padding-top: 1px; text-align: right"><span style="color: #000000">{{ Math.round(getPromedioFinalReemplazo(nota, nota.sustitutorio, nota.nota_id).toFixed(2))}}</span></td>
+        <td style="padding-bottom: 1px; padding-top: 1px; text-align: right"><p style="color: #000000" class="pad-no mar-no">{{ Math.round(getPromedioFinalReemplazo(nota, nota.sustitutorio, nota.nota_id).toFixed(2))}}</p></td>
     </tr>
     <!--
 
