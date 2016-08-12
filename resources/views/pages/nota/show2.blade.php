@@ -143,7 +143,7 @@
                     <tr>
                         <td style="padding: 2px" class="text-center">Desaprobados</td>
                         <td style="text-align: center; padding: 2px">@{{( (notas.length - 1)*25 + notas[notas.length-1].length) - aprobados }}</td>
-                        <td style="text-align: center; padding: 2px">@{{ 100 - ((aprobados*100)/((notas.length - 1)*25 + notas[notas.length-1].length)).toFixed(2) }}%</td>
+                        <td style="text-align: center; padding: 2px">@{{ (100 - ((aprobados*100)/((notas.length - 1)*25 + notas[notas.length-1].length)).toFixed(2)).toFixed(2) }}%</td>
                     </tr>
                     </tbody>
                 </table>
