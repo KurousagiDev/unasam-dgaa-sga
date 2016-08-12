@@ -8,9 +8,9 @@
             {{ detalle.valor>=21?'--':detalle.valor}}
         </div>
     </td>
-    <td style="padding-bottom: 1px; padding-top: 1px; vertical-align:middle; text-align: right; color: #000000"
+    <td style="padding-bottom: 1px; padding-top: 1px; vertical-align:middle; text-align: right;"
         class="bg-gray-light pad-no">
-        <div class="form-group mar-no" v-if="variable.tipo == 1">
+        <div class="form-group mar-no" v-if="variable.tipo == 1" style="color: #000000">
             <input type="hidden" class="form-control" v-model="variable.valor"
                    :placeholder="variable.descripcion" min="0" max="20" required>
             {{* variable.valor>=21?'--':variable.valor}}
