@@ -96,7 +96,7 @@
                                 suma_nota = suma_nota + parseFloat(variables[i].detalles[j].peso) * parseFloat(sustitutorio);
                             }
                             else {
-                                if (parseFloat(variables[i].detalles[j].valor >= 20)) {
+                                if (parseFloat(variables[i].detalles[j].valor <= 20)) {
                                     suma_pesos = suma_pesos + parseFloat(variables[i].detalles[j].peso);
                                     suma_nota = suma_nota + parseFloat(variables[i].detalles[j].peso) * parseFloat(variables[i].detalles[j].valor);
                                 }
@@ -115,7 +115,7 @@
                         suma_nota = suma_nota + parseFloat(variables[i].peso) * parseFloat(sustitutorio);
                     }
                     else {
-                        if (parseFloat(variables[i].valor >= 20)) {
+                        if (parseFloat(variables[i].valor <= 20)) {
                             suma_pesos = suma_pesos + parseFloat(variables[i].peso);
                             suma_nota = suma_nota + parseFloat(variables[i].peso) * parseFloat(variables[i].valor);
                         }
