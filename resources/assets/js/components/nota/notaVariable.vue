@@ -21,7 +21,7 @@
         <td style="padding-bottom: 1px; padding-top: 1px; text-align: right">{{nota.aplazado>20?'--':nota.aplazado}}</td>
         <td style="padding-bottom: 1px; padding-top: 1px; text-align: right"class="bg-gray-dark">
             <p style="color: #000000" class="pad-no mar-no">
-                <b>{{ Math.round(getPromedioFinalReemplazo(nota, nota.sustitutorio, nota.nota_id).toFixed(2))}}</b>
+                <b>{{ nota.p_final = Math.round(getPromedioFinalReemplazo(nota, nota.sustitutorio, nota.nota_id).toFixed(2))}}</b>
             </p>
         </td>
     </tr>

@@ -110,7 +110,7 @@
                         <td class="bold" style="width:126px;text-align: center">DESCRIPCIÓN</td>
                         <td class="bold" style="width:69px;text-align: center">Cantidad</td>
                         <td class="bold" style="width:22px;text-align: center">%</td>
-                        <td class="bold" style="width:275px;text-align: center; font-size: 11px" rowspan="4">
+                        <td class="bold" style="width:275px;text-align: center; font-size: 8px" rowspan="4">
                             FÓRMULA<br><br><br>
                             @foreach($variables as $key=>$variable)
                                 @if($key==0)
@@ -130,17 +130,17 @@
                         </td>
                     </tr>
                     <tr>
-                        <td>Matriculados</td>
+                        <td style="padding: 3px">Matriculados</td>
                         <td style="text-align: center">@{{ (notas.length - 1)*25 + notas[notas.length-1].length }}</td>
                         <td> 100%</td>
                     </tr>
                     <tr>
-                        <td>Aprobados</td>
-                        <td></td>
+                        <td style="padding: 3px">Aprobados</td>
+                        <td>@{{ countAprobados() }}</td>
                         <td></td>
                     </tr>
                     <tr>
-                        <td>Desaprobados</td>
+                        <td style="padding: 3px">Desaprobados</td>
                         <td></td>
                         <td></td>
                     </tr>
