@@ -3,7 +3,7 @@
 @section('title',$alumno->id)
 
 @section('content')
-    <div class="container">
+    <div class="container" style="font-size: 9px">
         <div class="row">
             <div class="col-xs-12">
                 <img src="{{ public_path() .'/images/unasam-logo-sm.jpg'}}"
@@ -50,7 +50,7 @@
                     </div>
                 </div>
                 @foreach($cursos as $curso)
-
+                <div class="col-xs-6">
                     <h4>{{$curso->datoscurso->Nombre}}</h4>
 
                     @if($curso->formulas)
@@ -111,6 +111,7 @@
                             </table>
                         </div>
                     @endif
+                </div>
                 @endforeach
             </div>
         </div>
