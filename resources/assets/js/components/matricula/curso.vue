@@ -1,5 +1,5 @@
 <template>
-    <tr :class="estado.class">
+    <tr :class="estado.class" v-if="curso.valor != 1">
         <td>{{curso.Nombre}}</td>
         <td>{{curso.Ciclo}}</td>
         <td>{{curso.NumeroCreditos}}</td>
