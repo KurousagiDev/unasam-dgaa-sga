@@ -116,7 +116,7 @@ class ActaController extends Controller
         //JIC
         $curso->acta->detalles()->delete();
         foreach ($request->get('alumnos') as $alumno) {
-            $alumno['aplazado'] = isset($alumno['aplazado'])?($alumno['aplazado'] == '' ? 21 : $alumno['aplazado']):21;
+            $alumno['aplazado'] = isset($alumno['aplazado']) ? ($alumno['aplazado'] == '' ? 21 : $alumno['aplazado']) : 21;
             $alumno['promedio_sustituido'] = $alumno['promedio_sustituido'] == '' ? 21 : $alumno['promedio_sustituido'];
             $curso->acta->detalles()->create($alumno);
         }
@@ -131,6 +131,7 @@ class ActaController extends Controller
                 'EsAplazado' => $nota->aplazado > 20 ? '0' : '1'
             ]);
         }
+        return redirect(route('nota.show', [$curso, 'save' => 1]));
         return response(['message' => 'Finalizado', 200]);
     }
 
@@ -162,12 +163,12 @@ class ActaController extends Controller
         }
         $codigo = $curso->Semestre . '-' . sprintf('%09d', $curso->CursoProgramado) . '-' . Carbon::now()->timestamp;
         $curso->acta()->update([
-            'aprobado' => '1',
+            'aprobado' => '0',
             'correcto' => '1',
         ]);
         $curso->acta->detalles()->delete();
         foreach ($request->get('alumnos') as $alumno) {
-            $alumno['aplazado'] = isset($alumno['aplazado'])?($alumno['aplazado'] == '' ? 21 : $alumno['aplazado']):21;
+            $alumno['aplazado'] = isset($alumno['aplazado']) ? ($alumno['aplazado'] == '' ? 21 : $alumno['aplazado']) : 21;
             $alumno['promedio_sustituido'] = $alumno['promedio_sustituido'] == '' ? 21 : $alumno['promedio_sustituido'];
             $curso->acta->detalles()->create($alumno);
         }
@@ -182,6 +183,8 @@ class ActaController extends Controller
                 'EsAplazado' => $nota->aplazado > 20 ? '0' : '1'
             ]);
         }
+        return redirect(route('nota.show', [$curso, 'save' => 1]));
+
         return response(['message' => 'Finalizado', 200]);
     }
 }

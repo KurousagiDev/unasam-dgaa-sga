@@ -126,7 +126,7 @@ class NotaController extends Controller
      * @param  int $curso
      * @return \Illuminate\Http\Response
      */
-    public function show($curso)
+    public function show($curso, Request $request)
     {
         $curso_programado = CursoProgramado::find($curso);
         $curso_programado = $this->compararNumeroAlumnos($curso_programado);
@@ -164,10 +164,13 @@ class NotaController extends Controller
 
         $pdf->loadView('pages.nota.show2', compact('notas', 'curso', 'escuela', 'curso_programado', 'variables', 'trabajador'))->setPaper('a4')->setOrientation('landscape');
         $filename = 'Notas - ' . $curso->Nombre . '.pdf';
+        if ($request->has('save')) {
+            $pdf->save('res/actas/'. $curso_programado . '-' . $curso_programado->acta->codigo . '.pdf', true);
+            return response(['Correcto'], 200);
+        }
 
         return $pdf->stream($filename);
 
-      //   return view('pages.nota.show2', compact('notas', 'curso', 'escuela', 'curso_programado', 'variables', 'trabajador'));
     }
 
     /**
@@ -334,13 +337,14 @@ class NotaController extends Controller
             foreach ($variables['variables'] as $variable) {
                 if ($variable['tipo'] == 1) {
                     $nota = Nota::where('alumno', $variables['alumno'])->where('formula_id', $variable['id'])->first();
-                    if($nota){
-                    if ($vars->whereLoose('id', $variable['id'])->first()->modificable_hasta->isFuture() || $nota->modificable) {
-                        $nota->update([
-                            'valor' => $variable['valor']
-                        ]);
-                        array_push($ids, $variable['id']);
-                    }}
+                    if ($nota) {
+                        if ($vars->whereLoose('id', $variable['id'])->first()->modificable_hasta->isFuture() || $nota->modificable) {
+                            $nota->update([
+                                'valor' => $variable['valor']
+                            ]);
+                            array_push($ids, $variable['id']);
+                        }
+                    }
                 }
 
                 foreach ($variable['detalles'] as $nota) {

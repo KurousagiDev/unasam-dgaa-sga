@@ -251,7 +251,7 @@
                             self.$http.patch('/acta/' + self.curso.CursoProgramado+ '/corregir', self.$data ).then(function (response) {
                                 self.notify('success', 'Notas guardadas');
                               //  window.location = "/nota";
-                                $('#submitButton').niftyOverlay('hide');
+                             //   $('#submitButton').niftyOverlay('hide');
                             }).catch(function () {
                                 self.notify('danger', 'Error', '');
                                 self.notify('danger', 'No se pudieron guardar los sustitorios');
