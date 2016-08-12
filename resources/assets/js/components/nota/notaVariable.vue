@@ -13,13 +13,13 @@
 
         </td>
         <td style="padding-bottom: 1px; padding-top: 1px; text-align: right" class="bg-gray">
-            <p class="text-right text-bold mar-no">{{* nota.promedio_final =
+            <p class="text-right text-bold mar-no" style="color: #000000">{{* nota.promedio_final =
                 Math.round(getPromedioFinal(nota).toFixed(2)) }}</p>
         </td>
         <td style="padding-bottom: 1px; padding-top: 1px; text-align: right"> {{nota.sustitutorio>20?'--':nota.sustitutorio}}({{nota.variable_sustituida}})
         </td>
         <td style="padding-bottom: 1px; padding-top: 1px; text-align: right">{{nota.aplazado>20?'--':nota.aplazado}}</td>
-        <td style="padding-bottom: 1px; padding-top: 1px; text-align: right">{{ Math.round(getPromedioFinalReemplazo(nota, nota.sustitutorio, nota.nota_id).toFixed(2))}}</td>
+        <td style="padding-bottom: 1px; padding-top: 1px; text-align: right" style="color: #000000">{{ Math.round(getPromedioFinalReemplazo(nota, nota.sustitutorio, nota.nota_id).toFixed(2))}}</td>
     </tr>
     <!--
 

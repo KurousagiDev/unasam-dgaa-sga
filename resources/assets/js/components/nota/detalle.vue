@@ -15,7 +15,7 @@
                    :placeholder="variable.descripcion" min="0" max="20" required>
             {{* variable.valor>=21?'--':variable.valor}}
         </div>
-        <p v-else class="text-right text-bold  pad-no mar-no">
+        <p v-else class="text-right text-bold  pad-no mar-no" style="color: #000000">
             {{ promedioVariable(variable.detalles).toFixed(2) }}
         </p>
     </td>
