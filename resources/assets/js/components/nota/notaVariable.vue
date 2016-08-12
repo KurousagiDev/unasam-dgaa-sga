@@ -69,8 +69,8 @@
                 return promedio;
             },
             getPromedioFinalReemplazo: function (nota, sustitutorio, nota_id) {
-                if(nota.aplazado <= 20){
-                    return nota.aplazado;
+                if(parseFloat(nota.aplazado) <= 20){
+                    return parseFloat(nota.aplazado);
                 }
                 if(sustitutorio > 20){
                     return Math.round(this.getPromedioFinal(nota).toFixed(2));
