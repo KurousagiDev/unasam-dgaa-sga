@@ -138,12 +138,12 @@
                     <tr>
                         <td style="padding: 2px" class="text-center">Aprobados</td>
                         <td style="text-align: center; padding: 2px">@{{ countAprobados() }}</td>
-                        <td style="text-align: center; padding: 2px">@{{  (countAprobados()*100)/((notas.length - 1)*25 + notas[notas.length-1].length) }}%</td>
+                        <td style="text-align: center; padding: 2px">@{{  ((countAprobados()*100)/((notas.length - 1)*25 + notas[notas.length-1].length)).toFixed(2) }}%</td>
                     </tr>
                     <tr>
                         <td style="padding: 2px" class="text-center">Desaprobados</td>
                         <td style="text-align: center; padding: 2px">@{{( (notas.length - 1)*25 + notas[notas.length-1].length) - countAprobados() }}</td>
-                        <td style="text-align: center; padding: 2px">@{{ (((notas.length - 1)*25 + notas[notas.length-1].length) - countAprobados())*100)/((notas.length - 1)*25 + notas[notas.length-1].length) }}%</td>
+                        <td style="text-align: center; padding: 2px">@{{ 100 - ((countAprobados()*100)/((notas.length - 1)*25 + notas[notas.length-1].length)).toFixed(2) }}%</td>
                     </tr>
                     </tbody>
                 </table>
