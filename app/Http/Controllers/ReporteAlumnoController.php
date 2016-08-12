@@ -125,7 +125,7 @@ class ReporteAlumnoController extends Controller
                             $suma = $suma + $detalle->peso * 0;
                         }
                     }
-                    $variable['valor'] = $suma / $peso;
+                    $variable['valor'] =  ($peso != 0)?$suma / $peso:21;
                 }
                 if( $variable['valor'] <= 20){
                     $peso = $peso + $variable['peso'];
