@@ -1,6 +1,6 @@
 <template>
     <tr style="page-break-inside: avoid;">
-        <td style="padding-bottom: 1.5px; padding-top: 1.5px;">
+        <td style="padding: 1.5px;">
             {{pagina*23 + index+1}}
         </td>
         <td style="padding-bottom: 1.5px; padding-top: 1.5px; width: 200px">
@@ -19,7 +19,11 @@
         <td style="padding-bottom: 1px; padding-top: 1px; text-align: right"> {{nota.sustitutorio>20?'--':nota.sustitutorio}}({{nota.variable_sustituida}})
         </td>
         <td style="padding-bottom: 1px; padding-top: 1px; text-align: right">{{nota.aplazado>20?'--':nota.aplazado}}</td>
-        <td style="padding-bottom: 1px; padding-top: 1px; text-align: right"><p style="color: #000000" class="pad-no mar-no">{{ Math.round(getPromedioFinalReemplazo(nota, nota.sustitutorio, nota.nota_id).toFixed(2))}}</p></td>
+        <td style="padding-bottom: 1px; padding-top: 1px; text-align: right"class="bg-gray-dark">
+            <p style="color: #000000" class="pad-no mar-no">
+                <b>{{ Math.round(getPromedioFinalReemplazo(nota, nota.sustitutorio, nota.nota_id).toFixed(2))}}</b>
+            </p>
+        </td>
     </tr>
     <!--
 
