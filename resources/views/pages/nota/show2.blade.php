@@ -10,11 +10,12 @@
         <div v-for="(pagina, nota) in notas">
             <img src="{{ public_path() .'/images/unasam-logo-sm.jpg'}}" width="50px" height="50px" alt="Unasam"
                  style="float: left; position: absolute">
+
             <div class="row">
                 <div class="col-xs-12">
                     <h3 class="text-center">Universidad Nacional Santiago Antúnez de Mayolo <br></h3>
                     <h4 class="text-center">Vicerrectorado Académico<br>
-                    Oficina General de Estudios</h4>
+                        Oficina General de Estudios</h4>
                 </div>
             </div>
             <div class="row">
@@ -130,19 +131,19 @@
                         </td>
                     </tr>
                     <tr>
-                        <td style="padding: 3px">Matriculados</td>
-                        <td style="text-align: center">@{{ (notas.length - 1)*25 + notas[notas.length-1].length }}</td>
-                        <td> 100%</td>
+                        <td style="padding: 3px" class="text-center">Matriculados</td>
+                        <td style="text-align: center; padding: 3px">@{{ (notas.length - 1)*25 + notas[notas.length-1].length }}</td>
+                        <td style="text-align: center; padding: 3px"> 100%</td>
                     </tr>
                     <tr>
-                        <td style="padding: 3px">Aprobados</td>
-                        <td>@{{ countAprobados() }}</td>
-                        <td></td>
+                        <td style="padding: 3px" class="text-center">Aprobados</td>
+                        <td style="text-align: center; padding: 3px">@{{ countAprobados() }}</td>
+                        <td style="text-align: center; padding: 3px"></td>
                     </tr>
                     <tr>
-                        <td style="padding: 3px">Desaprobados</td>
-                        <td>@{{( (notas.length - 1)*25 + notas[notas.length-1].length) - countAprobados() }}</td>
-                        <td></td>
+                        <td style="padding: 3px" class="text-center">Desaprobados</td>
+                        <td style="text-align: center; padding: 3px">@{{( (notas.length - 1)*25 + notas[notas.length-1].length) - countAprobados() }}</td>
+                        <td style="text-align: center; padding: 3px"></td>
                     </tr>
                     </tbody>
                 </table>
