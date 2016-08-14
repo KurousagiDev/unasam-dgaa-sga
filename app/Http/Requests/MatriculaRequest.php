@@ -15,7 +15,7 @@ class MatriculaRequest extends Request
     {
         $alumno = $this->route('alumno');
         //JIC
-        if (!in_array($alumno->escuela->facultad->id, [12, 4, 8])) {
+        if (!in_array($alumno->escuela->facultad->id, [1,6,5])) {
             return false;
         }
         if (guard() == 'admin') {

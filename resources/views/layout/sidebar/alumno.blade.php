@@ -46,7 +46,7 @@
 
 
 <li class="list-header">Procesos</li>
-@if (in_array(user()->escuela->facultad->id, [12, 4, 8]))
+@if (in_array(user()->escuela->facultad->id, [1,6,5]))
     {{--Matricula--}}
     <li>
         <a href="{{route('alumno.matricula.create',[user()])}}">
