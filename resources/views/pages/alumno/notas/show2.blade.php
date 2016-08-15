@@ -104,7 +104,7 @@
                             <td class="pad-no"></td>
                             <td class="text-bold pad-no">Promedio</td>
                             <td class="text-bold pad-no text-right">
-                                {{round($curso->promedio,2)}}
+                                {{--round($curso->promedio,2)--}}
                             </td>
                         </tr>
                         @if($curso->sustitutorio)
