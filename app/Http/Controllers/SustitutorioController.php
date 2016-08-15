@@ -120,8 +120,8 @@ class SustitutorioController extends Controller
             //  dd(collect($alumno->notas['variables'])->whereLoose('variable', 'EP')->first()['valor']);
             $parcial = collect($alumno->notas['variables'])->whereLoose('variable', 'EP')->first();
             $final = collect($alumno->notas['variables'])->whereLoose('variable', 'EF')->first();
-            $alumno->parcial = $parcial ? $parcial['valor'] : '--';
-            $alumno->final = $final ? $final['valor'] : '--';
+          //  $alumno->parcial = $parcial ? $parcial['valor'] : '--';
+        //    $alumno->final = $final ? $final['valor'] : '--';
             $alumno->sustituibles = collect([]);
             $alumno->notas_sustituir = $alumno->notas;
             foreach ($formulas as $formula) {
@@ -195,3 +195,4 @@ class SustitutorioController extends Controller
     }
 
 }
+
