@@ -13,6 +13,9 @@ class MatriculaRequest extends Request
      */
     public function authorize()
     {
+        if (user()->administrador){
+            return true;
+        }
         $alumno = $this->route('alumno');
         //JIC
         if (!in_array($alumno->escuela->facultad->id, [1,6,5])) {

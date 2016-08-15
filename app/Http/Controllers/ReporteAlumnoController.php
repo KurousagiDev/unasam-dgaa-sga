@@ -116,30 +116,30 @@ class ReporteAlumnoController extends Controller
                     $peso = 0;
                     $suma = 0;
                     foreach ($variable['detalles'] as $detalle) {
-                        if($detalle->valor<=20){
-                        $peso = $peso + $detalle->peso;
-                        $suma = $suma + $detalle->peso * $detalle->valor;
-                        }
-                        else {
+                        if ($detalle->valor <= 20) {
+                            $peso = $peso + $detalle->peso;
+                            $suma = $suma + $detalle->peso * $detalle->valor;
+                        } else {
                             $peso = $peso + $detalle->peso;
                             $suma = $suma + $detalle->peso * 0;
                         }
                     }
-                    $variable['valor'] =  ($peso != 0)?$suma / $peso:21;
+                    $variable['valor'] = ($peso != 0) ? $suma / $peso : 21;
                 }
-                if( $variable['valor'] <= 20){
-                    $peso = $peso + $variable['peso'];
-                    $suma = $suma + $variable['peso'] * $variable['valor'];
-                }
-                else {
-                    $peso = $peso + $variable['peso'];
-                    $suma = $suma + $variable['peso'] * 0;
+                if ($variable['variable_id'] == 0) {
+
+                    if ($variable['valor'] <= 20) {
+                        $peso = $peso + $variable['peso'];
+                        $suma = $suma + $variable['peso'] * $variable['valor'];
+                    } else {
+                        $peso = $peso + $variable['peso'];
+                        $suma = $suma + $variable['peso'] * 0;
+                    }
                 }
             }
 
 
             $curso->promedio = ($peso != 0) ? ($suma / $peso) : 'No calculable';
-
 
             $curso->variables = $variables;
             $curso->sustitutorio = Aplazado::where('alumno', $alumno->id)->where('curso_programado_id', $curso->CursoProgramado)->first();

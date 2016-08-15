@@ -159,7 +159,7 @@ class NotaController extends Controller
         $pdf = App::make('snappy.pdf.wrapper');
         $pdf->setOption('enable-javascript', true);
         $pdf->setOption('javascript-delay', 2000);
-        $pdf->setOption('enable-smart-shrinking', true);
+        $pdf->setOption('enable-smrt-shrinking', true);
         $pdf->setOption('no-stop-slow-scripts', true);
 
         $pdf->loadView('pages.nota.show2', compact('notas', 'curso', 'escuela', 'curso_programado', 'variables', 'trabajador'))->setPaper('a4')->setOrientation('landscape');
