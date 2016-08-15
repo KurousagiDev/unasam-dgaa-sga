@@ -15,7 +15,7 @@
                 <div class="row">
                     <h4>Cursos</h4>
                 </div>
-                <table class="table table-bordered table-condensed">
+                <table class="table table-bordered table-condensed" id="table_proyeccion">
                     <thead>
                     <tr>
                         <th>Código</th>
@@ -29,15 +29,16 @@
                     </thead>
                     <tbody>
                     <tr v-for="curso in cursos">
-                        <td>@{{ curso.Curso }}</td>
-                        <td>@{{ curso.Nombre }}</td>
-                        <td>@{{ curso.Ciclo }}</td>
-                        <td>@{{ curso.TipoCurso }}</td>
-                        <td>@{{ curso.prematriculados }}</td>
-                        <td>@{{ curso.matriculados }}</td>
-                        <td>
+                        <td width="10%">@{{ curso.Curso }}</td>
+                        <td width="40%">@{{ curso.Nombre }}</td>
+                        <td width="10%">@{{ curso.Ciclo }}</td>
+                        <td width="10%">@{{ curso.TipoCurso }}</td>
+                        <td width="10%">@{{ curso.prematriculados }}</td>
+                        <td width="10%">@{{ curso.matriculados }}</td>
+                        <td width="10%">
                             <div class="form-group">
-                                <input type="text" class="form-control pad-no mar-no" v-model="curso.proyeccion" placeholder="">
+                                <input type="text" class="form-control pad-no mar-no" v-model="curso.proyeccion"
+                                       placeholder="">
                             </div>
                         </td>
                     </tr>
@@ -51,9 +52,12 @@
 {{--Custom Imports--}}
 @section('css')
     <link rel="stylesheet" href="{{asset('css/plugins/bootstrap-datepicker.css')}}">
+    <link rel="stylesheet" href="{{asset('css/plugins/datatables.css')}}">
 @endsection
 @section('js')
     <script src="{{asset('js/plugins/bootbox.js')}}"></script>
+    <script src="{{asset('js/plugins/datatables.js')}}"></script>
+
     <script>
         new Vue({
             el: "#app",
@@ -68,6 +72,10 @@
                 this.cursos = JSON.parse(cursos.val());
 
                 cursos.remove();
+
+                Vue.nextTick(function () {
+                    $("#table_proyeccion").DataTable();
+                });
             }
 
         });
