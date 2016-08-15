@@ -56,5 +56,6 @@ class Kernel extends HttpKernel
         'throttle' => \Illuminate\Routing\Middleware\ThrottleRequests::class,
         'bienestar' => \App\Http\Middleware\EsPersonalBienestar::class,
         'administrador' => \App\Http\Middleware\EsAdministradorSistema::class,
+        'director_escuela' => \App\Http\Middleware\CheckIfDirectorEscuela::class
     ];
 }

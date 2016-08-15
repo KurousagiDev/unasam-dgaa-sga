@@ -83,9 +83,22 @@ class User extends Authenticatable
     public function esPersonalBienestar()
     {
         return $this->roles->contains('id', '1');
+
     }
 
-    public function getId ()
+
+    /**
+     * Comprueba si el usuario es director de escuela
+     *
+     * @return mixed
+     */
+    public function esDirectorEscuela()
+    {
+        return $this->roles->contains('id', '3');
+    }
+
+
+    public function getId()
     {
         return $this->id;
     }

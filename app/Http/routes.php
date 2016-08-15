@@ -24,7 +24,7 @@ Route::group(['middleware' => ['web']], function () {
         return view('pages.gracias');
     });
 
-    Route::get('/test', 'TestController@test');
+    //Route::get('/test', 'TestController@test');
     Route::resource('inscripcion', 'InscripcionController');
 });
 
@@ -64,6 +64,10 @@ Route::group(['middleware' => ['web', 'auth:admin']], function () {
     Route::get('escuela/{escuela}/silabo', 'ReporteEscuelaController@silabo')->name('report.silabo');
     Route::get('alumno/{alumno}/reporte/cuartamatricula', 'ReporteAlumnoController@cuartaMatricula')->name('report.cuartaMatricula');
 });
+
+/**
+ *
+ */
 
 /**
  * Bienestar
@@ -155,10 +159,16 @@ Route::group(['middleware' => ['web']], function () {
     Route::get('distrito/{provincia}', 'UbigeoController@distrito');
 });
 
-Route::group(['middleware' => ['web']], function () {
-
+Route::group(['middleware' => ['web', 'auth:admin']], function () {
     Route::get('download/foto', 'FotoController@download');
+});
 
+/**
+ * Para directores de escuela
+ */
+Route::group(['middleware' => ['web', 'director_escuela']], function () {
+    Route::resource('escuela.malla', 'MallaController');
+    Route::get('escuela/{escuela}/matricula/proyeccion', 'ResumenMatriculaController@proyeccion')->name('escuela.matricula.proyeccion');
 });
 
 

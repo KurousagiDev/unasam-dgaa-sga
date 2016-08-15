@@ -30,4 +30,41 @@ class Escuela extends Model
     {
         return $this->belongsToMany(\App\User::class);
     }
+
+    /**
+     * Retorna los cursos por curricula de una escuela
+     *
+     * @param null $curricula
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany
+     */
+    public function cursos($curricula = null)
+    {
+        if (!$curricula) {
+            return $this->hasMany(Curso::class, 'Escuela');
+        }
+
+        return $this->hasMany(Curso::class, 'Escuela')
+            ->where('Curricula', $curricula);
+    }
+
+    /**
+     * Retorna la curricula de la escuela
+     *
+     * @param null $vigente
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany
+     */
+    public function curricula($vigente = null)
+    {
+        if (!$vigente) {
+            return $this->hasMany(Curricula::class, 'Escuela');
+        }
+
+        return $this->hasMany(Curricula::class, 'Escuela')
+            ->where('Vigente', '1')->first();
+    }
+
+    public function getId()
+    {
+        return sprintf('%02d', $this->id);
+    }
 }
