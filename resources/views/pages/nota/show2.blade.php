@@ -132,7 +132,7 @@
                             <br>
                             ______________________________________
                             <br>
-                            {{utf8_encode($trabajador->NombreCompleto)}}
+                            {{$trabajador?utf8_encode($trabajador->NombreCompleto):''}}
                         </td>
                     </tr>
                     <tr>
