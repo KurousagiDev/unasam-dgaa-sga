@@ -67,7 +67,7 @@ class MatriculaController extends Controller
         }
         $cursos = $alumno->rendimientos()->where('Promedio', '>', '10')->pluck('Curso');
         $cursos_actuales = json_encode($alumno->rendimientos('2016-1')->pluck('Curso'));
-        $cursos_pendientes = json_econde($alumno->rendimientos('2016-1')->pluck('Curso'));
+        $cursos_pendientes = json_encode($alumno->rendimientos('2016-1')->pluck('Curso'));
      //  list($cursos_pendientes, $cursos_actuales) = $this->getCursos($alumno, $cursos, $cursos_actuales);
 
       //  $cursos_actuales = '';
