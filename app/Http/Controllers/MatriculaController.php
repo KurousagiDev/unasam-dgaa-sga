@@ -69,8 +69,8 @@ class MatriculaController extends Controller
       //  $cursos_actuales = $alumno->rendimientos('2016-1')->pluck('Curso');
     //    list($cursos_pendientes, $cursos_actuales) = $this->getCursos($alumno, $cursos, $cursos_actuales);
 
-        $cursos_actuales = [];
-        $cursos_pendientes = [];
+        $cursos_actuales = '';
+        $cursos_pendientes = '';
 
 
 
