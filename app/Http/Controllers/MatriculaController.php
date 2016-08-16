@@ -208,7 +208,7 @@ class MatriculaController extends Controller
             $curso->bloqueado = $curso->veces > 0;
             return $curso;
         });
-        dd($cursos_pendientes->toJson());
+      //  dd($cursos_pendientes->toJson());
         $minimo = 12;
         foreach ($cursos_pendientes as $min) {
             if ($min->valor != 0 && $min->TipoCurso == 'O') {
