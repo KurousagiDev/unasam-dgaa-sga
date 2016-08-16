@@ -194,7 +194,7 @@ class MatriculaController extends Controller
             ->whereIn('Curso', $cursos_actuales)->get();
 //dd($cursos_pendientes);
         $cursos_pendientes->map(function ($curso) use ($alumno) {
-            $curso->Nombre = utf8_encode($curso->Nombre);
+            $curso->Nombre = $curso->Nombre;
             $curso->Ciclo = utf8_encode($curso->Ciclo);
             $curso->TipoCurso = utf8_encode($curso->TipoCurso);
             $curso->Curso = utf8_encode($curso->Curso);
@@ -221,7 +221,7 @@ class MatriculaController extends Controller
         });
 
         $cursos_actuales->map(function ($curso) use ($alumno) {
-            $curso->Nombre = utf8_encode($curso->Nombre);
+            $curso->Nombre = $curso->Nombre;
             $curso->Ciclo = utf8_encode($curso->Ciclo);
             $curso->TipoCurso = utf8_encode($curso->TipoCurso);
             $curso->Curso = utf8_encode($curso->Curso);
