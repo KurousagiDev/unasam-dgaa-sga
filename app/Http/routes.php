@@ -95,21 +95,23 @@ Route::group(['middleware' => ['web', 'auth:admin,docente', 'fichadocente']], fu
     Route::post('formula/{formula}/criterio', 'FormulaController@guardarCriterio');
     Route::resource('formula', 'FormulaController');
     Route::resource('trabajador.formula', 'TrabajadorFormulaController');
-    Route::get('nota/{curso}/repair', 'NotaController@repairSecciones');
-    Route::get('nota/{curso}/repair/alumnos', 'NotaController@repairNumeroAlumnos');
-    Route::get('nota/{curso}/show2', 'NotaController@show2');
-    Route::resource('nota', 'NotaController');
+
     Route::get('sustitorio/{curso}/final', 'SustitutorioController@notaFinal');
     Route::patch('acta/{curso}/corregir', 'ActaController@corregir');
-    Route::resource('acta', 'ActaController');
-    Route::resource('sustitorio', 'SustitutorioController');
+
 });
 
 /**
  * Maestros
  */
 Route::group(['middleware' => ['web', 'auth:admin']], function () {
+    Route::get('nota/{curso}/repair', 'NotaController@repairSecciones');
+    Route::get('nota/{curso}/repair/alumnos', 'NotaController@repairNumeroAlumnos');
+    Route::get('nota/{curso}/show2', 'NotaController@show2');
+    Route::resource('nota', 'NotaController');
     Route::resource('semestre', 'SemestreController');
+    Route::resource('acta', 'ActaController');
+    Route::resource('sustitorio', 'SustitutorioController');
 });
 
 /**
