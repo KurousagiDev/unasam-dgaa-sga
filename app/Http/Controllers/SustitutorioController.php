@@ -17,13 +17,13 @@ class SustitutorioController extends Controller
     public function notaFinal($curso)
     {
         $curso = CursoProgramado::findOrFail($curso);
-
-        if($curso->acta){
-            if($curso->acta->aprobado) {
-                return response(['No puede modificar esta acta'],403);
-            }
-        }
-
+        /*
+                if($curso->acta){
+                    if($curso->acta->aprobado) {
+                        return response(['No puede modificar esta acta'],403);
+                    }
+                }
+        */
         $formulas = Formula::where('curso_programado_id', $curso->CursoProgramado)->lists('id');
         $notas_bd = Nota::whereIn('formula_id', $formulas)->get();
 
@@ -64,7 +64,7 @@ class SustitutorioController extends Controller
             $alumno->sustituibles = collect([]);
             $alumno->notas_sustituir = $alumno->notas;
             foreach ($formulas as $formula) {
-                $nota_sustituible = $formula->nota($alumno->alumno)->first()?$formula->nota($alumno->alumno)->first():collect([]);
+                $nota_sustituible = $formula->nota($alumno->alumno)->first() ? $formula->nota($alumno->alumno)->first() : collect([]);
                 $nota_sustituible->descripcion = $formula->descripcion;
                 $alumno->sustituibles->push($nota_sustituible);
             }
@@ -79,9 +79,9 @@ class SustitutorioController extends Controller
     {
         $curso = CursoProgramado::findOrFail($curso);
 
-        if($curso->acta){
-            if($curso->acta->aprobado) {
-                return response(['No puede modificar esta acta'],403);
+        if ($curso->acta) {
+            if ($curso->acta->aprobado) {
+                return response(['No puede modificar esta acta'], 403);
             }
         }
 
@@ -120,12 +120,12 @@ class SustitutorioController extends Controller
             //  dd(collect($alumno->notas['variables'])->whereLoose('variable', 'EP')->first()['valor']);
             $parcial = collect($alumno->notas['variables'])->whereLoose('variable', 'EP')->first();
             $final = collect($alumno->notas['variables'])->whereLoose('variable', 'EF')->first();
-          //  $alumno->parcial = $parcial ? $parcial['valor'] : '--';
-        //    $alumno->final = $final ? $final['valor'] : '--';
+            //  $alumno->parcial = $parcial ? $parcial['valor'] : '--';
+            //    $alumno->final = $final ? $final['valor'] : '--';
             $alumno->sustituibles = collect([]);
             $alumno->notas_sustituir = $alumno->notas;
             foreach ($formulas as $formula) {
-                $nota_sustituible = $formula->nota($alumno->alumno)->first()?$formula->nota($alumno->alumno)->first():collect([]);
+                $nota_sustituible = $formula->nota($alumno->alumno)->first() ? $formula->nota($alumno->alumno)->first() : collect([]);
                 $nota_sustituible->descripcion = $formula->descripcion;
                 $alumno->sustituibles->push($nota_sustituible);
             }
@@ -146,7 +146,7 @@ class SustitutorioController extends Controller
                 Sustitutorio::updateOrCreate(['id' => isset($alumno['id']) ? $alumno['id'] : 0], [
                     'aplazado' => isset($alumno['aplazado']) ? ($alumno['aplazado'] == '' ? 21 : $alumno['aplazado']) : 21,
                     'sustitutorio' => isset($alumno['sustitutorio']) ? ($alumno['sustitutorio'] == '' ? 21 : $alumno['sustitutorio']) : 21,
-                    'nota_id' => isset($alumno['nota_id'])?$alumno['nota_id']:$alumno['sustituibles'][0]['id']
+                    'nota_id' => isset($alumno['nota_id']) ? $alumno['nota_id'] : $alumno['sustituibles'][0]['id']
                 ]);
             }
         }

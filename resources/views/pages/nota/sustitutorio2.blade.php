@@ -243,28 +243,13 @@
                 },
                 finalizarActa: function () {
                     var self = this;
-                    bootbox.confirm("¿Está seguro de que desea validar esta preacta? Esto autoriza a la " +
-                            "Unidad de Registros y Certificaciones Académicas a Imprimir las actas finales del curso. " +
-                            "Las notas ingresadas no podrán ser modificadas.", function (result) {
-                        if (result) {
-                            self.submit();
-                            self.$http.patch('/acta/' + self.curso.CursoProgramado+ '/corregir', self.$data ).then(function (response) {
-                                self.notify('success', 'Notas guardadas');
-                              //  window.location = "/nota";
-                             //   $('#submitButton').niftyOverlay('hide');
-                            }).catch(function () {
-                                self.notify('danger', 'Error', '');
-                                self.notify('danger', 'No se pudieron guardar los sustitorios');
-                            });
-                        }
-                        else {
-                            self.notify('warning', 'No guardado', 'Cancelado');
-                            self.notify('danger', 'No se pudieron guardar los sustitorios');
-
-                        }
+                    self.$http.patch('/acta/' + self.curso.CursoProgramado+ '/corregir', self.$data ).then(function (response) {
+                        self.notify('success', 'Notas guardadas');
+                        window.location = "../" + response.data.redirect + '/final';
+                    }).catch(function () {
+                        self.notify('danger', 'Error', '');
+                        self.notify('danger', 'No se pudieron guardar los sustitorios');
                     });
-
-
                 }
             }
         });
