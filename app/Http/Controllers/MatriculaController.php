@@ -66,8 +66,10 @@ class MatriculaController extends Controller
             ]);
         }
         $cursos = $alumno->rendimientos()->where('Promedio', '>', '10')->pluck('Curso');
-        $cursos_actuales = $alumno->rendimientos('2016-1')->pluck('Curso');
+      //  $cursos_actuales = $alumno->rendimientos('2016-1')->pluck('Curso');
     //    list($cursos_pendientes, $cursos_actuales) = $this->getCursos($alumno, $cursos, $cursos_actuales);
+
+        $cursos_actuales = [];
 
 
 
