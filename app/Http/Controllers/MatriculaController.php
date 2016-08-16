@@ -70,6 +70,7 @@ class MatriculaController extends Controller
     //    list($cursos_pendientes, $cursos_actuales) = $this->getCursos($alumno, $cursos, $cursos_actuales);
 
         $cursos_actuales = [];
+        $cursos_pendientes = [];
 
 
 
