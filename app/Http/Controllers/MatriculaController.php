@@ -189,7 +189,7 @@ class MatriculaController extends Controller
 
         $cursos_pendientes = Curso::where('Escuela', $alumno->Escuela)->where('Curricula', $alumno->Curricula)
             ->whereNotIn('Curso', $cursos)->get();
-        dd($cursos_pendientes);
+
         $cursos_actuales = Curso::where('Escuela', $alumno->Escuela)->where('Curricula', $alumno->Curricula)
             ->whereIn('Curso', $cursos_actuales)->get();
 //dd($cursos_pendientes);
@@ -208,7 +208,7 @@ class MatriculaController extends Controller
             $curso->bloqueado = $curso->veces > 0;
             return $curso;
         });
-
+        dd($cursos_pendientes);
         $minimo = 12;
         foreach ($cursos_pendientes as $min) {
             if ($min->valor != 0 && $min->TipoCurso == 'O') {
