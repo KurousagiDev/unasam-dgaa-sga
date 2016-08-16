@@ -14,7 +14,7 @@ class MatriculaRequest extends Request
     public function authorize()
     {
 
-        if (user()->administrador){
+        if (user()->administrador()){
             return true;
         }
         $alumno = $this->route('alumno');
