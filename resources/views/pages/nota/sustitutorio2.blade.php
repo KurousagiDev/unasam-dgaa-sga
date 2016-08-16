@@ -31,7 +31,8 @@
              <input type="hidden" id="notas" value="{{$notas}}">--}}
         </div>
         <div class="panel-body">
-            <form action="{{route('sustitorio.update', $curso)}}" method="POST" v-ajax complete="Completado" id="form_susti">
+            <form action="{{route('sustitorio.update', $curso)}}" method="POST" v-ajax complete="Completado"
+                  id="form_susti">
                 {{method_field('PUT')}}
                 <table class="table table-bordered table-condensed table-hover">
                     <thead>
@@ -71,7 +72,8 @@
                         <td>
                             @{{ alumno.promedio_sustituido = Math.round(getPromedioFinalReemplazo(alumno, alumno.sustitutorio, alumno.nota_id)) }}
                         </td>
-                        <td><input type="number" class="form-control" v-model="alumno.aplazado" placeholder="Apl." :disabled="Math.round(getPromedioFinalReemplazo(alumno, alumno.sustitutorio, alumno.nota_id))<8"
+                        <td><input type="number" class="form-control" v-model="alumno.aplazado" placeholder="Apl."
+                                   :disabled="Math.round(getPromedioFinalReemplazo(alumno, alumno.sustitutorio, alumno.nota_id))<8"
                                    :value="alumno.aplazado>20?'--':alumno.aplazado"></td>
                         <td>
                             <p style="display: none">@{{ alumno.promedio_original_final = calculaFinal(alumno) }}</p>
@@ -97,7 +99,8 @@
                         <div class="col-md-3 col-md-offset-6 ">
                             <button type="submit" id="submitButton"
                                     class="btn btn-purple btn-labeled  btn-lg fa fa-check pull-right"
-                                    data-target="#app" v-on:click.prevent="finalizarActa()">Validar notas y finalizar preacta.
+                                    data-target="#app" v-on:click.prevent="finalizarActa()">Validar notas y finalizar
+                                preacta.
                             </button>
                         </div>
                     </div>
@@ -151,7 +154,11 @@
                 //  $('#notas').remove();
 
                 $('#submitButton').niftyOverlay();
-                this.finalizarActa();
+                var self = this;
+                setTimeout(function () {
+                    self.finalizarActa();
+                }, 1000);
+
             },
             created: function () {
 
@@ -251,10 +258,10 @@
                 finalizarActa: function () {
                     $('#submitButton').niftyOverlay('show');
                     var self = this;
-                    self.$http.patch('/acta/' + self.curso.CursoProgramado+ '/corregir', self.$data ).then(function (response) {
+                    self.$http.patch('/acta/' + self.curso.CursoProgramado + '/corregir', self.$data).then(function (response) {
                         self.notify('success', 'Notas guardadas');
                         window.location = "../" + response.data.redirect + '/final';
-                     //   $('#submitButton').niftyOverlay('hide');
+                        //   $('#submitButton').niftyOverlay('hide');
                     }).catch(function (response) {
                         self.notify('danger', 'Error', '');
                         $('#submitButton').niftyOverlay('hide');
