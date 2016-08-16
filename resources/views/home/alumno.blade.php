@@ -1,5 +1,4 @@
 <div class="row">
-    @if (in_array(user()->escuela->facultad->id, [1,6,5]))
         <div class="col-md-6 col-lg-6">
             <a href="{{route('alumno.matricula.create', user())}}">
                 <div class="panel media pad-all">
@@ -16,7 +15,6 @@
                 </div>
             </a>
         </div>
-    @else
         <div class="col-md-8 col-lg-8">
             <a href="#">
                 <div class="panel media pad-all">
