@@ -70,6 +70,7 @@ class MatriculaController extends Controller
         list($cursos_pendientes, $cursos_actuales) = $this->getCursos($alumno, $cursos, $cursos_actuales);
 
 
+
         return view('pages.matricula.create', compact('cursos_pendientes', 'cursos_actuales', 'promedios', 'alumno'));
     }
 
@@ -192,6 +193,7 @@ class MatriculaController extends Controller
             $curso->Nombre = utf8_encode($curso->Nombre);
             $curso->Ciclo = utf8_encode($curso->Ciclo);
             $curso->TipoCurso = utf8_encode($curso->TipoCurso);
+            $curso->Curso = utf8_encode($curso->Curso);
             $curso->valor = $curso->ciclo->Valor;
             $curso->veces = $alumno->rendimientos()->where('Promedio', '<', '11')
                 ->where('Curso', $curso->Curso)->where('Semestre', '>=', '2015-1')->count();
@@ -216,6 +218,8 @@ class MatriculaController extends Controller
             $curso->Nombre = utf8_encode($curso->Nombre);
             $curso->Ciclo = utf8_encode($curso->Ciclo);
             $curso->TipoCurso = utf8_encode($curso->TipoCurso);
+            $curso->Curso = utf8_encode($curso->Curso);
+
             $curso->valor = $curso->ciclo->Valor;
             $curso->veces = $alumno->rendimientos()->where('Promedio', '<', '11')
                 ->where('Curso', $curso->Curso)->where('Semestre', '>=', '2015-1')->count();
