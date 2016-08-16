@@ -188,11 +188,11 @@ class MatriculaController extends Controller
         $cursos = array_merge($cursos->toArray(), $cursos_actuales->toArray());
 
         $cursos_pendientes = Curso::where('Escuela', $alumno->Escuela)->where('Curricula', $alumno->Curricula)
-            ->whereNotIn('Curso', $cursos)->with('ciclo')->get()->sortBy('ciclo.Valor');
+            ->whereNotIn('Curso', $cursos)->get()->sortBy('ciclo.Valor');
 
         $cursos_actuales = Curso::where('Escuela', $alumno->Escuela)->where('Curricula', $alumno->Curricula)
             ->whereIn('Curso', $cursos_actuales)->get();
-
+//dd($cursos_pendientes);
         $cursos_pendientes->map(function ($curso) use ($alumno) {
             $curso->Nombre = utf8_encode($curso->Nombre);
             $curso->Ciclo = utf8_encode($curso->Ciclo);
