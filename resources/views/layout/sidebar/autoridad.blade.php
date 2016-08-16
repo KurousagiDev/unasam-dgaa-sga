@@ -16,20 +16,36 @@
         </a>
     </li>
 @endif
-@if (user()->nivel == 3)
+@if (user()->esDirectorEscuela())
     <li id="tercera">
         <a href="{{route('report.terceravez')}}">
             <i class="fa fa-briefcase"></i>
            <span class="menu-title">
-              <strong>Alumnos por 3ra vez</strong>
+              <strong>Alumnos desaprobados por número de veces</strong>
            </span>
         </a>
     </li>
     <li id="silabos_report">
         <a href="{{route('report.silabo', user()->escuelas->first())}}">
-            <i class="fa fa-book"></i>
+            <i class="fa fa-file-pdf-o"></i>
            <span class="menu-title">
               <strong>Docentes que subieron su silabo</strong>
+           </span>
+        </a>
+    </li>
+    <li id="malla_create">
+        <a href="{{route('escuela.malla.create', user()->escuelas->first())}}">
+            <i class="fa fa-table"></i>
+           <span class="menu-title">
+              <strong>Malla Curricular</strong>
+           </span>
+        </a>
+    </li>
+    <li id="malla_create">
+        <a href="{{route('escuela.matricula.proyeccion', user()->escuelas->first())}}">
+            <i class="fa fa-cubes"></i>
+           <span class="menu-title">
+              <strong>Proyección de matrícula</strong>
            </span>
         </a>
     </li>

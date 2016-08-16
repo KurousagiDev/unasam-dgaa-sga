@@ -31,12 +31,13 @@
                     </div>
                     <div class="col-md-2">
                         <label>&nbsp;</label><br>
-                        <button class="btn btn-primary btn-labeled fa fa-search" v-on:click="getAlumnos()">Buscar</button>
+                        <button class="btn btn-primary btn-labeled fa fa-search" v-on:click="getAlumnos()">Buscar
+                        </button>
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-md-12">
-                        <table class="table table-bordered table-striped" v-if="alumnos.length > 0">
+                        <table class="table table-bordered table-striped table-condensed" v-if="alumnos.length > 0">
                             <thead>
                             <tr>
                                 <th>Código del alumno</th>
@@ -44,7 +45,7 @@
                                 <th>Código del curso</th>
                                 <th>Curso</th>
                                 <th>Veces</th>
-                                <th>Ver</th>
+                                <th width="20%">Ver</th>
                             </tr>
                             </thead>
                             <tbody>
@@ -55,13 +56,28 @@
                                 <td>@{{ alumno.curso }}</td>
                                 <td>@{{ alumno.veces }}</td>
                                 <td>
-                                    <a :href="'/alumno/'+alumno.alumno+'/reporte/cuartamatricula'"
-                                       class="btn btn-xs btn-labeled btn-mint fa fa-external-link">Ver datos</a>
+                                    <div class="btn-group">
+                                        <a :href="'/alumno/'+alumno.alumno+'/reporte/cuartamatricula'"
+                                           class="btn btn-default btn-sm btn-hover-mint">Análisis académico</a>
+                                        <button class="btn btn-default btn-sm btn-hover-mint dropdown-toggle dropdown-toggle-icon"
+                                                data-toggle="dropdown" type="button" aria-expanded="false">
+                                            <i class="dropdown-caret"></i>
+                                        </button>
+                                        <ul class="dropdown-menu">
+                                            <li><a :href="'/alumno/'+alumno.alumno+'/ficha'">Ficha
+                                                    Socioeconómica</a></li>
+                                            <li><a :href="'/alumno/'+alumno.alumno+'/notas/2016-1'">Boleta de notas</a></li>
+                                            <li class="divider"></li>
+                                            <li><a :href="'/alumno/'+alumno.alumno+'/matricula/create'">Pre Matricula</a></li>
+                                        </ul>
+                                    </div>
+
                                 </td>
                             </tr>
                             </tbody>
                         </table>
-                        <h3 class="text-danger" v-if="alumnos.length == 0 && consultado">No se encontraron datos para su consulta</h3>
+                        <h3 class="text-danger" v-if="alumnos.length == 0 && consultado">No se encontraron datos para su
+                            consulta</h3>
                     </div>
                 </div>
             </div>

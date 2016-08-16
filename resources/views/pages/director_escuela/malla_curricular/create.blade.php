@@ -7,7 +7,7 @@
         <div class="panel panel-primary" id="app">
             <div class="panel-heading">
                 <h3 class="panel-title">
-                    <small>Malla curriculas y créditos académicos</small>
+                    Malla curriculas y créditos académicos
                 </h3>
             </div>
             <div class="panel-body">

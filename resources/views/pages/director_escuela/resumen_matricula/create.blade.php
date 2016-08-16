@@ -23,7 +23,7 @@
                         <th>Ciclo</th>
                         <th>Tipo</th>
                         <th>PreMatriculados</th>
-                        <th>Estimación</th>
+                        <th>Promedio de ciclos anteriores</th>
                         <th>Registrar</th>
                     </tr>
                     </thead>
@@ -44,6 +44,11 @@
                     </tr>
                     </tbody>
                 </table>
+                <div class="row">
+                    <div class="form-group">
+                        <button class="btn btn-default btn-hover-purple btn-lg btn-labeled fa fa-save">Guardar</button>
+                    </div>
+                </div>
             </div>
         </div>
     </div>
