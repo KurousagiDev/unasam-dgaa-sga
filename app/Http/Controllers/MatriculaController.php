@@ -66,9 +66,9 @@ class MatriculaController extends Controller
             ]);
         }
         $cursos = $alumno->rendimientos()->where('Promedio', '>', '10')->pluck('Curso');
-        $cursos_actuales = json_encode($alumno->rendimientos('2016-1')->pluck('Curso'));
-        $cursos_pendientes = json_encode($alumno->rendimientos('2016-1')->pluck('Curso'));
-     //  list($cursos_pendientes, $cursos_actuales) = $this->getCursos($alumno, $cursos, $cursos_actuales);
+        $cursos_actuales = $alumno->rendimientos('2016-1')->pluck('Curso');
+      //  $cursos_pendientes = json_encode($alumno->rendimientos('2016-1')->pluck('Curso'));
+       list($cursos_pendientes, $cursos_actuales) = $this->getCursos($alumno, $cursos, $cursos_actuales);
 
       //  $cursos_actuales = '';
       //  $cursos_pendientes = '';
@@ -194,7 +194,7 @@ class MatriculaController extends Controller
             ->whereIn('Curso', $cursos_actuales)->get();
 
         $cursos_pendientes->transform(function ($curso) use ($alumno) {
-            $curso->Nombre = utf8_encode($curso->Nombre);
+         //   $curso->Nombre = utf8_encode($curso->Nombre);
             $curso->Ciclo = utf8_encode($curso->Ciclo);
             $curso->TipoCurso = utf8_encode($curso->TipoCurso);
             $curso->Curso = utf8_encode($curso->Curso);
@@ -219,7 +219,7 @@ class MatriculaController extends Controller
         });
 
         $cursos_actuales->transform(function ($curso) use ($alumno) {
-            $curso->Nombre = utf8_encode($curso->Nombre);
+         //   $curso->Nombre = utf8_encode($curso->Nombre);
             $curso->Ciclo = utf8_encode($curso->Ciclo);
             $curso->TipoCurso = utf8_encode($curso->TipoCurso);
             $curso->Curso = utf8_encode($curso->Curso);
