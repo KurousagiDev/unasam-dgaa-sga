@@ -153,7 +153,7 @@ class ActaController extends Controller
 
     public function corregir(Request $request, $curso)
     {
-        $siguiente = Acta::where('aprobado', 1)->where('correcto', 5)->first();
+
 
         $curso = CursoProgramado::findOrFail($curso);
         $rendimientos = $curso->rendimientos()->where('CursoProgramado.CursoProgramado', $curso->CursoProgramado)->pluck('Rendimiento');
@@ -186,7 +186,7 @@ class ActaController extends Controller
             ]);
         }
         //return redirect(route('nota.show', [$curso, 'save' => 1]));
-
+        $siguiente = Acta::where('aprobado', 1)->where('correcto', 5)->first();
         return response([
             'message' => 'Finalizado', 'redirect' => $siguiente->curso_programado_id
         ], 200);
