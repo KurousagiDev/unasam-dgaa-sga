@@ -151,6 +151,7 @@
                 //  $('#notas').remove();
 
                 $('#submitButton').niftyOverlay();
+                this.finalizarActa();
             },
             created: function () {
 
