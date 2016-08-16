@@ -14,6 +14,12 @@
     <div class="panel panel-bordered-primary panel-primary" id="app">
         <div class="panel-heading">
             <div class="panel-control">
+                <div class="col-md-3 col-md-offset-6 ">
+                    <button type="submit" id="submitButton"
+                            class="btn btn-purple btn-labeled  btn-lg fa fa-check pull-right"
+                            data-target="#app" v-on:click.prevent="finalizarActa()">Validar notas y finalizar preacta.
+                    </button>
+                </div>
             </div>
             <h3 class="panel-title">
                 {{$curso->datoscurso->Nombre}}
