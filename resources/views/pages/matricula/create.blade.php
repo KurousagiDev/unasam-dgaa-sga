@@ -4,8 +4,7 @@
 {{--Content--}}
 @section('content')
     <div class="panel panel-bordered-primary panel-primary" id="app">
-        <input type="hidden" id="cursos_pendientes" value="{{$cursos_pendientes}}">
-        <input type="hidden" id="cursos_actuales" value="{{$cursos_actuales}}">
+
 
         <div class="panel-heading">
             <h3 class="panel-title">
