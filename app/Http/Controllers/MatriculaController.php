@@ -188,7 +188,7 @@ class MatriculaController extends Controller
         $cursos_actuales = Curso::where('Escuela', $alumno->Escuela)->where('Curricula', $alumno->Curricula)
             ->whereIn('Curso', $cursos_actuales)->get();
 
-        $cursos_pendientes->map(function ($curso) use ($alumno) {
+        $cursos_pendientes->transform(function ($curso) use ($alumno) {
             $curso->Nombre = utf8_encode($curso->Nombre);
             $curso->valor = $curso->ciclo->Valor;
             $curso->veces = $alumno->rendimientos()->where('Promedio', '<', '11')
@@ -197,6 +197,7 @@ class MatriculaController extends Controller
             $curso->bloqueado = $curso->veces > 0;
             return $curso;
         });
+
         $minimo = 12;
         foreach ($cursos_pendientes as $min) {
             if ($min->valor != 0 && $min->TipoCurso == 'O') {
@@ -209,7 +210,7 @@ class MatriculaController extends Controller
             return $curso->valor <= $minimo + 2 || $curso->valor == 13;
         });
 
-        $cursos_actuales->map(function ($curso) use ($alumno) {
+        $cursos_actuales->transform(function ($curso) use ($alumno) {
             $curso->Nombre = utf8_encode($curso->Nombre);
             $curso->valor = $curso->ciclo->Valor;
             $curso->veces = $alumno->rendimientos()->where('Promedio', '<', '11')
