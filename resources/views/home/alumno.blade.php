@@ -15,24 +15,7 @@
                 </div>
             </a>
         </div>
-        <div class="col-md-8 col-lg-8">
-            <a href="#">
-                <div class="panel media pad-all">
-                    <div class="media-left">
-
-									<span class="icon-wrap icon-wrap-sm icon-bar bg-purple">
-									<i class="fa fa-external-link fa-2x"></i>
-									</span>
-
-                    </div>
-                    <div class="media-body">
-                        <p class="text-2x mar-no text-thin">PreMatricula no disponible, Revise su cronograma</p>
-                    </div>
-                </div>
-            </a>
-        </div>
-
-</div>
+    </div>
 <div class="row">
     <div class="col-md-8">
         <div class="panel">
