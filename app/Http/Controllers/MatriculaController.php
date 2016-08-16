@@ -189,7 +189,7 @@ class MatriculaController extends Controller
 
         $cursos_pendientes = Curso::where('Escuela', $alumno->Escuela)->where('Curricula', $alumno->Curricula)
             ->whereNotIn('Curso', $cursos)->get()->sortBy('ciclo.Valor');
-
+        dd($cursos_pendientes->toJson());
         $cursos_actuales = Curso::where('Escuela', $alumno->Escuela)->where('Curricula', $alumno->Curricula)
             ->whereIn('Curso', $cursos_actuales)->get();
 //dd($cursos_pendientes);
