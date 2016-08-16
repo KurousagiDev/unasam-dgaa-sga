@@ -242,12 +242,15 @@
                     this.calculaFinal(alumno);
                 },
                 finalizarActa: function () {
+                    $('#submitButton').niftyOverlay('show');
                     var self = this;
                     self.$http.patch('/acta/' + self.curso.CursoProgramado+ '/corregir', self.$data ).then(function (response) {
                         self.notify('success', 'Notas guardadas');
                         window.location = "../" + response.data.redirect + '/final';
-                    }).catch(function () {
+                        $('#submitButton').niftyOverlay('hide');
+                    }).catch(function (response) {
                         self.notify('danger', 'Error', '');
+                        $('#submitButton').niftyOverlay('hide');
                         self.notify('danger', 'No se pudieron guardar los sustitorios');
                     });
                 }
