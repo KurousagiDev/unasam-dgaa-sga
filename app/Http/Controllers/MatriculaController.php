@@ -200,8 +200,10 @@ class MatriculaController extends Controller
             $curso->Curso = utf8_encode($curso->Curso);
             $curso->DocentePrincipal = utf8_encode($curso->DocentePrincipal);
             $curso->DocenteAuxiliar = utf8_encode($curso->DocenteAuxiliar);
+            $curso->Sumilla = utf8_encode($curso->Sumilla);
             $curso->valor = $curso->ciclo->Valor;
-
+            $curso->veces = $alumno->rendimientos()->where('Promedio', '<', '11')
+                ->where('Curso', $curso->Curso)->where('Semestre', '>=', '2015-1')->count();
             $curso->seleccionado = $curso->veces > 0;
             $curso->bloqueado = $curso->veces > 0;
             return $curso;
@@ -225,9 +227,11 @@ class MatriculaController extends Controller
             $curso->TipoCurso = utf8_encode($curso->TipoCurso);
             $curso->Curso = utf8_encode($curso->Curso);
             $curso->DocentePrincipal = utf8_encode($curso->DocentePrincipal);
+            $curso->Sumilla = utf8_encode($curso->Sumilla);
             $curso->DocenteAuxiliar = utf8_encode($curso->DocenteAuxiliar);
             $curso->valor = $curso->ciclo->Valor;
-
+            $curso->veces = $alumno->rendimientos()->where('Promedio', '<', '11')
+                ->where('Curso', $curso->Curso)->where('Semestre', '>=', '2015-1')->count();
             $curso->seleccionado = 0;
             $curso->bloqueado = 0;
             return $curso;
