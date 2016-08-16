@@ -191,6 +191,7 @@ class MatriculaController extends Controller
         $cursos_pendientes->transform(function ($curso) use ($alumno) {
             $curso->Nombre = utf8_encode($curso->Nombre);
             $curso->Ciclo = utf8_encode($curso->Ciclo);
+            $curso->TipoCurso = utf8_encode($curso->TipoCurso);
             $curso->valor = $curso->ciclo->Valor;
             $curso->veces = $alumno->rendimientos()->where('Promedio', '<', '11')
                 ->where('Curso', $curso->Curso)->where('Semestre', '>=', '2015-1')->count();
@@ -214,6 +215,7 @@ class MatriculaController extends Controller
         $cursos_actuales->transform(function ($curso) use ($alumno) {
             $curso->Nombre = utf8_encode($curso->Nombre);
             $curso->Ciclo = utf8_encode($curso->Ciclo);
+            $curso->TipoCurso = utf8_encode($curso->TipoCurso);
             $curso->valor = $curso->ciclo->Valor;
             $curso->veces = $alumno->rendimientos()->where('Promedio', '<', '11')
                 ->where('Curso', $curso->Curso)->where('Semestre', '>=', '2015-1')->count();
