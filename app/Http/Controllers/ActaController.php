@@ -167,6 +167,8 @@ class ActaController extends Controller
         $codigo = $curso->Semestre . '-' . sprintf('%09d', $curso->CursoProgramado) . '-' . Carbon::now()->timestamp;
         $curso->acta()->update([
             'correcto' => '6',
+            'codigo' => $codigo,
+            'usuario_aprueba' => 'OGEUNASAM'
         ]);
         $curso->acta->detalles()->delete();
         foreach ($request->get('alumnos') as $alumno) {
