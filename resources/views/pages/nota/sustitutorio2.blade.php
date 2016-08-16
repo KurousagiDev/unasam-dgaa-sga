@@ -253,7 +253,7 @@
                     self.$http.patch('/acta/' + self.curso.CursoProgramado+ '/corregir', self.$data ).then(function (response) {
                         self.notify('success', 'Notas guardadas');
                         window.location = "../" + response.data.redirect + '/final';
-                        $('#submitButton').niftyOverlay('hide');
+                     //   $('#submitButton').niftyOverlay('hide');
                     }).catch(function (response) {
                         self.notify('danger', 'Error', '');
                         $('#submitButton').niftyOverlay('hide');
