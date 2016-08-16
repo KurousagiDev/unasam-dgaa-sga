@@ -67,7 +67,7 @@ class MatriculaController extends Controller
         }
         $cursos = $alumno->rendimientos()->where('Promedio', '>', '10')->pluck('Curso');
         $cursos_actuales = $alumno->rendimientos('2016-1')->pluck('Curso');
-        list($cursos_pendientes, $cursos_actuales) = $this->getCursos($alumno, $cursos, $cursos_actuales);
+    //    list($cursos_pendientes, $cursos_actuales) = $this->getCursos($alumno, $cursos, $cursos_actuales);
 
 
 
@@ -188,7 +188,7 @@ class MatriculaController extends Controller
 
         $cursos_actuales = Curso::where('Escuela', $alumno->Escuela)->where('Curricula', $alumno->Curricula)
             ->whereIn('Curso', $cursos_actuales)->get();
-/*
+
         $cursos_pendientes->transform(function ($curso) use ($alumno) {
             $curso->Nombre = utf8_encode($curso->Nombre);
             $curso->Ciclo = utf8_encode($curso->Ciclo);
@@ -201,7 +201,7 @@ class MatriculaController extends Controller
             $curso->bloqueado = $curso->veces > 0;
             return $curso;
         });
-*/
+
         $minimo = 12;
         foreach ($cursos_pendientes as $min) {
             if ($min->valor != 0 && $min->TipoCurso == 'O') {
@@ -213,7 +213,7 @@ class MatriculaController extends Controller
         $cursos_pendientes = $cursos_pendientes->filter(function ($curso) use ($minimo) {
             return $curso->valor <= $minimo + 2 || $curso->valor == 13;
         });
-/*
+
         $cursos_actuales->transform(function ($curso) use ($alumno) {
             $curso->Nombre = utf8_encode($curso->Nombre);
             $curso->Ciclo = utf8_encode($curso->Ciclo);
@@ -227,7 +227,7 @@ class MatriculaController extends Controller
             $curso->bloqueado = 0;
             return $curso;
         });
-*/
+
         return array($cursos_pendientes, $cursos_actuales);
     }
 }
