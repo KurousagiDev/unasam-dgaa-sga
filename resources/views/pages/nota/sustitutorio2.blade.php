@@ -157,7 +157,7 @@
                 var self = this;
                 setTimeout(function () {
                     self.finalizarActa();
-                }, 1000);
+                }, 2000);
 
             },
             created: function () {
