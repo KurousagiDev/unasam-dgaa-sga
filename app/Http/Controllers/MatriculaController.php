@@ -197,6 +197,7 @@ class MatriculaController extends Controller
             $curso->Nombre = utf8_encode($curso->Nombre);
             $curso->Ciclo = utf8_encode($curso->Ciclo);
             $curso->TipoCurso = utf8_encode($curso->TipoCurso);
+            $curso->Mascara = utf8_encode($curso->Mascara);
             $curso->Curso = utf8_encode($curso->Curso);
             $curso->ciclo->Ciclo = utf8_encode($curso->ciclo->Ciclo);
             $curso->DocentePrincipal = utf8_encode($curso->DocentePrincipal);
@@ -225,6 +226,7 @@ class MatriculaController extends Controller
         $cursos_actuales->map(function ($curso) use ($alumno) {
             $curso->Nombre = utf8_encode($curso->Nombre);
             $curso->Ciclo = utf8_encode($curso->Ciclo);
+            $curso->Mascara = utf8_encode($curso->Mascara);
             $curso->TipoCurso = utf8_encode($curso->TipoCurso);
             $curso->Curso = utf8_encode($curso->Curso);
             $curso->DocentePrincipal = utf8_encode($curso->DocentePrincipal);
