@@ -18,11 +18,8 @@
         <a href="{{route('alumno.matricula.create', user())}}">
             <div class="panel media pad-all">
                 <div class="media-left">
-
-									<span class="icon-wrap icon-wrap-sm icon-bar bg-purple">
-									<i class="fa fa-external-link fa-2x"></i>
-									</span>
-
+                    <span class="icon-wrap icon-wrap-sm icon-bar bg-purple"><i class="fa fa-external-link fa-2x"></i>
+                    </span>
                 </div>
                 <div class="media-body">
                     <p class="text-2x mar-no text-thin">Ir a la PreMatricula</p>
