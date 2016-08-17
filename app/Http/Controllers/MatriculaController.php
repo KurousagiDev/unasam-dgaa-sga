@@ -222,7 +222,7 @@ class MatriculaController extends Controller
         });
 
         $cursos_actuales->map(function ($curso) use ($alumno) {
-            $curso->Nombre = $curso->Nombre;
+            $curso->Nombre = utf8_encode($curso->Nombre);
             $curso->Ciclo = utf8_encode($curso->Ciclo);
             $curso->TipoCurso = utf8_encode($curso->TipoCurso);
             $curso->Curso = utf8_encode($curso->Curso);
