@@ -25,6 +25,7 @@
              <input type="hidden" id="notas" value="{{$notas}}">--}}
         </div>
         <div class="panel-body">
+            <h3 class="text-danger">Atención: La impresión de las actas fue completada. Cualquier cambio realizado no será reflejado oficialmente hasta que el docente se apersone a la Oficina General de Estudios.</h3>
             <form action="{{route('sustitorio.update', $curso)}}" method="POST" v-ajax complete="Completado" id="form_susti">
                 {{method_field('PUT')}}
                 <table class="table table-bordered table-condensed table-hover">
