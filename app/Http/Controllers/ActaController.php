@@ -128,7 +128,7 @@ class ActaController extends Controller
 
             $rendimiento->update([
                 'Promedio' => $nota->promedio_calculado_final,
-                'PromedioAntes' => $nota->promedio_original_final,
+                'PromedioAntes' => $nota->promedio_final,
                 'Aplazado' => $nota->aplazado > 20 ? 'NP' : $nota->aplazado,
                 'EsAplazado' => $nota->aplazado > 20 ? '0' : '1'
             ]);
@@ -160,11 +160,11 @@ class ActaController extends Controller
         $curso = CursoProgramado::findOrFail($curso);
         $rendimientos = $curso->rendimientos()->where('CursoProgramado.CursoProgramado', $curso->CursoProgramado)->pluck('Rendimiento');
         $rendimientos = Rendimiento::whereIn('Rendimiento', $rendimientos)->get();
-        if ($curso->acta) {
+        /*if ($curso->acta) {
             if ($curso->acta->imprimir) {
                 return response(['No puede modificar esta acta'], 403);
             }
-        }
+        }*/
 
         $codigo = $curso->Semestre . '-' . sprintf('%09d', $curso->CursoProgramado) . '-' . Carbon::now()->timestamp;
         $curso->acta()->update([
@@ -190,7 +190,7 @@ class ActaController extends Controller
             ]);
         }
         //return redirect(route('nota.show', [$curso, 'save' => 1]));
-        $siguiente = Acta::where('aprobado', 1)->where('correcto', 5)->first();
+        $siguiente = Acta::where('aprobado', 1)->where('correcto', 5)->where('imprimir', 1)->first();
         return response([
             'message' => 'Finalizado', 'redirect' => $siguiente->curso_programado_id
         ], 200);
