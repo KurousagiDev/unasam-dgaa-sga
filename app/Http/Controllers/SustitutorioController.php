@@ -47,7 +47,7 @@ class SustitutorioController extends Controller
             $alumno->NombreCompleto = utf8_encode($alumno->NombreCompleto);
             $alumno->Direccion = utf8_encode($alumno->Direccion);
             $notas_alumno = Nota::where('alumno', $alumno->alumno)->whereIn('formula_id', $curso->formulas->lists('id'))->get();
-            $sustiturio = Sustitutorio::whereIn('nota_id', $notas_alumno->lists('id'))->first();
+            $sustiturio = Sustitutorio::whereIn('nota_id', $notas_alumno->lists('id'))->orderBy('updated_at', 'DESC')->first();
             if ($sustiturio) {
                 $alumno->aplazado = $sustiturio->aplazado;
                 $alumno->sustitutorio = $sustiturio->sustitutorio;
