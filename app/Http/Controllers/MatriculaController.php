@@ -198,6 +198,7 @@ class MatriculaController extends Controller
             $curso->Ciclo = utf8_encode($curso->Ciclo);
             $curso->TipoCurso = utf8_encode($curso->TipoCurso);
             $curso->Curso = utf8_encode($curso->Curso);
+            $curso->ciclo->Ciclo = utf8_encode($curso->ciclo->Ciclo);
             $curso->DocentePrincipal = utf8_encode($curso->DocentePrincipal);
             $curso->DocenteAuxiliar = utf8_encode($curso->DocenteAuxiliar);
             $curso->Sumilla = utf8_encode($curso->Sumilla);

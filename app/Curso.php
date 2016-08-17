@@ -23,11 +23,11 @@ class Curso extends Model
         return $this->hasOne(Ciclo::class, 'Ciclo', 'Ciclo');
     }
 
-/*
+
     public function getNombreAttribute($value)
     {
         return utf8_encode($value);
     }
 
-*/
+
 }
