@@ -132,6 +132,7 @@ class NotaController extends Controller
         $curso_programado = $this->compararNumeroAlumnos($curso_programado);
         if (!$curso_programado->correcto) {
             $this->reparaAlumnos($curso_programado);
+            $this->repairSecciones($curso);
         }
 
         $formulas = Formula::where('curso_programado_id', $curso)->lists('id');
@@ -195,6 +196,8 @@ class NotaController extends Controller
         $curso = $this->compararNumeroAlumnos($curso);
         if (!$curso->correcto) {
             $this->reparaAlumnos($curso);
+            $this->repairSecciones($curso);
+
         }
 
         $alumnos = Rendimiento::select('Alumno')->where([
@@ -268,6 +271,7 @@ class NotaController extends Controller
             return redirect(route('nota.index'));
         }
         $this->reparaAlumnos($curso);
+        $this->repairSecciones($curso);
 
         return redirect(route('nota.index'));
     }
