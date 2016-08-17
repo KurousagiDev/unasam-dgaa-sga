@@ -78,13 +78,13 @@ class SustitutorioController extends Controller
     public function edit($curso)
     {
         $curso = CursoProgramado::findOrFail($curso);
-/*
+
         if ($curso->acta) {
-            if ($curso->acta->aprobado) {
+            if ($curso->acta->imprimir) {
                 return response(['No puede modificar esta acta'], 403);
             }
         }
-*/
+
         $formulas = Formula::where('curso_programado_id', $curso->CursoProgramado)->lists('id');
         $notas_bd = Nota::whereIn('formula_id', $formulas)->get();
 
