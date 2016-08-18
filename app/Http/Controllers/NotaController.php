@@ -437,7 +437,7 @@ class NotaController extends Controller
         }
 
         $correcto = $request->get('correcto');
-        return view('pages.nota.show3', compact('notas', 'curso', 'escuela', 'curso_programado', 'variables',  'trabajador','correcto'));
+        return view('pages.nota.show3', compact('notas', 'curso', 'escuela', 'curso_programado', 'variables',  'trabajador', 'correcto'));
 
         return $pdf->stream($filename);
     }
