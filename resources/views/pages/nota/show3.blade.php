@@ -7,7 +7,6 @@
         <input type="hidden" id="notas" value="{{$notas}}">
         <input type="hidden" id="variables" value="{{$variables}}">
 
-        <div v-for="(pagina, nota) in notas">
             <img src="{{ public_path() .'/images/unasam-logo-sm.jpg'}}" width="50px" height="50px" alt="Unasam"
                  style="float: left; position: absolute">
 
@@ -156,7 +155,6 @@
             </div>
 
         </div>
-    </div>
 @endsection
 
 @section('css')

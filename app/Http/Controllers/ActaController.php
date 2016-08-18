@@ -174,13 +174,11 @@ class ActaController extends Controller
             //'usuario_aprueba' => 'OGEUNASAM'
         ]);
         $curso->acta->detalles()->delete();
-        foreach ($request->get('notas') as $grupo) {
-            foreach ($grupo as $nota) {
+        foreach ($request->get('notas') as $alumno) {
                 $alumno['aplazado'] = isset($alumno['aplazado']) ? ($alumno['aplazado'] == '' ? 21 : $alumno['aplazado']) : 21;
                 $alumno['promedio_sustituido'] = $alumno['promedio_sustituido'] == '' ? 21 : $alumno['promedio_sustituido'];
                 $alumno['promedio_calculado_final'] = $alumno['p_final'];
                 $curso->acta->detalles()->create($alumno);
-            }
         }
 
         foreach ($curso->acta->detalles as $nota) {
