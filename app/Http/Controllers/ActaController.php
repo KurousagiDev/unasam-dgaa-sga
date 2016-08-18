@@ -125,14 +125,14 @@ class ActaController extends Controller
 
         foreach ($curso->acta->detalles as $nota) {
             $rendimiento = $rendimientos->whereLoose('Alumno', $nota->alumno)->first();
-/*
-            $rendimiento->update([
-                'Promedio' => $nota->promedio_calculado_final,
-                'PromedioAntes' => $nota->promedio_final,
-                'Aplazado' => $nota->aplazado > 20 ? 'NP' : $nota->aplazado,
-                'EsAplazado' => $nota->aplazado > 20 ? '0' : '1'
-            ]);
-*/
+            /*
+                        $rendimiento->update([
+                            'Promedio' => $nota->promedio_calculado_final,
+                            'PromedioAntes' => $nota->promedio_final,
+                            'Aplazado' => $nota->aplazado > 20 ? 'NP' : $nota->aplazado,
+                            'EsAplazado' => $nota->aplazado > 20 ? '0' : '1'
+                        ]);
+            */
         }
         // return redirect(route('nota.show', [$curso, 'save' => 1]));
         return response(['message' => 'Finalizado', 200]);
@@ -174,10 +174,13 @@ class ActaController extends Controller
             //'usuario_aprueba' => 'OGEUNASAM'
         ]);
         $curso->acta->detalles()->delete();
-        foreach ($request->get('alumnos') as $alumno) {
-            $alumno['aplazado'] = isset($alumno['aplazado']) ? ($alumno['aplazado'] == '' ? 21 : $alumno['aplazado']) : 21;
-            $alumno['promedio_sustituido'] = $alumno['promedio_sustituido'] == '' ? 21 : $alumno['promedio_sustituido'];
-            $curso->acta->detalles()->create($alumno);
+        foreach ($request->get('notas') as $grupo) {
+            foreach ($grupo as $nota) {
+                $alumno['aplazado'] = isset($alumno['aplazado']) ? ($alumno['aplazado'] == '' ? 21 : $alumno['aplazado']) : 21;
+                $alumno['promedio_sustituido'] = $alumno['promedio_sustituido'] == '' ? 21 : $alumno['promedio_sustituido'];
+                $alumno['promedio_calculado_final'] = $alumno['p_final'];
+                $curso->acta->detalles()->create($alumno);
+            }
         }
 
         foreach ($curso->acta->detalles as $nota) {

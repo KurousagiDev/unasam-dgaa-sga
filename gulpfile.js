@@ -35,6 +35,7 @@ elixir(function (mix) {
         .browserify('pages/docente.js', 'public/js/docente.js')
         .browserify('pages/trabajador.js', 'public/js/trabajador.js')
         .browserify('pages/notas.js', 'public/js/nota.js')
+        .browserify('pages/notas2.js', 'public/js/nota2.js')
         .browserify('pages/ficha_admin.js', 'public/js/ficha_admin.js')
         .browserify('pages/matricula.js', 'public/js/matricula.js');
 

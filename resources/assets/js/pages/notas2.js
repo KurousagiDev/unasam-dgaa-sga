@@ -1,0 +1,42 @@
+import notas from '../components/nota/notas.vue';
+
+new Vue({
+    el: '#app',
+    data: {
+        notas: [],
+        variables: [],
+        aprobados: 0
+    },
+    ready: function () {
+        this.notas = JSON.parse($('#notas').val());
+        this.variables = JSON.parse($('#variables').val());
+    },
+    components: {notas},
+    methods: {
+        countAprobados: function () {
+            var cont = 0;
+            for (var i in this.notas) {
+                for (var j in this.notas[i]) {
+                    if (this.notas[i][j].p_final >= 11) {
+                        cont++;
+                    }
+                }
+            }
+            this.aprobados = cont;
+            return cont;
+        },
+        finalizarActa: function () {
+       //     $('#submitButton').niftyOverlay('show');
+            var self = this;
+            self.$http.patch('/acta/' + self.curso.CursoProgramado + '/corregir', self.$data).then(function (response) {
+                self.notify('success', 'Notas guardadas');
+                window.location = "../" + response.data.redirect + '/final';
+                //   $('#submitButton').niftyOverlay('hide');
+            }).catch(function (response) {
+                self.notify('danger', 'Error', '');
+                $('#submitButton').niftyOverlay('hide');
+                self.notify('danger', 'No se pudieron guardar los sustitorios');
+            });
+        }
+    }
+});
