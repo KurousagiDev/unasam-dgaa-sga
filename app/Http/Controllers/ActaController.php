@@ -186,7 +186,7 @@ class ActaController extends Controller
             $rendimiento->update([
                 'Promedio' => $nota->promedio_calculado_final,
                 'PromedioAntes' => $nota->promedio_final,
-                'Aplazado' => $nota->aplazado > 20 ? 'NP' : $nota->aplazado,
+                'Aplazado' => $nota->aplazado > 20 ? 'NP' : sprintf('%02d', $nota->aplazado),
                 'EsAplazado' => $nota->aplazado > 20 ? '0' : '1'
             ]);
         }
