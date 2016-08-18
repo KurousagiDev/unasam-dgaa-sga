@@ -30,7 +30,7 @@ new Vue({
             var self = this;
             self.$http.patch('/acta/' + self.variables[0].curso_programado_id + '/corregir', self.$data).then(function (response) {
                 self.notify('success', 'Notas guardadas');
-                window.location = "../" + response.data.redirect + '/final';
+                window.location = "/nota/" + response.data.redirect + '/show2';
                 //   $('#submitButton').niftyOverlay('hide');
             }).catch(function (response) {
                 self.notify('danger', 'Error', '');
