@@ -2,6 +2,8 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
+    <meta id="token" name="token" value="{{csrf_token()}}">
+
     <title>@yield('title','Impresión')</title>
     {{--<link href="{{public_path() . '/css/main.css'}}" rel="stylesheet">--}}
     <style>
