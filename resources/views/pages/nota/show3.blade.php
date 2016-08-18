@@ -20,6 +20,11 @@
             </div>
             <div class="row">
                 <div class="col-xs-12">
+                    <div class="form-group">
+                       <label for="correcto" class="control-label">Correcto: </label>
+                       <input type="text" class="form-control" id="correcto" v-model="correcto"
+                        placeholder="Correcto">
+                    </div>
                 </div>
             </div>
             <div class="row">
