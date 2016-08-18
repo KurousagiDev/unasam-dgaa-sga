@@ -41,4 +41,9 @@ class ResumenMatriculaController extends Controller
         return view('pages.director_escuela.resumen_matricula.create',
             compact('escuela', 'cursos', 'ciclos'));
     }
+
+    public function store(Request $request)
+    {
+        dd($request->all());
+    }
 }

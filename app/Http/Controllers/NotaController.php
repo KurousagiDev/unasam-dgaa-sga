@@ -396,6 +396,7 @@ class NotaController extends Controller
     {
         $curso_programado = CursoProgramado::find($curso);
         $curso_programado = $this->compararNumeroAlumnos($curso_programado);
+        $this->repairSecciones($curso);
         if (!$curso_programado->correcto) {
             $this->reparaAlumnos($curso_programado);
             $this->repairSecciones($curso);

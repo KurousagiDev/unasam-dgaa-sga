@@ -15,7 +15,7 @@
                 <div class="row">
                     <h4>Cursos</h4>
                 </div>
-                <table class="table table-bordered table-condensed" id="table_proyeccion">
+                <table class="table table-bordered table-condensed">
                     <thead>
                     <tr>
                         <th>Código</th>
@@ -31,14 +31,14 @@
                     <tr v-for="curso in cursos">
                         <td width="10%">@{{ curso.Curso }}</td>
                         <td width="40%">@{{ curso.Nombre }}</td>
-                        <td width="10%">@{{ curso.Ciclo }}</td>
-                        <td width="10%">@{{ curso.TipoCurso }}</td>
+                        <td width="5%">@{{ curso.Ciclo }}</td>
+                        <td width="5%">@{{ curso.TipoCurso }}</td>
                         <td width="10%">@{{ curso.prematriculados }}</td>
                         <td width="10%">@{{ curso.matriculados }}</td>
-                        <td width="10%">
-                            <div class="form-group">
+                        <td width="20%">
+                            <div class="form-group pad-no mar-no">
                                 <input type="text" class="form-control pad-no mar-no" v-model="curso.proyeccion"
-                                       placeholder="">
+                                       placeholder="" value="0">
                             </div>
                         </td>
                     </tr>
@@ -46,7 +46,10 @@
                 </table>
                 <div class="row">
                     <div class="form-group">
-                        <button class="btn btn-default btn-hover-purple btn-lg btn-labeled fa fa-save">Guardar</button>
+                        <button class="btn btn-default btn-hover-purple btn-lg btn-labeled fa fa-save"
+                        v-on:click="guardarProyeccion()">
+                            Guardar
+                        </button>
                     </div>
                 </div>
             </div>
@@ -81,6 +84,11 @@
                 Vue.nextTick(function () {
                     $("#table_proyeccion").DataTable();
                 });
+            },
+            methods: {
+                guardarProyeccion: function () {
+                    this.$http.post('', this.cursos);
+                }
             }
 
         });
