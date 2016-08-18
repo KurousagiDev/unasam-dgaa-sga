@@ -30,7 +30,21 @@ class MallaController extends Controller
      */
     public function create(Escuela $escuela, Request $request)
     {
+        $curricula = $request->has('curricula') ? $request->get('curricula') : Curricula::vigente($escuela)->Curricula;
+        $cursos = Curso::where('Escuela', $escuela->getId())->where('Curricula', $curricula)->get();
 
+        $cursos->transform(function ($curso) {
+            $curso->valor = $curso->ciclo->Valor;
+            return $curso;
+        });
+
+        $ciclos = Ciclo::whereIn('valor', $cursos->pluck('valor'))->orderBy('valor')->get();
+
+        dd($cursos);
+
+        foreach ($cursos as $curso) {
+            $curso->nombre = $curso->Nombre;
+        }
         return view('pages.director_escuela.malla_curricular.create',
             compact('escuela', 'cursos', 'ciclos'));
     }

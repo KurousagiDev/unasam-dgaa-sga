@@ -103,7 +103,7 @@
                                 </td>
                                 <td style="padding: 3px;vertical-align: middle;" class="text-center">
                                     <div class="form-group m-a-0">
-                                        <input type="text" class="form-control" v-model="curso.nombre">
+                                        <input type="text" class="form-control" v-model="curso.nombre" disabled>
                                     </div>
                                 </td>
                                 <td style="padding: 3px;vertical-align: middle;" class="text-center">
@@ -159,6 +159,29 @@
                         </template>
                         </tbody>
                     </table>
+                    <div class="row">
+                        <div class="col-md-4">
+                            <div class="form-group">
+                                <label for="numero_resolucion" class="control-label">Número de resolucion: </label>
+                                <input type="text" class="form-control" id="numero_resolucion" v-model="numero_resolucion"
+                                       placeholder="Numero_resolucion" required>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="form-group">
+                               <label for="fecha_resolucion" class="control-label">Fecha de resolucion: </label>
+                               <input type="date" class="form-control" id="fecha_resolucion" v-model="fecha_resolucion"
+                                placeholder="Fecha_resolucion" required>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="form-group">
+                               <label for="parte_resolutiva" class="control-label">Parte resolutiva: </label>
+                               <textarea type="text" class="form-control" id="parte_resolutiva" v-model="parte_resolutiva"
+                                placeholder="Parte resolutiva"></textarea>
+                            </div>
+                        </div>
+                    </div>
                     <div class="row">
                         <div class="col-md-4">
                             <button type="button" class="btn btn-primary btn-icon"

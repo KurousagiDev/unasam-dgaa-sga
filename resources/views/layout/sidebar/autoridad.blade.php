@@ -33,7 +33,7 @@
            </span>
         </a>
     </li>
-    {{--
+
     <li id="malla_create">
         <a href="{{route('escuela.malla.create', user()->escuelas->first())}}">
             <i class="fa fa-table"></i>
@@ -42,7 +42,7 @@
            </span>
         </a>
     </li>
-    --}}
+
     <li id="malla_create">
         <a href="{{route('escuela.matricula.proyeccion', user()->escuelas->first())}}">
             <i class="fa fa-cubes"></i>
