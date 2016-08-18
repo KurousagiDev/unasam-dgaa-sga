@@ -394,6 +394,7 @@ class NotaController extends Controller
      */
     public function show2($curso, Request $request)
     {
+        $correcto = $request->get('correcto');
         $curso_programado = CursoProgramado::find($curso);
         $curso_programado = $this->compararNumeroAlumnos($curso_programado);
         $this->repairSecciones($curso);
@@ -436,8 +437,8 @@ class NotaController extends Controller
             return response(['Correcto'], 200);
         }
 
-        $correcto = $request->get('correcto');
-        dd($correcto);
+     //   $correcto = $request->get('correcto');
+       // dd($correcto);
         return view('pages.nota.show3', compact('notas', 'curso', 'escuela', 'curso_programado', 'variables',  'trabajador', 'correcto'));
 
         return $pdf->stream($filename);
