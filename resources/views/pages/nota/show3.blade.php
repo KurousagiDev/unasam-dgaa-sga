@@ -23,7 +23,7 @@
                     <div class="form-group">
                         <label for="correcto" class="control-label">Correcto: </label>
                         <input type="text" class="form-control" id="correcto" v-model="correcto"
-                               value="{!!  $correcto!!}"
+                               value="5"
                                placeholder="Correcto">
                     </div>
                 </div>
