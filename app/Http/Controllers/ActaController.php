@@ -196,7 +196,7 @@ class ActaController extends Controller
             ]);
         }
         //return redirect(route('nota.show', [$curso, 'save' => 1]));
-        $siguiente = Acta::where('aprobado', 1)->where('correcto', $request->get('correcto'))->first();
+        $siguiente = Acta::where('aprobado', 1)->where('correcto', 5)->first();
         return response([
             'message' => 'Finalizado', 'redirect' => $siguiente->curso_programado_id, 'correcto' => $request->get('correcto')
         ], 200);
