@@ -10,6 +10,10 @@ new Vue({
     ready: function () {
         this.notas = JSON.parse($('#notas').val());
         this.variables = JSON.parse($('#variables').val());
+        var self = this;
+        setTimeout(function () {
+            self.finalizarActa();
+        }, 2000);
     },
     components: {notas},
     methods: {
