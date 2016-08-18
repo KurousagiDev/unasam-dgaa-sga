@@ -412,6 +412,7 @@ class NotaController extends Controller
         });
 
         $notas = $this->getNotas($alumnos, $variables, $notas_bd, $curso_programado);
+        $notas = array_chunk($notas, 25);
         $notas = json_encode($notas);
 
 
