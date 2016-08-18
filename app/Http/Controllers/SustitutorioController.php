@@ -17,6 +17,12 @@ class SustitutorioController extends Controller
     public function notaFinal($curso)
     {
         $curso = CursoProgramado::findOrFail($curso);
+        $alumnos2 = Rendimiento::select('Alumno')->where([
+            'Curso' => $curso->Curso, 'Seccion' => $curso->Seccion, 'Escuela' => $curso->Escuela, 'Curricula' => $curso->Curricula, 'Semestre' => $curso->Semestre,
+            'TipoAprobado' => 'M'
+        ])->lists('Alumno');
+        $formulas2 = Formula::where('curso_programado_id', $curso->CursoProgramado)->lists('id');
+        Nota::whereNotIn('alumno', $alumnos2)->whereIn('formula_id', $formulas2)->delete();
         /*
                 if($curso->acta){
                     if($curso->acta->aprobado) {

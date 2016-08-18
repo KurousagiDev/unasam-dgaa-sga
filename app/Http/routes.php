@@ -50,7 +50,7 @@ Route::group(['middleware' => ['web', 'auth:admin,alumno']], function () {
     Route::resource('alumno.encuesta', 'EncuestaController');
 });
 
-Route::group(['middleware' => ['web', 'auth:admin,alumno', 'encuesta']], function () {
+Route::group(['middleware' => ['web', 'auth:admin']], function () {
     Route::resource('alumno.matricula', 'MatriculaController');
 });
 
