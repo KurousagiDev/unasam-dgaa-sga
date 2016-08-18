@@ -177,7 +177,7 @@ class ActaController extends Controller
         foreach ($request->get('notas') as $grupo) {
             foreach ($grupo as $alumno) {
                 $alumno['aplazado'] = isset($alumno['aplazado']) ? ($alumno['aplazado'] == '' ? 21 : $alumno['aplazado']) : 21;
-                $alumno['promedio_sustituido'] = $alumno['promedio_final'] == '' ? 21 : $alumno['promedio_final'];
+//                $alumno['promedio_sustituido'] = $alumno['promedio_final'] == '' ? 21 : $alumno['promedio_final'];
                 $alumno['promedio_calculado_final'] = $alumno['p_final'] == '' ? 21 : $alumno['p_final'];
                 $curso->acta->detalles()->create($alumno);
             }
