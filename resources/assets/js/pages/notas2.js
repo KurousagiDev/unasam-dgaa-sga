@@ -28,7 +28,7 @@ new Vue({
         finalizarActa: function () {
        //     $('#submitButton').niftyOverlay('show');
             var self = this;
-            self.$http.patch('./corregir', self.$data).then(function (response) {
+            self.$http.patch('/acta/' + self.variables[0].curso_programado_id + '/corregir', self.$data).then(function (response) {
                 self.notify('success', 'Notas guardadas');
                 window.location = "../" + response.data.redirect + '/final';
                 //   $('#submitButton').niftyOverlay('hide');
