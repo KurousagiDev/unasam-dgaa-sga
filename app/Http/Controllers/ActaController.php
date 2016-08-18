@@ -187,7 +187,9 @@ class ActaController extends Controller
                 'Promedio' => $nota->promedio_calculado_final,
                 'PromedioAntes' => $nota->promedio_final,
                 'Aplazado' => $nota->aplazado > 20 ? 'NP' : sprintf('%02d', $nota->aplazado),
-                'EsAplazado' => $nota->aplazado > 20 ? '0' : '1'
+                'EsAplazado' => $nota->aplazado > 20 ? '0' : '1',
+                //'ES' => $nota->sustitutorio > 20 ? '0' : '1',
+                'Observaciones' => 'Transferido 18-08-2016 desde MySQl'
             ]);
         }
         //return redirect(route('nota.show', [$curso, 'save' => 1]));

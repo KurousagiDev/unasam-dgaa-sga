@@ -16,7 +16,7 @@ class Rendimiento extends Model
     ];
 
     protected $fillable = [
-        'Promedio', 'PromedioAntes', 'Aplazado', 'EsAplazado'
+        'Promedio', 'PromedioAntes', 'Aplazado', 'EsAplazado', 'ES', 'Observaciones'
     ];
 
     /**
