@@ -435,7 +435,9 @@ class NotaController extends Controller
             $pdf->save('res/actas/'. $curso_programado . '-' . $curso_programado->acta->codigo . '.pdf', true);
             return response(['Correcto'], 200);
         }
-        return view('pages.nota.show3', compact('notas', 'curso', 'escuela', 'curso_programado', 'variables',  'trabajador'));
+
+        $correcto = $request->get('correcto');
+        return view('pages.nota.show3', compact('notas', 'curso', 'escuela', 'curso_programado', 'variables',  'trabajador','correcto'));
 
         return $pdf->stream($filename);
     }
