@@ -168,9 +168,9 @@ class NotaController extends Controller
             $pdf->save('res/actas/'. $curso_programado . '-' . $curso_programado->acta->codigo . '.pdf', true);
             return response(['Correcto'], 200);
         }
+       // return view('pages.nota.show2', compact('notas', 'curso', 'escuela', 'curso_programado', 'variables',  'trabajador'));
 
         return $pdf->stream($filename);
-
     }
 
     /**
@@ -392,9 +392,14 @@ class NotaController extends Controller
      * @param  int $curso
      * @return \Illuminate\Http\Response
      */
-    public function show2($curso)
+    public function show2($curso, Request $request)
     {
         $curso_programado = CursoProgramado::find($curso);
+        $curso_programado = $this->compararNumeroAlumnos($curso_programado);
+        if (!$curso_programado->correcto) {
+            $this->reparaAlumnos($curso_programado);
+            $this->repairSecciones($curso);
+        }
 
         $formulas = Formula::where('curso_programado_id', $curso)->lists('id');
         $notas_bd = Nota::whereIn('formula_id', $formulas)->get();
@@ -406,7 +411,7 @@ class NotaController extends Controller
             $variable->detalles = Formula::where('variable_id', $variable->id)->where('tipo', 1)->get()->toArray();
         });
 
-        $notas = $this->getNotas($alumnos, $variables, $notas_bd);
+        $notas = $this->getNotas($alumnos, $variables, $notas_bd, $curso_programado);
         $notas = array_chunk($notas, 25);
         $notas = json_encode($notas);
 
@@ -416,18 +421,22 @@ class NotaController extends Controller
             'Curso' => $curso_programado->Curso,
             'Curricula' => $curso_programado->Curricula
         ])->firstOrFail();
+        $trabajador = Trabajador::where('Trabajador', $curso_programado->Trabajador)->first();
 
         $pdf = App::make('snappy.pdf.wrapper');
         $pdf->setOption('enable-javascript', true);
         $pdf->setOption('javascript-delay', 2000);
-        $pdf->setOption('enable-smart-shrinking', true);
         $pdf->setOption('no-stop-slow-scripts', true);
 
-        $pdf->loadView('pages.nota.show2', compact('notas', 'curso', 'escuela', 'curso_programado', 'variables'))->setPaper('a4')->setOrientation('landscape');
-        $filename = 'Notas - ' . $curso->Nombre . ' - Seccion ' . $curso_programado->Seccion . '.pdf';
+        $pdf->loadView('pages.nota.show2', compact('notas', 'curso', 'escuela', 'curso_programado', 'variables', 'trabajador'))->setPaper('a4')->setOrientation('landscape');
+        $filename = 'Notas - ' . $curso->Nombre . '.pdf';
+        if ($request->has('save')) {
+            $pdf->save('res/actas/'. $curso_programado . '-' . $curso_programado->acta->codigo . '.pdf', true);
+            return response(['Correcto'], 200);
+        }
+        return view('pages.nota.show2', compact('notas', 'curso', 'escuela', 'curso_programado', 'variables',  'trabajador'));
 
         return $pdf->stream($filename);
-        //return view('pages.nota.show', compact('notas', 'curso', 'escuela', 'curso_programado', 'variables'));
     }
 
     /**
