@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Curricula;
 use App\Curso;
+use App\Proyeccion;
 use App\DetalleMatricula;
 use App\Escuela;
 use App\Rendimiento;
@@ -27,12 +28,14 @@ class ResumenMatriculaController extends Controller
             ->where('Escuela', $escuela->getId())->where('Curricula', $curricula)->where('Semestre', config('settings')->semestre)
             ->where('seleccionado', 1)
             ->groupBy('Escuela', 'Curricula', 'Curso')->get();
+        $proyeccion = Proyeccion::where('escuela_id', $escuela->id)->where('semestre', config('settings')->semestre)->where('curricula', $curricula)->get();
 
-        $cursos->transform(function ($curso) use ($rendimientos, $prematriculas) {
+        $cursos->transform(function ($curso) use ($rendimientos, $prematriculas, $proyeccion) {
             $curso->valor = $curso->ciclo->Valor;
             $curso->Nombre = utf8_encode($curso->Nombre);
             $curso->matriculados = $rendimientos->whereLoose('Curso', $curso->Curso)->first() ? $rendimientos->whereLoose('Curso', $curso->Curso)->first()->Numero : 0;
             $curso->prematriculados = $prematriculas->whereLoose('Curso', $curso->Curso)->first() ? $prematriculas->whereLoose('Curso', $curso->Curso)->first()->Numero : 0;
+            $curso->proyeccion = $proyeccion->whereLoose('curso', $curso->Curso)->first() ? $proyeccion->whereLoose('curso', $curso->Curso)->first()->alumnos : 0;
             return $curso;
         });
 
@@ -42,8 +45,18 @@ class ResumenMatriculaController extends Controller
             compact('escuela', 'cursos', 'ciclos'));
     }
 
-    public function store(Request $request)
+    public function store(Escuela $escuela, Request $request)
     {
-        dd($request->all());
+        Proyeccion::where('escuela_id', $escuela->id)->where('semestre', config('settings')->semestre)->delete();
+        foreach ($request->get('cursos') as $curso) {
+            Proyeccion::create([
+                'curso' => $curso['Curso'],
+                'curricula' => $curso['Curricula'],
+                'escuela_id' => $curso['Escuela'],
+                'semestre' => config('settings')->semestre,
+                'alumnos' => $curso['proyeccion']
+            ]);
+        }
+        return response(['message' => 'Guardado'], 200);
     }
 }

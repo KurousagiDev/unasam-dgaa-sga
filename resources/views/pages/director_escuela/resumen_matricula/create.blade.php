@@ -37,8 +37,8 @@
                         <td width="10%">@{{ curso.matriculados }}</td>
                         <td width="20%">
                             <div class="form-group pad-no mar-no">
-                                <input type="text" class="form-control pad-no mar-no" v-model="curso.proyeccion"
-                                       placeholder="" value="0">
+                                <input type="number" class="form-control pad-no mar-no" v-model="curso.proyeccion"
+                                       placeholder="" :value="curso.proyeccion>0?curso.proyeccion:0">
                             </div>
                         </td>
                     </tr>
@@ -47,7 +47,7 @@
                 <div class="row">
                     <div class="form-group">
                         <button class="btn btn-default btn-hover-purple btn-lg btn-labeled fa fa-save"
-                        v-on:click="guardarProyeccion()">
+                                v-on:click="guardarProyeccion()">
                             Guardar
                         </button>
                     </div>
@@ -87,7 +87,9 @@
             },
             methods: {
                 guardarProyeccion: function () {
-                    this.$http.post('', this.cursos);
+                    this.$http.post('', {
+                        cursos: this.cursos
+                    });
                 }
             }
 
