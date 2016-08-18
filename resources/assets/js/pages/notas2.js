@@ -5,7 +5,8 @@ new Vue({
     data: {
         notas: [],
         variables: [],
-        aprobados: 0
+        aprobados: 0,
+        correcto: 5
     },
     ready: function () {
         this.notas = JSON.parse($('#notas').val());
