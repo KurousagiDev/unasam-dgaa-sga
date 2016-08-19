@@ -43,7 +43,7 @@ class MallaController extends Controller
         dd($cursos);
 
         foreach ($cursos as $curso) {
-            $curso->nombre = $curso->Nombre;
+            $curso->valor = $curso->ciclo->Valor;
         }
         return view('pages.director_escuela.malla_curricular.create',
             compact('escuela', 'cursos', 'ciclos'));

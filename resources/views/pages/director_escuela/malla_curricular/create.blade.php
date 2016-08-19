@@ -14,58 +14,31 @@
                 <form action="" method="POST" v-on:submit.prevent>
                     {{csrf_field()}}
                     <input type="hidden" id="token" value="{{csrf_token()}}">
+                    <input type="hidden" id="cursos" value="{{$cursos}}">
                     <h4>Datos generales</h4>
 
                     <div class="row">
                         <div class="col-md-4">
                             <div class="form-group">
-                                <label class="control_label" for="fecha_actualizacion">
-                                    Fecha de actualización de la malla curricular:
-                                </label>
-                                <input class="form-control" type="text" id="fecha_actualizacion"
-                                       v-model="fecha_actualizacion" name="fecha_actualizacion" required>
+                                <label for="numero_resolucion" class="control-label">Número de resolucion: </label>
+                                <input type="text" class="form-control" id="numero_resolucion"
+                                       v-model="numero_resolucion"
+                                       placeholder="Numero_resolucion" required>
                             </div>
                         </div>
                         <div class="col-md-4">
                             <div class="form-group">
-                                <label class="control_label" for="duracion_anios">
-                                    Duración en años:
-                                </label>
-                                <input class="form-control" type="number" min="0"
-                                       value="{{round($escuela->duracion_semestres/2)}}" id="duracion_anios"
-                                       name="duracion_anios"
-                                       v-model="duracion_anios" required>
+                                <label for="fecha_resolucion" class="control-label">Fecha de resolucion: </label>
+                                <input type="date" class="form-control" id="fecha_resolucion" v-model="fecha_resolucion"
+                                       placeholder="Fecha_resolucion" required>
                             </div>
                         </div>
                         <div class="col-md-4">
                             <div class="form-group">
-                                <label class="control_label" for="duracion_semestres">
-                                    Duración en semestres:
-                                </label>
-                                <input class="form-control" type="number" min="0"
-                                       value="{{$escuela->duracion_semestres}}"
-                                       id="duracion_semestres" name="duracion_semestres" v-model="duracion_semestres"
-                                       required>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="row">
-                        <div class="col-md-6">
-                            <div class="form-group">
-                                <label class="control_label" for="valor_credito_teoria">
-                                    Valor del credito acádemico en horas de teoría:
-                                </label>
-                                <input class="form-control" min="0" value="2" type="number" id="valor_credito_teoria"
-                                       name="valor_credito_teoria" v-model="valor_credito_teoria" required>
-                            </div>
-                        </div>
-                        <div class="col-md-6">
-                            <div class="form-group">
-                                <label class="control_label" for="valor_credito_practica">
-                                    Valor del credito acádemico en horas de práctica:
-                                </label>
-                                <input class="form-control" min="0" value="1" type="number" id="valor_credito_practica"
-                                       name="valor_credito_practica" v-model="valor_credito_practica" required>
+                                <label for="parte_resolutiva" class="control-label">Parte resolutiva: </label>
+                               <textarea type="text" class="form-control" id="parte_resolutiva"
+                                         v-model="parte_resolutiva"
+                                         placeholder="Parte resolutiva"></textarea>
                             </div>
                         </div>
                     </div>
@@ -75,7 +48,7 @@
                     <table class="table table-bordered table-condensed">
                         <thead class="bg-gray-dark text-white">
                         <tr>
-                            <th rowspan="4">Periodo</th>
+                            <th rowspan="4">Ciclo</th>
                             <th rowspan="4">Nombre del Curso</th>
                             <th rowspan="4">Curso general</th>
                             <th rowspan="4">Educación a distancia</th>
@@ -160,27 +133,7 @@
                         </tbody>
                     </table>
                     <div class="row">
-                        <div class="col-md-4">
-                            <div class="form-group">
-                                <label for="numero_resolucion" class="control-label">Número de resolucion: </label>
-                                <input type="text" class="form-control" id="numero_resolucion" v-model="numero_resolucion"
-                                       placeholder="Numero_resolucion" required>
-                            </div>
-                        </div>
-                        <div class="col-md-4">
-                            <div class="form-group">
-                               <label for="fecha_resolucion" class="control-label">Fecha de resolucion: </label>
-                               <input type="date" class="form-control" id="fecha_resolucion" v-model="fecha_resolucion"
-                                placeholder="Fecha_resolucion" required>
-                            </div>
-                        </div>
-                        <div class="col-md-4">
-                            <div class="form-group">
-                               <label for="parte_resolutiva" class="control-label">Parte resolutiva: </label>
-                               <textarea type="text" class="form-control" id="parte_resolutiva" v-model="parte_resolutiva"
-                                placeholder="Parte resolutiva"></textarea>
-                            </div>
-                        </div>
+
                     </div>
                     <div class="row">
                         <div class="col-md-4">
@@ -209,12 +162,15 @@
         new Vue({
             el: '#app',
             data: {
-                fecha_actualizacion: '1900-01-01',
-                duracion_semestres: '',
-                duracion_anios: '',
-                valor_credito_teoria: 2,
-                valor_credito_practica: 1,
+                numero_resolucion: '',
+                fecha_resolucion: '',
+                parte_resolutiva: '',
                 cursos: []
+            },
+            ready: function () {
+                var cursos = $("#cursos");
+                this.cursos = JSON.parse(cursos.val());
+                cursos.remove();
             },
             methods: {
                 getPeriodoLength: function (periodo) {
