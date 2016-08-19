@@ -42,10 +42,13 @@ class ResumenMatriculaController extends Controller
 
         $cursos->sortBy('valor');
 
-        $escuelas = user()->escuelas;
+
 
         if (user()->nivel == 2) {
             $escuelas = Escuela::all();
+        }
+        else {
+            $escuelas = user()->escuelas;
         }
 
         $curriculas = Curricula::where('escuela', $escuela->getId())->get();
