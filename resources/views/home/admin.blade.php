@@ -37,6 +37,8 @@
             </div>
         </div>
     </div>
+    @include('home.widgets._widget_mainlink', ['size' => 4, 'bg' => 'warning', 'icon' => 'fa-cubes', 'text' => 'Proyección de matrícula', 'a' => route('escuela.matricula.proyeccion', user()->departamentos->first()->facultad()->first()->escuelas()->first())])
+
 @endif
 @if(user()->administrador())
     @include('home.admin.administrador')
