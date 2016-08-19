@@ -17,13 +17,19 @@
                 </div>
                 <div class="row">
                     <form action="">
-                        <div class="form-group">
-                            <label for="curricula" class="control-label">Curricula: </label>
-                            <select class="form-control" id="curricula">
-                                @foreach($curriculas as $curricula)
-                                    <option value="{{$curricula->Curricula}}">{{$curricula->Curricula}}</option>
-                                @endforeach
-                            </select>
+                        <div class="col-md-4">
+                            <div class="form-group">
+                                <label for="curricula" class="control-label">Curricula: </label>
+                                <select class="form-control" id="curricula">
+                                    @foreach($curriculas as $curricula)
+                                        <option value="{{$curricula->Curricula}}">{{$curricula->Curricula}}</option>
+                                    @endforeach
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="control-label">&nbsp; </label><br>
+                            <button type="submit" class="btn btn-primary btn-labeled fa fa-search">Cambiar Curricula</button>
                         </div>
                     </form>
                 </div>
