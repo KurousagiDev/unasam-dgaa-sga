@@ -52,7 +52,7 @@
                             <th width="10%" rowspan="2">Código</th>
                             <th width="30%" rowspan="2">Nombre del Curso</th>
                             <th rowspan="2">Créditos</th>
-                            <th >Horas Lectivas</th>
+                            <th colspan="2">Horas Lectivas</th>
                         </tr>
                         <tr>
                             <th>Teoría</th>
