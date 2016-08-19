@@ -16,20 +16,27 @@
                     <h4>Cursos</h4>
                 </div>
                 <div class="row">
+                    <h5>Recuerde cambiar la currícula a la que es usada actualmente, en caso de que no se le muestren
+                        datos.</h5>
+                </div>
+                <div class="row">
                     <form action="">
                         <div class="col-md-4">
                             <div class="form-group">
                                 <label for="curricula" class="control-label">Curricula: </label>
                                 <select class="form-control" name="curricula">
-                                    @foreach($curriculas as $curricula)
-                                        <option value="{{$curricula->Curricula}}">{{$curricula->Curricula}}</option>
+                                    @foreach($curriculas as $curr)
+                                        <option value="{{$curr->Curricula}}"
+                                                {{$curr->Curricula==$curricula?'selected':''}}>
+                                            {{$curr->Curricula}}</option>
                                     @endforeach
                                 </select>
                             </div>
                         </div>
                         <div class="col-md-4">
                             <label class="control-label">&nbsp; </label><br>
-                            <button type="submit" class="btn btn-primary btn-labeled fa fa-search">Cambiar Curricula</button>
+                            <button type="submit" class="btn btn-primary btn-labeled fa fa-search">Cambiar Curricula
+                            </button>
                         </div>
                     </form>
                 </div>
