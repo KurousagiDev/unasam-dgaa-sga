@@ -48,9 +48,9 @@
                     <table class="table table-bordered table-condensed">
                         <thead class="bg-gray-dark text-white">
                         <tr>
-                            <th rowspan="4">Ciclo</th>
-                            <th rowspan="4">Código</th>
-                            <th rowspan="4">Nombre del Curso</th>
+                            <th width="5%" rowspan="4">Ciclo</th>
+                            <th width="10%" rowspan="4">Código</th>
+                            <th width="30%" rowspan="4">Nombre del Curso</th>
                             <th rowspan="4">Créditos</th>
                             <th colspan="2">Horas Lectivas</th>
                         </tr>
@@ -66,17 +66,17 @@
                             <td>@{{ curso.Nombre }}</td>
                             <td>
                                 <div class="form-group pad-no mar-no">
-                                    <input type="text" class="form-control" v-model="curso.NumeroCreditos">
+                                    <input type="number" class="form-control" v-model="curso.NumeroCreditos">
                                 </div>
                             </td>
                             <td>
                                 <div class="form-group pad-no mar-no">
-                                    <input type="text" class="form-control" v-model="curso.HorasTeoria">
+                                    <input type="number" class="form-control" v-model="curso.HorasTeoria">
                                 </div>
                             </td>
                             <td>
                                 <div class="form-group pad-no mar-no">
-                                    <input type="text" class="form-control" v-model="curso.HorasPractica">
+                                    <input type="number" class="form-control" v-model="curso.HorasPractica">
                                 </div>
                             </td>
                         </tr>
