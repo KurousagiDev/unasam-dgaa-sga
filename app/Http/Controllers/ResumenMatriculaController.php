@@ -40,8 +40,10 @@ class ResumenMatriculaController extends Controller
         });
 
         $cursos->sortBy('valor');
+
+        $curriculas = Curricula::where('escuela', $escuela->getId())->get();
         return view('pages.director_escuela.resumen_matricula.create',
-            compact('escuela', 'cursos', 'ciclos'));
+            compact('escuela', 'cursos', 'ciclos', 'curriculas'));
     }
 
     public function store(Escuela $escuela, Request $request)

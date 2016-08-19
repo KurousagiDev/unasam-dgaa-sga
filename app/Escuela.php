@@ -63,6 +63,7 @@ class Escuela extends Model
             ->where('Vigente', '1')->first();
     }
 
+
     public function getId()
     {
         return sprintf('%02d', $this->id);
