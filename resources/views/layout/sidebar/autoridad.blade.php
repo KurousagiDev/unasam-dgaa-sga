@@ -35,7 +35,7 @@
     </li>
 
     <li id="malla_create">
-        <a href="{{route('escuela.malla.edit', [user()->escuelas->first(),App\Curricula::where('Escuela', user()->escuelas()->first()->getId())->first()->Curricula])}}">
+        <a href="{{route('escuela.malla.edit', [user()->escuelas->first(),App\Curricula::where('Escuela', user()->escuelas()->first()->getId())->where('Vigente',1)->first()->Curricula])}}">
             <i class="fa fa-table"></i>
            <span class="menu-title">
               <strong>Malla Curricular</strong>
