@@ -45,7 +45,7 @@
                     <h4>
                         Cursos
                     </h4>
-                    <table class="table table-bordered table-condensed">
+                    <table class="table table-bordered table-condensed" width="100%">
                         <thead class="bg-gray-dark text-white">
                         <tr>
                             <th width="5%" rowspan="4">Ciclo</th>
