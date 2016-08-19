@@ -22,7 +22,7 @@ class Curso extends Model
     ];
 
     public function ciclo()
-    {
+        {
         return $this->hasOne(Ciclo::class, 'Ciclo', 'Ciclo');
     }
 
