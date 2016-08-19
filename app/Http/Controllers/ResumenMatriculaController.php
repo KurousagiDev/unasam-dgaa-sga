@@ -43,13 +43,8 @@ class ResumenMatriculaController extends Controller
         $cursos->sortBy('valor');
 
 
-
-        if (user()->nivel == 2) {
             $escuelas = Escuela::all();
-        }
-        else {
-            $escuelas = user()->escuelas;
-        }
+
 
         $curriculas = Curricula::where('escuela', $escuela->getId())->get();
         return view('pages.director_escuela.resumen_matricula.create',
