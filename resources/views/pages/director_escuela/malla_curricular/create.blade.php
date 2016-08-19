@@ -45,14 +45,14 @@
                     <h4>
                         Cursos
                     </h4>
-                    <table class="table table-bordered table-condensed" width="100%">
+                    <table class="table table-bordered table-condensed" style="width: 100%">
                         <thead class="bg-gray-dark text-white">
                         <tr>
                             <th width="5%" rowspan="2">Ciclo</th>
                             <th width="10%" rowspan="2">Código</th>
                             <th width="30%" rowspan="2">Nombre del Curso</th>
-                            <th rowspan="2">Créditos</th>
-                            <th colspan="2">Horas Lectivas</th>
+                            <th width="10%" rowspan="2">Créditos</th>
+                            <th width="45%" colspan="2">Horas Lectivas</th>
                         </tr>
                         <tr>
                             <th>Teoría</th>
