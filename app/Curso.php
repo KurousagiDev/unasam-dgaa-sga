@@ -18,7 +18,7 @@ class Curso extends Model
     ];
 
     protected $guarded = [
-        'Curso','valor','ciclo'
+        'Curso','valor','ciclo','Nombre','Mascara'
     ];
 
     public function ciclo()
