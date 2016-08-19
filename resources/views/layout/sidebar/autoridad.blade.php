@@ -61,4 +61,12 @@
            </span>
         </a>
     </li>
+    <li id="malla_create">
+        <a href="{{route('escuela.matricula.proyeccion', user()->departamentos->first()->facultad()->first()->escuelas()->first())}}">
+            <i class="fa fa-cubes"></i>
+           <span class="menu-title">
+              <strong>Proyección de matrícula</strong>
+           </span>
+        </a>
+    </li>
 @endif

@@ -33,6 +33,7 @@ class ResumenMatriculaController extends Controller
         $cursos->transform(function ($curso) use ($rendimientos, $prematriculas, $proyeccion) {
             $curso->valor = $curso->ciclo->Valor;
             $curso->Nombre = utf8_encode($curso->Nombre);
+            $curso->Mascara = utf8_encode($curso->Mascara);
             $curso->matriculados = $rendimientos->whereLoose('Curso', $curso->Curso)->first() ? $rendimientos->whereLoose('Curso', $curso->Curso)->first()->Numero : 0;
             $curso->prematriculados = $prematriculas->whereLoose('Curso', $curso->Curso)->first() ? $prematriculas->whereLoose('Curso', $curso->Curso)->first()->Numero : 0;
             $curso->proyeccion = $proyeccion->whereLoose('curso', $curso->Curso)->first() ? $proyeccion->whereLoose('curso', $curso->Curso)->first()->alumnos : 0;
@@ -41,9 +42,15 @@ class ResumenMatriculaController extends Controller
 
         $cursos->sortBy('valor');
 
+        $escuelas = user()->escuelas;
+
+        if (user()->nivel == 2) {
+            $escuelas = Escuela::all();
+        }
+
         $curriculas = Curricula::where('escuela', $escuela->getId())->get();
         return view('pages.director_escuela.resumen_matricula.create',
-            compact('escuela', 'cursos', 'ciclos', 'curriculas', 'curricula'));
+            compact('escuela', 'cursos', 'ciclos', 'curriculas', 'curricula','escuelas'));
     }
 
     public function store(Escuela $escuela, Request $request)

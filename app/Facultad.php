@@ -11,8 +11,8 @@ class Facultad extends Model
         'id' => 'string'
     ];
 
-    public function escuela()
+    public function escuelas()
     {
-        return $this->hasOne(Escuela::class);
+        return $this->hasMany(Escuela::class);
     }
 }

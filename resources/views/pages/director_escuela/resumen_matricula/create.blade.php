@@ -80,7 +80,26 @@
             </div>
         </div>
     </div>
-
+@endsection
+@section('containerclass','aside-in aside-bright')
+@section('aside')
+    <p class="pad-hor mar-top text-semibold text-main">
+        <span class="pull-right badge badge-warning">{{$escuelas->count()}}</span>Departamentos Academicos
+    </p>
+    <!--Family-->
+    <div class="list-group bg-trans">
+        @foreach($escuelas as $escuela)
+            <a href="{{route('escuela.matricula.proyeccion', $escuela)}}" class="list-group-item">
+                <div class="media-left pos-rel">
+                    <img class="img-circle img-xs" src="{{asset('images/square.png')}}" alt="{{$escuela->nombre}}">
+                </div>
+                <div class="media-body">
+                    <p class="mar-no">{{$escuela->nombre}}</p>
+                    <small class="text-muted">{{$escuela->facultad->nombre}}</small>
+                </div>
+            </a>
+        @endforeach
+    </div>
 @endsection
 {{--Custom Imports--}}
 @section('css')
