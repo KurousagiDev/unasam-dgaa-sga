@@ -91,7 +91,7 @@
                                     id="select_all_programas"
                                     v-on:click="saveMalla()">
                                 <i class="fa fa-save"></i>
-                                <span>Guardar</span>
+                                <span>Guardar y validar Malla Curricular</span>
                             </button>
                         </div>
                     </div>
@@ -163,9 +163,19 @@
                     this.cursos.$remove(curso);
                 },
                 saveMalla: function () {
-                    this.$http.patch('./', this.$data).then(function () {
-                        this.notify('success', 'Completado', 'Cambios Guardados');
+                    var self = this;
+                    bootbox.confirm("¿Confirma que está es su curricula actual y vigente? Esta acción valida la currícula actual y la autoriza para la programación de carga ", function (result) {
+                        if (result) {
+                            self.$http.patch('./', self.$data).then(function () {
+                                self.notify('success', 'Completado', 'Cambios Guardados');
+                            });
+                        }
+                        else {
+                            $('#submitButton').niftyOverlay('hide');
+                            self.notify('warning', 'No guardado', 'Cancelado');
+                        }
                     });
+
                 }
             }
         });

@@ -77,6 +77,7 @@ class MallaController extends Controller
      */
     public function edit(Escuela $escuela, $malla)
     {
+
         $curricula = sprintf('%02d', $malla);
         $cursos = Curso::where('Escuela', $escuela->getId())->where('Curricula', $curricula)->get();
 
