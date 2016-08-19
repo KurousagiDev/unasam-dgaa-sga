@@ -20,7 +20,7 @@
                         <div class="col-md-4">
                             <div class="form-group">
                                 <label for="curricula" class="control-label">Curricula: </label>
-                                <select class="form-control" id="curricula">
+                                <select class="form-control" name="curricula">
                                     @foreach($curriculas as $curricula)
                                         <option value="{{$curricula->Curricula}}">{{$curricula->Curricula}}</option>
                                     @endforeach
