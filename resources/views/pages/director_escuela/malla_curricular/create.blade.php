@@ -53,7 +53,6 @@
                             <th rowspan="4">Nombre del Curso</th>
                             <th rowspan="4">Créditos</th>
                             <th colspan="2">Horas Lectivas</th>
-                            <th rowspan="2">Control</th>
                         </tr>
                         <tr>
                             <th>Teoría</th>
@@ -61,13 +60,13 @@
                         </tr>
                         </thead>
                         <tbody>
-                        <tr v-for="curso in cursos">
+                        <tr v-for="curso in cursos | orderBy 'valor'">
                             <td>@{{ curso.Ciclo }}</td>
                             <td>@{{ curso.Curso }}</td>
                             <td>@{{ curso.Nombre }}</td>
                             <td>
                                 <div class="form-group pad-no mar-no">
-                                   <input type="text" class="form-control" v-model="curso.NumeroCreditos">
+                                    <input type="text" class="form-control" v-model="curso.NumeroCreditos">
                                 </div>
                             </td>
                             <td>
@@ -79,9 +78,6 @@
                                 <div class="form-group pad-no mar-no">
                                     <input type="text" class="form-control" v-model="curso.HorasPractica">
                                 </div>
-                            </td>
-                            <td>
-
                             </td>
                         </tr>
                         </tbody>
@@ -167,7 +163,9 @@
                     this.cursos.$remove(curso);
                 },
                 saveMalla: function () {
-                    this.$http.post('./', this.$data);
+                    this.$http.patch('./', this.$data).then(function () {
+                        this.notify('success', 'Completado', 'Cambios Guardados');
+                    });
                 }
             }
         });

@@ -17,6 +17,9 @@ class Curso extends Model
         'NumeroCreditos' => 'integer'
     ];
 
+    protected $guarded = [
+        'Curso','valor','ciclo'
+    ];
 
     public function ciclo()
     {
