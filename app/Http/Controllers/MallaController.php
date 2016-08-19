@@ -40,11 +40,11 @@ class MallaController extends Controller
 
         $ciclos = Ciclo::whereIn('valor', $cursos->pluck('valor'))->orderBy('valor')->get();
 
-        dd($cursos);
-
         foreach ($cursos as $curso) {
             $curso->valor = $curso->ciclo->Valor;
         }
+
+        $cursos->sortBy('valor');
         return view('pages.director_escuela.malla_curricular.create',
             compact('escuela', 'cursos', 'ciclos'));
     }

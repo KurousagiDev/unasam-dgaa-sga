@@ -36,7 +36,7 @@
                         <div class="col-md-4">
                             <div class="form-group">
                                 <label for="parte_resolutiva" class="control-label">Parte resolutiva: </label>
-                               <textarea type="text" class="form-control" id="parte_resolutiva"
+                               <textarea type="text" class="form-control" id="parte_resolutiva" rows="5"
                                          v-model="parte_resolutiva"
                                          placeholder="Parte resolutiva"></textarea>
                             </div>
@@ -49,9 +49,9 @@
                         <thead class="bg-gray-dark text-white">
                         <tr>
                             <th rowspan="4">Ciclo</th>
+                            <th rowspan="4">Código</th>
                             <th rowspan="4">Nombre del Curso</th>
-                            <th rowspan="4">Curso general</th>
-                            <th rowspan="4">Educación a distancia</th>
+                            <th rowspan="4">Créditos</th>
                             <th colspan="2">Horas Lectivas</th>
                             <th rowspan="2">Control</th>
                         </tr>
@@ -61,75 +61,29 @@
                         </tr>
                         </thead>
                         <tbody>
-                        <template v-for="(index2, periodo) in parseInt(duracion_semestres)">
-                            <tr v-for="(index, curso) in getCursos(periodo)">
-                                <td v-if="index==0" :rowspan="getPeriodoLength(periodo)">
-                                    @{{ periodo + 1 }}
-                                    <hr>
-                                    <button type="button"
-                                            class="btn btn-success text-white bg-teal-dark btn-xs btn-icon"
-                                            v-on:click="addCurso(periodo)"
-                                            id="select_all_programas">
-                                        <i class="fa fa-plus"></i>
-                                        <span>Agregar curso</span>
-                                    </button>
-                                </td>
-                                <td style="padding: 3px;vertical-align: middle;" class="text-center">
-                                    <div class="form-group m-a-0">
-                                        <input type="text" class="form-control" v-model="curso.nombre" disabled>
-                                    </div>
-                                </td>
-                                <td style="padding: 3px;vertical-align: middle;" class="text-center">
-                                    <div class="cs-radio m-a-0" style="display: inline;">
-                                        <input type="radio" v-model="curso.curso_general"
-                                               :name="'curso_general_'+index+'_'+index2"
-                                               :id="'curso_general_'+index+'_1'+index2" value="1">
-                                        <label :for="'curso_general_'+index+'_1'+index2">Sí</label>
-                                    </div>
-                                    <div class="cs-radio m-a-0" style="display: inline;">
-                                        <input type="radio" v-model="curso.curso_general"
-                                               :name="'curso_general_'+index+'_'+index2"
-                                               :id="'curso_general_'+index+'_0'+index2" value="0">
-                                        <label :for="'curso_general_'+index+'_0'+index2">No</label>
-                                    </div>
-                                </td>
-                                <td style="padding: 3px;vertical-align: middle;" class="text-center">
-                                    <div class="cs-radio m-b" style="display: inline;">
-                                        <input type="radio" v-model="curso.curso_distancia"
-                                               :name="'curso_distancia_'+index+'_'+index2"
-                                               :id="'curso_distancia_'+index+'_1'+index2" value="1">
-                                        <label :for="'curso_distancia_'+index+'_1'+index2">Sí</label>
-                                    </div>
-                                    <div class="cs-radio m-b" style="display: inline;">
-                                        <input type="radio" v-model="curso.curso_distancia"
-                                               :name="'curso_distancia_'+index+'_'+index2"
-                                               :id="'curso_distancia_'+index+'_0'+index2" value="0">
-                                        <label :for="'curso_distancia_'+index+'_0'+index2">No</label>
-                                    </div>
-                                </td>
-                                <td style="padding: 3px;vertical-align: middle;" class="text-center">
-                                    <div class="form-group m-a-0">
-                                        <input type="text" class="form-control" v-model="curso.horas_teoria"
-                                               placeholder="Horas teoria">
-                                    </div>
-                                </td>
-                                <td style="padding: 3px;vertical-align: middle;" class="text-center">
-                                    <div class="form-group m-a-0">
-                                        <input type="text" class="form-control" v-model="curso.horas_practica"
-                                               placeholder="Horas teoria">
-                                    </div>
-                                </td>
-                                <td style="vertical-align: middle;" class="text-center">
-                                    <button v-if="getCursos(periodo).length>1" type="button"
-                                            class="btn btn-danger btn-xs btn-icon"
-                                            v-on:click="eliminarCurso(curso)"
-                                            id="select_all_programas">
-                                        <i class="fa fa-remove"></i>
-                                        <span>Eliminar</span>
-                                    </button>
-                                </td>
-                            </tr>
-                        </template>
+                        <tr v-for="curso in cursos">
+                            <td>@{{ curso.Ciclo }}</td>
+                            <td>@{{ curso.Curso }}</td>
+                            <td>@{{ curso.Nombre }}</td>
+                            <td>
+                                <div class="form-group pad-no mar-no">
+                                   <input type="text" class="form-control" v-model="curso.NumeroCreditos">
+                                </div>
+                            </td>
+                            <td>
+                                <div class="form-group pad-no mar-no">
+                                    <input type="text" class="form-control" v-model="curso.HorasTeoria">
+                                </div>
+                            </td>
+                            <td>
+                                <div class="form-group pad-no mar-no">
+                                    <input type="text" class="form-control" v-model="curso.HorasPractica">
+                                </div>
+                            </td>
+                            <td>
+
+                            </td>
+                        </tr>
                         </tbody>
                     </table>
                     <div class="row">
