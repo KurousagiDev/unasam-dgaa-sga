@@ -15,6 +15,18 @@
                 <div class="row">
                     <h4>Cursos</h4>
                 </div>
+                <div class="row">
+                    <form action="">
+                        <div class="form-group">
+                            <label for="curricula" class="control-label">Curricula: </label>
+                            <select class="form-control" id="curricula">
+                                @foreach($escuela->curriculas as $curricula)
+                                    <option value="{{$curricula->Curricula}}">{{$curricula->Curricula}}</option>
+                                @endforeach
+                            </select>
+                        </div>
+                    </form>
+                </div>
                 <table class="table table-bordered table-condensed">
                     <thead>
                     <tr>

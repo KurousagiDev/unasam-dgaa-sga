@@ -40,7 +40,6 @@ class ResumenMatriculaController extends Controller
         });
 
         $cursos->sortBy('valor');
-
         return view('pages.director_escuela.resumen_matricula.create',
             compact('escuela', 'cursos', 'ciclos'));
     }
