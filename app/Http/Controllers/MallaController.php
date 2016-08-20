@@ -79,6 +79,7 @@ class MallaController extends Controller
     {
 
         $curricula = sprintf('%02d', $malla);
+
         $cursos = Curso::where('Escuela', $escuela->getId())->where('Curricula', $curricula)->get();
 
         $ciclos = Ciclo::whereIn('valor', $cursos->pluck('valor'))->orderBy('valor')->get();
