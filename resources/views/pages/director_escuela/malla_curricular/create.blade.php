@@ -66,7 +66,7 @@
                             <td>
                                 @if(user()->administrador())
                                     <div class="form-group">
-                                        <input type="text" class="form-control" v-model="curso.nombre"
+                                        <input type="text" class="form-control" v-model="curso.Nombre"
                                                placeholder="Nombre">
                                     </div>
                                 @else
