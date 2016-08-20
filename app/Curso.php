@@ -18,11 +18,11 @@ class Curso extends Model
     ];
 
     protected $guarded = [
-        'Curso','valor','ciclo','Mascara'
+        'Curso', 'valor', 'ciclo', 'Mascara', 'Nombre'
     ];
 
     public function ciclo()
-        {
+    {
         return $this->hasOne(Ciclo::class, 'Ciclo', 'Ciclo');
     }
 

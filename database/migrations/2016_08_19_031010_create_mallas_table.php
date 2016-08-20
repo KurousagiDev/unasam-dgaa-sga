@@ -20,6 +20,7 @@ class CreateMallasTable extends Migration
             $table->string('numero_resolucion');
             $table->date('fecha_resolucion');
             $table->text('parte_resolutiva');
+            $table->integer('correcto')->default(0);
             $table->timestamps();
         });
     }
