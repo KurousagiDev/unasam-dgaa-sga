@@ -63,7 +63,16 @@
                         <tr v-for="curso in cursos | orderBy 'valor'">
                             <td>@{{ curso.Ciclo }}</td>
                             <td>@{{ curso.Curso }}</td>
-                            <td>@{{ curso.Nombre }}</td>
+                            <td>
+                                @if(user()->administrador())
+                                    <div class="form-group">
+                                        <input type="text" class="form-control" v-model="curso.nombre"
+                                               placeholder="Nombre">
+                                    </div>
+                                @else
+                                    @{{ curso.Nombre }}
+                                @endif
+                            </td>
                             <td>
                                 <div class="form-group pad-no mar-no">
                                     <input type="number" class="form-control" v-model="curso.NumeroCreditos">
