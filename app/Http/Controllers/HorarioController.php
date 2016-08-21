@@ -1,0 +1,59 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\CargaLectiva;
+use App\Ciclo;
+use App\Escuela;
+use App\Semestre;
+use DB;
+use PDF;
+use Illuminate\Http\Request;
+
+use App\Http\Requests;
+
+class HorarioController extends Controller
+{
+    //spIT_CAReporteHorarioCicloZetCabecera -> Cabecera
+    //spIT_CAReporteHorarioCicloZetNuevo
+
+    public function show(Escuela $escuela, $semestre, Request $request)
+    {
+        $ciclos = [];
+        $semestre = Semestre::findOrFail($semestre);
+        $ciclo = $request->get('ciclo');
+        $ciclos_nombres = [$ciclo];
+        if ($ciclo == 'All') {
+            $ciclos_nombres = Ciclo::where('Ciclo', 'not like', 'E%')->pluck('Ciclo');
+        }
+        $ciclos = collect([]);
+        foreach ($ciclos_nombres as $ciclo) {
+            $secciones = DB::connection('sqlsrv')->select('EXEC spIT_CAReporteHorarioCiclo ?,?,?,?', [
+                '01', $semestre->Semestre, $escuela->getId(), $ciclo
+            ]);
+
+            $horarios = collect([]);
+
+            foreach ($secciones as $seccion) {
+                $binds = [
+                    '01', $semestre->Semestre, $escuela->getId(), $ciclo, $seccion->seccion
+                ];
+                $cabecera = DB::connection('sqlsrv')->select('EXEC spIT_CAReporteHorarioCicloZetCabecera ?,?,?,?,?', $binds);
+                $cuerpo = DB::connection('sqlsrv')->select('EXEC spIT_CAReporteHorarioCicloZetNuevo ?,?,?,?,?', $binds);
+                $horarios->push([
+                    'cabecera' => $cabecera,
+                    'cuerpo' => $cuerpo,
+                    'seccion' => $seccion->seccion
+                ]);
+            }
+            $ciclos->push([
+                'horarios' => $horarios,
+                'ciclo' => $ciclo,
+            ]);
+        }
+        //dd($ciclos);
+        //  return view('pages.horario.show', compact('semestre', 'secciones', 'horarios', 'escuela', 'ciclo'));
+        return PDF::loadView('pages.horario.show', compact('semestre', 'secciones', 'escuela', 'ciclos'))
+            ->setOption('footer-center', 'P-[page]')->stream('Horario - ' . $escuela->abreviatura . ' - ' . $ciclo);
+    }
+}

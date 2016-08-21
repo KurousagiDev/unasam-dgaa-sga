@@ -6,11 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class Matricula extends Model
 {
-    protected $guarded = [
-        'id'
-    ];
-
-    protected $casts = [
-        'aviso' => 'boolean'
+    public $dates = [
+        'fecha_creacion'
     ];
 }

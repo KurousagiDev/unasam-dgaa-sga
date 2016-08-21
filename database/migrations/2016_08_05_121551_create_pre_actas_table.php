@@ -17,6 +17,8 @@ class CreatePreActasTable extends Migration
             $table->integer('curso_programado_id')->unsigned()->unique();
             $table->string('semestre');
             $table->boolean('aprobado')->default(false);
+            $table->boolean('correcto')->default(false);
+            $table->boolean('imprimir')->default(false);
             $table->string('usuario_aprueba')->nullable();
             $table->string('codigo')->nullable();
             $table->timestamps();

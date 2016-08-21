@@ -1,138 +1,110 @@
 @extends('print.layout')
 
-@section('title',$alumno->id)
+@section('title', 'Ficha de matricula - ' . $alumno->id)
 
 @section('content')
     <div class="container">
         <div class="row">
             <div class="col-xs-12">
-                <img src="{{ public_path() .'/images/unasam-logo-sm.jpg'}}"
+                <img src="{{ public_path() .'/images/logo_frase_md.png'}}"
                      style="float: left;"
-                     width="50px" height="50px" alt="Unasam">
-                <h3 class="text-center">Universidad Nacional Santiago Antúnez de Mayolo</h3>
+                     width="350px" height="90px" alt="Unasam">
+                <h4 class="text-center pull-right">Vicerrectorado académico <br>
+                    <small> Oficina General de Estudios</small>
+                </h4>
             </div>
         </div>
-        <div class="panel">
-            <div class="panel-heading">
-                <h3 class="panel-title">Ficha de matrícula</h3>
+        <hr>
+        <div class="row">
+            <div class="col-xs-8">
+                <h1>Ficha de Matricula
+                    <small>{{$semestre->Semestre}}</small>
+                </h1>
             </div>
-            <div class="panel-body">
-                <div class="row">
-                    <div class="form-group">
-                        <div class="col-xs-4">
-                            <p class="text-center"><strong>Fecha y hora: </strong>{{Carbon::now()}}</p>
-                        </div>
-                        <div class="col-xs-4">
-                            <p class="text-center">
-                                <strong>Usuario: </strong>{{Auth::guard(Session::get('guard'))->user()->id}}
-                            </p>
-                        </div>
-                        <div class="col-xs-4">
-                            <p class="text-center"><strong>Semestre: </strong>{{$semestre->Semestre}}</p>
-                        </div>
-                    </div>
-                </div>
-                <div class="row">
-                    <div class="form-group">
-                        <div class="col-xs-4">
-                            <p class="text-center"><strong>Alumno: </strong>{{$alumno->NombreCompleto}}</p>
-                        </div>
-                        <div class="col-xs-4">
-                            <p class="text-center"><strong>Código: </strong>{{$alumno->id}}</p>
-                        </div>
-                        <div class="col-xs-4">
-                            <p class="text-center">
-                                <strong>Escuela: </strong>{{$alumno->escuelas()->first()->nombre}}
-                            </p>
-                        </div>
-                    </div>
-                </div>
-                <div class="row">
-                    <table class="table table-bordered" width="100%">
-                        <thead>
-                        <tr>
-                            <th>Código</th>
-                            <th>Sección</th>
-                            <th>Grupo</th>
-                            <th>Curso</th>
-                            <th>Ciclo</th>
-                            <th>Créditos</th>
-                        </tr>
-                        </thead>
-                        <tbody>
-                        @foreach($cursos as $curso)
-                            <tr>
-                                <td style="padding-bottom: 0px;padding-top: 0px;">{{$curso->Curricula}} {{$curso->Curso}}</td>
-                                <td style="padding-bottom: 0px;padding-top: 0px;">{{$curso->Seccion}}</td>
-                                <td style="padding-bottom: 0px;padding-top: 0px;">{{$curso->Grupo}}</td>
-                                <td style="padding-bottom: 0px;padding-top: 0px;">{{$curso?$curso->curso->Nombre:''}}</td>
-                                <td style="padding-bottom: 0px;padding-top: 0px;">{{$curso?$curso->curso->Ciclo:''}}</td>
-                                <td style="padding-bottom: 0px;padding-top: 0px;">{{$curso?$curso->curso->NumeroCreditos:''}}</td>
-                            </tr>
-                        @endforeach
-                        </tbody>
-                        <tfoot>
-                        <tr>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td class="text-bold">Total:</td>
-                            <td class="text-bold">{{$cursos->sum('curso.NumeroCreditos')}}</td>
-                        </tr>
-                        </tfoot>
-                    </table>
+            <div class="col-xs-4 pull-right">
+                <div class="text-right">
+                    {{Carbon::now()}}
+                    <br>
+                    {{user()->getId()}}
                 </div>
             </div>
         </div>
-        <div class="panel">
-            <div class="panel-heading">
-                <h3 class="panel-title">Proforma de matrícula
-                    <small class="hidden-print">Aprobado con RR 417 - 2015. UNASAM</small>
+        <div class="row">
+            <div class="col-xs-8">
+                <h3>{{$alumno->NombreCompleto}}
+                    <small>{{$alumno->getId()}}</small>
                 </h3>
             </div>
-            <div class="panel-body">
-                <div class="row">
-                    <table class="table table-bordered" width="100%">
-                        <thead>
-                        <tr>
-                            <th>Código</th>
-                            <th>Curso</th>
-                            <th>Veces</th>
-                            <th>Créditos</th>
-                            <th>Costo</th>
-                        </tr>
-                        </thead>
-                        <tbody>
-                        @foreach($cursos as $curso)
-                            <tr>
-                                <td style="padding-bottom: 0px;padding-top: 0px;">{{$curso->Curricula}} {{$curso->Curso}}</td>
-                                <td style="padding-bottom: 0px;padding-top: 0px;">{{$curso?$curso->curso->Nombre:''}}</td>
-                                <td style="padding-bottom: 0px;padding-top: 0px;">{{$curso?$curso->Vez:''}}</td>
-                                <td style="padding-bottom: 0px;padding-top: 0px;">{{$curso?$curso->curso->NumeroCreditos:''}}</td>
-                                <td style="padding-bottom: 0px;padding-top: 0px;">{{$curso?$curso->costo=$curso->curso->NumeroCreditos*(($curso->Vez<=4?$curso->Vez:4)-1):''}}</td>
-                            </tr>
-                        @endforeach
-                        <tr>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td>Costo por matrícula:</td>
-                            <td>S/. 30.00</td>
-                        </tr>
-                        </tbody>
-                        <tfoot>
-                        <tr>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td class="text-bold">Total:</td>
-                            <td class="text-bold">S/. {{$cursos->sum('costo') + 30}}.00</td>
-                        </tr>
-                        </tfoot>
-                    </table>
-                </div>
+        </div>
+        <div class="row">
+            <div class="col-xs-4">
+                <p>
+                    <strong>Escuela: </strong>{{$alumno->escuela->nombre}}
+                </p>
+            </div>
+            <div class="col-xs-4">
+                <p><strong>Currícula: </strong>{{$alumno->Curricula}}</p>
+            </div>
+            <div class="col-xs-4 text-right">
+                <p><strong>Fecha de matrícula: </strong>{{$matricula->fecha_creacion->format('d/m/Y H:i:s')}} <br> {{$matricula->usuario_creacion}}</p>
             </div>
         </div>
+        <div class="row">
+            <div class="col-xs-12">
+                <h4>Cursos</h4>
+            </div>
+        </div>
+        <div class="row">
+            <table class="table table-bordered" width="100%">
+                <thead>
+                <tr>
+                    <th>N°</th>
+                    <th>Código</th>
+                    <th>Grupo</th>
+                    <th>Curso</th>
+                    <th>Ciclo</th>
+                    <th>Vez</th>
+                    <th>Créditos</th>
+                    <th>Vez total</th>
+                    <th>Costo</th>
+                </tr>
+                </thead>
+                <tbody>
+                @foreach($cursos as $key=>$curso)
+                    <tr>
+                        <td class="text-center">{{$key+1}}</td>
+                        <td>{{$curso->Curricula}} {{$curso->Curso}}</td>
+                        <td>{{$curso->Seccion}} - {{$curso->Grupo}}</td>
+                        <td>{{$curso?$curso->curso->Nombre:''}}</td>
+                        <td>{{$curso?$curso->curso->Ciclo:''}}</td>
+                        <td>{{$curso->veces + 1}}</td>
+                        <td>{{$curso?$curso->curso->NumeroCreditos:''}}</td>
+                        <td>{{$curso?$curso->Vez:''}}</td>
+                        <td class="text-right">{{$curso?$curso->costo=$curso->curso->NumeroCreditos*(($curso->Vez<=4?$curso->Vez:4)-1):''}}.00</td>
+                    </tr>
+                @endforeach
+                </tbody>
+                <tfoot>
+                <tr>
+                    <td colspan="5"></td>
+                    <td class="text-bold">Créditos:</td>
+                    <td class="text-bold">{{$cursos->sum('curso.NumeroCreditos')}}</td>
+                    <td class="text-bold">Costo:</td>
+                    <td class="text-bold text-right">S/. {{$cursos->sum('costo')}}.00</td>
+                </tr>
+                <tr>
+                    <td colspan="6"></td>
+                    <td colspan="2" class="text-bold">Costo por matrícula:</td>
+                    <td class="text-bold text-right">S/. {{config('settings')->monto_matricula}}</td>
+                </tr>
+                <tr>
+                    <td colspan="6"></td>
+                    <td colspan="2" class="text-bold">Costo total:</td>
+                    <td class="text-bold text-right">S/. {{$cursos->sum('costo') + config('settings')->monto_matricula}}.00</td>
+                </tr>
+                </tfoot>
+            </table>
+        </div>
+
     </div>
 @endsection

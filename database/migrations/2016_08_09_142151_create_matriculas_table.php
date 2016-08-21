@@ -7,7 +7,7 @@ class CreateMatriculasTable extends Migration
 {
     /**
      * Run the migrations.
-     *
+     * Prematriculas -> Nombre cambiado
      * @return void
      */
     public function up()

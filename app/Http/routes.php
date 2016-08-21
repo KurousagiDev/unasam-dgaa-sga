@@ -20,16 +20,18 @@ Route::group(['middleware' => ['web']], function () {
         return view('auth.redirect');
     });
 
-    Route::get('/gracias', function () {
-        return view('pages.gracias');
-    });
+    /* Route::get('/gracias', function () {
+         return view('pages.gracias');
+     });
 
-    //Route::get('/test', 'TestController@test');
-    Route::resource('inscripcion', 'InscripcionController');
+     Route::get('/test', 'TestController@test');
+     Route::resource('inscripcion', 'InscripcionController');
+    */
 });
 
 Route::group(['middleware' => ['web', 'auth:admin,docente,alumno']], function () {
     Route::resource('encuesta', 'EncuestaDocenteController');
+    Route::resource('escuela.horario', 'HorarioController');
 });
 
 /**
@@ -45,13 +47,11 @@ Route::group(['middleware' => ['web', 'auth:admin,alumno']], function () {
     Route::get('alumno/{alumno}/notas/{semestre}', 'ReporteAlumnoController@notas')->name('alumno.notas');
     Route::get('alumno/{alumno}/notas2/{semestre}', 'ReporteAlumnoController@notas2')->name('alumno.notas2');
 
-    Route::resource('alumno.rci', 'AlumnoController');
+    Route::get('alumno/{alumno}/rci', 'AlumnoController@rci')->name('alumno.rci.show');
     Route::resource('alumno.horario', 'AlumnoController');
     Route::resource('alumno.encuesta', 'EncuestaController');
-});
-
-Route::group(['middleware' => ['web', 'auth:admin']], function () {
     Route::resource('alumno.matricula', 'MatriculaController');
+    //Route::resource('alumno.prematricula', 'PreMatriculaController');
 });
 
 /**

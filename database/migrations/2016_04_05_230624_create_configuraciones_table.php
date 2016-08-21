@@ -17,6 +17,7 @@ class CreateConfiguracionesTable extends Migration {
 			$table->increments('id');
 			$table->string('semestre', 6)->nullable();
 			$table->boolean('activo')->nullable();
+			$table->boolean('actas')->default(false)->nullable();
 			$table->timestamps();
 		});
 	}

@@ -9,7 +9,7 @@
             <div class="media-body pad-lft">
                 <p class="text-2x mar-no text-thin">{{$text}}</p>
 
-                <p class="text-muted mar-no"></p>
+                <p class="text-muted mar-no">{{isset($desc)?$desc:''}}</p>
             </div>
         </a>
     </div>

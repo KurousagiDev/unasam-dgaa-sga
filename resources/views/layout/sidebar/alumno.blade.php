@@ -27,16 +27,16 @@
             <a href="{{route('alumno.matricula.show', [user()->id, config('settings')->semestre])}}">Ficha
                 de Matricula</a></li>
         <li><a href="{{route('alumno.notas', [user()->id, config('settings')->semestre])}}">Boleta de Notas</a></li>
+        {{--   <li>
+               <a href="#">Consolidado de Notas<i class="arrow"></i></a>
+               <ul class="collapse" aria-expanded="false">
+                   <li><a href="#">Cursos aprobados</a></li>
+                   <li><a href="#">Histórico</a></li>
+               </ul>
+           </li>
+           <li><a href="">Record Integral</a></li>--}}
         <li>
-            <a href="#">Consolidado de Notas<i class="arrow"></i></a>
-            <ul class="collapse" aria-expanded="false">
-                <li><a href="#">Cursos aprobados</a></li>
-                <li><a href="#">Histórico</a></li>
-            </ul>
-        </li>
-        <li><a href="">Record Integral</a></li>
-        <li>
-            <a href="{{route('alumno.rci.show', [user()->id, config('settings')->semestre])}}">RCI</a>
+            <a href="{{route('alumno.rci.show', user())}}">RCI</a>
         </li>
     </ul>
 </li>
@@ -46,13 +46,13 @@
 
 
 <li class="list-header">Procesos</li>
-    {{--Matricula--}}
-    <li>
-        <a href="{{route('alumno.matricula.create',[user()])}}">
-            <i class="fa fa-newspaper-o"></i>
-            <span class="menu-title">PreMatricula</span>
-        </a>
-    </li>
+{{--Matricula--}}
+<li>
+    <a href="{{route('alumno.matricula.index',[user()])}}">
+        <i class="fa fa-newspaper-o"></i>
+        <span class="menu-title">Matricula</span>
+    </a>
+</li>
 {{--Horarios--}}
 <li>
     <a href="#">

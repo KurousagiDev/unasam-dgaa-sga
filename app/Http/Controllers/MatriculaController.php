@@ -3,120 +3,30 @@
 namespace App\Http\Controllers;
 
 use App\Alumno;
-use App\Curso;
-use App\DetalleMatricula;
+
+use App\Ciclo;
 use App\Http\Requests\MatriculaRequest;
 use App\Matricula;
 use App\Semestre;
-use App\Rendimiento;
-use PDF;
-use DB;
+use Carbon\Carbon;
 use Illuminate\Http\Request;
 
 use App\Http\Requests;
+use PDF;
 
 class MatriculaController extends Controller
 {
     /**
-     * Display a listing of the resource.
+     * Retorna la lista de matriculas del alumno
      *
-     * @return \Illuminate\Http\Response
+     * @param Alumno $alumno
+     * @return \Illuminate\Contracts\View\Factory|\Illuminate\View\View
      */
     public function index(Alumno $alumno, MatriculaRequest $request)
     {
-
-        return redirect(route('alumno.matricula.create', $alumno));
-    }
-
-    /**
-     * Show the form for creating a new resource.
-     *
-     * @return \Illuminate\Http\Response
-     */
-    public function create(Alumno $alumno, MatriculaRequest $request)
-    {
-        $promedios = $promedios = DB::connection('sqlsrv')->select("exec spIT_CAPromedioAnteriorNuevisimo ?,?,?,?", [
-            $alumno->alumno, $alumno->Escuela, $alumno->Curricula, config('settings')->semestre
-        ])[0];
-        $matricula = Matricula::where(['Alumno' => $alumno->getId(), 'Escuela' => $alumno->Escuela, 'Semestre' => config('settings')->semestre,])->first();
-
-        if ($matricula) {
-            if ($matricula->aviso) {
-                $cursos_pendientes = DetalleMatricula::where([
-                    'Alumno' => $alumno->getId(),
-                    'Escuela' => $alumno->Escuela,
-                    'Semestre' => config('settings')->semestre,
-                    'tipo' => 'Pendiente'
-                ])->get();
-                $cursos_actuales = DetalleMatricula::where([
-                    'Alumno' => $alumno->getId(),
-                    'Escuela' => $alumno->Escuela,
-                    'Semestre' => config('settings')->semestre,
-                    'tipo' => 'Actual'
-                ])->get();
-                return view('pages.matricula.create', compact('cursos_pendientes', 'cursos_actuales', 'promedios','alumno'));
-            }
-        }
-        if (!$matricula) {
-            Matricula::create([
-                'Alumno' => $alumno->getId(),
-                'Escuela' => $alumno->Escuela,
-                'Semestre' => config('settings')->semestre,
-                'aviso' => false
-            ]);
-        }
-        $cursos = $alumno->rendimientos()->where('Promedio', '>', '10')->pluck('Curso');
-        $cursos_actuales = $alumno->rendimientos('2016-1')->pluck('Curso');
-      //  $cursos_pendientes = json_encode($alumno->rendimientos('2016-1')->pluck('Curso'));
-       list($cursos_pendientes, $cursos_actuales) = $this->getCursos($alumno, $cursos, $cursos_actuales);
-
-      //  $cursos_actuales = '';
-      //  $cursos_pendientes = '';
-
-
-
-        return view('pages.matricula.create', compact('cursos_pendientes', 'cursos_actuales', 'promedios', 'alumno'));
-    }
-
-    /**
-     * Store a newly created resource in storage.
-     *
-     * @param  \Illuminate\Http\Request $request
-     * @return \Illuminate\Http\Response
-     */
-    public function store(MatriculaRequest $request, Alumno $alumno)
-    {
-
-        $matricula = Matricula::where([
-            'Alumno' => $alumno->getId(),
-            'Escuela' => $alumno->Escuela,
-            'Semestre' => config('settings')->semestre,
-        ])->first()->update([
-            'aviso' => 1
-        ]);
-
-        DetalleMatricula::where([
-            'Alumno' => $alumno->getId(),
-            'Escuela' => $alumno->Escuela,
-            'Semestre' => config('settings')->semestre,
-        ])->delete();
-        foreach ($request->get('cursos_pendientes') as $curso) {
-
-            $curso['Alumno'] = $alumno->getId();
-            $curso['Escuela'] = $alumno->Escuela;
-            $curso['Semestre'] = config('settings')->semestre;
-            $curso['tipo'] = 'Pendiente';
-            //  dd($curso);
-            DetalleMatricula::create($curso);
-        }
-        foreach ($request->get('cursos_actuales') as $curso) {
-            $curso['Alumno'] = $alumno->getId();
-            $curso['Escuela'] = $alumno->Escuela;
-            $curso['Semestre'] = config('settings')->semestre;
-            $curso['tipo'] = 'Actual';
-            DetalleMatricula::create($curso);
-        }
-
+        $semestres = $alumno->rendimientos()->where('TipoAprobado', 'M')->select('Semestre')->distinct()->lists('Semestre');
+        $ciclos = Ciclo::whereBetween('Valor', [1, 12])->orderBy('Valor')->get();
+        return view('pages.alumno.matricula.index', compact('semestres', 'alumno', 'ciclos'));
     }
 
     /**
@@ -135,111 +45,25 @@ class MatriculaController extends Controller
             abort(403);
         }
 
-        $cursos = Rendimiento::where('Alumno', $alumno->id)->where('Semestre', $semestre->Semestre)
-            ->where('TipoAprobado', 'M')->get();
+        $cursos = $alumno->rendimientos($semestre->Semestre)->get();
 
-
-        return PDF::loadView('pages.alumno.matricula.show', compact('cursos', 'alumno', 'semestre'))->stream();
-        // return view('pages.alumno.matricula.show', compact('cursos', 'alumno', 'semestre'));
-    }
-
-    /**
-     * Show the form for editing the specified resource.
-     *
-     * @param  int $id
-     * @return \Illuminate\Http\Response
-     */
-    public function edit($id)
-    {
-        //
-    }
-
-    /**
-     * Update the specified resource in storage.
-     *
-     * @param  \Illuminate\Http\Request $request
-     * @param  int $id
-     * @return \Illuminate\Http\Response
-     */
-    public function update(Request $request, $id)
-    {
-        //
-    }
-
-    /**
-     * Remove the specified resource from storage.
-     *
-     * @param  int $id
-     * @return \Illuminate\Http\Response
-     */
-    public function destroy($id)
-    {
-        //
-    }
-
-    /**
-     * @param Alumno $alumno
-     * @param $cursos
-     * @param $cursos_actuales
-     * @return array
-     */
-    private function getCursos(Alumno $alumno, $cursos, $cursos_actuales)
-    {
-        $cursos = array_merge($cursos->toArray(), $cursos_actuales->toArray());
-
-        $cursos_pendientes = Curso::where('Escuela', $alumno->Escuela)->where('Curricula', $alumno->Curricula)
-            ->whereNotIn('Curso', $cursos)->get();
-
-        $cursos_actuales = Curso::where('Escuela', $alumno->Escuela)->where('Curricula', $alumno->Curricula)
-            ->whereIn('Curso', $cursos_actuales)->get();
-//dd($cursos_pendientes);
-        $cursos_pendientes->map(function ($curso) use ($alumno) {
-            $curso->Nombre = utf8_encode($curso->Nombre);
-            $curso->Ciclo = utf8_encode($curso->Ciclo);
-            $curso->TipoCurso = utf8_encode($curso->TipoCurso);
-            $curso->Mascara = utf8_encode($curso->Mascara);
-            $curso->Curso = utf8_encode($curso->Curso);
-            $curso->ciclo->Ciclo = utf8_encode($curso->ciclo->Ciclo);
-            $curso->DocentePrincipal = utf8_encode($curso->DocentePrincipal);
-            $curso->DocenteAuxiliar = utf8_encode($curso->DocenteAuxiliar);
-            $curso->Sumilla = utf8_encode($curso->Sumilla);
-            $curso->valor = $curso->ciclo->Valor;
+        $cursos->map(function ($curso) use ($alumno, $semestre) {
             $curso->veces = $alumno->rendimientos()->where('Promedio', '<', '11')
-                ->where('Curso', $curso->Curso)->where('Semestre', '>=', '2015-1')->count();
-            $curso->seleccionado = $curso->veces > 0;
-            $curso->bloqueado = $curso->veces > 0;
-            return $curso;
+                ->where('Curso', $curso->Curso)->where('Semestre', '>=', '2015-1')
+                ->where('Semestre', '!=', $semestre->Semestre)->count();
         });
-      //  dd($cursos_pendientes->toJson());
-        $minimo = 12;
-        foreach ($cursos_pendientes as $min) {
-            if ($min->valor != 0 && $min->TipoCurso == 'O') {
-                if ($min->valor < $minimo) {
-                    $minimo = $min->valor;
-                }
-            }
+
+        $matricula = Matricula::where('alumno', $alumno->getId())->where('semestre', $semestre->Semestre)->first();
+        if (!$matricula) {
+            $matricula = new Matricula;
+
+            $matricula->fecha_creacion = $cursos->first() ? Carbon::parse($cursos->sortBy('FechaRegistro')->first()->FechaRegistro) : '1900-00-00';
+            $matricula->usuario_creacion = $cursos->first() ? $cursos->sortBy('FechaRegistro')->first()->UsuarioRegistro : 'No encontrado';
+            $matricula->usuario_modificacion = '';
+            $matricula->codigo = '-----';
         }
-        $cursos_pendientes = $cursos_pendientes->filter(function ($curso) use ($minimo) {
-            return $curso->valor <= $minimo + 2 || $curso->valor == 13;
-        });
 
-        $cursos_actuales->map(function ($curso) use ($alumno) {
-            $curso->Nombre = utf8_encode($curso->Nombre);
-            $curso->Ciclo = utf8_encode($curso->Ciclo);
-            $curso->Mascara = utf8_encode($curso->Mascara);
-            $curso->TipoCurso = utf8_encode($curso->TipoCurso);
-            $curso->Curso = utf8_encode($curso->Curso);
-            $curso->DocentePrincipal = utf8_encode($curso->DocentePrincipal);
-            $curso->Sumilla = utf8_encode($curso->Sumilla);
-            $curso->DocenteAuxiliar = utf8_encode($curso->DocenteAuxiliar);
-            $curso->valor = $curso->ciclo->Valor;
-            $curso->veces = $alumno->rendimientos()->where('Promedio', '<', '11')
-                ->where('Curso', $curso->Curso)->where('Semestre', '>=', '2015-1')->count();
-            $curso->seleccionado = 0;
-            $curso->bloqueado = 0;
-            return $curso;
-        });
-
-        return array($cursos_pendientes, $cursos_actuales);
+        return PDF::loadView('pages.alumno.matricula.show', compact('cursos', 'alumno', 'semestre', 'matricula'))->stream('Ficha de matricula - ' . $alumno->getId());
+        // return view('pages.alumno.prematricula.show', compact('cursos', 'alumno', 'semestre'));
     }
 }

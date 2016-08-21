@@ -1,50 +1,21 @@
 <div class="row">
-    <div class="col-md-6 col-lg-6">
-        <div class="panel media pad-all">
-            <div class="media-left">
-
-									<span class="icon-wrap icon-wrap-sm icon-bar bg-purple">
-									<i class="fa fa-warning fa-2x"></i>
-									</span>
-
-            </div>
-            <div class="media-body">
-                <p class="mar-no text-thin">Por problemas del SIGA UNASAM, los alumno que no puedan ingresar a realizar
-                    hoy su prematrícula, podrán hacerlo hasta el día 17/08/2016 23:59:59</p>
-            </div>
-        </div>
-    </div>
-    <div class="col-md-6 col-lg-6">
-        <a href="{{route('alumno.matricula.create', user())}}">
-            <div class="panel media pad-all">
-                <div class="media-left">
-                    <span class="icon-wrap icon-wrap-sm icon-bar bg-purple"><i class="fa fa-external-link fa-2x"></i>
-                    </span>
-                </div>
-                <div class="media-body">
-                    <p class="text-2x mar-no text-thin">Ir a la PreMatricula</p>
-                </div>
-            </div>
-        </a>
-    </div>
-
-</div>
-<div class="row">
-    <div class="col-md-8">
+    <div class="col-md-4">
         <div class="panel">
             <div class="panel-body text-center">
                 <div class="row">
-                    <div class="col-xs-8">
+                    <a href="{{route('alumno.photo', user())}}" class="btn btn-primary btn-labeled fa fa-external-link">Subir mi foto</a>
+                </div>
+                <br>
+                <div class="row">
+                    <div class="col-xs-12">
                         <img alt="Imagen de perfil" class="img-border-light mar-btm"
                              src="/res/fotos/{{user()->alumno}}.jpg"
                              onerror="{{'this.src="'.asset("images/av".(user()->Varon?'1':'6').".png".'"')}}"
-                             width="240px" height="288px">
+                             width="100px" height="144px">
 
                         <p class="text-lg text-semibold mar-no text-main">{{user()->NombreCompleto}}</p>
 
                         <p class="text-muted">{{user()->escuela->nombre}}</p>
-
-                        <p class="text-sm">La OGE convoca al proceso de obtención de carné universitario. </p>
                     </div>
 
                 </div>
@@ -68,6 +39,18 @@
             </div>
         </div>
     </div>
+    <div class="col-md-5">
+        <div class="row">
+            @include('home.widgets._widget_mainlink', ['size' => 12, 'bg' => 'purple', 'icon' => 'fa-edit', 'text' => 'Matrícula ' . config('settings')->semestre, 'a' => route('alumno.matricula.create', user())])
+        </div>
+        <div class="row">
+            @include('home.widgets._widget_mainlink', ['size' => 12, 'bg' => 'mint', 'icon' => 'fa-file',
+            'text' => 'Ficha socioeconómica', 'desc' => 'Para el comedor universitario', 'a' => route('alumno.ficha.create', user())])
+        </div>
+    </div>
+</div>
+<div class="row">
+
 </div>
 
 <div class="col-md-6 col-lg-6">
