@@ -166,7 +166,7 @@ class AlumnoController extends Controller
         $cursos = DB::connection('sqlsrv')->select('spIT_CAReporteCurricularIntegral ?,?,?', [$alumno->getId(), $alumno->Escuela, $alumno->Curricula]);
         $semestre = Semestre::findOrFail(config('settings')->semestre);
 
-        return PDF::loadView('pages.alumno.rci.show', compact('cursos', 'alumno', 'semestre'))->setOption('footer-center', 'P-[page]')->stream('RCI - ' . $alumno->getId());
+        return PDF::loadView('pages.alumno.rci.show', compact('cursos', 'alumno', 'semestre'))->setOption('footer-center', 'P-[page]')->stream('RCI - ' . $alumno->getId() . '.pdf');
 
     }
 }

@@ -63,7 +63,7 @@ class MatriculaController extends Controller
             $matricula->codigo = '-----';
         }
 
-        return PDF::loadView('pages.alumno.matricula.show', compact('cursos', 'alumno', 'semestre', 'matricula'))->stream('Ficha de matricula - ' . $alumno->getId());
+        return PDF::loadView('pages.alumno.matricula.show', compact('cursos', 'alumno', 'semestre', 'matricula'))->stream('Ficha de matricula - ' . $alumno->getId() . '.pdf');
         // return view('pages.alumno.prematricula.show', compact('cursos', 'alumno', 'semestre'));
     }
 }
