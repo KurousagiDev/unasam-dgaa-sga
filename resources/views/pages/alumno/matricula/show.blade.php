@@ -65,7 +65,7 @@
                     <th>Ciclo</th>
                     <th>Vez</th>
                     <th>Créditos</th>
-                    <th>Vez total</th>
+                    <th>Vez desap.</th>
                     <th>Costo</th>
                 </tr>
                 </thead>
@@ -79,7 +79,7 @@
                         <td>{{$curso?$curso->curso->Ciclo:''}}</td>
                         <td>{{$curso->veces + 1}}</td>
                         <td>{{$curso?$curso->curso->NumeroCreditos:''}}</td>
-                        <td>{{$curso?$curso->Vez:''}}</td>
+                        <td>{{$curso?$curso->Vez-1:''}}</td>
                         <td class="text-right">{{$curso?$curso->costo=$curso->curso->NumeroCreditos*(($curso->Vez<=4?$curso->Vez:4)-1):''}}.00</td>
                     </tr>
                 @endforeach
