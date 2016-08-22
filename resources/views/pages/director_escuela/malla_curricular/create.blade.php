@@ -74,9 +74,7 @@
                                 @endif
                             </td>
                             <td>
-                                <div class="form-group pad-no mar-no">
-                                    <input type="number" class="form-control" v-model="curso.NumeroCreditos">
-                                </div>
+                                @{{ curso.NumeroCreditos }}
                             </td>
                             <td>
                                 <div class="form-group pad-no mar-no">
