@@ -78,13 +78,22 @@
                             </td>
                             <td>
                                 @{{ curso.HorasTeoria }}
-                                {{--<div class="form-group pad-no mar-no">
-                                    <input type="number" class="form-control" v-model="curso.HorasTeoria">
-                                </div>
-                                --}}
+                                @if(user()->administrador())
+                                    <div class="form-group pad-no mar-no">
+                                        <input type="number" class="form-control" v-model="curso.HorasTeoria">
+                                    </div>
+                                @else
+                                    @{{curso.HorasTeoria  }}
+                                @endif
                             </td>
                             <td>
-                                @{{ curso.HorasPractica }}
+                                @if(user()->administrador())
+                                    <div class="form-group pad-no mar-no">
+                                        <input type="number" class="form-control" v-model="curso.HorasPractica">
+                                    </div>
+                                @else
+                                    @{{curso.HorasPractica  }}
+                                @endif
                             </td>
                         </tr>
                         </tbody>
