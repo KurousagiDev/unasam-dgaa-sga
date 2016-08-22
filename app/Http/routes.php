@@ -175,7 +175,7 @@ Route::group(['middleware' => ['web', 'auth:admin']], function () {
  * Para directores de escuela
  */
 Route::group(['middleware' => ['web', 'director_escuela']], function () {
-    Route::resource('escuela.malla', 'MallaController');
+  //  Route::resource('escuela.malla', 'MallaController');
     //Route::get('escuela/{escuela}/matricula/proyeccion', 'ResumenMatriculaController@proyeccion')->name('escuela.matricula.proyeccion');
     Route::post('escuela/{escuela}/matricula/proyeccion', 'ResumenMatriculaController@store')->name('escuela.matricula.proyeccion.store');
     Route::resource('resolucion', 'ResolucionController');
