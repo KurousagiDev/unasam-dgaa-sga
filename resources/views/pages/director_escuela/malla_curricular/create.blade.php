@@ -65,7 +65,7 @@
                             <td>@{{ curso.Curso }}</td>
                             <td>
                                 @if(user()->administrador())
-                                    <div class="form-group">
+                                    <div class="form-group mar-no pad-no">
                                         <input type="text" class="form-control" v-model="curso.Nombre"
                                                placeholder="Nombre">
                                     </div>
