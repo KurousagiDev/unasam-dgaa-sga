@@ -77,14 +77,14 @@
                                 @{{ curso.NumeroCreditos }}
                             </td>
                             <td>
-                                <div class="form-group pad-no mar-no">
+                                @{{ curso.HorasTeoria }}
+                                {{--<div class="form-group pad-no mar-no">
                                     <input type="number" class="form-control" v-model="curso.HorasTeoria">
                                 </div>
+                                --}}
                             </td>
                             <td>
-                                <div class="form-group pad-no mar-no">
-                                    <input type="number" class="form-control" v-model="curso.HorasPractica">
-                                </div>
+                                @{{ curso.HorasPractica }}
                             </td>
                         </tr>
                         </tbody>
