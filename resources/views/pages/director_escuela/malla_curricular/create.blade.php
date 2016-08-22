@@ -77,7 +77,6 @@
                                 @{{ curso.NumeroCreditos }}
                             </td>
                             <td>
-                                @{{ curso.HorasTeoria }}
                                 @if(user()->administrador())
                                     <div class="form-group pad-no mar-no">
                                         <input type="number" class="form-control" v-model="curso.HorasTeoria">
