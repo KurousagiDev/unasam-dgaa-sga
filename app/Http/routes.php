@@ -32,6 +32,7 @@ Route::group(['middleware' => ['web']], function () {
 Route::group(['middleware' => ['web', 'auth:admin,docente,alumno']], function () {
     Route::resource('encuesta', 'EncuestaDocenteController');
     Route::resource('escuela.horario', 'HorarioController');
+    Route::resource('escuela.plancurricular', 'PlanCurricularController');
 });
 
 /**

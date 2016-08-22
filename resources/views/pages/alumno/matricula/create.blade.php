@@ -25,16 +25,16 @@
                             <tr>
                                 <th>Curso</th>
                                 <th>Ciclo</th>
-                                <th>Tipo</th>
+                                <th>Vez</th>
                                 <th>Créd.</th>
                                 <th>Control</th>
                             </tr>
                             </thead>
                             <tbody>
-                            <tr v-for="curso in cursos | filterBy 'O' in 'tipocurso'" :class="curso.class">
+                            <tr v-for="curso in cursos | filterBy 'O' in 'tipocurso'" :class="curso.class" v-if="curso.grupos.length > 0">
                                 <td>@{{curso.nombre}}</td>
                                 <td>@{{curso.ciclito}}</td>
-                                <td>@{{curso.tipocurso}}</td>
+                                <td>@{{curso.vez}}</td>
                                 <td>@{{curso.numerocreditos}}</td>
                                 <td>
                                     <button v-if="!curso.seleccionado" class="btn btn-mint btn-xs"
@@ -55,7 +55,7 @@
                             <tr>
                                 <th>Curso</th>
                                 <th>Ciclo</th>
-                                <th>Tipo</th>
+                                <th>Vez</th>
                                 <th>Créd.</th>
                                 <th>Control</th>
                             </tr>
@@ -64,7 +64,7 @@
                             <tr v-for="curso in cursos | filterBy 'E' in 'tipocurso'" :class="curso.class" v-if="curso.grupos.length > 0">
                                 <td>@{{curso.nombre}}</td>
                                 <td>@{{curso.ciclito}}</td>
-                                <td>@{{curso.tipocurso}}</td>
+                                <td>@{{curso.vez}}</td>
                                 <td>@{{curso.numerocreditos}}</td>
                                 <td>
                                     <button v-if="!curso.seleccionado" class="btn btn-success btn-xs"

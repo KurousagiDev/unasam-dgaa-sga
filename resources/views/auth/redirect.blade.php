@@ -24,11 +24,9 @@
         <div class="panel media pad-all">
             <a href="http://104.196.164.66">
                 <div class="media-left">
-
 									<span class="icon-wrap icon-wrap-sm icon-bar bg-danger">
 									<i class="fa fa-book fa-2x"></i>
 									</span>
-
                 </div>
                 <div class="media-body">
                     <p class="text-2x mar-no text-thin" style="color: #000000">Ir al SIGA Original</p>
