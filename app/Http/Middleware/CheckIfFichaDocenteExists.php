@@ -17,8 +17,10 @@ class CheckIfFichaDocenteExists
     public function handle($request, Closure $next)
     {
         if (guard() == 'docente') {
-            if (Docente::where('trabajador', user()->Trabajador)->where('semestre', config('settings')->semestre)->get()->isEmpty()) {
-                return redirect(route('docente.create'));
+            if (config('settings')->pedir_ficha) {
+                if (Docente::where('trabajador', user()->Trabajador)->where('semestre', config('settings')->semestre)->get()->isEmpty()) {
+                    return redirect(route('docente.create'));
+                }
             }
         }
         return $next($request);

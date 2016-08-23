@@ -14,8 +14,11 @@ class Configuracion extends Model
 
 
     protected $casts = [
-        'matricula' => 'boolean'
+        'matricula' => 'boolean',
+        'actas' => 'boolean',
+        'pedir_ficha' => 'boolean'
     ];
+
     /**
      * Devuelve el primer registro en estado activo, ordenado por semestre reciente.
      *
