@@ -42,7 +42,7 @@
                                       @endif--}}
                             <tr id="ficha{{$ficha->id}}">
                                 <td>{{$ficha->alumno->NombreCompleto}}</td>
-                                <td>{{$ficha->observaciones or '------'}}</td>
+                                <td>{{substr($ficha->observaciones?$ficha->observaciones:'--------', 0,25)}}...</td>
                                 <td>{{$ficha->semestre}}</td>
                                 {{-- <td>
                                       @if ($ficha->estado == 'Aprobado')
@@ -73,9 +73,12 @@
                                                 </a>
                                             @endif
                                             --}}
-                                            <button type="submit" class="btn btn-danger btn-xs btn-labeled fa fa-trash">
-                                                Eliminar
-                                            </button>
+                                            @if ($ficha->semestre == config('settings')->semestre)
+                                                <button type="submit"
+                                                        class="btn btn-danger btn-xs btn-labeled fa fa-trash">
+                                                    Eliminar
+                                                </button>
+                                            @endif
                                         </div>
                                     </form>
                                 </td>
