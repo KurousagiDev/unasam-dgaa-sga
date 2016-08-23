@@ -65,7 +65,7 @@
                         }
                         ?>
 
-                        <tr>
+                        <tr style="page-break-inside: avoid">
                             <td>{{$row->curso}}</td>
                             <td style="text-align: left">{{utf8_encode($row->nombre)}}</td>
                             <td>{{$row->tipocurso}}</td>

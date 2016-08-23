@@ -12,6 +12,7 @@ use App\Http\Requests\StoreFichaRequest;
 use App\Modalidad;
 use App\Rendimiento;
 use DB;
+use PDF;
 use App\SituacionEconomica;
 use App\SituacionSalud;
 use App\SituacionVivienda;
@@ -33,7 +34,7 @@ class FichaAlumnoController extends Controller
         if (user()->cannot('manage', [$alumno, guard()])) {
             abort(403);
         }
-        return view('pages.ficha.index')->withFichas($alumno->fichas);
+        return view('pages.ficha.index')->withFichas($alumno->fichas)->withAlumno($alumno);
     }
 
     /**
@@ -47,10 +48,8 @@ class FichaAlumnoController extends Controller
         if (user()->cannot('manage', [$alumno, guard()])) {
             abort(403);
         }
-
-
         if ($alumno->fichas->where('semestre', config('settings')->semestre)->count()) {
-            return redirect(route('alumno.ficha.index', $alumno))->with('mensaje', 'Ya tienes registrada una ficha en el semestre 2016-1');
+            return redirect(route('alumno.ficha.index', $alumno))->with('mensaje', 'Ya tienes registrada una ficha en el semestre ' . config('settings')->semestre);
         }
         $departamentos = Departamento::all();
         $distritos = Distrito::all();
@@ -60,13 +59,15 @@ class FichaAlumnoController extends Controller
 
     public function store(Alumno $alumno, StoreFichaRequest $request)
     {
+        //   dd($request->all());
+
         $alumno->update($request->get('alumno'));
         $this->guardarFicha($alumno, $request);
     }
 
     public function show(Alumno $alumno, Ficha $ficha)
     {
-        if (user()->cannot('ver-ficha', [$alumno, guard()])) {
+        if (user()->cannot('manage', [$alumno, guard()])) {
             abort(403);
         }
 
@@ -83,15 +84,14 @@ class FichaAlumnoController extends Controller
 
         $semestreAnterior = DB::connection('sqlsrv')->select("SELECT DISTINCT TOP 1 Semestre
 FROM Rendimiento WHERE Semestre < ? AND Alumno = ? AND Curricula = ? AND Escuela = ? ORDER BY Semestre DESC",
-            ['2016-1', $alumno->id, $alumno->Curricula, $alumno->Escuela]);
+            [config('settings')->semestre, $alumno->id, $alumno->Curricula, $alumno->Escuela]);
 
-        $semestreAnterior = isset($semestreAnterior[0]->Semestre) ? $semestreAnterior[0]->Semestre : '2016-1';
-
+        $semestreAnterior = isset($semestreAnterior[0]->Semestre) ? $semestreAnterior[0]->Semestre : config('settings')->semestre;
 
         $creditosMatriculados = DB::connection('sqlsrv')->select("SELECT SUM(C.Numerocreditos) AS 'suma'
 FROM Rendimiento R INNER JOIN Curso C ON R.Curso = C.Curso AND R.Escuela = C.Escuela AND R.Curricula = C.Curricula
 WHERE R.Semestre = ? AND R.Alumno = ?
-AND R.Escuela = ? AND R.Curricula = ? AND R.Promedio >= ?", ['2016-1', $alumno->id, $alumno->Escuela, $alumno->Curricula, 0]);
+AND R.Escuela = ? AND R.Curricula = ? AND R.Promedio >= ?", [config('settings')->semestre, $alumno->id, $alumno->Escuela, $alumno->Curricula, 0]);
 
         $creditosAprobadosAnterior = DB::connection('sqlsrv')->select("SELECT SUM(C.Numerocreditos) AS 'suma'
 FROM Rendimiento R INNER JOIN Curso C ON R.Curso = C.Curso AND R.Escuela = C.Escuela AND R.Curricula = C.Curricula
@@ -113,10 +113,20 @@ AND R.Escuela = ? AND R.Curricula = ? AND R.Promedio >= ?", [$semestreAnterior, 
         }
 
 
-        $promedios = DB::connection('sqlsrv')->select("exec spIT_CAPromedioAnteriorNuevisimo ?,?,?,?", [$alumno->alumno, $alumno->Escuela, $alumno->Curricula, '2016-1'])[0];
+        $promedios = DB::connection('sqlsrv')->select("exec spIT_CAPromedioAnteriorNuevisimo ?,?,?,?", [$alumno->alumno, $alumno->Escuela, $alumno->Curricula, config('settings')->semestre])[0];
 
+        return PDF::loadView('pages.ficha.show', compact('promedios', 'total', 'ficha', 'alumno', 'resumen', 'clase', 'semestreAnterior', 'matriculados', 'aprobados', 'matriculados1', 'aprobados1'))->setOption('footer-center', 'P-[page]')->stream('Ficha socioeconomica - ' . $alumno->getId() . '.pdf');
 
-        return view('pages.ficha.show', compact('promedios', 'total', 'ficha', 'alumno', 'resumen', 'clase', 'semestreAnterior', 'matriculados', 'aprobados', 'matriculados1', 'aprobados1'));
+        // return view('pages.ficha.show', compact('promedios', 'total', 'ficha', 'alumno', 'resumen', 'clase', 'semestreAnterior', 'matriculados', 'aprobados', 'matriculados1', 'aprobados1'));
+    }
+
+    public function destroy(Alumno $alumno, Ficha $ficha)
+    {
+        if (user()->cannot('manage', [$alumno, guard()])) {
+            abort(403);
+        }
+        $ficha->delete();
+        return back();
     }
 
     private function guardarFicha(Alumno $alumno, Request $request)
@@ -129,7 +139,8 @@ AND R.Escuela = ? AND R.Curricula = ? AND R.Promedio >= ?", [$semestreAnterior, 
         $ficha = $alumno->fichas()->save(new Ficha([
             'datos_socioenomonicos_id' => $datos_socioeconomicos->id, 'situacion_economica_id' => $situacion_economica->id,
             'situacion_salud_id' => $situacion_salud->id, 'situacion_vivienda_id' => $situacion_vivienda->id,
-            'observaciones' => $request->get('observaciones'), 'situacion_orfandad' => $request->get('situacion_orfandad')
+            'observaciones' => $request->get('ficha')['observaciones'], 'situacion_orfandad' => $request->get('situacion_orfandad'),
+            'semestre' => config('settings')->semestre
         ]));
 
         $familiares_directos = array_map(function ($array) use ($ficha) {
@@ -169,7 +180,7 @@ AND R.Escuela = ? AND R.Curricula = ? AND R.Promedio >= ?", [$semestreAnterior, 
 
     private function puntajeCargaFamiliar(Ficha $ficha)
     {
-        $hermanos = $ficha->datos_generales->hermanos_dependientes + $ficha->datos_generales->hermanos_independientes;
+        $hermanos = $ficha->datos_generales->hermanos_dependientes;
 
         if ($hermanos >= 5) {
             return 20;

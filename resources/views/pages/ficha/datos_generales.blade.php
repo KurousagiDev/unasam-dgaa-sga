@@ -60,7 +60,7 @@
         </div>
     </div>
     <div class="row">
-        <div class="col-md-4">
+        <div class="col-md-2">
             <div class="form-group" :class="{'has-error': !alumno.FechaNacimiento}">
                 <label for="fecha_nacimiento" class="control-label">Fecha de nacimiento</label>
                 <input type="text" class="form-control" id="fecha_nacimiento" name="fecha_nacimiento"
@@ -85,11 +85,17 @@
             </div>
         </div>
         <div class="col-md-2">
+            <div class="form-group">
+                <label for="Celular" class="control-label">Celular</label>
+                <input type="number" class="form-control" id="Celular" name="Celular" placeholder="Celular" v-model="alumno.Celular"
+                       value="{{$alumno->Celular}}">
+            </div>
+        </div>
+        <div class="col-md-2">
             <div class="form-group" :class="{'has-error': ! $datosGeneralesValidator.Dni.valid}">
                 <label for="dni" class="control-label">DNI</label>
                 <input type="number" class="form-control" id="dni" name="dni" placeholder="DNI" v-model="alumno.Dni"
                        v-validate:Dni="{required: true, minlength: 8, maxlength: 8}" value="{{$alumno->Dni}}">
-
             </div>
         </div>
         <div class="col-md-2">

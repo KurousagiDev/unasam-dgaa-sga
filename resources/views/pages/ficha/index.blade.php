@@ -25,7 +25,7 @@
                             <th>Alumno</th>
                             <th>Observaciones</th>
                             <th>Semestre</th>
-                            <th>Estado</th>
+                            {{--<th>Estado</th>--}}
                             <th>Fecha de registro</th>
                             <th>Ultima modificacion</th>
                             <th>Control</th>
@@ -44,30 +44,40 @@
                                 <td>{{$ficha->alumno->NombreCompleto}}</td>
                                 <td>{{$ficha->observaciones or '------'}}</td>
                                 <td>{{$ficha->semestre}}</td>
-                                <td>
-                                    @if ($ficha->estado == 'Aprobado')
-                                        <span class="label label-success">{{$ficha->estado}}</span>
-                                    @elseif ($ficha->estado == 'Denegado')
-                                        <span class="label label-danger">{{$ficha->estado}}</span>
-                                    @else
-                                        <span class="label label-warning">{{$ficha->estado}}</span>
-                                    @endif
-                                </td>
+                                {{-- <td>
+                                      @if ($ficha->estado == 'Aprobado')
+                                          <span class="label label-success">{{$ficha->estado}}</span>
+                                      @elseif ($ficha->estado == 'Denegado')
+                                          <span class="label label-danger">{{$ficha->estado}}</span>
+                                      @else
+                                          <span class="label label-warning">{{$ficha->estado}}</span>
+                                      @endif
+                                  </td>
+                                  --}}
                                 <td>{{$ficha->created_at}}</td>
                                 <td>{{$ficha->updated_at}}</td>
                                 <td>
-                                    <div class="btn-group">
-                                        <a href="{{route('alumno.ficha.show', [user(),$ficha])}}"
-                                           class="btn btn-info btn-xs btn-labeled fa fa-external-link">
-                                            Ver ficha
-                                        </a>
-                                        @if ($ficha->estado != 'Denegado')
-                                            <a href="#"
-                                               class="btn btn-purple btn-xs btn-labeled fa fa-line-chart">
-                                                Reporte
+                                    <form action="{{route('alumno.ficha.destroy',[$alumno,$ficha])}}" method="POST">
+                                        {{csrf_field()}}
+                                        {{method_field('DELETE')}}
+                                        <div class="btn-group">
+                                            <a href="{{route('alumno.ficha.show', [$alumno,$ficha])}}"
+                                               class="btn btn-info btn-xs btn-labeled fa fa-external-link">
+                                                Ver ficha
                                             </a>
-                                        @endif
-                                    </div>
+                                            {{--
+                                            @if ($ficha->estado != 'Denegado')
+                                                <a href="#"
+                                                   class="btn btn-purple btn-xs btn-labeled fa fa-line-chart">
+                                                    Reporte
+                                                </a>
+                                            @endif
+                                            --}}
+                                            <button type="submit" class="btn btn-danger btn-xs btn-labeled fa fa-trash">
+                                                Eliminar
+                                            </button>
+                                        </div>
+                                    </form>
                                 </td>
                             </tr>
                         @endforeach

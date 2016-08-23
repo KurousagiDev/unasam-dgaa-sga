@@ -22,8 +22,8 @@
         <div class="col-md-8">
             <div class="form-group">
                 <label for="problemas_hogar" class="control-label">Problemas en el hogar</label>
-                <input type="text" class="form-control" id="problemas_hogar" name="problemas_hogar"
-                       v-model="datos_socioeconomicos.problemas_hogar" placeholder="Problemas en el hogar">
+                <textarea cols="3" class="form-control" id="problemas_hogar" name="problemas_hogar"
+                       v-model="datos_socioeconomicos.problemas_hogar" placeholder="Problemas en el hogar"></textarea>
             </div>
         </div>
     </div>
@@ -67,7 +67,7 @@
             <div class="form-group">
                 <label for="observaciones_familia" class="control-label">Observaciones</label>
                 <input type="text" class="form-control" id="observaciones_familia" name="observaciones_familia"
-                       v-model="observaciones_familia" placeholder="Observaciones">
+                       v-model="datos_socioeconomicos.observaciones_familia" placeholder="Observaciones">
             </div>
         </div>
         <div class="col-md-5">

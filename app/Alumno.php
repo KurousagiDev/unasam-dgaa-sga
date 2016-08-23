@@ -186,7 +186,7 @@ class Alumno extends Authenticatable
      */
     public function esCachimbo()
     {
-        return $this->rendimientos->where('Promedio', '>=', 11)->count() == 0;
+        return $this->rendimientos()->where('Promedio', '>=', 11)->count() == 0;
     }
 
     /**

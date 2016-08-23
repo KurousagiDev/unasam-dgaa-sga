@@ -48,8 +48,6 @@ class StoreFichaRequest extends Request
             'familiares_directos.*.lugar_nacimiento' => 'required',
             'familiares_directos.*.estado_civil' => 'required',
             'familiares_directos.*.grado_instruccion' => 'required',
-            'familiares_directos.*.ocupacion' => 'required',
-            'familiares_directos.*.centro_trabajo' => 'required',
             'familiares_directos.*.ingresos' => 'required|numeric',
             'familiares_estudiante.*.nombre_completo' => 'required',
             'familiares_estudiante.*.parentesco' => 'required',

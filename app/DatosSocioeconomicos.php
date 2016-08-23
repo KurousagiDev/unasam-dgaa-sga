@@ -22,6 +22,10 @@ class DatosSocioeconomicos extends Model
     {
         return $this->belongsTo(\App\Distrito::class);
     }
+    public function departamento()
+    {
+        return $this->belongsTo(Departamento::class);
+    }
 
     /**
      * Formatea la fecha de ingreso a la universidad en su ingreso a la BD;

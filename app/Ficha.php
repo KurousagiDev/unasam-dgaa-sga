@@ -9,13 +9,13 @@ class Ficha extends Model
 
     protected $fillable = [
         'observaciones', 'estado', 'datos_socioenomonicos_id', 'situacion_orfandad',
-        'situacion_economica_id', 'situacion_salud_id', 'situacion_vivienda_id'
+        'situacion_economica_id', 'situacion_salud_id', 'situacion_vivienda_id', 'semestre'
     ];
 
-    public function scopeSemestre ()
+    public function scopeSemestre()
     {
     }
-    
+
     /**
      * Retorna el alumno al que le corresponde la ficha.
      *
