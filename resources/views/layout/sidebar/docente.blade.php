@@ -1,56 +1,58 @@
-<li>
-    <a href="#">
-        <i class="fa fa-bar-chart"></i>
-        <span class="menu-title">Fichas de datos</span>
-        <i class="arrow"></i>
-    </a>
+@if (config('settings')->permitir_llenado_docente)
+    <li>
+        <a href="#">
+            <i class="fa fa-bar-chart"></i>
+            <span class="menu-title">Fichas de datos</span>
+            <i class="arrow"></i>
+        </a>
 
-    <ul class="collapse">
-        <li id="ficha_create">
-            <a href="{{route('docente.create')}}">
-                <i class="fa fa-plus"></i>
+        <ul class="collapse">
+            <li id="ficha_create">
+                <a href="{{route('docente.create')}}">
+                    <i class="fa fa-plus"></i>
         <span class="menu-title">
               Registrar nueva
         </span>
-            </a>
-        </li>
-        <li id="ficha_create">
-            <a href="{{route('docente.index')}}">
-                <i class="fa fa-search"></i>
+                </a>
+            </li>
+            <li id="ficha_create">
+                <a href="{{route('docente.index')}}">
+                    <i class="fa fa-search"></i>
         <span class="menu-title">
               Ver fichas
         </span>
-            </a>
-        </li>
+                </a>
+            </li>
 
-    </ul>
-</li>
+        </ul>
+    </li>
 
 
-<li id="ficha_index">
-    <a href="{{route('silabo.create')}}">
-        <i class="fa fa-book"></i>
+    <li id="ficha_index">
+        <a href="{{route('silabo.create')}}">
+            <i class="fa fa-book"></i>
            <span class="menu-title">
               <strong>Subir sílabos</strong>
            </span>
-    </a>
-</li>
-<li id="formula_index">
-    <a href="{{route('formula.create')}}">
-        <i class="fa fa-subscript"></i>
+        </a>
+    </li>
+    <li id="formula_index">
+        <a href="{{route('formula.create')}}">
+            <i class="fa fa-subscript"></i>
            <span class="menu-title">
               <strong>Registrar fórmulas</strong>
            </span>
-    </a>
-</li>
-<li id="nota_index">
-    <a href="{{route('nota.index')}}">
-        <i class="fa fa-sort-numeric-desc"></i>
+        </a>
+    </li>
+    <li id="nota_index">
+        <a href="{{route('nota.index')}}">
+            <i class="fa fa-sort-numeric-desc"></i>
            <span class="menu-title">
               <strong>Ingresar notas</strong>
            </span>
-    </a>
-</li>
+        </a>
+    </li>
+@endif
 <li id="trabajador_edit">
     <a href="{{route('trabajador.edit', user())}}">
         <i class="fa fa-lock"></i>
@@ -67,5 +69,3 @@
            </span>
     </a>
 </li>
-
-
