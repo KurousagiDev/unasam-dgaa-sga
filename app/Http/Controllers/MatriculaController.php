@@ -68,7 +68,7 @@ class MatriculaController extends Controller
             $curso->correlativo = utf8_encode($curso->correlativo);
             $grupo = collect(DB::connection('sqlsrv')->select('EXEC kw_secciones_programadas ?,?,?,?,?,?',
                 [$alumno->Sede, $alumno->Escuela, $alumno->Curricula, $curso->curso, $semestre, 'B']));
-            $curso->veces = $alumno->rendimientos()->where('Promedio', '<', '11')
+            $curso->veces = $alumno->rendimientosSinCurricula()->where('Promedio', '<', '11')
                 ->where('Curso', $curso->curso)->where('Semestre', '>=', '2015-1')->count();
             $grupo->map(function ($grupo) use ($curso, $semestre) {
                 $grupo->matriculados = Rendimiento::where('Escuela', $curso->escuela)->where('Curricula', $curso->curricula)

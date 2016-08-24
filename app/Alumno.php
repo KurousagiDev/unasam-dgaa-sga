@@ -177,6 +177,19 @@ class Alumno extends Authenticatable
             ->where('Curricula', $this->Curricula);
 
     }
+    public function rendimientosSinCurricula($semestre = null)
+    {
+        if ($semestre) {
+            return $this->hasMany('App\Rendimiento', 'Alumno')
+                ->where('Escuela', $this->Escuela)
+                ->where('Semestre', $semestre)
+                ->where('TipoAprobado', 'M');
+        }
+        return $this->hasMany('App\Rendimiento', 'Alumno')
+            ->where('Escuela', $this->Escuela)
+            ->where('Curricula', $this->Curricula);
+
+    }
 
 
     /**
