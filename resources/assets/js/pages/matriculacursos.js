@@ -76,12 +76,9 @@ new Vue({
         }
         ,
         cicloMinimo: function () {
-            var min = 0;
+            var min = 14;
             for (var curso in this.cursos) {
                 if (this.cursoDisponible(this.cursos[curso]) && this.cursos[curso].tipocurso == 'O') {
-                    if (min == 0) {
-                        min = this.cursos[curso].ciclo;
-                    }
                     if (this.cursos[curso].ciclo < min) {
                         min = this.cursos[curso].ciclo;
                     }
