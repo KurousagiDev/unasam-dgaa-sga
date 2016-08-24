@@ -6,5 +6,6 @@
 @include('home.widgets._widget_mainlink', ['size' => 4, 'bg' => 'primary', 'icon' => 'fa-table', 'text' => 'Malla curricular', 'a' => route('escuela.malla.edit', [
 user()->escuelas->first(), App\Curricula::where('Escuela', user()->escuelas()->first()->getId())->where('Vigente',1)->first()->Curricula
 ])])
+@include('home.widgets._widget_mainlink', ['size' => 4, 'bg' => 'warning', 'icon' => 'fa-search', 'text' => 'Búsqueda de alumnos', 'a' => route('alumno.index')])
 
 @include('home.widgets._widget_mainlink', ['size' => 4, 'bg' => 'warning', 'icon' => 'fa-cubes', 'text' => 'Proyección de matrícula', 'a' => route('escuela.matricula.proyeccion', user()->escuelas->first())])
