@@ -48,6 +48,14 @@ class MatriculaController extends Controller
             }
         }
         $semestre = config('settings')->semestre;
+
+        $promedios = DB::connection('sqlsrv')->select("exec spIT_CAPromedioAnteriorNuevisimo ?,?,?,?", [$alumno->alumno, $alumno->Escuela, $alumno->Curricula, $semestre])[0];
+        $promedios->creditosaprobados = DB::connection('sqlsrv')->select("SELECT SUM(NumeroCreditos) AS suma FROM Curso C INNER JOIN Rendimiento R ON C.Curso = R.Curso AND C.Escuela = R.Escuela
+        WHERE R.Alumno = ? AND R.Escuela = ? AND R.Curricula = ? AND R.Semestre IN ('2016-1')", [
+            $alumno->alumno, $alumno->Escuela, $alumno->Curricula
+        ])[0]->suma;
+
+
         $cursos = collect(DB::connection('sqlsrv')
             ->select('EXEC kw_cursos_faltantes ?,?,?,?,?,?,?', [$alumno->getId(), $alumno->Escuela, $alumno->Curricula, $semestre, 'E', 'A', 'Z']));
         // $horarios = Horario::all();
@@ -73,11 +81,6 @@ class MatriculaController extends Controller
             return $curso;
         });
 
-        $promedios = DB::connection('sqlsrv')->select("exec spIT_CAPromedioAnteriorNuevisimo ?,?,?,?", [$alumno->alumno, $alumno->Escuela, $alumno->Curricula, $semestre])[0];
-        $promedios->creditosaprobados = DB::connection('sqlsrv')->select("SELECT SUM(NumeroCreditos) AS suma FROM Curso C INNER JOIN Rendimiento R ON C.Curso = R.Curso AND C.Escuela = R.Escuela AND C.Curricula = R.Curricula
-        WHERE R.Alumno = ? AND R.Escuela = ? AND R.Curricula = ? AND R.Semestre IN ('2015-2')", [
-            $alumno->alumno, $alumno->Escuela, $alumno->Curricula
-        ])[0]->suma;
 
         $cursos = json_encode($cursos);
         $promedios = json_encode($promedios);
