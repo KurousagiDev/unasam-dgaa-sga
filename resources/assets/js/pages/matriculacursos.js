@@ -93,10 +93,10 @@ new Vue({
                 //&& this.cursos[curso].ciclo == this.cicloMinimo
                 if (this.cursoDisponible(this.cursos[curso])) {
                     if (max == 0) {
-                        max = this.cursos[curso].vez;
+                        max = this.cursos[curso].veces;
                     }
                     if (this.cursos[curso].vez > max) {
-                        max = this.cursos[curso].vez;
+                        max = this.cursos[curso].veces;
                     }
                 }
             }
