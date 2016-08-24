@@ -47,7 +47,7 @@ new Vue({
             });
         },
         cursoDisponible: function (curso) {
-            return curso.grupos[0] && curso.estoyMatriculado == '0' && curso.ciclo - curso.cicloreal <= 2;
+            return curso.grupos[0] && curso.estoyMatriculado == '0' && parseInt(curso.ciclo) - parseInt(curso.cicloreal) <= 2;
         },
         change: function () {
             $('#matricula').DataTable().clear();
