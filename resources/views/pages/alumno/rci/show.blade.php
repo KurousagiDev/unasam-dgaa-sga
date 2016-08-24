@@ -18,7 +18,6 @@
         <div class="row">
             <div class="col-xs-8">
                 <h1>Record Curricular Integral
-                    <small>{{$semestre->Semestre}}</small>
                 </h1>
             </div>
             <div class="col-xs-4 pull-right">

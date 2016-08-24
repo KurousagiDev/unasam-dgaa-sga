@@ -31,15 +31,10 @@ class CheckIfEncuestaLlena
             }
         }
         if (guard() == 'alumno') {
-            $cursos = user()->rendimientos()->where('Promedio', '>', '10')->pluck('Curso');
-            $aprobados = Curso::where('Escuela', user()->Escuela)->where('Curricula', user()->Curricula)
-                ->whereIn('Curso', $cursos)->sum('NumeroCreditos');
-           // dd($aprobados);
-            if ($aprobados < 120) {
-                return $next($request);
-            }
-            if (Encuesta::where('user', user()->getId())->get()->isEmpty()) {
-                return redirect(route('encuesta.index'));
+            if (in_array(user()->escuela->facultad->id, [11])) {
+                if (Encuesta::where('user', user()->getId())->get()->isEmpty()) {
+                    return redirect(route('encuesta.index'));
+                }
             }
         }
         return $next($request);

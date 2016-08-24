@@ -72,6 +72,14 @@
                 </div>
             </div>
         </div>
+        @if (guard()=='admin')
+            <div class="col-md-8">
+                @include('home.widgets._widget_mainlink', ['size' => 12, 'bg' => 'info', 'icon' => 'fa-edit',
+                'text' => 'Matrícula ' . config('settings')->semestre, 'a' => route('alumno.matricula.create', $alumno)])
+                @include('home.widgets._widget_mainlink', ['size' => 12, 'bg' => 'danger', 'icon' => 'fa-file',
+                'text' => 'Ver RCI', 'a' => route('alumno.rci.show', $alumno)])
+            </div>
+        @endif
     </div>
 @endsection
 @section('containerclass','aside-in aside-left aside-bright')

@@ -15,6 +15,7 @@ use DB;
 use Illuminate\Http\Request;
 
 use App\Http\Requests;
+use Validator;
 use PDF;
 
 class MatriculaController extends Controller
@@ -38,35 +39,92 @@ class MatriculaController extends Controller
      * @param Alumno $alumno
      * @return \Illuminate\Contracts\View\Factory|\Illuminate\View\View
      */
-    public function create(Alumno $alumno)
+    public function create(Alumno $alumno, MatriculaRequest $request)
     {
+        if (guard() == 'alumno') {
+            $valido = $this->checkIfDatosCompletos($alumno);
+            if (!$valido) {
+                return redirect(route('alumno.edit', $alumno))->with('error', 'Necesitas actualizar tu DNI y otros datos antes de poder matricularte');
+            }
+        }
         $semestre = config('settings')->semestre;
-        $cursos_disponibles = collect(DB::connection('sqlsrv')
-            ->select('EXEC kw_cursos_faltantes ?,?,?,?,?,?,?', ['121.2502.116', '25', '02', $semestre, 'E', 'A', 'Z']));
-       // $horarios = Horario::all();
+        $cursos = collect(DB::connection('sqlsrv')
+            ->select('EXEC kw_cursos_faltantes ?,?,?,?,?,?,?', [$alumno->getId(), $alumno->Escuela, $alumno->Curricula, $semestre, 'E', 'A', 'Z']));
+        // $horarios = Horario::all();
 
-        $cursos_disponibles->map(function ($curso) use ($semestre) {
+        $cursos->map(function ($curso) use ($semestre, $alumno) {
             $grupo = collect(DB::connection('sqlsrv')->select('EXEC kw_secciones_programadas ?,?,?,?,?,?',
-                ['01', '25', '02', $curso->curso, '2015-2', 'B']));
+                [$alumno->Sede, $alumno->Escuela, $alumno->Curricula, $curso->curso, $semestre, 'B']));
+            $curso->veces = $alumno->rendimientos()->where('Promedio', '<', '11')
+                ->where('Curso', $curso->curso)->where('Semestre', '>=', '2015-1')->count();
             $grupo->map(function ($grupo) use ($curso, $semestre) {
-                $grupo->horas = CargaLectiva::where('Escuela', $curso->escuela)->where('Curricula', $curso->curricula)
-                    ->where('Curso', $curso->curso)->where('Semestre', $semestre)
-                    ->where('Seccion', $grupo->seccion)->where('Grupo', $grupo->grupo)->pluck('Horario');
                 $grupo->matriculados = Rendimiento::where('Escuela', $curso->escuela)->where('Curricula', $curso->curricula)
-                    ->where('Curso', $curso->curso)->where('Semestre', $semestre)->where('TipoAprobado','M')
-                    ->where('Seccion', $grupo->seccion)->count();
+                    ->where('Curso', $curso->curso)->where('Semestre', $semestre)->where('TipoAprobado', 'M')
+                    ->where('Seccion', $grupo->seccion)->where('Grupo', $grupo->grupo)->count();
                 $grupo->curso = $curso->nombre;
                 return $grupo;
             });
+            //$curso->nombre = $curso->nombre;
             $curso->grupos = $grupo;
-            $curso->seleccionado = false;
-            $curso->class = '';
             return $curso;
         });
 
+        $promedios = DB::connection('sqlsrv')->select("exec spIT_CAPromedioAnteriorNuevisimo ?,?,?,?", [$alumno->alumno, $alumno->Escuela, $alumno->Curricula, $semestre])[0];
+        $promedios->creditosaprobados = DB::connection('sqlsrv')->select("SELECT SUM(NumeroCreditos) AS suma FROM Curso C INNER JOIN Rendimiento R ON C.Curso = R.Curso AND C.Escuela = R.Escuela AND C.Curricula = R.Curricula
+        WHERE R.Alumno = ? AND R.Escuela = ? AND R.Curricula = ? AND R.Semestre IN ('2015-2')", [
+            $alumno->alumno, $alumno->Escuela, $alumno->Curricula
+        ])[0]->suma;
 
-        //dd($cursos_disponibles);
-        return view('pages.alumno.matricula.create', compact('alumno', 'cursos_disponibles'));
+        $cursos = json_encode($cursos);
+        $promedios = json_encode($promedios);
+        $alumno = $alumno->load('escuela');
+
+        return view('pages.alumno.matricula.create', compact('alumno', 'cursos', 'promedios'));
+    }
+
+    public function store(Alumno $alumno, MatriculaRequest $request)
+    {
+        if ($alumno->pago) {
+            return response(['message' => 'No se pueden hacer cambios, la matrícula ya esta verificada'], 403);
+        }
+        $input = $request->except('_token');
+
+        $input['gruposeccion'] = json_decode($input['gruposeccion']);
+        $input['Seccion'] = $input['gruposeccion']->seccion;
+        $input['Grupo'] = $input['gruposeccion']->grupo;
+        $input['Semestre'] = config('settings')->semestre;
+        unset($input['gruposeccion']);
+        $input['TipoAprobado'] = 'M';
+        $input['UsuarioRegistro'] = user()->getId();
+        if (guard() == 'admin') {
+            $input['UsuarioRegistro'] = user()->username;
+        }
+        if ($request->get('tipomatricula') == 'T' && guard() == 'alumno') {
+            return response(['No tiene autorización'], 403);
+        }
+
+
+        if ($request->get('Tipo') == 'store') {
+            if ($request->get('tipomatricula') == 'T') {
+                Rendimiento::create($input);
+                return response(['Correcto'], 200);
+            }
+
+            $cruces = DB::connection('sqlsrv')->select("exec kw_cruce_horario ?,?,?,?,?,?,?", [
+                $alumno->getId(), $alumno->Escuela, $alumno->Curricula, $request->get('Curso'), $input['Seccion'], $input['Grupo'], config('settings')->semestre
+            ]);
+            $cruces = json_decode(json_encode($cruces), true);
+
+            if ($cruces) {
+                return response([
+                    'message' => 'Tiene un cruce de horarios con: ' . implode(', ', array_column($cruces, 'Nombre'))
+                ], 403);
+            }
+
+            Rendimiento::create($input);
+        } else {
+            Rendimiento::where('Alumno', $input['Alumno'])->where('Semestre', $input['Semestre'])->where('Curso', $input['Curso'])->delete();
+        }
     }
 
     /**
@@ -105,4 +163,39 @@ class MatriculaController extends Controller
         return PDF::loadView('pages.alumno.matricula.show', compact('cursos', 'alumno', 'semestre', 'matricula'))->stream('Ficha de matricula - ' . $alumno->getId() . '.pdf');
         // return view('pages.alumno.prematricula.show', compact('cursos', 'alumno', 'semestre'));
     }
+
+    /**
+     * @param Alumno $alumno
+     * @return bool
+     */
+    private function checkIfDatosCompletos(Alumno $alumno)
+    {
+        $validator = Validator::make($alumno->toArray(), [
+            'Direccion' => 'required',
+            'Telefono' => 'required',
+            'Email' => 'required|email'
+        ]);
+        $valido = true;
+        if ($validator->fails()) {
+            $valido = false;
+        }
+        if (!$alumno->Dni || $alumno->Dni == '        ') {
+            $valido = false;
+            return $valido;
+        }
+        return $valido;
+    }
 }
+
+/**
+ *   $grupo->map(function ($grupo) use ($curso, $semestre) {
+ * $grupo->horas = CargaLectiva::where('Escuela', $curso->escuela)->where('Curricula', $curso->curricula)
+ * ->where('Curso', $curso->curso)->where('Semestre', $semestre)
+ * ->where('Seccion', $grupo->seccion)->where('Grupo', $grupo->grupo)->pluck('Horario');
+ * $grupo->matriculados = Rendimiento::where('Escuela', $curso->escuela)->where('Curricula', $curso->curricula)
+ * ->where('Curso', $curso->curso)->where('Semestre', $semestre)->where('TipoAprobado', 'M')
+ * ->where('Seccion', $grupo->seccion)->count();
+ * $grupo->curso = $curso->nombre;
+ * return $grupo;
+ * });
+ */

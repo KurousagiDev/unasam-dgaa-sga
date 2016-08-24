@@ -14,7 +14,7 @@ class MatriculaRequest extends Request
     public function authorize()
     {
 
-        if (user()->administrador()){
+        if (user()->administrador()) {
             return true;
         }
         $alumno = $this->route('alumno');
@@ -26,6 +26,9 @@ class MatriculaRequest extends Request
         */
         if (guard() == 'admin') {
             return user()->escuelas->contains('id', $alumno->Escuela);
+        }
+        if (!in_array($alumno->escuela->facultad->id, [2,11])) {
+            return false;
         }
         if (guard() == 'alumno') {
             return user()->getId() == $alumno->getId();

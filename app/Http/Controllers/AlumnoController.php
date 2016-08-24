@@ -23,13 +23,13 @@ class AlumnoController extends Controller
      * Create a new controller instance.
      *
      */
-
     public function __construct()
     {
         if (guard() == 'admin') {
             $this->middleware('auth:admin');
         } else {
-            $this->middleware('auth:alumno', ['except' => ['index', 'create', 'store', 'destroy']]);
+            $this->middleware('auth:admin', ['only' => ['index', 'create', 'store', 'destroy']]);
+            $this->middleware('auth:alumno', ['only' => ['edit', 'update']]);
         }
     }
 
@@ -38,9 +38,30 @@ class AlumnoController extends Controller
      *
      * @return \Illuminate\Http\Response
      */
-    public function index()
+    public function index(Request $request)
     {
-        return view('pages.alumno.index');
+
+        $this->validate($request, [
+            'q' => 'min:4'
+        ]);
+
+        $criterio = $request->has('q') ? $request->get('q') : '';
+
+
+        if ($request->has('q')) {
+            DB::enableQueryLog();
+            $resultados = Alumno::select('alumno', 'NombreCompleto', 'Activo', 'Escuela')
+                ->where('alumno', 'LIKE', '%' . $criterio . '%')
+                ->orWhere('NombreCompleto', 'LIKE', '%' . $criterio . '%')->get();
+            $time = array_get(DB::getQueryLog(), '0.time');
+            DB::disableQueryLog();
+            $time = number_format(($time / 1000), 2);
+
+            $resultados->map(function ($resultado) {
+                return $resultado->nombre = $resultado->NombreCompleto;
+            });
+        }
+        return view('pages.alumno.index', compact('criterio', 'resultados', 'time'));
     }
 
     /**
@@ -164,7 +185,7 @@ class AlumnoController extends Controller
             abort(403);
         }
         $cursos = DB::connection('sqlsrv')->select('spIT_CAReporteCurricularIntegral ?,?,?', [$alumno->getId(), $alumno->Escuela, $alumno->Curricula]);
-        $semestre = Semestre::findOrFail(config('settings')->semestre);
+        //$semestre = Semestre::findOrFail(config('settings')->semestre);
 
         return PDF::loadView('pages.alumno.rci.show', compact('cursos', 'alumno', 'semestre'))->setOption('footer-center', 'P-[page]')->stream('RCI - ' . $alumno->getId() . '.pdf');
 

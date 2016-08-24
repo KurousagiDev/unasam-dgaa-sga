@@ -17,7 +17,7 @@ class Alumno extends Authenticatable
     protected $visible = [
         'id', 'NombreCompleto', 'Curricula', 'Escuela', 'escuelas', 'Direccion', 'notas', 'EP', 'EF',
         'nota_id', 'E', 'E1', 'E2', 'Dni', 'Telefono', 'Celular', 'Email', 'pago', 'alumno', 'aplazado',
-        'sustitutorio', 'variable', 'fotos', 'sustitorio', 'sustituibles', 'notas_sustituir'
+        'sustitutorio', 'variable', 'fotos', 'sustitorio', 'sustituibles', 'notas_sustituir', 'escuela'
     ];
 
     protected $fillable = [

@@ -14,9 +14,8 @@ class Rendimiento extends Model
     protected $casts = [
         'Encuesta' => 'boolean'
     ];
-
     protected $fillable = [
-        'Promedio', 'PromedioAntes', 'Aplazado', 'EsAplazado', 'ES', 'Observaciones'
+        'Alumno', 'Curso', 'Escuela', 'Curricula', 'Seccion', 'Grupo', 'UsuarioRegistro', 'Semestre', 'TipoAprobado', 'Vez', 'Promedio', 'PromedioAntes', 'Aplazado', 'EsAplazado', 'ES', 'Observaciones'
     ];
 
     /**
@@ -53,10 +52,10 @@ class Rendimiento extends Model
     }
 
 
- public function scopeCursosDesaprobadosAlumno($query, Alumno $alumno, $semestre)
+    public function scopeCursosDesaprobadosAlumno($query, Alumno $alumno, $semestre)
     {
         return $query->select('Escuela', 'Curricula', 'Curso')
             ->where('Alumno', $alumno->alumno)->where('TipoAprobado', 'M')
-            ->whereRaw("(Vez > 1 OR (Vez = 1 AND Promedio < 11 AND Semestre != '".$semestre."'))");
+            ->whereRaw("(Vez > 1 OR (Vez = 1 AND Promedio < 11 AND Semestre != '" . $semestre . "'))");
     }
 }
