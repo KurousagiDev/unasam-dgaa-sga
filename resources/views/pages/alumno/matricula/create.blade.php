@@ -25,7 +25,7 @@
                             </span>
                             <h4 class="panel-overlay-title">Matrícula desactivada</h4>
 
-                            <p>{{$alumno->razon_desactivado}}</p>
+                            <p>A{{$alumno->razon_desactivado}}</p>
                         </div>
                     </div>
                 @endunless
