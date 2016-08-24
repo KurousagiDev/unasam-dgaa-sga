@@ -79,7 +79,7 @@ new Vue({
             var min = 14;
             for (var curso in this.cursos) {
                 if (this.cursoDisponible(this.cursos[curso]) && this.cursos[curso].tipocurso == 'O') {
-                    if (this.cursos[curso].ciclo < min) {
+                    if (parseInt(this.cursos[curso].ciclo) < min) {
                         min = this.cursos[curso].ciclo;
                     }
                 }
