@@ -152,13 +152,10 @@ class MatriculaController extends Controller
      * @return \Illuminate\Http\Response
      * @internal param int $id
      */
-    public function show(Alumno $alumno, $semestre)
+    public function show(Alumno $alumno, $semestre, MatriculaRequest $request)
     {
         $semestre = Semestre::findOrFail($semestre);
 
-        if (user()->cannot('manage', [$alumno, guard()])) {
-            abort(403);
-        }
 
         $cursos = $alumno->rendimientos($semestre->Semestre)->get();
 
