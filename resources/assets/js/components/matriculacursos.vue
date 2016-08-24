@@ -90,7 +90,7 @@
                             'Directiva de implementaciòn 2016-1. Capitulo VII. Art 7.4 e');
                     return;
                 }
-                if (this.creditos + this.curso.curso.NumeroCreditos > this.getCreditosMaximos() && $type == 'store') {
+                if (this.creditos + parseInt(this.curso.numerocreditos) > this.getCreditosMaximos() && $type == 'store') {
                     this.notify('danger', 'No se puede matricular a más de ' + this.getCreditosMaximos() + ' creditos.' +
                             '<br> Directiva de implementaciòn 2016-0. Capitulo VII. Art 7.2');
                     return;
