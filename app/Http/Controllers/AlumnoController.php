@@ -29,7 +29,7 @@ class AlumnoController extends Controller
             $this->middleware('auth:admin');
         } else {
             $this->middleware('auth:admin', ['only' => ['index', 'create', 'store', 'destroy']]);
-            $this->middleware('auth:alumno', ['only' => ['edit', 'update']]);
+            $this->middleware('auth:alumno', ['only' => ['edit', 'update','rci','uploadPhoto']]);
         }
     }
 
