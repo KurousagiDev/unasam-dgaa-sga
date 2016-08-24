@@ -42,7 +42,6 @@ class MatriculaController extends Controller
     public function create(Alumno $alumno, MatriculaRequest $request)
     {
         if (guard() == 'alumno') {
-            return response(['message' => 'Sistema en mantenimiento'],403);
             $valido = $this->checkIfDatosCompletos($alumno);
             if (!$valido) {
                 return redirect(route('alumno.edit', $alumno))->with('error', 'Necesitas actualizar tu DNI y otros datos antes de poder matricularte');
@@ -93,8 +92,8 @@ class MatriculaController extends Controller
 
     public function store(Alumno $alumno, MatriculaRequest $request)
     {
-        if (guard() == 'alumno') {
-            return response(['message' => 'Sistema en mantenimiento'],403);
+        if (!$alumno->Activo) {
+            return response(['message' => 'Alumno Desactivado'],403);
         }
         if ($alumno->pago) {
             return response(['message' => 'No se pueden hacer cambios, la matrícula ya esta verificada'], 403);
