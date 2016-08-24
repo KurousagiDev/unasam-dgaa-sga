@@ -114,7 +114,6 @@
                                             <th>Ciclo</th>
                                             <th class="hidden-xs">Créditos</th>
                                             <th class="hidden-xs">Tipo</th>
-                                            <th class="hidden-xs">Vez real</th>
                                             <th class="hidden-xs">Vez</th>
                                             <th>Control</th>
                                         </tr>

@@ -17,7 +17,6 @@
         <td>{{ curso.ciclito}}</td>
         <td class="hidden-xs">{{ curso.numerocreditos}}</td>
         <td class="hidden-xs">{{ curso.tipocurso}}</td>
-        <td class="hidden-xs">{{ curso.vez}}</td>
         <td class="hidden-xs">{{ curso.veces}}</td>
         <td>
             <button v-if="estadoCurso.claseboton" class="btn btn-xs btn-{{estadoCurso.claseboton}}"
@@ -81,7 +80,7 @@
                             'Directiva de implementaciòn 2016-1. Capitulo VII. Art 7.4 c')
                 }
                 if (this.estados == 5) {
-                    if (this.curso.vez > 1) {
+                    if (this.curso.veces > 1) {
                         this.notify('warning', 'Debe matricularse primero a los cursos que desaprobó más veces.<br> ' +
                                 'Directiva de implementaciòn 2016-1. Capitulo VII. Art 7.4 d');
                         return;
@@ -105,7 +104,7 @@
                     'Alumno': this.alumno,
                     'Semestre': this.semestre,
                     'tipomatricula': this.tipomatricula,
-                    'Vez': this.curso.vez
+                    'Vez': this.curso.veces
                 }).then(function () {
                     self.curso.estoyMatriculado = self.curso.estoyMatriculado==1?'0':'1';
                 }).catch(function (response) {
@@ -139,7 +138,7 @@
                     return 4;
                 }
                 if (this.vezmaxima > 1) {
-                    if (this.curso.vez > 1) {
+                    if (this.curso.veces > 1) {
                         return 4;
                     }
                     else {

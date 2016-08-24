@@ -63,9 +63,8 @@
                     <th>Grupo</th>
                     <th>Curso</th>
                     <th>Ciclo</th>
-                    <th>Vez</th>
                     <th>Créditos</th>
-                    <th>Vez desap.</th>
+                    <th>Vez</th>
                     <th>Costo</th>
                 </tr>
                 </thead>
