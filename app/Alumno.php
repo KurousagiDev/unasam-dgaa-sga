@@ -187,8 +187,7 @@ class Alumno extends Authenticatable
         }
         return $this->hasMany('App\Rendimiento', 'Alumno')
             ->where('Escuela', $this->Escuela)
-            ->where('Curricula', $this->Curricula);
-
+            ->where('TipoAprobado', 'M');
     }
 
 
