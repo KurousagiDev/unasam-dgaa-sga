@@ -51,9 +51,11 @@
                 <div class="collapse-in panel-overlay-wrap">
                     <div class="panel-body">
                         <div class="row">
+                            @if($alumno->Activo)
                             <input type="hidden" value="{{$alumno}}" id="alumno">
                             <input type="hidden" value="{{$cursos}}" id="cursos">
                             <input type="hidden" value="{{$promedios}}" id="promedios">
+                            @endif
                             @unless (guard()=='alumno')
                                 @if ($alumno->Activo)
                                     <div class="col-md-4">
