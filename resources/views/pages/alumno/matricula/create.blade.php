@@ -24,7 +24,7 @@
                                 <i class="fa fa-remove fa-2x"></i>
                             </span>
                             <h4 class="panel-overlay-title">Matrícula desactivada</h4>
-
+                            {{dd($alumno)}}
                             <p>{{$alumno->razon_desactivado}} <br>
                                 {{$alumno->semestre_reincorporacion}}</p>
                         </div>
