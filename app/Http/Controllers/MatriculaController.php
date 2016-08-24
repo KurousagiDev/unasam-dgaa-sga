@@ -41,7 +41,7 @@ class MatriculaController extends Controller
      */
     public function create(Alumno $alumno, MatriculaRequest $request)
     {
-        dd($alumno);
+
         if (guard() == 'alumno') {
             $valido = $this->checkIfDatosCompletos($alumno);
             if (!$valido) {
