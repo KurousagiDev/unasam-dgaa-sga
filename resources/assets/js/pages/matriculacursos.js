@@ -88,7 +88,7 @@ new Vue({
         }
         ,
         vecesMaximas: function () {
-            var max = 1;
+            var max = 0;
             for (var curso in this.cursos) {
                 //&& this.cursos[curso].ciclo == this.cicloMinimo
                 if (this.cursoDisponible(this.cursos[curso])) {
