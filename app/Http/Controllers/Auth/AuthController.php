@@ -41,7 +41,6 @@ class AuthController extends Controller
     public function login(Request $request)
     {
         if ($request->get('tipoUsuario') == 1) {
-            return;
             $auth = auth()->guard('alumno');
             Session::put('guard', 'alumno');
             $usuario = Alumno::where('id', $request->get('usuario'))->where('password', $request->get('password'))->first();
