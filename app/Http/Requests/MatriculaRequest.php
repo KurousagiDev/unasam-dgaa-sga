@@ -25,7 +25,7 @@ class MatriculaRequest extends Request
         }
         */
         if (guard() == 'admin') {
-            return user()->escuelas->contains('id', $alumno->Escuela);
+            return user()->escuelas->contains('id', intval($alumno->Escuela));
         }
         if (!in_array($alumno->escuela->facultad->id, [2,11])) {
             return false;
