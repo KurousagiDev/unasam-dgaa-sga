@@ -87,7 +87,7 @@ class MatriculaController extends Controller
         $promedios = json_encode($promedios);
         $alumno = $alumno->load('escuela');
         $alumno->Nombre = utf8_encode($alumno->Nombre);
-        $alumno->NombreCompleto = utf8_encode($alumno->NombreCompleto);
+      //  $alumno->NombreCompleto = utf8_encode($alumno->NombreCompleto);
         $alumno->Direccion = utf8_encode($alumno->Direccion);
         return view('pages.alumno.matricula.create', compact('alumno', 'cursos', 'promedios'));
     }
