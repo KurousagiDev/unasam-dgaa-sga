@@ -69,8 +69,8 @@
                                     <a href="{{route('alumno.matricula.create', [$alumno])}}"
                                        class="btn btn-labeled btn-default btn-hover-info fa fa-edit">
                                         Matricularse
-                                   {{-- </a>
-                                @endif--}}
+                                    </a>
+                                {{--@endif--}}
                             @else
                                 <h3>Matrícula no habilitada</h3>
                                 <p>La matrícula no está habilitada, por favor revise su programación para este
