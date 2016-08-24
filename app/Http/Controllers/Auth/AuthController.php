@@ -34,6 +34,8 @@ class AuthController extends Controller
     }
 
     /**
+     *
+     *
      * Logea al usuario dependiendo de su tipo (Alumno, Administrador).
      *
      * @return \Illuminate\Http\RedirectResponse|\Illuminate\Routing\Redirector
