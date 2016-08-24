@@ -89,6 +89,7 @@ class MatriculaController extends Controller
         $alumno->Nombre = utf8_encode($alumno->Nombre);
         $alumno->NombreCompleto = $alumno->NombreCompleto;
         $alumno->Direccion = utf8_encode($alumno->Direccion);
+        $alumno->razon_desactivado =  $alumno->razon_desactivado;
         return view('pages.alumno.matricula.create', compact('alumno', 'cursos', 'promedios'));
     }
 
