@@ -116,7 +116,7 @@
                     @endif
                     <tr style="page-break-inside: avoid">
                         <td style="padding-bottom: 0px;padding-top: 0px;">{{$curso->curso}}</td>
-                        <td style="padding-bottom: 0px;padding-top: 0px;">{{$curso->nombre}}</td>
+                        <td style="padding-bottom: 0px;padding-top: 0px;">{{utf8_encode($curso->nombre)}}</td>
                         <td style="padding-bottom: 0px;padding-top: 0px;">{{$curso->tipocurso}}</td>
                         <td style="padding-bottom: 0px;padding-top: 0px;">{{$curso->numerocreditos}}</td>
                         <td style="padding-bottom: 0px;padding-top: 0px;">{{$curso->vez}}</td>
