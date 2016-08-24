@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Foto;
+use App\Http\Requests\MatriculaRequest;
 use App\Semestre;
 use Fenos\Notifynder\Facades\Notifynder;
 use Illuminate\Http\Request;
@@ -148,17 +149,13 @@ class AlumnoController extends Controller
 
     public function uploadPhoto(Alumno $alumno)
     {
-        if (user()->cannot('manage', [$alumno, guard()])) {
-            abort(403);
-        }
+
         return view('pages.alumno.photo')->withAlumno($alumno);
     }
 
     public function savePhoto(Alumno $alumno, Request $request)
     {
-        if (user()->cannot('manage', [$alumno, guard()])) {
-            abort(403);
-        }
+
         Storage::disk('fotos')->put($alumno->alumno . '.jpg', File::get($request->file('foto')));
         Session::put('message', 'Foto subida');
         Foto::updateOrCreate(['alumno_id' => $alumno->alumno, 'semestre' => config('settings')->semestre], [
@@ -179,11 +176,8 @@ class AlumnoController extends Controller
         return view('pages.alumno.notificacion')->withNotificacion($notificacion);
     }
 
-    public function rci(Alumno $alumno)
+    public function rci(Alumno $alumno, MatriculaRequest $request)
     {
-        if (user()->cannot('manage', [$alumno, guard()])) {
-            abort(403);
-        }
         $cursos = DB::connection('sqlsrv')->select('spIT_CAReporteCurricularIntegral ?,?,?', [$alumno->getId(), $alumno->Escuela, $alumno->Curricula]);
         //$semestre = Semestre::findOrFail(config('settings')->semestre);
 
