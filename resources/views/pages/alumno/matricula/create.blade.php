@@ -23,10 +23,9 @@
                             <span class="panel-overlay-icon text-dark">
                                 <i class="fa fa-remove fa-2x"></i>
                             </span>
-                            <h4 class="panel-overlay-title">Matrícula desactivada</h4>
-
-                            <p>{{$alumno->razon_desactivado}} <br>
-                                {{$alumno->semestre_reincorporacion}}</p>
+                            <h4 class="panel-overlay-title">{{$alumno->razon_desactivado}}</h4>
+                            <p>Matricula Desactivada
+                            </p>
                         </div>
                     </div>
                 @endunless
