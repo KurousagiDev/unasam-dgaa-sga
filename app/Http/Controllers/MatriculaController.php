@@ -53,6 +53,7 @@ class MatriculaController extends Controller
         // $horarios = Horario::all();
 
         $cursos->map(function ($curso) use ($semestre, $alumno) {
+            $curso->nombre = utf8_encode($curso->nombre);
             $grupo = collect(DB::connection('sqlsrv')->select('EXEC kw_secciones_programadas ?,?,?,?,?,?',
                 [$alumno->Sede, $alumno->Escuela, $alumno->Curricula, $curso->curso, $semestre, 'B']));
             $curso->veces = $alumno->rendimientos()->where('Promedio', '<', '11')
