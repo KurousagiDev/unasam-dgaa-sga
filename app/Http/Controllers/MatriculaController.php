@@ -41,6 +41,7 @@ class MatriculaController extends Controller
      */
     public function create(Alumno $alumno, MatriculaRequest $request)
     {
+        dd($alumno);
         if (guard() == 'alumno') {
             $valido = $this->checkIfDatosCompletos($alumno);
             if (!$valido) {
@@ -89,6 +90,7 @@ class MatriculaController extends Controller
         $alumno->Nombre = utf8_encode($alumno->Nombre);
         $alumno->NombreCompleto = $alumno->NombreCompleto;
         $alumno->Direccion = utf8_encode($alumno->Direccion);
+        $alumno->Observaciones = utf8_encode($alumno->Observaciones);
        // $alumno->razon_desactivado =  $alumno->razon_desactivado;
         return view('pages.alumno.matricula.create', compact('alumno', 'cursos', 'promedios'));
     }

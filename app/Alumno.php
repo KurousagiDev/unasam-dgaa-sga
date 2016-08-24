@@ -40,7 +40,7 @@ class Alumno extends Authenticatable
 
     public function escuela()
     {
-        return $this->belongsTo(\App\Escuela::class, 'Escuela');
+        return $this->belongsTo(Escuela::class, 'Escuela');
     }
 
     /**
