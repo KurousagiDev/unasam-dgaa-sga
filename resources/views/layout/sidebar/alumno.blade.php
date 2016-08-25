@@ -46,13 +46,14 @@
 
 
 <li class="list-header">Procesos</li>
-{{--Matricula--}}
+{{--Matricula
 <li>
     <a href="{{route('alumno.matricula.index',[user()])}}">
         <i class="fa fa-newspaper-o"></i>
         <span class="menu-title">Matricula</span>
     </a>
-</li>
+</li
+--}}
 {{--Horarios--}}
 <li>
     <a href="#">
@@ -61,14 +62,15 @@
     </a>
 </li>
 
-{{--Encuesta--}}
+
+{{--Encuesta
 <li>
     <a href="{{route('alumno.encuesta.index',[user()])}}">
         <i class="fa fa-check-circle-o"></i>
         <span class="menu-title">Encuesta estudiantil</span>
     </a>
 </li>
-
+--}}
 <li>
     <a href="#">
         <i class="fa fa-file-text-o"></i>

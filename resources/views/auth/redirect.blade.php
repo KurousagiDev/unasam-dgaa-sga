@@ -5,16 +5,15 @@
         <div class="panel media pad-all">
             <a href="/login">
                 <div class="media-left">
-
-									<span class="icon-wrap icon-wrap-sm icon-bar bg-mint">
+<span class="icon-wrap icon-wrap-sm icon-bar bg-mint">
 									<i class="fa fa-edit fa-2x"></i>
 									</span>
 
                 </div>
                 <div class="media-body">
-                    <p class="text-2x mar-no text-thin" style="color: #000000">SIGA Unasam</p>
+                    <p class="text-2x mar-no text-thin" style="color: #000000">Bienestar universitario</p>
 
-                    <p class="mar-no text-thin" style="color: #000000">Silabos, Fórmulas, Notas, Bienestar universitario, ...</p>
+                    <p class="mar-no text-thin" style="color: #000000">Fichas socioeconómicas</p>
                 </div>
             </a>
         </div>

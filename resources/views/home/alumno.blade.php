@@ -39,10 +39,10 @@
             </div>
         </div>
     </div>
-    <div class="col-md-5">
+    <div class="col-md-5">{{--
         <div class="row">
             @include('home.widgets._widget_mainlink', ['size' => 12, 'bg' => 'purple', 'icon' => 'fa-edit', 'text' => 'Matrícula ' . config('settings')->semestre, 'a' => route('alumno.matricula.create', user())])
-        </div>
+        </div>}--}}
         <div class="row">
             @include('home.widgets._widget_mainlink', ['size' => 12, 'bg' => 'mint', 'icon' => 'fa-file',
             'text' => 'Ficha socioeconómica', 'desc' => 'Para el comedor universitario', 'a' => route('alumno.ficha.create', user())])
