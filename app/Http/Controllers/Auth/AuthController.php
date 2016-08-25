@@ -40,6 +40,13 @@ class AuthController extends Controller
      *
      * @return \Illuminate\Http\RedirectResponse|\Illuminate\Routing\Redirector
      */
+
+    /**
+     *
+     * JIC
+     * @param Request $request
+     * @return Redirect
+     */
     public function login(Request $request)
     {
         if ($request->get('tipoUsuario') == 1) {
