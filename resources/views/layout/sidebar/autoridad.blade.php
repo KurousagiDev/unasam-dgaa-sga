@@ -11,7 +11,7 @@
         <a href="{{route('report.terceravez')}}">
             <i class="fa fa-briefcase"></i>
            <span class="menu-title">
-              <strong>Alumnos desaprobados por número de veces</strong>
+              <strong>Alumnos desaprobados por 2, 3, 4 veces</strong>
            </span>
         </a>
     </li>
@@ -21,7 +21,7 @@
         <a href="{{route('report.terceravez')}}">
             <i class="fa fa-briefcase"></i>
            <span class="menu-title">
-              <strong>Alumnos desaprobados por número de veces</strong>
+            <strong>Alumnos desaprobados por 2, 3, 4 veces</strong>
            </span>
         </a>
     </li>

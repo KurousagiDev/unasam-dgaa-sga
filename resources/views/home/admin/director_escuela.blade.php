@@ -1,7 +1,10 @@
-@include('home.widgets._widget_mainlink', ['size' => 4, 'bg' => 'mint', 'icon' => 'fa-briefcase', 'text' => 'Alumnos desaprobados por número de veces', 'a' => route('report.terceravez')])
-@include('home.widgets._widget_mainlink', ['size' => 4, 'bg' => 'purple', 'icon' => 'fa-book', 'text' => 'Docentes que subieron sus sílabos', 'a' => route('report.silabo', user()->escuelas->first())])
+@include('home.widgets._widget_mainlink', ['size' => 4, 'bg' => 'mint', 'icon' => 'fa-briefcase', 'text' => 'Alumnos desaprobados por 2, 3 y 4 veces', 'a' => route('report.terceravez')])
+@include('home.widgets._widget_mainlink', ['size' => 4, 'bg' => 'purple', 'icon' => 'fa-book', 'text' => 'Tercera vez con el mismo docente', 'a' => route('report.terceravez_mismodocente')])
+
+
 {{--
 @include('home.widgets._widget_mainlink', ['size' => 4, 'bg' => 'danger', 'icon' => 'fa-remove', 'text' => 'Docentes sin formulas o notas', 'a' => route('report.silabo', user()->escuelas->first())])
+@include('home.widgets._widget_mainlink', ['size' => 4, 'bg' => 'purple', 'icon' => 'fa-book', 'text' => 'Docentes que subieron sus sílabos', 'a' => route('report.silabo', user()->escuelas->first())])
 
 @include('home.widgets._widget_mainlink', ['size' => 4, 'bg' => 'primary', 'icon' => 'fa-table', 'text' => 'Malla curricular', 'a' => route('escuela.malla.edit', [
 user()->escuelas->first(), App\Curricula::where('Escuela', user()->escuelas()->first()->getId())->where('Vigente',1)->first()->Curricula

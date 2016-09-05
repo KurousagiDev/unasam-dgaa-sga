@@ -49,48 +49,53 @@
                             <input type="hidden" value="{{$semestres}}" id="semestres">
                             @unless (guard()=='alumno')
                                 @if ($alumno->Activo)
-                                    <div class="col-md-4">
-                                        <div class="form-group">
-                                            {{--<label class="control-label">Semestre:</label>
-                                            <select v-model="semestre" class="form-control">
-                                                <option v-for="semestre in semestres"
-                                                        selected>@{{ semestre.Semestre }}</option>
-                                            </select>--}}
+                                    @unless (user()->administrador())
+                                        <div class="col-md-4">
+                                            <div class="form-group">
+                                                {{--<label class="control-label">Semestre:</label>
+                                                <select v-model="semestre" class="form-control">
+                                                    <option v-for="semestre in semestres"
+                                                            selected>@{{ semestre.Semestre }}</option>
+                                                </select>--}}
+                                            </div>
                                         </div>
-                                    </div>
-                                    <div class="col-md-6">
-                                        <div class="form-group">
-                                            <label class="control-label">Tipo:
-                                                <p v-if="tipoMatricula == 'T'" class="text-danger">Recuerde que quitar
-                                                    la
-                                                    validación puede causar inconsistencias en el horario del alumno
-                                                </p>
-                                            </label><br>
-                                            <label class="form-radio form-icon btn btn-labeled btn-purple form-text active">
-                                                <input type="radio" v-model="tipoMatricula" name="tipoMatricula"
-                                                       value="P"
-                                                       checked="">
-                                                Normal
-                                            </label>
-                                            <label class="form-radio form-icon btn btn-labeled btn-purple form-text">
-                                                <input type="radio" v-model="tipoMatricula" name="tipoMatricula"
-                                                       value="T">
-                                                Quitar validación
-                                            </label>
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                <label class="control-label">Tipo:
+                                                    <p v-if="tipoMatricula == 'T'" class="text-danger">Recuerde que
+                                                        quitar
+                                                        la
+                                                        validación puede causar inconsistencias en el horario del alumno
+                                                    </p>
+                                                </label><br>
+                                                <label class="form-radio form-icon btn btn-labeled btn-purple form-text active">
+                                                    <input type="radio" v-model="tipoMatricula" name="tipoMatricula"
+                                                           value="P"
+                                                           checked="">
+                                                    Normal
+                                                </label>
+                                                <label class="form-radio form-icon btn btn-labeled btn-purple form-text">
+                                                    <input type="radio" v-model="tipoMatricula" name="tipoMatricula"
+                                                           value="T">
+                                                    Quitar validación
+                                                </label>
+                                            </div>
                                         </div>
-                                    </div>
-                                    <div class="col-md-2">{{--
+                                        <div class="col-md-2">{{--
                                     <label for="">&nbsp;</label><br>
                                     <button class="btn btn-primary btn-labeled fa fa-search" @click.prevent="change">
                                         Buscar
                                     </button>--}}
-                                    </div>
+                                        </div>
+                                    @endunless
                                 @endif
                             @endunless
                         </div>
                         <h3 class="text-danger">Estimado estudiante Santiaguino:</h3>
-                        <h4>Se le invoca realizar la <b><i>PREMATRICULA</i></b>, de manera consciente y bajo responsabilidad personal de preinscribirse a las materias que
-                        <b>espera matricularse y aprobar satisfactoriamente</b> en el semestre académico 2016-II</h4>
+                        <h4>Se le invoca realizar la <b><i>PREMATRICULA</i></b>, de manera consciente y bajo
+                            responsabilidad personal de preinscribirse a las materias que
+                            <b>espera matricularse y aprobar satisfactoriamente</b> en el semestre académico 2016-II
+                        </h4>
                         <datosgeneralesalumno :alumno='alumno' :semestre="semestre" :promedios="promedios">
                         </datosgeneralesalumno>
                         <hr>
@@ -139,6 +144,7 @@
                                 <i class="fa fa-check fa-2x"></i>
                             </span>
                             <h4 class="panel-overlay-title">No se pueden hacer cambios</h4>
+
                             <p>La matrícula del alumno ya está verificada</p>
                         </div>
                     </div>
