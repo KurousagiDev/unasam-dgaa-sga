@@ -38,6 +38,7 @@
                                 <th>Apellidos y Nombres</th>
                                 <th>Código del curso</th>
                                 <th>Curso</th>
+                                <th>Docente</th>
                                 <th>Veces</th>
                                 <th width="20%">Ver</th>
                             </tr>
@@ -48,6 +49,7 @@
                                 <td>@{{ alumno.nombres }}</td>
                                 <td>@{{ alumno.codigo_curso }}</td>
                                 <td>@{{ alumno.curso }}</td>
+                                <td>@{{ alumno.docente }}</td>
                                 <td>@{{ alumno.veces }}</td>
                                 <td>
                                     <div class="btn-group">
