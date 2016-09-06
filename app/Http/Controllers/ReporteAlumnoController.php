@@ -55,7 +55,7 @@ class ReporteAlumnoController extends Controller
             ->where('Curricula', $alumno->Curricula)->where('Escuela', $alumno->Escuela)
             ->where('Semestre', 'not like', '%-0')->distinct()->get();
 
-dd($matriculas);
+
         $cursosDesaprobadosTotal = Rendimiento::cursosDesaprobadosAlumno($alumno, config('settings')->semestre)->distinct()->get();
 
         $vecesDesaprobado = Rendimiento::cursosDesaprobadosAlumno($alumno, config('settings')->semestre)->where('Curricula', $alumno->Curricula)
