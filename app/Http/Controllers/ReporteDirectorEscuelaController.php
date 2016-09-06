@@ -20,6 +20,7 @@ class ReporteDirectorEscuelaController extends Controller
             array_map(function ($alumno) {
                 $alumno->nombres = utf8_encode($alumno->nombres);
                 $alumno->curso = utf8_encode($alumno->curso);
+                $alumno->docente = utf8_encode($alumno->docente);
                 return $alumno;
             }, $alumnos);
 
