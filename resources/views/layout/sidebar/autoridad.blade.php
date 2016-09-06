@@ -26,7 +26,7 @@
         </a>
     </li>
     <li id="mismodocente">
-        <a href="{{route('report.mismodocente')}}">
+        <a href="{{route('report.terceravez_mismodocente')}}">
             <i class="fa fa-briefcase"></i>
            <span class="menu-title">
             <strong>Alumnos por 3 o más veces con el mismo docente</strong>
