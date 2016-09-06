@@ -111,7 +111,7 @@ class ReporteEscuelaController extends Controller
      */
     private function getAlumnosDesaprobadosVeces($escuela, $veces)
     {
-        return DB::connection('sqlsrv')->select('EXEC kw_alumnos_numero_veces_20162 ?', [$veces]);
+        return DB::connection('sqlsrv')->select('EXEC kw_alumnos_numero_veces_20162 ?,?', [$veces, $escuela->getId()]);
     }
 
     /**
