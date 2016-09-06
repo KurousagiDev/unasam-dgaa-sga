@@ -52,7 +52,6 @@ class ReporteAlumnoController extends Controller
     public function cuartaMatricula(Alumno $alumno)
     {
         $matriculas = Rendimiento::select('Semestre')->where('Alumno', $alumno->alumno)->where('TipoAprobado', 'M')
-            ->where('Curricula', $alumno->Curricula)->where('Escuela', $alumno->Escuela)
             ->where('Semestre', 'not like', '%-0')->distinct()->get();
 
 
