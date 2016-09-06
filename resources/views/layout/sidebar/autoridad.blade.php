@@ -25,6 +25,14 @@
            </span>
         </a>
     </li>
+    <li id="mismodocente">
+        <a href="{{route('report.mismodocente')}}">
+            <i class="fa fa-briefcase"></i>
+           <span class="menu-title">
+            <strong>Alumnos por 3 o más veces con el mismo docente</strong>
+           </span>
+        </a>
+    </li>
     <li id="silabos_report">
         <a href="{{route('report.silabo', user()->escuelas->first())}}">
             <i class="fa fa-file-pdf-o"></i>
