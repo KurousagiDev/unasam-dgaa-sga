@@ -98,7 +98,7 @@
             },
             methods: {
                 getAlumnos: function () {
-                    this.$http.get('/desaprobados', {
+                    this.$http.get('/mismodocente', {
                         escuela: this.escuela,
                         veces: this.vez
                     }).then(function (response) {
