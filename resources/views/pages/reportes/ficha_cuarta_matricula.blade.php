@@ -201,7 +201,7 @@
                 </div>
             </div>
         </div>
-    </div>
+    </div>{{--
     <div class="row">
         <div class="col-xs-3">
             Porcentaje de
@@ -219,6 +219,7 @@
             </div>
         </div>
     </div>
+    --}}
     <div class="row">
         <div class="col-xs-3">
             <p>
