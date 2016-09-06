@@ -1,5 +1,5 @@
 @include('home.widgets._widget_mainlink', ['size' => 4, 'bg' => 'mint', 'icon' => 'fa-briefcase', 'text' => 'Alumnos desaprobados por 2, 3 y 4 veces', 'a' => route('report.terceravez')])
-@include('home.widgets._widget_mainlink', ['size' => 4, 'bg' => 'purple', 'icon' => 'fa-book', 'text' => 'Tercera vez con el mismo docente', 'a' => route('report.terceravez_mismodocente')])
+@include('home.widgets._widget_mainlink', ['size' => 4, 'bg' => 'purple', 'icon' => 'fa-book', 'text' => 'Tercera vez con el mismo docente', 'a' => route('report.terceravez_mismodocente' , user()->escuelas->first())])
 
 
 {{--
