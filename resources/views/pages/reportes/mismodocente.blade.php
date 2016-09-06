@@ -44,7 +44,7 @@
                             </tr>
                             </thead>
                             <tbody>
-                            <tr v-for="alumno in alumnos">
+                            <tr v-for="alumno in alumnos | orderBy 'nombres'">
                                 <td>@{{ alumno.alumno }}</td>
                                 <td>@{{ alumno.nombres }}</td>
                                 <td>@{{ alumno.codigo_curso }}</td>
