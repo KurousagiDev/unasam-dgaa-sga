@@ -41,7 +41,7 @@ class AlumnoController extends Controller
      */
     public function index(Request $request)
     {
-        dd($request->get('q'));
+
         $this->validate($request, [
             'q' => 'min:4'
         ]);
