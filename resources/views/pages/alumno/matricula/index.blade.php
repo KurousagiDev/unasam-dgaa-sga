@@ -55,11 +55,6 @@
                     <div class="col-md-6">
                         <div class="row">
                             @if (config('settings')->matricula)
-                                <h3>Matrícula Habilitada
-                                    <small>{{config('settings')->semestre}}</small>
-                                </h3>
-                                <p>Haga click en el botón debajo, para matricularse o modificar su matrícula
-                                    realizada.</p>
                                {{-- @if (in_array(config('settings')->semestre, $semestres->toArray()))
                                     <a class="btn btn-labeled btn-default btn-hover-purple fa fa-edit"
                                        href="{{route('alumno.matricula.edit', [$alumno, config('settings')->semestre])}}">
