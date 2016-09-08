@@ -15,7 +15,7 @@
             <h3>{{$escuela->nombre}}</h3>
             <div class="row">
                 <div class="col-md-6">
-                    <h4>Alternativas por curso</h4>
+                    <h4>Alternativas por materia similar en otras escuelas</h4>
                     <table class="table table-bordered table-condensed" style="font-size: 11px">
                         <thead>
                         <tr>
@@ -39,7 +39,7 @@
                 </div>
 
                 <div class="col-md-6">
-                    <h4>Alternativas por docente</h4>
+                    <h4>Alternativas por docentes que dictaron la materia en semestres anteriores</h4>
 
                     <table class="table table-bordered table-condensed" style="font-size: 11px">
                         <thead>

@@ -54,6 +54,7 @@ class AuthController extends Controller
             Session::put('guard', 'alumno');
             $usuario = Alumno::where('id', $request->get('usuario'))->where('password', $request->get('password'))->first();
         } elseif ($request->get('tipoUsuario') == 2) {
+            return;
             $auth = auth()->guard('docente');
             Session::put('guard', 'docente');
             $usuario = Trabajador::where('Dni', $request->get('usuario'))->where('Password', $request->get('password'))->first();

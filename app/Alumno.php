@@ -216,4 +216,6 @@ class Alumno extends Authenticatable
         return $this->alumno;
     }
 
+
+
 }
