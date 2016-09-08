@@ -56,7 +56,7 @@
 --}}
 {{--Horarios--}}
 <li>
-    <a href="{{route('alumno.matricula.create', user())}}">
+    <a href="{{route('alumno.matricula.index', user())}}">
         <i class="fa fa-calendar"></i>
         <span class="menu-title">Horarios</span>
     </a>

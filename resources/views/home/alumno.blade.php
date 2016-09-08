@@ -41,7 +41,7 @@
     </div>
     <div class="col-md-5">
         <div class="row">
-            @include('home.widgets._widget_mainlink', ['size' => 12, 'bg' => 'purple', 'icon' => 'fa-edit', 'text' => 'Matrícula ' . config('settings')->semestre, 'a' => route('alumno.matricula.create', user())])
+            @include('home.widgets._widget_mainlink', ['size' => 12, 'bg' => 'purple', 'icon' => 'fa-edit', 'text' => 'Matrícula ' . config('settings')->semestre, 'a' => route('alumno.matricula.index', user())])
         </div>
         <div class="row">
             @include('home.widgets._widget_mainlink', ['size' => 12, 'bg' => 'mint', 'icon' => 'fa-file',
