@@ -162,7 +162,7 @@ class MatriculaController extends Controller
         $semestre = Semestre::findOrFail($semestre);
 
 
-        $cursos = $alumno->rendimientos($semestre->Semestre)->get();
+        $cursos = $alumno->rendimientosSinCurricula($semestre->Semestre)->get();
 
         $cursos->map(function ($curso) use ($alumno, $semestre) {
             $curso->veces = $alumno->rendimientosSinCurricula()->where('Promedio', '<', '11')
