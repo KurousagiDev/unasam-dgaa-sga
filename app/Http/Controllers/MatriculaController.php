@@ -28,7 +28,7 @@ class MatriculaController extends Controller
      */
     public function index(Alumno $alumno, MatriculaRequest $request)
     {
-        $semestres = $alumno->rendimientos()->select('Semestre')->distinct()->lists('Semestre');
+        $semestres = $alumno->rendimientosSinCurricula()->where('TipoAprobado', 'M')->select('Semestre')->distinct()->lists('Semestre');
         $ciclos = Ciclo::whereBetween('Valor', [1, 12])->orderBy('Valor')->get();
         return view('pages.alumno.matricula.index', compact('semestres', 'alumno', 'ciclos'));
     }
