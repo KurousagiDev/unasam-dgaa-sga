@@ -55,7 +55,7 @@
                                 {{--@can ('manage', $resultado)--}}
                                 <tr>
                                     <td>{{$resultado->alumno}}</td>
-                                    <td>{{$resultado->nombre}}</td>
+                                    <td>{{$resultado->NombreCompleto}}</td>
                                     <td>{{$resultado->escuela->nombre}}</td>
                                     <td>{{$resultado->Activo?'Sí':'No'}}</td>
                                     <td>
