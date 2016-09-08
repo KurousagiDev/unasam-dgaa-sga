@@ -28,7 +28,7 @@ class MatriculaController extends Controller
      */
     public function index(Alumno $alumno, MatriculaRequest $request)
     {
-        $semestres = $alumno->rendimientos()->where('TipoAprobado', 'M')->select('Semestre')->distinct()->lists('Semestre');
+        $semestres = $alumno->rendimientos()->select('Semestre')->distinct()->lists('Semestre');
         $ciclos = Ciclo::whereBetween('Valor', [1, 12])->orderBy('Valor')->get();
         return view('pages.alumno.matricula.index', compact('semestres', 'alumno', 'ciclos'));
     }
@@ -43,6 +43,7 @@ class MatriculaController extends Controller
     {
 
         if (guard() == 'alumno') {
+            return back();
             $valido = $this->checkIfDatosCompletos($alumno);
             if (!$valido) {
                 return redirect(route('alumno.edit', $alumno))->with('error', 'Necesitas actualizar tu DNI y otros datos antes de poder matricularte');
@@ -98,6 +99,10 @@ class MatriculaController extends Controller
 
     public function store(Alumno $alumno, MatriculaRequest $request)
     {
+        if (guard() == 'alumno') {
+            return back();
+        }
+
         if (!$alumno->Activo) {
             return response(['message' => 'Alumno Desactivado'],403);
         }
