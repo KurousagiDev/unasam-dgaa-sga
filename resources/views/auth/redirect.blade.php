@@ -11,9 +11,9 @@
 
                 </div>
                 <div class="media-body">
-                    <p class="text-2x mar-no text-thin" style="color: #000000">Bienestar universitario</p>
+                    <p class="text-2x mar-no text-thin" style="color: #000000">SIGA UNASAM</p>
 
-                    <p class="mar-no text-thin" style="color: #000000">Fichas socioeconómicas</p>
+                    <p class="mar-no text-thin" style="color: #000000">Silabos, formulas, notas, bienestar universtario...</p>
                 </div>
             </a>
         </div>
