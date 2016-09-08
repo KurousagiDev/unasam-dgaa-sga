@@ -84,7 +84,7 @@
 @section('containerclass','aside-in aside-bright')
 @section('aside')
     <p class="pad-hor mar-top text-semibold text-main">
-        <span class="pull-right badge badge-warning">{{$escuelas->count()}}</span>Departamentos Academicos
+        <span class="pull-right badge badge-warning">{{$escuelas->count()}}</span>Escuelas
     </p>
     <!--Family-->
     <div class="list-group bg-trans">

@@ -1,7 +1,11 @@
-@include('home.widgets._widget_mainlink', ['size' => 4, 'bg' => 'mint', 'icon' => 'fa-briefcase', 'text' => 'Alumnos desaprobados por 2, 3 y 4 veces', 'a' => route('report.terceravez')])
-@include('home.widgets._widget_mainlink', ['size' => 4, 'bg' => 'purple', 'icon' => 'fa-book', 'text' => 'Tercera vez con el mismo docente', 'a' => route('report.terceravez_mismodocente')])
-
-
+<div class="row">
+    @include('home.widgets._widget_mainlink', ['size' => 4, 'bg' => 'mint', 'icon' => 'fa-briefcase', 'text' => 'Alumnos desaprobados por 2, 3 y 4 veces', 'a' => route('report.terceravez')])
+    @include('home.widgets._widget_mainlink', ['size' => 4, 'bg' => 'purple', 'icon' => 'fa-book', 'text' => 'Tercera vez con el mismo docente', 'a' => route('report.terceravez_mismodocente')])
+</div>
+<div class="row">
+    @include('home.widgets._widget_mainlink', ['size' => 8, 'bg' => 'danger', 'icon' => 'fa-group',
+    'text' => 'Alternativas de docentes', 'desc' => 'Para alumnos que han llevado un mismo curso por 3 veces con el mismo docente', 'a' => route('escuela.report.alternativas_mismodocente', user()->escuelas->first())])
+</div>
 {{--
 @include('home.widgets._widget_mainlink', ['size' => 4, 'bg' => 'danger', 'icon' => 'fa-remove', 'text' => 'Docentes sin formulas o notas', 'a' => route('report.silabo', user()->escuelas->first())])
 @include('home.widgets._widget_mainlink', ['size' => 4, 'bg' => 'purple', 'icon' => 'fa-book', 'text' => 'Docentes que subieron sus sílabos', 'a' => route('report.silabo', user()->escuelas->first())])
@@ -11,5 +15,6 @@ user()->escuelas->first(), App\Curricula::where('Escuela', user()->escuelas()->f
 ])])
 
 @include('home.widgets._widget_mainlink', ['size' => 4, 'bg' => 'warning', 'icon' => 'fa-cubes', 'text' => 'Proyección de matrícula', 'a' => route('escuela.matricula.proyeccion', user()->escuelas->first())])
---}}
+
 @include('home.widgets._widget_mainlink', ['size' => 8, 'bg' => 'danger', 'icon' => 'fa-search', 'text' => 'Búsqueda de alumnos para matrícula', 'a' => route('alumno.index')])
+--}}

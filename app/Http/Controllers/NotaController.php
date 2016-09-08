@@ -165,10 +165,10 @@ class NotaController extends Controller
         $pdf->loadView('pages.nota.show2', compact('notas', 'curso', 'escuela', 'curso_programado', 'variables', 'trabajador'))->setPaper('a4')->setOrientation('landscape');
         $filename = 'Notas - ' . $curso->Nombre . '.pdf';
         if ($request->has('save')) {
-            $pdf->save('res/actas/'. $curso_programado . '-' . $curso_programado->acta->codigo . '.pdf', true);
+            $pdf->save('res/actas/' . $curso_programado . '-' . $curso_programado->acta->codigo . '.pdf', true);
             return response(['Correcto'], 200);
         }
-       // return view('pages.nota.show2', compact('notas', 'curso', 'escuela', 'curso_programado', 'variables',  'trabajador'));
+        // return view('pages.nota.show2', compact('notas', 'curso', 'escuela', 'curso_programado', 'variables',  'trabajador'));
 
         return $pdf->stream($filename);
     }
@@ -343,7 +343,7 @@ class NotaController extends Controller
                     if ($nota) {
                         if ($vars->whereLoose('id', $variable['id'])->first()->modificable_hasta->isFuture() || $nota->modificable) {
                             $nota->update([
-                                'valor' => $variable['valor']
+                                'valor' => $variable['valor'] != '' ? $variable['valor'] : '21'
                             ]);
                             array_push($ids, $variable['id']);
                         }
@@ -356,12 +356,10 @@ class NotaController extends Controller
                     if ($vars->whereLoose('id', $nota['id'])->first()->modificable_hasta->isFuture() || $detalle->modificable) {
                         if ($detalle) {
                             $detalle->update([
-                                'valor' => isset($nota['valor']) ? $nota['valor'] : 21
+                                'valor' => $nota['valor'] != '' ? $nota['valor'] : '21'
                             ]);
                             array_push($ids, $nota['id']);
                         }
-
-
                     }
                 }
             }
@@ -433,13 +431,13 @@ class NotaController extends Controller
         $pdf->loadView('pages.nota.show3', compact('notas', 'curso', 'escuela', 'curso_programado', 'variables', 'trabajador'))->setPaper('a4')->setOrientation('landscape');
         $filename = 'Notas - ' . $curso->Nombre . '.pdf';
         if ($request->has('save')) {
-            $pdf->save('res/actas/'. $curso_programado . '-' . $curso_programado->acta->codigo . '.pdf', true);
+            $pdf->save('res/actas/' . $curso_programado . '-' . $curso_programado->acta->codigo . '.pdf', true);
             return response(['Correcto'], 200);
         }
 
-     //   $correcto = $request->get('correcto');
-       // dd($correcto);
-        return view('pages.nota.show3', compact('notas', 'curso', 'escuela', 'curso_programado', 'variables',  'trabajador', 'correcto'));
+        //   $correcto = $request->get('correcto');
+        // dd($correcto);
+        return view('pages.nota.show3', compact('notas', 'curso', 'escuela', 'curso_programado', 'variables', 'trabajador', 'correcto'));
 
         return $pdf->stream($filename);
     }

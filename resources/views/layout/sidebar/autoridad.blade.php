@@ -33,6 +33,15 @@
            </span>
         </a>
     </li>
+    <li id="alternativas_mismodocente">
+        <a href="{{route('escuela.report.alternativas_mismodocente', user()->escuelas->first())}}">
+            <i class="fa fa-briefcase"></i>
+           <span class="menu-title">
+            <strong>Alternativas docentes</strong>
+           </span>
+        </a>
+    </li>
+    {{--
     <li id="silabos_report">
         <a href="{{route('report.silabo', user()->escuelas->first())}}">
             <i class="fa fa-file-pdf-o"></i>
@@ -59,6 +68,7 @@
            </span>
         </a>
     </li>
+    --}}
 @endif
 @if (user()->nivel == 2)
     <li id="tercera">

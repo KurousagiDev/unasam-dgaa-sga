@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Escuela;
 use Illuminate\Http\Request;
 use DB;
 
@@ -9,10 +10,10 @@ use App\Http\Requests;
 
 class ReporteDirectorEscuelaController extends Controller
 {
-    public function mismoDocente (Request $request)
+    public function mismoDocente(Request $request)
     {
         if ($request->wantsJson() || $request->ajax()) {
-          //  $veces = $request->has('veces') ? $request->get('veces') : 3;
+            //  $veces = $request->has('veces') ? $request->get('veces') : 3;
             $escuela = $request->has('escuela') ? $request->get('escuela') : '25';
 
             $alumnos = $this->getAlumnosVeces($escuela);
@@ -35,11 +36,20 @@ class ReporteDirectorEscuelaController extends Controller
      * Devuela la lista de alumnos que desaprobaron cursos un número de veces
      *
      * @param $escuela
-     * @param $veces
      * @return mixed
+     * @internal param $veces
      */
     private function getAlumnosVeces($escuela)
     {
-        return DB::connection('sqlsrv')->select('EXEC kw_alumnos_mismo_docente_20162 ?', [sprintf('%02d', $escuela)]);
+        return DB::connection('sqlsrv')->select('EXEC kw_alumnos_mismo_docente_alternativas ?', [sprintf('%02d', $escuela)]);
+    }
+
+    public function  alternativasMismoDocente(Escuela $escuela)
+    {
+        $alternativas_curso = collect(DB::connection('sqlsrv')->select('EXEC kw_alumnos_mismo_alternativas_curso ?', [$escuela->getId()]));
+        $alternativas_docente = collect(DB::connection('sqlsrv')->select('EXEC kw_alumnos_mismo_alternativas_docente ?', [$escuela->getId()]));
+        $escuelas = user()->escuelas()->orderBy('Nombre', 'Asc')->get();
+        return view('pages.director_escuela.alternativas_mismodocente.create',
+            compact('alternativas_curso', 'alternativas_docente', 'escuelas','escuela'));
     }
 }
