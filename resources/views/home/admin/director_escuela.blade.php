@@ -4,7 +4,7 @@
 </div>
 <div class="row">
     @include('home.widgets._widget_mainlink', ['size' => 8, 'bg' => 'danger', 'icon' => 'fa-group',
-    'text' => 'Alternativas de docentes', 'desc' => 'Para alumnos que han llevado un mismo curso por 3 veces con el mismo docente', 'a' => route('escuela.report.alternativas_mismodocente', user()->escuelas->first())])
+    'text' => 'Alternativas de docentes', 'desc' => 'Para alumnos que han llevado una misma materia por 3 veces con el mismo docente', 'a' => route('escuela.report.alternativas_mismodocente', user()->escuelas->first())])
 </div>
 {{--
 @include('home.widgets._widget_mainlink', ['size' => 4, 'bg' => 'danger', 'icon' => 'fa-remove', 'text' => 'Docentes sin formulas o notas', 'a' => route('report.silabo', user()->escuelas->first())])
@@ -15,7 +15,8 @@ user()->escuelas->first(), App\Curricula::where('Escuela', user()->escuelas()->f
 ])])
 
 @include('home.widgets._widget_mainlink', ['size' => 4, 'bg' => 'warning', 'icon' => 'fa-cubes', 'text' => 'Proyección de matrícula', 'a' => route('escuela.matricula.proyeccion', user()->escuelas->first())])
---}}
+
 <div class="row">
 @include('home.widgets._widget_mainlink', ['size' => 8, 'bg' => 'danger', 'icon' => 'fa-search', 'text' => 'Búsqueda de alumnos para matrícula', 'a' => route('alumno.index')])
 </div>
+--}}
