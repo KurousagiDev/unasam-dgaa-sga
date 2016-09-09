@@ -56,4 +56,11 @@ class HorarioController extends Controller
         return PDF::loadView('pages.horario.show', compact('semestre', 'secciones', 'escuela', 'ciclos'))
             ->setOption('footer-center', 'P-[page]')->stream('Horario - ' . $escuela->abreviatura . ' - ' . $ciclo . '.pdf');
     }
+
+    public function index(Escuela $escuela)
+    {
+        $ciclos = Ciclo::whereBetween('Valor', [1, 12])->orderBy('Valor')->get();
+        $semestres = Semestre::all();
+        return view('pages.horario.index', compact('escuela', 'ciclos', 'semestres'));
+    }
 }
