@@ -8,6 +8,7 @@ use App\Formula;
 use App\Trabajador;
 use App\Silabo;
 use DB;
+use PDF;
 use Illuminate\Http\Request;
 
 use App\Http\Requests;
