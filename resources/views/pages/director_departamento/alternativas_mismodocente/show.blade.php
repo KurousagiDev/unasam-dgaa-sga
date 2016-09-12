@@ -67,9 +67,9 @@
                     @foreach($alternativas_curso as $curso)
                         <tr  style="page-break-inside: avoid">
                             <td>{{ $curso->curso }}</td>
-                            <td>{{ utf8_encode($curso->nombre_curso) }}</td>
+                            <td>{{ $curso->nombre_curso }}</td>
                             <td>{{ $curso->departamento }}</td>
-                            <td>{{ utf8_encode($curso->docente) }}</td>
+                            <td>{{ $curso->docente }}</td>
                             <td>{{ $curso->semestre }}</td>
                         </tr>
                     @endforeach
@@ -94,9 +94,9 @@
                     @foreach($alternativas_docente as $curso)
                         <tr  style="page-break-inside: avoid">
                             <td>{{ $curso->curso }}</td>
-                            <td>{{ utf8_encode($curso->nombre_curso) }}</td>
+                            <td>{{ $curso->nombre_curso }}</td>
                             <td>{{ $curso->departamento }}</td>
-                            <td>{{ utf8_encode($curso->docente) }}</td>
+                            <td>{{ $curso->docente }}</td>
                             <td>{{ $curso->semestre }}</td>
                         </tr>
                     @endforeach
