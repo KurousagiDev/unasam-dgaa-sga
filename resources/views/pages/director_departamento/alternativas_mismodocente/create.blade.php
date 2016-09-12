@@ -12,8 +12,9 @@
             </h3>
         </div>
         <div class="panel-body">
-            <h3>{{$departamento->nombre}}</h3>
-
+            <h3>{{$departamento->nombre}} <a href="./" class="btn btn-labeled btn-mint fa fa-print" target="_blank">Imprimir</a>
+            </h3>
+            <hr>
             <div class="row">
                 <div class="col-md-6">
                     <h4>Alternativas por materia similar en otras departamentos</h4>
