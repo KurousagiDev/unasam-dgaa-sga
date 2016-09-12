@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Escuela;
 use Illuminate\Http\Request;
 use DB;
+use PDF;
 
 use App\Http\Requests;
 
@@ -63,4 +64,16 @@ class ReporteDirectorEscuelaController extends Controller
         return view('pages.director_escuela.alternativas_mismodocente.create',
             compact('alternativas_curso', 'alternativas_docente', 'escuelas', 'escuela'));
     }
+
+    public function riesgoAcademico(Escuela $escuela, Request $request)
+    {
+        $criterio_ordenar = $request->has('criterio') ? $request->get('criterio') : 'nombres';
+        $alumnos = collect(DB::connection('sqlsrv')->select('EXEC kw_alumnos_numero_veces_reporte ?', [$escuela->getId()]));
+        $alumnos = $alumnos->sortBy($criterio_ordenar);
+        $semestre = config('settings')->semestre;
+        return PDF::loadView('pages.director_escuela.riesgo_academico.show',
+            compact('alumnos', 'escuela', 'semestre'))->setOption('footer-center', 'P-[page]')
+            ->stream('Alumnos en riesgo académico - ' . $semestre . '.pdf');
+    }
+
 }

@@ -16,7 +16,7 @@
             <div class="row">
                 <div class="col-md-6">
                     <h4>Alternativas por materia similar en otras escuelas</h4>
-                    <table class="table table-bordered table-condensed" style="font-size: 11px">
+                    <table class="table table-bordered table-condensed" style="font-size: 11px" id="table_aternativa_curso">
                         <thead>
                         <tr>
                             <th width="12%">Código</th>
@@ -41,7 +41,7 @@
                 <div class="col-md-6">
                     <h4>Alternativas por docentes que dictaron la materia en semestres anteriores</h4>
 
-                    <table class="table table-bordered table-condensed" style="font-size: 11px">
+                    <table class="table table-bordered table-condensed" style="font-size: 11px" id="table_aternativa_docente">
                         <thead>
                         <tr>
                             <th width="12%">Código</th>
@@ -113,7 +113,18 @@
                 alternativas_docente.remove();
 
                 Vue.nextTick(function () {
-                    $("#table_proyeccion").DataTable();
+                    $("#table_aternativa_curso").DataTable({
+                        dom: 'Bfrtip',
+                        buttons: [
+                            'excelHtml5'
+                        ]
+                    });
+                    $("#table_aternativa_docente").DataTable({
+                        dom: 'Bfrtip',
+                        buttons: [
+                            'excelHtml5'
+                        ]
+                    });
                 });
             },
             methods: {

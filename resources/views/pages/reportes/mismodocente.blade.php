@@ -31,7 +31,8 @@
                 </div>
                 <div class="row">
                     <div class="col-md-12">
-                        <table class="table table-bordered table-striped table-condensed" v-if="alumnos.length > 0">
+                        <table id="table_mismo_docente" class="table table-bordered table-striped table-condensed"
+                               v-if="alumnos.length > 0">
                             <thead>
                             <tr>
                                 <th>Código del alumno</th>
@@ -62,9 +63,11 @@
                                         <ul class="dropdown-menu">
                                             <li><a :href="'/alumno/'+alumno.alumno+'/ficha'">Ficha
                                                     Socioeconómica</a></li>
-                                            <li><a :href="'/alumno/'+alumno.alumno+'/notas/2016-1'">Boleta de notas</a></li>
+                                            <li><a :href="'/alumno/'+alumno.alumno+'/notas/2016-1'">Boleta de notas</a>
+                                            </li>
                                             <li class="divider"></li>
-                                            <li><a :href="'/alumno/'+alumno.alumno+'/matricula/create'">Pre Matricula</a></li>
+                                            <li><a :href="'/alumno/'+alumno.alumno+'/matricula/create'">Pre
+                                                    Matricula</a></li>
                                         </ul>
                                     </div>
 
@@ -80,7 +83,12 @@
         </div>
     </div>
 @endsection
+@section('css')
+    <link rel="stylesheet" href="{{asset('css/plugins/datatables.css')}}">
+@endsection
 @section('js')
+    <script src="{{asset('js/plugins/datatables.js')}}"></script>
+
     <script>
         new Vue({
             el: '#app',
@@ -100,12 +108,21 @@
             },
             methods: {
                 getAlumnos: function () {
+                    $("#table_mismo_docente").DataTable().destroy();
                     this.$http.get('/mismodocente', {
                         escuela: this.escuela,
                         veces: this.vez
                     }).then(function (response) {
                         this.alumnos = response.data.alumnos;
                         this.consultado = true;
+                        Vue.nextTick(function () {
+                            $("#table_mismo_docente").DataTable({
+                                dom: 'Bfrtip',
+                                buttons: [
+                                    'excelHtml5'
+                                ]
+                            });
+                        });
                     });
                 }
             }

@@ -137,14 +137,6 @@ Route::group(['middleware' => ['web', 'auth:admin']], function () {
     Route::resource('user', 'UserController');
 });
 
-/**
- * Directores de Departamento
- */
-
-Route::group(['middleware' => ['web', 'auth:admin']], function () {
-    Route::get('departamento/{departamentoacademico}/formula', 'ReporteDirectorDepartamentoController@formula')->name('director_departamento.formula');
-    Route::resource('revisionformula', 'RevisionFormulaController');
-});
 
 /**
  * Manual
@@ -181,10 +173,21 @@ Route::group(['middleware' => ['web', 'auth:admin']], function () {
 Route::group(['middleware' => ['web', 'director_escuela']], function () {
     Route::resource('escuela.malla', 'MallaController');
     //Route::get('escuela/{escuela}/matricula/proyeccion', 'ResumenMatriculaController@proyeccion')->name('escuela.matricula.proyeccion');
-    Route::post('escuela/{escuela}/matricula/proyeccion', 'ResumenMatriculaController@store')->name('escuela.matricula.proyeccion.store');
+    //Route::post('escuela/{escuela}/matricula/proyeccion', 'ResumenMatriculaController@store')->name('escuela.matricula.proyeccion.store');
     Route::resource('resolucion', 'ResolucionController');
+    Route::get('escuela/{escuela}/riesgoacademico', 'ReporteDirectorEscuelaController@riesgoAcademico')->name('escuela.report.riesgoacademico');
     Route::get('mismodocente', 'ReporteDirectorEscuelaController@mismoDocente')->name('report.terceravez_mismodocente');
     Route::get('escuela/{escuela}/mismodocente/alternativas', 'ReporteDirectorEscuelaController@alternativasMismoDocente')->name('escuela.report.alternativas_mismodocente');
 });
 
 
+/**
+ * Directores de Departamento
+ */
+
+Route::group(['middleware' => ['web', 'auth:admin']], function () {
+    Route::get('departamento/{departamentoacademico}/formula', 'ReporteDirectorDepartamentoController@formula')->name('director_departamento.formula');
+    Route::resource('revisionformula', 'RevisionFormulaController');
+    Route::get('departamento/{departamentoacademico}/mismodocente/alternativas', 'ReporteDirectorDepartamentoController@alternativasMismoDocente')->name('departamento.report.alternativas_mismodocente');
+
+});

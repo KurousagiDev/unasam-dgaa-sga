@@ -13,27 +13,45 @@
             </div>
             <div class="panel-body">
                 <div class="row">
-                    <div class="col-md-6">
-                        <div class="form-group">
-                            <input type="hidden" id="escuelas" value="{{$escuelas}}">
-                            <label for="escuela" class="control-label">Escuela: </label>
-                            <select class="form-control" id="escuela" v-model="escuela">
-                                <option :value="escuela.id"
-                                        v-for="(index, escuela) in escuelas | orderBy 'nombre'">@{{ escuela.nombre }}</option>
+                    <form :action="'/escuela/'+escuela+'/riesgoacademico'" method="get" target="_blank">
+                        <div class="col-md-4">
+                            <div class="form-group">
+                                <input type="hidden" id="escuelas" value="{{$escuelas}}">
+                                <label for="escuela" class="control-label">Escuela: </label>
+                                <select class="form-control" id="escuela" v-model="escuela">
+                                    <option :value="escuela.id"
+                                            v-for="(index, escuela) in escuelas | orderBy 'nombre'">@{{ escuela.nombre }}</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-md-2">
+                            <label for="veces" class="control-label">Número de veces</label>
+                            <select class="form-control" id="veces" v-model="vez">
+                                <option :value="vez" v-for="vez in veces">@{{ vez }}</option>
                             </select>
                         </div>
-                    </div>
-                    <div class="col-md-4">
-                        <label for="veces" class="control-label">Número de veces</label>
-                        <select class="form-control" id="veces" v-model="vez">
-                            <option :value="vez" v-for="vez in veces">@{{ vez }}</option>
-                        </select>
-                    </div>
-                    <div class="col-md-2">
-                        <label>&nbsp;</label><br>
-                        <button class="btn btn-primary btn-labeled fa fa-search" v-on:click="getAlumnos()">Buscar
-                        </button>
-                    </div>
+                        <div class="col-md-2">
+                            <label>&nbsp;</label><br>
+                            <button class="btn btn-primary btn-labeled fa fa-search" v-on:click.prevent="getAlumnos()">
+                                Buscar
+                            </button>
+                        </div>
+                        <div class="col-md-2">
+                            <div class="form-group">
+                                <label for="criterio_sv" class="control-label">Ordenar por:</label>
+                                <select class="form-control" id="criterio_sv_sv" name="criterio">
+                                    <option value="curso">Curso</option>
+                                    <option value="nombres">Alumno</option>
+                                    <option value="veces">Veces</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-md-2">
+                            <label>&nbsp;</label><br>
+                            <button class="btn btn-mint btn-labeled fa fa-print">Imprimir
+                            </button>
+                        </div>
+                    </form>
                 </div>
                 <div class="row">
                     <div class="col-md-12">
@@ -66,9 +84,11 @@
                                         <ul class="dropdown-menu">
                                             <li><a :href="'/alumno/'+alumno.alumno+'/ficha'">Ficha
                                                     Socioeconómica</a></li>
-                                            <li><a :href="'/alumno/'+alumno.alumno+'/notas/2016-1'">Boleta de notas</a></li>
+                                            <li><a :href="'/alumno/'+alumno.alumno+'/notas/2016-1'">Boleta de notas</a>
+                                            </li>
                                             <li class="divider"></li>
-                                            <li><a :href="'/alumno/'+alumno.alumno+'/matricula/create'">Pre Matricula</a></li>
+                                            <li><a :href="'/alumno/'+alumno.alumno+'/matricula/create'">Pre
+                                                    Matricula</a></li>
                                         </ul>
                                     </div>
 
