@@ -50,7 +50,7 @@
         <div class="row">
             <h3></h3>
         </div>
-        <div class="row">
+        <div class="row"  style="page-break-inside: avoid">
             @if ($alternativas_curso->count() > 0)
                 <h3>Alternativas por materia similar en otras departamentos</h3>
                 <table class="table table-bordered table-condensed">
@@ -65,7 +65,7 @@
                     </thead>
                     <tbody>
                     @foreach($alternativas_curso as $curso)
-                        <tr>
+                        <tr  style="page-break-inside: avoid">
                             <td>{{ $curso->curso }}</td>
                             <td>{{ utf8_encode($curso->nombre_curso) }}</td>
                             <td>{{ $curso->departamento }}</td>
@@ -77,7 +77,7 @@
                 </table>
             @endif
         </div>
-        <div class="row">
+        <div class="row"  style="page-break-inside: avoid">
             @if ($alternativas_docente->count() > 0)
                 <h3>Alternativas por docentes que dictaron la materia en semestres anteriores</h3>
                 <table class="table table-bordered table-condensed">
@@ -92,7 +92,7 @@
                     </thead>
                     <tbody>
                     @foreach($alternativas_docente as $curso)
-                        <tr>
+                        <tr  style="page-break-inside: avoid">
                             <td>{{ $curso->curso }}</td>
                             <td>{{ utf8_encode($curso->nombre_curso) }}</td>
                             <td>{{ $curso->departamento }}</td>
