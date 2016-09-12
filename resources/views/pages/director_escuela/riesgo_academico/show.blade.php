@@ -64,7 +64,7 @@
                         <td>{{ $alumno->alumno }}</td>
                         <td>{{ utf8_encode($alumno->nombres) }}</td>
                         <td>{{ $alumno->codigo_curso }}</td>
-                        <td>{{ $alumno->curso }}</td>
+                        <td>{{ utf8_encode($alumno->curso) }}</td>
                         <td>{{ $alumno->veces }}</td>
                     </tr>
                 @endforeach
