@@ -49,6 +49,7 @@
             <table class="table table-bordered table-striped table-condensed">
                 <thead>
                 <tr>
+                    <th>N°</th>
                     <th>Código del alumno</th>
                     <th>Apellidos y Nombres</th>
                     <th>Código del curso</th>
@@ -57,10 +58,11 @@
                 </tr>
                 </thead>
                 <tbody>
-                @foreach ($alumnos as $alumno)
+                @foreach ($alumnos as $key=>$alumno)
                     <tr style="page-break-inside: avoid">
+                        <td>{{ $key +1 }}</td>
                         <td>{{ $alumno->alumno }}</td>
-                        <td>{{ $alumno->nombres }}</td>
+                        <td>{{ utf8_encode($alumno->nombres) }}</td>
                         <td>{{ $alumno->codigo_curso }}</td>
                         <td>{{ $alumno->curso }}</td>
                         <td>{{ $alumno->veces }}</td>
