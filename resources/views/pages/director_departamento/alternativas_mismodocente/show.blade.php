@@ -52,13 +52,13 @@
         </div>
         <div class="row">
             @if ($alternativas_curso->count() > 0)
-                <h3>Alternativas por materia similar en otras escuelas</h3>
+                <h3>Alternativas por materia similar en otras departamentos</h3>
                 <table class="table table-bordered table-condensed">
                     <thead>
                     <tr>
                         <th>Código</th>
                         <th>Curso</th>
-                        <th>Escuela</th>
+                        <th>Departamento</th>
                         <th>Docente</th>
                         <th>Semestre</th>
                     </tr>
@@ -68,7 +68,7 @@
                         <tr>
                             <td>{{ $curso->curso }}</td>
                             <td>{{ utf8_encode($curso->nombre_curso) }}</td>
-                            <td>{{ $curso->escuela }}</td>
+                            <td>{{ $curso->departamento }}</td>
                             <td>{{ utf8_encode($curso->docente) }}</td>
                             <td>{{ $curso->semestre }}</td>
                         </tr>
@@ -85,7 +85,7 @@
                     <tr>
                         <th>Código</th>
                         <th>Curso</th>
-                        <th>Escuela</th>
+                        <th>Departamento</th>
                         <th>Docente</th>
                         <th>Semestre</th>
                     </tr>
@@ -95,7 +95,7 @@
                         <tr>
                             <td>{{ $curso->curso }}</td>
                             <td>{{ utf8_encode($curso->nombre_curso) }}</td>
-                            <td>{{ $curso->escuela }}</td>
+                            <td>{{ $curso->departamento }}</td>
                             <td>{{ utf8_encode($curso->docente) }}</td>
                             <td>{{ $curso->semestre }}</td>
                         </tr>
