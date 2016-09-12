@@ -104,6 +104,8 @@ class ReporteDirectorDepartamentoController extends Controller
             $curso->nombre_curso = utf8_encode($curso->nombre_curso);
         });
         $departamento = $departamentoacademico;
+        $semestre = config('settings')->semestre;
+
         return PDF::loadView('pages.director_departamento.alternativas_mismodocente.show',
             compact('alternativas_curso', 'alternativas_docente', 'departamento', 'semestre'))->setOption('footer-center', 'P-[page]')
             ->stream('Alternativas docentes - ' . $departamento->nombre . '.pdf');;
