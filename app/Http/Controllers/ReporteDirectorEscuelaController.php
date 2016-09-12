@@ -71,8 +71,9 @@ class ReporteDirectorEscuelaController extends Controller
         $alumnos = collect(DB::connection('sqlsrv')->select('EXEC kw_alumnos_numero_veces_reporte ?', [$escuela->getId()]));
         $alumnos = $alumnos->sortBy($criterio_ordenar);
         $semestre = config('settings')->semestre;
+        $index = 0;
         return PDF::loadView('pages.director_escuela.riesgo_academico.show',
-            compact('alumnos', 'escuela', 'semestre'))->setOption('footer-center', 'P-[page]')
+            compact('alumnos', 'escuela', 'semestre', 'index'))->setOption('footer-center', 'P-[page]')
             ->stream('Alumnos en riesgo académico - ' . $semestre . '.pdf');
     }
 

@@ -58,9 +58,9 @@
                 </tr>
                 </thead>
                 <tbody>
-                @foreach ($alumnos as $key=>$alumno)
+                @foreach ($alumnos as $alumno)
                     <tr style="page-break-inside: avoid">
-                        <td>{{ $key +1 }}</td>
+                        <td>{{ $index=$index+1 }}</td>
                         <td>{{ $alumno->alumno }}</td>
                         <td>{{ utf8_encode($alumno->nombres) }}</td>
                         <td>{{ $alumno->codigo_curso }}</td>
