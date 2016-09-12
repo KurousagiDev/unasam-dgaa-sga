@@ -45,6 +45,12 @@ class ReporteDirectorEscuelaController extends Controller
         return DB::connection('sqlsrv')->select('EXEC kw_alumnos_mismo_docente_alternativas ?', [sprintf('%02d', $escuela)]);
     }
 
+    /**
+     * Retorna la pagina principal de alternativas de docentes //index
+     *
+     * @param Escuela $escuela
+     * @return \Illuminate\Contracts\View\Factory|\Illuminate\View\View
+     */
     public function  alternativasMismoDocente(Escuela $escuela)
     {
         $alternativas_curso = collect(DB::connection('sqlsrv')->select('EXEC kw_alumnos_mismo_alternativas_curso ?', [$escuela->getId()]));
@@ -65,6 +71,13 @@ class ReporteDirectorEscuelaController extends Controller
             compact('alternativas_curso', 'alternativas_docente', 'escuelas', 'escuela'));
     }
 
+    /**
+     * Retorna el reporte de alumnos con riesgo académico
+     *
+     * @param Escuela $escuela
+     * @param Request $request
+     * @return mixed
+     */
     public function riesgoAcademico(Escuela $escuela, Request $request)
     {
         $criterio_ordenar = $request->has('criterio') ? $request->get('criterio') : 'nombres';
@@ -75,6 +88,34 @@ class ReporteDirectorEscuelaController extends Controller
         return PDF::loadView('pages.director_escuela.riesgo_academico.show',
             compact('alumnos', 'escuela', 'semestre', 'index'))->setOption('footer-center', 'P-[page]')
             ->stream('Alumnos en riesgo académico - ' . $semestre . '.pdf');
+    }
+
+    /**
+     * Muestra el reporte de alternativas de mismo docente
+     *
+     * @param Escuela $escuela
+     * @return \Illuminate\Contracts\View\Factory|\Illuminate\View\View
+     */
+    public function  alternativasMismoDocenteShow(Escuela $escuela)
+    {
+        $alternativas_curso = collect(DB::connection('sqlsrv')->select('EXEC kw_alumnos_mismo_alternativas_curso ?', [$escuela->getId()]));
+
+        $alternativas_curso->map(function ($curso) {
+            $curso->docente = utf8_encode($curso->docente);
+            $curso->nombre_curso = utf8_encode($curso->nombre_curso);
+        });
+
+        $alternativas_docente = collect(DB::connection('sqlsrv')->select('EXEC kw_alumnos_mismo_alternativas_docente ?', [$escuela->getId()]));
+
+        $alternativas_docente->map(function ($curso) {
+            $curso->docente = utf8_encode($curso->docente);
+            $curso->nombre_curso = utf8_encode($curso->nombre_curso);
+        });
+        $semestre = config('settings')->semestre;
+        //   $index = 0;
+        return PDF::loadView('pages.director_escuela.alternativas_mismodocente.show',
+            compact('alternativas_curso', 'alternativas_docente', 'escuela', 'semestre'))->setOption('footer-center', 'P-[page]')
+            ->stream('Alternativas docentes - ' . $escuela->nombre . '.pdf');;
     }
 
 }
