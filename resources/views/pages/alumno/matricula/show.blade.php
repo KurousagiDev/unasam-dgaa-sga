@@ -54,7 +54,7 @@
                 <h4>Cursos</h4>
             </div>
         </div>
-
+{{----}}
         <div class="row">
             <table class="table table-bordered" width="100%">
                 <thead>
