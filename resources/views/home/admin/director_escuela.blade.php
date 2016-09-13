@@ -19,6 +19,7 @@ user()->escuelas->first(), App\Curricula::where('Escuela', user()->escuelas()->f
 ])])
 
 @include('home.widgets._widget_mainlink', ['size' => 4, 'bg' => 'warning', 'icon' => 'fa-cubes', 'text' => 'Proyección de matrícula', 'a' => route('escuela.matricula.proyeccion', user()->escuelas->first())])
+
 --}}
 
 <div class="row">
