@@ -42,7 +42,7 @@ class MatriculaController extends Controller
     public function create(Alumno $alumno, MatriculaRequest $request)
     {
 
-        if (!user()->administrador()){
+        if (guard()!='admin'){
             return abort(403);
         }
         if (guard() == 'alumno') {
