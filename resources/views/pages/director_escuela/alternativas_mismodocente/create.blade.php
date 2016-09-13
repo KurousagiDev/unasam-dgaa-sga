@@ -7,16 +7,19 @@
         <div class="panel-heading">
             <h3 class="panel-title">
                 Alternativas para estudiantes de tercera y cuarta matricula con el mismo docente
-             <input type="hidden" id="alternativas_curso" value="{{$alternativas_curso}}">
-             <input type="hidden" id="alternativas_docente" value="{{$alternativas_docente}}">
+                <input type="hidden" id="alternativas_curso" value="{{$alternativas_curso}}">
+                <input type="hidden" id="alternativas_docente" value="{{$alternativas_docente}}">
             </h3>
         </div>
         <div class="panel-body">
-            <h3>{{$escuela->nombre}}</h3>
+            <h3>{{$escuela->nombre}} <a href="./" class="btn btn-labeled btn-mint fa fa-print"
+                                        target="_blank">Imprimir</a></h3>
+            <hr>
             <div class="row">
                 <div class="col-md-6">
                     <h4>Alternativas por materia similar en otras escuelas</h4>
-                    <table class="table table-bordered table-condensed" style="font-size: 11px">
+                    <table class="table table-bordered table-condensed" style="font-size: 11px"
+                           id="table_aternativa_curso">
                         <thead>
                         <tr>
                             <th width="12%">Código</th>
@@ -41,7 +44,8 @@
                 <div class="col-md-6">
                     <h4>Alternativas por docentes que dictaron la materia en semestres anteriores</h4>
 
-                    <table class="table table-bordered table-condensed" style="font-size: 11px">
+                    <table class="table table-bordered table-condensed" style="font-size: 11px"
+                           id="table_aternativa_docente">
                         <thead>
                         <tr>
                             <th width="12%">Código</th>
@@ -113,7 +117,18 @@
                 alternativas_docente.remove();
 
                 Vue.nextTick(function () {
-                    $("#table_proyeccion").DataTable();
+                    $("#table_aternativa_curso").DataTable({
+                        dom: 'Bfrtip',
+                        buttons: [
+                            'excelHtml5'
+                        ]
+                    });
+                    $("#table_aternativa_docente").DataTable({
+                        dom: 'Bfrtip',
+                        buttons: [
+                            'excelHtml5'
+                        ]
+                    });
                 });
             },
             methods: {

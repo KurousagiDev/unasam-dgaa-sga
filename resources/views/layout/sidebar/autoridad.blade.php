@@ -80,10 +80,10 @@
         </a>
     </li>
     <li id="malla_create">
-        <a href="{{route('escuela.matricula.proyeccion', user()->departamentos->first()->facultad()->first()->escuelas()->first())}}">
+        <a href="{{route('departamento.report.alternativas_mismodocente', user()->departamentos->first())}}">
             <i class="fa fa-cubes"></i>
            <span class="menu-title">
-              <strong>Proyección de matrícula</strong>
+              <strong>Alternativas docentes</strong>
            </span>
         </a>
     </li>

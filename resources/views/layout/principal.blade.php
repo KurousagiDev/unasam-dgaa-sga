@@ -50,6 +50,7 @@
 
 {{--Scripts--}}
 <script src="{{elixir('js/main.js')}}"></script>
+<script src="{{asset('js/plugins/jszip.min.js')}}"></script>
 @yield('js')
 <script>
     @if(Notifynder::entity(get_class(user()))->countNotRead(user()->getId())>0)

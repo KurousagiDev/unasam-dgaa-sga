@@ -97,6 +97,16 @@ class User extends Authenticatable
         return $this->roles->contains('id', '3');
     }
 
+    /**
+     * Comprueba si el usuario es director de departamento
+     *
+     * @return mixed
+     */
+    public function esDirectorDepartamento()
+    {
+        return $this->roles->contains('id', '2');
+    }
+
 
     public function getId()
     {

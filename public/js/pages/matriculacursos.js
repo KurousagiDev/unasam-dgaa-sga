@@ -10213,14 +10213,14 @@ exports.default = {
                 this.notify('danger', 'Solo puede matricularse a 3 ciclos consecutivos.<br>' + 'Directiva de implementaciòn 2016-1. Capitulo VII. Art 7.4 c');
             }
             if (this.estados == 5) {
-                if (this.curso.vez > 1) {
+                if (this.curso.veces > 1) {
                     this.notify('warning', 'Debe matricularse primero a los cursos que desaprobó más veces.<br> ' + 'Directiva de implementaciòn 2016-1. Capitulo VII. Art 7.4 d');
                     return;
                 }
                 this.notify('warning', 'Debe matricularse primero a los cursos OBLIGATORIOS de menor ciclo.<br>' + 'Directiva de implementaciòn 2016-1. Capitulo VII. Art 7.4 e');
                 return;
             }
-            if (this.creditos + this.curso.curso.NumeroCreditos > this.getCreditosMaximos() && $type == 'store') {
+            if (this.creditos + parseInt(this.curso.numerocreditos) > this.getCreditosMaximos() && $type == 'store') {
                 this.notify('danger', 'No se puede matricular a más de ' + this.getCreditosMaximos() + ' creditos.' + '<br> Directiva de implementaciòn 2016-0. Capitulo VII. Art 7.2');
                 return;
             }
@@ -10234,7 +10234,7 @@ exports.default = {
                 'Alumno': this.alumno,
                 'Semestre': this.semestre,
                 'tipomatricula': this.tipomatricula,
-                'Vez': this.curso.vez
+                'Vez': this.curso.veces
             }).then(function () {
                 self.curso.estoyMatriculado = self.curso.estoyMatriculado == 1 ? '0' : '1';
             }).catch(function (response) {
@@ -10268,7 +10268,7 @@ exports.default = {
                 return 4;
             }
             if (this.vezmaxima > 1) {
-                if (this.curso.vez > 1) {
+                if (this.curso.veces > 1) {
                     return 4;
                 } else {
                     return 5;
@@ -10336,7 +10336,7 @@ exports.default = {
     }
 };
 if (module.exports.__esModule) module.exports = module.exports.default
-;(typeof module.exports === "function"? module.exports.options: module.exports).template = "\n<tr :class=\"estadoCurso.clase\">\n    <td>\n        <span class=\"label label-{{estadoCurso.clase}}\">{{estadoCurso.etiqueta}}</span>\n    </td>\n    <td>\n        <div class=\"form-group mar-no\">\n            <select v-model=\"curso.gruposeccion\" name=\"secciongrupo\" id=\"secciongrupo\" class=\"form-control\">\n                <option v-for=\"(key, grupo) in curso.grupos\" :value=\"grupo|json\" :selected=\"key == getMenorGrupo(curso.grupos)\">\n                    {{grupo.seccion + ' - ' + grupo.grupo}}\n                </option>\n            </select>\n        </div>\n    </td>\n    <td>{{ curso.nombre}}</td>\n    <td>{{ curso.ciclito}}</td>\n    <td class=\"hidden-xs\">{{ curso.numerocreditos}}</td>\n    <td class=\"hidden-xs\">{{ curso.tipocurso}}</td>\n    <td class=\"hidden-xs\">{{ curso.vez}}</td>\n    <td class=\"hidden-xs\">{{ curso.veces}}</td>\n    <td>\n        <button v-if=\"estadoCurso.claseboton\" class=\"btn btn-xs btn-{{estadoCurso.claseboton}}\" @click=\"handleMatricula(estadoCurso.accion)\">\n            {{estadoCurso.textoboton}}\n        </button>\n    </td>\n</tr>\n"
+;(typeof module.exports === "function"? module.exports.options: module.exports).template = "\n<tr :class=\"estadoCurso.clase\">\n    <td>\n        <span class=\"label label-{{estadoCurso.clase}}\">{{estadoCurso.etiqueta}}</span>\n    </td>\n    <td>\n        <div class=\"form-group mar-no\">\n            <select v-model=\"curso.gruposeccion\" name=\"secciongrupo\" id=\"secciongrupo\" class=\"form-control\">\n                <option v-for=\"(key, grupo) in curso.grupos\" :value=\"grupo|json\" :selected=\"key == getMenorGrupo(curso.grupos)\">\n                    {{grupo.seccion + ' - ' + grupo.grupo}}\n                </option>\n            </select>\n        </div>\n    </td>\n    <td>{{ curso.nombre}}</td>\n    <td>{{ curso.ciclito}}</td>\n    <td class=\"hidden-xs\">{{ curso.numerocreditos}}</td>\n    <td class=\"hidden-xs\">{{ curso.tipocurso}}</td>\n    <td class=\"hidden-xs\">{{ curso.veces}}</td>\n    <td>\n        <button v-if=\"estadoCurso.claseboton\" class=\"btn btn-xs btn-{{estadoCurso.claseboton}}\" @click=\"handleMatricula(estadoCurso.accion)\">\n            {{estadoCurso.textoboton}}\n        </button>\n    </td>\n</tr>\n"
 if (module.hot) {(function () {  module.hot.accept()
   var hotAPI = require("vue-hot-reload-api")
   hotAPI.install(require("vue"), true)
@@ -10411,7 +10411,7 @@ new Vue({
             });
         },
         cursoDisponible: function cursoDisponible(curso) {
-            return curso.grupos[0] && curso.estoyMatriculado == '0' && curso.ciclo - curso.cicloreal <= 2;
+            return curso.grupos[0] && curso.estoyMatriculado == '0' && parseInt(curso.ciclo) - parseInt(curso.cicloreal) <= 2;
         },
         change: function change() {
             $('#matricula').DataTable().clear();
@@ -10439,13 +10439,10 @@ new Vue({
         },
 
         cicloMinimo: function cicloMinimo() {
-            var min = 0;
+            var min = 14;
             for (var curso in this.cursos) {
                 if (this.cursoDisponible(this.cursos[curso]) && this.cursos[curso].tipocurso == 'O') {
-                    if (min == 0) {
-                        min = this.cursos[curso].ciclo;
-                    }
-                    if (this.cursos[curso].ciclo < min) {
+                    if (parseInt(this.cursos[curso].ciclo) < min) {
                         min = this.cursos[curso].ciclo;
                     }
                 }
@@ -10454,15 +10451,12 @@ new Vue({
         },
 
         vecesMaximas: function vecesMaximas() {
-            var max = 1;
+            var max = 0;
             for (var curso in this.cursos) {
                 //&& this.cursos[curso].ciclo == this.cicloMinimo
                 if (this.cursoDisponible(this.cursos[curso])) {
-                    if (max == 0) {
-                        max = this.cursos[curso].vez;
-                    }
-                    if (this.cursos[curso].vez > max) {
-                        max = this.cursos[curso].vez;
+                    if (this.cursos[curso].veces > max) {
+                        max = this.cursos[curso].veces;
                     }
                 }
             }
