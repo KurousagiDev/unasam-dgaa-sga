@@ -109,13 +109,14 @@ class ResumenMatriculaController extends Controller
         $curriculas = Curricula::where('escuela', $escuela->getId())->get();
 
         if ($print) {
+            $semestre = config('settings')->semestre;
             $pdf = App::make('snappy.pdf.wrapper');
             $pdf->setOption('enable-javascript', true);
             $pdf->setOption('javascript-delay', 2000);
             $pdf->setOption('no-stop-slow-scripts', true);
 
             $pdf->loadView('pages.director_escuela.resumen_matricula.show',
-                compact('escuela', 'cursos', 'ciclos', 'curriculas', 'curricula', 'escuelas'))->setPaper('a4')->setOrientation('landscape');
+                compact('escuela', 'cursos', 'ciclos', 'curriculas', 'curricula', 'escuelas', 'seemstre'))->setPaper('a4')->setOrientation('landscape');
             $filename = 'Comparación de resultados de matrícula - ' . $escuela->nombre . '.pdf';
 
             return $pdf->stream($filename);
