@@ -48,8 +48,8 @@
                         <th>Ciclo</th>
                         <th>Tipo</th>
                         <th>PreMatriculados</th>
-                        <th>Promedio de ciclos anteriores</th>
-                        <th>Registrar</th>
+                        <th>Estimación</th>
+                        <th>Matriculados</th>
                     </tr>
                     </thead>
                     <tbody>
@@ -58,13 +58,10 @@
                         <td width="40%">@{{ curso.Nombre }}</td>
                         <td width="5%">@{{ curso.Ciclo }}</td>
                         <td width="5%">@{{ curso.TipoCurso }}</td>
-                        <td width="10%">@{{ curso.prematriculados }}</td>
-                        <td width="10%">@{{ curso.matriculados }}</td>
+                        <td width="10%" :class="{'success': Math.abs(curso.prematriculados-curso.proyeccion) < Math.abs(curso.matriculados-curso.proyeccion) }">@{{ curso.prematriculados }}</td>
+                        <td width="10%" :class="{'success': Math.abs(curso.matriculados-curso.proyeccion) < Math.abs(curso.prematriculados-curso.proyeccion) }">@{{ curso.matriculados }}</td>
                         <td width="20%">
-                            <div class="form-group pad-no mar-no">
-                                <input type="number" class="form-control pad-no mar-no" v-model="curso.proyeccion"
-                                       placeholder="" :value="curso.proyeccion>0?curso.proyeccion:0">
-                            </div>
+                            @{{ curso.proyeccion }}
                         </td>
                     </tr>
                     </tbody>
@@ -81,7 +78,7 @@
         </div>
     </div>
 @endsection
-@section('containerclass','aside-in aside-bright')
+@section('containerclass','aside-bright')
 @section('aside')
     <p class="pad-hor mar-top text-semibold text-main">
         <span class="pull-right badge badge-warning">{{$escuelas->count()}}</span>Escuelas
