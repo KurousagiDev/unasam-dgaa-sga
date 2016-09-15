@@ -64,7 +64,7 @@
                 </tr>
                 </thead>
                 <tbody>
-                <tr v-for="curso in cursos">
+                <tr v-for="curso in cursos | orderBy 'valor'">
                     <td width="10%">@{{ curso.Curso }}</td>
                     <td width="40%">@{{ curso.Nombre }}</td>
                     <td width="5%">@{{ curso.Ciclo }}</td>
@@ -84,7 +84,7 @@
                     <td><strong>Total: </strong></td>
                     <td>@{{ countPrematriculados() }}</td>
                     <td>@{{ countMatriculados() }}</td>
-                    <td>@{{ cursos.length() }}</td>
+                    <td>@{{ cursos.length }}</td>
                 </tr>
                 </tfoot>
             </table>
