@@ -84,7 +84,7 @@
                     <td><strong>Total: </strong></td>
                     <td>@{{ countPrematriculados() }}</td>
                     <td>@{{ countMatriculados() }}</td>
-                    <td></td>
+                    <td>@{{ cursos.length() }}</td>
                 </tr>
                 </tfoot>
             </table>
