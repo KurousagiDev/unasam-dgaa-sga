@@ -112,7 +112,7 @@
                     cont = 0;
                     for (var i in this.cursos) {
                         var curso = this.cursos[i];
-                        if (Math.abs(curso.prematriculados - curso.proyeccion) <= Math.abs(curso.matriculados - curso.proyeccion)) {
+                        if (Math.abs(curso.prematriculados - curso.proyeccion) < Math.abs(curso.matriculados - curso.proyeccion)) {
                             cont++;
                         }
                     }
@@ -123,7 +123,7 @@
                     cont = 0;
                     for (var i in this.cursos) {
                         var curso = this.cursos[i];
-                        if (Math.abs(curso.matriculados - curso.proyeccion) <= Math.abs(curso.prematriculados - curso.proyeccion)) {
+                        if (Math.abs(curso.matriculados - curso.proyeccion) < Math.abs(curso.prematriculados - curso.proyeccion)) {
                             cont++;
                         }
                     }
