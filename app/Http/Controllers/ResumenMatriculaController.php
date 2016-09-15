@@ -114,7 +114,7 @@ class ResumenMatriculaController extends Controller
             $pdf->setOption('javascript-delay', 2000);
             $pdf->setOption('no-stop-slow-scripts', true);
 
-            $pdf->loadView('pages.director_escuela.resumen_PreMatricula.create',
+            $pdf->loadView('pages.director_escuela.resumen_matricula.show',
                 compact('escuela', 'cursos', 'ciclos', 'curriculas', 'curricula', 'escuelas'))->setPaper('a4')->setOrientation('landscape');
             $filename = 'Comparación de resultados de matrícula - ' . $escuela->nombre . '.pdf';
 
