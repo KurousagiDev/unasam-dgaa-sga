@@ -50,7 +50,6 @@
         </div>
 
         <div class="row" style="page-break-inside: avoid">
-            <h3></h3>
             <table class="table table-bordered table-condensed" id="table_proyeccion">
                 <thead>
                 <tr>
@@ -65,7 +64,7 @@
                 </tr>
                 </thead>
                 <tbody>
-                <tr v-for="curso in cursos | orderBy 'valor'" style="page-break-inside: avoid">
+                <tr v-for="curso in cursos | orderBy 'valor'" style="page-break-inside: avoid; font-size: 10px">
                     <td width="5%">@{{ $index + 1}}</td>
                     <td width="10%">@{{ curso.Curso }}</td>
                     <td width="35%">@{{ curso.Nombre }}</td>
