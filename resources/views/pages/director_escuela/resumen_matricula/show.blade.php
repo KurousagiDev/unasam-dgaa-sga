@@ -18,8 +18,8 @@
         <hr>
         <div class="row">
             <div class="col-xs-12">
-                <h1>Alternativas docentes <br>
-                    <small>Para alumnos que llevan un curso por tercera vez</small>
+                <h1>Comparación de resultados de matrícula <br>
+                    <small>Prematrícula y promedio de matriculados en ciclos anteriores</small>
                 </h1>
             </div>
 
@@ -78,6 +78,15 @@
                     </td>
                 </tr>
                 </tbody>
+                <tfoot>
+                <tr>
+                    <td colspan="3"></td>
+                    <td><strong>Total: </strong></td>
+                    <td>@{{ countPrematriculados() }}</td>
+                    <td>@{{ countMatriculados() }}</td>
+                    <td></td>
+                </tr>
+                </tfoot>
             </table>
         </div>
     </div>
@@ -99,7 +108,28 @@
                 cursos.remove();
             },
             methods: {
+                countPrematriculados: function () {
+                    cont = 0;
+                    for (var i in this.cursos) {
+                        var curso = this.cursos[i];
+                        if (Math.abs(curso.prematriculados - curso.proyeccion) < Math.abs(curso.matriculados - curso.proyeccion)) {
+                            cont++;
+                        }
+                    }
 
+                    return cont;
+                },
+                countMatriculados: function () {
+                    cont = 0;
+                    for (var i in this.cursos) {
+                        var curso = this.cursos[i];
+                        if (Math.abs(curso.matriculados - curso.proyeccion) < Math.abs(curso.prematriculados - curso.proyeccion)) {
+                            cont++;
+                        }
+                    }
+
+                    return cont;
+                },
             }
 
         });
