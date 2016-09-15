@@ -109,7 +109,7 @@ class ResumenMatriculaController extends Controller
         $curriculas = Curricula::where('escuela', $escuela->getId())->get();
 
         if ($print) {
-            $cursos->chunk(30);
+
             $semestre = config('settings')->semestre;
             $pdf = App::make('snappy.pdf.wrapper');
             $pdf->setOption('enable-javascript', true);
