@@ -112,14 +112,17 @@ class ResumenMatriculaController extends Controller
             $semestre = config('settings')->semestre;
             $pdf = App::make('snappy.pdf.wrapper');
             $pdf->setOption('enable-javascript', true);
-            $pdf->setOption('javascript-delay', 2000);
+            $pdf->setOption('javascript-delay', 1000);
             $pdf->setOption('no-stop-slow-scripts', true);
 
             $pdf->loadView('pages.director_escuela.resumen_matricula.show',
-                compact('escuela', 'cursos', 'ciclos', 'curriculas', 'curricula', 'escuelas', 'semestre'))->setPaper('a4')->setOrientation('landscape');
+                compact('escuela', 'cursos', 'ciclos', 'curriculas', 'curricula', 'escuelas', 'semestre'));
             $filename = 'Comparación de resultados de matrícula - ' . $escuela->nombre . '.pdf';
 
-            return $pdf->stream($filename);
+           // return $pdf->stream($filename);
+
+            return view('pages.director_escuela.resumen_matricula.show',
+                compact('escuela', 'cursos', 'ciclos', 'curriculas', 'curricula', 'escuelas', 'semestre'));
         }
         return view('pages.director_escuela.resumen_matricula.create',
             compact('escuela', 'cursos', 'ciclos', 'curriculas', 'curricula', 'escuelas'));
