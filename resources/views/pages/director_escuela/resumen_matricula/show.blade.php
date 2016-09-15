@@ -66,7 +66,7 @@
                 </thead>
                 <tbody>
                 <tr v-for="curso in cursos | orderBy 'valor'" style="page-break-inside: avoid">
-                    <td width="5%">@{{ $index }}</td>
+                    <td width="5%">@{{ $index + 1}}</td>
                     <td width="10%">@{{ curso.Curso }}</td>
                     <td width="35%">@{{ curso.Nombre }}</td>
                     <td width="5%">@{{ curso.Ciclo }}</td>
