@@ -64,7 +64,7 @@
                 </tr>
                 </thead>
                 <tbody>
-                <tr v-for="curso in cursos | orderBy 'valor'" style="page-break-inside: avoid; font-size: 10px">
+                <tr v-for="curso in cursos | orderBy 'valor'" style="page-break-inside: avoid; font-size: 9px" >
                     <td width="5%">@{{ $index + 1}}</td>
                     <td width="10%">@{{ curso.Curso }}</td>
                     <td width="35%">@{{ curso.Nombre }}</td>
@@ -78,7 +78,7 @@
                         @{{ curso.proyeccion }}
                     </td>
                 </tr>
-                <tr>
+                <tr style="page-break-inside: avoid;">
                     <td colspan="4"></td>
                     <td><strong>Total: </strong></td>
                     <td>@{{ countPrematriculados() }}</td>
