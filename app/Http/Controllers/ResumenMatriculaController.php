@@ -9,6 +9,8 @@ use App\DetallePreMatricula;
 use App\Escuela;
 use App\Rendimiento;
 use PDF;
+use App;
+
 use Illuminate\Http\Request;
 
 use App\Http\Requests;
