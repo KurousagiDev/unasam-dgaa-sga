@@ -28,7 +28,7 @@
                             <div class="col-md-6">
                                 <h4>Semestres</h4>
                                 <select v-model="semestre" id="semestre">
-                                    <option :value="semestre.Semestre">@{{ semestre.Semestre }}</option>
+                                    <option :value="semestre.Semestre" v-for="semestre in semestres">@{{ semestre.Semestre }}</option>
                                 </select>
                             </div>
                         </div>
