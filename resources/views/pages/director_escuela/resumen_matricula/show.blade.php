@@ -3,7 +3,7 @@
 @section('title', 'Comparación de resultados de matrícula - ' . $escuela->nombre)
 
 @section('content')
-    <div class="container">
+    <div class="container" id="app">
         <div class="row">
             <div class="col-xs-12">
                 <img src="{{ public_path() .'/images/logo_frase_md.png'}}"
