@@ -79,16 +79,14 @@
                         @{{ curso.proyeccion }}
                     </td>
                 </tr>
-                </tbody>
-                <tfoot>
                 <tr>
-                    <td colspan="3"></td>
+                    <td colspan="4"></td>
                     <td><strong>Total: </strong></td>
                     <td>@{{ countPrematriculados() }}</td>
                     <td>@{{ countMatriculados() }}</td>
                     <td>@{{ cursos.length }}</td>
                 </tr>
-                </tfoot>
+                </tbody>
             </table>
         </div>
     </div>
