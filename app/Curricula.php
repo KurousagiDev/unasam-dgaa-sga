@@ -14,7 +14,12 @@ class Curricula extends Model
 
     public function scopeVigente($query, $escuela)
     {
-        return $query->where('Escuela', $escuela->getId())->where('Vigente', '1')->firstOrFail();
+        return $query->where('Escuela', $escuela->getId())->where('Vigente', '1')->orderBy('Curricula','Desc')->firstOrFail();
+    }
+
+    public function scopeAntigua($query, $escuela)
+    {
+        return $query->where('Escuela', $escuela->getId())->where('antiguo', '1')->orderBy('Curricula','Desc')->firstOrFail();
     }
 
 }

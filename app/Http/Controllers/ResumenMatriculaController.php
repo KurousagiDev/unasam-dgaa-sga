@@ -24,18 +24,18 @@ class ResumenMatriculaController extends Controller
         $rendimientos = Rendimiento::select('Escuela', 'Curricula', 'Curso', DB::raw('COUNT(Curso) as Numero'))->where('Escuela', $escuela->getId())->where('Curricula', $curricula)->where('Semestre', config('settings')->semestre)
             ->groupBy('Escuela', 'Curricula', 'Curso')->get();
 
-        $prePreMatriculas = DetallePreMatricula::select('Escuela', 'Curricula', 'Curso', DB::raw('COUNT(Curso) as Numero'))
+        $prematriculas = DetallePreMatricula::select('Escuela', 'Curricula', 'Curso', DB::raw('COUNT(Curso) as Numero'))
             ->where('Escuela', $escuela->getId())->where('Curricula', $curricula)->where('Semestre', config('settings')->semestre)
             ->where('seleccionado', 1)
             ->groupBy('Escuela', 'Curricula', 'Curso')->get();
         $proyeccion = Proyeccion::where('escuela_id', $escuela->id)->where('semestre', config('settings')->semestre)->where('curricula', $curricula)->get();
 
-        $cursos->transform(function ($curso) use ($rendimientos, $prePreMatriculas, $proyeccion) {
+        $cursos->transform(function ($curso) use ($rendimientos, $prematriculas, $proyeccion) {
             $curso->valor = $curso->ciclo->Valor;
             $curso->Nombre = utf8_encode($curso->Nombre);
             $curso->Mascara = utf8_encode($curso->Mascara);
             $curso->PreMatriculados = $rendimientos->whereLoose('Curso', $curso->Curso)->first() ? $rendimientos->whereLoose('Curso', $curso->Curso)->first()->Numero : 0;
-            $curso->prePreMatriculados = $prePreMatriculas->whereLoose('Curso', $curso->Curso)->first() ? $prePreMatriculas->whereLoose('Curso', $curso->Curso)->first()->Numero : 0;
+            $curso->prePreMatriculados = $prematriculas->whereLoose('Curso', $curso->Curso)->first() ? $prematriculas->whereLoose('Curso', $curso->Curso)->first()->Numero : 0;
             $curso->proyeccion = $proyeccion->whereLoose('curso', $curso->Curso)->first() ? $proyeccion->whereLoose('curso', $curso->Curso)->first()->alumnos : 0;
             return $curso;
         });
@@ -45,14 +45,63 @@ class ResumenMatriculaController extends Controller
 
         if (user()->nivel == 2) {
             $escuelas = Escuela::all();
-        }
-        else {
+        } else {
             $escuelas = user()->escuelas;
         }
 
         $curriculas = Curricula::where('escuela', $escuela->getId())->get();
         return view('pages.director_escuela.resumen_PreMatricula.create',
-            compact('escuela', 'cursos', 'ciclos', 'curriculas', 'curricula','escuelas'));
+            compact('escuela', 'cursos', 'ciclos', 'curriculas', 'curricula', 'escuelas'));
+    }
+
+
+    public function comparacion(Escuela $escuela, Request $request)
+    {
+
+        $curricula = $request->has('curricula') ? $request->get('curricula') : Curricula::antigua($escuela)->Curricula;
+        $curricula_nueva = Curricula::vigente($escuela)->Curricula;
+        $cursos = Curso::where('Escuela', $escuela->getId())->where('Curricula', $curricula)->get();
+
+        $rendimientos = Rendimiento::select('Escuela', 'Curricula', 'Curso', DB::raw('COUNT(Curso) as Numero'))->where('Escuela', $escuela->getId())
+            ->where('Curricula', $curricula)
+            ->where('Semestre', '2016-1')
+            ->groupBy('Escuela', 'Curricula', 'Curso')->get();
+
+        $prematriculas = DetallePreMatricula::select('Escuela', 'Curricula', 'Curso', DB::raw('COUNT(Curso) as Numero'))
+            ->where('Escuela', $escuela->getId())->where('Curricula', $curricula)
+            ->where('Semestre', '2016-1')
+            ->where('seleccionado', 1)
+            ->groupBy('Escuela', 'Curricula', 'Curso')->get();
+        //  dd($prematriculas);
+        //$proyeccion = Proyeccion::where('escuela_id', $escuela->id)->where('semestre', config('settings')->semestre)->where('curricula', $curricula)->get();
+        $proyeccion = Rendimiento::select('Escuela', 'Curricula', 'Curso', DB::raw('COUNT(Curso) as Numero'))->where('Escuela', $escuela->getId())
+            ->where('Curricula', $curricula_nueva)
+            ->where('Semestre', '2016-2')
+            ->groupBy('Escuela', 'Curricula', 'Curso')->get();
+
+     //  dd($proyeccion);
+        $cursos->transform(function ($curso) use ($rendimientos, $prematriculas, $proyeccion) {
+            $curso->valor = $curso->ciclo->Valor;
+            $curso->Nombre = utf8_encode($curso->Nombre);
+            $curso->Mascara = utf8_encode($curso->Mascara);
+            $curso->matriculados = $rendimientos->whereLoose('Curso', $curso->Curso)->first() ? $rendimientos->whereLoose('Curso', $curso->Curso)->first()->Numero : 0;
+            $curso->prematriculados = $prematriculas->whereLoose('Curso', $curso->Curso)->first() ? $prematriculas->whereLoose('Curso', $curso->Curso)->first()->Numero : 0;
+            $curso->proyeccion = $proyeccion->whereLoose('Curso', $curso->Curso)->first() ? $proyeccion->whereLoose('Curso', $curso->Curso)->first()->Numero : 0;
+            return $curso;
+        });
+
+        $cursos->sortBy('valor');
+
+
+        if (user()->nivel == 2) {
+            $escuelas = Escuela::all();
+        } else {
+            $escuelas = user()->escuelas;
+        }
+
+        $curriculas = Curricula::where('escuela', $escuela->getId())->get();
+        return view('pages.director_escuela.resumen_matricula.create',
+            compact('escuela', 'cursos', 'ciclos', 'curriculas', 'curricula', 'escuelas'));
     }
 
     public function store(Escuela $escuela, Request $request)
