@@ -38,7 +38,7 @@
                                 <ul class="pagination mar-no">
                                     @foreach ($ciclos as $ciclo)
                                         <li>
-                                            <a href="{{route('escuela.horario.show', [$escuela, $semestre, 'ciclo' => trim($ciclo->Ciclo)])}}"
+                                            <a href="{{route('escuela.horario.show', [$escuela, config('settings')->semestre, 'ciclo' => trim($ciclo->Ciclo)])}}"
                                                target="_blank">
                                                 {{trim($ciclo->Ciclo)}}
                                             </a>
