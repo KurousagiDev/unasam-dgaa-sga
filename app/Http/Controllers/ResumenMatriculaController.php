@@ -89,7 +89,7 @@ class ResumenMatriculaController extends Controller
 
         $cursos->transform(function ($curso) use ($rendimientos, $prematriculas, $proyeccion) {
             $curso->valor = $curso->ciclo->Valor;
-            $curso->Nombre = utf8_encode($curso->Nombre);
+            $curso->Nombre = $curso->Nombre;
             $curso->Mascara = utf8_encode($curso->Mascara);
             $curso->matriculados = $rendimientos->whereLoose('Curso', $curso->Curso)->first() ? $rendimientos->whereLoose('Curso', $curso->Curso)->first()->Numero : 0;
             $curso->prematriculados = $prematriculas->whereLoose('Curso', $curso->Curso)->first() ? $prematriculas->whereLoose('Curso', $curso->Curso)->first()->Numero : 0;
