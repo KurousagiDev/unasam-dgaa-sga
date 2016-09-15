@@ -124,6 +124,7 @@
 
                 Vue.nextTick(function () {
                     $("#table_proyeccion").DataTable({
+                        pageLength: 50,
                         dom: 'Bfrtip',
                         buttons: [
                             'excelHtml5'
