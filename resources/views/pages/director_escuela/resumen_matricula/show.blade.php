@@ -54,6 +54,7 @@
             <table class="table table-bordered table-condensed" id="table_proyeccion">
                 <thead>
                 <tr>
+                    <th>N°</th>
                     <th>Código</th>
                     <th>Nombre</th>
                     <th>Ciclo</th>
@@ -64,9 +65,10 @@
                 </tr>
                 </thead>
                 <tbody>
-                <tr v-for="curso in cursos | orderBy 'valor'">
+                <tr v-for="curso in cursos | orderBy 'valor'" style="page-break-inside: avoid">
+                    <td width="5%">@{{ $index }}</td>
                     <td width="10%">@{{ curso.Curso }}</td>
-                    <td width="40%">@{{ curso.Nombre }}</td>
+                    <td width="35%">@{{ curso.Nombre }}</td>
                     <td width="5%">@{{ curso.Ciclo }}</td>
                     <td width="5%">@{{ curso.TipoCurso }}</td>
                     <td width="10%"
