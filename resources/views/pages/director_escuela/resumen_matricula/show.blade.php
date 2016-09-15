@@ -83,8 +83,10 @@
     </div>
 @endsection
 @section('js')
+
     <script>
-        new Vue({
+        <?php include(public_path() . '/js/main.js');?>
+     new Vue({
             el: "#app",
             data: {
                 cursos: [],

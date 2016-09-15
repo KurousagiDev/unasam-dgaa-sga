@@ -119,10 +119,8 @@ class ResumenMatriculaController extends Controller
                 compact('escuela', 'cursos', 'ciclos', 'curriculas', 'curricula', 'escuelas', 'semestre'));
             $filename = 'Comparación de resultados de matrícula - ' . $escuela->nombre . '.pdf';
 
-           // return $pdf->stream($filename);
+            return $pdf->stream($filename);
 
-            return view('pages.director_escuela.resumen_matricula.show',
-                compact('escuela', 'cursos', 'ciclos', 'curriculas', 'curricula', 'escuelas', 'semestre'));
         }
         return view('pages.director_escuela.resumen_matricula.create',
             compact('escuela', 'cursos', 'ciclos', 'curriculas', 'curricula', 'escuelas'));
