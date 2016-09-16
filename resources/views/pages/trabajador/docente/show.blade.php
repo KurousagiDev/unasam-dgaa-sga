@@ -121,22 +121,22 @@
                 <td colspan="3" style="font-size: 8px">NIVELES EN EL QUE EJERCE LA DOCENCIA</td>
             </tr>
             <tr>
-                <th colspan="2" rowspan="6">Nombrado</th>
-                <th rowspan="6"><p
+                <td colspan="2" rowspan="6">Nombrado</td>
+                <td rowspan="6"><p
                             style="font-size: 12px; text-align: center; vertical-align: middle">{{$docente->tipo_contrato=='Nombrado'?'X':''}}</p>
-                </th>
-                <th colspan="2" rowspan="4">Tiempo Completo</th>
-                <th rowspan="4"><p
+                </td>
+                <td colspan="2" rowspan="4">Tiempo Completo</td>
+                <td rowspan="4"><p
                             style="font-size: 12px; text-align: center; vertical-align: middle">{{$docente->dedicacion=='Tiempo completo'?'X':''}}</p>
-                </th>
-                <th colspan="2" rowspan="3">Principal</th>
-                <th rowspan="3"><p
+                </td>
+                <td colspan="2" rowspan="3">Principal</td>
+                <td rowspan="3"><p
                             style="font-size: 12px; text-align: center; vertical-align: middle">{{$docente->categoria=='Principal'?'X':''}}</p>
-                </th>
-                <th colspan="2" rowspan="4">Pregrado</th>
-                <th rowspan="4"><p
+                </td>
+                <td colspan="2" rowspan="4">Pregrado</td>
+                <td rowspan="4"><p
                             style="font-size: 12px; text-align: center; vertical-align: middle">{{$docente->docencia_pregrado?'X':''}}</p>
-                </th>
+                </td>
             </tr>
             <tr>
             </tr>
