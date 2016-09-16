@@ -248,97 +248,101 @@
                 </tbody>
             @endforeach
         </table>
-        <table class="table table-bordered  table-condensed" style="font-size: 8px">
-            <tr class="bg-gray-dark">
-                <td colspan="3">OTROS DATOS</td>
-            </tr>
-            @foreach($docente->idiomas as $idioma)
-                <tr>
-                    <td>{{$idioma->idioma}}</td>
-                    <td>{{$idioma->nivel}}</td>
-                    <td>{{$idioma->lugar}}</td>
+    </div>
+    <div style="page-break-inside: avoid">
+        <div class="row">
+            <table class="table table-bordered  table-condensed" style="font-size: 8px">
+                <tr class="bg-gray-dark">
+                    <td colspan="3">OTROS DATOS</td>
                 </tr>
-            @endforeach
-        </table>
-    </div>
-    <div class="row">
-        <div class="col-xs-6">
-            <b> ¿Actualmente es integrante en algún proyecto de investigación?</b>
-        </div>
-        <div class="col-xs-6">
-            {{$docente->tiene_proyecto?'Sí':'No'}}
-        </div>
-    </div>
-    @if($docente->tiene_proyecto)
-        <div class="row">
-            <div class="col-xs-4">
-                <b> Fuente de financiamiento</b>
-            </div>
-            <div class="col-xs-2">
-                {{$docente->fuente_financiamiento}}
-            </div>
+                @foreach($docente->idiomas as $idioma)
+                    <tr>
+                        <td>{{$idioma->idioma}}</td>
+                        <td>{{$idioma->nivel}}</td>
+                        <td>{{$idioma->lugar}}</td>
+                    </tr>
+                @endforeach
+            </table>
         </div>
         <div class="row">
-            <div class="col-xs-4">
-                <b> Título de su proyecto</b>
+            <div class="col-xs-6">
+                <b> ¿Actualmente es integrante en algún proyecto de investigación?</b>
             </div>
-            <div class="col-xs-8">
-                {{$docente->titulo_proyecto}}
+            <div class="col-xs-6">
+                {{$docente->tiene_proyecto?'Sí':'No'}}
             </div>
         </div>
-    @endif
-    <div class="row">
-        <div class="col-xs-6">
-            <b> ¿Se encuentra inscrito en el DINA?</b>
-        </div>
-        <div class="col-xs-6">
-            {{$docente->dina?'Sí':'No'}}
-        </div>
-    </div>
-    <div class="row">
-        <div class="col-xs-6">
-            <b>¿Actualmente ocupa algún cargo administrativo en la UNASAM?</b>
-        </div>
-        <div class="col-xs-6">
-            {{$docente->tiene_cargo_administrativo?'Sí':'No'}}
-        </div>
-    </div>
-    @if($docente->tiene_cargo_administrativo)
+        @if($docente->tiene_proyecto)
+            <div class="row">
+                <div class="col-xs-4">
+                    <b> Fuente de financiamiento</b>
+                </div>
+                <div class="col-xs-2">
+                    {{$docente->fuente_financiamiento}}
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-xs-4">
+                    <b> Título de su proyecto</b>
+                </div>
+                <div class="col-xs-8">
+                    {{$docente->titulo_proyecto}}
+                </div>
+            </div>
+        @endif
         <div class="row">
-            <div class="col-xs-4">
-                <b>Especifique el cargo</b>
+            <div class="col-xs-6">
+                <b> ¿Se encuentra inscrito en el DINA?</b>
             </div>
-            <div class="col-xs-8">
-                {{$docente->cargo}}
+            <div class="col-xs-6">
+                {{$docente->dina?'Sí':'No'}}
             </div>
         </div>
         <div class="row">
-            <div class="col-xs-4">
-                <b>Unidad o dependencia</b>
+            <div class="col-xs-6">
+                <b>¿Actualmente ocupa algún cargo administrativo en la UNASAM?</b>
             </div>
-            <div class="col-xs-8">
-                {{$docente->dependencia}}
+            <div class="col-xs-6">
+                {{$docente->tiene_cargo_administrativo?'Sí':'No'}}
             </div>
         </div>
-    @endif
-    <hr>
-    <div class="row">
-        <div class="col-md-12">
-            <b>Declaro bajo juramento que la información consignada en este documento es veraz.</b>
+        @if($docente->tiene_cargo_administrativo)
+            <div class="row">
+                <div class="col-xs-4">
+                    <b>Especifique el cargo</b>
+                </div>
+                <div class="col-xs-8">
+                    {{$docente->cargo}}
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-xs-4">
+                    <b>Unidad o dependencia</b>
+                </div>
+                <div class="col-xs-8">
+                    {{$docente->dependencia}}
+                </div>
+            </div>
+        @endif
+        <hr>
+        <div class="row">
+            <div class="col-md-12">
+                <b>Declaro bajo juramento que la información consignada en este documento es veraz.</b>
+            </div>
         </div>
-    </div>
-    <div class="row">
-        <div class="col-md-4 pull-right">
+        <div class="row">
+            <div class="col-md-4 pull-right">
 
-            Huaraz, {{Carbon::now()->format('d \d\e M \d\e Y')}}
+                Huaraz, {{Carbon::now()->format('d \d\e M \d\e Y')}}
+            </div>
         </div>
-    </div>
-    <hr>
-    <div class="row" style="padding-top: 80px">
-        <div class="col-md-4 pull-right text-center">
-            ____________________________________________
-            <br>
-            Firma
+        <hr>
+        <div class="row" style="padding-top: 80px">
+            <div class="col-md-4 pull-right text-center">
+                ____________________________________________
+                <br>
+                Firma
+            </div>
         </div>
     </div>
 </div>
