@@ -188,14 +188,14 @@
             </tr>
             @foreach($docente->titulos as $titulo)
                 <tbody style="page-break-inside: avoid;">
-                <tr>
+                <tr style="page-break-inside: avoid;">
                     <th colspan="12" class="bg-gray">Estudios de {{$titulo->nivel}}</th>
                 </tr>
-                <tr >
+                <tr style="page-break-inside: avoid;">
                     <td colspan="4">¿Está actualmente estudiando?</td>
                     <td colspan="8">Sí</td>
                 </tr>
-                <tr>
+                <tr style="page-break-inside: avoid;">
                     <td colspan="3">¿Estudios concluidos?</td>
                     <td colspan="3">{{$titulo->estudios_concluidos?'Sí':'No'}}</td>
                     <td colspan="3">Graduado</td>
