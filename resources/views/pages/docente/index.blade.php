@@ -57,7 +57,7 @@
                             <tr>
                                 <td>{{$ficha->apellido_paterno}} {{$ficha->apellido_materno}} {{$ficha->nombres}}</td>
                                 <td>{{$ficha->dni}}</td>
-                                <td>{{$ficha->departamento?$ficha->departamento->Descripcion:'No registrado'}}</td>
+                                <td>{{$ficha->departamento?$ficha->departamento->nombre:'No registrado'}}</td>
                                 <td>{{$ficha->email}}</td>
                                 <td>{{$ficha->celular}}</td>
                                 <td width="8%">
