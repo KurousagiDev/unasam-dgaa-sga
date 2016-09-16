@@ -47,6 +47,7 @@ class NotaController extends Controller
                             ->lists('id'))->get()->chunk($curso->variables->count() > 0 ? $curso->variables->count() : 1)
                 ];
             });
+            //JIC
 
             return $cursos;
         }
