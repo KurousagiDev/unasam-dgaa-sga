@@ -65,7 +65,7 @@
     </div>
     <hr>
     <div class="row">
-        <table class="table table-bordered" style="font-size: 8px">
+        <table class="table table-bordered table-condensed" style="font-size: 8px">
             <tbody>
             <tr class="bg-gray-dark text-center">
                 <td colspan="12" class="text-bold">DATOS PERSONALES</td>
@@ -122,13 +122,21 @@
             </tr>
             <tr>
                 <th colspan="2" rowspan="6">Nombrado</th>
-                <th rowspan="6"><p style="font-size: 12px; text-align: center; vertical-align: middle">{{$docente->tipo_contrato=='Nombrado'?'X':''}}</p></th>
+                <th rowspan="6"><p
+                            style="font-size: 12px; text-align: center; vertical-align: middle">{{$docente->tipo_contrato=='Nombrado'?'X':''}}</p>
+                </th>
                 <th colspan="2" rowspan="4">Tiempo Completo</th>
-                <th rowspan="4"><p style="font-size: 12px; text-align: center; vertical-align: middle">{{$docente->dedicacion=='Tiempo completo'?'X':''}}</p></th>
+                <th rowspan="4"><p
+                            style="font-size: 12px; text-align: center; vertical-align: middle">{{$docente->dedicacion=='Tiempo completo'?'X':''}}</p>
+                </th>
                 <th colspan="2" rowspan="3">Principal</th>
-                <th rowspan="3"><p style="font-size: 12px; text-align: center; vertical-align: middle">{{$docente->categoria=='Principal'?'X':''}}</p></th>
+                <th rowspan="3"><p
+                            style="font-size: 12px; text-align: center; vertical-align: middle">{{$docente->categoria=='Principal'?'X':''}}</p>
+                </th>
                 <th colspan="2" rowspan="4">Pregrado</th>
-                <th rowspan="4"><p style="font-size: 12px; text-align: center; vertical-align: middle">{{$docente->docencia_pregrado?'X':''}}</p></th>
+                <th rowspan="4"><p
+                            style="font-size: 12px; text-align: center; vertical-align: middle">{{$docente->docencia_pregrado?'X':''}}</p>
+                </th>
             </tr>
             <tr>
             </tr>
@@ -136,33 +144,49 @@
             </tr>
             <tr>
                 <td colspan="2" rowspan="3">Asociado</td>
-                <td rowspan="3"><p style="font-size: 12px; text-align: center; vertical-align: middle">{{$docente->categoria=='Asociado'?'X':''}}</td>
+                <td rowspan="3"><p
+                            style="font-size: 12px; text-align: center; vertical-align: middle">{{$docente->categoria=='Asociado'?'X':''}}
+                </td>
             </tr>
             <tr>
                 <td colspan="2" rowspan="4">Dedicación Exclusiva</td>
-                <td rowspan="4"><p style="font-size: 12px; text-align: center; vertical-align: middle">{{$docente->dedicacion=='Dedicación exclusiva'?'X':''}}</p></td>
+                <td rowspan="4"><p
+                            style="font-size: 12px; text-align: center; vertical-align: middle">{{$docente->dedicacion=='Dedicación exclusiva'?'X':''}}</p>
+                </td>
                 <td colspan="2" rowspan="4">Postgrado - Maestría</td>
-                <td rowspan="4"><p style="font-size: 12px; text-align: center; vertical-align: middle">{{$docente->docencia_postgrado_maestria?'X':''}}</p></td>
+                <td rowspan="4"><p
+                            style="font-size: 12px; text-align: center; vertical-align: middle">{{$docente->docencia_postgrado_maestria?'X':''}}</p>
+                </td>
             </tr>
             <tr>
             </tr>
             <tr>
                 <td colspan="2" rowspan="6">Contratado</td>
-                <td rowspan="6"><p style="font-size: 12px; text-align: center; vertical-align: middle">{{$docente->tipo_contrato=='Contratado'?'X':''}}</p></td>
+                <td rowspan="6"><p
+                            style="font-size: 12px; text-align: center; vertical-align: middle">{{$docente->tipo_contrato=='Contratado'?'X':''}}</p>
+                </td>
                 <td colspan="2" rowspan="3">Auxiliar</td>
-                <td rowspan="3"><p style="font-size: 12px; text-align: center; vertical-align: middle">{{$docente->categoria=='Auxiliar'?'X':''}}</td>
+                <td rowspan="3"><p
+                            style="font-size: 12px; text-align: center; vertical-align: middle">{{$docente->categoria=='Auxiliar'?'X':''}}
+                </td>
             </tr>
             <tr>
             </tr>
             <tr>
                 <td colspan="2" rowspan="4">Tiempo Parcial</td>
-                <td rowspan="4"><p style="font-size: 12px; text-align: center; vertical-align: middle">{{$docente->dedicacion=='Tiempo parcial'?'X':''}}</p></td>
+                <td rowspan="4"><p
+                            style="font-size: 12px; text-align: center; vertical-align: middle">{{$docente->dedicacion=='Tiempo parcial'?'X':''}}</p>
+                </td>
                 <td colspan="2" rowspan="4">Postgrado - Doctorado</td>
-                <td rowspan="4"><p style="font-size: 12px; text-align: center; vertical-align: middle">{{$docente->docencia_postgrado_doctorado?'X':''}}</p></td>
+                <td rowspan="4"><p
+                            style="font-size: 12px; text-align: center; vertical-align: middle">{{$docente->docencia_postgrado_doctorado?'X':''}}</p>
+                </td>
             </tr>
             <tr>
                 <td colspan="2" rowspan="3">Jefe de práctica</td>
-                <td rowspan="3"><p style="font-size: 12px; text-align: center; vertical-align: middle; text-align: center; vertical-align: middle text-align: center; vertical-align: middle">{{$docente->categoria=='Jefe de práctica'?'X':''}}</td>
+                <td rowspan="3"><p
+                            style="font-size: 12px; text-align: center; vertical-align: middle; text-align: center; vertical-align: middle text-align: center; vertical-align: middle">{{$docente->categoria=='Jefe de práctica'?'X':''}}
+                </td>
             </tr>
             <tr></tr>
             <tr></tr>
@@ -170,7 +194,7 @@
         </table>
         <br>
         <br>
-        <table class="table table-bordered" style="font-size: 8px">
+        <table class="table table-bordered  table-condensed" style="font-size: 8px">
             <tr>
                 <th colspan="12" class="bg-gray-dark">GRADOS Y TITULOS</th>
             </tr>
@@ -224,7 +248,7 @@
                 </tbody>
             @endforeach
         </table>
-        <table class="table table-bordered" style="font-size: 8px">
+        <table class="table table-bordered  table-condensed" style="font-size: 8px">
             <tr class="bg-gray-dark">
                 <td colspan="3">OTROS DATOS</td>
             </tr>
@@ -312,7 +336,7 @@
     <hr>
     <div class="row" style="padding-top: 80px">
         <div class="col-md-4 pull-right text-center">
-           ____________________________________________
+            ____________________________________________
             <br>
             Firma
         </div>
