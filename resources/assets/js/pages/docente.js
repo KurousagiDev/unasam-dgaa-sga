@@ -40,7 +40,7 @@ new Vue({
             this.idiomas.push({});
         },
         reset: function () {
-            window.location = "/docente";
+            window.location = "./";
         },
         submit: function () {
         },
@@ -93,7 +93,7 @@ new Vue({
             this.idiomas.push({});
         },
         reset: function () {
-            window.location = "/docente";
+            window.location = "./";
         },
         submit: function () {
         },

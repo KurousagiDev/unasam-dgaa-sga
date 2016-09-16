@@ -18,14 +18,14 @@
             </h3>
         </div>
         <div class="panel-body">
-            <form action="{{route('docente.store')}}" method="POST" v-ajax complete="Completado">
+            <form action="{{route('trabajador.docente.store', $docente)}}" method="POST" v-ajax complete="Completado">
                 {{csrf_field()}}
                 <input type="hidden" v-model="docente.departamento_academico" value="{{$docente->DepartamentoAcademico}}">
                 <input type="hidden" v-model="docente.trabajador" value="{{$docente->Trabajador}}">
-                @include('pages.docente.datos_personales')
-                @include('pages.docente.informacion_unasam')
-                @include('pages.docente.grados_titulos')
-                @include('pages.docente.idiomas')
+                @include('pages.trabajador.docente.datos_personales')
+                @include('pages.trabajador.docente.informacion_unasam')
+                @include('pages.trabajador.docente.grados_titulos')
+                @include('pages.trabajador.docente.idiomas')
                 <button type="submit" class="btn btn-primary btn-labeled fa fa-save">Guardar</button>
             </form>
         </div>

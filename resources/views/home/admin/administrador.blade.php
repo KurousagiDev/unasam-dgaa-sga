@@ -11,3 +11,7 @@
     @include('home.widgets._widget_mainlink', ['size' => 8, 'bg' => 'danger', 'icon' => 'fa-group',
     'text' => 'Alternativas de docentes', 'desc' => 'Para alumnos que han llevado un mismo curso por 3 veces con el mismo docente', 'a' => route('escuela.report.alternativas_mismodocente', user()->escuelas->first())])
 </div>
+<div class="row">
+    @include('home.widgets._widget_mainlink', ['size' => 4, 'bg' => 'primary', 'icon' => 'fa-file', 'text' => 'Legajos Docentes',
+    'a' => route('docente.index')])
+</div>

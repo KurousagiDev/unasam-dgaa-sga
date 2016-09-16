@@ -14,30 +14,18 @@ use Illuminate\Support\Facades\Session;
 class DocenteController extends Controller
 {
 
-    public function __construct()
-    {
-        $this->middleware('auth:admin,docente');
-    }
-
     /**
      * Display a listing of the resource.
      *
      * @return \Illuminate\Http\Response
      */
-    public function index()
+    public function index(Request $request)
     {
-        $docentes = Docente::orderBy('dni', 'Desc');
+        $semestre = $request->has('semestre') ? $request->get('semestre') : config('settings')->semestre;
+        $semestres = Docente::select('semestre')->distinct()->get();
+        $docentes = Docente::where('semestre', $semestre)->get();
 
-        if (guard() == 'docente') {
-            $docentes = $docentes->where('trabajador', user()->Trabajador);
-        }
-        if (guard() == 'admin') {
-            $docentes = $docentes->where('semestre', config('settings')->semestre);
-        }
-
-        $docentes = $docentes->get();
-
-        return view('pages.docente.index')->withFichas($docentes);
+        return view('pages.docente.index')->withFichas($docentes)->withSemestres($semestres)->withSemestre($semestre);
     }
 
     /**
@@ -97,7 +85,7 @@ class DocenteController extends Controller
      * @param StoreDocenteRequest|Request $request
      * @return \Illuminate\Http\Response
      */
-    public function show(Docente $docente,  StoreDocenteRequest $request)
+    public function show(Docente $docente, StoreDocenteRequest $request)
     {
         $pdf = App::make('snappy.pdf.wrapper');
         $pdf->loadView('pages.docente.show', ['docente' => $docente])->setPaper('a4');
@@ -130,7 +118,7 @@ class DocenteController extends Controller
     public function update(StoreDocenteRequest $request, Docente $docente)
     {
         //
-      //  $docente->delete();
+        //  $docente->delete();
 
         $docente->update($request->get('docente'));
 
