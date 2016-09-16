@@ -16,11 +16,6 @@ use Illuminate\Support\Facades\Session;
 class TrabajadorDocenteController extends Controller
 {
 
-    public function __construct()
-    {
-        $this->middleware('auth:admin,docente');
-    }
-
     /**
      * Display a listing of the resource.
      *
@@ -28,14 +23,14 @@ class TrabajadorDocenteController extends Controller
      */
     public function index(Trabajador $trabajador)
     {
-        $docentes = Docente::where('semestre', '2016-1')->get();
-
-        return view('pages.trabajador.docente.index')->withFichas($docentes);
+        $docentes = Docente::where('trabajador', $trabajador->Trabajador)->get();
+        return view('pages.trabajador.docente.index')->withFichas($docentes)->withTrabajador($trabajador);
     }
 
     /**
      * Show the form for creating a new resource.
      *
+     * @param Trabajador $trabajador
      * @return \Illuminate\Http\Response
      */
     public function create(Trabajador $trabajador)
@@ -45,12 +40,13 @@ class TrabajadorDocenteController extends Controller
             Session::flash('type', 'warning');
             return redirect(route('docente.index'))->with(['message', 'type']);
         }
-        return view('pages.docente.create')->withDocente($trabajador);
+        return view('pages.trabajador.docente.create')->withDocente($trabajador);
     }
 
     /**
      * Store a newly created resource in storage.
      *
+     * @param Trabajador $trabajador
      * @param StoreDocenteRequest|Request $request
      * @return \Illuminate\Http\Response
      */
@@ -58,8 +54,8 @@ class TrabajadorDocenteController extends Controller
     {
         //  dd($request->all());
         $docente = $request->get('docente');
-        $docente['trabajador'] == $trabajador->Trabajador;
-        $docente['departamento_academico'] == $trabajador->DepartamentoAcademico;
+        $docente['trabajador'] = $trabajador->Trabajador;
+        $docente['departamento_academico'] = $trabajador->DepartamentoAcademico;
         $docente['semestre'] = config('settings')->semestre;
 
         if (!Docente::where('trabajador', $docente['trabajador'])->where('semestre', config('settings')->semestre)->get()->isEmpty()) {
@@ -86,10 +82,10 @@ class TrabajadorDocenteController extends Controller
      * @param StoreDocenteRequest|Request $request
      * @return \Illuminate\Http\Response
      */
-    public function show(Docente $docente, StoreDocenteRequest $request)
+    public function show(Trabajador $trabajador, Docente $docente, StoreDocenteRequest $request)
     {
         $pdf = App::make('snappy.pdf.wrapper');
-        $pdf->loadView('pages.docente.show', ['docente' => $docente])->setPaper('a4');
+        $pdf->loadView('pages.trabajador.docente.show', ['docente' => $docente])->setPaper('a4');
         $filename = 'Ficha de datos - ' . $docente->nombre_completo() . ' - ' . $docente->semestre . '.pdf';
         if ($request->get('op') == 'download') {
             return $pdf->download($filename);
@@ -104,9 +100,9 @@ class TrabajadorDocenteController extends Controller
      * @param StoreDocenteRequest $request
      * @return \Illuminate\Http\Response
      */
-    public function edit(Docente $docente, StoreDocenteRequest $request)
+    public function edit(Trabajador $trabajador, Docente $docente, StoreDocenteRequest $request)
     {
-        return view('pages.docente.edit')->withDocente($docente->load('grados'));
+        return view('pages.trabajador.docente.edit')->withDocente($docente->load('grados'));
     }
 
     /**
@@ -116,7 +112,7 @@ class TrabajadorDocenteController extends Controller
      * @param  Docente $docente
      * @return \Illuminate\Http\Response
      */
-    public function update(StoreDocenteRequest $request, Docente $docente)
+    public function update(Trabajador $trabajador, Docente $docente, StoreDocenteRequest $request)
     {
         //
         //  $docente->delete();

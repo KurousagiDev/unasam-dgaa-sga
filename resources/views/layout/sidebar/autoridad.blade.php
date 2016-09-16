@@ -1,3 +1,9 @@
+@if(user()->esPersonalOge())
+    @include('layout.sidebar._personaloge')
+@endif
+@if(user()->administrador())
+    @include('layout.sidebar._administrador')
+@endif
 @if (user()->esPersonalBienestar())
     <li id="ficha_index">
         <a href="{{route('ficha.index')}}">

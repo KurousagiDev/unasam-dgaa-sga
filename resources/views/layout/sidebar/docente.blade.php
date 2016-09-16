@@ -8,7 +8,7 @@
 
         <ul class="collapse">
             <li id="ficha_create">
-                <a href="{{route('docente.create')}}">
+                <a href="{{route('trabajador.docente.create', user())}}">
                     <i class="fa fa-plus"></i>
         <span class="menu-title">
               Registrar nueva
@@ -16,7 +16,7 @@
                 </a>
             </li>
             <li id="ficha_create">
-                <a href="{{route('docente.index')}}">
+                <a href="{{route('trabajador.docente.index', user())}}">
                     <i class="fa fa-search"></i>
         <span class="menu-title">
               Ver fichas

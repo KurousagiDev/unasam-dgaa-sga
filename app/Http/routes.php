@@ -82,10 +82,9 @@ Route::group(['middleware' => ['web']], function () {
 });
 
 /**
- * Silabos docentes
+ * Legajos docentes
  */
 Route::group(['middleware' => ['web', 'auth:admin,docente']], function () {
-    Route::resource('docente', 'DocenteController');
     Route::resource('trabajador.docente', 'TrabajadorDocenteController');
 });
 
@@ -194,3 +193,13 @@ Route::group(['middleware' => ['web', 'auth:admin']], function () {
     Route::get('departamento/{departamentoacademico}/mismodocente', 'ReporteDirectorDepartamentoController@alternativasMismoDocenteShow')->name('departamento.report.alternativas_mismodocente.show');
 
 });
+
+
+/**
+ * Personal de OGE
+ */
+Route::group(['middleware' => ['web', 'personal_oge']], function () {
+    Route::resource('docente', 'DocenteController');
+});
+
+
