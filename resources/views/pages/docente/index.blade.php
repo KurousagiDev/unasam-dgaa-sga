@@ -66,7 +66,7 @@
                                         {{csrf_field()}}
                                         {{method_field('DELETE')}}
                                         <a href="{{route('trabajador.docente.show', [$ficha->trabajador, 'docente' => $ficha])}}"
-                                           data-original-title="Ver ficha"
+                                           data-original-title="Ver ficha" target="_blank"
                                            class="add-tooltip btn btn-xs btn-default btn-hover-info btn-icon fa fa-search"></a>
                                         <a href="{{route('trabajador.docente.show', [$ficha->trabajador, 'docente' => $ficha, 'op' => 'download'])}}"
                                            data-original-title="Descargar"
