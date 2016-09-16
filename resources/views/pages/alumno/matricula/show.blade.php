@@ -46,7 +46,7 @@
                 <p><strong>Currícula: </strong>{{$alumno->Curricula}}</p>
             </div>
             <div class="col-xs-4 text-right">
-                <p><strong>Fecha de matrícula: </strong>{{$matricula->fecha_creacion?$matricula->fecha_creacion->format('d/m/Y H:i:s'):'';}} <br> {{$matricula->usuario_creacion}}</p>
+                <p><strong>Fecha de matrícula: </strong>{{$matricula->fecha_creacion?$matricula->fecha_creacion->format('d/m/Y H:i:s'):''}} <br> {{$matricula->usuario_creacion}}</p>
             </div>
         </div>
         <div class="row">
