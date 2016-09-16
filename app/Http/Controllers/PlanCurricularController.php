@@ -59,13 +59,11 @@ class PlanCurricularController extends Controller
      * @return \Illuminate\Http\Response
      * @internal param int $id
      */
-    public function show(Escuela $escuela, Request $request)
+    public function show(Escuela $escuela, $curricula, Request $request)
     {
-        $curricula = $request->has('curricula') ? $request->get('curricula') : Curricula::vigente($escuela)->Curricula;
-
         $plan = DB::connection('sqlsrv')->select('exec spIT_CAReportesCurriculares ?,?,?,?', [$escuela->getId(), $curricula, 'A', 'Usako']);
 
-        return PDF::loadView('pages.plancurriculas.show', compact('semestre', 'secciones', 'escuela', 'ciclos'))
+        return PDF::loadView('pages.plancurricular.show', compact('curricula', 'escuela', 'plan'))
             ->setOption('footer-center', 'P-[page]')->stream('Horario - ' . $escuela->abreviatura . '.pdf');
     }
 

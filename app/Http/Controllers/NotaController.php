@@ -26,6 +26,30 @@ class NotaController extends Controller
      */
     public function index()
     {
+
+        if (request()->ajax()){
+            $cursos = user()->cursoprogramado(request()->get('semestre'))->get();
+            $cursos->map(function ($curso, $key) {
+                return [
+                    $curso->escuela_id = $curso->Escuela,
+                    $curso->nombre_docente = utf8_encode($curso->Nombredocente),
+                    $curso->nombre_escuela = $curso->escuela->nombre,
+                    $curso->nombre_curso = $curso->datoscurso->Nombre,
+                    $curso->curricula = $curso->Curricula,
+                    $curso->curso = trim($curso->Curso),
+                    $curso->docente = $curso->Trabajador,
+                    $curso->seccion = $curso->Seccion,
+                    $curso->curso_programado_id = $curso->CursoProgramado,
+                    $curso->tiene_acta = isset($curso->acta) ? ($curso->acta->imprimir ? 2 : 1) : 0,
+                    $curso->variables = Formula::where('curso_programado_id', $curso->CursoProgramado)->get(),
+                    $curso->notas = Nota::with('formula.cursoprogramado')
+                        ->whereIn('formula_id', Formula::where('curso_programado_id', $curso->CursoProgramado)
+                            ->lists('id'))->get()->chunk($curso->variables->count() > 0 ? $curso->variables->count() : 1)
+                ];
+            });
+
+            return $cursos;
+        }
         $cursos = user()->cursoprogramado(config('settings')->semestre)->get();
         $semestres = user()->cursoprogramado()->select('Semestre')->orderBy('Semestre', 'desc')->distinct()->get()->lists('Semestre');
         $cursos->map(function ($curso, $key) {

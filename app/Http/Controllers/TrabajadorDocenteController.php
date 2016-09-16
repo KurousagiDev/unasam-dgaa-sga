@@ -28,9 +28,9 @@ class TrabajadorDocenteController extends Controller
      */
     public function index(Trabajador $trabajador)
     {
-        $docentes = Docente::where('trabajador', $trabajador->Trabajador)->orderBy('dni', 'Desc')->get();
+        $docentes = Docente::where('semestre', '2016-1')->get();
 
-        return view('pages.docente.index')->withFichas($docentes);
+        return view('pages.trabajador.docente.index')->withFichas($docentes);
     }
 
     /**
