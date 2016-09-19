@@ -7,6 +7,10 @@ use Illuminate\Database\Eloquent\Model;
 class Role extends Model
 {
 
+    protected $casts = [
+        'permisos.pivot.permitido' => 'boolean'
+    ];
+
     /**
      * Devuelve los usuarios de este rol.
      *
@@ -24,13 +28,20 @@ class Role extends Model
      */
     public function permisos()
     {
-        return $this->belongsToMany(Permiso::class);
+        return $this->belongsToMany(Permiso::class)->withPivot('permitido')->withTimestamps();
     }
 
 
     public function hasAccess($permiso)
     {
-        return $this->permisos->contains('nombre', $permiso);
+        $tienePermiso = $this->permisos()->where('nombre', $permiso)->first()->pivot->permitido == 1;
+        $permisoDefinido = $this->permisos->contains('nombre', $permiso);
+
+        if (!$permisoDefinido) {
+            return true;
+        }
+
+        return $permisoDefinido && $tienePermiso;
     }
     /**
      * 1.- Bienestar

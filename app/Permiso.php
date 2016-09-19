@@ -13,7 +13,7 @@ class Permiso extends Model
     protected $casts = [
         'nombre' => 'string',
         'descripcion' => 'string',
-        'permitido' => 'boolean'
+        //'permitido' => 'boolean'
     ];
 
     /**

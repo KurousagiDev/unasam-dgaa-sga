@@ -1,7 +1,7 @@
 <?php
 
 namespace App\Http\Middleware;
-
+use Route;
 use Closure;
 
 class CheckPermissions
@@ -16,9 +16,14 @@ class CheckPermissions
      */
     public function handle($request, Closure $next, $permiso)
     {
+        // dd(Route::getRoutes()->getNamesKeys());
+        dd($request->route());
+      //  $permiso = $request->route()->getNames();
+      //  dd($permiso);
         foreach (user()->roles as $rol) {
-            if ($rol->hasAccess($permiso)) {
+            if ($rol->hasAccess('ficha.index')) {
                 return $next($request);
+                break;
             }
         }
         abort(403);

@@ -15,9 +15,13 @@ class EsPersonalBienestar
      */
     public function handle($request, Closure $next)
     {
+        if (user()->administrador()) {
+            return $next($request);
+        }
         if (!user()->roles->contains('id', '1')) {
             return abort(403);
         }
+
         return $next($request);
     }
 }
