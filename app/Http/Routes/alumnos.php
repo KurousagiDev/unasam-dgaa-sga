@@ -1,0 +1,41 @@
+<?php
+/**
+ * Created by PhpStorm.
+ * User: Jorge
+ * Date: 18/09/2016
+ * Time: 17:51
+ */
+
+/**
+ * Rutas accesibles exclusivamente para alumnos y administradores
+ */
+Route::group(['middleware' => ['web', 'auth:admin,alumno']], function () {
+    /**
+     * Perfil alumno
+     */
+    Route::resource('alumno', 'AlumnoController');
+
+    /**
+     * Reportes académicos
+     */
+    Route::get('alumno/{alumno}/rci', 'AlumnoController@rci')->name('alumno.rci.show');
+    Route::get('alumno/{alumno}/notas/{semestre}', 'ReporteAlumnoController@notas')->name('alumno.notas');
+    Route::get('alumno/{alumno}/notas2/{semestre}', 'ReporteAlumnoController@notas2')->name('alumno.notas2');
+    Route::resource('alumno.horario', 'AlumnoController');
+
+    /**
+     * Procesos académicos
+     */
+    Route::get('alumno/{alumno}/photo', 'AlumnoController@uploadPhoto')->name('alumno.photo');
+    Route::post('alumno/{alumno}/photo', 'AlumnoController@savePhoto')->name('alumno.photo.store');
+    Route::resource('alumno.encuesta', 'EncuestaController');
+    Route::resource('alumno.matricula', 'MatriculaController');
+    //Route::resource('alumno.prematricula', 'PreMatriculaController');
+
+    /**
+     * TODO
+     * Refactor
+     */
+    Route::get('notificacion/{noti}', 'AlumnoController@showNoti')->name('notificacion.show');
+
+});
