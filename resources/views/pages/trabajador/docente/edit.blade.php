@@ -24,10 +24,10 @@
                 <input type="hidden" id="docente" value="{{$docente}}">
                 <input type="hidden" id="grados" value="{{$docente->grados}}">
                 <input type="hidden" id="idiomas" value="{{$docente->idiomas}}">
-                @include('pages.docente.datos_personales')
-                @include('pages.docente.informacion_unasam')
-                @include('pages.docente.grados_titulos')
-                @include('pages.docente.idiomas')
+                @include('pages.trabajador.docente.datos_personales')
+                @include('pages.trabajador.docente.informacion_unasam')
+                @include('pages.trabajador.docente.grados_titulos')
+                @include('pages.trabajador.docente.idiomas')
                 <button type="submit" class="btn btn-primary btn-labeled fa fa-save">Guardar</button>
             </form>
         </div>

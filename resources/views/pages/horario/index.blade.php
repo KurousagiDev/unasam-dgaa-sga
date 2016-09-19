@@ -28,7 +28,7 @@
                             <div class="col-md-6">
                                 <h4>Semestres</h4>
                                 <select v-model="semestre" id="semestre">
-                                    <option :value="semestre.Semestre">@{{ semestre.Semestre }}</option>
+                                    <option :value="semestre.Semestre" v-for="semestre in semestres">@{{ semestre.Semestre }}</option>
                                 </select>
                             </div>
                         </div>
@@ -38,7 +38,7 @@
                                 <ul class="pagination mar-no">
                                     @foreach ($ciclos as $ciclo)
                                         <li>
-                                            <a href="{{route('escuela.horario.show', [$escuela, $semestre, 'ciclo' => trim($ciclo->Ciclo)])}}"
+                                            <a href="{{route('escuela.horario.show', [$escuela, config('settings')->semestre, 'ciclo' => trim($ciclo->Ciclo)])}}"
                                                target="_blank">
                                                 {{trim($ciclo->Ciclo)}}
                                             </a>

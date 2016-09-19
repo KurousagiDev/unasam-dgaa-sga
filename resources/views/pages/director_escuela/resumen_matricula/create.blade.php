@@ -40,7 +40,7 @@
                         </div>
                     </form>
                 </div>
-                <table class="table table-bordered table-condensed">
+                <table class="table table-bordered table-condensed" id="table_proyeccion">
                     <thead>
                     <tr>
                         <th>Código</th>
@@ -123,7 +123,13 @@
                 cursos.remove();
 
                 Vue.nextTick(function () {
-                    $("#table_proyeccion").DataTable();
+                    $("#table_proyeccion").DataTable({
+                        pageLength: 50,
+                        dom: 'Bfrtip',
+                        buttons: [
+                            'excelHtml5'
+                        ]
+                    });
                 });
             },
             methods: {
