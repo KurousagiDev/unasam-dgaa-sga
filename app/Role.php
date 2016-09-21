@@ -8,7 +8,8 @@ class Role extends Model
 {
 
     protected $casts = [
-        'permisos.pivot.permitido' => 'boolean'
+        'permisos.pivot.permitido' => 'boolean',
+        'permiso.pivot.permitido' => 'boolean'
     ];
 
     /**
@@ -38,7 +39,7 @@ class Role extends Model
         $permisoDefinido = $this->permisos->contains('nombre', $permiso);
 
         if (!$permisoDefinido) {
-            return true;
+            return false;
         }
 
         return $permisoDefinido && $tienePermiso;

@@ -14,4 +14,6 @@
 <div class="row">
     @include('home.widgets._widget_mainlink', ['size' => 4, 'bg' => 'primary', 'icon' => 'fa-file', 'text' => 'Legajos Docentes',
     'a' => route('docente.index')])
+    @include('home.widgets._widget_mainlink', ['size' => 4, 'bg' => 'success', 'icon' => 'fa-file', 'text' => 'Estimación de matricula',
+    'a' => route('escuela.matricula.comparacion', user()->escuelas()->first())])
 </div>

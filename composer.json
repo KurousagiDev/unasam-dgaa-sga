@@ -14,7 +14,9 @@
         "h4cc/wkhtmltoimage-amd64": "0.12.x",
         "wemersonjanuario/wkhtmltopdf-windows": "0.12.2.3",
         "chumper/zipper": "0.6.x",
-        "intervention/image": "dev-master"
+        "intervention/image": "dev-master",
+        "appzcoder/crud-generator": "^1.2",
+        "laravelcollective/html": "5.2.*"
     },
     "require-dev": {
         "fzaninotto/faker": "~1.4",

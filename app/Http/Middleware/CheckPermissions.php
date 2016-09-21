@@ -1,7 +1,7 @@
 <?php
 
 namespace App\Http\Middleware;
-use Route;
+
 use Closure;
 
 class CheckPermissions
@@ -11,17 +11,14 @@ class CheckPermissions
      *
      * @param  \Illuminate\Http\Request $request
      * @param  \Closure $next
-     * @param $permiso El nombre del permiso a revisar
      * @return mixed
      */
-    public function handle($request, Closure $next, $permiso)
+    public function handle($request, Closure $next)
     {
-        // dd(Route::getRoutes()->getNamesKeys());
-        dd($request->route());
-      //  $permiso = $request->route()->getNames();
-      //  dd($permiso);
+        dd($request->route()->getName());
+
         foreach (user()->roles as $rol) {
-            if ($rol->hasAccess('ficha.index')) {
+            if ($rol->hasAccess($request->route()->getName())) {
                 return $next($request);
                 break;
             }

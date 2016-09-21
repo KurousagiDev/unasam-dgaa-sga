@@ -3,9 +3,11 @@
 namespace App;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Permiso extends Model
 {
+    use SoftDeletes;
     protected $fillable = [
         'nombre', 'descripcion', 'permitido'
     ];
@@ -13,7 +15,7 @@ class Permiso extends Model
     protected $casts = [
         'nombre' => 'string',
         'descripcion' => 'string',
-        //'permitido' => 'boolean'
+        'permitido' => 'boolean'
     ];
 
     /**

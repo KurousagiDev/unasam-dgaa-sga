@@ -117,9 +117,19 @@ class User extends Authenticatable
         return $this->roles->contains('id', '4');
     }
 
-
+    /**
+     * Retorna el identificador del usuario
+     *
+     * @return mixed
+     */
     public function getId()
     {
         return $this->id;
+    }
+
+
+    public function permisos()
+    {
+        return $this->hasManyThrough(Permiso::class, Role::class);
     }
 }

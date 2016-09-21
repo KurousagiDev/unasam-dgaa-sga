@@ -86,8 +86,8 @@ class ReporteDirectorEscuelaController extends Controller
         $semestre = config('settings')->semestre;
         $index = 0;
         return PDF::loadView('pages.director_escuela.riesgo_academico.show',
-            compact('alumnos', 'escuela', 'semestre', 'index'))->setOption('footer-center', 'P-[page]')
-            ->stream('Alumnos en riesgo académico - ' . $semestre . '.pdf');
+                compact('alumnos', 'escuela', 'semestre', 'index'))->setOption('footer-center', 'P-[page]')
+                ->stream('Alumnos en riesgo académico - ' . $semestre . '.pdf');
     }
 
     /**
