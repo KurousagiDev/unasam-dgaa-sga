@@ -153,7 +153,7 @@ class Alumno extends Authenticatable
      */
     public function setFechanacimientoAttribute($value)
     {
-        $this->attributes['FechaNacimiento'] = Carbon::createFromFormat('d/m/Y', $value)->format('Y-d-m');
+        $this->attributes['FechaNacimiento'] = Carbon::createFromFormat('d/m/Y', $value)->format('Y-m-d');
     }
 
 
