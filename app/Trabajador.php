@@ -14,7 +14,7 @@ class Trabajador extends Authenticatable
 
 
     protected $fillable = [
-        'password'
+        'password', 'Dni', 'FechaNacimiento', 'Telefono', 'Celular', 'Direccion', 'Email', 'Grado'
     ];
 
     protected $hidden = [
@@ -23,6 +23,7 @@ class Trabajador extends Authenticatable
     protected $casts = [
         'Trabajador' => 'string'
     ];
+
 
     public function getFechanacimientoAttribute($value)
     {
@@ -34,15 +35,30 @@ class Trabajador extends Authenticatable
         return Carbon::parse($value)->format('d/m/Y');
     }
 
+    public function setFechanacimientoAttribute($value)
+    {
+        $this->attributes['FechaNacimiento'] = Carbon::createFromFormat('d/m/Y', $value)->format('Y-d-m');
+    }
+
+
     public function cursoprogramado($semestre = null)
     {
         if ($semestre) {
-            return $this->hasMany(\App\CursoProgramado::class, 'TrabajadorTeoria', 'Trabajador')
+            return $this->hasMany(CursoProgramado::class, 'TrabajadorTeoria', 'Trabajador')
                 ->where('Semestre', $semestre)
                 ->whereIn('tipo', ['P', 'N', 'H']);
         }
 
-        return $this->hasMany(\App\CursoProgramado::class, 'TrabajadorTeoria', 'Trabajador');
+        return $this->hasMany(CursoProgramado::class, 'TrabajadorTeoria', 'Trabajador');
+    }
+
+
+    /*
+     * Retorna el departamento académico del trabajador
+     */
+    public function departamento()
+    {
+        return $this->belongsTo(DepartamentoAcademico::class, 'DepartamentoAcademico');
     }
 
     /**
@@ -55,7 +71,7 @@ class Trabajador extends Authenticatable
         return false;
     }
 
-    public function getId ()
+    public function getId()
     {
         return $this->Trabajador;
     }

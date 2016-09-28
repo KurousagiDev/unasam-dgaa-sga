@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Permiso;
 use App\PermisoRole;
 use Illuminate\Http\Request;
 use App\Role;
@@ -18,7 +19,7 @@ class RolPermisoController extends Controller
      */
     public function index(Role $rol)
     {
-        $permisos = $rol->permisos;
+        $permisos = $rol->permisos()->orderBy('id', 'Asc')->get();
         //dd($permisos->first());
         return view('pages.rol.permiso.index', compact('permisos', 'rol'));
     }
@@ -70,13 +71,22 @@ class RolPermisoController extends Controller
      * Update the specified resource in storage.
      *
      * @param  \Illuminate\Http\Request $request
-     * @param  int $id
+     * @param Role $rol
+     * @param Permiso $permiso
      * @return \Illuminate\Http\Response
+     * @internal param int $id
      */
-    public function update(Request $request, Role $rol, $permiso)
+    public function update(Request $request, Role $rol, Permiso $permiso)
     {
-        $permiso = PermisoRole::find($permiso);
-        dd($permiso);
+
+        $permiso_role = PermisoRole::where('role_id', $rol->id)->where('permiso_id', $permiso->id)->first();
+        $permiso_role->update([
+            'permitido' => !$request->get('permitido')
+        ]);
+
+        return response([
+            'mensaje' => 'Completado'
+        ], 200);
     }
 
     /**

@@ -26,6 +26,16 @@ class Curso extends Model
         return $this->hasOne(Ciclo::class, 'Ciclo', 'Ciclo');
     }
 
+    /**
+     * Retorna la escuela del curso
+     *
+     * @return \Illuminate\Database\Eloquent\Relations\HasOne
+     */
+    public function escuela()
+    {
+        return $this->belongsTo(Escuela::class, 'Escuela');
+    }
+
 
     public function getNombreAttribute($value)
     {

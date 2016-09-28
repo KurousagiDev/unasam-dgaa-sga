@@ -3,10 +3,15 @@
 namespace App;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Role extends Model
 {
+    use SoftDeletes;
 
+    protected $fillable = [
+        'codigo', 'descripcion'
+    ];
     protected $casts = [
         'permisos.pivot.permitido' => 'boolean',
         'permiso.pivot.permitido' => 'boolean'
@@ -19,7 +24,7 @@ class Role extends Model
      */
     public function users()
     {
-        return $this->belongsToMany(\App\User::class);
+        return $this->belongsToMany(User::class);
     }
 
     /**

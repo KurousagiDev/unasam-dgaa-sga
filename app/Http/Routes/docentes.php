@@ -51,6 +51,7 @@ Route::group(['middleware' => ['auth:admin,docente', 'fichadocente']], function 
     Route::resource('acta', 'ActaController');
     Route::resource('sustitorio', 'SustitutorioController');
     Route::resource('nota', 'NotaController');
+    Route::resource('trabajador.nota', 'TrabajadorNotaController');
 
 
 

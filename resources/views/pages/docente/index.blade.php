@@ -49,7 +49,7 @@
                             <th>Departamento Académico</th>
                             <th>Email</th>
                             <th>Celular</th>
-                            <th>Control</th>
+                            <th width="10%">Control</th>
                         </tr>
                         </thead>
                         <tbody>
@@ -60,24 +60,26 @@
                                 <td>{{$ficha->departamento?$ficha->departamento->nombre:'No registrado'}}</td>
                                 <td>{{$ficha->email}}</td>
                                 <td>{{$ficha->celular}}</td>
-                                <td width="8%">
+                                <td>
                                     <form action="{{route('docente.destroy', [$ficha])}}"
                                           method="POST">
                                         {{csrf_field()}}
                                         {{method_field('DELETE')}}
-                                        <a href="{{route('trabajador.docente.show', [$ficha->trabajador, 'docente' => $ficha])}}"
-                                           data-original-title="Ver ficha" target="_blank"
-                                           class="add-tooltip btn btn-xs btn-default btn-hover-info btn-icon fa fa-search"></a>
-                                        <a href="{{route('trabajador.docente.show', [$ficha->trabajador, 'docente' => $ficha, 'op' => 'download'])}}"
-                                           data-original-title="Descargar"
-                                           class="add-tooltip btn btn-xs btn-default btn-hover-mint btn-icon fa fa-download"></a>
-                                        @if($ficha->semestre == config('settings')->semestre)
-                                            <a href="{{route('trabajador.docente.edit', [$ficha->trabajador, $ficha])}}"
-                                               data-original-title="Modificar"
-                                               class="add-tooltip btn btn-default btn-hover-primary btn-xs btn-icon fa fa-edit"></a>
-                                            <button type="submit" data-original-title="Eliminar"
-                                                    class="add-tooltip btn btn-xs btn-default btn-hover-danger btn-icon fa fa-remove"></button>
-                                        @endif
+                                        <div class="btn-group">
+                                            <a href="{{route('trabajador.docente.show', [$ficha->trabajador, 'docente' => $ficha])}}"
+                                               data-original-title="Ver ficha" target="_blank"
+                                               class="add-tooltip btn btn-xs btn-default btn-hover-info btn-icon fa fa-search"></a>
+                                            <a href="{{route('trabajador.docente.show', [$ficha->trabajador, 'docente' => $ficha, 'op' => 'download'])}}"
+                                               data-original-title="Descargar"
+                                               class="add-tooltip btn btn-xs btn-default btn-hover-mint btn-icon fa fa-download"></a>
+                                            @if($ficha->semestre == config('settings')->semestre)
+                                                <a href="{{route('trabajador.docente.edit', [$ficha->trabajador, $ficha])}}"
+                                                   data-original-title="Modificar"
+                                                   class="add-tooltip btn btn-default btn-hover-primary btn-xs btn-icon fa fa-edit"></a>
+                                                <button type="submit" data-original-title="Eliminar"
+                                                        class="add-tooltip btn btn-xs btn-default btn-hover-danger btn-icon fa fa-remove"></button>
+                                            @endif
+                                        </div>
                                     </form>
                                 </td>
                             </tr>

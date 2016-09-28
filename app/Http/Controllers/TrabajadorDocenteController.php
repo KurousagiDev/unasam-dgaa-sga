@@ -102,7 +102,8 @@ class TrabajadorDocenteController extends Controller
      */
     public function edit(Trabajador $trabajador, Docente $docente, StoreDocenteRequest $request)
     {
-        return view('pages.trabajador.docente.edit')->withDocente($docente->load('grados'));
+        return view('pages.trabajador.docente.edit')->withDocente($docente->load('grados'))
+            ->withTrabajador($trabajador);
     }
 
     /**

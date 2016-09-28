@@ -3,7 +3,7 @@
 
 {{--Cabecera--}}
 @section('title')
-    <h1 class="page-header text-overflow">Datos del docente</h1>
+    <h1 class="page-header text-overflow">{{$trabajador->NombreCompleto}} - Modificación de datos</h1>
 @endsection
 @section('breadcrumb')
     <li><a href="{{url('/')}}">Inicio</a></li>
@@ -11,10 +11,99 @@
 
 {{--Content--}}
 @section('content')
-    <div class="col-md-6">
-        <div class="panel panel-primary panel-colorful-primary" id="app">
+    <div class="col-md-4">
+        <div class="panel panel-primary panel-bordered-primary" id="app_datos">
             <div class="panel-heading">
-                <h3 class="panel-title">{{$trabajador->NombreCompleto}}</h3>
+                <h3 class="panel-title">Cambio de datos</h3>
+            </div>
+            <div class="panel-body">
+                <form action="{{route('trabajador.update', $trabajador)}}" method="POST" v-ajax complete="Completado">
+                    {{method_field('PATCH')}}
+                    <input type="hidden" id="trabajador" value="{{$trabajador}}">
+
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group" :class="{'has-error': !trabajador.Dni}">
+                                <label for="dni" class="control-label">Dni</label>
+                                <input type="text" class="form-control" id="dni" v-model="trabajador.Dni"
+                                       placeholder="Dni"
+                                       required>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group" :class="{'has-error': !trabajador.FechaNacimiento}">
+                                <label for="FechaNacimiento" class="control-label">Fecha de nacimiento</label>
+                                <input type="text" class="form-control" id="FechaNacimiento"
+                                       v-model="trabajador.FechaNacimiento"
+                                       required
+
+                                       placeholder="Fecha de nacimiento">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group" :class="{'has-error': !trabajador.Telefono}">
+                                <label for="Telefono" class="control-label">Telefono</label>
+                                <input type="text" class="form-control" id="Telefono" v-model="trabajador.Telefono"
+                                       placeholder="Telefono">
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group" :class="{'has-error': !trabajador.Celular}">
+                                <label for="Celular" class="control-label">Celular</label>
+                                <input type="text" class="form-control" id="Celular" v-model="trabajador.Celular"
+                                       placeholder="Celular">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group" :class="{'has-error': !trabajador.Direccion}">
+                                <label for="Direccion" class="control-label">Dirección</label>
+                                <input type="text" class="form-control" id="Direccion" v-model="trabajador.Direccion"
+                                       placeholder="Dirección">
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group" :class="{'has-error': !trabajador.Email}">
+                                <label for="Email" class="control-label">Email</label>
+                                <input type="email" class="form-control" id="Email" v-model="trabajador.Email"
+                                       placeholder="Email">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <label for="Grado" class="control-label">Grado</label>
+                            <select class="form-control" id="Grado" name="Grado" v-model="trabajador.Grado">
+                                <option value="B" {{$trabajador->Grado=='B'?'selected':''}}>Bachiller</option>
+                                <option value="M" {{$trabajador->Grado=='M'?'selected':''}}>Master</option>
+                                <option value="D" {{$trabajador->Grado=='D'?'selected':''}}>Doctorado</option>
+                            </select>
+                        </div>
+                    </div>
+                    <br>
+
+                    <div class="row">
+                        <div class="form-group">
+                            <div class="col-md-6">
+                                <button type="submit" class="btn btn-hover-primary btn-default btn-labeled fa fa-save">
+                                    Guardar
+                                </button>
+                            </div>
+
+                        </div>
+                    </div>
+
+                </form>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="panel panel-primary panel-bordered-primary" id="app">
+            <div class="panel-heading">
+                <h3 class="panel-title">Cambio de password</h3>
             </div>
             <div class="panel-body">
                 <form action="{{route('trabajador.update', $trabajador)}}" method="POST" v-ajax complete="Completado">
@@ -51,6 +140,18 @@
             </div>
         </div>
     </div>
+    <div class="col-md-5">
+        @include('home.widgets._widget_mainlink_small', ['size' => 12, 'bg' => 'warning', 'icon' => 'fa-file',
+                 'text' => 'Legajo docente', 'a' => route('trabajador.docente.index', $trabajador)])
+        @include('home.widgets._widget_mainlink_small', ['size' => 12, 'bg' => 'info', 'icon' => 'fa-book',
+                 'text' => 'Subir silabos', 'a' => route('trabajador.silabo.create', $trabajador)])
+        @include('home.widgets._widget_mainlink_small', ['size' => 12, 'bg' => 'primary', 'icon' => 'fa-subscript',
+                     'text' => 'Registro de fórmulas', 'a' => route('trabajador.formula.create', $trabajador)])
+        @include('home.widgets._widget_mainlink_small', ['size' => 12, 'bg' => 'mint', 'icon' => 'fa-sort-numeric-desc',
+                     'text' => 'Ingreso de notas', 'a' => route('trabajador.nota.index', $trabajador)])
+
+    </div>
+
 @endsection
 {{--Custom Imports--}}
 @section('css')

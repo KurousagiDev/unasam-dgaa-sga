@@ -2,7 +2,10 @@
 
 namespace App\Http\Controllers;
 
+use App\CursoProgramado;
 use App\Trabajador;
+use DB;
+use Carbon\Carbon;
 use Illuminate\Http\Request;
 
 use App\Http\Requests;
@@ -14,9 +17,41 @@ class TrabajadorController extends Controller
      *
      * @return \Illuminate\Http\Response
      */
-    public function index()
+    public function index(Request $request)
     {
-        //
+
+        $this->validate($request, [
+            'q' => 'min:4'
+        ]);
+
+        $criterio = $request->has('q') ? $request->get('q') : '';
+        $incluir_todos = $request->has('a') ? $request->get('a') : false;
+
+
+        if ($request->has('q')) {
+            DB::enableQueryLog();
+            $resultados = Trabajador::select('Dni', 'NombreCompleto', 'Trabajador', 'DepartamentoAcademico')
+                ->where('Dni', 'LIKE', '%' . $criterio . '%')
+                ->orWhere('NombreCompleto', 'LIKE', '%' . $criterio . '%')
+                ->orWhere('Trabajador', 'LIKE', '%' . $criterio . '%');
+            //->whereIn('Escuela', user()->escuelas()->pluck('id'))
+            $resultados = $resultados->get();
+
+            if ($incluir_todos) {
+                $cursos_programados = CursoProgramado::where('Semestre', config('settings')->semestre)->pluck('TrabajadorTeoria');
+                $resultados = $resultados->whereInLoose('Trabajador', $cursos_programados->toArray());
+            }
+
+            //  dd($resultados);
+            $time = array_get(DB::getQueryLog(), '0.time');
+            DB::disableQueryLog();
+            $time = number_format(($time / 1000), 2);
+
+            $resultados->map(function ($resultado) {
+                return $resultado->nombre = $resultado->NombreCompleto;
+            });
+        }
+        return view('pages.trabajador.index', compact('criterio', 'resultados', 'time'));
     }
 
     /**
@@ -59,6 +94,7 @@ class TrabajadorController extends Controller
      */
     public function edit(Trabajador $trabajador)
     {
+        //  dd($trabajador->FechaNacimiento);
         return view('pages.trabajador.edit')->withTrabajador($trabajador);
     }
 
@@ -71,25 +107,36 @@ class TrabajadorController extends Controller
      */
     public function update(Request $request, Trabajador $trabajador)
     {
-        $this->validate($request, [
-            'password' => 'confirmed|required',
-            'currentPassword' => 'required'
-        ]);
+        if ($request->has('password')) {
+
+            $this->validate($request, [
+                'password' => 'confirmed|required',
+                'currentPassword' => 'required'
+            ]);
 
 
-        if(trim($trabajador->password) != $request->get('currentPassword')){
+            if (trim($trabajador->password) != $request->get('currentPassword')) {
+                return response([
+                    'message' => 'El password ingresado no concuerda con su password actual'
+                ], 403);
+            }
+
+            $trabajador->update([
+                'password' => $request->get('password')
+            ]);
+
             return response([
-                'message' => 'El password ingresado no concuerda con su password actual'
-            ],403);
+                'message' => 'Password cambiado correctamente'
+            ], 200);
         }
 
-        $trabajador->update([
-            'password' => $request->get('password')
-        ]);
+
+        $trabajador->update($request->get('trabajador'));
 
         return response([
-            'message' => 'Password cambiado correctamente'
-        ],200);
+            'message' => 'Modificado correctamente'
+        ], 200);
+
     }
 
     /**
@@ -98,7 +145,8 @@ class TrabajadorController extends Controller
      * @param  int $id
      * @return \Illuminate\Http\Response
      */
-    public function destroy($id)
+    public
+    function destroy($id)
     {
         //
     }

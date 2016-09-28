@@ -10,7 +10,10 @@
             </div>
             <div class="panel-body">
                 <input type="hidden" id="permisos" value="{{$permisos}}">
-
+                <button type="submit" id="submitButton" style="display: none"
+                        class="btn btn-primary btn-labeled fa fa-save"
+                        data-target="#app">Guardar
+                </button>
                 <div class="table">
                     <table class="table table-bordered table-striped table-hover table-condensed" id="table_roles">
                         <thead>
@@ -27,9 +30,13 @@
                             <td>@{{ $index+1 }}</td>
                             <td>@{{ permiso.nombre }}</td>
                             <td>@{{ permiso.descripcion }}</td>
-                            <td>
-                                <input type="checkbox" class="js-switch" v-model="permiso.pivot.permitido"
-                                       v-on:change="setPermiso(permiso)">
+                            <td  v-on:click="setPermiso(permiso)" style="cursor: pointer">
+                                {{-- <input type="checkbox" v-model="permiso.pivot.permitido"
+                                       v-on:change="setPermiso(permiso)">--}}
+                                <span v-if="permiso.pivot.permitido == 1" class="label label-mint"
+                                      style="display: block">Permitido</span>
+
+                                <span v-else class="label label-danger" style="display: block">No permitido</span>
                             </td>
                             <td>
                                 <span v-if="permiso.permitido" class="label label-success"
@@ -62,6 +69,8 @@
                 permisos: []
             },
             ready: function () {
+                $('#submitButton').niftyOverlay();
+
                 var permisos = $('#permisos');
                 this.permisos = JSON.parse(permisos.val());
 
@@ -69,7 +78,7 @@
 
                 Vue.nextTick(function () {
                     $("#table_roles").DataTable({
-                        pageLength: 50
+                        pageLength: 250
                     });
                     var elems = Array.prototype.slice.call(document.querySelectorAll('.js-switch'));
 
@@ -81,9 +90,17 @@
             methods: {
                 setPermiso: function (permiso) {
                     // alert('permiso');
-                    this.$http.patch('./permiso/' + permiso.id).then(function () {
+                   // $('#submitButton').niftyOverlay('show');
+
+                    this.$http.patch('./permiso/' + permiso.id, {
+                        permitido: permiso.pivot.permitido
+                    }).then(function () {
                         permiso.pivot.permitido = !permiso.pivot.permitido;
-                    }).catch()
+                      //  $('#submitButton').niftyOverlay('hide');
+                    }).catch(function () {
+                     //   permiso.pivot.permitido = !permiso.pivot.permitido;
+                     //   $('#submitButton').niftyOverlay('hide');
+                    })
                 }
             }
         });

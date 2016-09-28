@@ -21,8 +21,9 @@
                         <thead>
                         <tr>
                             <th>S.No</th>
-                            <th>Código</th>
+                            <th>ID</th>
                             <th>Descripción</th>
+                            <th>Código</th>
                             <th>Actions</th>
                         </tr>
                         </thead>
@@ -34,6 +35,7 @@
                                 <td>{{ $x }}</td>
                                 <td>{{ $item->id }}</td>
                                 <td>{{ $item->descripcion }}</td>
+                                <td>{{ $item->codigo }}</td>
                                 <td>
                                     <a href="{{ url('/rol/' . $item->id) }}"
                                        class="btn btn-success btn-xs btn-icon fa fa-search" title="Ver"></a>

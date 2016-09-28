@@ -18,15 +18,24 @@
                 <h3 class="panel-title">Mis fichas</h3>
             </div>
             <div class="panel-body">
+                <div class="row">
+                    <div class="form-group">
+                        <a href="{{route('trabajador.docente.create', $trabajador)}}"
+                           class="btn btn-default btn-hover-primary btn-labeled fa fa-plus">
+                            Agregar nuevo
+                        </a>
+                    </div>
+                </div>
                 <div class="col-md-12">
-                    <table class="table table-bordered table-hover">
-                        <thead>
+                    <table class="table table-bordered table-hover table-condensed" id="docentes_table">
+                        <thead class="bg-gray-dark">
                         <tr>
-                            <td>Apellidos y nombres</td>
-                            <td>Dni</td>
-                            <td>Departamento Académico</td>
-                            <td>Semestre</td>
-                            <td>Control</td>
+                            <th>Apellidos y nombres</th>
+                            <th>Dni</th>
+                            <th>Departamento Académico</th>
+                            <th>Email</th>
+                            <th>Semestre</th>
+                            <th>Control</th>
                         </tr>
                         </thead>
                         <tbody>
@@ -34,26 +43,29 @@
                             <tr>
                                 <td>{{$ficha->apellido_paterno}} {{$ficha->apellido_materno}} {{$ficha->nombres}}</td>
                                 <td>{{$ficha->dni}}</td>
-                                <td>{{$ficha->departamento?$ficha->departamento->Descripcion:'No registrado'}}</td>
+                                <td>{{$ficha->departamento?$ficha->departamento->nombre:'No registrado'}}</td>
+                                <td>{{$ficha->email}}</td>
                                 <td>{{$ficha->semestre}}</td>
-                                <td>
-                                    <form action="{{route('trabajador.docente.destroy', [$trabajador,$ficha])}}"
+                                <td width="10%">
+                                    <form action="{{route('docente.destroy', [$ficha])}}"
                                           method="POST">
                                         {{csrf_field()}}
                                         {{method_field('DELETE')}}
-                                        <a href="{{route('trabajador.docente.show', [$trabajador, 'docente' => $ficha])}}"
-                                           data-original-title="Ver ficha"
-                                           class="add-tooltip btn btn-info btn-icon fa fa-search"></a>
-                                        <a href="{{route('trabajador.docente.show', [$trabajador, 'docente' => $ficha, 'op' => 'download'])}}"
-                                           data-original-title="Descargar"
-                                           class="add-tooltip btn btn-mint btn-icon fa fa-download"></a>
-                                        @if($ficha->semestre == config('settings')->semestre)
-                                            <a href="{{route('trabajador.docente.edit', [$trabajador, $ficha])}}"
-                                               data-original-title="Modificar"
-                                               class="add-tooltip btn btn-primary btn-icon fa fa-edit"></a>
-                                            <button type="submit" data-original-title="Eliminar"
-                                                    class="add-tooltip btn btn-danger btn-icon fa fa-remove"></button>
-                                        @endif
+                                        <div class="btn-group">
+                                            <a href="{{route('trabajador.docente.show', [$ficha->trabajador, 'docente' => $ficha])}}"
+                                               data-original-title="Ver ficha" target="_blank"
+                                               class="add-tooltip btn btn-xs btn-default btn-hover-info btn-icon fa fa-search"></a>
+                                            <a href="{{route('trabajador.docente.show', [$ficha->trabajador, 'docente' => $ficha, 'op' => 'download'])}}"
+                                               data-original-title="Descargar"
+                                               class="add-tooltip btn btn-xs btn-default btn-hover-mint btn-icon fa fa-download"></a>
+                                            @if($ficha->semestre == config('settings')->semestre)
+                                                <a href="{{route('trabajador.docente.edit', [$ficha->trabajador, $ficha])}}"
+                                                   data-original-title="Modificar"
+                                                   class="add-tooltip btn btn-default btn-hover-primary btn-xs btn-icon fa fa-edit"></a>
+                                                <button type="submit" data-original-title="Eliminar"
+                                                        class="add-tooltip btn btn-xs btn-default btn-hover-danger btn-icon fa fa-remove"></button>
+                                            @endif
+                                        </div>
                                     </form>
                                 </td>
                             </tr>
@@ -71,6 +83,7 @@
 @endsection
 @section('js')
     <script>
+        $('#docentes_table').DataTable();
         @if(Session::has('message'))
             $.niftyNoty({
             type: '{{Session::get('type')}}',

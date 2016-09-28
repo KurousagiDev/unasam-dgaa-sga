@@ -3,7 +3,9 @@ new Vue({
     data: {
         password: '',
         password_confirmation: '',
-        currentPassword: ''
+        currentPassword: '',
+    },
+    ready: function () {
     },
     computed: {
         validPassword: function () {
@@ -16,6 +18,26 @@ new Vue({
             return this.validPassword && this.validLength
         }
     },
+    methods: {
+        submit: function () {
+
+        }
+    }
+
+});
+new Vue({
+    el: '#app_datos',
+    data: {
+        trabajador: {}
+    },
+    ready: function () {
+        var trabajador = $("#trabajador");
+        this.trabajador = JSON.parse(trabajador.val());
+        trabajador.remove();
+
+        $('#FechaNacimiento').datepicker();
+    },
+    computed: {},
     methods: {
         submit: function () {
 
