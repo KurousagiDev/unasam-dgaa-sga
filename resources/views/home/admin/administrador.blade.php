@@ -1,5 +1,7 @@
 <div class="row">
     @include('home.widgets._widget_mainlink', ['size' => 4, 'bg' => 'warning', 'icon' => 'fa-search', 'text' => 'Búsqueda de alumnos', 'a' => route('alumno.index')])
+    @include('home.widgets._widget_mainlink', ['size' => 4, 'bg' => 'danger', 'icon' => 'fa-search', 'text' => 'Búsqueda de docentes', 'a' => route('trabajador.index')])
+
     @include('home.widgets._widget_mainlink', ['size' => 4, 'bg' => 'info', 'icon' => 'fa-group', 'text' => 'Fotos de los alumnos', 'a' => route('report.alumno.fotos')])
 
 </div>
@@ -16,4 +18,5 @@
     'a' => route('docente.index')])
     @include('home.widgets._widget_mainlink', ['size' => 4, 'bg' => 'success', 'icon' => 'fa-file', 'text' => 'Estimación de matricula',
     'a' => route('escuela.matricula.comparacion', user()->escuelas()->first())])
+
 </div>

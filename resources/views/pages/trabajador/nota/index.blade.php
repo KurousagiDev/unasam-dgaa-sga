@@ -60,16 +60,16 @@
                                 <small>@{{ curso.nombre_curso }}</small>
                             </h4>
                             <div class="col-md-12">
-                                <a :href="'./' + curso.curso_programado_id" target="_blank"
+                                <a :href="'./nota/' + curso.curso_programado_id" target="_blank"
                                    class="btn btn-mint btn-labeled fa fa-external-link">
                                     Ver mi Preacta
                                 </a>
-                                <a :href="'./' + curso.curso_programado_id + '/edit'" target="_blank"
+                                <a :href="'./nota/' + curso.curso_programado_id + '/edit'" target="_blank"
                                    class="btn btn-info btn-labeled fa fa-external-link"
                                    v-if="curso.tiene_acta !=2">
                                     Ingresar notas
                                 </a>
-                                <a :href="'./' + curso.curso_programado_id + '/edit'" target="_blank"
+                                <a :href="'./nota/' + curso.curso_programado_id + '/edit'" target="_blank"
                                    class="btn btn-primary btn-labeled fa fa-external-link"
                                    v-if="curso.tiene_acta == 1">
                                     Sustiturios y aplazados
