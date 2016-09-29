@@ -198,8 +198,8 @@
                 alumnos: [],
                 alumno_index: 0,
                 alumno: {},
-                foto_width: 70,
-                foto_height: 84
+                foto_width: 140,
+                foto_height: 168
             },
             created: function () {
                 this.alumnos = JSON.parse($('#alumnos').val());
