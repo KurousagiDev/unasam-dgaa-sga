@@ -32,3 +32,6 @@
 {{--Reportes de alumnos--}}
 @include('layout.sidebar._sidebar_item', ['id' => 'alumno_index', 'url' => route('alumno.index'),
 'icon' => 'fa-search', 'text' => 'Reportes de alumnos', 'is_title' => false])
+{{--Procesos de docentes--}}
+@include('layout.sidebar._sidebar_item', ['id' => 'trabajador_index', 'url' => route('trabajador.index'),
+'icon' => 'fa-search', 'text' => 'Buscar docentes', 'is_title' => false])
