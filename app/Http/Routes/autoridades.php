@@ -13,7 +13,7 @@
  * Bienestar Universitario
  */
 
-Route::group(['middleware' => ['auth:admin', 'permisos:ficha_bienestar_alumno']], function () {
+Route::group(['middleware' => ['auth:admin']], function () {
     Route::resource('ficha', 'FichaSocioeconomicaController');
     Route::resource('alumno.ficha', 'FichaAlumnoController');
 });
