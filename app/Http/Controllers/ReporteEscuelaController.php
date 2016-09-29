@@ -76,7 +76,7 @@ class ReporteEscuelaController extends Controller
         $correcto = $request->has('correcto') ? $request->get('correcto') : '0';
 //->where('foto_correcta', $correcto)
         $alumnos = Foto::where('semestre', config('settings')->semestre)
-            ->where('revisado', $revisado)->paginate(40);
+            ->where('revisado', $revisado)->paginate(20);
       //  dd($alumnos->items());
         $alumnos->load('alumno');
         $alumnos->transform(function($alumno){
