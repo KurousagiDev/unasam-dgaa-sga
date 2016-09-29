@@ -27,7 +27,7 @@
                     </div>
                 </div>
                 <div class="col-md-12">
-                    <table class="table table-bordered table-hover table-condensed" id="docentes_table">
+                    <table class="table table-bordered table-hover table-condensed" id="docentes_table" style="width: 100%">
                         <thead class="bg-gray-dark">
                         <tr>
                             <th>Apellidos y nombres</th>
@@ -85,7 +85,6 @@
 @section('js')
     <script src="{{asset('js/plugins/datatables.js')}}"></script>
     <script>
-        $('#docentes_table').DataTable();
         @if(Session::has('message'))
             $.niftyNoty({
             type: '{{Session::get('type')}}',
