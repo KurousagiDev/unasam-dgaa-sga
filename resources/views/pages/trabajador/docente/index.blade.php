@@ -27,7 +27,8 @@
                     </div>
                 </div>
                 <div class="col-md-12">
-                    <table class="table table-bordered table-hover table-condensed" id="docentes_table" style="width: 100%">
+                    <table class="table table-bordered table-hover table-condensed" id="docentes_table"
+                           style="width: 100%">
                         <thead class="bg-gray-dark">
                         <tr>
                             <th>Apellidos y nombres</th>
@@ -79,12 +80,18 @@
 @endsection
 {{--Custom Imports--}}
 @section('css')
+    <link rel="stylesheet" href="{{asset('css/plugins/datatables.css')}}">
 
 @endsection
-<link rel="stylesheet" href="{{asset('css/plugins/datatables.css')}}">
 @section('js')
     <script src="{{asset('js/plugins/datatables.js')}}"></script>
     <script>
+        $('#docentes_table').DataTable({
+            language: {
+                url: '//cdn.datatables.net/plug-ins/1.10.12/i18n/Spanish.json'
+            }
+        });
+
         @if(Session::has('message'))
             $.niftyNoty({
             type: '{{Session::get('type')}}',
