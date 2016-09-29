@@ -77,7 +77,7 @@ class ReporteEscuelaController extends Controller
 //->where('foto_correcta', $correcto)
         $alumnos = Foto::where('semestre', config('settings')->semestre)
             ->where('revisado', $revisado)->paginate(40);
-        dd($alumnos);
+        dd($alumnos->items);
         $alumnos->load('alumno');
         $alumnos->transform(function($alumno){
             $alumno->alumno->NombreCompleto = utf8_encode($alumno->alumno->NombreCompleto);
