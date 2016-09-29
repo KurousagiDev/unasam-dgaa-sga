@@ -15,7 +15,7 @@ class EsAdministradorSistema
      */
     public function handle($request, Closure $next)
     {
-        if (!user()->roles->contains('id', '15')) {
+        if (!user()->roles->contains('id', '100')) {
             return abort(403);
         }
         return $next($request);

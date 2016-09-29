@@ -1,6 +1,9 @@
 {{--Contraseñas alumnos--}}
-@include('layout.sidebar._sidebar_item', ['id' => 'docente_index', 'url' => route('escuela.alumno.password.index', user()->escuelas->first()),
+@include('layout.sidebar._sidebar_item', ['id' => 'password_alumno_index', 'url' => route('escuela.alumno.password.index', user()->escuelas->first()),
 'icon' => 'fa-lock', 'text' => 'Contraseñas de alumnos', 'is_title' => false])
+{{--Matriculados sin pago--}}
+@include('layout.sidebar._sidebar_item', ['id' => 'sinpago_index', 'url' => route('escuela.matricula.sinpago.index', user()->escuelas->first()),
+'icon' => 'fa-remove', 'text' => 'Matriculados sin pago', 'is_title' => false])
 {{--Alumnos en riesgo acdémico--}}
 @include('layout.sidebar._sidebar_item', ['id' => 'riesgoacademico_index', 'url' => route('report.terceravez'),
 'icon' => 'fa-briefcase', 'text' => 'Alumnos en riesgo académico', 'is_title' => false])

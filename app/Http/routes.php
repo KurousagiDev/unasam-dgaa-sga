@@ -40,7 +40,7 @@ require 'Routes/reportes.php';
 /**
  * Autenticación
  */
-Route::group(['middleware' => ['web', 'auth:admin,docente']], function () {
+Route::group(['middleware' => ['administrador']], function () {
     Route::resource('user.permiso', 'UserPermisoController');
     Route::resource('rol.permiso', 'RolPermisoController');
     Route::resource('rol', 'RoleController');
