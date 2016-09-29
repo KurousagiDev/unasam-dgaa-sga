@@ -36,12 +36,12 @@
                                     <td>{{$semestre}}</td>
                                     <td>{{$alumno->rendimientos($semestre)->count()}}</td>
                                     <td>
-                                     {{-- @if ($semestre == config('settings')->semestre)
-                                            <a class="btn btn-labeled btn-xs btn-default btn-hover-purple fa fa-edit"
-                                               href="{{route('alumno.matricula.edit', [$alumno, config('settings')->semestre])}}">
-                                                Modificar matrícula
-                                            </a>
-                                        @endif--}}
+                                        {{-- @if ($semestre == config('settings')->semestre)
+                                               <a class="btn btn-labeled btn-xs btn-default btn-hover-purple fa fa-edit"
+                                                  href="{{route('alumno.matricula.edit', [$alumno, config('settings')->semestre])}}">
+                                                   Modificar matrícula
+                                               </a>
+                                           @endif--}}
                                         <a class="btn btn-labeled btn-xs btn-default btn-hover-mint fa fa-file-o"
                                            href="{{route('alumno.matricula.show', [$alumno, $semestre])}}">
                                             Ver ficha
@@ -55,21 +55,28 @@
                     <div class="col-md-6">
                         <div class="row">
                             @if (config('settings')->matricula)
-                               {{-- @if (in_array(config('settings')->semestre, $semestres->toArray()))
-                                    <a class="btn btn-labeled btn-default btn-hover-purple fa fa-edit"
-                                       href="{{route('alumno.matricula.edit', [$alumno, config('settings')->semestre])}}">
-                                        Modificar matrícula
-                                    </a>
-                                @else--}}
-                                    <a href="{{route('alumno.matricula.create', [$alumno])}}"
-                                       class="btn btn-labeled btn-default btn-hover-info fa fa-edit">
-                                        Matricularse
-                                    </a>
+                                {{-- @if (in_array(config('settings')->semestre, $semestres->toArray()))
+                                     <a class="btn btn-labeled btn-default btn-hover-purple fa fa-edit"
+                                        href="{{route('alumno.matricula.edit', [$alumno, config('settings')->semestre])}}">
+                                         Modificar matrícula
+                                     </a>
+                                 @else--}}
+                                <a href="{{route('alumno.matricula.create', [$alumno])}}"
+                                   class="btn btn-labeled btn-default btn-hover-info fa fa-edit">
+                                    Matricularse
+                                </a>
                                 {{--@endif--}}
                             @else
                                 <h3>Matrícula no habilitada</h3>
                                 <p>La matrícula no está habilitada, por favor revise su programación para este
                                     semestre.</p>
+
+                                @if(user()->administrador())
+                                    <a href="{{route('alumno.matricula.create', [$alumno])}}"
+                                       class="btn btn-labeled btn-default btn-hover-info fa fa-edit">
+                                        Matricularse
+                                    </a>
+                                @endif
                             @endif
                         </div>
                         <div class="row mar-top">
