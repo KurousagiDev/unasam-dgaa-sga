@@ -23,7 +23,7 @@
                 <div class="panel-body">
                     <div class="row">
                         <div class="col-md-4">
-                            <input type="hidden" value="{{$alumnos->items()}}" id="alumnos">
+                            <input type="hidden" value="{{json_encode($alumnos->items())}}" id="alumnos">
                         </div>
                         <div class="col-md-4">
                             <div class="form-group">
