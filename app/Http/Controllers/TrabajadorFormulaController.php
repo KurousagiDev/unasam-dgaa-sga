@@ -21,7 +21,7 @@ class TrabajadorFormulaController extends Controller
      */
     public function index()
     {
-        return view('pages.formula.index');
+        return view('pages.trabajador.formula.index');
     }
 
     /**
@@ -50,7 +50,7 @@ class TrabajadorFormulaController extends Controller
             });
             return $curso;
         });
-        return view('pages.formula.create', compact('cursos', 'semestres'));
+        return view('pages.trabajador.formula.create', compact('cursos', 'semestres'));
     }
 
     /**
@@ -162,7 +162,7 @@ class TrabajadorFormulaController extends Controller
         });
 
 
-        return view('pages.formula.edit', compact('curso'));
+        return view('pages.trabajador.formula.edit', compact('curso'));
     }
 
     /**

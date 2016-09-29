@@ -102,7 +102,7 @@
                                                    :value="detalle.valor >= 21?'':detalle.valor"
                                                    :disabled="fechaPasada(detalle)"
                                                    style="text-align: right;" width="45px"
-                                                   :placeholder="detalle.variable" min="0" step="0.01" max="20"
+                                                   min="0" step="0.01" max="20"
                                                    title="Valor"></div>
                                     </td>
                                     <td class="bg-gray pad-no">
@@ -154,6 +154,10 @@
         th {
             vertical-align: middle !important;
             text-align: center !important;
+        }
+
+        tr, td, th, table {
+            border-color: #251f27 !important;
         }
     </style>
 @endsection
