@@ -149,6 +149,6 @@ class TrabajadorDocenteController extends Controller
         $docente->delete();
         Session::flash('message', 'Eliminado. Ya puede registrar una nueva ficha de datos');
         Session::flash('type', 'success');
-        return redirect(route('docente.index'))->with(['message', 'type']);
+        return redirect(route('trabajador.docente.index', $trabajador))->with(['message', 'type']);
     }
 }
