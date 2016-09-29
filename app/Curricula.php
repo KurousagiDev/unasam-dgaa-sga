@@ -12,6 +12,10 @@ class Curricula extends Model
 
     protected $connection = 'sqlsrv';
 
+    protected $casts = [
+        'antiguo' => 'boolean',
+        'Activo' => 'boolean'
+    ];
     public function scopeVigente($query, $escuela)
     {
         return $query->where('Escuela', $escuela->getId())->where('Vigente', '1')->orderBy('Curricula','Desc')->firstOrFail();

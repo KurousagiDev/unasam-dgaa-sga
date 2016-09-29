@@ -1,7 +1,7 @@
 @extends('layout.principal')
 
 {{--Titulo--}}
-@section('pagetitle','Horario')
+@section('pagetitle','Horario - ' . $escuela->nombre)
 
 @section('title')
     <h1 class="page-header text-overflow">Horario</h1>
@@ -20,15 +20,17 @@
                     <h3 class="panel-title">Horarios
                         <small>{{$escuela->nombre}}</small>
                         <input type="hidden" id="semestres" value="{{$semestres}}">
+                        <input type="hidden" id="semestre" value="{{$semestre}}">
                     </h3>
                 </div>
                 <div class="collapse-in panel-overlay-wrap">
                     <div class="panel-body">
                         <div class="row">
-                            <div class="col-md-6">
-                                <h4>Semestres</h4>
-                                <select v-model="semestre" id="semestre">
-                                    <option :value="semestre.Semestre" v-for="semestre in semestres">@{{ semestre.Semestre }}</option>
+                            <div class="col-md-4">
+                                <h4>Semestre</h4>
+                                <select v-model="semestre" id="semestre" class="form-control">
+                                    <option :value="semestre.Semestre"
+                                            v-for="semestre in semestres">@{{ semestre.Semestre }}</option>
                                 </select>
                             </div>
                         </div>
@@ -38,14 +40,17 @@
                                 <ul class="pagination mar-no">
                                     @foreach ($ciclos as $ciclo)
                                         <li>
-                                            <a href="{{route('escuela.horario.show', [$escuela, config('settings')->semestre, 'ciclo' => trim($ciclo->Ciclo)])}}"
+                                            <a href="/escuela/{{$escuela->id}}/horario/@{{ semestre }}?ciclo={{trim($ciclo->Ciclo)}}"
                                                target="_blank">
                                                 {{trim($ciclo->Ciclo)}}
                                             </a>
                                         </li>
                                     @endforeach
                                     <li>
-                                        <a href="{{route('escuela.horario.show', [$escuela, config('settings')->semestre, 'ciclo' => 'All'])}}">Todos</a>
+                                        <a href="/escuela/{{$escuela->id}}/horario/@{{ semestre }}?ciclo=All"
+                                           target="_blank">
+                                            Todos
+                                        </a>
                                     </li>
                                 </ul>
                             </div>
@@ -57,7 +62,26 @@
     </div>
 
 @endsection
-
+@section('containerclass','aside-bright')
+@section('aside')
+    <p class="pad-hor mar-top text-semibold text-main">
+        <span class="pull-right badge badge-warning">{{$escuelas->count()}}</span>Escuelas
+    </p>
+    <!--Family-->
+    <div class="list-group bg-trans">
+        @foreach($escuelas as $escuela)
+            <a href="{{route('escuela.horario.index', $escuela)}}" class="list-group-item">
+                <div class="media-left pos-rel">
+                    <img class="img-circle img-xs" src="{{asset('images/square.png')}}" alt="{{$escuela->nombre}}">
+                </div>
+                <div class="media-body">
+                    <p class="mar-no">{{$escuela->nombre}}</p>
+                    <small class="text-muted">{{$escuela->facultad->nombre}}</small>
+                </div>
+            </a>
+        @endforeach
+    </div>
+@endsection
 {{--Custom Imports--}}
 @section('css')
 @endsection
@@ -70,11 +94,14 @@
                 semestres: []
             },
             ready: function () {
-                var semestres = $("#semestres").val();
+                var semestres = $("#semestres");
+                var semestre = $("#semestre");
 
-                this.semestres = JSON.parse(semestres);
+                this.semestres = JSON.parse(semestres.val());
+                this.semestre = semestre.val();
 
-
+                semestre.remove();
+                semestres.remove();
             }
         });
     </script>

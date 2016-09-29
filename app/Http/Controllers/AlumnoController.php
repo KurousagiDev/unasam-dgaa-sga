@@ -47,6 +47,7 @@ class AlumnoController extends Controller
         ]);
 
         $criterio = $request->has('q') ? $request->get('q') : '';
+        $activos = $request->has('a') ? true : false;
 
 
         if ($request->has('q')) {
@@ -54,12 +55,18 @@ class AlumnoController extends Controller
             $resultados = Alumno::select('alumno', 'NombreCompleto', 'Activo', 'Escuela')
                 ->where('alumno', 'LIKE', '%' . $criterio . '%')
                 ->orWhere('NombreCompleto', 'LIKE', '%' . $criterio . '%')
-                ->where('Activo', 1)
                 //->whereIn('Escuela', user()->escuelas()->pluck('id'))
-                ->get();
+                ->get()
+                ->whereInLoose('Escuela', user()->escuelas()->pluck('id')->toArray());
             $time = array_get(DB::getQueryLog(), '0.time');
             DB::disableQueryLog();
             $time = number_format(($time / 1000), 2);
+
+
+            if ($activos) {
+                $resultados = $resultados->whereLoose('Activo', 1);
+            }
+
 
             $resultados->map(function ($resultado) {
                 return $resultado->nombre = $resultado->NombreCompleto;

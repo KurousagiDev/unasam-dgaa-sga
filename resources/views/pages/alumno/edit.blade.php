@@ -73,11 +73,18 @@
             </div>
         </div>
         @if (guard()=='admin')
-            <div class="col-md-8">
-                @include('home.widgets._widget_mainlink', ['size' => 12, 'bg' => 'info', 'icon' => 'fa-edit',
-                'text' => 'Matrícula ' . config('settings')->semestre, 'a' => route('alumno.matricula.create', $alumno)])
-                @include('home.widgets._widget_mainlink', ['size' => 12, 'bg' => 'danger', 'icon' => 'fa-file',
-                'text' => 'Ver RCI', 'a' => route('alumno.rci.show', $alumno)])
+            <div class="col-md-4">
+                <div class="panel panel-bordered-primary panel-primary" id="app">
+                    <div class="panel-heading">
+                        <h3 class="panel-title">Reportes</h3>
+                    </div>
+                    <div class="panel-body">
+                        <div class="list-group">
+                            <a class="list-group-item" href="{{route('alumno.matricula.index', $alumno)}}">Matrícula</a>
+                            <a class="list-group-item" href="{{route('alumno.rci.show', $alumno)}}">RCI</a>
+                        </div>
+                    </div>
+                </div>
             </div>
         @endif
     </div>

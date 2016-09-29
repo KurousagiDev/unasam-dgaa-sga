@@ -6,6 +6,7 @@ use App\Http\Requests;
 use App\Http\Controllers\Controller;
 
 use App\Permiso;
+use App\Role;
 use Illuminate\Http\Request;
 use Carbon\Carbon;
 use Session;
@@ -38,8 +39,10 @@ class PermisoController extends Controller
      */
     public function store(Request $request)
     {
-        
-        Permiso::create($request->all());
+
+
+        $permiso = Permiso::create($request->all());
+        $permiso->roles()->sync(Role::pluck('id')->toArray());
 
         Session::flash('flash_message', 'Permiso added!');
 

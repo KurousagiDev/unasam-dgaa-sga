@@ -14,8 +14,6 @@ use App\Http\Requests;
 
 class HorarioController extends Controller
 {
-    //spIT_CAReporteHorarioCicloZetCabecera -> Cabecera
-    //spIT_CAReporteHorarioCicloZetNuevo
 
     public function show(Escuela $escuela, $semestre, Request $request)
     {
@@ -60,7 +58,9 @@ class HorarioController extends Controller
     public function index(Escuela $escuela)
     {
         $ciclos = Ciclo::whereBetween('Valor', [1, 12])->orderBy('Valor')->get();
-        $semestres = Semestre::all();
-        return view('pages.horario.index', compact('escuela', 'ciclos', 'semestres'));
+        $semestres = Semestre::orderBy('Semestre', 'Desc')->get();
+        $semestre = config('settings')->semestre;
+        $escuelas = user()->escuelas;
+        return view('pages.horario.index', compact('escuela', 'ciclos', 'semestres', 'escuelas', 'semestre'));
     }
 }

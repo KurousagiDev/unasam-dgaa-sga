@@ -38,10 +38,11 @@ class Role extends Model
     }
 
 
-    public function hasAccess($permiso)
+    public function hasAccess($permiso_nombre)
     {
-        $tienePermiso = $this->permisos()->where('nombre', $permiso)->first()->pivot->permitido == 1;
-        $permisoDefinido = $this->permisos->contains('nombre', $permiso);
+        $permiso = $this->permisos()->where('nombre', $permiso_nombre)->first();
+        $tienePermiso = $permiso ? $permiso->pivot->permitido == 1 : false;
+        $permisoDefinido = $this->permisos->contains('nombre', $permiso_nombre);
 
         if (!$permisoDefinido) {
             return false;

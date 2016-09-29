@@ -23,10 +23,8 @@ class Permiso extends Model
      */
     public function roles()
     {
-        $this->belongsToMany(Role::class);
+        return $this->belongsToMany(Role::class, 'permiso_role')->withPivot('permitido')->withTimestamps();
     }
-
-
 
 
     /**

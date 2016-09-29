@@ -9,7 +9,12 @@
     <div class="row pad-ver mar-btm bg-trans-dark">
         <form action="{{route('alumno.index')}}" method="get">
             <div class='input-group mar-btm col-xs-12 col-sm-10 col-sm-offset-1 pad-hor'>
-                <input type="text" name="q" class="form-control input-lg" placeholder="Buscar..." minlength="4">
+                <span class="input-group-addon">
+					<label class="form-checkbox form-icon active">Solo alumnos activos
+                        <input type="checkbox" name="a" class="form-control" checked value="true">
+                    </label>
+				</span>
+                <input type="text" name="q" class="form-control input-lg" placeholder="Buscar..." minlength="4"  value="{{$criterio}}">
             <span class="input-group-btn">
 			<button type="submit" class="btn btn-primary btn-lg btn-labeled fa fa-search" type="button">Buscar</button>
 			</span>

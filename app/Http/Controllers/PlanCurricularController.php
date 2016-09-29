@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Curricula;
 use App\Escuela;
+use App\Semestre;
 use DB;
 use PDF;
 use Illuminate\Http\Request;
@@ -22,12 +23,10 @@ class PlanCurricularController extends Controller
      */
     public function index(Escuela $escuela, Request $request)
     {
-        $curricula = $request->has('curricula') ? $request->get('curricula') : Curricula::vigente($escuela)->Curricula;
+        $planes = Curricula::where('Escuela', $escuela->getId())->orderBy('Curricula', 'Desc')->get();
+        $escuelas = user()->escuelas;
+        return view('pages.plancurricular.index', compact('escuela', 'planes', 'semestres', 'escuelas', 'semestre'));
 
-        $plan = DB::connection('sqlsrv')->select('exec spIT_CAReportesCurriculares ?,?,?,?', [$escuela->getId(), $curricula, 'A', 'Usako']);
-
-        return PDF::loadView('pages.plancurricular.show', compact('curricula', 'escuela', 'plan'))
-            ->setOption('footer-center', 'P-[page]')->stream('Horario - ' . $escuela->abreviatura . '.pdf');
     }
 
     /**

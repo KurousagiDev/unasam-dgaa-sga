@@ -23,30 +23,7 @@
     </li>
 @endif
 @if (user()->esDirectorEscuela())
-    <li id="tercera">
-        <a href="{{route('report.terceravez')}}">
-            <i class="fa fa-briefcase"></i>
-           <span class="menu-title">
-            <strong>Alumnos desaprobados por 2, 3, 4 veces</strong>
-           </span>
-        </a>
-    </li>
-    <li id="mismodocente">
-        <a href="{{route('report.terceravez_mismodocente')}}">
-            <i class="fa fa-briefcase"></i>
-           <span class="menu-title">
-            <strong>Alumnos por 3 o más veces con el mismo docente</strong>
-           </span>
-        </a>
-    </li>
-    <li id="alternativas_mismodocente">
-        <a href="{{route('escuela.report.alternativas_mismodocente', user()->escuelas->first())}}">
-            <i class="fa fa-briefcase"></i>
-           <span class="menu-title">
-            <strong>Alternativas docentes</strong>
-           </span>
-        </a>
-    </li>
+    @include('layout.sidebar._director_escuela')
 @endif
 @if (user()->esDirectorDepartamento())
     <li id="tercera">
