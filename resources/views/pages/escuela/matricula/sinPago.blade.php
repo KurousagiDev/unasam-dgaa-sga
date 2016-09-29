@@ -79,7 +79,7 @@
     <script src="{{asset('js/plugins/datatables.js')}}"></script>
     <script>
         $(document).ready(function () {
-            $("#table_passwords_alumno").DataTable({
+            $("#table_sin_pago_alumnos").DataTable({
                 language: {
                     url: '//cdn.datatables.net/plug-ins/1.10.12/i18n/Spanish.json'
                 },
