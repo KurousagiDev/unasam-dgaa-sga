@@ -162,7 +162,6 @@
     </style>
 @endsection
 @section('js')
-    <script src="{{asset('js/plugins/mindmup-editabletable.js')}}"></script>
     <script>
         $.niftyNav('collapse');
         new Vue({
