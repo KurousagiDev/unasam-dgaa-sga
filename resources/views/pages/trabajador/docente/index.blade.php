@@ -81,7 +81,9 @@
 @section('css')
 
 @endsection
+<link rel="stylesheet" href="{{asset('css/plugins/datatables.css')}}">
 @section('js')
+    <script src="{{asset('js/plugins/datatables.js')}}"></script>
     <script>
         $('#docentes_table').DataTable();
         @if(Session::has('message'))
