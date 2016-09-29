@@ -139,7 +139,7 @@ class TrabajadorDocenteController extends Controller
      * @throws \Exception
      * @internal param int $id
      */
-    public function destroy(Docente $docente)
+    public function destroy(Trabajador $trabajador, Docente $docente)
     {
         if ($docente->semestre != config('settings')->semestre) {
             Session::flash('message', 'No se puede eliminar una ficha de otro semestre');
