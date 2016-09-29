@@ -15,13 +15,13 @@ class CheckPermissions
      */
     public function handle($request, Closure $next)
     {
-      ///  dd($request->route()->getName());
+        ///  dd($request->route()->getName());
 
+        if (guard() != 'admin') {
+            abort(403);
+        }
         foreach (user()->roles as $rol) {
-           // dd(user()->roles()->first()->permisos()->get(['nombre','permitido']));
-           // dd($rol->hasAccess($request->route()->getName()));
             if ($rol->hasAccess($request->route()->getName())) {
-
                 return $next($request);
                 break;
             }
