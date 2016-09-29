@@ -82,13 +82,13 @@ class ReporteDirectorEscuelaController extends Controller
     {
         $criterio_ordenar = $request->has('criterio') ? $request->get('criterio') : 'nombres';
         $veces = $request->has('veces') ? $request->get('veces') : '4';
-        $alumnos = collect(DB::connection('sqlsrv')->select('EXEC kw_alumnos_numero_veces_20162 ?,?', [$escuela->getId(), $veces]));
+        $alumnos = collect(DB::connection('sqlsrv')->select('EXEC kw_alumnos_numero_veces_20162 ?,?', [$veces, $escuela->getId()]));
         $alumnos = $alumnos->sortBy($criterio_ordenar);
         $semestre = config('settings')->semestre;
         $index = 0;
         return PDF::loadView('pages.director_escuela.riesgo_academico.show',
-                compact('alumnos', 'escuela', 'semestre', 'index'))->setOption('footer-center', 'P-[page]')
-                ->stream('Alumnos en riesgo académico - ' . $semestre . '.pdf');
+            compact('alumnos', 'escuela', 'semestre', 'index'))->setOption('footer-center', 'P-[page]')
+            ->stream('Alumnos en riesgo académico - ' . $semestre . '.pdf');
     }
 
     /**
