@@ -54,3 +54,4 @@ Route::group(['middleware' => ['web', 'auth:admin']], function () {
 Route::group(['middleware' => ['web', 'personal_oge']], function () {
     Route::resource('docente', 'DocenteController');
 });
+

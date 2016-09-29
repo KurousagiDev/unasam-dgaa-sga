@@ -26,7 +26,7 @@
                         </div>
                         <div class="col-md-2">
                             <label for="veces" class="control-label">Número de veces</label>
-                            <select class="form-control" id="veces" v-model="vez">
+                            <select class="form-control" id="veces" v-model="vez" name="veces">
                                 <option :value="vez" v-for="vez in veces">@{{ vez }}</option>
                             </select>
                         </div>

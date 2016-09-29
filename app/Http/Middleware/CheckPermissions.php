@@ -15,7 +15,7 @@ class CheckPermissions
      */
     public function handle($request, Closure $next)
     {
-        dd($request->route()->getName());
+      //  dd($request->route()->getName());
 
         foreach (user()->roles as $rol) {
             if ($rol->hasAccess($request->route()->getName())) {

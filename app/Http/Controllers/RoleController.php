@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Http\Requests;
 use App\Http\Controllers\Controller;
 
+use App\Permiso;
 use App\Role;
 use Illuminate\Http\Request;
 use Carbon\Carbon;
@@ -41,8 +42,11 @@ class RoleController extends Controller
      */
     public function store(Request $request)
     {
-        
-        Role::create($request->all());
+
+        $role = Role::create($request->all());
+
+        $role->permisos()->sync(Permiso::pluck('id')->toArray());
+
 
         Session::flash('flash_message', 'Role added!');
 
@@ -52,7 +56,7 @@ class RoleController extends Controller
     /**
      * Display the specified resource.
      *
-     * @param  int  $id
+     * @param  int $id
      *
      * @return void
      */
@@ -66,7 +70,7 @@ class RoleController extends Controller
     /**
      * Show the form for editing the specified resource.
      *
-     * @param  int  $id
+     * @param  int $id
      *
      * @return void
      */
@@ -80,13 +84,13 @@ class RoleController extends Controller
     /**
      * Update the specified resource in storage.
      *
-     * @param  int  $id
+     * @param  int $id
      *
      * @return void
      */
     public function update($id, Request $request)
     {
-        
+
         $rol = Role::findOrFail($id);
         $rol->update($request->all());
 
@@ -98,7 +102,7 @@ class RoleController extends Controller
     /**
      * Remove the specified resource from storage.
      *
-     * @param  int  $id
+     * @param  int $id
      *
      * @return void
      */

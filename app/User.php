@@ -108,6 +108,16 @@ class User extends Authenticatable
     }
 
     /**
+     * Comprueba si el usuario es un decano
+     *
+     * @return mixed
+     */
+    public function esDecano()
+    {
+        return $this->roles->contains('codigo', 'DECANO');
+    }
+
+    /**
      * Comprueba si el usuario es director de departamento
      *
      * @return mixed

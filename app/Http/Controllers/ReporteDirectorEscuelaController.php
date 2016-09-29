@@ -81,7 +81,8 @@ class ReporteDirectorEscuelaController extends Controller
     public function riesgoAcademico(Escuela $escuela, Request $request)
     {
         $criterio_ordenar = $request->has('criterio') ? $request->get('criterio') : 'nombres';
-        $alumnos = collect(DB::connection('sqlsrv')->select('EXEC kw_alumnos_numero_veces_reporte ?', [$escuela->getId()]));
+        $veces = $request->has('veces') ? $request->get('veces') : '4';
+        $alumnos = collect(DB::connection('sqlsrv')->select('EXEC kw_alumnos_numero_veces_20162 ?,?', [$escuela->getId(), $veces]));
         $alumnos = $alumnos->sortBy($criterio_ordenar);
         $semestre = config('settings')->semestre;
         $index = 0;

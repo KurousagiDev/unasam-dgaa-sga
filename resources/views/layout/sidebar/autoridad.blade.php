@@ -47,41 +47,31 @@
            </span>
         </a>
     </li>
-    {{--
-    <li id="silabos_report">
-        <a href="{{route('report.silabo', user()->escuelas->first())}}">
-            <i class="fa fa-file-pdf-o"></i>
-           <span class="menu-title">
-              <strong>Docentes que subieron su silabo</strong>
-           </span>
-        </a>
-    </li>
-
-    <li id="malla_create">
-        <a href="{{route('escuela.malla.edit', [user()->escuelas->first(),App\Curricula::where('Escuela', user()->escuelas()->first()->getId())->where('Vigente',1)->first()->Curricula])}}">
-            <i class="fa fa-table"></i>
-           <span class="menu-title">
-              <strong>Malla Curricular</strong>
-           </span>
-        </a>
-    </li>
-
-    <li id="malla_create">
-        <a href="{{route('escuela.matricula.proyeccion', user()->escuelas->first())}}">
-            <i class="fa fa-cubes"></i>
-           <span class="menu-title">
-              <strong>Proyección de matrícula</strong>
-           </span>
-        </a>
-    </li>
-    --}}
 @endif
-@if (user()->nivel == 2)
+@if (user()->esDirectorDepartamento())
     <li id="tercera">
         <a href="{{route('director_departamento.formula', user()->departamentos->first())}}">
             <i class="fa fa-briefcase"></i>
            <span class="menu-title">
-              <strong>Formulas docentes</strong>
+              <strong>Fórmulas docentes</strong>
+           </span>
+        </a>
+    </li>
+    <li id="malla_create">
+        <a href="{{route('departamento.report.alternativas_mismodocente', user()->departamentos->first())}}">
+            <i class="fa fa-cubes"></i>
+           <span class="menu-title">
+              <strong>Alternativas docentes</strong>
+           </span>
+        </a>
+    </li>
+@endif
+@if (user()->esDecano())
+    <li id="tercera">
+        <a href="{{route('director_departamento.formula', user()->departamentos->first())}}">
+            <i class="fa fa-briefcase"></i>
+           <span class="menu-title">
+              <strong>Fórmulas docentes</strong>
            </span>
         </a>
     </li>
