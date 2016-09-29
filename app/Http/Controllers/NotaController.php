@@ -243,7 +243,7 @@ class NotaController extends Controller
 
         $notas = json_encode($this->getNotas($alumnos, $variables, $notas_bd));
 
-        return view('pages.nota.edit', compact('curso', 'semestre', 'variables', 'alumnos', 'notas'));
+        return view('pages.trabajador.nota.edit', compact('curso', 'semestre', 'variables', 'alumnos', 'notas'));
     }
 
     /**
