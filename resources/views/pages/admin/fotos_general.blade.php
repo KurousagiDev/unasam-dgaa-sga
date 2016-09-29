@@ -200,7 +200,6 @@
                 alumno: {},
                 foto_width: 70,
                 foto_height: 84
-
             },
             created: function () {
                 this.alumnos = JSON.parse($('#alumnos').val());
