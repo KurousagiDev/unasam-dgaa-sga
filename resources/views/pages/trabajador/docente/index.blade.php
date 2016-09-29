@@ -47,7 +47,7 @@
                                 <td>{{$ficha->email}}</td>
                                 <td>{{$ficha->semestre}}</td>
                                 <td width="10%">
-                                    <form action="{{route('trabajador.docente.destroy', [$ficha])}}"
+                                    <form action="{{route('trabajador.docente.destroy', [$ficha->trabajador, $ficha])}}"
                                           method="POST">
                                         {{csrf_field()}}
                                         {{method_field('DELETE')}}

@@ -38,7 +38,7 @@ class TrabajadorDocenteController extends Controller
         if (!Docente::tieneficha($trabajador)->get()->isEmpty()) {
             Session::flash('message', 'Ya existe una ficha de datos registrada para este semestre');
             Session::flash('type', 'warning');
-            return redirect(route('trabajador.docente.index'))->with(['message', 'type']);
+            return redirect(route('trabajador.docente.index', $trabajador))->with(['message', 'type']);
         }
         return view('pages.trabajador.docente.create')->withDocente($trabajador);
     }
