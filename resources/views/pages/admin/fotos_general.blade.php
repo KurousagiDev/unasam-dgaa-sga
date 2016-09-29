@@ -169,6 +169,9 @@
                             </div>
                         </div>
                     </div>
+
+                    <div class="pagination-wrapper"> {!! $alumnos->render() !!} </div>
+
                 </div>
             </div>
         </div>
