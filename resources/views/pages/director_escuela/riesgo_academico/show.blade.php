@@ -60,19 +60,19 @@
                 </thead>
                 <tbody>
                 @foreach ($alumnos as $alumno)
-                    @if(\App\Rendimiento::where('alumno', $alumno->alumno)->where('semestre', '2016-2')->where('curso',$alumno->codigo_curso)->get())
-                    <tr style="page-break-inside: avoid">
-                        <td>{{ $index=$index+1 }}</td>
-                        <td>{{ $alumno->alumno }}</td>
-                        <td>{{ utf8_encode($alumno->nombres) }}</td>
-                        <td>{{ $alumno->codigo_curso }}</td>
-                        <td>{{ utf8_encode($alumno->curso) }}</td>
-                        <td>{{ $alumno->veces }}</td>
-                        <td>
-                            {{\App\Rendimiento::where('alumno', $alumno->alumno)->where('semestre', '2016-2')
-                            ->where('curso',$alumno->codigo_curso)->get()->isEmpty()?'No':'Sí'}}
-                        </td>
-                    </tr>
+                    @if(($solo_matriculados && $alumno->esta_matriculado)||(!$solo_matriculados))
+                        <tr style="page-break-inside: avoid">
+                            <td>{{ $index=$index+1 }}</td>
+                            <td>{{ $alumno->alumno }}</td>
+                            <td>{{ utf8_encode($alumno->nombres) }}</td>
+                            <td>{{ $alumno->codigo_curso }}</td>
+                            <td>{{ utf8_encode($alumno->curso) }}</td>
+                            <td>{{ $alumno->veces }}</td>
+                            <td>
+                                {{$alumno->esta_matriculado?'Sí':'No'}}
+                            </td>
+                        </tr>
+
                     @endif
                 @endforeach
                 </tbody>

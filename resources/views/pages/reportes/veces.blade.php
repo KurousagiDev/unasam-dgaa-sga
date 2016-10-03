@@ -24,11 +24,16 @@
                                 </select>
                             </div>
                         </div>
-                        <div class="col-md-2">
-                            <label for="veces" class="control-label">Número de veces</label>
+                        <div class="col-md-1">
+                            <label for="veces" class="control-label">N° veces:</label>
                             <select class="form-control" id="veces" v-model="vez" name="veces">
                                 <option :value="vez" v-for="vez in veces">@{{ vez }}</option>
                             </select>
+                        </div>
+                        <div class="col-md-1">
+                            <br>
+                            <label class="form-checkbox form-icon active form-text">
+                                <input type="checkbox" name="matriculados" v-model="matriculados" value="true"> Solo matriculados</label>
                         </div>
                         <div class="col-md-2">
                             <label>&nbsp;</label><br>
@@ -36,6 +41,7 @@
                                 Buscar
                             </button>
                         </div>
+
                         <div class="col-md-2">
                             <div class="form-group">
                                 <label for="criterio_sv" class="control-label">Ordenar por:</label>
@@ -113,6 +119,7 @@
                 alumnos: [],
                 escuela: '',
                 vez: 4,
+                matriculados: false,
                 veces: [2, 3, 4],
                 consultado: false
             },
@@ -126,7 +133,9 @@
                 getAlumnos: function () {
                     this.$http.get('/desaprobados', {
                         escuela: this.escuela,
-                        veces: this.vez
+                        veces: this.vez,
+                        matriculados: this.matriculados
+
                     }).then(function (response) {
                         this.alumnos = response.data.alumnos;
                         this.consultado = true;

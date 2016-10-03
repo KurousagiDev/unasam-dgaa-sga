@@ -20,14 +20,24 @@ class ReporteEscuelaController extends Controller
         if ($request->wantsJson() || $request->ajax()) {
             $veces = $request->has('veces') ? $request->get('veces') : 3;
             $escuela = $request->has('escuela') ? $request->get('escuela') : '25';
+            $solo_matriculados = $request->has('matriculados') ? $request->get('matriculados') == 'true' : false;
 
             $alumnos = $this->getAlumnosDesaprobadosVeces($escuela, $veces);
 
             array_map(function ($alumno) {
                 $alumno->nombres = utf8_encode($alumno->nombres);
                 $alumno->curso = utf8_encode($alumno->curso);
+                $alumno->esta_matriculado = !Rendimiento::where('alumno', $alumno->alumno)->where('semestre', '2016-2')
+                    ->where('curso', $alumno->codigo_curso)->get()->isEmpty();
                 return $alumno;
             }, $alumnos);
+            if ($solo_matriculados) {
+                $alumnos = collect($alumnos);
+                return response([
+                    'alumnos' => $alumnos->whereLoose('esta_matriculado', true)->flatten()
+                ], 200);
+            }
+            // dd($alumnos);
 
             return response([
                 'alumnos' => $alumnos
@@ -77,9 +87,9 @@ class ReporteEscuelaController extends Controller
 //->where('foto_correcta', $correcto)
         $alumnos = Foto::where('semestre', config('settings')->semestre)
             ->where('revisado', $revisado)->paginate(20);
-      //  dd($alumnos->items());
+        //  dd($alumnos->items());
         $alumnos->load('alumno');
-        $alumnos->transform(function($alumno){
+        $alumnos->transform(function ($alumno) {
             $alumno->alumno->NombreCompleto = utf8_encode($alumno->alumno->NombreCompleto);
             $alumno->alumno->Direccion = utf8_encode($alumno->alumno->Direccion);
             return $alumno;
