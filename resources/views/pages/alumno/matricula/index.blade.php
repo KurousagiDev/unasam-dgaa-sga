@@ -36,12 +36,12 @@
                                     <td>{{$semestre}}</td>
                                     <td>{{$alumno->rendimientos($semestre)->count()}}</td>
                                     <td>
-                                        {{-- @if ($semestre == config('settings')->semestre)
-                                               <a class="btn btn-labeled btn-xs btn-default btn-hover-purple fa fa-edit"
-                                                  href="{{route('alumno.matricula.edit', [$alumno, config('settings')->semestre])}}">
-                                                   Modificar matrícula
-                                               </a>
-                                           @endif--}}
+                                        @if (user()->administrador())
+                                            <a class="btn btn-labeled btn-xs btn-default btn-hover-purple fa fa-edit"
+                                               href="{{route('alumno.matricula.edit', [$alumno, $semestre])}}">
+                                                Modificar matrícula
+                                            </a>
+                                        @endif
                                         <a class="btn btn-labeled btn-xs btn-default btn-hover-mint fa fa-file-o"
                                            href="{{route('alumno.matricula.show', [$alumno, $semestre])}}">
                                             Ver ficha
