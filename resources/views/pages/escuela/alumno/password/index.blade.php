@@ -48,7 +48,7 @@
                             @foreach($alumnos as $alumno)
                                 <tr>
                                     <td>{{$alumno->alumno}}</td>
-                                    <td>{{utf8_encode($alumno->NombreCompleto)}}</td>
+                                    <td>{{$alumno->NombreCompleto}}</td>
                                     <td>{{$alumno->password}}</td>
                                 </tr>
                             @endforeach

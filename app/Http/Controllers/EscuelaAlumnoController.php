@@ -27,7 +27,6 @@ class EscuelaAlumnoController extends Controller
             $alumnos = $alumnos->whereLoose("Activo", 1)->flatten();
         }
 
-
         $escuelas = user()->escuelas;
         return view('pages.escuela.alumno.password.index', compact('alumnos', 'escuelas', 'escuela'));
     }
