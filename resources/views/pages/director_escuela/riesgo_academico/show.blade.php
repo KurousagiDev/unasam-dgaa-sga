@@ -55,7 +55,7 @@
                     <th>Código del curso</th>
                     <th>Curso</th>
                     <th>Veces</th>
-                    <th></th>
+                    <th>Matriculado</th>
                 </tr>
                 </thead>
                 <tbody>
@@ -69,7 +69,8 @@
                         <td>{{ utf8_encode($alumno->curso) }}</td>
                         <td>{{ $alumno->veces }}</td>
                         <td>
-                            {{\App\Rendimiento::where('alumno', $alumno->alumno)->where('semestre', '2016-2')->where('curso',$alumno->codigo_curso)->get()->isEmpty()}}
+                            {{\App\Rendimiento::where('alumno', $alumno->alumno)->where('semestre', '2016-2')
+                            ->where('curso',$alumno->codigo_curso)->get()->isEmpty()?'Sí':'No'}}
                         </td>
                     </tr>
                     @endif

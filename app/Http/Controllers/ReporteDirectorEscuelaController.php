@@ -80,9 +80,6 @@ class ReporteDirectorEscuelaController extends Controller
      */
     public function riesgoAcademico(Escuela $escuela, Request $request)
     {
-        if (!user()->administrador()){
-            return;
-        }
         $criterio_ordenar = $request->has('criterio') ? $request->get('criterio') : 'nombres';
         $veces = $request->has('veces') ? $request->get('veces') : '4';
         $alumnos = collect(DB::connection('sqlsrv')->select('EXEC kw_alumnos_numero_veces_20162 ?,?', [$veces, $escuela->getId()]));
