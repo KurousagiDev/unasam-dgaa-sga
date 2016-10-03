@@ -59,6 +59,7 @@
                 </thead>
                 <tbody>
                 @foreach ($alumnos as $alumno)
+                    @if(\App\Rendimiento::where('alumno', $alumno->alumno)->where('semestre', '2016-2')->where('curso',$alumno->codigo_curso)->get())
                     <tr style="page-break-inside: avoid">
                         <td>{{ $index=$index+1 }}</td>
                         <td>{{ $alumno->alumno }}</td>
@@ -67,6 +68,7 @@
                         <td>{{ utf8_encode($alumno->curso) }}</td>
                         <td>{{ $alumno->veces }}</td>
                     </tr>
+                    @endif
                 @endforeach
                 </tbody>
             </table>
