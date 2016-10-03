@@ -15,13 +15,18 @@ class EscuelaAlumnoController extends Controller
 
     public function passwordIndex(Escuela $escuela)
     {
+        $solo_matriculados = request()->has('matriculados') ? true : false;
 
         if (!user()->escuelas->contains('id', $escuela->id)) {
             abort(403);
         }
-        $alumnos = Alumno::select('alumno', 'NombreCompleto', 'password')
-            ->where("Escuela", "=", $escuela->getId())->where("Activo", "1")
+        $alumnos = Alumno::select('alumno', 'NombreCompleto', 'password', 'Activo')
+            ->where("Escuela", "=", $escuela->getId())
             ->get();
+        if ($solo_matriculados) {
+            $alumnos = $alumnos->whereLoose("Activo", 1)->flatten();
+        }
+
 
         $escuelas = user()->escuelas;
         return view('pages.escuela.alumno.password.index', compact('alumnos', 'escuelas', 'escuela'));

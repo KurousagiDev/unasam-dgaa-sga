@@ -18,6 +18,22 @@
                     <h3 class="panel-title">Lista de contraseñas de los alumnos - {{$escuela->nombre}}</h3>
                 </div>
                 <div class="panel-body">
+
+                    <div class="row">
+                        <form action="">
+                        <div class="col-md-3">
+                            <label class="form-checkbox form-icon active form-text">
+                                <input type="checkbox" name="matriculados" v-model="matriculados" checked value="true"> Buscar solo alumnos activos</label>
+                        </div>
+                        <div class="col-md-2">
+                            <button class="btn btn-primary btn-labeled fa fa-search" type="submit">
+                                Buscar
+                            </button>
+                        </div>
+                        </form>
+                    </div>
+
+                    <hr>
                     <div class="table-responsive">
                         <table class="table table-bordered table-hover table-condensed" id="table_passwords_alumno"
                                style="font-size: 12px">
