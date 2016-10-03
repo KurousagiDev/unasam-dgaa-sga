@@ -95,6 +95,9 @@ class TrabajadorController extends Controller
     public function edit(Trabajador $trabajador)
     {
         //  dd($trabajador->FechaNacimiento);
+
+        $trabajador->NombreCompleto = $trabajador->NombreCompleto;
+        $trabajador->Direccion = $trabajador->Direccion;
         return view('pages.trabajador.edit')->withTrabajador($trabajador);
     }
 
