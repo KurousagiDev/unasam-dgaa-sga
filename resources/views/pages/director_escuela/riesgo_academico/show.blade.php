@@ -70,7 +70,7 @@
                         <td>{{ $alumno->veces }}</td>
                         <td>
                             {{\App\Rendimiento::where('alumno', $alumno->alumno)->where('semestre', '2016-2')
-                            ->where('curso',$alumno->codigo_curso)->get()->isEmpty()?'Sí':'No'}}
+                            ->where('curso',$alumno->codigo_curso)->get()->isEmpty()?'No':'Sí'}}
                         </td>
                     </tr>
                     @endif
