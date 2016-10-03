@@ -96,8 +96,8 @@ class TrabajadorController extends Controller
     {
         //  dd($trabajador->FechaNacimiento);
 
-        $trabajador->NombreCompleto = $trabajador->NombreCompleto;
-        $trabajador->Direccion = $trabajador->Direccion;
+        //$trabajador->NombreCompleto = $trabajador->NombreCompleto;
+        $trabajador->Direccion = utf8_encode($trabajador->Direccion);
         return view('pages.trabajador.edit')->withTrabajador($trabajador);
     }
 
