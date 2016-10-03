@@ -69,7 +69,7 @@
                         <td>{{ utf8_encode($alumno->curso) }}</td>
                         <td>{{ $alumno->veces }}</td>
                         <td>
-                            {{\App\Rendimiento::where('alumno', $alumno->alumno)->where('semestre', '2016-2')->where('curso',$alumno->codigo_curso)->isEmpty()}}
+                            {{\App\Rendimiento::where('alumno', $alumno->alumno)->where('semestre', '2016-2')->where('curso',$alumno->codigo_curso)->empty()}}
                         </td>
                     </tr>
                     @endif
