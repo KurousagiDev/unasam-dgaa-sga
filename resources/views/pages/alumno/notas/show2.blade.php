@@ -1,3 +1,4 @@
+
 @extends('print.layout')
 
 @section('title',$alumno->id)
@@ -9,12 +10,14 @@
                 <img src="{{ public_path() .'/images/unasam-logo-sm.jpg'}}"
                      style="float: left;"
                      width="50px" height="50px" alt="Unasam">
+
                 <h3 class="text-center">Universidad Nacional Santiago Antúnez de Mayolo <br>
                     <small>"Una nueva universidad para el desarrollo"</small>
                 </h3>
             </div>
         </div>
         <h3 class="panel-title">Boleta de notas</h3>
+
         <div class="row">
             <div class="form-group">
                 <div class="col-xs-4">
@@ -124,7 +127,8 @@
                                 <td class="pad-no"></td>
                                 <td class="text-bold pad-no">Aplazado</td>
                                 <td class="text-bold pad-no text-right">
-                                {{$curso->sustitutorio->aplazado<=20?$curso->sustitutorio->aplazado:'--'}}
+                                    {{$curso->sustitutorio->aplazado<=20?$curso->sustitutorio->aplazado:'--'}}
+                                </td>
                             </tr>
                         @endif
                         </tfoot>

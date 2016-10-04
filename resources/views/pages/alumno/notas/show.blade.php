@@ -1,119 +1,176 @@
 @extends('print.layout')
 
-@section('title',$alumno->id)
+@section('title', $alumno->id)
 
 @section('content')
-    <div class="container" style="font-size: 9px">
-        <div class="row">
-            <div class="col-xs-12">
-                <img src="{{ public_path() .'/images/unasam-logo-sm.jpg'}}"
-                     style="float: left;"
-                     width="50px" height="50px" alt="Unasam">
-
-                <h3 class="text-center">Universidad Nacional Santiago Antúnez de Mayolo <br>
-                <small>"Una nueva universidad para el desarrollo"</small></h3>
-            </div>
-        </div>
-        <div class="panel">
-            <div class="panel-heading">
-                <h3 class="panel-title">Boleta de notas</h3>
-            </div>
-            <div class="panel-body">
+    <div class="container">
+        @foreach($cursos as $curso)
+            <div style="page-break-inside: avoid" class="">
+                <div class="row pad-all">
+                    <div class="col-xs-12">
+                        <img src="{{ public_path() .'/images/logo_frase_md.png'}}"
+                             style="float: left;"
+                             width="300px" height="75px" alt="Unasam">
+                        <h4 class="text-center pull-right">Vicerrectorado académico <br>
+                            <small> Oficina General de Estudios</small>
+                        </h4>
+                    </div>
+                </div>
+                <hr>
                 <div class="row">
-                    <div class="form-group">
-                        <div class="col-xs-4">
-                            <p class="text-center"><strong>Fecha y hora: </strong>{{Carbon::now()}}</p>
-                        </div>
-                        <div class="col-xs-4">
-                            <p class="text-center">
-                                <strong>Usuario: </strong>{{Auth::guard(Session::get('guard'))->user()->id}}
-                            </p>
-                        </div>
-                        <div class="col-xs-4">
-                            <p class="text-center"><strong>Semestre: </strong>{{$semestre->Semestre}}</p>
+                    <div class="col-xs-8">
+                        <h1 class="pad-no mar-no">Boleta de notas
+                            <small>{{$semestre->Semestre}}</small>
+                        </h1>
+                    </div>
+                    <div class="col-xs-1">
+
+                    </div>
+                    <div class="col-xs-3 pull-right" style="float: right">
+                        <div class="text-right">
+                            {{Carbon::now()}}
+                            <br>
+                            {{user()->getId()}}
                         </div>
                     </div>
                 </div>
                 <div class="row">
-                    <div class="form-group">
-                        <div class="col-xs-4">
-                            <p class="text-center"><strong>Alumno: </strong>{{$alumno->NombreCompleto}}</p>
-                        </div>
-                        <div class="col-xs-4">
-                            <p class="text-center"><strong>Código: </strong>{{$alumno->id}}</p>
-                        </div>
-                        <div class="col-xs-4">
-                            <p class="text-center">
-                                <strong>Escuela: </strong>{{$alumno->escuela->nombre}}
-                            </p>
-                        </div>
+                    <div class="col-xs-8">
+                        <h3>{{$curso->datoscurso->Nombre}}
+                        </h3>
                     </div>
                 </div>
-                @foreach($cursos as $curso)
-                <div class="col-xs-6">
-                    <h4>{{$curso->datoscurso->Nombre}}</h4>
+                <div class="row">
+                    <div class="col-xs-8">
+                        <p>
+                            <strong>Escuela: </strong>{{$alumno->escuela->nombre}}
+                        </p>
+                    </div>
+                    <div class="col-xs-4">
+                        <p><strong>Currícula: </strong>{{$alumno->Curricula}}</p>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-xs-8">
+                        <h4>{{$alumno->NombreCompleto}}
+                            <small>{{$alumno->getId()}}</small>
+                        </h4>
+                    </div>
+                </div>
 
-                    @if($curso->formulas)
-                        <div class="row">
-                            <table class="table table-bordered" width="100%">
-                                <thead>
-                                <tr>
-                                    <th width="5%">N°</th>
-                                    <th width="10%">Criterio</th>
-                                    <th width="45%">Descripción</th>
-                                    <th width="20%">Peso</th>
-                                    <th width="20%">Nota</th>
-                                </tr>
-                                </thead>
-                                <tbody>
-                                @foreach($curso->formulas as $key=>$formula)
-                                    <tr class="{{$formula->variable_id == 0?'bg-gray-dark text-bold':''}}">
-                                        <td style="padding-bottom: 0px;padding-top: 0px;">{{$key+1}}</td>
-                                        <td style="padding-bottom: 0px;padding-top: 0px;">{{$formula->variable}}</td>
-                                        <td style="padding-bottom: 0px;padding-top: 0px;">{{$formula->descripcion}}</td>
-                                        <td style="padding-bottom: 0px;padding-top: 0px;">
-                                            @if ($formula->variable_id == 0)
-                                                {{$formula->peso}}
+                @if($curso->variables)
+                    <div class="row pad-all">
+                        <table class="table table-bordered" style="font-size: 9px; width: 100%">
+                            <tr>
+                                <th width="5%">N°</th>
+                                <th width="10%">Criterio</th>
+                                <th width="45%">Descripción</th>
+                                <th width="20%">Peso</th>
+                                <th width="20%">Nota</th>
+                            </tr>
+                            <tbody>
+                            @foreach($curso->variables as $key=>$variable)
+                                <tr class="{{$variable->variable_id == 0?'bg-gray-dark text-bold':''}}">
+                                    <td style="padding-bottom: 0px;padding-top: 0px;">
+                                        <div style="color: #202020">{{$key+1}}</div>
+                                    </td>
+                                    <td style="padding-bottom: 0px;padding-top: 0px;">
+                                        <div style="color: #202020">{{$variable->variable}}</div>
+                                    </td>
+                                    <td style="padding-bottom: 0px;padding-top: 0px;">
+                                        <div style="color: #202020">{{$variable->descripcion}}</div>
+                                    </td>
+                                    <td style="padding-bottom: 0px;padding-top: 0px;" class="text-right">
+                                        <div style="color: #202020">
+                                            @if ($variable->variable_id == 0)
+                                                {{$variable->peso}}
                                             @else
-                                                {{$formula->peso*100}}%
+                                                {{$variable->peso*100}}%
                                             @endif
-                                        </td>
-                                        <td style="padding-bottom: 0px;padding-top: 0px;">
-                                            @if ($formula->tipo == 1)
-                                                {{($formula->notaAlumno($alumno->id)->first()?$formula->notaAlumno($alumno->id)->first()->valor:21)>20?'No ingresado':($formula->notaAlumno($alumno->id)->first()?$formula->notaAlumno($alumno->id)->first()->valor:21)}}
-                                            @else
-                                                <span style="display: none">
-                                                {{$sum = 0}}
-                                                    @foreach($curso->formulas->whereLoose('variable_id', $formula->id) as $detalle)
-                                                        {{$valor = ($detalle->notaAlumno($alumno->id)->first()?$detalle->notaAlumno($alumno->id)->first()->valor:21)>20?0:($detalle->notaAlumno($alumno->id)->first()?$detalle->notaAlumno($alumno->id)->first()->valor:21) * $detalle->peso}}
-                                                        {{$sum = $sum + $valor}}
-                                                    @endforeach
-                                                </span>
-                                                {{$sum / $curso->formulas->whereLoose('variable_id', $formula->id)->sum('peso')}}
-                                            @endif
-                                        </td>
-                                    </tr>
-                                @endforeach
-                                </tbody>
-                                <tfoot>
-                                <tr>
-                                    <td></td>
-                                    <td></td>
-                                    <td></td>
-                                    <td class="text-bold">Promedio Final</td>
-                                    <td class="text-bold">{{--
-                                        @if($formulas->whereLoose('tipo','1')->whereLoose('curso_programado_id', $curso->CursoProgramado)->sum('peso')!=0)
-                                            {{round($formulas->whereLoose('tipo','1')->whereLoose('curso_programado_id', $curso->CursoProgramado)->sum('nota')/$formulas->whereLoose('tipo','1')->whereLoose('curso_programado_id', $curso->CursoProgramado)->sum('peso'))}}
-                                        @endif--}}
+                                        </div>
+                                    </td>
+                                    <td style="padding-bottom: 0px;padding-top: 0px;" class="text-right">
+                                        <div style="color: #202020">
+                                            {{$variable->valor>20?'No ingresado':$variable->valor}}
+                                        </div>
                                     </td>
                                 </tr>
-                                </tfoot>
-                            </table>
-                        </div>
-                    @endif
-                </div>
-                @endforeach
+                                @if($variable->tipo == 0)
+                                    @foreach($variable->detalles as $key2=>$detalle)
+                                        <tr>
+                                            <td class="pad-no text-center">{{$key + 1}} - {{$key2 + 1}}</td>
+                                            <td class="pad-no">{{$detalle->variable}}</td>
+                                            <td class="pad-no">{{$detalle->descripcion}}</td>
+                                            <td class="pad-no text-right">{{$detalle->peso}}</td>
+                                            <td class="pad-no text-right">{{$detalle->valor<=20?$detalle->valor:'--'}}</td>
+                                        </tr>
+                                    @endforeach
+                                @endif
+                            @endforeach
+                            </tbody>
+                            <tfoot>
+                            <tr>
+                                <td class="pad-no"></td>
+                                <td class="pad-no"></td>
+                                <td class="pad-no"></td>
+                                <td class="text-bold pad-no">Promedio</td>
+                                <td class="text-bold pad-no text-right">
+                                    {{--round($curso->promedio,0)--}}
+                                </td>
+                            </tr>
+                            @if($curso->sustitutorio)
+                                <tr>
+                                    <td class="pad-no"></td>
+                                    <td class="pad-no"></td>
+                                    <td class="pad-no"></td>
+                                    <td class="text-bold pad-no">Sustitutorio</td>
+                                    <td class="text-bold pad-no text-right">
+                                        {{$curso->sustitutorio->sustitutorio<=20?$curso->sustitutorio->sustitutorio:'--'}}
+                                        ({{$curso->sustitutorio->sustitutorio<=20?$curso->sustitutorio->variable:'--'}})
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="pad-no"></td>
+                                    <td class="pad-no"></td>
+                                    <td class="pad-no"></td>
+                                    <td class="text-bold pad-no">Aplazado</td>
+                                    <td class="text-bold pad-no text-right">
+                                        {{$curso->sustitutorio->aplazado<=20?$curso->sustitutorio->aplazado:'--'}}
+                                    </td>
+                                </tr>
+                            @endif
+                            </tfoot>
+                        </table>
+                    </div>
+                @endif
             </div>
-        </div>
+        @endforeach
     </div>
+@endsection
+@section('css')
+    <style>
+        @media print {
+            table {
+                page-break-after: auto
+            }
+
+            tr {
+                page-break-inside: avoid;
+                page-break-after: auto
+            }
+
+            td {
+                page-break-inside: avoid;
+                page-break-after: auto
+            }
+
+            thead {
+                display: table-header-group
+            }
+
+            tfoot {
+                display: table-footer-group
+            }
+        }
+    </style>
 @endsection

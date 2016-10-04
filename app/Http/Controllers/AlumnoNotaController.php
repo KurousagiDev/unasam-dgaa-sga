@@ -125,9 +125,10 @@ class AlumnoNotaController extends Controller
             $formula->nota = $formula->valor * $formula->peso;
         });
 
-
-        return PDF::loadView('pages.alumno.notas.show2', compact('notas', 'semestre', 'alumno', 'cursos', 'formulas'))
-            ->setPaper('a4')
+        //return view('pages.alumno.notas.show', compact('notas', 'semestre', 'alumno', 'cursos', 'formulas'));
+        return PDF::loadView('pages.alumno.notas.show', compact('notas', 'semestre', 'alumno', 'cursos', 'formulas'))
+            ->setPaper('a5')
+            //->setOrientation('landscape')
             ->stream('Boleta de notas - ' . $alumno->id);
     }
 

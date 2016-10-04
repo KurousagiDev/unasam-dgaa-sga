@@ -17,9 +17,9 @@
         <hr>
         <div class="row">
             <div class="col-xs-8">
-                <h1>Ficha de Matricula
+                <h2>Ficha de Matricula
                     <small>{{$semestre->Semestre}}</small>
-                </h1>
+                </h2>
             </div>
             <div class="col-xs-4 pull-right">
                 <div class="text-right">
@@ -31,9 +31,9 @@
         </div>
         <div class="row">
             <div class="col-xs-8">
-                <h3>{{$alumno->NombreCompleto}}
+                <h4>{{$alumno->NombreCompleto}}
                     <small>{{$alumno->getId()}}</small>
-                </h3>
+                </h4>
             </div>
         </div>
         <div class="row">
