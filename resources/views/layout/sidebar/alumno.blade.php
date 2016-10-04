@@ -49,7 +49,7 @@
 <li class="list-header">Documentos</li>
 <li>
     <a href="{{route('alumno.silabo.index',[user()])}}">
-        <i class="fa fa-newspaper-o"></i>
+        <i class="fa fa-file-pdf-o"></i>
         <span class="menu-title">Sílabos</span>
     </a>
 </li>
