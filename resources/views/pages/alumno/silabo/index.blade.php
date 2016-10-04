@@ -55,8 +55,8 @@
                         <table class="table table-bordered table-hover table-condensed">
                             <thead class="bg-gray-dark">
                             <tr>
-                                <th>Semestre</th>
-                                <th>Cursos</th>
+                                <th>Código</th>
+                                <th>Curso</th>
                                 <th>Control</th>
                             </tr>
                             </thead>
