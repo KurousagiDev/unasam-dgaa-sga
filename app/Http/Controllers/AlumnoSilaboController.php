@@ -19,7 +19,7 @@ class AlumnoSilaboController extends Controller
     public function index(Alumno $alumno)
     {
         $semestres = $alumno->rendimientosSinCurricula()->where('TipoAprobado', 'M')
-            ->select('Semestre', 'Escuela', 'Curricula', 'Curso', 'Seccion', 'Grupo')->get();
+            ->select('Semestre', 'Escuela', 'Curricula', 'Curso', 'Seccion', 'Grupo')->orderBy('Semestre', 'ASC')->get();
 
         $semestres->map(function ($curso) {
             $curso->silabo = Silabo::where([

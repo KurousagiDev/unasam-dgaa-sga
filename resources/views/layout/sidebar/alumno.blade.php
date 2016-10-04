@@ -62,7 +62,7 @@
         <i class="fa fa-newspaper-o"></i>
         <span class="menu-title">Matricula</span>
     </a>
-</li
+</li>
 --}}
 {{--Sílabos--}}
 
