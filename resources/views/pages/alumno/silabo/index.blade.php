@@ -39,7 +39,7 @@
                                 <td>@{{ key }}</td>
                                 <td>@{{ semestre.length }}</td>
                                 <td>
-                                    <button class="btn btn-labeled btn-xs btn-default btn-hover-mint fa fa-check"
+                                    <button v-if="key != '2016-1'" class="btn btn-labeled btn-xs btn-default btn-hover-mint fa fa-check"
                                             v-on:click="selectSemestre(semestre)">
                                         Seleccionar
                                     </button>
