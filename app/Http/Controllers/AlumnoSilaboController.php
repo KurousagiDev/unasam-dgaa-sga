@@ -30,8 +30,11 @@ class AlumnoSilaboController extends Controller
                 'semestre' => $curso->Semestre
             ])->first();
 
-            $curso->datos_curso = $curso->curso()->select('Curso', 'Nombre')->get();
-            $curso->datos_curso->Nombre = utf8_encode($curso->datos_curso->Nombre);
+            $curso->datos_curso = $curso->curso()->select('Curso', 'Nombre')->first();
+
+            if ($curso->datos_curso) {
+                $curso->datos_curso->Nombre = utf8_encode($curso->datos_curso->Nombre);
+            }
 
 
             return $curso;
