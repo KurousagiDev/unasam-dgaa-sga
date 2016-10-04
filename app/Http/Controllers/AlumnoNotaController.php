@@ -127,7 +127,7 @@ class AlumnoNotaController extends Controller
 
         //return view('pages.alumno.notas.show', compact('notas', 'semestre', 'alumno', 'cursos', 'formulas'));
         return PDF::loadView('pages.alumno.notas.show', compact('notas', 'semestre', 'alumno', 'cursos', 'formulas'))
-            ->setPaper('a5')
+            ->setPaper('a4')
             //->setOrientation('landscape')
             ->stream('Boleta de notas - ' . $alumno->id);
     }
