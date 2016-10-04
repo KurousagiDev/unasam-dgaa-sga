@@ -45,6 +45,16 @@
 <li class="list-divider"></li>
 
 
+
+<li class="list-header">Documentos</li>
+<li>
+    <a href="{{route('alumno.silabo.index',[user()])}}">
+        <i class="fa fa-newspaper-o"></i>
+        <span class="menu-title">Sílabos</span>
+    </a>
+</li>
+
+
 <li class="list-header">Procesos</li>
 {{--Matricula
 <li>
@@ -54,6 +64,8 @@
     </a>
 </li
 --}}
+{{--Sílabos--}}
+
 {{--Horarios--}}
 <li>
     <a href="{{route('alumno.matricula.index', user())}}">
