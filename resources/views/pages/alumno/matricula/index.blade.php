@@ -34,7 +34,7 @@
                             @foreach($semestres as $semestre)
                                 <tr>
                                     <td>{{$semestre}}</td>
-                                    <td>{{$alumno->rendimientos($semestre)->count()}}</td>
+                                    <td>{{$alumno->rendimientosSinCurricula($semestre)->count()}}</td>
                                     <td>
                                         @if (user()->administrador())
                                             <a class="btn btn-labeled btn-xs btn-default btn-hover-purple fa fa-edit"

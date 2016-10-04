@@ -22,6 +22,7 @@ Route::group(['middleware' => ['web', 'auth:admin,alumno']], function () {
     Route::get('alumno/{alumno}/notas/{semestre}', 'ReporteAlumnoController@notas')->name('alumno.notas');
     Route::get('alumno/{alumno}/notas2/{semestre}', 'ReporteAlumnoController@notas2')->name('alumno.notas2');
     Route::resource('alumno.horario', 'AlumnoController');
+    Route::resource('alumno.silabo', 'AlumnoSilaboController');
 
     /**
      * Procesos académicos
