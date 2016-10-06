@@ -208,7 +208,7 @@
             </tr>
             <tr>
                 <td colspan="4">UNIVERSIDAD QUE LE OTORGÓ</td>
-                <td colspan="8">{{$docente->universidad_titulo}}/td>
+                <td colspan="8">{{$docente->universidad_titulo}}</td>
             </tr>
             @foreach($docente->titulos as $titulo)
                 <tbody style="page-break-inside: avoid;">

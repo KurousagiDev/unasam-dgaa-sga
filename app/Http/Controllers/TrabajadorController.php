@@ -94,11 +94,10 @@ class TrabajadorController extends Controller
      */
     public function edit(Trabajador $trabajador)
     {
-        //  dd($trabajador->FechaNacimiento);
-
-        //$trabajador->NombreCompleto = $trabajador->NombreCompleto;
         $trabajador->Direccion = utf8_encode($trabajador->Direccion);
         $trabajador->Observaciones = utf8_encode($trabajador->Observaciones);
+        $trabajador->Profesion = utf8_encode($trabajador->Profesion);
+
         return view('pages.trabajador.edit')->withTrabajador($trabajador);
     }
 
