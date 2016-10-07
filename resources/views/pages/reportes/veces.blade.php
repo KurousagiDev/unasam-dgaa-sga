@@ -39,7 +39,8 @@
                         <div class="col-md-1">
                             <br>
                             <label class="form-checkbox form-icon active form-text">
-                                <input type="checkbox" name="docentes" v-model="docentes" value="true" checked> Incluir docentes</label>
+                                <input type="checkbox" name="docentes" v-model="docentes" value="true" checked> Incluir
+                                docentes</label>
                         </div>
                         <div class="col-md-1">
                             <label>&nbsp;</label><br>
@@ -104,8 +105,10 @@
                                             <li><a :href="'/alumno/'+alumno.alumno+'/notas/2016-1'">Boleta de notas</a>
                                             </li>
                                             <li class="divider"></li>
-                                            <li><a :href="'/alumno/'+alumno.alumno+'/matricula/create'">Pre
-                                                    Matricula</a></li>
+                                            <li><a :href="'/alumno/'+alumno.alumno+'/matricula/2016-2'">Ficha de
+                                                    matricula</a></li>
+                                            <li><a :href="'/alumno/'+alumno.alumno+'/rci'">RCI</a></li>
+                                            <li><a :href="'/alumno/'+alumno.alumno+'/edit'">Perfil</a></li>
                                         </ul>
                                     </div>
 
