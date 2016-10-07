@@ -48,8 +48,8 @@
             </div>
         </div>
         <div class="row">
-            <table class="table table-bordered table-striped table-condensed" id="table_alumnos">
-                <thead>
+            <table class="table table-bordered table-striped table-condensed {{$excel?'table-hover':''}}" id="table_alumnos">
+                <thead class="{{$excel?'bg-dark':''}}">
                 <tr>
                     <th>N</th>
                     <th>Código del alumno</th>

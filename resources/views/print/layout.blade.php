@@ -15,7 +15,7 @@
     @yield('css')
 
 </head>
-<body style="background-color: #FFFFFF">
+<body style="background-color: #FFFFFF; color: #000000">
 @yield('content')
 @yield('js')
 </body>
