@@ -3,7 +3,7 @@
 @section('title', 'Alumnos en riesgo académico - '. $escuela->nombre . ' - ' . $semestre)
 
 @section('content')
-    <div class="container">
+    <div class="container-fluid">
         @if(!$excel)
         <div class="row">
             <div class="col-xs-12">
