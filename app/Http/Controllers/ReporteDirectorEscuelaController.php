@@ -102,6 +102,7 @@ class ReporteDirectorEscuelaController extends Controller
                 if ($rendimiento) {
                     $curso_programado = CursoProgramado::findOrFail($rendimiento->cursoprogramado());
                     $alumno->docente = $curso_programado->trabajadorteoria ? $curso_programado->trabajadorteoria->NombreCompleto : '- No asignado -';
+                   // $alumno->docente = $rendimiento->cursoprogramado();
                 } else {
                     $alumno->docente = '- No matriculado -';
                 }

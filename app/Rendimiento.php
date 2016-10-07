@@ -61,7 +61,7 @@ class Rendimiento extends Model
      */
     public function scopeCursoProgramado($query)
     {
-        return $query->select('CursoProgramado.CursoProgramado')->distinct()->join('CursoProgramado', function ($join) {
+        return $query->select('CursoProgramado.CursoProgramado')->join('CursoProgramado', function ($join) {
             $join->on('CursoProgramado.Escuela', '=', 'Rendimiento.Escuela');
             $join->on('CursoProgramado.Curricula', '=', 'Rendimiento.Curricula');
             $join->on('CursoProgramado.Curso', '=', 'Rendimiento.Curso');
@@ -69,6 +69,9 @@ class Rendimiento extends Model
             $join->on('CursoProgramado.Seccion', '=', "Rendimiento.Seccion");
         })->where('Rendimiento.Alumno', $this->Alumno)->where('Rendimiento.Semestre', $this->Semestre)
             ->where('Rendimiento.Escuela', $this->Escuela)
+            ->where('Rendimiento.Curso', $this->Curso)
+            ->where('Rendimiento.Seccion', $this->Seccion)
+            ->where('Rendimiento.Curricula', $this->Curricula)
             ->where('Rendimiento.TipoAprobado', 'M')
             ->first()->CursoProgramado;
     }
