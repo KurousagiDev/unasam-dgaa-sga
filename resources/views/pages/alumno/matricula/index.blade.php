@@ -71,7 +71,7 @@
                                 <p>La matrícula no está habilitada, por favor revise su programación para este
                                     semestre.</p>
 
-                                @if(user()->administrador())
+                                @if(guard()=='admin')
                                     <a href="{{route('alumno.matricula.create', [$alumno])}}"
                                        class="btn btn-labeled btn-default btn-hover-info fa fa-edit">
                                         Matricularse

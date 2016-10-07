@@ -80,7 +80,8 @@
                     </div>
                     <div class="panel-body">
                         <div class="list-group">
-                            <a class="list-group-item" href="{{route('alumno.matricula.index', $alumno)}}">Matrícula</a>
+                            <a class="list-group-item" href="{{route('alumno.matricula.index', $alumno)}}">Fichas de matricula</a>
+                            <a class="list-group-item" href="{{route('alumno.matricula.create', $alumno)}}">Matrícula</a>
                             <a class="list-group-item" href="{{route('alumno.rci.show', $alumno)}}">RCI</a>
                         </div>
                     </div>
