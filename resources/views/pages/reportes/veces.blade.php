@@ -39,7 +39,7 @@
                         <div class="col-md-1">
                             <br>
                             <label class="form-checkbox form-icon active form-text">
-                                <input type="checkbox" name="docentes" v-model="docentes" value="true"> Incluir docentes</label>
+                                <input type="checkbox" name="docentes" v-model="docentes" value="true" checked> Incluir docentes</label>
                         </div>
                         <div class="col-md-1">
                             <label>&nbsp;</label><br>

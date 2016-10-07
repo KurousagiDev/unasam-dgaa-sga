@@ -87,7 +87,7 @@ class ReporteDirectorEscuelaController extends Controller
         $criterio_ordenar = $request->has('criterio') ? $request->get('criterio') : 'nombres';
         $veces = $request->has('veces') ? $request->get('veces') : '4';
         $incluir_docentes = $request->has('docentes') ? true : false;
-        //$incluir_docentes = $request->has('docentes') ? true : false;
+        $excel = $request->has('excel') ? true : false;
         $solo_matriculados = $request->has('matriculados') ? true : false;
         $alumnos = collect(DB::connection('sqlsrv')->select('EXEC kw_alumnos_numero_veces_20162 ?,?', [$veces, $escuela->getId()]));
         $alumnos = $alumnos->sortBy($criterio_ordenar);
@@ -114,12 +114,16 @@ class ReporteDirectorEscuelaController extends Controller
         });
 
         $pdf = PDF::loadView('pages.director_escuela.riesgo_academico.show',
-            compact('alumnos', 'escuela', 'semestre', 'index', 'solo_matriculados', 'incluir_docentes'))->setOption('footer-center', 'P-[page]');
+            compact('alumnos', 'escuela', 'semestre', 'index', 'solo_matriculados', 'incluir_docentes', 'excel'))->setOption('footer-center', 'P-[page]');
 
         if ($incluir_docentes) {
             $pdf->setOrientation('landscape');
         }
 
+        if ($excel) {
+            return view('pages.director_escuela.riesgo_academico.show',
+                compact('alumnos', 'escuela', 'semestre', 'index', 'solo_matriculados', 'incluir_docentes', 'excel'));
+        }
         return $pdf->stream('Alumnos en riesgo académico - ' . $semestre . '.pdf');
     }
 

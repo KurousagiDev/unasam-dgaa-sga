@@ -1,6 +1,6 @@
 @extends('print.layout')
 
-@section('title', 'Alumnos en riesgo académico - ' . $semestre)
+@section('title', 'Alumnos en riesgo académico - '. $escuela->nombre . ' - ' . $semestre)
 
 @section('content')
     <div class="container">
@@ -46,7 +46,7 @@
             </div>
         </div>
         <div class="row">
-            <table class="table table-bordered table-striped table-condensed">
+            <table class="table table-bordered table-striped table-condensed" id="table_alumnos">
                 <thead>
                 <tr>
                     <th>N°</th>
@@ -85,4 +85,53 @@
             </table>
         </div>
     </div>
+@endsection
+@section('css')
+    @if ($excel)
+        <link href="{{elixir('css/main.css')}}" rel="stylesheet">
+        <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.5.0/css/font-awesome.min.css">
+        <link rel="stylesheet" href="{{asset('css/plugins/datatables.css')}}">
+    @endif
+@endsection
+@section('js')
+    @if ($excel)
+        <script src="{{elixir('js/main.js')}}"></script>
+        <script src="{{asset('js/plugins/jszip.min.js')}}"></script>
+        <script src="{{asset('js/plugins/datatables.js')}}"></script>
+        <script>
+            $(document).ready(function () {
+                $("#table_alumnos").DataTable({
+                    language: {
+                        url: '//cdn.datatables.net/plug-ins/1.10.12/i18n/Spanish.json'
+                    },
+                    pageLength: 100,
+                    dom: 'lBfrtip',
+                    buttons: [
+                        {
+                            extend: 'excelHtml5',
+                            text: 'Excel',
+                            className: 'btn btn-default btn-labeled fa fa-file-excel-o pad-all'
+                        },
+                        {
+                            extend: 'print',
+                            text: 'Imprimir',
+                            className: 'btn btn-default btn-labeled fa fa-print pad-all',
+                            customize: function (win) {
+                                $(win.document.body)
+                                        .css('font-size', '8pt !important')
+                                        .prepend(
+                                                '<img src="/images/logo_fras_lg.png" style="position:absolute; top:0; left:0;" />'
+                                        );
+
+                                $(win.document.body).find('table')
+                                        .addClass('compact')
+                                        .addClass('table-condensed')
+                                        .css('font-size', '7pt');
+                            }
+                        }
+                    ]
+                });
+            });
+        </script>
+    @endif
 @endsection
