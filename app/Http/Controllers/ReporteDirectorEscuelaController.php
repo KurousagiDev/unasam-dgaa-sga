@@ -2,8 +2,11 @@
 
 namespace App\Http\Controllers;
 
+use App\Alumno;
+use App\CursoProgramado;
 use App\Escuela;
 use App\Rendimiento;
+use App\Semestre;
 use Illuminate\Http\Request;
 use DB;
 use PDF;
@@ -83,20 +86,41 @@ class ReporteDirectorEscuelaController extends Controller
     {
         $criterio_ordenar = $request->has('criterio') ? $request->get('criterio') : 'nombres';
         $veces = $request->has('veces') ? $request->get('veces') : '4';
+        $incluir_docentes = $request->has('docentes') ? true : false;
+        //$incluir_docentes = $request->has('docentes') ? true : false;
         $solo_matriculados = $request->has('matriculados') ? true : false;
         $alumnos = collect(DB::connection('sqlsrv')->select('EXEC kw_alumnos_numero_veces_20162 ?,?', [$veces, $escuela->getId()]));
         $alumnos = $alumnos->sortBy($criterio_ordenar);
         $semestre = config('settings')->semestre;
         $index = 0;
 
-        $alumnos->map(function ($alumno) {
-            return $alumno->esta_matriculado = !Rendimiento::where('alumno', $alumno->alumno)->where('semestre', '2016-2')
-                ->where('curso', $alumno->codigo_curso)->get()->isEmpty();
+        $alumnos->map(function ($alumno) use ($semestre, $incluir_docentes) {
+            $rendimiento = Rendimiento::where('alumno', $alumno->alumno)->where('semestre', '2016-2')
+                ->where('curso', $alumno->codigo_curso)->first();
+
+            if ($incluir_docentes) {
+                if ($rendimiento) {
+                    $curso_programado = CursoProgramado::findOrFail($rendimiento->cursoprogramado());
+                    $alumno->docente = $curso_programado->trabajadorteoria->NombreCompleto;
+                } else {
+                    $alumno->docente = '- No asignado -';
+                }
+            } else {
+                $alumno->docente = '';
+            }
+            $alumno->esta_matriculado = $rendimiento;
+
+            return $alumno;
         });
 
-        return PDF::loadView('pages.director_escuela.riesgo_academico.show',
-            compact('alumnos', 'escuela', 'semestre', 'index', 'solo_matriculados'))->setOption('footer-center', 'P-[page]')
-            ->stream('Alumnos en riesgo académico - ' . $semestre . '.pdf');
+        $pdf = PDF::loadView('pages.director_escuela.riesgo_academico.show',
+            compact('alumnos', 'escuela', 'semestre', 'index', 'solo_matriculados', 'incluir_docentes'))->setOption('footer-center', 'P-[page]');
+
+        if ($incluir_docentes) {
+            $pdf->setOrientation('landscape');
+        }
+
+        return $pdf->stream('Alumnos en riesgo académico - ' . $semestre . '.pdf');
     }
 
     /**

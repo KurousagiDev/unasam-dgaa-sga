@@ -31,7 +31,7 @@ class Rendimiento extends Model
     }
 
     /**
-     * Scope Rendimiento -> CursoProgramado
+     * Scope Rendimiento -> CursoProgramados
      *
      * @param $query
      * @param Alumno $alumno
@@ -49,6 +49,28 @@ class Rendimiento extends Model
         })->where('Rendimiento.Alumno', $alumno->id)->where('Rendimiento.Semestre', $semestre->Semestre)
             ->where('Rendimiento.Escuela', $alumno->Escuela)
             ->where('Rendimiento.TipoAprobado', 'M');
+    }
+
+    /**
+     * Scope Rendimiento -> CursoProgramado
+     *
+     * @param $query
+     * @param Alumno $alumno
+     * @param Semestre $semestre
+     * @return mixed
+     */
+    public function scopeCursoProgramado($query)
+    {
+        return $query->select('CursoProgramado.CursoProgramado')->distinct()->join('CursoProgramado', function ($join) {
+            $join->on('CursoProgramado.Escuela', '=', 'Rendimiento.Escuela');
+            $join->on('CursoProgramado.Curricula', '=', 'Rendimiento.Curricula');
+            $join->on('CursoProgramado.Curso', '=', 'Rendimiento.Curso');
+            $join->on('CursoProgramado.Semestre', '=', 'Rendimiento.Semestre');
+            $join->on('CursoProgramado.Seccion', '=', "Rendimiento.Seccion");
+        })->where('Rendimiento.Alumno', $this->Alumno)->where('Rendimiento.Semestre', $this->Semestre)
+            ->where('Rendimiento.Escuela', $this->Escuela)
+            ->where('Rendimiento.TipoAprobado', 'M')
+            ->first()->CursoProgramado;
     }
 
 

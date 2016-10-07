@@ -33,9 +33,15 @@
                         <div class="col-md-1">
                             <br>
                             <label class="form-checkbox form-icon active form-text">
-                                <input type="checkbox" name="matriculados" v-model="matriculados" value="true"> Solo matriculados</label>
+                                <input type="checkbox" name="matriculados" v-model="matriculados" value="true"> Solo
+                                matriculados</label>
                         </div>
-                        <div class="col-md-2">
+                        <div class="col-md-1">
+                            <br>
+                            <label class="form-checkbox form-icon active form-text">
+                                <input type="checkbox" name="docentes" v-model="docentes" value="true"> Incluir docentes</label>
+                        </div>
+                        <div class="col-md-1">
                             <label>&nbsp;</label><br>
                             <button class="btn btn-primary btn-labeled fa fa-search" v-on:click.prevent="getAlumnos()">
                                 Buscar
@@ -52,9 +58,14 @@
                                 </select>
                             </div>
                         </div>
-                        <div class="col-md-2">
+                        <div class="col-md-1">
                             <label>&nbsp;</label><br>
                             <button class="btn btn-mint btn-labeled fa fa-print">Imprimir
+                            </button>
+                        </div>
+                        <div class="col-md-1">
+                            <label>&nbsp;</label><br>
+                            <button class="btn btn-mint btn-labeled fa fa-print" name="excel" value="true">Excel
                             </button>
                         </div>
                     </form>

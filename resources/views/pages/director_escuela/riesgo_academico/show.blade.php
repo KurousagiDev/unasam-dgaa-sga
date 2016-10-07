@@ -54,6 +54,9 @@
                     <th>Apellidos y Nombres</th>
                     <th>Código del curso</th>
                     <th>Curso</th>
+                    @if ($incluir_docentes)
+                        <th>Docente</th>
+                    @endif
                     <th>Veces</th>
                     <th>Matriculado</th>
                 </tr>
@@ -67,6 +70,9 @@
                             <td>{{ utf8_encode($alumno->nombres) }}</td>
                             <td>{{ $alumno->codigo_curso }}</td>
                             <td>{{ utf8_encode($alumno->curso) }}</td>
+                            @if ($incluir_docentes)
+                                <td>{{ utf8_encode($alumno->docente) }}</td>
+                            @endif
                             <td>{{ $alumno->veces }}</td>
                             <td>
                                 {{$alumno->esta_matriculado?'Sí':'No'}}
