@@ -4,6 +4,7 @@
 
 @section('content')
     <div class="container">
+        @if(!$excel)
         <div class="row">
             <div class="col-xs-12">
                 <img src="{{ public_path() .'/images/logo_frase_md.png'}}"
@@ -15,6 +16,7 @@
             </div>
         </div>
         <hr>
+        @endif
         <div class="row">
             <div class="col-xs-8">
                 <h1>Listado de alumnos en riesgo académico
@@ -49,7 +51,7 @@
             <table class="table table-bordered table-striped table-condensed" id="table_alumnos">
                 <thead>
                 <tr>
-                    <th>N°</th>
+                    <th>N</th>
                     <th>Código del alumno</th>
                     <th>Apellidos y Nombres</th>
                     <th>Código del curso</th>
