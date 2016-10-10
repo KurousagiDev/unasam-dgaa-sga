@@ -34,6 +34,7 @@
             <div class="row">
                 <div class="col-md-4">
                     <input type="hidden" id="cursos" value="{{$cursos}}">
+
                     <div class="list-group">
                         <a v-for="curso in cursos" class="list-group-item" href="#" v-on:click='showFormula(curso)'>
                             <span v-if="curso.nuevo" class="badge badge-danger">Falta fórmula</span>
@@ -65,6 +66,13 @@
                                 </div>
                             </div>
                         </div>
+                        <div class="col-md-7" v-if="!curso.nuevo">
+                            <button
+                                    class="btn btn-default btn-hover-danger btn-labeled fa fa-save"
+                                    v-on:click="guardarFormulas()">
+                                Eliminar y Guardar
+                            </button>
+                        </div>
                         <div class="col-md-4 pull-right">
                             <div class="form-group">
                                 <button v-if="curso.nuevo && curso && variables.length > 0"
@@ -72,14 +80,13 @@
                                         v-on:click="guardarFormulas()">
                                     Guardar
                                 </button>
-                                <br>
-                                <br>
                                 {{--<p v-if="!curso.nuevo" class="text-danger">Volver a guardar una fórmula ya guardada <b>eliminará todas las notas ya ingresadas.</b> La modificación de fórmulas se habilitará a partir del día 29/06/2016</p>
                                --}}
                                 <p v-if="curso.nuevo" class="text-red">Asegurese que su fórmula ingresada sea la
-                                    correcta. <br>La fórmula ingresada no podrá ser modificada por un tiempo.</p>
+                                    correcta.</p>
                                 <a :href="'/formula/' + curso.curso_programado_id + '/edit'"
                                    class="btn btn-mint btn-labeled fa fa-edit" v-if="!curso.nuevo">Modificar</a>
+
                             </div>
                         </div>
                     </div>
@@ -112,39 +119,31 @@
                                     <tbody>
                                     <template v-for="variable in variables">
                                         <tr>
-                                            <td class="mar-no">
-                                                <div class="form-group mar-no">
-                                                    <input type="text" class="form-control input-sm"
-                                                           v-model="variable.variable"
-                                                           placeholder="Variable" maxlength="4" required>
-                                                </div>
+                                            <td class="pad-no">
+                                                <input type="text" class="form-control mar-no input-sm"
+                                                       v-model="variable.variable"
+                                                       placeholder="Variable" maxlength="4" required>
                                             </td>
-                                            <td class="mar-no">
-                                                <div class="form-group mar-no">
-                                                    <input type="text" class="form-control input-sm"
-                                                           v-model="variable.descripcion"
-                                                           placeholder="Descripcion" required>
-                                                </div>
+                                            <td class="pad-no">
+                                                <input type="text" class="form-control mar-no input-sm"
+                                                       v-model="variable.descripcion"
+                                                       placeholder="Descripcion" required>
                                             </td>
-                                            <td class="mar-no">
-                                                <div class="form-group mar-no">
-                                                    <input type="number" class="form-control input-sm"
-                                                           v-model="variable.peso"
-                                                            {{--   :readonly="variable.detalles.length > 0"
-                                                            :value="sumarPesosVariable(variable.detalles)" --}}
-                                                           placeholder="Peso" min="0" step="0.01" required>
-                                                </div>
+                                            <td class="pad-no">
+                                                <input type="number" class="form-control mar-no input-sm"
+                                                       v-model="variable.peso"
+                                                        {{--   :readonly="variable.detalles.length > 0"
+                                                        :value="sumarPesosVariable(variable.detalles)" --}}
+                                                       placeholder="Peso" min="0" step="0.01" required>
                                             </td>
-                                            <td class="mar-no">
-                                                <div class="form-group mar-no">
-                                                    <input style="height: 30px;"
-                                                           type="text"{{-- v-if="variable.detalles.length < 1" --}}
-                                                           class="datepicker form-control"
-                                                           v-model="variable.fecha_programada"
-                                                           placeholder="Fecha programada" required>
-                                                </div>
+                                            <td class="pad-no">
+                                                <input style="height: 30px;margin: 2px 2px 2px 2px"
+                                                       type="text"{{-- v-if="variable.detalles.length < 1" --}}
+                                                       class="datepicker form-control"
+                                                       v-model="variable.fecha_programada"
+                                                       placeholder="Fecha programada" required>
                                             </td>
-                                            <td class="mar-no">
+                                            <td class="pad-no">
                                                 <button data-original-title="Eliminar" data-toggle="tooltip"
                                                         v-on:click.prevent="destroy(variable)"
                                                         class="add-tooltip btn btn-icon btn-default btn-hover-danger fa fa-remove">
@@ -173,37 +172,29 @@
                                                 <table class="table">
                                                     <tbody>
                                                     <tr v-for="detalle in variable.detalles">
-                                                        <td>
-                                                            <div class="form-group mar-no">
-                                                                <input type="text" class="form-control input-sm"
-                                                                       v-model="detalle.variable"
-                                                                       placeholder="Variable" maxlength="4" required>
-                                                            </div>
+                                                        <td width="10%" class="pad-no">
+                                                            <input type="text" class="form-control input-sm"
+                                                                   v-model="detalle.variable"
+                                                                   placeholder="Variable" maxlength="4" required>
                                                         </td>
-                                                        <td>
-                                                            <div class="form-group mar-no">
-                                                                <input type="text" class="form-control  input-sm"
-                                                                       v-model="detalle.descripcion"
-                                                                       placeholder="Descripcion" required>
-                                                            </div>
+                                                        <td  width="45%" class="pad-no">
+                                                            <input type="text" class="form-control  input-sm"
+                                                                   v-model="detalle.descripcion"
+                                                                   placeholder="Descripcion" required>
                                                         </td>
-                                                        <td>
-                                                            <div class="form-group mar-no">
-                                                                <input type="number" class="form-control input-sm"
-                                                                       v-model="detalle.peso"
-                                                                       placeholder="Peso" min="0" step="0.01" required>
-                                                            </div>
+                                                        <td width="10%" class="pad-no">
+                                                            <input type="number" class="form-control input-sm"
+                                                                   v-model="detalle.peso"
+                                                                   placeholder="Peso" min="0" step="0.01" required>
                                                         </td>
-                                                        <td>
-                                                            <div class="form-group mar-no">
-                                                                <input style="height: 30px;" type="text"
-                                                                       class="datepicker form-control"
-                                                                       v-model="detalle.fecha_programada"
-                                                                       placeholder="Fecha programada" required>
-                                                            </div>
+                                                        <td width="20%" class="pad-no">
+                                                            <input style="height: 30px;" type="text"
+                                                                   class="datepicker form-control"
+                                                                   v-model="detalle.fecha_programada"
+                                                                   placeholder="Fecha programada" required>
                                                         </td>
 
-                                                        <td>
+                                                        <td class="pad-no">
                                                             <button data-original-title="Eliminar" data-toggle="tooltip"
                                                                     v-on:click.prevent="destroyDetalle(variable.detalles, detalle)"
                                                                     class="add-tooltip btn btn-icon btn-default btn-hover-danger fa fa-remove">
@@ -261,7 +252,31 @@
 {{--Custom Imports--}}
 @section('css')
     <link rel="stylesheet" href="{{asset('css/plugins/bootstrap-datepicker.css')}}">
+    <style>
+        input::-webkit-outer-spin-button,
+        input::-webkit-inner-spin-button {
+            /* display: none; <- Crashes Chrome on hover */
+            -webkit-appearance: none;
+            margin: 0; /* <-- Apparently some margin are still there even though it's hidden */
+        }
 
+        table {
+            color: #131014 !important;
+        }
+
+        th, td {
+            vertical-align: middle !important;
+            text-align: center !important;
+        }
+
+        tr, td, th, table {
+            border-color: #251f27 !important;
+        }
+
+        td {
+            margin: 1px 1px 1px 1px !important;
+        }
+    </style>
 @endsection
 @section('js')
     <script src="{{asset('js/plugins/lodash.js')}}"></script>
