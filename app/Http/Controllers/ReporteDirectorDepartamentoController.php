@@ -32,6 +32,7 @@ class ReporteDirectorDepartamentoController extends Controller
             $docente->cursos->map(function ($curso) {
                 $curso->datos = $curso->datoscurso;
                 $curso->datos->Nombre = utf8_encode($curso->datoscurso->Nombre);
+                $curso->datos->Mascara = utf8_encode($curso->datoscurso->Mascara);
                 // $curso->Nombre = utf8_encode($curso->Nombre);
                 $curso->revisado = $curso->checkIfFormulaRevisada();
                 $curso->completado = $curso->checkIfFormulaCorrecta();
@@ -48,10 +49,7 @@ class ReporteDirectorDepartamentoController extends Controller
             return $docente;
         });
         $departamentos = user()->departamentos;
-//dd($docentes->first());
-        // dd($docentes->take(6)->toJson());
-        //  $docentes = '';
-        //$docentes = $docentes->take(8);
+
         return view('pages.director_departamento.formula.index', compact('departamentos', 'departamentoacademico', 'docentes'));
     }
 

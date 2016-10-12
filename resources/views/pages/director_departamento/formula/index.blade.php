@@ -63,6 +63,7 @@
                                         <thead>
                                         <tr>
                                             <th>Curso</th>
+                                            <th>Silabo</th>
                                             <th>Revisado</th>
                                             <th>Completado</th>
                                         </tr>
@@ -71,6 +72,12 @@
                                         <tr v-for="curso in docente.cursos" style="cursor: pointer"
                                             v-on:click="asignCurso(curso)">
                                             <td>@{{ curso.datos.Nombre }}</td>
+                                            <td>
+                                             <span class="label" style="font-size: 9px"
+                                                   :class="curso.silabo?'label-success':'label-danger'">
+                                                 @{{ curso.revisado?'Tiene silabo':'No tiene silabo' }}
+                                             </span>
+                                            </td>
                                             <td>
                                              <span class="label" style="font-size: 9px"
                                                    :class="curso.revisado?'label-success':'label-danger'">
