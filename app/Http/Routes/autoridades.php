@@ -52,6 +52,7 @@ Route::group(['middleware' => ['web', 'auth:admin']], function () {
  * Personal de OGE
  */
 Route::group(['middleware' => ['web', 'permisos']], function () {
+    Route::get('docente/{departamentoAcademico}/export/{semestre}', 'DocenteController@export')->name('docente.export');
     Route::resource('docente', 'DocenteController');
 });
 

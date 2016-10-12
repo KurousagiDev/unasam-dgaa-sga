@@ -23,7 +23,7 @@
                         <div class="col-md-4">
                             <div class="form-group">
                                 <label for="semestre" class="control-label">Semestre: </label>
-                                <select name="semestre" id="semestre" class="form-control">
+                                <select name="semestre" id="semestre" class="form-control" v-model="semestre">
                                     @foreach($semestres as $semestre2)
                                         <option value="{{$semestre2->semestre}}" {{$semestre2->semestre == $semestre?'selected':''}}>
                                             {{$semestre2->semestre}}
@@ -32,14 +32,47 @@
                                 </select>
                             </div>
                         </div>
-                        <div class="col-md-4">
+                        <div class="col-md-2">
                             <div class="form-group">
                                 <label class="control-label">&nbsp;</label><br>
                                 <button type="submit" class="btn btn-primary btn-labeled fa fa-search">Buscar</button>
                             </div>
                         </div>
                     </form>
+                    <div class="col-md-4">
+                        <label for="departamentos" class="control-label">Departamentos</label>
+                        <select class="form-control" id="departamentos" name="departamento" v-model="departamento">
+                            <option value="0">Por favor seleccione un Departamento Académico...</option>
+                            @foreach($departamentos as $departamento)
+                                <option value="{{$departamento->id}}">
+                                    {{$departamento->nombre}}
+                                </option>
+                            @endforeach
+                        </select>
+                    </div>
+                    <div class="col-md-2" v-if="departamento != 0">
+                        <div class="form-group">
+                            <label class="control-label">&nbsp;</label><br>
+
+                            <div class="btn-group">
+                                <a :href="'/docente/' + departamento + '/export/' + semestre"
+                                   class="btn btn-default btn-hover-mint btn-labeled fa fa-file-pdf-o">Ver en pdf</a>
+                                <button class="btn btn-default btn-hover-mint dropdown-toggle dropdown-toggle-icon"
+                                        data-toggle="dropdown" type="button" aria-expanded="false">
+                                    <i class="dropdown-caret"></i>
+                                </button>
+                                <ul class="dropdown-menu">
+                                    <li>
+                                        <a :href="'/docente/' + departamento + '/export/' + semestre + '?op=download'">
+                                            Descargar
+                                        </a>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
                 </div>
+                <hr>
                 <div class="col-md-12">
                     <table class="table table-bordered table-hover table-condensed" id="docentes_table">
                         <thead class="bg-gray-dark">
@@ -54,7 +87,7 @@
                         </thead>
                         <tbody>
                         @foreach($fichas as $ficha)
-                            <tr>
+                            <tr style="page-break-inside: avoid">
                                 <td>{{$ficha->apellido_paterno}} {{$ficha->apellido_materno}} {{$ficha->nombres}}</td>
                                 <td>{{$ficha->dni}}</td>
                                 <td>{{$ficha->departamento?$ficha->departamento->nombre:'No registrado'}}</td>
@@ -98,8 +131,49 @@
 @section('js')
     <script src="{{asset('js/plugins/datatables.js')}}"></script>
     <script>
-        $('#docentes_table').DataTable();
 
+        new Vue({
+            el: '#app',
+            data: {
+                semestre: '2016-1',
+                departamento: 0
+            }
+        });
+        $(document).ready(function () {
+            $("#docentes_table").DataTable({
+                language: {
+                    url: '//cdn.datatables.net/plug-ins/1.10.12/i18n/Spanish.json'
+                },
+                pageLength: 100,
+                dom: 'lBfrtip',
+                buttons: [
+                    {
+                        extend: 'excelHtml5',
+                        text: 'Excel',
+                        className: 'btn btn-default btn-labeled fa fa-file-excel-o pad-all'
+                    },
+                    {
+                        extend: 'print',
+                        text: 'Imprimir',
+                        className: 'btn btn-default btn-labeled fa fa-print pad-all',
+                        customize: function (win) {
+                            $(win.document.body)
+                                    .css('font-size', '8pt !important')
+                                    .prepend(
+                                            '<img src="/images/logo_fras_lg.png" style="position:absolute; top:0; left:0;" />'
+                                    );
+
+                            $(win.document.body).find('table')
+                                    .addClass('compact')
+                                    .addClass('table-condensed')
+                                    .css('font-size', '7pt');
+                            $(win.document.body).find('tr')
+                                    .css('page-break-inside', 'avoid');
+                        }
+                    }
+                ]
+            });
+        });
         @if(Session::has('message'))
             $.niftyNoty({
             type: '{{Session::get('type')}}',

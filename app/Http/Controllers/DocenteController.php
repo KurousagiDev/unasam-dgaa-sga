@@ -2,8 +2,11 @@
 
 namespace App\Http\Controllers;
 
+use App\DepartamentoAcademico;
 use App\Docente;
 use App\Http\Requests\StoreDocenteRequest;
+use App\Semestre;
+use Chumper\Zipper\Facades\Zipper;
 use PDF;
 use Illuminate\Http\Request;
 use App;
@@ -23,9 +26,9 @@ class DocenteController extends Controller
     {
         $semestre = $request->has('semestre') ? $request->get('semestre') : config('settings')->semestre;
         $semestres = Docente::select('semestre')->distinct()->get();
-        $docentes = Docente::where('semestre', $semestre)->whereIn('departamento_academico', user()->departamentos()->pluck('id')->toArray())->get();
-
-        return view('pages.docente.index')->withFichas($docentes)->withSemestres($semestres)->withSemestre($semestre);
+        $fichas = Docente::where('semestre', $semestre)->whereIn('departamento_academico', user()->departamentos()->pluck('id')->toArray())->get();
+        $departamentos = user()->departamentos;
+        return view('pages.docente.index', compact('semestre', 'semestres', 'fichas', 'departamentos'));
     }
 
     /**
@@ -35,7 +38,6 @@ class DocenteController extends Controller
      */
     public function create()
     {
-        //dd(Docente::tieneficha()->get());
         if (!Docente::tieneficha(user())->get()->isEmpty()) {
             Session::flash('message', 'Ya existe una ficha de datos registrada para este semestre');
             Session::flash('type', 'warning');
@@ -52,7 +54,6 @@ class DocenteController extends Controller
      */
     public function store(StoreDocenteRequest $request)
     {
-        //  dd($request->all());
         $docente = $request->get('docente');
         if (guard() == 'docente') {
             $docente['trabajador'] == user()->Trabajador;
@@ -90,11 +91,39 @@ class DocenteController extends Controller
         $pdf = App::make('snappy.pdf.wrapper');
         $pdf->loadView('pages.docente.show', ['docente' => $docente])->setPaper('a4');
         $filename = 'Ficha de datos - ' . $docente->nombre_completo() . ' - ' . $docente->semestre . '.pdf';
+
         if ($request->get('op') == 'download') {
             return $pdf->download($filename);
         }
+
         return $pdf->inline($filename);
     }
+
+
+    /**
+     * Downloads as Batch
+     *
+     * @param DepartamentoAcademico $departamentoAcademico
+     * @param Semestre $semestre
+     * @return mixed
+     * @internal param StoreDocenteRequest $request
+     * @internal param Docente $docente
+     */
+    public function export(DepartamentoAcademico $departamentoAcademico, Semestre $semestre)
+    {
+        $docentes = Docente::where('departamento_academico', $departamentoAcademico->id)->where('Semestre', $semestre->Semestre)->get();
+
+        $filename = 'Fichas de datos - ' . $departamentoAcademico->nombre . '.pdf';
+
+        $pdf = PDF::loadView('pages.docente.show', compact('docentes'));
+        if (request()->get('op') == 'download') {
+            return $pdf->download($filename);
+        }
+
+        return $pdf->inline($filename);
+
+    }
+
 
     /**
      * Show the form for editing the specified resource.
@@ -117,9 +146,6 @@ class DocenteController extends Controller
      */
     public function update(StoreDocenteRequest $request, Docente $docente)
     {
-        //
-        //  $docente->delete();
-
         $docente->update($request->get('docente'));
 
         $docente->titulos()->delete();
