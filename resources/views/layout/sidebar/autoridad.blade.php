@@ -42,6 +42,11 @@
            </span>
         </a>
     </li>
+    @include('layout.sidebar._sidebar_item', ['id' => 'docente_index', 'url' => route('docente.index'),
+'icon' => 'fa-bolt', 'text' => 'Legajos docentes', 'is_title' => false])
+    @include('layout.sidebar._sidebar_item', ['id' => 'trabajador_index', 'url' => route('trabajador.index'),
+'icon' => 'fa-search', 'text' => 'Buscar docentes', 'is_title' => false])
+
 @endif
 @if (user()->esDecano())
     <li id="tercera">

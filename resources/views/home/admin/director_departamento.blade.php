@@ -4,7 +4,11 @@
     'a' => route('director_departamento.formula', user()->departamentos->first())])
 </div>
 <div class="row">
-    @include('home.widgets._widget_mainlink', ['size' => 8, 'bg' => 'danger', 'icon' => 'fa-group',
+    @include('home.widgets._widget_mainlink', ['size' => 8, 'bg' => 'mint', 'icon' => 'fa-group',
  'text' => 'Alternativas de docentes', 'desc' => 'Para alumnos que han llevado una misma materia por 3 veces con el mismo docente',
  'a' => route('departamento.report.alternativas_mismodocente', user()->departamentos->first())])
+</div>
+<div class="row">
+    @include('home.widgets._widget_mainlink', ['size' => 4, 'bg' => 'primary', 'icon' => 'fa-file', 'text' => 'Legajos Docentes',
+  'a' => route('docente.index')])
 </div>
