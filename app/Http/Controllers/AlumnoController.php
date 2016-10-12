@@ -55,7 +55,6 @@ class AlumnoController extends Controller
             $resultados = Alumno::select('alumno', 'NombreCompleto', 'Activo', 'Escuela')
                 ->where('alumno', 'LIKE', '%' . $criterio . '%')
                 ->orWhere('NombreCompleto', 'LIKE', '%' . $criterio . '%')
-                //->whereIn('Escuela', user()->escuelas()->pluck('id'))
                 ->get()
                 ->whereInLoose('Escuela', user()->escuelas()->pluck('id')->toArray());
             $time = array_get(DB::getQueryLog(), '0.time');

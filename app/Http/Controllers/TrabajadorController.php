@@ -33,9 +33,9 @@ class TrabajadorController extends Controller
             $resultados = Trabajador::select('Dni', 'NombreCompleto', 'Trabajador', 'DepartamentoAcademico')
                 ->where('Dni', 'LIKE', '%' . $criterio . '%')
                 ->orWhere('NombreCompleto', 'LIKE', '%' . $criterio . '%')
-                ->orWhere('Trabajador', 'LIKE', '%' . $criterio . '%');
-            //->whereIn('Escuela', user()->escuelas()->pluck('id'))
-            $resultados = $resultados->get();
+                ->orWhere('Trabajador', 'LIKE', '%' . $criterio . '%')
+                ->get()
+                ->whereInLoose('DepartamentoAcademico', user()->departamentos()->pluck('id')->toArray());
 
             if ($incluir_todos) {
                 $cursos_programados = CursoProgramado::where('Semestre', config('settings')->semestre)->pluck('TrabajadorTeoria');
