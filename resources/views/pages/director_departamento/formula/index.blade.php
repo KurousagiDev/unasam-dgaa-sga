@@ -75,7 +75,7 @@
                                             <td>
                                              <span class="label" style="font-size: 9px"
                                                    :class="curso.silabo?'label-success':'label-danger'">
-                                                 @{{ curso.revisado?'Tiene silabo':'No tiene silabo' }}
+                                                 @{{ curso.silabo?'Tiene silabo':'No tiene silabo' }}
                                              </span>
                                             </td>
                                             <td>
@@ -137,6 +137,7 @@
         MathJax.Hub.Config({
             tex2jax: {inlineMath: [["$","$"],["\\(","\\)"]]}
         });
+
 
 
 
@@ -236,7 +237,7 @@
                         ' </div> <div class="col-md-4"> <h4 v-if="curso.formula">Formula <br><small>Formula ingresada</small></h4> <div style="font-size: 13px"' +
                         '>' + formula + '</div> ' + tiene_formula + variables +
                         '<div class="col-md-12"><div class="form-group"><hr>' +
-                        '<label>Comentarios: </label><input type="text" class="form-control" id="comentario">'+
+                        '<label>Comentarios: </label><input type="text" class="form-control" id="comentario">' +
                         '</div> </div>',
                         title: curso.datos.Nombre,
                         size: 'large',
@@ -253,9 +254,9 @@
                                     }).then(function (response) {
                                         self.curso.completado = true;
                                         self.curso.revisado = true;
-                                        self.notify('success','Completado','Formula correcta!');
+                                        self.notify('success', 'Completado', 'Formula correcta!');
                                     }).catch(function (response) {
-                                        self.notify('warning','Completado','No se puedo guardar, compruebe su conexión a internet.');
+                                        self.notify('warning', 'Completado', 'No se puedo guardar, compruebe su conexión a internet.');
                                     });
                                 }
                             },
@@ -271,9 +272,9 @@
                                     }).then(function (response) {
                                         self.curso.completado = false;
                                         self.curso.revisado = true;
-                                        self.notify('danger','Completado','Marcado como incorrecto!');
+                                        self.notify('danger', 'Completado', 'Marcado como incorrecto!');
                                     }).catch(function (response) {
-                                        self.notify('warning','Completado','No se puedo guardar, compruebe su conexión a internet.');
+                                        self.notify('warning', 'Completado', 'No se puedo guardar, compruebe su conexión a internet.');
                                     });
                                 }
                             },
