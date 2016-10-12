@@ -23,7 +23,7 @@ class DocenteController extends Controller
     {
         $semestre = $request->has('semestre') ? $request->get('semestre') : config('settings')->semestre;
         $semestres = Docente::select('semestre')->distinct()->get();
-        $docentes = Docente::where('semestre', $semestre)->get();
+        $docentes = Docente::where('semestre', $semestre)->whereIn('departamento_academico', user()->departamentos()->pluck('id')->toArray())->get();
 
         return view('pages.docente.index')->withFichas($docentes)->withSemestres($semestres)->withSemestre($semestre);
     }
