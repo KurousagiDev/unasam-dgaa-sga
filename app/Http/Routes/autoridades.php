@@ -51,7 +51,7 @@ Route::group(['middleware' => ['web', 'auth:admin']], function () {
 /**
  * Personal de OGE
  */
-Route::group(['middleware' => ['web', 'personal_oge']], function () {
+Route::group(['middleware' => ['web', 'permisos']], function () {
     Route::resource('docente', 'DocenteController');
 });
 
