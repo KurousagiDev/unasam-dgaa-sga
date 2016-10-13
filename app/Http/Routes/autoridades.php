@@ -56,7 +56,6 @@ Route::group(['middleware' => ['web', 'permisos']], function () {
     Route::resource('docente', 'DocenteController');
     Route::get('download/{semestre}/silabo', 'SilaboController@export')->name('silabo.export');
     Route::get('download/{semestre}/foto', 'FotoController@download')->name('alumno.foto.export');
-
 });
 
 
