@@ -36,11 +36,36 @@ class Curso extends Model
         return $this->belongsTo(Escuela::class, 'Escuela');
     }
 
+    /**
+     * Retorna el departamento del curso
+     *
+     * @return \Illuminate\Database\Eloquent\Relations\HasOne
+     */
+    public function departamento()
+    {
+        return $this->belongsTo(DepartamentoAcademico::class, 'DepartamentoAcademico');
+    }
+
 
     public function getNombreAttribute($value)
     {
         return utf8_encode($value);
     }
 
-
+    /**
+     * Retorna los cursos programados
+     *
+     * @param $query
+     * @return mixed
+     */
+    public function scopeActivos($query, $semestre)
+    {
+        return $query->select('Curso.Nombre as nombre', 'Curso.Curso as curso', 'Curso.Escuela as escuela', 'Curso.DepartamentoAcademico',
+            'Curso.Curricula as curricula', 'CursoProgramado.Seccion as seccion', 'CursoProgramado.Semestre as semestre')
+            ->join('CursoProgramado', function ($join) {
+                $join->on('CursoProgramado.Escuela', '=', 'Curso.Escuela');
+                $join->on('CursoProgramado.Curricula', '=', 'Curso.Curricula');
+                $join->on('CursoProgramado.Curso', '=', 'Curso.Curso');
+            })->where('CursoProgramado.Semestre', $semestre->Semestre);
+    }
 }

@@ -12,3 +12,7 @@
     @include('home.widgets._widget_mainlink', ['size' => 4, 'bg' => 'primary', 'icon' => 'fa-file', 'text' => 'Legajos Docentes',
   'a' => route('docente.index')])
 </div>
+<div class="row">
+    @include('home.widgets._widget_mainlink', ['size' => 4, 'bg' => 'info', 'icon' => 'fa-download', 'text' => 'Descargar fotos de los alumnos', 'a' => route('alumno.foto.export', config('settings')->semestre)])
+    @include('home.widgets._widget_mainlink', ['size' => 4, 'bg' => 'info', 'icon' => 'fa-download', 'text' => 'Descargar sílabos docentes', 'a' => route('silabo.export', config('settings')->semestre)])
+</div>

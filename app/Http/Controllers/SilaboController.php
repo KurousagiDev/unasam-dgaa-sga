@@ -2,14 +2,17 @@
 
 namespace App\Http\Controllers;
 
-use App\CursoProgramado;
+use App\Curso;
+use Chumper\Zipper\Facades\Zipper;
 use App\Escuela;
+use App\Semestre;
 use App\Silabo;
 use Illuminate\Http\Request;
 
 use App\Http\Requests;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\File;
+use League\Flysystem\Exception;
 
 class SilaboController extends Controller
 {
@@ -191,5 +194,46 @@ class SilaboController extends Controller
     public function destroy(Silabo $silabo)
     {
         //
+    }
+
+    public function export(Semestre $semestre)
+    {
+
+        $storage = Storage::disk('silabos');
+
+        $archivos = $storage->allFiles('new');
+
+        $storage->delete($archivos);
+
+        $departamentos = user()->departamentos;
+
+        $cursos = Curso::activos($semestre)->whereIn('DepartamentoAcademico', $departamentos->pluck('id')->toArray())->get();
+
+        foreach ($cursos as $curso) {
+            $silabo = Silabo::where([
+                'escuela_id' => $curso->escuela,
+                'curricula' => $curso->curricula,
+                'curso' => trim($curso->curso),
+                'seccion' => $curso->seccion,
+                'semestre' => $curso->semestre
+            ])->first();
+            $departamento = $curso->departamento ? $curso->departamento->nombre : 'Sin departamento';
+            try {
+                if ($silabo) {
+                    $storage->copy($silabo->slug . '.pdf', 'new/' . $departamento . '/' . $silabo->slug . '.pdf');
+                }
+            } catch (Exception $e) {
+
+            }
+
+        }
+
+
+        $files = glob('res/silabos/new/');
+
+        Zipper::make('res/silabos/new/silabos.zip')->add($files);
+
+        return redirect('res/silabos/new/silabos.zip');
+
     }
 }

@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Foto;
+use App\Semestre;
 use Chumper\Zipper\Facades\Zipper;
 use Fenos\Notifynder\Facades\Notifynder;
 use Illuminate\Http\Request;
@@ -102,10 +103,11 @@ class FotoController extends Controller
         //
     }
 
-    public function download()
+    public function download(Semestre $semestre)
     {
         $storage = Storage::disk('fotos');
-        $fotos = Foto::where('revisado', 1)->where('foto_correcta', 1)->get();
+        //    $fotos = Foto::where('revisado', 1)->where('foto_correcta', 1)->get();
+        $fotos = Foto::where('Semestre', $semestre->Semestre)->get();
         $archivos = $storage->allFiles('new');
         $storage->delete($archivos);
 
@@ -117,7 +119,12 @@ class FotoController extends Controller
             $escuela = $foto->alumno ? ($foto->alumno->escuela ? $foto->alumno->escuela->nombre : 'Sin escuela') : 'Sin Alumno';
             $escuela = strtoupper(str_replace(":", "-", $escuela));
 
-            $storage->copy($foto->alumno_id . '.jpg', 'new/' . $escuela . '/' . $nombre . '.jpg');
+            try {
+                $storage->copy($foto->alumno_id . '.jpg', 'new/' . $escuela . '/' . $nombre . '.jpg');
+            } catch (Exception $e) {
+
+            }
+
         }
 
         $files = glob('res/fotos/new/');
