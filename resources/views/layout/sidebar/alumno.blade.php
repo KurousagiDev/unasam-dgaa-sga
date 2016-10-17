@@ -75,14 +75,14 @@
 </li>
 
 
-{{--Encuesta
+
 <li>
     <a href="{{route('alumno.encuesta.index',[user()])}}">
         <i class="fa fa-check-circle-o"></i>
         <span class="menu-title">Encuesta estudiantil</span>
     </a>
 </li>
---}}
+
 <li>
     <a href="#">
         <i class="fa fa-file-text-o"></i>
