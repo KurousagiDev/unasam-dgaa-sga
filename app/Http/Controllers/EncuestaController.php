@@ -20,7 +20,6 @@ class EncuestaController extends Controller
      */
     public function index(Alumno $alumno, EncuestaRequest $request)
     {
-        return;
         $semestre = $request->has('semestre') ? $request->get('semestre') : config('settings')->semestre;
         Semestre::findOrFail($semestre);
         $cursos = $alumno->rendimientos($semestre)->get()->load('curso');
@@ -57,10 +56,6 @@ class EncuestaController extends Controller
      */
     public function store(Alumno $alumno, EncuestaRequest $request)
     {
-        return response([
-            'message' => 'La encuesta ha finalizado'
-        ], 403);
-
         $this->validate($request, [
             'preguntas.*.respuesta' => 'required|min:1|max:5|numeric'
         ]);
