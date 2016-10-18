@@ -44,7 +44,7 @@ Route::get('/landing', function () {
 /**
  * Temporales
  */
-Route::group(['middleware' => ['auth:admin,docente,alumno']], function () {
+Route::group(['middleware' => ['auth:admin,docente,alumno', 'encuesta']], function () {
     Route::resource('encuesta', 'EncuestaDocenteController');
     Route::resource('escuela.horario', 'HorarioController');
     Route::resource('escuela.plancurricular', 'PlanCurricularController');

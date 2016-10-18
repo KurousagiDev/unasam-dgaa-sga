@@ -15,8 +15,6 @@ class CheckPermissions
      */
     public function handle($request, Closure $next)
     {
-        ///  dd($request->route()->getName());
-
         if (guard() != 'admin') {
             abort(403);
         }
