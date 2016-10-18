@@ -16,6 +16,11 @@ class Escuela extends Model
         'id', 'nombre', 'facultad'
     ];
 
+    public function alumnos()
+    {
+        return $this->hasMany(Padron::class);
+    }
+
     public function facultad()
     {
         return $this->belongsTo(Facultad::class);

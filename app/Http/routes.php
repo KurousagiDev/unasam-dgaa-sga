@@ -81,7 +81,7 @@ Route::group(['middleware' => ['web', 'auth:admin,docente']], function () {
 
 Route::group(['middleware' => ['web']], function () {
 
-   // Route::resource('posts', 'PostsController');
+    // Route::resource('posts', 'PostsController');
     Route::get('departamento', 'UbigeoController@departamento');
     Route::get('provincia/{departamento}', 'UbigeoController@provincia');
     Route::get('distrito/{provincia}', 'UbigeoController@distrito');
@@ -94,7 +94,6 @@ Route::group(['middleware' => ['web', 'auth:admin']], function () {
 });
 
 
-
 /**
  * Maestros
  */
@@ -102,5 +101,6 @@ Route::group(['middleware' => ['web', 'auth:admin']], function () {
 
     //Solo Semestre->No mover ^
     Route::resource('semestre', 'SemestreController');
-
+    Route::get('padron/general', 'PadronController@general');
+    Route::get('padron/especifico', 'PadronController@especifico');
 });
