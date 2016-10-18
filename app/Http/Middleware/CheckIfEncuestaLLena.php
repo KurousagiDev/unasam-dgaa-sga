@@ -29,8 +29,6 @@ class CheckIfEncuestaLlena
             }
         }
         if (guard() == 'alumno') {
-            var_dump(Encuesta::where('user', user()->getId())->get()->isEmpty());
-            dd(Encuesta::where('user', user()->getId())->get());
             if (Encuesta::where('user', user()->getId())->get()->isEmpty()) {
                 return redirect(route('encuesta.index'));
             }
