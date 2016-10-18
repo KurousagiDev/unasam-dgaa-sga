@@ -18,7 +18,6 @@ class CheckIfEncuestaLlena
      */
     public function handle($request, Closure $next)
     {
-        dd('Here');
         if (guard() == 'docente') {
             if (Encuesta::where('user', user()->Trabajador)->get()->isEmpty()) {
                 return redirect(route('encuesta.index'));
@@ -30,6 +29,8 @@ class CheckIfEncuestaLlena
             }
         }
         if (guard() == 'alumno') {
+            var_dump(Encuesta::where('user', user()->getId())->get()->isEmpty());
+            dd(Encuesta::where('user', user()->getId())->get());
             if (Encuesta::where('user', user()->getId())->get()->isEmpty()) {
                 return redirect(route('encuesta.index'));
             }
