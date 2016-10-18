@@ -15,6 +15,6 @@
     </a>
 </li>
 @include('layout.sidebar._sidebar_item', ['id' => 'docente_index', 'url' => route('docente.index'),
-'icon' => 'fa-bolt', 'text' => 'Legajos docentes', 'is_title' => false])
+'icon' => 'fa-bolt', 'text' => 'Legajos docentes', 'is_title' => true])
 @include('layout.sidebar._sidebar_item', ['id' => 'trabajador_index', 'url' => route('trabajador.index'),
-'icon' => 'fa-search', 'text' => 'Buscar docentes', 'is_title' => false])
+'icon' => 'fa-search', 'text' => 'Buscar docentes', 'is_title' => true])
