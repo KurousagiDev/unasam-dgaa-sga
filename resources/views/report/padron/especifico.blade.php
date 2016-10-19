@@ -54,7 +54,7 @@
                                 <thead>
                                 <tr style="page-break-inside: avoid">
                                     <th class="text-center">N°</th>
-                                    <th class="text-center">Escuela</th>
+                                    <th class="text-center">Escuela (Mesa N° {{$key3+1}})</th>
                                     <th class="text-center">Código</th>
                                     <th class="text-center">Alumno</th>
                                     <th width="20%" class="text-center">Firma</th>
