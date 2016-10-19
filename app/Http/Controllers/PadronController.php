@@ -12,6 +12,24 @@ class PadronController extends Controller
 {
     public function general(Request $request)
     {
+        list($nombre, $facultades) = $this->prepareFacultades($request);
+
+        return PDF::loadView('report.padron.general', compact('nombre', 'facultades'))->stream('Padrón general - ' . $nombre);
+    }
+
+    public function especifico(Request $request)
+    {
+        list($nombre, $facultades) = $this->prepareFacultades($request);
+        return PDF::loadView('report.padron.especifico', compact('nombre', 'facultades'))
+            ->stream('Padrón electoral - ' . $nombre);
+    }
+
+    /**
+     * @param Request $request
+     * @return array
+     */
+    private function prepareFacultades(Request $request)
+    {
         $this->validate($request, [
             'facultad' => 'required'
         ]);
@@ -23,13 +41,8 @@ class PadronController extends Controller
             $facultad = Facultad::findOrFail($request->get('facultad'));
             $nombre = $facultad->nombre;
             $facultades = collect([$facultad]);
+            return array($nombre, $facultades);
         }
-
-        return PDF::loadView('report.padron.general', compact('nombre', 'facultades'))->stream('Padrón electoral - ' . $nombre);
-    }
-
-    public function especifico()
-    {
-
+        return array($nombre, $facultades);
     }
 }

@@ -21,15 +21,16 @@
 
                     <div class="row">
                         <form action="">
-                        <div class="col-md-3">
-                            <label class="form-checkbox form-icon active form-text">
-                                <input type="checkbox" name="matriculados" v-model="matriculados" checked value="true"> Buscar solo alumnos activos</label>
-                        </div>
-                        <div class="col-md-2">
-                            <button class="btn btn-primary btn-labeled fa fa-search" type="submit">
-                                Buscar
-                            </button>
-                        </div>
+                            <div class="col-md-3">
+                                <label class="form-checkbox form-icon active form-text">
+                                    <input type="checkbox" name="matriculados" v-model="matriculados" checked
+                                           value="true"> Buscar solo alumnos activos</label>
+                            </div>
+                            <div class="col-md-2">
+                                <button class="btn btn-primary btn-labeled fa fa-search" type="submit">
+                                    Buscar
+                                </button>
+                            </div>
                         </form>
                     </div>
 
@@ -117,8 +118,7 @@
                                     .addClass('table-condensed')
                                     .css('font-size', '7pt');
                         }
-                    }
-                ]
+                    }]
             });
         });
 
