@@ -101,6 +101,10 @@ Route::group(['middleware' => ['web', 'auth:admin']], function () {
 
     //Solo Semestre->No mover ^
     Route::resource('semestre', 'SemestreController');
+    Route::get('test', function () {
+        dd(request()->all());
+    });
     Route::get('padron/general', 'PadronController@general');
     Route::get('padron/especifico', 'PadronController@especifico');
+    Route::get('indicadores/silabos/por_semana/{semestre}', 'IndicadorController@silabosPorSemana');
 });
