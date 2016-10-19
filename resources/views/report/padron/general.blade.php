@@ -65,9 +65,9 @@
                                 @foreach($chunk as $key=>$alumno)
                                     <tr style="page-break-inside: avoid">
                                         <td class="pad-no text-center">{{$key+1}}</td>
-                                        <td class="pad-no">{{$alumno->escuela}}</td>
+                                        <td class="pad-no">{{utf8_encode($alumno->escuela)}}</td>
                                         <td class="pad-no">{{$alumno->codigo}}</td>
-                                        <td class="pad-no">{{$alumno->alumno}}</td>
+                                        <td class="pad-no">{{utf8_encode($alumno->alumno)}}</td>
                                     </tr>
                                 @endforeach
                                 </tbody>
