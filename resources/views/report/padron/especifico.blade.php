@@ -14,7 +14,7 @@
                                  width="250px" height="65px" alt="Unasam">
                         </div>
                         <div class="col-xs-6">
-                            <h3 class="text-center">UNIVERSIDAD NACIONAL <br> SANTIAGO ANTÚNEZ DE MAYOLO</h3>
+                            <h4 class="text-center">UNIVERSIDAD NACIONAL <br> SANTIAGO ANTÚNEZ DE MAYOLO</h4>
                         </div>
                         <div class="col-xs-3">
                             <h4 class="text-center">COMITÉ ELECTORAL <br>
@@ -58,7 +58,7 @@
                                     <th width="20%" class="text-center">Huella</th>
                                 </tr>
                                 </thead>
-                                <tbody style="font-size: 9px">
+                                <tbody style="font-size: 10px">
                                 @foreach($chunk as $key=>$alumno)
                                     <tr style="page-break-inside: avoid; height: 60px">
                                         <td class="pad-no text-center">{{$key+1}}</td>
