@@ -4,9 +4,7 @@
 
 @section('content')
     @foreach($facultades as $key2=>$facultad)
-
         @foreach($facultad->escuelas as $escuela)
-
             @foreach($escuela->alumnos()->ordenado()->get()->chunk(200) as $key3=>$chunk)
                 <div class="container" style="page-break-after: always">
                     <div class="row">
@@ -73,12 +71,11 @@
                                 </tbody>
                             </table>
                         </div>
-                        @endforeach
                     </div>
-                    @endforeach
-
                 </div>
             @endforeach
+        @endforeach
+    @endforeach
 @endsection
 @section('css')
     <style>
