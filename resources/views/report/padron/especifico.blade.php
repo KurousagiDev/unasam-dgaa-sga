@@ -40,12 +40,15 @@
                             <div class="col-xs-8">
                                 <h4>Escuela:
                                     <small>{{$escuela->nombre}}</small>
-
                                 </h4>
                             </div>
                         </div>
+                        <div class="row">
+                            <div class="col-xs-8">
+                                <h4> Mesa N° {{$key3+1}}</h4>
+                            </div>
+                        </div>
 
-                        Mesa N° {{$key3+1}}
                         <div class="row" style="page-break-after: always">
                             <table class="table table-bordered table-condensed" width="100%">
                                 <thead>

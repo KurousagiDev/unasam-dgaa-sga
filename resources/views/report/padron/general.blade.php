@@ -33,7 +33,7 @@
                         </div>
                         <div class="col-xs-2 pull-right">
                             <div class="text-right">
-                                {{Carbon::now()}}
+                                Fecha: 25/10/2016
                             </div>
                         </div>
                     </div>
@@ -46,8 +46,11 @@
                                 </h4>
                             </div>
                         </div>
-
-                        Mesa N° {{$key3+1}}
+                        <div class="row">
+                            <div class="col-xs-8">
+                                <h4> Mesa N° {{$key3+1}}</h4>
+                            </div>
+                        </div>
                         <div class="row" style="page-break-after: always">
                             <table class="table table-bordered table-condensed">
                                 <thead>
