@@ -63,7 +63,7 @@
                                 </thead>
                                 <tbody style="font-size: 10px">
                                 @foreach($chunk as $key=>$alumno)
-                                    <tr style="page-break-inside: avoid; height: 50px">
+                                    <tr style="page-break-inside: avoid; height: 55px">
                                         <td class="pad-no text-center">{{$key+1}}</td>
                                         <td class="pad-no" style="font-size: 9px">{{utf8_encode($alumno->escuela)}}</td>
                                         <td class="pad-no">{{$alumno->codigo}}</td>

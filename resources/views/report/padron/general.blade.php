@@ -61,7 +61,7 @@
                                     <th class="text-center">Alumno</th>
                                 </tr>
                                 </thead>
-                                <tbody style="font-size: 9px">
+                                <tbody style="font-size: 10px">
                                 @foreach($chunk as $key=>$alumno)
                                     <tr style="page-break-inside: avoid">
                                         <td class="pad-no text-center">{{$key+1}}</td>
