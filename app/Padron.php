@@ -16,6 +16,6 @@ class Padron extends Model
 
     public function scopeOrdenado($query)
     {
-        return $query->orderBy('facultad', 'Desc')->orderBy('escuela', 'Desc');
+        return $query->orderBy('facultad', 'Desc')->orderBy('escuela', 'Desc')->orderBy('alumno','Asc');
     }
 }

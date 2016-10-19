@@ -3,72 +3,79 @@
 @section('title', 'Padrón electoral - ' . $nombre)
 
 @section('content')
-    @foreach($facultades as $facultad)
-        <div class="container" style="page-break-after: always">
-            <div class="row">
-                <div class="col-xs-3">
-                    <img src="{{ public_path() .'/images/logo_frase_md.png'}}"
-                         style="float: left;"
-                         width="250px" height="65px" alt="Unasam">
-                </div>
-                <div class="col-xs-6">
-                    <h3 class="text-center">UNIVERSIDAD NACIONAL <br> SANTIAGO ANTÚNEZ DE MAYOLO</h3>
-                </div>
-                <div class="col-xs-3">
-                    <h4 class="text-center">COMITÉ ELECTORAL <br>
-                        <small>Elecciones estudiantiles 2016-II</small>
-                    </h4>
-                </div>
-            </div>
-            <hr>
-            <div class="row">
-                <div class="col-xs-10">
-                    <h3 class="pad-no mar-no">Facultad:
-                        <small>{{$facultad->nombre}}</small>
-                    </h3>
-                </div>
-                <div class="col-xs-2 pull-right">
-                    <div class="text-right">
-                        {{Carbon::now()}}
-                    </div>
-                </div>
-            </div>
-            @foreach($facultad->escuelas as $escuela)
-                <div style="page-break-after: always">
+    @foreach($facultades as $key2=>$facultad)
+
+        @foreach($facultad->escuelas as $escuela)
+
+            @foreach($escuela->alumnos()->ordenado()->get()->chunk(200) as $key3=>$chunk)
+                <div class="container" style="page-break-after: always">
                     <div class="row">
-                        <div class="col-xs-8">
-                            <h4>Escuela:
-                                <small>{{$escuela->nombre}}</small>
+                        <div class="col-xs-3">
+                            <img src="{{ public_path() .'/images/logo_frase_md.png'}}"
+                                 style="float: left;"
+                                 width="250px" height="65px" alt="Unasam">
+                        </div>
+                        <div class="col-xs-6">
+                            <h3 class="text-center">UNIVERSIDAD NACIONAL <br> SANTIAGO ANTÚNEZ DE MAYOLO</h3>
+                        </div>
+                        <div class="col-xs-3">
+                            <h4 class="text-center">COMITÉ ELECTORAL <br>
+                                <small>Elecciones estudiantiles 2016-II</small>
                             </h4>
                         </div>
                     </div>
+                    <hr>
                     <div class="row">
-                        <table class="table table-bordered table-condensed">
-                            <thead>
-                            <tr style="page-break-inside: avoid">
-                                <th class="text-center">N°</th>
-                                <th class="text-center">Escuela</th>
-                                <th class="text-center">Código</th>
-                                <th class="text-center">Alumno</th>
-                            </tr>
-                            </thead>
-                            <tbody style="font-size: 9px">
-                            @foreach($escuela->alumnos()->ordenado()->get() as $key=>$alumno)
-                                <tr style="page-break-inside: avoid">
-                                    <td class="pad-no text-center">{{$key+1}}</td>
-                                    <td class="pad-no">{{$alumno->escuela}}</td>
-                                    <td class="pad-no">{{$alumno->codigo}}</td>
-                                    <td class="pad-no">{{$alumno->alumno}}</td>
-                                </tr>
-                            @endforeach
-                            </tbody>
-                        </table>
+                        <div class="col-xs-10">
+                            <h3 class="pad-no mar-no">Facultad:
+                                <small>{{$facultad->nombre}}</small>
+                            </h3>
+                        </div>
+                        <div class="col-xs-2 pull-right">
+                            <div class="text-right">
+                                {{Carbon::now()}}
+                            </div>
+                        </div>
                     </div>
+                    <div style="page-break-after: always">
+                        <div class="row">
+                            <div class="col-xs-8">
+                                <h4>Escuela:
+                                    <small>{{$escuela->nombre}}</small>
+
+                                </h4>
+                            </div>
+                        </div>
+
+                        Mesa N° {{$key3+1}}
+                        <div class="row" style="page-break-after: always">
+                            <table class="table table-bordered table-condensed">
+                                <thead>
+                                <tr style="page-break-inside: avoid">
+                                    <th class="text-center">N°</th>
+                                    <th class="text-center">Escuela</th>
+                                    <th class="text-center">Código</th>
+                                    <th class="text-center">Alumno</th>
+                                </tr>
+                                </thead>
+                                <tbody style="font-size: 9px">
+                                @foreach($chunk as $key=>$alumno)
+                                    <tr style="page-break-inside: avoid">
+                                        <td class="pad-no text-center">{{$key+1}}</td>
+                                        <td class="pad-no">{{$alumno->escuela}}</td>
+                                        <td class="pad-no">{{$alumno->codigo}}</td>
+                                        <td class="pad-no">{{$alumno->alumno}}</td>
+                                    </tr>
+                                @endforeach
+                                </tbody>
+                            </table>
+                        </div>
+                        @endforeach
+                    </div>
+                    @endforeach
+
                 </div>
             @endforeach
-
-        </div>
-    @endforeach
 @endsection
 @section('css')
     <style>
