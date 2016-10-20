@@ -1,58 +1,96 @@
-@extends('layout.main')
+@extends('layouts.main')
 @section('title')
-    <h1 class="page-header text-overflow">Formato de licenciamiento %%crudNameCap%%</h1>
+    <!--suppress JSUnresolvedVariable -->
+<h1 class="page-header text-overflow">%%crudNameCap%%
+        <small>Listado general del recurso</small>
+    </h1>
 @endsection
 @section('content')
-<div class="row">
-    <div class="panel">
-        <div class="panel-heading">
-            <h3 class="panel-title">Listado general - Formato %%crudNameCap%%</h3>
-        </div>
-        <div class="panel-body">
-         <div class="row">
-                                <div class="form-group">
-        <a href="{{ url('/%%routeGroup%%%%viewName%%/create') }}"
-        class="btn btn-primary btn-xs btn-labeled fa fa-plus" title="Nuevo formato %%modelName%%">
-        Agregar</a>
-         </div>
-                            </div>
-               <div class="table">
-                <table class="table table-bordered table-striped table-hover">
-                            <thead>
-                                <tr>
-                                    <th>S.No</th>%%formHeadingHtml%%<th>Actions</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                            {{-- */$x=0;/* --}}
-                            @foreach($%%crudName%% as $item)
-                                {{-- */$x++;/* --}}
-                                <tr>
-                                    <td>{{ $x }}</td>
-                                    %%formBodyHtml%%
-                                    <td>
-                                        <a href="{{ url('/%%routeGroup%%%%viewName%%/' . $item->%%primaryKey%%) }}" class="btn btn-success btn-xs btn-icon fa fa-search" title="Ver formato%"></a>
-                                        <a href="{{ url('/%%routeGroup%%%%viewName%%/' . $item->%%primaryKey%% . '/edit') }}" class="btn btn-primary btn-xs btn-icon fa fa-edit" title="Modificar formato"></a>
-                                        {!! Form::open([
-                                            'method'=>'DELETE',
-                                            'url' => ['/%%routeGroup%%%%viewName%%', $item->%%primaryKey%%],
-                                            'style' => 'display:inline'
-                                        ]) !!}
-                                            {!! Form::button('', array(
-                                                    'type' => 'submit',
-                                                    'class' => 'btn btn-danger btn-xs btn-icon fa fa-trash',
-                                                    'title' => 'Eliminar formato',
-                                                    'onclick'=>'return confirm("¿Está seguro que desea eliminar esta entrada?")'
-                                            ));!!}
-                                        {!! Form::close() !!}
-                                    </td>
-                                </tr>
-                            @endforeach
-                            </tbody>
-                        </table>
-                          <div class="pagination-wrapper"> {!! $%%crudName%%->render() !!} </div>
-                            </div>
+    <a href="{{ url('/%%routeGroup%%%%viewName%%/create') }}" class="btn btn-mint btn-labeled fa fa-plus" type="button">
+        Agregar nuevo
+    </a>
+    <hr>
+    <div class="col-md-10 col-md-offset-1">
+        <div class="panel panel-primary" id="app">
+            <div class="panel-body">
+                <input type="hidden" id="%%crudName%%" value="{{$%%crudName%%}}">
+
+                <div class="table-responsive">
+                    <table class="table table-hover table-condensed" id="table_%%crudName%%"
+                           style="width: 100%">
+                        <thead>
+                        <tr>
+                            <th>N°</th>
+                            %%formHeadingHtml%%
+                            <th width="10%">Control</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr v-for="(key, item) in %%crudName%%">
+                            <td class="pad-no">@{{ key + 1 }}</td>
+                            %%formBodyHtml%%
+                            <td class="pad-no">
+                                <div class="btn-toolbar">
+                                    <div class="btn-group" role="group" style="position: inherit">
+                                        <a href="%%crudName%%/@{{item.%%primaryKey%%}}"
+                                           class="btn btn-default btn-hover-success btn-xs btn-icon fa fa-eye"
+                                           title="Ver %%modelName%%"></a>
+                                        <a href="%%crudName%%/@{{item.%%primaryKey%%}}/edit"
+                                           class="btn btn-default btn-hover-primary btn-xs btn-icon fa fa-edit"
+                                           title="Modificar %%modelName%%"></a>
+                                        <button class="btn btn-default btn-hover-danger btn-xs btn-icon fa fa-trash"
+                                                title="Eliminar %%modelName%%"
+                                                v-on:click="deleteItem(item)">
+                                        </button>
+                                    </div>
+                                </div>
+                            </td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
         </div>
     </div>
-</div>
 @endsection
+@section('js')
+    <script>
+        new Vue({
+            el: "#app",
+            data: {
+                %%crudName%%: []
+            },
+            created: function () {
+                var %%crudName%% = $("#%%crudName%%");
+                this.%%crudName%% = JSON.parse(%%crudName%%.val());
+                %%crudName%%.remove();
+            },
+            ready: function () {
+                $("#table_%%crudName%%").DataTable();
+            },
+            methods: {
+                deleteItem: function (item) {
+                    var self = this;
+                    swal({
+                        title: "¿Seguro que desea eliminar este elemento?",
+                        text: "Esta operación no puede ser revertida",
+                        type: "warning",
+                        showCancelButton: true,
+                        confirmButtonColor: "#DD6B55",
+                        confirmButtonText: "Sí, eliminar",
+                        cancelButtonText: "Cancelar",
+                        closeOnConfirm: false
+                    }, function () {
+                        self.$http.delete('/%%crudName%%/' + item.%%primaryKey%%).then(function (response) {
+                            swal("Eliminado", "Operación completada", "success");
+                            self.%%crudName%%.$remove(item);
+                        }).catch(function (response) {
+                            swal("Error", response.data.message, "error");
+                        });
+                    });
+                }
+            }
+        });
+    </script>
+@endsection
+

@@ -100,7 +100,7 @@ Route::group(['middleware' => ['web', 'auth:admin']], function () {
 Route::group(['middleware' => ['web', 'auth:admin']], function () {
 
     //Solo Semestre->No mover ^
-    Route::resource('semestre', 'SemestreController');
+  //  Route::resource('semestre', 'SemestreController');
     Route::get('test', function () {
         dd(request()->all());
     });
@@ -108,3 +108,7 @@ Route::group(['middleware' => ['web', 'auth:admin']], function () {
     Route::get('padron/especifico', 'PadronController@especifico');
     Route::get('indicadores/silabos/por_semana/{semestre}', 'IndicadorController@silabosPorSemana');
 });
+
+Route::resource('semestre', 'Maestros\SemestreController');
+Route::resource('semestre', 'Maestros\\SemestreController');
+Route::resource('semestre', 'Maestros\\SemestreController');

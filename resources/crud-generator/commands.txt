@@ -1,0 +1,1 @@
+php artisan crud:generate Semestre --fields="Semestre#string; Descripcion#string; Activo#boolean" --view-path=app --controller-namespace=Maestros  --model-namespace=Models/Maestros --pk=Semestre --validations="Semestre#required;Descripcion#required;Activo#required"
