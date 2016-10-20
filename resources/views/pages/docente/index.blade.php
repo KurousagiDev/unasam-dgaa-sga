@@ -105,7 +105,7 @@
                                             <a href="{{route('trabajador.docente.show', [$ficha->trabajador, 'docente' => $ficha, 'op' => 'download'])}}"
                                                data-original-title="Descargar"
                                                class="add-tooltip btn btn-xs btn-default btn-hover-mint btn-icon fa fa-download"></a>
-                                            @if($ficha->semestre == config('settings')->semestre)
+                                            @if(($ficha->semestre == config('settings')->semestre) || user()->administrador())
                                                 <a href="{{route('trabajador.docente.edit', [$ficha->trabajador, $ficha])}}"
                                                    data-original-title="Modificar"
                                                    class="add-tooltip btn btn-default btn-hover-primary btn-xs btn-icon fa fa-edit"></a>
