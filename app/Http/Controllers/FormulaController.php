@@ -144,7 +144,9 @@ class FormulaController extends Controller
     {
         $curso = CursoProgramado::findOrFail($id);
 
-
+        if ($curso->Semestre != config('settings')->semestre) {
+            return back();
+        }
         $curso->escuela_id = $curso->Escuela;
         $curso->nombre_docente = utf8_encode($curso->Nombredocente);
         $curso->nombre_escuela = $curso->escuela->nombre;
@@ -197,7 +199,7 @@ class FormulaController extends Controller
                 'modificable_hasta' => Carbon::createFromFormat('d/m/Y', $variable['fecha_programada'])->addDays(10)->toDateString(),
                 'variable_id' => $request->get('padre')
             ]);
-            Formula::where('id',($request->get('padre')))->first()->update([
+            Formula::where('id', ($request->get('padre')))->first()->update([
                 'tipo' => 0
             ]);
             $inserts = [];
@@ -219,13 +221,13 @@ class FormulaController extends Controller
         } else {
             $var = Formula::create([
                 'curso_programado_id' => $id, 'variable' => $variable['variable'], 'descripcion' => $variable['descripcion'],
-                'peso' => $variable['peso'], 'fecha_programada' => $variable['fecha_programada'], 'tipo' => count($variable['detalles'])>0?0:1,
+                'peso' => $variable['peso'], 'fecha_programada' => $variable['fecha_programada'], 'tipo' => count($variable['detalles']) > 0 ? 0 : 1,
                 'modificable_hasta' => Carbon::createFromFormat('d/m/Y', $variable['fecha_programada'])->addDays(10)->toDateString(),
                 'modificado' => 0,
                 'variable_id' => 0
             ]);
 
-            if (count($variable['detalles']) == 0){
+            if (count($variable['detalles']) == 0) {
                 $inserts = [];
                 foreach ($alumnos as $alumno) {
                     array_push($inserts, [
