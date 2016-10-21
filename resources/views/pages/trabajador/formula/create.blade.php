@@ -349,10 +349,9 @@
             methods: {
                 showCursos: function (semestre) {
 
-                    this.$http.get('/silabo', {
+                    this.$http.get('./formula', {
                         semestre: semestre
                     }).then(function (response) {
-                        console.log(response.data);
                         this.cursos = response.data;
                         for (var curso in this.cursos) {
                             if (this.tieneVariables(curso)) {

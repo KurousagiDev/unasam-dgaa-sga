@@ -17,10 +17,35 @@ class TrabajadorFormulaController extends Controller
     /**
      * Display a listing of the resource.
      *
+     * @param Trabajador $trabajador
+     * @param Request $request
      * @return \Illuminate\Http\Response
      */
-    public function index()
+    public function index(Trabajador $trabajador, Request $request)
     {
+
+        if ($request->ajax() || $request->wantsJson()) {
+            $cursos = $trabajador->cursoprogramado(config('settings')->semestre)->get();
+            $semestres = $trabajador->cursoprogramado()->select('Semestre')->orderBy('Semestre', 'desc')->distinct()->get()->lists('Semestre');
+            $cursos->map(function ($curso, $key) {
+                $curso->escuela_id = $curso->Escuela;
+                $curso->nombre_docente = utf8_encode($curso->Nombredocente);
+                $curso->nombre_escuela = $curso->escuela->nombre;
+                $curso->nombre_curso = $curso->datoscurso->Nombre;
+                $curso->curricula = $curso->Curricula;
+                $curso->curso = trim($curso->Curso);
+                $curso->docente = $curso->Trabajador;
+                $curso->seccion = $curso->Seccion;
+                $curso->curso_programado_id = $curso->CursoProgramado;
+                $curso->variables = Formula::where('curso_programado_id', $curso->CursoProgramado)->where('variable_id', 0)->get();
+                $curso->variables->map(function ($variable) {
+                    $variable->detalles = Formula::where('variable_id', $variable->id)->where('tipo', 1)->get();
+                    $variable->visible = 0;
+                });
+                return $curso;
+            });
+        }
+        
         return view('pages.trabajador.formula.index');
     }
 
