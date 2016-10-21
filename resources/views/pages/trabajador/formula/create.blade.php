@@ -356,10 +356,10 @@
                     this.$http.get('../formula', {
                         semestre: semestre
                     }).then(function (response) {
-                        this.cursos = response.data;
-                        for (var curso in this.cursos) {
+                        var cursos_data = response.data;
+                        for (var curso in cursos_data) {
                             if (this.tieneVariables(curso)) {
-                                this.cursos[curso].variables = [
+                                cursos_data[curso].variables = [
                                     {
                                         variable: 'PP', descripcion: 'Promedio de prácticas', peso: 1,
                                         detalles: [], visible: false
@@ -379,6 +379,7 @@
                                 ]
                             }
                         }
+                        this.cursos = cursos_data;
                         this.showFormula(this.cursos[0]);
                     });
                 },
