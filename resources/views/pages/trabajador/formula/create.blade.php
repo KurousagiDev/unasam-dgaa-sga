@@ -177,7 +177,7 @@
                                                                    v-model="detalle.variable"
                                                                    placeholder="Variable" maxlength="4" required>
                                                         </td>
-                                                        <td  width="45%" class="pad-no">
+                                                        <td width="45%" class="pad-no">
                                                             <input type="text" class="form-control  input-sm"
                                                                    v-model="detalle.descripcion"
                                                                    placeholder="Descripcion" required>
@@ -321,32 +321,36 @@
 
 
                 this.cursos = JSON.parse($('#cursos').val());
-                for (var curso in this.cursos) {
-                    if (this.tieneVariables(curso)) {
-                        this.cursos[curso].variables = [
-                            {
-                                variable: 'PP', descripcion: 'Promedio de prácticas', peso: 1,
-                                detalles: [], visible: false
-                            },
-                            {
-                                variable: 'PT', descripcion: 'Promedio de trabajos', peso: 1,
-                                detalles: [], visible: false
-                            },
-                            {
-                                variable: 'EP', descripcion: 'Examen parcial', peso: 2,
-                                detalles: [], visible: false
-                            },
-                            {
-                                variable: 'EF', descripcion: 'Examen final', peso: 2,
-                                detalles: [], visible: false
-                            }
-                        ];
-                        this.cursos[curso].nuevo = true;
-                    }
-                }
+                this.prepareCursos();
                 this.showFormula(this.cursos[0]);
             },
             methods: {
+                prepareCursos: function () {
+                    for (var curso in this.cursos) {
+                        if (this.tieneVariables(curso)) {
+                            this.cursos[curso].variables = [
+                                {
+                                    variable: 'PP', descripcion: 'Promedio de prácticas', peso: 1,
+                                    detalles: [], visible: false
+                                },
+                                {
+                                    variable: 'PT', descripcion: 'Promedio de trabajos', peso: 1,
+                                    detalles: [], visible: false
+                                },
+                                {
+                                    variable: 'EP', descripcion: 'Examen parcial', peso: 2,
+                                    detalles: [], visible: false
+                                },
+                                {
+                                    variable: 'EF', descripcion: 'Examen final', peso: 2,
+                                    detalles: [], visible: false
+                                }
+                            ];
+                            this.cursos[curso].nuevo = true;
+                        }
+                    }
+                },
+
                 showCursos: function (semestre) {
 
                     this.$http.get('../formula', {
