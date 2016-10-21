@@ -349,7 +349,7 @@
             methods: {
                 showCursos: function (semestre) {
 
-                    this.$http.get('.', {
+                    this.$http.get('../formula', {
                         semestre: semestre
                     }).then(function (response) {
                         this.cursos = response.data;
