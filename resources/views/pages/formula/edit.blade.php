@@ -18,10 +18,6 @@
             </h3>
         </div>
         <div class="panel-body">
-            <h4>
-                La edición de fórmulas será cerrada el 25/07/2016 {{Carbon::setLocale('es')}}
-                ({{ Carbon::parse('2016-07-25 23:59:59')->diffForHumans()}})
-            </h4>
             <input type="hidden" id="curso" value="{{$curso}}">
 
             <div class="row">
