@@ -1,1 +1,48 @@
 php artisan crud:generate Semestre --fields="Semestre#string; Descripcion#string; Activo#boolean" --view-path=app --controller-namespace=Maestros  --model-namespace=Models/Maestros --pk=Semestre --validations="Semestre#required;Descripcion#required;Activo#required"
+
+php artisan crud:view semestre --fields="Semestre#string; Descripcion#string; Activo#boolean" --view-path=app  --pk=Semestre --validations="Semestre#required;Descripcion#required;Activo#required"
+
+
+
+<script>
+        new Vue({
+            el: "#app",
+            data: {
+                %%crudName%%: []
+            },
+            created: function () {
+                var %%crudName%% = $("#%%crudName%%");
+                this.%%crudName%% = JSON.parse(%%crudName%%.val());
+                %%crudName%%.remove();
+            },
+            ready: function () {
+                Vue.nextTick(function () {
+                    var table = $("#table_%%crudName%%").DataTable();
+                    table.buttons().containers().appendTo( '#panel_controles' );
+                });
+
+            },
+            methods: {
+                deleteItem: function (item) {
+                    var self = this;
+                    swal({
+                        title: "¿Seguro que desea eliminar este elemento?",
+                        text: "Esta operación no puede ser revertida",
+                        type: "warning",
+                        showCancelButton: true,
+                        confirmButtonColor: "#DD6B55",
+                        confirmButtonText: "Sí, eliminar",
+                        cancelButtonText: "Cancelar",
+                        closeOnConfirm: false
+                    }, function () {
+                        self.$http.delete('/%%crudName%%/' + item.%%primaryKey%%).then(function (response) {
+                            swal("Eliminado", "Operación completada", "success");
+                            self.%%crudName%%.$remove(item);
+                        }).catch(function (response) {
+                            swal("Error", response.data.message, "error");
+                        });
+                    });
+                }
+            }
+        });
+    </script>

@@ -6,6 +6,16 @@
 @endsection
 @section('content')
     <div class="row">
+        <div class="col-md-3">
+            <a href="{{ route('%%routeGroup%%%%viewName%%.index') }}"
+               class="btn btn-de-basic btn-labeled fa fa-arrow-left"
+               type="button">
+                Atrás
+            </a>
+        </div>
+    </div>
+    <hr>
+    <div class="row">
         <div class="panel">
             <div class="panel-body">
                 <div class="row">

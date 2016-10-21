@@ -27,12 +27,15 @@ Vue.directive('ajax', {
 
     onSubmit: function (e) {
         e.preventDefault();
-        this.vm.submit();
-        var requestType = this.getRequestType();
-        this.vm
-            .$http[requestType](this.el.action, this.vm.$data)
-            .then(this.onComplete.bind(this))
-            .catch(this.onError.bind(this));
+        var correct = this.vm.submit();
+
+        if (correct) {
+            var requestType = this.getRequestType();
+            this.vm
+                .$http[requestType](this.el.action, this.vm.$data)
+                .then(this.onComplete.bind(this))
+                .catch(this.onError.bind(this));
+        }
     },
 
     onComplete: function () {
