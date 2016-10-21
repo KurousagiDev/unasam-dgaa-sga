@@ -327,7 +327,7 @@
             methods: {
                 prepareCursos: function () {
                     for (var curso in this.cursos) {
-                        if (this.tieneVariables(curso)) {
+                        if (this.tieneVariablesCursos(curso)) {
                             this.cursos[curso].variables = [
                                 {
                                     variable: 'PP', descripcion: 'Promedio de prácticas', peso: 1,
@@ -416,6 +416,9 @@
                 },
                 tieneVariables: function (curso) {
                     return !this.cursos[curso].variables || this.cursos[curso].variables.length == 0;
+                },
+                tieneVariablesCursos: function (curso) {
+                    return !curso.variables || curso.variables.length == 0;
                 },
                 guardarFormulas: function () {
                     var self = this;
