@@ -358,7 +358,7 @@
                     }).then(function (response) {
                         var cursos_data = response.data;
                         for (var curso in cursos_data) {
-                            if (this.tieneVariables(curso)) {
+                            if (this.tieneVariables(cursos_data[curso])) {
                                 cursos_data[curso].variables = [
                                     {
                                         variable: 'PP', descripcion: 'Promedio de prácticas', peso: 1,
