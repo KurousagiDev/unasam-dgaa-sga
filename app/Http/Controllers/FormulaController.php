@@ -60,12 +60,16 @@ class FormulaController extends Controller
      */
     public function store(Request $request)
     {
-
+        $curso = CursoProgramado::findOrFail($request->get('curso_programado_id'));
+        if ($curso->Semestre != config('settings')->semestre) {
+            return back();
+        }
         $this->validate($request, [
             'variables.*.peso' => 'required',
             'variables.*.variable' => 'required',
             'variables.*.descripcion' => 'required'
         ]);
+
 
         Formula::where('curso_programado_id', $request->get('curso_programado_id'))->delete();
 
@@ -96,7 +100,6 @@ class FormulaController extends Controller
             }
         }
 
-        $curso = CursoProgramado::findOrFail($request->get('curso_programado_id'));
 
         $alumnos = Rendimiento::select('Alumno')->where([
             'Curso' => $curso->Curso, 'Escuela' => $curso->Escuela, 'Curricula' => $curso->Curricula, 'Semestre' => $curso->Semestre,
