@@ -356,30 +356,8 @@
                     this.$http.get('../formula', {
                         semestre: semestre
                     }).then(function (response) {
-                        var cursos_data = response.data;
-                        for (var curso in cursos_data) {
-                            if (this.tieneVariables(cursos_data[curso])) {
-                                cursos_data[curso].variables = [
-                                    {
-                                        variable: 'PP', descripcion: 'Promedio de prácticas', peso: 1,
-                                        detalles: [], visible: false
-                                    },
-                                    {
-                                        variable: 'PT', descripcion: 'Promedio de trabajos', peso: 1,
-                                        detalles: [], visible: false
-                                    },
-                                    {
-                                        variable: 'EP', descripcion: 'Examen parcial', peso: 2,
-                                        detalles: [], visible: false
-                                    },
-                                    {
-                                        variable: 'EF', descripcion: 'Examen final', peso: 2,
-                                        detalles: [], visible: false
-                                    }
-                                ]
-                            }
-                        }
-                        this.cursos = cursos_data;
+                        this.cursos = response.data;
+                        this.prepareCursos();
                         this.showFormula(this.cursos[0]);
                     });
                 },
