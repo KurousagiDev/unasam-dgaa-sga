@@ -43,8 +43,9 @@ class TrabajadorFormulaController extends Controller
                 });
                 return $curso;
             });
+            return $cursos;
         }
-        
+
         return view('pages.trabajador.formula.index');
     }
 
