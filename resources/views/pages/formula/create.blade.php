@@ -227,7 +227,13 @@
                             </div>
 
                             <div class="row">
-
+                                @if (user()->administrador())
+                                    <button v-if="curso.nuevo && curso && variables.length > 0"
+                                            class="btn btn-primary btn-labeled fa fa-save"
+                                            v-on:click="guardarFormulas()">
+                                        Guardar
+                                    </button>
+                                @endif
                             </div>
                             <div class="row">
 
