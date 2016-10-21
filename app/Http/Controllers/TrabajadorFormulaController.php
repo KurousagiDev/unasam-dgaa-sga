@@ -25,8 +25,7 @@ class TrabajadorFormulaController extends Controller
     {
 
         if ($request->ajax() || $request->wantsJson()) {
-            $cursos = $trabajador->cursoprogramado(config('settings')->semestre)->get();
-            $semestres = $trabajador->cursoprogramado()->select('Semestre')->orderBy('Semestre', 'desc')->distinct()->get()->lists('Semestre');
+            $cursos = $trabajador->cursoprogramado($request->get('semestre'))->get();
             $cursos->map(function ($curso, $key) {
                 $curso->escuela_id = $curso->Escuela;
                 $curso->nombre_docente = utf8_encode($curso->Nombredocente);
