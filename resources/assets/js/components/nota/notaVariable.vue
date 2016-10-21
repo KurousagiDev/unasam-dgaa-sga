@@ -23,8 +23,9 @@
         </td>
         <td style="padding-bottom: 1px; padding-top: 1px; text-align: right" class="bg-gray-dark">
             <p style="color: #000000" class="pad-no mar-no">
-                <b>{{ nota.p_final = Math.round(getPromedioFinalReemplazo(nota, nota.sustitutorio,
-                    nota.nota_id).toFixed(2))}}</b>
+                <!--b v-if="preacta_finalizada">{{ nota.p_final = Math.round(getPromedioFinalReemplazo(nota, nota.sustitutorio,
+                    nota.nota_id).toFixed(2))}}</b-->
+                <b>{{ -- }}</b>
             </p>
         </td>
     </tr>
