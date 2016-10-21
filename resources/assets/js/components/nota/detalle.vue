@@ -28,12 +28,11 @@
                 var peso = 0;
                 var valor = 0;
                 for (var i in variable) {
-                    if (variable[i].valor < 21) {
-                        peso = parseFloat(variable[i].peso) + peso;
-                        valor = valor + (variable[i].peso * variable[i].valor)
+                    if (variable[i].valor == 21) {
+                        return 0;
                     }
-                  //  peso = parseFloat(variable[i].peso) + peso;
-                  //  valor = valor + (variable[i].peso * variable[i].valor)
+                    peso = parseFloat(variable[i].peso) + peso;
+                    valor = valor + (variable[i].peso * variable[i].valor)
                 }
                 return valor / peso;
             },

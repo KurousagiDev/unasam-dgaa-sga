@@ -24,7 +24,7 @@
         <td style="padding-bottom: 1px; padding-top: 1px; text-align: right" class="bg-gray-dark">
             <p style="color: #000000" class="pad-no mar-no">
                 <!--b v-if="preacta_finalizada">{{ nota.p_final = Math.round(getPromedioFinalReemplazo(nota, nota.sustitutorio,
-                    nota.nota_id).toFixed(2))}}</b-->
+                   nota.nota_id).toFixed(2))}}</b-->
                 <b> -- </b>
             </p>
         </td>
@@ -51,12 +51,11 @@
                 var peso = 0;
                 var valor = 0;
                 for (var i in variable) {
-                    if (variable[i].valor < 21) {
-                        peso = parseFloat(variable[i].peso) + peso;
-                        valor = valor + (variable[i].peso * variable[i].valor)
+                    if (variable[i].valor == 21) {
+                        return 0;
                     }
-                   // peso = parseFloat(variable[i].peso) + peso;
-                   // valor = valor + (variable[i].peso * variable[i].valor)
+                    peso = parseFloat(variable[i].peso) + peso;
+                    valor = valor + (variable[i].peso * variable[i].valor)
                 }
                 return valor / peso;
             },
