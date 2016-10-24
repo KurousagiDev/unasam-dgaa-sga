@@ -456,7 +456,7 @@ class TrabajadorNotaController extends Controller
             if ($var->modificado == 0) {
                 Formula::where('id', $var->id)->update([
                     'modificado' => true,
-                    'modificable_hasta' => Carbon::parse(Nota::where('formula_id', $var->id)->max('updated_at'))->addDays(2)->toDateTimeString()
+                 //   'modificable_hasta' => Carbon::parse(Nota::where('formula_id', $var->id)->max('updated_at'))->addDays(2)->toDateTimeString()
                 ]);
             }
         }
