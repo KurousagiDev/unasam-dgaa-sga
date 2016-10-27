@@ -8144,7 +8144,7 @@ h6,
 }
 .mainnav-profile .profile-wrap {
   padding: 30px 20px 12px;
-  background-image: url('../img/nav-profile.png');
+  background-image: url('../build/img/nav-profile.png');
   background-size: cover;
 }
 #mainnav .mainnav-profile .list-group {

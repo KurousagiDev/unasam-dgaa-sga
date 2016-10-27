@@ -1,3 +1,28 @@
+<li>
+    <a href="#">
+        <i class="pli-data"></i>
+        <span class="menu-title">Tablas generales</span>
+        <i class="arrow"></i>
+    </a>
+
+    <ul class="collapse">
+        @include('layout.sidebar._sidebar_item', ['id' => 'sinpago_index', 'url' => route('escuela.matricula.sinpago.index', user()->escuelas->first()),
+'icon' => 'fa-remove', 'text' => 'Matriculados sin pago', 'is_title' => true])
+        <li><a href="{{route('alumno.nota.index', user())}}">Boletas de Notas</a></li>
+        {{--   <li>
+               <a href="#">Consolidado de Notas<i class="arrow"></i></a>
+               <ul class="collapse" aria-expanded="false">
+                   <li><a href="#">Cursos aprobados</a></li>
+                   <li><a href="#">Histórico</a></li>
+               </ul>
+           </li>
+           <li><a href="">Record Integral</a></li>--}}
+        <li>
+            <a href="{{route('alumno.rci.show', user())}}">RCI</a>
+        </li>
+    </ul>
+</li>
+
 {{--Contraseñas alumnos--}}
 @include('layout.sidebar._sidebar_item', ['id' => 'password_alumno_index', 'url' => route('escuela.alumno.password.index', user()->escuelas->first()),
 'icon' => 'fa-lock', 'text' => 'Contraseñas de alumnos', 'is_title' => true])
