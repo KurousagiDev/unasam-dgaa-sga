@@ -6,8 +6,10 @@
     </a>
 
     <ul class="collapse">
-        @include('layout.sidebar._sidebar_item', ['id' => 'sinpago_index', 'url' => route('escuela.matricula.sinpago.index', user()->escuelas->first()),
-'icon' => 'fa-remove', 'text' => 'Matriculados sin pago', 'is_title' => true])
+        @include('layout.sidebar._sidebar_item', ['id' => 'semestre_index', 'url' => route('semestre.index'),
+'icon' => 'pli', 'text' => 'Semestre', 'is_title' => false])
+
+
         <li><a href="{{route('alumno.nota.index', user())}}">Boletas de Notas</a></li>
         {{--   <li>
                <a href="#">Consolidado de Notas<i class="arrow"></i></a>
