@@ -17,7 +17,8 @@ class Alumno extends Authenticatable
     protected $visible = [
         'id', 'NombreCompleto', 'Curricula', 'Escuela', 'escuelas', 'Direccion', 'notas', 'EP', 'EF',
         'nota_id', 'E', 'E1', 'E2', 'Dni', 'Telefono', 'Celular', 'Email', 'pago', 'alumno', 'aplazado',
-        'sustitutorio', 'variable', 'fotos', 'sustitorio', 'sustituibles', 'notas_sustituir', 'escuela','razon_desactivado'
+        'sustitutorio', 'variable', 'fotos', 'sustitorio', 'sustituibles', 'notas_sustituir', 'escuela', 'razon_desactivado',
+        'Varon'
     ];
 
     protected $fillable = [
@@ -40,7 +41,7 @@ class Alumno extends Authenticatable
 
     public function escuela()
     {
-        return $this->belongsTo(Escuela::class, 'Escuela');
+        return $this->belongsTo(Escuela::class, 'Escuela', 'escuela_id');
     }
 
     /**
@@ -177,6 +178,7 @@ class Alumno extends Authenticatable
             ->where('Curricula', $this->Curricula);
 
     }
+
     public function rendimientosSinCurricula($semestre = null)
     {
         if ($semestre) {
@@ -221,11 +223,10 @@ class Alumno extends Authenticatable
      *
      * @return string
      */
-    public function getResource ()
+    public function getResource()
     {
         return 'alumno';
     }
-
 
 
 }
