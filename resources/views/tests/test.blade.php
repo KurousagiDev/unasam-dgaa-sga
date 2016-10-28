@@ -3,7 +3,6 @@
 
 {{--Content--}}
 @section('content')
-
     <div class="row">
         <div class="panel panel-primary" id="app">
             <div class="panel-heading">
@@ -30,31 +29,16 @@
                         <button class="btn btn-primary" v-on:click="pushAlumno()">Añadir</button>
                     </div>
                 </div>
+                <div class="row">
+                    <label for="search">Busqueda</label><input type="text" id="search" v-model="search">
+                    <button id="buscar" v-on:click="searchTable()">Buscar</button>
+                    <button id="stop">Stop</button>
+                    <button id="restart">Restart</button>
+                </div>
                 <hr>
-                <!--table class="table table-hover table-condensed" id="table">
-                    <thead>
-                    <tr>
-                        <th>N°</th>
-                        <th>Código</th>
-                        <th>Alumno</th>
-                        <th>Escuela</th>
-                        <th>Curricula</th>
-                        <th>Sexo</th>
-                    </tr>
-                    </thead>
-                    <tbody>
-                    <tr v-for="(key,alumno) in alumnos">
-                        <td>@{{key + 1}}</td>
-                        <td>@{{alumno.alumno}}</td>
-                        <td>@{{alumno.NombreCompleto}}</td>
-                        <td>@{{alumno.escuela.nombre}}</td>
-                        <td>@{{alumno.Curricula}}</td>
-                        <td>@{{alumno.Varon?'M':'F'}}</td>
-                    </tr>
-                    </tbody>
-                </table-->
-                <hr>
-                <datatable :table-data="alumnos"></datatable>
+                <div class="row" data-target="#table_div" id="table_div">
+                    <datatable :table-data.sync="alumnos"></datatable>
+                </div>
             </div>
         </div>
     </div>
@@ -77,6 +61,7 @@
 @endsection
 @section('js')
     <script>
+
         Vue.component('datatable', {
             props: ['tableData'],
             template: '<table id="table-id" class="table table-hover table-condensed"></table>',
@@ -91,62 +76,78 @@
                 }
             },
             watch: {
-                tableData: function (val, oldVal) {
+                tableData: function (val) {
                     let vm = this;
                     vm.rows = [];
+                    console.log(val.lenght);
+
                     val.forEach(function (item) {
                         let row = [];
                         for (var property in item) {
                             if (item.hasOwnProperty(property)) {
-                                //console.log(property);
                                 row[property] = item[property]
                             }
                         }
                         vm.rows.push(row);
                     });
-
-                    // This is where the "magic" happens...
+                    console.log(vm.rows.lenght);
                     vm.dtHandle.clear();
                     vm.dtHandle.rows.add(vm.rows);
                     vm.dtHandle.draw();
                 }
             },
+            created: function () {
+                var self = this;
+                this.$http.get('/api/test').then(function (response) {
+                    self.rows = response.data;
+                  //  swal('Completado', 'Alumnos cargados', 'success');
+                    this.$dispatch('tableData', response.data);
+
+                }).catch(function (response) {
+                    swal('Error', response.data.message, 'error');
+                });
+            },
             ready: function () {
+                $("#table_div").niftyOverlay(({
+                    title: 'Cargando...',
+                    desc: 'Recuperando datos'
+                }));
+                $("#table_div").niftyOverlay('show');
+                Pace.on('done', function () {
+                    $("#table_div").niftyOverlay('hide');
+                });
                 this.dtHandle = $(this.$el).DataTable({
                     columns: this.headers,
-                    data: this.rows
+                    data: this.rows,
+                    dom: 'lfrtip'
                 });
 
-                // Prepend the buttons to the wrapper so they appear above the table:
                 this.dtHandle.buttons()
                         .container()
                         .appendTo('#table-id_wrapper');
+
             }
         });
         new Vue({
             el: "#app",
             data: {
                 alumnos: [],
-                alumno: {}
+                alumno: {},
+                search: ''
             },
             components: ['datatable'],
             ready: function () {
-                //     var alumnos = $("#alumnos");
-                //     this.alumnos = JSON.parse(alumnos.val());
-                //    alumnos.remove();
-            },
-            created: function () {
-                this.$http.get('/api/test').then(function (response) {
-                    this.alumnos = response.data;
-                    swal('Completado', 'Alumnos cargados', 'success');
-                }).catch(function (response) {
-                    swal('Error', response.data.message, 'error');
-                });
+
             },
             methods: {
                 pushAlumno: function () {
                     this.alumnos.push(this.alumno);
                     this.alumno = {};
+                }
+            },
+            events: {
+                'tableData': function (data) {
+                    this.alumnos = data;
                 }
             }
 

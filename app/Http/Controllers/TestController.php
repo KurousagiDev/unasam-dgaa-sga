@@ -20,7 +20,7 @@ class TestController extends Controller
 
     public function api()
     {
-        $alumnos = Alumno::select('alumno', 'NombreCompleto')->take(50)->get();
+        $alumnos = Alumno::select('alumno', 'NombreCompleto')->take(7000)->get();
         return response($alumnos, 200);
     }
 }
