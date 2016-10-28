@@ -122,6 +122,7 @@ class CrudScriptCommand extends Command
         }
         */
 
-        File::put($newLangFile, str_replace('%%messages%%', json_encode($this->formFields), File::get($newLangFile)));
+        File::put($newLangFile, str_replace('%%headers%%', json_encode($this->formFields), File::get($newLangFile)));
+        File::put($newLangFile, str_replace('%%crudName%%', $this->crudName, File::get($newLangFile)));
     }
 }
