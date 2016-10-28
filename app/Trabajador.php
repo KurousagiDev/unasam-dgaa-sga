@@ -71,6 +71,17 @@ class Trabajador extends Authenticatable
         return false;
     }
 
+
+    /**
+     * Retorna el recurso asociado a este tipo de usuario
+     *
+     * @return string
+     */
+    public function getResource()
+    {
+        return 'trabajador';
+    }
+
     public function getId()
     {
         return $this->Trabajador;

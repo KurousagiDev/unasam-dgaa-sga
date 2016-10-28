@@ -127,6 +127,22 @@ class User extends Authenticatable
         return $this->roles->contains('id', '4');
     }
 
+
+    public function permisos()
+    {
+        return $this->hasManyThrough(Permiso::class, Role::class);
+    }
+
+    /**
+     * Retorna el recurso asociado a este tipo de usuario
+     *
+     * @return string
+     */
+    public function getResource()
+    {
+        return 'user';
+    }
+
     /**
      * Retorna el identificador del usuario
      *
@@ -138,8 +154,4 @@ class User extends Authenticatable
     }
 
 
-    public function permisos()
-    {
-        return $this->hasManyThrough(Permiso::class, Role::class);
-    }
 }

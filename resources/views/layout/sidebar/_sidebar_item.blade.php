@@ -1,6 +1,8 @@
 <li id="{{$id}}">
     <a href="{{$url}}">
-        <i class="fa {{$icon}}"></i>
+        @if(isset($icon))
+        <i class="{{$icon}}"></i>
+        @endif
         @if($is_title)
             <span class="menu-title">
             <strong>

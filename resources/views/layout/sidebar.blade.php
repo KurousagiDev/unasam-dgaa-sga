@@ -84,7 +84,7 @@
                             </a>
                         </div>
                         <div id="profile-nav" class="collapse list-group bg-trans">
-                            <a href="{{route('alumno.index', user())}}" class="list-group-item">
+                            <a href="{{route(user()->getResource().'.show', user())}}" class="list-group-item">
                                 <i class="fa fa-user icon-lg icon-fw"></i> Perfil
                             </a>
                             <a href="#" class="list-group-item">
@@ -93,17 +93,17 @@
                             <a href="#" class="list-group-item">
                                 <i class="fa fa-life-bouy icon-lg icon-fw"></i> Ayuda
                             </a>
-                            <a href="#" class="list-group-item">
+                            <a href="/logout" class="list-group-item">
                                 <i class="fa fa-sign-out icon-lg icon-fw"></i> Salir
                             </a>
                         </div>
                     </div>
 
-                    {{--Atajos--}}
+                    {{--Atajos
                     <div id="mainnav-shortcut">
                         <ul class="list-unstyled">
                             <li class="col-xs-4" data-content="Perfil" data-original-title="" title="">
-                                <a class="shortcut-grid" href="#">
+                                <a class="shortcut-grid" href="{{route(user()->getResource().'.show', user())}}">
                                     <i class="fa fa-user icon-lg icon-fw"></i>
                                 </a>
                             </li>
@@ -119,23 +119,21 @@
                             </li>
                         </ul>
                     </div>
+                    --}}
 
                     {{--Links--}}
                     <ul id="mainnav-menu" class="list-group">
-
-                        <li class="list-header">Navigation</li>
-
-                        <li class="active-link">
-                            <a href="{{url('/')}}">
-                                <i class="fa fa-home"></i>
-                                <span class="menu-title">
-									<strong>Inicio</strong>
-                                </span>
-                            </a>
-                        </li>
-
-                        <li class="list-divider"></li>
-
+                        {{--
+                                                <li class="list-header">Navegación</li>
+                                                <li class="active-link">
+                                                    <a href="{{url('/')}}">
+                                                        <i class="fa fa-home"></i>
+                                                        <span class="menu-title">
+                                                            <strong>Inicio</strong>
+                                                        </span>
+                                                    </a>
+                                                </li>
+                        --}}
                         @if (guard()=='alumno')
                             @include('layout.sidebar.alumno')
                         @endif

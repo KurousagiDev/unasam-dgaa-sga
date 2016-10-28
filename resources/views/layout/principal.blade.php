@@ -4,6 +4,7 @@
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="images/png" href="{{asset('images/icons/icon.png')}}">
     <meta id="token" name="token" value="{{csrf_token()}}">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>@yield('pagetitle','SIGA Unasam')</title>
@@ -11,7 +12,7 @@
     {{--CSS--}}
     <link href="{{elixir('css/main.css')}}" rel="stylesheet">
     <link rel="stylesheet" href="{{asset('css/plugins/datatables.css')}}">
-    <link rel="stylesheet" href="{{asset('icons/premium-line-icons.css')}}">
+    <link rel="stylesheet" href="{{asset('icons/themify/themify-icons.css')}}">
     <link rel="stylesheet" href="{{asset('css/plugins/sweetalert.css')}}">
     @yield('css')
     <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.5.0/css/font-awesome.min.css">
