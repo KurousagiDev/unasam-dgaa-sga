@@ -15,7 +15,9 @@ elixir(function (mix) {
     mix.scripts(['datatables/jquery.datatables.js', 'datatables/datatables.bootstrap.js', 'datatables/datatables.responsive.min.js',
             'datatables/buttons/datatables.buttons.js', 'datatables/buttons/buttons.colVIs.js', 'datatables/buttons/buttons.html5.min.js', 'datatables/buttons/buttons.print.js',
         'datatables/buttons/buttons.flash.js','datatables/select.js'], 'public/js/plugins/datatables.js')
-        .styles(['datatables/datatables.css', 'datatables/datatables.responsive.css','datatables/select.css', 'datatables/buttons/buttons.datatables.css'], 'public/css/plugins/datatables.css');
+        .styles(['datatables/datatables.css', 'datatables/datatables.responsive.css','datatables/select.css'
+           // , 'datatables/buttons/buttons.datatables.css'
+        ], 'public/css/plugins/datatables.css');
 
     /**
      * Scripts y estilos generales

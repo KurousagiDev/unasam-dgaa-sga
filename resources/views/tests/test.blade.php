@@ -29,15 +29,12 @@
                         <button class="btn btn-primary" v-on:click="pushAlumno()">Añadir</button>
                     </div>
                 </div>
-                <div class="row">
-                    <label for="search">Busqueda</label><input type="text" id="search" v-model="search">
-                    <button id="buscar" v-on:click="searchTable()">Buscar</button>
-                    <button id="stop">Stop</button>
-                    <button id="restart">Restart</button>
+                <div class="row" id="table_buttons_container">
+
                 </div>
                 <hr>
                 <div class="row" data-target="#table_div" id="table_div">
-                    <datatable :table-data.sync="alumnos"></datatable>
+                    <datatable :table-data.sync="semestres" api="/api/test" :headers="headers"></datatable>
                 </div>
             </div>
         </div>
@@ -57,11 +54,13 @@
 @endsection
 {{--Custom Imports--}}
 @section('css')
-
+    <style>
+        .dt-button {
+            margin: 3px 3px 3px 3px !important;
+        }
+    </style>
 @endsection
 @section('js')
     <script src="{{asset('js/app/semestres/semestres.js')}}">
-
-
     </script>
 @endsection

@@ -6,41 +6,8 @@
     <div class="col-md-8">
         <div class="panel panel-primary" id="app">
             <div class="panel-body">
-                <input type="hidden" id="%%crudName%%" value="{{$%%crudName%%}}">
-
-                <div class="table-responsive">
-                    <table class="table table-hover table-condensed" id="table_%%crudName%%"
-                           style="width: 100%">
-                        <thead>
-                        <tr>
-                            <th></th>
-                            %%formHeadingHtml%%
-                            <th width="10%">Control</th>
-                        </tr>
-                        </thead>
-                        <tbody>
-                        <tr v-for="(key, item) in %%crudName%%">
-                            <td class="pad-no">@{{ key + 1 }}</td>
-                            %%formBodyHtml%%
-                            <td class="pad-no">
-                                <div class="btn-toolbar">
-                                    <div class="btn-group" role="group" style="position: inherit">
-                                        <a href="%%crudName%%/@{{item.%%primaryKey%%}}"
-                                           class="btn btn-default btn-hover-success btn-xs btn-icon fa fa-eye"
-                                           title="Ver %%modelName%%"></a>
-                                        <a href="%%crudName%%/@{{item.%%primaryKey%%}}/edit"
-                                           class="btn btn-default btn-hover-primary btn-xs btn-icon fa fa-edit"
-                                           title="Modificar %%modelName%%"></a>
-                                        <button class="btn btn-default btn-hover-danger btn-xs btn-icon fa fa-trash"
-                                                title="Eliminar %%modelName%%"
-                                                v-on:click="deleteItem(item)">
-                                        </button>
-                                    </div>
-                                </div>
-                            </td>
-                        </tr>
-                        </tbody>
-                    </table>
+                <div class="table-responsive" data-target="#table_div" id="table_div">
+                   <datatable :table-data.sync="semestres" api="/api/test" :headers="headers"></datatable>
                 </div>
             </div>
         </div>
@@ -51,9 +18,7 @@
                 <h3 class="panel-title">Controles</h3>
             </div>
             <div class="panel-body">
-                <div class="row" id="panel_controles">
-
-                </div>
+                <h4>Datos</h4>
                 <a href="{{ url('/%%routeGroup%%%%viewName%%/create') }}" class="btn btn-mint btn-labeled fa fa-plus">
                     Agregar nuevo
                 </a>
@@ -61,6 +26,9 @@
                    type="button">
                     Eliminar
                 </button>
+                <hr>
+                <h4>Exportar</h4>
+                <div class="row" id="table_buttons_container"></div>
                 <hr>
                 <h4>Agregado rápido</h4>
                 {!! Form::open(['url' => '/%%routeGroup%%%%viewName%%', 'class' => 'form-horizontal']) !!}
@@ -75,77 +43,14 @@
     </div>
 
 @endsection
+@section('css')
+    <style>
+        .dt-button {
+            margin: 3px 3px 3px 3px !important;
+        }
+    </style>
+@endsection
 @section('js')
-    <script>
-        $(document).ready(function () {
-            var table = $('#table_%%crudName%%').DataTable({
-                select: {
-                    style:    'os',
-                    selector: 'td:first-child'
-                },
-                data: JSON.parse($("#%%crudName%%").val()),
-                columns: [
-                    {
-                        data: null,
-                        defaultContent: "",
-                        orderable: false,
-                        className: 'select-checkbox'
-                    },
-                    {
-                        data: null,
-                        render: function (data, type, full, meta) {
-                            return (meta.row + 1);
-                        },
-                        className: 'text-center'
-                    },
-                    %%formFields%%,
-                    {
-                        data: null,
-                        render: function (data, type, full, meta) {
-                            return '<div class="btn-group" role="group" style="position: inherit"> ' +
-                                    '<a href="%%crudName%%/'+data.Semestre+'" class="btn btn-default btn-hover-success btn-xs btn-icon fa fa-eye" ' +
-                                    'title="Ver %%crudName%%"></a> <a href="%%crudName%%//edit" ' +
-                                    'class="btn btn-default btn-hover-primary btn-xs btn-icon fa fa-edit" title="Modificar %%crudName%%"></a> ';
-                        }
-                    }
-                ]
-            });
-
-
-            $('#demo-dt-delete tbody').on('click', 'tr', function () {
-                $(this).toggleClass('selected');
-            });
-
-            $('#delete_items').click(function () {
-                swal({
-                    title: "¿Seguro que desea eliminar los elementos seleccionados?",
-                    text: "Esta operación no puede ser revertida",
-                    type: "warning",
-                    showCancelButton: true,
-                    confirmButtonColor: "#DD6B55",
-                    confirmButtonText: "Sí, eliminar",
-                    cancelButtonText: "Cancelar",
-                    closeOnConfirm: false
-                }, function () {
-                    console.log(table.rows({selected: true}).ids());
-                    $.ajax({
-                        url: "",
-                        method: 'DELETE',
-                        data: {
-                            perro:  'dd'
-                        }
-                    }).success(function() {
-                        swal("Eliminado", "Operación completada", "success");
-                        table.rows({selected: true}).remove().draw(false);
-                    }).error(function (response) {
-                        swal("Error", response.responseJSON.message, "error");
-                    });
-                });
-
-            });
-
-        });
-    </script>
-
+    <script src="{{asset('js/app/%%crudName%%/%%crudName%%.js')}}"></script>
 @endsection
 

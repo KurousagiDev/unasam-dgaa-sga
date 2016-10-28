@@ -21,7 +21,7 @@ class SemestreController extends Controller
     {
         $semestre = Semestre::get();
 
-        return view('app.semestre.index', compact('semestre'));
+        return view('app.semestres.index', compact('semestre'));
     }
 
     /**

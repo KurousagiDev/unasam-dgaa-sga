@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Alumno;
+use App\Models\Maestros\Semestre;
 use App\User;
 use DB;
 use Illuminate\Http\Request;
@@ -20,7 +21,7 @@ class TestController extends Controller
 
     public function api()
     {
-        $alumnos = Alumno::select('alumno', 'NombreCompleto')->take(7000)->get();
+        $alumnos = Semestre::select('Semestre', 'Descripcion', 'Activo')->get();
         return response($alumnos, 200);
     }
 }

@@ -1,0 +1,83 @@
+
+Vue.component('datatable', {
+            props: ['tableData'],
+            template: '<table id="table-id" class="table table-hover table-condensed"></table>',
+            data: function () {
+                return {
+                    rows: [],
+                    headers: %%headers%%,
+                    dtHandle: null
+                }
+            },
+            watch: {
+                tableData: function (val) {
+                    let vm = this;
+                    vm.rows = [];
+                    val.forEach(function (item) {
+                        let row = [];
+                        for (var property in item) {
+                            if (item.hasOwnProperty(property)) {
+                                row[property] = item[property]
+                            }
+                        }
+                        vm.rows.push(row);
+                    });
+                    vm.dtHandle.clear();
+                    vm.dtHandle.rows.add(vm.rows);
+                    vm.dtHandle.draw();
+                }
+            },
+            created: function () {
+                var self = this;
+                this.$http.get('/api/test').then(function (response) {
+                    self.rows = response.data;
+                    this.$dispatch('tableData', response.data);
+                }).catch(function (response) {
+                    swal('Error', response.data.message, 'error');
+                });
+            },
+            ready: function () {
+                $("#table_div").niftyOverlay(({
+                    title: 'Cargando...',
+                    desc: 'Recuperando datos'
+                }));
+                $("#table_div").niftyOverlay('show');
+                Pace.on('done', function () {
+                    $("#table_div").niftyOverlay('hide');
+                });
+                this.dtHandle = $(this.$el).DataTable({
+                    columns: this.headers,
+                    data: this.rows,
+                    dom: 'lfrtip'
+                });
+                this.dtHandle.buttons()
+                        .container()
+                        .appendTo('#table-id_wrapper');
+            }
+        });
+
+
+        new Vue({
+            el: "#app",
+            data: {
+                %%crudName%%: [],
+                %%crudNameSingular%%: {},
+                search: ''
+            },
+            components: ['datatable'],
+            ready: function () {
+
+            },
+            methods: {
+                pushItem: function () {
+                    this.%%crudName%%.push(this.%%crudNameSingular%%);
+                    this.%%crudNameSingular%% = {};
+                }
+            },
+            events: {
+                'tableData': function (data) {
+                    this.%%crudName%% = data;
+                }
+            }
+
+        });

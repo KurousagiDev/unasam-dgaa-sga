@@ -67,6 +67,8 @@ class CrudScriptCommand extends Command
     public function handle()
     {
         $this->crudName = $this->argument('name');
+        $this->crudNameSingular = str_singular($this->crudName);
+
 
         $fields = $this->option('fields');
         $fieldsArray = explode(';', $fields);
@@ -124,5 +126,6 @@ class CrudScriptCommand extends Command
 
         File::put($newLangFile, str_replace('%%headers%%', json_encode($this->formFields), File::get($newLangFile)));
         File::put($newLangFile, str_replace('%%crudName%%', $this->crudName, File::get($newLangFile)));
+        File::put($newLangFile, str_replace('%%crudNameSingular%%', $this->crudNameSingular, File::get($newLangFile)));
     }
 }

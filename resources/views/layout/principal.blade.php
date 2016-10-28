@@ -55,12 +55,14 @@
 
 {{--Scripts--}}
 <script src="{{elixir('js/main.js')}}"></script>
+<script src="{{asset('js/plugins/pdfmake.min.js')}}"></script>
+<script src="{{asset('js/plugins/vfs_fonts.js')}}"></script>
 <script src="{{asset('js/plugins/jszip.min.js')}}"></script>
 <script src="{{asset('js/plugins/datatables.js')}}"></script>
 <script src="{{asset('js/plugins/sweetalert.js')}}"></script>
 
 <script>
-    $.extend(true, $.fn.dataTable.defaults, {
+   /* $.extend(true, $.fn.dataTable.defaults, {
         dom: 'lBfrtip',
         pageLength: 25,
         buttons: [
@@ -119,12 +121,7 @@
         "language": {
             "url": "//cdn.datatables.net/plug-ins/1.10.9/i18n/Spanish.json",
         }
-    });
-    $.ajaxSetup({
-        headers: {
-            'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-        }
-    })
+    }); */
 </script>
 @yield('js')
 <script>
