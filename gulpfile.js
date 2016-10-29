@@ -51,3 +51,8 @@ elixir(function (mix) {
     mix.version(['js/main.js', 'js/plugins/datatables.js', 'js/pages/matriculacursos.js', 'css/main.css', 'css/plugins/datatables.css',
         'js/ficha.js', 'js/ficha_admin.js', 'js/docente.js', 'js/trabajador.js', 'js/nota.js', 'js/matricula.js', 'js/pages/matriculacursos.js']);
 });
+
+mix.browserify('app/maestros/semestres.js', 'public/js/app/maestros/semestres.js');
+
+mix.browserify('app/maestros/semestres.js', 'public/js/app/maestros/semestres.js');
+mix.browserify('app/maestros/semestres.js', 'public/js/app/maestros/semestres.js');

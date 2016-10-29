@@ -15,7 +15,8 @@ class CrudScriptCommand extends Command
     protected $signature = 'crud:script
                             {name : The name of the Crud.}
                             {--script-path= : The name of the view path.}
-                            {--fields= : The fields name for the form.}';
+                            {--fields= : The fields name for the form.}
+                            {--gulp=yes : Include Gulp command to gulpfile.js? yes|no.}';
 
     /**
      * The console command description.
@@ -30,6 +31,7 @@ class CrudScriptCommand extends Command
      * @var string
      */
     protected $crudName = '';
+    protected $crudNameSingular = '';
 
     /**
      * The locale string.
@@ -48,15 +50,14 @@ class CrudScriptCommand extends Command
     /**
      * Create a new command instance.
      *
-     * @return void
      */
     public function __construct()
     {
         parent::__construct();
 
-        $this->viewDirectoryPath = config('crudgenerator.custom_template')
-        ? config('crudgenerator.path')
-        : __DIR__ . '/../stubs/';
+        $this->scriptDirectoryPath = config('crudgenerator.custom_template')
+            ? config('crudgenerator.path')
+            : __DIR__ . '/../stubs/';
     }
 
     /**
@@ -69,7 +70,59 @@ class CrudScriptCommand extends Command
         $this->crudName = $this->argument('name');
         $this->crudNameSingular = str_singular($this->crudName);
 
+        $this->parseFormFields();
+        $this->generateScriptFile($this->generateDirectoryPath());
+        $this->addGulpCommands();
+    }
 
+    /**
+     * Translate form's fields.
+     *
+     * @param  string $file
+     *
+     * @return void
+     */
+    private function replaceFileVariables($file)
+    {
+        File::put($file, str_replace('%%headers%%', json_encode($this->formFields), File::get($file)));
+        File::put($file, str_replace('%%crudName%%', $this->crudName, File::get($file)));
+        File::put($file, str_replace('%%crudNameSingular%%', $this->crudNameSingular, File::get($file)));
+    }
+
+
+    /**
+     * Add gulp commands to gulpfile.js
+     */
+    private function addGulpCommands ()
+    {
+        $gulpfile = base_path('gulpfile.js');
+
+        if (file_exists($gulpfile) && (strtolower($this->option('gulp')) === 'yes')) {
+            $isAdded = File::append($gulpfile, "\n" . implode("\n", $this->getGulpCommands()));
+
+            if ($isAdded) {
+                $this->info('Gulp command added to ' . $gulpfile);
+            } else {
+                $this->info('Unable to add the gulp command to ' . $gulpfile);
+            }
+        }
+    }
+    /**
+     * Generate gulpfile command lines.
+     *
+     * @return  array
+     */
+    protected function getGulpCommands()
+    {
+
+        return ["mix.browserify('app/maestros/".$this->crudName.".js', 'public/js/app/maestros/".$this->crudName.".js');"];
+    }
+
+    /**
+     * Parse header from Form Fields
+     */
+    private function parseFormFields()
+    {
         $fields = $this->option('fields');
         $fieldsArray = explode(';', $fields);
 
@@ -80,52 +133,48 @@ class CrudScriptCommand extends Command
             foreach ($fieldsArray as $item) {
                 $itemArray = explode('#', $item);
                 $this->formFields[$x]['data'] = trim($itemArray[0]);
-                $this->formFields[$x]['title'] = isset($itemArray[3])?trim($itemArray[3]):trim($itemArray[0]);
+                $this->formFields[$x]['title'] = isset($itemArray[3]) ? trim($itemArray[3]) : trim($itemArray[0]);
                 $x++;
             }
         }
+    }
 
+    /**
+     * Generate directory if doesn't exist.
+     * 
+     * @return string
+     */
+    private function generateDirectoryPath()
+    {
         $scriptDirectory = config('script.path');
         if ($this->option('script-path')) {
             $userPath = $this->option('script-path');
-            $path = $scriptDirectory . $userPath . '/' . $this->crudName . '/';
+            $path = $scriptDirectory . $userPath . '/';
         } else {
             $path = $scriptDirectory . $this->crudName . '/';
         }
         if (!File::isDirectory($path)) {
             File::makeDirectory($path, 0755, true);
+            return $path;
         }
-
-        $langFile = $this->viewDirectoryPath . 'script.stub';
-        $newLangFile = $path . $this->crudName . '.js';
-        if (!File::copy($langFile, $newLangFile)) {
-            echo "failed to copy $langFile...\n";
-        } else {
-            $this->templateVars($newLangFile);
-        }
-
-        $this->info('Script [' . $path  . '] created successfully.');
+        return $path;
     }
 
     /**
-     * Translate form's fields.
+     * Generate file
      *
-     * @param  string $newLangFile
-     *
-     * @return void
+     * @param $path
      */
-    private function templateVars($newLangFile)
+    private function generateScriptFile($path)
     {
-        /*$messages = [];
-        foreach($this->formFields as $field) {
-            $index = $field['name'];
-            $text = ucwords(strtolower(str_replace('_', ' ', $index)));
-            $messages[] = "'$index' => '$text'";
+        $scriptStub = $this->scriptDirectoryPath . 'script.stub';
+        $scriptFile = $path . $this->crudName . '.js';
+        if (!File::copy($scriptStub, $scriptFile)) {
+            echo "failed to copy $scriptStub...\n";
+        } else {
+            $this->replaceFileVariables($scriptFile);
         }
-        */
 
-        File::put($newLangFile, str_replace('%%headers%%', json_encode($this->formFields), File::get($newLangFile)));
-        File::put($newLangFile, str_replace('%%crudName%%', $this->crudName, File::get($newLangFile)));
-        File::put($newLangFile, str_replace('%%crudNameSingular%%', $this->crudNameSingular, File::get($newLangFile)));
+        $this->info('Script [' . $path . '] created successfully.');
     }
 }

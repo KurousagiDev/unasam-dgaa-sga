@@ -11,7 +11,7 @@ return [
     |
     */
 
-    'path' => public_path('js/app/')
+    'path' => resource_path('assets/js/')
 
 
 ];

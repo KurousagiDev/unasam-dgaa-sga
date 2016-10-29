@@ -2,6 +2,7 @@ php artisan crud:generate Semestre --fields="Semestre#string; Descripcion#string
 
 php artisan crud:view semestre --fields="Semestre#string; Descripcion#string; Activo#boolean" --view-path=app  --pk=Semestre --validations="Semestre#required;Descripcion#required;Activo#required"
 
+php artisan crud:script semestres --fields="Semestre#string; Descripcion#string; Activo#boolean" --view-path=app  --pk=Semestre --validations="Semestre#required;Descripcion#required;Activo#required"
 
 
 <script>

@@ -31,6 +31,10 @@ class CrudGeneratorServiceProvider extends ServiceProvider
         $this->publishes([
             __DIR__ . '/stubs/' => base_path('resources/crud-generator/'),
         ]);
+
+        $this->publishes([
+            __DIR__ . '/../publish/components/' => base_path('resources/crud-generator/'),
+        ]);
     }
 
     /**
