@@ -14,14 +14,13 @@ class SemestreController extends Controller
     /**
      * Display a listing of the resource.
      *
-     * @param Request $request
      * @return \Illuminate\View\View
      */
     public function index()
     {
-        $semestre = Semestre::get();
+        $semestres = Semestre::all();
 
-        return view('app.semestres.index', compact('semestre'));
+        return view('app.semestres.index', compact('semestres'));
     }
 
     /**
@@ -31,7 +30,7 @@ class SemestreController extends Controller
      */
     public function create()
     {
-        return view('app.semestre.create');
+        return view('app.semestres.create');
     }
 
     /**
@@ -44,45 +43,59 @@ class SemestreController extends Controller
     public function store(Request $request)
     {
         $this->validate($request, [
-            'Semestre' => 'required',
-            'Descripcion' => 'required',
-            'Activo' => 'required'
+            'item.Semestre' => 'required',
+            'item.Descripcion' => 'required',
+            'item.Activo' => 'required'
         ]);
-        $requestData = $request->all();
+        $requestData = $request->get('item');
 
         Semestre::create($requestData);
 
         Session::flash('flash_message', 'Semestre added!');
 
-        return redirect('semestre');
+        return redirect('semestres');
     }
 
     /**
      * Display the specified resource.
      *
-     * @param  int $id
+     * @param  Semestre $semestre
      *
+     * @param \Illuminate\Http\Request $request
      * @return \Illuminate\View\View
      */
-    public function show($id)
+    public function show(Request $request, $semestre)
     {
-        $semestre = Semestre::findOrFail($id);
+        $semestre = Semestre::findOrFail($semestre);
+        if ($request->wantsJson() || $request->ajax()) {
+            return response([
+                'message' => 'Recibido correctamente',
+                'item' => $semestre
+            ], 200);
+        }
 
-        return view('app.semestre.show', compact('semestre'));
+        return view('app.semestres.show', compact('semestre'));
     }
 
     /**
      * Show the form for editing the specified resource.
      *
-     * @param  int $id
+     * @param  Semestre $semestre
      *
+     * @param \Illuminate\Http\Request $request
      * @return \Illuminate\View\View
      */
-    public function edit($id)
+    public function edit(Request $request, $semestre)
     {
-        $semestre = Semestre::findOrFail($id);
+        $semestre = Semestre::findOrFail($semestre);
+        if ($request->wantsJson() || $request->ajax()) {
+            return response([
+                'message' => 'Recibido correctamente',
+                'item' => $semestre
+            ], 200);
+        }
 
-        return view('app.semestre.edit', compact('semestre'));
+        return view('app.semestres.edit', compact('semestre'));
     }
 
     /**
@@ -96,18 +109,23 @@ class SemestreController extends Controller
     public function update($id, Request $request)
     {
         $this->validate($request, [
-            'Semestre' => 'required',
-            'Descripcion' => 'required',
-            'Activo' => 'required'
+            'item.Semestre' => 'required',
+            'item.Descripcion' => 'required',
+            'item.Activo' => 'required'
         ]);
-        $requestData = $request->all();
+        $requestData = $request->get('item');
 
         $semestre = Semestre::findOrFail($id);
         $semestre->update($requestData);
 
-        Session::flash('flash_message', 'Semestre updated!');
+        if ($request->wantsJson() || $request->ajax()) {
+            return response([
+                'message' => 'Recibido correctamente',
+                'item' => $semestre
+            ], 200);
+        }
 
-        return redirect('semestre');
+        return redirect('semestres');
     }
 
     /**
@@ -127,7 +145,7 @@ class SemestreController extends Controller
     }
 
     /**
-     * Remove a group of resources.
+     * Remove a group of resources from storage.
      *
      * @param  Request $request
      *

@@ -21,7 +21,7 @@ class TestController extends Controller
 
     public function api()
     {
-        $alumnos = Semestre::select('Semestre', 'Descripcion', 'Activo')->get();
+        $alumnos = Semestre::all();
         return response($alumnos, 200);
     }
 }

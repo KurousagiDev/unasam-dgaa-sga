@@ -107,8 +107,8 @@ Route::group(['middleware' => ['web', 'auth:admin']], function () {
     Route::get('indicadores/silabos/por_semana/{semestre}', 'IndicadorController@silabosPorSemana');
 });
 
-Route::delete('semestre', 'Maestros\SemestreController@delete');
-Route::resource('semestre', 'Maestros\SemestreController');
+Route::delete('semestres', 'Maestros\SemestreController@delete');
+Route::resource('semestres', 'Maestros\SemestreController');
 
 Route::group(['middleware' => ['web', 'auth:admin']], function () {
     Route::get('test', 'TestController@test');

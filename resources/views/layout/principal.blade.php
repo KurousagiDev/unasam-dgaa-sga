@@ -6,7 +6,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="icon" type="images/png" href="{{asset('images/icons/icon.png')}}">
     <meta id="token" name="token" value="{{csrf_token()}}">
-    <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>@yield('pagetitle','SIGA Unasam')</title>
 
     {{--CSS--}}
@@ -15,11 +14,19 @@
     <link rel="stylesheet" href="{{asset('icons/themify/themify-icons.css')}}">
     <link rel="stylesheet" href="{{asset('css/plugins/sweetalert.css')}}">
     @yield('css')
-    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.5.0/css/font-awesome.min.css">
+    <link rel="stylesheet" href="{{asset('css/font/css/font-awesome.min.css')}}">
     <link id="theme" href="{{asset('css/themes/type-a/theme-ocean.min.css')}}" rel="stylesheet">
     {{--Pace--}}
     <link href="{{asset('css/pace.min.css')}}" rel="stylesheet">
     <script src="{{asset('js/pace.min.js')}}"></script>
+    <style>
+        #mainnav-menu a {
+            padding: 8px 15px !important;
+        }
+        .menu-popover .sub-menu ul li > a {
+            padding: 6px 17px;
+        }
+    </style>
 </head>
 <body class="nifty-ready">
 <div id="container" class="effect @yield('containerclass','') mainnav-lg">

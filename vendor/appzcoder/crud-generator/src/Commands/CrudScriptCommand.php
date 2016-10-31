@@ -16,6 +16,8 @@ class CrudScriptCommand extends Command
                             {name : The name of the Crud.}
                             {--script-path= : The name of the view path.}
                             {--fields= : The fields name for the form.}
+                            {--pk= : The primaryKey.}
+                            {--visible-fields= : The fields to be shown in the html table.}
                             {--gulp=yes : Include Gulp command to gulpfile.js? yes|no.}';
 
     /**
@@ -48,6 +50,20 @@ class CrudScriptCommand extends Command
     protected $formFields = [];
 
     /**
+     * The headers visible fields.
+     *
+     * @var array
+     */
+    protected $visibleFields = [];
+
+    /**
+     * The primary key.
+     *
+     * @var array
+     */
+    protected $primaryKey = 'id';
+
+    /**
      * Create a new command instance.
      *
      */
@@ -68,6 +84,7 @@ class CrudScriptCommand extends Command
     public function handle()
     {
         $this->crudName = $this->argument('name');
+        $this->primaryKey = $this->option('pk') ?: 'id';
         $this->crudNameSingular = str_singular($this->crudName);
 
         $this->parseFormFields();
@@ -84,16 +101,25 @@ class CrudScriptCommand extends Command
      */
     private function replaceFileVariables($file)
     {
+        array_unshift($this->formFields, [
+            'data' => null,
+            'defaultContent' => "",
+            'orderable' => false,
+            'className' => 'select-checkbox'
+        ]);
+
+
         File::put($file, str_replace('%%headers%%', json_encode($this->formFields), File::get($file)));
         File::put($file, str_replace('%%crudName%%', $this->crudName, File::get($file)));
         File::put($file, str_replace('%%crudNameSingular%%', $this->crudNameSingular, File::get($file)));
+        File::put($file, str_replace('%%primaryKey%%', $this->primaryKey, File::get($file)));
     }
 
 
     /**
      * Add gulp commands to gulpfile.js
      */
-    private function addGulpCommands ()
+    private function addGulpCommands()
     {
         $gulpfile = base_path('gulpfile.js');
 
@@ -107,6 +133,7 @@ class CrudScriptCommand extends Command
             }
         }
     }
+
     /**
      * Generate gulpfile command lines.
      *
@@ -115,7 +142,7 @@ class CrudScriptCommand extends Command
     protected function getGulpCommands()
     {
 
-        return ["mix.browserify('app/maestros/".$this->crudName.".js', 'public/js/app/maestros/".$this->crudName.".js');"];
+        return ["mix.browserify('app/maestros/" . $this->crudName . ".js', 'public/js/app/maestros/" . $this->crudName . ".js');"];
     }
 
     /**
@@ -125,23 +152,36 @@ class CrudScriptCommand extends Command
     {
         $fields = $this->option('fields');
         $fieldsArray = explode(';', $fields);
-
+        if ($this->option('visible-fields')) {
+            $this->visibleFields = explode(',', $this->option('visible-fields'));
+        }
         $this->formFields = array();
 
         if ($fields) {
             $x = 0;
             foreach ($fieldsArray as $item) {
                 $itemArray = explode('#', $item);
-                $this->formFields[$x]['data'] = trim($itemArray[0]);
-                $this->formFields[$x]['title'] = isset($itemArray[3]) ? trim($itemArray[3]) : trim($itemArray[0]);
-                $x++;
+                if ($this->option('visible-fields')) {
+                    foreach ($this->visibleFields as $visibleField) {
+                        if (trim($itemArray[0]) == trim(substr($visibleField, 1, -1))) {
+                            $this->formFields[$x]['data'] = trim($itemArray[0]);
+                            $this->formFields[$x]['title'] = isset($itemArray[3]) ? trim($itemArray[3]) : trim($itemArray[0]);
+                            $x++;
+                        }
+                    }
+                }
+                else {
+                    $this->formFields[$x]['data'] = trim($itemArray[0]);
+                    $this->formFields[$x]['title'] = isset($itemArray[3]) ? trim($itemArray[3]) : trim($itemArray[0]);
+                    $x++;
+                }
             }
         }
     }
 
     /**
      * Generate directory if doesn't exist.
-     * 
+     *
      * @return string
      */
     private function generateDirectoryPath()

@@ -229,6 +229,8 @@ class CrudViewCommand extends Command
                 $this->formFields[$x]['name'] = trim($itemArray[0]);
                 $this->formFields[$x]['type'] = trim($itemArray[1]);
                 $this->formFields[$x]['required'] = preg_match('/' . $itemArray[0] . '/', $validations) ? true : false;
+                $this->formFields[$x]['title'] = isset($itemArray[3]) ? trim($itemArray[3]) : trim($itemArray[0]);
+                $this->formFields[$x]['visible'] = isset($itemArray[4]) ? (trim($itemArray[3]) == 'hidden' ? false : true) : true;
 
                 if ($this->formFields[$x]['type'] == 'select' && isset($itemArray[2])) {
                     $options = trim($itemArray[2]);
@@ -392,21 +394,29 @@ class CrudViewCommand extends Command
      * @param  string $item
      * @param  string $field
      *
-     * @return void
+     * @return string
      */
     protected function wrapField($item, $field)
     {
+        switch ($this->typeLookup[$item['type']]) {
+            case 'textarea':
+                $colLength = 12;
+                break;
+            default: // text
+                $colLength = 6;
+        }
+
         $formGroup =
             <<<EOD
-            <div class="form-group {{ \$errors->has('%1\$s') ? 'has-error' : ''}}">
-                <div class="col-md-12">
+            <div class="col-md-$colLength">
+                 <div class="form-group {{ \$errors->has('%1\$s') ? 'has-error' : ''}}">
                     {!! Form::label('%1\$s', %2\$s, ['class' => 'control-label']) !!}
                     %3\$s
                     {!! \$errors->first('%1\$s', '<p class="help-block">:message</p>') !!}
                 </div>
             </div>\n
 EOD;
-        $labelText = "'" . ucwords(strtolower(str_replace('_', ' ', $item['name']))) . "'";
+        $labelText = "'" . ucwords(strtolower(str_replace('_', ' ', $item['title']))) . "'";
 
         if ($this->option('localize') == 'yes') {
             $labelText = 'trans(\'' . $this->crudName . '.' . $item['name'] . '\')';
@@ -457,7 +467,7 @@ EOD;
 
         return $this->wrapField(
             $item,
-            "{!! Form::" . $this->typeLookup[$item['type']] . "('" . $item['name'] . "', null, ['class' => 'form-control'$required]) !!}"
+            "{!! Form::" . $this->typeLookup[$item['type']] . "('" . $item['name'] . "', null, ['v-model'=> 'item." . $item['name'] . "', 'class' => 'form-control'$required]) !!}"
         );
     }
 
@@ -474,7 +484,7 @@ EOD;
 
         return $this->wrapField(
             $item,
-            "{!! Form::password('" . $item['name'] . "', ['class' => 'form-control'$required]) !!}"
+            "{!! Form::password('" . $item['name'] . "', ['v-model'=> 'item." . $item['name'] . ", 'class' => 'form-control'$required]) !!}"
         );
     }
 
@@ -491,7 +501,7 @@ EOD;
 
         return $this->wrapField(
             $item,
-            "{!! Form::input('" . $this->typeLookup[$item['type']] . "', '" . $item['name'] . "', null, ['class' => 'form-control'$required]) !!}"
+            "{!! Form::input('" . $this->typeLookup[$item['type']] . "', '" . $item['name'] . "', null, ['v-model'=> 'item." . $item['name'] . ", 'class' => 'form-control'$required]) !!}"
         );
     }
 
@@ -504,11 +514,12 @@ EOD;
      */
     protected function createRadioField($item)
     {
+        $name = $item['name'];
         $field =
             <<<EOD
             <div class="radio">
-                {!! Form::radio('%1\$s', '1', null ,['class' => 'magic-radio', 'id' => '%1\$s_1']) !!} <label for="%1\$s_1">Sí</label>
-                 {!! Form::radio('%1\$s', '0',true, ['class' => 'magic-radio', 'id' => '%1\$s_0']) !!} <label for="%1\$s_0">No</label>
+                {!! Form::radio('%1\$s', '1', null ,['v-model'=> 'item.$name', 'class' => 'magic-radio', 'id' => '%1\$s_1']) !!} <label for="%1\$s_1">Sí</label>
+                 {!! Form::radio('%1\$s', '0',null, ['v-model'=> 'item.$name', 'class' => 'magic-radio', 'id' => '%1\$s_0']) !!} <label for="%1\$s_0">No</label>
             </div>
 EOD;
 
@@ -528,7 +539,7 @@ EOD;
 
         return $this->wrapField(
             $item,
-            "{!! Form::select('" . $item['name'] . "', " . $item['options'] . ", null, ['class' => 'form-control'$required]) !!}"
+            "{!! Form::select('" . $item['name'] . "', " . $item['options'] . ", null, ['v-model'=> 'item." . $item['name'] . "', 'class' => 'form-control'$required]) !!}"
         );
     }
 
@@ -538,10 +549,10 @@ EOD;
             $field['data'] = $field['name'];
             unset($field['name']);
             unset($field['type']);
-          //  unset($field['required']);
+            //  unset($field['required']);
             return $field;
         }, $formFields);
 
-        return substr(json_encode($formFields),1,-1);
+        return substr(json_encode($formFields), 1, -1);
     }
 }

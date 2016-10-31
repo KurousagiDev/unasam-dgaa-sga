@@ -14,9 +14,9 @@ require('laravel-elixir-vueify');
 elixir(function (mix) {
     mix.scripts(['datatables/jquery.datatables.js', 'datatables/datatables.bootstrap.js', 'datatables/datatables.responsive.min.js',
             'datatables/buttons/datatables.buttons.js', 'datatables/buttons/buttons.colVIs.js', 'datatables/buttons/buttons.html5.min.js', 'datatables/buttons/buttons.print.js',
-        'datatables/buttons/buttons.flash.js','datatables/select.js'], 'public/js/plugins/datatables.js')
-        .styles(['datatables/datatables.css', 'datatables/datatables.responsive.css','datatables/select.css'
-           // , 'datatables/buttons/buttons.datatables.css'
+            'datatables/buttons/buttons.flash.js', 'datatables/select.js'], 'public/js/plugins/datatables.js')
+        .styles(['datatables/datatables.css', 'datatables/datatables.responsive.css', 'datatables/select.css'
+            // , 'datatables/buttons/buttons.datatables.css'
         ], 'public/css/plugins/datatables.css');
 
     /**
@@ -43,6 +43,10 @@ elixir(function (mix) {
         .browserify('pages/matricula.js', 'public/js/matricula.js')
         .browserify('pages/matriculacursos.js', 'public/js/pages/matriculacursos.js');
 
+    /**
+     * Maestros
+     */
+    mix.browserify('app/maestros/semestres.js', 'public/js/app/maestros/semestres.js');
 
     /**
      * Versiones
@@ -52,7 +56,3 @@ elixir(function (mix) {
         'js/ficha.js', 'js/ficha_admin.js', 'js/docente.js', 'js/trabajador.js', 'js/nota.js', 'js/matricula.js', 'js/pages/matriculacursos.js']);
 });
 
-mix.browserify('app/maestros/semestres.js', 'public/js/app/maestros/semestres.js');
-
-mix.browserify('app/maestros/semestres.js', 'public/js/app/maestros/semestres.js');
-mix.browserify('app/maestros/semestres.js', 'public/js/app/maestros/semestres.js');

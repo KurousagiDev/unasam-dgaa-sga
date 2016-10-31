@@ -18,7 +18,7 @@ class DummyClass extends Controller
      */
     public function index()
     {
-        ${{crudName}} = {{modelName}}::get();
+        ${{crudName}} = {{modelName}}::{{visibleFields}};
 
         return view('{{viewPath}}{{viewName}}.index', compact('{{crudName}}'));
     }
@@ -43,7 +43,7 @@ class DummyClass extends Controller
     public function store(Request $request)
     {
         {{validationRules}}
-        $requestData = $request->all();
+        $requestData = $request->get('item');
         {{fileSnippet}}
         {{modelName}}::create($requestData);
 
@@ -55,13 +55,21 @@ class DummyClass extends Controller
     /**
      * Display the specified resource.
      *
-     * @param  int  $id
+     * @param  ${{crudNameSingular}}
      *
+     * @param \Illuminate\Http\Request $request
      * @return \Illuminate\View\View
      */
-    public function show($id)
+    public function show(Request $request, ${{crudNameSingular}})
     {
-        ${{crudNameSingular}} = {{modelName}}::findOrFail($id);
+
+        ${{crudNameSingular}} = {{modelName}}::findOrFail(${{crudNameSingular}});
+        if ($request->wantsJson() || $request->ajax()){
+            return response([
+                'message' => 'Recibido correctamente',
+                'item' => ${{crudNameSingular}}
+            ], 200);
+        }
 
         return view('{{viewPath}}{{viewName}}.show', compact('{{crudNameSingular}}'));
     }
@@ -69,13 +77,20 @@ class DummyClass extends Controller
     /**
      * Show the form for editing the specified resource.
      *
-     * @param  int  $id
+     * @param  ${{crudNameSingular}}
      *
+     * @param \Illuminate\Http\Request $request
      * @return \Illuminate\View\View
      */
-    public function edit($id)
+    public function edit(Request $request, ${{crudNameSingular}})
     {
-        ${{crudNameSingular}} = {{modelName}}::findOrFail($id);
+        ${{crudNameSingular}} = {{modelName}}::findOrFail(${{crudNameSingular}});
+        if ($request->wantsJson() || $request->ajax()){
+            return response([
+                'message' => 'Recibido correctamente',
+                'item' => ${{crudNameSingular}}
+            ], 200);
+        }
 
         return view('{{viewPath}}{{viewName}}.edit', compact('{{crudNameSingular}}'));
     }
@@ -91,12 +106,17 @@ class DummyClass extends Controller
     public function update($id, Request $request)
     {
         {{validationRules}}
-        $requestData = $request->all();
+        $requestData = $request->get('item');
         {{fileSnippet}}
         ${{crudNameSingular}} = {{modelName}}::findOrFail($id);
         ${{crudNameSingular}}->update($requestData);
 
-        Session::flash('flash_message', '{{modelName}} updated!');
+        if ($request->wantsJson() || $request->ajax()){
+            return response([
+                'message' => 'Recibido correctamente',
+                'item' => ${{crudNameSingular}}
+            ], 200);
+        }
 
         return redirect('{{routeGroup}}{{viewName}}');
     }
@@ -115,5 +135,21 @@ class DummyClass extends Controller
         return response([
             'message' => '{{modelName}} eliminado'
         ],200);
+    }
+
+    /**
+     * Remove a group of resources from storage.
+     *
+     * @param  Request $request
+     *
+     * @return Response
+     */
+    public function delete(Request $request)
+    {
+         {{modelName}}::whereIn({{modelName}}::first()->getKeyName(), $request->get('items'))->delete();
+
+        return response([
+            'message' => 'Eliminado correctamente'
+        ], 200);
     }
 }
