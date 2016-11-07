@@ -4,8 +4,10 @@ namespace App;
 
 use Illuminate\Database\Eloquent\Model;
 
-class Matricula extends Model
+class PreMatricula extends Model
 {
+
+    protected  $table = 'prematriculas';
     protected $guarded = [
         'id'
     ];

@@ -2,16 +2,24 @@
 
 namespace App\Http\Controllers;
 
+use App\DetallePreMatricula;
+use App\PreMatricula;
+use App\Curso;
+use App\Http\Requests\PreMatriculaRequest;
 use Illuminate\Http\Request;
+use DB;
+use App\Alumno;
 
 use App\Http\Requests;
 
-class PrePreMatriculaController extends Controller
+class PreMatriculaController extends Controller
 {
 
     /**
      * Display a listing of the resource.
      *
+     * @param Alumno $alumno
+     * @param PreMatriculaRequest $request
      * @return \Illuminate\Http\Response
      */
     public function index(Alumno $alumno, PreMatriculaRequest $request)
