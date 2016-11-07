@@ -4,7 +4,6 @@ namespace App\Http\Controllers;
 
 use App\Alumno;
 
-use App\CargaLectiva;
 use App\Ciclo;
 use App\Http\Requests\MatriculaRequest;
 use App\Matricula;

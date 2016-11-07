@@ -19,18 +19,22 @@ class CheckIfEncuestaLlena
     public function handle($request, Closure $next)
     {
         if (guard() == 'docente') {
+            return $next($request);
             if (Encuesta::where('user', user()->Trabajador)->get()->isEmpty()) {
                 return redirect(route('encuesta.index'));
             }
         }
         if (guard() == 'admin') {
+            return $next($request);
             if (Encuesta::where('user', user()->id)->get()->isEmpty()) {
                 return redirect(route('encuesta.index'));
             }
         }
         if (guard() == 'alumno') {
-            if (Encuesta::where('user', user()->getId())->get()->isEmpty()) {
-                return redirect(route('encuesta.index'));
+            if (in_array(user()->Escuela, ['17', '18', '19', '20', '21', '22', '23', '24', '26', '27', '28', '33', '34', '29'])) {
+                if (Encuesta::where('user', user()->getId())->get()->isEmpty()) {
+                    return redirect(route('encuesta.index'));
+                }
             }
         }
         return $next($request);
