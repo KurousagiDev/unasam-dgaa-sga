@@ -17,6 +17,7 @@
                                             <span class="pull-right dropdown-toggle">
                                                 <i class="dropdown-caret"></i>
                                             </span>
+
                                 <p class="mnp-name">{{utf8_encode(ucwords(strtolower(user()->NombreCompleto)))}}</p>
                                 <span class="mnp-desc">{{user()->Email}}</span>
                             </a>
@@ -48,15 +49,13 @@
                             @include('layout.sidebar.autoridad')
                         @endif
                     </ul>
-                    </div>
-                </div>
-                <div class="nano-pane" style="display: none;">
-                    <div class="nano-slider" style="height: 1477px; transform: translate(0px, 0px);"></div>
                 </div>
             </div>
+            <div class="nano-pane" style="display: none;">
+                <div class="nano-slider" style="height: 1477px; transform: translate(0px, 0px);"></div>
+            </div>
         </div>
-        <!--================================-->
-        <!--End menu-->
-
     </div>
+    <!--================================-->
+    <!--End menu-->
 </nav>
