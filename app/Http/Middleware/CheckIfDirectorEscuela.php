@@ -18,7 +18,7 @@ class CheckIfDirectorEscuela
         if (guard() != 'admin') {
             abort(403);
         }
-        if (user()->administrador()) {
+        if (user()->administrador() || user()->roles->contains('codigo', 'consultas')) {
             return $next($request);
         }
         if (user()->esDirectorEscuela()) {

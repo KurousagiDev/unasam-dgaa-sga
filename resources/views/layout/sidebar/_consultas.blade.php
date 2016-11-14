@@ -1,0 +1,77 @@
+<li class="list-divider"></li>
+<li class="list-header">Alumnos</li>
+@include('layout.sidebar._sidebar_item', ['id' => 'alumno_index', 'url' => route('alumno.index'), 'icon' => 'ti-search','text' => 'Búsqueda', 'is_title' => true])
+<li>
+    <a href="#">
+        <i class="fa fa-file-pdf-o"></i>
+        <span class="menu-title">Reportes</span>
+        <i class="arrow"></i>
+    </a>
+    <ul class="collapse">
+        {{--Matriculados sin pago--}}
+        @include('layout.sidebar._sidebar_item', ['id' => 'sinpago_index', 'url' => route('escuela.matricula.sinpago.index', user()->escuelas->first()), 'text' => 'Matriculados sin pago', 'is_title' => false])
+        {{--Alumnos en riesgo acdémico--}}
+        @include('layout.sidebar._sidebar_item', ['id' => 'riesgoacademico_index', 'url' => route('report.terceravez'), 'text' => 'Riesgo académico', 'is_title' => false])
+        {{--Tercera vez mismo docente--}}
+        @include('layout.sidebar._sidebar_item', ['id' => 'docente_index', 'url' => route('report.terceravez_mismodocente'), 'text' => 'Tercera vez con el mismo docente', 'is_title' => false])
+    </ul>
+</li>
+
+<li class="list-divider"></li>
+<li class="list-header">Docentes</li>
+@include('layout.sidebar._sidebar_item', ['id' => 'alumno_index', 'url' => route('trabajador.index'), 'icon' => 'fa fa-search','text' => 'Búsqueda', 'is_title' => true])
+<li>
+    <a href="#">
+        <i class="ti-file"></i>
+        <span class="menu-title">Reportes</span>
+        <i class="arrow"></i>
+    </a>
+    <ul class="collapse">
+        {{--Legajos Docentes--}}
+        @include('layout.sidebar._sidebar_item', ['id' => 'docente_index', 'url' => route('docente.index'), 'text' => 'Legajos docentes', 'is_title' => false])
+        {{--Alternativas docentes--}}
+        @include('layout.sidebar._sidebar_item', ['id' => 'docente_index', 'url' => route('escuela.report.alternativas_mismodocente', user()->escuelas->first()), 'text' => 'Alternativas docentes', 'is_title' => false])
+    </ul>
+</li>
+
+<li class="list-divider"></li>
+<li class="list-header">Universidad</li>
+<li>
+    <a href="#">
+        <i class="fa fa-book"></i>
+        <span class="menu-title">Escuelas</span>
+        <i class="arrow"></i>
+    </a>
+    <ul class="collapse">
+        {{--Plan Curricular--}}
+        @include('layout.sidebar._sidebar_item', ['id' => 'plan_index', 'url' => route('escuela.plancurricular.index', user()->escuelas->first()), 'text' => 'Plan curricular', 'is_title' => false])
+        {{--Horarios--}}
+        @include('layout.sidebar._sidebar_item', ['id' => 'horario_index', 'url' => route('escuela.horario.index', user()->escuelas->first()), 'text' => 'Horarios', 'is_title' => false])
+    </ul>
+</li>
+<li>
+    <a href="#">
+        <i class="ti-bookmark-alt"></i>
+        <span class="menu-title">Facultades</span>
+        <i class="arrow"></i>
+    </a>
+    <ul class="collapse">
+        {{--Plan Curricular--}}
+        @include('layout.sidebar._sidebar_item', ['id' => 'plan_index', 'url' => route('escuela.plancurricular.index', user()->escuelas->first()), 'text' => 'Plan curricular', 'is_title' => false])
+        {{--Horarios--}}
+        @include('layout.sidebar._sidebar_item', ['id' => 'horario_index', 'url' => route('escuela.horario.index', user()->escuelas->first()), 'text' => 'Horarios', 'is_title' => false])
+    </ul>
+</li>
+<li>
+    <a href="#">
+        <i class="fa fa-building-o"></i>
+        <span class="menu-title">Departamentos</span>
+        <i class="arrow"></i>
+    </a>
+    <ul class="collapse">
+        {{--Plan Curricular--}}
+        @include('layout.sidebar._sidebar_item', ['id' => 'plan_index', 'url' => route('escuela.plancurricular.index', user()->escuelas->first()), 'text' => 'Plan curricular', 'is_title' => false])
+        {{--Horarios--}}
+        @include('layout.sidebar._sidebar_item', ['id' => 'horario_index', 'url' => route('escuela.horario.index', user()->escuelas->first()), 'text' => 'Horarios', 'is_title' => false])
+    </ul>
+</li>

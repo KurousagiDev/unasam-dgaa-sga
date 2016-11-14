@@ -1,0 +1,43 @@
+@extends('layout.principal')
+@section('title')
+    <h1 class="page-header text-overflow">%%crudNameCap%%
+        <small>Crear nuevo recurso</small>
+    </h1>
+@endsection
+@section('content')
+    <div class="row">
+        <div class="col-md-3">
+            <a href="{{ route('%%routeGroup%%%%viewName%%.index') }}"
+               class="btn btn-de-basic btn-labeled fa fa-arrow-left"
+               type="button">
+                Atrás
+            </a>
+        </div>
+    </div>
+    <hr>
+    <div class="col-md-10 col-md-offset-1">
+        <div class="panel">
+            <div class="panel-body">
+                <div class="row">
+                    {!! Form::open(['url' => '/%%routeGroup%%%%viewName%%', 'class' => 'form-horizontal']) !!}
+                    %%formFieldsHtml%%
+
+                    <div class="form-group">
+                        <div class="col-sm-offset-3 col-sm-3">
+                            {!! Form::submit('Guardar', ['class' => 'btn btn-primary btn-labeled fa fa-save form-control']) !!}
+                        </div>
+                    </div>
+                    {!! Form::close() !!}
+
+                    @if ($errors->any())
+                        <ul class="alert alert-danger">
+                            @foreach ($errors->all() as $error)
+                                <li>{{ $error }}</li>
+                            @endforeach
+                        </ul>
+                    @endif
+                </div>
+            </div>
+        </div>
+    </div>
+@endsection

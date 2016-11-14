@@ -29,8 +29,8 @@ class AlumnoController extends Controller
         if (guard() == 'admin') {
             $this->middleware('auth:admin');
         } else {
-            $this->middleware('auth:admin', ['only' => ['index', 'create', 'store', 'destroy']]);
-            $this->middleware('auth:alumno', ['only' => ['edit', 'update','rci','uploadPhoto']]);
+            $this->middleware('auth:admin', ['only' => ['index', 'create', 'store', 'destroy', 'reportesIndex']]);
+            $this->middleware('auth:alumno', ['only' => ['edit', 'update', 'rci', 'uploadPhoto']]);
         }
     }
 
@@ -192,5 +192,10 @@ class AlumnoController extends Controller
 
         return PDF::loadView('pages.alumno.rci.show', compact('cursos', 'alumno', 'semestre'))->setOption('footer-center', 'P-[page]')->stream('RCI - ' . $alumno->getId() . '.pdf');
 
+    }
+
+    public function reportesIndex(Alumno $alumno)
+    {
+        return view('pages.alumno.reportes_index', compact('alumno'));
     }
 }

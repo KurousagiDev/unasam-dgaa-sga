@@ -4,6 +4,9 @@
 @if(user()->administrador())
     @include('layout.sidebar._administrador')
 @endif
+@if(user()->roles->contains('codigo', 'consultas'))
+    @include('layout.sidebar._consultas')
+@endif
 @if (user()->esPersonalBienestar())
     <li id="ficha_index">
         <a href="{{route('ficha.index')}}">

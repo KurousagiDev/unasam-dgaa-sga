@@ -14,6 +14,8 @@ Route::group(['middleware' => ['web', 'auth:admin,alumno', 'encuesta']], functio
      * Perfil alumno
      */
     Route::resource('alumno', 'AlumnoController');
+    Route::get('alumno/{alumno}/reportes', 'AlumnoController@reportesIndex')->name('alumno.reportes');
+
 
     /**
      * Reportes académicos
