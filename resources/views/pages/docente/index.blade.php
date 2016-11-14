@@ -106,11 +106,13 @@
                                                data-original-title="Descargar"
                                                class="add-tooltip btn btn-xs btn-default btn-hover-mint btn-icon fa fa-download"></a>
                                             @if(($ficha->semestre == config('settings')->semestre) || user()->administrador())
-                                                <a href="{{route('trabajador.docente.edit', [$ficha->trabajador, $ficha])}}"
-                                                   data-original-title="Modificar"
-                                                   class="add-tooltip btn btn-default btn-hover-primary btn-xs btn-icon fa fa-edit"></a>
-                                                <button type="submit" data-original-title="Eliminar"
-                                                        class="add-tooltip btn btn-xs btn-default btn-hover-danger btn-icon fa fa-remove"></button>
+                                                @if(!user()->roles->contains('codigo', 'consultas'))
+                                                    <a href="{{route('trabajador.docente.edit', [$ficha->trabajador, $ficha])}}"
+                                                       data-original-title="Modificar"
+                                                       class="add-tooltip btn btn-default btn-hover-primary btn-xs btn-icon fa fa-edit"></a>
+                                                    <button type="submit" data-original-title="Eliminar"
+                                                            class="add-tooltip btn btn-xs btn-default btn-hover-danger btn-icon fa fa-remove"></button>
+                                                @endif
                                             @endif
                                         </div>
                                     </form>
