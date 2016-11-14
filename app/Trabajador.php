@@ -86,4 +86,19 @@ class Trabajador extends Authenticatable
     {
         return $this->Trabajador;
     }
+
+    public function condicion()
+    {
+        return $this->belongsTo(Condicion::class, 'Condicion', 'Condicion');
+    }
+
+    public function dedicacion()
+    {
+        return $this->belongsTo(Dedicacion::class, 'Dedicacion', 'Dedicacion');
+    }
+
+    public function categoria()
+    {
+        return $this->belongsTo(Categoria::class, 'Categoria', 'Categoria');
+    }
 }

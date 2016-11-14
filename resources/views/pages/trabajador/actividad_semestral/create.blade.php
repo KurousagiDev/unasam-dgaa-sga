@@ -1,0 +1,464 @@
+@extends('layout.principal')
+@section('pagetitle', 'Declaración de actividad semestral - ' . $trabajador->NombreCompleto)
+
+{{--Cabecera--}}
+@section('title')
+    <h1 class="page-header text-overflow">{{$trabajador->NombreCompleto}} - Declaración de actividad semestral</h1>
+@endsection
+{{--Content--}}
+@section('content')
+    <div class="col-md-12" id="app">
+        <div class="panel  panel-bordered-primary">
+            <div class="panel-heading">
+                <h3 class="panel-title">Declaración de actividad semestral del docente -
+                    Semestre {{config('settings')->semestre}}</h3>
+            </div>
+            <div class="panel-body">
+                <h4>I. Datos actualizados del docente</h4>
+
+                <div class="row">
+                    <table class="table table-condensed table-bordered">
+                        <thead>
+                        <tr>
+                            <th>Apellidos y Nombres Completos</th>
+                            <th>Condición</th>
+                            <th>Categoria</th>
+                            <th>Regimen de dedicación</th>
+                            <th>Regimen de dedicación</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr>
+                            <td>{{$trabajador->NombreCompleto}}</td>
+                            <td>{{$trabajador->condicion->Descripcion}}</td>
+                            <td>{{$trabajador->categoria->Descripcion}}</td>
+                            <td>{{$trabajador->dedicacion->Descripcion}}</td>
+                            <td>{{$trabajador->departamento->nombre}}</td>
+                        </tr>
+                        </tbody>
+                        <thead>
+                        <tr>
+                            <th>Dirección actual</th>
+                            <th>Teléfono</th>
+                            <th>Celular</th>
+                            <th>Fecha de nacimiento</th>
+                            <th>Fecha de ingreso a la UNASAM</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr>
+                            <td>{{$trabajador->NombreCompleto}}</td>
+                            <td>{{$trabajador->condicion->Descripcion}}</td>
+                            <td>{{$trabajador->categoria->Descripcion}}</td>
+                            <td>{{$trabajador->dedicacion->Descripcion}}</td>
+                            <td>{{$trabajador->departamento->nombre}}</td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <hr>
+                <h4>II. Distribución horaria semanal</h4>
+
+                <div class="row">
+                    <table class="table table-condensed table-bordered">
+                        <thead>
+                        <tr>
+                            <th colspan="9">1. Carga académica <span
+                                        class="text-right pull-right">AÑO Y SEMESTRE ACADEMICO: {{config('settings')->semestre}}</span>
+                            </th>
+                        </tr>
+                        <tr>
+                            <th>Cursos asignados</th>
+                            <th>Ciclo</th>
+                            <th>Facultad</th>
+                            <th>Escuela</th>
+                            <th>Creditos</th>
+                            <th>HT</th>
+                            <th>HP</th>
+                            <th>Total horas</th>
+                            <th></th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        @foreach($cursos as $key=>$curso)
+                            <tr>
+                                <td>{{$key+1}}. {{$curso->Nombre}}</td>
+
+                                <td>{{$curso->Ciclo}}</td>
+                                <td>{{$curso->escuela?($curso->escuela->facultad?$curso->escuela->facultad->nombre:'- No encontrado -'):'- No encontrado -' }}</td>
+                                <td>{{$curso->escuela?$curso->escuela->nombre:'- No encontrado -'}}</td>
+                                <td>{{$curso->NumeroCreditos}}</td>
+                                <td>{{$curso->HorasTeoria}}</td>
+                                <td>{{$curso->HorasPractica}}</td>
+                                <td>{{$curso->HorasTeoria + $curso->HorasPractica}}</td>
+                                @if($key==0)
+                                    <td rowspan="{{count($cursos)}}" class="text-center text-bold">
+                                        TOTAL HORAS SEMANAL
+                                    </td>
+                                @endif
+                            </tr>
+                        @endforeach
+                        </tbody>
+                        <tr>
+                            <td colspan="9"></td>
+                        </tr>
+                        <tbody>
+                        <tr>
+                            <td colspan="3"><b>2. Preparación de clases y evaluaciones</b><br>
+                                60% de la carga académica total
+                            </td>
+                            <td colspan="5"></td>
+                            <td class="text-center">{{$cursos->sum('HorasTeoria') + $cursos->sum('HorasPractica')}}
+                                <input type="hidden" v-model="actividad.horas_preparacion"
+                                       value="{{$cursos->sum('HorasTeoria') + $cursos->sum('HorasPractica')}}"></td>
+
+                        </tr>
+                        <tr>
+                            <td colspan="3"><b>3. Tutoría y consejería estudiantil</b><br>(02 horas/curso)</td>
+                            <td colspan="5"></td>
+                            <td class="text-center">{{count($cursos) * 2}}
+                                <input type="hidden" v-model="actividad.horas_tutoria" value="{{count($cursos) * 2}}">
+                            </td>
+                        </tr>
+                        <tr>
+                            <td colspan="3"><b>4. Investigación</b><br>(Mínimo 03 horas semanales)</td>
+                            <td colspan="5"></td>
+                            <td class="text-center mar-no pad-no">
+                                <input type="number" class="form-control text-center" value="3"
+                                       v-model="actividad.horas_investigacion" min="3" required>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td colspan="3"><b>5. Proyección Social y Extención Universitaria</b><br>(Mínimo 02 horas
+                                semanales)
+                            </td>
+                            <td colspan="5"></td>
+                            <td class="text-center mar-no pad-no">
+                                <input type="number" class="form-control text-center" value="2"
+                                       v-model="actividad.horas_proyeccion" min="0" required>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td colspan="2"><b>6. Cargos directivos</b><br>Jefe de investigación, Jefe de proyección
+                                social,
+                                Jefe de biblioteca, Jefe de laboratorio, Jefe de sección, Sec. Consejo de facultad,
+                                Dentro
+                                de producción, Otros cargos similares.
+                            </td>
+                            <td>
+                                <button class="btn btn-xs btn-mint btn-labeled fa fa-edit"
+                                        @click.prevent="editItem('#editCargosModal')">Editar
+                                </button>
+                            </td>
+                            <td colspan="5">
+                                <p v-for="cargo in cargos"> - @{{ cargo }}</p>
+                            </td>
+                            <td class="text-center mar-no pad-no">
+                                <input type="number" class="form-control text-center" value="0"
+                                       v-model="actividad.horas_cargos" min="0" required>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td colspan="2"><b>7. Comisiones Permanentes</b><br>(duración mínima un año)<br>(02 horas
+                                semanales)
+                            </td>
+                            <td>
+                                <button class="btn btn-xs btn-mint btn-labeled fa fa-edit"
+                                        @click.prevent="editItem('#editComiPermaModal')">Editar
+                                </button>
+                            </td>
+                            <td colspan="5">
+                                <p v-for="comision in comisiones_permanentes"> - @{{ comision }}</p>
+                            </td>
+                            <td class="text-center mar-no pad-no">
+                                <input type="number" class="form-control text-center" value="0"
+                                       v-model="actividad.horas_comision_permanente" min="0" required>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td colspan="2"><b>8. Comisiones Transitorias</b><br>Jurado de Tesis, Asesor de Tesis, Apoyo
+                                Adm, Asesor de prácticas pre profesionales, Organización de eventos, etc.<br>(02 horas
+                                semanales)
+                            </td>
+                            <td>
+                                <button class="btn btn-xs btn-mint btn-labeled fa fa-edit"
+                                        @click.prevent="editItem('#editComiTransiModal')">Editar
+                                </button>
+                            </td>
+                            <td colspan="5">
+                                <p v-for="comision in comisiones_transitorias"> - @{{ comision }}</p>
+                            </td>
+                            <td class="text-center mar-no pad-no">
+                                <input type="number" class="form-control text-center" value="0"
+                                       v-model="actividad.horas_comision_transitorias" min="0" required>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td colspan="2"><b>9. Producción Intelectual</b><br>Formulación y desarrollo de proyectos,
+                                Publicaciones, Otros similares.<br>(01 hora semanal)
+                            </td>
+                            <td>
+                                <button class="btn btn-xs btn-mint btn-labeled fa fa-edit"
+                                        @click.prevent="editItem('#editProduccionModal')">Editar
+                                </button>
+                            </td>
+                            <td colspan="5">
+                                <p v-for="produccion in producciones"> - @{{ produccion }}</p>
+                            </td>
+                            <td class="text-center mar-no pad-no">
+                                <input type="number" class="form-control text-center" value="0"
+                                       v-model="actividad.horas_produccion" min="0" required>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td colspan="3"><b>10. Capacitación</b><br>(Mínimo 01 hora semanal)
+                            </td>
+                            <td colspan="5"></td>
+                            <td class="text-center mar-no pad-no">
+                                <input type="number" class="form-control text-center" value="0"
+                                       v-model="actividad.horas_capacitacion" min="0" required>
+                            </td>
+                        </tr>
+                        </tbody>
+                        <tr>
+                            <th colspan="8" class="text-right">TOTAL DE HORAS SEMANALES (Mínimo 40)</th>
+                            <th class="text-center">
+                                @{{ total_horas }}
+                            </th>
+                        </tr>
+                    </table>
+                </div>
+                <hr>
+                <div class="row">
+                    <button class="pull-right btn btn-labeled btn-primary fa fa-save">Guardar</button>
+                </div>
+                <hr>
+            </div>
+        </div>
+        <div class="modal fade" id="editCargosModal" tabindex="-1" role="dialog">
+            <div class="modal-dialog" role="document">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span
+                                    aria-hidden="true">&times;</span></button>
+                        <h4 class="modal-title">6. Cargos directivos</h4>
+                    </div>
+                    <div class="modal-body">
+                        <div class="row">
+                            <div class="col-md-8">
+                                <div class="form-group">
+                                    <label for="Cargo" class="control-label">Nombre del cargo: </label>
+                                    <input type="text" class="form-control" id="Cargo" name="Cargo" v-model="cargo"
+                                           placeholder="Cargo" required>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <label>&nbsp;</label><br>
+                                <button class="btn btn-icon fa fa-plus btn-primary"
+                                        @click.prevent="addItem(cargo, cargos)"></button>
+                            </div>
+                        </div>
+                        <hr>
+                        Lista de cargos:
+                        <div class="row">
+                            <ul class="list-group">
+                                <li class="list-group-item" v-for="cargo in cargos">
+                                    <span @click.prevent="removeItem(cargo, cargos)" class="badge badge-danger">X</span>
+                                    @{{ cargo }}
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-default btn-hover-primary" data-dismiss="modal">Cerrar
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="modal fade" id="editComiPermaModal" tabindex="-1" role="dialog">
+            <div class="modal-dialog" role="document">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span
+                                    aria-hidden="true">&times;</span></button>
+                        <h4 class="modal-title">7. Comisiones permantes</h4>
+                    </div>
+                    <div class="modal-body">
+                        <div class="row">
+                            <div class="col-md-8">
+                                <div class="form-group">
+                                    <label for="Cargo" class="control-label">Nombre de la comisión: </label>
+                                    <input type="text" class="form-control" id="Comision" name="Comision"
+                                           v-model="comision_permanente"
+                                           placeholder="Comision" required>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <label>&nbsp;</label><br>
+                                <button class="btn btn-icon fa fa-plus btn-primary"
+                                        @click.prevent="addItem(comision_permanente, comisiones_permanentes)"></button>
+                            </div>
+                        </div>
+                        <hr>
+                        Lista de comisiones permanentes:
+                        <div class="row">
+                            <ul class="list-group">
+                                <li class="list-group-item" v-for="comision in comisiones_permanentes">
+                                    <span @click.prevent="removeItem(comision, comisiones_permanentes)"
+                                          class="badge badge-danger">X</span>
+                                    @{{ comision }}
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-default btn-hover-primary" data-dismiss="modal">Cerrar
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="modal fade" id="editComiTransiModal" tabindex="-1" role="dialog">
+            <div class="modal-dialog" role="document">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span
+                                    aria-hidden="true">&times;</span></button>
+                        <h4 class="modal-title">8. Comisiones transitorias</h4>
+                    </div>
+                    <div class="modal-body">
+                        <div class="row">
+                            <div class="col-md-8">
+                                <div class="form-group">
+                                    <label for="Cargo" class="control-label">Nombre de la comisión: </label>
+                                    <input type="text" class="form-control" id="Comision1" name="Comision1"
+                                           v-model="comision_transitoria"
+                                           placeholder="Comision" required>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <label>&nbsp;</label><br>
+                                <button class="btn btn-icon fa fa-plus btn-primary"
+                                        @click.prevent="addItem(comision_transitoria, comisiones_transitorias)"></button>
+                            </div>
+                        </div>
+                        <hr>
+                        Lista de comisiones transitorias:
+                        <div class="row">
+                            <ul class="list-group">
+                                <li class="list-group-item" v-for="comision in comisiones_transitorias">
+                                    <span @click.prevent="removeItem(comision, comisiones_transitorias)"
+                                          class="badge badge-danger">X</span>
+                                    @{{ comision }}
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-default btn-hover-primary" data-dismiss="modal">Cerrar
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="modal fade" id="editProduccionModal" tabindex="-1" role="dialog">
+            <div class="modal-dialog" role="document">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span
+                                    aria-hidden="true">&times;</span></button>
+                        <h4 class="modal-title">9. Producción Intelectual</h4>
+                    </div>
+                    <div class="modal-body">
+                        <div class="row">
+                            <div class="col-md-8">
+                                <div class="form-group">
+                                    <label for="Cargo" class="control-label">Nombre de la producción
+                                        intelectual: </label>
+                                    <input type="text" class="form-control" id="Produccion" name="Produccion"
+                                           v-model="produccion"
+                                           placeholder="Produccion" required>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <label>&nbsp;</label><br>
+                                <button class="btn btn-icon fa fa-plus btn-primary"
+                                        @click.prevent="addItem(produccion, producciones)"></button>
+                            </div>
+                        </div>
+                        <hr>
+                        Lista de producciones:
+                        <div class="row">
+                            <ul class="list-group">
+                                <li class="list-group-item" v-for="produccion in producciones">
+                                    <span @click.prevent="removeItem(produccion, producciones)"
+                                          class="badge badge-danger">X</span>
+                                    @{{ produccion }}
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-default btn-hover-primary" data-dismiss="modal">Cerrar
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+@endsection
+{{--Custom Imports--}}
+@section('css')
+    <style>
+        td, th, table, thead, tbody {
+            border-color: #7f7f7f !important;
+            vertical-align: middle !important;
+        }
+
+        th {
+            border-top-width: 3px !important;
+        }
+    </style>
+@endsection
+@section('js')
+    <script>
+        new Vue({
+            el: "#app",
+            data: {
+                actividad: {},
+                cargo: '',
+                cargos: [],
+                comisiones_permanentes: [],
+                comision_permanente: '',
+                comisiones_transitorias: [],
+                comision_transitoria: '',
+                producciones: [],
+                produccion: ''
+            },
+            methods: {
+                editItem: function (item) {
+                    $(item).modal('toggle');
+                },
+                addItem: function (item, stack) {
+                    if (item.length > 0) {
+                        stack.push(item);
+                    }
+                },
+                removeItem: function (item, stack) {
+                    stack.$remove(item);
+                }
+            },
+            computed: {
+                total_horas: function () {
+                    sum = 0;
+                    for (var i in this.actividad) {
+                        sum = parseInt(this.actividad[i]) + sum;
+                    }
+                    return sum;
+                }
+            }
+        });
+    </script>
+@endsection

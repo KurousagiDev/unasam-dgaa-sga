@@ -159,6 +159,100 @@ class ReporteAlumnoController extends Controller
             ->stream('Boleta de notas - ' . $alumno->id);
     }
 
+    public function  boletaNotas(Alumno $alumno, Semestre $semestre)
+    {
+        $detalle = $this->boletaDeNotasDetalle('01', $alumno->Escuela, $semestre->Semestre, $alumno->getId());
+        return PDF::loadView('pages.alumno.boleta_notas.show', compact('detalle', 'alumno', 'semestre'))->stream('Boleta de notas - ' . $alumno->id . ' - ' . $semestre->Semestre . '.pdf');
+    }
+
+    public function consolidado_notas(Alumno $alumno, Semestre $semestre, Request $request)
+    {
+
+        $tipo = !$request->has('tipo') ? 'historico' : $request->get('tipo');
+
+        $table = "";
+        $cursos = DB::connection('sqlsrv')->select('spIT_CAreporteintegralzetnewzet ?,?,?,?,?,?,?,?', array($alumno->getId(), $alumno->Escuela, $alumno->Curricula, $semestre->Semestre, 'B', 'I', '', $tipo == 'historico' ? 'N' : 'S'));
+        $totalCreditos = 0;
+        $totalCreditosAprobados = 0;
+        $totalCreditosSemestre = 0;
+        $totalCreditosSemestreAprobados = 0;
+        $totalSemestre = 0;
+        $totalPromedio = 0;
+        $contador = 0;
+        $semestre_index = '';
+        if (!is_null($cursos)) {
+            foreach ($cursos as $key => $curso) {
+                $contador++;
+                $totalPromedio += $curso->numerocreditos * $curso->promedio;
+                $totalCreditos += $curso->numerocreditos;
+                if ($curso->promedio >= 11) {
+                    $totalCreditosAprobados += $curso->numerocreditos;
+                }
+                if ($contador == 1) {
+                    $semestre_index = $curso->semestre;
+                    $table .= "<tr style='page-break-inside: avoid'><td colspan='6'>" . $curso->semestre . "</td></tr>";
+                }
+                if ($contador >= 2 and $semestre_index != $curso->semestre) {
+                    $semestre_index = $curso->semestre;
+                    //crearmos el pie de la tabla
+                    $table .= "<tr class='border-top-bottom'>";
+                    $table .= "<td colspan='6'>
+                                        <b>Total Cred: $totalCreditosSemestre</b>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                                        <b>Total Cred. Aprob: $totalCreditosSemestreAprobados</b>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                                        <b>Pomedio Aprob: " . ($totalCreditosSemestre == 0 ? 0 : round($totalSemestre / $totalCreditosSemestre, 2)) . "</b>
+                                    </td>";
+                    $table .= "</tr>";
+                    $table .= "<tr style='page-break-inside: avoid'><td colspan='6'>" . $curso->semestre . "</td></tr>";
+
+                    $totalSemestre = $curso->numerocreditos * $curso->promedio;
+                    $totalCreditosSemestre = $curso->numerocreditos;
+                    if ($curso->promedio >= 11) {
+                        $totalCreditosSemestreAprobados = $curso->numerocreditos;
+                    }
+                } else {
+                    $totalCreditosSemestre += $curso->numerocreditos;
+                    $totalSemestre += $curso->numerocreditos * $curso->promedio;
+                    if ($curso->promedio >= 11) {
+                        $totalCreditosSemestreAprobados += $curso->numerocreditos;
+                    }
+                }
+                $table .= "<tr style='page-break-inside: avoid'>";
+                $table .= "<td></td>";
+                $table .= "<td>$curso->curriculax &nbsp; $curso->codigo</td>";
+                $table .= "<td class='centerText'>$curso->tipocurso</td>";
+                $table .= "<td>" . utf8_encode($curso->nombre) . "</td>";
+                $table .= "<td class='centerText'>$curso->numerocreditos</td>";
+                $table .= "<td class='centerText'>$curso->promedio</td>";
+                $table .= "</tr>";
+            }
+        }
+        //esta parte es para sacer el pie de table del ultimo semestre
+        $table .= "<tr class='border-top-bottom'>";
+        $table .= "<td colspan='6'>
+                            <b>Total Cred: $totalCreditosSemestre</b>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                            <b>Total Cred. Aprob: $totalCreditosSemestreAprobados</b>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                            <b>Pomedio Aprob: " . ($totalCreditosSemestre == 0 ? 0 : round($totalSemestre / $totalCreditosSemestre, 2)) . "</b>
+                        </td>";
+        $table .= "</tr>";
+        //los totales
+        $table .= "<tr style='page-break-inside: avoid'>
+                            <td colspan='3'><b>Total de Créditos: </b></td>
+                            <td colspan='3'><b>$totalCreditos</b></td>
+                        </tr>";
+        $table .= "<tr style='page-break-inside: avoid'>
+                    <td colspan='3'><b>Total de Créditos Aprobados: </b></td>
+                    <td colspan='3'><b>$totalCreditosAprobados</b></td>
+                </tr>";
+        $table .= "<tr style='page-break-inside: avoid'>
+                    <td colspan='3'><b>Promedio Ponderado: </b></td>
+                    <td colspan='3'><b>" . ($totalCreditos == 0 ? 0 : round($totalPromedio / $totalCreditos, 2)) . "</b></td>
+                </tr>";
+
+        $tipo == 'aprobados' ? 'Aprobados' : 'Histórico';
+        return PDF::loadView('pages.alumno.consolidado_notas.show', compact('table', 'alumno', 'semestre', 'tipo'))
+            ->stream('Consolidado de Notas ' . ($tipo) . ' - ' . $alumno->getId() . '.pdf');
+    }
+
     public function getNotas($alumno, $variables, $notas_bd, $curso = '')
     {
         $notas = [];
@@ -201,12 +295,74 @@ class ReporteAlumnoController extends Controller
         }
         return $notas;
     }
+
+    private function boletaDeNotasDetalle($sede, $escuela, $semestre, $alumno)
+    {
+
+        $cursos = DB::connection('sqlsrv')->select("spIT_CAFichaMatriculaImpresion ?,?,?,?,?", array($sede, $escuela, $semestre, 'I', $alumno));
+        $dni = '';
+        $facultad = '';
+        $cant = count($cursos);
+        if (!is_null($cursos) and $cant > 0) {
+            $dni = $cursos[0]->dni;
+            $facultad = $cursos[0]->nombrefacultad;
+        }
+
+        $table = "<table style='width:100%' class='table table-bordered table-condensed'>
+                <tr style='page-break-inside: avoid'>
+                    <th style='width:10%'>Código</th>
+                    <th style='width:6%'>Grupo</th>
+                    <th>Nombre del Curso</th>
+                    <th style='width:10%'>Créditos</th>
+                    <th style='width:10%'>Promedio</th>
+                </tr>";
+
+        $totalCreditos = 0;
+        $creditosAprobados = 0;
+        $notas = 0;
+        $total = 0;
+
+        if ($cant > 0) {
+            foreach ($cursos as $curso) {
+                $totalCreditos += $curso->numerocreditos;
+                $notas += $curso->promedio * $curso->numerocreditos;
+                if ($curso->promedio >= 11)
+                    $creditosAprobados += $curso->numerocreditos;
+
+                $table .= "<tr style='page-break-inside: avoid'>";
+                $table .= "<td>" . $curso->curricula . '&nbsp;' . $curso->curso . "</td>";
+                $table .= "<td>" . $curso->seccion . "</td>";
+                $table .= "<td style='text-align:left'>" . $curso->nombre . "</td>";
+                $table .= "<td>" . $curso->numerocreditos . "</td>";
+                $table .= "<td>" . $curso->promedio . "</td>";
+                $table .= "</tr>";
+            }
+        }
+        $table .= "<tr class='bold'>";
+        $table .= "<td colspan='2'></td>";
+        $table .= "<td colspan='2' style='text-align: right'>Promedio Semestre: </td>";
+        $table .= "<td colspan='2'>" . ($totalCreditos != 0 ? round($notas / $totalCreditos, 2) : 0) . "</td>";
+        $table .= "</tr>";
+        $table .= "<tr class='bold'>";
+        $table .= "<td colspan='2'></td>";
+        $table .= "<td colspan='2' style='text-align: right'>Créditos Aprobados: </td>";
+        $table .= "<td colspan='2'>" . $creditosAprobados . "</td>";
+        $table .= "</tr>";
+        $table .= "<tr class='bold'>";
+        $table .= "<td colspan='2'></td>";
+        $table .= "<td colspan='2' style='text-align: right'>Total Créditos: </td>";
+        $table .= "<td colspan='2'>" . $totalCreditos . "</td>";
+        $table .= "</tr>";
+
+        $table .= "</table>";
+
+
+        return array('facultad' => $facultad, 'dni' => $dni, 'table' => $table);
+    }
 }
 
 /**
  * TODO
  *
- * Ficha del estudiante Titulo: Ficha de Datos Informativos del Estudiante
- * DIR Escuela, Decanos, Deir de departamento
- * 1 creidot 1 teoria y 1 credito = 2 practica
+ * Boleta de Notas Detalle -> Cambiar a vista
  */

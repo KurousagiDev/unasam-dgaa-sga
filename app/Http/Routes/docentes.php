@@ -14,6 +14,9 @@
  */
 Route::group(['middleware' => ['auth:admin,docente']], function () {
     Route::resource('trabajador.docente', 'TrabajadorDocenteController');
+    Route::resource('trabajador.actividad_semestral', 'ActividadSemestralController');
+    Route::get('trabajador/{trabajador}/horario/{semestre}', 'ReporteDocenteController@horario')->name('trabajador.horario.show');
+    Route::get('trabajador/{trabajador}/carga/{semestre}', 'ReporteDocenteController@carga')->name('trabajador.carga.show');
 });
 
 /**
@@ -52,8 +55,6 @@ Route::group(['middleware' => ['auth:admin,docente', 'fichadocente']], function 
     Route::resource('sustitorio', 'SustitutorioController');
     Route::resource('nota', 'NotaController');
     Route::resource('trabajador.nota', 'TrabajadorNotaController');
-
-
 
 
 });

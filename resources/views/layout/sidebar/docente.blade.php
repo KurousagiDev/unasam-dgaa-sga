@@ -61,6 +61,22 @@
            </span>
     </a>
 </li>
+<li id="trabajador_horario">
+    <a href="{{route('trabajador.horario.show', [user(), config('settings')->semestre])}}">
+        <i class="fa fa-calendar"></i>
+           <span class="menu-title">
+              <strong>Horarios</strong>
+           </span>
+    </a>
+</li>
+<li id="trabajador_horario">
+    <a href="{{route('trabajador.carga.show', [user(), config('settings')->semestre])}}">
+        <i class="fa fa-list"></i>
+           <span class="menu-title">
+              <strong>Carga académica</strong>
+           </span>
+    </a>
+</li>
 <li id="manual_show">
     <a href="{{route('manual.show')}}">
         <i class="fa fa-book"></i>

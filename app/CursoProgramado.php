@@ -25,7 +25,7 @@ class CursoProgramado extends Model
 
     public function datoscurso()
     {
-        return $this->hasOne(\App\Curso::class, 'Curso', 'Curso')
+        return $this->hasOne(Curso::class, 'Curso', 'Curso')
             ->where('Escuela', $this->Escuela)
             ->where('Curricula', $this->Curricula);
     }

@@ -61,8 +61,8 @@
                         <tbody>
                         @foreach($horario['cabecera'] as $key=>$cabecera)
                             <tr>
-                                <td style="background:{{$cabecera->codigo }};border-color: #7f7f7f">{{$key +1 }}</td>
-                                <td style="background:{{$cabecera->codigo }};border-color: #7f7f7f"></td>
+                                <td style="background:{{$cabecera->codigo }}">{{$key +1 }}</td>
+                                <td style="background:{{$cabecera->codigo }}"></td>
                                 <td style="border-color: #7f7f7f">{{$cabecera->curso }}</td>
                                 <td style="border-color: #7f7f7f">{{utf8_encode($cabecera->nombrecurso) }}</td>
                                 <td style="border-color: #7f7f7f">{{utf8_encode($cabecera->nombrecompleto) }}</td>
@@ -91,21 +91,21 @@
                         @foreach($horario['cuerpo'] as $key=>$cuerpo)
                             <tr>
                                 <td width="12.5%" class="text-center"
-                                    style="background: {{substr($cuerpo->horario,0,7)}};border-color: #7f7f7f">{{$cuerpo->horario}}</td>
+                                    style="background: {{substr($cuerpo->horario,0,7)}}">{{$cuerpo->horario}}</td>
                                 <td width="12.5%" class="text-center"
-                                    style="background: {{substr($cuerpo->lunes,0,7)}};border-color: #7f7f7f">{{substr($cuerpo->lunes,7) }}</td>
+                                    style="background: {{substr($cuerpo->lunes,0,7)}}">{{substr($cuerpo->lunes,7) }}</td>
                                 <td width="12.5%" class="text-center"
-                                    style="background: {{substr($cuerpo->martes,0,7)}};border-color: #7f7f7f">{{substr($cuerpo->martes,7) }}</td>
+                                    style="background: {{substr($cuerpo->martes,0,7)}}">{{substr($cuerpo->martes,7) }}</td>
                                 <td width="12.5%" class="text-center"
-                                    style="background: {{substr($cuerpo->miercoles,0,7)}};border-color: #7f7f7f">{{substr($cuerpo->miercoles,7) }}</td>
+                                    style="background: {{substr($cuerpo->miercoles,0,7)}}">{{substr($cuerpo->miercoles,7) }}</td>
                                 <td width="12.5%" class="text-center"
-                                    style="background: {{substr($cuerpo->jueves,0,7)}};border-color: #7f7f7f">{{substr($cuerpo->jueves,7) }}</td>
+                                    style="background: {{substr($cuerpo->jueves,0,7)}}">{{substr($cuerpo->jueves,7) }}</td>
                                 <td width="12.5%" class="text-center"
-                                    style="background: {{substr($cuerpo->viernes,0,7)}};border-color: #7f7f7f">{{substr($cuerpo->viernes,7) }}</td>
+                                    style="background: {{substr($cuerpo->viernes,0,7)}}">{{substr($cuerpo->viernes,7) }}</td>
                                 <td width="12.5%" class="text-center"
-                                    style="background: {{substr($cuerpo->sabado,0,7)}};border-color: #7f7f7f">{{substr($cuerpo->sabado,7) }}</td>
+                                    style="background: {{substr($cuerpo->sabado,0,7)}}">{{substr($cuerpo->sabado,7) }}</td>
                                 <td width="12.5%" class="text-center"
-                                    style="background: {{substr($cuerpo->domingo,0,7)}};border-color: #7f7f7f">{{substr($cuerpo->domingo,7) }}</td>
+                                    style="background: {{substr($cuerpo->domingo,0,7)}}">{{substr($cuerpo->domingo,7) }}</td>
                             </tr>
                         @endforeach
                         </tbody>
@@ -115,4 +115,11 @@
         @endforeach
 
     </div>
+@endsection
+@section('css')
+    <style>
+        td {
+            border-color: #7f7f7f !important;
+        }
+    </style>
 @endsection

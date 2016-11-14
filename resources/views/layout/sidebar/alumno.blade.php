@@ -26,15 +26,22 @@
         <li>
             <a href="{{route('alumno.matricula.show', [user()->id, config('settings')->semestre])}}">Ficha
                 de Matricula</a></li>
-        <li><a href="{{route('alumno.nota.index', user())}}">Boletas de Notas</a></li>
-        {{--   <li>
-               <a href="#">Consolidado de Notas<i class="arrow"></i></a>
-               <ul class="collapse" aria-expanded="false">
-                   <li><a href="#">Cursos aprobados</a></li>
-                   <li><a href="#">Histórico</a></li>
-               </ul>
-           </li>
-           <li><a href="">Record Integral</a></li>--}}
+        <li><a href="{{route('alumno.nota.index', user())}}">Avance de Notas</a></li>
+        <li>
+            <a href="#">Consolidado de Notas<i class="arrow"></i></a>
+            <ul class="collapse" aria-expanded="false">
+                <li>
+                    <a href="{{route('alumno.consolidado_notas.show', [user()->getId(), config('settings')->semestre, 'tipo' => 'aprobados'])}}">
+                        Cursos aprobados
+                    </a>
+                </li>
+                <li>
+                    <a href="{{route('alumno.consolidado_notas.show', [user()->getId(), config('settings')->semestre, 'tipo' => 'historico'])}}">Histórico</a>
+                </li>
+            </ul>
+        </li>
+        <li><a href="{{route('alumno.boleta_notas.show', [user()->getId(), config('settings')->semestre])}}">Boleta de
+                notas general</a></li>
         <li>
             <a href="{{route('alumno.rci.show', user())}}">RCI</a>
         </li>
@@ -43,7 +50,6 @@
 
 {{--Procesos--}}
 <li class="list-divider"></li>
-
 
 
 <li class="list-header">Documentos</li>

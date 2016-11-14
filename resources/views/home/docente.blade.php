@@ -61,3 +61,20 @@
         </div>
     </div>
 @endif
+
+<div class="col-md-6 col-lg-6">
+    <div class="panel media pad-all">
+        <div class="media-left">
+            <a href="{{route('trabajador.actividad_semestral.create', user())}}">
+                  <span class="icon-wrap icon-wrap-sm icon-bar bg-success">
+                      <i class="fa fa-edit fa-2x"></i>
+                  </span>
+            </a>
+        </div>
+        <div class="media-body">
+            <p class="text-2x mar-no text-thin">
+                Declaración de actividad Semestral
+            </p>
+        </div>
+    </div>
+</div>
