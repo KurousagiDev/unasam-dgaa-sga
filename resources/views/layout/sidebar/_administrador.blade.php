@@ -131,7 +131,7 @@
 <li class="list-divider"></li>
 <li class="list-header">Autenticación y Seguridad</li>
 {{--Usuarios--}}
-@include('layout.sidebar._sidebar_item', ['id' => 'user_index', 'url' => route('user.index'), 'icon' => 'fa fa-group', 'text' => 'Usuarios', 'is_title' => true])
+@include('layout.sidebar._sidebar_item', ['id' => 'user_index', 'url' => route('user.create'), 'icon' => 'fa fa-group', 'text' => 'Usuarios', 'is_title' => true])
 {{--Roles--}}
 @include('layout.sidebar._sidebar_item', ['id' => 'role_index', 'url' => route('rol.index'), 'icon' => 'ti-id-badge', 'text' => 'Roles', 'is_title' => true])
 {{--Permisos--}}
