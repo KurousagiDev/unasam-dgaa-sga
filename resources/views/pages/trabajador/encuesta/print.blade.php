@@ -30,14 +30,14 @@
             </div>
         </div>
         <div class="row">
-            <div class="col-xs-8">
+            <div class="col-xs-12">
                 <h3>{{$datos_curso->Nombre}}
                     <small>{{$datos_curso->escuela->nombre}}</small>
                 </h3>
             </div>
         </div>
         <div class="row">
-            <div class="col-xs-4">
+            <div class="col-xs-12">
                 <p>
                     <strong>Departamento Académico: </strong>{{$trabajador->departamento->nombre}}
                 </p>
