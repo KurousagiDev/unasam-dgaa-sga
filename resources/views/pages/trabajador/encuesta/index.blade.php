@@ -45,6 +45,7 @@
                                 <td class="text-center">
                                     <form action="./" method="POST" style="display: inline">
                                         {{csrf_field()}}
+
                                         <button type="submit" class="btn btn-mint btn-xs"
                                                 value="{{json_encode($curso)}}" name="curso">Ver detalles
                                         </button>

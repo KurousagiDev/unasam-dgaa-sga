@@ -38,7 +38,9 @@ class ReporteDocenteController extends Controller
         $cursos = DB::connection('sqlsrv')->select('spIT_CAEncuestaReporte ?,?,?,?,?,?,?,?,?,?,?,?,?', [
             $semestre->Semestre, '01', '20', '', '', '', $trabajador->Trabajador, '', '', '', '', 'A', 'Y'
         ]);
-
+        array_map(function($curso){
+            return $curso->nombrecurso = utf8_encode($curso->nombrecurso);
+        }, $cursos);
         return view('pages.trabajador.encuesta.index', compact('cursos', 'semestre', 'trabajador'));
     }
 
