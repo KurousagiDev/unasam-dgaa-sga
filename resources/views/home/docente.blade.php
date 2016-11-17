@@ -78,3 +78,20 @@
         </div>
     </div>
 </div>
+
+<div class="col-md-6 col-lg-6">
+    <div class="panel media pad-all">
+        <div class="media-left">
+            <a href="{{route('trabajador.encuesta.index', [user(), config('settings')->semestre])}}">
+                  <span class="icon-wrap icon-wrap-sm icon-bar bg-danger">
+                      <i class="fa fa-list fa-2x"></i>
+                  </span>
+            </a>
+        </div>
+        <div class="media-body">
+            <p class="text-2x mar-no text-thin">
+                Resultados de mis encuestas
+            </p>
+        </div>
+    </div>
+</div>
