@@ -17,9 +17,9 @@
         <hr>
         <div class="row">
             <div class="col-xs-8">
-                <h1>Reporte de Encuesta docente
+                <h2>Reporte de Encuesta docente
                     <small>{{$curso->semestre}}</small>
-                </h1>
+                </h2>
             </div>
             <div class="col-xs-4 pull-right">
                 <div class="text-right">
