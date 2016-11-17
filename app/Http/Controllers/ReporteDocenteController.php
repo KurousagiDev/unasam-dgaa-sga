@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Curso;
 use App\Models\Maestros\Semestre;
 use App\Trabajador;
 use PDF;
@@ -30,5 +31,32 @@ class ReporteDocenteController extends Controller
     public function reportes(Trabajador $trabajador)
     {
         return view('pages.trabajador.reportes_index', compact('trabajador'));
+    }
+
+    public function encuestaIndex(Trabajador $trabajador, Semestre $semestre)
+    {
+        $cursos = DB::connection('sqlsrv')->select('spIT_CAEncuestaReporte ?,?,?,?,?,?,?,?,?,?,?,?,?', [
+            $semestre->Semestre, '01', '20', '', '', '', $trabajador->Trabajador, '', '', '', '', 'A', 'Y'
+        ]);
+
+        return view('pages.trabajador.encuesta.index', compact('cursos', 'semestre', 'trabajador'));
+    }
+
+    public function encuestaShow(Trabajador $trabajador, Request $request)
+    {
+        $curso = json_decode($request->get('curso'));
+
+        $resultados = DB::connection('sqlsrv')->select('spIT_CAEncuestaReporte ?,?,?,?,?,?,?,?,?,?,?,?,?', [
+            $curso->semestre, $curso->sede, $curso->escuela, $curso->curricula, $curso->curso, $curso->seccion,
+            $trabajador->Trabajador, '', '', '', '', 'F', 'C'
+        ]);
+
+        $datos_curso = Curso::where('Curso', $curso->curso)->where('Curricula', $curso->curricula)->where('Escuela', $curso->escuela)->firstOrFail();
+
+        if ($request->has('pdf')) {
+            return PDF::loadView('pages.trabajador.encuesta.print', compact('resultados', 'curso', 'trabajador', 'datos_curso'))
+                ->stream('Resultados encuesta - ' . $curso->semestre . ' - ' . $datos_curso->Nombre . '.pdf');
+        }
+        return view('pages.trabajador.encuesta.show', compact('resultados', 'curso', 'trabajador', 'datos_curso'));
     }
 }
