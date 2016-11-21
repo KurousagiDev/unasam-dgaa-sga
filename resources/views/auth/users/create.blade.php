@@ -85,7 +85,8 @@
 
                         </div>
                     </div>
-                    <button type="submit">SUBMIT</button>
+                    <hr>
+                    <button type="submit" class="btn btn-primary btn-labeled fa fa-save">Guardar</button>
                 </form>
             </div>
         </div>
