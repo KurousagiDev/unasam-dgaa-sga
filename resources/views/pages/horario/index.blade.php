@@ -62,7 +62,7 @@
     </div>
 
 @endsection
-@section('containerclass','aside-bright  aside-in'')
+@section('containerclass','aside-bright  aside-in')
 @section('aside')
     <p class="pad-hor mar-top text-semibold text-main">
         <span class="pull-right badge badge-warning">{{$escuelas->count()}}</span>Escuelas
