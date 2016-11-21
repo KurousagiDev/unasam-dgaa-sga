@@ -15,4 +15,15 @@ class Facultad extends Model
     {
         return $this->hasMany(Escuela::class);
     }
+
+
+    public function numero_alumnos()
+    {
+        $rendimientos = Rendimiento::whereIn('Escuela', $this->escuelas()->pluck('id')->toArray())
+            ->where('Semestre', config('settings')->semestre)
+            ->select('Alumno')->distinct()->get()->count();
+        // $alumnos = Alumno::whereIn('Alumno', $rendimientos->pluck('Alumno')->toArray())->get();
+
+        return $rendimientos;
+    }
 }
