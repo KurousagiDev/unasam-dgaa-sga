@@ -21,8 +21,8 @@
                                style="font-size: 12px">
                             <thead>
                             <tr>
-                                <th>Facultad</th>
                                 <th>Abreviación</th>
+                                <th>Facultad</th>
                                 <th>N° matriculados</th>
                             </tr>
                             </thead>
