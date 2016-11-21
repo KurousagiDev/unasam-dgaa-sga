@@ -72,6 +72,8 @@
         <i class="arrow"></i>
     </a>
     <ul class="collapse">
+        {{--Escuelas--}}
+        @include('layout.sidebar._sidebar_item', ['id' => 'escuela_index', 'url' => route('escuela.index'), 'text' => 'Índice', 'is_title' => false])
         {{--Plan Curricular--}}
         @include('layout.sidebar._sidebar_item', ['id' => 'plan_index', 'url' => route('escuela.plancurricular.index', user()->escuelas->first()), 'text' => 'Plan curricular', 'is_title' => false])
         {{--Horarios--}}
@@ -85,10 +87,8 @@
         <i class="arrow"></i>
     </a>
     <ul class="collapse">
-        {{--Plan Curricular--}}
-        @include('layout.sidebar._sidebar_item', ['id' => 'plan_index', 'url' => route('escuela.plancurricular.index', user()->escuelas->first()), 'text' => 'Plan curricular', 'is_title' => false])
-        {{--Horarios--}}
-        @include('layout.sidebar._sidebar_item', ['id' => 'horario_index', 'url' => route('escuela.horario.index', user()->escuelas->first()), 'text' => 'Horarios', 'is_title' => false])
+        {{--Facultades--}}
+        @include('layout.sidebar._sidebar_item', ['id' => 'facultad_index', 'url' => route('facultad.index'), 'text' => 'Índice', 'is_title' => false])
     </ul>
 </li>
 <li>
@@ -99,9 +99,7 @@
     </a>
     <ul class="collapse">
         {{--Plan Curricular--}}
-        @include('layout.sidebar._sidebar_item', ['id' => 'plan_index', 'url' => route('escuela.plancurricular.index', user()->escuelas->first()), 'text' => 'Plan curricular', 'is_title' => false])
-        {{--Horarios--}}
-        @include('layout.sidebar._sidebar_item', ['id' => 'horario_index', 'url' => route('escuela.horario.index', user()->escuelas->first()), 'text' => 'Horarios', 'is_title' => false])
+        @include('layout.sidebar._sidebar_item', ['id' => 'departamento_index', 'url' => route('facultad.index'), 'text' => 'Índice', 'is_title' => false])
     </ul>
 </li>
 
