@@ -109,7 +109,7 @@ Route::group(['middleware' => ['web', 'auth:admin']], function () {
 
 Route::delete('semestres', 'Maestros\SemestreController@delete');
 Route::resource('semestres', 'Maestros\SemestreController');
-Route::resource('escuelas', 'EscuelaController');
+Route::resource('escuela', 'EscuelaController');
 
 Route::group(['middleware' => ['web', 'auth:admin']], function () {
     Route::get('test', 'TestController@test');
