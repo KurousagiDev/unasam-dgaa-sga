@@ -113,15 +113,19 @@ class FotoController extends Controller
 
         foreach ($fotos as $foto) {
             $codigo = str_replace(".", "", $foto->alumno_id);
+
+
             $codigo = sprintf("%010d", $codigo);
 
             $nombre = '033_' . str_replace(".", "", $codigo);
+
             $nombre = $nombre . $foto->alumno->Dni;
+          //  dd($nombre);
             $escuela = $foto->alumno ? ($foto->alumno->escuela ? $foto->alumno->escuela->nombre : 'Sin escuela') : 'Sin Alumno';
             $escuela = strtoupper(str_replace(":", "-", $escuela));
 
             try {
-                $storage->copy($foto->alumno_id . '.jpg', 'new/' . $escuela . '/' . $nombre . '.jpg');
+                $storage->copy($foto->alumno_id . '.jpg', 'new/' . $nombre . '.jpg');
             } catch (Exception $e) {
 
             }
