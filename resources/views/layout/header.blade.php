@@ -104,7 +104,7 @@
                             </li>
                             <li>
                                 <a href="#">
-                                    <i class="fa fa-lock fa-fw fa-lg"></i> Proteger Sesión
+                                    <i class="fa fa-lock fa-fw fa-lg"></i> Proteger
                                 </a>
                             </li>
                         </ul>
@@ -112,7 +112,7 @@
                         {{--Footer--}}
                         <div class="pad-all text-right">
                             <a href="{{url('logout')}}" class="btn btn-primary">
-                                <i class="fa fa-sign-out fa-fw"></i> Cerrar Sesión
+                                <i class="fa fa-sign-out fa-fw"></i> Salir
                             </a>
                         </div>
                     </div>
