@@ -89,6 +89,9 @@
     <ul class="collapse">
         {{--Facultades--}}
         @include('layout.sidebar._sidebar_item', ['id' => 'facultad_index', 'url' => route('facultad.index'), 'text' => 'Índice', 'is_title' => false])
+        {{--Resoluciones--}}
+        @include('layout.sidebar._sidebar_item', ['id' => 'resolucion_index', 'url' => route('resolucion.index'), 'text' => 'Resoluciones', 'is_title' => false])
+
     </ul>
 </li>
 <li>
