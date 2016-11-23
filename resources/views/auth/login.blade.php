@@ -86,23 +86,28 @@
                 </div>
 
                 <hr v-if="mostrar_mision">
-                <p v-if="mostrar_mision">
-                    Programar, organizar y evaluar los currículos de las carreras profesionales en coordinación con el
-                    ViceRectorado Académico y las Facultades.
+                <h5 v-if="mostrar_mision">Misión OGE: </h5>
+                <ul v-if="mostrar_mision">
 
-                    Proponer directivas para mejorar el desarrollo de las actividades académicas acordes con el
-                    Reglamento General de Estudios y el Sistema Integrado de Gestión Académica (SIGA).
-
-                    Programar y evaluar el calendario académico y los horarios de clases en coordinación con las
-                    Facultades.
-
-                    Programar, organizar y controlar la matrícula de todos los alumnos de la Universidad, en
-                    coordinación con las Facultades y la Comisión de Admisión.
-
-                    Organizar el proceso de generación y asignación del código de los alumnos, docentes y cursos de la
-                    Universidad.
-                </p>
-
+                    <li>Programar, organizar y evaluar los currículos de las carreras profesionales en coordinación con
+                        el
+                        ViceRectorado Académico y las Facultades.
+                    </li>
+                    <li>Proponer directivas para mejorar el desarrollo de las actividades académicas acordes con el
+                        Reglamento General de Estudios y el Sistema Integrado de Gestión Académica (SIGA).
+                    </li>
+                    <li>
+                        Programar y evaluar el calendario académico y los horarios de clases en coordinación con las
+                        Facultades.
+                    </li>
+                    <li>Programar, organizar y controlar la matrícula de todos los alumnos de la Universidad, en
+                        coordinación con las Facultades y la Comisión de Admisión.
+                    </li>
+                    <li>Organizar el proceso de generación y asignación del código de los alumnos, docentes y cursos de
+                        la
+                        Universidad.
+                    </li>
+                </ul>
             </div>
         </div>
     </div>
