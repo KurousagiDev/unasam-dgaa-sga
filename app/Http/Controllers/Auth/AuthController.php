@@ -33,7 +33,7 @@ class AuthController extends Controller
     public function showLoginForm()
     {
         $semestres = Semestre::where('Semestre', '>=', '2005-1')->orderBy('Semestre', 'Desc')->get();
-        return view('auth.login')->withEscuelas(Escuela::all());
+        return view('auth.login', compact('semestres'))->withEscuelas(Escuela::all());
     }
 
     /**
