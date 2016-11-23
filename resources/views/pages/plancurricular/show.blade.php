@@ -23,7 +23,7 @@
                 <div class="text-right">
                     {{Carbon::now()}}
                     <br>
-                    {{user()->getId()}}
+                    {{user()?user()->getId():'Invitado'}}
                 </div>
             </div>
         </div>

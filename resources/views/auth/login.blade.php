@@ -65,18 +65,24 @@
 
                     <a class="list-group-item list-item-sm" href="{{route('facultad.index')}}">Alumnos por facultad</a>
                     <a class="list-group-item list-item-sm" v-on:click="mostrarEscuelas()"
+                       :class="{'active' : mostrar_escuelas}"
                        href="#">Planes curriculares</a>
                 </div>
 
-                <hr>
+                <hr v-if="mostrar_escuelas">
                 <h5 v-if="mostrar_escuelas">Escuelas</h5>
 
-                <div class="list-group" v-if="mostrar_escuelas">
-                    @foreach($escuelas as $escuela)
-                        <a class="list-group-item list-item-sm"
-                           href="{{route('escuela.plancurricular.index', [$escuela, $escuela->curriculas()->where('Vigente', '1')->where('antiguo', '0')->first()->Curricula])}}">{{$escuela->nombre}}</a>
-                    @endforeach
+                <div v-if="mostrar_escuelas" class="nano" style="height: 300px">
+                    <div class="nano-content">
+                        <div class="list-group">
+                            @foreach($escuelas->sortBy('nombre') as $escuela)
+                                <a class="list-group-item list-item-sm"
+                                   href="{{route('escuela.plancurricular.show', [$escuela, $escuela->curriculas()->where('Vigente', '1')->orderBy('Curricula', 'Desc')->first()['Curricula']])}}">{{$escuela->nombre}}</a>
+                            @endforeach
+                        </div>
+                    </div>
                 </div>
+
             </div>
         </div>
     </div>
