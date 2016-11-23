@@ -64,6 +64,8 @@
                     <a href="{{route('escuela.index')}}" class="list-group-item list-item-sm">Alumnos por escuela</a>
 
                     <a class="list-group-item list-item-sm" href="{{route('facultad.index')}}">Alumnos por facultad</a>
+                    <a class="list-group-item list-item-sm" href="#" v-on:click="mostrarMision()"
+                       :class="{'active' : mostrar_mision}">Misión OGE</a>
                     <a class="list-group-item list-item-sm" v-on:click="mostrarEscuelas()"
                        :class="{'active' : mostrar_escuelas}"
                        href="#">Planes curriculares</a>
@@ -82,6 +84,24 @@
                         </div>
                     </div>
                 </div>
+
+                <hr v-if="mostrar_mision">
+                <p v-if="mostrar_mision">
+                    Programar, organizar y evaluar los currículos de las carreras profesionales en coordinación con el
+                    ViceRectorado Académico y las Facultades.
+
+                    Proponer directivas para mejorar el desarrollo de las actividades académicas acordes con el
+                    Reglamento General de Estudios y el Sistema Integrado de Gestión Académica (SIGA).
+
+                    Programar y evaluar el calendario académico y los horarios de clases en coordinación con las
+                    Facultades.
+
+                    Programar, organizar y controlar la matrícula de todos los alumnos de la Universidad, en
+                    coordinación con las Facultades y la Comisión de Admisión.
+
+                    Organizar el proceso de generación y asignación del código de los alumnos, docentes y cursos de la
+                    Universidad.
+                </p>
 
             </div>
         </div>
@@ -105,11 +125,15 @@
         new Vue({
             el: "#app",
             data: {
-                mostrar_escuelas: false
+                mostrar_escuelas: false,
+                mostrar_mision: false
             },
             methods: {
                 mostrarEscuelas: function () {
                     this.mostrar_escuelas = !this.mostrar_escuelas;
+                },
+                mostrarMision: function () {
+                    this.mostrar_mision = !this.mostrar_mision;
                 }
             }
         });
