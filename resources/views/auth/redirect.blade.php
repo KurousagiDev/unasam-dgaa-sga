@@ -40,7 +40,7 @@
 
     <div class="col-md-5 col-md-offset-1">
         <div class="panel media pad-all">
-            <a href="http://104.196.102.19">
+            <a href="http://www.licenciamientounasam.com">
                 <div class="media-left">
 
 									<span class="icon-wrap icon-wrap-sm icon-bar bg-purple">
