@@ -1,9 +1,12 @@
 @extends('auth.main')
 @section('form')
-    <div class="cls-content">
+
+    <div class="cls-content col-md-9">
         <div class="cls-content-sm panel">
             <div class="panel-body">
-                <h4 class="pad-btm">Bienvenido al SIGA UNASAM</h4><p> Por favor ingrese a su cuenta</p>
+                <h4 class="pad-btm">Bienvenido al SIGA UNASAM</h4>
+
+                <p> Por favor ingrese a su cuenta</p>
                 <hr>
                 <form action="login" method="POST">
                     {!! csrf_field() !!}
@@ -49,6 +52,36 @@
             </div>
         </div>
     </div>
+
+
+    <div class="cls-content col-md-3" id="app">
+        <div class="cls-content-sm panel">
+            <div class="panel-body">
+                <h4 class="pad-btm">Reportes</h4>
+                <hr>
+
+                <div class="list-group">
+                    <a href="{{route('escuela.index')}}" class="list-group-item list-item-sm">Alumnos por escuela</a>
+
+                    <a class="list-group-item list-item-sm" href="{{route('facultad.index')}}">Alumnos por facultad</a>
+                    <a class="list-group-item list-item-sm" v-on:click="mostrarEscuelas()"
+                       href="#">Planes curriculares</a>
+                </div>
+
+                <hr>
+                <h5 v-if="mostrar_escuelas">Escuelas</h5>
+
+                <div class="list-group" v-if="mostrar_escuelas">
+                    @foreach($escuelas as $escuela)
+                        <a class="list-group-item list-item-sm"
+                           href="{{route('escuela.plancurricular.index', [$escuela, $escuela->curriculas()->where('Vigente', '1')->where('antiguo', '0')->first()->Curricula])}}">{{$escuela->nombre}}</a>
+                    @endforeach
+                </div>
+            </div>
+        </div>
+    </div>
+
+
 @endsection
 @section('css')
     <style>
@@ -60,4 +93,19 @@
             opacity: 0.95 !important;
         }
     </style>
+@endsection
+@section('js')
+    <script>
+        new Vue({
+            el: "#app",
+            data: {
+                mostrar_escuelas: false
+            },
+            methods: {
+                mostrarEscuelas: function () {
+                    this.mostrar_escuelas = !this.mostrar_escuelas;
+                }
+            }
+        });
+    </script>
 @endsection

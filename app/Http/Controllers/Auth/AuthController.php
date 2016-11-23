@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Auth;
 
+use App\Escuela;
 use App\Trabajador;
 use App\User;
 use Auth;
@@ -30,7 +31,7 @@ class AuthController extends Controller
      */
     public function showLoginForm()
     {
-        return view('auth.login');
+        return view('auth.login')->withEscuelas(Escuela::all());
     }
 
     /**

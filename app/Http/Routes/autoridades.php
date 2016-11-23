@@ -60,4 +60,7 @@ Route::group(['middleware' => ['web', 'permisos']], function () {
 });
 
 Route::resource('facultad', 'FacultadController');
+Route::resource('escuela', 'EscuelaController');
+//Route::resource('plancurricular', 'PlanCurricularController');
+
 

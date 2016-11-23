@@ -1,10 +1,8 @@
-@extends('layout.principal')
-@section('pagetitle', 'Lista de alumnos por facultad')
+@extends('print.layout')
 
-{{--Cabecera--}}
-@section('title')
-    <h1 class="page-header text-overflow">Facultades</h1>
-@endsection
+
+@section('title', 'Lista de alumnos por facultad')
+
 
 {{--Content--}}
 @section('content')
@@ -36,62 +34,9 @@
                             @endforeach
                             </tbody>
                         </table>
-
                     </div>
                 </div>
             </div>
         </div>
     </div>
-@endsection
-{{--Custom Imports--}}
-@section('css')
-    <link rel="stylesheet" href="{{asset('css/plugins/datatables.css')}}">
-@endsection
-@section('js')
-    <script src="{{asset('js/plugins/datatables.js')}}"></script>
-    <script>
-        $(document).ready(function () {
-            $("#table_data").DataTable({
-                language: {
-                    url: '//cdn.datatables.net/plug-ins/1.10.12/i18n/Spanish.json'
-                },
-                pageLength: 100,
-                dom: 'lBfrtip',
-                buttons: [
-                    {
-                        extend: 'excelHtml5',
-                        text: 'Excel',
-                        className: 'btn btn-default btn-labeled fa fa-file-excel-o pad-all'
-                    },
-                    {
-                        extend: 'print',
-                        text: 'Imprimir',
-                        className: 'btn btn-default btn-labeled fa fa-print pad-all',
-                        customize: function (win) {
-                            $(win.document.body)
-                                    .css('font-size', '8pt !important')
-                                    .prepend(
-                                            '<img src="/images/logo_fras_lg.png" style="position:absolute; top:0; left:0;" />'
-                                    );
-
-                            $(win.document.body).find('table')
-                                    .addClass('compact')
-                                    .addClass('table-condensed')
-                                    .css('font-size', '7pt');
-                        }
-                    }]
-            });
-        });
-
-        @if (Session::get('mensaje'))
-        $.niftyNoty({
-            type: 'danger',
-            container: "floating",
-            title: 'No se puede crear una nueva ficha',
-            message: '{{Session::get('mensaje')}}',
-            closeBtn: true,
-            timer: 3000
-        });
-        @endif
-    </script>
 @endsection

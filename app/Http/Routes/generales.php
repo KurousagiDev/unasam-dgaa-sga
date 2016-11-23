@@ -47,5 +47,5 @@ Route::get('/landing', function () {
 Route::group(['middleware' => ['auth:admin,docente,alumno']], function () {
     Route::resource('encuesta', 'EncuestaDocenteController');
     Route::resource('escuela.horario', 'HorarioController');
-    Route::resource('escuela.plancurricular', 'PlanCurricularController');
 });
+Route::resource('escuela.plancurricular', 'PlanCurricularController');

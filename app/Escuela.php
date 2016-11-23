@@ -61,11 +61,17 @@ class Escuela extends Model
     public function curricula($vigente = null)
     {
         if (!$vigente) {
-            return $this->hasMany(Curricula::class, 'Escuela');
+            return $this->hasMany(Curricula::class, 'Escuela', 'escuela_id');
         }
 
-        return $this->hasMany(Curricula::class, 'Escuela')
-            ->where('Vigente', '1')->first();
+        return $this->hasMany(Curricula::class, 'Escuela', 'escuela_id')
+            ->where('Vigente', '1')->where('antiguo', '0');
+    }
+
+    public function curriculas ()
+    {
+        return $this->hasMany(Curricula::class, 'Escuela', 'escuela_id');
+
     }
 
 

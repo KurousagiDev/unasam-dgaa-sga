@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Escuela;
+use PDF;
 use Illuminate\Http\Request;
 
 use App\Http\Requests;
@@ -16,7 +17,8 @@ class EscuelaController extends Controller
      */
     public function index()
     {
-        return view('pages.escuela.index')->withEscuelas(Escuela::all());
+        $escuelas = Escuela::all();
+        return PDF::loadView('pages.escuela.index', compact('escuelas'))->stream('Lista de alumnos por escuela.pdf');
 
     }
 
