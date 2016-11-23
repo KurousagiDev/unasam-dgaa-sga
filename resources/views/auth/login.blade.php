@@ -58,6 +58,11 @@
         <div class="cls-content-sm panel">
             <div class="panel-body">
                 <h4 class="pad-btm">Reportes</h4>
+                <select name="semestre" id="semestre" v-model="semestre">
+                    @foreach($semestres as $semestre)
+                        <option value="{{$semestre->Semestre}}">{{$semestre->Semestre}}</option>
+                    @endforeach
+                </select>
                 <hr>
 
                 <div class="list-group">

@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Auth;
 
 use App\Escuela;
+use App\Models\Maestros\Semestre;
 use App\Trabajador;
 use App\User;
 use Auth;
@@ -31,6 +32,7 @@ class AuthController extends Controller
      */
     public function showLoginForm()
     {
+        $semestres = Semestre::where('Semestre', '>=', '2005-1')->orderBy('Semestre', 'Desc')->get();
         return view('auth.login')->withEscuelas(Escuela::all());
     }
 
@@ -64,7 +66,7 @@ class AuthController extends Controller
             $usuario = User::where('username', $request->get('usuario'))->where('password', $request->get('password'))->first();
         }
         if (!is_null($usuario)) {
-          $auth->login($usuario, $request->get('remember') == 1);
+            $auth->login($usuario, $request->get('remember') == 1);
             return redirect('/');
         } else {
             Session::flash('message', 'Credenciales incorrectas');

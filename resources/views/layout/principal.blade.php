@@ -62,8 +62,8 @@
 
 {{--Scripts--}}
 <script src="{{elixir('js/main.js')}}"></script>
-<script src="{{asset('js/plugins/pdfmake.min.js')}}"></script>
-<script src="{{asset('js/plugins/vfs_fonts.js')}}"></script>
+<!--script src="{{asset('js/plugins/pdfmake.min.js')}}"></script-->
+<!--script src="{{asset('js/plugins/vfs_fonts.js')}}"></script-->
 <script src="{{asset('js/plugins/jszip.min.js')}}"></script>
 <script src="{{asset('js/plugins/datatables.js')}}"></script>
 <script src="{{asset('js/plugins/sweetalert.js')}}"></script>
