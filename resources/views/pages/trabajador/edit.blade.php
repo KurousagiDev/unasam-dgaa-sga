@@ -150,7 +150,7 @@
         @include('home.widgets._widget_mainlink_small', ['size' => 12, 'bg' => 'mint', 'icon' => 'fa-sort-numeric-desc',
                      'text' => 'Ingreso de notas', 'a' => route('trabajador.nota.index', $trabajador)])
         @include('home.widgets._widget_mainlink_small', ['size' => 12, 'bg' => 'mint', 'icon' => 'fa-sort-numeric-desc',
-                    'text' => 'Encuesta', 'a' => route('trabajador.encuesta.show', [$trabajador, config('settings')->semsetre])])
+                    'text' => 'Encuesta', 'a' => route('trabajador.encuesta.index', [$trabajador, config('settings')->semsetre])])
 
     </div>
 
