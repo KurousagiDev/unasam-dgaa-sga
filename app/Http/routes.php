@@ -36,6 +36,15 @@ require 'Routes/autoridades.php';
  */
 require 'Routes/reportes.php';
 
+/**
+ * Certificados
+ */
+
+Route::group(['prefix' => 'certificados', 'middleware' => ['administrador']], function () {
+    Route::resource('solicitudes', 'Certificados\Admin\SolicitudController');
+    Route::resource('alumno.solicitudes', 'Certificados\Alumno\SolicitudController');
+});
+
 
 /**
  * Autenticación
@@ -114,3 +123,5 @@ Route::group(['middleware' => ['web', 'auth:admin']], function () {
     Route::get('test', 'TestController@test');
     Route::get('api/test', 'TestController@api');
 });
+
+

@@ -65,6 +65,7 @@
             </div>
         </div>
         <hr>
+        {{$seccion->nombre}}
         <div class="row">
             <table class="table table-bordered table-condensed" style="font-size: 8px">
                 <tbody>

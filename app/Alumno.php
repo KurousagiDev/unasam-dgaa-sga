@@ -2,6 +2,7 @@
 
 namespace App;
 
+use App\Models\Certificados\Solicitud;
 use Carbon\Carbon;
 use Fenos\Notifynder\Notifable;
 use Illuminate\Foundation\Auth\User as Authenticatable;
@@ -228,5 +229,9 @@ class Alumno extends Authenticatable
         return 'alumno';
     }
 
+    public function solicitudes()
+    {
+        return $this->hasMany(Solicitud::class);
+    }
 
 }
