@@ -6,6 +6,7 @@ php artisan crud:script semestres --fields="Semestre#string; Descripcion#string;
 
 php artisan crud:controller Maestros\SemestreController --fields="Semestre#string; Descripcion#string; Activo#boolean" --visible-fields="'Semestre','Descripcion'" --model-name=Semestre --validations="Semestre#required;Descripcion#required;Activo#required" --crud-name=semestres --view-path=app
 
+php artisan crud:generate Lugar --fields="Lugar#string; Descripcion#string; Activo#boolean" --view-path=app --controller-namespace=Maestros  --model-namespace=Models/Maestros --pk=Lugar --validations="Lugar#required;Descripcion#required;Activo#required"
 
 <script>
         new Vue({

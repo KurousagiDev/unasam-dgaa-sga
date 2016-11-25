@@ -24,6 +24,7 @@ class CrudCommand extends Command
                             {--foreign-keys= : The foreign keys for the table.}
                             {--relationships= : The relationships for the model.}
                             {--route=yes : Include Crud route to routes.php? yes|no.}
+                            {--api=yes : Include Crud route to api.php? yes|no.}
                             {--route-group= : Prefix of the route group.}
                             {--view-path= : The name of the view path.}
                             {--localize=no : Allow to localize? yes|no.}
@@ -101,7 +102,7 @@ class CrudCommand extends Command
         $this->call('crud:model', ['name' => $modelNamespace . $modelName, '--fillable' => $fillable, '--table' => $tableName, '--pk' => $primaryKey, '--relationships' => $relationships]);
         $this->call('crud:migration', ['name' => $migrationName, '--schema' => $fields, '--pk' => $primaryKey, '--indexes' => $indexes, '--foreign-keys' => $foreignKeys]);
         $this->call('crud:view', ['name' => $name, '--fields' => $fields, '--validations' => $validations, '--view-path' => $viewPath, '--route-group' => $routeGroup, '--localize' => $localize, '--pk' => $primaryKey]);
-        $this->call('crud:script', ['name' => $name, '--fields' => $fields, '--script-path' => 'app/maestros']);
+        $this->call('crud:script', ['name' => strtolower($name), '--fields' => $fields, '--script-path' => 'app/maestros']);
         if ($localize == 'yes') {
             $this->call('crud:lang', ['name' => $name, '--fields' => $fields, '--locales' => $locales]);
         }
@@ -109,7 +110,8 @@ class CrudCommand extends Command
         $this->callSilent('optimize');
 
         // Updating the Http/routes.php file
-        $routeFile = app_path('Http/routes.php');
+        $routeFile = base_path('routes/web.php');
+        $apiRouteFile = base_path('routes/api.php');
 
         if (\App::VERSION() >= '5.3') {
             $routeFile = base_path('routes/web.php');
@@ -126,6 +128,17 @@ class CrudCommand extends Command
                 $this->info('Unable to add the route to ' . $routeFile);
             }
         }
+        if (file_exists($apiRouteFile) && (strtolower($this->option('api')) === 'yes')) {
+            $this->controller = ($controllerNamespace != '') ? $controllerNamespace . '\\' . $name . 'Controller' : $name . 'Controller';
+
+            $isAdded = File::append($apiRouteFile, "\n" . implode("\n", $this->addApiRoutes()));
+
+            if ($isAdded) {
+                $this->info('Crud/Resource route added to ' . $apiRouteFile);
+            } else {
+                $this->info('Unable to add the route to ' . $apiRouteFile);
+            }
+        }
     }
 
     /**
@@ -135,6 +148,11 @@ class CrudCommand extends Command
      */
     protected function addRoutes()
     {
+
+        return ["Route::resource('" . $this->routeName . "', '" . $this->controller . "');"];
+    }protected function addApiRoutes()
+    {
+
         return ["Route::resource('" . $this->routeName . "', '" . $this->controller . "');"];
     }
 }

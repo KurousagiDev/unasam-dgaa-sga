@@ -47,6 +47,7 @@ elixir(function (mix) {
      * Maestros
      */
     mix.browserify('app/maestros/semestres.js', 'public/js/app/maestros/semestres.js');
+    mix.browserify('app/maestros/lugar.js', 'public/js/app/maestros/lugar.js');
 
     /**
      * Versiones
@@ -56,3 +57,5 @@ elixir(function (mix) {
         'js/ficha.js', 'js/ficha_admin.js', 'js/docente.js', 'js/trabajador.js', 'js/nota.js', 'js/matricula.js', 'js/pages/matriculacursos.js']);
 });
 
+
+mix.browserify('app/maestros/lugar.js', 'public/js/app/maestros/lugar.js');

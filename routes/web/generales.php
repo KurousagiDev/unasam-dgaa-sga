@@ -1,0 +1,51 @@
+<?php
+/**
+ * Created by PhpStorm.
+ * User: Jorge
+ * Date: 18/09/2016
+ * Time: 17:49
+ */
+
+
+/**
+ * Autentificación
+ */
+
+Route::get('login', ['as' => 'auth.login', 'uses' => 'Auth\AuthController@showLoginForm']);
+Route::post('login', ['as' => 'auth.login', 'uses' => 'Auth\AuthController@login']);
+Route::get('logout', ['as' => 'auth.logout', 'uses' => 'Auth\AuthController@logout']);
+
+// Registration Routes...
+Route::get('register', ['as' => 'auth.register', 'uses' => 'Auth\AuthController@showRegistrationForm']);
+Route::post('register', ['as' => 'auth.register', 'uses' => 'Auth\AuthController@register']);
+
+// Password Reset Routes...
+Route::get('password/reset/{token?}', ['as' => 'auth.password.reset', 'uses' => 'Auth\PasswordController@showResetForm']);
+Route::post('password/email', ['as' => 'auth.password.email', 'uses' => 'Auth\PasswordController@sendResetLinkEmail']);
+Route::post('password/reset', ['as' => 'auth.password.reset', 'uses' => 'Auth\PasswordController@reset']);
+
+/**
+ * Rutas generales sin autentificación.
+ */
+
+Route::get('/', 'HomeController@index');
+Route::get('/landing', function () {
+    return view('auth.redirect');
+});
+
+/* Route::get('/gracias', function () {
+     return view('pages.gracias');
+ });
+
+ Route::get('/test', 'TestController@test');
+ Route::resource('inscripcion', 'InscripcionController');
+*/
+
+/**
+ * Temporales
+ */
+Route::group(['middleware' => ['auth:admin,docente,alumno']], function () {
+    Route::resource('encuesta', 'EncuestaDocenteController');
+    Route::resource('escuela.horario', 'HorarioController');
+});
+Route::resource('escuela.plancurricular', 'PlanCurricularController');

@@ -1,0 +1,48 @@
+<?php
+/**
+ * Created by PhpStorm.
+ * User: Jorge
+ * Date: 18/09/2016
+ * Time: 17:51
+ */
+
+/**
+ * Rutas accesibles exclusivamente para alumnos y administradores
+ */
+Route::group(['middleware' => ['web', 'auth:admin,alumno', 'encuesta']], function () {
+    /**
+     * Perfil alumno
+     */
+    Route::resource('alumno', 'AlumnoController');
+    Route::get('alumno/{alumno}/reportes', 'AlumnoController@reportesIndex')->name('alumno.reportes');
+
+
+    /**
+     * Reportes académicos
+     */
+    Route::get('alumno/{alumno}/rci', 'AlumnoController@rci')->name('alumno.rci.show');
+    Route::get('alumno/{alumno}/boleta_notas/{semestre}', 'ReporteAlumnoController@boletaNotas')->name('alumno.boleta_notas.show');
+    Route::get('alumno/{alumno}/consolidado_notas/{semestre}', 'ReporteAlumnoController@consolidado_notas')->name('alumno.consolidado_notas.show');
+    Route::get('alumno/{alumno}/notas/{semestre}', 'ReporteAlumnoController@notas')->name('alumno.notas');
+    Route::get('alumno/{alumno}/notas2/{semestre}', 'ReporteAlumnoController@notas2')->name('alumno.notas2');
+
+    Route::resource('alumno.nota', 'AlumnoNotaController');
+    Route::resource('alumno.horario', 'AlumnoController');
+    Route::resource('alumno.silabo', 'AlumnoSilaboController');
+
+    /**
+     * Procesos académicos
+     */
+    Route::get('alumno/{alumno}/photo', 'AlumnoController@uploadPhoto')->name('alumno.photo');
+    Route::post('alumno/{alumno}/photo', 'AlumnoController@savePhoto')->name('alumno.photo.store');
+    Route::resource('alumno.encuesta', 'EncuestaController');
+    Route::resource('alumno.matricula', 'MatriculaController');
+    Route::resource('alumno.prematricula', 'PreMatriculaController');
+
+    /**
+     * TODO
+     * Refactor
+     */
+    Route::get('notificacion/{noti}', 'AlumnoController@showNoti')->name('notificacion.show');
+
+});

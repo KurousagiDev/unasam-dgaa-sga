@@ -1,0 +1,24 @@
+<?php
+/**
+ * Created by PhpStorm.
+ * User: Jaime Correa
+ * Date: 19/09/2016
+ * Time: 9:58
+ */
+
+/**
+ * Reportes
+ */
+Route::group(['middleware' => ['auth:admin']], function () {
+    Route::get('report/fotos', 'ReporteEscuelaController@fotos_general')->name('report.alumno.fotos');
+    Route::resource('foto', 'FotoController');
+    Route::get('desaprobados', 'ReporteEscuelaController@desaprobados')->name('report.terceravez');
+    Route::get('escuela/{escuela}/silabo', 'ReporteEscuelaController@silabo')->name('report.silabo');
+    Route::get('alumno/{alumno}/reporte/cuartamatricula', 'ReporteAlumnoController@cuartaMatricula')->name('report.cuartaMatricula');
+});
+
+
+Route::group(['middleware' => ['auth:admin', 'permisos']], function () {
+    Route::get('escuela/{escuela}/alumno', 'EscuelaAlumnoController@passwordIndex')->name('escuela.alumno.password.index');
+    Route::get('escuela/{escuela}/matricula/sinpago', 'EscuelaAlumnoController@matriculadosSinPago')->name('escuela.matricula.sinpago.index');
+});

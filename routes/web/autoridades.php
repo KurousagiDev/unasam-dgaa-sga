@@ -1,0 +1,66 @@
+<?php
+/**
+ * Created by PhpStorm.
+ * User: Jaime Correa
+ * Date: 19/09/2016
+ * Time: 9:42
+ */
+
+/**
+ * Rutas accesibles exclusivamente para administradores
+ *
+ *
+ * Bienestar Universitario
+ */
+
+Route::group(['middleware' => ['auth:admin,alumno']], function () {
+    Route::resource('ficha', 'FichaSocioeconomicaController');
+    Route::resource('alumno.ficha', 'FichaAlumnoController');
+});
+
+
+/**
+ * Para directores de escuela
+ */
+Route::group(['middleware' => ['web', 'director_escuela']], function () {
+    Route::resource('escuela.malla', 'MallaController');
+    Route::get('escuela/{escuela}/matricula/comparacion', 'ResumenMatriculaController@comparacion')->name('escuela.matricula.comparacion');
+    //Route::get('escuela/{escuela}/matricula/proyeccion', 'ResumenMatriculaController@proyeccion')->name('escuela.matricula.proyeccion');
+    //Route::post('escuela/{escuela}/matricula/proyeccion', 'ResumenMatriculaController@store')->name('escuela.matricula.proyeccion.store');
+    Route::resource('resolucion', 'ResolucionController');
+    Route::get('escuela/{escuela}/riesgoacademico', 'ReporteDirectorEscuelaController@riesgoAcademico')->name('escuela.report.riesgoacademico');
+    Route::get('mismodocente', 'ReporteDirectorEscuelaController@mismoDocente')->name('report.terceravez_mismodocente');
+    Route::get('escuela/{escuela}/mismodocente/alternativas', 'ReporteDirectorEscuelaController@alternativasMismoDocente')->name('escuela.report.alternativas_mismodocente');
+    Route::get('escuela/{escuela}/mismodocente', 'ReporteDirectorEscuelaController@alternativasMismoDocenteShow')->name('escuela.report.alternativas_mismodocente.show');
+});
+
+
+/**
+ * Directores de Departamento
+ */
+
+Route::group(['middleware' => ['web', 'auth:admin']], function () {
+    Route::get('departamento/{departamentoacademico}/formula', 'ReporteDirectorDepartamentoController@formula')->name('director_departamento.formula');
+    Route::resource('revisionformula', 'RevisionFormulaController');
+    Route::get('departamento/{departamentoacademico}/mismodocente/alternativas', 'ReporteDirectorDepartamentoController@alternativasMismoDocente')->name('departamento.report.alternativas_mismodocente');
+    Route::get('departamento/{departamentoacademico}/mismodocente', 'ReporteDirectorDepartamentoController@alternativasMismoDocenteShow')->name('departamento.report.alternativas_mismodocente.show');
+
+});
+
+
+/**
+ * Personal de OGE
+ */
+Route::group(['middleware' => ['web', 'permisos']], function () {
+    Route::get('docente/{departamentoAcademico}/export/{semestre}', 'DocenteController@export')->name('docente.export');
+    Route::resource('docente', 'DocenteController');
+    Route::get('download/{semestre}/silabo', 'SilaboController@export')->name('silabo.export');
+    Route::get('download/{semestre}/foto', 'FotoController@download')->name('alumno.foto.export');
+
+});
+
+Route::resource('facultad', 'FacultadController');
+Route::resource('escuela', 'EscuelaController');
+//Route::resource('plancurricular', 'PlanCurricularController');
+
+
