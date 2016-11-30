@@ -125,3 +125,4 @@ Route::group(['middleware' => ['web', 'auth:admin']], function () {
 });
 
 Route::resource('lugar', 'Maestros\LugarController');
+Route::get('reportes', 'ReporteController@index');

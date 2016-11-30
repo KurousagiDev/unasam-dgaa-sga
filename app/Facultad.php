@@ -17,10 +17,13 @@ class Facultad extends Model
     }
 
 
-    public function numero_alumnos()
+    public function numero_alumnos($semestre = null)
     {
+        if (is_null($semestre)){
+            $semestre = config('settings')->semestre;
+        }
         $rendimientos = Rendimiento::whereIn('Escuela', $this->escuelas()->pluck('escuela_id')->toArray())
-            ->where('Semestre', config('settings')->semestre)
+            ->where('Semestre', $semestre)
             ->select('Alumno')->distinct()->get()->count();
         // $alumnos = Alumno::whereIn('Alumno', $rendimientos->pluck('Alumno')->toArray())->get();
 

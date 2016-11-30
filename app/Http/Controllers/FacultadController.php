@@ -18,7 +18,8 @@ class FacultadController extends Controller
     public function index()
     {
         $facultades = Facultad::all();
-        return PDF::loadView('pages.facultad.index', compact('facultades'))->stream('Lista de alumnos por facultad.pdf');
+        $semestre = request()->has('semestre')?request()->get('semestre'):config('settings')->semestre;
+        return PDF::loadView('pages.facultad.index', compact('facultades','semestre'))->stream('Lista de alumnos por facultad.pdf');
     }
 
     /**
