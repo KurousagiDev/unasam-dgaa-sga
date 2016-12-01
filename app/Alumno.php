@@ -23,7 +23,7 @@ class Alumno extends Authenticatable
     ];
 
     protected $fillable = [
-        'Dni', 'Direccion', 'Telefono', 'Celular', 'Email', 'PaginaWeb', 'pago', 'FechaNacimiento'
+        'Dni', 'Direccion', 'Telefono', 'Celular', 'Email', 'PaginaWeb', 'pago', 'FechaNacimiento', 'Curricula', 'Varon'
     ];
 
     protected $dates = [

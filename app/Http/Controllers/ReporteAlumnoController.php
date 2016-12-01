@@ -51,6 +51,14 @@ class ReporteAlumnoController extends Controller
 
     public function cuartaMatricula(Alumno $alumno)
     {
+        $curriculaAnterior = Rendimiento::select('Curricula')->where('Alumno', $alumno->alumno)
+            ->where('TipoAprobado', 'M')
+            ->where('Semestre', '2016-1')->firstOrFail();
+        $curriculaAnterior = $curriculaAnterior->Curricula;
+
+        $curriculaActual = $alumno->Curricula;
+        $alumno->update(['Curricula' => $curriculaAnterior]);
+        //dd($alumno);
         $matriculas = Rendimiento::select('Semestre')->where('Alumno', $alumno->alumno)->where('TipoAprobado', 'M')
             ->where('Semestre', 'not like', '%-0')->distinct()->get();
 
@@ -83,6 +91,7 @@ class ReporteAlumnoController extends Controller
             return $jaladosMasDeUnaVez || $jaladosUnaVez;
 
         });
+          $alumno->update(['Curricula' => $curriculaActual]);
 
         return PDF::loadView('pages.reportes.ficha_cuarta_matricula', compact('alumno', 'datos', 'cursos', 'cursos_desaprobados'))
             ->setPaper('a4')
