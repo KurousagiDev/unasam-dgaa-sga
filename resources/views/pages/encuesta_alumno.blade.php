@@ -24,7 +24,7 @@
                 <form action="{{route('encuesta.store')}}" method="POST">
                     {{csrf_field()}}
                     <div class="col-md-12">
-                         <iframe src="https://docs.google.com/forms/d/e/1FAIpQLSd013FrqS03QMpm5XgmR3m4pM_r1ByXnDyNye_mI8B9jOkpbA/viewform?embedded=true"
+                         <iframe src="https://docs.google.com/forms/d/e/1FAIpQLSddWHndOfU4Pc6i3ufXIe4N--cO-ceqTEwIwOREIWAMlvcBdw/viewform?embedded=true"
                                 width="100%" height="550" frameborder="0" marginheight="0" marginwidth="0">Loading...
                         </iframe>
                     </div>

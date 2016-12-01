@@ -31,11 +31,11 @@ class CheckIfEncuestaLlena
             }
         }
         if (guard() == 'alumno') {
-            if (in_array(user()->Escuela, ['17', '18', '19', '20', '21', '22', '23', '24', '26', '27', '28', '33', '34', '29'])) {
+          //  if (in_array(user()->Escuela, ['17', '18', '19', '20', '21', '22', '23', '24', '26', '27', '28', '33', '34', '29'])) {
                 if (Encuesta::where('user', user()->getId())->get()->isEmpty()) {
                     return redirect(route('encuesta.index'));
                 }
-            }
+         //   }
         }
         return $next($request);
     }
