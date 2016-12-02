@@ -2,8 +2,12 @@
 
 namespace App\Http\Controllers;
 
+use App\Alumno;
 use App\Escuela;
+use App\Rendimiento;
 use App\Semestre;
+use DB;
+use PDF;
 use Illuminate\Http\Request;
 
 use App\Http\Requests;
@@ -13,6 +17,70 @@ class ReporteController extends Controller
     public function index()
     {
         $semestres = Semestre::where('Semestre', '>=', '2005-1')->orderBy('Semestre', 'Desc')->get();
-        return view('report.index', compact('semestres'))->withEscuelas(Escuela::where('activo','1')->get());
+        return view('report.index', compact('semestres'))->withEscuelas(Escuela::where('activo', '1')->get());
+    }
+
+    public function desaprobadosGeneral()
+    {
+        $alumnos_en_riesgo = DB::connection('sqlsrv')->select('EXEC kw_alumnos_numero_veces_g ?', [4]);
+        $alumnos_en_riesgo = array_pluck($alumnos_en_riesgo, 'alumno');
+
+        $alumnos = collect();
+
+        foreach ($alumnos_en_riesgo as $alumno) {
+            $alumno = Alumno::findOrFail($alumno);
+            $curriculaAnterior = Rendimiento::select('Curricula')->where('Alumno', $alumno->alumno)
+                ->where('TipoAprobado', 'M')
+                ->where('Semestre', '2016-1')->firstOrFail();
+            $curriculaAnterior = $curriculaAnterior->Curricula;
+
+            $curriculaActual = $alumno->Curricula;
+
+            $alumno->update(['Curricula' => $curriculaAnterior]);
+            $alumno_bu = $alumno;
+            //dd($alumno);
+            $matriculas = Rendimiento::select('Semestre')->where('Alumno', $alumno->alumno)->where('TipoAprobado', 'M')
+                ->where('Semestre', 'not like', '%-0')->distinct()->get();
+
+
+            $cursosDesaprobadosTotal = Rendimiento::cursosDesaprobadosAlumno($alumno, config('settings')->semestre)->distinct()->get();
+
+            $vecesDesaprobado = Rendimiento::cursosDesaprobadosAlumno($alumno, config('settings')->semestre)->where('Curricula', $alumno->Curricula)
+                ->where('Escuela', $alumno->Escuela)->get();
+
+
+            $cursosDesaprobados = Rendimiento::cursosDesaprobadosAlumno($alumno, config('settings')->semestre)->where('Curricula', $alumno->Curricula)
+                ->where('Escuela', $alumno->Escuela)->distinct()->get();
+
+            //dd($vecesDesaprobado->count());
+            $alumno->cursos = collect(DB::connection('sqlsrv')->select('spIT_CAReporteCurricularIntegral ?,?,?', [$alumno->alumno, $alumno->Escuela, $alumno->Curricula]));
+            //dd($cursosDesaprobados);
+            $alumno->datos = (object)[
+                'minimo' => $matriculas->min('Semestre'),
+                'maximo' => $matriculas->max('Semestre'),
+                'total_semestres' => $matriculas->count(),
+                'total_anios' => (int)round($matriculas->count() / 2),
+                'cursos_desaprobados' => $cursosDesaprobados->count(),
+                'cursos_desaprobados_total' => $cursosDesaprobadosTotal->count(),
+                'veces_desaprobado' => $vecesDesaprobado->count()
+            ];
+
+            $alumno->cursos_desaprobados = $alumno->cursos->filter(function ($curso) {
+                $jaladosMasDeUnaVez = $curso->vez > 1 && $curso->semestre != config('settings')->semestre;
+                $jaladosUnaVez = $curso->vez == 1 && $curso->semestre != config('settings')->semestre && !$curso->promedio;
+                return $jaladosMasDeUnaVez || $jaladosUnaVez;
+
+            });
+            //dd($curriculaActual);
+            Alumno::findOrFail($alumno->alumno)->update(['Curricula' => $curriculaActual]);
+
+            $alumnos->push($alumno);
+
+        }
+
+        return PDF::loadView('pages.reportes.ficha_cuarta_matricula_general',
+            compact('alumnos'))
+            ->setPaper('b4')
+            ->stream('Ficha de análisis académico integral, estudiantes de 4ta matrícula desaprobada.pdf');
     }
 }
