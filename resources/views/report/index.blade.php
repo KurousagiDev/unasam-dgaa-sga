@@ -13,7 +13,7 @@
                 <hr>
 
                 <div class="list-group">
-                    <a target="_blank" href="{{route('escuela.index')}}" class="list-group-item list-item-sm">Alumnos
+                    <a target="_blank" :href="'/escuela?semestre='+semestre" class="list-group-item list-item-sm">Alumnos
                         por programa de estudio</a>
 
                     <a target="_blank" class="list-group-item list-item-sm" :href="'/facultad?semestre='+semestre">Alumnos
