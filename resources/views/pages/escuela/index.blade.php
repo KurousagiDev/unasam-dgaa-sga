@@ -1,41 +1,61 @@
 @extends('print.layout')
 
+@section('title', 'Lista de alumnos por programa de estudio - ' . $semestre)
 
-@section('title', 'Lista de alumnos por escuela')
-
-
-{{--Content--}}
 @section('content')
-    <div class="row">
-        <div class="col-md-12" id="ficha_index">
-            <div class="panel panel-primary panel-bordered-primary">
-                <div class="panel-heading">
-                    <h3 class="panel-title">Lista de alumnos matriculados por escuela</h3>
+    <div class="container">
+        <div class="row">
+            <div class="col-xs-12">
+                <img src="{{ public_path() .'/images/logo_frase_md.png'}}"
+                     style="float: left;"
+                     width="350px" height="90px" alt="Unasam">
+                <h4 class="text-center pull-right">Vicerrectorado académico <br>
+                    <small> Oficina General de Estudios</small>
+                </h4>
+            </div>
+        </div>
+        <hr>
+        <div class="row">
+            <div class="col-xs-10">
+                <h2>Lista de alumnos por facultad</h2>
+            </div>
+            <div class="col-xs-2 pull-right">
+                <div class="text-right">
+                    {{Carbon::now()}}
+                    <br>
+                    {{user()?user()->getId():'Invitado'}}
                 </div>
-                <div class="panel-body">
-
-                    <div class="table-responsive">
-                        <table class="table table-bordered table-hover table-condensed" id="table_data"
-                               style="font-size: 12px">
-                            <thead>
-                            <tr>
-                                <th>Abreviación</th>
-                                <th>Escuela</th>
-                                <th>N° matriculados</th>
-                            </tr>
-                            </thead>
-                            <tbody>
-                            @foreach($escuelas as $escuela)
-                                <tr>
-                                    <td>{{$escuela->abreviatura}}</td>
-                                    <td>{{$escuela->nombre}}</td>
-                                    <td>{{$escuela->alumnos()->count()}}</td>
-                                </tr>
-                            @endforeach
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-xs-8">
+                <h3>Semestre
+                    <small>{{$semestre}}</small>
+                </h3>
+            </div>
+        </div>
+        <hr>
+        <div class="row" style="page-break-after: always">
+            <div class="table-responsive">
+                <table class="table table-bordered table-hover table-condensed" id="table_data"
+                       style="font-size: 12px">
+                    <thead>
+                    <tr>
+                        <th>Programa de estudio</th>
+                        <th>Grado académico</th>
+                        <th>N° matriculados</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    @foreach($escuelas as $escuela)
+                        <tr>
+                            <td>{{$escuela->nombre}}</td>
+                            <td>Bachiller</td>
+                            <td>{{$escuela->numero_alumnos($semestre)}}</td>
+                        </tr>
+                    @endforeach
+                    </tbody>
+                </table>
             </div>
         </div>
     </div>

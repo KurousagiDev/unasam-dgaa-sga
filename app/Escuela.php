@@ -79,4 +79,17 @@ class Escuela extends Model
     {
         return sprintf('%02d', $this->id);
     }
+
+    public function numero_alumnos($semestre = null)
+    {
+        if (is_null($semestre)){
+            $semestre = config('settings')->semestre;
+        }
+        $rendimientos = Rendimiento::where('Escuela', $this->escuela_id)
+            ->where('Semestre', $semestre)
+            ->select('Alumno')->distinct()->get()->count();
+        // $alumnos = Alumno::whereIn('Alumno', $rendimientos->pluck('Alumno')->toArray())->get();
+
+        return $rendimientos;
+    }
 }
