@@ -17,7 +17,7 @@ class EscuelaController extends Controller
      */
     public function index()
     {
-        $escuelas = Escuela::all();
+        $escuelas = Escuela::where('activo','1')->get();
         $semestre = request()->has('semestre')?request()->get('semestre'):config('settings')->semestre;
         return PDF::loadView('pages.escuela.index', compact('escuelas','semestre'))->stream('Lista de alumnos por escuela.pdf');
 
