@@ -17,7 +17,7 @@
         <hr>
         <div class="row">
             <div class="col-xs-10">
-                <h2>Lista de alumnos por facultad</h2>
+                <h2>Lista de alumnos por programa de estudio</h2>
             </div>
             <div class="col-xs-2 pull-right">
                 <div class="text-right">
@@ -35,7 +35,7 @@
             </div>
         </div>
         <hr>
-        <div class="row" style="page-break-after: always">
+        <div class="row">
             <div class="table-responsive">
                 <table class="table table-bordered table-hover table-condensed" id="table_data"
                        style="font-size: 12px">
