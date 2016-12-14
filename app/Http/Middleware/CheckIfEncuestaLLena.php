@@ -32,10 +32,9 @@ class CheckIfEncuestaLlena
         }
         if (guard() == 'alumno') {
             $suma = DB::connection('sqlsrv')->select("SELECT SUM(NumeroCreditos) AS suma FROM Curso C INNER JOIN Rendimiento R ON C.Curso = R.Curso AND C.Escuela = R.Escuela AND C.Curricula = R.Curricula
-        WHERE R.Alumno = ? AND R.Escuela = ? AND R.TipoAprobado = ?", [
-                user()->alumno, user()->Escuela, 'M'
+        WHERE R.Alumno = ? AND R.Escuela = ? AND R.TipoAprobado = ? AND R.Promedio > ?", [
+                user()->alumno, user()->Escuela, 'M', 10
             ])[0]->suma;
-            dd($suma);
             if ($suma >= 170) {
                 if (Encuesta::where('user', user()->getId())->get()->isEmpty()) {
                     return redirect(route('encuesta.index'));
