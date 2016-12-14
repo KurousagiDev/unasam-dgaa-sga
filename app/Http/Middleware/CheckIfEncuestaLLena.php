@@ -3,7 +3,7 @@
 namespace App\Http\Middleware;
 
 use App\Curso;
-use App\Docente;
+use DB;
 use App\Encuesta;
 use Closure;
 
@@ -31,11 +31,15 @@ class CheckIfEncuestaLlena
             }
         }
         if (guard() == 'alumno') {
-          //  if (in_array(user()->Escuela, ['17', '18', '19', '20', '21', '22', '23', '24', '26', '27', '28', '33', '34', '29'])) {
+            $suma = DB::connection('sqlsrv')->select("SELECT SUM(NumeroCreditos) AS suma FROM Curso C INNER JOIN Rendimiento R ON C.Curso = R.Curso AND C.Escuela = R.Escuela AND C.Curricula = R.Curricula
+        WHERE R.Alumno = ? AND R.Escuela = ? AND R.TipoAprobado = ?", [
+                user()->alumno, user()->Escuela, 'M'
+            ])[0]->suma;
+            if ($suma >= 170) {
                 if (Encuesta::where('user', user()->getId())->get()->isEmpty()) {
                     return redirect(route('encuesta.index'));
                 }
-         //   }
+            }
         }
         return $next($request);
     }
