@@ -61,7 +61,7 @@
         </div>
     </div>
 @endif
-
+{{--}}
 <div class="col-md-6 col-lg-6">
     <div class="panel media pad-all">
         <div class="media-left">
@@ -78,7 +78,7 @@
         </div>
     </div>
 </div>
-
+--}}
 <div class="col-md-6 col-lg-6">
     <div class="panel media pad-all">
         <div class="media-left">
