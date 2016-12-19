@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Certificados\Alumno;
 
 use App\Alumno;
+use DB;
 use Illuminate\Http\Request;
 
 use App\Http\Requests;
@@ -24,11 +25,20 @@ class SolicitudController extends Controller
     /**
      * Show the form for creating a new resource.
      *
+     * @param Alumno $alumno
      * @return \Illuminate\Http\Response
      */
-    public function create()
+    public function create(Alumno $alumno)
     {
-        //
+       // $datos = DB::select('CALL mostrar_alum_soli(?)', [user()]);
+        $datos = collect();
+        $datos->Dni = '74428005';
+        $datos->Direccion = 'Prol. Auguto B. Leguia 192';
+        $datos->Celular = '987771420';
+        $datos->Email = 'usako@nekotoday.com';
+      //  dd($datos);
+        return view('app.alumno.certificados.solicitudes.create', compact('datos', 'alumno'));
+
     }
 
     /**

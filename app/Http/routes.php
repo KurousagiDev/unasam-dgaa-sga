@@ -40,7 +40,7 @@ require 'Routes/reportes.php';
  * Certificados
  */
 
-Route::group(['prefix' => 'certificados', 'middleware' => ['administrador']], function () {
+Route::group(['prefix' => 'certificados', 'middleware' => ['']], function () {
     Route::resource('solicitudes', 'Certificados\Admin\SolicitudController');
     Route::resource('alumno.solicitudes', 'Certificados\Alumno\SolicitudController');
 });
