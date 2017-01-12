@@ -137,15 +137,6 @@
         MathJax.Hub.Config({
             tex2jax: {inlineMath: [["$","$"],["\\(","\\)"]]}
         });
-
-
-
-
-
-
-
-
-
     </script>
     <script src='{{elixir('js/plugins/datatables.js')}}'></script>
     <script src="{{asset('js/plugins/bootbox.js')}}"></script>

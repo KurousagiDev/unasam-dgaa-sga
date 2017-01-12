@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Certificados\Alumno;
 
 use App\Alumno;
+use App\Models\Certificados\Solicitud;
 use DB;
 use Illuminate\Http\Request;
 
@@ -30,13 +31,13 @@ class SolicitudController extends Controller
      */
     public function create(Alumno $alumno)
     {
-       // $datos = DB::select('CALL mostrar_alum_soli(?)', [user()]);
+        // $datos = DB::select('CALL mostrar_alum_soli(?)', [user()]);
         $datos = collect();
         $datos->Dni = '74428005';
         $datos->Direccion = 'Prol. Auguto B. Leguia 192';
         $datos->Celular = '987771420';
         $datos->Email = 'usako@nekotoday.com';
-      //  dd($datos);
+        //  dd($datos);
         return view('app.alumno.certificados.solicitudes.create', compact('datos', 'alumno'));
 
     }
@@ -60,7 +61,7 @@ class SolicitudController extends Controller
      */
     public function show($id)
     {
-        //
+        return view('app.alumno.certificados.solicitudes.create', compact('datos', 'alumno'));
     }
 
     /**
@@ -69,9 +70,10 @@ class SolicitudController extends Controller
      * @param  int $id
      * @return \Illuminate\Http\Response
      */
-    public function edit($id)
+    public function edit(Alumno $alumno, $solicitud)
     {
-        //
+        $solicitud = Solicitud::findOrFail($solicitud);
+        return view('app.alumno.certificados.solicitudes.edit', compact('solicitud', 'alumno'));
     }
 
     /**
