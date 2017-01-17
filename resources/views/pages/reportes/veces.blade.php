@@ -116,8 +116,8 @@
                             </tr>
                             </tbody>
                         </table>
-                        <h3 class="text-danger" v-if="alumnos.length == 0 && consultado">No se encontraron datos para su
-                            consulta</h3>
+                        <h3 class="text-danger" v-if="alumnos.length == 0 && consultado">
+                            No se encontraron datos para su consulta</h3>
                     </div>
                 </div>
             </div>

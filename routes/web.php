@@ -88,6 +88,7 @@ Route::group(['middleware' => ['web', 'auth:admin,docente']], function () {
  * APIs
  */
 
+
 Route::group(['middleware' => ['web']], function () {
 
     // Route::resource('posts', 'PostsController');
@@ -118,6 +119,7 @@ Route::group(['middleware' => ['web', 'auth:admin']], function () {
 
 Route::delete('semestres', 'Maestros\SemestreController@delete');
 Route::resource('semestres', 'Maestros\SemestreController');
+Route::resource('cursos', 'Maestros\CursoController');
 
 Route::group(['middleware' => ['web', 'auth:admin']], function () {
     Route::get('test', 'TestController@test');

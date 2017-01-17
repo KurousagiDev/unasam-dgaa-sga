@@ -207,7 +207,7 @@ class SilaboController extends Controller
 
         $departamentos = user()->departamentos;
 
-        $cursos = Curso::activos($semestre)->whereIn('DepartamentoAcademico', $departamentos->pluck('id')->toArray())->get();
+        $cursos = Curso::programados($semestre)->whereIn('DepartamentoAcademico', $departamentos->pluck('id')->toArray())->get();
 
         foreach ($cursos as $curso) {
             $silabo = Silabo::where([

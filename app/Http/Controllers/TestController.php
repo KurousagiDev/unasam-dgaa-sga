@@ -3,7 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Alumno;
-use App\Models\Maestros\Semestre;
+use App\Models\Maestros\Lugar;
 use App\User;
 use DB;
 use Illuminate\Http\Request;
@@ -21,7 +21,7 @@ class TestController extends Controller
 
     public function api()
     {
-        $alumnos = Semestre::all();
+        $alumnos = Lugar::all();
         return response($alumnos, 200);
     }
 }

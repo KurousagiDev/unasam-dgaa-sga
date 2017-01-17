@@ -53,12 +53,12 @@ class Curso extends Model
     }
 
     /**
-     * Retorna los cursos programados
-     *
-     * @param $query
-     * @return mixed
-     */
-    public function scopeActivos($query, $semestre)
+ * Retorna los cursos programados
+ *
+ * @param $query
+ * @return mixed
+ */
+    public function scopeProgramados($query, $semestre)
     {
         return $query->select('Curso.Nombre as nombre', 'Curso.Curso as curso', 'Curso.Escuela as escuela', 'Curso.DepartamentoAcademico',
             'Curso.Curricula as curricula', 'CursoProgramado.Seccion as seccion', 'CursoProgramado.Semestre as semestre')
@@ -67,5 +67,21 @@ class Curso extends Model
                 $join->on('CursoProgramado.Curricula', '=', 'Curso.Curricula');
                 $join->on('CursoProgramado.Curso', '=', 'Curso.Curso');
             })->where('CursoProgramado.Semestre', $semestre->Semestre);
+    }
+
+
+    /**
+     * Retorna los cursos activos según curricula
+     *
+     * @param $query
+     * @return mixed
+     */
+    public function scopeActivos($query, $semestre)
+    {
+        return $query->select('Curso.*')
+            ->join('Curricula', function ($join) {
+                $join->on('Curricula.Escuela', '=', 'Curso.Escuela');
+                $join->on('Curricula.Curricula', '=', 'Curso.Curricula');
+            })->where('Curricula.Activo', '1');
     }
 }

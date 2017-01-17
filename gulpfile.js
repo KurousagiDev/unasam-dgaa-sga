@@ -58,4 +58,3 @@ elixir(function (mix) {
 });
 
 
-mix.browserify('app/maestros/lugar.js', 'public/js/app/maestros/lugar.js');

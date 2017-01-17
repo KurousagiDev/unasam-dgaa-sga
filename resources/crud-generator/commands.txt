@@ -53,3 +53,6 @@ php artisan crud:generate Lugar --fields="id#integer; Descripcion#string; Activo
             }
         });
     </script>
+
+
+    php artisan crud:generate Curso --fields="id#integer; Descripcion#string; Activo#boolean" --view-path=app --controller-namespace=Maestros  --model-namespace=Models/Maestros --pk=Lugar --validations="Lugar#required;Descripcion#required;Activo#required"
