@@ -13,7 +13,7 @@ class Escuela extends Model
     ];
 
     protected $visible = [
-        'id', 'nombre', 'facultad', 'curriculas'
+        'id', 'nombre', 'facultad', 'escuela_id', 'curriculas'
     ];
 
     public function alumnos()
@@ -68,7 +68,7 @@ class Escuela extends Model
             ->where('Vigente', '1')->where('antiguo', '0');
     }
 
-    public function curriculas ()
+    public function curriculas()
     {
         return $this->hasMany(Curricula::class, 'Escuela', 'escuela_id');
 
@@ -82,7 +82,7 @@ class Escuela extends Model
 
     public function numero_alumnos($semestre = null)
     {
-        if (is_null($semestre)){
+        if (is_null($semestre)) {
             $semestre = config('settings')->semestre;
         }
         $rendimientos = Rendimiento::where('Escuela', $this->escuela_id)

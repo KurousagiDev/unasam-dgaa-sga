@@ -10,7 +10,7 @@
                     <div class="row">
                         <div class="col-md-4">
                             <input type="hidden" value="{{$escuelas}}" id="escuelas">
-                            <h4 >Escuela</h4>
+                            <h4>Escuela</h4>
                             <select class="form-control" id="escuela_id" v-model="escuela">
                                 <option value="0">Seleccionar Escuela...</option>
                                 <option v-for="escuela in escuelas" :value="escuela">@{{escuela.nombre}}</option>
@@ -33,7 +33,8 @@
                         <div v-if="escuela != 0" class="col-md-3">
                             <h4>Planes no activos</h4>
                             <ul class="pagination mar-no">
-                                <li v-for="curricula in escuela.curriculas | filterBy false in 'Activo'" style="cursor: pointer"
+                                <li v-for="curricula in escuela.curriculas | filterBy false in 'Activo'"
+                                    style="cursor: pointer"
                                     :class="{'active': curricula.seleccionado}">
                                     <a @click.prevent="seleccionarCurricula(curricula)"
                                        target="_blank">
@@ -44,17 +45,22 @@
                                 </li>
                             </ul>
                         </div>
-                        <div class="col-md-6" v-if="escuela == 0" >
+                        <div class="col-md-6" v-if="escuela == 0">
                             <h4 class="text-danger">Seleccione una escuela</h4>
                         </div>
                         <div class="col-md-2">
-                            <label>&nbsp;</label><br>
-                            <button class="btn btn-default btn-hover-primary btn-labeled fa fa-search">Buscar</button>
+                            <h4>&nbsp;</h4>
+                            <button @click.prevent="fetchCursos()"
+                                    class="btn btn-default btn-hover-primary btn-labeled fa fa-search">Buscar
+                            </button>
                         </div>
                     </div>
                     <hr>
-                    <div class="row">
-
+                    <div class="table-responsive" data-target="#table_div" id="table_div" style="font-size: 12px">
+                        <datatable :table-data.sync="cursos"
+                                   :api="'/api/cursos?curricula='+curricula.Curricula+'&escuela='+escuela.escuela_id"
+                                   :headers="headers"
+                                   primary_key="Curso"></datatable>
                     </div>
                 </div>
             </div>
@@ -98,7 +104,6 @@
                     </button>
                     <hr>
                     <h4>Exportado rápido</h4>
-
                     <div class="row" id="table_buttons_container"></div>
                 </div>
             </div>
@@ -114,10 +119,10 @@
                 </div>
             </div>
             <div class="col-md-6">
-                <div class="form-group {{ $errors->has('Descripcion') ? 'has-error' : ''}}">
-                    {!! Form::label('Descripcion', 'Descripcion', ['class' => 'control-label']) !!}
-                    {!! Form::text('Descripcion', null, ['v-model'=> 'item.Descripcion', 'class' => 'form-control']) !!}
-                    {!! $errors->first('Descripcion', '<p class="help-block">:message</p>') !!}
+                <div class="form-group {{ $errors->has('Nombre') ? 'has-error' : ''}}">
+                    {!! Form::label('Nombre', 'Nombre', ['class' => 'control-label']) !!}
+                    {!! Form::text('Nombre', null, ['v-model'=> 'item.Nombre', 'class' => 'form-control']) !!}
+                    {!! $errors->first('Nombre', '<p class="help-block">:message</p>') !!}
                 </div>
             </div>
             <div class="col-md-6">
@@ -213,6 +218,7 @@
 
         td {
             padding: 2px !important;
+            white-space: nowrap !important;
         }
 
         table.dataTable td.select-checkbox:before {
@@ -222,9 +228,15 @@
         table.dataTable tr.selected td.select-checkbox:after {
             margin-top: -14px !important;
         }
+
+        th {
+            vertical-align: middle !important;
+            text-align: center;
+        }
     </style>
 @endsection
 @section('js')
+    <script src="{{asset('js/plugins/lodash.js')}}"></script>
     <script src="{{asset('js/app/maestros/cursos.js')}}"></script>
 @endsection
 

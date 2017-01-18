@@ -6,3 +6,4 @@
  * Time: 12:44
  */
 Route::resource('lugar', 'Maestros\LugarController');
+Route::resource('cursos', 'Api\Maestros\CursoController');

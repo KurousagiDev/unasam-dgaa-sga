@@ -16,7 +16,7 @@ elixir(function (mix) {
             'datatables/buttons/datatables.buttons.js', 'datatables/buttons/buttons.colVIs.js', 'datatables/buttons/buttons.html5.min.js', 'datatables/buttons/buttons.print.js',
             'datatables/buttons/buttons.flash.js', 'datatables/select.js'], 'public/js/plugins/datatables.js')
         .styles(['datatables/datatables.css', 'datatables/datatables.responsive.css', 'datatables/select.css'
-            // , 'datatables/buttons/buttons.datatables.css'
+             , 'datatables/buttons/buttons.datatables.css'
         ], 'public/css/plugins/datatables.css');
 
     /**
@@ -48,6 +48,7 @@ elixir(function (mix) {
      */
     mix.browserify('app/maestros/semestres.js', 'public/js/app/maestros/semestres.js');
     mix.browserify('app/maestros/lugar.js', 'public/js/app/maestros/lugar.js');
+    mix.browserify('app/maestros/cursos.js', 'public/js/app/maestros/cursos.js');
 
     /**
      * Versiones

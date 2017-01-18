@@ -18,15 +18,14 @@ class CursoController extends Controller
      */
     public function index()
     {
-        $escuelas = user()->escuelas;
+        $escuelas = user()->escuelas()->orderBy('nombre')->get();
         $escuelas->map(function ($escuela) {
             $escuela->curriculas = Curricula::where('Escuela', $escuela->escuela_id)->get();
-            $escuela->curriculas->map(function($curricula){
+            $escuela->curriculas->map(function ($curricula) {
                 return $curricula->seleccionado = false;
             });
             return $escuela;
         });
-        $escuelas->sortBy('nombre');
 
         return view('app.curso.index', compact('escuelas'));
     }
