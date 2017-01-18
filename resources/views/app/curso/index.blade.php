@@ -104,6 +104,7 @@
                     </button>
                     <hr>
                     <h4>Exportado rápido</h4>
+
                     <div class="row" id="table_buttons_container"></div>
                 </div>
             </div>
@@ -140,36 +141,37 @@
 
         </div>
         </modal>
-        <modal :title="'Modificar Curso - ' + editItemKey" :show.sync="editModal" @ok="update" @cancel="closeEditModal"
+        <modal :title="'Modificar Curso - ' + item.Nombre" :show.sync="editModal" :large="true" @ok="update" @cancel="closeEditModal"
         :force="true">
         <div class="row">
-            <div class="col-md-6">
-                <div class="form-group {{ $errors->has('Curso') ? 'has-error' : ''}}">
-                    {!! Form::label('Curso', 'Curso', ['class' => 'control-label']) !!}
-                    {!! Form::text('Curso', null, ['v-model'=> 'item.Curso', 'class' => 'form-control', 'required' => 'required']) !!}
-                    {!! $errors->first('Curso', '<p class="help-block">:message</p>') !!}
-                </div>
+            <div class="col-md-4">
+                <h5>Código: @{{ item.Curso }}</h5>
             </div>
-            <div class="col-md-6">
-                <div class="form-group {{ $errors->has('Descripcion') ? 'has-error' : ''}}">
-                    {!! Form::label('Descripcion', 'Descripcion', ['class' => 'control-label']) !!}
-                    {!! Form::text('Descripcion', null, ['v-model'=> 'item.Descripcion', 'class' => 'form-control']) !!}
-                    {!! $errors->first('Descripcion', '<p class="help-block">:message</p>') !!}
-                </div>
+            <div class="col-md-8">
+                <h5>Curso: @{{ item.Nombre }}</h5>
             </div>
-            <div class="col-md-6">
-                <div class="form-group {{ $errors->has('Activo') ? 'has-error' : ''}}">
-                    {!! Form::label('Activo', 'Activo', ['class' => 'control-label']) !!}
+        </div>
+        <hr>
+        <div class="row">
+            <div class="col-md-4">
+                <div class="form-group {{ $errors->has('requiere_laboratorio') ? 'has-error' : ''}}">
+                    {!! Form::label('requiere_laboratorio', 'Requiere Laboratorio', ['class' => 'control-label']) !!}
                     <div class="radio">
-                        {!! Form::radio('Activo', '1', null ,['v-model'=> 'item.Activo', 'class' => 'magic-radio', 'id' => 'Activo_1']) !!}
-                        <label for="Activo_1">Sí</label>
-                        {!! Form::radio('Activo', '0',null, ['v-model'=> 'item.Activo', 'class' => 'magic-radio', 'id' => 'Activo_0']) !!}
-                        <label for="Activo_0">No</label>
+                        {!! Form::radio('requiere_laboratorio', '1', null ,['v-model'=> 'item.requiere_laboratorio', 'class' => 'magic-radio', 'id' => 'requiere_laboratorio_1']) !!}
+                        <label for="requiere_laboratorio_1">Sí</label>
+                        {!! Form::radio('requiere_laboratorio', '0',null, ['v-model'=> 'item.requiere_laboratorio', 'class' => 'magic-radio', 'id' => 'requiere_laboratorio_0']) !!}
+                        <label for="requiere_laboratorio_0">No</label>
                     </div>
-                    {!! $errors->first('Activo', '<p class="help-block">:message</p>') !!}
+                    {!! $errors->first('requiere_laboratorio', '<p class="help-block">:message</p>') !!}
                 </div>
             </div>
-
+            <div class="col-md-6">
+                <div class="form-group {{ $errors->has('Nombre') ? 'has-error' : ''}}">
+                    {!! Form::label('Nombre', 'Descripcion', ['class' => 'control-label']) !!}
+                    {!! Form::text('Nombre', null, ['v-model'=> 'item.Nombre', 'class' => 'form-control']) !!}
+                    {!! $errors->first('Nombre', '<p class="help-block">:message</p>') !!}
+                </div>
+            </div>
         </div>
         </modal>
         <modal :title="'Curso - ' + item.Curso" :show.sync="showModal" @ok="update" @cancel="closeShowModal" :force="

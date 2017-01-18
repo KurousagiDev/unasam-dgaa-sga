@@ -12,6 +12,7 @@ new Vue({
         editItemKey: '',
         headers: [
             {"data": null, "defaultContent": "", "orderable": false, "className": "select-checkbox", "width": "3%"},
+            {"data": "ciclo.Valor", "title": "Valor", "width": "9%",  visible: false},
             {"data": "Curso", "title": "Código", "width": "9%"},
             {"data": "Nombre", "title": "Curso", "className": "nowrap"},
             {"data": "Ciclo", "title": "Ciclo", "width": "4%"},
@@ -80,14 +81,18 @@ new Vue({
             });
         },
         edit(){
+            var self = this;
             if (!this.validateSelectedItemsNumber()) {
                 return;
             }
             var key = this.table.rows({selected: true}).ids()[0];
-            this.$http.get('/lugar/' + key + '/edit').then(function (response) {
+            this.$http.get('/api/cursos/' + key, {
+                curricula: self.curricula.Curricula,
+                escuela: self.escuela.escuela_id
+            }).then(function (response) {
                 this.item = response.data.item;
                 this.editModal = true;
-                this.editItemKey = this.item.id;
+                this.editItemKey = this.item.Curso;
             }).catch(function (response) {
                 swal('Error', response.data.message ? response.data.message : 'No se pudo cargar el elemento', 'error');
             });
@@ -162,15 +167,23 @@ new Vue({
                 closeOnConfirm: false,
                 showLoaderOnConfirm: true
             }, function () {
-                self.$http.delete('',{
+                self.$http.delete('', {
                     items: self.table.rows({selected: true}).ids().toArray()
-                }).then(function(){
+                }).then(function () {
                     swal("Eliminado", "Operación completada", "success");
                     self.table.rows({selected: true}).remove().draw(false);
-                }).catch(function(response){
+                }).catch(function (response) {
                     swal("Error", response.data.message, "error");
                 });
             });
+        }
+    },
+    events: {
+        'tableData': function (data) {
+            this.lugar = data;
+        },
+        'table': function (data) {
+            this.table = data;
         }
     }
 });

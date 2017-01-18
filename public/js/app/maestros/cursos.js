@@ -10127,7 +10127,7 @@ new Vue({
         cursos: [],
         table: {},
         editItemKey: '',
-        headers: [{ "data": null, "defaultContent": "", "orderable": false, "className": "select-checkbox", "width": "3%" }, { "data": "Curso", "title": "Código", "width": "9%" }, { "data": "Nombre", "title": "Curso", "className": "nowrap" }, { "data": "Ciclo", "title": "Ciclo", "width": "4%" }, { "data": "TipoCurso", "title": "Tipo", "width": "4%" }, { "data": "NumeroCreditos", "title": "Créd.", "width": "4%", visible: false }, { "data": "HorasTeoria", "title": "H.T.", "width": "4%", visible: false }, { "data": "HorasPractica", "title": "H.P.", "width": "4%", visible: false }, { "data": "requiere_laboratorio", "title": "Requiere laboratorio" }, { "data": "requiere_equipo_especializado", "title": "Requiere equipo especializado" }, { "data": "cantidad_equipo_especializado", "title": "Cantidad de equipos especializados" }, { "data": "estudiantes_equipo_especializado", "title": "Cuantos estudiantes asigna por equipo" }, { "data": "nombre_equipo_especializado", "title": "Nombre del equipo especializado" }, { "data": "requiere_turno_especial", "title": "Requiere de turno especial" }, { "data": "motivo_turno_especial", "title": "Indique cual" }],
+        headers: [{ "data": null, "defaultContent": "", "orderable": false, "className": "select-checkbox", "width": "3%" }, { "data": "ciclo.Valor", "title": "Valor", "width": "9%", visible: false }, { "data": "Curso", "title": "Código", "width": "9%" }, { "data": "Nombre", "title": "Curso", "className": "nowrap" }, { "data": "Ciclo", "title": "Ciclo", "width": "4%" }, { "data": "TipoCurso", "title": "Tipo", "width": "4%" }, { "data": "NumeroCreditos", "title": "Créd.", "width": "4%", visible: false }, { "data": "HorasTeoria", "title": "H.T.", "width": "4%", visible: false }, { "data": "HorasPractica", "title": "H.P.", "width": "4%", visible: false }, { "data": "requiere_laboratorio", "title": "Requiere laboratorio" }, { "data": "requiere_equipo_especializado", "title": "Requiere equipo especializado" }, { "data": "cantidad_equipo_especializado", "title": "Cantidad de equipos especializados" }, { "data": "estudiantes_equipo_especializado", "title": "Cuantos estudiantes asigna por equipo" }, { "data": "nombre_equipo_especializado", "title": "Nombre del equipo especializado" }, { "data": "requiere_turno_especial", "title": "Requiere de turno especial" }, { "data": "motivo_turno_especial", "title": "Indique cual" }],
         createModal: false,
         editModal: false,
         showModal: false,
@@ -10178,14 +10178,18 @@ new Vue({
             });
         },
         edit: function edit() {
+            var self = this;
             if (!this.validateSelectedItemsNumber()) {
                 return;
             }
             var key = this.table.rows({ selected: true }).ids()[0];
-            this.$http.get('/lugar/' + key + '/edit').then(function (response) {
+            this.$http.get('/api/cursos/' + key, {
+                curricula: self.curricula.Curricula,
+                escuela: self.escuela.escuela_id
+            }).then(function (response) {
                 this.item = response.data.item;
                 this.editModal = true;
-                this.editItemKey = this.item.id;
+                this.editItemKey = this.item.Curso;
             }).catch(function (response) {
                 swal('Error', response.data.message ? response.data.message : 'No se pudo cargar el elemento', 'error');
             });
@@ -10269,6 +10273,14 @@ new Vue({
                     swal("Error", response.data.message, "error");
                 });
             });
+        }
+    },
+    events: {
+        'tableData': function tableData(data) {
+            this.lugar = data;
+        },
+        'table': function table(data) {
+            this.table = data;
         }
     }
 });
