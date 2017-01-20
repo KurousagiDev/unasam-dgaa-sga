@@ -20,25 +20,24 @@
             <div class="panel-body">
                 <div class="row">
                     <form action="" method="GET">
-                    <div class="col-md-3">
-                        <div class="form-group">
-                            <label for="semestres" class="control-label">Semestre: </label>
-                            <select class="form-control" id="semestres" v-model="semestre" name="semestre"
-                                    v-on:change="showCursos(semestre)">
-                                @foreach($semestres as $key => $semestre)
-                                    <option value="{{$semestre}}" {{$key == 0?'selected':''}}>{{$semestre}}</option>
-                                @endforeach
-                            </select>
+                        <div class="col-md-3">
+                            <div class="form-group">
+                                <label for="semestres" class="control-label">Semestre: </label>
+                                <select class="form-control" id="semestres" v-model="semestre" name="semestre"
+                                        v-on:change="showCursos(semestre)">
+                                    @foreach($semestres as $key => $semestre)
+                                        <option value="{{$semestre}}" {{$key == 0?'selected':''}}>{{$semestre}}</option>
+                                    @endforeach
+                                </select>
+                            </div>
                         </div>
-                    </div>
-                  {{--}}  <div class="col-md-1">
-                        <button type="submit">ir</button>
-                    </div>--}}
+                        {{--}}  <div class="col-md-1">
+                              <button type="submit">ir</button>
+                          </div>--}}
                     </form>
                 </div>
                 <div class="row">
                     <div class="col-md-4">
-                        <input type="hidden" id="cursos" value="{!!$cursos!!}">
 
                         <div class="list-group">
                             <a v-for="curso in cursos" class="list-group-item" href="#" v-on:click='showFormula(curso)'>
@@ -92,7 +91,7 @@
                     </div>
                 </div>
             </div>
-
+            <input type="hidden" id="cursos" value="{!!$cursos!!}">
         </div>
     </div>
 
