@@ -85,7 +85,7 @@
 
                     </div>
                 </div>
-                <input type="hidden" id="cursos" value="{!!$cursos!!}">
+                <input type="hidden" id="cursos" value="{{$cursos}}">
 
             </div>
 
