@@ -44,7 +44,7 @@ class NotaController extends Controller
                     $curso->variables = Formula::where('curso_programado_id', $curso->CursoProgramado)->get(),
                     $curso->notas = Nota::with('formula.cursoprogramado')
                         ->whereIn('formula_id', Formula::where('curso_programado_id', $curso->CursoProgramado)
-                            ->lists('id'))->take(10)
+                            ->lists('id'))->take(10)->chunk($curso->variables->count() > 0 ? $curso->variables->count() : 1)
                 //      ->get()->chunk($curso->variables->count() > 0 ? $curso->variables->count() : 1)
                 ];
             });
@@ -69,7 +69,7 @@ class NotaController extends Controller
                 $curso->variables = Formula::where('curso_programado_id', $curso->CursoProgramado)->get(),
                 $curso->notas = Nota::with('formula.cursoprogramado')
                     ->whereIn('formula_id', Formula::where('curso_programado_id', $curso->CursoProgramado)
-                        ->lists('id'))->take(10)
+                        ->lists('id'))->take(10)->chunk($curso->variables->count() > 0 ? $curso->variables->count() : 1)
             ];
         });
 
