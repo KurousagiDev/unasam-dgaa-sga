@@ -44,9 +44,10 @@ class TrabajadorNotaController extends Controller
                     $curso->curso_programado_id = $curso->CursoProgramado,
                     $curso->tiene_acta = isset($curso->acta) ? ($curso->acta->imprimir ? 2 : 1) : 0,
                     $curso->variables = Formula::where('curso_programado_id', $curso->CursoProgramado)->get(),
-                  //  $curso->notas = Nota::with('formula.cursoprogramado')
-                  //      ->whereIn('formula_id', Formula::where('curso_programado_id', $curso->CursoProgramado)
-                  //          ->lists('id'))->get()->chunk($curso->variables->count() > 0 ? $curso->variables->count() : 1)
+                    $curso->notas = Nota::with('formula.cursoprogramado')
+                        ->whereIn('formula_id', Formula::where('curso_programado_id', $curso->CursoProgramado)
+                            ->lists('id'))->first()
+                  //      ->get()->chunk($curso->variables->count() > 0 ? $curso->variables->count() : 1)
                 ];
             });
             return $cursos;
@@ -67,9 +68,10 @@ class TrabajadorNotaController extends Controller
                 $curso->curso_programado_id = $curso->CursoProgramado,
                 $curso->tiene_acta = isset($curso->acta) ? ($curso->acta->imprimir ? 2 : 1) : 0,
                 $curso->variables = Formula::where('curso_programado_id', $curso->CursoProgramado)->get(),
-            //    $curso->notas = Nota::with('formula.cursoprogramado')
-             //       ->whereIn('formula_id', Formula::where('curso_programado_id', $curso->CursoProgramado)
-              //          ->lists('id'))->get()->chunk($curso->variables->count() > 0 ? $curso->variables->count() : 1)
+                $curso->notas = Nota::with('formula.cursoprogramado')
+                    ->whereIn('formula_id', Formula::where('curso_programado_id', $curso->CursoProgramado)
+                    ->lists('id'))->first()
+                  //      ->get()->chunk($curso->variables->count() > 0 ? $curso->variables->count() : 1)
             ];
         });
 
