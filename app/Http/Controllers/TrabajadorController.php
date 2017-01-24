@@ -95,6 +95,10 @@ class TrabajadorController extends Controller
     public function edit(Trabajador $trabajador)
     {
         $trabajador->Direccion = utf8_encode($trabajador->Direccion);
+        $trabajador->ApellidoPaterno = utf8_encode($trabajador->ApellidoPaterno);
+        $trabajador->ApellidoMaterno = utf8_encode($trabajador->ApellidoMaterno);
+        $trabajador->Nombre = utf8_encode($trabajador->Nombre);
+        $trabajador->NombreCompleto = utf8_encode($trabajador->NombreCompleto);
         $trabajador->Observaciones = utf8_encode($trabajador->Observaciones);
         $trabajador->Profesion = utf8_encode($trabajador->Profesion);
 
