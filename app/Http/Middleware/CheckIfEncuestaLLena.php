@@ -29,7 +29,8 @@ class CheckIfEncuestaLlena
             if (Encuesta::where('user', user()->id)->get()->isEmpty()) {
                 return redirect(route('encuesta.index'));
             }
-        }
+        }//
+
         if (guard() == 'alumno') {
             $suma = DB::connection('sqlsrv')->select("SELECT SUM(NumeroCreditos) AS suma FROM Curso C INNER JOIN Rendimiento R ON C.Curso = R.Curso AND C.Escuela = R.Escuela AND C.Curricula = R.Curricula
         WHERE R.Alumno = ? AND R.Escuela = ? AND R.TipoAprobado = ? AND R.Promedio > ?", [
