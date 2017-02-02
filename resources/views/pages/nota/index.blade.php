@@ -114,7 +114,7 @@
                     this.$http.get('/nota', {
                         semestre: semestre
                     }).then(function (response) {
-                        console.log(response.data);
+                        // console.log(response.data);
                         this.cursos = response.data;
                     });
                 },

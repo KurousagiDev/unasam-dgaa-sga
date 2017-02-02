@@ -86,7 +86,7 @@ class SustitutorioController extends Controller
         $curso = CursoProgramado::findOrFail($curso);
 
         if ($curso->acta) {
-            if ($curso->acta->imprimir) {
+            if ($curso->acta->aprobado) {
                 return response(['No puede modificar esta acta'], 403);
             }
         }
@@ -133,6 +133,7 @@ class SustitutorioController extends Controller
             foreach ($formulas as $formula) {
                 $nota_sustituible = $formula->nota($alumno->alumno)->first() ? $formula->nota($alumno->alumno)->first() : collect([]);
                 $nota_sustituible->descripcion = $formula->descripcion;
+                $nota_sustituible->peso = $formula->peso;
                 $alumno->sustituibles->push($nota_sustituible);
             }
             //  dd($alumno);

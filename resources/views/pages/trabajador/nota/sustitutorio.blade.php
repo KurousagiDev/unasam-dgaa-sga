@@ -28,7 +28,7 @@
             <h3 class="text-danger">Atención: Se está en proceso de impresión de Actas. El cambio realizado en este periodo no será reflejado oficialmente hasta que el docente se apersone a la Oficina General de Estudios.</h3>
             <form action="{{route('sustitorio.update', $curso)}}" method="POST" v-ajax complete="Completado" id="form_susti">
                 {{method_field('PUT')}}
-                <table class="table table-bordered table-condensed table-hover">
+                <table class="table table-bordered table-condensed table-hover table-compact">
                     <thead>
                     <tr>
                         <th>N°</th>
@@ -50,8 +50,8 @@
                         <td>@{{ alumno.NombreCompleto }}</td>
                         <td>@{{* alumno.promedio_final = Math.round(getPromedioFinal(alumno.notas).toFixed(2)) }}</td>
                         <td>
-                            <div class="form-group">
-                                <input type="number" class="form-control" v-model="alumno.sustitutorio"
+                            <div class="form-group pad-no mar-no">
+                                <input type="number" class="form-control pad-no mar-no" v-model="alumno.sustitutorio"
                                        placeholder="Sus."
                                        :value="alumno.sustitutorio>20?'--':alumno.sustitutorio">
                             </div>
@@ -66,12 +66,12 @@
                         <td>
                             @{{ alumno.promedio_sustituido = Math.round(getPromedioFinalReemplazo(alumno, alumno.sustitutorio, alumno.nota_id)) }}
                         </td>
-                        <td><input type="number" class="form-control" v-model="alumno.aplazado" placeholder="Apl." :disabled="Math.round(getPromedioFinalReemplazo(alumno, alumno.sustitutorio, alumno.nota_id))<8"
+                        <td><input type="number" class="form-control pad-no mar-no" v-model="alumno.aplazado" placeholder="Apl." :disabled="Math.round(getPromedioFinalReemplazo(alumno, alumno.sustitutorio, alumno.nota_id))<8"
                                    :value="alumno.aplazado>20?'--':alumno.aplazado"></td>
                         <td>
                             <p style="display: none">@{{ alumno.promedio_original_final = calculaFinal(alumno) }}</p>
                             <input type="number" v-model="alumno.promedio_calculado_final" min="0" max="20"
-                                   class="form-control" readonly
+                                   class="form-control pad-no mar-no" readonly
                                    :value="calculaFinal(alumno)">
                         </td>
                         <td>
@@ -82,7 +82,7 @@
                     </tbody>
                 </table>
                 <div class="row">
-                    <div class="form-group">
+                    <div class="form-group pad-no mar-no">
                         <div class="col-md-3">
                             <button type="submit" id="submitButton"
                                     class="btn btn-primary btn-labeled btn-lg fa fa-save"

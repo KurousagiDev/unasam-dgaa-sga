@@ -68,7 +68,7 @@
                                    v-if="curso.tiene_acta !=2">
                                     Ingresar notas
                                 </a>
-                                <a :href="'./nota/' + curso.curso_programado_id + '/edit'" target="_blank"
+                                <a :href="'/sustitorio/' + curso.curso_programado_id + '/edit'" target="_blank"
                                    class="btn btn-primary btn-labeled fa fa-external-link"
                                    v-if="curso.tiene_acta == 1">
                                     Sustiturios y aplazados
