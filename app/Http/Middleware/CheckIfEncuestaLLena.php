@@ -35,7 +35,7 @@ class CheckIfEncuestaLlena
         WHERE R.Alumno = ? AND R.Escuela = ? AND R.TipoAprobado = ? AND R.Promedio > ?", [
                 user()->alumno, user()->Escuela, 'M', 10
             ])[0]->suma;
-            if ($suma >= 170) {
+            if ($suma >= 100) {
                 if (Encuesta::where('user', user()->getId())->get()->isEmpty()) {
                     return redirect(route('encuesta.index'));
                 }
