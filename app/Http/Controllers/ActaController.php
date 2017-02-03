@@ -36,9 +36,13 @@ class ActaController extends Controller
      *
      * @return \Illuminate\Http\Response
      */
-    public function index()
+    public function index (Request $request)
     {
-        //
+        $semestre = $request->has('semestre') ? $request->get('semestre') : config('settings')->semestre;
+        $cursos_programados = CursoProgramado::programados($semestre)->get();
+        $cursos_en_actas = Acta::where('semestre', $semestre)->select('curso_programado_id')->get();
+        $cursos_programados = $cursos_programados->load('acta');
+
     }
 
     /**
@@ -48,13 +52,7 @@ class ActaController extends Controller
      */
     public function create(Request $request)
     {
-        $semestre = $request->has('semestre') ? $request->get('semestre') : config('settings')->semestre;
-        $cursos_programados = CursoProgramado::programados($semestre)->get();
-        $cursos_en_actas = Acta::where('semestre', $semestre)->select('curso_programado_id')->get();
-        $cursos_programados = $cursos_programados->load('acta');
-        $semestres = Semestre::all();
-
-        return view('app.actas.create', compact('cursos_programados', 'cursos_en_actas', 'semestre', 'semestres'));
+        return view('app.actas.create', compact('semestres'));
     }
 
     /**

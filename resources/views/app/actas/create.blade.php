@@ -46,14 +46,13 @@
                         </tr>
                         </thead>
                         <tbody>
-                        @foreach($cursos_programados->sortBy('nombre_escuela') as $curso)
-                            <tr>
-                                <td>{{$curso->CursoProgramado}}</td>
-                                <td>{{$curso->nombre_escuela}}</td>
-                                <td>{{$curso->curricula}}</td>
-                                <td>{{$curso->curso}}</td>
-                                <td>{{$curso->ciclo}}</td>
-                                <td>{{$curso->nombre}}</td>
+                            <tr v-for="curso in cursos">
+                                <td>@{{curso.CursoProgramado}}</td>
+                                <td>@{{curso.nombre_escuela}}</td>
+                                <td>@{{curso.curricula}}</td>
+                                <td>@{{curso.curso}}</td>
+                                <td>@{{curso.ciclo}}</td>
+                                <td>@{{curso.nombre}}</td>
                                 <td>
                                     @if($curso->acta)
                                         <span class="label label-success">Transferido</span>
@@ -62,7 +61,6 @@
                                     @endif
                                 </td>
                             </tr>
-                        @endforeach
                         </tbody>
                     </table>
                 </div>
@@ -83,7 +81,6 @@
     <script>
         $(document).ready(function () {
             //   $("#table_actas").DataTable();
-
         });
         new Vue({
             el: "#app",
@@ -91,7 +88,7 @@
                 cursos: [],
                 semestre: ''
             },
-            created: function () {
+            ready: function () {
                 this.fetchCursos();
             },
             methods: {
