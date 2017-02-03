@@ -19,7 +19,7 @@ class Acta extends Model
 
     public function cursoprogramado()
     {
-        return $this->belongsTo(\App\CursoProgramado::class, 'curso_programado_id', 'CursoProgramado');
+        return $this->belongsTo(CursoProgramado::class, 'curso_programado_id', 'CursoProgramado');
     }
 
     public function detalles()

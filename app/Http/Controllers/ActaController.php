@@ -4,8 +4,11 @@ namespace App\Http\Controllers;
 
 use App\Acta;
 use App\Configuracion;
+use App\Curso;
 use App\CursoProgramado;
 use App\Rendimiento;
+use App\Semestre;
+use DB;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 
@@ -43,9 +46,15 @@ class ActaController extends Controller
      *
      * @return \Illuminate\Http\Response
      */
-    public function create()
+    public function create(Request $request)
     {
-        return view('pages.acta.create');
+        $semestre = $request->has('semestre') ? $request->get('semestre') : config('settings')->semestre;
+        $cursos_programados = CursoProgramado::programados($semestre)->get();
+        $cursos_en_actas = Acta::where('semestre', $semestre)->select('curso_programado_id')->get();
+        $cursos_programados = $cursos_programados->load('acta');
+        $semestres = Semestre::all();
+
+        return view('app.actas.create', compact('cursos_programados', 'cursos_en_actas', 'semestre', 'semestres'));
     }
 
     /**

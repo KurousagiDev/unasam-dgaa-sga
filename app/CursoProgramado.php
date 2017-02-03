@@ -20,7 +20,8 @@ class CursoProgramado extends Model
         'Curso', 'escuela', 'revisado', 'CursoProgramado', 'completado', 'datos', 'correcto', 'alumnos_matriculados',
         'alumnos_con_notas', 'Semestre', 'semestre', 'tiene_acta',
         'escuela_id', 'nombre_docente', 'nombre_curso', 'curricula', 'curso', 'nombre_escuela',
-        'docente', 'silabo', 'seccion', 'variables', 'curso_programado_id', 'notas', 'formula'
+        'docente', 'silabo', 'seccion', 'variables', 'curso_programado_id', 'notas', 'formula',
+        'Escuela', 'Curricula', 'datoscurso'
     ];
 
     public function datoscurso()
@@ -73,7 +74,7 @@ class CursoProgramado extends Model
         return $result->revisado;
     }
 
-    public function scopeRendimientos ($query)
+    public function scopeRendimientos($query)
     {
         return $query->select('Rendimiento.Rendimiento')->distinct()->join('Rendimiento', function ($join) {
             $join->on('CursoProgramado.Escuela', '=', 'Rendimiento.Escuela');
@@ -82,5 +83,19 @@ class CursoProgramado extends Model
             $join->on('CursoProgramado.Semestre', '=', 'Rendimiento.Semestre');
             $join->on('CursoProgramado.Seccion', '=', "Rendimiento.Seccion");
         })->where('Rendimiento.TipoAprobado', 'M');
+    }
+
+    public function scopeProgramados($query, $semestre)
+    {
+        return $query->select('Curso.Nombre as nombre', 'Curso.Curso as curso', 'Curso.Escuela as escuela', 'Curso.DepartamentoAcademico',
+            'Curso.Curricula as curricula', 'CursoProgramado.Seccion as seccion', 'CursoProgramado.Semestre as semestre',
+            'CursoProgramado.CursoProgramado', 'Escuela.Descripcion as nombre_escuela', 'Curso.Ciclo as ciclo   ')
+            ->join('Curso', function ($join) {
+                $join->on('CursoProgramado.Escuela', '=', 'Curso.Escuela');
+                $join->on('CursoProgramado.Curricula', '=', 'Curso.Curricula');
+                $join->on('CursoProgramado.Curso', '=', 'Curso.Curso');
+            })
+            ->join('Escuela', 'CursoProgramado.Escuela', '=', 'Escuela.Escuela')
+            ->where('CursoProgramado.Semestre', $semestre);
     }
 }
