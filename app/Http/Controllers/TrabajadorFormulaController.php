@@ -32,6 +32,8 @@ class TrabajadorFormulaController extends Controller
                 $curso->nombre_escuela = $curso->escuela->nombre;
                 $curso->nombre_curso = $curso->datoscurso->Nombre;
                 $curso->curricula = $curso->Curricula;
+                $curso->datoscurso->Nombre =  utf8_encode($curso->datoscurso->Nombre);
+                $curso->datoscurso->Mascara =  utf8_encode($curso->datoscurso->Mascara);
                 $curso->curso = trim($curso->Curso);
                 $curso->docente = $curso->Trabajador;
                 $curso->seccion = $curso->Seccion;

@@ -39,6 +39,8 @@ class FormulaController extends Controller
             $curso->nombre_curso = $curso->datoscurso->Nombre;
             $curso->curricula = $curso->Curricula;
             $curso->curso = trim($curso->Curso);
+            $curso->datoscurso->Nombre = utf8_encode($curso->datoscurso->Nombre);
+            $curso->datoscurso->Mascara = utf8_encode($curso->datoscurso->Mascara);
             $curso->docente = $curso->Trabajador;
             $curso->seccion = $curso->Seccion;
             $curso->curso_programado_id = $curso->CursoProgramado;

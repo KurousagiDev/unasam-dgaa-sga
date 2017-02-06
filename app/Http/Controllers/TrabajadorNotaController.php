@@ -40,6 +40,8 @@ class TrabajadorNotaController extends Controller
                     $curso->curricula = $curso->Curricula,
                     $curso->curso = trim($curso->Curso),
                     $curso->docente = $curso->Trabajador,
+                    $curso->datoscurso->Nombre =  utf8_encode($curso->datoscurso->Nombre),
+                    $curso->datoscurso->Mascara =  utf8_encode($curso->datoscurso->Mascara),
                     $curso->seccion = $curso->Seccion,
                     $curso->curso_programado_id = $curso->CursoProgramado,
                     $curso->tiene_acta = isset($curso->acta) ? ($curso->acta->imprimir ? 2 : 1) : 0,
