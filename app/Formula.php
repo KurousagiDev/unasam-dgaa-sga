@@ -26,7 +26,8 @@ class Formula extends Model
     ];
 
     protected $casts = [
-        'modificado' => 'boolean'
+        'modificado' => 'boolean',
+        'sustituible' => 'boolean'
     ];
 
     /**

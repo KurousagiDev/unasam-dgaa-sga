@@ -11,109 +11,126 @@
 
 {{--Content--}}
 @section('content')
-    <div class="col-md-10 col-md-offset-1">
-        <div class="panel panel-bordered-primary" id="app">
-            <div class="panel-heading">
-                <div class="panel-control">
-                </div>
-                <h3 class="panel-title">
-                    Curso: {{$curso->datoscurso->Nombre}}
-                    <small>Escuela: {{$curso->datoscurso->escuela->nombre}}</small>
-                </h3>
-                <input type="hidden" id="curso" value="{{$curso}}">
-                <input type="hidden" id="alumnos" value="{{$alumnos}}">
-                <input type="hidden" id="formulas" value="{{$formulas}}">
-                {{-- <input type="hidden" id="variables" value="{{$variables}}">
-                 <input type="hidden" id="notas" value="{{$notas}}">--}}
-            </div>
-            <div class="panel-body" style="font-size: 11px">
-                {{--}}  <h3 class="text-danger">Atención: Se está en proceso de impresión de Actas. El cambio realizado en este
-                      periodo no será reflejado oficialmente hasta que el docente se apersone a la Oficina General de
-                      Estudios.</h3>
-      --}}
+    <div class="row" id="app">
+        <form action="{{route('sustitorio.update', $curso)}}" method="POST" v-ajax
+              id="form_susti">
+            {{method_field('PATCH')}}
+            <div class="col-md-10">
+                <div class="panel panel-bordered-primary" id="panel_datos">
+                    <div class="panel-heading">
+                        <div class="panel-control">
+                        </div>
+                        <h3 class="panel-title">
+                            Curso: {{$curso->datoscurso->Nombre}}
+                            <small>Escuela: {{$curso->datoscurso->escuela->nombre}}</small>
+                        </h3>
+                        <input type="hidden" id="curso" value="{{$curso}}">
+                        <input type="hidden" id="alumnos" value="{{$alumnos}}">
+                        <input type="hidden" id="formulas" value="{{$formulas}}">
+                        {{-- <input type="hidden" id="variables" value="{{$variables}}">
+                         <input type="hidden" id="notas" value="{{$notas}}">--}}
+                    </div>
+                    <div class="panel-body" style="font-size: 11px">
+                        {{--}}  <h3 class="text-danger">Atención: Se está en proceso de impresión de Actas. El cambio realizado en este
+                              periodo no será reflejado oficialmente hasta que el docente se apersone a la Oficina General de
+                              Estudios.</h3> --}}
 
-                <form action="{{route('sustitorio.update', $curso)}}" method="POST" v-ajax complete="Completado"
-                      id="form_susti">
-                    {{method_field('PUT')}}
-                    <table class="table table-bordered table-condensed table-hover">
-                        <thead>
-                        <tr class="bg-gray-dark">
-                            <th>N°</th>
-                            <th>Código</th>
-                            <th>Alumno</th>
-                            <th>P. Parcial</th>
-                            <th>Susti.</th>
-                            <th>Nota | Peso | Variable</th>
-                            <th>P. Sustituido</th>
-                            <th>Apla.</th>
-                            <th>Nota Final</th>
-                            <th>Estado</th>
-                        </tr>
-                        </thead>
-                        <tbody>
-                        <tr v-for="(index, alumno) in alumnos">
-                            <td>@{{ index+1 }}</td>
-                            <td>@{{ alumno.alumno }}</td>
-                            <td style="white-space: nowrap">@{{ alumno.NombreCompleto }}</td>
-                            <td class="text-right">@{{* alumno.promedio_final = Math.round(getPromedioFinal(alumno.notas).toFixed(2)) }}</td>
-                            <td class="pad-no">
-                                <div class="form-group mar-no">
-                                    <input type="number" class="mar-no text-right" v-model="alumno.sustitutorio"
-                                           placeholder="Sus." style="width: 100%; height: 100%"
-                                           :value="alumno.sustitutorio>20?'--':alumno.sustitutorio">
-                                </div>
-                            </td>
-                            <td class="pad-no">
-                                <select v-model="alumno.nota_id" v-on:change="recoverPromedio(alumno)" class="mar-no" style="width: 100%; height: 100%">
-                                    <option :value="sustituible.id" v-for="sustituible in alumno.sustituibles">
-                                        @{{ ("0" + sustituible.valor).slice (-2) }} | @{{  sustituible.peso}}
-                                        | @{{ sustituible.descripcion }}
-                                    </option>
-                                </select>
-                            </td>
-                            <td class="text-right">
-                                @{{ alumno.promedio_sustituido = Math.round(getPromedioFinalReemplazo(alumno, alumno.sustitutorio, alumno.nota_id)) }}
-                            </td>
-                            <td class="pad-no"><input type="number" class="mar-no text-right" v-model="alumno.aplazado"
-                                                      placeholder="Apl." style="width: 100%; height: 100%"
-                                                      :disabled="Math.round(getPromedioFinalReemplazo(alumno, alumno.sustitutorio, alumno.nota_id))<8"
-                                                      :value="alumno.aplazado>20?'--':alumno.aplazado"></td>
-                            <td class="pad-no">
-                                <p style="display: none">@{{ alumno.promedio_original_final = calculaFinal(alumno) }}</p>
-                                <input type="number" v-model="alumno.promedio_calculado_final" min="0" max="20"
-                                       class="mar-no text-right" readonly style="width: 100%; height: 100%"
-                                       :value="calculaFinal(alumno)">
-                            </td>
-                            <td class="pad-no text-center">
+                        <table class="table table-bordered table-condensed table-hover">
+                            <thead>
+                            <tr class="bg-gray-dark">
+                                <th>N°</th>
+                                <th>Código</th>
+                                <th>Alumno</th>
+                                <th>P. Parcial</th>
+                                <th width="6%">Susti.</th>
+                                <th style="white-space: nowrap">Nota | Peso | Variable</th>
+                                <th>P. Sustituido</th>
+                                <th width="6%">Apla.</th>
+                                <th>Nota Final</th>
+                                <th>Estado</th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            <tr v-for="(index, alumno) in alumnos">
+                                <td>@{{ index+1 }}</td>
+                                <td>@{{ alumno.alumno }}</td>
+                                <td style="white-space: nowrap">@{{ alumno.NombreCompleto }}</td>
+                                <td class="text-right">@{{* alumno.promedio_final = Math.round(getPromedioFinal(alumno.notas).toFixed(2)) }}</td>
+                                <td class="pad-no">
+                                    <div class="form-group mar-no">
+                                        <input type="number" class="mar-no text-right" v-model="alumno.sustitutorio"
+                                               placeholder="Sus." style="width: 100%; height: 100%"
+                                               :value="alumno.sustitutorio>20?'--':alumno.sustitutorio">
+                                    </div>
+                                </td>
+                                <td class="pad-no">
+                                    <select v-model="alumno.nota_id" v-on:change="recoverPromedio(alumno)"
+                                            class="mar-no"
+                                            style="width: 100%; height: 100%">
+                                        <option :value="sustituible.id" v-for="sustituible in alumno.sustituibles">
+                                            @{{ ("0" + sustituible.valor).slice (-2) }} | @{{  sustituible.peso}}
+                                            | @{{ sustituible.descripcion }}
+                                        </option>
+                                    </select>
+                                </td>
+                                <td class="text-right">
+                                    @{{ alumno.promedio_sustituido = Math.round(getPromedioFinalReemplazo(alumno, alumno.sustitutorio, alumno.nota_id)) }}
+                                </td>
+                                <td class="pad-no">
+                                    <input type="number" class="mar-no text-right" v-model="alumno.aplazado"
+                                           placeholder="Apl." style="width: 100%; height: 100%"
+                                           :disabled="alumno.promedio_calculado_final<8"
+                                           :value="alumno.aplazado>20?'--':alumno.aplazado"></td>
+                                <td class="pad-no">
+                                    <p style="display: none">@{{ alumno.promedio_original_final = calculaFinal(alumno) }}</p>
+                                    <input type="number" v-model="alumno.promedio_calculado_final" min="0" max="20"
+                                           class="mar-no text-right" readonly style="width: 100%; height: 100%"
+                                           :value="calculaFinal(alumno)">
+                                </td>
+                                <td class="pad-no text-center">
                             <span v-if="parseInt(alumno.promedio_calculado_final) >= 11" class="label label-success"
                                   style="display: block;">Aprobado</span>
-                                <span v-else class="label label-danger" style="display: block;">Desaprobado</span>
-                            </td>
-                        </tr>
-                        </tbody>
-                    </table>
-                    <div class="row">
-                        <div class="form-group">
-                            <div class="col-md-3">
-                                <button type="submit" id="submitButton"
-                                        class="btn btn-primary btn-labeled btn-lg fa fa-save"
-                                        >Guardar notas
-                                </button>
-                            </div>
-                            <div class="col-md-3 col-md-offset-6 ">
-                                <button type="submit" id="submitButton"
-                                        class="btn btn-purple btn-labeled  btn-lg fa fa-check pull-right"
-                                        data-target="#app" v-on:click.prevent="finalizarActa()">Validar notas y
-                                    finalizar
-                                    preacta.
-                                </button>
-                            </div>
-                        </div>
+                                    <span v-else class="label label-danger" style="display: block;">Desaprobado</span>
+                                </td>
+                            </tr>
+                            </tbody>
+                        </table>
                     </div>
-                </form>
-
+                </div>
             </div>
-        </div>
+            <div class="col-md-2">
+                <div class="panel panel-bordered-primary" id="app">
+                    <div class="panel-body" style="font-size: 11px">
+                        <div class="col-md-12">
+                            <h3>
+                            </h3>
+                            <button type="submit" id="submitButton" data-target="#panel_datos" @click.prevent
+                                    class="btn btn-primary btn-labeled btn-sm fa fa-save"
+                                    v-on:click.prevent="guardarSustitutorios()">
+                                Guardar notas
+                            </button>
+                        </div>
+                        <br>
+                        <hr>
+                        <div class="col-md-12">
+                            <a href="/nota/{{$curso->CursoProgramado}}" type="submit"
+                               class="btn btn-success btn-labeled btn-sm fa fa-search pull-right">
+                                Ver preacta
+                            </a>
+                        </div>
+                        {{--}}
+                        <div class="col-md-12">
+                            <h5>Validar y <b>finalizar</b> preacta</h5>
+                            <button type="submit" id="submitButton"
+                                    class="btn btn-purple btn-labeled btn-sm fa fa-check pull-right"
+                                    data-target="#panel_datos" v-on:click.prevent="finalizarActa()">
+                                Validar preacta
+                            </button>
+                        </div>--}}
+                    </div>
+                </div>
+            </div>
+        </form>
     </div>
 @endsection
 {{--Custom Imports--}}
@@ -146,7 +163,6 @@
 @endsection
 @section('js')
     <script src="{{asset('js/plugins/bootbox.js')}}"></script>
-
     <script>
         $.niftyNav('collapse');
 
@@ -188,16 +204,27 @@
                 $('#submitButton').niftyOverlay();
             },
             created: function () {
-
-
             },
             methods: {
+                guardarSustitutorios: function () {
+                    this.submit();
+                    this.$http.put($("#form_susti").attr('action'), this.$data)
+                            .then(function () {
+                                swal('Correcto', 'Sustitutorios y aplazados guardados', 'success');
+                                $('#submitButton').niftyOverlay('hide');
+                            })
+                            .catch(function () {
+                                $('#submitButton').niftyOverlay('hide');
+                                swal('Error', 'No se pudo guardar', 'error')
+                            });
+                },
                 updateVariables: function (variable) {
                     for (alumno in this.alumnos) {
                         this.alumnos[alumno].variable = variable;
                     }
                 },
                 submit: function () {
+                    console.log('asdas');
                     $('#submitButton').niftyOverlay('show');
                 },
                 reset: function () {
@@ -292,9 +319,9 @@
                                         "Las notas ingresadas no podrán ser modificadas.", function (result) {
                                     if (result) {
                                         self.submit();
-                                        self.$http.patch('/acta/' + self.curso.CursoProgramado, self.$data).then(function (response) {
+                                        self.$http.patch('/actas/' + self.curso.CursoProgramado, self.$data).then(function (response) {
                                             self.notify('success', 'Notas guardadas');
-                                            window.location = "/nota";
+                                            window.location = "/";
                                             $('#submitButton').niftyOverlay('hide');
                                         }).catch(function () {
                                             self.notify('danger', 'Error', '');

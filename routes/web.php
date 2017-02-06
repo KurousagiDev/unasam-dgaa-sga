@@ -121,7 +121,6 @@ Route::delete('semestres', 'Maestros\SemestreController@delete');
 Route::resource('semestres', 'Maestros\SemestreController');
 
 Route::group(['middleware' => ['web', 'auth:admin']], function () {
-    Route::resource('cursos', 'Maestros\CursoController');
 
     Route::get('test', 'TestController@test');
     Route::get('api/test', 'TestController@api');

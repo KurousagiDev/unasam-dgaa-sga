@@ -90,9 +90,16 @@ class SustitutorioController extends Controller
                 return response(['No puede modificar esta acta'], 403);
             }
         }
+        if (Formula::where('curso_programado_id', $curso->CursoProgramado)->where('sustituible', 1)->count() == 0) {
+            return redirect(route('variables.index', ['curso' => $curso->CursoProgramado]));
+        }
 
         $formulas = Formula::where('curso_programado_id', $curso->CursoProgramado)->lists('id');
+        Nota::whereIn('formula_id', $formulas)->where('valor', 21)->update([
+            'valor' => '00'
+        ]);
         $notas_bd = Nota::whereIn('formula_id', $formulas)->get();
+
 
         $alumnos = Rendimiento::select('Alumno')->where([
             'Curso' => $curso->Curso, 'Seccion' => $curso->Seccion, 'Escuela' => $curso->Escuela, 'Curricula' => $curso->Curricula, 'Semestre' => $curso->Semestre,
@@ -146,11 +153,14 @@ class SustitutorioController extends Controller
     public function update(Request $request, $curso)
     {
         $curso = CursoProgramado::findOrFail($curso);
+        $formulas = Formula::where('curso_programado_id', $curso->CursoProgramado)->where('sustituible', 1)->lists('id');
+        $notas_bd = Nota::whereIn('formula_id', $formulas)->lists('id');
+        Sustitutorio::whereIn('nota_id', $notas_bd)->delete();
 
         foreach ($request->get('alumnos') as $alumno) {
             $nota = Nota::where('formula_id', $alumno['variable'])->where('alumno', $alumno['alumno'])->first();
             if ($nota) {
-                Sustitutorio::updateOrCreate(['id' => isset($alumno['id']) ? $alumno['id'] : 0], [
+                Sustitutorio::create([
                     'aplazado' => isset($alumno['aplazado']) ? ($alumno['aplazado'] == '' ? 21 : $alumno['aplazado']) : 21,
                     'sustitutorio' => isset($alumno['sustitutorio']) ? ($alumno['sustitutorio'] == '' ? 21 : $alumno['sustitutorio']) : 21,
                     'nota_id' => isset($alumno['nota_id']) ? $alumno['nota_id'] : $alumno['sustituibles'][0]['id']

@@ -16,8 +16,9 @@ class CursoController extends Controller
      *
      * @return \Illuminate\View\View
      */
-    public function index()
+    public function index(Request $request)
     {
+
         $escuelas = user()->escuelas()->orderBy('nombre')->get();
         $escuelas->map(function ($escuela) {
             $escuela->curriculas = Curricula::where('Escuela', $escuela->escuela_id)->get();
@@ -27,6 +28,10 @@ class CursoController extends Controller
             return $escuela;
         });
 
+        if ($request->has('escuela')) {
+            $view = $request->get('escuela') == 1 ? 'escuela' : 'general';
+            return view('app.curso.index.' . $view, compact('escuelas'));
+        }
         return view('app.curso.index', compact('escuelas'));
     }
 

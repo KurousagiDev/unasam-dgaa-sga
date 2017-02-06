@@ -18,7 +18,7 @@ class CursoProgramado extends Model
     ];
     protected $visible = [
         'Curso', 'escuela', 'revisado', 'CursoProgramado', 'completado', 'datos', 'correcto', 'alumnos_matriculados',
-        'alumnos_con_notas', 'Semestre', 'semestre', 'tiene_acta',
+        'alumnos_con_notas', 'Semestre', 'semestre', 'tiene_acta', 'ciclo', 'nombre', 'acta',
         'escuela_id', 'nombre_docente', 'nombre_curso', 'curricula', 'curso', 'nombre_escuela',
         'docente', 'silabo', 'seccion', 'variables', 'curso_programado_id', 'notas', 'formula',
         'Escuela', 'Curricula', 'datoscurso'
@@ -85,9 +85,9 @@ class CursoProgramado extends Model
         })->where('Rendimiento.TipoAprobado', 'M');
     }
 
-    public function scopeProgramados($query, $semestre)
+    public function scopeProgramados($query, $semestre = null)
     {
-        return $query->select('Curso.Nombre as nombre', 'Curso.Curso as curso', 'Curso.Escuela as escuela', 'Curso.DepartamentoAcademico',
+        $new_query = $query->select('Curso.Nombre as nombre', 'Curso.Curso as curso', 'Curso.Escuela as escuela', 'Curso.DepartamentoAcademico',
             'Curso.Curricula as curricula', 'CursoProgramado.Seccion as seccion', 'CursoProgramado.Semestre as semestre',
             'CursoProgramado.CursoProgramado', 'Escuela.Descripcion as nombre_escuela', 'Curso.Ciclo as ciclo   ')
             ->join('Curso', function ($join) {
@@ -95,7 +95,11 @@ class CursoProgramado extends Model
                 $join->on('CursoProgramado.Curricula', '=', 'Curso.Curricula');
                 $join->on('CursoProgramado.Curso', '=', 'Curso.Curso');
             })
-            ->join('Escuela', 'CursoProgramado.Escuela', '=', 'Escuela.Escuela')
-            ->where('CursoProgramado.Semestre', $semestre);
+            ->join('Escuela', 'CursoProgramado.Escuela', '=', 'Escuela.Escuela');
+
+        if (!is_null($semestre)) {
+            $new_query = $new_query->where('CursoProgramado.Semestre', $semestre);
+        }
+        return $new_query;
     }
 }

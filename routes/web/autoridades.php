@@ -59,10 +59,19 @@ Route::group(['middleware' => ['web', 'permisos']], function () {
 
 });
 
-Route::group(['middleware' => ['web']], function () {
+Route::group(['middleware' => ['web','auth:admin']], function () {
     Route::resource('facultad', 'FacultadController');
     Route::resource('escuela', 'EscuelaController');
-    Route::resource('actas', 'ActaController');
+    Route::resource('cursos', 'Maestros\CursoController');
 });
 
+Route::group(['middleware' => ['web','auth:admin,docente']], function () {
+    Route::resource('actas', 'ActaController');
+    Route::resource('variables', 'Actas\VariableController');
+});
+/*
+Route::group(['prefix' => 'actas', 'middleware' => ['web','auth:admin']], function () {
+    Route::get('cursos', 'Maestros\CursoController@index');
+});
+*/
 

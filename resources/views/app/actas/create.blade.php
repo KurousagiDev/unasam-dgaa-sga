@@ -13,24 +13,41 @@
         <div class="panel-heading">
             <h3 class="panel-title">
                 Índice de actas disponibles
-                <small>Semestre: {{$semestre}}</small>
+                <small>Semestre: @{{semestre}}</small>
             </h3>
         </div>
         <div class="panel-body">
-            <form method="POST" action="{{route('actas.store')}}">
-                {{csrf_field()}}
-                <button class="btn btn-info btn-lg" type="submit">Aperturar aprobación de actas para docentes</button>
-            </form>
-            <hr>
             <div class="row">
-                <input type="hidden" v-model="semestre" value="{{$semestre}}">
-                <label for="semestre">Semestre: </label>
-                <select name="semestre" id="semestre" v-model="semestre" class="form-control">
-                    @foreach($semestres as $semestre)
-                        <option value="{{$semestre->Semestre}}">{{$semestre->Semestre}}</option>
-                    @endforeach
-                </select>
+                <div class="col-md-4 col-xs-8">
+                    <input type="hidden" v-model="semestre" value="{{config('settings')->semestre}}">
+                    <label for="semestre">Semestre: </label>
+                    <select name="semestre" id="semestre" v-model="semestre" class="form-control">
+                        @foreach($semestres as $semestre)
+                            <option value="{{$semestre->Semestre}}">{{$semestre->Semestre}}</option>
+                        @endforeach
+                    </select>
+                </div>
+                <div class="col-md-2 col-xs-2">
+                    <label>&nbsp;</label><br>
+                    <button class="btn btn-hover-primary btn-labeled btn-default fa fa-hand-o-up" type="submit">
+                        Seleccionar
+                    </button>
+                </div>
+                <div class="col-md-2 col-md-offset-1 col-xs-8">
+                    <div class="form-group">
+                        <label>&nbsp;</label><br>
+
+                        <form method="POST" action="{{route('actas.store')}}">
+                            {{csrf_field()}}
+                            <button class="btn btn-info" type="submit">Aperturar aprobación de actas para docentes
+                            </button>
+                        </form>
+                    </div>
+                </div>
             </div>
+            <hr>
+            <h3>Lista de cursos programados en el semestre: </h3>
+
             <div class="row">
                 <div class="col-md-12">
                     <table class="table table-bordered table-condensed" id="table_actas" style="font-size: 11px">
@@ -46,21 +63,18 @@
                         </tr>
                         </thead>
                         <tbody>
-                            <tr v-for="curso in cursos">
-                                <td>@{{curso.CursoProgramado}}</td>
-                                <td>@{{curso.nombre_escuela}}</td>
-                                <td>@{{curso.curricula}}</td>
-                                <td>@{{curso.curso}}</td>
-                                <td>@{{curso.ciclo}}</td>
-                                <td>@{{curso.nombre}}</td>
-                                <td>
-                                    @if($curso->acta)
-                                        <span class="label label-success">Transferido</span>
-                                    @else
-                                        <span class="label label-danger">No transferido</span>
-                                    @endif
-                                </td>
-                            </tr>
+                        <tr v-for="curso in cursos">
+                            <td>@{{curso.CursoProgramado}}</td>
+                            <td>@{{curso.nombre_escuela}}</td>
+                            <td>@{{curso.curricula}}</td>
+                            <td>@{{curso.curso}}</td>
+                            <td>@{{curso.ciclo}}</td>
+                            <td>@{{curso.nombre}}</td>
+                            <td>
+                                <span class="label label-success" v-if="curso.acta">Transferido</span>
+                                <span class="label label-danger" v-else>No transferido</span>
+                            </td>
+                        </tr>
                         </tbody>
                     </table>
                 </div>

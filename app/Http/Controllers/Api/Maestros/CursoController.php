@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Api\Maestros;
 
 use App\Curso;
+use App\CursoProgramado;
 use App\Http\Requests;
 use App\Http\Controllers\Controller;
 
@@ -19,7 +20,14 @@ class CursoController extends Controller
     public function index(Request $request)
     {
         $cursos = Curso::where('Escuela', $request->get('escuela'))->where('Curricula', $request->get('curricula'))->get();
-        $cursos = $cursos->load('ciclo');
+        $cursos = $cursos->load('ciclo', 'escuela');
+
+        if ($request->has('criterio')) {
+            $criterio = $request->get('criterio');
+            $cursos = CursoProgramado::programados()->where('Curso.Nombre', 'LIKE', '%' . $criterio . '%')
+                ->orWhere('Curso.Curso', 'LIKE', '%' . $criterio . '%')->orderBy('Semestre','Desc')->get();
+        }
+
 
         return response([
             'cursos' => $cursos

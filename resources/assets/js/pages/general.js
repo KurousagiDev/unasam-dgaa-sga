@@ -1,5 +1,7 @@
 Vue.http.headers.common['X-CSRF-TOKEN'] = $('#token').attr('value');
 Vue.config.devtools = true;
+Vue.config.debug = true
+
 
 Vue.mixin({
     methods: {
