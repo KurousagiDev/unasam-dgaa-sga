@@ -287,7 +287,7 @@ class TrabajadorNotaController extends Controller
         }
 
         if ($curso->acta) {
-            if (!$curso->acta->aprobado) {
+            if ($curso->acta->aprobado) {
                 return response(['No puede modificar esta acta'], 403);
             }
         }
