@@ -67,6 +67,13 @@
                                 </div>
                             </div>
                         </div>
+                        <div class="col-md-7" v-if="!curso.nuevo">
+                            <button
+                                    class="btn btn-default btn-hover-danger btn-labeled fa fa-save"
+                                    v-on:click="guardarFormulas()">
+                                Eliminar y Guardar
+                            </button>
+                        </div>
                         <div class="col-md-4 pull-right">
                             <div class="form-group">
                                 <button v-if="curso.nuevo && curso && variables.length > 0"
