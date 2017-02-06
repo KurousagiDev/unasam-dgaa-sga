@@ -1,5 +1,5 @@
 @extends('layout.principal')
-@section('pagetitle', utf8_encode($curso->datoscurso->Nombre) . ' - Sustitorio y Aplazados')
+@section('pagetitle', ' Sustitorio y Aplazados')
 
 {{--Cabecera--}}
 @section('title')
@@ -21,11 +21,11 @@
                         <div class="panel-control">
                         </div>
                         <h3 class="panel-title">
-                            Curso: {{$curso->datoscurso->Nombre}}
-                            <small>Escuela: {{$curso->datoscurso->escuela->nombre}}</small>
+
                         </h3>
                         <input type="hidden" id="curso" value="{{$curso}}">
-
+                        <input type="hidden" id="alumnos" value="{{$alumnos}}">
+                        <input type="hidden" id="formulas" value="{{$formulas}}">
                         {{-- <input type="hidden" id="variables" value="{{$variables}}">
                          <input type="hidden" id="notas" value="{{$notas}}">--}}
                     </div>
