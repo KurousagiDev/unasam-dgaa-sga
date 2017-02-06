@@ -92,7 +92,6 @@
                                                 class="add-tooltip btn btn-icon btn-default btn-hover-mint fa fa-arrow-circle-down">
                                         </button>
                                         <button data-original-title="Eliminar" data-toggle="tooltip"
-                                                v-if="!variable.id || (variable.modificado == 0 && variable.tipo == 1)"
                                                 v-on:click.prevent="destroy(curso.variables, variable)"
                                                 class="add-tooltip btn btn-icon btn-default btn-hover-danger fa fa-close">
                                         </button>
@@ -165,7 +164,6 @@
                                                             class="add-tooltip btn btn-icon btn-default btn-hover-pink fa fa-check">
                                                     </button>
                                                     <button data-original-title="Eliminar" data-toggle="tooltip"
-                                                            v-if="!detalle.id || (detalle.modificado == 0 && detalle.tipo == 1)"
                                                             v-on:click.prevent="destroy(variable.detalles, detalle)"
                                                             class="add-tooltip btn btn-icon btn-default btn-hover-danger fa fa-remove">
                                                     </button>
