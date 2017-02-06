@@ -67,6 +67,8 @@ class TrabajadorNotaController extends Controller
                 $curso->curso = trim($curso->Curso),
                 $curso->docente = $curso->Trabajador,
                 $curso->seccion = $curso->Seccion,
+                $curso->datoscurso->Nombre =  utf8_encode($curso->datoscurso->Nombre),
+                $curso->datoscurso->Mascara =  utf8_encode($curso->datoscurso->Mascara),
                 $curso->curso_programado_id = $curso->CursoProgramado,
                 $curso->tiene_acta = isset($curso->acta) ? ($curso->acta->imprimir ? 2 : 1) : 0,
                 $curso->variables = Formula::where('curso_programado_id', $curso->CursoProgramado)->get(),

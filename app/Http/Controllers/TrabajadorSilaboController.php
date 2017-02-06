@@ -42,8 +42,7 @@ class TrabajadorSilaboController extends Controller
                     $curso->nombre_curso = $curso->datoscurso->Nombre,
                     $curso->curricula = $curso->Curricula,
                     $curso->curso = trim($curso->Curso),
-                    $curso->datoscurso->Nombre =  utf8_encode($curso->datoscurso->Nombre),
-                    $curso->datoscurso->Mascara =  utf8_encode($curso->datoscurso->Mascara),
+
                     $curso->docente = $curso->Trabajador,
                     $curso->silabo = Silabo::where([
                         'escuela_id' => $curso->Escuela,
@@ -77,6 +76,8 @@ class TrabajadorSilaboController extends Controller
                 $curso->nombre_curso = $curso->datoscurso->Nombre,
                 $curso->curricula = $curso->Curricula,
                 $curso->curso = trim($curso->Curso),
+                $curso->datoscurso->Nombre =  utf8_encode($curso->datoscurso->Nombre),
+                $curso->datoscurso->Mascara =  utf8_encode($curso->datoscurso->Mascara),
                 $curso->docente = $curso->Trabajador,
                 $curso->seccion = $curso->Seccion,
                 $curso->silabo = Silabo::where([
