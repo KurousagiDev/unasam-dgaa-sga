@@ -60,6 +60,8 @@ class NotaController extends Controller
                 $curso->nombre_docente = utf8_encode($curso->Nombredocente),
                 $curso->nombre_escuela = utf8_encode($curso->escuela->nombre),
                 $curso->nombre_curso =  utf8_encode($curso->datoscurso->Nombre),
+                $curso->datoscurso->Nombre =  utf8_encode($curso->datoscurso->Nombre),
+                $curso->datoscurso->Mascara =  utf8_encode($curso->datoscurso->Mascara),
                 $curso->curricula = $curso->Curricula,
                 $curso->curso = trim($curso->Curso),
                 $curso->docente = $curso->Trabajador,
