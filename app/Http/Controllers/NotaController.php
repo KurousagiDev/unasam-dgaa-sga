@@ -58,7 +58,7 @@ class NotaController extends Controller
             return [
                 $curso->escuela_id = $curso->Escuela,
                 $curso->nombre_docente = utf8_encode($curso->Nombredocente),
-                $curso->nombre_escuela = $curso->escuela->nombre,
+                $curso->nombre_escuela = utf8_encode($curso->escuela->nombre),
                 $curso->nombre_curso =  utf8_encode($curso->datoscurso->Nombre),
                 $curso->curricula = $curso->Curricula,
                 $curso->curso = trim($curso->Curso),
