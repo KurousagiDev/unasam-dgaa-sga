@@ -106,7 +106,8 @@ class SustitutorioController extends Controller
             'TipoAprobado' => 'M'
         ])->lists('Alumno');
 
-        $alumnos = Alumno::select('Alumno','NombreCompleto','Escuela')->whereIn('Alumno', $alumnos)->orderBy('NombreCompleto')->get();
+        $alumnos = Alumno::whereIn('Alumno', $alumnos)->orderBy('NombreCompleto')->get();
+
 
         $variables = Formula::where('curso_programado_id', $curso->CursoProgramado)->where('variable_id', 0)->get();
         $variables->map(function ($variable) {

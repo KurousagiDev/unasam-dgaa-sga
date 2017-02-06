@@ -11,6 +11,7 @@ class Curso extends Model
     protected $primaryKey = 'Curso';
     public $timestamps = false;
 
+    protected $hidden = ['Mascara'];
     protected $casts = [
         'Curso' => 'string',
         'Ciclo' => 'string',
