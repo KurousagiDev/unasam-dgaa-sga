@@ -21,8 +21,7 @@
                         <div class="panel-control">
                         </div>
                         <h3 class="panel-title">
-                            Curso: {{$curso->datoscurso->Nombre}}
-                            <small>Escuela: {{$curso->datoscurso->escuela->nombre}}</small>
+
                         </h3>
                         <input type="hidden" id="curso" value="{{$curso}}">
                         <input type="hidden" id="alumnos" value="{{$alumnos}}">
