@@ -147,8 +147,8 @@ class SustitutorioController extends Controller
             //  dd($alumno);
         }
 
-
-        return view('pages.nota.sustitutorio', compact('curso', 'alumnos', 'formulas'));
+        $datoscurso = $curso->datoscurso;
+        return view('pages.nota.sustitutorio', compact('curso', 'alumnos', 'formulas','datoscurso'));
     }
 
     public function update(Request $request, $curso)
