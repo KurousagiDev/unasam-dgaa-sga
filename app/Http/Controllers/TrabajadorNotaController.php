@@ -40,8 +40,8 @@ class TrabajadorNotaController extends Controller
                     $curso->curricula = $curso->Curricula,
                     $curso->curso = trim($curso->Curso),
                     $curso->docente = $curso->Trabajador,
-                    $curso->datoscurso->Nombre =  utf8_encode($curso->datoscurso->Nombre),
-                    $curso->datoscurso->Mascara =  utf8_encode($curso->datoscurso->Mascara),
+                    $curso->datoscurso->Nombre = utf8_encode($curso->datoscurso->Nombre),
+                    $curso->datoscurso->Mascara = utf8_encode($curso->datoscurso->Mascara),
                     $curso->seccion = $curso->Seccion,
                     $curso->curso_programado_id = $curso->CursoProgramado,
                     $curso->tiene_acta = isset($curso->acta) ? ($curso->acta->imprimir ? 2 : 1) : 0,
@@ -49,7 +49,7 @@ class TrabajadorNotaController extends Controller
                     $curso->notas = Nota::with('formula.cursoprogramado')
                         ->whereIn('formula_id', Formula::where('curso_programado_id', $curso->CursoProgramado)
                             ->lists('id'))->get()->take(10)->chunk($curso->variables->count() > 0 ? $curso->variables->count() : 1)
-                  //      ->get()->chunk($curso->variables->count() > 0 ? $curso->variables->count() : 1)
+                    //      ->get()->chunk($curso->variables->count() > 0 ? $curso->variables->count() : 1)
                 ];
             });
             return $cursos;
@@ -67,15 +67,15 @@ class TrabajadorNotaController extends Controller
                 $curso->curso = trim($curso->Curso),
                 $curso->docente = $curso->Trabajador,
                 $curso->seccion = $curso->Seccion,
-                $curso->datoscurso->Nombre =  utf8_encode($curso->datoscurso->Nombre),
-                $curso->datoscurso->Mascara =  utf8_encode($curso->datoscurso->Mascara),
+                $curso->datoscurso->Nombre = utf8_encode($curso->datoscurso->Nombre),
+                $curso->datoscurso->Mascara = utf8_encode($curso->datoscurso->Mascara),
                 $curso->curso_programado_id = $curso->CursoProgramado,
                 $curso->tiene_acta = isset($curso->acta) ? ($curso->acta->imprimir ? 2 : 1) : 0,
                 $curso->variables = Formula::where('curso_programado_id', $curso->CursoProgramado)->get(),
                 $curso->notas = Nota::with('formula.cursoprogramado')
                     ->whereIn('formula_id', Formula::where('curso_programado_id', $curso->CursoProgramado)
                         ->lists('id'))->get()->take(10)->chunk($curso->variables->count() > 0 ? $curso->variables->count() : 1)
-                  //      ->get()->chunk($curso->variables->count() > 0 ? $curso->variables->count() : 1)
+                //      ->get()->chunk($curso->variables->count() > 0 ? $curso->variables->count() : 1)
             ];
         });
 
@@ -192,7 +192,7 @@ class TrabajadorNotaController extends Controller
         $pdf->setOption('enable-javascript', true);
         $pdf->setOption('javascript-delay', 2000);
         $pdf->setOption('no-stop-slow-scripts', true);
-       //  return view('pages.nota.show', compact('notas', 'curso', 'escuela', 'curso_programado', 'variables',  'trabajador'));
+        //  return view('pages.nota.show', compact('notas', 'curso', 'escuela', 'curso_programado', 'variables',  'trabajador'));
 
         $pdf->loadView('pages.nota.show2', compact('notas', 'curso', 'escuela', 'curso_programado', 'variables', 'trabajador'))->setPaper('a4')->setOrientation('landscape');
         $filename = 'Notas - ' . $curso->Nombre . '.pdf';
@@ -295,9 +295,8 @@ class TrabajadorNotaController extends Controller
         $curso = $this->compararNumeroAlumnos($curso);
         if (!$curso->correcto) {
             $this->reparaAlumnos($curso);
-            $this->repairSecciones($curso);
-
         }
+        $this->repairSecciones($curso);
 
         $alumnos = Rendimiento::select('Alumno')->where([
             'Curso' => $curso->Curso, 'Seccion' => $curso->Seccion, 'Escuela' => $curso->Escuela, 'Curricula' => $curso->Curricula, 'Semestre' => $curso->Semestre,
@@ -462,7 +461,7 @@ class TrabajadorNotaController extends Controller
             if ($var->modificado == 0) {
                 Formula::where('id', $var->id)->update([
                     'modificado' => true,
-                 //   'modificable_hasta' => Carbon::parse(Nota::where('formula_id', $var->id)->max('updated_at'))->addDays(2)->toDateTimeString()
+                    //   'modificable_hasta' => Carbon::parse(Nota::where('formula_id', $var->id)->max('updated_at'))->addDays(2)->toDateTimeString()
                 ]);
             }
         }

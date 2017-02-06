@@ -23,9 +23,9 @@
         </td>
         <td style="padding-bottom: 1px; padding-top: 1px; text-align: right" class="bg-gray-dark">
             <p style="color: #000000" class="pad-no mar-no">
-                <!--b v-if="preacta_finalizada">{{ nota.p_final = Math.round(getPromedioFinalReemplazo(nota, nota.sustitutorio,
-                   nota.nota_id).toFixed(2))}}</b-->
-                <b> -- </b>
+                <b>{{ nota.p_final = Math.round(getPromedioFinalReemplazo(nota, nota.sustitutorio,
+                   nota.nota_id).toFixed(2))}}</b>
+                <!--b> -- </b-->
             </p>
         </td>
     </tr>
@@ -77,13 +77,16 @@
                 return promedio;
             },
             getPromedioFinalReemplazo: function (nota, sustitutorio, nota_id) {
+                console.log('1');
                 if (parseFloat(nota.aplazado) <= 20) {
                     return parseFloat(nota.aplazado);
+                    console.log('Apla');
                 }
                 if (sustitutorio > 20) {
                     return Math.round(this.getPromedioFinal(nota).toFixed(2));
+                    console.log('Susti');
                 }
-
+                console.log('Primero');
                 for (var i in nota.variables) {
                     var variables = nota.variables;
                     if (variables[i].tipo == 1) {
@@ -124,6 +127,8 @@
                     }
                 }
                 var promedio = suma_nota / suma_pesos;
+                console.log('Otro');
+
                 return promedio;
             }
         }

@@ -158,6 +158,7 @@ class NotaController extends Controller
     {
         $curso_programado = CursoProgramado::find($curso);
         $curso_programado = $this->compararNumeroAlumnos($curso_programado);
+
         if (!$curso_programado->correcto) {
             $this->reparaAlumnos($curso_programado);
             $this->repairSecciones($curso);
@@ -189,6 +190,7 @@ class NotaController extends Controller
         $pdf->setOption('enable-javascript', true);
         $pdf->setOption('javascript-delay', 2000);
         $pdf->setOption('no-stop-slow-scripts', true);
+        return view('pages.nota.show2', compact('notas', 'curso', 'escuela', 'curso_programado', 'variables',  'trabajador'));
 
         $pdf->loadView('pages.nota.show2', compact('notas', 'curso', 'escuela', 'curso_programado', 'variables', 'trabajador'))->setPaper('a4')->setOrientation('landscape');
         $filename = 'Notas - ' . $curso->Nombre . '.pdf';
@@ -196,7 +198,6 @@ class NotaController extends Controller
             $pdf->save('res/actas/' . $curso_programado . '-' . $curso_programado->acta->codigo . '.pdf', true);
             return response(['Correcto'], 200);
         }
-        // return view('pages.nota.show2', compact('notas', 'curso', 'escuela', 'curso_programado', 'variables',  'trabajador'));
 
         return $pdf->stream($filename);
     }
@@ -221,12 +222,15 @@ class NotaController extends Controller
             }
         }
 
+
+
+
         $curso = $this->compararNumeroAlumnos($curso);
+        $this->repairSecciones($curso);
         if (!$curso->correcto) {
             $this->reparaAlumnos($curso);
-            $this->repairSecciones($curso);
-
         }
+
 
         $alumnos = Rendimiento::select('Alumno')->where([
             'Curso' => $curso->Curso, 'Seccion' => $curso->Seccion, 'Escuela' => $curso->Escuela, 'Curricula' => $curso->Curricula, 'Semestre' => $curso->Semestre,
@@ -278,9 +282,9 @@ class NotaController extends Controller
         //
     }
 
-    public function repairSecciones($curso)
+    public function repairSecciones(CursoProgramado  $curso)
     {
-        $curso = CursoProgramado::find($curso);
+       // $curso = CursoProgramado::find($curso);
         $alumnos = Rendimiento::select('Alumno')->where([
             'Curso' => $curso->Curso, 'Seccion' => $curso->Seccion, 'Escuela' => $curso->Escuela, 'Curricula' => $curso->Curricula, 'Semestre' => $curso->Semestre,
             'TipoAprobado' => 'M'
