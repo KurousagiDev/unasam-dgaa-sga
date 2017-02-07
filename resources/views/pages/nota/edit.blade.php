@@ -185,7 +185,7 @@
                 saveNotas: function () {
                     this.$http.put($("#form_notas").attr('action'), this.$data)
                             .then(function () {
-                                swal('Correcto', 'Sustitutorios y aplazados guardados', 'success');
+                                swal('Correcto', 'Notas guardadas', 'success');
                                 $('#submitButton').niftyOverlay('hide');
                             })
                             .catch(function () {
