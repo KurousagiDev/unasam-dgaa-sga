@@ -35,7 +35,7 @@
             <form action="{{route('nota.update', $curso)}}" method="POST" id="form_notas">
                 {{method_field('PUT')}}
                 <input type="hidden" id="variables" value="{{$variables}}">
-
+{{----}}
                 <input type="hidden" id="notas" value="{{$notas}}">
 
                 <div class="table table-responsive">
