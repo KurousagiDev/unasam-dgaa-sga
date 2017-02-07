@@ -32,7 +32,7 @@
 
         </div>
         <div class="panel-body">
-            <form action="{{route('nota.update', $curso)}}" method="POST" v-ajax complete="Completado" id="form_notas">
+            <form action="{{route('nota.update', $curso)}}" method="POST" id="form_notas">
                 {{method_field('PUT')}}
                 <input type="hidden" id="variables" value="{{$variables}}">
 
