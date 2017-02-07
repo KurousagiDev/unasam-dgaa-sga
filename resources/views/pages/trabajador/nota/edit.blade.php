@@ -33,7 +33,7 @@
 
         </div>
         <div class="panel-body">
-            <form action="{{route('nota.update', $curso)}}" method="POST">
+            <form action="{{route('nota.update', $curso)}}" method="POST" id="form_notas">
                 {{method_field('PUT')}}
                 <input type="hidden" id="variables" value="{{$variables}}">
 
@@ -226,6 +226,8 @@
                     $('#submitButton').niftyOverlay('hide');
                 },
                 saveNotas: function () {
+                    $('#submitButton').niftyOverlay('show');
+
                     this.$http.put($("#form_notas").attr('action'), this.$data)
                             .then(function () {
                                 swal('Correcto', 'Sustitutorios y aplazados guardados', 'success');
