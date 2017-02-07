@@ -33,7 +33,7 @@
 
         </div>
         <div class="panel-body">
-            <form action="{{route('nota.update', $curso)}}" method="POST" v-ajax complete="Completado">
+            <form action="{{route('nota.update', $curso)}}" method="POST">
                 {{method_field('PUT')}}
                 <input type="hidden" id="variables" value="{{$variables}}">
 
@@ -131,6 +131,7 @@
                     </table>
                 </div>
                 <button type="submit" id="submitButton" class="btn btn-primary btn-labeled fa fa-save"
+                        @click.prevent="saveNotas()"
                         data-target="#app">Guardar
                 </button>
             </form>
@@ -223,6 +224,17 @@
                 },
                 error: function () {
                     $('#submitButton').niftyOverlay('hide');
+                },
+                saveNotas: function () {
+                    this.$http.put($("#form_notas").attr('action'), this.$data)
+                            .then(function () {
+                                swal('Correcto', 'Sustitutorios y aplazados guardados', 'success');
+                                $('#submitButton').niftyOverlay('hide');
+                            })
+                            .catch(function () {
+                                $('#submitButton').niftyOverlay('hide');
+                                swal('Error', 'No se pudo guardar', 'error')
+                            });
                 }
             }
 
