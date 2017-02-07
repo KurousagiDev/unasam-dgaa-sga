@@ -10415,7 +10415,7 @@ exports.default = {
     }
 };
 if (module.exports.__esModule) module.exports = module.exports.default
-;(typeof module.exports === "function"? module.exports.options: module.exports).template = "\n<table style=\"width: 100%;\" class=\"table table-hover table-condensed min-width\"></table>\n"
+;(typeof module.exports === "function"? module.exports.options: module.exports).template = "\n<table style=\"width: 100%;\" class=\"table table-hover table-condensed\"></table>\n"
 if (module.hot) {(function () {  module.hot.accept()
   var hotAPI = require("vue-hot-reload-api")
   hotAPI.install(require("vue"), true)

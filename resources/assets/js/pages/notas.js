@@ -24,6 +24,11 @@ new Vue({
             }
             this.aprobados = cont;
             return cont;
+        },
+        validarPreActa: function () {
+            this.$http.patch('.').then(function () {
+                swal('Correcto', 'Acta validada', 'success');
+            });
         }
     }
 });

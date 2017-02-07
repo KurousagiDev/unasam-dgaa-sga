@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Acta;
 use App;
+use PDF;
 use App\Alumno;
 use App\Aplazado;
 use App\Configuracion;
@@ -90,7 +91,7 @@ class ActaController extends Controller
      */
     public function show($id)
     {
-        //
+        return response([], 200);
     }
 
     /**
@@ -102,6 +103,42 @@ class ActaController extends Controller
      */
     public function edit($curso)
     {
+        $curso_programado = CursoProgramado::find($curso);
+        $formulas = Formula::where('curso_programado_id', $curso)->lists('id');
+        $notas_bd = Nota::whereIn('formula_id', $formulas)->get();
+        $alumnos = Nota::whereIn('formula_id', $formulas)->select('alumno')->distinct()->lists('alumno');
+        $alumnos = Alumno::whereIn('Alumno', $alumnos)->orderBy('NombreCompleto')->get();
+        $escuela = Escuela::find($curso_programado->Escuela);
+        $variables = Formula::where('curso_programado_id', $curso)->where('variable_id', 0)->get();
+        $variables->map(function ($variable) {
+            $variable->detalles = Formula::where('variable_id', $variable->id)->where('tipo', 1)->get()->toArray();
+        });
+
+        $notas = $this->getNotas($alumnos, $variables, $notas_bd, $curso_programado);
+        $notas = array_chunk($notas, 25);
+        $notas = json_encode($notas);
+
+
+        $curso = Curso::where([
+            'Escuela' => $curso_programado->Escuela,
+            'Curso' => $curso_programado->Curso,
+            'Curricula' => $curso_programado->Curricula
+        ])->firstOrFail();
+        $trabajador = Trabajador::where('Trabajador', $curso_programado->Trabajador)->first();
+
+        return view('app.actas.edit', compact('notas', 'curso', 'escuela', 'curso_programado', 'variables', 'trabajador'));
+
+        $pdf = App::make('snappy.pdf.wrapper');
+        $pdf->setOption('enable-javascript', true);
+        $pdf->setOption('javascript-delay', 2000);
+        $pdf->setOption('no-stop-slow-scripts', true);
+
+        $pdf->loadView('pages.nota.show2', compact('notas', 'curso', 'escuela', 'curso_programado', 'variables', 'trabajador'))
+            ->setPaper('a4')->setOrientation('landscape');
+        $filename = 'Notas - ' . $curso->Nombre . '.pdf';
+
+        return $pdf->stream($filename);
+
     }
 
     /**
@@ -114,6 +151,40 @@ class ActaController extends Controller
      */
     public function update(Request $request, $curso)
     {
+        $curso_programado = CursoProgramado::find($curso);
+        $formulas = Formula::where('curso_programado_id', $curso)->lists('id');
+        $notas_bd = Nota::whereIn('formula_id', $formulas)->get();
+        $alumnos = Nota::whereIn('formula_id', $formulas)->select('alumno')->distinct()->lists('alumno');
+        $alumnos = Alumno::whereIn('Alumno', $alumnos)->orderBy('NombreCompleto')->get();
+        $escuela = Escuela::find($curso_programado->Escuela);
+        $variables = Formula::where('curso_programado_id', $curso)->where('variable_id', 0)->get();
+        $variables->map(function ($variable) {
+            $variable->detalles = Formula::where('variable_id', $variable->id)->where('tipo', 1)->get()->toArray();
+        });
+
+        $notas = $this->getNotas($alumnos, $variables, $notas_bd, $curso_programado);
+        $notas = array_chunk($notas, 25);
+        $notas = json_encode($notas);
+
+
+        $curso = Curso::where([
+            'Escuela' => $curso_programado->Escuela,
+            'Curso' => $curso_programado->Curso,
+            'Curricula' => $curso_programado->Curricula
+        ])->firstOrFail();
+        $trabajador = Trabajador::where('Trabajador', $curso_programado->Trabajador)->first();
+
+        $pdf = App::make('snappy.pdf.wrapper');
+        $pdf->setOption('enable-javascript', true);
+        $pdf->setOption('javascript-delay', 2000);
+        $pdf->setOption('no-stop-slow-scripts', true);
+
+        $pdf->loadView('pages.nota.show2', compact('notas', 'curso', 'escuela', 'curso_programado', 'variables', 'trabajador'))->setPaper('a4')->setOrientation('landscape');
+        $filename = 'Notas - ' . $curso->Nombre . '.pdf';
+        $pdf->save('res/actas/' . $curso_programado . '-' . $curso_programado->acta->codigo . '.pdf', true);
+        return response(['Correcto'], 200);
+
+        dd('AA');
         $curso = CursoProgramado::findOrFail($curso);
         $rendimientos = $curso->rendimientos()->where('CursoProgramado.CursoProgramado', $curso->CursoProgramado)->pluck('Rendimiento');
         $rendimientos = Rendimiento::whereIn('Rendimiento', $rendimientos)->get();

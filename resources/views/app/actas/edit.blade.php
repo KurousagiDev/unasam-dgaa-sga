@@ -1,341 +1,218 @@
 @extends('layout.principal')
-@section('pagetitle', 'Formulas')
-
-{{--Cabecera--}}
+@section('pagetitle', 'Validación de actas')
 @section('title')
-    <h1 class="page-header text-overflow">Registrar nueva fórmula</h1>
-@endsection
-@section('breadcrumb')
-    <li><a href="{{url('/')}}">Inicio</a></li>
+    <h1 class="page-header text-overflow">Validación final de acta
+    </h1>
 @endsection
 
-{{--Content--}}
 @section('content')
-    <div class="panel panel-bordered-primary panel-primary" id="app">
-        <div class="panel-heading">
-            <h3 class="panel-title">
-                Fórmulas
-            </h3>
-        </div>
-        <div class="panel-body">
-            <h4>
-                La edición de fórmulas será cerrada el 25/07/2016 {{Carbon::setLocale('es')}}
-                ({{ Carbon::parse('2016-07-25 23:59:59')->diffForHumans()}})
-            </h4>
-            <input type="hidden" id="curso" value="{{$curso}}">
+    <div class="container-fluid" style="font-size: 9px;" id="app">
+        <input type="hidden" id="notas" value="{{$notas}}">
+        <input type="hidden" id="variables" value="{{$variables}}">
 
-            <div class="row">
-                <h4 class="panel-title">@{{curso.nombre_escuela}}
-                    <br>
-                    <small>@{{ curso.nombre_curso }}</small>
-                    <button class="pull-right btn btn-default btn-hover-mint btn-labeled fa fa-plus"
-                            v-on:click.prevent="addCriterio()">
-                        Agregar criterio
-                    </button>
-                </h4>
-            </div>
-            <form id="form">
-                <div class="row">
-                    <div class="col-md-12">
-                        <table class="table table-bordered">
-                            <thead class="bg-gray">
-                            <tr class="text-bold">
-                                <td width="10%">Variable</td>
-                                <td width="30%">Descripción</td>
-                                <td width="10%">Peso</td>
-                                <td width="20%">Fecha</td>
-                                <td width="15%">Control</td>
-                                <td width="15%">Estado</td>
-                            </tr>
-                            </thead>
-                            <tbody>
-                            <template v-for="variable in curso.variables">
-                                <tr>
-                                    <td>
-                                        <div class="form-group mar-no">
-                                            <input type="text" class="form-control input-sm"
-                                                   v-model="variable.variable"
-                                                   placeholder="Variable" maxlength="4" required>
-                                        </div>
-                                    </td>
-                                    <td>
-                                        <div class="form-group mar-no">
-                                            <input type="text" class="form-control input-sm"
-                                                   v-model="variable.descripcion"
-                                                   placeholder="Descripcion" required>
-                                        </div>
-                                    </td>
-                                    <td>
-                                        <div class="form-group mar-no">
-                                            <input type="number" class="form-control input-sm"
-                                                   v-model="variable.peso"
-                                                   placeholder="Peso" min="0" step="0.01" required>
-                                        </div>
-                                    </td>
-                                    <td>
-                                        <div class="form-group">
-                                            <input style="height: 30px;"
-                                                   type="text"{{-- v-if="variable.detalles.length < 1" --}}
-                                                   class="datepicker form-control"
-                                                   v-model="variable.fecha_programada"
-                                                   placeholder="Fecha programada" required>
-                                        </div>
-                                    </td>
-                                    <td>
-                                        <button data-original-title="Guardar variable" data-toggle="tooltip"
-                                                v-on:click.prevent="saveCriterio(variable, 0, 0)" v-if="!variable.id"
-                                                class="add-tooltip btn btn-icon btn-default btn-hover-success fa fa-check">
-                                        </button>
-                                        <button data-original-title="Guardar Modificaciones" data-toggle="tooltip"
-                                                v-on:click.prevent="updateVariable(variable)" v-if="variable.id"
-                                                class="add-tooltip btn btn-icon btn-default btn-hover-info fa fa-refresh">
-                                        </button>
-                                        <button data-original-title="Convertir en Detalles" data-toggle="tooltip"
-                                                v-if="variable.modificado && variable.tipo == 1"
-                                                v-on:click.prevent=""
-                                                class="add-tooltip btn btn-icon btn-default btn-hover-mint fa fa-arrow-circle-down">
-                                        </button>
-                                        <button data-original-title="Eliminar" data-toggle="tooltip"
-                                                v-if="!variable.id || (variable.modificado == 0 && variable.tipo == 1)"
-                                                v-on:click.prevent="destroy(curso.variables, variable)"
-                                                class="add-tooltip btn btn-icon btn-default btn-hover-danger fa fa-close">
-                                        </button>
-                                        <button data-original-title="Ver detalles" data-toggle="tooltip"
-                                               {{-- v-if="!(variable.modificado && variable.tipo == 1)" --}}
-                                                v-on:click.prevent="toggleDetalles(variable)"
-                                                class="add-tooltip btn btn-default btn-hover-primary btn-icon fa fa-list"
-                                                :class="{'btn-default' : !variable.visible, 'btn-info' : variable.visible, 'btn-success': !variable.visible && variable.detalles.length > 0}">
-                                        </button>
-                                    </td>
-                                    <td>
-                                        <span class="label" :class="variable.class || 'label-success'">@{{ variable.estado || 'Guardado'}}</span>
-                                    </td>
-                                </tr>
-                                <tr class="bg-primary mar-no pad-no" v-show="variable.visible">
-                                    <td colspan="4">
-                                        <p class="mar-no text-bold">Composición de la variable</p>
-                                    </td>
-                                    <td colspan="2">
-                                        <button v-on:click.prevent="addDetalle(variable)"
-                                                class="mar-no add-tooltip btn btn-xs btn-labeled btn-default btn-hover-mint fa fa-plus">
-                                            Añadir componente
-                                        </button>
-                                    </td>
-                                </tr>
-                                <tr class="bg-gray-dark"
-                                    v-show="variable.visible && variable.detalles.length>0">
-                                    <td colspan="6">
-                                        <table class="table">
-                                            <tbody>
-                                            <tr v-for="detalle in variable.detalles">
-                                                <td>
-                                                    <div class="form-group mar-no">
-                                                        <input type="text" class="form-control input-sm"
-                                                               v-model="detalle.variable"
-                                                               placeholder="Variable" maxlength="4" required>
-                                                    </div>
-                                                </td>
-                                                <td>
-                                                    <div class="form-group mar-no">
-                                                        <input type="text" class="form-control  input-sm"
-                                                               v-model="detalle.descripcion"
-                                                               placeholder="Descripcion" required>
-                                                    </div>
-                                                </td>
-                                                <td>
-                                                    <div class="form-group mar-no">
-                                                        <input type="number" class="form-control input-sm"
-                                                               v-model="detalle.peso"
-                                                               placeholder="Peso" min="0" step="0.01" required>
-                                                    </div>
-                                                </td>
-                                                <td>
-                                                    <div class="form-group">
-                                                        <input style="height: 30px;" type="text"
-                                                               class="datepicker form-control"
-                                                               v-model="detalle.fecha_programada"
-                                                               placeholder="Fecha programada" required>
-                                                    </div>
-                                                </td>
+        <div class="col-md-10">
+            <div v-for="(pagina, nota) in notas">
+                <div class="panel panel-bordered-primary">
+                    <div class="panel-body">
+                        <img src="{{asset('/images/logo_frase_md.png')}}" width="175px" height="50px" alt="Unasam"
+                             style="float: left; position: absolute">
 
-                                                <td>
-                                                    <button data-original-title="Guardar Modificaciones" data-toggle="tooltip"
-                                                            v-on:click.prevent="updateVariable(detalle)" v-if="detalle.id"
-                                                            class="add-tooltip btn btn-icon btn-default btn-hover-info fa fa-refresh">
-                                                    </button>
-                                                    <button data-original-title="Guardar variable" data-toggle="tooltip"
-                                                            v-on:click.prevent="saveCriterio(detalle, 1, variable.id)"
-                                                            v-if="!detalle.id && variable.id"
-                                                            class="add-tooltip btn btn-icon btn-default btn-hover-pink fa fa-check">
-                                                    </button>
-                                                    <button data-original-title="Eliminar" data-toggle="tooltip"
-                                                            v-if="!detalle.id || (detalle.modificado == 0 && detalle.tipo == 1)"
-                                                            v-on:click.prevent="destroy(variable.detalles, detalle)"
-                                                            class="add-tooltip btn btn-icon btn-default btn-hover-danger fa fa-remove">
-                                                    </button>
-                                                </td>
-                                                <td>
-                                                    <span class="label" :class="detalle.class || 'label-success'">@{{ detalle.estado || 'Guardado'}}</span>
-                                                </td>
-                                            </tr>
-                                            </tbody>
-                                        </table>
-                                    </td>
-                                </tr>
-                                <tr class="bg-primary mar-no pad-no"
-                                    v-if="variable.visible && variable.detalles.length>0">
-                                    <td colspan="6">
-                                    </td>
-                                </tr>
-                            </template>
-                            </tbody>
-                        </table>
-                    </div>
+                        <div class="responsive">
+                            <div class="row">
+                                <div class="col-xs-12">
+                                    <h4 class="text-center">Universidad Nacional Santiago Antúnez de Mayolo <br></h4>
+                                    <h5 class="text-center">Vicerrectorado Académico<br>
+                                        Oficina General de Estudios</h5>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-xs-12">
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="form-group">
+                                    <div class="col-xs-3">
+                                        <p class="text-center"><strong>Fecha y hora: </strong>{{Carbon::now()}}</p>
+                                    </div>
+                                    <div class="col-xs-3">
+                                    </div>
+                                    <div class="col-xs-3">
+                                        <p class="text-center">
+                                            <strong>Semestre: </strong>{{$curso_programado->Semestre}}</p>
+                                    </div>
+                                    <div class="col-xs-3">
+                                        <p class="text-center"><strong>Página: </strong>@{{ pagina + 1 }}
+                                            / @{{ notas.length }}
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-xs-4">
+                                    <table class="" style="width:100%">
+                                        <tr>
+                                            <td style='width:10%'><b>Sede: </b></td>
+                                            <td>Huaraz
+                                        </tr>
+                                        <tr>
+                                            <td><b>Escuela: </b></td>
+                                            <td>{{$escuela->nombre}}</td>
+                                        </tr>
+                                        <tr>
+                                            <td><b>Curso: </b></td>
+                                            <td>{{$curso->Nombre}}
+                                                &nbsp;&nbsp;<b>Grupo: </b>{{$curso_programado->Seccion}}</td>
+                                        </tr>
+                                        <tr>
+                                            <td><b>Docente: </b></td>
+                                            <td>{{utf8_encode($curso_programado->Nombredocente)}}</td>
+                                        </tr>
+                                    </table>
+                                </div>
+                                <div class="col-xs-4 col-xs-offset-4">
+                                    @if($curso_programado->acta)
+                                        @if($curso_programado->acta->aprobado)
+                                            <table class="pull-right">
+                                                <tr>
+                                                    <td><b>Fecha y hora de aprobación:</b></td>
+                                                    <td class="text-right">  {{$curso_programado->acta->updated_at}}</td>
+                                                </tr>
+                                                <tr>
+                                                    <td><b>Código:</b></td>
+                                                    <td class="text-right">  {{$curso_programado->acta->codigo}}</td>
+                                                </tr>
+                                            </table>
+                                        @endif
+                                    @endif
+                                </div>
+                            </div>
+                            <div class="row" style="page-break-after: always">
+                                <notas :notas="nota" :pagina="pagina" :variables="variables"
+                                       docente="{{utf8_encode($curso_programado->Nombredocente)}}"></notas>
+                                @if($curso_programado->acta)
+                                    @if(!$curso_programado->acta->aprobado)
+                                        <div style="position: absolute; opacity: 0.35">
+                                            <h2 class="text-danger">Preacta sin validar</h2>
 
-                    <div class="row">
+                                            <h4>Las notas en esta preacta aun no han sido aprobadas por el docente y
+                                                pueden
+                                                estar
+                                                sujetas a
+                                                cambios. <br>El docente no autoriza la impresión oficial de esta preacta
+                                                ni su
+                                                uso
+                                                para
+                                                la
+                                                impresión de las Actas finales.</h4>
+                                        </div>
+                                    @endif
+                                @else
+                                    <div style="position: absolute; opacity: 0.35">
+                                        <h2 class="text-warning">Preacta sin validar</h2>
 
-                    </div>
-                    <div class="row">
+                                        <h4>Las notas en esta preacta aun no han sido aprobadas por el docente y pueden
+                                            estar
+                                            sujetas a
+                                            cambios. <br>El docente no autoriza la impresión oficial de esta preacta ni
+                                            su uso
+                                            para
+                                            la
+                                            impresión de las Actas finales.</h4>
+                                    </div>
+                                @endif
+                                <table class="table table-bordered" style="font-size: 9px">
+                                    <tbody>
+                                    <tr>
+                                        <td class="bold" style="width:117px;text-align: center;vertical-align: middle"
+                                            rowspan="4">
+                                            INFORMACIÓN<br>ESTADÍSTICA
+                                        </td>
+                                        <td class="bold" style="width:126px;text-align: center;padding: 2px">
+                                            DESCRIPCIÓN
+                                        </td>
+                                        <td class="bold" style="width:69px;text-align: center;padding: 2px">Cantidad
+                                        </td>
+                                        <td class="bold" style="width:22px;text-align: center;padding: 2px">%</td>
+                                        <td class="bold" style="width:275px;text-align: center; font-size: 8px"
+                                            rowspan="4">
+                                            FÓRMULA<br><br><br>
+                                            @foreach($variables as $key=>$variable)
+                                                @if($key==0)
+                                                    {{$variable->peso . '(' . $variable->variable . ')' }}
+                                                @else
+                                                    {{' + ' . $variable->peso . '(' . $variable->variable . ')' }}
+                                                @endif
+                                            @endforeach
+                                            <br>
+                                            __________________________________________
+                                            <br>
+                                            {{$variables->sum('peso')}}
+                                        </td>
+                                        <td class="bold" style="width:259px;text-align: center; vertical-align: bottom"
+                                            rowspan="4">
+                                            <br>
+                                            <br>
+                                            <br>
+                                            ______________________________________
+                                            <br>
+                                            {{$trabajador?utf8_encode($trabajador->NombreCompleto):''}}
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td style="padding: 2px" class="text-center">Matriculados</td>
+                                        <td style="text-align: center; padding: 2px">@{{ (notas.length - 1)*25 + notas[notas.length-1].length }}</td>
+                                        <td style="text-align: center; padding: 2px"> 100%</td>
+                                    </tr>
+                                    <tr>
+                                        <td style="padding: 2px" class="text-center">Aprobados <p
+                                                    style="display: none">@{{ countAprobados() }}</p></td>
+                                        <td style="text-align: center; padding: 2px">@{{ aprobados }}</td>
+                                        <td style="text-align: center; padding: 2px">@{{  ((aprobados*100)/((notas.length - 1)*25 + notas[notas.length-1].length)).toFixed(2) }}
+                                            %
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td style="padding: 2px" class="text-center">Desaprobados</td>
+                                        <td style="text-align: center; padding: 2px">@{{( (notas.length - 1)*25 + notas[notas.length-1].length) - aprobados }}</td>
+                                        <td style="text-align: center; padding: 2px">@{{ (100 - ((aprobados*100)/((notas.length - 1)*25 + notas[notas.length-1].length)).toFixed(2)).toFixed(2) }}
+                                            %
+                                        </td>
+                                    </tr>
+                                    </tbody>
+                                </table>
+
+                            </div>
+                        </div>
 
                     </div>
                 </div>
-            </form>
+            </div>
+        </div>
+        <div class="col-md-2">
+            <div class="panel panel-bordered-primary">
+                <div class="panel-body">
+                    <div class="row">
+                        <h4>Validación final de preacta</h4>
+                    </div>
+                    <div class="row">
+                        <button class="btn btn-mint btn-labeled fa fa-check" @click.prevent="validarPreActa()">Validar
+                            preacta
+                        </button>
+                    </div>
+                </div>
+            </div>
         </div>
     </div>
 @endsection
-{{--Custom Imports--}}
-@section('css')
-    <link rel="stylesheet" href="{{asset('css/plugins/bootstrap-datepicker.css')}}">
 
+@section('css')
+    <style>
+
+    </style>
 @endsection
 @section('js')
-    <script src="{{asset('js/plugins/lodash.js')}}"></script>
-    <script src="{{asset('js/plugins/bootstrap-datepicker.js')}}"></script>
-    <script src="{{asset('js/plugins/bootbox.js')}}"></script>
-
+    <script src="{{asset('js/nota.js')}}"></script>s
     <script>
-        new Vue({
-            el: '#app',
-            data: {
-                curso: {}
-            },
-            ready: function () {
-                this.curso = JSON.parse($('#curso').val());
-                $("#curso").remove();
-                setTimeout(function () {
-                    $(".datepicker").datepicker();
-                }, 500);
-            },
-            methods: {
-                updateVariable: function (variable) {
-                    var self = this;
-                    if (variable.id) {
-                        bootbox.confirm("¿Modificar los datos de esta variable?", function (result) {
-                            if (result) {
-                                self.$http.patch('/formula/' + variable.id, {
-                                    variable: variable
-                                }).then(function (response) {
-                                    self.notify('success', 'Variable Modificada', response.data.message);
-                                }).catch(function () {
-                                    self.notify('danger', 'Error', 'No se pudo eliminar');
-                                });
-                            }
-                            else {
-                                self.notify('warning', 'No guardado', 'Cancelado');
-                            }
-                        });
-                    }
-                },
-                destroy: function (parent, variable) {
-                    var self = this;
-                    if (variable.id) {
-                        bootbox.confirm("¿Confirma eliminar este criterio?", function (result) {
-                            if (result) {
-                                self.$http.delete('/formula/' + variable.id).then(function (response) {
-                                    parent.$remove(variable);
-                                    self.notify('success', 'Eliminado', response.data.message);
-                                }).catch(function () {
-                                    self.notify('danger', 'Error', 'No se pudo eliminar');
-                                });
-                            }
-                            else {
-                                self.notify('warning', 'No guardado', 'Cancelado');
-                            }
-                        });
-                        return;
-                    }
 
-                    parent.$remove(variable);
-                },
-                addDetalle: function (variable) {
-                    variable.detalles.push({
-                        variable: '', descripcion: '', peso: 1, estado: 'No guardado', class: 'label-danger'
-                    });
-                    setTimeout(function () {
-                        $(".datepicker").datepicker();
-                    }, 500);
-                },
-                toggleDetalles: function (variable) {
-                    variable.visible = !variable.visible;
-                },
-                tieneVariables: function (curso) {
-                    return !this.cursos[curso].variables || this.cursos[curso].variables.length == 0;
-                },
-                addCriterio: function () {
-                    this.curso.variables.push({
-                        variable: '', descripcion: '', peso: 1,
-                        detalles: [], visible: false, estado: 'No guardado', class: 'label-danger'
-                    });
-                    setTimeout(function () {
-                        $(".datepicker").datepicker();
-                    }, 500);
-                },
-                sumarPesosVariable: function (variables) {
-                    var suma = _.sumBy(variables, function (o) {
-                        return parseFloat(o.peso);
-                    });
-                    return suma.toFixed(1);
-                },
-                getFormulaText: function (variables) {
-                    var formula = '';
-                    for (index in variables) {
-                        var curso = variables[index];
-                        var peso;
-                        if (curso.peso % 1 != 0) {
-                            peso = parseFloat(curso.peso).toFixed(2);
-                        }
-                        else {
-                            peso = curso.peso
-                        }
-                        if (index == 0) {
-                            formula = formula + peso + '(' + curso.variable + ')';
-                        }
-                        else {
-                            formula = formula + ' + ' + peso + '(' + curso.variable + ')';
-                        }
-                    }
-                    return formula;
-                },
-                saveCriterio: function (variable, tipo, padre) {
-                    var self = this;
-                    bootbox.confirm("¿Confirma que desea añadir este nuevo criterio?", function (result) {
-                        if (result) {
-                            self.$http.post('/formula/' + self.curso.curso_programado_id + '/criterio', {
-                                'variable': variable, 'tipo': tipo, 'padre': padre
-                            }).then(function (response) {
-                                self.curso.variables.$remove(variable);
-                                self.notify('success', 'Eliminado', response.data.message);
-                                self.curso.variables.push(response.data.variable);
-                            }).catch(function () {
-                                self.notify('danger', 'Error', 'No se pudo añadir');
-                            });
-                        }
-                        else {
-                            self.notify('warning', 'No guardado', 'Cancelado');
-                        }
-                    });
-                }
-            }
-        });
     </script>
 @endsection
