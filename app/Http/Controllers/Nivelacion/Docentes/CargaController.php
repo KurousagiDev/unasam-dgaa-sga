@@ -1,0 +1,115 @@
+<?php
+
+namespace App\Http\Controllers\Nivelacion\Docentes;
+
+use DB;
+use App\Models\Maestros\Semestre;
+use App\Trabajador;
+use Illuminate\Http\Request;
+
+use App\Http\Requests;
+use App\Http\Controllers\Controller;
+
+class CargaController extends Controller
+{
+    /**
+     * Display a listing of the resource.
+     *
+     * @return \Illuminate\Http\Response
+     */
+    public function index()
+    {
+        return view('app.nivelacion.docentes.carga.index');
+    }
+
+    /**
+     * Show the form for creating a new resource.
+     *
+     * @return \Illuminate\Http\Response
+     */
+    public function create(Request $request)
+    {
+        $this->validate($request, [
+            'semestre' => 'required'
+        ]);
+        $semestre = Semestre::findOrFail($request->get('semestre'));
+        $semestre_equivalente = config('settings')->semestre_equivalente ?: '2016-1';
+
+        $cursos = collect(DB::connection('sqlsrv')->select('EXEC kw_cursos_precarga_docente ?,?,?', ['AJC076', '2013-1', '2016-1']));
+        $cursos->map(function ($curso) {
+            $curso->nombre_curso = utf8_encode($curso->nombre_curso);
+            $curso->teoria_activo = $curso->teoria_activo == 1;
+            $curso->practica_activo = $curso->practica_activo == 1;
+            $curso->nombre_escuela = utf8_encode($curso->nombre_escuela);
+            return $curso;
+        });
+        return view('app.nivelacion.docentes.carga.create', compact('cursos', 'semestre', 'semestre_equivalente'));
+    }
+
+    /**
+     * Store a newly created resource in storage.
+     *
+     * @param  \Illuminate\Http\Request $request
+     * @return \Illuminate\Http\Response
+     */
+    public function store(Request $request)
+    {
+        //
+    }
+
+    /**
+     * Display the specified resource.
+     *
+     * @param  int $id
+     * @return \Illuminate\Http\Response
+     */
+    public function show($id)
+    {
+        //
+    }
+
+    /**
+     * Show the form for editing the specified resource.
+     *
+     * @param  int $id
+     * @return \Illuminate\Http\Response
+     */
+    public function edit(Trabajador $trabajador, $semestre)
+    {
+        $semestre = Semestre::findOrFail($semestre);
+        $semestre_equivalente = config('settings')->semestre_equivalente ?: '2016-1';
+
+        $cursos = collect(DB::connection('sqlsrv')->select('EXEC kw_cursos_precarga_docente ?,?,?', ['AJC076', '2013-1', '2016-1']));
+        $cursos->map(function ($curso) {
+            $curso->nombre_curso = utf8_encode($curso->nombre_curso);
+            $curso->teoria_activo = $curso->teoria_activo == 1;
+            $curso->practica_activo = $curso->practica_activo == 1;
+            $curso->nombre_escuela = utf8_encode($curso->nombre_escuela);
+            return $curso;
+        });
+        return view('app.nivelacion.docentes.carga.edit', compact('cursos', 'semestre', 'semestre_equivalente'));
+    }
+
+    /**
+     * Update the specified resource in storage.
+     *
+     * @param  \Illuminate\Http\Request $request
+     * @param  int $id
+     * @return \Illuminate\Http\Response
+     */
+    public function update(Request $request, $id)
+    {
+        //
+    }
+
+    /**
+     * Remove the specified resource from storage.
+     *
+     * @param  int $id
+     * @return \Illuminate\Http\Response
+     */
+    public function destroy($id)
+    {
+        //
+    }
+}

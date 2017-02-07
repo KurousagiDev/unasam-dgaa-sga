@@ -57,7 +57,7 @@
                 <hr>
                 <div class="row">
                     <div class="col-md-12">
-                        <a href="/sustitutorio/{{$curso->CursoProgramado}}/edit" class="btn btn-primary">Volver a mis
+                        <a href="/sustitorio/{{$curso->CursoProgramado}}/edit" class="btn btn-primary">Volver a mis
                             sustitutorios</a>
                     </div>
                 </div>

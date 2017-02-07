@@ -21,7 +21,7 @@ class CursoProgramado extends Model
         'alumnos_con_notas', 'Semestre', 'semestre', 'tiene_acta', 'ciclo', 'nombre', 'acta',
         'escuela_id', 'nombre_docente', 'nombre_curso', 'curricula', 'curso', 'nombre_escuela',
         'docente', 'silabo', 'seccion', 'variables', 'curso_programado_id', 'notas', 'formula',
-        'Escuela', 'Curricula', 'datoscurso'
+        'Escuela', 'Curricula', 'datoscurso', 'horas_teoria', 'horas_practica'
     ];
 
     public function datoscurso()
@@ -89,7 +89,8 @@ class CursoProgramado extends Model
     {
         $new_query = $query->select('Curso.Nombre as nombre', 'Curso.Curso as curso', 'Curso.Escuela as escuela', 'Curso.DepartamentoAcademico',
             'Curso.Curricula as curricula', 'CursoProgramado.Seccion as seccion', 'CursoProgramado.Semestre as semestre',
-            'CursoProgramado.CursoProgramado', 'Escuela.Descripcion as nombre_escuela', 'Curso.Ciclo as ciclo   ')
+            'Curso.HorasTeoria as horas_teoria', 'Curso.HorasPractica as horas_practica',
+            'CursoProgramado.CursoProgramado', 'Escuela.Descripcion as nombre_escuela', 'Curso.Ciclo as ciclo')
             ->join('Curso', function ($join) {
                 $join->on('CursoProgramado.Escuela', '=', 'Curso.Escuela');
                 $join->on('CursoProgramado.Curricula', '=', 'Curso.Curricula');
@@ -99,6 +100,25 @@ class CursoProgramado extends Model
 
         if (!is_null($semestre)) {
             $new_query = $new_query->where('CursoProgramado.Semestre', $semestre);
+        }
+        return $new_query;
+    }
+
+    public function scopeProgramadosUnicos($query, $semestre = null)
+    {
+        $new_query = $query->select('Curso.Nombre as nombre', 'Curso.Curso as curso', 'Curso.Escuela as escuela',
+            'Curso.DepartamentoAcademico', 'CursoProgramado.Seccion as seccion',
+            'Curso.HorasTeoria as horas_teoria', 'Curso.HorasPractica as horas_practica',
+            'Escuela.Descripcion as nombre_escuela', 'Curso.Ciclo as ciclo')
+            ->join('Curso', function ($join) {
+                $join->on('CursoProgramado.Escuela', '=', 'Curso.Escuela');
+                $join->on('CursoProgramado.Curricula', '=', 'Curso.Curricula');
+                $join->on('CursoProgramado.Curso', '=', 'Curso.Curso');
+            })
+            ->join('Escuela', 'CursoProgramado.Escuela', '=', 'Escuela.Escuela')->distinct();
+
+        if (!is_null($semestre)) {
+            $new_query = $new_query->where('CursoProgramado.Semestre', '>=', $semestre);
         }
         return $new_query;
     }

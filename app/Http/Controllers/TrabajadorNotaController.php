@@ -3,16 +3,15 @@
 namespace App\Http\Controllers;
 
 use App\Alumno;
+use App\Aplazado;
 use App\Curso;
 use App\CursoProgramado;
 use App\Escuela;
 use App\Formula;
-use App\Aplazado;
-use App\Http\Requests\TrabajadorNotaRequest;
 use App\Nota;
-use App\Trabajador;
 use App;
 use App\Rendimiento;
+use App\Trabajador;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 
@@ -23,14 +22,13 @@ class TrabajadorNotaController extends Controller
     /**
      * Display a listing of the resource.
      *
-     * @param Trabajador $trabajador
-     * @param TrabajadorNotaRequest $request
      * @return \Illuminate\Http\Response
      */
-    public function index(Trabajador $trabajador, TrabajadorNotaRequest $request)
+    public function index(Trabajador $trabajador)
     {
-        if ($request->ajax() || $request->wantsJson()) {
-            $cursos = $trabajador->cursoprogramado($request->get('semestre'))->get();
+
+        if (request()->ajax()){
+            $cursos = $trabajador->cursoprogramado(request()->get('semestre'))->get();
             $cursos->map(function ($curso, $key) {
                 return [
                     $curso->escuela_id = $curso->Escuela,
@@ -40,8 +38,6 @@ class TrabajadorNotaController extends Controller
                     $curso->curricula = $curso->Curricula,
                     $curso->curso = trim($curso->Curso),
                     $curso->docente = $curso->Trabajador,
-                    $curso->datoscurso->Nombre = utf8_encode($curso->datoscurso->Nombre),
-                    $curso->datoscurso->Mascara = utf8_encode($curso->datoscurso->Mascara),
                     $curso->seccion = $curso->Seccion,
                     $curso->curso_programado_id = $curso->CursoProgramado,
                     $curso->tiene_acta = isset($curso->acta) ? ($curso->acta->imprimir ? 2 : 1) : 0,
@@ -52,9 +48,10 @@ class TrabajadorNotaController extends Controller
                     //      ->get()->chunk($curso->variables->count() > 0 ? $curso->variables->count() : 1)
                 ];
             });
+            //JIC
+
             return $cursos;
         }
-
         $cursos = $trabajador->cursoprogramado(config('settings')->semestre)->get();
         $semestres = $trabajador->cursoprogramado()->select('Semestre')->orderBy('Semestre', 'desc')->distinct()->get()->lists('Semestre');
         $cursos->map(function ($curso, $key) {
@@ -62,24 +59,24 @@ class TrabajadorNotaController extends Controller
                 $curso->escuela_id = $curso->Escuela,
                 $curso->nombre_docente = utf8_encode($curso->Nombredocente),
                 $curso->nombre_escuela = $curso->escuela->nombre,
-                $curso->nombre_curso = $curso->datoscurso->Nombre,
+                $curso->nombre_curso =  $curso->datoscurso->Nombre,
+                $curso->datoscurso->Nombre =  utf8_encode($curso->datoscurso->Nombre),
+                $curso->datoscurso->Mascara =  utf8_encode($curso->datoscurso->Mascara),
                 $curso->curricula = $curso->Curricula,
                 $curso->curso = trim($curso->Curso),
                 $curso->docente = $curso->Trabajador,
                 $curso->seccion = $curso->Seccion,
-                $curso->datoscurso->Nombre = utf8_encode($curso->datoscurso->Nombre),
-                $curso->datoscurso->Mascara = utf8_encode($curso->datoscurso->Mascara),
                 $curso->curso_programado_id = $curso->CursoProgramado,
                 $curso->tiene_acta = isset($curso->acta) ? ($curso->acta->imprimir ? 2 : 1) : 0,
                 $curso->variables = Formula::where('curso_programado_id', $curso->CursoProgramado)->get(),
                 $curso->notas = Nota::with('formula.cursoprogramado')
                     ->whereIn('formula_id', Formula::where('curso_programado_id', $curso->CursoProgramado)
                         ->lists('id'))->get()->take(10)->chunk($curso->variables->count() > 0 ? $curso->variables->count() : 1)
-                //      ->get()->chunk($curso->variables->count() > 0 ? $curso->variables->count() : 1)
             ];
         });
 
-        return view('pages.trabajador.nota.index', compact('cursos', 'semestres'));
+
+        return view('pages.nota.index', compact('cursos', 'semestres'));
     }
 
     /**
@@ -88,7 +85,7 @@ class TrabajadorNotaController extends Controller
      * @param Request $request
      * @return \Illuminate\Http\Response
      */
-    public function create(Request $request)
+    public function create(Trabajador $trabajador, Request $request)
     {
         $curso = CursoProgramado::findOrFail($request->get('curso'));
         $semestre = $request->get('semestre');
@@ -127,7 +124,7 @@ class TrabajadorNotaController extends Controller
      * @param  \Illuminate\Http\Request $request
      * @return \Illuminate\Http\Response
      */
-    public function store(Request $request)
+    public function store(Trabajador $trabajador, Request $request)
     {
         foreach ($request->get('notas') as $variables) {
             foreach ($variables['variables'] as $variable) {
@@ -157,10 +154,11 @@ class TrabajadorNotaController extends Controller
      * @param  int $curso
      * @return \Illuminate\Http\Response
      */
-    public function show(Trabajador $trabajador, $curso, TrabajadorNotaRequest $request)
+    public function show(Trabajador $trabajador, $curso, Request $request)
     {
         $curso_programado = CursoProgramado::find($curso);
         $curso_programado = $this->compararNumeroAlumnos($curso_programado);
+
         if (!$curso_programado->correcto) {
             $this->reparaAlumnos($curso_programado);
             $this->repairSecciones($curso);
@@ -192,7 +190,7 @@ class TrabajadorNotaController extends Controller
         $pdf->setOption('enable-javascript', true);
         $pdf->setOption('javascript-delay', 2000);
         $pdf->setOption('no-stop-slow-scripts', true);
-        //  return view('pages.nota.show', compact('notas', 'curso', 'escuela', 'curso_programado', 'variables',  'trabajador'));
+        // return view('pages.nota.show2', compact('notas', 'curso', 'escuela', 'curso_programado', 'variables',  'trabajador'));
 
         $pdf->loadView('pages.nota.show2', compact('notas', 'curso', 'escuela', 'curso_programado', 'variables', 'trabajador'))->setPaper('a4')->setOrientation('landscape');
         $filename = 'Notas - ' . $curso->Nombre . '.pdf';
@@ -200,103 +198,39 @@ class TrabajadorNotaController extends Controller
             $pdf->save('res/actas/' . $curso_programado . '-' . $curso_programado->acta->codigo . '.pdf', true);
             return response(['Correcto'], 200);
         }
-        // return view('pages.nota.show2', compact('notas', 'curso', 'escuela', 'curso_programado', 'variables',  'trabajador'));
 
         return $pdf->stream($filename);
     }
 
     /**
-     *
-     * OLD
-     *
-     *
      * Show the form for editing the specified resource.
      *
      * @param string $cursoProgramado
      * @return \Illuminate\Http\Response
      * @internal param int $id
      */
-    public function edit_old(Trabajador $trabajador, $cursoProgramado)
+    public function edit(Trabajador $trabajador, $cursoProgramado)
     {
         $formulas = Formula::where('curso_programado_id', $cursoProgramado)->lists('id');
         $notas_bd = Nota::whereIn('formula_id', $formulas)->get();
 
         $curso = CursoProgramado::find($cursoProgramado);
-        $alumnos = Rendimiento::select('Alumno')->where([
-            'Curso' => $curso->Curso, 'Seccion' => $curso->Seccion, 'Escuela' => $curso->Escuela, 'Curricula' => $curso->Curricula, 'Semestre' => $curso->Semestre,
-            'TipoAprobado' => 'M'
-        ])->lists('Alumno');
-
-        $alumnos = Alumno::whereIn('Alumno', $alumnos)->orderBy('NombreCompleto')->get();
-
-        $variables = Formula::where('curso_programado_id', $cursoProgramado)->where('variable_id', 0)->get();
-        $variables->map(function ($variable) {
-            $variable->detalles = Formula::where('variable_id', $variable->id)->where('tipo', 1)->get()->toArray();
-        });
-
-        if ($notas_bd->count() == 0) {
-
-            $vars = Formula::where('curso_programado_id', $cursoProgramado)->where('tipo', 1)->get();
-
-            $inserts = [];
-            foreach ($alumnos as $alumno) {
-                foreach ($vars as $variable) {
-                    array_push($inserts, [
-                        'alumno' => $alumno->alumno,
-                        'formula_id' => $variable->id,
-                        'created_at' => Carbon::now()->toDateString(),
-                        'updated_at' => Carbon::now()->toDateString(),
-                        'valor' => 21
-                    ]);
-                }
-            }
-            Nota::insert($inserts);
-            $notas_bd = Nota::whereIn('formula_id', $formulas)->get();
-
-        }
-
-
-        $notas = $this->getNotas($alumnos, $variables, $notas_bd);
-
-        $notas = json_encode($notas);
-
-
-        //  dd(json_encode($notas));
-        return view('pages.trabajador.nota.edit', compact('curso', 'semestre', 'variables', 'alumnos', 'notas'));
-    }
-
-
-    /**
-     * Show the form for editing the specified resource.
-     *
-     * @param Trabajador $trabajador
-     * @param string $cursoProgramado
-     * @param TrabajadorNotaRequest $request
-     * @return \Illuminate\Http\Response
-     * @internal param int $id
-     */
-    public function edit(Trabajador $trabajador, $cursoProgramado, TrabajadorNotaRequest $request)
-    {
-        $formulas = Formula::where('curso_programado_id', $cursoProgramado)->lists('id');
-        $notas_bd = Nota::whereIn('formula_id', $formulas)->get();
-
-        $curso = CursoProgramado::find($cursoProgramado);
-
-        if ($curso->TrabajadorTeoria != $trabajador->Trabajador) {
-            abort(403);
-        }
 
         if ($curso->acta) {
-            if ($curso->acta->aprobado) {
+            if ($curso->acta->imprimir) {
                 return response(['No puede modificar esta acta'], 403);
             }
         }
 
+
+
+
         $curso = $this->compararNumeroAlumnos($curso);
+        $this->repairSecciones($curso);
         if (!$curso->correcto) {
             $this->reparaAlumnos($curso);
         }
-        $this->repairSecciones($curso);
+
 
         $alumnos = Rendimiento::select('Alumno')->where([
             'Curso' => $curso->Curso, 'Seccion' => $curso->Seccion, 'Escuela' => $curso->Escuela, 'Curricula' => $curso->Curricula, 'Semestre' => $curso->Semestre,
@@ -326,7 +260,7 @@ class TrabajadorNotaController extends Controller
      * @param  string $curso
      * @return \Illuminate\Http\Response
      */
-    public function update(Trabajador $trabajador, TrabajadorNotaRequest $request, $curso)
+    public function update(Trabajador $trabajador, Request $request, $curso)
     {
 
 
@@ -343,20 +277,34 @@ class TrabajadorNotaController extends Controller
      * @param  int $id
      * @return \Illuminate\Http\Response
      */
-    public function destroy(Trabajador $trabajador, $id)
+    public function destroy($id)
     {
         //
     }
 
-    public function repair($curso)
+    public function repairSecciones(CursoProgramado  $curso)
     {
-        $curso = CursoProgramado::find($curso);
+        // $curso = CursoProgramado::find($curso);
         $alumnos = Rendimiento::select('Alumno')->where([
             'Curso' => $curso->Curso, 'Seccion' => $curso->Seccion, 'Escuela' => $curso->Escuela, 'Curricula' => $curso->Curricula, 'Semestre' => $curso->Semestre,
             'TipoAprobado' => 'M'
         ])->lists('Alumno');
         $formulas = Formula::where('curso_programado_id', $curso->CursoProgramado)->lists('id');
         $notas = Nota::whereNotIn('alumno', $alumnos)->whereIn('formula_id', $formulas)->delete();
+        return redirect(route('nota.index'));
+    }
+
+    public function repairNumeroAlumnos($curso)
+    {
+        $curso = CursoProgramado::find($curso);
+        $curso = $this->compararNumeroAlumnos($curso);
+        //  return $curso;
+        if ($curso->correcto) {
+            return redirect(route('nota.index'));
+        }
+        $this->reparaAlumnos($curso);
+        $this->repairSecciones($curso);
+
         return redirect(route('nota.index'));
     }
 
@@ -461,7 +409,7 @@ class TrabajadorNotaController extends Controller
             if ($var->modificado == 0) {
                 Formula::where('id', $var->id)->update([
                     'modificado' => true,
-                    //   'modificable_hasta' => Carbon::parse(Nota::where('formula_id', $var->id)->max('updated_at'))->addDays(2)->toDateTimeString()
+                    // 'modificable_hasta' => Carbon::parse(Nota::where('formula_id', $var->id)->max('updated_at'))->addDays(2)->toDateTimeString()
                 ]);
             }
         }

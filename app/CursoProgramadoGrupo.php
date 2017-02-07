@@ -1,0 +1,61 @@
+<?php
+
+namespace App;
+
+use Illuminate\Database\Eloquent\Model;
+
+class CursoProgramadoGrupo extends Model
+{
+    protected $connection = 'sqlsrv';
+    protected $table = 'CursoProgramadoGrupo';
+    protected $primaryKey = 'CursoProgramadoGrupo';
+
+
+    protected $casts = [
+        'escuela' => 'integer',
+        'revisado' => 'boolean',
+        'completado' => 'boolean'
+    ];
+    protected $visible = [
+    ];
+
+    public function datoscurso()
+    {
+        return $this->hasOne(Curso::class, 'Curso', 'Curso')
+            ->where('Escuela', $this->Escuela)
+            ->where('Curricula', $this->Curricula);
+    }
+
+    public function escuela()
+    {
+        return $this->hasOne(Escuela::class, 'id', 'Escuela');
+    }
+
+    public function getCursoAttribute($value)
+    {
+        return trim($value);
+    }
+
+    public function trabajador()
+    {
+        return $this->belongsTo(Trabajador::class, 'Trabajador', 'Trabajador');
+    }
+
+    public function scopeProgramados($query, $semestre = null)
+    {
+        $new_query = $query->select('Curso.Nombre as nombre', 'Curso.Curso as curso', 'Curso.Escuela as escuela', 'Curso.DepartamentoAcademico',
+            'Curso.Curricula as curricula', 'CursoProgramadoGrupo.Seccion as seccion', 'CursoProgramadoGrupo.Semestre as semestre',
+            'CursoProgramadoGrupo.CursoProgramadoGrupo', 'Escuela.Descripcion as nombre_escuela', 'Curso.Ciclo as ciclo   ')
+            ->join('Curso', function ($join) {
+                $join->on('CursoProgramadoGrupo.Escuela', '=', 'Curso.Escuela');
+                $join->on('CursoProgramadoGrupo.Curricula', '=', 'Curso.Curricula');
+                $join->on('CursoProgramadoGrupo.Curso', '=', 'Curso.Curso');
+            })
+            ->join('Escuela', 'CursoProgramadoGrupo.Escuela', '=', 'Escuela.Escuela');
+
+        if (!is_null($semestre)) {
+            $new_query = $new_query->where('CursoProgramadoGrupo.Semestre', $semestre);
+        }
+        return $new_query;
+    }
+}

@@ -51,7 +51,15 @@ class Trabajador extends Authenticatable
 
         return $this->hasMany(CursoProgramado::class, 'TrabajadorTeoria', 'Trabajador');
     }
+    public function cursoprogramadogrupo($semestre = null)
+    {
+        if ($semestre) {
+            return $this->hasMany(CursoProgramadoGrupo::class, 'Trabajador', 'Trabajador')
+                ->where('Semestre', $semestre);
+        }
 
+        return $this->hasMany(CursoProgramadoGrupo::class, 'Trabajador', 'Trabajador');
+    }
 
     /*
      * Retorna el departamento académico del trabajador

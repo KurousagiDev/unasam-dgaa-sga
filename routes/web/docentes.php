@@ -67,3 +67,10 @@ Route::group(['middleware' => ['auth:admin,docente', 'fichadocente']], function 
 
 
 });
+
+/**
+ * PreCarga Academica
+ */
+Route::group(['middleware' => ['auth:admin,docente']], function () {
+    Route::resource('trabajador.precarga','Nivelacion\Docentes\CargaController');
+});
