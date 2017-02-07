@@ -40,6 +40,8 @@ class FormulaController extends Controller
             $curso->curricula = $curso->Curricula;
             $curso->curso = trim($curso->Curso);
             $curso->datoscurso->Nombre = utf8_encode($curso->datoscurso->Nombre);
+            $curso->datoscurso->nombre_equipo_especializado = utf8_encode($curso->datoscurso->nombre_equipo_especializado);
+
             $curso->datoscurso->Mascara = utf8_encode($curso->datoscurso->Mascara);
             $curso->docente = $curso->Trabajador;
             $curso->seccion = $curso->Seccion;
@@ -160,6 +162,8 @@ class FormulaController extends Controller
         $curso->curso = trim($curso->Curso);
         $curso->datoscurso->Nombre = utf8_encode($curso->datoscurso->Nombre);
         $curso->datoscurso->Mascara = utf8_encode($curso->datoscurso->Mascara);
+        $curso->datoscurso->nombre_equipo_especializado = utf8_encode($curso->datoscurso->nombre_equipo_especializado);
+
         $curso->docente = $curso->Trabajador;
         $curso->seccion = $curso->Seccion;
         $curso->curso_programado_id = $curso->CursoProgramado;

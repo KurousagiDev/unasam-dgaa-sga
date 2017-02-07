@@ -70,6 +70,7 @@ class TrabajadorFormulaController extends Controller
             $curso->docente = $curso->Trabajador;
             $curso->datoscurso->Nombre = utf8_encode($curso->datoscurso->Nombre);
             $curso->datoscurso->Mascara = utf8_encode($curso->datoscurso->Mascara);
+            $curso->datoscurso->nombre_equipo_especializado =  utf8_encode($curso->datoscurso->nombre_equipo_especializado);
             $curso->seccion = $curso->Seccion;
             $curso->curso_programado_id = $curso->CursoProgramado;
             $curso->variables = Formula::where('curso_programado_id', $curso->CursoProgramado)->where('variable_id', 0)->get();
