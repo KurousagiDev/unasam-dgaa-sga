@@ -32,7 +32,7 @@
 
         </div>
         <div class="panel-body">
-            <form action="{{route('nota.update', $curso)}}" method="POST" v-ajax complete="Completado">
+            <form action="{{route('nota.update', $curso)}}" method="POST" v-ajax complete="Completado" id="form_notas">
                 {{method_field('PUT')}}
                 <input type="hidden" id="variables" value="{{$variables}}">
 
@@ -92,7 +92,8 @@
                                             <input type="number" class="form-control pad-no" v-model="variable.valor"
                                                    :value="variable.valor >= 21?'No ingresado':variable.valor"
                                                    :disabled="fechaPasada(variable)"
-                                                   style="padding-top: 2px; padding-bottom: 2px; margin-bottom: 2px; margin-top: 2px" width="65px"
+                                                   style="padding-top: 2px; padding-bottom: 2px; margin-bottom: 2px; margin-top: 2px"
+                                                   width="65px"
                                                    :placeholder="variable.variable" min="0" max="20" step="0.01">
                                         </div>
                                         <p v-else class="text-right text-bold">
@@ -110,6 +111,7 @@
                     </table>
                 </div>
                 <button type="submit" id="submitButton" class="btn btn-primary btn-labeled fa fa-save"
+                        @click.prevent="saveNotas()"
                         data-target="#app">Guardar
                 </button>
             </form>
@@ -152,8 +154,8 @@
                 fechaPasada: function (variable) {
                     var current_date = new Date();
                     var date = Date.parse(variable.modificable_hasta);
-                    console.log(date < current_date  || variable.modificable == 0);
-                    return (date < current_date  && variable.modificable == 0);
+                    console.log(date < current_date || variable.modificable == 0);
+                    return (date < current_date && variable.modificable == 0);
 
                 },
                 getPromedioFinal: function (nota) {
@@ -179,6 +181,17 @@
                 },
                 error: function () {
                     $('#submitButton').niftyOverlay('hide');
+                },
+                saveNotas: function () {
+                    this.$http.put($("#form_notas").attr('action'), this.$data)
+                            .then(function () {
+                                swal('Correcto', 'Sustitutorios y aplazados guardados', 'success');
+                                $('#submitButton').niftyOverlay('hide');
+                            })
+                            .catch(function () {
+                                $('#submitButton').niftyOverlay('hide');
+                                swal('Error', 'No se pudo guardar', 'error')
+                            });
                 }
             }
 
