@@ -3,7 +3,7 @@
         <td style="padding: 1.5px;" class="text-center">
             {{pagina*25 + index+1}}
         </td>
-        <td style="padding-bottom: 1px; padding-top: 1px; width: 200px">
+        <td style="padding-bottom: 1px; padding-top: 1px; width: 200px; white-space: nowrap">
             {{nota.alumno}}
         </td>
         <td style="padding-bottom: 2px; padding-top: 2px; padding-left: 2px; vertical-align:middle"
