@@ -203,14 +203,12 @@ class ActaController extends Controller
 
         foreach ($curso_programado->acta->detalles as $nota) {
             $rendimiento = $rendimientos->whereLoose('Alumno', $nota->alumno)->first();
-
             $rendimiento->update([
                 'Promedio' => $nota->promedio_calculado_final,
                 'PromedioAntes' => $nota->aplazado > 20 || $nota->aplazado < 0 ? $nota->promedio_calculado_final : ($nota->promedio_sustituido > 20 || $nota->promedio_sustituido < 0 ? $nota->promedio_final : $nota->promedio_sustituido),
                 'Aplazado' => $nota->aplazado > 20 || $nota->aplazado < 0 ? 'NP' : $nota->aplazado,
                 'EsAplazado' => $nota->aplazado > 20 || $nota->aplazado < 0 ? '0' : '1'
             ]);
-
         }
 
 
