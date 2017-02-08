@@ -18,7 +18,7 @@ new Vue({
             var cont = 0;
             for (var i in this.notas) {
                 for (var j in this.notas[i]) {
-                    if (this.notas[i][j].p_final >= 11) {
+                    if (this.notas[i][j].promedio_calculado_final >= 11) {
                         cont++;
                     }
                 }
