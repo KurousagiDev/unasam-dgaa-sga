@@ -10,7 +10,7 @@
             </th>
             <th rowspan="2" style="vertical-align: middle">Prom.</th>
             <th rowspan="2">Sust.</th>
-
+            <th rowspan="2">P. Sust.</th>
             <th rowspan="2">Apl.</th>
             <th rowspan="2">P. Final</th>
         </tr>

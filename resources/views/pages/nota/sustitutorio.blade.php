@@ -60,7 +60,7 @@
                                     <div class="form-group mar-no">
                                         <input type="number" class="mar-no text-right" v-model="alumno.sustitutorio"
                                                placeholder="Sus." style="width: 100%; height: 100%"
-                                               :value="alumno.sustitutorio>20?'--':alumno.sustitutorio">
+                                               :value="alumno.sustitutorio>20 || alumno.sustitutorio < 0?'--':alumno.sustitutorio">
                                     </div>
                                 </td>
                                 <td class="pad-no">
@@ -80,7 +80,7 @@
                                     <input type="number" class="mar-no text-right" v-model="alumno.aplazado"
                                            placeholder="Apl." style="width: 100%; height: 100%" lazy
                                            :disabled="alumno.promedio_calculado_final<8"
-                                           :value="alumno.aplazado>20?'--':alumno.aplazado"></td>
+                                           :value="alumno.aplazado>20 || alumno.aplazado < 0?'--':alumno.aplazado"></td>
                                 <td class="pad-no">
                                     <p style="display: none">@{{ alumno.promedio_original_final = calculaFinal(alumno) }}</p>
                                     <input type="number" v-model="alumno.promedio_calculado_final" min="0" max="20"

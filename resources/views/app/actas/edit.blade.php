@@ -213,6 +213,6 @@
 @section('js')
     <script src="{{asset('js/nota.js')}}"></script>s
     <script>
-
+        $.niftyNav('collapse');
     </script>
 @endsection

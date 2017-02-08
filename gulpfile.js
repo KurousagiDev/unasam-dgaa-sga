@@ -47,7 +47,7 @@ elixir(function (mix) {
      * Maestros
      */
     mix.browserify('app/maestros/semestres.js', 'public/js/app/maestros/semestres.js');
-    mix.browserify('app/maestros/lugar.js', 'public/js/app/maestros/lugar.js');
+ //   mix.browserify('app/maestros/lugar.js', 'public/js/app/maestros/lugar.js');
     mix.browserify('app/maestros/cursos.js', 'public/js/app/maestros/cursos.js');
 
     /**

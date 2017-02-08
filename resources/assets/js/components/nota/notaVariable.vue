@@ -19,12 +19,22 @@
         <td style="padding-bottom: 1px; padding-top: 1px; text-align: right">
             {{nota.sustitutorio>20?'--':nota.sustitutorio}}({{nota.variable_sustituida}})
         </td>
+        <td style="padding-bottom: 1px; padding-top: 1px; text-align: right" class="bg-gray">
+            <p v-if="nota.sustitutorio < 20 && nota.sustitutorio > 0" class="text-right text-bold mar-no"
+               style="color: #1d1d1d">
+                {{ nota.promedio_sustituido = Math.round(getPromedioFinalReemplazo(nota, nota.sustitutorio,
+                nota.nota_id))}}
+            </p>
+
+            <p v-else class="text-right text-bold mar-no">--</p>
+        </td>
         <td style="padding-bottom: 1px; padding-top: 1px; text-align: right">{{nota.aplazado>20?'--':nota.aplazado}}
         </td>
         <td style="padding-bottom: 1px; padding-top: 1px; text-align: right" class="bg-gray-dark">
             <p style="color: #000000" class="pad-no mar-no">
-                <b>{{ nota.p_final = Math.round(getPromedioFinalReemplazo(nota, nota.sustitutorio,
-                   nota.nota_id).toFixed(2))}}</b>
+                <!--b>{{ nota.p_final = Math.round(getPromedioFinalReemplazo(nota, nota.sustitutorio,
+                    nota.nota_id).toFixed(2))}}</b-->
+                <b>{{ calculaFinal(nota)}}</b>
                 <!--b> -- </b-->
             </p>
         </td>
@@ -76,17 +86,25 @@
                 }
                 return promedio;
             },
+             calculaFinal: function (nota) {
+                    var sustituido = Math.round(this.getPromedioFinalReemplazo(nota, nota.sustitutorio, nota.nota_id));
+                    if (nota.aplazado <= 20 && nota.aplazado != "") {
+                        return nota.aplazado;
+                    }
+                    if (parseInt(sustituido)) {
+                        return sustituido;
+                    }
+                    return nota.promedio_final;
+                },
             getPromedioFinalReemplazo: function (nota, sustitutorio, nota_id) {
-                console.log('1');
-                if (parseFloat(nota.aplazado) <= 20) {
+               // console.log('1');
+                /*if (parseFloat(nota.aplazado) <= 20) {
                     return parseFloat(nota.aplazado);
-                    console.log('Apla');
                 }
                 if (sustitutorio > 20) {
                     return Math.round(this.getPromedioFinal(nota).toFixed(2));
-                    console.log('Susti');
                 }
-                console.log('Primero');
+                */
                 for (var i in nota.variables) {
                     var variables = nota.variables;
                     if (variables[i].tipo == 1) {
@@ -127,10 +145,13 @@
                     }
                 }
                 var promedio = suma_nota / suma_pesos;
-                console.log('Otro');
-
                 return promedio;
             }
         }
     }
+
+
+
+
+
 </script>
