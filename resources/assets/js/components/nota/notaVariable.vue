@@ -34,7 +34,7 @@
             <p style="color: #000000" class="pad-no mar-no">
                 <!--b>{{ nota.p_final = Math.round(getPromedioFinalReemplazo(nota, nota.sustitutorio,
                     nota.nota_id).toFixed(2))}}</b-->
-
+                <b>{{ calculaFinal(nota)}}</b>
                 <!--b> -- </b-->
             </p>
         </td>
@@ -91,7 +91,7 @@
                     if (nota.aplazado <= 20 && nota.aplazado != "") {
                         return nota.aplazado;
                     }
-                    if (parseInt(sustituido)) {
+                    if (nota.sustitutorio < 20 && nota.sustitutorio > 0) {
                         return sustituido;
                     }
                     return nota.promedio_final;
