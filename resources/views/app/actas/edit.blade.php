@@ -222,6 +222,10 @@
                                 preacta
                             </button>
                         @endif
+                            <button class="btn btn-mint btn-labeled fa fa-check" @click.prevent="validarPreActa()">
+                                Validar
+                                preacta
+                            </button>
                     </div>
                     <hr>
                     <div class="row">
