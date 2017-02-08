@@ -104,7 +104,11 @@ class ActaController extends Controller
     public function edit($curso)
     {
         $curso_programado = CursoProgramado::find($curso);
+
         $formulas = Formula::where('curso_programado_id', $curso)->lists('id');
+        Nota::whereIn('formula_id', $formulas)->where('valor', 21)->update([
+            'valor' => '00'
+        ]);
         $notas_bd = Nota::whereIn('formula_id', $formulas)->get();
         $alumnos = Nota::whereIn('formula_id', $formulas)->select('alumno')->distinct()->lists('alumno');
         $alumnos = Alumno::whereIn('Alumno', $alumnos)->orderBy('NombreCompleto')->get();

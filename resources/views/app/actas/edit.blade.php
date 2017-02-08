@@ -17,7 +17,7 @@
                         <img src="{{asset('/images/logo_frase_md.png')}}" width="175px" height="50px" alt="Unasam"
                              style="float: left; position: absolute">
 
-                        <div class="responsive">
+                        <div class="table-responsive">
                             <div class="row">
                                 <div class="col-xs-12">
                                     <h4 class="text-center">Universidad Nacional Santiago Antúnez de Mayolo <br></h4>
