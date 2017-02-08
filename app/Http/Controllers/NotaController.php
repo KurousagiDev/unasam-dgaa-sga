@@ -164,10 +164,10 @@ class NotaController extends Controller
     {
         $curso_programado = CursoProgramado::find($curso);
         $curso_programado = $this->compararNumeroAlumnos($curso_programado);
+        $this->repairSecciones($curso_programado);
 
         if (!$curso_programado->correcto) {
             $this->reparaAlumnos($curso_programado);
-            $this->repairSecciones($curso);
         }
 
         $formulas = Formula::where('curso_programado_id', $curso)->lists('id');
