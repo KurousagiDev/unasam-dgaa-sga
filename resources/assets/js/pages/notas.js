@@ -5,7 +5,8 @@ new Vue({
     data: {
         notas: [],
         variables: [],
-        aprobados: 0
+        aprobados: 0,
+        cargando: false
     },
     ready: function () {
         this.notas = JSON.parse($('#notas').val());
@@ -26,8 +27,12 @@ new Vue({
             return cont;
         },
         validarPreActa: function () {
-            this.$http.patch('.').then(function () {
+            this.cargando = true;
+            this.$http.patch('.', this.$data).then(function () {
                 swal('Correcto', 'Acta validada', 'success');
+                location.reload;
+            }).catch(function () {
+                this.cargando = false;
             });
         }
     }

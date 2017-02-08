@@ -13,6 +13,23 @@
         <div class="col-md-10">
             <div v-for="(pagina, nota) in notas">
                 <div class="panel panel-bordered-primary">
+                    <div class="panel-overlay" v-if="cargando">
+                        <div class="pad-all unselectable">
+                        </div>
+                    </div>
+                    @if($curso_programado->acta->aprobado)
+                        <div class="panel-overlay">
+                            <div class="panel-overlay-content pad-all unselectable">
+                            <span class="panel-overlay-icon text-dark">
+                                <i class="fa fa-check fa-2x"></i>
+                            </span>
+                                <h4 class="panel-overlay-title">Acta validada</h4>
+
+                                <p>Validación desactivada</p>
+                            </div>
+                        </div>
+                    @endif
+
                     <div class="panel-body">
                         <img src="{{asset('/images/logo_frase_md.png')}}" width="175px" height="50px" alt="Unasam"
                              style="float: left; position: absolute">
@@ -190,14 +207,27 @@
         </div>
         <div class="col-md-2">
             <div class="panel panel-bordered-primary">
+                <div class="panel-overlay" v-if="cargando">
+                    <div class="pad-all unselectable">
+                    </div>
+                </div>
                 <div class="panel-body">
                     <div class="row">
                         <h4>Validación final de preacta</h4>
                     </div>
                     <div class="row">
-                        <button class="btn btn-mint btn-labeled fa fa-check" @click.prevent="validarPreActa()">Validar
-                            preacta
-                        </button>
+                        @if($curso_programado->acta->aprobado)
+                            <button class="btn btn-mint btn-labeled fa fa-check" @click.prevent="validarPreActa()">
+                                Validar
+                                preacta
+                            </button>
+                        @endif
+                    </div>
+                    <hr>
+                    <div class="row">
+                        <a href="/nota/{{$curso_programado->CursoProgramado}}"
+                           class="btn btn-success btn-labeled fa fa-print">
+                            Ver acta</a>
                     </div>
                 </div>
             </div>

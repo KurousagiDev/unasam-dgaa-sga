@@ -36,10 +36,11 @@
 
                         <div class="list-group">
                             <a v-for="curso in cursos" class="list-group-item" href="#" v-on:click='showFormula(curso)'>
-                                <span v-if="!curso.notas.length > 0" class="badge badge-danger">Faltan notas</span>
-                                <span v-if="!curso.variables.length > 0"
+                                <span v-if="!curso.notas.length > 0 && curso.tiene_acta != 2" class="badge badge-danger">Faltan notas</span>
+                                <span v-if="!curso.variables.length > 0 && curso.tiene_acta != 2"
                                       class="badge badge-warning">Falta fórmula</span>
-                                <span v-if="curso.notas.length > 0" class="badge badge-success">Notas ingresadas</span>
+                                <span v-if="curso.notas.length > 0 && curso.tiene_acta != 2" class="badge badge-success">Notas ingresadas</span>
+                                <span v-if="curso.tiene_acta == 2" class="badge badge-mint">Validado</span>
                                 @{{ curso.nombre_curso }} - Sección @{{ curso.seccion }}
                                 <br>
                                 @{{ curso.nombre_escuela }}
@@ -71,7 +72,12 @@
                                 <br>
                                 <br>
                                 <br>
-
+                                <a :href="'/actas/' + curso.curso_programado_id + '/edit'" target="_blank"
+                                   class="btn btn-success btn-labeled fa fa-check"
+                                   v-if="curso.tiene_acta !=2">
+                                    VALIDACIÓN DE ACTAS
+                                </a>
+                                <hr>
                                 <div class="form-group">
                                     <p class="text-bold">
                                         ¿Al imprimir su Preacta aparecen los alumnos de ambas secciones?</p>

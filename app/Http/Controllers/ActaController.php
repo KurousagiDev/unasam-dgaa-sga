@@ -129,20 +129,7 @@ class ActaController extends Controller
             'Curricula' => $curso_programado->Curricula
         ])->firstOrFail();
         $trabajador = Trabajador::where('Trabajador', $curso_programado->Trabajador)->first();
-
         return view('app.actas.edit', compact('notas', 'curso', 'escuela', 'curso_programado', 'variables', 'trabajador'));
-
-        $pdf = App::make('snappy.pdf.wrapper');
-        $pdf->setOption('enable-javascript', true);
-        $pdf->setOption('javascript-delay', 2000);
-        $pdf->setOption('no-stop-slow-scripts', true);
-
-        $pdf->loadView('pages.nota.show2', compact('notas', 'curso', 'escuela', 'curso_programado', 'variables', 'trabajador'))
-            ->setPaper('a4')->setOrientation('landscape');
-        $filename = 'Notas - ' . $curso->Nombre . '.pdf';
-
-        return $pdf->stream($filename);
-
     }
 
     /**
@@ -155,7 +142,18 @@ class ActaController extends Controller
      */
     public function update(Request $request, $curso)
     {
-        $curso_programado = CursoProgramado::find($curso);
+
+        $curso_programado = CursoProgramado::findOrFail($curso);
+
+        if ($curso_programado->acta) {
+            if ($curso_programado->acta->aprobado) {
+                return response(['No puede modificar esta acta'], 403);
+            }
+            if ($curso_programado->acta->imprimir) {
+                return response(['Acta impresa'], 403);
+            }
+        }
+
         $formulas = Formula::where('curso_programado_id', $curso)->lists('id');
         $notas_bd = Nota::whereIn('formula_id', $formulas)->get();
         $alumnos = Nota::whereIn('formula_id', $formulas)->select('alumno')->distinct()->lists('alumno');
@@ -178,86 +176,43 @@ class ActaController extends Controller
         ])->firstOrFail();
         $trabajador = Trabajador::where('Trabajador', $curso_programado->Trabajador)->first();
 
-        $pdf = App::make('snappy.pdf.wrapper');
-        $pdf->setOption('enable-javascript', true);
-        $pdf->setOption('javascript-delay', 2000);
-        $pdf->setOption('no-stop-slow-scripts', true);
-
-        $pdf->loadView('pages.nota.show2', compact('notas', 'curso', 'escuela', 'curso_programado', 'variables', 'trabajador'))->setPaper('a4')->setOrientation('landscape');
-        $filename = 'Notas - ' . $curso->Nombre . '.pdf';
-        $pdf->save('res/actas/' . $curso_programado . '-' . $curso_programado->acta->codigo . '.pdf', true);
-        return response(['Correcto'], 200);
-
-        dd('AA');
-        $curso = CursoProgramado::findOrFail($curso);
-        $rendimientos = $curso->rendimientos()->where('CursoProgramado.CursoProgramado', $curso->CursoProgramado)->pluck('Rendimiento');
+        // $curso = CursoProgramado::findOrFail($curso);
+        $rendimientos = $curso_programado->rendimientos()
+            ->where('CursoProgramado.CursoProgramado', $curso_programado->CursoProgramado)->pluck('Rendimiento');
         $rendimientos = Rendimiento::whereIn('Rendimiento', $rendimientos)->get();
 
-        if ($curso->acta) {
-            if ($curso->acta->aprobado) {
-                return response(['No puede modificar esta acta'], 403);
-            }
-            if ($curso->acta->imprimir) {
-                return response(['Acta impresa'], 403);
-            }
-        }
-        $this->generarPreActaPdf($curso->CursoProgramado);
 
-        $codigo = $curso->Semestre . '-' . sprintf('%09d', $curso->CursoProgramado) . '-' . Carbon::now()->timestamp;
+        $codigo = $curso_programado->Semestre . '-' . sprintf('%09d', $curso_programado->CursoProgramado) . '-' . Carbon::now()->timestamp;
 
-        $curso->acta()->update([
+        $curso_programado->acta()->update([
             'aprobado' => '1',
             'correcto' => '1',
             'usuario_aprueba' => user()->getId(),
             'codigo' => $codigo
         ]);
 
-        $curso->acta->detalles()->delete();
-        foreach ($request->get('alumnos') as $alumno) {
-            $alumno['aplazado'] = isset($alumno['aplazado']) ? ($alumno['aplazado'] == '' ? 21 : $alumno['aplazado']) : 21;
-            $alumno['promedio_sustituido'] = $alumno['promedio_sustituido'] == '' ? 21 : $alumno['promedio_sustituido'];
-            $curso->acta->detalles()->create($alumno);
+        $curso_programado->acta->detalles()->delete();
+        foreach (array_collapse($request->get('notas')) as $alumno) {
+            $alumno['promedio_final'] = $alumno['promedio_final'] === '' ? 21 : $alumno['promedio_final'];
+            $alumno['promedio_sustituido'] = isset($alumno['promedio_sustituido']) ? ($alumno['promedio_sustituido'] === '' ? 21 : $alumno['promedio_sustituido']) : 21;
+            $alumno['aplazado'] = isset($alumno['aplazado']) ? ($alumno['aplazado'] === '' ? 21 : $alumno['aplazado']) : 21;
+            $alumno['promedio_calculado_final'] = isset($alumno['promedio_calculado_final']) ? ($alumno['promedio_calculado_final'] === '' ? 21 : $alumno['promedio_calculado_final']) : 21;
+
+            $curso_programado->acta->detalles()->create($alumno);
         }
 
-        foreach ($curso->acta->detalles as $nota) {
+        foreach ($curso_programado->acta->detalles as $nota) {
             $rendimiento = $rendimientos->whereLoose('Alumno', $nota->alumno)->first();
 
             $rendimiento->update([
                 'Promedio' => $nota->promedio_calculado_final,
-                'PromedioAntes' => $nota->aplazado > 20 || $nota->aplazado < 0 ? $nota->promedio_calculado_final : $nota->promedio_final,
+                'PromedioAntes' => $nota->aplazado > 20 || $nota->aplazado < 0 ? $nota->promedio_calculado_final : ($nota->promedio_sustituido > 20 || $nota->promedio_sustituido < 0 ? $nota->promedio_final : $nota->promedio_sustituido),
                 'Aplazado' => $nota->aplazado > 20 || $nota->aplazado < 0 ? 'NP' : $nota->aplazado,
                 'EsAplazado' => $nota->aplazado > 20 || $nota->aplazado < 0 ? '0' : '1'
             ]);
 
         }
-        // return redirect(route('nota.show', [$curso, 'save' => 1]));
-        return response(['message' => 'Finalizado', 200]);
-    }
 
-    public function generarPreActaPdf($curso)
-    {
-        $curso_programado = CursoProgramado::find($curso);
-        $formulas = Formula::where('curso_programado_id', $curso)->lists('id');
-        $notas_bd = Nota::whereIn('formula_id', $formulas)->get();
-        $alumnos = Nota::whereIn('formula_id', $formulas)->select('alumno')->distinct()->lists('alumno');
-        $alumnos = Alumno::whereIn('Alumno', $alumnos)->orderBy('NombreCompleto')->get();
-        $escuela = Escuela::find($curso_programado->Escuela);
-        $variables = Formula::where('curso_programado_id', $curso)->where('variable_id', 0)->get();
-        $variables->map(function ($variable) {
-            $variable->detalles = Formula::where('variable_id', $variable->id)->where('tipo', 1)->get()->toArray();
-        });
-
-        $notas = $this->getNotas($alumnos, $variables, $notas_bd, $curso_programado);
-        $notas = array_chunk($notas, 25);
-        $notas = json_encode($notas);
-
-
-        $curso = Curso::where([
-            'Escuela' => $curso_programado->Escuela,
-            'Curso' => $curso_programado->Curso,
-            'Curricula' => $curso_programado->Curricula
-        ])->firstOrFail();
-        $trabajador = Trabajador::where('Trabajador', $curso_programado->Trabajador)->first();
 
         $pdf = App::make('snappy.pdf.wrapper');
         $pdf->setOption('enable-javascript', true);
@@ -265,10 +220,9 @@ class ActaController extends Controller
         $pdf->setOption('no-stop-slow-scripts', true);
 
         $pdf->loadView('pages.nota.show2', compact('notas', 'curso', 'escuela', 'curso_programado', 'variables', 'trabajador'))->setPaper('a4')->setOrientation('landscape');
-        $filename = 'Notas - ' . $curso->Nombre . '.pdf';
-        $pdf->save('res/actas/' . $curso_programado . '-' . $curso_programado->acta->codigo . '.pdf', true);
-        return response(['Correcto'], 200);
+        $pdf->save('res/actas/' . $codigo . '.pdf', true);
 
+        return response(['message' => 'Finalizado', 200]);
     }
 
     public function getNotas($alumnos, $variables, $notas_bd, $curso = '')
