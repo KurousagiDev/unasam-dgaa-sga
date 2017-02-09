@@ -66,6 +66,9 @@ class CargaController extends Controller
      */
     public function store(Trabajador $trabajador, Request $request)
     {
+        if(!user()->Condicion=='01'){
+            return;
+        }
         $this->validate($request, [
             'cursos' => 'required',
             'cursos.*.curso' => 'required',
