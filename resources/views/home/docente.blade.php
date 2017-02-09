@@ -98,7 +98,7 @@
 <div class="col-md-6 col-lg-6">
     <div class="panel media pad-all">
         <div class="media-left">
-            <a href="{{route('trabajador.precarga.show', [$trabajador, '2017-1'])}}">
+            <a href="{{route('trabajador.precarga.show', [user(), '2017-1'])}}">
                   <span class="icon-wrap icon-wrap-sm icon-bar bg-success">
                       <i class="fa fa-table fa-2x"></i>
                   </span>
