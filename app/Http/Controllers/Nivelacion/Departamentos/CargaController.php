@@ -3,6 +3,8 @@
 namespace App\Http\Controllers\Nivelacion\Departamentos;
 
 use App\Curso;
+use App\Models\Maestros\Semestre;
+use DB;
 use App\DepartamentoAcademico;
 use App\PropuestaPreCarga;
 use Illuminate\Http\Request;
@@ -17,23 +19,42 @@ class CargaController extends Controller
      *
      * @return \Illuminate\Http\Response
      */
-    public function index()
+    public function index($departamento)
     {
-        //
+        $departamento = DepartamentoAcademico::findOrFail($departamento);
+        if (!user()->departamentos->contains('id', $departamento->id)) {
+            return back();
+        }
+        $semestre = Semestre::find('2016-2');
+        $docentes = collect(DB::connection('sqlsrv')->select('kw_carga_lista_docentes ?,?,?', array('01', $departamento->id, $semestre->Semestre)));
+
+        $docentes->map(function ($trabajador) use ($semestre) {
+            $trabajador->carga = collect(DB::connection('sqlsrv')->select('spIT_CAReporteCarga ?,?,?,?,?,?', [
+                '01', $trabajador->departamento, $semestre->Semestre, 'C', $trabajador->trabajador, 'N'
+            ]));
+
+            return $trabajador;
+        });
+        return view('app.nivelacion.departamentos.carga.index', compact('docentes'));
+
     }
 
     /**
      * Show the form for creating a new resource.
      *
-     * @param DepartamentoAcademico $departamentoAcademico
+     * @param $departamento
      * @return \Illuminate\Http\Response
+     * @internal param DepartamentoAcademico $departamentoAcademico
      */
     public function create($departamento)
     {
         $departamento = DepartamentoAcademico::findOrFail($departamento);
+        if (!user()->departamentos->contains('id', $departamento->id)) {
+            return back();
+        }
         //dd($departamento);
         $cursos = Curso::activos()
-          /*  ->where('antiguo', 0) */
+            /*  ->where('antiguo', 0) */
             ->where('DepartamentoAcademico', $departamento->id)->get();
         $cursos->map(function ($curso) {
             $curso->docentes = PropuestaPreCarga::where('escuela_id', $curso->escuela->id)->where('curricula', $curso->Curricula)

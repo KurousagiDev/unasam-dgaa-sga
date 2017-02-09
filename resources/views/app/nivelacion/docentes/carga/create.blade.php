@@ -32,7 +32,7 @@
                                 </tr>
                                 </thead>
                                 <tbody>
-                                <tr v-for="curso in cursos"
+                                <tr v-for="curso in cursos" v-if="curso.ciclo != 'II'"
                                     :class="{'info' : curso.teoria_activo || curso.practica_activo}">
                                     <td style="white-space: nowrap;">@{{curso.nombre_escuela}}</td>
                                     <td style="white-space: nowrap;">@{{curso.curso}}</td>

@@ -79,7 +79,7 @@
 </script>
 <script>
 
-   /* $.extend(true, $.fn.dataTable.defaults, {
+    $.extend(true, $.fn.dataTable.defaults, {
         dom: 'lBfrtip',
         pageLength: 25,
         buttons: [
@@ -138,7 +138,7 @@
         "language": {
             "url": "//cdn.datatables.net/plug-ins/1.10.9/i18n/Spanish.json",
         }
-    }); */
+    });
 </script>
 @yield('js')
 <script>

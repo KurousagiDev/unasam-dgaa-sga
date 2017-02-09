@@ -21,4 +21,5 @@ class DepartamentoAcademico extends Model
     {
         return $this->hasMany(Trabajador::class, 'DepartamentoAcademico');
     }
+
 }

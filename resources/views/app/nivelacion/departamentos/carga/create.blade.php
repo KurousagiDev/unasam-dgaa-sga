@@ -44,18 +44,14 @@
                                             <ul class="list-group mar-no">
                                                 @foreach($curso->docentes as $docente)
                                                     <li class="list-group-item {{$curso->docentes->count() > 1?'list-group-item-danger':'list-group-item-mint'}}">
-                                                        {{$docente->trabajador->NombreCompleto}}
+                                                        {{$docente->trabajador->NombreCompleto}}    <button class="btn btn-xs btn-mint btn-icon fa fa-check">
+                                                        </button>
                                                     </li>
                                                 @endforeach
                                             </ul>
                                         </td>
                                         <td>
-                                            @if($curso->docentes->count() > 1)
-                                                <button class="btn btn-xs btn-mint btn-icon fa fa-check">
-                                                </button>
-                                                <button class="btn btn-xs btn-danger btn-icon fa fa-remove">
-                                                </button>
-                                            @endif
+
                                         </td>
                                     </tr>
 
@@ -84,6 +80,10 @@
                                 </button>
                                 <p>Seleccione el botón <b>Proponer precarga</b> cuando esté conforme con su carga
                                     seleccionada.</p>
+                                <hr>
+                                <button @click.prevent="guardarPreCarga()"
+                                        class="btn btn-default btn-hover-primary btn-labeled fa fa-edit">Precarga académica del departamento
+                                </button>
                             </div>
                         </div>
                     </div>
