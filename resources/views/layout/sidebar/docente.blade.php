@@ -52,8 +52,7 @@
            </span>
         </a>
     </li>
-    @if(user()->Condicion='01')
-
+    @if(user()->Condicion=='01')
         <li id="nota_index">
             <a href="{{route('trabajador.precarga.show', [user(), '2017-1'])}}">
                 <i class="fa fa-table"></i>
