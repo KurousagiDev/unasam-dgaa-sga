@@ -34,7 +34,7 @@ class CargaController extends Controller
      */
     public function create(Trabajador $trabajador, Request $request)
     {
-        if(!user()->Condicion=='01'){
+        if(user()->Condicion=='02'){
             return redirect('/');
         }
         $this->validate($request, [
@@ -66,9 +66,6 @@ class CargaController extends Controller
      */
     public function store(Trabajador $trabajador, Request $request)
     {
-        if(!user()->Condicion=='01'){
-            return;
-        }
         $this->validate($request, [
             'cursos' => 'required',
             'cursos.*.curso' => 'required',
