@@ -34,6 +34,9 @@ class CargaController extends Controller
      */
     public function create(Trabajador $trabajador, Request $request)
     {
+        if(!user()->Condicion=='01'){
+            return redirect('/');
+        }
         $this->validate($request, [
             'semestre' => 'required'
         ]);
