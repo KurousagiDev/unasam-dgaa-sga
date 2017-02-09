@@ -65,7 +65,7 @@
                                             <td class="text-right text-bold" colspan="4">Total:</td>
                                             <td class="text-right text-bold">{{$docente->carga->sum('horasteoria')}} </td>
                                             <td class="text-right text-bold">{{$docente->carga->sum('horaspractica')}} </td>
-                                            <td></td>
+                                            <td class="text-right text-bold">{{$docente->carga->sum('horaspractica')+$docente->carga->sum('horasteoria')}} </td>
                                         </tr>
                                         </tfoot>
                                     </table>
