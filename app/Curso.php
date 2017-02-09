@@ -77,7 +77,7 @@ class Curso extends Model
      * @param $query
      * @return mixed
      */
-    public function scopeActivos($query, $semestre)
+    public function scopeActivos($query)
     {
         return $query->select('Curso.*')
             ->join('Curricula', function ($join) {
@@ -85,4 +85,5 @@ class Curso extends Model
                 $join->on('Curricula.Curricula', '=', 'Curso.Curricula');
             })->where('Curricula.Activo', '1');
     }
+
 }
