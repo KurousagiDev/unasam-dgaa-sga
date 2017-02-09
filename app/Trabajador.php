@@ -51,6 +51,7 @@ class Trabajador extends Authenticatable
 
         return $this->hasMany(CursoProgramado::class, 'TrabajadorTeoria', 'Trabajador');
     }
+
     public function cursoprogramadogrupo($semestre = null)
     {
         if ($semestre) {
@@ -108,5 +109,10 @@ class Trabajador extends Authenticatable
     public function categoria()
     {
         return $this->belongsTo(Categoria::class, 'Categoria', 'Categoria');
+    }
+
+    public function propuestasPrecarga()
+    {
+        return $this->hasMany(PropuestaPreCarga::class, 'trabajador_id', 'Trabajador');
     }
 }

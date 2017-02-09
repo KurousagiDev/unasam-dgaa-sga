@@ -151,6 +151,8 @@
                      'text' => 'Ingreso de notas', 'a' => route('trabajador.nota.index', $trabajador)])
         @include('home.widgets._widget_mainlink_small', ['size' => 12, 'bg' => 'danger', 'icon' => 'fa-list',
                     'text' => 'Encuesta', 'a' => route('trabajador.encuesta.index', [$trabajador, config('settings')->semestre])])
+        @include('home.widgets._widget_mainlink_small', ['size' => 12, 'bg' => 'purple', 'icon' => 'fa-table',
+                    'text' => 'Precarga 2017-1', 'a' => route('trabajador.precarga.show', [$trabajador, '2017-1'])])
 
     </div>
 

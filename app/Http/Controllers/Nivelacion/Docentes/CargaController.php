@@ -2,6 +2,9 @@
 
 namespace App\Http\Controllers\Nivelacion\Docentes;
 
+use App\Curso;
+use App\Escuela;
+use App\PropuestaPreCarga;
 use DB;
 use App\Models\Maestros\Semestre;
 use App\Trabajador;
@@ -25,21 +28,26 @@ class CargaController extends Controller
     /**
      * Show the form for creating a new resource.
      *
+     * @param Trabajador $trabajador
+     * @param Request $request
      * @return \Illuminate\Http\Response
      */
-    public function create(Request $request)
+    public function create(Trabajador $trabajador, Request $request)
     {
         $this->validate($request, [
             'semestre' => 'required'
         ]);
+        if (!$trabajador->propuestasPrecarga()->where('semestre', '2017-1')->get()->isEmpty()) {
+            return redirect(route('trabajador.precarga.show', [$trabajador, '2017-1']));
+        }
         $semestre = Semestre::findOrFail($request->get('semestre'));
         $semestre_equivalente = config('settings')->semestre_equivalente ?: '2016-1';
 
-        $cursos = collect(DB::connection('sqlsrv')->select('EXEC kw_cursos_precarga_docente ?,?,?', ['AJC076', '2013-1', '2016-1']));
+        $cursos = collect(DB::connection('sqlsrv')->select('EXEC kw_cursos_precarga_docente ?,?,?', [$trabajador->Trabajador, '2013-1', '2016-1']));
         $cursos->map(function ($curso) {
             $curso->nombre_curso = utf8_encode($curso->nombre_curso);
-            $curso->teoria_activo = $curso->teoria_activo == 1;
-            $curso->practica_activo = $curso->practica_activo == 1;
+            $curso->teoria_activo = $curso->teoria_activo == 1 || $curso->semestre;
+            $curso->practica_activo = $curso->practica_activo == 1 || $curso->semestre;
             $curso->nombre_escuela = utf8_encode($curso->nombre_escuela);
             return $curso;
         });
@@ -49,23 +57,64 @@ class CargaController extends Controller
     /**
      * Store a newly created resource in storage.
      *
+     * @param Trabajador $trabajador
      * @param  \Illuminate\Http\Request $request
      * @return \Illuminate\Http\Response
      */
-    public function store(Request $request)
+    public function store(Trabajador $trabajador, Request $request)
     {
-        //
+        $this->validate($request, [
+            'cursos' => 'required',
+            'cursos.*.curso' => 'required',
+            'cursos.*.curricula' => 'required',
+            'cursos.*.escuela' => 'required',
+            'cursos.*.teoria_activo' => 'required',
+            'cursos.*.practica_activo' => 'required'
+        ]);
+        if (!$trabajador->propuestasPrecarga()->where('semestre', '2017-1')->get()->isEmpty()) {
+            return redirect(route('trabajador.precarga.show', [$trabajador, '2017-1']));
+        }
+        $trabajador->propuestasPrecarga()->where('semestre', '2017-1')->delete();
+        foreach ($request->get('cursos') as $curso) {
+            if ($curso['teoria_activo'] || $curso['practica_activo']) {
+                PropuestaPreCarga::create([
+                    'semestre' => '2017-1',
+                    'trabajador_id' => $trabajador['Trabajador'],
+                    'escuela_id' => $curso['escuela'],
+                    'curso' => $curso['curso'],
+                    'curricula' => $curso['curricula'],
+                    'teoria' => $curso['teoria_activo'],
+                    'practica' => $curso['practica_activo']
+                ]);
+            }
+        }
     }
 
     /**
      * Display the specified resource.
      *
-     * @param  int $id
+     * @param Trabajador $trabajador
+     * @param $semestre
      * @return \Illuminate\Http\Response
+     * @internal param int $id
      */
-    public function show($id)
+    public function show(Trabajador $trabajador, $semestre)
     {
-        //
+        if ($trabajador->propuestasPrecarga()->where('semestre', '2017-1')->get()->isEmpty()) {
+            return redirect(route('trabajador.precarga.create', [$trabajador, 'semestre' => '2017-1']));
+        }
+
+        $cursos = $trabajador->propuestasPrecarga()->where('semestre', $semestre)->get();
+        $cursos->map(function ($propuesta) {
+            $propuesta->curso = Curso::where('Curso', $propuesta->curso)
+                ->where('Curricula', sprintf('%02d', $propuesta->curricula))
+                ->where('Escuela', sprintf('%02d', $propuesta->escuela_id))->first();
+            $propuesta->escuela = Escuela::where('id', $propuesta->escuela_id)->first();
+            $propuesta->horas_teoria = $propuesta->teoria ? $propuesta->curso->HorasTeoria : '--';
+            $propuesta->horas_practica = $propuesta->practica ? $propuesta->curso->HorasPractica : '--';;
+            return $propuesta;
+        });
+        return view('app.nivelacion.docentes.carga.show', compact('cursos', 'semestre', 'trabajador'));
     }
 
     /**
@@ -105,11 +154,13 @@ class CargaController extends Controller
     /**
      * Remove the specified resource from storage.
      *
-     * @param  int $id
+     * @param Trabajador $trabajador
+     * @param $semestre
      * @return \Illuminate\Http\Response
+     * @internal param int $id
      */
-    public function destroy($id)
+    public function destroy(Trabajador $trabajador, $semestre)
     {
-        //
+        $trabajador->propuestasPrecarga()->where('semestre', $semestre)->delete();
     }
 }
