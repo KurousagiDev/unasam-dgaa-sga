@@ -95,19 +95,21 @@
         </div>
     </div>
 </div>
-<div class="col-md-6 col-lg-6">
-    <div class="panel media pad-all">
-        <div class="media-left">
-            <a href="{{route('trabajador.precarga.show', [user(), '2017-1'])}}">
+@if(user()->Condicion='01')
+    <div class="col-md-6 col-lg-6">
+        <div class="panel media pad-all">
+            <div class="media-left">
+                <a href="{{route('trabajador.precarga.show', [user(), '2017-1'])}}">
                   <span class="icon-wrap icon-wrap-sm icon-bar bg-success">
                       <i class="fa fa-table fa-2x"></i>
                   </span>
-            </a>
-        </div>
-        <div class="media-body">
-            <p class="text-2x mar-no text-thin">
-                Propuesta de precarga 2017-I
-            </p>
+                </a>
+            </div>
+            <div class="media-body">
+                <p class="text-2x mar-no text-thin">
+                    Propuesta de precarga 2017-I
+                </p>
+            </div>
         </div>
     </div>
-</div>
+@endif

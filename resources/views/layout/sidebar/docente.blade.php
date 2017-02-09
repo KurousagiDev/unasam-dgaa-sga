@@ -52,14 +52,17 @@
            </span>
         </a>
     </li>
-    <li id="nota_index">
-        <a href="{{route('trabajador.precarga.show', [user(), '2017-1'])}}">
-            <i class="fa fa-table"></i>
+    @if(user()->Condicion='01')
+
+        <li id="nota_index">
+            <a href="{{route('trabajador.precarga.show', [user(), '2017-1'])}}">
+                <i class="fa fa-table"></i>
            <span class="menu-title">
               <strong>Precarga 2017-I</strong>
            </span>
-        </a>
-    </li>
+            </a>
+        </li>
+    @endif
 @endif
 <li id="trabajador_edit">
     <a href="{{route('trabajador.edit', user())}}">
