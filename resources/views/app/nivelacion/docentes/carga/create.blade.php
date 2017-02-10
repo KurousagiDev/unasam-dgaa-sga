@@ -13,7 +13,7 @@
                 </div>
                 <div class="panel-body">
                     <div class="row">
-                        <div class="col-md-12">
+                        <div class="col-md-12  table-responsive">
                             <input type="hidden" value="{{$cursos}}" id="cursos">
                             <table class="table table-hover table-condensed" id="table_teoria"
                                    style="width: 100%; font-size: 11px">

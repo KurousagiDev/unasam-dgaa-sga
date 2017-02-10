@@ -24,6 +24,10 @@ class CursoProgramado extends Model
         'Escuela', 'Curricula', 'datoscurso', 'horas_teoria', 'horas_practica'
     ];
 
+    protected $fillable = [
+        'Escuela', 'Curricula', 'Curso', 'Seccion', 'Semestre', 'Trabajador', 'TrabajadorTeoria', 'Nombredocente', 'tipo'
+    ];
+
     public function datoscurso()
     {
         return $this->hasOne(Curso::class, 'Curso', 'Curso')

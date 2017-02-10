@@ -19,6 +19,10 @@ class CursoProgramadoGrupo extends Model
     protected $visible = [
     ];
 
+    protected $fillable = [
+        'Escuela', 'Curricula', 'Curso', 'Seccion', 'Semestre', 'Trabajador', 'Grupo' ,'Sede'
+    ];
+
     public function datoscurso()
     {
         return $this->hasOne(Curso::class, 'Curso', 'Curso')

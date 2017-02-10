@@ -79,7 +79,7 @@ class Curso extends Model
      */
     public function scopeActivos($query)
     {
-        return $query->select('Curso.*')
+        return $query
             ->join('Curricula', function ($join) {
                 $join->on('Curricula.Escuela', '=', 'Curso.Escuela');
                 $join->on('Curricula.Curricula', '=', 'Curso.Curricula');

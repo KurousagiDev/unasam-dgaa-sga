@@ -13,7 +13,7 @@ class Escuela extends Model
     ];
 
     protected $visible = [
-        'id', 'nombre', 'facultad', 'escuela_id', 'curriculas'
+        'id', 'nombre', 'facultad', 'escuela_id', 'curriculas', 'abreviatura'
     ];
 
     public function alumnos()

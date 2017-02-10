@@ -26,36 +26,45 @@
                                     <th>Ciclo</th>
                                     <th>H.T.</th>
                                     <th>H.P.</th>
-                                    <th>Docentes que proponen</th>
+                                    <th>Docentes que proponen dictar el curso</th>
                                     <th>Sel.</th>
                                 </tr>
                                 </thead>
                                 <tbody>
-                                @foreach($cursos as $curso)
-                                    <tr>
-                                        <td style="white-space: nowrap;">{{$curso->escuela->nombre}}</td>
-                                        <td style="white-space: nowrap;">{{$curso->Curso}}</td>
-                                        <td>{{$curso->Curricula}}</td>
-                                        <td style="white-space: nowrap;"><b>{{utf8_encode($curso->Nombre)}}</b></td>
-                                        <td>{{$curso->Ciclo}}</td>
-                                        <td class="text-right">{{$curso->HorasTeoria}}</td>
-                                        <td class="text-right">{{$curso->HorasPractica}}</td>
-                                        <td @if($curso->docentes->count() > 1) class="bg-danger" @endif>
-                                            <ul class="list-group mar-no">
-                                                @foreach($curso->docentes as $docente)
-                                                    <li class="list-group-item {{$curso->docentes->count() > 1?'list-group-item-danger':'list-group-item-mint'}}">
-                                                        {{$docente->trabajador->NombreCompleto}}    <button class="btn btn-xs btn-mint btn-icon fa fa-check">
-                                                        </button>
-                                                    </li>
-                                                @endforeach
-                                            </ul>
-                                        </td>
-                                        <td>
-
-                                        </td>
-                                    </tr>
-
-                                @endforeach
+                                <tr v-for="curso in cursos">
+                                    <td style="white-space: nowrap;">@{{ curso.escuela.abreviatura}}</td>
+                                    <td style="white-space: nowrap;">@{{ curso.Curso}}</td>
+                                    <td>@{{ curso.Curricula}}</td>
+                                    <td width="40%"><b>@{{ curso.Nombre}}</b></td>
+                                    <td>@{{ curso.Ciclo}}</td>
+                                    <td class="text-right">@{{ curso.HorasTeoria}}</td>
+                                    <td class="text-right">@{{ curso.HorasPractica}}</td>
+                                    <td style="white-space: nowrap;">
+                                        <table class="table mar-no pad-no table-condensed">
+                                            <tbody>
+                                            <tr v-for="docente in curso.docentes" style="border-color: #000000"
+                                                :class="{ 'bg-primary' : (docente.teoria_confirmada || docente.practica_confirmada),
+                                                 'bg-danger' : curso.docentes.length > 1 && !(docente.teoria_confirmada || docente.practica_confirmada)}">
+                                                <td>@{{docente.nombre}}</td>
+                                                <td>
+                                                    <button class="btn btn-xs btn-default mar-no"
+                                                            :class="{'btn-mint' : docente.teoria_confirmada}"
+                                                            @click.prevent="toggleConfirmado(docente, 'teoria_confirmada', curso.docentes)">
+                                                        T
+                                                    </button>
+                                                    <button class="btn btn-xs btn-default mar-no"
+                                                            :class="{'btn-danger' : docente.practica_confirmada}"
+                                                            @click.prevent="toggleConfirmado(docente, 'practica_confirmada', curso.docentes)">
+                                                        P
+                                                    </button>
+                                                </td>
+                                            </tr>
+                                            </tbody>
+                                        </table>
+                                    </td>
+                                    <td>
+                                    </td>
+                                </tr>
                                 </tbody>
                             </table>
                         </div>
@@ -72,18 +81,18 @@
                     <div class="panel-body">
                         <div class="row">
                             <div class="col-md-12">
-                                <p><b>Horas totales: @{{ sumarHorasPractica + sumarHorasTeoria }}</b></p>
                                 <button @click.prevent="guardarPreCarga()"
                                         :disabled="sumarHorasPractica + sumarHorasTeoria == 0"
-                                        class="btn btn-default btn-hover-primary btn-labeled fa fa-save">Proponer
+                                        class="btn btn-default btn-hover-primary btn-labeled fa fa-save">Guardar
                                     precarga
                                 </button>
-                                <p>Seleccione el botón <b>Proponer precarga</b> cuando esté conforme con su carga
-                                    seleccionada.</p>
+                                <p>Seleccione el botón <b>Guardar precarga</b> cuando esté conforme con la carga
+                                    distribuida.</p>
                                 <hr>
-                                <button @click.prevent="guardarPreCarga()"
-                                        class="btn btn-default btn-hover-primary btn-labeled fa fa-edit">Precarga académica del departamento
-                                </button>
+                                <a href="."
+                                        class="btn btn-default btn-hover-primary btn-labeled fa fa-edit">Ver precarga
+                                    académica del departamento
+                                </a>
                             </div>
                         </div>
                     </div>
@@ -137,26 +146,29 @@
                 var cursos = $("#cursos");
                 this.cursos = JSON.parse(cursos.val());
                 cursos.remove();
+                $.niftyNav('collapse');
             },
             methods: {
-                toggleTipoHora: function (curso, criterio, horas) {
-                    if ((parseInt(curso[horas]) + this.sumarHorasTeoria + this.sumarHorasPractica > 20) && !curso[criterio]) {
-                        this.notify('danger', 'Error', 'Horas completadas, no puede seleccionar más cursos');
-                        return;
+                toggleConfirmado: function (docente, criterio, docentes) {
+                    for (var i in docentes) {
+                        if (docentes[i] == docente) {
+                            docente[criterio] = !docente[criterio];
+                        }
+                        else {
+                            docentes[i][criterio] = false;
+                        }
                     }
-
-                    curso[criterio] = !curso[criterio];
                 },
                 guardarPreCarga: function () {
                     var self = this;
                     swal({
-                                title: "Propuesta de precarga",
-                                text: "¿Está seguro de que desea proponer la carga seleccionada para el semestre 2017-1?",
+                                title: "Confirmación de precarga",
+                                text: "¿Está seguro de que desea guardar la precarga seleccionada para el semestre 2017-1?",
                                 type: "warning",
                                 showCancelButton: true,
                                 closeOnConfirm: false,
                                 cancelButtonText: 'Cancelar',
-                                confirmButtonText: 'Proponer precarga',
+                                confirmButtonText: 'Guardar precarga',
                                 showLoaderOnConfirm: true
                             }, function () {
                                 self.$http.post('.', {
@@ -164,10 +176,10 @@
                                 }).then(function () {
                                     swal({
                                         title: "Completado",
-                                        text: "Su propuesta de precarga 2017-1 ha sido guardada. Gracias.",
+                                        text: "La precarga 2017-1 ha sido guardada. Gracias.",
                                         type: "success"
                                     }, function () {
-                                        window.location = "./2017-1";
+                                        window.location = ".";
                                     });
                                 }).catch(function (response) {
                                     swal('Error', 'Revise los datos seleccionados e intente nuevamente', 'error');
@@ -175,28 +187,9 @@
                             }
                     );
                 }
+
             },
-            computed: {
-                sumarHorasTeoria: function () {
-                    return _.sumBy(this.cursos, function (curso) {
-                        if (curso.teoria_activo) {
-                            return parseInt(curso.horas_teoria);
-                        }
-                        return 0;
-                    });
-                },
-                sumarHorasPractica: function () {
-                    return _.sumBy(this.cursos, function (curso) {
-                        if (curso.practica_activo) {
-                            return parseInt(curso.horas_practica);
-                        }
-                        return 0;
-                    });
-                },
-                horasCompletadas: function () {
-                    return this.sumarHorasPractica + this.sumarHorasTeoria >= 20;
-                }
-            }
+            computed: {}
         });
     </script>
 @endsection

@@ -3,6 +3,8 @@
 namespace App\Http\Controllers\Nivelacion\Departamentos;
 
 use App\Curso;
+use App\CursoProgramado;
+use App\CursoProgramadoGrupo;
 use App\Models\Maestros\Semestre;
 use DB;
 use App\DepartamentoAcademico;
@@ -25,11 +27,11 @@ class CargaController extends Controller
         if (!user()->departamentos->contains('id', $departamento->id)) {
             return back();
         }
-        $semestre = Semestre::find('2016-2');
+        $semestre = Semestre::find('2017-1');
         $docentes = collect(DB::connection('sqlsrv')->select('kw_carga_lista_docentes ?,?,?', array('01', $departamento->id, $semestre->Semestre)));
 
         $docentes->map(function ($trabajador) use ($semestre) {
-            $trabajador->carga = collect(DB::connection('sqlsrv')->select('spIT_CAReporteCarga ?,?,?,?,?,?', [
+            $trabajador->carga = collect(DB::connection('sqlsrv')->select('kw_carga_docente ?,?,?,?,?,?', [
                 '01', $trabajador->departamento, $semestre->Semestre, 'C', $trabajador->trabajador, 'N'
             ]));
 
@@ -53,15 +55,23 @@ class CargaController extends Controller
             return back();
         }
         //dd($departamento);
-        $cursos = Curso::activos()
-            /*  ->where('antiguo', 0) */
+        $cursos = Curso::activos()->select('Curso.DepartamentoAcademico', 'Curso.Nombre', 'Curso.Curso', 'Curso.Ciclo',
+            'Curso.Escuela', 'Curso.Curricula', 'Curso.HorasTeoria', 'Curso.HorasPractica', 'Curso.NumeroCreditos')
+            ->where('antiguo', 0)
             ->where('DepartamentoAcademico', $departamento->id)->get();
         $cursos->map(function ($curso) {
+            $curso->Nombre = $curso->Nombre;
+            $curso->escuela;
             $curso->docentes = PropuestaPreCarga::where('escuela_id', $curso->escuela->id)->where('curricula', $curso->Curricula)
                 ->where('curso', $curso->Curso)->get();
+            $curso->docentes->map(function ($docente) {
+                $docente->nombre = utf8_encode($docente->trabajador->NombreCompleto);
+                $docente->teoria_confirmada = false;
+                $docente->practica_confirmada = false;
+                return $docente;
+            });
             return $curso;
         });
-        //dd($cursos->take(10));
         return view('app.nivelacion.departamentos.carga.create', compact('cursos'));
     }
 
@@ -71,9 +81,42 @@ class CargaController extends Controller
      * @param  \Illuminate\Http\Request $request
      * @return \Illuminate\Http\Response
      */
-    public function store(Request $request)
+    public function store($departamento, Request $request)
     {
-        //
+
+        foreach ($request->get('cursos') as $curso) {
+            if ($curso['docentes']) {
+                //   dd($curso);
+                foreach ($curso['docentes'] as $docente) {
+                    if ($docente['teoria_confirmada']) {
+                        CursoProgramado::create([
+                            'Escuela' => sprintf('%02d', $docente['escuela_id']),
+                            'Curricula' => $docente['curricula'],
+                            'Curso' => $docente['curso'],
+                            'Seccion' => '1',
+                            'Semestre' => '2017-1',
+                            'Trabajador' => $docente['trabajador_id'],
+                            'TrabajadorTeoria' => $docente['trabajador_id'],
+                            'Nombredocente' => $docente['nombre'],
+                            'tipo' => 'N'
+                        ]);
+
+                    }
+                    if ($docente['practica_confirmada']) {
+                        CursoProgramadoGrupo::create([
+                            'Sede' => '01',
+                            'Escuela' => sprintf('%02d', $docente['escuela_id']),
+                            'Curricula' => $docente['curricula'],
+                            'Curso' => $docente['curso'],
+                            'Seccion' => '1',
+                            'Grupo' => '1',
+                            'Semestre' => '2017-1',
+                            'Trabajador' => $docente['trabajador_id']
+                        ]);
+                    }
+                }
+            }
+        }
     }
 
     /**
