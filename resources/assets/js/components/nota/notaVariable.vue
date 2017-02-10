@@ -91,7 +91,7 @@
                     if (nota.aplazado <= 20 && nota.aplazado != "") {
                         return nota.aplazado;
                     }
-                    if (nota.sustitutorio < 20 && nota.sustitutorio > 0) {
+                    if (nota.sustitutorio <= 20 && nota.sustitutorio >= 0) {
                         return sustituido;
                     }
                     return nota.promedio_final;
