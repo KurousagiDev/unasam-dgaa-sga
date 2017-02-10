@@ -20,7 +20,7 @@
             {{nota.sustitutorio>20?'--':nota.sustitutorio}}({{nota.variable_sustituida}})
         </td>
         <td style="padding-bottom: 1px; padding-top: 1px; text-align: right" class="bg-gray">
-            <p v-if="nota.sustitutorio < 20 && nota.sustitutorio > 0" class="text-right text-bold mar-no"
+            <p v-if="nota.sustitutorio <= 20 && nota.sustitutorio >= 0" class="text-right text-bold mar-no"
                style="color: #1d1d1d">
                 {{ nota.promedio_sustituido = Math.round(getPromedioFinalReemplazo(nota, nota.sustitutorio,
                 nota.nota_id))}}
@@ -144,8 +144,7 @@
                         }
                     }
                 }
-                var promedio = suma_nota / suma_pesos;
-                return promedio;
+                return suma_nota / suma_pesos;
             }
         }
     }
