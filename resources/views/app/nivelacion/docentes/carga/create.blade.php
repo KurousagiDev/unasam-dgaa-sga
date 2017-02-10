@@ -122,7 +122,7 @@
                             <hr>
                             {{Carbon::setLocale('es')}}
                             <h4>
-                                El ingreso de propuestas de precarga cerrará el día 12 de febrero, 12:00:00
+                                El ingreso de propuestas de precarga cerrará el día 13 de febrero, 13:00:00
                                 <b>
                                     ({{Carbon::parse('2017-02-13 13:00:00')->diffForHumans()}})
                                 </b>
