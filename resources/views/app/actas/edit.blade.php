@@ -241,8 +241,10 @@
     </style>
 @endsection
 @section('js')
-    <script src="{{asset('js/nota.js')}}"></script>s
+
     <script>
-        $.niftyNav('collapse');
+        <?php include(public_path() . '/js/nota.js');?>
+
+$.niftyNav('collapse');
     </script>
 @endsection
