@@ -216,7 +216,7 @@
                         <h4>Validación final de preacta</h4>
                     </div>
                     <div class="row">
-                        @if(!$curso_programado->acta->aprobado)
+                        @if(!$curso_programado->acta->aprobado || user()->administrador())
                             <button class="btn btn-mint btn-labeled fa fa-check" @click.prevent="validarPreActa()">
                                 Validar
                                 preacta
