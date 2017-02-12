@@ -146,11 +146,13 @@ class ActaController extends Controller
         $curso_programado = CursoProgramado::findOrFail($curso);
 
         if ($curso_programado->acta) {
-            if ($curso_programado->acta->aprobado) {
-                return response(['No puede modificar esta acta'], 403);
-            }
-            if ($curso_programado->acta->imprimir) {
-                return response(['Acta impresa'], 403);
+            if (!user()->administrador()) {
+                if ($curso_programado->acta->aprobado) {
+                    return response(['No puede modificar esta acta'], 403);
+                }
+                if ($curso_programado->acta->imprimir) {
+                    return response(['Acta impresa'], 403);
+                }
             }
         }
 
