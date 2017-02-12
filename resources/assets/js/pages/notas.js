@@ -27,7 +27,7 @@ new Vue({
             return cont;
         },
         validarPreActa: function () {
-            this.cargando = true;
+            //this.cargando = true;
             var self = this;
             swal({
                     title: "Validar preacta",
@@ -44,7 +44,7 @@ new Vue({
                         location.reload;
                     }).catch(function () {
                         swal('Error', 'No se pudo validar', 'error');
-                        self.cargando = false;
+                    //    self.cargando = false;
                     });
                 }
             );
