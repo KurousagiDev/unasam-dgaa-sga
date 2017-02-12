@@ -57,7 +57,7 @@ class CargaController extends Controller
         //dd($departamento);
         $cursos = Curso::activos()->select('Curso.DepartamentoAcademico', 'Curso.Nombre', 'Curso.Curso', 'Curso.Ciclo',
             'Curso.Escuela', 'Curso.Curricula', 'Curso.HorasTeoria', 'Curso.HorasPractica', 'Curso.NumeroCreditos')
-            ->where('antiguo', 0)
+            ->where('antiguo', 0)->where('Curso.Ciclo','!=','II')
             ->where('DepartamentoAcademico', $departamento->id)->get();
         $cursos->map(function ($curso) {
             $curso->Nombre = $curso->Nombre;

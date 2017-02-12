@@ -34,8 +34,8 @@ class CargaController extends Controller
      */
     public function create(Trabajador $trabajador, Request $request)
     {
-        if(user()->Condicion=='02'){
-            if(user()->contratado_ro!= 1){
+        if (user()->Condicion == '02') {
+            if (user()->contratado_ro != 1) {
                 return redirect('/');
             }
         }
@@ -56,7 +56,27 @@ class CargaController extends Controller
             $curso->nombre_escuela = utf8_encode($curso->nombre_escuela);
             return $curso;
         });
-        return view('app.nivelacion.docentes.carga.create', compact('cursos', 'semestre', 'semestre_equivalente'));
+
+        $departamentoAcademico = $trabajador->DepartamentoAcademico;
+        if ($departamentoAcademico == '57') {
+            $departamentoAcademico = '38';
+        }
+        $cursos_alternativos = Curso::activos()->select('Curso.DepartamentoAcademico', 'Curso.Nombre as nombre_curso', 'Curso.Curso as curso',
+            'Curso.Ciclo as ciclo', 'Curso.Escuela','Curso.Curricula as curricula',
+            'Curso.HorasTeoria as horas_teoria', 'Curso.HorasPractica as horas_practica', 'Curso.NumeroCreditos as numero_creditos')
+            ->where('antiguo', 0)->where('Curso.Ciclo','!=','II')
+            ->where('DepartamentoAcademico', $departamentoAcademico)->get();
+
+        $cursos_alternativos->map(function ($curso) {
+            $curso->nombre_escuela = utf8_encode($curso->escuela->abreviatura);
+            $curso->nombre_curso = utf8_encode($curso->nombre_curso);
+            $curso->teoria_activo = false;
+            $curso->practica_activo = false;
+            $curso->semestre = null;
+            return $curso;
+        });
+
+        return view('app.nivelacion.docentes.carga.create', compact('cursos', 'semestre', 'semestre_equivalente', 'cursos_alternativos'));
     }
 
     /**
@@ -85,7 +105,7 @@ class CargaController extends Controller
                 PropuestaPreCarga::create([
                     'semestre' => '2017-1',
                     'trabajador_id' => $trabajador['Trabajador'],
-                    'escuela_id' => $curso['escuela'],
+                    'escuela_id' => is_array($curso['escuela'])?$curso['escuela']['id']:$curso['escuela'],
                     'curso' => $curso['curso'],
                     'curricula' => $curso['curricula'],
                     'teoria' => $curso['teoria_activo'],
@@ -115,8 +135,9 @@ class CargaController extends Controller
                 ->where('Curricula', sprintf('%02d', $propuesta->curricula))
                 ->where('Escuela', sprintf('%02d', $propuesta->escuela_id))->first();
             $propuesta->escuela = Escuela::where('id', $propuesta->escuela_id)->first();
+
             $propuesta->horas_teoria = $propuesta->teoria ? $propuesta->curso->HorasTeoria : '--';
-            $propuesta->horas_practica = $propuesta->practica ? $propuesta->curso->HorasPractica : '--';;
+            $propuesta->horas_practica = $propuesta->practica ? $propuesta->curso->HorasPractica : '--';
             return $propuesta;
         });
         return view('app.nivelacion.docentes.carga.show', compact('cursos', 'semestre', 'trabajador'));

@@ -62,7 +62,7 @@
                                 {{--@can ('manage', $resultado)--}}
                                 <tr>
                                     <td>{{$resultado->Dni}}</td>
-                                    <td>{{$resultado->NombreCompleto}}</td>
+                                    <td>{{utf8_encode($resultado->NombreCompleto)}}</td>
                                     <td>{{$resultado->departamento?$resultado->departamento->nombre:'-No asignado-'}}</td>
                                     <td>
                                         <a href="{{route('trabajador.edit', $resultado)}}"

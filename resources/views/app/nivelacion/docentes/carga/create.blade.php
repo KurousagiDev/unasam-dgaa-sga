@@ -15,6 +15,7 @@
                     <div class="row">
                         <div class="col-md-12  table-responsive">
                             <input type="hidden" value="{{$cursos}}" id="cursos">
+                            <input type="hidden" value="{{$cursos_alternativos}}" id="cursos_alternativos">
                             <table class="table table-hover table-condensed" id="table_teoria"
                                    style="width: 100%; font-size: 11px">
                                 <thead>
@@ -32,7 +33,7 @@
                                 </tr>
                                 </thead>
                                 <tbody>
-                                <tr v-for="curso in cursos" v-if="curso.ciclo != 'II'"
+                                <tr v-for="curso in cursos"
                                     :class="{'info' : curso.teoria_activo || curso.practica_activo}">
                                     <td style="white-space: nowrap;">@{{curso.nombre_escuela}}</td>
                                     <td style="white-space: nowrap;">@{{curso.curso}}</td>
@@ -70,6 +71,27 @@
                                     <td class="text-right text-bold">@{{ sumarHorasPractica }}</td>
                                     <td class="text-right text-bold" colspan="3">Horas
                                         totales: @{{ sumarHorasPractica + sumarHorasTeoria }}</td>
+                                </tr>
+                                <tr>
+                                    <td colspan="8" class="text-center text-bold"><h4>Otros cursos</h4></td>
+                                </tr>
+                                <tr>
+                                    <td colspan="4" class="text-right text-bold">
+                                        <select v-model="curso_alternativo" id="cursos_alternativos"
+                                                class="form-control" v-selectjson="curso_alternativo" style="width: 100%">
+                                            <option :value="curso | json" v-for="curso in cursos_alternativos">
+                                                @{{ curso.nombre_escuela }} |  @{{ curso.curso }} |
+                                                @{{ curso.curricula }} | @{{ curso.nombre_curso }}</option>
+                                        </select>
+                                    </td>
+                                    <td class="text-right text-bold">@{{ curso_alternativo.ciclo }}</td>
+                                    <td class="text-right text-bold">@{{ curso_alternativo.horas_teoria }}</td>
+                                    <td class="text-right text-bold">@{{ curso_alternativo.horas_practica }}</td>
+                                    <td class="text-right text-bold" colspan="3">
+                                        <button class="btn btn-icon fa fa-plus btn-default btn-hover-primary"
+                                                @click.prevent="agregarCursoAlternativo(curso_alternativo)">
+                                        </button>
+                                    </td>
                                 </tr>
                                 </tfoot>
                             </table>
@@ -136,18 +158,33 @@
     </div>
 
 @endsection
+@section('css')
+    <link rel="stylesheet" href="{{asset('css/plugins/select2.css')}}">
+    <style>
+        .select2-results .select2-disabled, .select2-results__option[aria-disabled=true] {
+            display: none;
+        }
+    </style>
+@endsection
 @section('js')
     <script src="{{asset('js/plugins/lodash.js')}}"></script>
+    <script src="{{asset('js/plugins/select2.js')}}"></script>
+
     <script>
         new Vue({
             el: "#app",
             data: {
-                cursos: []
+                cursos: [],
+                cursos_alternativos: [],
+                curso_alternativo: {}
             },
             ready: function () {
                 var cursos = $("#cursos");
+                var cursos_alternativos = $("#cursos_alternativos");
                 this.cursos = JSON.parse(cursos.val());
+                this.cursos_alternativos = JSON.parse(cursos_alternativos.val());
                 cursos.remove();
+                cursos_alternativos.remove();
             },
             methods: {
                 toggleTipoHora: function (curso, criterio, horas) {
@@ -185,6 +222,10 @@
                                 });
                             }
                     );
+                },
+                agregarCursoAlternativo: function (curso) {
+                    this.cursos.push(curso);
+                    this.cursos_alternativos.$remove(curso);
                 }
             },
             computed: {
