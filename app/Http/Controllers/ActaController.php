@@ -196,9 +196,9 @@ class ActaController extends Controller
         $curso_programado->acta->detalles()->delete();
         foreach (array_collapse($request->get('notas')) as $alumno) {
             $alumno['promedio_final'] = $alumno['promedio_final'] === '' ? 21 : $alumno['promedio_final'];
-            $alumno['promedio_sustituido'] = isset($alumno['promedio_sustituido']) ? ($alumno['promedio_sustituido'] == '--' || $alumno['promedio_sustituido'] === '' ? 21 : $alumno['promedio_sustituido']) : 21;
-            $alumno['aplazado'] = isset($alumno['aplazado']) ? ($alumno['aplazado'] == '--' || $alumno['aplazado'] === '' ? 21 : $alumno['aplazado']) : 21;
-            $alumno['promedio_calculado_final'] = isset($alumno['promedio_calculado_final']) ? ($alumno['promedio_calculado_final'] == '--' || $alumno['promedio_calculado_final'] === '' ? 21 : $alumno['promedio_calculado_final']) : 21;
+            $alumno['promedio_sustituido'] = isset($alumno['promedio_sustituido']) ? ($alumno['promedio_sustituido'] === '--' || $alumno['promedio_sustituido'] === '' ? 21 : $alumno['promedio_sustituido']) : 21;
+            $alumno['aplazado'] = isset($alumno['aplazado']) ? ($alumno['aplazado'] === '--' || $alumno['aplazado'] === '' ? 21 : $alumno['aplazado']) : 21;
+            $alumno['promedio_calculado_final'] = isset($alumno['promedio_calculado_final']) ? ($alumno['promedio_calculado_final'] === '--' || $alumno['promedio_calculado_final'] === '' ? 21 : $alumno['promedio_calculado_final']) : 21;
 
             $curso_programado->acta->detalles()->create($alumno);
         }
