@@ -28,12 +28,28 @@ new Vue({
         },
         validarPreActa: function () {
             this.cargando = true;
-            this.$http.patch('.', this.$data).then(function () {
-                swal('Correcto', 'Acta validada', 'success');
-                location.reload;
-            }).catch(function () {
-                this.cargando = false;
-            });
+            var self = this;
+            swal({
+                    title: "Validar preacta",
+                    text: "¿Está seguro de que desea validar esta preacta? Usted no podrá modificar notas y autoriza la impresión oficial de su acta final.",
+                    type: "warning",
+                    showCancelButton: true,
+                    closeOnConfirm: false,
+                    cancelButtonText: 'Cancelar',
+                    confirmButtonText: 'Sí, validar',
+                    showLoaderOnConfirm: true
+                }, function () {
+                    self.$http.patch('.', self.$data).then(function () {
+                        swal('Correcto', 'Acta validada', 'success');
+                        location.reload;
+                    }).catch(function () {
+                        swal('Error', 'No se pudo validar', 'error');
+                        self.cargando = false;
+                    });
+                }
+            );
+
+
         }
     }
 });

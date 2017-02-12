@@ -218,8 +218,7 @@
                     <div class="row">
                         @if(!$curso_programado->acta->aprobado || user()->administrador())
                             <button class="btn btn-mint btn-labeled fa fa-check" @click.prevent="validarPreActa()">
-                                Validar
-                                preacta
+                                Validar preacta
                             </button>
                         @endif
                     </div>
