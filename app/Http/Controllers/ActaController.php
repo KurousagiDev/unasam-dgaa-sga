@@ -104,7 +104,11 @@ class ActaController extends Controller
     public function edit($curso)
     {
         $curso_programado = CursoProgramado::find($curso);
-
+        if(guard()=='docente'){
+            if($curso_programado->TrabajadorTeoria != user()->getId()){
+                return response('No puede acceder',403);
+            }
+        }
         $formulas = Formula::where('curso_programado_id', $curso)->lists('id');
         Nota::whereIn('formula_id', $formulas)->where('valor', 21)->update([
             'valor' => '00'
@@ -144,7 +148,11 @@ class ActaController extends Controller
     {
 
         $curso_programado = CursoProgramado::findOrFail($curso);
-
+        if(guard()=='docente'){
+            if($curso_programado->TrabajadorTeoria != user()->getId()){
+                return response('No puede acceder',403);
+            }
+        }
         if ($curso_programado->acta) {
             if (!user()->administrador()) {
                 if ($curso_programado->acta->aprobado) {
