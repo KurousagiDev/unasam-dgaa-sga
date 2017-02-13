@@ -79,7 +79,7 @@
                                 <td class="pad-no">
                                     <input type="number" class="mar-no text-right" v-model="alumno.aplazado"
                                            placeholder="Apl." style="width: 100%; height: 100%" lazy
-                                           :disabled="alumno.promedio_calculado_final<8"
+                                           :disabled="alumno.promedio_sustituido<8"
                                            :value="alumno.aplazado>20 || alumno.aplazado < 0?'--':alumno.aplazado"></td>
                                 <td class="pad-no">
                                     <p style="display: none">@{{ alumno.promedio_original_final = calculaFinal(alumno) }}</p>
