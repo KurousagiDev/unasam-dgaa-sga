@@ -96,7 +96,7 @@ class CargaController extends Controller
         }
 
         $escuelas = Escuela::select('nombre', 'abreviatura')->where('activo', 1)->get();
-        return view('app.nivelacion.departamentos.carga.create', compact('escuelas','departamento'));
+        return view('app.nivelacion.departamentos.carga.create', compact('escuelas', 'departamento'));
     }
 
     /**
@@ -107,17 +107,21 @@ class CargaController extends Controller
      */
     public function store($departamento, Request $request)
     {
-
+        DB::select('EXEC kw_eliminar_carga_departamento ?,?', [
+            '2017-1', $departamento
+        ]);
         foreach ($request->get('cursos') as $curso) {
             if ($curso['docentes']) {
-                //   dd($curso);
+                $teorias = 0;
+                $practicas = 0;
                 foreach ($curso['docentes'] as $docente) {
                     if ($docente['teoria_confirmada']) {
+                        $teorias++;
                         CursoProgramado::create([
                             'Escuela' => sprintf('%02d', $docente['escuela_id']),
                             'Curricula' => $docente['curricula'],
                             'Curso' => $docente['curso'],
-                            'Seccion' => '1',
+                            'Seccion' => $docente['seccion'] == 0 ? $teorias : $docente['seccion'],
                             'Semestre' => '2017-1',
                             'Trabajador' => $docente['trabajador_id'],
                             'TrabajadorTeoria' => $docente['trabajador_id'],
@@ -127,13 +131,14 @@ class CargaController extends Controller
 
                     }
                     if ($docente['practica_confirmada']) {
+                        $practicas++;
                         CursoProgramadoGrupo::create([
                             'Sede' => '01',
                             'Escuela' => sprintf('%02d', $docente['escuela_id']),
                             'Curricula' => $docente['curricula'],
                             'Curso' => $docente['curso'],
-                            'Seccion' => '1',
-                            'Grupo' => '1',
+                            'Seccion' => $docente['seccion'] == 0 ? $teorias : $docente['seccion'],
+                            'Grupo' => $docente['grupo'] == 0 ? $practicas : $docente['grupo'],
                             'Semestre' => '2017-1',
                             'Trabajador' => $docente['trabajador_id']
                         ]);

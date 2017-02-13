@@ -94,7 +94,7 @@
                                     </td>
                                     <td>
                                         <button class="btn btn-xs btn-default btn-hover-primary btn-icon fa fa-plus mar-no"
-                                                @click.prevent="agregarSeccion(curso.docentes)">
+                                                @click.prevent="agregarSeccion(curso.docentes, curso)">
                                         </button>
                                     </td>
                                 </tr>
@@ -115,7 +115,6 @@
                         <div class="row">
                             <div class="col-md-12">
                                 <button @click.prevent="guardarPreCarga()"
-                                        :disabled="sumarHorasPractica + sumarHorasTeoria == 0"
                                         class="btn btn-primary btn-labeled fa fa-save">Guardar
                                     precarga
                                 </button>
@@ -147,7 +146,8 @@
                     </div>
                     <div class="panel-body">
                         <div class="row">
-                            <a href="/manual/precarga_departamento.pdf" target="_blank" class="btn btn-labeled fa fa-external-link btn-danger">
+                            <a href="/manual/precarga_departamento.pdf" target="_blank"
+                               class="btn btn-labeled fa fa-external-link btn-danger">
                                 MANUAL DE REGISTRO
                             </a>
                         </div>
@@ -237,6 +237,7 @@
                 agregandoNuevo: false,
                 docente: {},
                 escuela: '',
+                curso: {},
                 cursos_con_carga: false
             },
             ready: function () {
@@ -306,8 +307,9 @@
                         }
                     }).catch();
                 },
-                agregarSeccion: function (docentes) {
+                agregarSeccion: function (docentes, curso) {
                     this.docentes_agregar = docentes;
+                    this.curso = curso;
                     this.agregandoNuevo = true;
                 },
                 guardarDocente: function () {
@@ -315,6 +317,9 @@
                         agregado: true,
                         trabajador_id: this.docente.Trabajador,
                         nombre: this.docente.NombreCompleto,
+                        escuela_id: this.curso.escuela.id,
+                        curricula: this.curso.Curricula,
+                        curso: this.curso.Curso,
                         seccion: 0,
                         grupo: 0,
                         teoria_confirmada: false,
