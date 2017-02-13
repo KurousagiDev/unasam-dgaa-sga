@@ -96,7 +96,7 @@ class CargaController extends Controller
         }
 
         $escuelas = Escuela::select('nombre', 'abreviatura')->where('activo', 1)->get();
-        return view('app.nivelacion.departamentos.carga.create', compact('escuelas'));
+        return view('app.nivelacion.departamentos.carga.create', compact('escuelas','departamento'));
     }
 
     /**

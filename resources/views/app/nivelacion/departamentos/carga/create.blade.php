@@ -28,9 +28,15 @@
                             <label class="control-label text-bold">Filtro de docentes:</label>
 
                             <div class="checkbox">
-                                <input id="cursos_con_carga" class="magic-checkbox" type="checkbox" v-model="cursos_con_carga">
+                                <input id="cursos_con_carga" class="magic-checkbox" type="checkbox"
+                                       v-model="cursos_con_carga">
                                 <label for="cursos_con_carga">Ver solo los cursos que tienen docentes</label>
                             </div>
+                        </div>
+                        <div class="col-md-4">
+                            <h4>{{$departamento->nombre}} <br>
+                                <small>Departamento Académico</small>
+                            </h4>
                         </div>
                     </div>
                     <div class="row">
@@ -51,7 +57,8 @@
                                 </tr>
                                 </thead>
                                 <tbody>
-                                <tr v-if="(curso.docentes.length > 0 && cursos_con_carga) || !cursos_con_carga" v-for="curso in cursos | filterBy escuela in 'escuela.abreviatura'">
+                                <tr v-if="(curso.docentes.length > 0 && cursos_con_carga) || !cursos_con_carga"
+                                    v-for="curso in cursos | filterBy escuela in 'escuela.abreviatura'">
                                     <td style="white-space: nowrap;">@{{ curso.escuela.abreviatura}}</td>
                                     <td style="white-space: nowrap;">@{{ curso.Curso}}</td>
                                     <td>@{{ curso.Curricula}}</td>
