@@ -154,6 +154,10 @@ class ActaController extends Controller
                     return response(['Acta impresa'], 403);
                 }
             }
+
+            if (user()->esDirectorDepartamento()){
+                return;
+            }
         }
 
         $formulas = Formula::where('curso_programado_id', $curso)->lists('id');
