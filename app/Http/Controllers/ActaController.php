@@ -155,6 +155,12 @@ class ActaController extends Controller
                 }
             }
         }
+        if(guard()=='admin'){
+            if (user()->esDirectorDepartamento()){
+                return response('No puede validar',403);
+            }
+        }
+
 
         $formulas = Formula::where('curso_programado_id', $curso)->lists('id');
         $notas_bd = Nota::whereIn('formula_id', $formulas)->get();
