@@ -170,6 +170,12 @@ class NotaController extends Controller
             $this->reparaAlumnos($curso_programado);
         }
 
+        if(!user()->administrador()){
+            if($curso_programado->TrabajadorTeoria != user()->getId()){
+                return response('No puede acceder',403);
+            }
+        }
+
         $formulas = Formula::where('curso_programado_id', $curso)->lists('id');
         $notas_bd = Nota::whereIn('formula_id', $formulas)->get();
         $alumnos = Nota::whereIn('formula_id', $formulas)->select('alumno')->distinct()->lists('alumno');
@@ -222,6 +228,12 @@ class NotaController extends Controller
 
         $curso = CursoProgramado::find($cursoProgramado);
 
+        if(!user()->administrador()){
+            if($curso->TrabajadorTeoria != user()->getId()){
+                return response('No puede acceder',403);
+            }
+        }
+
         if ($curso->acta) {
             if ($curso->acta->aprobado) {
                 return response(['No puede modificar esta acta'], 403);
@@ -269,6 +281,11 @@ class NotaController extends Controller
     public function update(Request $request, $curso)
     {
 
+        if(!user()->administrador()){
+            if($curso->TrabajadorTeoria != user()->getId()){
+                return response('No puede acceder',403);
+            }
+        }
 
         $vars = Formula::where('curso_programado_id', $curso)->get();
 
