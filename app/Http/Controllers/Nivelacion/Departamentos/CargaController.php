@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Nivelacion\Departamentos;
 use App\Curso;
 use App\CursoProgramado;
 use App\CursoProgramadoGrupo;
+use App\Escuela;
 use App\Models\Maestros\Semestre;
 use DB;
 use App\DepartamentoAcademico;
@@ -48,31 +49,54 @@ class CargaController extends Controller
      * @return \Illuminate\Http\Response
      * @internal param DepartamentoAcademico $departamentoAcademico
      */
-    public function create($departamento)
+    public function create($departamento, Request $request)
     {
         $departamento = DepartamentoAcademico::findOrFail($departamento);
         if (!user()->departamentos->contains('id', $departamento->id)) {
             return back();
         }
         //dd($departamento);
-        $cursos = Curso::activos()->select('Curso.DepartamentoAcademico', 'Curso.Nombre', 'Curso.Curso', 'Curso.Ciclo',
-            'Curso.Escuela', 'Curso.Curricula', 'Curso.HorasTeoria', 'Curso.HorasPractica', 'Curso.NumeroCreditos')
-            ->where('antiguo', 0)->where('Curso.Ciclo','!=','II')
-            ->where('DepartamentoAcademico', $departamento->id)->get();
-        $cursos->map(function ($curso) {
-            $curso->Nombre = $curso->Nombre;
-            $curso->escuela;
-            $curso->docentes = PropuestaPreCarga::where('escuela_id', $curso->escuela->id)->where('curricula', $curso->Curricula)
-                ->where('curso', $curso->Curso)->get();
-            $curso->docentes->map(function ($docente) {
-                $docente->nombre = utf8_encode($docente->trabajador->NombreCompleto);
-                $docente->teoria_confirmada = false;
-                $docente->practica_confirmada = false;
-                return $docente;
-            });
-            return $curso;
-        });
-        return view('app.nivelacion.departamentos.carga.create', compact('cursos'));
+
+
+        if ($request->has('ajax')) {
+            if ($request->get('ajax') == 'docentes') {
+                $docentes = $departamento->trabajadores()->select('Trabajador', 'NombreCompleto')->get();
+                $docentes->map(function ($docente) {
+                    return $docente->NombreCompleto = utf8_encode($docente->NombreCompleto);
+                });
+                return response([
+                    'docentes' => $docentes
+                ], 200);
+            }
+            if ($request->get('ajax') == 'cursos') {
+                $cursos = Curso::activos()->select('Curso.DepartamentoAcademico', 'Curso.Nombre', 'Curso.Curso', 'Curso.Ciclo',
+                    'Curso.Escuela', 'Curso.Curricula', 'Curso.HorasTeoria', 'Curso.HorasPractica', 'Curso.NumeroCreditos')
+                    ->where('antiguo', 0)->where('Curso.Ciclo', '!=', 'II')
+                    ->where('DepartamentoAcademico', $departamento->id)->get();
+                $cursos->map(function ($curso) {
+                    $curso->Nombre = $curso->Nombre;
+                    $curso->escuela;
+                    $curso->docentes = PropuestaPreCarga::where('escuela_id', $curso->escuela->id)->where('curricula', $curso->Curricula)
+                        ->where('curso', $curso->Curso)->get();
+                    $curso->docentes->map(function ($docente) {
+                        $docente->nombre = utf8_encode($docente->trabajador->NombreCompleto);
+                        $docente->teoria_confirmada = false;
+                        $docente->practica_confirmada = false;
+                        $docente->seccion = 0;
+                        $docente->grupo = 0;
+                        $docente->agregado = false;
+                        return $docente;
+                    });
+                    return $curso;
+                });
+                return response([
+                    'cursos' => $cursos
+                ], 200);
+            }
+        }
+
+        $escuelas = Escuela::select('nombre', 'abreviatura')->where('activo', 1)->get();
+        return view('app.nivelacion.departamentos.carga.create', compact('escuelas'));
     }
 
     /**

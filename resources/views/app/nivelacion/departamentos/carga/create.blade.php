@@ -13,8 +13,28 @@
                 </div>
                 <div class="panel-body">
                     <div class="row">
+                        <div class="col-md-4">
+                            <div class="form-group">
+                                <label for="escuela" class="control-label text-bold">Escuela</label>
+                                <select v-model="escuela" id="escuela" class="form-control">
+                                    <option value="" selected>Todas las escuelas</option>
+                                    @foreach($escuelas as $escuela)
+                                        <option value="{{$escuela->abreviatura}}">{{$escuela->nombre}}</option>
+                                    @endforeach
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="control-label text-bold">Filtro de docentes:</label>
+
+                            <div class="checkbox">
+                                <input id="cursos_con_carga" class="magic-checkbox" type="checkbox" v-model="cursos_con_carga">
+                                <label for="cursos_con_carga">Ver solo los cursos que tienen docentes</label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
                         <div class="col-md-12 table-responsive">
-                            <input type="hidden" value="{{$cursos}}" id="cursos">
                             <table class="table table-hover table-condensed" id="table_teoria"
                                    style="width: 100%; font-size: 11px">
                                 <thead>
@@ -31,7 +51,7 @@
                                 </tr>
                                 </thead>
                                 <tbody>
-                                <tr v-for="curso in cursos">
+                                <tr v-if="(curso.docentes.length > 0 && cursos_con_carga) || !cursos_con_carga" v-for="curso in cursos | filterBy escuela in 'escuela.abreviatura'">
                                     <td style="white-space: nowrap;">@{{ curso.escuela.abreviatura}}</td>
                                     <td style="white-space: nowrap;">@{{ curso.Curso}}</td>
                                     <td>@{{ curso.Curricula}}</td>
@@ -50,12 +70,15 @@
                                                     <button class="btn btn-xs btn-default mar-no"
                                                             :class="{'btn-mint' : docente.teoria_confirmada}"
                                                             @click.prevent="toggleConfirmado(docente, 'teoria_confirmada', curso.docentes)">
-                                                        T
+                                                        @{{ !docente.teoria_confirmada?'T':docente.seccion}}
                                                     </button>
                                                     <button class="btn btn-xs btn-default mar-no"
                                                             :class="{'btn-danger' : docente.practica_confirmada}"
                                                             @click.prevent="toggleConfirmado(docente, 'practica_confirmada', curso.docentes)">
-                                                        P
+                                                        @{{ !docente.practica_confirmada?'P':docente.grupo}}
+                                                    </button>
+                                                    <button class="btn btn-xs btn-default btn-hover-info btn-icon fa fa-plus mar-no"
+                                                            @click.prevent="agregarGrupo(docente, curso.docentes)">
                                                     </button>
                                                 </td>
                                             </tr>
@@ -63,6 +86,9 @@
                                         </table>
                                     </td>
                                     <td>
+                                        <button class="btn btn-xs btn-default btn-hover-primary btn-icon fa fa-plus mar-no"
+                                                @click.prevent="agregarSeccion(curso.docentes)">
+                                        </button>
                                     </td>
                                 </tr>
                                 </tbody>
@@ -90,7 +116,7 @@
                                     distribuida.</p>
                                 <hr>
                                 <a href="."
-                                        class="btn btn-default btn-hover-primary btn-labeled fa fa-edit">Ver precarga
+                                   class="btn btn-default btn-hover-primary btn-labeled fa fa-edit">Ver precarga
                                     académica del departamento
                                 </a>
                             </div>
@@ -131,32 +157,92 @@
                 </div>
             </div>
         </div>
+        <div class="sweet-overlay" tabindex="-1" style="opacity: 1; display: block; z-index: 1019"
+             v-if="agregandoNuevo"></div>
+        <div class="sweet-alert" v-if="agregandoNuevo"
+             style="display: block; z-index: 1020">
+            <h2>Agregar docente</h2>
+
+            <p style="display: block;">Por favor seleccione un docente:</p>
+            <fieldset>
+                <select v-model="docente" class="form-control" style="width: 100%; z-index: 1021"
+                        v-selectjson="docente">
+                    <option :value="docente|json" v-for="docente in docentes">@{{ docente.NombreCompleto }}</option>
+                </select>
+
+                <div class="sa-input-error"></div>
+            </fieldset>
+            <div class="sa-button-container">
+                <button class="cancel" style="display: inline-block; box-shadow: none;"
+                        @click.prevent="agregandoNuevo = false">Cancelar
+                </button>
+                <div class="sa-confirm-button-container">
+                    <button class="confirm"
+                            @click.prevent="guardarDocente()"
+                            style="display: inline-block; background-color: rgb(140, 212, 245); box-shadow: rgba(140, 212, 245, 0.8) 0px 0px 2px, rgba(0, 0, 0, 0.0470588) 0px 0px 0px 1px inset;">
+                        Agregar
+                    </button>
+                    <div class="la-ball-fall">
+                        <div></div>
+                        <div></div>
+                        <div></div>
+                    </div>
+                </div>
+            </div>
+        </div>
     </div>
 
 @endsection
+@section('css')
+    <style>
+        td {
+            vertical-align: middle !important;
+        }
+    </style>
+    <link rel="stylesheet" href="{{asset('css/plugins/select2.css')}}">
+@endsection
 @section('js')
     <script src="{{asset('js/plugins/lodash.js')}}"></script>
+    <script src="{{asset('js/plugins/select2.js')}}"></script>
     <script>
         new Vue({
             el: "#app",
             data: {
-                cursos: []
+                cursos: [],
+                docentes: [],
+                docentes_agregar: [],
+                agregandoNuevo: false,
+                docente: {},
+                escuela: '',
+                cursos_con_carga: false
             },
             ready: function () {
-                var cursos = $("#cursos");
-                this.cursos = JSON.parse(cursos.val());
-                cursos.remove();
                 $.niftyNav('collapse');
+                swal({
+                    title: "Cargando",
+                    text: "Por favor espere mientras los datos son cargados...",
+                    showConfirmButton: false,
+                    showCancelButton: false
+                });
+                this.fetchData('docentes');
+                this.fetchData('cursos', function () {
+                    swal.close();
+                });
             },
             methods: {
                 toggleConfirmado: function (docente, criterio, docentes) {
-                    for (var i in docentes) {
-                        if (docentes[i] == docente) {
-                            docente[criterio] = !docente[criterio];
-                        }
-                        else {
-                            docentes[i][criterio] = false;
-                        }
+                    if (criterio == 'teoria_confirmada') {
+                        docente[criterio] = !docente[criterio];
+                        docente.seccion = _.sumBy(docentes, function (docente) {
+                            if (docente.teoria_confirmada) {
+                                return 1;
+                            }
+                            return 0;
+                        });
+                    }
+                    if (criterio == 'practica_confirmada') {
+                        docente[criterio] = !docente[criterio];
+                        docente.grupo = docente[criterio] ? 1 : 0;
                     }
                 },
                 guardarPreCarga: function () {
@@ -186,8 +272,33 @@
                                 });
                             }
                     );
+                },
+                fetchData: function (data, func) {
+                    this.$http.get('./create', {
+                        ajax: data
+                    }).then(function (response) {
+                        this[data] = response.data[data];
+                        if (func) {
+                            func();
+                        }
+                    }).catch();
+                },
+                agregarSeccion: function (docentes) {
+                    this.docentes_agregar = docentes;
+                    this.agregandoNuevo = true;
+                },
+                guardarDocente: function () {
+                    this.docentes_agregar.push({
+                        agregado: true,
+                        trabajador_id: this.docente.Trabajador,
+                        nombre: this.docente.NombreCompleto,
+                        seccion: 0,
+                        grupo: 0,
+                        teoria_confirmada: false,
+                        practica_confirmada: false
+                    });
+                    this.agregandoNuevo = false;
                 }
-
             },
             computed: {}
         });

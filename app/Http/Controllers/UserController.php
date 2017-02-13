@@ -19,7 +19,9 @@ class UserController extends Controller
      */
     public function index()
     {
-        //
+        $usuarios = User::all();
+        return view('auth.users.index', compact('usuarios'));
+
     }
 
     /**
@@ -70,12 +72,17 @@ class UserController extends Controller
     /**
      * Show the form for editing the specified resource.
      *
-     * @param  int $id
+     * @param $usuario
      * @return \Illuminate\Http\Response
+     * @internal param int $id
      */
-    public function edit($id)
+    public function edit($usuario)
     {
-        //
+        $usuario = User::findOrFail($usuario);
+        $escuelas = Escuela::all();
+        $departamentos = DepartamentoAcademico::all();
+        $roles = Role::all();
+        return view('auth.users.edit', compact('escuelas', 'departamentos', 'roles', 'usuario'));
     }
 
     /**
@@ -85,9 +92,14 @@ class UserController extends Controller
      * @param  int $id
      * @return \Illuminate\Http\Response
      */
-    public function update(Request $request, $id)
+    public function update(Request $request, User $user)
     {
-        //
+        $user->update($request->all());
+        $user->roles()->sync($request->get('role')?:[]);
+        $user->escuelas()->sync($request->get('escuela')?:[]);
+        $user->departamentos()->sync($request->get('departamento')?:[]);
+
+        return back();
     }
 
     /**
