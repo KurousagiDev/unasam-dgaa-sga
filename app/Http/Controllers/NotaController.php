@@ -281,12 +281,6 @@ class NotaController extends Controller
     public function update(Request $request, $curso)
     {
 
-        if(!user()->administrador()){
-            if($curso->TrabajadorTeoria != user()->getId()){
-                return response('No puede acceder',403);
-            }
-        }
-
         $vars = Formula::where('curso_programado_id', $curso)->get();
 
         $ids = $this->updateNotas($request, $vars);
