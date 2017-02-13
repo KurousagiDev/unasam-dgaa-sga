@@ -68,7 +68,7 @@
                                             class="mar-no"
                                             style="width: 100%; height: 100%">
                                         <option :value="sustituible.id" v-for="sustituible in alumno.sustituibles">
-                                            @{{ ("0" + sustituible.valor).slice (-2) }} | @{{  sustituible.peso}}
+                                            @{{ sustituible.valor }} | @{{  sustituible.peso}}
                                             | @{{ sustituible.descripcion }}
                                         </option>
                                     </select>
