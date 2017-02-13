@@ -84,9 +84,9 @@
                                                             @click.prevent="toggleConfirmado(docente, 'practica_confirmada', curso.docentes)">
                                                         @{{ !docente.practica_confirmada?'P':docente.grupo}}
                                                     </button>
-                                                    <button class="btn btn-xs btn-default btn-hover-info btn-icon fa fa-plus mar-no"
-                                                            @click.prevent="agregarGrupo(docente, curso.docentes)">
-                                                    </button>
+                                                    {{--}} <button class="btn btn-xs btn-default btn-hover-info btn-icon fa fa-plus mar-no"
+                                                             @click.prevent="agregarGrupo(docente, curso.docentes)">
+                                                     </button>--}}
                                                 </td>
                                             </tr>
                                             </tbody>
@@ -116,15 +116,24 @@
                             <div class="col-md-12">
                                 <button @click.prevent="guardarPreCarga()"
                                         :disabled="sumarHorasPractica + sumarHorasTeoria == 0"
-                                        class="btn btn-default btn-hover-primary btn-labeled fa fa-save">Guardar
+                                        class="btn btn-primary btn-labeled fa fa-save">Guardar
                                     precarga
                                 </button>
                                 <p>Seleccione el botón <b>Guardar precarga</b> cuando esté conforme con la carga
                                     distribuida.</p>
-                                <hr>
-                                <a href="."
-                                   class="btn btn-default btn-hover-primary btn-labeled fa fa-edit">Ver precarga
-                                    académica del departamento
+                            </div>
+                        </div>
+                        <hr>
+                        <div class="row">
+                            <h4>Ver precarga académica del departamento</h4>
+
+                            <div class="col-md-12">
+                                <a href="." target="_blank"
+                                   class="btn btn-default btn-hover-primary btn-labeled fa fa-edit mar-all">Ver precarga
+                                </a>
+                                <a href=".?pdf=true" target="_blank"
+                                   class="btn btn-default btn-hover-success btn-labeled fa fa-print mar-all">Imprimir
+                                    precarga
                                 </a>
                             </div>
                         </div>
@@ -137,25 +146,32 @@
                         <h3 class="panel-title">Instrucciones de llenado</h3>
                     </div>
                     <div class="panel-body">
+                        <div class="row">
+                            <a href="/manual/precarga_departamento.pdf" target="_blank" class="btn btn-labeled fa fa-external-link btn-danger">
+                                MANUAL DE REGISTRO
+                            </a>
+                        </div>
+                        <hr>
                         <div class="row" style="font-size: 12px">
                             <p>
-                                Para realizar su propuesta de carga académica, ubique el curso que desea proponer como
-                                su carga y seleccione si desea dictar las horas de teoría, práctica o ambas
-                                haciendo click sobre los botones T (Teoría) o P (Práctica).
+                                En la tabla en el lado izquierdo, se muestran todos los cursos pertenecientes a su
+                                departamento académico.
+                                Cada uno de estos cursos tiene una relación de docentes que desean dictarlos.
                             </p>
 
-                            <p><b>
-                                    Cuando los botones T o P estén marcados de color,
-                                    significa que usted propone dictar las horas seleccionadas de ese curso.
-                                </b></p>
+                            <p>Para seleccionar un docente <b>debe hacer click sobre los botones T(Teoría) o
+                                    P(Práctica)</b>,
+                                cuando el botón correspondiente esté marcado de color, significa que ese docente dictará
+                                la sección o grupo señalado.
+                            </p>
 
-                            <p>Seleccione la opción "Proponer precarga" cuando este satisfecho con sus elecciones.</p>
+                            <p>Seleccione la opción "Guardar precarga" cuando este satisfecho con sus elecciones.</p>
                             <hr>
                             {{Carbon::setLocale('es')}}
                             <h4>
-                                El ingreso de propuestas de precarga cerrará el día 12 de febrero, 12:00:00
+                                El registro de precarga cerrará el día 14 de febrero, 23:59:59
                                 <b>
-                                    ({{Carbon::parse('2017-02-12 12:00:00')->diffForHumans()}})
+                                    ({{Carbon::parse('2017-02-14 23:59:59')->diffForHumans()}})
                                 </b>
                             </h4>
                         </div>
