@@ -13,5 +13,10 @@
   'a' => route('docente.index')])
 </div>
 <div class="row">
+    @include('home.widgets._widget_mainlink', ['size' => 8, 'bg' => 'success', 'icon' => 'fa-group',
+ 'text' => 'Registro de precarga', 'desc' => 'Confirmación y distribución de precarga 2017-1',
+ 'a' => route('departamento.precarga.create', user()->departamentos->first())])
+</div>
+<div class="row">
     @include('home.widgets._widget_mainlink', ['size' => 4, 'bg' => 'info', 'icon' => 'fa-download', 'text' => 'Descargar sílabos docentes', 'a' => route('silabo.export', config('settings')->semestre)])
 </div>
