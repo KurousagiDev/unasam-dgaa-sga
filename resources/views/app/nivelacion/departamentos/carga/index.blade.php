@@ -16,6 +16,8 @@
                             <th>N°</th>
                             <th>Apellidos y nombres</th>
                             <th>Condicion</th>
+                            <th>HT</th>
+                            <th>HP</th>
                             <th></th>
                         </tr>
                         </thead>
@@ -25,6 +27,8 @@
                                 <td>{{$key+1}}</td>
                                 <td>{{utf8_encode($docente->nombre)}}</td>
                                 <td>{{utf8_encode($docente->condicion)}}</td>
+                                <td class="text-right text-bold">{{$docente->carga->sum('horasteoria')}} </td>
+                                <td class="text-right text-bold">{{$docente->carga->sum('horaspractica')}} </td>
                                 <td>
                                     <a href="#"
                                        class="btn btn-xs btn-mint-basic btn-labeled fa fa-external-link-square toggler"
@@ -34,7 +38,7 @@
                                 </td>
                             </tr>
                             <tr class="cat{{$key+1}}" style="display:none">
-                                <td colspan="4" class="bg-gray">
+                                <td colspan="6" class="bg-gray">
                                     <table class="table table-condensed table-bordered">
                                         <thead>
                                         <tr class="bg-gray-dark">

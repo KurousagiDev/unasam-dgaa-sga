@@ -27,6 +27,12 @@ class TrabajadorNotaController extends Controller
     public function index(Trabajador $trabajador)
     {
 
+        if(guard()=='docente'){
+            if($trabajador->Trabajador != user()->getId()){
+                return response('No puede acceder',403);
+            }
+        }
+
         if (request()->ajax()){
             $cursos = $trabajador->cursoprogramado(request()->get('semestre'))->get();
             $cursos->map(function ($curso, $key) {
@@ -92,6 +98,11 @@ class TrabajadorNotaController extends Controller
     public function create(Trabajador $trabajador, Request $request)
     {
         $curso = CursoProgramado::findOrFail($request->get('curso'));
+        if(guard()=='docente'){
+            if($curso->TrabajadorTeoria != user()->getId()){
+                return response('No puede acceder',403);
+            }
+        }
         $semestre = $request->get('semestre');
         $alumnos = Rendimiento::select('Alumno')->where([
             'Curso' => $curso->Curso, 'Seccion' => $curso->Seccion, 'Escuela' => $curso->Escuela, 'Curricula' => $curso->Curricula, 'Semestre' => $semestre,
@@ -162,7 +173,11 @@ class TrabajadorNotaController extends Controller
     {
         $curso_programado = CursoProgramado::find($curso);
         $curso_programado = $this->compararNumeroAlumnos($curso_programado);
-
+        if(guard()=='docente'){
+            if($curso_programado->TrabajadorTeoria != user()->getId()){
+                return response('No puede acceder',403);
+            }
+        }
         if (!$curso_programado->correcto) {
             $this->reparaAlumnos($curso_programado);
             $this->repairSecciones($curso);
@@ -219,7 +234,11 @@ class TrabajadorNotaController extends Controller
         $notas_bd = Nota::whereIn('formula_id', $formulas)->get();
 
         $curso = CursoProgramado::find($cursoProgramado);
-
+        if(guard()=='docente'){
+            if($curso->TrabajadorTeoria != user()->getId()){
+                return response('No puede acceder',403);
+            }
+        }
         if ($curso->acta) {
             if ($curso->acta->imprimir) {
                 return response(['No puede modificar esta acta'], 403);

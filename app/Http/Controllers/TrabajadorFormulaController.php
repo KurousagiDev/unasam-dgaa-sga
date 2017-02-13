@@ -174,7 +174,11 @@ class TrabajadorFormulaController extends Controller
     public function edit($id)
     {
         $curso = CursoProgramado::findOrFail($id);
-
+        if(guard()=='docente'){
+            if($curso->TrabajadorTeoria != user()->getId()){
+                return response('No puede acceder',403);
+            }
+        }
 
         $curso->escuela_id = $curso->Escuela;
         $curso->nombre_docente = utf8_encode($curso->Nombredocente);
@@ -208,7 +212,11 @@ class TrabajadorFormulaController extends Controller
     {
         $variable = $request->get('variable');
         $curso = CursoProgramado::findOrFail($id);
-
+        if(guard()=='docente'){
+            if($curso->TrabajadorTeoria != user()->getId()){
+                return response('No puede acceder',403);
+            }
+        }
         $alumnos = Rendimiento::select('Alumno')->where([
             'Curso' => $curso->Curso, 'Escuela' => $curso->Escuela, 'Curricula' => $curso->Curricula, 'Semestre' => $curso->Semestre,
             'TipoAprobado' => 'M'
