@@ -90,6 +90,13 @@ class SustitutorioController extends Controller
                 return response(['No puede modificar esta acta'], 403);
             }
         }
+
+        if(guard()=='docente'){
+            if($curso->TrabajadorTeoria != user()->getId()){
+                return response('No puede acceder',403);
+            }
+        }
+
         if (Formula::where('curso_programado_id', $curso->CursoProgramado)->where('sustituible', 1)->count() == 0) {
             return redirect(route('variables.index', ['curso' => $curso->CursoProgramado]));
         }
@@ -154,6 +161,13 @@ class SustitutorioController extends Controller
     public function update(Request $request, $curso)
     {
         $curso = CursoProgramado::findOrFail($curso);
+
+        if(guard()=='docente'){
+            if($curso->TrabajadorTeoria != user()->getId()){
+                return response('No puede acceder',403);
+            }
+        }
+
         $formulas = Formula::where('curso_programado_id', $curso->CursoProgramado)->where('sustituible', 1)->lists('id');
         $notas_bd = Nota::whereIn('formula_id', $formulas)->lists('id');
         Sustitutorio::whereIn('nota_id', $notas_bd)->delete();

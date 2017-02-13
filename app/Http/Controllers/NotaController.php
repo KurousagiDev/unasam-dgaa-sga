@@ -170,7 +170,7 @@ class NotaController extends Controller
             $this->reparaAlumnos($curso_programado);
         }
 
-        if(!user()->administrador()){
+        if(guard()=='docente'){
             if($curso_programado->TrabajadorTeoria != user()->getId()){
                 return response('No puede acceder',403);
             }
