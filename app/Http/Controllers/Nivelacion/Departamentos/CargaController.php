@@ -8,6 +8,7 @@ use App\CursoProgramadoGrupo;
 use App\Escuela;
 use App\Models\Maestros\Semestre;
 use DB;
+use PDF;
 use App\DepartamentoAcademico;
 use App\PropuestaPreCarga;
 use Illuminate\Http\Request;
@@ -22,7 +23,7 @@ class CargaController extends Controller
      *
      * @return \Illuminate\Http\Response
      */
-    public function index($departamento)
+    public function index($departamento, Request $request)
     {
         $departamento = DepartamentoAcademico::findOrFail($departamento);
         if (!user()->departamentos->contains('id', $departamento->id)) {
@@ -38,6 +39,10 @@ class CargaController extends Controller
 
             return $trabajador;
         });
+        if ($request->has('pdf')) {
+            return PDF::loadView('app.nivelacion.departamentos.carga.index_pdf', compact('docentes', 'departamento'))->stream();
+        }
+
         return view('app.nivelacion.departamentos.carga.index', compact('docentes'));
 
     }
@@ -107,7 +112,7 @@ class CargaController extends Controller
      */
     public function store($departamento, Request $request)
     {
-        DB::select('EXEC kw_eliminar_carga_departamento ?,?', [
+        DB::connection('sqlsrv')->delete('EXEC kw_eliminar_carga_departamento ?,?', [
             '2017-1', $departamento
         ]);
         foreach ($request->get('cursos') as $curso) {
