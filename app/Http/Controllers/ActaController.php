@@ -216,7 +216,7 @@ class ActaController extends Controller
 
         $pdf = App::make('snappy.pdf.wrapper');
         $pdf->setOption('enable-javascript', true);
-        $pdf->setOption('javascript-delay', 2000);
+     //   $pdf->setOption('javascript-delay', 2000);
         $pdf->setOption('no-stop-slow-scripts', true);
 
         $pdf->loadView('pages.nota.show2', compact('notas', 'curso', 'escuela', 'curso_programado', 'variables', 'trabajador'))->setPaper('a4')->setOrientation('landscape');
