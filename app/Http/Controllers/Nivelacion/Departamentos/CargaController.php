@@ -79,7 +79,7 @@ class CargaController extends Controller
                     $curso->docentes = PropuestaPreCarga::where('escuela_id', $curso->escuela->id)->where('curricula', $curso->Curricula)
                         ->where('curso', $curso->Curso)->get();
                     $curso->docentes->map(function ($docente) {
-                        $docente->nombre = utf8_encode($docente->trabajador->NombreCompleto);
+                        $docente->nombre = utf8_encode($docente->trabajador()->first()->NombreCompleto);
                         $docente->teoria_confirmada = false;
                         $docente->practica_confirmada = false;
                         $docente->seccion = 0;
