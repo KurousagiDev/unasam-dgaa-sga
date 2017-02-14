@@ -39,7 +39,6 @@ class MatriculaController extends Controller
 
         $semestre = '2017-0';
 
-
         $cursos = collect(DB::connection('sqlsrv')->select('EXEC kw_cursos_faltantes ?,?,?,?,?,?,?', [
             $alumno->getId(), $alumno->Escuela, $alumno->Curricula, $semestre, 'E', 'A', 'Z'
         ]));
@@ -55,6 +54,12 @@ class MatriculaController extends Controller
                 ->where('Curso', $curso->curso)->where('Semestre', '>=', '2015-1')
                 ->count();
 
+            if($curso->veces >= 3){
+                $alumno->update([
+                    'Activo' => 0,
+                    'razon_desactivado' => 'Situación académica en proceso de normalización.'
+                ]);
+            }
             return $curso;
         });
 
