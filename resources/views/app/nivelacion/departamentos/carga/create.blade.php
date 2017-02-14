@@ -169,9 +169,9 @@
                             <hr>
                             {{Carbon::setLocale('es')}}
                             <h4>
-                                El registro de precarga cerrará el día 14 de febrero, 23:59:59
+                                El registro de precarga cerrará el día 15 de febrero, 23:59:59
                                 <b>
-                                    ({{Carbon::parse('2017-02-14 23:59:59')->diffForHumans()}})
+                                    ({{Carbon::parse('2017-02-15 23:59:59')->diffForHumans()}})
                                 </b>
                             </h4>
                         </div>

@@ -83,12 +83,18 @@ class CargaController extends Controller
                     $curso->escuela;
                     $curso->docentes = PropuestaPreCarga::where('escuela_id', $curso->escuela->id)->where('curricula', $curso->Curricula)
                         ->where('curso', $curso->Curso)->get();
-                    $curso->docentes->map(function ($docente) {
+                    $curso->docentes->map(function ($docente) use ($curso) {
+                        $curso_teoria = CursoProgramado::where('Semestre', '2017-1')->where('Curso', $curso->Curso)
+                            ->where('Escuela', $curso->Escuela)->where('Curricula', $curso->Curricula)
+                            ->where('TrabajadorTeoria', $curso->TrabajadorTeoria)->first();
+                        $curso_practica = CursoProgramadoGrupo::where('Semestre', '2017-1')->where('Curso', $curso->Curso)
+                            ->where('Escuela', $curso->Escuela)->where('Curricula', $curso->Curricula)
+                            ->where('Trabajador', $curso->Trabajador)->first();
                         $docente->nombre = utf8_encode($docente->trabajador()->first()->NombreCompleto);
-                        $docente->teoria_confirmada = false;
-                        $docente->practica_confirmada = false;
-                        $docente->seccion = 0;
-                        $docente->grupo = 0;
+                        $docente->teoria_confirmada = !is_null($curso_teoria);
+                        $docente->practica_confirmada = !is_null($curso_practica);
+                        $docente->seccion = $curso_teoria ? $curso_teoria->Seccion : 0;
+                        $docente->grupo = $curso_practica ? $curso_practica->Grupo : 0;
                         $docente->agregado = false;
                         return $docente;
                     });
