@@ -76,7 +76,8 @@ class CargaController extends Controller
             if ($request->get('ajax') == 'cursos') {
                 $cursos = Curso::activos()->select('Curso.DepartamentoAcademico', 'Curso.Nombre', 'Curso.Curso', 'Curso.Ciclo',
                     'Curso.Escuela', 'Curso.Curricula', 'Curso.HorasTeoria', 'Curso.HorasPractica', 'Curso.NumeroCreditos')
-                    ->where('antiguo', 0)->where('Curso.Ciclo', '!=', 'II')
+                    ->where('antiguo', 0)
+                    ->where('Curso.Ciclo', '!=', 'II')
                     ->where('DepartamentoAcademico', $departamento->id)->get();
                 $cursos->map(function ($curso) {
                     $curso->Nombre = $curso->Nombre;
@@ -86,10 +87,11 @@ class CargaController extends Controller
                     $curso->docentes->map(function ($docente) use ($curso) {
                         $curso_teoria = CursoProgramado::where('Semestre', '2017-1')->where('Curso', $curso->Curso)
                             ->where('Escuela', $curso->Escuela)->where('Curricula', $curso->Curricula)
-                            ->where('TrabajadorTeoria', $curso->TrabajadorTeoria)->first();
+                            ->where('TrabajadorTeoria', $docente->trabajador_id)->first();
                         $curso_practica = CursoProgramadoGrupo::where('Semestre', '2017-1')->where('Curso', $curso->Curso)
                             ->where('Escuela', $curso->Escuela)->where('Curricula', $curso->Curricula)
-                            ->where('Trabajador', $curso->Trabajador)->first();
+                            ->where('Trabajador', $docente->trabajador_id)->first();
+
                         $docente->nombre = utf8_encode($docente->trabajador()->first()->NombreCompleto);
                         $docente->teoria_confirmada = !is_null($curso_teoria);
                         $docente->practica_confirmada = !is_null($curso_practica);
