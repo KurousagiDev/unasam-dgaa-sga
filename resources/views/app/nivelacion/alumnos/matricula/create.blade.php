@@ -131,25 +131,6 @@
                        href="{{route('nivelacion.alumno.matricula.show',[$alumno, '2017-0'])}}">Ficha de
                         Matricula</a>
                     <hr>
-                    <div class="row">
-                        <label class="control-label">Tipo:
-                            <p v-if="tipoMatricula == 'T'" class="text-danger">Recuerde que quitar
-                                la
-                                validación puede causar inconsistencias en el horario del alumno
-                            </p>
-                        </label><br>
-                        <label class="form-radio form-icon btn btn-labeled btn-purple form-text active">
-                            <input type="radio" v-model="tipoMatricula" name="tipoMatricula"
-                                   value="P"
-                                   checked="">
-                            Normal
-                        </label>
-                        <label class="form-radio form-icon btn btn-labeled btn-purple form-text">
-                            <input type="radio" v-model="tipoMatricula" name="tipoMatricula"
-                                   value="T">
-                            Quitar validación
-                        </label>
-                    </div>
                 </div>
             </div>
         </div>
