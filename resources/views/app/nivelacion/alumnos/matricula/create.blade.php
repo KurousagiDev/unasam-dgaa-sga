@@ -162,9 +162,10 @@
                         escuela: curso.escuela,
                         curricula: curso.curricula,
                         veces: curso.veces
-                    }).then(function () {
+                    }).then(function (response) {
                         swal('Completado', 'Agregado', 'success');
                         curso.estoyMatriculado = 1;
+                        curso.rendimiento = response.data.rendimiento;
                     }).catch(function () {
                         swal('Error', '', 'error');
                     });

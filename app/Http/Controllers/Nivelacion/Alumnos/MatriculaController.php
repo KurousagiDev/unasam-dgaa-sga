@@ -82,7 +82,7 @@ class MatriculaController extends Controller
      */
     public function store(Alumno $alumno, MatriculaRequest $request)
     {
-        Rendimiento::create([
+        $rendimiento = Rendimiento::create([
             'Alumno' => $alumno->getId(),
             'Curso' => $request->get('curso'),
             'Escuela' => $request->get('escuela'),
@@ -98,6 +98,10 @@ class MatriculaController extends Controller
             'EsAplazado' => 0,
             'Observaciones' => 'Preinscripcion 2017-0'
         ]);
+
+        return response([
+            'rendimiento' => $rendimiento->Rendimiento
+        ],200);
     }
 
     /**
