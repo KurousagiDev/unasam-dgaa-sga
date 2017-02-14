@@ -93,7 +93,7 @@ class NotaController extends Controller
      */
     public function create(Request $request)
     {
-        return;
+      //  return;
         $curso = CursoProgramado::findOrFail($request->get('curso'));
         $semestre = $request->get('semestre');
         $alumnos = Rendimiento::select('Alumno')->where([
@@ -224,7 +224,7 @@ class NotaController extends Controller
      */
     public function edit($cursoProgramado)
     {
-        return;
+       // return;
         $formulas = Formula::where('curso_programado_id', $cursoProgramado)->lists('id');
         $notas_bd = Nota::whereIn('formula_id', $formulas)->get();
 

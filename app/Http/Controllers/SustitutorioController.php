@@ -83,7 +83,7 @@ class SustitutorioController extends Controller
 
     public function edit($curso)
     {
-        return;
+    //    return;
         $curso = CursoProgramado::findOrFail($curso);
 
         if ($curso->acta) {
@@ -161,7 +161,7 @@ class SustitutorioController extends Controller
 
     public function update(Request $request, $curso)
     {
-        return;
+       // return;
         $curso = CursoProgramado::findOrFail($curso);
 
         if(guard()=='docente'){
