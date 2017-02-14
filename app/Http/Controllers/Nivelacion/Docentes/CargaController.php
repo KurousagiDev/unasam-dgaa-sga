@@ -39,6 +39,9 @@ class CargaController extends Controller
                 return redirect('/');
             }
         }
+        if(!user()->adminstrador()){
+            return back();
+        }
         $this->validate($request, [
             'semestre' => 'required'
         ]);
