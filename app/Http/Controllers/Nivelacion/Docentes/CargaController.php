@@ -40,7 +40,7 @@ class CargaController extends Controller
             }
         }
         if(!user()->administrador()){
-            return back();
+          //  return back();
         }
         $this->validate($request, [
             'semestre' => 'required'
