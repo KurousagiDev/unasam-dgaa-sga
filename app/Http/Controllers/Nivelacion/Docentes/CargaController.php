@@ -61,9 +61,9 @@ class CargaController extends Controller
         });
 
         $departamentoAcademico = $trabajador->DepartamentoAcademico;
-        if ($departamentoAcademico == '57') {
+       // if ($departamentoAcademico == '57') {
             $departamentoAcademico = '38';
-        }
+       // }
         $cursos_alternativos = Curso::activos()->select('Curso.DepartamentoAcademico', 'Curso.Nombre as nombre_curso', 'Curso.Curso as curso',
             'Curso.Ciclo as ciclo', 'Curso.Escuela','Curso.Curricula as curricula',
             'Curso.HorasTeoria as horas_teoria', 'Curso.HorasPractica as horas_practica', 'Curso.NumeroCreditos as numero_creditos')
