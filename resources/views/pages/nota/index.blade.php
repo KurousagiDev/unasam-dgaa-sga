@@ -98,7 +98,7 @@
 
                         </div>
                     @else
-                        <a :href="'/nota/' + curso.curso_programado_id" target="_blank"
+                        <a v-if="curso" :href="'/nota/' + curso.curso_programado_id" target="_blank"
                            class="btn btn-mint btn-labeled fa fa-external-link">
                             Ver mi Preacta
                         </a>
