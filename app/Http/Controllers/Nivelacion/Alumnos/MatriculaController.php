@@ -55,9 +55,10 @@ class MatriculaController extends Controller
                 ->count();
 
             if($curso->veces >= 3){
-                $alumno->update([
+              //  dd('AQUI');
+               $alumno->update([
                     'Activo' => 0,
-                    'razon_desactivado' => 'Situación académica en proceso de normalización.'
+                    'razon_desactivado' => 'Situación académica en proceso de normalización. (' . $curso->veces . ')'
                 ]);
             }
             return $curso;
