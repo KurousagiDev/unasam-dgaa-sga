@@ -98,6 +98,10 @@
 
                         </div>
                     @else
+                        <h4 v-if="curso" class="panel-title">@{{curso.nombre_escuela}}
+                            <br>
+                            <small>@{{ curso.nombre_curso }}</small>
+                        </h4>
                         <a v-if="curso" :href="'/nota/' + curso.curso_programado_id" target="_blank"
                            class="btn btn-mint btn-labeled fa fa-external-link">
                             Ver mi Preacta
