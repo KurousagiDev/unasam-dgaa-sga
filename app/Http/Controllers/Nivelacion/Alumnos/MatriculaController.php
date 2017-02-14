@@ -4,9 +4,12 @@ namespace App\Http\Controllers\Nivelacion\Alumnos;
 
 use App\Alumno;
 use App\Http\Requests\MatriculaRequest;
+use App\Matricula;
 use App\Rendimiento;
 use App\Semestre;
+use Carbon\Carbon;
 use DB;
+use PDF;
 use Illuminate\Http\Request;
 
 use App\Http\Requests;
@@ -77,7 +80,7 @@ class MatriculaController extends Controller
      * @param  \Illuminate\Http\Request $request
      * @return \Illuminate\Http\Response
      */
-    public function store(Alumno $alumno, Request $request)
+    public function store(Alumno $alumno, MatriculaRequest $request)
     {
         Rendimiento::create([
             'Alumno' => $alumno->getId(),
@@ -103,9 +106,28 @@ class MatriculaController extends Controller
      * @param  int $id
      * @return \Illuminate\Http\Response
      */
-    public function show($id)
+    public function show(Alumno $alumno, $semestre, MatriculaRequest $request)
     {
-        //
+        $semestre = Semestre::findOrFail($semestre);
+        $cursos = $alumno->rendimientosSinCurricula($semestre->Semestre)->get();
+
+        $cursos->map(function ($curso) use ($alumno, $semestre) {
+            $curso->veces = $alumno->rendimientosSinCurricula()->where('Promedio', '<', '11')
+                ->where('Curso', $curso->Curso)->where('Semestre', '>=', '2015-1')
+                ->count();
+        });
+
+        $matricula = Matricula::where('alumno', $alumno->getId())->where('semestre', $semestre->Semestre)->first();
+        if (!$matricula) {
+            $matricula = new Matricula;
+            $matricula->fecha_creacion = $cursos->first() ? Carbon::parse($cursos->sortBy('FechaRegistro')->first()->FechaRegistro) : '1900-00-00';
+            $matricula->usuario_creacion = $cursos->first() ? $cursos->sortBy('FechaRegistro')->first()->UsuarioRegistro : 'No encontrado';
+            $matricula->usuario_modificacion = '';
+            $matricula->codigo = '-----';
+        }
+
+        return PDF::loadView('app.nivelacion.alumnos.matricula.show', compact('cursos', 'alumno', 'semestre', 'matricula'))->stream('Ficha de matricula - ' . $alumno->getId() . '.pdf');
+        // return view('pages.alumno.prematricula.show', compact('cursos', 'alumno', 'semestre'));
     }
 
     /**

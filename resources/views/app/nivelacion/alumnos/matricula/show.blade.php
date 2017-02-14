@@ -1,6 +1,6 @@
 @extends('print.layout')
 
-@section('title', 'Ficha de matricula - ' . $alumno->id)
+@section('title', 'Ficha de inscripción - ' . $alumno->id)
 
 @section('content')
     <div class="container">
@@ -17,7 +17,7 @@
         <hr>
         <div class="row">
             <div class="col-xs-8">
-                <h2>Ficha de Matricula
+                <h2>Ficha de preinscripción al ciclo de recuperación
                     <small>{{$semestre->Semestre}}</small>
                 </h2>
             </div>
@@ -65,7 +65,7 @@
                     <th>Ciclo</th>
                     <th>Créditos</th>
                     <th>Vez</th>
-                    <th>Costo</th>
+                   <th>{{--}} Costo--}}</th>
                 </tr>
                 </thead>
                 <tbody>
@@ -78,7 +78,7 @@
                         <td>{{$curso?$curso->curso->Ciclo:''}}</td>
                         <td>{{$curso?$curso->curso->NumeroCreditos:''}}</td>
                         <td>{{$curso->veces}}</td>
-                        <td class="text-right">{{$curso?$curso->costo=$curso->curso->NumeroCreditos*(($curso->veces<=4?$curso->veces:4)-($curso->veces>0?1:0)):''}}.00</td>
+                     <td class="text-right">   {{--}}{{$curso?$curso->costo=$curso->curso->NumeroCreditos*40:''}}.00--}}</td>
                     </tr>
                 @endforeach
                 </tbody>
@@ -88,20 +88,23 @@
                     <td class="text-bold">Créditos:</td>
                     <td class="text-bold">{{$cursos->sum('curso.NumeroCreditos')}}</td>
                     <td class="text-bold">Costo:</td>
-                    <td class="text-bold text-right">S/. {{$cursos->sum('costo')}}.00</td>
+                 <td class="text-bold text-right">  {{--}} S/. {{$cursos->sum('costo')}}.00--}}</td>
                 </tr>
                 <tr>
                     <td colspan="5"></td>
                     <td colspan="2" class="text-bold">Costo por matrícula:</td>
-                    <td class="text-bold text-right">S/. {{config('settings')->monto_matricula}}</td>
+                  <td class="text-bold text-right">S/. {{config('settings')->monto_matricula}}</td>
                 </tr>
                 <tr>
                     <td colspan="5"></td>
                     <td colspan="2" class="text-bold">Costo total:</td>
-                    <td class="text-bold text-right">S/. {{$cursos->sum('costo') + config('settings')->monto_matricula}}.00</td>
+                    <td class="text-bold text-right">{{--}}S/. {{$cursos->sum('costo') + config('settings')->monto_matricula}}.00--}}</td>
                 </tr>
                 </tfoot>
             </table>
+        </div>
+        <div class="row">
+            <h4>Esta es una ficha de preinscripción, el costo por crédito será calculado durante el proceso de matrícula.</h4>
         </div>
     </div>
 @endsection

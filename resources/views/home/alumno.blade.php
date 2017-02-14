@@ -3,9 +3,11 @@
         <div class="panel">
             <div class="panel-body text-center">
                 <div class="row">
-                    <a href="{{route('alumno.photo', user())}}" class="btn btn-primary btn-labeled fa fa-external-link">Subir mi foto</a>
+                    <a href="{{route('alumno.photo', user())}}" class="btn btn-primary btn-labeled fa fa-external-link">Subir
+                        mi foto</a>
                 </div>
                 <br>
+
                 <div class="row">
                     <div class="col-xs-12">
                         <img alt="Imagen de perfil" class="img-border-light mar-btm"
@@ -41,7 +43,9 @@
     </div>
     <div class="col-md-5">
         <div class="row">
-            @include('home.widgets._widget_mainlink', ['size' => 12, 'bg' => 'purple', 'icon' => 'fa-edit', 'text' => 'Matrícula ' . config('settings')->semestre, 'a' => route('alumno.matricula.index', user())])
+            @include('home.widgets._widget_mainlink', ['size' => 12, 'bg' => 'purple', 'icon' => 'fa-edit',
+            'text' => 'Preinscripcion ciclo de nivelación 2017-0',
+            'a' => route('nivelacion.alumno.matricula.create', user())])
         </div>
         <div class="row">
             @include('home.widgets._widget_mainlink', ['size' => 12, 'bg' => 'mint', 'icon' => 'fa-file',

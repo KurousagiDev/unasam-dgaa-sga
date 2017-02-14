@@ -62,14 +62,14 @@
 
 
 <li class="list-header">Procesos</li>
-{{--Matricula
+{{--Matricula--}}
 <li>
-    <a href="{{route('alumno.matricula.index',[user()])}}">
+    <a href="{{route('nivelacion.alumno.matricula.create', user())}}">
         <i class="fa fa-newspaper-o"></i>
-        <span class="menu-title">Matricula</span>
+        <span class="menu-title">Preinscripcion 2017-0</span>
     </a>
 </li>
---}}
+
 {{--Sílabos--}}
 
 {{--Horarios--}}
