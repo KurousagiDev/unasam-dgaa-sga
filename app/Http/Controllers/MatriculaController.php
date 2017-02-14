@@ -40,16 +40,13 @@ class MatriculaController extends Controller
      */
     public function create(Alumno $alumno, MatriculaRequest $request)
     {
-
-        if (guard() != 'admin') {
-            return abort(403);
-        }
         if (guard() == 'alumno') {
             $valido = $this->checkIfDatosCompletos($alumno);
             if (!$valido) {
                 return redirect(route('alumno.edit', $alumno))->with('error', 'Necesitas actualizar tu DNI y otros datos antes de poder matricularte');
             }
         }
+
         $semestre = config('settings')->semestre;
 
         $promedios = DB::connection('sqlsrv')->select("exec spIT_CAPromedioAnteriorNuevisimo ?,?,?,?", [$alumno->alumno, $alumno->Escuela, $alumno->Curricula, $semestre])[0];

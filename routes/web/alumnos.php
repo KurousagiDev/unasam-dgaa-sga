@@ -46,3 +46,11 @@ Route::group(['middleware' => ['web', 'auth:admin,alumno','encuesta']], function
     Route::get('notificacion/{noti}', 'AlumnoController@showNoti')->name('notificacion.show');
 
 });
+
+/**
+ * Nivelación
+ */
+
+Route::group(['middleware' => ['web', 'auth:admin,alumno'], 'prefix' => 'nivelacion'], function () {
+    Route::resource('alumno.matricula', 'Nivelacion\Alumnos\MatriculaController');
+});

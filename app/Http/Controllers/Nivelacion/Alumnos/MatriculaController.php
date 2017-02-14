@@ -1,0 +1,145 @@
+<?php
+
+namespace App\Http\Controllers\Nivelacion\Alumnos;
+
+use App\Alumno;
+use App\Http\Requests\MatriculaRequest;
+use App\Rendimiento;
+use App\Semestre;
+use DB;
+use Illuminate\Http\Request;
+
+use App\Http\Requests;
+use App\Http\Controllers\Controller;
+
+class MatriculaController extends Controller
+{
+    /**
+     * Display a listing of the resource.
+     *
+     * @return \Illuminate\Http\Response
+     */
+    public function index()
+    {
+        //
+    }
+
+    /**
+     * Show the form for creating a new resource.
+     *
+     * @param Alumno $alumno
+     * @param MatriculaRequest $request
+     * @return \Illuminate\Http\Response
+     */
+    public function create(Alumno $alumno, MatriculaRequest $request)
+    {
+
+        $semestre = '2017-0';
+
+
+        $cursos = collect(DB::connection('sqlsrv')->select('EXEC kw_cursos_faltantes ?,?,?,?,?,?,?', [
+            $alumno->getId(), $alumno->Escuela, $alumno->Curricula, $semestre, 'E', 'A', 'Z'
+        ]));
+        $cursos->map(function ($curso) use ($semestre, $alumno) {
+            $curso->nombre = utf8_encode($curso->nombre);
+            $curso->nombrecompleto = utf8_encode($curso->nombrecompleto);
+            $curso->nombreescuela = utf8_encode($curso->nombreescuela);
+            $curso->correlativo = utf8_encode($curso->correlativo);
+            $rendimiento = Rendimiento::where('Alumno', $curso->alumno)->where('Semestre', $semestre)
+                ->where('Curso', $curso->curso)->first();
+            $curso->rendimiento = $rendimiento ? $rendimiento->Rendimiento : 0;
+            $curso->veces = $alumno->rendimientosSinCurricula()->where('Promedio', '<', '11')
+                ->where('Curso', $curso->curso)->where('Semestre', '>=', '2015-1')
+                ->count();
+
+            return $curso;
+        });
+
+        //dd($cursos);
+
+        $cursos = json_encode($cursos);
+
+        $semestreoriginalEstudiante = $alumno->rendimientosSinCurricula()->select('Semestre', 'Alumno')->where('TipoAprobado', 'M')
+            ->distinct()->orderBy('Semestre', 'ASC')->first();
+
+        $semestreoriginalEstudiante = $semestreoriginalEstudiante->Semestre ?: '2017-1';
+
+        $ciclo_maximo = Semestre::select('Semestre')->where('Semestre', '>=', $semestreoriginalEstudiante)
+            ->where('Semestre', 'NOT LIKE', '%-0')->where('Activo', 1)->distinct()->count();
+
+        return view('app.nivelacion.alumnos.matricula.create', compact('cursos', 'alumno', 'ciclo_maximo'));
+    }
+
+    /**
+     * Store a newly created resource in storage.
+     *
+     * @param Alumno $alumno
+     * @param  \Illuminate\Http\Request $request
+     * @return \Illuminate\Http\Response
+     */
+    public function store(Alumno $alumno, Request $request)
+    {
+        Rendimiento::create([
+            'Alumno' => $alumno->getId(),
+            'Curso' => $request->get('curso'),
+            'Escuela' => $request->get('escuela'),
+            'Curricula' => $request->get('curricula'),
+            'Seccion' => 1,
+            'Grupo' => 1,
+            'Semestre' => '2017-0',
+            'TipoAprobado' => 'M',
+            'Vez' => $request->get('veces') + 1,
+            'Promedio' => 0,
+            'PromedioAntes' => 0,
+            'Aplazado' => 'NP',
+            'EsAplazado' => 0,
+            'Observaciones' => 'Preinscripcion 2017-0'
+        ]);
+    }
+
+    /**
+     * Display the specified resource.
+     *
+     * @param  int $id
+     * @return \Illuminate\Http\Response
+     */
+    public function show($id)
+    {
+        //
+    }
+
+    /**
+     * Show the form for editing the specified resource.
+     *
+     * @param  int $id
+     * @return \Illuminate\Http\Response
+     */
+    public function edit($id)
+    {
+        //
+    }
+
+    /**
+     * Update the specified resource in storage.
+     *
+     * @param  \Illuminate\Http\Request $request
+     * @param  int $id
+     * @return \Illuminate\Http\Response
+     */
+    public function update(Request $request, $id)
+    {
+        //
+    }
+
+    /**
+     * Remove the specified resource from storage.
+     *
+     * @param Alumno $alumno
+     * @param  int $id
+     * @return \Illuminate\Http\Response
+     */
+    public function destroy(Alumno $alumno, $id)
+    {
+        Rendimiento::findOrFail($id)->delete();
+    }
+}
