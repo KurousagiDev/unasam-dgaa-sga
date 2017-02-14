@@ -39,7 +39,7 @@ class CargaController extends Controller
                 return redirect('/');
             }
         }
-        if(!user()->adminstrador()){
+        if(!user()->administrador()){
             return back();
         }
         $this->validate($request, [
