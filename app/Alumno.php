@@ -193,6 +193,12 @@ class Alumno extends Authenticatable
             ->where('TipoAprobado', 'M');
     }
 
+    public function rendimientosSinCurriculaSinSemestre()
+    {
+        return $this->hasMany('App\Rendimiento', 'Alumno')
+            ->where('TipoAprobado', 'M');
+    }
+
 
     /**
      * Retorna si el alumno es cachimbo.

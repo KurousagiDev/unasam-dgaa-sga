@@ -68,7 +68,7 @@ class MatriculaController extends Controller
 
         $cursos = json_encode($cursos);
 
-        $semestreoriginalEstudiante = $alumno->rendimientosSinCurricula()->select('Semestre', 'Alumno')->where('TipoAprobado', 'M')
+        $semestreoriginalEstudiante = $alumno->rendimientosSinCurriculaSinSemestre()->select('Semestre', 'Alumno')->where('TipoAprobado', 'M')
             ->distinct()->orderBy('Semestre', 'ASC')->first();
 
         $semestreoriginalEstudiante = $semestreoriginalEstudiante->Semestre ?: '2017-1';
