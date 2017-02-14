@@ -36,10 +36,12 @@
 
                         <div class="list-group">
                             <a v-for="curso in cursos" class="list-group-item" href="#" v-on:click='showFormula(curso)'>
-                                <span v-if="!curso.notas.length > 0 && curso.tiene_acta != 2" class="badge badge-danger">Faltan notas</span>
+                                <span v-if="!curso.notas.length > 0 && curso.tiene_acta != 2"
+                                      class="badge badge-danger">Faltan notas</span>
                                 <span v-if="!curso.variables.length > 0 && curso.tiene_acta != 2"
                                       class="badge badge-warning">Falta fórmula</span>
-                                <span v-if="curso.notas.length > 0 && curso.tiene_acta != 2" class="badge badge-success">Notas ingresadas</span>
+                                <span v-if="curso.notas.length > 0 && curso.tiene_acta != 2"
+                                      class="badge badge-success">Notas ingresadas</span>
                                 <span v-if="curso.tiene_acta == 2" class="badge badge-mint">Validado</span>
                                 @{{ curso.nombre_curso }} - Sección @{{ curso.seccion }}
                                 <br>
@@ -47,49 +49,60 @@
                             </a>
                         </div>
                     </div>
-
-                    <div class="col-md-8" v-if="curso">
-                        <div class="row">
-                            <h4 class="panel-title">@{{curso.nombre_escuela}}
-                                <br>
-                                <small>@{{ curso.nombre_curso }}</small>
-                            </h4>
-                            <div class="col-md-12">
-                                <a :href="'/nota/' + curso.curso_programado_id" target="_blank"
-                                   class="btn btn-mint btn-labeled fa fa-external-link">
-                                    Ver mi Preacta
-                                </a>
-                                <a :href="'/nota/' + curso.curso_programado_id + '/edit'" target="_blank"
-                                   class="btn btn-info btn-labeled fa fa-external-link"
-                                   v-if="curso.tiene_acta !=2">
-                                    Ingresar notas
-                                </a>
-                                <a :href="'/sustitorio/' + curso.curso_programado_id + '/edit'" target="_blank"
-                                   class="btn btn-primary btn-labeled fa fa-external-link"
-                                   v-if="curso.tiene_acta == 1">
-                                    Sustiturios y aplazados
-                                </a>
-                                <br>
-                                <br>
-                                <br>
-                                <a :href="'/actas/' + curso.curso_programado_id + '/edit'" target="_blank"
-                                   class="btn btn-success btn-labeled fa fa-check"
-                                   v-if="curso.tiene_acta !=2">
-                                    VALIDACIÓN DE ACTAS
-                                </a>
-                                <hr>
-                                <div class="form-group">
-                                    <p class="text-bold">
-                                        ¿Al imprimir su Preacta aparecen los alumnos de ambas secciones?</p>
-                                    <a :href="'/nota/' + curso.curso_programado_id + '/repair'"
-                                       class="btn btn-warning btn-labeled fa fa-wrench">
-                                        Reparar mi Preacta
+                    <hr>
+                    <h4 class="text-danger">
+                        Ingreso de notas finalizado. Si no completo con el llenado de su preacta, espere instrucciones
+                        posteriores.
+                    </h4>
+                    @if(user()->administrador())
+                        <div class="col-md-8" v-if="curso">
+                            <div class="row">
+                                <h4 class="panel-title">@{{curso.nombre_escuela}}
+                                    <br>
+                                    <small>@{{ curso.nombre_curso }}</small>
+                                </h4>
+                                <div class="col-md-12">
+                                    <a :href="'/nota/' + curso.curso_programado_id" target="_blank"
+                                       class="btn btn-mint btn-labeled fa fa-external-link">
+                                        Ver mi Preacta
                                     </a>
+                                    <a :href="'/nota/' + curso.curso_programado_id + '/edit'" target="_blank"
+                                       class="btn btn-info btn-labeled fa fa-external-link"
+                                       v-if="curso.tiene_acta !=2">
+                                        Ingresar notas
+                                    </a>
+                                    <a :href="'/sustitorio/' + curso.curso_programado_id + '/edit'" target="_blank"
+                                       class="btn btn-primary btn-labeled fa fa-external-link"
+                                       v-if="curso.tiene_acta == 1">
+                                        Sustiturios y aplazados
+                                    </a>
+                                    <br>
+                                    <br>
+                                    <br>
+                                    <a :href="'/actas/' + curso.curso_programado_id + '/edit'" target="_blank"
+                                       class="btn btn-success btn-labeled fa fa-check"
+                                       v-if="curso.tiene_acta !=2">
+                                        VALIDACIÓN DE ACTAS
+                                    </a>
+                                    <hr>
+                                    <div class="form-group">
+                                        <p class="text-bold">
+                                            ¿Al imprimir su Preacta aparecen los alumnos de ambas secciones?</p>
+                                        <a :href="'/nota/' + curso.curso_programado_id + '/repair'"
+                                           class="btn btn-warning btn-labeled fa fa-wrench">
+                                            Reparar mi Preacta
+                                        </a>
+                                    </div>
                                 </div>
                             </div>
-                        </div>
 
-                    </div>
+                        </div>
+                    @else
+                        <a :href="'/nota/' + curso.curso_programado_id" target="_blank"
+                           class="btn btn-mint btn-labeled fa fa-external-link">
+                            Ver mi Preacta
+                        </a>
+                    @endif
                 </div>
                 <input type="hidden" id="cursos" value="{{$cursos}}">
 
