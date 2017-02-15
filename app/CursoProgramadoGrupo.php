@@ -9,7 +9,7 @@ class CursoProgramadoGrupo extends Model
     protected $connection = 'sqlsrv';
     protected $table = 'CursoProgramadoGrupo';
     protected $primaryKey = 'CursoProgramadoGrupo';
-
+    public $timestamps = false;
 
     protected $casts = [
         'escuela' => 'integer',
