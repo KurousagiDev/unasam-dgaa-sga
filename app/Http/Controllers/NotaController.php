@@ -231,7 +231,7 @@ class NotaController extends Controller
         $curso = CursoProgramado::find($cursoProgramado);
 
         if(guard()=='docente'){
-            return;
+         //   return;
             if($curso->TrabajadorTeoria != user()->getId()){
                 return response('No puede acceder',403);
             }
