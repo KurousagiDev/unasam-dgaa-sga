@@ -28,10 +28,9 @@
 									</span>
                 </div>
                 <div class="media-body">
-                    <p class="text-2x mar-no text-thin" style="color: #000000">Ir al SIGA Original</p>
+                    <p class="text-2x mar-no text-thin" style="color: #000000">SIGA - Recuperación Ciclo 2017-0</p>
 
-                    <p class="mar-no text-thin" style="color: #000000">Para consulta de datos, horarios, rci, ficha de
-                        matrícula.</p>
+                    <p class="mar-no text-thin" style="color: #000000">Para consulta de datos, horarios, carga académica, etc.</p>
 
                 </div>
             </a>
