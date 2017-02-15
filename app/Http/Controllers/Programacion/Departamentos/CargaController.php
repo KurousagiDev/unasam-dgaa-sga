@@ -1,0 +1,208 @@
+<?php
+
+namespace App\Http\Controllers\Programacion\Departamentos;
+
+use App\Curso;
+use App\CursoProgramado;
+use App\CursoProgramadoGrupo;
+use App\Escuela;
+use App\Models\Maestros\Semestre;
+use DB;
+use PDF;
+use App\DepartamentoAcademico;
+use App\PropuestaPreCarga;
+use Illuminate\Http\Request;
+
+use App\Http\Requests;
+use App\Http\Controllers\Controller;
+
+class CargaController extends Controller
+{
+    /**
+     * Display a listing of the resource.
+     *
+     * @return \Illuminate\Http\Response
+     */
+    public function index($departamento, Request $request)
+    {
+        $departamento = DepartamentoAcademico::findOrFail($departamento);
+        if (!user()->departamentos->contains('id', $departamento->id)) {
+            return back();
+        }
+        $semestre = Semestre::find('2017-1');
+        $docentes = collect(DB::connection('sqlsrv')->select('kw_carga_lista_docentes ?,?,?', array('01', $departamento->id, $semestre->Semestre)));
+
+        $docentes->map(function ($trabajador) use ($semestre) {
+            $trabajador->carga = collect(DB::connection('sqlsrv')->select('kw_carga_docente ?,?,?,?,?,?', [
+                '01', $trabajador->departamento, $semestre->Semestre, 'C', $trabajador->trabajador, 'N'
+            ]));
+
+            return $trabajador;
+        });
+        if ($request->has('pdf')) {
+            return PDF::loadView('app.nivelacion.departamentos.carga.index_pdf', compact('docentes', 'departamento'))->stream();
+        }
+
+        return view('app.nivelacion.departamentos.carga.index', compact('docentes'));
+
+    }
+
+    /**
+     * Show the form for creating a new resource.
+     *
+     * @param $departamento
+     * @return \Illuminate\Http\Response
+     * @internal param DepartamentoAcademico $departamentoAcademico
+     */
+    public function create($departamento, Request $request)
+    {
+        $departamento = DepartamentoAcademico::findOrFail($departamento);
+        if (!user()->departamentos->contains('id', $departamento->id)) {
+            return back();
+        }
+        //dd($departamento);
+
+
+        if ($request->has('ajax')) {
+            if ($request->get('ajax') == 'docentes') {
+                $docentes = $departamento->trabajadores()->select('Trabajador', 'NombreCompleto')->get();
+                $docentes->map(function ($docente) {
+                    return $docente->NombreCompleto = utf8_encode($docente->NombreCompleto);
+                });
+                return response([
+                    'docentes' => $docentes
+                ], 200);
+            }
+            if ($request->get('ajax') == 'cursos') {
+                $cursos = Curso::activos()->select('Curso.DepartamentoAcademico', 'Curso.Nombre', 'Curso.Curso', 'Curso.Ciclo',
+                    'Curso.Escuela', 'Curso.Curricula', 'Curso.HorasTeoria', 'Curso.HorasPractica', 'Curso.NumeroCreditos')
+                    ->where('antiguo', 0)
+                    ->where('Curso.Ciclo', '!=', 'II')
+                    ->where('DepartamentoAcademico', $departamento->id)->get();
+                $cursos->map(function ($curso) {
+                    $curso->Nombre = $curso->Nombre;
+                    $curso->escuela;
+                    $curso->docentes = PropuestaPreCarga::where('escuela_id', $curso->escuela->id)->where('curricula', $curso->Curricula)
+                        ->where('curso', $curso->Curso)->get();
+                    $curso->docentes->map(function ($docente) use ($curso) {
+                        $curso_teoria = CursoProgramado::where('Semestre', '2017-1')->where('Curso', $curso->Curso)
+                            ->where('Escuela', $curso->Escuela)->where('Curricula', $curso->Curricula)
+                            ->where('TrabajadorTeoria', $docente->trabajador_id)->first();
+                        $curso_practica = CursoProgramadoGrupo::where('Semestre', '2017-1')->where('Curso', $curso->Curso)
+                            ->where('Escuela', $curso->Escuela)->where('Curricula', $curso->Curricula)
+                            ->where('Trabajador', $docente->trabajador_id)->first();
+
+                        $docente->nombre = utf8_encode($docente->trabajador()->first()->NombreCompleto);
+                        $docente->teoria_confirmada = !is_null($curso_teoria);
+                        $docente->practica_confirmada = !is_null($curso_practica);
+                        $docente->seccion = $curso_teoria ? $curso_teoria->Seccion : 0;
+                        $docente->grupo = $curso_practica ? $curso_practica->Grupo : 0;
+                        $docente->agregado = false;
+                        return $docente;
+                    });
+                    return $curso;
+                });
+                return response([
+                    'cursos' => $cursos
+                ], 200);
+            }
+        }
+
+        $escuelas = Escuela::select('nombre', 'abreviatura')->where('activo', 1)->get();
+        return view('app.nivelacion.departamentos.carga.create', compact('escuelas', 'departamento'));
+    }
+
+    /**
+     * Store a newly created resource in storage.
+     *
+     * @param  \Illuminate\Http\Request $request
+     * @return \Illuminate\Http\Response
+     */
+    public function store($departamento, Request $request)
+    {
+        DB::connection('sqlsrv')->delete('EXEC kw_eliminar_carga_departamento ?,?', [
+            '2017-1', $departamento
+        ]);
+        foreach ($request->get('cursos') as $curso) {
+            if ($curso['docentes']) {
+                $teorias = 0;
+                $practicas = 0;
+                foreach ($curso['docentes'] as $docente) {
+                    if ($docente['teoria_confirmada']) {
+                        $teorias++;
+                        CursoProgramado::create([
+                            'Escuela' => sprintf('%02d', $docente['escuela_id']),
+                            'Curricula' => $docente['curricula'],
+                            'Curso' => $docente['curso'],
+                            'Seccion' => $docente['seccion'] == 0 ? $teorias : $docente['seccion'],
+                            'Semestre' => '2017-1',
+                            'Trabajador' => $docente['trabajador_id'],
+                            'TrabajadorTeoria' => $docente['trabajador_id'],
+                            'Nombredocente' => $docente['nombre'],
+                            'tipo' => 'N'
+                        ]);
+
+                    }
+                    if ($docente['practica_confirmada']) {
+                        $practicas++;
+                        CursoProgramadoGrupo::create([
+                            'Sede' => '01',
+                            'Escuela' => sprintf('%02d', $docente['escuela_id']),
+                            'Curricula' => $docente['curricula'],
+                            'Curso' => $docente['curso'],
+                            'Seccion' => $docente['seccion'] == 0 ? $teorias : $docente['seccion'],
+                            'Grupo' => $docente['grupo'] == 0 ? $practicas : $docente['grupo'],
+                            'Semestre' => '2017-1',
+                            'Trabajador' => $docente['trabajador_id']
+                        ]);
+                    }
+                }
+            }
+        }
+    }
+
+    /**
+     * Display the specified resource.
+     *
+     * @param  int $id
+     * @return \Illuminate\Http\Response
+     */
+    public function show($id)
+    {
+        //
+    }
+
+    /**
+     * Show the form for editing the specified resource.
+     *
+     * @param  int $id
+     * @return \Illuminate\Http\Response
+     */
+    public function edit($id)
+    {
+        //
+    }
+
+    /**
+     * Update the specified resource in storage.
+     *
+     * @param  \Illuminate\Http\Request $request
+     * @param  int $id
+     * @return \Illuminate\Http\Response
+     */
+    public function update(Request $request, $id)
+    {
+        //
+    }
+
+    /**
+     * Remove the specified resource from storage.
+     *
+     * @param  int $id
+     * @return \Illuminate\Http\Response
+     */
+    public function destroy($id)
+    {
+        //
+    }
+}

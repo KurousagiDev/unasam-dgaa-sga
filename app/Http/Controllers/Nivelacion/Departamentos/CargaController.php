@@ -7,6 +7,7 @@ use App\CursoProgramado;
 use App\CursoProgramadoGrupo;
 use App\Escuela;
 use App\Models\Maestros\Semestre;
+use App\Trabajador;
 use DB;
 use PDF;
 use App\DepartamentoAcademico;
@@ -29,7 +30,7 @@ class CargaController extends Controller
         if (!user()->departamentos->contains('id', $departamento->id)) {
             return back();
         }
-        $semestre = Semestre::find('2017-1');
+        $semestre = Semestre::find('2017-0');
         $docentes = collect(DB::connection('sqlsrv')->select('kw_carga_lista_docentes ?,?,?', array('01', $departamento->id, $semestre->Semestre)));
 
         $docentes->map(function ($trabajador) use ($semestre) {
@@ -77,28 +78,31 @@ class CargaController extends Controller
                 $cursos = Curso::activos()->select('Curso.DepartamentoAcademico', 'Curso.Nombre', 'Curso.Curso', 'Curso.Ciclo',
                     'Curso.Escuela', 'Curso.Curricula', 'Curso.HorasTeoria', 'Curso.HorasPractica', 'Curso.NumeroCreditos')
                     ->where('antiguo', 0)
-                    ->where('Curso.Ciclo', '!=', 'II')
-                    ->where('DepartamentoAcademico', $departamento->id)->get();
+                    //  ->where('Curso.Ciclo', '!=', 'II')
+                    ->where('DepartamentoAcademico', $departamento->id)
+                    ->orderBy('Curso.Nombre', 'ASC')
+                    ->get();
                 $cursos->map(function ($curso) {
                     $curso->Nombre = $curso->Nombre;
                     $curso->escuela;
-                    $curso->docentes = PropuestaPreCarga::where('escuela_id', $curso->escuela->id)->where('curricula', $curso->Curricula)
-                        ->where('curso', $curso->Curso)->get();
-                    $curso->docentes->map(function ($docente) use ($curso) {
-                        $curso_teoria = CursoProgramado::where('Semestre', '2017-1')->where('Curso', $curso->Curso)
+                    $curso->secciones = CursoProgramado::where('Semestre', '2017-0')->where('Curso', $curso->Curso)
+                        ->where('Escuela', $curso->Escuela)->where('Curricula', $curso->Curricula)
+                        ->get();
+                    $curso->secciones->map(function ($seccion) use ($curso) {
+                        $grupos = CursoProgramadoGrupo::where('Semestre', '2017-0')->where('Curso', $curso->Curso)
                             ->where('Escuela', $curso->Escuela)->where('Curricula', $curso->Curricula)
-                            ->where('TrabajadorTeoria', $docente->trabajador_id)->first();
-                        $curso_practica = CursoProgramadoGrupo::where('Semestre', '2017-1')->where('Curso', $curso->Curso)
-                            ->where('Escuela', $curso->Escuela)->where('Curricula', $curso->Curricula)
-                            ->where('Trabajador', $docente->trabajador_id)->first();
+                            ->where('Seccion', $seccion->Seccion)
+                            ->get();
+                        $grupos->map(function ($grupo) {
+                            $trabajador = Trabajador::find($grupo->Trabajador);
+                            //     dd($trabajador);
+                            $grupo->Nombredocente = $trabajador ? utf8_encode($trabajador->NombreCompleto) : '---';
+                            return $grupo;
+                        });
+                        $seccion->grupos = $grupos;
+                        $seccion->Nombredocente = utf8_encode($seccion->Nombredocente);
 
-                        $docente->nombre = utf8_encode($docente->trabajador()->first()->NombreCompleto);
-                        $docente->teoria_confirmada = !is_null($curso_teoria);
-                        $docente->practica_confirmada = !is_null($curso_practica);
-                        $docente->seccion = $curso_teoria ? $curso_teoria->Seccion : 0;
-                        $docente->grupo = $curso_practica ? $curso_practica->Grupo : 0;
-                        $docente->agregado = false;
-                        return $docente;
+                        return $seccion;
                     });
                     return $curso;
                 });
@@ -109,7 +113,7 @@ class CargaController extends Controller
         }
 
         $escuelas = Escuela::select('nombre', 'abreviatura')->where('activo', 1)->get();
-        return view('app.nivelacion.departamentos.carga.create', compact('escuelas', 'departamento'));
+        return view('app.nivelacion.departamentos.carga.create_nivelacion', compact('escuelas', 'departamento'));
     }
 
     /**
@@ -121,39 +125,36 @@ class CargaController extends Controller
     public function store($departamento, Request $request)
     {
         DB::connection('sqlsrv')->delete('EXEC kw_eliminar_carga_departamento ?,?', [
-            '2017-1', $departamento
+            '2017-0', $departamento
         ]);
         foreach ($request->get('cursos') as $curso) {
-            if ($curso['docentes']) {
+            if ($curso['secciones']) {
                 $teorias = 0;
-                $practicas = 0;
-                foreach ($curso['docentes'] as $docente) {
-                    if ($docente['teoria_confirmada']) {
-                        $teorias++;
-                        CursoProgramado::create([
-                            'Escuela' => sprintf('%02d', $docente['escuela_id']),
-                            'Curricula' => $docente['curricula'],
-                            'Curso' => $docente['curso'],
-                            'Seccion' => $docente['seccion'] == 0 ? $teorias : $docente['seccion'],
-                            'Semestre' => '2017-1',
-                            'Trabajador' => $docente['trabajador_id'],
-                            'TrabajadorTeoria' => $docente['trabajador_id'],
-                            'Nombredocente' => $docente['nombre'],
-                            'tipo' => 'N'
-                        ]);
-
-                    }
-                    if ($docente['practica_confirmada']) {
+                foreach ($curso['secciones'] as $seccion) {
+                    $practicas = 0;
+                    $teorias++;
+                    CursoProgramado::create([
+                        'Escuela' => sprintf('%02d', $seccion['Escuela']),
+                        'Curricula' => $seccion['Curricula'],
+                        'Curso' => $seccion['Curso'],
+                        'Seccion' => $teorias,
+                        'Semestre' => '2017-0',
+                        'Trabajador' => $seccion['Trabajador'],
+                        'TrabajadorTeoria' => $seccion['TrabajadorTeoria'],
+                        'Nombredocente' => $seccion['Nombredocente'],
+                        'tipo' => 'N'
+                    ]);
+                    foreach ($seccion['grupos'] as $grupo) {
                         $practicas++;
                         CursoProgramadoGrupo::create([
                             'Sede' => '01',
-                            'Escuela' => sprintf('%02d', $docente['escuela_id']),
-                            'Curricula' => $docente['curricula'],
-                            'Curso' => $docente['curso'],
-                            'Seccion' => $docente['seccion'] == 0 ? $teorias : $docente['seccion'],
-                            'Grupo' => $docente['grupo'] == 0 ? $practicas : $docente['grupo'],
-                            'Semestre' => '2017-1',
-                            'Trabajador' => $docente['trabajador_id']
+                            'Escuela' => sprintf('%02d', $grupo['Escuela']),
+                            'Curricula' => $grupo['Curricula'],
+                            'Curso' => $grupo['Curso'],
+                            'Seccion' => $teorias,
+                            'Grupo' => $practicas,
+                            'Semestre' => '2017-0',
+                            'Trabajador' => $grupo['Trabajador']
                         ]);
                     }
                 }
@@ -167,7 +168,8 @@ class CargaController extends Controller
      * @param  int $id
      * @return \Illuminate\Http\Response
      */
-    public function show($id)
+    public
+    function show($id)
     {
         //
     }
@@ -178,7 +180,8 @@ class CargaController extends Controller
      * @param  int $id
      * @return \Illuminate\Http\Response
      */
-    public function edit($id)
+    public
+    function edit($id)
     {
         //
     }
@@ -190,7 +193,8 @@ class CargaController extends Controller
      * @param  int $id
      * @return \Illuminate\Http\Response
      */
-    public function update(Request $request, $id)
+    public
+    function update(Request $request, $id)
     {
         //
     }
@@ -201,7 +205,8 @@ class CargaController extends Controller
      * @param  int $id
      * @return \Illuminate\Http\Response
      */
-    public function destroy($id)
+    public
+    function destroy($id)
     {
         //
     }
