@@ -23,7 +23,7 @@ class CursoProgramado extends Model
         'alumnos_con_notas', 'Semestre', 'semestre', 'tiene_acta', 'ciclo', 'nombre', 'acta',
         'escuela_id', 'nombre_docente', 'nombre_curso', 'curricula', 'curso', 'nombre_escuela',
         'docente', 'silabo', 'seccion', 'variables', 'curso_programado_id', 'notas', 'formula',
-        'Escuela', 'Curricula', 'datoscurso', 'horas_teoria', 'horas_practica', 'grupos','Trabajador','TrabajadorTeoria','Nombredocente'
+        'Escuela', 'Curricula', 'datoscurso', 'horas_teoria', 'horas_practica', 'grupos','Trabajador','TrabajadorTeoria'
     ];
 
     protected $fillable = [
