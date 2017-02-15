@@ -70,6 +70,7 @@ class CargaController extends Controller
             if ($request->get('ajax') == 'docentes') {
 
                 if ($departamento->DepartamentoAcademico == '38') {
+                    dd("A");
                     $departamento = DepartamentoAcademico::findOrFail('57');
                 }
 
