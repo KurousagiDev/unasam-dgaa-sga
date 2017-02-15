@@ -37,7 +37,10 @@ class MatriculaController extends Controller
     public function create(Alumno $alumno, MatriculaRequest $request)
     {
 
-        return 'Preinscripcion cerrada';
+        if (!user()->administrador()) {
+            return 'Preinscripcion cerrada';
+        }
+
         $semestre = '2017-0';
 
         $cursos = collect(DB::connection('sqlsrv')->select('EXEC kw_cursos_faltantes ?,?,?,?,?,?,?', [
@@ -52,12 +55,12 @@ class MatriculaController extends Controller
                 ->where('Curso', $curso->curso)->first();
             $curso->rendimiento = $rendimiento ? $rendimiento->Rendimiento : 0;
             $curso->veces = $alumno->rendimientosSinCurricula()->where('Promedio', '<', '11')
-                ->where('Curso', $curso->curso)->where('Semestre', '>=', '2015-1')->where('Semestre','<','2017-0')
+                ->where('Curso', $curso->curso)->where('Semestre', '>=', '2015-1')->where('Semestre', '<', '2017-0')
                 ->count();
 
-            if($curso->veces >= 3){
-              //  dd('AQUI');
-               $alumno->update([
+            if ($curso->veces >= 3) {
+                //  dd('AQUI');
+                $alumno->update([
                     'Activo' => 0,
                     'razon_desactivado' => 'Situación académica en proceso de normalización. (' . $curso->veces . ')'
                 ]);
@@ -108,7 +111,7 @@ class MatriculaController extends Controller
 
         return response([
             'rendimiento' => $rendimiento->Rendimiento
-        ],200);
+        ], 200);
     }
 
     /**
