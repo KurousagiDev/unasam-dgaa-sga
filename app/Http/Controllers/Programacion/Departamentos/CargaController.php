@@ -57,6 +57,7 @@ class CargaController extends Controller
     public function create($departamento, Request $request)
     {
 
+        $departamento = DepartamentoAcademico::findOrFail($departamento);
 
 
         if (!user()->departamentos->contains('id', $departamento->id)) {
@@ -68,9 +69,10 @@ class CargaController extends Controller
         if ($request->has('ajax')) {
             if ($request->get('ajax') == 'docentes') {
 
-                if ($departamento->DepartamentoAcademico == '38'){
-                $departamento = '57';
-                $departamento = DepartamentoAcademico::findOrFail($departamento);}
+                if ($departamento->DepartamentoAcademico == '38') {
+                    $departamento = '57';
+                    $departamento = DepartamentoAcademico::findOrFail($departamento);
+                }
 
                 $docentes = $departamento->trabajadores()->select('Trabajador', 'NombreCompleto')->get();
                 $docentes->map(function ($docente) {
