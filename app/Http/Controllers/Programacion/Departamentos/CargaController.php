@@ -56,6 +56,9 @@ class CargaController extends Controller
      */
     public function create($departamento, Request $request)
     {
+        if ($departamento == '38')
+            $departamento = '57';
+
         $departamento = DepartamentoAcademico::findOrFail($departamento);
         if (!user()->departamentos->contains('id', $departamento->id)) {
             return back();
