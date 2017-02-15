@@ -93,6 +93,7 @@ class SustitutorioController extends Controller
         }
 
         if(guard()=='docente'){
+            return;
             if($curso->TrabajadorTeoria != user()->getId()){
                 return response('No puede acceder',403);
             }
@@ -165,6 +166,7 @@ class SustitutorioController extends Controller
         $curso = CursoProgramado::findOrFail($curso);
 
         if(guard()=='docente'){
+            return;
             if($curso->TrabajadorTeoria != user()->getId()){
                 return response('No puede acceder',403);
             }
