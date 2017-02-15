@@ -54,7 +54,6 @@
                         Ingreso de notas finalizado. Si no completo con el llenado de su preacta, espere instrucciones
                         posteriores.
                     </h4>
-                    @if(user()->administrador())
                         <div class="col-md-8" v-if="curso">
                             <div class="row">
                                 <h4 class="panel-title">@{{curso.nombre_escuela}}
@@ -96,7 +95,6 @@
                                 </div>
                             </div>
                         </div>
-                    @endif
                     <h4 v-if="curso" class="panel-title">@{{curso.nombre_escuela}}
                         <br>
                         <small>@{{ curso.nombre_curso }}</small>
