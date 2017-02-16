@@ -20,6 +20,7 @@
 'icon' => 'fa-search', 'text' => 'Buscar docentes', 'is_title' => true])
 @include('layout.sidebar._sidebar_item', ['id' => 'trabajador_index', 'url' => route('departamento.precarga.create', user()->departamentos->first()),
 'icon' => 'fa-search', 'text' => 'Precarga 2017-1', 'is_title' => true])
-
+{{--}}
 @include('layout.sidebar._sidebar_item', ['id' => 'trabajador_index', 'url' => route('nivelacion.departamento.precarga.create', user()->departamentos->first()),
 'icon' => 'fa-search', 'text' => 'Carga 2017-0 - Recuperación', 'is_title' => true])
+--}}

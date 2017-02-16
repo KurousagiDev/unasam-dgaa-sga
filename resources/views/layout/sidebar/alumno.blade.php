@@ -66,7 +66,7 @@
 <li>
     <a href="{{route('nivelacion.alumno.matricula.create', user())}}">
         <i class="fa fa-newspaper-o"></i>
-        <span class="menu-title">Preinscripcion 2017-0</span>
+        <span class="menu-title">Matrícula 2017-0</span>
     </a>
 </li>
 

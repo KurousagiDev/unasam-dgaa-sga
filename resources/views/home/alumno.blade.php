@@ -44,7 +44,7 @@
     <div class="col-md-5">
         <div class="row">
             @include('home.widgets._widget_mainlink', ['size' => 12, 'bg' => 'purple', 'icon' => 'fa-edit',
-            'text' => 'Preinscripcion ciclo de nivelación 2017-0',
+            'text' => 'Matrícula ciclo de nivelación 2017-0',
             'a' => route('nivelacion.alumno.matricula.create', user())])
         </div>
         <div class="row">

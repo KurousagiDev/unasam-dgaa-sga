@@ -37,10 +37,6 @@ class MatriculaController extends Controller
     public function create(Alumno $alumno, MatriculaRequest $request)
     {
 
-        if (!user()->administrador()) {
-            return 'Preinscripcion cerrada';
-        }
-
         $semestre = '2017-0';
 
         $cursos = collect(DB::connection('sqlsrv')->select('EXEC kw_cursos_faltantes ?,?,?,?,?,?,?', [
