@@ -104,7 +104,7 @@
             </table>
         </div>
         <div class="row">
-            <h3 class="text-bold text-danger">El costo por crédito puede variar dependiendo del número de alumnos matriculados a los cursos seleccionados.</h3>
-        </div>
+            {{--}}<h3 class="text-bold text-danger">El costo por crédito puede variar dependiendo del número de alumnos matriculados a los cursos seleccionados.</h3>
+     --}}   </div>
     </div>
 @endsection
