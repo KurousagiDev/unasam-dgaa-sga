@@ -17,8 +17,11 @@
                 </p>
 
                 <p class="text-danger">
-
+                    Se hace esta aclaración, en vista de que se ha conservado un anuncio correspondiente al semestre 2016-0
+                    "El costo por crédito puede variar dependiendo del número de alumnos
+                    matriculados a los cursos seleccionados", punto que no se considera en la directiva 2017-0.
                 </p>
+                <p>Hecho que amerita las disculpas del caso y medidas correctivas pertinentes.</p>
             </div>
 
         </div>
