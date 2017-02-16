@@ -90,24 +90,45 @@ class CargaController extends Controller
                 $cursos->map(function ($curso) {
                     $curso->Nombre = $curso->Nombre;
                     $curso->escuela;
+
                     $curso->docentes = PropuestaPreCarga::where('escuela_id', $curso->escuela->id)->where('curricula', $curso->Curricula)
                         ->where('curso', $curso->Curso)->get();
-                    $curso->docentes->map(function ($docente) use ($curso) {
-                        $curso_teoria = CursoProgramado::where('Semestre', '2017-1')->where('Curso', $curso->Curso)
-                            ->where('Escuela', $curso->Escuela)->where('Curricula', $curso->Curricula)
-                            ->where('TrabajadorTeoria', $docente->trabajador_id)->first();
-                        $curso_practica = CursoProgramadoGrupo::where('Semestre', '2017-1')->where('Curso', $curso->Curso)
-                            ->where('Escuela', $curso->Escuela)->where('Curricula', $curso->Curricula)
-                            ->where('Trabajador', $docente->trabajador_id)->first();
+                    if ($curso->docentes) {
+                        $curso->docentes->map(function ($docente) use ($curso) {
+                            $curso_teoria = CursoProgramado::where('Semestre', '2017-1')->where('Curso', $curso->Curso)
+                                ->where('Escuela', $curso->Escuela)->where('Curricula', $curso->Curricula)
+                                ->where('TrabajadorTeoria', $docente->trabajador_id)->first();
+                            $curso_practica = CursoProgramadoGrupo::where('Semestre', '2017-1')->where('Curso', $curso->Curso)
+                                ->where('Escuela', $curso->Escuela)->where('Curricula', $curso->Curricula)
+                                ->where('Trabajador', $docente->trabajador_id)->first();
 
-                        $docente->nombre = utf8_encode($docente->trabajador()->first()->NombreCompleto);
-                        $docente->teoria_confirmada = !is_null($curso_teoria);
-                        $docente->practica_confirmada = !is_null($curso_practica);
-                        $docente->seccion = $curso_teoria ? $curso_teoria->Seccion : 0;
-                        $docente->grupo = $curso_practica ? $curso_practica->Grupo : 0;
-                        $docente->agregado = false;
-                        return $docente;
-                    });
+                            $docente->nombre = utf8_encode($docente->trabajador()->first()->NombreCompleto);
+                            $docente->teoria_confirmada = !is_null($curso_teoria);
+                            $docente->practica_confirmada = !is_null($curso_practica);
+                            $docente->seccion = $curso_teoria ? $curso_teoria->Seccion : 0;
+                            $docente->grupo = $curso_practica ? $curso_practica->Grupo : 0;
+                            $docente->agregado = false;
+                            return $docente;
+                        });
+                    } else {
+                        $curso->docentes = CursoProgramado::where('Semestre', '2017-1')->where('Curso', $curso->Curso)
+                            ->where('Escuela', $curso->Escuela)->where('Curricula', $curso->Curricula)
+                            ->get();
+                        $curso->docentes->map(function ($docente) {
+                            $docente->curso = $docente->Curso;
+                            $docente->curricula = $docente->Curricula;
+                            $docente->escuela_id = $docente->Escuela;
+                            $docente->nombre = utf8_encode($docente->Nombredocente);
+                            $docente->practica = "0";
+                            $docente->practica_confirmada = false;
+                            $docente->semestre = "2017-1";
+                            $docente->seccion = $docente->Seccion;
+                            $docente->teoria = "1";
+                            $docente->teoria_confirmada = true;
+                            $docente->trabajador_id = $docente->TrabajadorTeoria;
+                            $docente->agregado = false;
+                        });
+                    }
                     return $curso;
                 });
                 return response([
