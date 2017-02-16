@@ -88,7 +88,7 @@
                                                 </button>
                                             </td>
                                             <td v-if="index3 == 0"
-                                                :rowspan="seccion.grupos?seccion.grupos.length:1">@{{ seccion.Nombredocente }}
+                                                :rowspan="seccion.grupos?seccion.grupos.length:1">@{{ seccion.nombre_docente }}
                                             </td>
                                             <td>@{{ grupo.Nombredocente }}</td>
                                             <td v-if="index3 == 0"
