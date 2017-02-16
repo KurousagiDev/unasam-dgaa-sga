@@ -120,10 +120,12 @@
                 </div>
                 <div class="panel-body">
                     @if (guard()=='admin')
+                        Validación: 17/02/2017
+                        {{--}}
                         <button class="btn btn-dark btn-labeled fa fa-adn hidden-print"
                                 v-on:click="verificar(alumno)">
                             Verificar Matrícula
-                        </button>
+                        </button>--}}
                     @endif
                     <a target="_blank" class="btn btn-mint btn-labeled fa fa-rebel hidden-print mar-all"
                        href="{{route('alumno.rci.show',$alumno)}}">RCI</a>
