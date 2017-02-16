@@ -1,4 +1,30 @@
 <div class="row">
+    <div class="panel">
+        <div class="panel-body">
+            <div class="jumbotron text-main">
+                <h2>COMUNICADO OGE:</h2>
+
+                <p>Según directiva N°001-2017-UNASAM-VRACD-OGE, NORMAS OPERATIVAS PARA LA IMPLEMENTACIÓN Y DESARROLLO
+                    DEL CICLO DE RECUPERACIÓN 2017-0 EN LA UNASAM
+
+                <p>
+
+                <p>
+                    NORMAS ESPECIFIAS, Cap.5, Inciso 5.1.12: <br>
+                    Par autorizar el dictado de un curso es necesario que el grupo tenga un mínimo de 20 alumnos
+                    matriculados. Excepcionalmente se podrá aprobar su ejecución con un úmero menor de alumnos siempre y
+                    ucuando cancelen el presupuesto total de 20 alumnos, hasta el viernes 17 de febrero.
+                </p>
+
+                <p class="text-danger">
+
+                </p>
+            </div>
+
+        </div>
+    </div>
+</div>
+<div class="row">
     <div class="col-md-4">
         <div class="panel">
             <div class="panel-body text-center">
