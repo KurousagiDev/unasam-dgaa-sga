@@ -85,11 +85,11 @@ class CargaController extends Controller
                 $cursos->map(function ($curso) {
                     $curso->Nombre = $curso->Nombre;
                     $curso->escuela;
-                    $curso->secciones = CursoProgramado::where('Semestre', '2017-0')->where('Curso', $curso->Curso)
+                    $curso->secciones = CursoProgramado::where('Semestre', '2017-1')->where('Curso', $curso->Curso)
                         ->where('Escuela', $curso->Escuela)->where('Curricula', $curso->Curricula)
                         ->get();
                     $curso->secciones->map(function ($seccion) use ($curso) {
-                        $grupos = CursoProgramadoGrupo::where('Semestre', '2017-0')->where('Curso', $curso->Curso)
+                        $grupos = CursoProgramadoGrupo::where('Semestre', '2017-1')->where('Curso', $curso->Curso)
                             ->where('Escuela', $curso->Escuela)->where('Curricula', $curso->Curricula)
                             ->where('Seccion', $seccion->Seccion)
                             ->get();
