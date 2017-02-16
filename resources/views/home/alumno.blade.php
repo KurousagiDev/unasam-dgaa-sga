@@ -12,12 +12,12 @@
                 <p>
                     NORMAS ESPECIFIAS, Cap.5, Inciso 5.1.12: <br>
                     Par autorizar el dictado de un curso es necesario que el grupo tenga un mínimo de 20 alumnos
-                    matriculados. Excepcionalmente se podrá aprobar su ejecución con un úmero menor de alumnos siempre y
-                    ucuando cancelen el presupuesto total de 20 alumnos, hasta el viernes 17 de febrero.
+                    matriculados. Excepcionalmente se podrá aprobar su ejecución con un número menor de alumnos siempre y
+                    cuando cancelen el presupuesto total de 20 alumnos, hasta el viernes 17 de febrero.
                 </p>
 
                 <p class="text-danger">
-                    Se hace esta aclaración, en vista de que se ha conservado un anuncio correspondiente al semestre 2016-0
+                    Se hace esta aclaración, en vista de que se ha conservado un anuncio correspondiente al semestre 2016-0:
                     "El costo por crédito puede variar dependiendo del número de alumnos
                    matriculados a los cursos seleccionados",<b> punto que no se considera en la directiva 2017-0</b> .
                 </p>
