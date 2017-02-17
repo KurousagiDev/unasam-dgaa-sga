@@ -205,8 +205,12 @@
                             </table>
                         </div>
                         <button class="btn btn-primary btn-labeled fa fa-save hidden-print"
-                                v-on:click="guardarBoleta()">
+                                         v-on:click="guardarBoleta()">
                             Guardar
+                        </button>
+                        <button class="btn btn-primary btn-labeled fa fa-trash hidden-print"
+                                v-on:click="eliminarBoleta()">
+                            Eliminar boletas
                         </button>
                         <hr>
                     @endif
@@ -302,6 +306,35 @@
                                         type: "success"
                                     }, function () {
                                     });
+                                }).catch(function (response) {
+                                    swal('Error', 'Revise los datos seleccionados e intente nuevamente', 'error');
+                                });
+                            }
+                    );
+                },
+                eliminarBoleta: function () {
+                    var self = this;
+                    swal({
+                                title: "Eliminar boletas",
+                                text: "¿Está seguro de que desea eliminar estas boletas?",
+                                type: "warning",
+                                showCancelButton: true,
+                                closeOnConfirm: false,
+                                cancelButtonText: 'Cancelar',
+                                confirmButtonText: 'Eliminar',
+                                showLoaderOnConfirm: true
+                            }, function () {
+                                self.$http.post('/nivelacion/boletas', {
+                                    delete: true
+                                }).then(function () {
+                                    swal({
+                                        title: "Completado",
+                                        text: "Boletas eliminadas",
+                                        type: "success"
+                                    }, function () {
+                                    });
+                                    self.boleta_matricula = {};
+                                    self.boletas_creditos = [{}];
                                 }).catch(function (response) {
                                     swal('Error', 'Revise los datos seleccionados e intente nuevamente', 'error');
                                 });

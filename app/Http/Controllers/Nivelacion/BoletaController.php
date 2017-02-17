@@ -41,25 +41,25 @@ class BoletaController extends Controller
         //   dd($request->all());
         Boleta::where('semestre', '2017-0')->where('alumno', $request->get('alumno'))->delete();
 
-        if (empty($request->get('boleta_matricula')['numero'])) {
+        if ($request->has('delete')) {
+            return ['correcto'];
+        }
+        Boleta::create([
+            'alumno' => $request->get('alumno'),
+            'semestre' => '2017-0',
+            'numero' => $request->get('boleta_matricula')['numero'],
+            'monto' => $request->get('boleta_matricula')['monto'],
+            'tipo' => 'M',
+        ]);
+
+        foreach ($request->get('boletas_creditos') as $boleta) {
             Boleta::create([
                 'alumno' => $request->get('alumno'),
                 'semestre' => '2017-0',
-                'numero' => $request->get('boleta_matricula')['numero'],
-                'monto' => $request->get('boleta_matricula')['monto'],
-                'tipo' => 'M',
+                'numero' => $boleta['numero'],
+                'monto' => $boleta['monto'],
+                'tipo' => 'C',
             ]);
-        }
-        foreach ($request->get('boletas_creditos') as $boleta) {
-            if (empty($boleta['numero'])) {
-                Boleta::create([
-                    'alumno' => $request->get('alumno'),
-                    'semestre' => '2017-0',
-                    'numero' => $boleta['numero'],
-                    'monto' => $boleta['monto'],
-                    'tipo' => 'C',
-                ]);
-            }
         }
     }
 
