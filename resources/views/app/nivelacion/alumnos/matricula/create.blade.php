@@ -325,6 +325,7 @@
                                 showLoaderOnConfirm: true
                             }, function () {
                                 self.$http.post('/nivelacion/boletas', {
+                                    alumno: '{{$alumno->getId()}}',
                                     delete: true
                                 }).then(function () {
                                     swal({
