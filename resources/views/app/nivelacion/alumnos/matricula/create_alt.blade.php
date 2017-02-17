@@ -1,552 +1,313 @@
 @extends('layout.principal')
-@section('pagetitle', 'Matricula ' . config('settings')->semestre)
 
-{{--Cabecera--}}
+{{--Titulo--}}
+@section('pagetitle','Matricula')
+
 @section('title')
-    <h1 class="page-header text-overflow">
-        Matricula {{config('settings')->semestre}}
-    </h1>
+    <h1 class="page-header text-overflow">Matrícula</h1>
 @endsection
-{{--Content--}}
+
+{{--Contenido--}}
 @section('content')
-
-    <div class="row">
-        <div class="panel panel-bordered-primary" id="app">
-            <div class="panel-heading">
-                <h2 class="panel-title">{{$alumno->NombreCompleto}}</h2>
-                <input type="hidden" id="cursos" value="{{json_encode($cursos_disponibles)}}">
-            </div>
-            <div class="panel-body">
-                <div class="row">
-                    <div class="col-md-6">
-                        <h3>Obligatorios</h3>
-                        <table class="table table-bordered table-condensed">
-                            <thead>
-                            <tr>
-                                <th>Curso</th>
-                                <th>Ciclo</th>
-                                <th>Vez</th>
-                                <th>Créd.</th>
-                                <th>Control</th>
-                            </tr>
-                            </thead>
-                            <tbody>
-                            <tr v-for="curso in cursos | filterBy 'O' in 'tipocurso'" :class="curso.class" v-if="curso.grupos.length > 0">
-                                <td>@{{curso.nombre}}</td>
-                                <td>@{{curso.ciclito}}</td>
-                                <td>@{{curso.vez}}</td>
-                                <td>@{{curso.numerocreditos}}</td>
-                                <td>
-                                    <button v-if="!curso.seleccionado" class="btn btn-mint btn-xs"
-                                            v-on:click="asignHorario(curso)">Matricularse
-                                    </button>
-                                    <button v-else class="btn btn-danger btn-xs" v-on:click="quitarHorario(curso)">
-                                        Quitar
-                                    </button>
-                                </td>
-                            </tr>
-                            </tbody>
-                        </table>
-                    </div>
-                    <div class="col-md-6">
-                        <h3>Electivos</h3>
-                        <table class="table table-bordered table-condensed">
-                            <thead>
-                            <tr>
-                                <th>Curso</th>
-                                <th>Ciclo</th>
-                                <th>Vez</th>
-                                <th>Créd.</th>
-                                <th>Control</th>
-                            </tr>
-                            </thead>
-                            <tbody>
-                            <tr v-for="curso in cursos | filterBy 'E' in 'tipocurso'" :class="curso.class" v-if="curso.grupos.length > 0">
-                                <td>@{{curso.nombre}}</td>
-                                <td>@{{curso.ciclito}}</td>
-                                <td>@{{curso.vez}}</td>
-                                <td>@{{curso.numerocreditos}}</td>
-                                <td>
-                                    <button v-if="!curso.seleccionado" class="btn btn-success btn-xs"
-                                            v-on:click="asignHorario(curso)">Matricularse
-                                    </button>
-                                    <button v-else class="btn btn-danger btn-xs" v-on:click="quitarHorario(curso)">
-                                        Quitar
-                                    </button>
-                                </td>
-                            </tr>
-                            </tbody>
-                        </table>
-                    </div>
+    <div class="row" id="app">
+        <div class="col-md-8">
+            <div class="panel panel-danger">
+                <div class="panel-heading">
+                    <h3 class="panel-title">Matricula especial
+                        <small>Por riesgo académico</small>
+                    </h3>
                 </div>
-                <div class="row">
-                    <h3>Horario</h3>
+                <div class="collapse-in panel-overlay-wrap">
+                    <div class="panel-body">
+                        <div class="row">
+                            <input type="hidden" value="{{$cursos}}" id="cursos">
+                            <input type="hidden" value="{{$boleta_matricula}}" id="boleta_matricula">
+                            <input type="hidden" value="{{$boletas_creditos}}" id="boletas_creditos">
+                            <input type="hidden" value="{{$alumno->pago}}" id="validado">
+                            @if (user()->administrador())
+                                @if ($alumno->Activo)
+                                    <div class="col-md-4">
+                                        <div class="form-group">
+                                            {{--<label class="control-label">Semestre:</label>
+                                            <select v-model="semestre" class="form-control">
+                                                <option v-for="semestre in semestres"
+                                                        selected>@{{ semestre.Semestre }}</option>
+                                            </select>--}}
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
 
-                    <div class="col-md-12">
-                        <table class="table table-bordered table-condensed">
-                            <thead>
-                            <tr>
-                                <th width="10%">Hora</th>
-                                <th width="15%">Lunes</th>
-                                <th width="15%">Martes</th>
-                                <th width="15%">Miércoles</th>
-                                <th width="15%">Jueves</th>
-                                <th width="15%">Viernes</th>
-                                <th width="15%">Sábado</th>
-                            </tr>
-                            </thead>
-                            <tbody>
-                            <tr v-for="horas in horario">
-                                <td>@{{horas.rango}}</td>
-                                <td v-for="hora in horas.horas" :class="hora.class" class="text-center"
-                                    style="opacity: 0.9;">
-                                    @{{hora.curso}}
-                                </td>
-                            </tr>
-                            </tbody>
-                        </table>
+                                    </div>
+                                @endif
+                            @endif
+                        </div>
+                        <hr>
+                        <div class="row">
+                            <div class="col-md-4 col-sm-6 col-xs-8">
+                                <p>
+                                    <span class="text-bold"> Total de Creditos Matriculados:</span> @{{creditosMatriculados}}
+                                </p>
+                            </div>
+                        </div>
+                        <div class="table-responsive">
+                            <div class="col-md-12">
+                                <div id="cursos-general" class="tab-pane fade active in">
+                                    <h4 class="text-thin">Cursos</h4>
+                                    <table id="matricula"
+                                           class="table table-bordered table-condensed table-hover"
+                                           style="width: 100%">
+                                        <thead>
+                                        <tr>
+                                            <th>Estado</th>
+                                            <th>Curso</th>
+                                            <th>Ciclo</th>
+                                            <th class="hidden-xs">Créditos</th>
+                                            <th class="hidden-xs">Tipo</th>
+                                            <th class="hidden-xs">Vez</th>
+                                            <th class="hidden-xs">Grupos</th>
+                                            <th>Control</th>
+                                        </tr>
+                                        </thead>
+                                        <tbody>
+                                        <tr v-for="curso in cursos | orderBy ciclo"
+                                            v-if="curso.veces >= 3">
+                                            <td>
+                                                <span v-if="curso.estoyMatriculado == 1" class="label label-success">Matriculado</span>
+                                            </td>
+                                            <td>@{{ curso.nombre }}</td>
+                                            <td>@{{ curso.ciclito }}</td>
+                                            <td>@{{ curso.numerocreditos }}</td>
+                                            <td>@{{ curso.tipocurso }}</td>
+                                            <td>@{{ curso.veces }}</td>
+                                            <td>
+                                                <select title="Seccion - Grupo" v-model="curso.seccion"
+                                                        class="form-control pad-no"
+                                                        v-if="curso.grupos.length > 0">
+                                                    <option v-for="grupo in curso.grupos"
+                                                            :value="grupo.seccion + '-' + grupo.grupo">@{{ grupo.seccion + '-' + grupo.grupo }}
+                                                        (@{{ grupo.matriculados }})
+                                                    </option>
+                                                </select>
+                                                <span v-else class="label label-danger">NO PROGRAMADO</span>
+                                            </td>
+                                            <td>
+                                                <button v-if="curso.estoyMatriculado == 1"
+                                                        @click.prevent="quitarMatricula(curso)"
+                                                        class="btn btn-danger btn-xs">
+                                                    Quitar
+                                                </button>
+                                                <button v-else @click.prevent="agregaMatricula(curso)"
+                                                        v-if="!cursosMatriculados"
+                                                        class="btn btn-success btn-xs">
+                                                    Inscribirse
+                                                </button>
+                                            </td>
+                                        </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
         </div>
+        <div class="col-md-4">
+            <div class="panel panel-bordered-primary">
+                <div class="panel-heading">
+                    <h3 class="panel-title">Controles</h3>
+                </div>
+                <div class="panel-body">
+                    @if (guard()=='admin')
+                        <button class="btn btn-mint btn-labeled fa fa-check-square hidden-print" v-if="!validado"
+                                v-on:click="verificar()">
+                            Verificar Matrícula
+                        </button>
+                        <button class="btn btn-danger btn-labeled fa fa-remove hidden-print" v-else
+                                v-on:click="verificar()">
+                            Quitar verificación
+                        </button>
+                        <hr>
+                        <div class="form-group">
+                            <label for="boleta_matricula" class="control-label">Boleta de matrícula:</label>
+                            <table class="table table-condensed table-bordered">
+                                <thead>
+                                <tr>
+                                    <th>Número</th>
+                                    <th>Monto</th>
+                                </tr>
+                                </thead>
+                                <tbody>
+                                <tr>
+                                    <td class="mar-no">
+                                        <input type="text" class="form-control" id="boleta_matricula1"
+                                               name="boleta_matricula"
+                                               v-model="boleta_matricula.numero">
+                                    </td>
+                                    <td class="mar-no">
+                                        <input type="number" class="form-control" id="boleta_matricula2"
+                                               name="boleta_matricula" step="any"
+                                               v-model="boleta_matricula.monto">
+                                    </td>
+                                </tr>
+                                </tbody>
+                            </table>
+
+                        </div>
+                        <div class="form-group">
+                            <label for="boleta_matricula" class="control-label">Boletas de créditos:</label>
+
+                            <button class="btn btn-xs btn-primary btn-icon fa fa-plus"
+                                    @click.prevent="agregarBoleta()"></button>
+                            <table class="table table-condensed table-bordered">
+                                <thead>
+                                <tr>
+                                    <th>Número</th>
+                                    <th>Monto</th>
+                                    <th></th>
+                                </tr>
+                                </thead>
+                                <tbody>
+                                <tr v-for="boleta in boletas_creditos">
+                                    <td class="mar-no">
+                                        <input type="text" class="form-control" id="boleta_matricula"
+                                               name="boleta_matricula"
+                                               v-model="boleta.numero">
+                                    </td>
+                                    <td class="mar-no">
+                                        <input type="number" class="form-control" id="boleta_matricula"
+                                               name="boleta_matricula" step="any"
+                                               v-model="boleta.monto">
+                                    </td>
+                                    <td>
+                                        <button class="btn btn-danger btn-xs btn-icon fa fa-remove" type="button"
+                                                @click.prevent="boletas_creditos.$remove(boleta)">
+                                        </button>
+                                    </td>
+                                </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <button class="btn btn-primary btn-labeled fa fa-save hidden-print"
+                                v-on:click="guardarBoleta()">
+                            Guardar
+                        </button>
+                        <hr>
+                    @endif
+                    <a target="_blank" class="btn btn-mint btn-labeled fa fa-rebel hidden-print mar-all"
+                       href="{{route('alumno.rci.show',$alumno)}}">RCI</a>
+                    <a target="_blank" class="btn btn-mint btn-labeled fa fa-angellist hidden-print"
+                       href="{{route('nivelacion.alumno.matricula.show',[$alumno, '2017-0'])}}">Ficha de
+                        Matricula</a>
+                    <hr>
+                </div>
+            </div>
+        </div>
     </div>
-@endsection
-{{--Custom Imports--}}
-@section('css')
 
 @endsection
+
+{{--Custom Imports--}}
+@section('css')
+    <link href='{{elixir('css/plugins/datatables.css')}}' rel="stylesheet">
+@endsection
 @section('js')
-    <script src="{{asset('js/plugins/underscore.js')}}"></script>
+    <script src='{{asset('js/plugins/lodash.js')}}'></script>
     <script>
         new Vue({
-            el: '#app',
+            el: "#app",
             data: {
                 cursos: [],
-                horario: [
-                    {
-                        rango: '7:00 - 8:00',
-                        horas: [{class: '', old_class: '', curso: '', cruce: false, ocupado: false, value: 1}, {
-                            class: '', old_class: '',
-                            curso: '',
-                            cruce: false, ocupado: false,
-                            value: 16
-                        },
-                            {class: '', old_class: '', curso: '', cruce: false, ocupado: false, value: 31}, {
-                                class: '', old_class: '',
-                                curso: '',
-                                cruce: false, ocupado: false,
-                                value: 46
-                            },
-                            {class: '', old_class: '', curso: '', cruce: false, ocupado: false, value: 61}, {
-                                class: '', old_class: '',
-                                curso: '',
-                                cruce: false, ocupado: false,
-                                value: 76
-                            }]
-                    },
-                    {
-                        rango: '8:00 - 9:00',
-                        horas: [{class: '', old_class: '', curso: '', cruce: false, ocupado: false, value: 2}, {
-                            class: '', old_class: '',
-                            curso: '',
-                            cruce: false, ocupado: false,
-                            value: 17
-                        },
-                            {class: '', old_class: '', curso: '', cruce: false, ocupado: false, value: 32}, {
-                                class: '', old_class: '',
-                                curso: '',
-                                cruce: false, ocupado: false,
-                                value: 47
-                            },
-                            {class: '', old_class: '', curso: '', cruce: false, ocupado: false, value: 62}, {
-                                class: '', old_class: '',
-                                curso: '',
-                                cruce: false, ocupado: false,
-                                value: 77
-                            }]
-                    },
-                    {
-                        rango: '9:00 - 10:00',
-                        horas: [{class: '', old_class: '', curso: '', cruce: false, ocupado: false, value: 3}, {
-                            class: '', old_class: '',
-                            curso: '',
-                            cruce: false, ocupado: false,
-                            value: 18
-                        },
-                            {class: '', old_class: '', curso: '', cruce: false, ocupado: false, value: 33}, {
-                                class: '', old_class: '',
-                                curso: '',
-                                cruce: false, ocupado: false,
-                                value: 48
-                            },
-                            {class: '', old_class: '', curso: '', cruce: false, ocupado: false, value: 63}, {
-                                class: '', old_class: '',
-                                curso: '',
-                                cruce: false, ocupado: false,
-                                value: 78
-                            }]
-                    },
-                    {
-                        rango: '10:00 - 11:00',
-                        horas: [{class: '', old_class: '', curso: '', cruce: false, ocupado: false, value: 4}, {
-                            class: '', old_class: '',
-                            curso: '',
-                            cruce: false, ocupado: false,
-                            value: 19
-                        },
-                            {class: '', old_class: '', curso: '', cruce: false, ocupado: false, value: 34}, {
-                                class: '', old_class: '',
-                                curso: '',
-                                cruce: false, ocupado: false,
-                                value: 49
-                            },
-                            {class: '', old_class: '', curso: '', cruce: false, ocupado: false, value: 64}, {
-                                class: '', old_class: '',
-                                curso: '',
-                                cruce: false, ocupado: false,
-                                value: 79
-                            }]
-                    },
-                    {
-                        rango: '11:00 - 12:00',
-                        horas: [{class: '', old_class: '', curso: '', cruce: false, ocupado: false, value: 5}, {
-                            class: '', old_class: '',
-                            curso: '',
-                            cruce: false, ocupado: false,
-                            value: 20
-                        },
-                            {class: '', old_class: '', curso: '', cruce: false, ocupado: false, value: 35}, {
-                                class: '', old_class: '',
-                                curso: '',
-                                cruce: false, ocupado: false,
-                                value: 50
-                            },
-                            {class: '', old_class: '', curso: '', cruce: false, ocupado: false, value: 65}, {
-                                class: '', old_class: '',
-                                curso: '',
-                                cruce: false, ocupado: false,
-                                value: 80
-                            }]
-                    },
-                    {
-                        rango: '12:00 - 13:00',
-                        horas: [{class: '', old_class: '', curso: '', cruce: false, ocupado: false, value: 6}, {
-                            class: '', old_class: '',
-                            curso: '',
-                            cruce: false, ocupado: false,
-                            value: 21
-                        },
-                            {class: '', old_class: '', curso: '', cruce: false, ocupado: false, value: 36}, {
-                                class: '', old_class: '',
-                                curso: '',
-                                cruce: false, ocupado: false,
-                                value: 51
-                            },
-                            {class: '', old_class: '', curso: '', cruce: false, ocupado: false, value: 66}, {
-                                class: '', old_class: '',
-                                curso: '',
-                                cruce: false, ocupado: false,
-                                value: 81
-                            }]
-                    },
-                    {
-                        rango: '13:00 - 14:00',
-                        horas: [{class: '', old_class: '', curso: '', cruce: false, ocupado: false, value: 7}, {
-                            class: '', old_class: '',
-                            curso: '',
-                            cruce: false, ocupado: false,
-                            value: 22
-                        },
-                            {class: '', old_class: '', curso: '', cruce: false, ocupado: false, value: 37}, {
-                                class: '', old_class: '',
-                                curso: '',
-                                cruce: false, ocupado: false,
-                                value: 52
-                            },
-                            {class: '', old_class: '', curso: '', cruce: false, ocupado: false, value: 67}, {
-                                class: '', old_class: '',
-                                curso: '',
-                                cruce: false, ocupado: false,
-                                value: 82
-                            }]
-                    }, {
-                        rango: '14:00 - 15:00',
-                        horas: [{class: '', old_class: '', curso: '', cruce: false, ocupado: false, value: 8}, {
-                            class: '', old_class: '',
-                            curso: '',
-                            cruce: false, ocupado: false,
-                            value: 23
-                        },
-                            {class: '', old_class: '', curso: '', cruce: false, ocupado: false, value: 38}, {
-                                class: '', old_class: '',
-                                curso: '',
-                                cruce: false, ocupado: false,
-                                value: 53
-                            },
-                            {class: '', old_class: '', curso: '', cruce: false, ocupado: false, value: 68}, {
-                                class: '', old_class: '',
-                                curso: '',
-                                cruce: false, ocupado: false,
-                                value: 83
-                            }]
-                    }, {
-                        rango: '15:00 - 16:00',
-                        horas: [{class: '', old_class: '', curso: '', cruce: false, ocupado: false, value: 9}, {
-                            class: '', old_class: '',
-                            curso: '',
-                            cruce: false, ocupado: false,
-                            value: 24
-                        },
-                            {class: '', old_class: '', curso: '', cruce: false, ocupado: false, value: 39}, {
-                                class: '', old_class: '',
-                                curso: '',
-                                cruce: false, ocupado: false,
-                                value: 54
-                            },
-                            {class: '', old_class: '', curso: '', cruce: false, ocupado: false, value: 69}, {
-                                class: '', old_class: '',
-                                curso: '',
-                                cruce: false, ocupado: false,
-                                value: 84
-                            }]
-                    }, {
-                        rango: '16:00 - 17:00',
-                        horas: [{class: '', old_class: '', curso: '', cruce: false, ocupado: false, value: 10}, {
-                            class: '', old_class: '',
-                            curso: '',
-                            cruce: false, ocupado: false,
-                            value: 25
-                        },
-                            {class: '', old_class: '', curso: '', cruce: false, ocupado: false, value: 40}, {
-                                class: '', old_class: '',
-                                curso: '',
-                                cruce: false, ocupado: false,
-                                value: 55
-                            },
-                            {class: '', old_class: '', curso: '', cruce: false, ocupado: false, value: 70}, {
-                                class: '', old_class: '',
-                                curso: '',
-                                cruce: false, ocupado: false,
-                                value: 85
-                            }]
-                    }, {
-                        rango: '17:00 - 18:00',
-                        horas: [{class: '', old_class: '', curso: '', cruce: false, ocupado: false, value: 11}, {
-                            class: '', old_class: '',
-                            curso: '',
-                            cruce: false, ocupado: false,
-                            value: 26
-                        },
-                            {class: '', old_class: '', curso: '', cruce: false, ocupado: false, value: 41}, {
-                                class: '', old_class: '',
-                                curso: '',
-                                cruce: false, ocupado: false,
-                                value: 56
-                            },
-                            {class: '', old_class: '', curso: '', cruce: false, ocupado: false, value: 71}, {
-                                class: '', old_class: '',
-                                curso: '',
-                                cruce: false, ocupado: false,
-                                value: 86
-                            }]
-                    }, {
-                        rango: '18:00 - 19:00',
-                        horas: [{class: '', old_class: '', curso: '', cruce: false, ocupado: false, value: 12}, {
-                            class: '', old_class: '',
-                            curso: '',
-                            cruce: false, ocupado: false,
-                            value: 27
-                        },
-                            {class: '', old_class: '', curso: '', cruce: false, ocupado: false, value: 42}, {
-                                class: '', old_class: '',
-                                curso: '',
-                                cruce: false, ocupado: false,
-                                value: 57
-                            },
-                            {class: '', old_class: '', curso: '', cruce: false, ocupado: false, value: 72}, {
-                                class: '', old_class: '',
-                                curso: '',
-                                cruce: false, ocupado: false,
-                                value: 87
-                            }]
-                    }, {
-                        rango: '19:00 - 20:00',
-                        horas: [{class: '', old_class: '', curso: '', cruce: false, ocupado: false, value: 13}, {
-                            class: '', old_class: '',
-                            curso: '',
-                            cruce: false, ocupado: false,
-                            value: 28
-                        },
-                            {class: '', old_class: '', curso: '', cruce: false, ocupado: false, value: 43}, {
-                                class: '', old_class: '',
-                                curso: '',
-                                cruce: false, ocupado: false,
-                                value: 58
-                            },
-                            {class: '', old_class: '', curso: '', cruce: false, ocupado: false, value: 73}, {
-                                class: '', old_class: '',
-                                curso: '',
-                                cruce: false, ocupado: false,
-                                value: 88
-                            }]
-                    }, {
-                        rango: '20:00 - 21:00',
-                        horas: [{class: '', old_class: '', curso: '', cruce: false, ocupado: false, value: 14}, {
-                            class: '', old_class: '',
-                            curso: '',
-                            cruce: false, ocupado: false,
-                            value: 29
-                        },
-                            {class: '', old_class: '', curso: '', cruce: false, ocupado: false, value: 44}, {
-                                class: '', old_class: '',
-                                curso: '',
-                                cruce: false, ocupado: false,
-                                value: 59
-                            },
-                            {class: '', old_class: '', curso: '', cruce: false, ocupado: false, value: 74}, {
-                                class: '', old_class: '',
-                                curso: '',
-                                cruce: false, ocupado: false,
-                                value: 89
-                            }]
-                    }, {
-                        rango: '21:00 - 22:00',
-                        horas: [{class: '', old_class: '', curso: '', cruce: false, ocupado: false, value: 15}, {
-                            class: '', old_class: '',
-                            curso: '',
-                            cruce: false, ocupado: false,
-                            value: 30
-                        },
-                            {class: '', old_class: '', curso: '', cruce: false, ocupado: false, value: 45}, {
-                                class: '', old_class: '',
-                                curso: '',
-                                cruce: false, ocupado: false,
-                                value: 60
-                            },
-                            {class: '', old_class: '', curso: '', cruce: false, ocupado: false, value: 75}, {
-                                class: '', old_class: '',
-                                curso: '',
-                                cruce: false, ocupado: false,
-                                value: 90
-                            }]
-                    },
-                ],
-                colores: ['bg-info', 'bg-pink', 'bg-success', 'bg-warning', 'bg-mint', 'bg-info', 'bg-primary', 'bg-purple', 'bg-dark']
+                validado: false,
+                boleta_matricula: {},
+                boletas_creditos: [{}]
             },
             ready: function () {
                 var cursos = $("#cursos");
                 this.cursos = JSON.parse(cursos.val());
-
+                this.boleta_matricula = JSON.parse($("#boleta_matricula").val());
+                this.boletas_creditos = JSON.parse($("#boletas_creditos").val());
+                this.validado = $("#validado").val() == 1;
                 cursos.remove();
             },
             methods: {
-                asignHorario: function (curso) {
-                    var grupo = this.getMenoresMatriculados(curso);
-                    var cruce = this.setHoras(grupo);
-                    if (cruce) {
-                        curso.class = 'success';
-                        curso.seleccionado = true;
-                    }
-                },
-                quitarHorario: function (curso) {
-                    curso.class = '';
-                    curso.seleccionado = false;
-                    var grupo = this.getMenoresMatriculados(curso);
-                    this.quitaHoras(grupo);
-                },
-                getMenoresMatriculados: function (curso) {
-                    return _.min(curso.grupos, function (grupo) {
-                        return grupo.matriculados;
+                agregarBoleta: function () {
+                    this.boletas_creditos.push({
+                        numero: '',
+                        monto: '',
+                        tipo: 'C'
                     });
                 },
-                setHoras: function (curso) {
-                    this.limpiaCruces(curso);
-                    if (this.checkCruces(curso)) {
-                        this.saveHoras(curso, false);
-                        return true;
-                    }
-                    else {
-                        this.saveHoras(curso, true);
-                        this.notify('danger', 'Error', 'No se puede asignar un cruce de horarios');
-                        return false;
-                    }
+                agregaMatricula: function (curso) {
+                    this.$http.post('.', {
+                        curso: curso.curso,
+                        escuela: curso.escuela,
+                        seccion: curso.seccion,
+                        curricula: curso.curricula,
+                        veces: curso.veces
+                    }).then(function (response) {
+                        swal('Completado', 'Agregado', 'success');
+                        curso.estoyMatriculado = 1;
+                        curso.rendimiento = response.data.rendimiento;
+                    }).catch(function () {
+                        swal('Error', '', 'error');
+                    });
                 },
-                saveHoras: function (curso, cruce) {
-                    var clase = _.sample(this.colores);
-                    for (a in curso.horas) {
-                        for (i in this.horario) {
-                            var rango = this.horario[i];
-                            for (j in rango.horas) {
-                                var hora = rango.horas[j];
-                                if (hora.value == curso.horas[a]) {
-                                    if (!hora.ocupado && !cruce) {
-                                        hora.class = clase;
-                                        hora.old_class = clase;
-                                        hora.ocupado = true;
-                                        hora.curso = curso.curso + ' [' + curso.seccion + ' - ' + curso.grupo + ']';
-                                    }
-                                    else {
-                                        hora.cruce = true;
-                                        hora.class = 'bg-danger';
-                                    }
-                                }
-                            }
-                        }
-                    }
+                verificar: function () {
+                    this.$http.patch('/alumno/{{$alumno->getId()}}', {
+                        pago: this.validado ? 0 : 1
+                    }).then(function (response) {
+                        swal('Completado', 'Verificado', 'success');
+                        this.validado = !this.validado;
+                    }).catch(function () {
+                        swal('Error', '', 'error');
+                    });
                 },
-                checkCruces: function (curso) {
-                    var cont = 0;
-                    for (a in curso.horas) {
-                        for (i in this.horario) {
-                            var rango = this.horario[i];
-                            for (j in rango.horas) {
-                                var hora = rango.horas[j];
-                                if (hora.value == curso.horas[a]) {
-                                    if (!hora.ocupado) {
-                                        cont++;
-                                    }
-                                }
+                guardarBoleta: function () {
+                    var self = this;
+                    swal({
+                                title: "Guardar boletas",
+                                text: "¿Está seguro de que desea guardar estas boletas?",
+                                type: "warning",
+                                showCancelButton: true,
+                                closeOnConfirm: false,
+                                cancelButtonText: 'Cancelar',
+                                confirmButtonText: 'Guardar',
+                                showLoaderOnConfirm: true
+                            }, function () {
+                                self.$http.post('/nivelacion/boletas', {
+                                    alumno: '{{$alumno->getId()}}',
+                                    boleta_matricula: self.boleta_matricula,
+                                    boletas_creditos: self.boletas_creditos
+                                }).then(function () {
+                                    swal({
+                                        title: "Completado",
+                                        text: "Boletas guardadas",
+                                        type: "success"
+                                    }, function () {
+                                    });
+                                }).catch(function (response) {
+                                    swal('Error', 'Revise los datos seleccionados e intente nuevamente', 'error');
+                                });
                             }
-                        }
-                    }
-                    return cont == curso.horas.length;
+                    );
                 },
-                limpiaCruces: function (curso) {
-                    for (a in curso.horas) {
-                        for (i in this.horario) {
-                            var rango = this.horario[i];
-                            for (j in rango.horas) {
-                                var hora = rango.horas[j];
-                                if (hora.ocupado) {
-                                    hora.class = hora.old_class;
-                                    hora.cruce = false;
-                                }
-                                else {
-                                    hora.class = '';
-                                    hora.cruce = false;
-                                }
-                            }
-                        }
-                    }
-                },
-                quitaHoras: function (curso) {
-                    for (a in curso.horas) {
-                        for (i in this.horario) {
-                            var rango = this.horario[i];
-                            for (j in rango.horas) {
-                                var hora = rango.horas[j];
-                                if (hora.value == curso.horas[a]) {
-                                    hora.class = '';
-                                    hora.old_class = '';
-                                    hora.cruce = false;
-                                    hora.ocupado = false;
-                                    hora.curso = '';
-                                }
-                            }
-                        }
-                    }
+                quitarMatricula: function (curso) {
+                    this.$http.delete('./' + curso.rendimiento).then(function () {
+                        swal('Completado', 'Eliminado', 'success');
+                        curso.estoyMatriculado = 0;
+                    }).catch(function () {
+                        swal('Error', '', 'error');
+                    });
+                }
+            },
+            computed: {
+                cursosMatriculados: function () {
+                    return _.countBy(this.cursos, function (curso) {
+                                return curso.estoyMatriculado == 1;
+                            }).true == 2;
                 }
             }
-        });
+        })
     </script>
 @endsection

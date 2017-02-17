@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Nivelacion\Alumnos;
 
 use App\Alumno;
+use App\Boleta;
 use App\Http\Requests\MatriculaRequest;
 use App\Matricula;
 use App\Rendimiento;
@@ -37,6 +38,7 @@ class MatriculaController extends Controller
     public function create(Alumno $alumno, MatriculaRequest $request)
     {
 
+
         $semestre = '2017-0';
 
         $cursos = collect(DB::connection('sqlsrv')->select('EXEC kw_cursos_faltantes ?,?,?,?,?,?,?', [
@@ -50,24 +52,35 @@ class MatriculaController extends Controller
             $rendimiento = Rendimiento::where('Alumno', $curso->alumno)->where('Semestre', $semestre)
                 ->where('Curso', $curso->curso)->first();
             $curso->rendimiento = $rendimiento ? $rendimiento->Rendimiento : 0;
+            $curso->seccion = $rendimiento ? $rendimiento->Seccion . '-' . $rendimiento->grupo : '1-1';
             $curso->veces = $alumno->rendimientosSinCurricula()->where('Promedio', '<', '11')
                 ->where('Curso', $curso->curso)->where('Semestre', '>=', '2015-1')->where('Semestre', '<', '2017-0')
                 ->count();
 
             if ($curso->veces >= 3) {
-                //  dd('AQUI');
                 $alumno->update([
                     'Activo' => 0,
-                    'razon_desactivado' => 'Situación académica en proceso de normalización. (' . $curso->veces . ')'
+                    'razon_desactivado' => 'Situación académica en proceso de normalización. (' . $curso->veces . ')',
+                    'matricula_especial' => 1
                 ]);
             }
+
+            $grupo = collect(DB::connection('sqlsrv')->select('EXEC kw_secciones_programadas ?,?,?,?,?,?',
+                [$alumno->Sede, $alumno->Escuela, $alumno->Curricula, $curso->curso, $semestre, 'B']));
+            $grupo->map(function ($grupo) use ($curso, $semestre) {
+                $grupo->matriculados = Rendimiento::where('Escuela', $curso->escuela)->where('Curricula', $curso->curricula)
+                    ->where('Curso', $curso->curso)->where('Semestre', '2017-0')->where('TipoAprobado', 'M')
+                    ->where('Seccion', $grupo->seccion)->where('Grupo', $grupo->grupo)->count();
+                //     $grupo->curso = $curso->nombre;
+                return $grupo;
+            });
+            $curso->grupos = $grupo;
+
             return $curso;
         });
-
-        //dd($cursos);
-
+//dd($cursos);
         $cursos = json_encode($cursos);
-
+//dd($cursos);
         $semestreoriginalEstudiante = $alumno->rendimientosSinCurriculaSinSemestre()->select('Semestre', 'Alumno')->where('TipoAprobado', 'M')
             ->distinct()->orderBy('Semestre', 'ASC')->first();
 
@@ -76,7 +89,16 @@ class MatriculaController extends Controller
         $ciclo_maximo = Semestre::select('Semestre')->where('Semestre', '>=', $semestreoriginalEstudiante)
             ->where('Semestre', 'NOT LIKE', '%-0')->where('Activo', 1)->distinct()->count();
 
-        return view('app.nivelacion.alumnos.matricula.create', compact('cursos', 'alumno', 'ciclo_maximo'));
+        $boleta_matricula = Boleta::where('alumno', $alumno->getId())->where('semestre', '2017-0')->where('tipo', 'M')->first();
+        $boletas_creditos = Boleta::where('alumno', $alumno->getId())->where('semestre', '2017-0')->where('tipo', 'C')->get();
+
+        if ($alumno->matricula_especial) {
+            return view('app.nivelacion.alumnos.matricula.create_alt',
+                compact('cursos', 'alumno', 'ciclo_maximo', 'boleta_matricula', 'boletas_creditos'));
+        }
+
+        return view('app.nivelacion.alumnos.matricula.create',
+            compact('cursos', 'alumno', 'ciclo_maximo', 'boleta_matricula', 'boletas_creditos'));
     }
 
     /**
@@ -88,13 +110,21 @@ class MatriculaController extends Controller
      */
     public function store(Alumno $alumno, MatriculaRequest $request)
     {
+        if ($alumno->matricula_especial) {
+            if ($request->get('veces') < 3) {
+                return response([
+                    'msg' => 'Error'
+                ], 403);
+            }
+        }
+
         $rendimiento = Rendimiento::create([
             'Alumno' => $alumno->getId(),
             'Curso' => $request->get('curso'),
             'Escuela' => $request->get('escuela'),
             'Curricula' => $request->get('curricula'),
-            'Seccion' => 1,
-            'Grupo' => 1,
+            'Seccion' => explode('-', $request->get('seccion'))[0] ?: '1',
+            'Grupo' => explode('-', $request->get('seccion'))[1] ?: '1',
             'Semestre' => '2017-0',
             'TipoAprobado' => 'M',
             'Vez' => $request->get('veces') + 1,

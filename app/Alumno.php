@@ -23,7 +23,8 @@ class Alumno extends Authenticatable
     ];
 
     protected $fillable = [
-        'Dni', 'Direccion', 'Telefono', 'Celular', 'Email', 'PaginaWeb', 'pago', 'FechaNacimiento', 'Curricula', 'Varon', 'Activo', 'razon_desactivado'
+        'Dni', 'Direccion', 'Telefono', 'Celular', 'Email', 'PaginaWeb', 'pago', 'FechaNacimiento',
+        'Curricula', 'Varon', 'Activo', 'razon_desactivado', 'matricula_especial'
     ];
 
     protected $dates = [
@@ -76,6 +77,7 @@ class Alumno extends Authenticatable
         'alumno' => 'string',
         'Activo' => 'boolean',
         'pago' => 'boolean',
+        'matricula_especial' => 'boolean',
         'variable' => 'integer'
     ];
 
