@@ -18,21 +18,23 @@
         </div>
         <div class="panel-body">
             <div class="row">
-                <div class="col-md-4 col-xs-8">
-                    <input type="hidden" v-model="semestre" value="{{config('settings')->semestre}}">
-                    <label for="semestre">Semestre: </label>
-                    <select name="semestre" id="semestre" v-model="semestre" class="form-control">
-                        @foreach($semestres as $semestre)
-                            <option value="{{$semestre->Semestre}}">{{$semestre->Semestre}}</option>
-                        @endforeach
-                    </select>
-                </div>
-                <div class="col-md-2 col-xs-2">
-                    <label>&nbsp;</label><br>
-                    <button class="btn btn-hover-primary btn-labeled btn-default fa fa-hand-o-up" type="submit">
-                        Seleccionar
-                    </button>
-                </div>
+                <form action="">
+                    <div class="col-md-4 col-xs-8">
+                        <input type="hidden" v-model="semestre" value="{{$semestre}}">
+                        <label for="semestre">Semestre: </label>
+                        <select name="semestre" id="semestre" v-model="semestre" class="form-control">
+                            @foreach($semestres as $semestre)
+                                <option value="{{$semestre->Semestre}}">{{$semestre->Semestre}}</option>
+                            @endforeach
+                        </select>
+                    </div>
+                    <div class="col-md-2 col-xs-2">
+                        <label>&nbsp;</label><br>
+                        <button class="btn btn-hover-primary btn-labeled btn-default fa fa-hand-o-up" type="submit">
+                            Seleccionar
+                        </button>
+                    </div>
+                </form>
                 <div class="col-md-2 col-md-offset-1 col-xs-8">
                     <div class="form-group">
                         <label>&nbsp;</label><br>
@@ -53,13 +55,14 @@
                     <table class="table table-bordered table-condensed" id="table_actas" style="font-size: 11px">
                         <thead>
                         <tr class="bg-gray-dark">
-                            <th>Curso Programado</th>
+                            <th>Codigo</th>
                             <th>Escuela</th>
                             <th>Curricula</th>
                             <th>Curso</th>
                             <th>Ciclo</th>
                             <th>Nombre</th>
                             <th>Acta transferida</th>
+                            <th>Validado</th>
                         </tr>
                         </thead>
                         <tbody>
@@ -67,12 +70,20 @@
                             <td>@{{curso.CursoProgramado}}</td>
                             <td>@{{curso.nombre_escuela}}</td>
                             <td>@{{curso.curricula}}</td>
-                            <td>@{{curso.curso}}</td>
-                            <td>@{{curso.ciclo}}</td>
                             <td>@{{curso.nombre}}</td>
+                            <td>@{{curso.ciclo}}</td>
+                            <td>
+                                <a :href="'trabajador/'+curso.TrabajadorTeoria+'/nota'">@{{curso.nombre}}</a>
+                            </td>
                             <td>
                                 <span class="label label-success" v-if="curso.acta">Transferido</span>
                                 <span class="label label-danger" v-else>No transferido</span>
+                            </td>
+                            <td>
+                                <div v-if="curso.acta">
+                                    <span class="label label-success" v-if="curso.acta.aprobado">Validado</span>
+                                    <span class="label label-danger" v-else>No validado</span>
+                                </div>
                             </td>
                         </tr>
                         </tbody>
@@ -111,6 +122,9 @@
                         semestre: this.semestre
                     }).then(function (response) {
                         this.cursos = response.data.cursos;
+                        Vue.nextTick(function () {
+                            $("#table_actas").DataTable();
+                        });
                     }).catch(function (response) {
                         swal('Error', response.data.msg, 'error');
                     })

@@ -47,9 +47,14 @@ class ActaController extends Controller
     public function index(Request $request)
     {
         $semestre = $request->has('semestre') ? $request->get('semestre') : config('settings')->semestre;
+        //  dd($semestre);
         $cursos_programados = CursoProgramado::programados($semestre)->get();
         // $cursos_en_actas = Acta::where('semestre', $semestre)->select('curso_programado_id')->get();
         $cursos_programados = $cursos_programados->load('acta');
+
+        $cursos_programados->map(function ($curso) {
+            return $curso->nombre = utf8_encode($curso->nombre);
+        });
         return response([
             'cursos' => $cursos_programados
         ], 200);
@@ -62,8 +67,10 @@ class ActaController extends Controller
      */
     public function create(Request $request)
     {
+        $semestre = $request->has('semestre') ? $request->get('semestre') : config('settings')->semestre;
+
         $semestres = Semestre::orderBy('Semestre', 'Desc')->get();
-        return view('app.actas.create', compact('semestres'));
+        return view('app.actas.create', compact('semestres', 'semestre'));
     }
 
     /**
@@ -104,10 +111,10 @@ class ActaController extends Controller
     public function edit($curso)
     {
         $curso_programado = CursoProgramado::find($curso);
-        if(guard()=='docente'){
-          //  return;
-            if($curso_programado->TrabajadorTeoria != user()->getId()){
-                return response('No puede acceder',403);
+        if (guard() == 'docente') {
+            //  return;
+            if ($curso_programado->TrabajadorTeoria != user()->getId()) {
+                return response('No puede acceder', 403);
             }
         }
         $formulas = Formula::where('curso_programado_id', $curso)->lists('id');
@@ -149,10 +156,10 @@ class ActaController extends Controller
     {
 
         $curso_programado = CursoProgramado::findOrFail($curso);
-        if(guard()=='docente'){
-           // return;
-            if($curso_programado->TrabajadorTeoria != user()->getId()){
-                return response('No puede acceder',403);
+        if (guard() == 'docente') {
+            // return;
+            if ($curso_programado->TrabajadorTeoria != user()->getId()) {
+                return response('No puede acceder', 403);
             }
         }
         if ($curso_programado->acta) {
@@ -165,9 +172,9 @@ class ActaController extends Controller
                 }
             }
         }
-        if(guard()=='admin'){
-            if (user()->esDirectorDepartamento()){
-                return response('No puede validar',403);
+        if (guard() == 'admin') {
+            if (user()->esDirectorDepartamento()) {
+                return response('No puede validar', 403);
             }
         }
 
@@ -232,7 +239,7 @@ class ActaController extends Controller
 
         $pdf = App::make('snappy.pdf.wrapper');
         $pdf->setOption('enable-javascript', true);
-     //    sad$pdf->setOption('javascript-delay', 2000);
+        //    sad$pdf->setOption('javascript-delay', 2000);
         $pdf->setOption('no-stop-slow-scripts', true);
 
         $pdf->loadView('pages.nota.show2', compact('notas', 'curso', 'escuela', 'curso_programado', 'variables', 'trabajador'))->setPaper('a4')->setOrientation('landscape');

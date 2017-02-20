@@ -17,15 +17,18 @@ class CursoProgramado extends Model
         'revisado' => 'boolean',
         'completado' => 'boolean'
     ];
-
-    protected $visible = [
-        'Curso', 'escuela', 'revisado', 'CursoProgramado', 'completado', 'datos', 'correcto', 'alumnos_matriculados',
-        'alumnos_con_notas', 'Semestre', 'semestre', 'tiene_acta', 'ciclo', 'nombre', 'acta',
-        'escuela_id', 'nombre_docente', 'nombre_curso', 'curricula', 'curso', 'nombre_escuela',
-        'docente', 'silabo', 'seccion', 'variables', 'curso_programado_id', 'notas', 'formula',
-        'Escuela', 'Curricula', 'datoscurso', 'horas_teoria', 'horas_practica', 'grupos','Trabajador','TrabajadorTeoria'
+    /*
+        protected $visible = [
+            'Curso', 'escuela', 'revisado', 'CursoProgramado', 'completado', 'datos', 'correcto', 'alumnos_matriculados',
+            'alumnos_con_notas', 'Semestre', 'semestre', 'tiene_acta', 'ciclo', 'nombre', 'acta',
+            'escuela_id', 'nombre_docente', 'nombre_curso', 'curricula', 'curso', 'nombre_escuela',
+            'docente', 'silabo', 'seccion', 'variables', 'curso_programado_id', 'notas', 'formula',
+            'Escuela', 'Curricula', 'datoscurso', 'horas_teoria', 'horas_practica', 'grupos','Trabajador','TrabajadorTeoria'
+        ];
+    */
+    protected $hidden = [
+        'Nombredocente'
     ];
-
     protected $fillable = [
         'Escuela', 'Curricula', 'Curso', 'Seccion', 'Semestre', 'Trabajador', 'TrabajadorTeoria', 'Nombredocente', 'tipo'
     ];
@@ -95,7 +98,7 @@ class CursoProgramado extends Model
     {
         $new_query = $query->select('Curso.Nombre as nombre', 'Curso.Curso as curso', 'Curso.Escuela as escuela', 'Curso.DepartamentoAcademico',
             'Curso.Curricula as curricula', 'CursoProgramado.Seccion as seccion', 'CursoProgramado.Semestre as semestre',
-            'Curso.HorasTeoria as horas_teoria', 'Curso.HorasPractica as horas_practica',
+            'Curso.HorasTeoria as horas_teoria', 'Curso.HorasPractica as horas_practica', 'CursoProgramado.TrabajadorTeoria',
             'CursoProgramado.CursoProgramado', 'Escuela.Descripcion as nombre_escuela', 'Curso.Ciclo as ciclo')
             ->join('Curso', function ($join) {
                 $join->on('CursoProgramado.Escuela', '=', 'Curso.Escuela');
