@@ -93,7 +93,7 @@
                                                            v-model="docente.seccion" style="width: 20px; color: #000">
                                                 </td>
                                                 <td>
-                                                    <input v-if="docente.teoria_confirmada" type="text" class="mar-no pad-no"
+                                                    <input v-if="docente.practica_confirmada" type="text" class="mar-no pad-no"
                                                            v-model="docente.grupo" placeholder="" style="width: 20px; color: #000">
                                                 </td>
                                             </tr>
