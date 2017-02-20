@@ -77,7 +77,7 @@ class CargaController extends Controller
                 $docentes = $departamento->trabajadores()->select('Trabajador', 'NombreCompleto')->get();
 
                 if (user()->administrador()) {
-                    $docentes = Trabajador::all();
+                    $docentes = Trabajador::select('Trabajador', 'NombreCompleto')->get();
                 }
                 $docentes->map(function ($docente) {
                     return $docente->NombreCompleto = utf8_encode($docente->NombreCompleto);
