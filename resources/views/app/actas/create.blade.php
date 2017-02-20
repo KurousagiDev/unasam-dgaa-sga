@@ -73,7 +73,7 @@
                             <td>@{{curso.nombre}}</td>
                             <td>@{{curso.ciclo}}</td>
                             <td>
-                                <a :href="'trabajador/'+curso.TrabajadorTeoria+'/nota'">@{{curso.nombre}}</a>
+                                <a :href="'/trabajador/'+curso.TrabajadorTeoria+'/nota'">@{{curso.nombre}}</a>
                             </td>
                             <td>
                                 <span class="label label-success" v-if="curso.acta">Transferido</span>
