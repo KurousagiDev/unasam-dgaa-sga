@@ -110,6 +110,10 @@ class MatriculaController extends Controller
      */
     public function store(Alumno $alumno, MatriculaRequest $request)
     {
+        if (guard()!='admin'){
+            return 'Matricula cerrada';
+        }
+
         if ($alumno->matricula_especial) {
             if ($request->get('veces') < 3) {
                 return response([
