@@ -26,3 +26,7 @@ user()->escuelas->first(), App\Curricula::where('Escuela', user()->escuelas()->f
 <div class="row">
 @include('home.widgets._widget_mainlink_small', ['size' => 8, 'bg' => 'success', 'icon' => 'fa-search', 'text' => 'Búsqueda de alumnos para matrícula', 'a' => route('alumno.index')])
 </div>
+<div class="row">
+@include('home.widgets._widget_mainlink_small', ['size' => 4, 'bg' => 'mint', 'icon' => 'fa-external-link',
+'text' => 'Programación de horarios', 'a' => 'http://104.196.164.66'])
+</div>
