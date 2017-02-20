@@ -66,7 +66,7 @@
                                     <td>@{{ curso.Ciclo}}</td>
                                     <td class="text-right">@{{ curso.HorasTeoria}}</td>
                                     <td class="text-right">@{{ curso.HorasPractica}}</td>
-                                    <td style="">
+                                    <td style="white-space: nowrap;">
                                         <table class="table mar-no pad-no table-condensed">
                                             <tbody>
                                             <tr v-for="docente in curso.docentes" style="border-color: #000000"
