@@ -88,6 +88,14 @@
                                                              @click.prevent="agregarGrupo(docente, curso.docentes)">
                                                      </button>--}}
                                                 </td>
+                                                <td>
+                                                    <input v-if="docente.teoria_confirmada" type="number" class="mar-no pad-no"
+                                                           v-model="docente.seccion" style="width: 20px; color: #000">
+                                                </td>
+                                                <td>
+                                                    <input v-if="docente.teoria_confirmada" type="text" class="mar-no pad-no"
+                                                           v-model="docente.grupo" placeholder="" style="width: 20px; color: #000">
+                                                </td>
                                             </tr>
                                             </tbody>
                                         </table>
@@ -218,10 +226,17 @@
 @endsection
 @section('css')
     <style>
+        input::-webkit-outer-spin-button,
+        input::-webkit-inner-spin-button {
+            /* display: none; <- Crashes Chrome on hover */
+            -webkit-appearance: none;
+            margin: 0; /* <-- Apparently some margin are still there even though it's hidden */
+        }
         td {
             vertical-align: middle !important;
         }
     </style>
+
     <link rel="stylesheet" href="{{asset('css/plugins/select2.css')}}">
 @endsection
 @section('js')
