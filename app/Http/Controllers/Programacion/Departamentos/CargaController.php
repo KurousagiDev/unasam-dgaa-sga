@@ -7,6 +7,7 @@ use App\CursoProgramado;
 use App\CursoProgramadoGrupo;
 use App\Escuela;
 use App\Models\Maestros\Semestre;
+use App\Trabajador;
 use DB;
 use PDF;
 use App\DepartamentoAcademico;
@@ -74,6 +75,10 @@ class CargaController extends Controller
                 }
 
                 $docentes = $departamento->trabajadores()->select('Trabajador', 'NombreCompleto')->get();
+
+                if (user()->administrador()) {
+                    $docentes = Trabajador::all();
+                }
                 $docentes->map(function ($docente) {
                     return $docente->NombreCompleto = utf8_encode($docente->NombreCompleto);
                 });
@@ -93,7 +98,9 @@ class CargaController extends Controller
 
                     $curso->docentes = PropuestaPreCarga::where('escuela_id', $curso->escuela->id)->where('curricula', $curso->Curricula)
                         ->where('curso', $curso->Curso)->get();
-                    if ($curso->docentes) {
+
+                    if ($curso->docentes->count() > 0) {
+                        //dd(isset($curso->docentes));
                         $curso->docentes->map(function ($docente) use ($curso) {
                             $curso_teoria = CursoProgramado::where('Semestre', '2017-1')->where('Curso', $curso->Curso)
                                 ->where('Escuela', $curso->Escuela)->where('Curricula', $curso->Curricula)
@@ -115,12 +122,16 @@ class CargaController extends Controller
                             ->where('Escuela', $curso->Escuela)->where('Curricula', $curso->Curricula)
                             ->get();
                         $curso->docentes->map(function ($docente) {
+                            $curso_teoria = CursoProgramadoGrupo::where('Semestre', '2017-1')->where('Curso', $docente->Curso)
+                                ->where('Escuela', $docente->Escuela)->where('Curricula', $docente->Curricula)
+                                ->where('Trabajador', $docente->TrabajadorTeoria)->first();
                             $docente->curso = $docente->Curso;
                             $docente->curricula = $docente->Curricula;
                             $docente->escuela_id = $docente->Escuela;
                             $docente->nombre = utf8_encode($docente->Nombredocente);
-                            $docente->practica = "0";
-                            $docente->practica_confirmada = false;
+                            $docente->practica = $curso_teoria ? 1 : 0;
+                            $docente->practica_confirmada = $curso_teoria ? true : false;
+                            $docente->grupo = $curso_teoria ? $curso_teoria->Grupo : 1;
                             $docente->semestre = "2017-1";
                             $docente->seccion = $docente->Seccion;
                             $docente->teoria = "1";
