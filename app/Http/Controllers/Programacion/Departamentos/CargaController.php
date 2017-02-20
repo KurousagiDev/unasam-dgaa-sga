@@ -165,11 +165,10 @@ class CargaController extends Controller
         ]);
         foreach ($request->get('cursos') as $curso) {
             if ($curso['docentes']) {
-                $teorias = 0;
-                $practicas = 0;
+                $teorias = 1;
+                $practicas = 1;
                 foreach ($curso['docentes'] as $docente) {
                     if ($docente['teoria_confirmada']) {
-                        $teorias++;
                         CursoProgramado::create([
                             'Escuela' => sprintf('%02d', $docente['escuela_id']),
                             'Curricula' => $docente['curricula'],
@@ -181,10 +180,10 @@ class CargaController extends Controller
                             'Nombredocente' => $docente['nombre'],
                             'tipo' => 'N'
                         ]);
+                        $teorias++;
 
                     }
                     if ($docente['practica_confirmada']) {
-                        $practicas++;
                         CursoProgramadoGrupo::create([
                             'Sede' => '01',
                             'Escuela' => sprintf('%02d', $docente['escuela_id']),
@@ -195,6 +194,8 @@ class CargaController extends Controller
                             'Semestre' => '2017-1',
                             'Trabajador' => $docente['trabajador_id']
                         ]);
+                        $practicas++;
+
                     }
                 }
             }
