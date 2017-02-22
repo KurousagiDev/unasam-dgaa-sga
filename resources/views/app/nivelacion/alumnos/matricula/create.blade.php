@@ -66,7 +66,7 @@
                                     </p>
                                 </div>
                             </div>
-                            <div class="table-responsive">
+                            <div  v-if="!validado" class="table-responsive">
                                 <div class="col-md-12">
                                     <div id="cursos-general" class="tab-pane fade active in">
                                         <h4 class="text-thin">Cursos</h4>
@@ -126,6 +126,8 @@
                                     </div>
                                 </div>
                             </div>
+
+                            <h4 class="text-danger" v-else>La matricula ha sido validada</h4>
                         </div>
                     </div>
                 </div>
