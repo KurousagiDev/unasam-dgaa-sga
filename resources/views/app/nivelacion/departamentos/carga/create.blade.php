@@ -45,10 +45,10 @@
                                    style="width: 100%; font-size: 11px">
                                 <thead>
                                 <tr class="bg-gray-dark">
-                                    <th>Escuela</th>
-                                    <th>Código</th>
+                                    <th @click.prevent="criterio_orden = 'escuela.abreviatura'">Escuela</th>
+                                    <th @click.prevent="criterio_orden = 'Curso'">Código</th>
                                     <th>Curr.</th>
-                                    <th>Curso</th>
+                                    <th @click.prevent="criterio_orden = 'Nombre'">Curso</th>
                                     <th>Ciclo</th>
                                     <th>H.T.</th>
                                     <th>H.P.</th>
@@ -58,7 +58,7 @@
                                 </thead>
                                 <tbody>
                                 <tr v-if="(curso.docentes.length > 0 && cursos_con_carga) || !cursos_con_carga"
-                                    v-for="curso in cursos | filterBy escuela in 'escuela.abreviatura' | orderBy 'Nombre'">
+                                    v-for="curso in cursos | filterBy escuela in 'escuela.abreviatura' | orderBy criterio_orden">
                                     <td style="white-space: nowrap;">@{{ curso.escuela.abreviatura}}</td>
                                     <td style="white-space: nowrap;">@{{ curso.Curso}}</td>
                                     <td>@{{ curso.Curricula}}</td>
@@ -89,12 +89,15 @@
                                                      </button>--}}
                                                 </td>
                                                 <td>
-                                                    <input v-if="docente.teoria_confirmada" type="number" class="mar-no pad-no"
+                                                    <input v-if="docente.teoria_confirmada" type="number"
+                                                           class="mar-no pad-no"
                                                            v-model="docente.seccion" style="width: 20px; color: #000">
                                                 </td>
                                                 <td>
-                                                    <input v-if="docente.practica_confirmada" type="text" class="mar-no pad-no"
-                                                           v-model="docente.grupo" placeholder="" style="width: 20px; color: #000">
+                                                    <input v-if="docente.practica_confirmada" type="text"
+                                                           class="mar-no pad-no"
+                                                           v-model="docente.grupo" placeholder=""
+                                                           style="width: 20px; color: #000">
                                                 </td>
                                             </tr>
                                             </tbody>
@@ -232,6 +235,7 @@
             -webkit-appearance: none;
             margin: 0; /* <-- Apparently some margin are still there even though it's hidden */
         }
+
         td {
             vertical-align: middle !important;
         }
@@ -253,7 +257,8 @@
                 docente: {},
                 escuela: '',
                 curso: {},
-                cursos_con_carga: false
+                cursos_con_carga: false,
+                criterio_orden: 'Nombre'
             },
             ready: function () {
                 $.niftyNav('collapse');
@@ -304,7 +309,7 @@
                                         text: "La precarga 2017-1 ha sido guardada. Gracias.",
                                         type: "success"
                                     }, function () {
-                                     //   window.location = ".";
+                                        //   window.location = ".";
                                     });
                                 }).catch(function (response) {
                                     swal('Error', 'Revise los datos seleccionados e intente nuevamente', 'error');
