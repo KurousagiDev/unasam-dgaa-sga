@@ -58,7 +58,7 @@
                                 </thead>
                                 <tbody>
                                 <tr v-if="(curso.docentes.length > 0 && cursos_con_carga) || !cursos_con_carga"
-                                    v-for="curso in cursos | filterBy escuela in 'escuela.abreviatura' | orderBy 'curso.nombre'">
+                                    v-for="curso in cursos | filterBy escuela in 'escuela.abreviatura' | orderBy 'curso.Nombre'">
                                     <td style="white-space: nowrap;">@{{ curso.escuela.abreviatura}}</td>
                                     <td style="white-space: nowrap;">@{{ curso.Curso}}</td>
                                     <td>@{{ curso.Curricula}}</td>
