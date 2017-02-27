@@ -42,6 +42,7 @@ SUM(CASE WHEN C.TipoCurso ='E' THEN C.NumeroCreditos END) AS 'electivos' FROM Cu
 
             $alumno = Alumno::where('alumno', user()->getId())->first();
             $curricula = $alumno->escuela->curricula(true)->first();
+
             //dd($alumno->escuela->curricula(true)->first()->CreditosMinimosObligatorios);
             if ($suma->obligatorios >= $curricula->CreditosMinimosObligatorios && $suma->electivos >= $curricula->CreditosMinimosElectivos) {
                 if (Encuesta::where('user', user()->getId())->get()->isEmpty()) {
