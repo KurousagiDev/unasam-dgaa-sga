@@ -38,7 +38,7 @@
                                     <td>{{$alumno->Alumno}}</td>
                                     <td>{{utf8_encode($alumno->NombreCompleto)}}</td>
                                     <td>
-                                        <a href="{{route('nivelacion.alumno.matricula.create', [$alumno->alumno])}}"
+                                        <a href="{{route('nivelacion.alumno.matricula.create', [$alumno->Alumno])}}"
                                            class="btn btn-xs btn-mint" target="_blank">Seleccionar</a>
                                     </td>
                                 </tr>
