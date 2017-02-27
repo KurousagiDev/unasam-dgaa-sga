@@ -1,5 +1,5 @@
 {{--Búsqueda de alumnos--}}
-@include('layout.sidebar._sidebar_item', ['id' => 'alumno_index', 'url' => route('alumno.index'), 'icon' => 'ti-search','text' => 'Búsqueda', 'is_title' => true])
+@include('layout.sidebar._sidebar_item', ['id' => 'alumno_index', 'url' => route('alumno.index'), 'icon' => 'ti-search','text' => 'Búsqueda de alumnos', 'is_title' => true])
 {{--Contraseñas alumnos--}}
 @include('layout.sidebar._sidebar_item', ['id' => 'password_alumno_index', 'url' => route('escuela.alumno.password.index', user()->escuelas->first()),
 'icon' => 'fa fa-lock', 'text' => 'Contraseñas de alumnos', 'is_title' => true])
