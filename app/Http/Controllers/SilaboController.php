@@ -71,7 +71,7 @@ class SilaboController extends Controller
      */
     public function create()
     {
-        return;
+       // return;
 
         $cursos = user()->cursoprogramado(config('settings')->semestre)->get();
         $semestres = user()->cursoprogramado()->select('Semestre')->orderBy('Semestre', 'desc')->distinct()->get()->lists('Semestre');
@@ -109,7 +109,7 @@ class SilaboController extends Controller
      */
     public function store(Request $request)
     {
-        return;
+     //   return;
         $this->validate($request, [
             'silabo' => 'required|mimes:pdf',
             'curso' => 'required|json',
