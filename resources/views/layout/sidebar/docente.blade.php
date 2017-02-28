@@ -52,6 +52,7 @@
            </span>
         </a>
     </li>
+    {{--
     @if(user()->Condicion=='01'  || user()->contratado_ro == 1)
         <li id="nota_index">
             <a href="{{route('trabajador.precarga.show', [user(), '2017-1'])}}">
@@ -62,6 +63,7 @@
             </a>
         </li>
     @endif
+    --}}
 @endif
 <li id="trabajador_edit">
     <a href="{{route('trabajador.edit', user())}}">

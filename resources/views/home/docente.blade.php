@@ -95,6 +95,7 @@
         </div>
     </div>
 </div>
+{{--
 @if(user()->Condicion=='01' || user()->contratado_ro == 1)
     <div class="col-md-6 col-lg-6">
         <div class="panel media pad-all">
@@ -113,3 +114,4 @@
         </div>
     </div>
 @endif
+--}}
