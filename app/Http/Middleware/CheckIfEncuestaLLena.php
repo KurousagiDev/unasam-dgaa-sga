@@ -37,7 +37,7 @@ class CheckIfEncuestaLlena
             $suma = DB::connection('sqlsrv')->select("SELECT SUM(CASE WHEN C.TipoCurso ='O' THEN C.NumeroCreditos END) AS 'obligatorios',
 SUM(CASE WHEN C.TipoCurso ='E' THEN C.NumeroCreditos END) AS 'electivos' FROM Curso C
                         INNER JOIN Rendimiento R ON C.Curso = R.Curso AND C.Escuela = R.Escuela AND C.Curricula = R.Curricula
-                        WHERE R.Alumno = ? AND R.Escuela = ? AND R.TipoAprobado IN ? AND R.Promedio > ?", [
+                        WHERE R.Alumno = ? AND R.Escuela = ? AND R.TipoAprobado IN (?) AND R.Promedio > ?", [
                 user()->alumno, user()->Escuela, ['M','E'], 10
             ])[0];
 
