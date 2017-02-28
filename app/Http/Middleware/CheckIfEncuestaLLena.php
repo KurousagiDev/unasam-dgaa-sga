@@ -3,6 +3,7 @@
 namespace App\Http\Middleware;
 
 use App\Alumno;
+use App\Curricula;
 use App\Curso;
 use DB;
 use App\Encuesta;
@@ -41,7 +42,7 @@ SUM(CASE WHEN C.TipoCurso ='E' THEN C.NumeroCreditos END) AS 'electivos' FROM Cu
             ])[0];
 
             $alumno = Alumno::where('alumno', user()->getId())->first();
-            $curricula = $alumno->escuela->curricula(true)->first();
+            $curricula = Curricula::where('Escuela', $alumno->Escuela)->where('Curricula', $alumno->Curricula)->first();
 
             //dd($alumno->escuela->curricula(true)->first()->CreditosMinimosObligatorios);
             if ($suma->obligatorios >= $curricula->CreditosMinimosObligatorios && $suma->electivos >= $curricula->CreditosMinimosElectivos) {
