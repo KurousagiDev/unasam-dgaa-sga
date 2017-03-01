@@ -1,10 +1,5 @@
 <?php
-/**
- * Created by PhpStorm.
- * User: Jorge
- * Date: 18/09/2016
- * Time: 17:51
- */
+
 /**
  * Rutas accesibles para docentes y administradores solamente
  */
@@ -75,3 +70,8 @@ Route::group(['middleware' => ['auth:admin,docente', 'fichadocente']], function 
 Route::group(['middleware' => ['auth:admin,docente']], function () {
     Route::resource('trabajador.precarga','Nivelacion\Docentes\CargaController');
 });
+
+/**
+ * Cronograma
+ *
+ */
