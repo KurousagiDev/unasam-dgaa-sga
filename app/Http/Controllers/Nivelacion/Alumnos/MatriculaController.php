@@ -134,6 +134,7 @@ class MatriculaController extends Controller
             'Vez' => $request->get('veces') + 1,
             'Promedio' => 0,
             'PromedioAntes' => 0,
+            'UsuarioRegistro' => user()->getId(),
             'Aplazado' => 'NP',
             'EsAplazado' => 0,
             'Observaciones' => 'Preinscripcion 2017-0'
