@@ -27,13 +27,13 @@ class TrabajadorNotaController extends Controller
     public function index(Trabajador $trabajador)
     {
 
-        if(guard()=='docente'){
-            if($trabajador->Trabajador != user()->getId()){
-                return response('No puede acceder',403);
+        if (guard() == 'docente') {
+            if ($trabajador->Trabajador != user()->getId()) {
+                return response('No puede acceder', 403);
             }
         }
 
-        if (request()->ajax()){
+        if (request()->ajax()) {
             $cursos = $trabajador->cursoprogramado(request()->get('semestre'))->get();
             $cursos->map(function ($curso, $key) {
                 return [
@@ -41,10 +41,10 @@ class TrabajadorNotaController extends Controller
                     $curso->nombre_docente = utf8_encode($curso->Nombredocente),
                     $curso->nombre_escuela = $curso->escuela->nombre,
                     $curso->nombre_curso = $curso->datoscurso->Nombre,
-                    $curso->datoscurso->Nombre =  utf8_encode($curso->datoscurso->Nombre),
-                    $curso->datoscurso->Mascara =  utf8_encode($curso->datoscurso->Mascara),
-                    $curso->datoscurso->Sumilla =  utf8_encode($curso->datoscurso->Sumilla),
-                    $curso->datoscurso->nombre_equipo_especializado =  utf8_encode($curso->datoscurso->nombre_equipo_especializado),
+                    $curso->datoscurso->Nombre = utf8_encode($curso->datoscurso->Nombre),
+                    $curso->datoscurso->Mascara = utf8_encode($curso->datoscurso->Mascara),
+                    $curso->datoscurso->Sumilla = utf8_encode($curso->datoscurso->Sumilla),
+                    $curso->datoscurso->nombre_equipo_especializado = utf8_encode($curso->datoscurso->nombre_equipo_especializado),
                     $curso->curricula = $curso->Curricula,
                     $curso->curso = trim($curso->Curso),
                     $curso->docente = $curso->Trabajador,
@@ -66,11 +66,11 @@ class TrabajadorNotaController extends Controller
                 $curso->escuela_id = $curso->Escuela,
                 $curso->nombre_docente = utf8_encode($curso->Nombredocente),
                 $curso->nombre_escuela = $curso->escuela->nombre,
-                $curso->nombre_curso =  $curso->datoscurso->Nombre,
-                $curso->datoscurso->Nombre =  utf8_encode($curso->datoscurso->Nombre),
-                $curso->datoscurso->Mascara =  utf8_encode($curso->datoscurso->Mascara),
-                $curso->datoscurso->Sumilla =  utf8_encode($curso->datoscurso->Sumilla),
-                $curso->datoscurso->nombre_equipo_especializado =  utf8_encode($curso->datoscurso->nombre_equipo_especializado),
+                $curso->nombre_curso = $curso->datoscurso->Nombre,
+                $curso->datoscurso->Nombre = utf8_encode($curso->datoscurso->Nombre),
+                $curso->datoscurso->Mascara = utf8_encode($curso->datoscurso->Mascara),
+                $curso->datoscurso->Sumilla = utf8_encode($curso->datoscurso->Sumilla),
+                $curso->datoscurso->nombre_equipo_especializado = utf8_encode($curso->datoscurso->nombre_equipo_especializado),
                 $curso->curricula = $curso->Curricula,
                 $curso->curso = trim($curso->Curso),
                 $curso->docente = $curso->Trabajador,
@@ -85,7 +85,7 @@ class TrabajadorNotaController extends Controller
         });
 
 
-        return view('pages.nota.index', compact('cursos', 'semestres'));
+        return view('pages.trabajador.nota.index', compact('cursos', 'semestres', 'trabajador'));
     }
 
     /**
@@ -97,9 +97,9 @@ class TrabajadorNotaController extends Controller
     public function create(Trabajador $trabajador, Request $request)
     {
         $curso = CursoProgramado::findOrFail($request->get('curso'));
-        if(guard()=='docente'){
-            if($curso->TrabajadorTeoria != user()->getId()){
-                return response('No puede acceder',403);
+        if (guard() == 'docente') {
+            if ($curso->TrabajadorTeoria != user()->getId()) {
+                return response('No puede acceder', 403);
             }
         }
         $semestre = $request->get('semestre');
@@ -172,9 +172,9 @@ class TrabajadorNotaController extends Controller
     {
         $curso_programado = CursoProgramado::find($curso);
         $curso_programado = $this->compararNumeroAlumnos($curso_programado);
-        if(guard()=='docente'){
-            if($curso_programado->TrabajadorTeoria != user()->getId()){
-                return response('No puede acceder',403);
+        if (guard() == 'docente') {
+            if ($curso_programado->TrabajadorTeoria != user()->getId()) {
+                return response('No puede acceder', 403);
             }
         }
         if (!$curso_programado->correcto) {
@@ -233,9 +233,9 @@ class TrabajadorNotaController extends Controller
         $notas_bd = Nota::whereIn('formula_id', $formulas)->get();
 
         $curso = CursoProgramado::find($cursoProgramado);
-        if(guard()=='docente'){
-            if($curso->TrabajadorTeoria != user()->getId()){
-                return response('No puede acceder',403);
+        if (guard() == 'docente') {
+            if ($curso->TrabajadorTeoria != user()->getId()) {
+                return response('No puede acceder', 403);
             }
         }
         if ($curso->acta) {
@@ -243,8 +243,6 @@ class TrabajadorNotaController extends Controller
                 return response(['No puede modificar esta acta'], 403);
             }
         }
-
-
 
 
         $curso = $this->compararNumeroAlumnos($curso);
@@ -304,7 +302,7 @@ class TrabajadorNotaController extends Controller
         //
     }
 
-    public function repairSecciones(CursoProgramado  $curso)
+    public function repairSecciones(CursoProgramado $curso)
     {
         // $curso = CursoProgramado::find($curso);
         $alumnos = Rendimiento::select('Alumno')->where([
