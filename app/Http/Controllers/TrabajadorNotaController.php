@@ -55,11 +55,8 @@ class TrabajadorNotaController extends Controller
                     $curso->notas = Nota::with('formula.cursoprogramado')
                         ->whereIn('formula_id', Formula::where('curso_programado_id', $curso->CursoProgramado)
                             ->lists('id'))->get()->take(10)->chunk($curso->variables->count() > 0 ? $curso->variables->count() : 1)
-                    //      ->get()->chunk($curso->variables->count() > 0 ? $curso->variables->count() : 1)
                 ];
             });
-            //JIC
-
             return $cursos;
         }
         $cursos = $trabajador->cursoprogramado(config('settings')->semestre)->get();
