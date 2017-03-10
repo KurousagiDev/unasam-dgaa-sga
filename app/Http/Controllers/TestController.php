@@ -24,4 +24,10 @@ class TestController extends Controller
         $alumnos = Lugar::all();
         return response($alumnos, 200);
     }
+
+
+    public function test2()
+    {
+        return ['dog'];
+    }
 }

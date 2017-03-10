@@ -41,7 +41,7 @@ new Vue({
             this.$http.post('',{
                 item: this.item
             }).then(function (response) {
-                this.semestres.push(this.item);
+                this.%%crudName%%.push(this.item);
                 this.item = {};
                 this.createModal = false;
                 swal("Agregado", response.data.message?response.data.message:"Elemento agregado correctamente", "success");
@@ -66,12 +66,12 @@ new Vue({
              this.$http.patch('/%%crudName%%/' + this.editItemKey,{
                  item: this.item
              }).then(function (response) {
-                 this.semestres.push(response.data.item);
+                 this.%%crudName%%.push(response.data.item);
                  this.item = {};
                  this.editModal = false;
                  this.editItemKey = '';
                  swal("Agregado", response.data.message?response.data.message:"Elemento modificado correctamente", "success");
-                 this.semestres.splice(this.table.rows({selected:true}).toArray()[0][0],1);
+                 this.%%crudName%%.splice(this.table.rows({selected:true}).toArray()[0][0],1);
              }).catch(function (response) {
                  swal("Error", response.data.message, "error");
              });

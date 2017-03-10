@@ -53,7 +53,7 @@ class SemestreController extends Controller
 
         Session::flash('flash_message', 'Semestre added!');
 
-        return redirect('semestres');
+    return redirect('semestres');
     }
 
     /**

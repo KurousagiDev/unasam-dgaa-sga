@@ -45,9 +45,14 @@ class DummyClass extends Controller
         {{validationRules}}
         $requestData = $request->get('item');
         {{fileSnippet}}
-        {{modelName}}::create($requestData);
+        $item = {{modelName}}::create($requestData);
 
-        Session::flash('flash_message', '{{modelName}} added!');
+        if ($request->wantsJson() || $request->ajax()){
+            return response([
+                'message' => 'Recibido correctamente',
+                'item' => $item
+            ], 200);
+        }
 
         return redirect('{{routeGroup}}{{viewName}}');
     }

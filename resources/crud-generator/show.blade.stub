@@ -1,4 +1,4 @@
-@extends('layout.main')
+@extends('layout.principal')
 @section('title')
     <h1 class="page-header text-overflow">Formato de licenciamiento %%crudNameCap%%</h1>
 @endsection

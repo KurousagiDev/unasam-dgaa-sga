@@ -16,7 +16,7 @@ elixir(function (mix) {
             'datatables/buttons/datatables.buttons.js', 'datatables/buttons/buttons.colVIs.js', 'datatables/buttons/buttons.html5.min.js', 'datatables/buttons/buttons.print.js',
             'datatables/buttons/buttons.flash.js', 'datatables/select.js'], 'public/js/plugins/datatables.js')
         .styles(['datatables/datatables.css', 'datatables/datatables.responsive.css', 'datatables/select.css'
-             , 'datatables/buttons/buttons.datatables.css'
+            , 'datatables/buttons/buttons.datatables.css'
         ], 'public/css/plugins/datatables.css');
 
     /**
@@ -41,14 +41,15 @@ elixir(function (mix) {
         .browserify('pages/notas2.js', 'public/js/nota2.js')
         .browserify('pages/ficha_admin.js', 'public/js/ficha_admin.js')
         .browserify('pages/matricula.js', 'public/js/matricula.js')
-        .browserify('pages/matriculacursos.js', 'public/js/pages/matriculacursos.js');
+        .browserify('pages/matriculacursos.js', 'public/js/pages/matriculacursos.js')
+        .browserify('app/maestros/modulo.js', 'public/js/app/maestros/modulo.js');
 
     /**
      * Maestros
-   //  */
+     //  */
 //    mix.browserify('app/maestros/semestres.js', 'public/js/app/maestros/semestres.js');
- //   mix.browserify('app/maestros/lugar.js', 'public/js/app/maestros/lugar.js');
-  //  mix.browserify('app/maestros/cursos.js', 'public/js/app/maestros/cursos.js');
+    //   mix.browserify('app/maestros/lugar.js', 'public/js/app/maestros/lugar.js');
+    //  mix.browserify('app/maestros/cursos.js', 'public/js/app/maestros/cursos.js');
 
     /**
      * Versiones
@@ -57,5 +58,6 @@ elixir(function (mix) {
     mix.version(['js/main.js', 'js/plugins/datatables.js', 'js/pages/matriculacursos.js', 'css/main.css', 'css/plugins/datatables.css',
         'js/ficha.js', 'js/ficha_admin.js', 'js/docente.js', 'js/trabajador.js', 'js/nota.js', 'js/matricula.js', 'js/pages/matriculacursos.js']);
 });
+
 
 

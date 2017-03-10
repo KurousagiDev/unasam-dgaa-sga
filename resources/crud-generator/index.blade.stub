@@ -8,7 +8,7 @@
             <div class="panel panel-primary">
                 <div class="panel-body">
                     <div class="table-responsive" data-target="#table_div" id="table_div">
-                        <datatable :table-data.sync="semestres" api="/api/test" :headers="headers"
+                        <datatable :table-data.sync="%%crudName%%" api="/api/%%crudName%%" :headers="headers"
                                    primary_key="%%primaryKey%%"></datatable>
                     </div>
                 </div>

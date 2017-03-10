@@ -69,6 +69,7 @@ Route::group(['middleware' => ['web','auth:admin']], function () {
     Route::resource('facultad', 'FacultadController');
     Route::resource('escuela', 'EscuelaController');
     Route::resource('cursos', 'Maestros\CursoController');
+    Route::resource('modulo', 'Maestros\ModuloController');
 });
 
 Route::group(['middleware' => ['web','auth:admin,docente']], function () {

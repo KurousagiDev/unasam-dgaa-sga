@@ -7,3 +7,5 @@
  */
 Route::resource('lugar', 'Maestros\LugarController');
 Route::resource('cursos', 'Api\Maestros\CursoController');
+
+Route::resource('modulo', 'Api\Maestros\ModuloController');

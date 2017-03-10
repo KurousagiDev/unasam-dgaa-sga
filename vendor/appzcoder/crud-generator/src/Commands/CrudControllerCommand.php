@@ -12,7 +12,7 @@ class CrudControllerCommand extends GeneratorCommand
      * @var string
      */
     protected $signature = 'crud:controller
-                            {name : The name of the controller.}
+                            {name : The name of the controler.}
                             {--crud-name= : The name of the Crud.}
                             {--model-name= : The name of the Model.}
                             {--view-path= : The name of the view path.}

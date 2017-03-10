@@ -56,3 +56,10 @@ php artisan crud:generate Lugar --fields="id#integer; Descripcion#string; Activo
 
 
     php artisan crud:generate Curso --fields="id#integer; Descripcion#string; Activo#boolean" --view-path=app --controller-namespace=Maestros  --model-namespace=Models/Maestros --pk=Lugar --validations="Lugar#required;Descripcion#required;Activo#required"
+
+
+php artisan crud:generate Modulo --fields="nombre#string; codigo#string" --view-path="app/maestros" --validations="codigo#required; nombre#required" --model-namespace="Maestros" --controller-namespace="Maestros"
+
+
+php artisan crud:generate TipoResolucion --fields="nombre#string; codigo#string; modulo_id#integer#unsigned" --view-path="app" --validations="codigo#required; nombre#required; modulo_id#required|numeric" --foreign-keys="modulo_id#id#modulos#noaction" --model-namespace="Maestros/Tipos" --controller-namespace="Maestros/Tipos" --view-path="app/maestros/tipos"
+

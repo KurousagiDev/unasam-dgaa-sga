@@ -16,5 +16,9 @@
   <component name="ProjectPlainTextFileTypeManager">
     <file url="file://$PROJECT_DIR$/resources/crud-generator/controller.stub" />
     <file url="file://$PROJECT_DIR$/resources/crud-generator/lang.stub" />
+    <file url="file://$PROJECT_DIR$/resources/crud-generator/script.stub" />
+    <file url="file://$PROJECT_DIR$/resources/crud-generator_old/controller.stub" />
+    <file url="file://$PROJECT_DIR$/vendor/appzcoder/crud-generator/src/stubs/lang.stub" />
+    <file url="file://$PROJECT_DIR$/vendor/appzcoder/crud-generator/src/stubs/script.stub" />
   </component>
 </project>

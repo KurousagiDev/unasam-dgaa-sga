@@ -16,15 +16,16 @@
     </div>
     <hr>
     <div class="col-md-10 col-md-offset-1">
-        <div class="panel">
+        <div class="panel panel-bordered-primary">
             <div class="panel-body">
                 <div class="row">
-                    {!! Form::open(['url' => '/%%routeGroup%%%%viewName%%', 'class' => 'form-horizontal']) !!}
+                    {!! Form::open(['url' => '/%%routeGroup%%%%viewName%%']) !!}
+
                     %%formFieldsHtml%%
 
                     <div class="form-group">
-                        <div class="col-sm-offset-3 col-sm-3">
-                            {!! Form::submit('Guardar', ['class' => 'btn btn-primary btn-labeled fa fa-save form-control']) !!}
+                        <div class="col-md-4">
+                            {!! Form::button('Guardar', ['type' => 'submit', 'class' => 'btn btn-primary btn-labeled fa fa-save form-control']) !!}
                         </div>
                     </div>
                     {!! Form::close() !!}
