@@ -79,9 +79,6 @@
         <span class="menu-title">Horarios</span>
     </a>
 </li>
-{{--Curricula--}}
-@include('layout.sidebar._sidebar_item', ['id' => 'plan_index', 'url' => route('escuela.plancurricular.index', user()->escuela), 'text' => 'Plan curricular', 'is_title' => false])
-
 
 {{--}}
 <li>
@@ -118,3 +115,8 @@
         </li>
     </ul>
 </li>
+
+{{--Curricula--}}
+@include('layout.sidebar._sidebar_item', ['id' => 'plan_index', 'url' => route('escuela.plancurricular.index',
+user()->escuela), 'icon' => 'fa fa-file-pdf', 'text' => 'Plan curricular', 'is_title' => true])
+
