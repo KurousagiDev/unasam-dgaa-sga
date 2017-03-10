@@ -25,6 +25,7 @@ class PlanCurricularController extends Controller
     {
         $planes = Curricula::where('Escuela', $escuela->getId())->orderBy('Curricula', 'Desc')->get();
         $escuelas = user()->escuelas;
+        dd($escuelas);
         return view('pages.plancurricular.index', compact('escuela', 'planes', 'semestres', 'escuelas', 'semestre'));
 
     }
