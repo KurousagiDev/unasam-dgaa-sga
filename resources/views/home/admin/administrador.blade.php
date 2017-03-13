@@ -26,5 +26,5 @@
 </div>
 
 <div class="row">
-    @include('home.widgets._widget_mainlink', ['size' => 4, 'bg' => 'info', 'icon' => 'fa-file', 'text' => 'Resoluciones', 'a' => route('resolucion')])
+    @include('home.widgets._widget_mainlink', ['size' => 4, 'bg' => 'info', 'icon' => 'fa-file', 'text' => 'Resoluciones', 'a' => '/resolucion'])
 </div>
