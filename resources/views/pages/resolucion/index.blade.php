@@ -42,7 +42,7 @@
                         <select name="motivo" id="motivo" class="form-control">
                             <option value="reincorporacion">Reincorporación</option>
                             <option value="reserva">Reserva</option>
-                            <option value="reincorporacion">Reincorporación</option>
+                            <option value="reincorporacion">Retiro</option>
                         </select>
                     </div>
                     <div class="col-md-8">
