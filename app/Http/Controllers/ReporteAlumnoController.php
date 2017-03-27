@@ -191,6 +191,7 @@ class ReporteAlumnoController extends Controller
         $semestre_index = '';
         if (!is_null($cursos)) {
             foreach ($cursos as $key => $curso) {
+                $totalCreditosSemestreAprobados = 0;
                 $contador++;
                 $totalPromedio += $curso->numerocreditos * $curso->promedio;
                 $totalCreditos += $curso->numerocreditos;

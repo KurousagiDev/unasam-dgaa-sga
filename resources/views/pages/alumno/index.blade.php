@@ -64,7 +64,7 @@
                                     <td>{{$resultado->escuela->nombre}}</td>
                                     <td>{{$resultado->Activo?'Sí':'No'}}</td>
                                     <td>
-                                        <a href="{{route('nivelacion.alumno.matricula.create', [$resultado->alumno])}}"
+                                        <a href="{{route('alumno.reportes', [$resultado->alumno])}}"
                                            class="btn btn-xs btn-success">Seleccionar</a>
                                     </td>
                                 </tr>
