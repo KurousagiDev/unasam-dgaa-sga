@@ -217,7 +217,7 @@ class ReporteAlumnoController extends Controller
                     $totalCreditosSemestre = $curso->numerocreditos;
                     $totalCreditosSemestreAprobados = 0;
                     if ($curso->promedio >= 11) {
-                        $totalCreditosSemestreAprobados += $curso->numerocreditos;
+                        $totalCreditosSemestreAprobados = $curso->numerocreditos;
                     }
                 } else {
                     $totalCreditosSemestre += $curso->numerocreditos;
