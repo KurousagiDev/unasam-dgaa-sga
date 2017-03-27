@@ -34,6 +34,7 @@ class CheckIfEncuestaLlena
         }//
 
         if (guard() == 'alumno') {
+            /*
             $suma = DB::connection('sqlsrv')->select("SELECT SUM(CASE WHEN C.TipoCurso ='O' THEN C.NumeroCreditos END) AS 'obligatorios',
 SUM(CASE WHEN C.TipoCurso ='E' THEN C.NumeroCreditos END) AS 'electivos' FROM Curso C
                         INNER JOIN Rendimiento R ON C.Curso = R.Curso AND C.Escuela = R.Escuela AND C.Curricula = R.Curricula
@@ -43,12 +44,13 @@ SUM(CASE WHEN C.TipoCurso ='E' THEN C.NumeroCreditos END) AS 'electivos' FROM Cu
 
             $alumno = Alumno::where('alumno', user()->getId())->first();
             $curricula = Curricula::where('Escuela', $alumno->Escuela)->where('Curricula', $alumno->Curricula)->first();
-           // dd($curricula);
-            //dd($alumno->escuela->curricula(true)->first()->CreditosMinimosObligatorios);
             if ($suma->obligatorios >= $curricula->CreditosMinimosObligatorios && $suma->electivos >= $curricula->CreditosMinimosElectivos) {
                 if (Encuesta::where('user', user()->getId())->get()->isEmpty()) {
                     return redirect(route('encuesta.index'));
                 }
+            }*/
+            if (Encuesta::where('user', user()->getId())->get()->isEmpty()) {
+                return redirect(route('encuesta.index'));
             }
         }
         return $next($request);
