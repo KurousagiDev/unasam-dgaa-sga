@@ -32,7 +32,7 @@ class FormulaController extends Controller
     {
         $cursos = user()->cursoprogramado(config('settings')->semestre)->get();
         $semestres = user()->cursoprogramado()->select('Semestre')->orderBy('Semestre', 'desc')->distinct()->get()->lists('Semestre');
-        if ($request->ajax()) {
+        if ($request->ajax() || $request->wantsJson()) {
             $cursos = user()->cursoprogramado(config('settings')->semestre)->get();
             $semestres = user()->cursoprogramado()->select('Semestre')->orderBy('Semestre', 'desc')->distinct()->get()->lists('Semestre');
             $cursos->map(function ($curso, $key) {
