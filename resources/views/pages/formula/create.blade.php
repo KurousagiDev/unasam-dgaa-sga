@@ -352,7 +352,7 @@
                 },
                 showCursos: function (semestre) {
 
-                    this.$http.get('/silabo', {
+                    this.$http.get('/formula', {
                         semestre: semestre
                     }).then(function (response) {
                         console.log(response.data);
