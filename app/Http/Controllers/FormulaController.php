@@ -56,6 +56,7 @@ class FormulaController extends Controller
                 });
                 return $curso;
             });
+            return $cursos;
         }
         $cursos->map(function ($curso, $key) {
             $curso->escuela_id = $curso->Escuela;
@@ -175,9 +176,9 @@ class FormulaController extends Controller
     public function edit($id)
     {
         $curso = CursoProgramado::findOrFail($id);
-        if(guard()=='docente'){
-            if($curso->TrabajadorTeoria != user()->getId()){
-                return response('No puede acceder',403);
+        if (guard() == 'docente') {
+            if ($curso->TrabajadorTeoria != user()->getId()) {
+                return response('No puede acceder', 403);
             }
         }
         if ($curso->Semestre != config('settings')->semestre) {
@@ -226,9 +227,9 @@ class FormulaController extends Controller
     {
         $variable = $request->get('variable');
         $curso = CursoProgramado::findOrFail($id);
-        if(guard()=='docente'){
-            if($curso->TrabajadorTeoria != user()->getId()){
-                return response('No puede acceder',403);
+        if (guard() == 'docente') {
+            if ($curso->TrabajadorTeoria != user()->getId()) {
+                return response('No puede acceder', 403);
             }
         }
         $alumnos = Rendimiento::select('Alumno')->where([
