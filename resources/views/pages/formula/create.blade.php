@@ -352,7 +352,7 @@
                 },
                 showCursos: function (semestre) {
 
-                    this.$http.get('/formula', {
+                    this.$http.get('/formula/create', {
                         semestre: semestre
                     }).then(function (response) {
                         console.log(response.data);
