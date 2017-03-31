@@ -83,13 +83,13 @@ class CargaController extends Controller
                 ], 200);
             }
             if ($request->get('ajax') == 'cursos') {
-                dd('>_<');
+
                 $cursos = Curso::activos()->select('Curso.DepartamentoAcademico', 'Curso.Nombre', 'Curso.Curso', 'Curso.Ciclo',
                     'Curso.Escuela', 'Curso.Curricula', 'Curso.HorasTeoria', 'Curso.HorasPractica', 'Curso.NumeroCreditos')
                     ->where('antiguo', 0)
                     ->where('Curso.Ciclo', '!=', 'II')
                     ->where('DepartamentoAcademico', $departamento->id)->get();
-
+                dd('>_<');
                 $cursos->map(function ($curso) {
                     $curso->Nombre = $curso->Nombre;
                     $curso->escuela;
