@@ -164,11 +164,12 @@ class CargaController extends Controller
         ]);
         $exceptions = collect();
         foreach ($request->get('cursos') as $curso) {
-            try {
-                if ($curso['docentes']) {
-                    $teorias = 1;
-                    $practicas = 1;
-                    foreach ($curso['docentes'] as $docente) {
+
+            if ($curso['docentes']) {
+                $teorias = 1;
+                $practicas = 1;
+                foreach ($curso['docentes'] as $docente) {
+                    try {
                         if ($docente['teoria_confirmada']) {
                             $curso = CursoProgramado::where('Escuela', sprintf('%02d', $docente['escuela_id']))->where('Curricula', $docente['curricula'])
                                 ->where('Curso', $docente['curso'])->where('Seccion', $docente['seccion'])->where('Semestre', '2017-1')
@@ -217,11 +218,12 @@ class CargaController extends Controller
                                 $practicas++;
                             }
                         }
+                    } catch (Exception $e) {
+                        $exceptions->push($e);
                     }
                 }
-            } catch (Exception $e) {
-                $exceptions->push($e);
             }
+
         }
 
         return $exceptions;
