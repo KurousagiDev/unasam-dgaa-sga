@@ -219,9 +219,7 @@ class CargaController extends Controller
                     }
                 }
             } catch (Exception $e) {
-                if (user()->administrador()) {
-                    dd($e);
-                }
+
             }
         }
     }
