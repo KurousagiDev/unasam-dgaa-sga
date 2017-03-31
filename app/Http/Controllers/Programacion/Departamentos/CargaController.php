@@ -88,7 +88,7 @@ class CargaController extends Controller
                     'Curso.Escuela', 'Curso.Curricula', 'Curso.HorasTeoria', 'Curso.HorasPractica', 'Curso.NumeroCreditos')
                     ->where('antiguo', 0)
                     ->where('Curso.Ciclo', '!=', 'II')
-                    ->where('DepartamentoAcademico', $departamento->id)->toSql();
+                    ->where('DepartamentoAcademico', $departamento->id)->get();
                 dd($cursos);
                 $cursos->map(function ($curso) {
                     $curso->Nombre = $curso->Nombre;
