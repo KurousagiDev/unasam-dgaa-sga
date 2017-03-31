@@ -70,10 +70,6 @@ class CargaController extends Controller
         if ($request->has('ajax')) {
             if ($request->get('ajax') == 'docentes') {
 
-                if ($departamento->id == '38') {
-                    $departamento = DepartamentoAcademico::findOrFail('57');
-                }
-
                 $docentes = $departamento->trabajadores()->select('Trabajador', 'NombreCompleto')->get();
 
                 if (user()->administrador()) {
@@ -92,6 +88,7 @@ class CargaController extends Controller
                     ->where('antiguo', 0)
                     ->where('Curso.Ciclo', '!=', 'II')
                     ->where('DepartamentoAcademico', $departamento->id)->get();
+                dd($cursos);
                 $cursos->map(function ($curso) {
                     $curso->Nombre = $curso->Nombre;
                     $curso->escuela;
