@@ -226,7 +226,7 @@ class CargaController extends Controller
 
         }
 
-        return $exceptions;
+       // return $exceptions;
     }
 
     /**
