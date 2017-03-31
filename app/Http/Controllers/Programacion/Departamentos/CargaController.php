@@ -64,7 +64,7 @@ class CargaController extends Controller
         if (!user()->departamentos->contains('id', $departamento->id)) {
             return back();
         }
-        //dd($departamento);
+        dd($departamento);
 
 
         if ($request->has('ajax')) {
