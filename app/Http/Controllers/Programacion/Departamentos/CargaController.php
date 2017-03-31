@@ -162,6 +162,7 @@ class CargaController extends Controller
         DB::connection('sqlsrv')->delete('EXEC kw_eliminar_carga_departamento ?,?', [
             '2017-1', $departamento
         ]);
+        $exceptions = collect();
         foreach ($request->get('cursos') as $curso) {
             try {
                 if ($curso['docentes']) {
@@ -219,9 +220,11 @@ class CargaController extends Controller
                     }
                 }
             } catch (Exception $e) {
-
+                $exceptions->push($e);
             }
         }
+
+        return $exceptions;
     }
 
     /**
