@@ -250,9 +250,13 @@
             ready: function () {
                 var cursos = $("#cursos");
                 this.cursos = JSON.parse(cursos.val());
+
+                this.validado = $("#validado").val() == 1;
+
                 this.boleta_matricula = JSON.parse($("#boleta_matricula").val());
                 this.boletas_creditos = JSON.parse($("#boletas_creditos").val());
-                this.validado = $("#validado").val() == 1;
+
+
                 cursos.remove();
             },
             methods: {
