@@ -253,9 +253,13 @@
 
                 this.validado = $("#validado").val() == 1;
 
-                this.boleta_matricula = JSON.parse($("#boleta_matricula").val());
-                this.boletas_creditos = JSON.parse($("#boletas_creditos").val());
-
+                try {
+                    this.boleta_matricula = JSON.parse($("#boleta_matricula").val());
+                    this.boletas_creditos = JSON.parse($("#boletas_creditos").val());
+                }
+                catch (e){
+                    console.log(e);
+                }
 
                 cursos.remove();
             },
