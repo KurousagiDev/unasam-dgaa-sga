@@ -89,7 +89,7 @@ class MatriculaController extends Controller
         $ciclo_maximo = Semestre::select('Semestre')->where('Semestre', '>=', $semestreoriginalEstudiante)
             ->where('Semestre', 'NOT LIKE', '%-0')->where('Semestre', '<', '2017-0')->where('Activo', 1)->distinct()->count();
 
-        $boleta_matricula = Boleta::where('alumno', $alumno->getId())->where('semestre', '2017-0')->where('tipo', 'M')->first();
+        $boleta_matricula = Boleta::where('alumno', $alumno->getId())->where('semestre', '2017-0')->where('tipo', 'M')->first()?:[];
         $boletas_creditos = Boleta::where('alumno', $alumno->getId())->where('semestre', '2017-0')->where('tipo', 'C')->get();
 
         if ($alumno->matricula_especial) {
