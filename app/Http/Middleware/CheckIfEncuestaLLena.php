@@ -34,7 +34,7 @@ class CheckIfEncuestaLlena
         }//
 
         if (guard() == 'alumno') {
-            return $next($request);
+         //   return $next($request);
 
             /*
             $suma = DB::connection('sqlsrv')->select("SELECT SUM(CASE WHEN C.TipoCurso ='O' THEN C.NumeroCreditos END) AS 'obligatorios',
