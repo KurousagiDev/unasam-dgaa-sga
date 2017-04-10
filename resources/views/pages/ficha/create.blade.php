@@ -124,5 +124,6 @@
 @endsection
 @section('js')
     <script src="{{asset('js/plugins/wizard_components.js')}}"></script>
+    <script src="https://unpkg.com/vue-validator@3.0.0-alpha.2/dist/vue-validator.min.js"></script>
     <script src="{{elixir('js/ficha.js')}}"></script>
 @endsection
