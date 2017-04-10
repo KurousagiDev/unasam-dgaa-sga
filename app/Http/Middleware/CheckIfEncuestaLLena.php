@@ -21,7 +21,7 @@ class CheckIfEncuestaLlena
     public function handle($request, Closure $next)
     {
         if (guard() == 'docente') {
-            return $next($request);
+          //  return $next($request);
             if (Encuesta::where('user', user()->Trabajador)->get()->isEmpty()) {
                 return redirect(route('encuesta.index'));
             }
