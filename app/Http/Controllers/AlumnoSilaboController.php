@@ -16,7 +16,7 @@ class AlumnoSilaboController extends Controller
      * @param Alumno $alumno
      * @return \Illuminate\Http\Response
      */
-    public function index(Alumno $alumno)
+    public function index(Alumno $alumno, Requests\MatriculaRequest $request)
     {
         $semestres = $alumno->rendimientosSinCurricula()->where('TipoAprobado', 'M')
             ->select('Semestre', 'Escuela', 'Curricula', 'Curso', 'Seccion', 'Grupo')->orderBy('Semestre', 'ASC')->get();
