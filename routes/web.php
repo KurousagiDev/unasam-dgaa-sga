@@ -60,7 +60,6 @@ Route::group(['middleware' => ['administrador']], function () {
  * Trabajadores.
  */
 
-
 Route::group(['middleware' => ['web', 'auth:admin,docente']], function () {
     Route::resource('trabajador', 'TrabajadorController');
 });
@@ -121,7 +120,6 @@ Route::delete('semestres', 'Maestros\SemestreController@delete');
 Route::resource('semestres', 'Maestros\SemestreController');
 
 Route::group(['middleware' => ['web', 'auth:admin']], function () {
-
     Route::get('test', 'TestController@test');
     Route::get('api/test', 'TestController@api');
 });
