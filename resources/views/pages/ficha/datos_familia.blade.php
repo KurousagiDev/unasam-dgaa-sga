@@ -1,4 +1,4 @@
-<validator name="datos-familia-validator">
+    <validator name="datos-familia-validator">
     <div class="row">
         <h3>Datos Generales de la familia</h3>
     </div>
