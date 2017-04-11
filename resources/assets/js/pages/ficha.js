@@ -165,7 +165,8 @@ new Vue({
                 lugar_atencion: '',
                 gastos_tratamiento: ''
             }]
-        }
+        },
+        ficha: {}
     },
     methods: {
         datepicker: function (field) {
