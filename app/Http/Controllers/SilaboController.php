@@ -46,6 +46,7 @@ class SilaboController extends Controller
                     $curso->curso = trim($curso->Curso),
                     $curso->datoscurso->Nombre =  utf8_encode($curso->datoscurso->Nombre),
                     $curso->datoscurso->nombre_equipo_especializado =  utf8_encode($curso->datoscurso->nombre_equipo_especializado),
+                    $curso->curso_programado_id = $curso->CursoProgramado,
 
                     $curso->datoscurso->Mascara =  utf8_encode($curso->datoscurso->Mascara),
                     $curso->docente = $curso->Trabajador,

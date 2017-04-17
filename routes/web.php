@@ -129,3 +129,5 @@ Route::get('reportes', 'ReporteController@index');
 Route::get('desaprobados/general', 'ReporteController@desaprobadosGeneral');
 
 Route::get('test2', 'TestController@test2');
+
+Route::get('/prueba/ambiente', 'Prueba\AmbienteController@index');

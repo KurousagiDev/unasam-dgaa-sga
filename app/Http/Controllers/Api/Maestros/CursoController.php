@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Api\Maestros;
 
 use App\Curso;
 use App\CursoProgramado;
+use App\CursoProgramadoGrupo;
 use App\Http\Requests;
 use App\Http\Controllers\Controller;
 
@@ -25,7 +26,7 @@ class CursoController extends Controller
         if ($request->has('criterio')) {
             $criterio = $request->get('criterio');
             $cursos = CursoProgramado::programados()->where('Curso.Nombre', 'LIKE', '%' . $criterio . '%')
-                ->orWhere('Curso.Curso', 'LIKE', '%' . $criterio . '%')->orderBy('Semestre','Desc')->get();
+                ->orWhere('Curso.Curso', 'LIKE', '%' . $criterio . '%')->orderBy('Semestre', 'Desc')->get();
         }
 
 
@@ -75,14 +76,26 @@ class CursoController extends Controller
      * @param \Illuminate\Http\Request $request
      * @return \Illuminate\View\View
      */
-    public function show(Request $request, $lugar)
+    public function show(Request $request, $curso)
     {
 
-        $lugar = Curso::findOrFail($lugar);
+        $curso = Curso::select('Escuela', 'Curricula', 'Curso', 'Nombre', 'NumeroCreditos', 'HorasTeoria', 'HorasPractica', 'Ciclo', 'TipoCurso')
+            ->where('Curso', $curso)->where('Escuela', $request->get('escuela'))->where('Curricula', $request->get('curricula'))
+            ->first();
+
+        $curso->Nombre = utf8_encode($curso->Nombre);
+        $curso->seccion = CursoProgramado::where('Semestre', $request->get('semestre'))->where('Curso', $curso->Curso)
+            ->where('Escuela', $curso->Escuela)->where('Curricula', $curso->Curricula)->where('Seccion', $request->get('seccion'))
+            ->first();
+
+        $curso->seccion->grupos = CursoProgramadoGrupo::where('Semestre', '2017-1')->where('Curso', $curso->Curso)
+            ->where('Escuela', $curso->Escuela)->where('Curricula', $curso->Curricula)
+            ->where('Seccion', $request->get('seccion'))->get();
+
         if ($request->wantsJson() || $request->ajax()) {
             return response([
                 'message' => 'Recibido correctamente',
-                'item' => $lugar
+                'item' => $curso
             ], 200);
         }
 

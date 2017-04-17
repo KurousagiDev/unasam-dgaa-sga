@@ -25,7 +25,6 @@
                         {{--Datos generales--}}
                         <div id="datos-generales" class="tab-pane active in">
                             <h3>Estudiante</h3>
-
                             <div class="col-md-4">
                                 <div class="form-group">
                                     <label for="apellido_paterno" class="control-label">Apellido paterno</label>

@@ -22,7 +22,7 @@
                         <tr>
                             <th>S.No</th>
                             <th>ID</th>
-                            <th>Descripción</th>
+                            <th width="50%">Descripción</th>
                             <th>Código</th>
                             <th>Actions</th>
                         </tr>

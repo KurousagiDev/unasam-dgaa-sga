@@ -107,6 +107,9 @@
                                         <button class="btn btn-xs btn-default btn-hover-primary btn-icon fa fa-plus mar-no"
                                                 @click.prevent="agregarSeccion(curso.docentes, curso)">
                                         </button>
+                                        <button class="btn btn-xs btn-default btn-hover-primary btn-icon fa fa-plus mar-no"
+                                                @click.prevent="eliminarSeccion(curso.docentes, curso)">
+                                        </button>
                                     </td>
                                 </tr>
                                 </tbody>
@@ -331,6 +334,9 @@
                     this.docentes_agregar = docentes;
                     this.curso = curso;
                     this.agregandoNuevo = true;
+                },
+                eliminarSeccion: function (docentes, curso) {
+
                 },
                 guardarDocente: function () {
                     this.docentes_agregar.push({

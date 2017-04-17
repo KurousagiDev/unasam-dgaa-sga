@@ -44,6 +44,7 @@ class BoletaController extends Controller
         if ($request->has('delete')) {
             return ['correcto'];
         }
+
         Boleta::create([
             'alumno' => $request->get('alumno'),
             'semestre' => '2017-0',
