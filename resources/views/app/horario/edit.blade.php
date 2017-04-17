@@ -134,15 +134,20 @@
                                 <h4>Secciones</h4>
                             </div>
                             <div class="col-md-12">
-                                <a class="btn btn-xs btn-default btn-active-mint" href="#">@{{ horario.curso.seccion.Seccion }}</a>
+                                <a class="btn btn-xs btn-default btn-active-mint"
+                                   href="#">@{{ horario.curso.seccion.Seccion }}</a>
                             </div>
-                            <h5>Grupos</h5>
+                            <div class="col-md-12">
+                                <h5>Grupos</h5>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-3"
+                                     v-for="grupo in horario.curso.seccion.grupos">
+                                    <a class="btn btn-xs btn-default btn-active-danger" href="#">
+                                        @{{ grupo.Seccion }} - @{{ grupo.Grupo }}</a>
+                                </div>
+                            </div>
 
-                            <div class="col-md-3"
-                                 v-for="grupo in horario.curso.seccion.grupos">
-                                <a class="btn btn-xs btn-default btn-active-danger" href="#">
-                                    @{{ grupo.Seccion }} - @{{ grupo.Grupo }}</a>
-                            </div>
                         </div>
                     </div>
                 </div>
