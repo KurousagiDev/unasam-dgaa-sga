@@ -87,7 +87,7 @@ class PreMatriculaController extends Controller
     public function create (Alumno $alumno, MatriculaRequest $request)
     {
 
-        $semestre = '2017-0';
+        $semestre = '2017-1';
 
         $cursos = collect(DB::connection('sqlsrv')->select('EXEC kw_cursos_faltantes ?,?,?,?,?,?,?', [
             $alumno->getId(), $alumno->Escuela, $alumno->Curricula, $semestre, 'E', 'A', 'Z'
@@ -102,7 +102,7 @@ class PreMatriculaController extends Controller
             $curso->rendimiento = $rendimiento ? $rendimiento->Rendimiento : 0;
             $curso->seccion = $rendimiento ? $rendimiento->Seccion . '-' . $rendimiento->grupo : '1-1';
             $curso->veces = $alumno->rendimientosSinCurricula()->where('Promedio', '<', '11')
-                ->where('Curso', $curso->curso)->where('Semestre', '>=', '2015-1')->where('Semestre', '<', '2017-0')
+                ->where('Curso', $curso->curso)->where('Semestre', '>=', '2015-1')->where('Semestre', '<', '2017-1')
                 ->count();
 
             if ($curso->veces >= 3) {
