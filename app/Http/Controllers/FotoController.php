@@ -78,6 +78,9 @@ class FotoController extends Controller
      */
     public function update(Request $request, Foto $foto)
     {
+
+        return;
+
         if ($request->get('foto')['alumno_id'] != $foto->alumno_id) {
             return;
         }

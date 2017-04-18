@@ -164,7 +164,7 @@ class AlumnoController extends Controller
 
     public function savePhoto(Alumno $alumno, Request $request)
     {
-
+return;
         Storage::disk('fotos')->put($alumno->alumno . '.jpg', File::get($request->file('foto')));
         Session::put('message', 'Foto subida');
         Foto::updateOrCreate(['alumno_id' => $alumno->alumno, 'semestre' => config('settings')->semestre], [
