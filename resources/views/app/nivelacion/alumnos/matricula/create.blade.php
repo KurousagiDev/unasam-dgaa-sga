@@ -222,7 +222,7 @@
                     <a target="_blank" class="btn btn-mint btn-labeled fa fa-rebel hidden-print mar-all"
                        href="{{route('alumno.rci.show',$alumno)}}">RCI</a>
                     <a target="_blank" class="btn btn-mint btn-labeled fa fa-angellist hidden-print"
-                       href="{{route('nivelacion.alumno.matricula.show',[$alumno, '2017-0'])}}">Ficha de
+                       href="{{route('alumno.matricula.show',[$alumno, '2017-1'])}}">Ficha de
                         Matricula</a>
                     <hr>
                 </div>
