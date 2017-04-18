@@ -10,7 +10,6 @@
 {{--Contenido--}}
 @section('content')
     <div class="row" id="app">
-        @if (guard()=='admin')
             <div class="col-md-8">
                 <div class="panel panel-{{$alumno->Activo?'bordered-primary':'danger panel-overlay-wrap'}} ">
                     @unless ($alumno->Activo)
@@ -130,7 +129,6 @@
                     </div>
                 </div>
             </div>
-        @endif
         <div class="col-md-4">
             <div class="panel panel-bordered-primary">
                 <div class="panel-heading">
