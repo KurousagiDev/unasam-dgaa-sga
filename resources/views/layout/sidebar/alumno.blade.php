@@ -64,9 +64,9 @@
 <li class="list-header">Procesos</li>
 {{--Matricula--}}
 <li>
-    <a href="{{route('nivelacion.alumno.matricula.create', user())}}">
+    <a href="{{route('alumno.prematricula.create', user())}}">
         <i class="fa fa-newspaper-o"></i>
-        <span class="menu-title">Matrícula 2017-0</span>
+        <span class="menu-title">Prematrícula 2017-1</span>
     </a>
 </li>
 

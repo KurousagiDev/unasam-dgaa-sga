@@ -1,5 +1,5 @@
 <div class="row">
-    <div class="panel">
+    {{--}}<div class="panel">
         <div class="panel-body">
             <div class="jumbotron text-main">
                 <h2>COMUNICADO OGE:</h2>
@@ -25,7 +25,7 @@
             </div>
 
         </div>
-    </div>
+    </div>--}}
 </div>
 <div class="row">
     <div class="col-md-4">
@@ -73,8 +73,8 @@
     <div class="col-md-5">
         <div class="row">
             @include('home.widgets._widget_mainlink', ['size' => 12, 'bg' => 'purple', 'icon' => 'fa-edit',
-            'text' => 'Matrícula ciclo de nivelación 2017-0',
-            'a' => route('nivelacion.alumno.matricula.create', user())])
+            'text' => 'Prematrícula 2017-1',
+            'a' => route('alumno.prematricula.create', user())])
         </div>
         <div class="row">
             @include('home.widgets._widget_mainlink', ['size' => 12, 'bg' => 'mint', 'icon' => 'fa-file',
