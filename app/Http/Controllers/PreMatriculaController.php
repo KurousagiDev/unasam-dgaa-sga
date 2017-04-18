@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Boleta;
 use App\DetallePreMatricula;
 use App\PreMatricula;
 use App\Curso;
