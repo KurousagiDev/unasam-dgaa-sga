@@ -6,8 +6,10 @@ use App\DetallePreMatricula;
 use App\PreMatricula;
 use App\Curso;
 use App\Http\Requests\MatriculaRequest;
+use App\Rendimiento;
 use Illuminate\Http\Request;
 use DB;
+use Pdf;
 use App\Alumno;
 
 use App\Http\Requests;
