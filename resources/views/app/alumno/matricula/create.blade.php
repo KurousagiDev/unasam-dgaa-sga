@@ -114,7 +114,6 @@
                                                         Quitar
                                                     </button>
                                                     <button v-else @click.prevent="agregaMatricula(curso)"
-                                                            v-if="!cursosMatriculados"
                                                             class="btn btn-success btn-xs">
                                                         Inscribirse
                                                     </button>
