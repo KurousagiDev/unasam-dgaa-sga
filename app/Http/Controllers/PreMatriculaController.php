@@ -5,7 +5,7 @@ namespace App\Http\Controllers;
 use App\DetallePreMatricula;
 use App\PreMatricula;
 use App\Curso;
-use App\Http\Requests\PreMatriculaRequest;
+use App\Http\Requests\MatriculaRequest;
 use Illuminate\Http\Request;
 use DB;
 use App\Alumno;
@@ -33,8 +33,8 @@ class PreMatriculaController extends Controller
      *
      * @return \Illuminate\Http\Response
      */
-    public function create(Alumno $alumno, PreMatriculaRequest $request)
-    {
+    public function create2(Alumno $alumno, PreMatriculaRequest $request)
+    {/*
         $promedios = $promedios = DB::connection('sqlsrv')->select("exec spIT_CAPromedioAnteriorNuevisimo ?,?,?,?", [
             $alumno->alumno, $alumno->Escuela, $alumno->Curricula, config('settings')->semestre
         ])[0];
@@ -76,6 +76,73 @@ class PreMatriculaController extends Controller
 
 
         return view('pages.prematricula.create', compact('cursos_pendientes', 'cursos_actuales', 'promedios', 'alumno'));
+*/
+
+    }
+
+    public function create (Alumno $alumno, MatriculaRequest $request)
+    {
+
+        $semestre = '2017-0';
+
+        $cursos = collect(DB::connection('sqlsrv')->select('EXEC kw_cursos_faltantes ?,?,?,?,?,?,?', [
+            $alumno->getId(), $alumno->Escuela, $alumno->Curricula, $semestre, 'E', 'A', 'Z'
+        ]));
+        $cursos->map(function ($curso) use ($semestre, $alumno) {
+            $curso->nombre = utf8_encode($curso->nombre);
+            $curso->nombrecompleto = utf8_encode($curso->nombrecompleto);
+            $curso->nombreescuela = utf8_encode($curso->nombreescuela);
+            $curso->correlativo = utf8_encode($curso->correlativo);
+            $rendimiento = Rendimiento::where('Alumno', $curso->alumno)->where('Semestre', $semestre)
+                ->where('Curso', $curso->curso)->first();
+            $curso->rendimiento = $rendimiento ? $rendimiento->Rendimiento : 0;
+            $curso->seccion = $rendimiento ? $rendimiento->Seccion . '-' . $rendimiento->grupo : '1-1';
+            $curso->veces = $alumno->rendimientosSinCurricula()->where('Promedio', '<', '11')
+                ->where('Curso', $curso->curso)->where('Semestre', '>=', '2015-1')->where('Semestre', '<', '2017-0')
+                ->count();
+
+            if ($curso->veces >= 3) {
+                $alumno->update([
+                    'Activo' => 0,
+                    'razon_desactivado' => 'Situación académica en proceso de normalización. (' . $curso->veces . ')',
+                    'matricula_especial' => 1
+                ]);
+            }
+
+            $grupo = collect(DB::connection('sqlsrv')->select('EXEC kw_secciones_programadas ?,?,?,?,?,?',
+                [$alumno->Sede, $alumno->Escuela, $alumno->Curricula, $curso->curso, $semestre, 'B']));
+            $grupo->map(function ($grupo) use ($curso, $semestre) {
+                $grupo->matriculados = Rendimiento::where('Escuela', $curso->escuela)->where('Curricula', $curso->curricula)
+                    ->where('Curso', $curso->curso)->where('Semestre', '2017-1')->where('TipoAprobado', 'M')
+                    ->where('Seccion', $grupo->seccion)->where('Grupo', $grupo->grupo)->count();
+                //     $grupo->curso = $curso->nombre;
+                return $grupo;
+            });
+            $curso->grupos = $grupo;
+
+            return $curso;
+        });
+//dd($cursos);
+        $cursos = json_encode($cursos);
+//dd($cursos);
+        $semestreoriginalEstudiante = $alumno->rendimientosSinCurriculaSinSemestre()->select('Semestre', 'Alumno')->where('TipoAprobado', 'M')
+            ->distinct()->orderBy('Semestre', 'ASC')->first();
+
+        $semestreoriginalEstudiante = $semestreoriginalEstudiante->Semestre ?: '2017-1';
+
+        $ciclo_maximo = Semestre::select('Semestre')->where('Semestre', '>=', $semestreoriginalEstudiante)
+            ->where('Semestre', 'NOT LIKE', '%-0')->where('Semestre', '<', '2017-1')->where('Activo', 1)->distinct()->count();
+
+        $boleta_matricula = Boleta::where('alumno', $alumno->getId())->where('semestre', '2017-1')->where('tipo', 'M')->first();
+        $boletas_creditos = Boleta::where('alumno', $alumno->getId())->where('semestre', '2017-1')->where('tipo', 'C')->get();
+
+        if ($alumno->matricula_especial) {
+            return view('app.alumno.matricula.create_alt',
+                compact('cursos', 'alumno', 'ciclo_maximo', 'boleta_matricula', 'boletas_creditos'));
+        }
+
+        return view('app.alumno.matricula.create',
+            compact('cursos', 'alumno', 'ciclo_maximo', 'boleta_matricula', 'boletas_creditos'));
     }
 
     /**
@@ -84,7 +151,7 @@ class PreMatriculaController extends Controller
      * @param  \Illuminate\Http\Request $request
      * @return \Illuminate\Http\Response
      */
-    public function store(PreMatriculaRequest $request, Alumno $alumno)
+    public function store2(PreMatriculaRequest $request, Alumno $alumno)
     {
 
         $prematricula = PreMatricula::where([
@@ -117,6 +184,42 @@ class PreMatriculaController extends Controller
             DetallePreMatricula::create($curso);
         }
 
+    }
+    public function store(Alumno $alumno, MatriculaRequest $request)
+    {
+        if (guard()!='admin'){
+            return 'Matricula cerrada';
+        }
+
+        if ($alumno->matricula_especial) {
+            if ($request->get('veces') < 3) {
+                return response([
+                    'msg' => 'Error'
+                ], 403);
+            }
+        }
+
+        $rendimiento = Rendimiento::create([
+            'Alumno' => $alumno->getId(),
+            'Curso' => $request->get('curso'),
+            'Escuela' => $request->get('escuela'),
+            'Curricula' => $request->get('curricula'),
+            'Seccion' => explode('-', $request->get('seccion'))[0] ?: '1',
+            'Grupo' => explode('-', $request->get('seccion'))[1] ?: '1',
+            'Semestre' => '2017-1',
+            'TipoAprobado' => 'M',
+            'Vez' => $request->get('veces') + 1,
+            'Promedio' => 0,
+            'PromedioAntes' => 0,
+            'UsuarioRegistro' => user()->getId(),
+            'Aplazado' => 'NP',
+            'EsAplazado' => 0,
+            'Observaciones' => 'Preinscripcion 2017-1'
+        ]);
+
+        return response([
+            'rendimiento' => $rendimiento->Rendimiento
+        ], 200);
     }
 
     /**
@@ -172,9 +275,9 @@ class PreMatriculaController extends Controller
      * @param  int $id
      * @return \Illuminate\Http\Response
      */
-    public function destroy($id)
+    public function destroy(Alumno $alumno, $id)
     {
-        //
+        Rendimiento::findOrFail($id)->delete();
     }
 
     /**
