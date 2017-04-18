@@ -46,8 +46,7 @@
                     </div>
                     <hr>
                     <h4 class="text-danger">
-                        Ingreso de notas finalizado. Si no completo con el llenado de su preacta, espere instrucciones
-                        posteriores.
+
                     </h4>
 
                     <div class="col-md-8" v-if="curso">
