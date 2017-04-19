@@ -107,7 +107,7 @@
                         </button>
                         <button type="button" class="next btn btn-purple btn-labeled fa fa-arrow-right">Siguiente
                         </button>
-                        <button type="submit" class="finish btn btn-warning btn-labeled fa fa-save" disabled=""
+                        <button type="submit" v-on:click.prevent="submit()" class="finish btn btn-warning btn-labeled fa fa-save" disabled=""
                                 style="display: none;">
                             Finalizar
                         </button>

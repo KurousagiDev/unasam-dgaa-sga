@@ -116,10 +116,10 @@ class PreMatriculaController extends Controller
             $grupo = collect(DB::connection('sqlsrv')->select('EXEC kw_secciones_programadas ?,?,?,?,?,?',
                 [$alumno->Sede, $alumno->Escuela, $alumno->Curricula, $curso->curso, $semestre, 'B']));
             $grupo->map(function ($grupo) use ($curso, $semestre) {
-                $grupo->matriculados = Rendimiento::where('Escuela', $curso->escuela)->where('Curricula', $curso->curricula)
+             /*   $grupo->matriculados = Rendimiento::where('Escuela', $curso->escuela)->where('Curricula', $curso->curricula)
                     ->where('Curso', $curso->curso)->where('Semestre', '2017-1')->where('TipoAprobado', 'M')
                     ->where('Seccion', $grupo->seccion)->where('Grupo', $grupo->grupo)->count();
-                //     $grupo->curso = $curso->nombre;
+                //     $grupo->curso = $curso->nombre;*/
                 return $grupo;
             });
             $curso->grupos = $grupo;

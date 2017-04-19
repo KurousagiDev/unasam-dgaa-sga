@@ -65,7 +65,9 @@
                                     <td>{{$resultado->Activo?'Sí':'No'}}</td>
                                     <td>
                                         <a href="{{route('alumno.prematricula.create', [$resultado->alumno])}}"
-                                           class="btn btn-xs btn-success">Seleccionar</a>
+                                           class="btn btn-xs btn-success">Prematrícula</a>
+                                        <a href="{{route('nivelacion.alumno.matricula.create', [$resultado->alumno])}}"
+                                           class="btn btn-xs btn-mint">2017-0</a>
                                     </td>
                                 </tr>
                                 {{--@endcan--}}

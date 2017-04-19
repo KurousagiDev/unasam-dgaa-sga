@@ -1,4 +1,4 @@
-    $('#ficha-wizard').bootstrapWizard({
+$('#ficha-wizard').bootstrapWizard({
     tabClass: 'wz-steps',
     nextSelector: '.next',
     previousSelector: '.previous',
@@ -178,10 +178,19 @@ new Vue({
             window.location = "/";
         },
         submit: function () {
-            
+            this.$http.post($("#ficha-wizard-form").attr('action'), this.$data)
+                .then(function () {
+                    swal('Correcto', 'Ficha guardada', 'success');
+                })
+                .catch(
+                    function (response) {
+                        for (var firsterror in response.data) break;
+                        swal('Error', response.data[firsterror], 'error');
+                    }
+                );
         },
         error: function () {
-            
+
         }
     },
     computed: {
