@@ -54,7 +54,11 @@
                                                 @{{cabecera.nombrecurso }}
                                             </a>
                                         </td>
-                                        <td style="border-color: #7f7f7f">@{{cabecera.nombrecompleto }}</td>
+                                        <td style="border-color: #7f7f7f">
+                                            <a href="#" @click.prevent="fetchCurso(cabecera, horario)">
+                                                @{{cabecera.nombrecompleto }}
+                                            </a>
+                                        </td>
                                         <td style="border-color: #7f7f7f">@{{cabecera.creditos }}</td>
                                         <td style="border-color: #7f7f7f">@{{cabecera.horasteoria }}</td>
                                         <td style="border-color: #7f7f7f">@{{cabecera.horaspractica }}</td>
@@ -77,23 +81,59 @@
                                     </tr>
                                     </thead>
                                     <tbody>
-                                    <tr v-for="cuerpo in horario.cuerpo">
+                                    <tr v-for="(index, cuerpo) in horario.cuerpo">
                                         <td width="12.5%" class="text-center"
-                                            :style="'background:'+ cuerpo.horario.substring(0,7)">@{{cuerpo.horario}}</td>
+                                            :style="'background:'+ cuerpo.horario.substring(0,7)">@{{cuerpo.horario}}
+                                        </td>
                                         <td width="12.5%" class="text-center"
-                                            :style="'background:'+ cuerpo.lunes.substring(0,7)">@{{cuerpo.lunes.substring(7) }}</td>
+                                            :style="'background:'+ cuerpo.lunes.substring(0,7)">@{{cuerpo.lunes.substring(7) }}
+                                            <div v-if="horario.horario_docente.length>0">
+                                                <span class="label label-danger"
+                                                      v-if="horario.horario_docente[index].lunes != '#FFFFFF'">@{{ horario.horario_docente[index].lunes.substring(7)}}</span>
+                                            </div>
+                                            </td>
                                         <td width="12.5%" class="text-center"
-                                            :style="'background:'+cuerpo.martes.substring(0,7)">@{{cuerpo.martes.substring(7) }}</td>
+                                            :style="'background:'+cuerpo.martes.substring(0,7)">@{{cuerpo.martes.substring(7) }}
+                                            <div v-if="horario.horario_docente.length>0">
+                                                <span class="label label-danger"
+                                                      v-if="horario.horario_docente[index].martes != '#FFFFFF'">@{{ horario.horario_docente[index].martes.substring(7)}}</span>
+                                            </div>
+                                        </td>
                                         <td width="12.5%" class="text-center"
-                                            :style="'background:'+cuerpo.miercoles.substring(0,7)">@{{cuerpo.miercoles.substring(7) }}</td>
+                                            :style="'background:'+cuerpo.miercoles.substring(0,7)">@{{cuerpo.miercoles.substring(7) }}
+                                            <div v-if="horario.horario_docente.length>0">
+                                                <span class="label label-danger"
+                                                      v-if="horario.horario_docente[index].miercoles != '#FFFFFF'">@{{ horario.horario_docente[index].miercoles.substring(7)}}</span>
+                                            </div>
+                                        </td>
                                         <td width="12.5%" class="text-center"
-                                            :style="'background:'+cuerpo.jueves.substring(0,7)">@{{cuerpo.jueves.substring(7) }}</td>
+                                            :style="'background:'+cuerpo.jueves.substring(0,7)">@{{cuerpo.jueves.substring(7) }}
+                                            <div v-if="horario.horario_docente.length>0">
+                                                <span class="label label-danger"
+                                                      v-if="horario.horario_docente[index].jueves != '#FFFFFF'">@{{ horario.horario_docente[index].jueves.substring(7)}}</span>
+                                            </div>
+                                        </td>
                                         <td width="12.5%" class="text-center"
-                                            :style="'background:'+cuerpo.viernes.substring(0,7)">@{{cuerpo.viernes.substring(7) }}</td>
+                                            :style="'background:'+cuerpo.viernes.substring(0,7)">@{{cuerpo.viernes.substring(7) }}
+                                            <div v-if="horario.horario_docente.length>0">
+                                                <span class="label label-danger"
+                                                      v-if="horario.horario_docente[index].viernes != '#FFFFFF'">@{{ horario.horario_docente[index].viernes.substring(7)}}</span>
+                                            </div>
+                                        </td>
                                         <td width="12.5%" class="text-center"
-                                            :style="'background:'+cuerpo.sabado.substring(0,7)">@{{cuerpo.sabado.substring(7) }}</td>
+                                            :style="'background:'+cuerpo.sabado.substring(0,7)">@{{cuerpo.sabado.substring(7) }}
+                                            <div v-if="horario.horario_docente.length>0">
+                                                <span class="label label-danger"
+                                                      v-if="horario.horario_docente[index].sabado != '#FFFFFF'">@{{ horario.horario_docente[index].sabado.substring(7)}}</span>
+                                            </div>
+                                        </td>
                                         <td width="12.5%" class="text-center"
-                                            :style="'background:'+cuerpo.domingo.substring(0,7)">@{{cuerpo.domingo.substring(7) }}</td>
+                                            :style="'background:'+cuerpo.domingo.substring(0,7)">@{{cuerpo.domingo.substring(7) }}
+                                            <div v-if="horario.horario_docente.length>0">
+                                                <span class="label label-danger"
+                                                      v-if="horario.horario_docente[index].domingo != '#FFFFFF'">@{{ horario.horario_docente[index].domingo.substring(7)}}</span>
+                                            </div>
+                                        </td>
                                     </tr>
                                     </tbody>
                                 </table>
@@ -134,17 +174,35 @@
                                 <h4>Secciones</h4>
                             </div>
                             <div class="col-md-12">
-                                <a class="btn btn-xs btn-default btn-active-mint"
-                                   href="#">@{{ horario.curso.seccion.Seccion }}</a>
+                                <label class="form-radio form-icon btn-xs btn btn-default btn-active-mint form-text"
+                                       :class="{'active' : horario.curso.seleccion_horas == 'T'}">
+                                    <input type="radio" v-model="horario.curso.seleccion_horas" @click="
+                                    selectHorario(horario.curso.seccion, horario)"
+                                    value="T" :name="'cl-btn'+horario.curso.Curso" id="T1">
+                                    Teoría
+                                </label>
+
                             </div>
                             <div class="col-md-12">
                                 <h5>Grupos</h5>
                             </div>
                             <div class="row">
-                                <div class="col-md-3"
+                                <div class="col-md-4 col-sm-6 col-xs-12"
                                      v-for="grupo in horario.curso.seccion.grupos">
-                                    <a class="btn btn-xs btn-default btn-active-danger" href="#">
-                                        @{{ grupo.Seccion }} - @{{ grupo.Grupo }}</a>
+                                    <label class="form-radio form-icon btn-xs btn btn-default btn-active-danger form-text"
+                                           :class="{'active' : horario.curso.seleccion_horas == 'P'+grupo.Grupo}">
+                                        <input type="radio" v-model="horario.curso.seleccion_horas"
+                                        @click="selectHorario(grupo, horario)"
+                                        :value="'P'+grupo.Grupo" :name="'cl-btn'+horario.curso.Curso" :id="
+                                        'P'+grupo.Grupo">
+                                        Práctica - @{{ grupo.Grupo }}
+                                    </label>
+                                    {{--}}
+                                    <a class="btn btn-xs btn-default btn-active-danger"
+                                       @click.prevent="seleccionarHoras('T', horario)"
+                                       :class="{'active' : horario.curso.seleccion_horas == 'T'}"
+                                       href="#">
+                                        Práctica - @{{ grupo.Grupo }}</a>--}}
                                 </div>
                             </div>
 
@@ -194,7 +252,25 @@
                     }).then(function (response) {
                         horario.curso = response.data.item;
                         horario.curso_seleccionado = true;
-                    })
+                    });
+                },
+                selectHorario: function (grupo, horario) {
+                    console.log('A');
+                    horario.horario_docente = grupo.horario;
+                },
+                fetchDocente: function (cabecera, horario) {
+                    this.$http.get('/api/trabajador/' + cabecera.trabajador + '/horario' + cabecera.semestre, {
+                        escuela: cabecera.escuela,
+                        semestre: cabecera.semestre,
+                        curricula: cabecera.curricula,
+                        seccion: cabecera.seccion
+                    }).then(function (response) {
+                        horario.curso = response.data.item;
+                        horario.curso_seleccionado = true;
+                    });
+                },
+                seleccionarHoras: function (tipo, horario) {
+                    horario.curso.seleccion_horas = tipo;
                 }
             }
         });

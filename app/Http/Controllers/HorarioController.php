@@ -92,6 +92,7 @@ class HorarioController extends Controller
                     'cuerpo' => $cuerpo,
                     'curso' => [],
                     'curso_seleccionado' => false,
+                    'horario_docente' => [],
                     'seccion' => $seccion->seccion
                 ]);
             }

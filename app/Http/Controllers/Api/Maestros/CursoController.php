@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Api\Maestros;
 use App\Curso;
 use App\CursoProgramado;
 use App\CursoProgramadoGrupo;
+use DB;
 use App\Http\Requests;
 use App\Http\Controllers\Controller;
 
@@ -87,10 +88,23 @@ class CursoController extends Controller
         $curso->seccion = CursoProgramado::where('Semestre', $request->get('semestre'))->where('Curso', $curso->Curso)
             ->where('Escuela', $curso->Escuela)->where('Curricula', $curso->Curricula)->where('Seccion', $request->get('seccion'))
             ->first();
+        $curso->seleccion_horas = 'T';
+        if ($curso->seccion->TrabajadorTeoria) {
+            $curso->seccion->horario = DB::connection('sqlsrv')->select("spIT_CAReporteHorarioDocenteZetNuevo ?,?",
+                [$curso->seccion->TrabajadorTeoria, $curso->seccion->Semestre]);
+        }
+
 
         $curso->seccion->grupos = CursoProgramadoGrupo::where('Semestre', '2017-1')->where('Curso', $curso->Curso)
             ->where('Escuela', $curso->Escuela)->where('Curricula', $curso->Curricula)
             ->where('Seccion', $request->get('seccion'))->get();
+
+        $curso->seccion->grupos->map(function ($grupo) {
+            if ($grupo->Trabajador) {
+                return $grupo->horario = DB::connection('sqlsrv')->select("spIT_CAReporteHorarioDocenteZetNuevo ?,?",
+                    [$grupo->Trabajador, $grupo->Semestre]);
+            }
+        });
 
         if ($request->wantsJson() || $request->ajax()) {
             return response([
