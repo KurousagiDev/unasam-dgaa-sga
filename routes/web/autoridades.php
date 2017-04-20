@@ -45,11 +45,13 @@ Route::group(['middleware' => ['web', 'auth:admin']], function () {
     Route::get('departamento/{departamentoacademico}/mismodocente/alternativas', 'ReporteDirectorDepartamentoController@alternativasMismoDocente')->name('departamento.report.alternativas_mismodocente');
     Route::get('departamento/{departamentoacademico}/mismodocente', 'ReporteDirectorDepartamentoController@alternativasMismoDocenteShow')->name('departamento.report.alternativas_mismodocente.show');
 
-    Route::resource('departamento.precarga','Programacion\Departamentos\CargaController');
+    Route::resource('departamento.precarga', 'Programacion\Departamentos\CargaController');
+
+    Route::resource('departamento.ajuste', 'Programacion\Departamentos\AjusteCargaController');
 
 });
 Route::group(['middleware' => ['web', 'auth:admin'], 'prefix' => 'nivelacion'], function () {
-    Route::resource('departamento.precarga','Nivelacion\Departamentos\CargaController');
+    Route::resource('departamento.precarga', 'Nivelacion\Departamentos\CargaController');
     Route::resource('boletas', 'Nivelacion\BoletaController');
 
 });
@@ -65,14 +67,14 @@ Route::group(['middleware' => ['web', 'permisos']], function () {
 
 });
 
-Route::group(['middleware' => ['web','auth:admin']], function () {
+Route::group(['middleware' => ['web', 'auth:admin']], function () {
     Route::resource('facultad', 'FacultadController');
     Route::resource('escuela', 'EscuelaController');
     Route::resource('cursos', 'Maestros\CursoController');
     Route::resource('modulo', 'Maestros\ModuloController');
 });
 
-Route::group(['middleware' => ['web','auth:admin,docente']], function () {
+Route::group(['middleware' => ['web', 'auth:admin,docente']], function () {
     Route::resource('actas', 'ActaController');
     Route::resource('variables', 'Actas\VariableController');
 });

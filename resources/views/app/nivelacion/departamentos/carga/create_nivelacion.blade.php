@@ -73,7 +73,8 @@
                                                 :rowspan="obtenerLongitud(curso)">@{{ curso.Curso}}</td>
                                             <td v-if="index2 == 0 && index3 == 0"
                                                 :rowspan="obtenerLongitud(curso)">@{{ curso.Curricula}}</td>
-                                            <td width="40%" v-if="index2 == 0 && index3 == 0" :rowspan="obtenerLongitud(curso)">
+                                            <td width="40%" v-if="index2 == 0 && index3 == 0"
+                                                :rowspan="obtenerLongitud(curso)">
                                                 <b>@{{ curso.Nombre}}</b></td>
                                             <td v-if="index2 == 0 && index3 == 0"
                                                 :rowspan="obtenerLongitud(curso)">@{{ curso.Ciclo}}</td>
@@ -88,7 +89,9 @@
                                                 </button>
                                             </td>
                                             <td v-if="index3 == 0"
-                                                :rowspan="seccion.grupos?seccion.grupos.length:1">@{{ seccion.nombre_docente }}
+                                                :rowspan="seccion.grupos?seccion.grupos.length:1">
+                                                <a href="#"
+                                                   @click.prevent="selectSeccion(seccion)">@{{ seccion.nombre_docente }} </a>
                                             </td>
                                             <td>@{{ grupo.Nombredocente }}</td>
                                             <td v-if="index3 == 0"
@@ -287,6 +290,63 @@
                 </div>
             </div>
         </div>
+        <div class="modal-backdrop" v-if="modalSeccion"></div>
+        <div class="modal fade in" v-if="modalSeccion" id="demo-default-modal" role="dialog" tabindex="-1"
+             aria-labelledby="demo-default-modal" aria-hidden="true" style="display: block; padding-right: 17px;">
+            <div class="modal-dialog">
+                <div class="modal-content">
+
+                    <!--Modal header-->
+                    <div class="modal-header">
+                        <button type="button" class="close" data-dismiss="modal" @click.prevent="modalSeccion = false">
+                            <i class="pci-cross pci-circle"></i></button>
+                        <h4 class="modal-title">Modificar Sección</h4>
+                    </div>
+
+                    <!--Modal body-->
+                    <div class="modal-body">
+                        <p style="display: block;">Por favor seleccione un docente para firma de actas:</p>
+                        <fieldset>
+                            <select v-model="seccion.Trabajador" class="form-control" style="width: 100%; z-index: 1021"
+                                    v-selectjson="seccion.Trabajador" id="seccion_docente_acta">
+                                <option :value="docente|json"
+                                        v-for="docente in docentes">@{{ docente.NombreCompleto }}</option>
+                            </select>
+
+                            <div class="sa-input-error"></div>
+                        </fieldset>
+                        <p style="display: block;">Por favor seleccione un docente para la seccion de teoría:</p>
+                        <fieldset>
+                            <select v-model="seccion.TrabajadorTeoria" class="form-control" style="width: 100%; z-index: 1021"
+                                    v-selectjson="seccion.TrabajadorTeoria" id="seccion_docente">
+                                <option :value="docente|json"
+                                        v-for="docente in docentes">@{{ docente.NombreCompleto }}</option>
+                            </select>
+
+                            <div class="sa-input-error"></div>
+                        </fieldset>
+                        <p style="display: block;">Capacidad:</p>
+                        <fieldset>
+                            <div class="form-group">
+                                <label for="capacidad" class="control-label">Capacidad</label>
+                                <input type="text" class="form-control" id="capacidad" name="capacidad"
+                                       v-model="seccion.Capacidad"
+                                       placeholder="Capacidad">
+                            </div>
+                            <div class="sa-input-error"></div>
+                        </fieldset>
+                    </div>
+
+                    <!--Modal footer-->
+                    <div class="modal-footer">
+                        <button data-dismiss="modal" class="btn btn-default" type="button"
+                                @click.prevent="modalSeccion = false">Cerrar
+                        </button>
+                        <button class="btn btn-primary">Guardar</button>
+                    </div>
+                </div>
+            </div>
+        </div>
     </div>
 
 @endsection
@@ -316,7 +376,9 @@
                 escuela: '',
                 curso: {},
                 cursos_con_carga: false,
-                capacidad: 40
+                capacidad: 40,
+                modalSeccion: false,
+                seccion: {}
             },
             ready: function () {
                 $.niftyNav('collapse');
@@ -330,6 +392,7 @@
                 this.fetchData('cursos', function () {
                     swal.close();
                 });
+
             },
             methods: {
                 toggleConfirmado: function (docente, criterio, docentes) {
@@ -401,11 +464,12 @@
                         Trabajador: this.docente_actas.Trabajador,
                         TrabajadorTeoria: this.docente.Trabajador,
                         Nombredocente: this.docente.NombreCompleto,
+                        nombre_docente: this.docente.NombreCompleto,
                         Capacidad: this.capacidad,
                         Escuela: this.curso.escuela.id,
                         Curricula: this.curso.Curricula,
                         Curso: this.curso.Curso,
-                        Semestre: '2017-0',
+                        Semestre: '2017-1',
                         tipo: 'N',
                         grupos: [{
                             Trabajador: this.docente.Trabajador,
@@ -414,7 +478,7 @@
                             Escuela: this.curso.escuela.id,
                             Curricula: this.curso.Curricula,
                             Curso: this.curso.Curso,
-                            Semestre: '2017-0'
+                            Semestre: '2017-1'
                         }]
                     });
                     this.agregandoNuevo = false;
@@ -427,7 +491,7 @@
                         Escuela: this.curso.escuela.id,
                         Curricula: this.curso.Curricula,
                         Curso: this.curso.Curso,
-                        Semestre: '2017-0'
+                        Semestre: '2017-1'
                     });
                     this.agregandoGrupoNuevo = false;
                 },
@@ -442,6 +506,13 @@
                     }
 
                     return cont == 0 ? 1 : cont;
+                },
+                selectSeccion: function (seccion) {
+                    this.modalSeccion = true;
+                    this.$http.get('/api/cursoprogramado/' + seccion.CursoProgramado).then(function (response) {
+                        this.seccion = response.data;
+                       // $('#seccion_docente_acta').select2().val(this.seccion.Trabajador).trigger("change");
+                    });
                 }
             },
             computed: {}
