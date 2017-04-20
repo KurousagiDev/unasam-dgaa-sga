@@ -86,7 +86,7 @@ class PreMatriculaController extends Controller
 
     public function create (Alumno $alumno, MatriculaRequest $request)
     {
-
+        return 'Prematricula Finalizada';
         $semestre = '2017-1';
 
         $cursos = collect(DB::connection('sqlsrv')->select('EXEC kw_cursos_faltantes ?,?,?,?,?,?,?', [
