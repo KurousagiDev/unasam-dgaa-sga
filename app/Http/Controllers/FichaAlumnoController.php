@@ -139,7 +139,7 @@ AND R.Escuela = ? AND R.Curricula = ? AND R.Promedio >= ?", [$semestreAnterior, 
         $ficha = $alumno->fichas()->save(new Ficha([
             'datos_socioenomonicos_id' => $datos_socioeconomicos->id, 'situacion_economica_id' => $situacion_economica->id,
             'situacion_salud_id' => $situacion_salud->id, 'situacion_vivienda_id' => $situacion_vivienda->id,
-            'observaciones' => $request->get('ficha')['observaciones'], 'situacion_orfandad' => $request->get('situacion_orfandad'),
+            'observaciones' => $request->get('ficha')?$request->get('ficha')['observaciones']:'', 'situacion_orfandad' => $request->get('situacion_orfandad'),
             'semestre' => config('settings')->semestre
         ]));
 
