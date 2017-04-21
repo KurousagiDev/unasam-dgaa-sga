@@ -247,6 +247,7 @@
                                     </select>
                                 </div>
                             </div>
+                            <br>
                             <div class="col-md-12">
                                 <div class="form-group">
                                     <button @click.prevent="fetchAmbiente(ambiente, horario)" class="btn btn-primary">
