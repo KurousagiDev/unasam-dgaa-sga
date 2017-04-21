@@ -599,7 +599,7 @@
                     <p>
                         <span class="text-bold">Creditos Matriculados en el ciclo inmediato </span>{{$matriculados}}
                         ptos
-                        ({{$matriculados1}} créditos) 2016-1
+                        ({{$matriculados1}} créditos) 2016-2
                     </p>
                 </div>
                 <div class="col-xs-4">
