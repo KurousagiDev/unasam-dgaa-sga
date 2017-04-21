@@ -245,11 +245,11 @@
                                             @{{ambiente.Ambiente}}
                                         </option>
                                     </select>
+                                    <br>
                                 </div>
                             </div>
-                            <br>
                             <div class="col-md-12">
-                                <div class="form-group">
+                                <div class="row">
                                     <button @click.prevent="fetchAmbiente(ambiente, horario)" class="btn btn-primary">
                                         Seleccionar Ambiente
                                     </button>
