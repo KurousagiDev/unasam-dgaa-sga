@@ -15,8 +15,8 @@
         </div>
         <hr>
         <div class="row">
-            <div class="col-xs-8">
-                <h1>Ficha socioeconómica
+            <div class="col-xs-12">
+                <h1>Ficha socioeconómica para matrícula
                     <small>{{$ficha->semestre}}</small>
                 </h1>
             </div>

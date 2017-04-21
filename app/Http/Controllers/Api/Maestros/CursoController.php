@@ -95,7 +95,7 @@ class CursoController extends Controller
         }
 
 
-        $curso->seccion->grupos = CursoProgramadoGrupo::where('Semestre', '2017-1')->where('Curso', $curso->Curso)
+        $curso->seccion->grupos = CursoProgramadoGrupo::where('Semestre', '2016-1')->where('Curso', $curso->Curso)
             ->where('Escuela', $curso->Escuela)->where('Curricula', $curso->Curricula)
             ->where('Seccion', $request->get('seccion'))->get();
 

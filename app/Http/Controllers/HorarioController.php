@@ -88,7 +88,7 @@ class HorarioController extends Controller
                 ];
                 $cabecera = DB::connection('sqlsrv')->select('EXEC spIT_CAReporteHorarioCicloZetCabecera ?,?,?,?,?', $binds);
                 array_map(function ($item) {
-                    return $item['nombrecompleto'] = utf8_encode($item['nombrecompleto']);
+                    return $item->nombrecompleto = utf8_encode($item->nombrecompleto);
                 }, $cabecera);
                 $cuerpo = DB::connection('sqlsrv')->select('EXEC spIT_CAReporteHorarioCicloZetNuevo ?,?,?,?,?', $binds);
                 $horarios->push([
@@ -97,6 +97,7 @@ class HorarioController extends Controller
                     'curso' => [],
                     'curso_seleccionado' => false,
                     'horario_docente' => [],
+                    'horario_ambiente' => [],
                     'seccion' => $seccion->seccion
                 ]);
             }
