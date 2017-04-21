@@ -236,13 +236,15 @@
                                 <h5>Ambiente</h5>
                             </div>
                             <div class="col-md-12">
-                                <select v-select="ambiente" class="form-control" id="ambiente" v-model="ambiente"
+                                <div class="row">
+                                <select  style="width: 100%" v-select="ambiente" class="form-control" id="ambiente" v-model="ambiente"
                                         placeholder="Ambiente">
                                     <option value="0">Seleccione un ambiente...</option>
                                     <option :value="ambiente.Ambiente" v-for="ambiente in ambientes">
                                         @{{ambiente.Ambiente}}
                                     </option>
                                 </select>
+                                </div>
                             </div>
                             <div class="col-md-12">
                                 <button @click.prevent="fetchAmbiente(ambiente, horario)" class="btn btn-primary">
