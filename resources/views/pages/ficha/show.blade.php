@@ -595,33 +595,46 @@
                         ({{ $ficha->situacion_vivienda->lugar_vivienda}})
                     </p>
                 </div>
-                <div class="col-xs-4">
-                    <p>
-                        <span class="text-bold">Creditos Matriculados en el ciclo inmediato </span>{{$matriculados}}
-                        ptos
-                        ({{$matriculados1}} créditos) 2016-2
-                    </p>
-                </div>
-                <div class="col-xs-4">
-                    <p>
-                        <span class="text-bold">Creditos Aprobados en el ciclo anterior </span>{{$aprobados}}
-                        ptos
-                        ({{$aprobados1}} créditos) {{$semestreAnterior}}
-                    </p>
-                </div>
+                @if(!$alumno->esCachimbo())
+                    <div class="col-xs-4">
+                        <p>
+                            <span class="text-bold">Creditos Matriculados en el ciclo inmediato </span>{{$matriculados}}
+                            ptos
+                            ({{$matriculados1}} créditos) 2016-2
+                        </p>
+                    </div>
+                    <div class="col-xs-4">
+                        <p>
+                            <span class="text-bold">Creditos Aprobados en el ciclo anterior </span>{{$aprobados}}
+                            ptos
+                            ({{$aprobados1}} créditos) {{$semestreAnterior}}
+                        </p>
+                    </div>
+                @endif
+
+                @if($alumno->esCachimbo())
+                    <div class="col-xs-4">
+                        <p>
+                            <span class="text-bold">Clasificación del estudiante: </span>{{$clase}} ({{$total}}
+                            ptos)
+                        </p>
+                    </div>
+                @endif
             </div>
             <div class="row">
-                <div class="col-xs-4">
-                    <p>
-                        <span class="text-bold">Promedio ponderado del estudiante </span>{{number_format($promedios->promediosemestreanterior,2)}}
-                    </p>
-                </div>
-                <div class="col-xs-4">
-                    <p>
-                        <span class="text-bold">Clasificación del estudiante: </span>{{$clase}} ({{$total}}
-                        ptos)
-                    </p>
-                </div>
+                @if(!$alumno->esCachimbo())
+                    <div class="col-xs-4">
+                        <p>
+                            <span class="text-bold">Promedio ponderado del estudiante </span>{{number_format($promedios->promediosemestreanterior,2)}}
+                        </p>
+                    </div>
+                    <div class="col-xs-4">
+                        <p>
+                            <span class="text-bold">Clasificación del estudiante: </span>{{$clase}} ({{$total}}
+                            ptos)
+                        </p>
+                    </div>
+                @endif
             </div>
         </div>
     </div>
