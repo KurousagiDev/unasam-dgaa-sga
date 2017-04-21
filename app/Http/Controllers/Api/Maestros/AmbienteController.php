@@ -35,7 +35,7 @@ class AmbienteController extends Controller
     /**
      * Store a newly created resource in storage.
      *
-     * @param  \Illuminate\Http\Request  $request
+     * @param  \Illuminate\Http\Request $request
      * @return \Illuminate\Http\Response
      */
     public function store(Request $request)
@@ -46,18 +46,30 @@ class AmbienteController extends Controller
     /**
      * Display the specified resource.
      *
-     * @param  int  $id
+     * @param  int $id
      * @return \Illuminate\Http\Response
      */
     public function show(Escuela $escuela, $ambiente, Request $request)
     {
-        return DB::connection('sqlsrv')->select("spIT_CAReporteHorarioAmbienteNuevo ?,?,?", array('01', $request->get('semestre'), $ambiente));
+        $horarios = DB::connection('sqlsrv')->select("spIT_CAReporteHorarioAmbienteNuevo ?,?,?", array('01', $request->get('semestre'), $ambiente));
+        array_map(function ($horario) {
+            $horario->lunes = utf8_encode($horario->lunes);
+            $horario->martes = utf8_encode($horario->martes);
+            $horario->miercoles = utf8_encode($horario->miercoles);
+            $horario->jueves = utf8_encode($horario->jueves);
+            $horario->viernes = utf8_encode($horario->viernes);
+            $horario->sabado = utf8_encode($horario->sabado);
+            $horario->domingo = utf8_encode($horario->domingo);
+            return $horario;
+        }, $horarios);
+
+        return $horarios;
     }
 
     /**
      * Show the form for editing the specified resource.
      *
-     * @param  int  $id
+     * @param  int $id
      * @return \Illuminate\Http\Response
      */
     public function edit($id)
@@ -68,8 +80,8 @@ class AmbienteController extends Controller
     /**
      * Update the specified resource in storage.
      *
-     * @param  \Illuminate\Http\Request  $request
-     * @param  int  $id
+     * @param  \Illuminate\Http\Request $request
+     * @param  int $id
      * @return \Illuminate\Http\Response
      */
     public function update(Request $request, $id)
@@ -80,7 +92,7 @@ class AmbienteController extends Controller
     /**
      * Remove the specified resource from storage.
      *
-     * @param  int  $id
+     * @param  int $id
      * @return \Illuminate\Http\Response
      */
     public function destroy($id)
