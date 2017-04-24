@@ -107,7 +107,7 @@ class MatriculaController extends Controller
         }
 
         return view('app.nivelacion.alumnos.matricula.create',
-            compact('cursos', 'alumno', 'ciclo_maximo', 'boleta_matricula', 'boletas_creditos'));
+            compact('cursos', 'alumno', 'ciclo_maximo', 'boleta_matricula', 'boletas_creditos','promedios'));
     }
 
     /**
