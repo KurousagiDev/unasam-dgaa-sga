@@ -52,10 +52,10 @@ class HorarioController extends Controller
     public function show(Alumno $alumno, $id)
     {
         $semestre = Semestre::findOrFail($id);
-        $horarios = DB::connection('sqlsrv')->selectOne("exec spIT_CAReporteHorarioAlumnoZet ?,?,?",
+        $horario = DB::connection('sqlsrv')->selectOne("exec spIT_CAReporteHorarioAlumnoZet ?,?,?",
             ['01', $semestre->Semestre, $alumno->getId()]);
 
-        return view('app.alumno.horario.show', compact('horarios', 'semestre', 'alumno'));
+        return view('app.alumno.horario.show', compact('horario', 'semestre', 'alumno'));
     }
 
     /**
