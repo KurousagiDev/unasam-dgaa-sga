@@ -44,6 +44,10 @@
                             <h4>{{$promedios->creditosaprobados>=12?'Estudiante Regular':'Estudiante Irregular'}}
                                 <small>{{$promedios->creditosaprobados>=12?'Puede llevar hasta 24 créditos':'Puede llevar hasta 11 créditos'}}</small>
                             </h4>
+                                <br>
+                            <h4>
+                                Aviso: Cualquier matrícula con CRUCE DE HORARIOS será eliminada automaticamente.
+                            </h4>
                         </div>
                         <hr>
                         <div class="row">
