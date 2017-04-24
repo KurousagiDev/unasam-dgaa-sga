@@ -66,7 +66,7 @@
                                     </p>
                                 </div>
                             </div>
-                            <div  v-if="!validado" class="table-responsive">
+                            <div v-if="!validado" class="table-responsive">
                                 <div class="col-md-12">
                                     <div id="cursos-general" class="tab-pane fade active in">
                                         <h4 class="text-thin">Cursos</h4>
@@ -114,11 +114,13 @@
                                                             class="btn btn-danger btn-xs">
                                                         Quitar
                                                     </button>
-                                                    <button v-else @click.prevent="agregaMatricula(curso)"
-                                                            v-if="!cursosMatriculados"
+                                                    <button @click.prevent="agregaMatricula(curso)"
+                                                            v-if="curso.estoyMatriculado == 0 && curso.grupos.length > 0"
                                                             class="btn btn-success btn-xs">
                                                         Inscribirse
                                                     </button>
+                                                    <span v-if="curso.estoyMatriculado == 0 && curso.grupos.length <= 0"
+                                                            class="label label-danger">NO PROGRAMADO</span>
                                                 </td>
                                             </tr>
                                             </tbody>
@@ -257,7 +259,7 @@
                     this.boleta_matricula = JSON.parse($("#boleta_matricula").val());
                     this.boletas_creditos = JSON.parse($("#boletas_creditos").val());
                 }
-                catch (e){
+                catch (e) {
                     console.log(e);
                 }
 
