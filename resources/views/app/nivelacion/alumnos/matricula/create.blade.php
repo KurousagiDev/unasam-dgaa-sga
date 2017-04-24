@@ -42,7 +42,8 @@
                                     <input type="hidden" value="{{$boletas_creditos}}" id="boletas_creditos">
                                 @endif
                                 <h4>{{$promedios->creditosaprobados>=12?'Estudiante Regular':'Estudiante Irregular'}}
-                                    <small>{{$promedios->creditosaprobados>=12?'Puede llevar hasta 24 créditos':'Puede llevar hasta 12 créditos'}}</small></h4>
+                                    <small>{{$promedios->creditosaprobados>=12?'Puede llevar hasta 24 créditos':'Puede llevar hasta 11 créditos'}}</small>
+                                </h4>
                             </div>
                             <hr>
                             <div class="row">
@@ -216,6 +217,7 @@
                     <ul class="list-group">
                         <li class="list-group-item list-item-sm">
                             <h4 class="list-group-item-heading ">Última matrícula</h4>
+
                             <p class="list-group-item-text">{{$promedios->periodo}}</p>
                         </li>
                         <li class="list-group-item list-item-sm">
@@ -291,8 +293,8 @@
                         swal('Completado', 'Agregado', 'success');
                         curso.estoyMatriculado = 1;
                         curso.rendimiento = response.data.rendimiento;
-                    }).catch(function () {
-                        swal('Error', '', 'error');
+                    }).catch(function (response) {
+                        swal('Error', response.data.message, 'error');
                     });
                 },
                 verificar: function () {
@@ -378,7 +380,15 @@
                     return _.countBy(this.cursos, function (curso) {
                                 return curso.estoyMatriculado == 1;
                             }).true == 2;
-                }
+                },
+                creditosMatriculados: function () {
+                    return _.sumBy(this.cursos, function (curso) {
+                        if (curso.estoyMatriculado == 1) {
+                            return curso.numerocreditos;
+                        }
+                        return 0;
+                    });
+                },
             }
         })
     </script>

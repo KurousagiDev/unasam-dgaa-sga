@@ -133,7 +133,6 @@ class MatriculaController extends Controller
                 Rendimiento::create($input);
                 return response(['Correcto'], 200);
             }
-
             $cruces = DB::connection('sqlsrv')->select("exec kw_cruce_horario ?,?,?,?,?,?,?", [
                 $alumno->getId(), $alumno->Escuela, $alumno->Curricula, $request->get('Curso'), $input['Seccion'], $input['Grupo'], config('settings')->semestre
             ]);
