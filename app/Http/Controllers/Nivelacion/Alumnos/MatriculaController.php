@@ -97,7 +97,7 @@ class MatriculaController extends Controller
             $alumno->alumno, $alumno->Escuela, 'M'
         ])[0]->suma;
 
-
+        dd($promedios);
         if ($alumno->matricula_especial) {
             return view('app.nivelacion.alumnos.matricula.create_alt',
                 compact('cursos', 'alumno', 'ciclo_maximo', 'boleta_matricula', 'boletas_creditos'));
@@ -116,7 +116,7 @@ class MatriculaController extends Controller
      */
     public function store(Alumno $alumno, MatriculaRequest $request)
     {
-        if (guard()!='admin'){
+        if (guard() != 'admin') {
             return 'Matricula cerrada';
         }
 

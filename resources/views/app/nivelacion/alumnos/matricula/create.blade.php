@@ -72,7 +72,7 @@
                                         <h4 class="text-thin">Cursos</h4>
                                         <table id="matricula"
                                                class="table table-bordered table-condensed table-hover"
-                                               style="width: 100%">
+                                               style="width: 100%; font-size: 12px">
                                             <thead>
                                             <tr>
                                                 <th>Estado</th>
