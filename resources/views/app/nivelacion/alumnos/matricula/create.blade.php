@@ -41,7 +41,7 @@
                                     <input type="hidden" value="{{$boleta_matricula}}" id="boleta_matricula">
                                     <input type="hidden" value="{{$boletas_creditos}}" id="boletas_creditos">
                                 @endif
-                                <h4>{{$promedios['creditosaprobados']>=12?'Estudiante Regular':'Estudiante Irregular'}}</h4>
+                                <h4>{{$promedios->creditosaprobados>=12?'Estudiante Regular':'Estudiante Irregular'}}</h4>
                             </div>
                             <hr>
                             <div class="row">
@@ -216,25 +216,24 @@
                         <li class="list-group-item active">
                             <h4 class="list-group-item-heading">Última matrícula</h4>
 
-                            <p class="list-group-item-text">{{$promedios['periodo']}}</p>
+                            <p class="list-group-item-text">{{$promedios->periodo}}</p>
                         </li>
                         <li class="list-group-item active">
                             <h4 class="list-group-item-heading">Promedio ponderado en el semestre anterior:</h4>
 
-                            <p class="list-group-item-text">{{$promedios['promediosemestreanterior']}}</p>
+                            <p class="list-group-item-text">{{$promedios->promediosemestreanterior}}</p>
                         </li>
                         <li class="list-group-item active">
                             <h4 class="list-group-item-heading">Promedio ponderado:</h4>
 
-                            <p class="list-group-item-text">{{$promedios['promediogeneral']}}</p>
+                            <p class="list-group-item-text">{{$promedios->promediogeneral}}</p>
                         </li>
                         <li>
                             <h4 class="list-group-item-heading">Créditos aprobados:</h4>
 
-                            <p class="list-group-item-text">{{$promedios['creditosaprobados']}}</p>
+                            <p class="list-group-item-text">{{$promedios->creditosaprobados}}</p>
                         </li>
                     </ul>
-                    <pre>{{json_encode($promedios)}}</pre>
                 </div>
             </div>
         </div>
