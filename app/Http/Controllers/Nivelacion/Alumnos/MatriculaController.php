@@ -52,7 +52,7 @@ class MatriculaController extends Controller
             $rendimiento = Rendimiento::where('Alumno', $curso->alumno)->where('Semestre', $semestre)
                 ->where('Curso', $curso->curso)->first();
             $curso->rendimiento = $rendimiento ? $rendimiento->Rendimiento : 0;
-            $curso->seccion = $rendimiento ? $rendimiento->Seccion . '-' . $rendimiento->grupo : '1-1';
+            $curso->seccion = $rendimiento ? $rendimiento->Seccion . '-' . $rendimiento->Grupo : '1-1';
             $curso->veces = $alumno->rendimientosSinCurricula()->where('Promedio', '<', '11')
                 ->where('Curso', $curso->curso)->where('Semestre', '>=', '2015-1')->where('Semestre', '<', '2017-0')
                 ->count();
@@ -68,9 +68,10 @@ class MatriculaController extends Controller
             $grupo = collect(DB::connection('sqlsrv')->select('EXEC kw_secciones_programadas ?,?,?,?,?,?',
                 [$alumno->Sede, $alumno->Escuela, $alumno->Curricula, $curso->curso, $semestre, 'B']));
             $grupo->map(function ($grupo) use ($curso, $semestre) {
-                $grupo->matriculados = Rendimiento::where('Escuela', $curso->escuela)->where('Curricula', $curso->curricula)
-                    ->where('Curso', $curso->curso)->where('Semestre', '2017-0')->where('TipoAprobado', 'M')
-                    ->where('Seccion', $grupo->seccion)->where('Grupo', $grupo->grupo)->count();
+                /*  $grupo->matriculados = Rendimiento::where('Escuela', $curso->escuela)->where('Curricula', $curso->curricula)
+                      ->where('Curso', $curso->curso)->where('Semestre', '2017-0')->where('TipoAprobado', 'M')
+                      ->where('Seccion', $grupo->seccion)->where('Grupo', $grupo->grupo)->count();
+                */
                 //     $grupo->curso = $curso->nombre;
                 return $grupo;
             });
