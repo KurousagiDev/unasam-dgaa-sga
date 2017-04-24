@@ -108,8 +108,11 @@ class MatriculaController extends Controller
      */
     public function store(Alumno $alumno, MatriculaRequest $request)
     {
-        if (guard() != 'admin') {
-            return 'Matricula cerrada';
+        if (guard() == 'alumno') {
+            if (!in_array($alumno->escuela->escuela_id, ['01', '02', '03', '17', '18', '24', '27', '22', '26', '33', '29', '20', '21', '23', '34', '35', '19', '28'])
+            ) {
+                return abort(403);
+            }
         }
         if (!$alumno->Activo) {
             return response(['message' => 'Alumno Desactivado'], 403);
@@ -148,7 +151,7 @@ class MatriculaController extends Controller
         ]);
 
         $carga_completa = $carga_completa ? $carga_completa->permitido : 0;
-
+//dd
         if ($carga_completa == 0) {
             return response([
                 'message' => 'No se puede matricular a este curso, su capacidad esta completa'
