@@ -284,7 +284,7 @@
                     });
                 },
                 agregaMatricula: function (curso) {
-                    if (creditosMatriculados > this.creditos_maximos) {
+                    if (this.creditosMatriculados > this.creditos_maximos) {
                         swal('Error', response.data.message, 'error');
                         return;
                     }
