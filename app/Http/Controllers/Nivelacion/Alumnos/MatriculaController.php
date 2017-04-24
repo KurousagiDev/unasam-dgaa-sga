@@ -59,6 +59,7 @@ class MatriculaController extends Controller
             $curso->seccion = $rendimiento ? $rendimiento->Seccion . '-' . $rendimiento->Grupo : '1-1';
             $curso->veces = $alumno->rendimientosSinCurricula()->where('Promedio', '<', '11')
                 ->where('Curso', $curso->curso)->where('Semestre', '>=', '2015-1')->where('Semestre', '!=', '2017-0')
+                ->where('Semestre', '!=', '2017-1')
                 ->count();
 
             if ($curso->veces >= 3) {
