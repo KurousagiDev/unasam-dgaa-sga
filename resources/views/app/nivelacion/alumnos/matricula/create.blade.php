@@ -213,6 +213,8 @@
                     <a target="_blank" class="btn btn-mint btn-labeled fa fa-angellist hidden-print"
                        href="{{route('alumno.matricula.show',[$alumno, '2017-1'])}}">Ficha de
                         Matricula</a>
+                    <a target="_blank" class="btn btn-mint btn-labeled fa fa-table hidden-print"
+                       href="{{route('alumno.horario.show',[$alumno, '2017-1'])}}">Horario</a>
                     <hr>
                     <ul class="list-group">
                         <li class="list-group-item list-item-sm">
@@ -285,7 +287,7 @@
                 },
                 agregaMatricula: function (curso) {
                     if (this.creditosMatriculados + parseInt(curso.numerocreditos) > this.creditos_maximos) {
-                        swal('Error', 'No puede matricularse a mas de ' +  this.creditos_maximos + ' créditos', 'error');
+                        swal('Error', 'No puede matricularse a mas de ' + this.creditos_maximos + ' créditos', 'error');
                         return;
                     }
                     this.$http.post('.', {
@@ -373,7 +375,7 @@
                 },
                 quitarMatricula: function (curso) {
                     this.$http.delete('./' + curso.rendimiento).then(function () {
-                       // swal('Completado', 'Eliminado', 'success');
+                        // swal('Completado', 'Eliminado', 'success');
                         curso.estoyMatriculado = 0;
                     }).catch(function () {
                         swal('Error', '', 'error');
