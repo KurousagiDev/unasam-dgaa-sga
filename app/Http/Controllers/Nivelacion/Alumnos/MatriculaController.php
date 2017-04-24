@@ -58,7 +58,8 @@ class MatriculaController extends Controller
             $curso->rendimiento = $rendimiento ? $rendimiento->Rendimiento : 0;
             $curso->seccion = $rendimiento ? $rendimiento->Seccion . '-' . $rendimiento->Grupo : '1-1';
             $curso->veces = $alumno->rendimientosSinCurricula()->where('Promedio', '<', '11')
-                ->where('Curso', $curso->curso)->where('Semestre', '>=', '2015-1')->where('Semestre', '!=', '2017-0')
+                ->where('Curso', $curso->curso)->where('Semestre', '>=', '2015-1')
+                ->where('Semestre', '!=', '2017-0')
                 ->where('Semestre', '!=', '2017-1')
                 ->count();
 
@@ -83,12 +84,12 @@ class MatriculaController extends Controller
         $ciclo_maximo = Semestre::select('Semestre')->where('Semestre', '>=', $semestreoriginalEstudiante)
             ->where('Semestre', 'NOT LIKE', '%-0')->where('Semestre', '<', '2017-1')->where('Activo', 1)->distinct()->count();
 
-        $boleta_matricula = Boleta::where('alumno', $alumno->getId())->where('semestre', '2017-0')->where('tipo', 'M')->first();
-        $boletas_creditos = Boleta::where('alumno', $alumno->getId())->where('semestre', '2017-0')->where('tipo', 'C')->get();
+        $boleta_matricula = Boleta::where('alumno', $alumno->getId())->where('semestre', '2017-1')->where('tipo', 'M')->first();
+        $boletas_creditos = Boleta::where('alumno', $alumno->getId())->where('semestre', '2017-1')->where('tipo', 'C')->get();
 
         $promedios = DB::connection('sqlsrv')->select("exec spIT_CAPromedioAnteriorNuevisimo ?,?,?,?", [$alumno->alumno, $alumno->Escuela, $alumno->Curricula, $semestre])[0];
         $creditos_aprobados = DB::connection('sqlsrv')->select("SELECT SUM(NumeroCreditos) AS suma FROM Curso C INNER JOIN Rendimiento R ON C.Curso = R.Curso AND C.Escuela = R.Escuela AND C.Curricula = R.Curricula
-        WHERE R.Alumno = ? AND R.Escuela = ? AND R.TipoAprobado = ? AND R.Semestre IN ( '" . $promedios->periodo . "' , '2017-0')", [
+        WHERE R.Alumno = ? AND R.Escuela = ? AND R.TipoAprobado = ? AND R.Semestre IN ( '" . $promedios->periodo . "' , '2017-0','2016-2')", [
             $alumno->alumno, $alumno->Escuela, 'M'
         ]);
         //dd($creditos_aprobados);
