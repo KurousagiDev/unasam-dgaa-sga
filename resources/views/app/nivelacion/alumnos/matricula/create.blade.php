@@ -41,7 +41,8 @@
                                     <input type="hidden" value="{{$boleta_matricula}}" id="boleta_matricula">
                                     <input type="hidden" value="{{$boletas_creditos}}" id="boletas_creditos">
                                 @endif
-                                <h4>{{$promedios->creditosaprobados>=12?'Estudiante Regular':'Estudiante Irregular'}}</h4>
+                                <h4>{{$promedios->creditosaprobados>=12?'Estudiante Regular':'Estudiante Irregular'}}
+                                    <small>{{$promedios->creditosaprobados>=12?'Puede llevar hasta 24 créditos':'Puede llevar hasta 12 créditos'}}</small></h4>
                             </div>
                             <hr>
                             <div class="row">
