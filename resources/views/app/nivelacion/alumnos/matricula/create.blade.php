@@ -227,7 +227,7 @@
                        href="{{route('alumno.matricula.show',[$alumno, '2017-1'])}}">Ficha de
                         Matricula</a>
                     <hr>
-                    <pre>{{$promedios}}</pre>
+                    <pre>{{json_encode($promedios)}}</pre>
                 </div>
             </div>
         </div>
