@@ -142,7 +142,18 @@ class MatriculaController extends Controller
         /**
          * Revisa si la capacidad esta cumplida
          */
+        $carga_completa = DB::connection('sqlsrv')->selectOne("exec kw_revisar_capacidad_maxima ?,?,?,?,?,?,?", [
+            '01', $alumno->Escuela, $alumno->Curricula, $request->get('curso'), '2017-1',
+            explode('-', $request->get('seccion'))[0] ?: '1', explode('-', $request->get('seccion'))[1] ?: '1'
+        ]);
 
+        $carga_completa = $carga_completa ? $carga_completa->permitido : 0;
+
+        if ($carga_completa == 0) {
+            return response([
+                'message' => 'No se puede matricular a este curso, su capacidad esta completa'
+            ], 403);
+        }
 
         $rendimiento = Rendimiento::create([
             'Alumno' => $alumno->getId(),
