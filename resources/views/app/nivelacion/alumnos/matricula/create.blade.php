@@ -384,7 +384,7 @@
                 creditosMatriculados: function () {
                     return _.sumBy(this.cursos, function (curso) {
                         if (curso.estoyMatriculado == 1) {
-                            return curso.numerocreditos;
+                            return parseInt(curso.numerocreditos);
                         }
                         return 0;
                     });
