@@ -131,12 +131,18 @@ class MatriculaController extends Controller
             explode('-', $request->get('seccion'))[0] ?: '1', explode('-', $request->get('seccion'))[1] ?: '1',
             '2017-1'
         ]);
+
         $cruces = json_decode(json_encode($cruces), true);
         if ($cruces) {
             return response([
                 'message' => 'Tiene un cruce de horarios con: ' . implode(', ', array_column($cruces, 'Nombre'))
             ], 403);
         }
+
+        /**
+         * Revisa si la capacidad esta cumplida
+         */
+
 
         $rendimiento = Rendimiento::create([
             'Alumno' => $alumno->getId(),

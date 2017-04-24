@@ -4,7 +4,7 @@
 {{--Cabecera--}}
 @section('title')
     <h1 class="page-header text-overflow">
-        {{$semestre->Semestre}}
+        Horario: {{$semestre->Semestre}}
     </h1>
 @endsection
 
@@ -14,7 +14,7 @@
     <div class="row">
         <div class="panel panel-bordered-primary">
             <div class="panel-heading">
-                <h2 class="panel-title">Lista de matrículas por semestre</h2>
+                <h2 class="panel-title">Mi horario: {{$semestre->Semestre}}</h2>
             </div>
             <div class="panel-body">
                 <div class="row">
