@@ -95,6 +95,7 @@ class MatriculaController extends Controller
         $promedios->creditosaprobados = $creditos_aprobados ? $creditos_aprobados[0]->suma : 0;
 
         if ($alumno->matricula_especial) {
+            return;
             return view('app.nivelacion.alumnos.matricula.create_alt',
                 compact('cursos', 'alumno', 'ciclo_maximo', 'boleta_matricula', 'boletas_creditos'));
         }
