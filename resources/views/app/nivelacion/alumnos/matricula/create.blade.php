@@ -263,7 +263,7 @@
                 validado: false,
                 boleta_matricula: {},
                 boletas_creditos: [{}],
-                creditos_maximos: '{{$promedios->creditosaprobados>=12?24:12}}'
+                creditos_maximos: '{{$promedios->creditosaprobados>=12?24:11}}'
             },
             ready: function () {
                 var cursos = $("#cursos");
