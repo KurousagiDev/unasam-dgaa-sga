@@ -137,7 +137,7 @@ class MatriculaController extends Controller
             'Curricula' => $request->get('curricula'),
             'Seccion' => explode('-', $request->get('seccion'))[0] ?: '1',
             'Grupo' => explode('-', $request->get('seccion'))[1] ?: '1',
-            'Semestre' => '2017-0',
+            'Semestre' => '2017-1',
             'TipoAprobado' => 'M',
             'Vez' => $request->get('veces') + 1,
             'Promedio' => 0,
