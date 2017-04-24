@@ -213,22 +213,21 @@
                         Matricula</a>
                     <hr>
                     <ul class="list-group">
-                        <li class="list-group-item active">
-                            <h4 class="list-group-item-heading">Última matrícula</h4>
-
+                        <li class="list-group-item list-item-sm">
+                            <h4 class="list-group-item-heading ">Última matrícula</h4>
                             <p class="list-group-item-text">{{$promedios->periodo}}</p>
                         </li>
-                        <li class="list-group-item active">
+                        <li class="list-group-item list-item-sm">
                             <h4 class="list-group-item-heading">Promedio ponderado en el semestre anterior:</h4>
 
                             <p class="list-group-item-text">{{$promedios->promediosemestreanterior}}</p>
                         </li>
-                        <li class="list-group-item active">
+                        <li class="list-group-item list-item-sm">
                             <h4 class="list-group-item-heading">Promedio ponderado:</h4>
 
                             <p class="list-group-item-text">{{$promedios->promediogeneral}}</p>
                         </li>
-                        <li>
+                        <li class="list-group-item list-item-sm">
                             <h4 class="list-group-item-heading">Créditos aprobados:</h4>
 
                             <p class="list-group-item-text">{{$promedios->creditosaprobados}}</p>
