@@ -37,9 +37,13 @@ class MatriculaController extends Controller
      */
     public function create(Alumno $alumno, MatriculaRequest $request)
     {
-        if (!user()->administrador()) {
-            return 'Prematricula Finalizada';
+        if (guard() == 'alumno') {
+            if (!in_array($alumno->escuela->escuela_id, ['01', '02', '03', '17', '18', '24', '27', '22', '26', '33', '29', '20', '21', '23', '34', '35', '19', '28'])
+            ) {
+                return abort(403);
+            }
         }
+
         $semestre = '2017-1';
         $cursos = collect(DB::connection('sqlsrv')->select('EXEC kw_cursos_faltantes ?,?,?,?,?,?,?', [
             $alumno->getId(), $alumno->Escuela, $alumno->Curricula, $semestre, 'E', 'A', 'Z'
