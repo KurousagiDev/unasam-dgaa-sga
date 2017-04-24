@@ -93,11 +93,11 @@ class MatriculaController extends Controller
 
         $promedios = DB::connection('sqlsrv')->select("exec spIT_CAPromedioAnteriorNuevisimo ?,?,?,?", [$alumno->alumno, $alumno->Escuela, $alumno->Curricula, $semestre])[0];
         $promedios->creditosaprobados = DB::connection('sqlsrv')->select("SELECT SUM(NumeroCreditos) AS suma FROM Curso C INNER JOIN Rendimiento R ON C.Curso = R.Curso AND C.Escuela = R.Escuela AND C.Curricula = R.Curricula
-        WHERE R.Alumno = ? AND R.Escuela = ? AND R.TipoAprobado = ? AND R.Semestre IN ('2016-2','2017-0')", [
+        WHERE R.Alumno = ? AND R.Escuela = ? AND R.TipoAprobado = ? AND R.Semestre IN ($promedios->periodo,'2017-0')", [
             $alumno->alumno, $alumno->Escuela, 'M'
         ])[0]->suma;
 
-        dd($promedios);
+        //  dd($promedios);
         if ($alumno->matricula_especial) {
             return view('app.nivelacion.alumnos.matricula.create_alt',
                 compact('cursos', 'alumno', 'ciclo_maximo', 'boleta_matricula', 'boletas_creditos'));
