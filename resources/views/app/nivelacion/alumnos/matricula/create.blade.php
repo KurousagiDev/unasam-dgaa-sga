@@ -256,7 +256,8 @@
                 cursos: [],
                 validado: false,
                 boleta_matricula: {},
-                boletas_creditos: [{}]
+                boletas_creditos: [{}],
+                creditos_maximos: '{{$promedios->creditosaprobados>=12?24:12}}'
             },
             ready: function () {
                 var cursos = $("#cursos");
@@ -283,6 +284,10 @@
                     });
                 },
                 agregaMatricula: function (curso) {
+                    if (creditosMatriculados > this.creditos_maximos) {
+                        swal('Error', response.data.message, 'error');
+                        return;
+                    }
                     this.$http.post('.', {
                         curso: curso.curso,
                         escuela: curso.escuela,
