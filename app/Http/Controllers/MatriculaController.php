@@ -236,7 +236,7 @@ class MatriculaController extends Controller
 
         $cursos->map(function ($curso) use ($alumno, $semestre) {
             $curso->veces = $alumno->rendimientosSinCurricula()->where('Promedio', '<', '11')
-                ->where('Curso', $curso->Curso)->where('Semestre', '>=', '2015-1')
+                ->where('Curso', $curso->Curso)->where('Semestre', '>=', '2015-1')->where('Semestre','!=','2017-0')
                 ->count();
         });
 
