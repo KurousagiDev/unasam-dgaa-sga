@@ -284,8 +284,8 @@
                     });
                 },
                 agregaMatricula: function (curso) {
-                    if (this.creditosMatriculados > this.creditos_maximos) {
-                        swal('Error', response.data.message, 'error');
+                    if (this.creditosMatriculados + parseInt(curso.numerocreditos) > this.creditos_maximos) {
+                        swal('Error', 'No puede matricularse a mas de ' +  this.creditos_maximos + ' créditos', 'error');
                         return;
                     }
                     this.$http.post('.', {
@@ -373,7 +373,7 @@
                 },
                 quitarMatricula: function (curso) {
                     this.$http.delete('./' + curso.rendimiento).then(function () {
-                        swal('Completado', 'Eliminado', 'success');
+                       // swal('Completado', 'Eliminado', 'success');
                         curso.estoyMatriculado = 0;
                     }).catch(function () {
                         swal('Error', '', 'error');
