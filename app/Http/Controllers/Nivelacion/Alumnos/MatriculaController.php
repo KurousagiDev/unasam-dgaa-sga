@@ -37,10 +37,10 @@ class MatriculaController extends Controller
      */
     public function create(Alumno $alumno, MatriculaRequest $request)
     {
-
-
-        $semestre = '2017-0';
-
+        if (!user()->administrador()) {
+            return 'Prematricula Finalizada';
+        }
+        $semestre = '2017-1';
         $cursos = collect(DB::connection('sqlsrv')->select('EXEC kw_cursos_faltantes ?,?,?,?,?,?,?', [
             $alumno->getId(), $alumno->Escuela, $alumno->Curricula, $semestre, 'E', 'A', 'Z'
         ]));
@@ -78,9 +78,8 @@ class MatriculaController extends Controller
 
             return $curso;
         });
-//dd($cursos);
         $cursos = json_encode($cursos);
-//dd($cursos);
+
         $semestreoriginalEstudiante = $alumno->rendimientosSinCurriculaSinSemestre()->select('Semestre', 'Alumno')->where('TipoAprobado', 'M')
             ->distinct()->orderBy('Semestre', 'ASC')->first();
 
@@ -91,6 +90,13 @@ class MatriculaController extends Controller
 
         $boleta_matricula = Boleta::where('alumno', $alumno->getId())->where('semestre', '2017-0')->where('tipo', 'M')->first();
         $boletas_creditos = Boleta::where('alumno', $alumno->getId())->where('semestre', '2017-0')->where('tipo', 'C')->get();
+
+        $promedios = DB::connection('sqlsrv')->select("exec spIT_CAPromedioAnteriorNuevisimo ?,?,?,?", [$alumno->alumno, $alumno->Escuela, $alumno->Curricula, $semestre])[0];
+        $promedios->creditosaprobados = DB::connection('sqlsrv')->select("SELECT SUM(NumeroCreditos) AS suma FROM Curso C INNER JOIN Rendimiento R ON C.Curso = R.Curso AND C.Escuela = R.Escuela AND C.Curricula = R.Curricula
+        WHERE R.Alumno = ? AND R.Escuela = ? AND R.TipoAprobado = ? AND R.Semestre IN ('2016-2','2017-0')", [
+            $alumno->alumno, $alumno->Escuela, 'M'
+        ])[0]->suma;
+
 
         if ($alumno->matricula_especial) {
             return view('app.nivelacion.alumnos.matricula.create_alt',
