@@ -97,7 +97,7 @@ class MatriculaController extends Controller
         $promedios->creditosaprobados = $creditos_aprobados ? $creditos_aprobados[0]->suma : 0;
 
         if ($alumno->matricula_especial) {
-            return;
+            return 'Situación académica en proceso de normalización';
             return view('app.nivelacion.alumnos.matricula.create_alt',
                 compact('cursos', 'alumno', 'ciclo_maximo', 'boleta_matricula', 'boletas_creditos'));
         }
@@ -201,7 +201,7 @@ class MatriculaController extends Controller
 
         $cursos->map(function ($curso) use ($alumno, $semestre) {
             $curso->veces = $alumno->rendimientosSinCurricula()->where('Promedio', '<', '11')
-                ->where('Curso', $curso->Curso)->where('Semestre', '>=', '2015-1')->where('Semestre','!=','2017-0')
+                ->where('Curso', $curso->Curso)->where('Semestre', '>=', '2015-1')->where('Semestre', '!=', '2017-0')
                 ->count();
         });
 
