@@ -41,22 +41,7 @@
                                     <input type="hidden" value="{{$boleta_matricula}}" id="boleta_matricula">
                                     <input type="hidden" value="{{$boletas_creditos}}" id="boletas_creditos">
                                 @endif
-                                @if (user()->administrador())
-                                    @if ($alumno->Activo)
-                                        <div class="col-md-4">
-                                            <div class="form-group">
-                                                {{--<label class="control-label">Semestre:</label>
-                                                <select v-model="semestre" class="form-control">
-                                                    <option v-for="semestre in semestres"
-                                                            selected>@{{ semestre.Semestre }}</option>
-                                                </select>--}}
-                                            </div>
-                                        </div>
-                                        <div class="col-md-6">
-
-                                        </div>
-                                    @endif
-                                @endif
+                                <h4>{{$promedios['creditosaprobados']>=12?'Estudiante Regular':'Estudiante Irregular'}}</h4>
                             </div>
                             <hr>
                             <div class="row">
@@ -227,6 +212,28 @@
                        href="{{route('alumno.matricula.show',[$alumno, '2017-1'])}}">Ficha de
                         Matricula</a>
                     <hr>
+                    <ul class="list-group">
+                        <li class="list-group-item active">
+                            <h4 class="list-group-item-heading">Última matrícula</h4>
+
+                            <p class="list-group-item-text">{{$promedios['periodo']}}</p>
+                        </li>
+                        <li class="list-group-item active">
+                            <h4 class="list-group-item-heading">Promedio ponderado en el semestre anterior:</h4>
+
+                            <p class="list-group-item-text">{{$promedios['promediosemestreanterior']}}</p>
+                        </li>
+                        <li class="list-group-item active">
+                            <h4 class="list-group-item-heading">Promedio ponderado:</h4>
+
+                            <p class="list-group-item-text">{{$promedios['promediogeneral']}}</p>
+                        </li>
+                        <li>
+                            <h4 class="list-group-item-heading">Créditos aprobados:</h4>
+
+                            <p class="list-group-item-text">{{$promedios['creditosaprobados']}}</p>
+                        </li>
+                    </ul>
                     <pre>{{json_encode($promedios)}}</pre>
                 </div>
             </div>
