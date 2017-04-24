@@ -36,6 +36,7 @@ Route::group(['middleware' => ['web', 'auth:admin,alumno','encuesta']], function
     Route::get('alumno/{alumno}/photo', 'AlumnoController@uploadPhoto')->name('alumno.photo');
     Route::post('alumno/{alumno}/photo', 'AlumnoController@savePhoto')->name('alumno.photo.store');
     Route::resource('alumno.encuesta', 'EncuestaController');
+    Route::resource('alumno.horario', 'Alumno\HorarioController');
     //Route::resource('alumno.matricula', 'MatriculaController');
     Route::resource('alumno.prematricula', 'PreMatriculaController');
 
