@@ -24,7 +24,7 @@
 
     <ul class="collapse">
         <li>
-            <a href="{{route('alumno.matricula.show', [user()->id, config('settings')->semestre])}}">Ficha
+            <a href="{{route('alumno.matricula.create', [user()->id])}}">Ficha
                 de Matricula</a></li>
         <li><a href="{{route('alumno.nota.index', user())}}">Avance de Notas</a></li>
         <li>
