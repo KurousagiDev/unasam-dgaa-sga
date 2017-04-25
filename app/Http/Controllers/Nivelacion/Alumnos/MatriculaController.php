@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Nivelacion\Alumnos;
 
 use App\Alumno;
 use App\Boleta;
+use App\Ciclo;
 use App\Http\Requests\MatriculaRequest;
 use App\Matricula;
 use App\Rendimiento;
@@ -21,11 +22,14 @@ class MatriculaController extends Controller
     /**
      * Display a listing of the resource.
      *
+     * @param Alumno $alumno
      * @return \Illuminate\Http\Response
      */
-    public function index()
+    public function index(Alumno $alumno)
     {
-        //
+        $semestres = $alumno->rendimientosSinCurricula()->where('TipoAprobado', 'M')->select('Semestre')->distinct()->lists('Semestre');
+        $ciclos = Ciclo::whereBetween('Valor', [1, 12])->orderBy('Valor')->get();
+        return view('pages.alumno.matricula.index', compact('semestres', 'alumno', 'ciclos'));
     }
 
     /**
