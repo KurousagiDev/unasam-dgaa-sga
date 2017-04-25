@@ -38,7 +38,7 @@ class MatriculaController extends Controller
     public function create(Alumno $alumno, MatriculaRequest $request)
     {
         if (guard() == 'alumno') {
-            if (!in_array($alumno->escuela->escuela_id, ['01', '02', '03', '17', '18', '24', '27', '22', '26', '33', '29', '20', '21', '23', '34', '35', '19', '28'])
+            if (!in_array($alumno->escuela->escuela_id, ['09', '12', '13', '14', '15', '36'])
             ) {
                 return abort(403);
             }
@@ -116,8 +116,7 @@ class MatriculaController extends Controller
     public function store(Alumno $alumno, MatriculaRequest $request)
     {
         if (guard() == 'alumno') {
-            if (!in_array($alumno->escuela->escuela_id, ['01', '02', '03', '17', '18', '24', '27', '22', '26', '33', '29', '20', '21', '23', '34', '35', '19', '28'])
-            ) {
+            if (!in_array($alumno->escuela->escuela_id, ['09', '12', '13', '14', '15', '36'])) {
                 return abort(403);
             }
         }
