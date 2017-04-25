@@ -96,6 +96,7 @@ class MatriculaController extends Controller
 
         $promedios->creditosaprobados = $creditos_aprobados ? $creditos_aprobados[0]->suma : 0;
 
+        $creditos_posibles = $promedios->creditosaprobados >= 12 ? ($promedios->promediosemestreanterior >= 13 ? 25 : 24) : 11;
         if ($alumno->matricula_especial) {
             return 'Situación académica en proceso de normalización';
             return view('app.nivelacion.alumnos.matricula.create_alt',
@@ -103,7 +104,7 @@ class MatriculaController extends Controller
         }
 
         return view('app.nivelacion.alumnos.matricula.create',
-            compact('cursos', 'alumno', 'ciclo_maximo', 'boleta_matricula', 'boletas_creditos', 'promedios'));
+            compact('cursos', 'alumno', 'ciclo_maximo', 'boleta_matricula', 'boletas_creditos', 'promedios', 'creditos_posibles'));
     }
 
     /**

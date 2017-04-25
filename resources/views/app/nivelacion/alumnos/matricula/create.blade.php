@@ -42,7 +42,7 @@
                                 <input type="hidden" value="{{$boletas_creditos}}" id="boletas_creditos">
                             @endif
                             <h4>{{$promedios->creditosaprobados>=12?'Estudiante Regular':'Estudiante Irregular'}}
-                                <small>{{$promedios->creditosaprobados>=12?'Puede llevar hasta 24 créditos':'Puede llevar hasta 11 créditos'}}</small>
+                                <small>Puede llevar hasta {{$creditos_posibles}} créditos</small>
                             </h4>
                                 <br>
                             <h4>
@@ -263,7 +263,7 @@
                 validado: false,
                 boleta_matricula: {},
                 boletas_creditos: [{}],
-                creditos_maximos: '{{$promedios->creditosaprobados>=12?24:11}}'
+                creditos_maximos: '{{$creditos_posibles}}'
             },
             ready: function () {
                 var cursos = $("#cursos");
