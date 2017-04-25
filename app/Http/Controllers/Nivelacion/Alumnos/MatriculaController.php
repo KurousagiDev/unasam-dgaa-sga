@@ -83,7 +83,7 @@ class MatriculaController extends Controller
         $semestreoriginalEstudiante = $alumno->rendimientosSinCurriculaSinSemestre()->select('Semestre', 'Alumno')->where('TipoAprobado', 'M')
             ->distinct()->orderBy('Semestre', 'ASC')->first();
 
-        $semestreoriginalEstudiante = $semestreoriginalEstudiante->Semestre ?: '2017-1';
+        $semestreoriginalEstudiante = $semestreoriginalEstudiante ?$semestreoriginalEstudiante->Semestre: '2017-1';
 
         $ciclo_maximo = Semestre::select('Semestre')->where('Semestre', '>=', $semestreoriginalEstudiante)
             ->where('Semestre', 'NOT LIKE', '%-0')->where('Semestre', '<', '2017-1')->where('Activo', 1)->distinct()->count();
