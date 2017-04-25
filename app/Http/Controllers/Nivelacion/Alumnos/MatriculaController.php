@@ -97,6 +97,10 @@ class MatriculaController extends Controller
         $promedios->creditosaprobados = $creditos_aprobados ? $creditos_aprobados[0]->suma : 0;
 
         $creditos_posibles = $promedios->creditosaprobados >= 12 ? ($promedios->promediosemestreanterior >= 13 ? 25 : 24) : 11;
+
+        if ($alumno->forzar_regular == 1) {
+            $creditos_posibles = 24;
+        }
         if ($alumno->matricula_especial) {
             return 'Situación académica en proceso de normalización';
             return view('app.nivelacion.alumnos.matricula.create_alt',
