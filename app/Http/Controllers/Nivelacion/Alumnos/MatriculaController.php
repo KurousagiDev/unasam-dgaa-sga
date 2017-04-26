@@ -158,9 +158,7 @@ class MatriculaController extends Controller
         }, $cruces);
         $cruces = json_decode(json_encode($cruces), true);
 
-        if (user()->administrador()) {
-            dd($cruces);
-        }
+
         if ($cruces) {
             return response([
                 'message' => 'Tiene un cruce de horarios con: ' . implode(', ', array_column($cruces, 'Nombre'))
