@@ -153,6 +153,9 @@ class MatriculaController extends Controller
             '2017-1'
         ]);
 
+        if (user()->administrador()){
+            dd($cruces);
+        }
         $cruces = json_decode(json_encode($cruces), true);
         if ($cruces) {
             return response([
