@@ -153,11 +153,13 @@ class MatriculaController extends Controller
             '2017-1'
         ]);
 
-       // array
-        //$cruces = json_decode(json_encode($cruces), true);
+        array_map(function ($cruce) {
+            return $cruce->Nombre = utf8_encode($cruce->Nombre);
+        }, $cruces);
+        $cruces = json_decode(json_encode($cruces), true);
 
-        if (user()->administrador()){
-            dd($cruces->pluck('Nombre'));
+        if (user()->administrador()) {
+            dd($cruces);
         }
         if ($cruces) {
             return response([
