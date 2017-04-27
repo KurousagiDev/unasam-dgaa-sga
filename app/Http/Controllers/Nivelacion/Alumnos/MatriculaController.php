@@ -43,7 +43,7 @@ class MatriculaController extends Controller
     {
         if (guard() == 'alumno') {
             if (!in_array($alumno->escuela->escuela_id,
-                ['06','07','16'])
+                ['06','07','16','08','10','11'])
             ) {
                 return redirect('alumno.matricula.create', $alumno);
             }
@@ -130,7 +130,7 @@ class MatriculaController extends Controller
     {
         if (guard() == 'alumno') {
             if (!in_array($alumno->escuela->escuela_id,
-                ['06','07','16'])
+                ['06','07','16','08','10','11'])
             ) {
                 return abort(403);
             }
