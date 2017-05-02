@@ -42,11 +42,13 @@ class MatriculaController extends Controller
     public function create(Alumno $alumno, MatriculaRequest $request)
     {
         if (guard() == 'alumno') {
-            if (!in_array($alumno->escuela->escuela_id,
-                ['04', '05', '08', '10', '11', '25'])
+            return redirect(route('alumno.matricula.create', $alumno));
+           /* if (!in_array($alumno->escuela->escuela_id,
+                ['06','07','16','08','10','11'])
             ) {
-                return abort(403);
-            }
+                return redirect(route('alumno.matricula.create', $alumno));
+            }*/
+            return back();
         }
 
         $semestre = '2017-1';
@@ -129,8 +131,9 @@ class MatriculaController extends Controller
     public function store(Alumno $alumno, MatriculaRequest $request)
     {
         if (guard() == 'alumno') {
+            return back();
             if (!in_array($alumno->escuela->escuela_id,
-                ['04', '05', '08', '10', '11', '25'])
+                ['06','07','16','08','10','11'])
             ) {
                 return abort(403);
             }
