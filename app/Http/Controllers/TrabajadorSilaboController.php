@@ -67,7 +67,7 @@ class TrabajadorSilaboController extends Controller
     public function create(Trabajador $trabajador)
     {
 
-        return;
+        //return;
 
         $cursos = $trabajador->cursoprogramado(config('settings')->semestre)->get();
         $semestres = $trabajador->cursoprogramado()->select('Semestre')->orderBy('Semestre', 'desc')->distinct()->get()->lists('Semestre');
@@ -105,7 +105,7 @@ class TrabajadorSilaboController extends Controller
      */
     public function store(Trabajador $trabajador, Request $request)
     {
-        return;
+        //return;
 
         $this->validate($request, [
             'silabo' => 'required|mimes:pdf',
