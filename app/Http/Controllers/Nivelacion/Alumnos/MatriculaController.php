@@ -112,7 +112,7 @@ class MatriculaController extends Controller
             $creditos_posibles = 25;
         }
         if ($alumno->forzar_regular == 3) {
-            $creditos_posibles = 25;
+            $creditos_posibles = 29;
         }
         if ($alumno->matricula_especial) {
             return 'Situación académica en proceso de normalización';
