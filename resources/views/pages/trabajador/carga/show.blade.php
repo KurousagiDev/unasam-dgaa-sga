@@ -118,10 +118,10 @@
                     @if(!$paso)
                         <tr>
                             <td>{{$row->curricula.' '.$row->curso}}</td>
-                            <td>{{$row->nombre}}</td>
+                            <td>{{utf8_encode($row->nombre)}}</td>
                             <td class='rightText'>{{$row->numerocreditos}}</td>
                             <td class='rightText'>{{$row->ciclo}}</td>
-                            <td>{{$row->escuelita}}</td>
+                            <td>{{utf8_encode($row->escuelita)}}</td>
                             @if(!is_null($row->tipito))
                                 <td class='rightText'>{{$row->matri}}</td>
                             @else

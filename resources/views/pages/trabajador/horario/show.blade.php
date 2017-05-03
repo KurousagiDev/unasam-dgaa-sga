@@ -63,9 +63,9 @@
                     <td> 0{{ $color }}</td>
                     <td style="background:{{ $cab->codigo }}"></td>
                     <td>{{ $cab->curricula }}-{{ $cab->curso }}</td>
-                    <td>{{ App\Escuela::find($cab->escuela)->nombre }}</td>
+                    <td>{{ utf8_encode(App\Escuela::find($cab->escuela)->nombre) }}</td>
                     <td>{{ $cab->seccion }}</td>
-                    <td>{{ $cab->nombrecurso }}</td>
+                    <td>{{ utf8_encode($cab->nombrecurso) }}</td>
                     <td>{{ $cab->creditos }}</td>
                     <td>{{ $cab->horasteoria }}</td>
                     <td>{{ $cab->horaspractica }}</td>
