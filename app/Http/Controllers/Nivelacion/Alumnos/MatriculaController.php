@@ -111,6 +111,9 @@ class MatriculaController extends Controller
         if ($alumno->forzar_regular == 2) {
             $creditos_posibles = 25;
         }
+        if ($alumno->forzar_regular == 3) {
+            $creditos_posibles = 25;
+        }
         if ($alumno->matricula_especial) {
             return 'Situación académica en proceso de normalización';
             return view('app.nivelacion.alumnos.matricula.create_alt',
@@ -272,6 +275,7 @@ class MatriculaController extends Controller
      */
     public function destroy(Alumno $alumno, $id)
     {
+
         Rendimiento::findOrFail($id)->delete();
     }
 
