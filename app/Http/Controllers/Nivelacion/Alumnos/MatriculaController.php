@@ -42,7 +42,7 @@ class MatriculaController extends Controller
     public function create(Alumno $alumno, MatriculaRequest $request)
     {
         if (guard() == 'alumno') {
-            return redirect(route('alumno.matricula.create', $alumno));
+            return redirect(route('alumno.matricula.index', $alumno));
            /* if (!in_array($alumno->escuela->escuela_id,
                 ['06','07','16','08','10','11'])
             ) {
