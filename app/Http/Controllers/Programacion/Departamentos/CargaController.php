@@ -159,6 +159,7 @@ class CargaController extends Controller
      */
     public function store($departamento, Request $request)
     {
+        return;
         DB::connection('sqlsrv')->delete('EXEC kw_eliminar_carga_departamento ?,?', [
             '2017-1', $departamento
         ]);
