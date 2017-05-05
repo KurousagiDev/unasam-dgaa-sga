@@ -18,7 +18,7 @@
                 </div>
                 <div class="collapse-in panel-overlay-wrap">
                     <div class="panel-body">
-                        <table class="table table-condensed table-bordered">
+                        <table id="tabla_cruces" class="table table-condensed table-bordered">
                             <thead>
                             <tr>
                                 <th>N°</th>
@@ -83,22 +83,8 @@
 @endsection
 @section('js')
     <script>
-        new Vue({
-            el: '#app',
-            data: {
-                semestre: '',
-                semestres: []
-            },
-            ready: function () {
-                var semestres = $("#semestres");
-                var semestre = $("#semestre");
-
-                this.semestres = JSON.parse(semestres.val());
-                this.semestre = semestre.val();
-
-                semestre.remove();
-                semestres.remove();
-            }
-        });
+        $(document).ready(function () {
+            $("#tabla_cruces").DataTable();
+        })
     </script>
 @endsection
