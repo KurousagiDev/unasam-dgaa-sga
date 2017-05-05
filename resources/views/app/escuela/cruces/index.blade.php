@@ -36,12 +36,12 @@
                                 <td>{{$alumno->Alumno}}</td>
                                 <td>{{$alumno->datos_alumno->NombreCompleto}}</td>
                                 <td>
-                                    <a target="_blank" href="{{route('escuela.cruces.show', [$escuela, $alumno->datos_alumno->getId()])}}"
-                                       class="btn btn-xs btn-danger">Ver cruces</a>
                                     <a target="_blank" href="{{route('alumno.matricula.create', [$alumno->datos_alumno])}}"
                                        class="btn btn-xs btn-success">Matrícula</a>
                                     <a target="_blank" href="{{route('alumno.reportes', [$alumno->datos_alumno])}}"
                                        class="btn btn-xs btn-mint">Reportes</a>
+                                    <a target="_blank" href="{{route('escuela.cruces.show', [$escuela, $alumno->datos_alumno->getId()])}}"
+                                       class="btn btn-xs btn-danger">Ver cruces</a>
                                 </td>
                             </tr>
                                 @endforeach
