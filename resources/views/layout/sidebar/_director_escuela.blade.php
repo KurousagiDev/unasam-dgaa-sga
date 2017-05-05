@@ -25,3 +25,6 @@
 {{--Reportes de alumnos--}}
 @include('layout.sidebar._sidebar_item', ['id' => 'alumno_index', 'url' => route('alumno.index'),
 'icon' => 'fa fa-search', 'text' => 'Reportes de alumnos', 'is_title' => true])
+
+@include('layout.sidebar._sidebar_item', ['id' => 'alumno_index2', 'url' => route('escuela.cruces.index', [user()->escuelas()->first()->getId()]),
+'icon' => 'fa fa-search', 'text' => 'Matriculas eliminadas por cruce de horario', 'is_title' => true])

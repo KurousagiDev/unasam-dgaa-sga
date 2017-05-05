@@ -28,3 +28,8 @@
 <div class="row">
     @include('home.widgets._widget_mainlink', ['size' => 4, 'bg' => 'info', 'icon' => 'fa-file', 'text' => 'Resoluciones', 'a' => '/resolucion'])
 </div>
+
+<div class="row">
+    @include('home.widgets._widget_mainlink_small', ['size' => 8, 'bg' => 'danger', 'icon' => 'fa-external-link',
+    'text' => 'Matriculas eliminadas por cruces de horario', 'a' => route('escuela.cruces.index', [user()->escuelas()->first()->getId()])])
+</div>

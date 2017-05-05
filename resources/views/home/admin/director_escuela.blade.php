@@ -30,3 +30,7 @@ user()->escuelas->first(), App\Curricula::where('Escuela', user()->escuelas()->f
 @include('home.widgets._widget_mainlink_small', ['size' => 4, 'bg' => 'mint', 'icon' => 'fa-external-link',
 'text' => 'Programación de horarios', 'a' => 'http://104.196.164.66'])
 </div>
+<div class="row">
+    @include('home.widgets._widget_mainlink_small', ['size' => 8, 'bg' => 'danger', 'icon' => 'fa-external-link',
+    'text' => 'Matriculas eliminadas por cruces de horario', 'a' => route('escuela.cruces.index', [user()->escuelas()->first()->getId()])])
+</div>
