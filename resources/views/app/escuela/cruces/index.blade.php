@@ -1,0 +1,91 @@
+@extends('layout.principal')
+
+{{--Titulo--}}
+@section('pagetitle','Matriculas eliminadas - ' . $escuela->nombre)
+
+@section('title')
+    <h1 class="page-header text-overflow">Matriculas eliminadas por cruces de horario -  {{ $escuela->nombre}} </h1>
+@endsection
+{{--Contenido--}}
+@section('content')
+    <div class="row">
+        <div class="col-md-12">
+            <div class="panel panel-primary panel-bordered-primary" id="app">
+                <div class="panel-heading">
+                    <h3 class="panel-title">Matriculas eliminadas por cruces de horario
+                        <small>{{$escuela->nombre}}</small>
+                    </h3>
+                </div>
+                <div class="collapse-in panel-overlay-wrap">
+                    <div class="panel-body">
+                        <table class="table table-condensed table-bordered">
+                            <thead>
+                            <tr>
+                                <th>Código</th>
+                                <th>Alumno</th>
+                                <th>Cursos</th>
+                                <th></th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            @foreach($escuela->rendimientos_eliminados as $alumno)
+                            <tr>
+                                <td>{{$alumno->Alumno}}</td>
+                                <td>{{$alumno->datos_alumno->NombreCompleto}}</td>
+                                <td>2</td>
+                                <td></td>
+                            </tr>
+                                @endforeach
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+@endsection
+@section('containerclass','aside-bright  aside-in')
+@section('aside')
+    <p class="pad-hor mar-top text-semibold text-main">
+        <span class="pull-right badge badge-warning">{{$escuelas->count()}}</span>Escuelas
+    </p>
+    <!--Family-->
+    <div class="list-group bg-trans">
+        @foreach($escuelas->sortBy('nombre') as $escuela)
+            <a href="{{route('escuela.horario.index', $escuela)}}" class="list-group-item">
+                <div class="media-left pos-rel">
+                    <img class="img-circle img-xs" src="{{asset('images/square.png')}}" alt="{{$escuela->nombre}}">
+                </div>
+                <div class="media-body">
+                    <p class="mar-no">{{$escuela->nombre}}</p>
+                    <small class="text-muted">{{$escuela->facultad->nombre}}</small>
+                </div>
+            </a>
+        @endforeach
+    </div>
+@endsection
+{{--Custom Imports--}}
+@section('css')
+@endsection
+@section('js')
+    <script>
+        new Vue({
+            el: '#app',
+            data: {
+                semestre: '',
+                semestres: []
+            },
+            ready: function () {
+                var semestres = $("#semestres");
+                var semestre = $("#semestre");
+
+                this.semestres = JSON.parse(semestres.val());
+                this.semestre = semestre.val();
+
+                semestre.remove();
+                semestres.remove();
+            }
+        });
+    </script>
+@endsection

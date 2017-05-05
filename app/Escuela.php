@@ -92,4 +92,10 @@ class Escuela extends Model
 
         return $rendimientos;
     }
+
+
+    public function rendimientos_eliminados ()
+    {
+        return $this->hasMany(RendimientoEliminado::class, 'Escuela', 'escuela_id');
+    }
 }
