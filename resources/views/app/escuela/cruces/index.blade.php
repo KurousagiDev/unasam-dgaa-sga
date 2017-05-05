@@ -36,11 +36,11 @@
                                 <td>{{$alumno->Alumno}}</td>
                                 <td>{{$alumno->datos_alumno->NombreCompleto}}</td>
                                 <td>
-                                    <a href="{{route('escuela.cruces.show', [$escuela, $alumno->datos_alumno->getId()])}}"
+                                    <a target="_blank" href="{{route('escuela.cruces.show', [$escuela, $alumno->datos_alumno->getId()])}}"
                                        class="btn btn-xs btn-danger">Ver cruces</a>
-                                    <a href="{{route('alumno.matricula.create', [$alumno->datos_alumno])}}"
+                                    <a target="_blank" href="{{route('alumno.matricula.create', [$alumno->datos_alumno])}}"
                                        class="btn btn-xs btn-success">Matrícula</a>
-                                    <a href="{{route('alumno.reportes', [$alumno->datos_alumno])}}"
+                                    <a target="_blank" href="{{route('alumno.reportes', [$alumno->datos_alumno])}}"
                                        class="btn btn-xs btn-mint">Reportes</a>
                                 </td>
                             </tr>
@@ -62,7 +62,7 @@
     <!--Family-->
     <div class="list-group bg-trans">
         @foreach($escuelas->sortBy('nombre') as $escuela)
-            <a href="{{route('escuela.horario.index', $escuela)}}" class="list-group-item">
+            <a href="{{route('escuela.cruces.index', $escuela)}}" class="list-group-item">
                 <div class="media-left pos-rel">
                     <img class="img-circle img-xs" src="{{asset('images/square.png')}}" alt="{{$escuela->nombre}}">
                 </div>
