@@ -30,7 +30,7 @@
                             </tr>
                             </thead>
                             <tbody>
-                            @foreach($escuela->rendimientos_eliminados->sortBy('Alumno') as $key=>$alumno)
+                            @foreach($escuela->rendimientos_eliminados()->orderBy('Alumno')->get() as $key=>$alumno)
                             <tr>
                                 <td>
                                     {{$key+1}}
@@ -58,7 +58,7 @@
     </div>
 
 @endsection
-@section('containerclass','aside-bright  aside-in')
+@section('containerclass','aside-bright')
 @section('aside')
     <p class="pad-hor mar-top text-semibold text-main">
         <span class="pull-right badge badge-warning">{{$escuelas->count()}}</span>Escuelas
