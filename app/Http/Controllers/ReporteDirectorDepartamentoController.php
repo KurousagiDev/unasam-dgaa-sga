@@ -33,7 +33,8 @@ class ReporteDirectorDepartamentoController extends Controller
                 $curso->datos = $curso->datoscurso;
                 $curso->datos->Nombre = utf8_encode($curso->datoscurso->Nombre);
                 $curso->datos->Mascara = utf8_encode($curso->datoscurso->Mascara);
-                // $curso->Nombre = utf8_encode($curso->Nombre);
+                $curso->Nombre = utf8_encode($curso->Nombre);
+                $curso->datos->nombre_equipo_especializado = utf8_encode($curso->datoscurso->nombre_equipo_especializado);
                 $curso->revisado = $curso->checkIfFormulaRevisada();
                 $curso->completado = $curso->checkIfFormulaCorrecta();
                 $curso->silabo = Silabo::where([
