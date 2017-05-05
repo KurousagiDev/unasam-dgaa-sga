@@ -12,6 +12,6 @@ class RendimientoEliminado extends Model
 
     public function datos_alumno ()
     {
-        $this->belongsTo(Alumno::class, 'Alumno','Alumno');
+        return $this->belongsTo(Alumno::class, 'Alumno','Alumno');
     }
 }
