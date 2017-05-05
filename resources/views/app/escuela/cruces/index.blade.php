@@ -24,24 +24,28 @@
                                 <th>N°</th>
                                 <th>Código</th>
                                 <th>Alumno</th>
+                                <th>Curso</th>
+                                <th>Nombre del curso</th>
                                 <th></th>
                             </tr>
                             </thead>
                             <tbody>
-                            @foreach($escuela->rendimientos_eliminados as $key=>$alumno)
+                            @foreach($escuela->rendimientos_eliminados->sortBy('Alumno') as $key=>$alumno)
                             <tr>
                                 <td>
                                     {{$key+1}}
                                 </td>
                                 <td>{{$alumno->Alumno}}</td>
                                 <td>{{$alumno->datos_alumno->NombreCompleto}}</td>
+                                <td>{{$alumno->curso->Curso}}</td>
+                                <td>{{$alumno->curso->Nombre}}</td>
                                 <td>
                                     <a target="_blank" href="{{route('alumno.matricula.create', [$alumno->datos_alumno])}}"
                                        class="btn btn-xs btn-success">Matrícula</a>
                                     <a target="_blank" href="{{route('alumno.reportes', [$alumno->datos_alumno])}}"
                                        class="btn btn-xs btn-mint">Reportes</a>
-                                    <a target="_blank" href="{{route('escuela.cruces.show', [$escuela, $alumno->datos_alumno->getId()])}}"
-                                       class="btn btn-xs btn-danger">Ver cruces</a>
+                                  {{--}}  <a target="_blank" href="{{route('escuela.cruces.show', [$escuela, $alumno->datos_alumno->getId()])}}"
+                                       class="btn btn-xs btn-danger">Ver cruces</a>--}}
                                 </td>
                             </tr>
                                 @endforeach

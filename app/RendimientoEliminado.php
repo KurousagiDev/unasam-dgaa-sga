@@ -14,4 +14,11 @@ class RendimientoEliminado extends Model
     {
         return $this->belongsTo(Alumno::class, 'Alumno','Alumno');
     }
+
+    public function curso()
+    {
+        return $this->hasOne('App\Curso', 'Curso', 'Curso')
+            ->where('Escuela', $this->Escuela)
+            ->where('Curricula', $this->Curricula);
+    }
 }
