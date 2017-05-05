@@ -21,6 +21,7 @@
                         <table class="table table-condensed table-bordered">
                             <thead>
                             <tr>
+                                <th>N°</th>
                                 <th>Código</th>
                                 <th>Alumno</th>
                                 <th>Cursos</th>
@@ -28,8 +29,11 @@
                             </tr>
                             </thead>
                             <tbody>
-                            @foreach($escuela->rendimientos_eliminados as $alumno)
+                            @foreach($escuela->rendimientos_eliminados as $key=>$alumno)
                             <tr>
+                                <td>
+                                    {{$key+1}}
+                                </td>
                                 <td>{{$alumno->Alumno}}</td>
                                 <td>{{$alumno->datos_alumno->NombreCompleto}}</td>
                                 <td>2</td>
