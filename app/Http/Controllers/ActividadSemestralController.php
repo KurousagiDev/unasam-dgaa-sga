@@ -31,7 +31,7 @@ class ActividadSemestralController extends Controller
     public function create(Trabajador $trabajador)
     {
         $cursos = CursoProgramado::where('TrabajadorTeoria', $trabajador->Trabajador)->where('Semestre', config('settings')->semestre)
-            // ->whereIn('tipo', ['N', 'P'])
+             ->whereIn('tipo', ['N', 'P'])
             ->get();
         $cursos->map(function ($curso) {
             return $curso->datoscurso;
