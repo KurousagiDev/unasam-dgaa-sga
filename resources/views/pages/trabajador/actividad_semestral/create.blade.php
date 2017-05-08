@@ -100,6 +100,14 @@
                         @endforeach
                         </tbody>
                         <tr>
+                            <td colspan="7"></td>
+                            <td>{{$cursos->sum('HorasTeoria') + $cursos->sum('HorasPractica')}}
+                                <input type="hidden" v-model="actividad.horas.horas_carga"
+                                       value="{{$cursos->sum('HorasTeoria') + $cursos->sum('HorasPractica')}}">
+                            </td>
+                            <td></td>
+                        </tr>
+                        <tr>
                             <td colspan="9"></td>
                         </tr>
                         <tbody>
@@ -108,9 +116,10 @@
                                 60% de la carga académica total
                             </td>
                             <td colspan="5"></td>
-                            <td class="text-center">{{$cursos->sum('HorasTeoria') + $cursos->sum('HorasPractica')}}
+                            <td class="text-center">{{($cursos->sum('HorasTeoria') + $cursos->sum('HorasPractica'))*0.6}}
                                 <input type="hidden" v-model="actividad.horas.horas_preparacion"
-                                       value="{{$cursos->sum('HorasTeoria') + $cursos->sum('HorasPractica')}}"></td>
+                                       value="{{($cursos->sum('HorasTeoria') + $cursos->sum('HorasPractica'))*0.6}}">
+                            </td>
 
                         </tr>
                         <tr>
@@ -140,11 +149,11 @@
                             </td>
                         </tr>
                         <tr>
-                            <td colspan="2"><b>6. Cargos directivos</b><br>Jefe de investigación, Jefe de proyección
-                                social,
-                                Jefe de biblioteca, Jefe de laboratorio, Jefe de sección, Sec. Consejo de facultad,
-                                Dentro
-                                de producción, Otros cargos similares.
+                            <td colspan="2"><b>6. Cargos directivos</b><br>Director de la unidad de investigación,
+                                Director de la unidad de postgrado,
+                                Jefe de laboratorio, Jefe de sección, Secretario de consejo de facultad, Otros cargos
+                                similares. Libre y balanceada disponibilidad
+                                de horas semanales que compromete a este rubro.
                             </td>
                             <td>
                                 <button class="btn btn-xs btn-mint btn-labeled fa fa-edit"
@@ -152,7 +161,7 @@
                                 </button>
                             </td>
                             <td colspan="5">
-                                <p v-for="cargo in actividad.cargos"> - @{{ cargo }}</p>
+                                <p v-for="cargo in actividad.cargos" track-by="$index"> - @{{ cargo }}</p>
                             </td>
                             <td class="text-center mar-no pad-no">
                                 <input type="number" class="form-control text-center" value="0"
@@ -160,7 +169,25 @@
                             </td>
                         </tr>
                         <tr>
-                            <td colspan="2"><b>7. Comisiones Permanentes</b><br>(duración mínima un año)<br>(02 horas
+                            <td colspan="2"><b>7. Autoridades</b><br>Decanos, Directores generales, Directores y Jefes
+                                de Oficina, Directores de Escuela, Director de Departamento,
+                                Libre y balanceada disponibilidad de horas semanales que compromete a este rubro.
+                            </td>
+                            <td>
+                                <button class="btn btn-xs btn-mint btn-labeled fa fa-edit"
+                                        @click.prevent="editItem('#editAutoridadesModal')">Editar
+                                </button>
+                            </td>
+                            <td colspan="5">
+                                <p v-for="autoridad in actividad.autoridades" track-by="$index"> - @{{ autoridad }}</p>
+                            </td>
+                            <td class="text-center mar-no pad-no">
+                                <input type="number" class="form-control text-center" value="0"
+                                       v-model="actividad.horas.horas_autoridades" min="0" required>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td colspan="2"><b>8. Comisiones Permanentes</b><br>(duración mínima un año)<br>(02 horas
                                 semanales)
                             </td>
                             <td>
@@ -169,7 +196,7 @@
                                 </button>
                             </td>
                             <td colspan="5">
-                                <p v-for="comision in actividad.comisiones_permanentes"> - @{{ comision }}</p>
+                                <p track-by="$index" v-for="comision in actividad.comisiones_permanentes"> - @{{ comision }}</p>
                             </td>
                             <td class="text-center mar-no pad-no">
                                 <input type="number" class="form-control text-center" value="0"
@@ -177,7 +204,7 @@
                             </td>
                         </tr>
                         <tr>
-                            <td colspan="2"><b>8. Comisiones Transitorias</b><br>Jurado de Tesis, Asesor de Tesis, Apoyo
+                            <td colspan="2"><b>9. Comisiones Transitorias</b><br>Jurado de Tesis, Asesor de Tesis, Apoyo
                                 Adm, Asesor de prácticas pre profesionales, Organización de eventos, etc.<br>(02 horas
                                 semanales)
                             </td>
@@ -187,7 +214,7 @@
                                 </button>
                             </td>
                             <td colspan="5">
-                                <p v-for="comision in actividad.comisiones_transitorias"> - @{{ comision }}</p>
+                                <p v-for="comision in actividad.comisiones_transitorias" track-by="$index"> - @{{ comision }}</p>
                             </td>
                             <td class="text-center mar-no pad-no">
                                 <input type="number" class="form-control text-center" value="0"
@@ -195,7 +222,7 @@
                             </td>
                         </tr>
                         <tr>
-                            <td colspan="2"><b>9. Producción Intelectual</b><br>Formulación y desarrollo de proyectos,
+                            <td colspan="2"><b>10. Producción Intelectual</b><br>Formulación y desarrollo de proyectos,
                                 Publicaciones, Otros similares.<br>(01 hora semanal)
                             </td>
                             <td>
@@ -204,7 +231,7 @@
                                 </button>
                             </td>
                             <td colspan="5">
-                                <p v-for="produccion in actividad.producciones"> - @{{ produccion }}</p>
+                                <p v-for="produccion in actividad.producciones" track-by="$index"> - @{{ produccion }}</p>
                             </td>
                             <td class="text-center mar-no pad-no">
                                 <input type="number" class="form-control text-center" value="0"
@@ -212,12 +239,32 @@
                             </td>
                         </tr>
                         <tr>
-                            <td colspan="3"><b>10. Capacitación</b><br>(Mínimo 01 hora semanal)
+                            <td colspan="3"><b>11. Capacitación</b><br>(Mínimo 01 hora semanal)
                             </td>
                             <td colspan="5"></td>
                             <td class="text-center mar-no pad-no">
                                 <input type="number" class="form-control text-center" value="0"
                                        v-model="actividad.horas.horas_capacitacion" min="0" required>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td colspan="3"><b>12. Registro de información digital</b><br>(Mínimo 02 horas semanales /
+                                materia)
+                            </td>
+                            <td colspan="5"></td>
+                            <td class="text-center mar-no pad-no">
+                                <input type="number" class="form-control text-center" value="0"
+                                       v-model="actividad.horas.horas_registro_digital" min="0" required>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td colspan="3"><b>13. Elaboración de material digital</b><br>(Mínimo 02 horas semanales /
+                                materia)
+                            </td>
+                            <td colspan="5"></td>
+                            <td class="text-center mar-no pad-no">
+                                <input type="number" class="form-control text-center" value="0"
+                                       v-model="actividad.horas.horas_elaboracion_digital" min="0" required>
                             </td>
                         </tr>
                         </tbody>
@@ -266,10 +313,53 @@
                         Lista de cargos:
                         <div class="row">
                             <ul class="list-group">
-                                <li class="list-group-item" v-for="cargo in actividad.cargos">
+                                <li class="list-group-item" v-for="cargo in actividad.cargos" track-by="$index">
                                     <span @click.prevent="removeItem(actividad.cargo, actividad.cargos)"
                                           class="badge badge-danger">X</span>
                                     @{{ cargo }}
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-default btn-hover-primary" data-dismiss="modal">Cerrar
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="modal fade" id="editAutoridadesModal" tabindex="-1" role="dialog">
+            <div class="modal-dialog" role="document">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span
+                                    aria-hidden="true">&times;</span></button>
+                        <h4 class="modal-title">7. Autoridades</h4>
+                    </div>
+                    <div class="modal-body">
+                        <div class="row">
+                            <div class="col-md-8">
+                                <div class="form-group">
+                                    <label for="Cargo" class="control-label">Nombre del cargo de autoridad: </label>
+                                    <input type="text" class="form-control" id="Autoridad" name="Autoridad"
+                                           v-model="actividad.autoridad"
+                                           placeholder="Autoridad" required>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <label>&nbsp;</label><br>
+                                <button class="btn btn-icon fa fa-plus btn-primary"
+                                        @click.prevent="addItem(actividad.autoridad, actividad.autoridades)"></button>
+                            </div>
+                        </div>
+                        <hr>
+                        Lista de cargos:
+                        <div class="row">
+                            <ul class="list-group">
+                                <li class="list-group-item" track-by="$index" v-for="autoridad in actividad.autoridades">
+                                    <span @click.prevent="removeItem(actividad.autoridad, actividad.autoridades)"
+                                          class="badge badge-danger">X</span>
+                                    @{{ autoridad }}
                                 </li>
                             </ul>
                         </div>
@@ -309,7 +399,7 @@
                         Lista de comisiones permanentes:
                         <div class="row">
                             <ul class="list-group">
-                                <li class="list-group-item" v-for="comision in actividad.comisiones_permanentes">
+                                <li class="list-group-item" track-by="$index" v-for="comision in actividad.comisiones_permanentes">
                                     <span @click.prevent="removeItem(actividad.comision, actividad.comisiones_permanentes)"
                                           class="badge badge-danger">X</span>
                                     @{{ comision }}
@@ -352,7 +442,7 @@
                         Lista de comisiones transitorias:
                         <div class="row">
                             <ul class="list-group">
-                                <li class="list-group-item" v-for="comision in actividad.comisiones_transitorias">
+                                <li class="list-group-item" track-by="$index" v-for="comision in actividad.comisiones_transitorias">
                                     <span @click.prevent="removeItem(actividad.comision, actividad.comisiones_transitorias)"
                                           class="badge badge-danger">X</span>
                                     @{{ comision }}
@@ -396,7 +486,7 @@
                         Lista de producciones:
                         <div class="row">
                             <ul class="list-group">
-                                <li class="list-group-item" v-for="produccion in actividad.producciones">
+                                <li class="list-group-item" track-by="$index" v-for="produccion in actividad.producciones">
                                     <span @click.prevent="removeItem(actividad.produccion, actividad.producciones)"
                                           class="badge badge-danger">X</span>
                                     @{{ produccion }}
@@ -435,7 +525,9 @@
                 actividad: {
                     horas: {},
                     cargo: '',
+                    autoridad: '',
                     cargos: [],
+                    autoridades: [],
                     comisiones_permanentes: [],
                     comision_permanente: '',
                     comisiones_transitorias: [],
@@ -449,15 +541,33 @@
             },
             methods: {
                 saveActividad: function () {
-                    this.$http.post('.', this.$data);
+                    var self = this;
+                    swal({
+                                title: "Guardar Actividad Semestral",
+                                text: "¿Está seguro de que desea guardar estos datos?",
+                                type: "warning",
+                                showCancelButton: true,
+                                closeOnConfirm: false,
+                                cancelButtonText: 'Cancelar',
+                                confirmButtonText: 'Sí, validar',
+                                showLoaderOnConfirm: true
+                            }, function () {
+                                self.$http.post('.', self.$data).then(function (response) {
+                                    swal('Completado','Ficha guardada','success');
+                                }).catch(function (response) {
+                                    swal('Completado','Ficha guardada','success');
+                                });
+                            }
+                    );
                 },
                 fetchActividad: function () {
                     this.$http.get('', {
                         ajax: true
                     }).then(function (response) {
-                        if(response.data){
-                       // console.log(response.data.contenido)
-                        this.actividad = JSON.parse(response.data.contenido).actividad;}
+                        if (response.data) {
+                            // console.log(response.data.contenido)
+                            this.actividad = JSON.parse(response.data.contenido).actividad;
+                        }
                     });
                 },
                 editItem: function (item) {

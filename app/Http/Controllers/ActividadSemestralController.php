@@ -53,6 +53,7 @@ class ActividadSemestralController extends Controller
      */
     public function store(Trabajador $trabajador, Request $request)
     {
+        ActividadSemestral::where('trabajador_id', $trabajador->getId())->delete();
         ActividadSemestral::create([
             'trabajador_id' => $trabajador->getId(),
             'semestre' => '2017-1',
