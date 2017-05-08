@@ -123,9 +123,9 @@
                         <tr>
                             <td colspan="3"><b>3. Tutoría y consejería estudiantil</b><br>(02 horas/curso)</td>
                             <td colspan="5"></td>
-                            <td class="text-center">{{count($cursos) * 2}}
+                            <td class="text-center">{{count($cargas) * 2}}
                                 <input type="hidden" v-model="actividad.horas.horas_tutoria"
-                                       value="{{count($cursos) * 2}}">
+                                       value="{{count($cargas) * 2}}">
                             </td>
                         </tr>
                         <tr>
