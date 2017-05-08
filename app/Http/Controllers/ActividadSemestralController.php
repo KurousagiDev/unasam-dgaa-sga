@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\ActividadSemestral;
 use App\Curso;
 use App\CursoProgramado;
 use App\Trabajador;
@@ -30,14 +31,18 @@ class ActividadSemestralController extends Controller
     public function create(Trabajador $trabajador)
     {
         $cursos = CursoProgramado::where('TrabajadorTeoria', $trabajador->Trabajador)->where('Semestre', config('settings')->semestre)
-           // ->whereIn('tipo', ['N', 'P'])
+            // ->whereIn('tipo', ['N', 'P'])
             ->get();
         $cursos->map(function ($curso) {
             return $curso->datoscurso;
         });
         $cursos = $cursos->pluck('datoscurso');
 
-        return view('pages.trabajador.actividad_semestral.create', compact('trabajador', 'cursos'));
+        if (request()->has('ajax')) {
+            //dd(ActividadSemestral::where('trabajador_id', $trabajador->getId())->get());
+            return ActividadSemestral::where('trabajador_id', $trabajador->getId())->first();
+        }
+        return view('pages.trabajador.actividad_semestral.create', compact('trabajador', 'cursos', 'actividades'));
     }
 
     /**
@@ -46,9 +51,15 @@ class ActividadSemestralController extends Controller
      * @param  \Illuminate\Http\Request $request
      * @return \Illuminate\Http\Response
      */
-    public function store(Request $request)
+    public function store(Trabajador $trabajador, Request $request)
     {
-        //
+        ActividadSemestral::create([
+            'trabajador_id' => $trabajador->getId(),
+            'semestre' => '2017-1',
+            'contenido' => json_encode($request->all()),
+        ]);
+
+        return 'Correcto';
     }
 
     /**

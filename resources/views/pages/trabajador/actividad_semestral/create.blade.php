@@ -47,11 +47,11 @@
                         </thead>
                         <tbody>
                         <tr>
-                            <td>{{$trabajador->NombreCompleto}}</td>
-                            <td>{{$trabajador->condicion->Descripcion}}</td>
-                            <td>{{$trabajador->categoria->Descripcion}}</td>
-                            <td>{{$trabajador->dedicacion->Descripcion}}</td>
-                            <td>{{$trabajador->departamento->nombre}}</td>
+                            <td>{{$trabajador->Direccion}}</td>
+                            <td>{{$trabajador->Telefono}}</td>
+                            <td>{{$trabajador->Celular}}</td>
+                            <td>{{$trabajador->FechaNacimiento}}</td>
+                            <td>{{$trabajador->FechaIngreso}}</td>
                         </tr>
                         </tbody>
                     </table>
@@ -109,7 +109,7 @@
                             </td>
                             <td colspan="5"></td>
                             <td class="text-center">{{$cursos->sum('HorasTeoria') + $cursos->sum('HorasPractica')}}
-                                <input type="hidden" v-model="actividad.horas_preparacion"
+                                <input type="hidden" v-model="actividad.horas.horas_preparacion"
                                        value="{{$cursos->sum('HorasTeoria') + $cursos->sum('HorasPractica')}}"></td>
 
                         </tr>
@@ -117,7 +117,8 @@
                             <td colspan="3"><b>3. Tutoría y consejería estudiantil</b><br>(02 horas/curso)</td>
                             <td colspan="5"></td>
                             <td class="text-center">{{count($cursos) * 2}}
-                                <input type="hidden" v-model="actividad.horas_tutoria" value="{{count($cursos) * 2}}">
+                                <input type="hidden" v-model="actividad.horas.horas_tutoria"
+                                       value="{{count($cursos) * 2}}">
                             </td>
                         </tr>
                         <tr>
@@ -125,7 +126,7 @@
                             <td colspan="5"></td>
                             <td class="text-center mar-no pad-no">
                                 <input type="number" class="form-control text-center" value="3"
-                                       v-model="actividad.horas_investigacion" min="3" required>
+                                       v-model="actividad.horas.horas_investigacion" min="3" required>
                             </td>
                         </tr>
                         <tr>
@@ -135,7 +136,7 @@
                             <td colspan="5"></td>
                             <td class="text-center mar-no pad-no">
                                 <input type="number" class="form-control text-center" value="2"
-                                       v-model="actividad.horas_proyeccion" min="0" required>
+                                       v-model="actividad.horas.horas_proyeccion" min="0" required>
                             </td>
                         </tr>
                         <tr>
@@ -151,11 +152,11 @@
                                 </button>
                             </td>
                             <td colspan="5">
-                                <p v-for="cargo in cargos"> - @{{ cargo }}</p>
+                                <p v-for="cargo in actividad.cargos"> - @{{ cargo }}</p>
                             </td>
                             <td class="text-center mar-no pad-no">
                                 <input type="number" class="form-control text-center" value="0"
-                                       v-model="actividad.horas_cargos" min="0" required>
+                                       v-model="actividad.horas.horas_cargos" min="0" required>
                             </td>
                         </tr>
                         <tr>
@@ -168,11 +169,11 @@
                                 </button>
                             </td>
                             <td colspan="5">
-                                <p v-for="comision in comisiones_permanentes"> - @{{ comision }}</p>
+                                <p v-for="comision in actividad.comisiones_permanentes"> - @{{ comision }}</p>
                             </td>
                             <td class="text-center mar-no pad-no">
                                 <input type="number" class="form-control text-center" value="0"
-                                       v-model="actividad.horas_comision_permanente" min="0" required>
+                                       v-model="actividad.horas.horas_comision_permanente" min="0" required>
                             </td>
                         </tr>
                         <tr>
@@ -186,11 +187,11 @@
                                 </button>
                             </td>
                             <td colspan="5">
-                                <p v-for="comision in comisiones_transitorias"> - @{{ comision }}</p>
+                                <p v-for="comision in actividad.comisiones_transitorias"> - @{{ comision }}</p>
                             </td>
                             <td class="text-center mar-no pad-no">
                                 <input type="number" class="form-control text-center" value="0"
-                                       v-model="actividad.horas_comision_transitorias" min="0" required>
+                                       v-model="actividad.horas.horas_comision_transitorias" min="0" required>
                             </td>
                         </tr>
                         <tr>
@@ -203,11 +204,11 @@
                                 </button>
                             </td>
                             <td colspan="5">
-                                <p v-for="produccion in producciones"> - @{{ produccion }}</p>
+                                <p v-for="produccion in actividad.producciones"> - @{{ produccion }}</p>
                             </td>
                             <td class="text-center mar-no pad-no">
                                 <input type="number" class="form-control text-center" value="0"
-                                       v-model="actividad.horas_produccion" min="0" required>
+                                       v-model="actividad.horas.horas_produccion" min="0" required>
                             </td>
                         </tr>
                         <tr>
@@ -216,7 +217,7 @@
                             <td colspan="5"></td>
                             <td class="text-center mar-no pad-no">
                                 <input type="number" class="form-control text-center" value="0"
-                                       v-model="actividad.horas_capacitacion" min="0" required>
+                                       v-model="actividad.horas.horas_capacitacion" min="0" required>
                             </td>
                         </tr>
                         </tbody>
@@ -230,7 +231,9 @@
                 </div>
                 <hr>
                 <div class="row">
-                    <button class="pull-right btn btn-labeled btn-primary fa fa-save">Guardar</button>
+                    <button class="pull-right btn btn-labeled btn-primary fa fa-save" @click.prevent="saveActividad()">
+                        Guardar
+                    </button>
                 </div>
                 <hr>
             </div>
@@ -248,22 +251,24 @@
                             <div class="col-md-8">
                                 <div class="form-group">
                                     <label for="Cargo" class="control-label">Nombre del cargo: </label>
-                                    <input type="text" class="form-control" id="Cargo" name="Cargo" v-model="cargo"
+                                    <input type="text" class="form-control" id="Cargo" name="Cargo"
+                                           v-model="actividad.cargo"
                                            placeholder="Cargo" required>
                                 </div>
                             </div>
                             <div class="col-md-4">
                                 <label>&nbsp;</label><br>
                                 <button class="btn btn-icon fa fa-plus btn-primary"
-                                        @click.prevent="addItem(cargo, cargos)"></button>
+                                        @click.prevent="addItem(actividad.cargo, actividad.cargos)"></button>
                             </div>
                         </div>
                         <hr>
                         Lista de cargos:
                         <div class="row">
                             <ul class="list-group">
-                                <li class="list-group-item" v-for="cargo in cargos">
-                                    <span @click.prevent="removeItem(cargo, cargos)" class="badge badge-danger">X</span>
+                                <li class="list-group-item" v-for="cargo in actividad.cargos">
+                                    <span @click.prevent="removeItem(actividad.cargo, actividad.cargos)"
+                                          class="badge badge-danger">X</span>
                                     @{{ cargo }}
                                 </li>
                             </ul>
@@ -290,22 +295,22 @@
                                 <div class="form-group">
                                     <label for="Cargo" class="control-label">Nombre de la comisión: </label>
                                     <input type="text" class="form-control" id="Comision" name="Comision"
-                                           v-model="comision_permanente"
+                                           v-model="actividad.comision_permanente"
                                            placeholder="Comision" required>
                                 </div>
                             </div>
                             <div class="col-md-4">
                                 <label>&nbsp;</label><br>
                                 <button class="btn btn-icon fa fa-plus btn-primary"
-                                        @click.prevent="addItem(comision_permanente, comisiones_permanentes)"></button>
+                                        @click.prevent="addItem(actividad.comision_permanente, actividad.comisiones_permanentes)"></button>
                             </div>
                         </div>
                         <hr>
                         Lista de comisiones permanentes:
                         <div class="row">
                             <ul class="list-group">
-                                <li class="list-group-item" v-for="comision in comisiones_permanentes">
-                                    <span @click.prevent="removeItem(comision, comisiones_permanentes)"
+                                <li class="list-group-item" v-for="comision in actividad.comisiones_permanentes">
+                                    <span @click.prevent="removeItem(actividad.comision, actividad.comisiones_permanentes)"
                                           class="badge badge-danger">X</span>
                                     @{{ comision }}
                                 </li>
@@ -333,22 +338,22 @@
                                 <div class="form-group">
                                     <label for="Cargo" class="control-label">Nombre de la comisión: </label>
                                     <input type="text" class="form-control" id="Comision1" name="Comision1"
-                                           v-model="comision_transitoria"
+                                           v-model="actividad.comision_transitoria"
                                            placeholder="Comision" required>
                                 </div>
                             </div>
                             <div class="col-md-4">
                                 <label>&nbsp;</label><br>
                                 <button class="btn btn-icon fa fa-plus btn-primary"
-                                        @click.prevent="addItem(comision_transitoria, comisiones_transitorias)"></button>
+                                        @click.prevent="addItem(actividad.comision_transitoria, actividad.comisiones_transitorias)"></button>
                             </div>
                         </div>
                         <hr>
                         Lista de comisiones transitorias:
                         <div class="row">
                             <ul class="list-group">
-                                <li class="list-group-item" v-for="comision in comisiones_transitorias">
-                                    <span @click.prevent="removeItem(comision, comisiones_transitorias)"
+                                <li class="list-group-item" v-for="comision in actividad.comisiones_transitorias">
+                                    <span @click.prevent="removeItem(actividad.comision, actividad.comisiones_transitorias)"
                                           class="badge badge-danger">X</span>
                                     @{{ comision }}
                                 </li>
@@ -377,22 +382,22 @@
                                     <label for="Cargo" class="control-label">Nombre de la producción
                                         intelectual: </label>
                                     <input type="text" class="form-control" id="Produccion" name="Produccion"
-                                           v-model="produccion"
+                                           v-model="actividad.produccion"
                                            placeholder="Produccion" required>
                                 </div>
                             </div>
                             <div class="col-md-4">
                                 <label>&nbsp;</label><br>
                                 <button class="btn btn-icon fa fa-plus btn-primary"
-                                        @click.prevent="addItem(produccion, producciones)"></button>
+                                        @click.prevent="addItem(actividad.produccion, actividad.producciones)"></button>
                             </div>
                         </div>
                         <hr>
                         Lista de producciones:
                         <div class="row">
                             <ul class="list-group">
-                                <li class="list-group-item" v-for="produccion in producciones">
-                                    <span @click.prevent="removeItem(produccion, producciones)"
+                                <li class="list-group-item" v-for="produccion in actividad.producciones">
+                                    <span @click.prevent="removeItem(actividad.produccion, actividad.producciones)"
                                           class="badge badge-danger">X</span>
                                     @{{ produccion }}
                                 </li>
@@ -427,17 +432,34 @@
         new Vue({
             el: "#app",
             data: {
-                actividad: {},
-                cargo: '',
-                cargos: [],
-                comisiones_permanentes: [],
-                comision_permanente: '',
-                comisiones_transitorias: [],
-                comision_transitoria: '',
-                producciones: [],
-                produccion: ''
+                actividad: {
+                    horas: {},
+                    cargo: '',
+                    cargos: [],
+                    comisiones_permanentes: [],
+                    comision_permanente: '',
+                    comisiones_transitorias: [],
+                    comision_transitoria: '',
+                    producciones: [],
+                    produccion: ''
+                },
+            },
+            ready: function () {
+                this.fetchActividad();
             },
             methods: {
+                saveActividad: function () {
+                    this.$http.post('.', this.$data);
+                },
+                fetchActividad: function () {
+                    this.$http.get('', {
+                        ajax: true
+                    }).then(function (response) {
+                        if(response.data){
+                       // console.log(response.data.contenido)
+                        this.actividad = JSON.parse(response.data.contenido).actividad;}
+                    });
+                },
                 editItem: function (item) {
                     $(item).modal('toggle');
                 },
@@ -453,8 +475,8 @@
             computed: {
                 total_horas: function () {
                     sum = 0;
-                    for (var i in this.actividad) {
-                        sum = parseInt(this.actividad[i]) + sum;
+                    for (var i in this.actividad.horas) {
+                        sum = parseInt(this.actividad.horas[i]) + sum;
                     }
                     return sum;
                 }
