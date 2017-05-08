@@ -68,9 +68,8 @@
                             </th>
                         </tr>
                         <tr>
-                            <th>Cursos asignados</th>
+                            <th colspan="2">Cursos asignados</th>
                             <th>Ciclo</th>
-                            <th>Facultad</th>
                             <th>Escuela</th>
                             <th>Creditos</th>
                             <th>HT</th>
@@ -82,15 +81,14 @@
                         <tbody>
                         @foreach($cursos as $key=>$curso)
                             <tr>
-                                <td>{{$key+1}}. {{$curso->Nombre}}</td>
+                                <td colspan="2">{{$key+1}}. {{utf8_encode($curso->nombre)}}</td>
 
-                                <td>{{$curso->Ciclo}}</td>
-                                <td>{{$curso->escuela?($curso->escuela->facultad?$curso->escuela->facultad->nombre:'- No encontrado -'):'- No encontrado -' }}</td>
-                                <td>{{$curso->escuela?$curso->escuela->nombre:'- No encontrado -'}}</td>
-                                <td>{{$curso->NumeroCreditos}}</td>
-                                <td>{{$curso->HorasTeoria}}</td>
-                                <td>{{$curso->HorasPractica}}</td>
-                                <td>{{$curso->HorasTeoria + $curso->HorasPractica}}</td>
+                                <td>{{$curso->ciclo}}</td>
+                                <td>{{utf8_encode($curso->escuelita) }}</td>
+                                <td>{{$curso->numerocreditos}}</td>
+                                <td>{{$curso->horasteoria}}</td>
+                                <td>{{$curso->horaspractica}}</td>
+                                <td>{{$curso->horasteoria + $curso->horaspractica}}</td>
                                 @if($key==0)
                                     <td rowspan="{{count($cursos)}}" class="text-center text-bold">
                                         TOTAL HORAS SEMANAL
@@ -101,9 +99,9 @@
                         </tbody>
                         <tr>
                             <td colspan="7"></td>
-                            <td>{{$cursos->sum('HorasTeoria') + $cursos->sum('HorasPractica')}}
+                            <td>{{$cursos->sum('horasteoria') + $cursos->sum('horaspractica')}}
                                 <input type="hidden" v-model="actividad.horas.horas_carga"
-                                       value="{{$cursos->sum('HorasTeoria') + $cursos->sum('HorasPractica')}}">
+                                       value="{{$cursos->sum('horasteoria') + $cursos->sum('horaspractica')}}">
                             </td>
                             <td></td>
                         </tr>
@@ -116,9 +114,9 @@
                                 60% de la carga académica total
                             </td>
                             <td colspan="5"></td>
-                            <td class="text-center">{{($cursos->sum('HorasTeoria') + $cursos->sum('HorasPractica'))*0.6}}
+                            <td class="text-center">{{($cursos->sum('horasteoria') + $cursos->sum('horaspractica'))*0.6}}
                                 <input type="hidden" v-model="actividad.horas.horas_preparacion"
-                                       value="{{($cursos->sum('HorasTeoria') + $cursos->sum('HorasPractica'))*0.6}}">
+                                       value="{{($cursos->sum('horasteoria') + $cursos->sum('horaspractica'))*0.6}}">
                             </td>
 
                         </tr>

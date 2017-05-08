@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\ActividadSemestral;
 use App\Curso;
+use DB;
 use App\CursoProgramado;
 use App\Trabajador;
 use Illuminate\Http\Request;
@@ -30,13 +31,18 @@ class ActividadSemestralController extends Controller
      */
     public function create(Trabajador $trabajador)
     {
-        $cursos = CursoProgramado::where('TrabajadorTeoria', $trabajador->Trabajador)->where('Semestre', config('settings')->semestre)
+        $cursos = collect(DB::connection('sqlsrv')->select('spIT_CAReporteCarga ?,?,?,?,?,?', array('01', $trabajador->DepartamentoAcademico,
+                config('settings')->semestre, 'C', $trabajador->Trabajador, 'N')));
+      //  dd($cursos);
+
+        /*$cursos = CursoProgramado::where('TrabajadorTeoria', $trabajador->Trabajador)->where('Semestre', config('settings')->semestre)
              ->whereIn('tipo', ['N', 'P'])
             ->get();
+
         $cursos->map(function ($curso) {
             return $curso->datoscurso;
-        });
-        $cursos = $cursos->pluck('datoscurso');
+        }); */
+        //$cursos = $cursos->pluck('datoscurso');
 
         if (request()->has('ajax')) {
             //dd(ActividadSemestral::where('trabajador_id', $trabajador->getId())->get());
