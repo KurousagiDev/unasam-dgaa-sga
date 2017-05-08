@@ -114,9 +114,9 @@
                                 60% de la carga académica total
                             </td>
                             <td colspan="5"></td>
-                            <td class="text-center">{{($cursos->sum('horasteoria') + $cursos->sum('horaspractica'))*0.6}}
+                            <td class="text-center">{{round(($cursos->sum('horasteoria') + $cursos->sum('horaspractica')*0.6),2)}}
                                 <input type="hidden" v-model="actividad.horas.horas_preparacion"
-                                       value="{{($cursos->sum('horasteoria') + $cursos->sum('horaspractica'))*0.6}}">
+                                       value="{{round(($cursos->sum('horasteoria') + $cursos->sum('horaspractica')*0.6),2)}}">
                             </td>
 
                         </tr>
