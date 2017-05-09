@@ -1,0 +1,129 @@
+<?php
+
+namespace App\Http\Controllers\Trabajador;
+
+use App\CursoProgramado;
+use App\CursoProgramadoGrupo;
+use App\Escuela;
+use App\Rendimiento;
+use App\Semestre;
+use App\Trabajador;
+use DB;
+use PDF;
+use Illuminate\Http\Request;
+
+use App\Http\Requests;
+use App\Http\Controllers\Controller;
+
+class AlumnosController extends Controller
+{
+    /**
+     * Display a listing of the resource.
+     *
+     * @return \Illuminate\Http\Response
+     */
+    public function index(Trabajador $trabajador, Request $request)
+    {
+        $semestre = $request->has('semestre') ? $request->get('semestre') : config('settings')->semestre;
+        $semestre = Semestre::findOrFail($semestre);
+
+        $sede = '01';
+        $cursos_teoria = DB::connection('sqlsrv')->select('EXEC kw_lista_cursos_docente_teoria ?,?,?', [$trabajador->Trabajador, $semestre->Semestre, $sede]);
+        $cursos_practica = DB::connection('sqlsrv')->select('EXEC kw_lista_cursos_docente_practica ?,?,?', [$trabajador->Trabajador, $semestre->Semestre, $sede]);
+
+        return view('app.trabajador.alumnos.index', compact('cursos_teoria', 'cursos_practica', 'trabajador', 'semestre'));
+    }
+
+    /**
+     * Show the form for creating a new resource.
+     *
+     * @return \Illuminate\Http\Response
+     */
+    public function create()
+    {
+        //
+    }
+
+    /**
+     * Store a newly created resource in storage.
+     *
+     * @param  \Illuminate\Http\Request $request
+     * @return \Illuminate\Http\Response
+     */
+    public function store(Request $request)
+    {
+        //
+    }
+
+    /**
+     * Display the specified resource.
+     *
+     * @param  int $id
+     * @return \Illuminate\Http\Response
+     */
+    public function show(Trabajador $trabajador, $curso_programado, Request $request)
+    {
+
+        $tipo = $request->has('tipo') ? $request->get('tipo') : 'T';
+
+        if ($tipo == 'T')
+            $curso_programado = CursoProgramado::findOrFail($curso_programado);
+        if ($tipo == 'P')
+            $curso_programado = CursoProgramadoGrupo::findOrFail($curso_programado);
+
+        $query = Rendimiento::select('Rendimiento.Alumno', 'Alumno.NombreCompleto', 'Rendimiento.Vez')
+            ->join('Alumno', 'Rendimiento.Alumno', ' = ', 'Alumno.Alumno')
+            ->where('Rendimiento.Curso', $curso_programado->Curso)
+            ->where('Rendimiento.Semestre', $curso_programado->Semestre)
+            ->where('Rendimiento.Sede', $curso_programado->Sede)
+            ->where('Rendimiento.Escuela', $curso_programado->Escuela)
+            ->where('Rendimiento.Seccion', $curso_programado->Seccion)
+            ->orderBy('Alumno.NombreCompleto');
+
+        if ($tipo == 'P') {
+            $query = $query->where('Rendimiento.Grupo', $curso_programado->Grupo);
+        }
+        $alumnos = $query->get();
+
+        $escuela = Escuela::findOrFail($curso_programado->Escuela);
+
+        if ($request->has('pdf')) {
+            return PDF::loadView('app.trabajador.alumnos.print', compact('trabajador', 'alumnos', 'tipo', 'curso_programado', 'escuela'))->stream();
+        }
+        return view('app.trabajador.alumnos.show', compact('trabajador', 'alumnos', 'tipo', 'curso_programado', 'escuela'));
+    }
+
+    /**
+     * Show the form for editing the specified resource.
+     *
+     * @param  int $id
+     * @return \Illuminate\Http\Response
+     */
+    public function edit($id)
+    {
+        //
+    }
+
+    /**
+     * Update the specified resource in storage.
+     *
+     * @param  \Illuminate\Http\Request $request
+     * @param  int $id
+     * @return \Illuminate\Http\Response
+     */
+    public function update(Request $request, $id)
+    {
+        //
+    }
+
+    /**
+     * Remove the specified resource from storage.
+     *
+     * @param  int $id
+     * @return \Illuminate\Http\Response
+     */
+    public function destroy($id)
+    {
+        //
+    }
+}

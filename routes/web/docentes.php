@@ -73,4 +73,5 @@ Route::group(['middleware' => ['auth:admin,docente', 'fichadocente', 'encuesta']
  */
 Route::group(['middleware' => ['auth:admin,docente']], function () {
     Route::resource('trabajador.precarga','Nivelacion\Docentes\CargaController');
+    Route::resource('trabajador.alumnos','Trabajador\AlumnosController');
 });
