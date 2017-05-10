@@ -5,7 +5,7 @@
 @section('pagetitle', 'Declaración de actividad semestral - ' . $trabajador->NombreCompleto)
 {{--Content--}}
 @section('content')
-    <div class="col-md-12" id="app">
+    <div class="col-xs-12" id="app">
         <div class="panel  panel-bordered-primary">
             <div class="panel-heading">
                 <h3 class="panel-title">Declaración de actividad semestral del docente -
@@ -152,9 +152,6 @@
                                 de horas semanales que compromete a este rubro.
                             </td>
                             <td>
-                                <button class="btn btn-xs btn-mint btn-labeled fa fa-edit"
-                                        @click.prevent="editItem('#editCargosModal')">Editar
-                                </button>
                             </td>
                             <td colspan="5">
                                 <p v-for="cargo in actividad.cargos" track-by="$index"> - @{{ cargo }}</p>
@@ -170,9 +167,6 @@
                                 Libre y balanceada disponibilidad de horas semanales que compromete a este rubro.
                             </td>
                             <td>
-                                <button class="btn btn-xs btn-mint btn-labeled fa fa-edit"
-                                        @click.prevent="editItem('#editAutoridadesModal')">Editar
-                                </button>
                             </td>
                             <td colspan="5">
                                 <p v-for="autoridad in actividad.autoridades" track-by="$index"> - @{{ autoridad }}</p>
@@ -187,9 +181,6 @@
                                 semanales)
                             </td>
                             <td>
-                                <button class="btn btn-xs btn-mint btn-labeled fa fa-edit"
-                                        @click.prevent="editItem('#editComiPermaModal')">Editar
-                                </button>
                             </td>
                             <td colspan="5">
                                 <p track-by="$index" v-for="comision in actividad.comisiones_permanentes"> - @{{ comision }}</p>
@@ -205,9 +196,6 @@
                                 semanales)
                             </td>
                             <td>
-                                <button class="btn btn-xs btn-mint btn-labeled fa fa-edit"
-                                        @click.prevent="editItem('#editComiTransiModal')">Editar
-                                </button>
                             </td>
                             <td colspan="5">
                                 <p v-for="comision in actividad.comisiones_transitorias" track-by="$index"> - @{{ comision }}</p>
@@ -222,9 +210,6 @@
                                 Publicaciones, Otros similares.<br>(01 hora semanal)
                             </td>
                             <td>
-                                <button class="btn btn-xs btn-mint btn-labeled fa fa-edit"
-                                        @click.prevent="editItem('#editProduccionModal')">Editar
-                                </button>
                             </td>
                             <td colspan="5">
                                 <p v-for="produccion in actividad.producciones" track-by="$index"> - @{{ produccion }}</p>
@@ -273,12 +258,6 @@
                     </table>
                 </div>
                 <hr>
-                <div class="row">
-                    <button class="pull-right btn btn-labeled btn-primary fa fa-save" @click.prevent="saveActividad()">
-                        Guardar
-                    </button>
-                </div>
-                <hr>
             </div>
         </div>
         <div class="modal fade" id="editCargosModal" tabindex="-1" role="dialog">
@@ -291,7 +270,7 @@
                     </div>
                     <div class="modal-body">
                         <div class="row">
-                            <div class="col-md-8">
+                            <div class="col-xs-8">
                                 <div class="form-group">
                                     <label for="Cargo" class="control-label">Nombre del cargo: </label>
                                     <input type="text" class="form-control" id="Cargo" name="Cargo"
@@ -299,7 +278,7 @@
                                            placeholder="Cargo" required>
                                 </div>
                             </div>
-                            <div class="col-md-4">
+                            <div class="col-xs-4">
                                 <label>&nbsp;</label><br>
                                 <button class="btn btn-icon fa fa-plus btn-primary"
                                         @click.prevent="addItem(actividad.cargo, actividad.cargos)"></button>
@@ -334,7 +313,7 @@
                     </div>
                     <div class="modal-body">
                         <div class="row">
-                            <div class="col-md-8">
+                            <div class="col-xs-8">
                                 <div class="form-group">
                                     <label for="Cargo" class="control-label">Nombre del cargo de autoridad: </label>
                                     <input type="text" class="form-control" id="Autoridad" name="Autoridad"
@@ -342,7 +321,7 @@
                                            placeholder="Autoridad" required>
                                 </div>
                             </div>
-                            <div class="col-md-4">
+                            <div class="col-xs-4">
                                 <label>&nbsp;</label><br>
                                 <button class="btn btn-icon fa fa-plus btn-primary"
                                         @click.prevent="addItem(actividad.autoridad, actividad.autoridades)"></button>
@@ -377,7 +356,7 @@
                     </div>
                     <div class="modal-body">
                         <div class="row">
-                            <div class="col-md-8">
+                            <div class="col-xs-8">
                                 <div class="form-group">
                                     <label for="Cargo" class="control-label">Nombre de la comisión: </label>
                                     <input type="text" class="form-control" id="Comision" name="Comision"
@@ -385,7 +364,7 @@
                                            placeholder="Comision" required>
                                 </div>
                             </div>
-                            <div class="col-md-4">
+                            <div class="col-xs-4">
                                 <label>&nbsp;</label><br>
                                 <button class="btn btn-icon fa fa-plus btn-primary"
                                         @click.prevent="addItem(actividad.comision_permanente, actividad.comisiones_permanentes)"></button>
@@ -420,7 +399,7 @@
                     </div>
                     <div class="modal-body">
                         <div class="row">
-                            <div class="col-md-8">
+                            <div class="col-xs-8">
                                 <div class="form-group">
                                     <label for="Cargo" class="control-label">Nombre de la comisión: </label>
                                     <input type="text" class="form-control" id="Comision1" name="Comision1"
@@ -428,7 +407,7 @@
                                            placeholder="Comision" required>
                                 </div>
                             </div>
-                            <div class="col-md-4">
+                            <div class="col-xs-4">
                                 <label>&nbsp;</label><br>
                                 <button class="btn btn-icon fa fa-plus btn-primary"
                                         @click.prevent="addItem(actividad.comision_transitoria, actividad.comisiones_transitorias)"></button>
@@ -463,7 +442,7 @@
                     </div>
                     <div class="modal-body">
                         <div class="row">
-                            <div class="col-md-8">
+                            <div class="col-xs-8">
                                 <div class="form-group">
                                     <label for="Cargo" class="control-label">Nombre de la producción
                                         intelectual: </label>
@@ -472,7 +451,7 @@
                                            placeholder="Produccion" required>
                                 </div>
                             </div>
-                            <div class="col-md-4">
+                            <div class="col-xs-4">
                                 <label>&nbsp;</label><br>
                                 <button class="btn btn-icon fa fa-plus btn-primary"
                                         @click.prevent="addItem(actividad.produccion, actividad.producciones)"></button>
