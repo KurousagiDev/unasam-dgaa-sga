@@ -174,8 +174,8 @@ return [
         Chumper\Zipper\ZipperServiceProvider::class,
         // Intervention\Image\ImageServiceProvider::class,
 
-        Appzcoder\CrudGenerator\CrudGeneratorServiceProvider::class,
-        Collective\Html\HtmlServiceProvider::class,
+     //   Appzcoder\CrudGenerator\CrudGeneratorServiceProvider::class,
+     //   Collective\Html\HtmlServiceProvider::class,
     ],
 
     /*

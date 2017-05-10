@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\ActividadSemestral;
 use App\Curso;
+use PDF;
 use DB;
 use App\CursoProgramado;
 use App\Trabajador;
@@ -72,12 +73,32 @@ class ActividadSemestralController extends Controller
     /**
      * Display the specified resource.
      *
+     * @param Trabajador $trabajador
      * @param  int $id
      * @return \Illuminate\Http\Response
      */
-    public function show($id)
+    public function show(Trabajador $trabajador, $id)
     {
-        //
+        $actividad_semestre = ActividadSemestral::findOrFail($id);
+
+        $cursos = collect(DB::connection('sqlsrv')->select('spIT_CAReporteCarga ?,?,?,?,?,?', array('01', $trabajador->DepartamentoAcademico,
+            config('settings')->semestre, 'C', $trabajador->Trabajador, 'N')));
+
+        $cargas = CursoProgramado::where('TrabajadorTeoria', $trabajador->Trabajador)->where('Semestre', config('settings')->semestre)
+            ->whereIn('tipo', ['N', 'P'])
+            ->get();
+
+        $cargas->map(function ($curso) {
+            return $curso->datoscurso;
+        });
+
+        $cargas = $cargas->pluck('datoscurso');
+
+        if (request()->has('ajax')) {
+            return ActividadSemestral::findOrFail($id);
+        }
+        return PDF::loadView('pages.trabajador.actividad_semestral.show', compact('trabajador', 'cursos', 'actividades', 'cargas'))
+            ->setOption('enable-javascript', true)->setOption('javascript-delay', 2000)->setOption('no-stop-slow-scripts', true)->stream();
     }
 
     /**
