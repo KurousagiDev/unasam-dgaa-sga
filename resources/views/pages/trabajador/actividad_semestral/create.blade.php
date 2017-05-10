@@ -1,5 +1,4 @@
 @extends('layout.principal')
-@section('pagetitle', 'Declaración de actividad semestral - ' . $trabajador->NombreCompleto)
 
 {{--Cabecera--}}
 @section('title')

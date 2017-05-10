@@ -2,7 +2,7 @@
 
 {{--Cabecera--}}
 
-@section('pagetitle', 'Horario - ' . $escuela->abreviatura)
+@section('pagetitle', 'Declaración de actividad semestral - ' . $trabajador->NombreCompleto)
 {{--Content--}}
 @section('content')
     <div class="col-md-12" id="app">
