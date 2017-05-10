@@ -157,6 +157,7 @@
                                 <p v-for="cargo in actividad.cargos" track-by="$index"> - @{{ cargo }}</p>
                             </td>
                             <td class="text-center mar-no pad-no">
+
                                 <input type="number" class="form-control text-center" value="0"
                                        v-model="actividad.horas.horas_cargos" min="0" required>
                             </td>

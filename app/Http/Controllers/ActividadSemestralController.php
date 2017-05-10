@@ -97,7 +97,7 @@ class ActividadSemestralController extends Controller
         if (request()->has('ajax')) {
             return ActividadSemestral::findOrFail($id);
         }
-        return PDF::loadView('pages.trabajador.actividad_semestral.show', compact('trabajador', 'cursos', 'actividades', 'cargas'))
+        return PDF::loadView('pages.trabajador.actividad_semestral.show', compact('trabajador', 'cursos', 'actividades', 'cargas', 'actividad_semestre'))
             ->setOption('enable-javascript', true)->setOption('javascript-delay', 2000)->setOption('no-stop-slow-scripts', true)->stream();
     }
 
