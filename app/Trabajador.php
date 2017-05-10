@@ -37,11 +37,11 @@ class Trabajador extends Authenticatable
 
     public function setFechanacimientoAttribute($value)
     {
-       $this->attributes['FechaNacimiento'] = Carbon::createFromFormat('Y-m-d', $value)->format('Y-d-m');
+      // $this->attributes['FechaNacimiento'] = Carbon::createFromFormat('Y-m-d', $value)->format('Y-d-m');
     }
     public function setFechaingresoAttribute($value)
     {
-        $this->attributes['FechaIngreso'] = Carbon::createFromFormat('Y-m-d', $value)->format('Y-d-m');
+       // $this->attributes['FechaIngreso'] = Carbon::createFromFormat('Y-m-d', $value)->format('Y-d-m');
     }
 
 
