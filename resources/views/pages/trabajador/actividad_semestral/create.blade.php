@@ -194,7 +194,8 @@
                                 </button>
                             </td>
                             <td colspan="5">
-                                <p track-by="$index" v-for="comision in actividad.comisiones_permanentes"> - @{{ comision }}</p>
+                                <p track-by="$index" v-for="comision in actividad.comisiones_permanentes">
+                                    - @{{ comision }}</p>
                             </td>
                             <td class="text-center mar-no pad-no">
                                 <input type="number" class="form-control text-center" value="0"
@@ -212,7 +213,8 @@
                                 </button>
                             </td>
                             <td colspan="5">
-                                <p v-for="comision in actividad.comisiones_transitorias" track-by="$index"> - @{{ comision }}</p>
+                                <p v-for="comision in actividad.comisiones_transitorias" track-by="$index">
+                                    - @{{ comision }}</p>
                             </td>
                             <td class="text-center mar-no pad-no">
                                 <input type="number" class="form-control text-center" value="0"
@@ -229,7 +231,8 @@
                                 </button>
                             </td>
                             <td colspan="5">
-                                <p v-for="produccion in actividad.producciones" track-by="$index"> - @{{ produccion }}</p>
+                                <p v-for="produccion in actividad.producciones" track-by="$index">
+                                    - @{{ produccion }}</p>
                             </td>
                             <td class="text-center mar-no pad-no">
                                 <input type="number" class="form-control text-center" value="0"
@@ -276,9 +279,18 @@
                 </div>
                 <hr>
                 <div class="row">
-                    <button class="pull-right btn btn-labeled btn-primary fa fa-save" @click.prevent="saveActividad()">
-                        Guardar
-                    </button>
+                    <div class="col-md-3">
+                        <button class="pull-right btn btn-labeled btn-primary fa fa-save"
+                                @click.prevent="saveActividad()">
+                            Guardar
+                        </button>
+                    </div>
+                    <div class="col-md-3">
+                        <a :href="'/trabajador/{{$trabajador->Trabajador}}/actividad_semestral/'+ id"
+                           class="pull-right btn btn-labeled btn-mint fa fa-print">
+                            Imprimir
+                        </a>
+                    </div>
                 </div>
                 <hr>
             </div>
@@ -354,7 +366,8 @@
                         Lista de cargos:
                         <div class="row">
                             <ul class="list-group">
-                                <li class="list-group-item" track-by="$index" v-for="autoridad in actividad.autoridades">
+                                <li class="list-group-item" track-by="$index"
+                                    v-for="autoridad in actividad.autoridades">
                                     <span @click.prevent="removeItem(actividad.autoridad, actividad.autoridades)"
                                           class="badge badge-danger">X</span>
                                     @{{ autoridad }}
@@ -397,7 +410,8 @@
                         Lista de comisiones permanentes:
                         <div class="row">
                             <ul class="list-group">
-                                <li class="list-group-item" track-by="$index" v-for="comision in actividad.comisiones_permanentes">
+                                <li class="list-group-item" track-by="$index"
+                                    v-for="comision in actividad.comisiones_permanentes">
                                     <span @click.prevent="removeItem(actividad.comision, actividad.comisiones_permanentes)"
                                           class="badge badge-danger">X</span>
                                     @{{ comision }}
@@ -440,7 +454,8 @@
                         Lista de comisiones transitorias:
                         <div class="row">
                             <ul class="list-group">
-                                <li class="list-group-item" track-by="$index" v-for="comision in actividad.comisiones_transitorias">
+                                <li class="list-group-item" track-by="$index"
+                                    v-for="comision in actividad.comisiones_transitorias">
                                     <span @click.prevent="removeItem(actividad.comision, actividad.comisiones_transitorias)"
                                           class="badge badge-danger">X</span>
                                     @{{ comision }}
@@ -484,7 +499,8 @@
                         Lista de producciones:
                         <div class="row">
                             <ul class="list-group">
-                                <li class="list-group-item" track-by="$index" v-for="produccion in actividad.producciones">
+                                <li class="list-group-item" track-by="$index"
+                                    v-for="produccion in actividad.producciones">
                                     <span @click.prevent="removeItem(actividad.produccion, actividad.producciones)"
                                           class="badge badge-danger">X</span>
                                     @{{ produccion }}
@@ -520,6 +536,7 @@
         new Vue({
             el: "#app",
             data: {
+                id: 0,
                 actividad: {
                     horas: {},
                     cargo: '',
@@ -551,9 +568,9 @@
                                 showLoaderOnConfirm: true
                             }, function () {
                                 self.$http.post('.', self.$data).then(function (response) {
-                                    swal('Completado','Ficha guardada','success');
+                                    swal('Completado', 'Ficha guardada', 'success');
                                 }).catch(function (response) {
-                                    swal('Completado','Ficha guardada','success');
+                                    swal('Completado', 'Ficha guardada', 'success');
                                 });
                             }
                     );
@@ -565,6 +582,7 @@
                         if (response.data) {
                             // console.log(response.data.contenido)
                             this.actividad = JSON.parse(response.data.contenido).actividad;
+                            this.id = response.data.id;
                         }
                     });
                 },
