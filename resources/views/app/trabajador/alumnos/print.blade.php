@@ -68,7 +68,7 @@
                     </thead>
                     <tbody>
                     @foreach($alumnos as $key=>$alumno)
-                        <tr>
+                        <tr style="page-break-inside: avoid">
                             <td>{{$key+1}}</td>
                             <td>{{$alumno->Alumno}}</td>
                             <td>{{utf8_encode($alumno->NombreCompleto)}}</td>

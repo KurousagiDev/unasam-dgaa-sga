@@ -89,6 +89,14 @@
            </span>
     </a>
 </li>
+<li id="trabajador_alumnos">
+    <a href="{{route('trabajador.alumnos.index', [user()])}}">
+        <i class="fa fa-list"></i>
+           <span class="menu-title">
+              <strong>Lista de alumnos</strong>
+           </span>
+    </a>
+</li>
 <li id="manual_show">
     <a href="{{route('manual.show')}}">
         <i class="fa fa-book"></i>
