@@ -31,8 +31,8 @@
             </div>
         </div>
         <div class="row">
-            <div class="col-xs-8">
-                <h3>Actividad Semestral
+            <div class="col-xs-12">
+                <h3>Declaración de Actividad Semestral
                     <small>2017-1</small>
                 </h3>
             </div>
@@ -284,6 +284,25 @@
             </table>
         </div>
         <hr>
+        <div class="row">
+            <div class="col-md-12">
+               {{--}} <b>Declaro bajo juramento que la información consignada en este documento es veraz.</b>--}}
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-4 pull-right">
+
+                Huaraz, {{Carbon::now()->format('d \d\e M \d\e Y')}}
+            </div>
+        </div>
+        <hr>
+        <div class="row" style="padding-top: 80px">
+            <div class="col-md-4 pull-right text-center">
+                ____________________________________________
+                <br>
+                Firma
+            </div>
+        </div>
     </div>
 
     </div>
