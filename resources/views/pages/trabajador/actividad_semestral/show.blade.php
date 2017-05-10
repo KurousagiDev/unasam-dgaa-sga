@@ -91,13 +91,13 @@
                     </th>
                 </tr>
                 <tr>
-                    <th colspan="2" width="25%">Cursos asignados</th>
+                    <th colspan="2" width="35%">Cursos asignados</th>
                     <th>Ciclo</th>
-                    <th>Escuela</th>
+                    <th width="25%">Escuela</th>
                     <th>Creditos</th>
                     <th>HT</th>
                     <th>HP</th>
-                    <th>Total horas</th>
+                    <th width="10%">Total horas</th>
                     <th></th>
                 </tr>
                 </tbody>
