@@ -105,7 +105,6 @@
                 @foreach($cursos as $key=>$curso)
                     <tr>
                         <td colspan="2">{{$key+1}}. {{utf8_encode($curso->nombre)}}</td>
-
                         <td>{{$curso->ciclo}}</td>
                         <td>{{utf8_encode($curso->escuelita) }}</td>
                         <td>{{$curso->numerocreditos}}</td>

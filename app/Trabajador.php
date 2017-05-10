@@ -14,7 +14,7 @@ class Trabajador extends Authenticatable
 
 
     protected $fillable = [
-        'password', 'Dni', 'FechaNacimiento', 'Telefono', 'Celular', 'Direccion', 'Email', 'Grado'
+        'password', 'Dni', 'FechaNacimiento', 'Telefono', 'Celular', 'Direccion', 'Email', 'Grado','FechaNacimiento','FechaIngreso'
     ];
 
     protected $hidden = [
@@ -27,17 +27,21 @@ class Trabajador extends Authenticatable
 
     public function getFechanacimientoAttribute($value)
     {
-        return Carbon::parse($value)->format('d/m/Y');
+        return Carbon::parse($value)->format('Y-m-d');
     }
 
     public function getFechaingresoAttribute($value)
     {
-        return Carbon::parse($value)->format('d/m/Y');
+        return Carbon::parse($value)->format('Y-m-d');
     }
 
     public function setFechanacimientoAttribute($value)
     {
-        $this->attributes['FechaNacimiento'] = Carbon::createFromFormat('d/m/Y', $value)->format('Y-d-m');
+       $this->attributes['FechaNacimiento'] = Carbon::createFromFormat('Y-m-d', $value)->format('Y-d-m');
+    }
+    public function setFechaingresoAttribute($value)
+    {
+        $this->attributes['FechaIngreso'] = Carbon::createFromFormat('Y-m-d', $value)->format('Y-d-m');
     }
 
 

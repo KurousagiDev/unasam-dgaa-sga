@@ -79,7 +79,7 @@ class ActividadSemestralController extends Controller
      */
     public function show(Trabajador $trabajador, $id)
     {
-        $actividad_semestre = ActividadSemestral::findOrFail($id);
+        $actividad_semestre = ActividadSemestral::where('trabajador_id', $trabajador->getId())->firstOrFail();
 
         $cursos = collect(DB::connection('sqlsrv')->select('spIT_CAReporteCarga ?,?,?,?,?,?', array('01', $trabajador->DepartamentoAcademico,
             config('settings')->semestre, 'C', $trabajador->Trabajador, 'N')));

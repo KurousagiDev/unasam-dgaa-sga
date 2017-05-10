@@ -137,9 +137,9 @@ class TrabajadorController extends Controller
             ], 200);
         }
 
-
-        $trabajador->update($request->get('trabajador'));
-
+//dd($request->all());
+        $trabajador->update($request->all());
+        return back();
         return response([
             'message' => 'Modificado correctamente'
         ], 200);

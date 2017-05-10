@@ -13,7 +13,7 @@
                     Semestre {{config('settings')->semestre}}</h3>
             </div>
             <div class="panel-body">
-                <h4>I. Datos actualizados del docente</h4>
+                <h4>I. Datos actualizados del docente <a href="../edit" class="btn btn-xs btn-mint btn-icon fa fa-edit"></a></h4>
 
                 <div class="row">
                     <table class="table table-condensed table-bordered">

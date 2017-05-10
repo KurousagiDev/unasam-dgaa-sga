@@ -17,8 +17,9 @@
                 <h3 class="panel-title">Cambio de datos</h3>
             </div>
             <div class="panel-body">
-                <form action="{{route('trabajador.update', $trabajador)}}" method="POST" v-ajax complete="Completado">
+                <form action="{{route('trabajador.update', $trabajador)}}" method="POST" complete="Completado">
                     {{method_field('PATCH')}}
+                    {{csrf_field()}}
                     <input type="hidden" id="trabajador" value="{{$trabajador}}">
 
                     <div class="row">
@@ -26,17 +27,17 @@
                             <div class="form-group" :class="{'has-error': !trabajador.Dni}">
                                 <label for="dni" class="control-label">Dni</label>
                                 <input type="text" class="form-control" id="dni" v-model="trabajador.Dni"
-                                       placeholder="Dni"
+                                       placeholder="Dni" name="Dni"
                                        required>
                             </div>
                         </div>
                         <div class="col-md-6">
                             <div class="form-group" :class="{'has-error': !trabajador.FechaNacimiento}">
                                 <label for="FechaNacimiento" class="control-label">Fecha de nacimiento</label>
-                                <input type="text" class="form-control" id="FechaNacimiento"
-                                       v-model="trabajador.FechaNacimiento"
-                                       required
-
+                                <input type="date" class="form-control" id="FechaNacimiento2"
+                                        {{--}}v-model="trabajador.FechaNacimiento"--}}
+                                       required name="FechaNacimiento"
+                                       value="{{$trabajador->FechaNacimiento}}"
                                        placeholder="Fecha de nacimiento">
                             </div>
                         </div>
@@ -45,14 +46,14 @@
                         <div class="col-md-6">
                             <div class="form-group" :class="{'has-error': !trabajador.Telefono}">
                                 <label for="Telefono" class="control-label">Telefono</label>
-                                <input type="text" class="form-control" id="Telefono" v-model="trabajador.Telefono"
+                                <input type="text" class="form-control" name="Telefono" v-model="trabajador.Telefono"
                                        placeholder="Telefono">
                             </div>
                         </div>
                         <div class="col-md-6">
                             <div class="form-group" :class="{'has-error': !trabajador.Celular}">
                                 <label for="Celular" class="control-label">Celular</label>
-                                <input type="text" class="form-control" id="Celular" v-model="trabajador.Celular"
+                                <input type="text" class="form-control" name="Celular" v-model="trabajador.Celular"
                                        placeholder="Celular">
                             </div>
                         </div>
@@ -61,14 +62,14 @@
                         <div class="col-md-6">
                             <div class="form-group" :class="{'has-error': !trabajador.Direccion}">
                                 <label for="Direccion" class="control-label">Dirección</label>
-                                <input type="text" class="form-control" id="Direccion" v-model="trabajador.Direccion"
+                                <input type="text" class="form-control" name="Direccion" v-model="trabajador.Direccion"
                                        placeholder="Dirección">
                             </div>
                         </div>
                         <div class="col-md-6">
                             <div class="form-group" :class="{'has-error': !trabajador.Email}">
                                 <label for="Email" class="control-label">Email</label>
-                                <input type="email" class="form-control" id="Email" v-model="trabajador.Email"
+                                <input type="email" class="form-control" name="Email" v-model="trabajador.Email"
                                        placeholder="Email">
                             </div>
                         </div>
@@ -81,6 +82,15 @@
                                 <option value="M" {{$trabajador->Grado=='M'?'selected':''}}>Master</option>
                                 <option value="D" {{$trabajador->Grado=='D'?'selected':''}}>Doctorado</option>
                             </select>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group" :class="{'has-error': !trabajador.FechaIngreso}">
+                                <label for="FechaNacimiento" class="control-label">Fecha de ingreso a la UNASAM</label>
+                                <input type="date" class="form-control" id="FechaNacimiento2"
+                                        {{--}}v-model="trabajador.FechaNacimiento"--}}
+                                       required name="FechaIngreso"
+                                       value="{{$trabajador->FechaIngreso}}">
+                            </div>
                         </div>
                     </div>
                     <br>
