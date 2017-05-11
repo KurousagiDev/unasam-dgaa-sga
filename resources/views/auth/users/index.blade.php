@@ -7,46 +7,48 @@
 
 {{--Content--}}
 @section('content')
-    <div class="col-md-8">
-        <div class="panel panel-bordered-primary" id="app">
-            <div class="panel-body">
-                <table class="table table-condensed" id="tabla_usuarios">
-                    <thead>
-                    <tr>
-                        <th>Usuario</th>
-                        <th>Roles</th>
-                        <th></th>
-                    </tr>
-                    </thead>
-                    <tbody>
-                    @foreach($usuarios as $usuario)
+    <div class="row">
+        <div class="col-md-8">
+            <div class="panel panel-bordered-primary" id="app">
+                <div class="panel-body">
+                    <table class="table table-condensed" id="tabla_usuarios">
+                        <thead>
                         <tr>
-                            <td>{{$usuario->username}}</td>
-                            <td>
-                                <ul class="list-group mar-no pad-no">
-                                    @foreach($usuario->roles as $rol)
-                                        <li class="list-group-item list-group-item-sm mar-no pad-no">{{$rol->descripcion}}</li>
-                                    @endforeach
-                                </ul>
-                            </td>
-                            <td>
-                                <a href="{{route('user.edit', $usuario)}}"
-                                   class="btn btn-xs btn-icon fa fa-edit btn-default btn-hover-mint"></a>
-                            </td>
+                            <th>Usuario</th>
+                            <th>Roles</th>
+                            <th></th>
                         </tr>
-                    @endforeach
-                    </tbody>
-                </table>
+                        </thead>
+                        <tbody>
+                        @foreach($usuarios as $usuario)
+                            <tr>
+                                <td>{{$usuario->username}}</td>
+                                <td>
+                                    <ul class="list-group mar-no pad-no">
+                                        @foreach($usuario->roles as $rol)
+                                            <li class="list-group-item list-group-item-sm mar-no pad-no">{{$rol->descripcion}}</li>
+                                        @endforeach
+                                    </ul>
+                                </td>
+                                <td>
+                                    <a href="{{route('user.edit', $usuario)}}"
+                                       class="btn btn-xs btn-icon fa fa-edit btn-default btn-hover-mint"></a>
+                                </td>
+                            </tr>
+                        @endforeach
+                        </tbody>
+                    </table>
+                </div>
             </div>
         </div>
-    </div>
-    <div class="col-md-4">
-        <div class="panel panel-bordered-primary" id="app">
-            <div class="panel-title">
-                <h3 class="panel-heading">Operaciones</h3>
-            </div>
-            <div class="panel-body">
-                <a href="{{route('user.create')}}" class="btn btn-primary btn-labeled fa fa-plus">Nuevo usuario</a>
+        <div class="col-md-4">
+            <div class="panel panel-bordered-primary" id="app">
+                <div class="panel-title">
+                    <h3 class="panel-heading">Operaciones</h3>
+                </div>
+                <div class="panel-body">
+                    <a href="{{route('user.create')}}" class="btn btn-primary btn-labeled fa fa-plus">Nuevo usuario</a>
+                </div>
             </div>
         </div>
     </div>
@@ -58,8 +60,6 @@
 @section('js')
     <script src="{{asset('js/select2.min.js')}}"></script>
     <script>
-
         $('#tabla_usuarios').DataTable();
-
     </script>
 @endsection
