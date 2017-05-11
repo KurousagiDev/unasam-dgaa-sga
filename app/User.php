@@ -12,7 +12,7 @@ class User extends Authenticatable
      * @var array
      */
     protected $fillable = [
-        'username', 'nivel', 'password',
+        'username', 'nivel', 'password', 'user_id', 'user_id_update'
     ];
 
     /**
@@ -151,6 +151,11 @@ class User extends Authenticatable
     public function getId()
     {
         return $this->id;
+    }
+
+    public function getName()
+    {
+        return $this->id . ' - ' . $this->username;
     }
 
 

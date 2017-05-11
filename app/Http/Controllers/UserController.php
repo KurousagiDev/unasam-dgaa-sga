@@ -49,8 +49,10 @@ class UserController extends Controller
             'username' => 'required',
             'password' => 'required|confirmed'
         ]);
+        $datos = $request->all();
+        $datos['user_id'] = user()->getName();
 
-        $usuario = User::create($request->all());
+        $usuario = User::create($datos);
         $usuario->roles()->sync($request->get('role'));
         $usuario->escuelas()->sync($request->get('escuela'));
         $usuario->departamentos()->sync($request->get('departamento'));
@@ -94,7 +96,10 @@ class UserController extends Controller
      */
     public function update(Request $request, User $user)
     {
-        $user->update($request->all());
+        $datos = $request->all();
+        $datos['user_id_update'] = user()->getName();
+
+        $user->update($datos);
         $user->roles()->sync($request->get('role')?:[]);
         $user->escuelas()->sync($request->get('escuela')?:[]);
         $user->departamentos()->sync($request->get('departamento')?:[]);
