@@ -23,7 +23,9 @@ class CursoController extends Controller
         $escuelas->map(function ($escuela) {
             $escuela->curriculas = Curricula::where('Escuela', $escuela->escuela_id)->get();
             $escuela->curriculas->map(function ($curricula) {
-                return $curricula->seleccionado = false;
+                $curricula->Descripcion = utf8_encode($curricula->Descripcion);
+                $curricula->seleccionado = false;
+                return $curricula;
             });
             return $escuela;
         });
