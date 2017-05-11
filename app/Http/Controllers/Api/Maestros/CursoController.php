@@ -23,6 +23,13 @@ class CursoController extends Controller
     {
         $cursos = Curso::where('Escuela', $request->get('escuela'))->where('Curricula', $request->get('curricula'))->get();
         $cursos = $cursos->load('ciclo', 'escuela');
+        $cursos->map(function ($curso) {
+            $curso->Nombre = $curso->Nombre;
+            $curso->Mascara = utf8_encode($curso->Mascara);
+            $curso->nombre_equipo_especializado = utf8_encode($curso->nombre_equipo_especializado);
+
+            return $curso;
+        });
 
         if ($request->has('criterio')) {
             $criterio = $request->get('criterio');
