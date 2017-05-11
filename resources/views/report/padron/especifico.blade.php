@@ -18,7 +18,7 @@
                         </div>
                         <div class="col-xs-3">
                             <h4 class="text-center">COMITÉ ELECTORAL <br>
-                                <small>Elecciones estudiantiles 2016-II</small>
+                                <small>Elecciones estudiantiles 2017-I</small>
                             </h4>
                         </div>
                     </div>
@@ -31,7 +31,7 @@
                         </div>
                         <div class="col-xs-2 pull-right">
                             <div class="text-right">
-                                Fecha: 25/10/2016
+                                Fecha: 11/05/2017
                             </div>
                         </div>
                     </div>
@@ -63,7 +63,7 @@
                                 </thead>
                                 <tbody style="font-size: 10px">
                                 @foreach($chunk as $key=>$alumno)
-                                    <tr style="page-break-inside: avoid; height: 55px">
+                                    <tr style="page-break-inside: avoid; height: 70px">
                                         <td class="pad-no text-center">{{$key+1}}</td>
                                         <td class="pad-no" style="font-size: 9px">{{utf8_encode($alumno->escuela)}}</td>
                                         <td class="pad-no">{{$alumno->codigo}}</td>
