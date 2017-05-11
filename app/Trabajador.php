@@ -99,6 +99,10 @@ class Trabajador extends Authenticatable
     {
         return $this->Trabajador;
     }
+    public function getName()
+    {
+        return $this->Trabajador . ' - ' . $this->NombreCompleto;
+    }
 
     public function condicion()
     {

@@ -228,6 +228,10 @@ class Alumno extends Authenticatable
     {
         return $this->alumno;
     }
+    public function getName()
+    {
+        return $this->alumno . ' - ' . $this->NombreCompleto;
+    }
 
     /**
      * Retorna el recurso asociado a este tipo de usuario
