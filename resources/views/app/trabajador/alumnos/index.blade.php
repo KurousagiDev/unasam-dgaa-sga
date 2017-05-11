@@ -10,8 +10,8 @@
     <div class="row">
         <div class="col-md-10 col-md-offset-1">
             <div class="panel panel-bordered-primary" id="app">
-                <div class="panel-title">
-                    <h3 class="panel-heading">Secciones</h3>
+                <div class="panel-heading">
+                    <h3 class="panel-title">Secciones</h3>
                 </div>
                 <div class="panel-body">
                     <div class="col-md-12">
@@ -58,8 +58,8 @@
                         </table>
                     </div>
                 </div>
-                <div class="panel-title">
-                    <h3 class="panel-heading">Grupos</h3>
+                <div class="panel-heading">
+                    <h3 class="panel-title">Grupos</h3>
                 </div>
                 <div class="panel-body">
                     <div class="col-md-12">

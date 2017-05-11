@@ -2,7 +2,7 @@
 @section('pagetitle', 'Índice de usuarios')
 {{--Cabecera--}}
 @section('title')
-    <h1 class="page-header text-overflow">ïndice general de usuarios</h1>
+    <h1 class="page-header text-overflow">Índice general de usuarios</h1>
 @endsection
 
 {{--Content--}}
@@ -10,7 +10,7 @@
     <div class="col-md-8">
         <div class="panel panel-bordered-primary" id="app">
             <div class="panel-body">
-                <table class="table table-condensed">
+                <table class="table table-condensed" id="tabla_usuarios">
                     <thead>
                     <tr>
                         <th>Usuario</th>
@@ -30,7 +30,8 @@
                                 </ul>
                             </td>
                             <td>
-                                <a href="{{route('user.edit', $usuario)}}" class="btn btn-xs btn-icon fa fa-edit btn-default btn-hover-mint"></a>
+                                <a href="{{route('user.edit', $usuario)}}"
+                                   class="btn btn-xs btn-icon fa fa-edit btn-default btn-hover-mint"></a>
                             </td>
                         </tr>
                     @endforeach
@@ -41,8 +42,11 @@
     </div>
     <div class="col-md-4">
         <div class="panel panel-bordered-primary" id="app">
+            <div class="panel-title">
+                <h3 class="panel-heading">Operaciones</h3>
+            </div>
             <div class="panel-body">
-                <a href="{{route('user.create')}}" class="link">Nuevo usuario</a>
+                <a href="{{route('user.create')}}" class="btn btn-primary btn-labeled fa fa-plus">Nuevo usuario</a>
             </div>
         </div>
     </div>
@@ -54,28 +58,8 @@
 @section('js')
     <script src="{{asset('js/select2.min.js')}}"></script>
     <script>
-        $('#escuela').select2();
-        $("#escuelas").click(function () {
-            if ($("#escuelas").is(':checked')) {
-                $("#escuela > option").prop("selected", "selected");
-                $("#escuela").trigger("change");
-            } else {
-                $("#escuela > option").removeAttr("selected");
-                $("#escuela").trigger("change");
-            }
-        });
-        $('#departamento').select2();
-        $("#departamentos").click(function () {
-            if ($("#departamentos").is(':checked')) {
-                $("#departamento > option").prop("selected", "selected");
-                $("#departamento").trigger("change");
-            } else {
-                $("#departamento > option").removeAttr("selected");
-                $("#departamento").trigger("change");
-            }
-        });
 
-        $('#role').select2();
+        $('#tabla_usuarios').DataTable();
 
     </script>
 @endsection
