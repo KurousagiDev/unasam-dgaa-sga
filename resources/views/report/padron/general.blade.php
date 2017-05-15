@@ -17,7 +17,7 @@
                             <h3 class="text-center">UNIVERSIDAD NACIONAL <br> SANTIAGO ANTÚNEZ DE MAYOLO</h3>
                         </div>
                         <div class="col-xs-3">
-                            <h4 class="text-center">COMITÉ ELECTORAL FE-UNASAM<br>
+                            <h4 class="text-center">COMITÉ ELECTORAL <br> FE-UNASAM<br>
                                 <small>Elecciones estudiantiles 2017-I</small>
                             </h4>
                         </div>
