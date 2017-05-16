@@ -32,7 +32,7 @@ class PadronController extends Controller
         $this->validate($request, [
             'facultad' => 'required'
         ]);
-        $intervalo = $request->has('intervalo') ? $request->get('intervalo') : 200;
+        $intervalo = $request->has('intervalo') ? $request->get('intervalo') : '200';
 
         $nombre = 'Todos las facultades';
 
