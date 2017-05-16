@@ -12,15 +12,14 @@ class PadronController extends Controller
 {
     public function general(Request $request)
     {
-        list($nombre, $facultades) = $this->prepareFacultades($request);
-
-        return PDF::loadView('report.padron.general', compact('nombre', 'facultades'))->stream('Padrón general - ' . $nombre);
+        list($intervalo, $nombre, $facultades) = $this->prepareFacultades($request);
+        return PDF::loadView('report.padron.general', compact('nombre', 'facultades', 'intervalo'))->stream('Padrón general - ' . $nombre);
     }
 
     public function especifico(Request $request)
     {
-        list($nombre, $facultades) = $this->prepareFacultades($request);
-        return PDF::loadView('report.padron.especifico', compact('nombre', 'facultades'))
+        list($intervalo, $nombre, $facultades) = $this->prepareFacultades($request);
+        return PDF::loadView('report.padron.especifico', compact('nombre', 'facultades', 'intervalo'))
             ->stream('Padrón electoral - ' . $nombre);
     }
 
@@ -33,6 +32,7 @@ class PadronController extends Controller
         $this->validate($request, [
             'facultad' => 'required'
         ]);
+        $intervalo = $request->has('intervalo') ? $request->get('intervalo') : 200;
 
         $nombre = 'Todos las facultades';
 
@@ -43,6 +43,6 @@ class PadronController extends Controller
             $facultades = collect([$facultad]);
             return array($nombre, $facultades);
         }
-        return array($nombre, $facultades);
+        return array($intervalo, $nombre, $facultades);
     }
 }

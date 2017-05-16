@@ -5,7 +5,7 @@
 @section('content')
     @foreach($facultades as $key2=>$facultad)
         @foreach($facultad->escuelas as $escuela)
-            @foreach($escuela->alumnos()->ordenado()->get()->chunk(200) as $key3=>$chunk)
+            @foreach($escuela->alumnos()->ordenado()->get()->chunk($intervalo) as $key3=>$chunk)
                 <div class="container" style="page-break-after: always; width: 100%">
                     <div class="row">
                         <div class="col-xs-3">
