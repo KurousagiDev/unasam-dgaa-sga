@@ -102,7 +102,7 @@
     </div>
     <div class="row" style="font-size: 9px">
         <div class="col-xs-8">
-            <p><span class="text-bold">Usuario: </span>{{user()->NombreCompleto}}</p>
+            <p><span class="text-bold">Escuela: </span>{{$alumno->escuela->nombre}}</p>
         </div>
         <div class="col-xs-4  pull-right">
             <p class="text-right"><span class="text-bold">Fecha: </span>{{Carbon::now()}}</p>
