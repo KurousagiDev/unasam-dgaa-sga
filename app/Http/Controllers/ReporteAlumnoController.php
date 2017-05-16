@@ -49,18 +49,19 @@ class ReporteAlumnoController extends Controller
     }
 
 
-    public function cuartaMatricula(Alumno $alumno)
+    public function analisisAcademico(Alumno $alumno, Semestre $semestre)
     {
+
         $curriculaAnterior = Rendimiento::select('Curricula')->where('Alumno', $alumno->alumno)
             ->where('TipoAprobado', 'M')
             ->where('Semestre', '2016-1')->firstOrFail();
         $curriculaAnterior = $curriculaAnterior->Curricula;
 
         $curriculaActual = $alumno->Curricula;
-        $alumno->update(['Curricula' => $curriculaAnterior]);
+        //$alumno->update(['Curricula' => $curriculaAnterior]);
         //dd($alumno);
         $matriculas = Rendimiento::select('Semestre')->where('Alumno', $alumno->alumno)->where('TipoAprobado', 'M')
-            ->where('Semestre', 'not like', '%-0')->distinct()->get();
+            ->where('Semestre', 'NOT LIKE', '%-0')->distinct()->get();
 
 
         $cursosDesaprobadosTotal = Rendimiento::cursosDesaprobadosAlumno($alumno, config('settings')->semestre)->distinct()->get();
@@ -73,8 +74,10 @@ class ReporteAlumnoController extends Controller
             ->where('Escuela', $alumno->Escuela)->distinct()->get();
 
         //dd($vecesDesaprobado->count());
-        $cursos = collect(DB::connection('sqlsrv')->select('spIT_CAReporteCurricularIntegral ?,?,?', [$alumno->alumno, $alumno->Escuela, $alumno->Curricula]));
+        $cursos_curricula_anterior = collect(DB::connection('sqlsrv')->select('EXEC kw_analisis_academico_curricula_anterior ?', [$alumno->alumno]));
+        $cursos_curricula_nueva = collect(DB::connection('sqlsrv')->select('EXEC kw_analisis_academico_curricula_nueva ?', [$alumno->alumno]));
         //dd($cursosDesaprobados);
+        $cursos = collect(DB::connection('sqlsrv')->select('spIT_CAReporteCurricularIntegral ?,?,?', [$alumno->alumno, $alumno->Escuela, $alumno->Curricula]));
 
         $datos = (object)[
             'minimo' => $matriculas->min('Semestre'),
@@ -85,17 +88,19 @@ class ReporteAlumnoController extends Controller
             'cursos_desaprobados_total' => $cursosDesaprobadosTotal->count(),
             'veces_desaprobado' => $vecesDesaprobado->count()
         ];
+
         $cursos_desaprobados = $cursos->filter(function ($curso) {
             $jaladosMasDeUnaVez = $curso->vez > 1 && $curso->semestre != config('settings')->semestre;
             $jaladosUnaVez = $curso->vez == 1 && $curso->semestre != config('settings')->semestre && !$curso->promedio;
             return $jaladosMasDeUnaVez || $jaladosUnaVez;
-
         });
-          $alumno->update(['Curricula' => $curriculaActual]);
 
-        return PDF::loadView('pages.reportes.ficha_cuarta_matricula', compact('alumno', 'datos', 'cursos', 'cursos_desaprobados'))
+
+        //   $alumno->update(['Curricula' => $curriculaActual]);
+
+        return PDF::loadView('app.alumno.analisis_academico.show', compact('alumno', 'datos', 'cursos', 'cursos_curricula_anterior', 'cursos_curricula_nueva', 'cursos_desaprobados'))
             ->setPaper('a4')
-            ->stream('Ficha de datos de cuarta matrícula - ' . $alumno->NombreCompleto);
+            ->stream('Análisis Académico Integral - ' . $alumno->NombreCompleto);
     }
 
     public function notas(Alumno $alumno, Semestre $semestre)
@@ -370,9 +375,3 @@ class ReporteAlumnoController extends Controller
         return array('facultad' => $facultad, 'dni' => $dni, 'table' => $table);
     }
 }
-
-/**
- * TODO
- *
- * Boleta de Notas Detalle -> Cambiar a vista
- */
