@@ -267,7 +267,7 @@
     <div class="row">
         <h4>Cursos desaprobados en una curricula anterior</h4>
     </div>
-    @endif
+
     <div class="row">
         <table class="table table-bordered">
             <thead>
@@ -297,6 +297,7 @@
             </tbody>
         </table>
     </div>
+    @endif
     <div class="row">
         <h4>Cursos desaprobados en la última curricula</h4>
     </div>
