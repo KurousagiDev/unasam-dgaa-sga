@@ -32,7 +32,7 @@ class PadronController extends Controller
         $this->validate($request, [
             'facultad' => 'required'
         ]);
-        $intervalo = $request->has('intervalo') ? $request->get('intervalo') : '200';
+        $intervalo = $request->has('intervalo') ? $request->get('intervalo') : 200;
 
         $nombre = 'Todos las facultades';
 
@@ -41,7 +41,7 @@ class PadronController extends Controller
             $facultad = Facultad::findOrFail($request->get('facultad'));
             $nombre = $facultad->nombre;
             $facultades = collect([$facultad]);
-            return array($nombre, $facultades);
+            return array($intervalo, $nombre, $facultades);
         }
         return array($intervalo, $nombre, $facultades);
     }
