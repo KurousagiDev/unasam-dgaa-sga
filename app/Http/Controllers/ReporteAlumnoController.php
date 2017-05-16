@@ -100,7 +100,7 @@ class ReporteAlumnoController extends Controller
 
         return PDF::loadView('app.alumno.analisis_academico.show', compact('alumno', 'datos', 'cursos', 'cursos_curricula_anterior', 'cursos_curricula_nueva', 'cursos_desaprobados'))
             ->setPaper('a4')
-            ->stream('Análisis Académico Integral - ' . $alumno->NombreCompleto);
+            ->stream('Análisis Académico Integral - ' . $alumno->NombreCompleto . '.pdf');
     }
 
     public function notas(Alumno $alumno, Semestre $semestre)
