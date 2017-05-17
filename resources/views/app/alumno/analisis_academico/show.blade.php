@@ -171,7 +171,7 @@
         </div>
         <div class="col-xs-4">
             <p>
-                <span class="text-bold">Número de veces totales que ha desaprobado: </span>{{$datos->veces_desaprobado - $datos->cursos_desaprobados}}
+                <span class="text-bold">Número de veces totales que ha desaprobado: </span>{{$cursos_curricula_anterior->sum('Veces') + $cursos_curricula_nueva->sum('Veces')}}
             </p>
         </div>
     </div>
