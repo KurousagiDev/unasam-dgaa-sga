@@ -18,7 +18,7 @@
             </h3>
         </div>
         <div class="panel-body">
-            <form action="{{route('trabajador.docente.store', $docente)}}" method="POST" complete="Completado">
+            <form action="{{route('trabajador.docente.store', $docente)}}" method="POST" complete="Completado" @submit.prevent="guardarFicha">
                 {{csrf_field()}}
                 <input type="hidden" v-model="docente.departamento_academico" value="{{$docente->DepartamentoAcademico}}">
                 <input type="hidden" v-model="docente.trabajador" value="{{$docente->Trabajador}}">
@@ -26,7 +26,7 @@
                 @include('pages.trabajador.docente.informacion_unasam')
                 @include('pages.trabajador.docente.grados_titulos')
                 @include('pages.trabajador.docente.idiomas')
-                <button type="submit" class="btn btn-primary btn-labeled fa fa-save" @click.prevent="guardarFicha">Guardar</button>
+                <button type="submit" class="btn btn-primary btn-labeled fa fa-save">Guardar</button>
             </form>
         </div>
     </div>
