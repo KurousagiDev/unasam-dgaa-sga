@@ -23,7 +23,7 @@ class Docente extends Model
      */
     public function setFechaNacimientoAttribute($value)
     {
-        $this->attributes['fecha_nacimiento'] = Carbon::createFromFormat('Y-m-d', $value)->format('Y-m-d');
+        $this->attributes['fecha_nacimiento'] = Carbon::createFromFormat('d/m/Y', $value)->format('Y-m-d');
     }
 
     public function setFechaResolucionIngresoAttribute($value)
@@ -33,7 +33,7 @@ class Docente extends Model
 
     public function setFechaIngresoUnasamAttribute($value)
     {
-        $this->attributes['fecha_ingreso_unasam'] = Carbon::createFromFormat('Y-m-d', $value)->format('Y-m-d');
+        $this->attributes['fecha_ingreso_unasam'] = Carbon::createFromFormat('d/m/Y', $value)->format('Y-m-d');
     }
 
     /**
@@ -41,7 +41,7 @@ class Docente extends Model
      */
     public function getFechaNacimientoAttribute($value)
     {
-        //return Carbon::parse($value)->format('d/m/Y');
+        return Carbon::parse($value)->format('d/m/Y');
     }
 
     public function getFechaResolucionIngresoAttribute($value)
@@ -51,7 +51,7 @@ class Docente extends Model
 
     public function getFechaIngresoUnasamAttribute($value)
     {
-        //return Carbon::parse($value)->format('d/m/Y');
+        return Carbon::parse($value)->format('d/m/Y');
     }
 
     public function titulos()

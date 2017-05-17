@@ -7,7 +7,7 @@
                 UNASAM</label>
             <input type="date" class="form-control" id="informacion_fecha_ingreso" name="informacion_fecha_ingreso"
                    v-model="docente.fecha_ingreso_unasam" placeholder="Fecha de ingreso" required
-                   value="{{$docente->FechaIngreso}}">
+                   value="{{Carbon::parse($docente->FechaIngreso)->format('d/m/Y')}}">
         </div>
     </div>
     <div class="col-md-4">
