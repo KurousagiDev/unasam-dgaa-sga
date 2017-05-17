@@ -37,7 +37,7 @@ new Vue({
     components: {grados},
     methods: {
         guardarFicha: function () {
-            this.$http.post('./docente', this.$data).then(function () {
+            this.$http.post('../docente', this.$data).then(function () {
                 swal('Completado', 'Guardado', 'success');
             });
         },
