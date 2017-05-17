@@ -63,6 +63,7 @@ class PadronController extends Controller
                 ->where('Rendimiento.Seccion', $curso->Seccion)
                 ->orderBy('Alumno.NombreCompleto')->get();
         });
+
         return PDF::loadView('report.padron.guia_estudiante', compact('cursos'))
             ->stream('Listas de estudiantes.pdf');
     }

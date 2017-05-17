@@ -12,7 +12,7 @@
                          width="250px" height="65px" alt="Unasam">
                 </div>
                 <div class="col-xs-6">
-                    <h3 class="text-center">UNIVERSIDAD NACIONAL <br> SANTIAGO ANTÚNEZ DE MAYOLO</h3>
+                    <h4 class="text-center">UNIVERSIDAD NACIONAL <br> SANTIAGO ANTÚNEZ DE MAYOLO</h4>
                 </div>
                 <div class="col-xs-3">
                     <h4 class="text-center">Vicerrectorado Académico<br>
@@ -24,7 +24,7 @@
             <div class="row">
                 <div class="col-xs-10">
                     <h3 class="pad-no mar-no">Facultad:
-                        <small>{{$curso->facultad}}</small>
+                        <small>{{utf8_encode($curso->facultad)}}</small>
                     </h3>
                 </div>
                 <div class="col-xs-2 pull-right">
@@ -37,7 +37,7 @@
                 <div class="row">
                     <div class="col-xs-8">
                         <h4>Escuela:
-                            <small>{{$curso->escuela_nombre}}</small>
+                            <small>{{utf8_encode($curso->escuela_nombre)}}</small>
 
                         </h4>
                     </div>
@@ -49,14 +49,18 @@
                             <th class="text-center">N°</th>
                             <th class="text-center">Código</th>
                             <th class="text-center">Alumno</th>
+                            <th width="20%" class="text-center">Firma</th>
+                            <th width="20%" class="text-center">Huella</th>
                         </tr>
                         </thead>
                         <tbody style="font-size: 10px">
                         @foreach($curso->alumnos as $key=>$alumno)
                             <tr style="page-break-inside: avoid">
                                 <td class="pad-no text-center">{{$key+1}}</td>
-                                <td class="pad-no">{{$alumno->alumno}}</td>
-                                <td class="pad-no">{{$alumno->NombreCompleto}}</td>
+                                <td class="pad-no">{{$alumno->Alumno}}</td>
+                                <td class="pad-no">{{utf8_encode($alumno->NombreCompleto)}}</td>
+                                <td></td>
+                                <td></td>
                             </tr>
                         @endforeach
                         </tbody>
