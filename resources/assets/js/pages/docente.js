@@ -45,7 +45,7 @@ new Vue({
             this.idiomas.push({});
         },
         reset: function () {
-            //window.location = "./";
+            window.location = "./";
         },
         submit: function () {
         },
@@ -103,7 +103,7 @@ new Vue({
             this.idiomas.push({});
         },
         reset: function () {
-            //window.location = "./";
+            window.location = "./";
         },
         submit: function () {
         },

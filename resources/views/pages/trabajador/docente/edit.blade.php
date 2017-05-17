@@ -18,7 +18,7 @@
             </h3>
         </div>
         <div class="panel-body">
-            <form action="{{route('docente.update', $docente)}}" method="POST" v-ajax complete="Completado">
+            <form action="{{route('docente.update', $docente)}}" method="POST" @submit.prevent="guardarFicha() complete="Completado">
                 {{csrf_field()}}
                 {{method_field('PUT')}}
                 <input type="hidden" id="docente" value="{{$docente}}">

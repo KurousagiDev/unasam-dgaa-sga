@@ -41,7 +41,7 @@ class Docente extends Model
      */
     public function getFechaNacimientoAttribute($value)
     {
-        return Carbon::parse($value)->format('d/m/Y');
+        //return Carbon::parse($value)->format('d/m/Y');
     }
 
     public function getFechaResolucionIngresoAttribute($value)
@@ -51,7 +51,7 @@ class Docente extends Model
 
     public function getFechaIngresoUnasamAttribute($value)
     {
-        return Carbon::parse($value)->format('d/m/Y');
+        //return Carbon::parse($value)->format('d/m/Y');
     }
 
     public function titulos()
