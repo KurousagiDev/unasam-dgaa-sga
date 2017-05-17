@@ -68,12 +68,12 @@
                             <th class="text-center">Código</th>
                             <th class="text-center">Alumno</th>
                             <th width="20%" class="text-center">Firma</th>
-                            <th width="20%" class="text-center">Huella</th>
+                            <th width="20%" class="text-center">DNI</th>
                         </tr>
                         </thead>
                         <tbody style="font-size: 10px">
                         @foreach($curso->alumnos as $key=>$alumno)
-                            <tr style="page-break-inside: avoid; height: 70px">
+                            <tr style="page-break-inside: avoid; height: 30px">
                                 <td class="pad-no text-center">{{$key+1}}</td>
                                 <td class="pad-no">{{$alumno->Alumno}}</td>
                                 <td class="pad-no">{{utf8_encode($alumno->NombreCompleto)}}</td>
