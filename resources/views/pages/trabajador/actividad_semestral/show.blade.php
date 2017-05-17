@@ -53,11 +53,11 @@
                 </tbody>
                 <tbody>
                 <tr>
-                    <td>{{$trabajador->NombreCompleto}}</td>
-                    <td>{{$trabajador->condicion->Descripcion}}</td>
-                    <td>{{$trabajador->categoria->Descripcion}}</td>
-                    <td>{{$trabajador->dedicacion->Descripcion}}</td>
-                    <td>{{$trabajador->departamento->nombre}}</td>
+                    <td>{{utf8_encode($trabajador->NombreCompleto)}}</td>
+                    <td>{{utf8_encode($trabajador->condicion->Descripcion)}}</td>
+                    <td>{{utf8_encode($trabajador->categoria->Descripcion)}}</td>
+                    <td>{{utf8_encode($trabajador->dedicacion->Descripcion)}}</td>
+                    <td>{{utf8_encode($trabajador->departamento->nombre)}}</td>
                 </tr>
                 </tbody>
                 <tbody>
