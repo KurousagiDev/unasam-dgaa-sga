@@ -15,6 +15,8 @@ class Docente extends Model
     protected $casts = [
         'docencia_pregrado' => 'boolean',
         'docencia_postgrado_maestria' => 'boolean',
+        'tiene_proyecto' => 'boolean',
+        'tiene_cargo_administrativo' => 'boolean',
         'docencia_postgrado_doctorado' => 'boolean'
     ];
 
@@ -41,7 +43,7 @@ class Docente extends Model
      */
     public function getFechaNacimientoAttribute($value)
     {
-       // return Carbon::parse($value)->format('d/m/Y');
+        return Carbon::parse($value)->format('d/m/Y');
     }
 
     public function getFechaResolucionIngresoAttribute($value)
@@ -51,7 +53,8 @@ class Docente extends Model
 
     public function getFechaIngresoUnasamAttribute($value)
     {
-       // return Carbon::parse($value)->format('d/m/Y');
+        return Carbon::parse($value)->format('d/m/Y');
+        return Carbon::parse($value)->format('d/m/Y');
     }
 
     public function titulos()
