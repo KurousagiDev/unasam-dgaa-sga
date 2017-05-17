@@ -65,11 +65,15 @@ class TrabajadorDocenteController extends Controller
         }
         $docente = Docente::create($docente);
 
-        foreach ($request->get('grados') as $grado) {
-            $docente->titulos()->create($grado);
+        if (count($request->get('grados')) > 0) {
+            foreach ($request->get('grados') as $grado) {
+                $docente->titulos()->create($grado);
+            }
         }
-        foreach ($request->get('idiomas') as $idioma) {
-            $docente->idiomas()->create($idioma);
+        if (count($request->get('idiomas')) > 0) {
+            foreach ($request->get('idiomas') as $idioma) {
+                $docente->idiomas()->create($idioma);
+            }
         }
 
         return response(['message' => 'Guardado correctamente'], 200);

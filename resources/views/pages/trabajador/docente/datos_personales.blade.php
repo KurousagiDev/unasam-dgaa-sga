@@ -68,9 +68,9 @@
     <div class="col-md-4">
         <div class="form-group" :class="{'has-error': !docente.fecha_nacimiento}">
             <label for="docente_fechanacimiento" class="control-label">Fecha de Nacimiento</label>
-            <input type="text" class="form-control" id="docente_fechanacimiento" required
+            <input type="date" class="form-control" id="docente_fechanacimiento" required
                    name="docente_fechanacimiento"
-                   v-model="docente.fecha_nacimiento" value="{{Carbon::parse($docente->FechaNacimiento)->format('d/m/Y')}}">
+                   v-model="docente.fecha_nacimiento" value="{{$docente->FechaNacimiento}}">
         </div>
     </div>
     <div class="col-md-4">

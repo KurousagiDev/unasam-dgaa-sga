@@ -2,8 +2,8 @@ import grados from '../components/docente/grados_titulos.vue';
 new Vue({
     el: '#app',
     ready: function () {
-        $('#docente_fechanacimiento').datepicker();
-        $('#informacion_fecha_ingreso').datepicker();
+      //  $('#docente_fechanacimiento').datepicker();
+      //  $('#informacion_fecha_ingreso').datepicker();
         $('#informacion_fecha_resolucion').datepicker();
     },
     data: {
@@ -57,8 +57,8 @@ new Vue({
 new Vue({
     el: '#edit',
     ready: function () {
-        $('#docente_fechanacimiento').datepicker();
-        $('#informacion_fecha_ingreso').datepicker();
+      //  $('#docente_fechanacimiento').datepicker();
+    //    $('#informacion_fecha_ingreso').datepicker();
         $('#informacion_fecha_resolucion').datepicker();
         this.docente = JSON.parse($('#docente').val());
         this.grados = JSON.parse($('#grados').val());
@@ -95,7 +95,7 @@ new Vue({
     components: {grados},
     methods: {
         guardarFicha: function () {
-            this.$http.post('./docente', this.$data).then(function () {
+            this.$http.patch('.', this.$data).then(function () {
                 swal('Completado', 'Guardado', 'success');
             });
         },
