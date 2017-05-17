@@ -6,7 +6,7 @@
             <label for="docente_ApellidoPaterno" class="control-label">Apellido Paterno</label>
             <input type="text" class="form-control" id="docente_ApellidoPaterno" required
                    name="docente_ApellidoPaterno" v-model="docente.apellido_paterno"
-                   placeholder="Apellido Paterno" value="{{$docente->ApellidoPaterno}}">
+                   placeholder="Apellido Paterno" value="{{utf8_encode($docente->ApellidoPaterno)}}">
         </div>
     </div>
     <div class="col-md-4">
@@ -14,14 +14,14 @@
             <label for="docente_ApellidoMaterno" class="control-label">Apellido Materno</label>
             <input type="text" class="form-control" id="docente_ApellidoMaterno" required
                    name="docente_ApellidoMaterno" v-model="docente.apellido_materno"
-                   placeholder="Apellido Materno" value="{{$docente->ApellidoMaterno}}">
+                   placeholder="Apellido Materno" value="{{utf8_encode($docente->ApellidoMaterno)}}">
         </div>
     </div>
     <div class="col-md-4">
         <div class="form-group" :class="{'has-error': !docente.nombres}">
             <label for="docente_Nombre" class="control-label">Nombre</label>
             <input type="text" class="form-control" id="docente_Nombre" name="docente_Nombre" required
-                   v-model="docente.nombres" placeholder="Nombre" value="{{$docente->Nombre}}">
+                   v-model="docente.nombres" placeholder="Nombre" value="{{utf8_encode($docente->Nombre)}}">
         </div>
     </div>
 </div>
