@@ -26,7 +26,7 @@
                 @include('pages.trabajador.docente.informacion_unasam')
                 @include('pages.trabajador.docente.grados_titulos')
                 @include('pages.trabajador.docente.idiomas')
-                <button type="submit" class="btn btn-primary btn-labeled fa fa-save" @click.prevent="guardarFicha()">Guardar</button>
+                <button type="submit" class="btn btn-primary btn-labeled fa fa-save" @click.prevent="guardarFicha">Guardar</button>
             </form>
         </div>
     </div>
