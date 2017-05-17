@@ -5,7 +5,7 @@
         <div class="form-group" :class="{'has-error': !docente.fecha_ingreso_unasam}">
             <label for="informacion_fecha_ingreso" class="control-label">Fecha de ingreso a la labor docente en la
                 UNASAM</label>
-            <input type="date" class="form-control" id="informacion_fecha_ingreso" name="informacion_fecha_ingreso"
+            <input type="text" class="form-control" id="informacion_fecha_ingreso" name="informacion_fecha_ingreso"
                    v-model="docente.fecha_ingreso_unasam" placeholder="Fecha de ingreso" required
                    value="{{Carbon::parse($docente->FechaIngreso)->format('d/m/Y')}}">
         </div>
