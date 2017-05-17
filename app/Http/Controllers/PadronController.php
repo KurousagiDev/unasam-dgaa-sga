@@ -51,7 +51,7 @@ class PadronController extends Controller
 
     public function alumnosCurso(Request $request)
     {
-        $cursos = DB::connection('sqlsrv')->select('EXEC kw_listas_alumnos_guia');
+        $cursos = DB::connection('sqlsrv')->select('EXEC kw_listas_alumnos_guia ?', ['2017-1']);
 
         $cursos->map(function ($curso) {
             return $curso->alumnos = Rendimiento::select('Rendimiento.Alumno', 'Alumno.NombreCompleto', 'Rendimiento.Vez')
