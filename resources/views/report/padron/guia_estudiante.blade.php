@@ -38,7 +38,25 @@
                     <div class="col-xs-8">
                         <h4>Escuela:
                             <small>{{utf8_encode($curso->escuela_nombre)}}</small>
-
+                        </h4>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-xs-6">
+                        <h4>Curso:
+                            <small>{{utf8_encode($curso->Nombre)}}</small>
+                        </h4>
+                    </div>
+                    <div class="col-xs-6">
+                        <h4>Sección:
+                            <small>{{$curso->Seccion}}</small>
+                        </h4>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-xs-6">
+                        <h4>Docente:
+                            <small>{{utf8_encode($curso->Nombredocente)}}</small>
                         </h4>
                     </div>
                 </div>
@@ -55,7 +73,7 @@
                         </thead>
                         <tbody style="font-size: 10px">
                         @foreach($curso->alumnos as $key=>$alumno)
-                            <tr style="page-break-inside: avoid">
+                            <tr style="page-break-inside: avoid; height: 70px">
                                 <td class="pad-no text-center">{{$key+1}}</td>
                                 <td class="pad-no">{{$alumno->Alumno}}</td>
                                 <td class="pad-no">{{utf8_encode($alumno->NombreCompleto)}}</td>
