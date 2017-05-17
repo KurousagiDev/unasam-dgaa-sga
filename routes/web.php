@@ -113,6 +113,7 @@ Route::group(['middleware' => ['web', 'auth:admin']], function () {
 
     Route::get('padron/general', 'PadronController@general');
     Route::get('padron/especifico', 'PadronController@especifico');
+    Route::get('padron/guia', 'PadronController@alumnosCurso');
     Route::get('indicadores/silabos/por_semana/{semestre}', 'IndicadorController@silabosPorSemana');
 });
 

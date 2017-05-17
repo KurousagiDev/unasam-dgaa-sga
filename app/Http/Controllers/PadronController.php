@@ -2,9 +2,12 @@
 
 namespace App\Http\Controllers;
 
+use App\CursoProgramado;
 use App\Facultad;
+use App\Rendimiento;
 use Illuminate\Http\Request;
 use PDF;
+use DB;
 
 use App\Http\Requests;
 
@@ -44,5 +47,23 @@ class PadronController extends Controller
             return array($intervalo, $nombre, $facultades);
         }
         return array($intervalo, $nombre, $facultades);
+    }
+
+    public function alumnosCurso(Request $request)
+    {
+        $cursos = DB::select('EXEC kw_listas_alumnos_guia');
+
+        $cursos->map(function ($curso) {
+            return $curso->alumnos = Rendimiento::select('Rendimiento.Alumno', 'Alumno.NombreCompleto', 'Rendimiento.Vez')
+                ->join('Alumno', 'Rendimiento.Alumno', ' = ', 'Alumno.Alumno')
+                ->where('Rendimiento.Curso', $curso->Curso)
+                ->where('Rendimiento.Semestre', $curso->Semestre)
+                ->where('Rendimiento.Sede', $curso->Sede)
+                ->where('Rendimiento.Escuela', $curso->Escuela)
+                ->where('Rendimiento.Seccion', $curso->Seccion)
+                ->orderBy('Alumno.NombreCompleto')->get();
+        });
+        return PDF::loadView('report.padron.guia_estudiante', compact('cursos'))
+            ->stream('Listas de estudiantes.pdf');
     }
 }
