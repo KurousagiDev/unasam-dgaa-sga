@@ -36,6 +36,11 @@ new Vue({
     },
     components: {grados},
     methods: {
+        guardarFicha: function () {
+            this.$http.post('./docente', this.$data).then(function () {
+                swal('Completado', 'Guardado', 'success');
+            });
+        },
         addIdioma: function () {
             this.idiomas.push({});
         },
