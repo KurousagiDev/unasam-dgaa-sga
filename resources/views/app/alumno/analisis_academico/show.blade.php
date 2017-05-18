@@ -212,7 +212,7 @@
     <div class="row">
         <div class="col-xs-12">
             <div class="progress progress-xs">
-                <div style="{{'width:'. $eficiencia}}%"
+                <div style="{{--'width:'. $eficiencia--}}width: 100%"
                      class="progress-bar progress-bar-danger active">
                     {{--$eficiencia--}}100%
                 </div>
