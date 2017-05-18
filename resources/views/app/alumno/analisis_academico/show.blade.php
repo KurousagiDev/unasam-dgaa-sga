@@ -205,16 +205,16 @@
     <div class="row">
         <div class="col-xs-3">
             Porcentaje de
-            Eficiencia: 100 {{--$eficiencia = (100*($totalCredObligatoriosAprob+$totalCredElectivosAprob)/($totalCredObligatorios+$totalCredElectivos))*100/($datos->total_semestres*100/$alumno->escuela->duracion_semestres)--}}
+            Eficiencia: {{$eficiencia = (100*($totalCredObligatoriosAprob+$totalCredElectivosAprob)/($totalCredObligatorios+$totalCredElectivos))*100/($datos->total_semestres*100/$alumno->escuela->duracion_semestres)}}
             %
         </div>
     </div>
     <div class="row">
         <div class="col-xs-12">
             <div class="progress progress-xs">
-                <div style="{{--'width:'. $eficiencia--}}width: 100%"
+                <div style="{{'width:'. $eficiencia}}%"
                      class="progress-bar progress-bar-danger active">
-                    {{--$eficiencia--}}100%
+                    {{$eficiencia}}%
                 </div>
             </div>
         </div>
