@@ -19,7 +19,7 @@
                                 data-toggle="panel-overlay">
                             <i class="fa fa-rotate-right fa-fw"></i> Recargar
                         </button>
-                        <a class="btn btn-labeled btn-primary fa fa-print"
+                        <a class="btn btn-labeled btn-primary fa fa-print "
                            href="{{route('departamento.cumplimiento.show', [$departamento_academico,'semestre'=>$semestre])}}">Imprimir</a>
                     </div>
                     <h3 class="panel-title">
