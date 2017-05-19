@@ -5,7 +5,7 @@
 </div>
 <div class="row">
     @include('home.widgets._widget_mainlink', ['size' => 8, 'bg' => 'primary', 'icon' => 'fa-briefcase', 'text' => 'Cumplimiento de ingreso de recursos al SGA',
-    'a' => route('departamento.cumplimiento', user()->departamentos->first())])
+    'a' => route('departamento.cumplimiento.index', user()->departamentos->first())])
 </div>
 <div class="row">
     @include('home.widgets._widget_mainlink', ['size' => 8, 'bg' => 'mint', 'icon' => 'fa-group',

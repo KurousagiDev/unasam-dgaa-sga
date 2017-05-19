@@ -18,7 +18,7 @@
 'icon' => 'fa-bolt', 'text' => 'Legajos docentes', 'is_title' => true])
 @include('layout.sidebar._sidebar_item', ['id' => 'trabajador_index', 'url' => route('trabajador.index'),
 'icon' => 'fa-search', 'text' => 'Buscar docentes', 'is_title' => true])
-@include('layout.sidebar._sidebar_item', ['id' => 'trabajador_index2', 'url' => route('departamento.report.alternativas_mismodocente', user()->departamentos->first()),
+@include('layout.sidebar._sidebar_item', ['id' => 'trabajador_index2', 'url' => route('departamento.cumplimiento.index', user()->departamentos->first()),
 'icon' => 'fa-search', 'text' => 'Cumplimiento SGA', 'is_title' => true])
 @include('layout.sidebar._sidebar_item', ['id' => 'trabajador_index', 'url' => route('departamento.precarga.create', user()->departamentos->first()),
 'icon' => 'fa-search', 'text' => 'Precarga 2017-1', 'is_title' => true])
