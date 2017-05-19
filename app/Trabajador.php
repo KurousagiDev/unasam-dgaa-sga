@@ -14,7 +14,7 @@ class Trabajador extends Authenticatable
 
 
     protected $fillable = [
-        'password', 'Dni', 'FechaNacimiento', 'Telefono', 'Celular', 'Direccion', 'Email', 'Grado','FechaNacimiento','FechaIngreso'
+        'password', 'Dni', 'FechaNacimiento', 'Telefono', 'Celular', 'Direccion', 'Email', 'Grado', 'FechaNacimiento', 'FechaIngreso'
     ];
 
     protected $hidden = [
@@ -37,8 +37,9 @@ class Trabajador extends Authenticatable
 
     public function setFechanacimientoAttribute($value)
     {
-       $this->attributes['FechaNacimiento'] = Carbon::createFromFormat('Y-m-d', $value)->format('Y-m-d');
+        $this->attributes['FechaNacimiento'] = Carbon::createFromFormat('Y-m-d', $value)->format('Y-m-d');
     }
+
     public function setFechaingresoAttribute($value)
     {
         $this->attributes['FechaIngreso'] = Carbon::createFromFormat('Y-m-d', $value)->format('Y-m-d');
@@ -95,10 +96,21 @@ class Trabajador extends Authenticatable
         return 'trabajador';
     }
 
+    /**
+     * Retorna el id del recurso
+     *
+     * @return mixed
+     */
     public function getId()
     {
         return $this->Trabajador;
     }
+
+    /**
+     * Retorna en nombre del trabajador
+     *
+     * @return string
+     */
     public function getName()
     {
         return $this->Trabajador . ' - ' . $this->NombreCompleto;
@@ -123,4 +135,30 @@ class Trabajador extends Authenticatable
     {
         return $this->hasMany(PropuestaPreCarga::class, 'trabajador_id', 'Trabajador');
     }
+
+    public function docente($semestre = null)
+    {
+        if ($semestre) {
+            return $this->hasMany(Docente::class, 'trabajador', 'Trabajador')
+                ->where('semestre', $semestre);
+        }
+        return $this->hasMany(Docente::class, 'trabajador', 'Trabajador');
+    }
+
+    public function actividad_semestral($semestre = null)
+    {
+        if ($semestre) {
+            return $this->hasMany(ActividadSemestral::class, 'trabajador_id', 'Trabajador')
+                ->where('semestre', $semestre);
+        }
+        return $this->hasMany(ActividadSemestral::class, 'trabajador_id', 'Trabajador');
+    }
+
+    public function scopeConCarga($query, $semestre)
+    {
+        return $query->join('CursoProgramado', function ($join) {
+            $join->on('CursoProgramado.TrabajadorTeoria', '=', 'Trabajador.Trabajador');
+        })->where('CursoProgramado.Semestre', $semestre);
+    }
+
 }

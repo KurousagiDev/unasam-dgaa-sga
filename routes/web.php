@@ -41,7 +41,7 @@ require 'web/reportes.php';
  */
 
 Route::group(['prefix' => 'certificados', 'middleware' => ['administrador']], function () {
-    Route::resource('solicitudes', 'Certificados\Admin\SolicitudController');
+   // Route::resource('solicitudes', 'Certificados\Admin\SolicitudController');
     Route::resource('alumno.solicitudes', 'Certificados\Alumno\SolicitudController');
 });
 
@@ -125,10 +125,9 @@ Route::group(['middleware' => ['web', 'auth:admin']], function () {
     Route::get('api/test', 'TestController@api');
 });
 
-Route::resource('lugar', 'Maestros\LugarController');
+//Route::resource('lugar', 'Maestros\LugarController');
 Route::get('reportes', 'ReporteController@index');
 Route::get('desaprobados/general', 'ReporteController@desaprobadosGeneral');
 
 Route::get('test2', 'TestController@test2');
 
-Route::get('/prueba/ambiente', 'Prueba\AmbienteController@index');

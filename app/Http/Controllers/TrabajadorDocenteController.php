@@ -106,6 +106,7 @@ class TrabajadorDocenteController extends Controller
      */
     public function edit(Trabajador $trabajador, Docente $docente, StoreDocenteRequest $request)
     {
+       // $trabajador->FechaNacimiento = Carbon::parse($trabajador->FechaNacimiento);
         return view('pages.trabajador.docente.edit')->withDocente($docente->load('grados'))
             ->withTrabajador($trabajador);
     }

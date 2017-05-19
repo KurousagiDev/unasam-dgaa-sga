@@ -1,0 +1,108 @@
+<?php
+
+namespace App\Http\Controllers\Web\Departamento\Supervision;
+
+use App\DepartamentoAcademico;
+use PDF;
+use Illuminate\Http\Request;
+
+use App\Http\Requests;
+use App\Http\Controllers\Controller;
+
+class CumplimientoController extends Controller
+{
+    /**
+     * Display a listing of the resource.
+     *
+     * Mirror de ReporteDirectorDepartamentoController@formula
+     *
+     * @param DepartamentoAcademico $departamentoacademico
+     * @param Request $request
+     * @return \Illuminate\Http\Response
+     */
+    public function index($departamento_academico, Request $request)
+    {
+        $semestre = $request->has('semestre') ? $request->get('semestre') : config('settings')->semestre;
+        $departamentos = user()->departamentos;
+        $departamento_academico = DepartamentoAcademico::findOrFail($departamento_academico);
+
+        return view('app.autoridades.director_departamento.supervision.cumplimiento.index', compact('semestre', 'departamento_academico', 'departamentos'));
+    }
+
+    /**
+     * Show the form for creating a new resource.
+     *
+     * @return \Illuminate\Http\Response
+     */
+    public function create()
+    {
+        //
+    }
+
+    /**
+     * Store a newly created resource in storage.
+     *
+     * @param  \Illuminate\Http\Request $request
+     * @return \Illuminate\Http\Response
+     */
+    public function store(Request $request)
+    {
+        //
+    }
+
+    /**
+     * Display the specified resource.
+     *
+     * @param  int $id
+     * @return \Illuminate\Http\Response
+     */
+    public function show($departamento_academico, $semestre, Request $request)
+    {
+        $semestre = $request->has('semestre') ? $request->get('semestre') : config('settings')->semestre;
+        $departamentos = user()->departamentos;
+        $departamento_academico = DepartamentoAcademico::findOrFail($departamento_academico);
+        $cumplimiento = new \App\Http\Controllers\Api\Departamento\Supervision\CumplimientoController;
+        $docentes = $cumplimiento->index($departamento_academico->id, $request);
+        // dd($docentes);
+        //return view('app.autoridades.director_departamento.supervision.cumplimiento.print', compact('docentes', 'semestre', 'departamento_academico', 'departamentos'));
+
+        return PDF::loadView('app.autoridades.director_departamento.supervision.cumplimiento.print',
+            compact('semestre', 'departamento_academico', 'departamentos', 'docentes'))
+            ->stream('Supervisión del cumplimiento de ingreso de recursos al SGA - ' . $semestre . ' - ' . $departamento_academico->nombre . '.pdf');
+
+    }
+
+    /**
+     * Show the form for editing the specified resource.
+     *
+     * @param  int $id
+     * @return \Illuminate\Http\Response
+     */
+    public function edit($id)
+    {
+        //
+    }
+
+    /**
+     * Update the specified resource in storage.
+     *
+     * @param  \Illuminate\Http\Request $request
+     * @param  int $id
+     * @return \Illuminate\Http\Response
+     */
+    public function update(Request $request, $id)
+    {
+        //
+    }
+
+    /**
+     * Remove the specified resource from storage.
+     *
+     * @param  int $id
+     * @return \Illuminate\Http\Response
+     */
+    public function destroy($id)
+    {
+        //
+    }
+}

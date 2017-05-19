@@ -1,0 +1,131 @@
+<?php
+
+namespace App\Http\Controllers\Api\Departamento\Supervision;
+
+use App\CursoProgramado;
+use App\DepartamentoAcademico;
+use App\Formula;
+use App\Silabo;
+use App\Trabajador;
+use Illuminate\Http\Request;
+
+use App\Http\Requests;
+use App\Http\Controllers\Controller;
+
+class CumplimientoController extends Controller
+{
+    /**
+     * Display a listing of the resource.
+     *
+     * Mirror de ReporteDirectorDepartamentoController@formula
+     *
+     * @param DepartamentoAcademico $departamentoacademico
+     * @param Request $request
+     * @return \Illuminate\Http\Response
+     */
+    public function index($departamento_academico, Request $request)
+    {
+        $departamento_academico = DepartamentoAcademico::findOrFail($departamento_academico);
+        $semestre = $request->has('semestre') ? $request->get('semestre') : config('settings')->semestre;
+
+        $trabajadores = Trabajador::conCarga($semestre)->select('Trabajador.Trabajador', 'Trabajador.NombreCompleto')
+            ->where('DepartamentoAcademico', $departamento_academico->id)->distinct()->get();
+
+        $trabajadores->map(function ($trabajador) use ($semestre) {
+            $trabajador->NombreCompleto = utf8_encode($trabajador->NombreCompleto);
+            $trabajador->legajo = $trabajador->docente($semestre)->select('id')->first();
+            $trabajador->actividad_semestral = $trabajador->actividad_semestral($semestre)->select('id')->first();
+            $trabajador->cursos = $trabajador->cursoprogramado($semestre)
+                ->select('CursoProgramado.CursoProgramado', 'CursoProgramado.Escuela', 'CursoProgramado.Curricula', 'CursoProgramado.Curso', 'CursoProgramado.Seccion', 'CursoProgramado.Semestre')
+                ->get();
+            $trabajador->cursos->map(function ($curso) use ($semestre) {
+                $curso->silabo = Silabo::where([
+                    'escuela_id' => $curso->Escuela,
+                    'curricula' => $curso->Curricula,
+                    'curso' => trim($curso->Curso),
+                    'seccion' => $curso->Seccion,
+                    'semestre' => $semestre
+                ])->select('slug','id')->first();
+                $curso->formula = Formula::where('curso_programado_id', $curso->CursoProgramado)->where('variable_id', '0')->first() ? true : false;
+                return $curso;
+            });
+            $trabajador->silabo = collect([
+                'total' => $trabajador->cursoprogramado($semestre)->count(),
+                'formulas' => $trabajador->cursos->filter(function($curso){
+                    return isset($curso->formula);
+                })->count(),
+                'silabos' => $trabajador->cursos->filter(function($curso){
+                    return !is_null($curso->silabo);
+                })->count()
+            ]);
+            return $trabajador;
+        });
+        return $trabajadores;
+    }
+
+    /**
+     * Show the form for creating a new resource.
+     *
+     * @return \Illuminate\Http\Response
+     */
+    public function create()
+    {
+        //
+    }
+
+    /**
+     * Store a newly created resource in storage.
+     *
+     * @param  \Illuminate\Http\Request $request
+     * @return \Illuminate\Http\Response
+     */
+    public function store(Request $request)
+    {
+        //
+    }
+
+    /**
+     * Display the specified resource.
+     *
+     * @param  int $id
+     * @return \Illuminate\Http\Response
+     */
+    public function show($id)
+    {
+        //
+    }
+
+    /**
+     * Show the form for editing the specified resource.
+     *
+     * @param  int $id
+     * @return \Illuminate\Http\Response
+     */
+    public function edit($id)
+    {
+        //
+    }
+
+    /**
+     * Update the specified resource in storage.
+     *
+     * @param  \Illuminate\Http\Request $request
+     * @param  int $id
+     * @return \Illuminate\Http\Response
+     */
+    public function update(Request $request, $id)
+    {
+        //
+    }
+
+    /**
+     * Remove the specified resource from storage.
+     *
+     * @param  int $id
+     * @return \Illuminate\Http\Response
+     */
+    public function destroy($id)
+    {
+        //
+    }
+}

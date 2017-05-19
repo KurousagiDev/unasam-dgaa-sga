@@ -22,6 +22,19 @@
                 </div>
                 <div class="panel-body">
                     <div class="row">
+                        <form action="">
+                            <div class="col-md-8">
+                                <label class="control-label" for="q">Buscar: </label>
+                                <input type="text" name="q" id="q" class="form-control">
+                            </div>
+                            <div class="col-md-4">
+                                <label class="control-label">&nbsp;</label><br>
+                                <button type="submit" class="btn btn-primary">Buscar</button>
+                            </div>
+                        </form>
+                    </div>
+                    <hr>
+                    <div class="row">
                         <div class="col-md-4">
                             <input type="hidden" value="{{json_encode($alumnos->items())}}" id="alumnos">
                         </div>

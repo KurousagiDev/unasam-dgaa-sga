@@ -82,10 +82,13 @@ class ReporteEscuelaController extends Controller
 
     public function fotos_general(Request $request)
     {
+        $criterio = request()->has('q') ? request()->get('q') : '.';
+
         $revisado = $request->has('revisado') ? $request->get('revisado') : '0';
         $correcto = $request->has('correcto') ? $request->get('correcto') : '0';
 //->where('foto_correcta', $correcto)
         $alumnos = Foto::where('semestre', config('settings')->semestre)
+            ->where('alumno_id', 'LIKE', '%' . $criterio . '%')
             ->where('revisado', $revisado)->paginate(20);
         //  dd($alumnos->items());
         $alumnos->load('alumno');
@@ -145,7 +148,9 @@ class ReporteEscuelaController extends Controller
      */
     private function getAlumnosConFoto($escuela)
     {
-        $fotos = Foto::where('semestre', config('settings')->semestre)->select('alumno_id')->lists('alumno_id');
+
+        $fotos = Foto::where('semestre', config('settings')->semestre)->select('alumno_id')
+            ->lists('alumno_id');
 
         $alumnos = Rendimiento::where('Semestre', config('settings')->semestre)->where('Escuela', $escuela)
             ->whereIn('Alumno', $fotos)

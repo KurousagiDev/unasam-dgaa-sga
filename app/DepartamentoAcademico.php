@@ -17,7 +17,7 @@ class DepartamentoAcademico extends Model
         return $this->belongsTo(Facultad::class);
     }
 
-    public function trabajadores ()
+    public function trabajadores()
     {
         return $this->hasMany(Trabajador::class, 'DepartamentoAcademico');
     }
