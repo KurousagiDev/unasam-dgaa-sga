@@ -52,7 +52,7 @@ class CumplimientoController extends Controller
             $trabajador->silabo = collect([
                 'total' => $trabajador->cursoprogramado($semestre)->count(),
                 'formulas' => $trabajador->cursos->filter(function($curso){
-                    return isset($curso->formula);
+                    return $curso->formula == true;
                 })->count(),
                 'silabos' => $trabajador->cursos->filter(function($curso){
                     return !is_null($curso->silabo);
