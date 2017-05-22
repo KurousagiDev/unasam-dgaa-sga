@@ -122,7 +122,7 @@ class FotoController extends Controller
 
             $nombre = '033_' . str_replace(".", "", $codigo);
 
-            $nombre = $nombre . $foto->alumno->Dni;
+           // $nombre = $nombre . $foto->alumno->Dni;
             $nombre = $foto->alumno->Dni;
           //  dd($nombre);
             $escuela = $foto->alumno ? ($foto->alumno->escuela ? $foto->alumno->escuela->nombre : 'Sin escuela') : 'Sin Alumno';
