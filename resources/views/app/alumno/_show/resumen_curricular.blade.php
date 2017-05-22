@@ -7,16 +7,16 @@
                 <small class="text-muted">Currícula</small>
             </div>
             <div class="col-xs-3">
-                <p class="h4 mar-no">{{$promedios->creditos_totales_aprobados}}</p>
+                <p class="h4 mar-no">{{$promedios->creditos_totales_aprobados?:'--'}}</p>
                 <small class="text-muted">Créditos aprobados</small>
             </div>
             <div class="col-xs-3">
-                <p class="h4 mar-no">{{$promedios->promediogeneral}}</p>
+                <p class="h4 mar-no">{{$promedios->promediogeneral?:'--'}}</p>
                 <small class="text-muted">Promedio Ponderado</small>
             </div>
             <div class="col-xs-3">
                 <p class="h4 mar-no"><i
-                            class="demo-psi-star icon-fw text-warning"></i>{{$promedios->periodo}}</p>
+                            class="demo-psi-star icon-fw text-warning"></i>{{$promedios->periodo?:'--'}}</p>
                 <small class="text-muted">Útima matrícula</small>
             </div>
         </div>
