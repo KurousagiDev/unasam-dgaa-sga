@@ -1,13 +1,7 @@
 @extends('layout.principal')
-
 {{--Titulo--}}
 @section('title')
-    <h1 class="page-header text-overflow">{{$alumno->Nombre}}</h1>
-@endsection
-
-@section('breadcrumb')
-    <li><a href="{{url('/')}}">Inicio</a></li>
-    <li><a href="{{url('alumno')}}">Alumno</a></li>
+    <h1 class="page-header text-overflow">Modificar mi perfil - {{$alumno->Nombre}}</h1>
 @endsection
 
 {{--Contenido--}}

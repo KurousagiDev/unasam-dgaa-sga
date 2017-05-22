@@ -1,13 +1,13 @@
 <li class="list-header">Alumno</li>
 {{--Ver el perfil del alumno--}}
-<li id="alumno.show">
+<li id="alumno_show">
     <a href="{{route('alumno.show',[user()])}}">
         <i class="fa fa-user"></i>
         <span class="menu-title">Ver Perfil</span>
     </a>
 </li>
 {{--Editar el perfil del alumno--}}
-<li id="alumno.edit">
+<li id="alumno_edit">
     <a href="{{route('alumno.edit',[user()])}}">
         <i class="fa fa-edit"></i>
         <span class="menu-title">Editar Perfil</span>

@@ -30,7 +30,9 @@ class HomeController extends Controller
      */
     public function index()
     {
-
+        if (guard() == 'alumno') {
+            return redirect(route('alumno.show', user()));
+        }
         return view('pages.inicio');
     }
 }

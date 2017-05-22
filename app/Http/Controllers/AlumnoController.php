@@ -107,7 +107,21 @@ class AlumnoController extends Controller
         if (user()->cannot('manage', [$alumno, guard()])) {
             abort(403);
         }
-        return view('pages.alumno.show')->withAlumno($alumno);
+        $promedios = collect(DB::connection('sqlsrv')->select("exec kw_alumnos_resumen_curricular ?,?,?,?",
+            [$alumno->alumno, $alumno->Escuela, $alumno->Curricula, config('settings')->semestre]))->first();
+
+        $cursos = $alumno->rendimientosSinCurricula(config('settings')->semestre)->get();
+
+        $cursos->map(function ($curso) use ($alumno) {
+            $curso->veces = $alumno->rendimientosSinCurricula()->where('Promedio', '<', '11')
+                ->where('Curso', $curso->Curso)->where('Semestre', '>=', '2015-1')->where('Semestre', '!=', '2017-0')
+                ->count();
+        });
+        $estado_alumno = [
+            'estado' => $promedios->creditosaprobados >= 12 ? ($promedios->promediosemestreanterior >= 13 ? 'Regular destacado' : 'Regular') : 'Irreglar',
+            'creditos' => $promedios->creditosaprobados >= 12 ? ($promedios->promediosemestreanterior >= 13 ? 25 : 24) : 11];
+
+        return view('app.alumno.show', compact('alumno', 'promedios', 'cursos', 'estado_alumno'));
     }
 
     /**
@@ -121,7 +135,8 @@ class AlumnoController extends Controller
         if (user()->cannot('manage', [$alumno, guard()])) {
             abort(403);
         }
-        return view('pages.alumno.edit')->withAlumno($alumno);
+
+        return view('app.alumno.edit')->withAlumno($alumno);
     }
 
     /**
@@ -164,7 +179,7 @@ class AlumnoController extends Controller
 
     public function savePhoto(Alumno $alumno, Request $request)
     {
-       // return;
+        // return;
         Storage::disk('fotos')->put($alumno->alumno . '.jpg', File::get($request->file('foto')));
         Session::put('message', 'Foto subida');
         Foto::updateOrCreate(['alumno_id' => $alumno->alumno, 'semestre' => config('settings')->semestre], [
