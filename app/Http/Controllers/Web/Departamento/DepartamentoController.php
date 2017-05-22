@@ -61,7 +61,7 @@ class DepartamentoController extends Controller
         $cursos = $departamento->cursos()->programados(config('settings')->semestre)->count() ?: 1;
         $silabos = $departamento->cursos()->programados(config('settings')->semestre)->get()->filter(function ($curso) {
             return Silabo::where('curso', $curso->curso)->where('escuela_id', $curso->escuela)
-                ->where('semestre', confg('settings')->semestre)->where('curricula', $curso->curricula)->first() ? true : false;
+                ->where('semestre', config('settings')->semestre)->where('curricula', $curso->curricula)->first() ? true : false;
         })->count();
 
         $semestres = Semestre::select('Semestre')->where('Semestre', '>=', '2015-1')->get();
