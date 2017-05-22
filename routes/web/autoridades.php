@@ -74,6 +74,8 @@ Route::group(['middleware' => ['web', 'auth:admin']], function () {
     Route::resource('facultad', 'FacultadController');
     Route::resource('escuela', 'EscuelaController');
     Route::resource('cursos', 'Maestros\CursoController');
+
+
     //Route::resource('modulo', 'Maestros\ModuloController');
 });
 
@@ -86,4 +88,5 @@ Route::group(['prefix' => 'actas', 'middleware' => ['web','auth:admin']], functi
     Route::get('cursos', 'Maestros\CursoController@index');
 });
 */
+
 
