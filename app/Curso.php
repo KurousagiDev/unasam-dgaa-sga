@@ -61,13 +61,16 @@ class Curso extends Model
      */
     public function scopeProgramados($query, $semestre)
     {
+        if(!is_string($semestre)){
+            $semestre = $semestre->Semestre;
+        }
         return $query->select('Curso.Nombre as nombre', 'Curso.Curso as curso', 'Curso.Escuela as escuela', 'Curso.DepartamentoAcademico',
             'Curso.Curricula as curricula', 'CursoProgramado.Seccion as seccion', 'CursoProgramado.Semestre as semestre', 'CursoProgramado.CursoProgramado')
-            ->join('CursoProgramado', function ($join) {
+        ->join('CursoProgramado', function ($join) {
                 $join->on('CursoProgramado.Escuela', '=', 'Curso.Escuela');
                 $join->on('CursoProgramado.Curricula', '=', 'Curso.Curricula');
                 $join->on('CursoProgramado.Curso', '=', 'Curso.Curso');
-            })->where('CursoProgramado.Semestre', $semestre->Semestre);
+            })->where('CursoProgramado.Semestre', $semestre);
     }
 
 
@@ -84,6 +87,13 @@ class Curso extends Model
                 $join->on('Curricula.Escuela', '=', 'Curso.Escuela');
                 $join->on('Curricula.Curricula', '=', 'Curso.Curricula');
             })->where('Curricula.Activo', '1');
+    }
+
+    public function silabo()
+    {
+        return $this->hasOne(Silabo::class, 'curso', 'curso')
+            ->where('escuela_id', $this->escuela)
+            ->where('curricula', $this->curricula);
     }
 
 }

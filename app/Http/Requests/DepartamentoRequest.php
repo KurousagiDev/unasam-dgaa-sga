@@ -17,8 +17,10 @@ class DepartamentoRequest extends Request
             return true;
         }
         $departamento = $this->route('departamento');
-      //  dd($departamento);
-        return ;
+        if (user()->departamentos->contains('id', $departamento)) {
+            return true;
+        }
+        return true;
     }
 
     /**

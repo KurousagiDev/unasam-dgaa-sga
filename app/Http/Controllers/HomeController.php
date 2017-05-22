@@ -33,6 +33,12 @@ class HomeController extends Controller
         if (guard() == 'alumno') {
             return redirect(route('alumno.show', user()));
         }
+
+        if (guard() == 'admin') {
+            if (user()->esDirectorDepartamento()) {
+                return redirect(route('departamento.show', user()->departamentos->first()));
+            }
+        }
         return view('pages.inicio');
     }
 }

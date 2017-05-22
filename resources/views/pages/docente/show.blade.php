@@ -35,7 +35,7 @@
 </head>
 <body style="font-size: 8px">
 @foreach($docentes as $docente)
-    <div class="container" style="color: #0a0b0e;page-break-after: always">
+    <div class="container" style="color: #0a0b0e; page-break-after: always">
         <div class="row">
             <div class="col-xs-12">
                 <h5 class="text-center">
@@ -65,7 +65,6 @@
             </div>
         </div>
         <hr>
-        {{$seccion->nombre}}
         <div class="row">
             <table class="table table-bordered table-condensed" style="font-size: 8px">
                 <tbody>

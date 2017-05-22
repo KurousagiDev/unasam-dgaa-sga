@@ -1,0 +1,282 @@
+@extends('layout.principal')
+{{--Titulo--}}
+@section('title')
+    <h1 class="page-header text-overflow">{{$departamento->nombre}}
+        <small>Facultad: {{$departamento->facultad->nombre}}</small>
+    </h1>
+@endsection
+{{--Contenido--}}
+@section('content')
+    <div class="row">
+        <div class="col-md-4 col-xs-12">
+            <div class="panel panel-bordered-primary">
+                <div class="panel-heading">
+                    <h3 class="panel-title">Sílabos ingresados al sistema</h3>
+                </div>
+                <div class="panel-body">
+                    <input type="hidden" value="{{round($silabos * 100 / $cursos, 2)}}" id="porcentaje_silabos">
+
+                    <div class="row">
+                        Cursos: {{$cursos}}, Silabos: {{$silabos}}
+                    </div>
+                    <div class="row" id="grafico_cumplimiento" style="width: 100%; height:250px"></div>
+                </div>
+            </div>
+        </div>
+        {{--Docentes--}}
+        <div class="col-md-3 col-xs-6">
+            <div class="panel panel-success panel-colorful">
+                <div class="pad-all">
+                    <p class="text-lg text-semibold"><i class="fa fa-users icon-fw"></i>Docentes adscritos</p>
+
+                    <p class="mar-no">
+                        <span class="pull-right text-bold">{{$trabajadores}}</span>
+                        Total
+                    </p>
+
+                    <p class="mar-no">
+                        <span class="pull-right text-bold">{{$departamento->trabajadores()->where('Activo', true)->count()}}</span>
+                        Activos
+                    </p>
+                </div>
+                <div class="progress progress-xs progress-pink mar-no">
+                    <div role="progressbar"
+                         aria-valuenow="{{$departamento->trabajadores()->where('Activo', true)->count()}}"
+                         aria-valuemin="0"
+                         aria-valuemax="{{$trabajadores}}"
+                         class="progress-bar progress-bar-light"
+                         style="width: {{round($departamento->trabajadores()->where('Activo', true)->count()*100/$trabajadores,2)}}%"></div>
+                </div>
+                <div class="pad-all text-sm">
+                    <span class="text-semibold">{{round($departamento->trabajadores()->where('Activo', true)->count()*100/$trabajadores,2)}}
+                        %</span> de docentes están activos
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 col-xs-6">
+            <!--Sparkline Line Chart-->
+            <div class="panel panel-info panel-colorful">
+                <div class="pad-all">
+                    <p class="text-lg text-semibold"><i class="ti-layers-alt icon-fw"></i>Cursos</p>
+
+                    <p class="mar-no">
+                        <span class="pull-right text-bold">{{$cursos_activos}}</span>
+                        Total
+                    </p>
+
+                    <p class="mar-no">
+                        <span class="pull-right text-bold">{{$cursos}}</span>
+                        Programados
+                    </p>
+                </div>
+                <div class="progress progress-xs progress-success mar-no">
+                    <div role="progressbar" aria-valuenow="{{$cursos}}" aria-valuemin="0"
+                         aria-valuemax="{{$cursos_activos}}"
+                         class="progress-bar progress-bar-light"
+                         style="width: {{round($cursos*100/$cursos_activos,2)}}%"></div>
+                </div>
+                <div class="pad-all text-sm">
+                    <span class="text-semibold">{{round($cursos*100/$cursos_activos,2)}}
+                        %</span> de
+                    cursos fueron programados
+                </div>
+            </div>
+        </div>
+        <div class="col-md-2 col-xs-12">
+            <!--Sparkline Line Chart-->
+            <div class="panel">
+                <div class="pad-all">
+                    <p class="text-lg text-bold"><i
+                                class="ti-check-box icon-fw icon-2x"></i>Dep. {{$departamento->activo?'activo':'no activo'}}
+                    </p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 col-xs-12">
+            <div class="panel panel-bordered-primary">
+                <div class="panel-heading">
+                    <h3 class="panel-title">
+                        Descargar legajos docentes
+                    </h3>
+                </div>
+                <div class="panel-body">
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="form-group">
+                                <label for="semestre" class="control-label">Semestre</label>
+                                <select class="form-control" id="semestre">
+                                    @foreach($semestres as $key => $semestre)
+                                        <option value="{{$semestre->Semestre}}" {{$semestre->Semestre == '2016-1' ? 'selected':''}}>
+                                            {{$semestre->Semestre}}
+                                        </option>
+                                    @endforeach
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-xs-4 text-center">
+                            <a href="/docente?semestre=2016-1"
+                               class="btn btn-icon btn-lg icon-2x ti-layout-list-thumb btn-info add-tooltip"
+                               data-original-title="Ver lista general" target="_blank"></a>
+                        </div>
+                        <div class="col-xs-4 text-center">
+                            <a href="/docente/{{$departamento->id}}/export/2016-1?op=download"
+                               class="btn btn-icon btn-lg icon-2x fa fa-file-pdf-o btn-mint add-tooltip"
+                               data-original-title="Ver Pdf" target="_blank"></a>
+                        </div>
+                        <div class="col-xs-4 text-center">
+                            <a href="/docente/{{$departamento->id}}/export/2016-1"
+                               class="btn btn-icon btn-lg icon-2x ti-layout-list-thumb btn-danger add-tooltip"
+                               data-original-title="Descargar" target="_blank"></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 col-xs-12">
+            <div class="panel">
+                <div class="panel-heading">
+                    <h3 class="panel-title">Reportes</h3>
+                </div>
+                <div class="list-group bg-trans">
+                    {{--Cumplimiento--}}
+                    <a target="_blank"
+                       href="{{route('departamento.cumplimiento.index', $departamento)}}"
+                       class="list-group-item">
+                        <div class="media-left pos-rel">
+                            <div class="icon-wrap icon-wrap-sm icon-circle bg-success">
+                                <i class="ti-thumb-up"></i>
+                            </div>
+                        </div>
+                        <div class="media-body">
+                            <p class="mar-no">Cumplimiento docente SGA</p>
+                            <small class="text-muted">Resumen general de docentes que ingresaron datos al SGA</small>
+                        </div>
+                    </a>
+                    {{--Revision--}}
+                    <a target="_blank"
+                       href="{{route('director_departamento.formula', $departamento)}}"
+                       class="list-group-item">
+                        <div class="media-left pos-rel">
+                            <div class="icon-wrap icon-wrap-sm icon-circle bg-primary">
+                                <i class="ti-pencil-alt"></i>
+                            </div>
+                        </div>
+                        <div class="media-body">
+                            <p class="mar-no">Revisión de formulas</p>
+                            <small class="text-muted">Comparación entre fórmulas ingresadas y sílabos</small>
+                        </div>
+                    </a>
+                    {{--Alternativas--}}
+                    <a target="_blank"
+                       href="{{route('departamento.report.alternativas_mismodocente', $departamento)}}"
+                       class="list-group-item">
+                        <div class="media-left pos-rel">
+                            <div class="icon-wrap icon-wrap-sm icon-circle bg-purple">
+                                <i class="ti-bar-chart"></i>
+                            </div>
+                        </div>
+                        <div class="media-body">
+                            <p class="mar-no">Alternativas de docentes</p>
+                            <small class="text-muted">Para alumnos que han llevado una misma materia por 3 veces con el mismo docente</small>
+                        </div>
+                    </a>
+
+                </div>
+            </div>
+        </div>
+    </div>
+@endsection
+{{--Custom Imports--}}
+@section('css')
+    <style>
+        .breadcrumb {
+            padding: 0;
+            margin: 0;
+        }
+    </style>
+@endsection
+@section('js')
+    <script src="{{asset('js/plugins/echarts/dist/echarts-all-english-v2.js')}}"></script>
+    <script>
+        $('#departamento_show').attr('class', 'active');
+        var myChart = echarts.init(document.getElementById('grafico_cumplimiento'));
+        var option = {
+            tooltip: {
+                formatter: "{a} <br/>{b} : {c}%"
+            },
+            toolbox: {
+                show: true,
+                feature: {
+                    mark: {show: true},
+                    restore: {show: true},
+                    saveAsImage: {show: true},
+                    dataView: {show: true, readOnly: false}
+                }
+            },
+            legend: {
+                show: true
+            },
+            series: [
+                {
+                    name: 'Cursos',
+                    type: 'gauge',
+                    startAngle: 210,
+                    endAngle: -30,
+                    center: ['50%', '70%'],
+                    radius: 130,
+                    axisLine: {
+                        lineStyle: {       // 属性lineStyle控制线条样式
+                            width: 15,
+                            color: [[0.25, '#ef5350'], [0.75, '#ffa726'], [1, '#26a69a']]
+                        },
+                    },
+                    splitLine: {           // 分隔线
+                        show: true,        // 默认显示，属性show控制显示与否
+                        length: 10,         // 属性length控制线长
+                        lineStyle: {       // 属性lineStyle（详见lineStyle）控制线条样式
+                            color: '#333'
+                        }
+                    },
+                    axisTick: {            // 坐标轴小标记
+                        splitNumber: 8,   // 每份split细分多少段
+                        length: 8        // 属性length控制线长
+                    },
+                    axisLabel: {
+                        textStyle: {       // 其余属性默认使用全局文本样式，详见TEXTSTYLE
+                            color: '#000',
+                            fontSize: 15,
+                            fontWeight: 'bolder'
+                        }
+                    },
+
+                    title: {
+                        show: true,
+                        textStyle: {       // 其余属性默认使用全局文本样式，详见TEXTSTYLE
+                            color: '#000',
+                            fontSize: 15
+                        }
+                    },
+                    detail: {
+                        show: true,
+                        backgroundColor: 'rgba(0,0,0,0)',
+                        borderWidth: 0,
+                        width: 40,
+                        height: 15,
+                        offsetCenter: ['0%', 35],
+                        formatter: '{value}%',
+                        textStyle: {
+                            fontSize: 30
+                        }
+                    },
+                    data: [{
+                        value: $("#porcentaje_silabos").val(),
+                        name: 'Ingreso de sílabos'
+                    }]
+                }
+            ]
+        };
+        myChart.setOption(option);
+    </script>
+@endsection

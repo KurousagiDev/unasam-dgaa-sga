@@ -55,6 +55,13 @@ class CursoProgramado extends Model
         return $this->hasOne(Acta::class, 'curso_programado_id', 'CursoProgramado');
     }
 
+    public function silabo()
+    {
+        return $this->hasOne(Silabo::class, 'curso', 'Curso')
+            ->where('escuela_id', $this->Escuela)
+            ->where('curricula', $this->Curricula);
+    }
+
     public function getCursoAttribute($value)
     {
         return trim($value);

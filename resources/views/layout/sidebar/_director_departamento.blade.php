@@ -1,3 +1,6 @@
+@include('layout.sidebar._sidebar_item', ['id' => 'departamento_show', 'url' => route('departamento.show', user()->departamentos->first()),
+'icon' => 'ti-file', 'text' => 'Inicio', 'is_title' => true])
+<li class="list-divider"></li>
 <li id="tercera">
     <a href="{{route('director_departamento.formula', user()->departamentos->first())}}">
         <i class="fa fa-briefcase"></i>
@@ -15,13 +18,13 @@
     </a>
 </li>
 @include('layout.sidebar._sidebar_item', ['id' => 'docente_index', 'url' => route('docente.index'),
-'icon' => 'fa-bolt', 'text' => 'Legajos docentes', 'is_title' => true])
+'icon' => 'ti ti-user', 'text' => 'Legajos docentes', 'is_title' => true])
 @include('layout.sidebar._sidebar_item', ['id' => 'trabajador_index', 'url' => route('trabajador.index'),
-'icon' => 'fa-search', 'text' => 'Buscar docentes', 'is_title' => true])
+'icon' => 'ti-search', 'text' => 'Buscar docentes', 'is_title' => true])
 @include('layout.sidebar._sidebar_item', ['id' => 'trabajador_index2', 'url' => route('departamento.cumplimiento.index', user()->departamentos->first()),
-'icon' => 'fa-search', 'text' => 'Cumplimiento SGA', 'is_title' => true])
+'icon' => 'ti-check-box', 'text' => 'Cumplimiento SGA', 'is_title' => true])
 @include('layout.sidebar._sidebar_item', ['id' => 'trabajador_index', 'url' => route('departamento.precarga.create', user()->departamentos->first()),
-'icon' => 'fa-search', 'text' => 'Precarga 2017-1', 'is_title' => true])
+'icon' => 'ti-file', 'text' => 'Precarga 2017-1', 'is_title' => true])
 {{--}}
 @include('layout.sidebar._sidebar_item', ['id' => 'trabajador_index', 'url' => route('nivelacion.departamento.precarga.create', user()->departamentos->first()),
 'icon' => 'fa-search', 'text' => 'Carga 2017-0 - Recuperación', 'is_title' => true])

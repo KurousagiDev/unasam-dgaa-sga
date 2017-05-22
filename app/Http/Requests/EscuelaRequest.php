@@ -16,8 +16,8 @@ class EscuelaRequest extends Request
         if (user()->administrador()) {
             return true;
         }
-        if (in_array($this->route('escuela')), )
-        return;
+       // if (in_array($this->route('escuela')), )
+        return ;
     }
 
     /**

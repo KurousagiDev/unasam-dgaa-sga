@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Web\Departamento\Supervision;
 
 use App\DepartamentoAcademico;
+use App\Http\Requests\DepartamentoRequest;
 use PDF;
 use Illuminate\Http\Request;
 
@@ -20,7 +21,7 @@ class CumplimientoController extends Controller
      * @param Request $request
      * @return \Illuminate\Http\Response
      */
-    public function index($departamento_academico, Request $request)
+    public function index($departamento_academico, DepartamentoRequest $request)
     {
         $semestre = $request->has('semestre') ? $request->get('semestre') : config('settings')->semestre;
         $departamentos = user()->departamentos;

@@ -25,5 +25,12 @@ class Silabo extends Model
             ->where('Semestre', $this->semestre);
     }
 
+    public function curso()
+    {
+        return $this->belongsTo(Curso::class, 'curso', 'Curso')
+            ->where('Escuela', $this->escuela_id)
+            ->where('Curricula', $this->curricula);
+    }
+
 }
 

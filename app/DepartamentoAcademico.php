@@ -22,4 +22,9 @@ class DepartamentoAcademico extends Model
         return $this->hasMany(Trabajador::class, 'DepartamentoAcademico');
     }
 
+    public function cursos()
+    {
+        return $this->hasMany(Curso::class, 'DepartamentoAcademico');
+    }
+
 }
