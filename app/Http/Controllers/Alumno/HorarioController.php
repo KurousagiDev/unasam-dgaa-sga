@@ -55,6 +55,9 @@ class HorarioController extends Controller
         $horario = DB::connection('sqlsrv')->selectOne("exec spIT_CAReporteHorarioAlumnoZet ?,?,?",
             ['01', $semestre->Semestre, $alumno->getId()]);
 
+        $horario = collect(DB::connection('sqlsrv')->select("exec kw_alumno_horario_personalizado ?,?",
+            [$alumno->getId(), $semestre->Semestre]))->groupBy('Horario');
+
         return view('app.alumno.horario.show', compact('horario', 'semestre', 'alumno'));
     }
 
