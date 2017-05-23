@@ -1,13 +1,6 @@
 @extends('layout.principal')
 @section('pagetitle', 'Horario - ' . $alumno->NombreCompleto)
 
-{{--Cabecera--}}
-@section('title')
-    <h1 class="page-header text-overflow">
-        Horario: {{$semestre->Semestre}}
-    </h1>
-@endsection
-
 {{--Content--}}
 @section('content')
 
@@ -15,11 +8,15 @@
         <div class="col-md-8 col-md-offset-2">
             <div class="panel panel-bordered-primary">
                 <div class="panel-heading">
+                    <div class="panel-control">
+                        <a class="btn btn-labeled btn-default fa fa-print "
+                           href="{{route('alumno.horario.show', [$alumno,'semestre'=>$semestre->Semestre])}}">Imprimir</a>
+                    </div>
                     <h2 class="panel-title">Mi horario: {{$semestre->Semestre}}</h2>
                 </div>
                 <div class="panel-body">
                     <div class="row">
-                        <h3>Cursos</h3>
+                        <h3>Listado de cursos</h3>
                         <table class="table table-bordered table-condensed" style="font-size: 12px">
                             <tbody>
                             @foreach($titulos as $key=>$titulo)
