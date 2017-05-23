@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Alumno;
 
 use App\Alumno;
 use DB;
+use PDF;
 use App\Models\Maestros\Semestre;
 use Illuminate\Http\Request;
 
@@ -49,16 +50,23 @@ class HorarioController extends Controller
      * @param  int $id
      * @return \Illuminate\Http\Response
      */
-    public function show(Alumno $alumno, $id)
+    public function show(Alumno $alumno, $id, Request $request)
     {
         $semestre = Semestre::findOrFail($id);
         $horario = DB::connection('sqlsrv')->selectOne("exec spIT_CAReporteHorarioAlumnoZet ?,?,?",
             ['01', $semestre->Semestre, $alumno->getId()]);
 
         $horario = collect(DB::connection('sqlsrv')->select("exec kw_alumno_horario_personalizado ?,?",
-            [$alumno->getId(), $semestre->Semestre]))->groupBy('Horario');
+            [$alumno->getId(), $semestre->Semestre]));
+        $titulos = $horario->groupBy('Numero');
+        $horario = $horario->groupBy('Horario');
 
-        return view('app.alumno.horario.show', compact('horario', 'semestre', 'alumno'));
+        if ($request->has('pdf')) {
+            return PDF::loadView('app.alumno.horario.print', compact('horario', 'semestre', 'alumno', 'titulos'))
+                //->setOrientation('landscape')
+                ->stream('Horario personalizado - ' . $alumno->getName() . '.pdf');
+        }
+        return view('app.alumno.horario.show', compact('horario', 'semestre', 'alumno', 'titulos'));
     }
 
     /**
