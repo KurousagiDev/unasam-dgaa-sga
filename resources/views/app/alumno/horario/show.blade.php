@@ -9,9 +9,12 @@
             <div class="panel panel-bordered-primary">
                 <div class="panel-heading">
                     <div class="panel-control">
-                        <a class="btn btn-labeled btn-default fa fa-print "
-                           href="{{route('alumno.horario.show', [$alumno,'semestre'=>$semestre->Semestre])}}">Imprimir</a>
-                    </div>
+                        <a  href="{{route('alumno.horario.show', [$alumno,'semestre'=>$semestre->Semestre])}}"
+                            target="_blank"
+                            class="btn btn-default">
+                            <i class="fa fa-print fa-fw"></i> Imprimir
+                        </a>
+                          </div>
                     <h2 class="panel-title">Mi horario: {{$semestre->Semestre}}</h2>
                 </div>
                 <div class="panel-body">
