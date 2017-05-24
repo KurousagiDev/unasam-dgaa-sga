@@ -29,8 +29,6 @@ class TrabajadorController extends Controller
             $cursos = CursoProgramado::programados()->where('Curso.Nombre', 'LIKE', '%' . $criterio . '%')
                 ->orWhere('Curso.Curso', 'LIKE', '%' . $criterio . '%')->orderBy('Semestre', 'Desc')->get();
         }
-
-
         return response([
             'cursos' => $cursos
         ], 200);
