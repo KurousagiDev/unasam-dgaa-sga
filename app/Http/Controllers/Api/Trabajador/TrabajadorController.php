@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Api\Trabajador;
 
+use DB;
 use Illuminate\Http\Request;
 
 use App\Http\Requests;
@@ -16,7 +17,13 @@ class TrabajadorController extends Controller
      */
     public function index(Request $request)
     {
-        $departamento
+        $departamento = $request->get('departamento');
+        $semestre = $request->get('semestre');
+        $sede = '01';
+
+        $docentes = collect(DB::connection('sqlsrv')->select('EXEC kw_departamento_docentes_con_carga ?,?,?', [$sede, $departamento, $semestre]));
+
+        return $docentes;
     }
 
     /**
@@ -32,7 +39,7 @@ class TrabajadorController extends Controller
     /**
      * Store a newly created resource in storage.
      *
-     * @param  \Illuminate\Http\Request  $request
+     * @param  \Illuminate\Http\Request $request
      * @return \Illuminate\Http\Response
      */
     public function store(Request $request)
@@ -43,7 +50,7 @@ class TrabajadorController extends Controller
     /**
      * Display the specified resource.
      *
-     * @param  int  $id
+     * @param  int $id
      * @return \Illuminate\Http\Response
      */
     public function show($id)
@@ -54,7 +61,7 @@ class TrabajadorController extends Controller
     /**
      * Show the form for editing the specified resource.
      *
-     * @param  int  $id
+     * @param  int $id
      * @return \Illuminate\Http\Response
      */
     public function edit($id)
@@ -65,8 +72,8 @@ class TrabajadorController extends Controller
     /**
      * Update the specified resource in storage.
      *
-     * @param  \Illuminate\Http\Request  $request
-     * @param  int  $id
+     * @param  \Illuminate\Http\Request $request
+     * @param  int $id
      * @return \Illuminate\Http\Response
      */
     public function update(Request $request, $id)
@@ -77,7 +84,7 @@ class TrabajadorController extends Controller
     /**
      * Remove the specified resource from storage.
      *
-     * @param  int  $id
+     * @param  int $id
      * @return \Illuminate\Http\Response
      */
     public function destroy($id)

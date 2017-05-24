@@ -27,7 +27,6 @@ class TrabajadorController extends Controller
     {
         $departamentos = user()->departamentos()->orderBy('nombre')->get();
         $semestres = Semestre::select('semestre')->get();
-        $docentes = collect(DB::connection('sqlsrv')->select('EXEC kw_departamento_docentes_con_carga', [$sede, $departamento, $semestre]));
 //dd($departamentos);kw_departamento_docentes_con_carga
         return view('app.trabajador.index', compact('departamentos'));
     }

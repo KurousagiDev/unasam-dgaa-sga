@@ -4,53 +4,124 @@
 @section('content')
     <div class="row" id="app">
         <div class="col-md-4">
-            <div class="panel panel-bordered-primary">
-                <div class="panel-heading">
-                    <h3 class="panel-title">Departamento Académico</h3>
+            <div class="row">
+                <div class="panel panel-bordered-primary">
+                    <div class="panel-heading">
+                        <h3 class="panel-title">Departamento Académico</h3>
+                    </div>
+                    <div class="panel-body">
+                        <div class="row">
+                            <div class="col-md-12 form-group">
+                                <label for="departamento" class="control-label">Departamento</label>
+                                <select v-select="departamento" class="form-control" id="departamento"
+                                        name="departamento"
+                                        v-model="departamento" style="font-size: 12px">
+                                    <option value="0">Por favor seleccione el departamento...</option>
+                                    @foreach($departamentos as $departamento)
+                                        <option value="{{$departamento->id}}">{{$departamento->nombre}}</option>
+                                    @endforeach
+                                </select>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <div class="form-group pull-right">
+                                    <button class="btn btn-primary btn-labeled fa fa-hand-pointer-o"
+                                            id="btn_seleccionar"
+                                            v-on:click="fetchDocentes()" data-target="#panel_docentes, #panel_general"
+                                            data-toggle="panel-overlay">Seleccionar
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
                 </div>
-                <div class="panel-body">
-                    <div class="row">
-                        <div class="col-md-6 form-group">
-                            <label for="sede" class="control-label">Sede</label>
-                            <select class="form-control" id="departamento" name="departamento"
-                                    v-model="sede" style="font-size: 12px">
-                                <option value="0">Por favor seleccione la sede...</option>
-                                @foreach($departamentos as $departamento)
-                                    <option value="{{$departamento->id}}">{{$departamento->nombre}}</option>
-                                @endforeach
-                            </select>
-                        </div>
+            </div>
+            <div class="row">
+                <div class="panel panel-bordered-primary" id="panel_general">
+                    <div class="panel-heading">
+                        <h3 class="panel-title">Resumen</h3>
                     </div>
+                    <div class="panel-body">
+                        <div class="row" v-if="docentes.length > 0">
+                            <div class="col-md-12">
+                                <p><b>Total de docentes: </b> @{{ docentes.length }}</p>
 
-                    <div class="row">
-                        <div class="col-md-12 form-group">
-                            <label for="departamento" class="control-label">Departamento</label>
-                            <select v-select="departamento" class="form-control" id="departamento" name="departamento"
-                                    v-model="departamento" style="font-size: 12px">
-                                <option value="0">Por favor seleccione el departamento...</option>
-                                @foreach($departamentos as $departamento)
-                                    <option value="{{$departamento->id}}">{{$departamento->nombre}}</option>
-                                @endforeach
-                            </select>
+                                <p><b>Docentes nombrados: </b> @{{ docentes_nombrados }}</p>
+
+                                <p><b>Docentes contratados: </b> @{{ docentes_contratados }}</p>
+                            </div>
+                        </div>
+                        <div class="row" v-else>
+                            <div class="col-md-12">
+                                <div class="alert alert-info">
+                                    Debe seleccionar un departamento académico y hacer click en
+                                    <strong>Seleccionar.</strong>
+                                </div>
+                            </div>
                         </div>
                     </div>
-                    <div class="row">
-                        <div class="col-md-12">
-                            <div class="form-group pull-right">
-                                <button class="btn btn-primary btn-labeled fa fa-arrow-up">Seleccionar</button>
+                    <div class="panel-heading" v-if="docentes.length > 0">
+                        <h3 class="panel-title">Reportes Generales</h3>
+                    </div>
+                    <div class="panel-body" v-if="docentes.length > 0">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <button class="btn btn-success btn-labeled fa fa-folder-open-o">
+                                    Cargas
+                                </button>
+                            </div>
+                            <div class="col-md-6">
+                                <button class="btn btn-info btn-labeled fa fa-calendar">
+                                    Horarios
+                                </button>
                             </div>
                         </div>
                     </div>
                 </div>
             </div>
         </div>
-        <div class="col-md-8">
-            <div class="panel  panel-bordered-primary">
+        <div class="col-md-6">
+            <div class="panel panel-bordered-primary" id="panel_docentes">
                 <div class="panel-heading">
-                    <h3 class="panel-title">Docentes</h3>
+                    <h3 class="panel-title">Docentes con carga</h3>
                 </div>
                 <div class="panel-body">
-                    <div class="row">
+                    <div class="row" v-if="docentes.length > 0">
+                        <div class="col-md-12 table-responsive">
+                            <table class="table table-condensed table-hover">
+                                <thead>
+                                <tr>
+                                    <th>N°</th>
+                                    <th>Código</th>
+                                    <th>Nombres y Apellidos</th>
+                                    <th width="5%"></th>
+                                    <th width="5%"></th>
+                                </tr>
+                                </thead>
+                                <tbody>
+                                <tr v-for="(index, docente) in docentes">
+                                    <td>@{{index+1}}</td>
+                                    <td>@{{ docente.codigo }}</td>
+                                    <td>@{{ docente.nombre }}</td>
+                                    <td>
+                                        <button title="Carga" class="btn btn-xs btn-icon btn-success fa fa-folder-open-o"></button>
+                                    </td>
+                                    <td>
+                                        <button title="Horario" class="btn btn-xs btn-icon btn-info fa fa-calendar"></button>
+                                    </td>
+                                </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="row" v-else>
+                        <div class="col-md-12">
+                            <div class="alert alert-info">
+                                Debe seleccionar un departamento académico y hacer click en
+                                <strong>Seleccionar.</strong>
+                            </div>
+                        </div>
 
                     </div>
                 </div>
@@ -73,12 +144,54 @@
     <link rel="stylesheet" href="{{asset('css/plugins/select2.css')}}">
 @endsection
 @section('js')
+    <script src="{{asset('js/plugins/lodash.js')}}"></script>
     <script src="{{asset('js/plugins/select2.js')}}"></script>
     <script>
         new Vue({
             el: "#app",
             data: {
-                departamento: 0
+                docentes: [],
+                departamento: 0,
+                semestre: '2017-1'
+            },
+            ready: function () {
+                $('#btn_seleccionar').niftyOverlay({
+                    title: 'Cargando...',
+                    desc: 'Por favor espere un momento.'
+                });
+                $('#btn_seleccionar').niftyOverlay('hide');
+                $('#btn_seleccionar').niftyOverlay('hide');
+
+            },
+            methods: {
+                fetchDocentes: function () {
+                    $('#btn_seleccionar').niftyOverlay('show');
+
+                    this.$http.get('/api/carga', {
+                        departamento: this.departamento,
+                        semestre: this.semestre
+                    }).then(function (response) {
+                        this.docentes = response.data;
+                        $('#btn_seleccionar').niftyOverlay('hide');
+                        $('#btn_seleccionar').niftyOverlay('hide');
+                    }).catch(function (response) {
+                        $('#btn_seleccionar').niftyOverlay('hide');
+                        $('#btn_seleccionar').niftyOverlay('hide');
+                        swal('Error', 'No se pudo cargar', 'error');
+                    });
+                }
+            },
+            computed: {
+                docentes_nombrados: function () {
+                    return _.countBy(this.docentes, function (docente) {
+                        return docente.condicion == '01';
+                    }).true;
+                },
+                docentes_contratados: function () {
+                    return _.countBy(this.docentes, function (docente) {
+                        return docente.condicion == '02';
+                    }).true;
+                }
             }
         });
     </script>
