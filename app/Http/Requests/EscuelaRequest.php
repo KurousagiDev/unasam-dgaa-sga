@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests;
 
+use App\Escuela;
 use App\Http\Requests\Request;
 
 class EscuelaRequest extends Request
@@ -16,8 +17,17 @@ class EscuelaRequest extends Request
         if (user()->administrador()) {
             return true;
         }
-       // if (in_array($this->route('escuela')), )
-        return ;
+        $escuela = $this->route('$escuela');
+
+        if (is_string($escuela)) {
+            $escuela = Escuela::findOrFail($escuela);
+        }
+
+        if (guard() == 'admin') {
+            return user()->escuela->contains('id', $escuela->id);
+        }
+        // if (in_array($this->route('escuela')), )
+        return false;
     }
 
     /**

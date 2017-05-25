@@ -41,7 +41,7 @@ require 'web/reportes.php';
  */
 
 Route::group(['prefix' => 'certificados', 'middleware' => ['administrador']], function () {
-   // Route::resource('solicitudes', 'Certificados\Admin\SolicitudController');
+    // Route::resource('solicitudes', 'Certificados\Admin\SolicitudController');
     Route::resource('alumno.solicitudes', 'Certificados\Alumno\SolicitudController');
 });
 
@@ -63,9 +63,9 @@ Route::group(['middleware' => ['administrador']], function () {
 Route::group(['middleware' => ['web', 'auth:admin,docente']], function () {
     Route::resource('trabajador', 'TrabajadorController');
     Route::resource('carga', 'Web\Departamento\CargaController');
+    Route::resource('riesgo_academico', 'Web\Escuela\RiesgoAcademicoController');
 
-   // Route::resource('trabajador', 'Web\Trabajador\TrabajadorController');
-
+    // Route::resource('trabajador', 'Web\Trabajador\TrabajadorController');
 });
 
 /**

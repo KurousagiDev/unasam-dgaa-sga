@@ -12,7 +12,7 @@
                     <div class="panel-body">
                         <div class="row">
                             <div class="col-md-12 form-group">
-                                <label for="departamento" class="control-badge">Semestre: </label>
+                                <label for="semestre" class="control-badge">Semestre: </label>
                                 <select v-select="semestre" class="form-control" id="semestre"
                                         name="semestre"
                                         v-model="semestre" style="font-size: 12px">

@@ -98,6 +98,30 @@ Vue.directive('select', {
     }
 });
 
+Vue.directive('selectmultiple', {
+    twoWay: true,
+    priority: 1000,
+
+    params: ['options'],
+
+    bind: function() {
+        var self = this;
+        $(this.el)
+            .select2({
+                data: this.params.options
+            })
+            .on('change', function() {
+                self.set($(self.el).val()); // Don't use this.value
+            })
+    },
+    update: function(value) {
+        $(this.el).val(value).trigger('change')
+    },
+    unbind: function() {
+        $(this.el).off().select2('destroy')
+    }
+});
+
 Vue.directive('selectjson', {
     twoWay: true,
     priority: 1000,
