@@ -152,7 +152,7 @@
                 </tr>
                 <tr>
                     <td colspan="3"><b>4. Investigación</b><br>(Mínimo 03 horas semanales)</td>
-                    <td colspan="5"></td>
+                    <td colspan="5">EFECTO DE LAS PARTICULAS ENEGETICAS SOBRE UN SUSTRATO SÓLIDO DURANTE EL DEPÓSITO DE PARTÍCULAS DELGADAS ASISTIDAS POR PLASMAS</td>
                     <td class="text-center mar-no pad-no">
                         {{$actividad_semestre->horas->horas_investigacion}}
                     </td>
