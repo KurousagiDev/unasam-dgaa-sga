@@ -142,7 +142,9 @@
                             <td colspan="3"><b>5. Proyección Social y Extención Universitaria</b><br>(Mínimo 02 horas
                                 semanales)
                             </td>
-                            <td colspan="5"></td>
+                            <td colspan="5">
+                                <input type="text" v-model="actividad.proyeccion" class="form-control text-center">
+                            </td>
                             <td class="text-center mar-no pad-no">
                                 <input type="number" class="form-control text-center" value="2"
                                        v-model="actividad.horas.horas_proyeccion" min="0" required>
