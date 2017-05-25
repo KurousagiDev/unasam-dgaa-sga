@@ -292,7 +292,7 @@
         <div class="row">
             <div class="col-md-4 pull-right">
 
-                Huaraz, {{$actividad_semestral->created_at->format('d \d\e M \d\e Y')}}
+                Huaraz, 8 de Mayo de 2017
             </div>
         </div>
         <hr>
