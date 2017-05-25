@@ -12,7 +12,20 @@
                     <div class="panel-body">
                         <div class="row">
                             <div class="col-md-12 form-group">
-                                <badge for="departamento" class="control-badge">Departamento</badge>
+                                <label for="departamento" class="control-badge">Semestre: </label>
+                                <select v-select="semestre" class="form-control" id="semestre"
+                                        name="semestre"
+                                        v-model="semestre" style="font-size: 12px">
+                                    <option value="0">Por favor seleccione el semestre...</option>
+                                    @foreach($semestres as $semestre)
+                                        <option value="{{$semestre->Semestre}}">{{$semestre->Semestre}}</option>
+                                    @endforeach
+                                </select>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12 form-group">
+                                <label for="departamento" class="control-badge">Departamento</label>
                                 <select v-select="departamento" class="form-control" id="departamento"
                                         name="departamento"
                                         v-model="departamento" style="font-size: 12px">
@@ -88,15 +101,13 @@
                 </div>
                 <div class="panel-body">
                     <div class="row" v-if="docentes.length > 0">
-                        <div class="col-md-12 table-responsive">
+                        <div class="col-md-12">
                             <table class="table table-condensed table-hover">
                                 <thead>
                                 <tr>
                                     <th>N°</th>
                                     <th>Código</th>
-                                    <th width="6%">Condición</th>
-                                    <th width="6%">Categoría</th>
-                                    <th width="6%">Dedicación</th>
+                                    <th width="5%">Cond.</th>
                                     <th>Nombres y Apellidos</th>
                                     <th width="5%"></th>
                                     <th width="5%"></th>
@@ -107,29 +118,23 @@
                                     <td>@{{index+1}}</td>
                                     <td>@{{ docente.codigo }}</td>
                                     <td>
-                                        <div class="badge"
-                                             :style="'font-size: 8px; background-color: ' + docente.color_condicion ">
-                                            @{{ docente.condicion }}</div>
+                                        <div class="badge add-tooltip" data-toggle="tooltip" data-placement="right"
+                                             :data-original-title="'Categoria: ' + docente.categoria + ', Dedicación: ' + docente.dedicacion"
+                                             :style="'font-size: 9px; background-color: ' + docente.color_condicion ">
+                                            @{{ docente.condicion.substr(0,1) }}</div>
                                     </td>
-                                    <td>
-                                        <div class="badge"
-                                             :style="'font-size: 8px; background-color: ' + docente.color_categoria ">
-                                            @{{ docente.categoria }}</div>
-                                    <td>
-                                        <div class="badge"
-                                             :style="'font-size: 8px; background-color: ' + docente.color_dedicacion ">
-                                            @{{ docente.dedicacion }}
-                                        </div>
-                                    </td>
-
                                     <td>@{{ docente.nombre }}</td>
                                     <td>
-                                        <button title="Carga"
-                                                class="btn btn-xs btn-icon btn-mint fa fa-folder-open-o"></button>
+                                        <a :href="'/trabajador/' + docente.codigo + '/carga/'+ semestre" target="_blank"
+                                           title="Carga" data-toggle="tooltip" data-placement="top"
+                                           data-original-title="Ver carga"
+                                           class="btn btn-xs btn-icon btn-mint fa fa-folder-open-o"></a>
                                     </td>
                                     <td>
-                                        <button title="Horario"
-                                                class="btn btn-xs btn-icon btn-danger fa fa-calendar"></button>
+                                        <a :href="'/trabajador/' + docente.codigo + '/horario/'+ semestre" target="_blank"
+                                           title="Horario" data-toggle="tooltip" data-placement="top"
+                                           data-original-title="Ver horario"
+                                           class="btn btn-xs btn-icon btn-danger fa fa-calendar"></a>
                                     </td>
                                 </tr>
                                 </tbody>
@@ -173,7 +178,7 @@
             data: {
                 docentes: [],
                 departamento: 0,
-                semestre: '2017-1'
+                semestre: '2016-1'
             },
             ready: function () {
                 $('#btn_seleccionar').niftyOverlay({
@@ -195,6 +200,9 @@
                         this.docentes = response.data;
                         $('#btn_seleccionar').niftyOverlay('hide');
                         $('#btn_seleccionar').niftyOverlay('hide');
+                        this.$nextTick(function () {
+                            $('[data-toggle="tooltip"]').tooltip()
+                        });
                     }).catch(function (response) {
                         $('#btn_seleccionar').niftyOverlay('hide');
                         $('#btn_seleccionar').niftyOverlay('hide');

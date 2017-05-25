@@ -24,27 +24,15 @@ class CargaController extends Controller
         $colores = collect(DB::connection('sqlsrv')->table('color')->where('color', '>', '25')->get());
         $docentes = collect(DB::connection('sqlsrv')->select('EXEC kw_departamento_docentes_con_carga ?,?,?', [$sede, $departamento, $semestre]));
 
-        $categorias = $docentes->unique('categoria')->pluck('categoria')->zip($colores->take($docentes->unique('categoria')->count())->pluck('descripcion'));
-     //   $colores = $colores->slice(count($categorias));
         $condiciones = $docentes->unique('condicion')->pluck('condicion')->zip($colores->take($docentes->unique('condicion')->count())->pluck('descripcion'));
-     //   $colores = $colores->slice(count($condiciones));
-        $dedicaciones = $docentes->unique('dedicacion')->pluck('dedicacion')->zip($colores->pluck('descripcion'));
 
         $keys = collect(['nombre', 'color']);
         $condiciones->transform(function ($condicion) use ($keys) {
             return $condicion = $keys->combine($condicion);
         });
-        $categorias->transform(function ($categoria) use ($keys) {
-            return $categoria = $keys->combine($categoria);
-        });
-        $dedicaciones->transform(function ($dedicacion) use ($keys) {
-            return $dedicacion = $keys->combine($dedicacion);
-        });
-        //dd($categorias->whereLoose('nombre', 'AUXILIAR')->first());
-        $docentes->map(function ($docente) use ($categorias, $condiciones, $dedicaciones) {
+
+        $docentes->map(function ($docente) use ($condiciones) {
             $docente->color_condicion = $condiciones->whereLoose('nombre', $docente->condicion)->first()['color'];
-            $docente->color_categoria = $categorias->whereLoose('nombre', $docente->categoria)->first()['color'];
-            $docente->color_dedicacion = $dedicaciones->whereLoose('nombre', $docente->dedicacion)->first()['color'];
             return $docente;
         });
         return $docentes;

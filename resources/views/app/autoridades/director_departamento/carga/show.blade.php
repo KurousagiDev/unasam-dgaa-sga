@@ -3,71 +3,109 @@
 {{--Contenido--}}
 @section('content')
     <div class="row" id="app">
-        <div class="col-md-4">
-            <div class="row">
-                <div class="panel panel-bordered-primary">
-                    <div class="panel-heading">
-                        <h3 class="panel-title">Departamento Académico</h3>
-                    </div>
-                    <div class="panel-body">
-                        <div class="row">
-                            <div class="col-md-12 form-group">
-                                <label for="departamento" class="control-label">Departamento</label>
-                                <select v-select="departamento" class="form-control" id="departamento"
-                                        name="departamento"
-                                        v-model="departamento" style="font-size: 12px">
-                                    <option value="0">Por favor seleccione el departamento...</option>
-                                    @foreach($departamentos as $departamento)
-                                        <option value="{{$departamento->id}}">{{$departamento->nombre}}</option>
-                                    @endforeach
-                                </select>
-                            </div>
-                        </div>
-                        <div class="row">
-                            <div class="col-md-12">
-                                <div class="form-group pull-right">
-                                    <button class="btn btn-primary btn-labeled fa fa-hand-pointer-o"
-                                            id="btn_seleccionar"
-                                            v-on:click="fetchDocentes()" data-target="#panel_docentes, #panel_general"
-                                            data-toggle="panel-overlay">Seleccionar
-                                    </button>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="row">
-                <div class="panel panel-bordered-primary" id="panel_general">
-                    <div class="panel-heading">
-                        <h3 class="panel-title">Acciones</h3>
-                    </div>
-                    <div class="panel-body">
-
-                    </div>
-                </div>
-            </div>
-        </div>
-        <div class="col-md-6">
+        <div class="col-md-10 col-md-offset-1">
             <div class="panel panel-bordered-primary" id="panel_docentes">
                 <div class="panel-heading">
                     <h3 class="panel-title">Docentes con carga</h3>
                 </div>
                 <div class="panel-body">
-                    <div class="row" v-if="docentes.length > 0">
-                        <div class="col-md-12 table-responsive">
-
+                    @foreach($docentes as $key=>$cursos)
+                        {{-- */ $docente = $cursos->first()->first(); /*--}}
+                        <div class="row">
+                            <div class="col-md-12">
+                                <h4>Carga académica</h4>
+                            </div>
                         </div>
-                    </div>
-                    <div class="row" v-else>
-                        <div class="col-md-12">
-                            <div class="alert alert-info">
-                                Debe seleccionar un departamento académico y hacer click en
-                                <strong>Seleccionar.</strong>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <p><b>Docente: </b>{{utf8_encode($docente->nombretrabajador)}}</p>
+                            </div>
+                            <div class="col-md-3">
+                                <p><b>Código: </b>{{utf8_encode($docente->trabajador)}}</p>
+                            </div>
+                            <div class="col-md-3">
+                                <p><b>Semestre: </b>{{utf8_encode($docente->semestre)}}</p>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <p><b>Departamento académico: </b>{{utf8_encode($docente->departamento)}}</p>
+                            </div>
+                            <div class="col-md-6">
+                                <p><b>Cargo: </b>{{utf8_encode($docente->cargo)}}</p>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-3">
+                                <p><b>Condición: </b>{{utf8_encode($docente->condicion)}}</p>
+                            </div>
+                            <div class="col-md-3">
+                                <p><b>Categoría: </b>{{utf8_encode($docente->categoria)}}</p>
+                            </div>
+                            <div class="col-md-6">
+                                <p><b>Dedicación: </b>{{utf8_encode($docente->dedicacion)}}</p>
                             </div>
                         </div>
 
-                    </div>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <table class="table table-condensed table-bordered" style="font-size: 11px">
+                                    <tbody>
+                                    <tr>
+                                        <th colspan="10">Carga académica <span
+                                                    class="text-right pull-right">AÑO Y SEMESTRE ACADEMICO: {{$docente->semestre}}</span>
+                                        </th>
+                                    </tr>
+                                    <tr>
+                                        <th width="10%">Codigo</th>
+                                        <th>Cursos</th>
+                                        <th width="5%">Cred.</th>
+                                        <th width="5%">Ciclo</th>
+                                        <th>Escuela</th>
+                                        <th width="5%">Matri</th>
+                                        <th width="5%">Sec.</th>
+                                        <th width="5%">Grup.</th>
+                                        <th width="4%">HT</th>
+                                        <th width="4%">HP</th>
+                                    </tr>
+                                    @foreach($cursos as $curso)
+                                        @foreach($curso as $key=>$hora)
+                                            <tr>
+                                                @if($key == 0)
+                                                    <td>{{$hora->codigo}}</td>
+                                                    <td>{{utf8_encode($hora->nombre)}}</td>
+                                                    <td class="text-center">{{$hora->numerocreditos}}</td>
+                                                    <td class="text-center">{{$hora->ciclo}}</td>
+                                                    <td>{{utf8_encode($hora->escuelita) }}</td>
+                                                    <td class="text-center">{{$hora->matriculados?:'--'}}</td>
+                                                @else
+                                                    <td colspan="6"></td>
+                                                @endif
+                                                <td class="text-center">{{$hora->seccion?:'--'}}</td>
+                                                <td class="text-center">{{$hora->grupo?:'--'}}</td>
+                                                <td class="text-center">{{$hora->horasteoria?:'--'}}</td>
+                                                <td class="text-center">{{$hora->horaspractica?:'--'}}</td>
+                                            </tr>
+                                        @endforeach
+                                    @endforeach
+
+                                    <tr>
+                                        <td colspan="8" class="text-right text-bold"></td>
+                                        <td class="text-center">{{$cursos->flatten()->sum('horasteoria')}}</td>
+                                        <td class="text-center">{{$cursos->flatten()->sum('horaspractica')}}</td>
+                                    </tr>
+                                    <tr>
+                                        <td colspan="8" class="text-right text-bold">Total de horas asignadas:</td>
+                                        <td colspan="2" class="text-center">
+                                            {{$cursos->flatten()->sum('horasteoria') + $cursos->flatten()->sum('horaspractica')}}
+                                        </td>
+                                    </tr>
+                                    </tbody>
+                                </table>
+
+                            </div>
+                        </div>
+                    @endforeach
                 </div>
             </div>
         </div>
@@ -83,6 +121,7 @@
 
         .text-center {
             vertical-align: middle !important;
+            font-weight: bold;
         }
     </style>
     <link rel="stylesheet" href="{{asset('css/plugins/select2.css')}}">
