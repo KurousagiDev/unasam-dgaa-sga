@@ -128,11 +128,14 @@
                             </td>
                         </tr>
                         <tr>
-                            <td colspan="3"><b>4. Investigación</b><br>(Mínimo 03 horas semanales)</td>
-                            <td colspan="5"></td>
+                            <td colspan="2"><b>4. Investigación</b><br>(Mínimo 03 horas semanales)</td>
+                            <td></td>
+                            <td colspan="5">
+                                <input type="text" v-model="actividad.investigacion" class="form-control text-center">
+                            </td>
                             <td class="text-center mar-no pad-no">
                                 <input type="number" class="form-control text-center" value="3"
-                                       v-model="actividad.horas.horas_investigacion" min="3" required>
+                                       v-model="actividad.horas.horas_investigacion" required>
                             </td>
                         </tr>
                         <tr>
