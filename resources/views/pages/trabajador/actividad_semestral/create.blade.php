@@ -251,7 +251,7 @@
                             <td colspan="3"><b>11. Capacitación</b><br>(Mínimo 01 hora semanal)
                             </td>
                             <td colspan="5">
-                                <input type="text" v-model="actividad.capacitación" class="form-control text-center">
+                                <input type="text" v-model="actividad.capacitacion" class="form-control text-center">
                             </td>
                             <td class="text-center mar-no pad-no">
                                 <input type="number" class="form-control text-center" value="0"
