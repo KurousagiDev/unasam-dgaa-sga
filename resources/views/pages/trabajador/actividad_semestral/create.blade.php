@@ -13,7 +13,8 @@
                     Semestre {{config('settings')->semestre}}</h3>
             </div>
             <div class="panel-body">
-                <h4>I. Datos actualizados del docente <a href="../edit" class="btn btn-xs btn-mint btn-icon fa fa-edit"></a></h4>
+                <h4>I. Datos actualizados del docente <a href="../edit"
+                                                         class="btn btn-xs btn-mint btn-icon fa fa-edit"></a></h4>
 
                 <div class="row">
                     <table class="table table-condensed table-bordered">
@@ -256,7 +257,9 @@
                             <td colspan="3"><b>12. Registro de información digital</b><br>(Mínimo 02 horas semanales /
                                 materia)
                             </td>
-                            <td colspan="5"></td>
+                            <td colspan="5">
+                                <input type="text" v-model="actividad.registro" class="form-control text-center">
+                            </td>
                             <td class="text-center mar-no pad-no">
                                 <input type="number" class="form-control text-center" value="0"
                                        v-model="actividad.horas.horas_registro_digital" min="0" required>
@@ -266,7 +269,9 @@
                             <td colspan="3"><b>13. Elaboración de material digital</b><br>(Mínimo 02 horas semanales /
                                 materia)
                             </td>
-                            <td colspan="5"></td>
+                            <td colspan="5">
+                                <input type="text" v-model="actividad.elaboracion" class="form-control text-center">
+                            </td>
                             <td class="text-center mar-no pad-no">
                                 <input type="number" class="form-control text-center" value="0"
                                        v-model="actividad.horas.horas_elaboracion_digital" min="0" required>
