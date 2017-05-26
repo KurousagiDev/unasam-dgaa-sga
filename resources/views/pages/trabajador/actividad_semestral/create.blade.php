@@ -101,6 +101,7 @@
                             <td colspan="7"></td>
                             <td>{{--$cursos->sum('horasteoria') + $cursos->sum('horaspractica')--}}
                                 <input type="number" v-model="actividad.horas.horas_carga" min="0"
+                                       class="form-control text-center"
                                        value="{{$cursos->sum('horasteoria') + $cursos->sum('horaspractica')}}">
                             </td>
                             <td></td>
@@ -116,6 +117,7 @@
                             <td colspan="5"></td>
                             <td class="text-center">{{--round(($cursos->sum('horasteoria') + $cursos->sum('horaspractica'))*0.6,0)--}}
                                 <input type="number" v-model="actividad.horas.horas_preparacion" min="3"
+                                       class="form-control text-center"
                                        value="{{round(($cursos->sum('horasteoria') + $cursos->sum('horaspractica'))*0.6,0)}}">
                             </td>
 
@@ -123,8 +125,9 @@
                         <tr>
                             <td colspan="3"><b>3. Tutoría y consejería estudiantil</b><br>(02 horas/curso)</td>
                             <td colspan="5"></td>
-                            <td class="text-center">{{count($cargas) * 2}}
-                                <input type="hidden" v-model="actividad.horas.horas_tutoria"
+                            <td class="text-center">{{--count($cargas) * 2--}}
+                                <input type="number" v-model="actividad.horas.horas_tutoria"
+                                       class="form-control text-center"
                                        value="{{count($cargas) * 2}}">
                             </td>
                         </tr>
@@ -247,7 +250,9 @@
                         <tr>
                             <td colspan="3"><b>11. Capacitación</b><br>(Mínimo 01 hora semanal)
                             </td>
-                            <td colspan="5"></td>
+                            <td colspan="5">
+                                <input type="text" v-model="actividad.capacitación" class="form-control text-center">
+                            </td>
                             <td class="text-center mar-no pad-no">
                                 <input type="number" class="form-control text-center" value="0"
                                        v-model="actividad.horas.horas_capacitacion" min="0" required>
