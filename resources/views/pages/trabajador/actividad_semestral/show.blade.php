@@ -262,7 +262,7 @@
                     <td colspan="3"><b>12. Registro de información digital</b><br>(Mínimo 02 horas semanales /
                         materia)
                     </td>
-                    <td colspan="5">{{$actividad_semestre->registro?:''}}</td>
+                    <td colspan="5">{{--$actividad_semestre->registro?:''--}}</td>
                     <td class="text-center mar-no pad-no">
                         {{$actividad_semestre->horas->horas_registro_digital}}
                     </td>
@@ -271,7 +271,7 @@
                     <td colspan="3"><b>13. Elaboración de material digital</b><br>(Mínimo 02 horas semanales /
                         materia)
                     </td>
-                    <td colspan="5">{{$actividad_semestre->elaboracion?:''}}</td>
+                    <td colspan="5">{{--$actividad_semestre->elaboracion?:''--}}</td>
                     <td class="text-center mar-no pad-no">
                         {{$actividad_semestre->horas->horas_elaboracion_digital}}
                     </td>
