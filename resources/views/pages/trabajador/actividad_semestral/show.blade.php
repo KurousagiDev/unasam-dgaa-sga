@@ -153,7 +153,7 @@
                 <tr>
                     <td colspan="3"><b>4. Investigación</b><br>(Mínimo 03 horas semanales)</td>
                     <td colspan="5">
-                        {{$actividad_semestre->investigacion}}
+                        {{$actividad_semestre->investigacion?:''}}
                     </td>
                     <td class="text-center mar-no pad-no">
                         {{$actividad_semestre->horas->horas_investigacion}}
@@ -163,7 +163,7 @@
                     <td colspan="3"><b>5. Proyección Social y Extención Universitaria</b><br>(Mínimo 02 horas
                         semanales)
                     </td>
-                    <td colspan="5">{{$actividad_semestre->proyeccion}}</td>
+                    <td colspan="5">{{$actividad_semestre->proyeccion?:''}}</td>
                     <td class="text-center mar-no pad-no">
                         {{$actividad_semestre->horas->horas_proyeccion}}
                     </td>
@@ -253,7 +253,7 @@
                 <tr>
                     <td colspan="3"><b>11. Capacitación</b><br>(Mínimo 01 hora semanal)
                     </td>
-                    <td colspan="5">{{$actividad_semestre->capacitacion}}</td>
+                    <td colspan="5">{{$actividad_semestre->capacitacion?:''}}</td>
                     <td class="text-center mar-no pad-no">
                         {{$actividad_semestre->horas->horas_capacitacion}}
                     </td>
@@ -262,7 +262,7 @@
                     <td colspan="3"><b>12. Registro de información digital</b><br>(Mínimo 02 horas semanales /
                         materia)
                     </td>
-                    <td colspan="5">{{$actividad_semestre->registro}}</td>
+                    <td colspan="5">{{$actividad_semestre->registro?:''}}</td>
                     <td class="text-center mar-no pad-no">
                         {{$actividad_semestre->horas->horas_registro_digital}}
                     </td>
@@ -271,7 +271,7 @@
                     <td colspan="3"><b>13. Elaboración de material digital</b><br>(Mínimo 02 horas semanales /
                         materia)
                     </td>
-                    <td colspan="5">{{$actividad_semestre->elaboracion}}</td>
+                    <td colspan="5">{{$actividad_semestre->elaboracion?:''}}</td>
                     <td class="text-center mar-no pad-no">
                         {{$actividad_semestre->horas->horas_elaboracion_digital}}
                     </td>
