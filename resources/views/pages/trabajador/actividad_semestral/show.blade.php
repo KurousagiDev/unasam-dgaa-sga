@@ -1,9 +1,9 @@
 @extends('print.layout')
 
-{{isset(Cabecera}}
+{{--isset(Cabecera--}}
 
 @section('pagetitle', 'Declaración de actividad semestral - ' . $trabajador->NombreCompleto)
-{{isset(Content}}
+{{--isset(Content--}}
 @section('content')
     <div class="col-xs-12" id="app">
         <div class="row">
