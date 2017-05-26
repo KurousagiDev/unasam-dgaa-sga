@@ -98,8 +98,8 @@
                         </tbody>
                         <tr>
                             <td colspan="7"></td>
-                            <td>{{$cursos->sum('horasteoria') + $cursos->sum('horaspractica')}}
-                                <input type="hidden" v-model="actividad.horas.horas_carga"
+                            <td>{{--$cursos->sum('horasteoria') + $cursos->sum('horaspractica')--}}
+                                <input type="number" v-model="actividad.horas.horas_carga" min="0"
                                        value="{{$cursos->sum('horasteoria') + $cursos->sum('horaspractica')}}">
                             </td>
                             <td></td>
@@ -113,8 +113,8 @@
                                 60% de la carga académica total
                             </td>
                             <td colspan="5"></td>
-                            <td class="text-center">{{round(($cursos->sum('horasteoria') + $cursos->sum('horaspractica'))*0.6,0)}}
-                                <input type="hidden" v-model="actividad.horas.horas_preparacion"
+                            <td class="text-center">{{--round(($cursos->sum('horasteoria') + $cursos->sum('horaspractica'))*0.6,0)--}}
+                                <input type="number" v-model="actividad.horas.horas_preparacion" min="3"
                                        value="{{round(($cursos->sum('horasteoria') + $cursos->sum('horaspractica'))*0.6,0)}}">
                             </td>
 
