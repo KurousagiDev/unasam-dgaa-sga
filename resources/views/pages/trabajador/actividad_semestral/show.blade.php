@@ -1,9 +1,9 @@
 @extends('print.layout')
 
-{{--isset(Cabecera--}}
+{{--Cabecera--}}
 
 @section('pagetitle', 'Declaración de actividad semestral - ' . $trabajador->NombreCompleto)
-{{--isset(Content--}}
+{{--Content--}}
 @section('content')
     <div class="col-xs-12" id="app">
         <div class="row">
@@ -121,7 +121,7 @@
                 </tbody>
                 <tr>
                     <td colspan="7"></td>
-                    <td>{{$cursos->sum('horasteoria') + $cursos->sum('horaspractica')}}
+                    <td>{{$actividad_semestre->horas->horas_carga}}
                         <input type="hidden" v-model="actividad.horas.horas_carga"
                                value="{{$cursos->sum('horasteoria') + $cursos->sum('horaspractica')}}">
                     </td>
@@ -136,7 +136,7 @@
                         60% de la carga académica total
                     </td>
                     <td colspan="5"></td>
-                    <td class="text-center">{{round(($cursos->sum('horasteoria') + $cursos->sum('horaspractica'))*0.6,0)}}
+                    <td class="text-center">{{$actividad_semestre->horas->horas_preparacion}}
                         <input type="hidden" v-model="actividad.horas.horas_preparacion"
                                value="{{round(($cursos->sum('horasteoria') + $cursos->sum('horaspractica'))*0.6,0)}}">
                     </td>
@@ -145,7 +145,7 @@
                 <tr>
                     <td colspan="3"><b>3. Tutoría y consejería estudiantil</b><br>(02 horas/curso)</td>
                     <td colspan="5"></td>
-                    <td class="text-center">{{count($cargas) * 2}}
+                    <td class="text-center">{{$actividad_semestre->horas->horas_tutoria}}
                         <input type="hidden" v-model="actividad.horas.horas_tutoria"
                                value="{{count($cargas) * 2}}">
                     </td>
