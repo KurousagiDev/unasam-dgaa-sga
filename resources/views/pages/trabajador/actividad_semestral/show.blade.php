@@ -314,7 +314,7 @@
 
     </div>
 @endsection
-{{isset(Custom Imports}}
+{{--Custom Imports--}}
 @section('css')
     <style>
         td, th, table, tbody, tbody {
