@@ -97,7 +97,7 @@ class ActividadSemestralController extends Controller
 
         $actividad_semestre = $actividad_semestre['actividad'];
         if(guard()=='admin'){
-            dd(isset($actividad_semestre->proyeccion)?'A':'B');
+            //dd(isset($actividad_semestre->proyeccion)?'A':'B');
         }
         $horas = 0;
         foreach ($actividad_semestre->horas as $hora) {
