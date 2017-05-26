@@ -94,10 +94,11 @@ class ActividadSemestralController extends Controller
 
         $cargas = $cargas->pluck('datoscurso');
         $actividad_semestre = collect(json_decode($actividad_semestre->contenido));
+
+        $actividad_semestre = $actividad_semestre['actividad'];
         if(guard()=='admin'){
             dd($actividad_semestre);
         }
-        $actividad_semestre = $actividad_semestre['actividad'];
         $horas = 0;
         foreach ($actividad_semestre->horas as $hora) {
             $horas = $horas + $hora;
