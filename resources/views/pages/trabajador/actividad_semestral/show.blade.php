@@ -1,9 +1,9 @@
 @extends('print.layout')
 
-{{--Cabecera--}}
+{{isset(Cabecera}}
 
 @section('pagetitle', 'Declaración de actividad semestral - ' . $trabajador->NombreCompleto)
-{{--Content--}}
+{{isset(Content}}
 @section('content')
     <div class="col-xs-12" id="app">
         <div class="row">
@@ -153,7 +153,7 @@
                 <tr>
                     <td colspan="3"><b>4. Investigación</b><br>(Mínimo 03 horas semanales)</td>
                     <td colspan="5">
-                        {{--$actividad_semestre->investigacion?:''--}}
+                        {{isset($actividad_semestre->investigacion)?:''}}
                     </td>
                     <td class="text-center mar-no pad-no">
                         {{$actividad_semestre->horas->horas_investigacion}}
@@ -163,7 +163,7 @@
                     <td colspan="3"><b>5. Proyección Social y Extención Universitaria</b><br>(Mínimo 02 horas
                         semanales)
                     </td>
-                    <td colspan="5">{{--$actividad_semestre->proyeccion?:''--}}</td>
+                    <td colspan="5">{{isset($actividad_semestre->proyeccion)?:''}}</td>
                     <td class="text-center mar-no pad-no">
                         {{$actividad_semestre->horas->horas_proyeccion}}
                     </td>
@@ -262,7 +262,7 @@
                     <td colspan="3"><b>12. Registro de información digital</b><br>(Mínimo 02 horas semanales /
                         materia)
                     </td>
-                    <td colspan="5">{{--$actividad_semestre->registro?:''--}}</td>
+                    <td colspan="5">{{isset($actividad_semestre->registro)?:''}}</td>
                     <td class="text-center mar-no pad-no">
                         {{$actividad_semestre->horas->horas_registro_digital}}
                     </td>
@@ -271,7 +271,7 @@
                     <td colspan="3"><b>13. Elaboración de material digital</b><br>(Mínimo 02 horas semanales /
                         materia)
                     </td>
-                    <td colspan="5">{{--$actividad_semestre->elaboracion?:''--}}</td>
+                    <td colspan="5">{{isset($actividad_semestre->elaboracion)?:''}}</td>
                     <td class="text-center mar-no pad-no">
                         {{$actividad_semestre->horas->horas_elaboracion_digital}}
                     </td>
@@ -288,7 +288,7 @@
         <hr>
         <div class="row">
             <div class="col-md-12">
-               {{--}} <b>Declaro bajo juramento que la información consignada en este documento es veraz.</b>--}}
+               {{-- <b>Declaro bajo juramento que la información consignada en este documento es veraz.</b>--}}
             </div>
         </div>
         <div class="row">
@@ -299,17 +299,22 @@
         </div>
         <hr>
         <div class="row" style="padding-top: 80px">
-            <div class="col-md-4 pull-right text-center">
+            <div class="col-md-4 pull-left text-center">
                 ____________________________________________
                 <br>
-                Firma
+                Firma docente
+            </div>
+            <div class="col-md-4 col-md-offset-4 pull-right text-center">
+                ____________________________________________
+                <br>
+                Firma director de departamento
             </div>
         </div>
     </div>
 
     </div>
 @endsection
-{{--Custom Imports--}}
+{{isset(Custom Imports}}
 @section('css')
     <style>
         td, th, table, tbody, tbody {
