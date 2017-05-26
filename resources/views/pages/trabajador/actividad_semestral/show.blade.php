@@ -163,7 +163,7 @@
                     <td colspan="3"><b>5. Proyección Social y Extención Universitaria</b><br>(Mínimo 02 horas
                         semanales)
                     </td>
-                    <td colspan="5">{{$actividad_semestre['proyeccion']?:''}}</td>
+                    <td colspan="5">{{--$actividad_semestre->proyeccion?:''--}}</td>
                     <td class="text-center mar-no pad-no">
                         {{$actividad_semestre->horas->horas_proyeccion}}
                     </td>
