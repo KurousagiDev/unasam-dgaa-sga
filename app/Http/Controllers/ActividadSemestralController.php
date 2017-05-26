@@ -81,7 +81,7 @@ class ActividadSemestralController extends Controller
     {
         $actividad_semestre = ActividadSemestral::where('trabajador_id', $trabajador->getId())->firstOrFail();
 
-        $cursos = collect(DB::connection('sqlsrv')->select('spIT_CAReporteCarga ?,?,?,?,?,?', array('01', $trabajador->DepartamentoAcademico,
+        $cursos = collect(DB::connection('sqlsrv')->select('kw_docente_carga_horas_reales ?,?,?,?,?,?', array('01', $trabajador->DepartamentoAcademico,
             config('settings')->semestre, 'C', $trabajador->Trabajador, 'N')));
 
         $cargas = CursoProgramado::where('TrabajadorTeoria', $trabajador->Trabajador)->where('Semestre', config('settings')->semestre)
@@ -94,15 +94,14 @@ class ActividadSemestralController extends Controller
 
         $cargas = $cargas->pluck('datoscurso');
         $actividad_semestre = collect(json_decode($actividad_semestre->contenido));
-
         $actividad_semestre = $actividad_semestre['actividad'];
-        if(guard()=='admin'){
-            //dd(isset($actividad_semestre->proyeccion)?'A':'B');
-        }
+
+
         $horas = 0;
         foreach ($actividad_semestre->horas as $hora) {
             $horas = $horas + $hora;
         }
+
         if (request()->has('ajax')) {
             return ActividadSemestral::findOrFail($id);
         }
