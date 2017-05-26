@@ -21,16 +21,23 @@ class RiesgoAcademicoController extends Controller
             'escuelas' => 'required',
             'veces' => 'required',
             'semestre' => 'required',
-            'tipo' => 'rqeuired|in:A,B,C'
+            'tipo' => 'required|in:A,B,C'
         ]);
 
         $semestre = $request->has('semestre') ? $request->get('semestre') : config('settings')->semestre;
+        $escuelas = $request->has('escuelas') ? $request->get('escuelas') : 'all';
         $tipo = $request->has('tipo') ? $request->get('tipo') : 'A';
 
-        $alumnos = DB::connection('sqlsrv')->select('EXEC kw_escuela_riesgo_academico ?,?,?', ['2015-1', $semestre, $tipo]);
+        $alumnos = collect(DB::connection('sqlsrv')->select('EXEC kw_escuela_riesgo_academico ?,?,?,?,?', ['2015-1', '2017-1', '01,02', '2,3', $tipo]));
+        $alumnos->map(function ($alumno) {
+            $alumno->facultad = utf8_encode($alumno->facultad);
+            $alumno->escuela = utf8_encode($alumno->escuela);
+            $alumno->alumno = utf8_encode($alumno->alumno);
+            $alumno->curso = utf8_encode($alumno->curso);
+            return $alumno;
+        });
 
-
-        dd($request->all());
+        return $alumnos;
     }
 
     /**

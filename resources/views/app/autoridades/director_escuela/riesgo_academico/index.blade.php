@@ -3,7 +3,7 @@
 {{--Contenido--}}
 @section('content')
     <div class="row" id="app" xmlns:v-on="http://www.w3.org/1999/xhtml">
-        <div class="col-md-4">
+        <div class="col-md-3">
             <div class="row">
                 <div class="panel panel-bordered-primary">
                     <div class="panel-heading">
@@ -56,11 +56,10 @@
                             <div class="col-md-12 form-group">
                                 <label for="tipo" class="control-badge">Tipo: </label>
                                 <select v-select="tipo" class="form-control" id="tipo"
-                                        name="tipo" multiple
+                                        name="tipo"
                                         v-model="tipo">
-                                    <option value="A">Detallado con cursos</option>
-                                    <option value="B">Detallado por numero de veces</option>
-                                    <option value="C">Lista general de alumnos</option>
+                                    <option value="A">Veces desaprobadas</option>
+                                    <option value="B">Veces matriculadas</option>
                                 </select>
                             </div>
                         </div>
@@ -83,7 +82,7 @@
                     <div class="panel-heading">
                         <h3 class="panel-title">Resumen</h3>
                     </div>
-                    <div class="panel-body">
+                    <div class="panel-body" id="table_buttons_container">
                         <div class="row" v-if="alumnos.length > 0">
                             <div class="col-md-12">
                                 <p><b>Total de docentes: </b> @{{ alumnos.length }}</p>
@@ -118,28 +117,33 @@
                 </div>
             </div>
         </div>
-        <div class="col-md-8">
+        <div class="col-md-9">
             <div class="panel panel-bordered-primary" id="panel_alumnos">
                 <div class="panel-heading">
-                    <h3 class="panel-title">Docentes con carga</h3>
+                    <h3 class="panel-title">Listado de alumnos</h3>
                 </div>
                 <div class="panel-body">
                     <div class="row" v-if="alumnos.length > 0">
                         <div class="col-md-12">
-                            <table class="table table-condensed table-hover">
+                            <table class="table table-condensed table-hover" id="tabla_alumnos" style="font-size: 11px">
                                 <thead>
                                 <tr>
                                     <th>N°</th>
                                     <th>Código</th>
-                                    <th width="5%">Cond.</th>
                                     <th>Nombres y Apellidos</th>
-                                    <th width="5%"></th>
-                                    <th width="5%"></th>
+                                    <th>Curso</th>
+                                    <th>Escuela</th>
+                                    <th>Veces</th>
                                 </tr>
                                 </thead>
                                 <tbody>
                                 <tr v-for="(index, alumno) in alumnos">
-
+                                    <td>@{{ index + 1  }}</td>
+                                    <td>@{{ alumno.alumno_id }}</td>
+                                    <td>@{{ alumno.alumno }}</td>
+                                    <td>@{{ alumno.curso }}</td>
+                                    <td>@{{ alumno.escuela }}</td>
+                                    <td>@{{ alumno.veces }}</td>
                                 </tr>
                                 </tbody>
                             </table>
@@ -205,13 +209,94 @@
                         tipo: this.tipo ,
                         veces: this.veces
                     }).then(function (response) {
-                        this.docentes = response.data;
+                        this.alumnos = response.data;
                         this.ocultarPanelesCarga();
                         /**
                          * Reinicializar los tooltips
                          */
+                        $("#tabla_alumnos").DataTable().destroy();
+
                         this.$nextTick(function () {
-                            $('[data-toggle="tooltip"]').tooltip()
+                            $('[data-toggle="tooltip"]').tooltip();
+                            var dtHandle = $("#tabla_alumnos").DataTable({
+                                select: {
+                                    style:    'os',
+                                    selector: 'td:first-child'
+                                },
+                              //  rowId: this.primary_key,
+                              //  columns: this.headers,
+                             //   data: this.rows,
+                                pageLength: 25,
+                                language: {
+                                    "sProcessing": "Procesando...",
+                                    "sLengthMenu": "Mostrar _MENU_ registros",
+                                    "sZeroRecords": "No se encontraron resultados",
+                                    "sEmptyTable": "Ningún dato disponible en esta tabla",
+                                    "sInfo": "Mostrando registros del _START_ al _END_ de un total de _TOTAL_ registros",
+                                    "sInfoEmpty": "Mostrando registros del 0 al 0 de un total de 0 registros",
+                                    "sInfoFiltered": "(filtrado de un total de _MAX_ registros)",
+                                    "sInfoPostFix": "",
+                                    "sSearch": "Buscar:",
+                                    "sUrl": "",
+                                    "sInfoThousands": ",",
+                                    "sLoadingRecords": "Cargando...",
+                                    "oPaginate": {
+                                        "sFirst": "Primero",
+                                        "sLast": "Último",
+                                        "sNext": "Siguiente",
+                                        "sPrevious": "Anterior"
+                                    },
+                                    "oAria": {
+                                        "sSortAscending": ": Activar para ordenar la columna de manera ascendente",
+                                        "sSortDescending": ": Activar para ordenar la columna de manera descendente"
+                                    }
+                                },
+                                buttons: [
+                                    {
+                                        extend: 'pdfHtml5',
+                                        className: 'btn btn-danger btn-labeled fa fa-file-pdf-o',
+                                        exportOptions: {
+                                            columns: ':visible'
+                                        }
+                                    },
+                                    {
+                                        extend: 'excelHtml5',
+                                        text: 'Excel',
+                                        className: 'btn btn-success btn-labeled fa fa-file-excel-o'
+                                    },
+                                    {
+                                        extend: 'print',
+                                        text: 'Imprimir',
+                                        className: 'btn btn-primary btn-labeled fa fa-print',
+                                        customize: function (win) {
+                                            $(win.document.body)
+                                                    .css('font-size', '8pt !important')
+                                                    .prepend(
+                                                            '<img src="/images/logo_fras_lg.png" />'
+                                                    );
+
+                                            $(win.document.body).find('table')
+                                                    .addClass('compact')
+                                                    .addClass('table-condensed')
+                                                    .css('font-size', '7pt');
+                                            $(win.document.body).find('tr')
+                                                    .addClass('pad-no')
+                                        },
+                                        exportOptions: {
+                                            columns: ':visible',
+                                        }
+                                    },
+                                    {
+                                        extend: 'colvis',
+                                        text: 'Ver/Ocultar columnas',
+                                        className: 'btn btn-purple btn-labeled fa fa-eye'
+                                    }
+                                ]
+                            });
+                            dtHandle.buttons()
+                                    .container()
+                                    .appendTo('#table_buttons_container');
+                            //this.$dispatch('table', this.dtHandle);
                         });
                     }).catch(function (response) {
                         this.ocultarPanelesCarga();
