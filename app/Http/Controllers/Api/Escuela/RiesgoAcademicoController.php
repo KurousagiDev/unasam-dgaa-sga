@@ -13,7 +13,7 @@ class RiesgoAcademicoController extends Controller
 {
 
 
-    public function __construct(Requests\EscuelaRequest $request)
+    public function __construct(Request $request)
     {
         $this->request = $request;
     }
