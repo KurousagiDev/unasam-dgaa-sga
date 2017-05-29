@@ -22,7 +22,7 @@ class EscuelaRequest extends Request
         if (is_string($escuela)) {
             $escuela = Escuela::findOrFail($escuela);
         }
-dd($escuela);
+
         if (guard() == 'admin') {
             return user()->escuelas->contains('id', $escuela->id);
         }

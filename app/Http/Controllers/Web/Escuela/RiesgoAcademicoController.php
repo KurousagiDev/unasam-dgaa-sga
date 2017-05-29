@@ -11,10 +11,6 @@ use App\Http\Controllers\Controller;
 class RiesgoAcademicoController extends Controller
 {
 
-    public function __construct(Requests\EscuelaRequest $request)
-    {
-        $this->request = $request;
-    }
 
     /**
      * Display a listing of the resource.
