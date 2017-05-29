@@ -17,7 +17,7 @@
         </a>
     </li>
     <li id="tercera">
-        <a href="{{route('riego_academico.index')}}">
+        <a href="{{route('riesgo_academico.index')}}">
             <i class="fa fa-briefcase"></i>
            <span class="menu-title">
               <strong>Alumnos en riesgo académico</strong>

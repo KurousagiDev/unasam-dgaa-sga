@@ -63,7 +63,6 @@ Route::group(['middleware' => ['administrador']], function () {
 Route::group(['middleware' => ['web', 'auth:admin,docente']], function () {
     Route::resource('trabajador', 'TrabajadorController');
     Route::resource('carga', 'Web\Departamento\CargaController');
-    Route::resource('riesgo_academico', 'Web\Escuela\RiesgoAcademicoController');
 });
 
 /**
@@ -72,6 +71,7 @@ Route::group(['middleware' => ['web', 'auth:admin,docente']], function () {
 
 Route::group(['middleware' => ['web', 'auth:admin']], function () {
     Route::resource('user', 'UserController');
+    Route::resource('riesgo_academico', 'Web\Escuela\RiesgoAcademicoController');
 });
 
 
