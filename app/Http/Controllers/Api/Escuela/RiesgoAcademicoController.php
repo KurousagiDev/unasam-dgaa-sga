@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Api\Escuela;
 
+use App\Escuela;
 use Illuminate\Http\Request;
 use DB;
 
@@ -27,8 +28,16 @@ class RiesgoAcademicoController extends Controller
         $semestre = $request->has('semestre') ? $request->get('semestre') : config('settings')->semestre;
         $escuelas = $request->has('escuelas') ? $request->get('escuelas') : 'all';
         $tipo = $request->has('tipo') ? $request->get('tipo') : 'A';
+        if (in_array('all', $escuelas)) {
+            $escuelas = Escuela::select('escuela_id')->pluck('escuela_id')->toArray();
+        }
+        $escuelas = implode($escuelas, ',');
 
-        $alumnos = collect(DB::connection('sqlsrv')->select('EXEC kw_escuela_riesgo_academico ?,?,?,?,?', ['2015-1', '2017-1', '01,02', '2,3', $tipo]));
+        $veces = $request->has('veces') ? $request->get('veces') : [2,3,4];
+        $veces = implode($veces, ',');
+
+
+        $alumnos = collect(DB::connection('sqlsrv')->select('EXEC kw_escuela_riesgo_academico ?,?,?,?,?', ['2015-1', $semestre, $escuelas, $veces, $tipo]));
         $alumnos->map(function ($alumno) {
             $alumno->facultad = utf8_encode($alumno->facultad);
             $alumno->escuela = utf8_encode($alumno->escuela);

@@ -85,7 +85,7 @@
                     <div class="panel-body" id="table_buttons_container">
                         <div class="row" v-if="alumnos.length > 0">
                             <div class="col-md-12">
-                                <p><b>Total de docentes: </b> @{{ alumnos.length }}</p>
+                                <p><b>Total de matriculas por riesgo academico: </b> @{{ alumnos.length }}</p>
                             </div>
                         </div>
                         <div class="row" v-else>
@@ -94,23 +94,6 @@
                                     Debe seleccionar una escuela y hacer click en
                                     <strong>Seleccionar.</strong>
                                 </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="panel-heading" v-if="alumnos.length > 0">
-                        <h3 class="panel-title">Reportes Generales</h3>
-                    </div>
-                    <div class="panel-body" v-if="alumnos.length > 0">
-                        <div class="row">
-                            <div class="col-md-6">
-                                <button class="btn btn-mint btn-labeled fa fa-folder-open-o">
-                                    Cargas
-                                </button>
-                            </div>
-                            <div class="col-md-6">
-                                <button class="btn btn-danger btn-labeled fa fa-calendar">
-                                    Horarios
-                                </button>
                             </div>
                         </div>
                     </div>

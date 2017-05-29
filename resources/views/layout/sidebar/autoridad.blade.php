@@ -17,10 +17,10 @@
         </a>
     </li>
     <li id="tercera">
-        <a href="{{route('report.terceravez')}}">
+        <a href="{{route('riego_academico.index')}}">
             <i class="fa fa-briefcase"></i>
            <span class="menu-title">
-              <strong>Alumnos desaprobados por 2, 3, 4 veces</strong>
+              <strong>Alumnos en riesgo académico</strong>
            </span>
         </a>
     </li>
