@@ -17,7 +17,7 @@ class EscuelaRequest extends Request
         if (user()->administrador()) {
             return true;
         }
-        $escuela = $this->route('$escuela');
+        $escuela = $this->route('escuela');
 
         if (is_string($escuela)) {
             $escuela = Escuela::findOrFail($escuela);
