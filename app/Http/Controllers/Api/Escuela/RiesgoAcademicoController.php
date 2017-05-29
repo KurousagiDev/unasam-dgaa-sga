@@ -46,7 +46,6 @@ class RiesgoAcademicoController extends Controller
 
         $alumnos = collect(DB::connection('sqlsrv')->select('EXEC kw_escuela_riesgo_academico ?,?,?,?,?', ['2015-1', $semestre, $escuelas, $veces, $tipo]));
         $alumnos->map(function ($alumno) {
-            $alumno->facultad = utf8_encode($alumno->facultad);
             $alumno->escuela = utf8_encode($alumno->escuela);
             $alumno->alumno = utf8_encode($alumno->alumno);
             $alumno->curso = utf8_encode($alumno->curso);
