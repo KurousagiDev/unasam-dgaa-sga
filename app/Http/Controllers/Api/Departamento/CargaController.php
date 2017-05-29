@@ -10,6 +10,11 @@ use App\Http\Controllers\Controller;
 
 class CargaController extends Controller
 {
+    public function __construct(Requests\TrabajadorRequest $request)
+    {
+        $this->request = $request;
+    }
+
     /**
      * Display a listing of the resource.
      *
