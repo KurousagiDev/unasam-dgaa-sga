@@ -235,7 +235,7 @@ class ReporteAlumnoController extends Controller
                 $table .= "<td></td>";
                 $table .= "<td>$curso->curriculax &nbsp; $curso->codigo</td>";
                 $table .= "<td class='centerText'>$curso->tipocurso</td>";
-                $table .= "<td>" . utf8_encode($curso->nombre) . " - " . utf8_encode($curso->nombreescuela). "</td>";
+                $table .= "<td>" . utf8_encode($curso->nombre) . "</td>";
                 $table .= "<td class='centerText'>$curso->numerocreditos</td>";
                 $table .= "<td class='centerText'>$curso->promedio</td>";
                 $table .= "</tr>";
