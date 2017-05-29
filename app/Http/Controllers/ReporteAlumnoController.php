@@ -204,7 +204,7 @@ class ReporteAlumnoController extends Controller
                 }
                 if ($contador == 1) {
                     $semestre_index = $curso->semestre;
-                    $table .= "<tr style='page-break-inside: avoid'><td colspan='6'>" . $curso->semestre . "</td></tr>";
+                    $table .= "<tr style='page-break-inside: avoid'><td colspan='6'>" . $curso->semestre . ", Escuela: " . $curso->nombreescuela ."</td></tr>";
                 }
                 if ($contador >= 2 and $semestre_index != $curso->semestre) {
                     $semestre_index = $curso->semestre;
