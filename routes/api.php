@@ -2,7 +2,7 @@
 
 //Route::resource('lugar', 'Maestros\LugarController');
 
-Route::group(['middleware' => ['']], function () {
+Route::group([], function () {
 
     Route::resource('cursos', 'Api\Maestros\CursoController');
     Route::resource('cursoprogramado', 'Api\Maestros\CursoProgramadoController');

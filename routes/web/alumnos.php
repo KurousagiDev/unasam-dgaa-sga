@@ -14,6 +14,7 @@ Route::group(['middleware' => ['web', 'auth:admin,alumno']], function () {
      * Perfil alumno
      */
     Route::resource('alumno', 'AlumnoController');
+    Route::resource('alumno.dni', 'Web\Alumno\DniController');
     Route::get('alumno/{alumno}/reportes', 'AlumnoController@reportesIndex')->name('alumno.reportes');
 
 

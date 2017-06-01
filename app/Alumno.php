@@ -68,6 +68,16 @@ class Alumno extends Authenticatable
     }
 
     /**
+     * Retorna las imagenes del dni del usuario
+     *
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany
+     */
+
+    public function dnis()
+    {
+        return $this->hasMany(Models\Alumno\Dni::class, 'alumno_id', 'alumno');
+    }
+    /**
      * Casts
      *
      * @var array

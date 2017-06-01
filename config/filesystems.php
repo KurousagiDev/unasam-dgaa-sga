@@ -56,6 +56,10 @@ return [
             'driver' => 'local',
             'root' => public_path('res/fotos'),
         ],
+        'dnis' => [
+            'driver' => 'local',
+            'root' => public_path('res/dnis'),
+        ],
         's3' => [
             'driver' => 's3',
             'key' => 'your-key',

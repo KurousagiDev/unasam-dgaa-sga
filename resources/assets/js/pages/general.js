@@ -42,14 +42,7 @@ Vue.directive('ajax', {
 
     onComplete: function () {
         if (this.params.complete) {
-            $.niftyNoty({
-                type: "success",
-                container: "floating",
-                title: 'Correcto',
-                message: this.params.complete,
-                closeBtn: true,
-                timer: 4000
-            });
+            swal('Completado', this.params.complete, 'success');
         }
         this.vm.reset();
     },
@@ -104,20 +97,20 @@ Vue.directive('selectmultiple', {
 
     params: ['options'],
 
-    bind: function() {
+    bind: function () {
         var self = this;
         $(this.el)
             .select2({
                 data: this.params.options
             })
-            .on('change', function() {
+            .on('change', function () {
                 self.set($(self.el).val()); // Don't use this.value
             })
     },
-    update: function(value) {
+    update: function (value) {
         $(this.el).val(value).trigger('change')
     },
-    unbind: function() {
+    unbind: function () {
         $(this.el).off().select2('destroy')
     }
 });

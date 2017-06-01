@@ -151,6 +151,7 @@ class AlumnoController extends Controller
         if (user()->cannot('manage', [$alumno, guard()])) {
             abort(403);
         }
+
         $alumno->update($request->all());
 
         if ($request->ajax()) {
