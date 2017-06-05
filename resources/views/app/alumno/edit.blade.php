@@ -187,7 +187,7 @@
         });*/
         @endif
  $(document).ready(function () {
-            swal('Atención', '{{Session::get('error')}}', 'warning');
+            swal('Atención', 'Debes subir una imagen de tu DNI y actualizar tus datos para poder continuar', 'warning');
         });
     $('#alumno_edit').attr('class', 'active');
     </script>
