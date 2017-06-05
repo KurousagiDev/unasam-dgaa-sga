@@ -9,7 +9,7 @@
 /**
  * Rutas accesibles exclusivamente para alumnos y administradores, 'encuesta'
  */
-Route::group(['middleware' => ['web', 'auth:admin,alumno']], function () {
+Route::group(['middleware' => ['web', 'auth:admin,alumno','subir_dni']], function () {
     /**
      * Perfil alumno
      */

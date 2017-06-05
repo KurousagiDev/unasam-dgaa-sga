@@ -59,5 +59,6 @@ class Kernel extends HttpKernel
         'director_escuela' => \App\Http\Middleware\CheckIfDirectorEscuela::class,
         'personal_oge' => Middleware\CheckIfPersonalOge::class,
         'permisos' => Middleware\CheckPermissions::class,
+        'subir_dni' => Middleware\CheckIfDniSubido::class,
     ];
 }

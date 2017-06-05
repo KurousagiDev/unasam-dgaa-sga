@@ -154,11 +154,12 @@
                     init: function () {
                         var myDropzone = this;
                                 @foreach($alumno->dnis as $dni)
-                                    var mockFile{{$dni->id}}  = {name: "{{$dni->slug}}", size: 12345};
+                                    var mockFile{{$dni->id}}   = {name: "{{$dni->slug}}", size: 12345};
                         myDropzone.emit("addedfile", mockFile{{$dni->id}});
                         myDropzone.emit("thumbnail", mockFile{{$dni->id}}, '/res/dnis/{{$dni->slug}}');
                         myDropzone.createThumbnailFromUrl(mockFile{{$dni->id}}, '/res/dnis/{{$dni->slug}}');
                         @endforeach
+
 
                     },
 
@@ -182,15 +183,7 @@
         @if (Session::has('error'))
 
         $(document).ready(function () {
-            $.niftyNoty({
-                type: "danger",
-                container: "floating",
-                icon: 'fa fa-warning fa-2x',
-                message: '{{Session::get('error')}}',
-                title: 'Error',
-                closeBtn: true,
-                timer: 5000
-            });
+            swal('Atención', '{{Session::get('error')}}', 'warning');
         });
         @endif
 
