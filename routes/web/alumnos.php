@@ -13,8 +13,7 @@ Route::group(['middleware' => ['web', 'auth:admin,alumno','subir_dni']], functio
     /**
      * Perfil alumno
      */
-    Route::resource('alumno', 'AlumnoController');
-    Route::resource('alumno.dni', 'Web\Alumno\DniController');
+
     Route::get('alumno/{alumno}/reportes', 'AlumnoController@reportesIndex')->name('alumno.reportes');
 
 
@@ -55,4 +54,6 @@ Route::group(['middleware' => ['web', 'auth:admin,alumno','subir_dni']], functio
 
 Route::group(['middleware' => ['web', 'auth:admin,alumno']], function () {
     Route::resource('alumno.matricula', 'Nivelacion\Alumnos\MatriculaController');
+    Route::resource('alumno', 'AlumnoController');
+    Route::resource('alumno.dni', 'Web\Alumno\DniController');
 });
