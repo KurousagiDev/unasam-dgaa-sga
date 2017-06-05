@@ -182,11 +182,13 @@
 
         @if (Session::has('error'))
 
-        $(document).ready(function () {
+       /* $(document).ready(function () {
+            swal('Atención', '{{Session::get('error')}}', 'warning');
+        });*/
+        @endif
+ $(document).ready(function () {
             swal('Atención', '{{Session::get('error')}}', 'warning');
         });
-        @endif
-
     $('#alumno_edit').attr('class', 'active');
     </script>
 @endsection
