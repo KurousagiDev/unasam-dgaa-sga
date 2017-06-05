@@ -47,6 +47,10 @@ class DniController extends Controller
         if ($alumno->dnis()->count() >= 2) {
             return response(['Solo se puede subir un máximo de dos imágenes para el DNI'], 404);
         }
+        $this->validate($request, [
+            'file' => 'mimes:jpeg,bmp,png,pdf'
+        ]);
+
 
         try {
             $slug = implode('-', [
@@ -107,8 +111,10 @@ class DniController extends Controller
      * @param  int $id
      * @return \Illuminate\Http\Response
      */
-    public function destroy($id)
+    public function destroy(Alumno $alumno, $id)
     {
-        //
+        $alumno->dnis()->delete();
+
+        return back();
     }
 }

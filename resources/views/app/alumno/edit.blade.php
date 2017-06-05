@@ -19,7 +19,7 @@
                             <div class="col-md-6">
                                 <label for="Dni" class="control-label">Dni <span class="text-danger">*</span></label>
                                 <input type="text" class="form-control" id="Dni" v-model="Dni" placeholder="Dni"
-                                       value="{{$alumno->Dni}}">
+                                       value="{{$alumno->Dni}}" required maxlength="8">
                             </div>
                             <div class="col-md-6">
                                 <label for="Email" class="control-label">Email <span
@@ -79,7 +79,7 @@
         <div class="col-md-6">
             <div class="panel panel-bordered-primary">
                 <div class="panel-heading">
-                    <h3 class="panel-title">Subir mi DNI</h3>
+                    <h3 class="panel-title">Subir mi DNI digitalizado</h3>
                 </div>
                 <div class="panel-body">
                     <form id="dni-dropzone" action="{{route('alumno.dni.store', $alumno)}}"
@@ -97,6 +97,13 @@
                             </div>
                         </div>
 
+                    </form>
+                </div>
+                <div class="panel-footer">
+                    <form action="{{route('alumno.dni.destroy', [$alumno,'1'])}}" method="POST" id="delete_fotos">
+                        {{csrf_field()}}
+                        {{method_field('DELETE')}}
+                        <button type="submit" id="btn_submit" class="btn btn-labeled btn-danger fa fa-remove">Eliminar fotos</button>
                     </form>
                 </div>
             </div>
@@ -146,7 +153,7 @@
                 $('#btn_guardar').niftyOverlay('hide');
                 Dropzone.options.dniDropzone = {
                     autoProcessQueue: true,
-                    addRemoveLinks: true,
+                    addRemoveLinks: false,
                     headers: {
                         'X-CSRF-Token': $('input[name="_token"]').val()
                     },
@@ -154,11 +161,12 @@
                     init: function () {
                         var myDropzone = this;
                                 @foreach($alumno->dnis as $dni)
-                                    var mockFile{{$dni->id}}   = {name: "{{$dni->slug}}", size: 12345};
+                                    var mockFile{{$dni->id}}    = {name: "{{$dni->slug}}", size: 12345};
                         myDropzone.emit("addedfile", mockFile{{$dni->id}});
                         myDropzone.emit("thumbnail", mockFile{{$dni->id}}, '/res/dnis/{{$dni->slug}}');
                         myDropzone.createThumbnailFromUrl(mockFile{{$dni->id}}, '/res/dnis/{{$dni->slug}}');
                         @endforeach
+
 
 
                     },
@@ -183,12 +191,35 @@
         @if (Session::has('error'))
 
        /* $(document).ready(function () {
-            swal('Atención', '{{Session::get('error')}}', 'warning');
-        });*/
+         swal('Atención', '{{Session::get('error')}}', 'warning');
+         });*/
         @endif
  $(document).ready(function () {
             swal('Atención', 'Debes subir una imagen de tu DNI y actualizar tus datos para poder continuar', 'warning');
         });
-    $('#alumno_edit').attr('class', 'active');
+        $("#btn_submit").on('click', function (e) {
+            e.preventDefault();
+
+            swal({
+                        title: "Eliminar imágenes",
+                        text: "Esto eliminará las imágenes que subiste. Esta operación no es reversible",
+                        type: "warning",
+                        showCancelButton: true,
+                        confirmButtonText: "Sí, eliminar",
+                        cancelButtonText: "No",
+                        closeOnConfirm: true,
+                        closeOnCancel: false
+                    },
+                    function (isConfirm) {
+                        if (isConfirm) {
+                            $("#delete_fotos").submit();
+                        } else {
+                            swal("Cancelado", "Tus fotos están a salvo!", "error");
+                        }
+                    });
+
+            return false;
+        });
+        $('#alumno_edit').attr('class', 'active');
     </script>
 @endsection
