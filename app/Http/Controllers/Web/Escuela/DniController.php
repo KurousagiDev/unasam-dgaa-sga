@@ -16,10 +16,11 @@ class DniController extends Controller
      *
      * @return \Illuminate\Http\Response
      */
-    public function index(Escuela $escuela)
+    public function index(Escuela $escuela, Request $request)
     {
         $escuelas = user()->escuelas()->orderBy('nombre')->get();
         $dnis = Dni::where('semestre', config('settings')->semestre)->where('escuela_id', $escuela->id)
+            ->where('valido', 0)
             ->with(['alumno' => function ($query) {
                 $query->select('NombreCompleto', 'alumno', 'Dni', 'Email', 'Direccion', 'Telefono', 'Celular', 'FechaNacimiento', 'PaginaWeb');
             }, 'escuela'])->get()->groupBy('alumno_id');
@@ -80,12 +81,16 @@ class DniController extends Controller
      * Update the specified resource in storage.
      *
      * @param  \Illuminate\Http\Request $request
-     * @param  int $id
+     * @param Escuela $escuela
+     * @param Dni $dni
      * @return \Illuminate\Http\Response
+     * @internal param int $id
      */
-    public function update(Request $request, $id)
+    public function update(Request $request, Escuela $escuela, $alumno)
     {
-        //
+        Dni::where('alumno_id', $alumno)->update($request->only(['valido']));
+
+        return back();
     }
 
     /**

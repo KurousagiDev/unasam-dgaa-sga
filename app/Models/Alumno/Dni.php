@@ -11,7 +11,11 @@ class Dni extends Model
 {
     use SoftDeletes;
     protected $fillable = [
-        'alumno_id', 'semestre', 'slug'
+        'alumno_id', 'semestre', 'slug', 'escuela_id', 'valido'
+    ];
+
+    protected $casts = [
+        'valido' => 'boolean'
     ];
 
     public function alumno()

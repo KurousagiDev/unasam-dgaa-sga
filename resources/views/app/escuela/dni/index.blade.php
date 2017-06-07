@@ -62,6 +62,20 @@
                                             <dd>{{$dni->alumno->PaginaWeb}}</dd>
                                         </dl>
                                     </td>
+                                    <td>
+                                        <form action="{{route('escuela.dni.update', [$escuela, $imagen->alumno_id])}}"
+                                              method="POST">
+                                            {{csrf_field()}}
+                                            {{method_field('PATCH')}}
+                                            @if($imagen->valido)
+                                                <button type="submit" name="valido" value="0"
+                                                        class="btn btn-danger btn-labeled fa fa-remove">Invalidar</button>
+                                            @else
+                                                <button type="submit" name="valido" value="1"
+                                                        class="btn btn-success btn-labeled fa fa-check">Validar</button>
+                                            @endif
+                                        </form>
+                                    </td>
                                 </tr>
                             @endforeach
                             </tbody>
@@ -93,7 +107,7 @@
         @foreach($escuelas as $escuela)
             <a href="{{route('escuela.dni.index', $escuela)}}" class="list-group-item">
                 @if($escuela->dnis()->count() > 0)
-                <span class="pull-right badge badge-success">{{$escuela->dnis()->distinct('alumno_id')->count()}}</span>
+                    <span class="pull-right badge badge-success">{{$escuela->dnis()->distinct('alumno_id')->count()}}</span>
                 @endif
                 <div class="media-left pos-rel">
                     <img class="img-circle img-xs" src="/images/av2.png" alt="Seleccionar">
@@ -147,33 +161,10 @@
 
             },
             methods: {
-                fetchDocentes: function () {
-                    $('#btn_seleccionar').niftyOverlay('show');
-
-                    this.$http.get('/api/carga', {
-                        departamento: this.departamento,
-                        semestre: this.semestre
-                    }).then(function (response) {
-                        this.docentes = response.data;
-                        $('#btn_seleccionar').niftyOverlay('hide');
-                        $('#btn_seleccionar').niftyOverlay('hide');
-                    }).catch(function (response) {
-                        $('#btn_seleccionar').niftyOverlay('hide');
-                        $('#btn_seleccionar').niftyOverlay('hide');
-                        swal('Error', 'No se pudo cargar', 'error');
+                validarDni: function (id, valido) {
+                    this.$http.patch('./dni/' + id, {
+                        valido: valido
                     });
-                }
-            },
-            computed: {
-                docentes_nombrados: function () {
-                    return _.countBy(this.docentes, function (docente) {
-                        return docente.condicion == '01';
-                    }).true;
-                },
-                docentes_contratados: function () {
-                    return _.countBy(this.docentes, function (docente) {
-                        return docente.condicion == '02';
-                    }).true;
                 }
             }
         });
