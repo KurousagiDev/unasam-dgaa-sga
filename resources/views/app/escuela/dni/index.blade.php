@@ -29,9 +29,15 @@
                                     <td>
                                         @foreach($dni as $imagen)
                                             <a href="/res/dnis/{{$imagen->slug}}"
-                                               data-fancybox="alumno{{--str_replace('.','-',$imagen->alumno_id)--}}" data-caption="Imágenes">
-                                                <img src="/res/dnis/{{$imagen->slug}}"
-                                                     width="100" height="100">
+                                               data-fancybox="alumno{{--str_replace('.','-',$imagen->alumno_id)--}}"
+                                               data-caption="Imágenes">
+                                                @if(substr($imagen->slug, -3) =='pdf')
+                                                    <iframe src="/res/dnis/{{$imagen->slug}}"
+                                                         width="300" height="300"></iframe>
+                                                @else
+                                                    <img src="/res/dnis/{{$imagen->slug}}"
+                                                         width="150" height="150">
+                                                @endif
                                             </a>
                                         @endforeach
                                     </td>
