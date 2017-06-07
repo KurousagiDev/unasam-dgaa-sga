@@ -51,6 +51,8 @@ Route::group(['middleware' => ['web', 'auth:admin']], function () {
     Route::resource('departamento.ajuste', 'Programacion\Departamentos\AjusteCargaController');
     Route::resource('departamento.cumplimiento', 'Web\Departamento\Supervision\CumplimientoController');
     Route::resource('departamento', 'Web\Departamento\DepartamentoController');
+    Route::resource('escuela.dni', 'Web\Escuela\DniController');
+
 //
 });
 Route::group(['middleware' => ['web', 'auth:admin'], 'prefix' => 'nivelacion'], function () {

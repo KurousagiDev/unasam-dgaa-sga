@@ -61,7 +61,7 @@ Route::group(['middleware' => ['administrador']], function () {
  */
 
 Route::group(['middleware' => ['web', 'auth:admin,docente']], function () {
-    Route::resource('trabajador', 'TrabajadorController');
+    Route::resource('trabajador', 'Web\Trabajador\TrabajadorController');
     Route::resource('carga', 'Web\Departamento\CargaController');
 });
 
