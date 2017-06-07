@@ -29,7 +29,7 @@
                                     <td>
                                         @foreach($dni as $imagen)
                                             <a href="/res/dnis/{{$imagen->slug}}"
-                                               data-lightbox="alumno" data-title="Imágenes">
+                                               data-fancybox="alumno{{--str_replace('.','-',$imagen->alumno_id)--}}" data-caption="Imágenes">
                                                 <img src="/res/dnis/{{$imagen->slug}}"
                                                      width="100" height="100">
                                             </a>
@@ -111,11 +111,11 @@
             vertical-align: middle !important;
         }
     </style>
-    <link rel="stylesheet" href="{{asset('css/plugins/lightbox.css')}}">
+    <link rel="stylesheet" href="{{asset('css/plugins/jquery.fancybox.css')}}">
 
 @endsection
 @section('js')
-    <script src="{{asset('js/plugins/lightbox.js')}}"></script>
+    <script src="{{asset('js/plugins/jquery.fancybox.js')}}"></script>
     <script>
         $.niftyNav('collapse');
         new Vue({
