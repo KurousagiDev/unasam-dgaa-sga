@@ -34,8 +34,10 @@
                                                {{substr($imagen->slug, -3) =='pdf'?'width="300" height="300"':''}}>
 
                                                 @if(substr($imagen->slug, -3) =='pdf')
+                                                    <div>
                                                     <iframe src="/res/dnis/{{$imagen->slug}}"
                                                             width="300" height="300"></iframe>
+                                                    </div>
                                                 @else
                                                     <img src="/res/dnis/{{$imagen->slug}}"
                                                          width="150" height="150">
@@ -91,6 +93,7 @@
     <div class="list-group bg-trans" style="font-size: 12px">
         @foreach($escuelas as $escuela)
             <a href="{{route('escuela.dni.index', $escuela)}}" class="list-group-item">
+                <span class="pull-right badge badge-success">{{$escuela->dnis()->distinct('alumno_id')->count()}}</span>
                 <div class="media-left pos-rel">
                     <img class="img-circle img-xs" src="/images/av2.png" alt="Seleccionar">
                     @if($escuela->activo)

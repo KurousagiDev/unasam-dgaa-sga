@@ -2,6 +2,7 @@
 
 namespace App;
 
+use App\Models\Alumno\Dni;
 use Illuminate\Database\Eloquent\Model;
 
 class Escuela extends Model
@@ -34,6 +35,11 @@ class Escuela extends Model
     public function users()
     {
         return $this->belongsToMany(\App\User::class);
+    }
+
+    public function dnis()
+    {
+        return $this->hasMany(Dni::class);
     }
 
     /**
