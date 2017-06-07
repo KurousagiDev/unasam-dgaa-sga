@@ -54,7 +54,7 @@ class AlumnoController extends Controller
             DB::enableQueryLog();
             $resultados = Alumno::select('alumno', 'NombreCompleto', 'Activo', 'Escuela')
                 ->where('alumno', 'LIKE', '%' . $criterio . '%')
-                ->orWhere('NombreCompleto', 'LIKE', '%' . $criterio . '%')
+                ->orWhere('NombreCompleto', 'LIKE', '%' . utf8_decode($criterio) . '%')
                 ->get()
                 ->whereInLoose('Escuela', user()->escuelas()->pluck('id')->toArray());
             $time = array_get(DB::getQueryLog(), '0.time');
