@@ -8,6 +8,7 @@
 <div class="row">
     @include('home.widgets._widget_mainlink', ['size' => 4, 'bg' => 'mint', 'icon' => 'fa-briefcase', 'text' => 'Alumnos desaprobados por 2, 3 y 4 veces', 'a' => route('report.terceravez')])
     @include('home.widgets._widget_mainlink', ['size' => 4, 'bg' => 'purple', 'icon' => 'fa-book', 'text' => 'Tercera vez con el mismo docente', 'a' => route('report.terceravez_mismodocente')])
+    @include('home.widgets._widget_mainlink', ['size' => 4, 'bg' => 'mint', 'icon' => 'fa-check', 'text' => 'Validacion de DNI', 'a' => route('escuela.dni.index', [user()->escuelas()->first()->getId()])])
 </div>
 <div class="row">
     @include('home.widgets._widget_mainlink', ['size' => 8, 'bg' => 'danger', 'icon' => 'fa-group',
