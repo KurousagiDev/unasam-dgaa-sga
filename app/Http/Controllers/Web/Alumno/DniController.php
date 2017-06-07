@@ -59,6 +59,7 @@ class DniController extends Controller
             $slug = $slug . '.' . $request->file->getClientOriginalExtension();
             $alumno->dnis()->create([
                 'semestre' => config('settings')->semestre,
+                'escuela_id' => $alumno->escuela->id,
                 'slug' => $slug
             ]);
             $request->file->move('res/dnis', $slug);
