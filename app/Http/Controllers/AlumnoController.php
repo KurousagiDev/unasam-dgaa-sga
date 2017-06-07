@@ -160,8 +160,10 @@ class AlumnoController extends Controller
             'Telefono' => 'required|digits:9'
         ]);
 
-       // dd($errors);
-        $alumno->update($request->all());
+        $datos = $request->all();
+       // $datos->Direccion = utf8_encode($datos->Direccion);
+
+        $alumno->update($datos);
 
         if ($request->ajax()) {
             return response(['Cambios guardados'], 200);
