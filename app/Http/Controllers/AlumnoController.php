@@ -161,7 +161,7 @@ class AlumnoController extends Controller
         ]);
 
         $datos = $request->all();
-        $datos->Direccion = utf8_decode($datos->Direccion);
+        //$datos->Direccion = utf8_decode($datos->Direccion);
 
         $alumno->update($datos);
 
