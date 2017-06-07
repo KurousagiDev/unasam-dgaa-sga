@@ -30,10 +30,12 @@
                                         @foreach($dni as $imagen)
                                             <a href="/res/dnis/{{$imagen->slug}}"
                                                data-fancybox="alumno{{--str_replace('.','-',$imagen->alumno_id)--}}"
-                                               data-caption="Imágenes">
+                                               data-caption="Imágenes"
+                                               {{substr($imagen->slug, -3) =='pdf'?'width="300" height="300"':''}}>
+
                                                 @if(substr($imagen->slug, -3) =='pdf')
                                                     <iframe src="/res/dnis/{{$imagen->slug}}"
-                                                         width="300" height="300"></iframe>
+                                                            width="300" height="300"></iframe>
                                                 @else
                                                     <img src="/res/dnis/{{$imagen->slug}}"
                                                          width="150" height="150">
