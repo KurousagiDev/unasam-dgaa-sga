@@ -7,7 +7,7 @@
             <div class="row">
                 <div class="panel panel-bordered-primary">
                     <div class="panel-heading">
-                        <h3 class="panel-title">Validación de DNI</h3>
+                        <h3 class="panel-title">Validación de DNI - {{$escuela->nombre}}</h3>
                     </div>
                     <div class="panel-body">
                         <table class="table table-hover">
