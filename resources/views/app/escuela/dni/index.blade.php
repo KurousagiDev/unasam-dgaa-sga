@@ -23,7 +23,7 @@
                             @foreach($dnis as $alumno_id=>$dni)
                                 <tr>
                                     <td style="vertical-align: middle">
-                                        <a href="{{route('alumno.edit', $alumno_id)}}">
+                                        <a href="{{route('alumno.edit', $alumno_id)}}" target="_blank">
                                         <h4>{{$alumno_id}}</h4>
                                         {{$dni->alumno->NombreCompleto}}</a>
                                     </td>
