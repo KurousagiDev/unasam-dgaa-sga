@@ -9,7 +9,7 @@
     <title>@yield('pagetitle','SIGA Unasam')</title>
 
     {{--CSS--}}
-    <link href="{{elixir('css/main.css')}}" rel="stylesheet">
+    <link rel="stylesheet" href="{{elixir('css/main.css')}}">
     <link rel="stylesheet" href="{{asset('css/plugins/datatables.css')}}">
     <link rel="stylesheet" href="{{asset('icons/themify/themify-icons.css')}}">
     <link rel="stylesheet" href="{{asset('css/plugins/sweetalert.css')}}">

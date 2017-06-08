@@ -6,8 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>@yield('title','SIGA Unasam')</title>
     {{--CSS--}}
-    <link href="{{elixir('css/main.css')}}" rel="stylesheet">
-    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.5.0/css/font-awesome.min.css">
+
     @yield('css')
 </head>
 <body class="nifty-ready" style="font-size: 14px">
@@ -29,13 +28,20 @@
 <script src="{{elixir('js/main.js')}}"></script>
 @yield('js')
 <script>
-    (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
+    <?php if (!isset($_SERVER['HTTP_USER_AGENT']) || stripos($_SERVER['HTTP_USER_AGENT'], 'Speed Insights') === false): ?>
+
+        (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
                 (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
             m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
     })(window,document,'script','https://www.google-analytics.com/analytics.js','ga');
 
     ga('create', 'UA-87942645-1', 'auto');
     ga('send', 'pageview');
+
+    <?php endif; ?>
+
 </script>
 </body>
 </html>
+<link rel="stylesheet" href="{{elixir('css/main.css')}}" >
+<link rel="stylesheet" href="{{asset('css/font/css/font-awesome.min.css')}}">
