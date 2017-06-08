@@ -33,7 +33,7 @@
                                 <label for="Direccion" class="control-label">Dirección <span
                                             class="text-danger">*</span></label>
                                 <input type="text" class="form-control" id="Direccion" v-model="Direccion"
-                                       placeholder="Dirección" value="{{utf8_encode($alumno->Direccion)}}">
+                                       placeholder="Dirección" value="{{$alumno->Direccion}}">
                             </div>
                         </div>
                         <div class="row">
