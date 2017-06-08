@@ -6,8 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>@yield('title','SIGA Unasam')</title>
     {{--CSS--}}
-    <link rel="stylesheet" href="{{elixir('css/main.css')}}" >
-    <link rel="stylesheet" href="{{asset('css/font/css/font-awesome.min.css')}}">
+
     @yield('css')
 </head>
 <body class="nifty-ready" style="font-size: 14px">
@@ -44,3 +43,5 @@
 </script>
 </body>
 </html>
+<link rel="stylesheet" href="{{elixir('css/main.css')}}" >
+<link rel="stylesheet" href="{{asset('css/font/css/font-awesome.min.css')}}">
