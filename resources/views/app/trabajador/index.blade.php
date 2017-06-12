@@ -129,6 +129,38 @@
         </div>
     </div>
 @endsection
+@section('containerclass','aside-in aside-bright aside-left')
+@section('aside')
+    <div class="searchbox pad-all">
+        <div class="input-group custom-search-form">
+            <input type="text" class="form-control" placeholder="Filtrar...">
+                <span class="input-group-btn">
+                    <button class="text-muted" type="button">
+                        <i class="fa fa-search"></i>
+                    </button>
+                </span>
+        </div>
+    </div>
+
+    <p class="pad-hor mar-top text-semibold text-main">
+        <span class="pull-right badge badge-warning">{{$departamentos->count()}}</span>Departamentos Academicos
+    </p>
+    <!--Family-->
+    <div class="list-group bg-trans" style="font-size: 12px">
+        @foreach($departamentos as $departamento)
+            <a href="#" class="list-group-item">
+                <div class="media-left pos-rel">
+                    <img class="img-circle img-xs" src="/images/av2.png" alt="Seleccionar">
+                    <i class="badge badge-success badge-stat badge-icon pull-left"></i>
+                </div>
+                <div class="media-body">
+                    <p class="mar-no">{{$departamento->nombre}}</p>
+                    <small class="text-muted">{{$departamento->facultad->nombre}}</small>
+                </div>
+            </a>
+        @endforeach
+    </div>
+@endsection
 {{--Custom Imports--}}
 @section('css')
     <style>

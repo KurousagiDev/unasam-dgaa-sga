@@ -3,9 +3,9 @@
 namespace App\Http\Controllers\Web\Departamento;
 
 use App\DepartamentoAcademico;
+use App\Http\Requests\DepartamentoRequest as Request;
 use App\Semestre;
 use App\Silabo;
-use Illuminate\Http\Request;
 
 use App\Http\Requests;
 use App\Http\Controllers\Controller;
@@ -13,11 +13,12 @@ use App\Http\Controllers\Controller;
 class DepartamentoController extends Controller
 {
 
+/*
     public function __construct(Requests\DepartamentoRequest $request)
     {
         $this->request = $request;
     }
-
+*/
     /**
      * Display a listing of the resource.
      *

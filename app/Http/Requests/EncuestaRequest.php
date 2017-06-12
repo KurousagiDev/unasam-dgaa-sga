@@ -27,6 +27,7 @@ class EncuestaRequest extends Request
             }
             return false;
         }
+
         return true;
     }
 

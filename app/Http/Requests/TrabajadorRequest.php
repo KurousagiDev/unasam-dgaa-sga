@@ -17,6 +17,7 @@ class TrabajadorRequest extends Request
         if (user()->administrador()) {
             return true;
         }
+
         $trabajador = $this->route('trabajador');
 
         if (is_string($trabajador)) {

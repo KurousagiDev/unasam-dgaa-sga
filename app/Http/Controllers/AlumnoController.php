@@ -118,7 +118,7 @@ class AlumnoController extends Controller
                 ->count();
         });
         $estado_alumno = [
-            'estado' => $promedios->creditosaprobados >= 12 ? ($promedios->promediosemestreanterior >= 13 ? 'Regular destacado' : 'Regular') : 'Irreglar',
+            'estado' => $promedios->creditosaprobados >= 12 ? ($promedios->promediosemestreanterior >= 13 ? 'Regular destacado' : 'Regular') : 'Irregular',
             'creditos' => $promedios->creditosaprobados >= 12 ? ($promedios->promediosemestreanterior >= 13 ? 25 : 24) : 11];
 
         return view('app.alumno.show', compact('alumno', 'promedios', 'cursos', 'estado_alumno'));

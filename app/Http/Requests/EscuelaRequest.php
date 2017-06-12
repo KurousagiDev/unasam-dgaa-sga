@@ -26,7 +26,7 @@ class EscuelaRequest extends Request
         if (guard() == 'admin') {
             return user()->escuelas->contains('id', $escuela->id);
         }
-        // if (in_array($this->route('escuela')), )
+
         return false;
     }
 

@@ -13,17 +13,12 @@ class PreMatriculaRequest extends Request
      */
     public function authorize()
     {
-
         if (user()->administrador()) {
             return true;
         }
+
         $alumno = $this->route('alumno');
-        //JIC
-        /*
-        if (!in_array($alumno->escuela->facultad->id, [1,6,5])) {
-            return false;
-        }
-        */
+
         if (guard() == 'admin') {
             return user()->escuelas->contains('id', intval($alumno->Escuela));
         }

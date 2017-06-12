@@ -16,10 +16,12 @@ class DepartamentoRequest extends Request
         if (user()->administrador()) {
             return true;
         }
+
         $departamento = $this->route('departamento');
         if (user()->departamentos->contains('id', $departamento)) {
             return true;
         }
+
         return false;
     }
 

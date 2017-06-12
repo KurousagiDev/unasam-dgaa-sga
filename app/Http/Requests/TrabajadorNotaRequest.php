@@ -14,7 +14,6 @@ class TrabajadorNotaRequest extends Request
      */
     public function authorize()
     {
-
         if (guard() == 'alumno') {
             return false;
         }
@@ -23,7 +22,7 @@ class TrabajadorNotaRequest extends Request
         }
         $curso = CursoProgramado::findOrFail($this->route('nota'));
         $trabajador = $this->route('trabajador');
-        //dd($curso);
+
         if ($curso->TrabajadorTeoria != $trabajador->Trabajador) {
             return false;
         }

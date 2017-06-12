@@ -5,18 +5,13 @@ namespace App\Http\Controllers\Web\Trabajador;
 use App\Models\Maestros\Semestre;
 use App\Trabajador;
 use DB;
-use Illuminate\Http\Request;
+use App\Http\Requests\TrabajadorRequest as Request;
 
 use App\Http\Requests;
 use App\Http\Controllers\Controller;
 
 class TrabajadorController extends Controller
 {
-
-    public function __construct(Requests\TrabajadorRequest $request)
-    {
-        $this->request = $request;
-    }
 
     /**
      * Display a listing of the resource.
@@ -27,8 +22,8 @@ class TrabajadorController extends Controller
     {
         $departamentos = user()->departamentos()->orderBy('nombre')->get();
         $semestres = Semestre::select('semestre')->get();
-//dd($departamentos);kw_departamento_docentes_con_carga
-        return view('app.trabajador.index', compact('departamentos'));
+
+        return view('app.trabajador.index', compact('departamentos', 'semestres'));
     }
 
     /**
