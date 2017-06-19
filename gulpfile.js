@@ -12,7 +12,7 @@ require('laravel-elixir-vueify');
  */
 
 elixir(function (mix) {
-    mix.scripts(['datatables/jquery.datatables.js', 'datatables/datatables.bootstrap.js', 'datatables/datatables.responsive.min.js',
+    mix.scripts(['datatables/jquery.datatables.js', 'datatables/dataTables.bootstrap.js', 'datatables/dataTables.responsive.min.js',
             'datatables/buttons/datatables.buttons.js', 'datatables/buttons/buttons.colVIs.js', 'datatables/buttons/buttons.html5.min.js', 'datatables/buttons/buttons.print.js',
             'datatables/buttons/buttons.flash.js', 'datatables/select.js'], 'public/js/plugins/datatables.js')
         .styles(['datatables/datatables.css', 'datatables/datatables.responsive.css', 'datatables/select.css'
@@ -55,8 +55,8 @@ elixir(function (mix) {
      * Versiones
      */
 
-    mix.version(['js/main.js', 'js/plugins/datatables.js', 'js/pages/matriculacursos.js', 'css/main.css', 'css/plugins/datatables.css',
-        'js/ficha.js', 'js/ficha_admin.js', 'js/docente.js', 'js/trabajador.js', 'js/nota.js', 'js/matricula.js', 'js/pages/matriculacursos.js']);
+    mix.version(['js/main.js', 'js/plugins/datatables.js', 'css/main.css', 'css/plugins/datatables.css',
+        'js/ficha.js', 'js/docente.js', 'js/trabajador.js', 'js/nota.js']);
 });
 
 
