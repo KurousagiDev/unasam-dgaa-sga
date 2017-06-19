@@ -22,7 +22,7 @@ class DniController extends Controller
         $dnis = Dni::where('semestre', config('settings')->semestre)->where('escuela_id', $escuela->id)
             ->with(['alumno' => function ($query) {
                 $query->select('NombreCompleto', 'alumno', 'Dni', 'Email', 'Direccion', 'Telefono', 'Celular', 'FechaNacimiento', 'PaginaWeb');
-            }, 'escuela'])->orderBy('revisado','Desc')->get()->groupBy('alumno_id');
+            }, 'escuela'])->orderBy('revisado','Asc')->get()->groupBy('alumno_id');
 
         $dnis->map(function ($dni) {
             $dni->alumno = $dni->first()->alumno;
