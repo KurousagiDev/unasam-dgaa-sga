@@ -1,5 +1,7 @@
 <?php
 
+use Illuminate\Contracts\Auth\Factory as AuthFactory;
+use Illuminate\Support\Facades\Session;
 
 if (!function_exists('user')) {
     /**
