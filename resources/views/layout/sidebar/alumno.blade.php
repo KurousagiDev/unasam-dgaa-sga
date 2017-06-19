@@ -80,6 +80,7 @@
     </a>
 </li>
 
+{{--Encuesta--}}
 <li>
     <a href="{{route('alumno.encuesta.index',[user()])}}">
         <i class="fa fa-check-circle-o"></i>
