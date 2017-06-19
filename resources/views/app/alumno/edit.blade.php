@@ -103,7 +103,9 @@
                     <form action="{{route('alumno.dni.destroy', [$alumno,'1'])}}" method="POST" id="delete_fotos">
                         {{csrf_field()}}
                         {{method_field('DELETE')}}
-                        <button type="submit" id="btn_submit" class="btn btn-labeled btn-danger fa fa-remove">Eliminar fotos</button>
+                        <button type="submit" id="btn_submit" class="btn btn-labeled btn-danger fa fa-remove">Eliminar
+                            fotos
+                        </button>
                     </form>
                 </div>
             </div>
@@ -161,11 +163,14 @@
                     init: function () {
                         var myDropzone = this;
                                 @foreach($alumno->dnis as $dni)
-                                    var mockFile{{$dni->id}}    = {name: "{{$dni->slug}}", size: 12345};
+                                    var mockFile{{$dni->id}}       = {name: "{{$dni->slug}}", size: 12345};
                         myDropzone.emit("addedfile", mockFile{{$dni->id}});
                         myDropzone.emit("thumbnail", mockFile{{$dni->id}}, '/res/dnis/{{$dni->slug}}');
                         myDropzone.createThumbnailFromUrl(mockFile{{$dni->id}}, '/res/dnis/{{$dni->slug}}');
                         @endforeach
+
+
+
 
 
 
@@ -194,9 +199,17 @@
          swal('Atención', '{{Session::get('error')}}', 'warning');
          });*/
         @endif
- $(document).ready(function () {
+        @if ($alumno->dnis()->count() < 1)
+             $(document).ready(function () {
             swal('Atención', 'Debes subir una imagen de tu DNI y actualizar tus datos para poder continuar', 'warning');
         });
+        @endif
+        @if ($alumno->dnis()->first()->revisado && !$alumno->dnis()->first()->validado)
+             $(document).ready(function () {
+            swal('Atención', 'La imagen de DNI que subiste no es válida, por favor sube una imagen clara y legible de tu DNI (Ambas caras) y espera a que sea validada.', 'error');
+        });
+        @endif
+
         $("#btn_submit").on('click', function (e) {
             e.preventDefault();
 

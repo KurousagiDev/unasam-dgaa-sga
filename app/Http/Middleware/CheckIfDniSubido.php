@@ -26,7 +26,7 @@ class CheckIfDniSubido
         }//
 
         if (guard() == 'alumno') {
-            if (user()->dnis()->count() < 1) {
+            if (!user()->tiene_dni_valido) {
                 return redirect(route('alumno.edit', user()))->with('error', 'Necesitas actualizar tu DNI y otros datos antes de poder matricularte');;
             }
         }

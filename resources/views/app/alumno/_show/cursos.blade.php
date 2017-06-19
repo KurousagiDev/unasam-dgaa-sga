@@ -1,6 +1,12 @@
 <div class="panel">
     <div class="panel-heading">
-        <h3 class="panel-title">Mis cursos</h3>
+        <h3 class="panel-title">Mis cursos
+            @if($alumno->pago)
+                <span class="label label-success">Matricula verificada <i class="ti-check"></i></span>
+            @else
+                <span class="label label-warning">Matricula no verificada <i class="ti-warning"></i></span>
+            @endif
+        </h3>
     </div>
     <div class="panel-body">
         @if(count($cursos)>0)
@@ -44,5 +50,9 @@
                 <strong>No se encuentra matriculado este semestre.</strong>
             </div>
         @endif
+    </div>
+    <div class="panel-footer">
+        <a href="{{route('alumno.horario.show', [$alumno, config('settings')->semestre])}}" target="_blank"
+           class="btn btn-mint btn-labeled fa fa-table btn-block">Mi horario personalizado</a>
     </div>
 </div>

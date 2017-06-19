@@ -31,6 +31,10 @@ class Alumno extends Authenticatable
         'FechaNacimiento'
     ];
 
+    protected $appends = [
+      'tiene_dni_valido'
+    ];
+
     /**
      * La escuela a la que pertenece el alumno
      *
@@ -87,6 +91,7 @@ class Alumno extends Authenticatable
         'alumno' => 'string',
         'Activo' => 'boolean',
         'pago' => 'boolean',
+        'tiene_dni_valido' => 'boolean',
         'matricula_especial' => 'boolean',
         'variable' => 'integer'
     ];
@@ -256,6 +261,20 @@ class Alumno extends Authenticatable
     public function solicitudes()
     {
         return $this->hasMany(Solicitud::class);
+    }
+
+    public function getTieneDniValidoAttribute ()
+    {
+        if ($this->dnis()->count() < 1)
+            return false;
+
+        if (!$this->dnis()->first()->revisado)
+            return true;
+
+        if ($this->dnis()->first()->revisado && !$this->dnis()->first()->validado)
+            return false;
+
+        return true;
     }
 
 }
