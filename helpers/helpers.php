@@ -11,7 +11,6 @@ if (!function_exists('user')) {
      */
     function user()
     {
-
         return app(AuthFactory::class)->guard(Session::get('guard'))->user();
     }
 }
