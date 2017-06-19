@@ -20,10 +20,9 @@ class DniController extends Controller
     {
         $escuelas = user()->escuelas()->orderBy('nombre')->get();
         $dnis = Dni::where('semestre', config('settings')->semestre)->where('escuela_id', $escuela->id)
-            ->where('valido', 0)
             ->with(['alumno' => function ($query) {
                 $query->select('NombreCompleto', 'alumno', 'Dni', 'Email', 'Direccion', 'Telefono', 'Celular', 'FechaNacimiento', 'PaginaWeb');
-            }, 'escuela'])->get()->groupBy('alumno_id');
+            }, 'escuela'])->orderBy('revisado','Desc')->get()->groupBy('alumno_id');
 
         $dnis->map(function ($dni) {
             $dni->alumno = $dni->first()->alumno;
@@ -88,7 +87,7 @@ class DniController extends Controller
      */
     public function update(Request $request, Escuela $escuela, $alumno)
     {
-        Dni::where('alumno_id', $alumno)->update($request->only(['valido']));
+        Dni::where('alumno_id', $alumno)->update($request->only(['revisado','validado']));
 
         return back();
     }

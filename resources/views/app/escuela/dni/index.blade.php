@@ -24,8 +24,20 @@
                                 <tr>
                                     <td style="vertical-align: middle">
                                         <a href="{{route('alumno.edit', $alumno_id)}}" target="_blank">
-                                        <h4>{{$alumno_id}}</h4>
-                                        {{$dni->alumno->NombreCompleto}}</a>
+                                            <h4>{{$alumno_id}}</h4>
+                                            {{$dni->alumno->NombreCompleto}}</a>
+                                        @if($dni->first()->revisado)
+                                            @if($dni->first()->validado)
+                                                <div class="label label-success">Válido <i class="fa fa-check"></i>
+                                                </div>
+                                            @else
+                                                <div class="label label-danger">No válido <i class="fa fa-remove"></i>
+                                                </div>
+                                            @endif
+                                        @else
+                                            <div class="label label-info">No revisado <i class="fa fa-warning"></i>
+                                            </div>
+                                        @endif
                                     </td>
                                     <td>
                                         @foreach($dni as $imagen)
@@ -68,13 +80,22 @@
                                               method="POST">
                                             {{csrf_field()}}
                                             {{method_field('PATCH')}}
-                                            @if($imagen->valido)
-                                                <button type="submit" name="valido" value="0"
-                                                        class="btn btn-danger btn-labeled fa fa-remove">Invalidar</button>
-                                            @else
-                                                <button type="submit" name="valido" value="1"
-                                                        class="btn btn-success btn-labeled fa fa-check">Validar</button>
-                                            @endif
+                                            <div class="form-group ">
+                                                @if($imagen->revisado)
+                                                    <button type="submit" name="revisado" value="0"
+                                                            class="btn btn-info btn-labeled fa fa-circle">Quitar
+                                                        revisión
+                                                    </button>
+                                                @else
+                                                    <input type="hidden" value="1" name="revisado">
+                                                    <button type="submit" name="validado" value="1"
+                                                            class="btn btn-success btn-labeled fa fa-check">Validar
+                                                    </button>
+                                                    <button type="submit" name="validado" value="0"
+                                                            class="btn btn-danger btn-labeled fa fa-remove">Rechazar
+                                                    </button>
+                                                @endif
+                                            </div>
                                         </form>
                                     </td>
                                 </tr>

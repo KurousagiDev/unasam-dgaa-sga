@@ -14,7 +14,8 @@ class AddEscuelaToDni extends Migration
     {
         Schema::table('dnis', function (Blueprint $table) {
             $table->integer('escuela_id')->unsigned();
-            $table->boolean('valido');
+            $table->boolean('revisado');
+            $table->boolean('validado');
         });
     }
 
@@ -27,7 +28,8 @@ class AddEscuelaToDni extends Migration
     {
         Schema::table('dnis', function (Blueprint $table) {
             $table->dropColumn('escuela_id');
-            $table->dropColumn('valido');
+            $table->dropColumn('revisado');
+            $table->dropColumn('validado');
         });
     }
 }
