@@ -21,6 +21,12 @@ new Vue({
     methods: {
         submit: function () {
             return true;
+        },
+        reset: function () {
+            
+        },
+        error: function () {
+
         }
     }
 
