@@ -20,7 +20,7 @@ new Vue({
     },
     methods: {
         submit: function () {
-
+            return true;
         }
     }
 
