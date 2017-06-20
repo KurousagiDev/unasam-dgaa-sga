@@ -154,6 +154,7 @@
                 submit: function () {
                     $('#submitButton').niftyOverlay('show');
                     this.visible = false;
+                    return true;
                 },
                 reset: function () {
                     this.visible = true;
