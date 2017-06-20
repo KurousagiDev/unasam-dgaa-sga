@@ -22,7 +22,7 @@
                     --}}
                     {{--Cursos matrículados--}}
                     @include('app.alumno._show.cursos', ['alumno' => $alumno])
-                    {{--}}@include('app.alumno._show.dnis', ['alumno' => $alumno])--}}
+                    @include('app.alumno._show.dnis', ['alumno' => $alumno])
                 </div>
             </div>
         </div>

@@ -36,9 +36,11 @@
                     </span>
             @endif
         @else
-            <span class="label label-info">Perfil no verificado <i class="fa fa-warning"></i>
+            <span class="label label-info">Perfil pendiente de verificación <i class="fa fa-warning"></i>
                 </span>
         @endif
+            <span class="label label-info">DNI no subido <i class="fa fa-warning"></i>
+                </span>
         @endif
     </div>
 </div>
