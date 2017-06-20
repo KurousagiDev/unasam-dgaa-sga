@@ -21,12 +21,6 @@ new Vue({
     methods: {
         submit: function () {
             return true;
-        },
-        reset: function () {
-            
-        },
-        error: function () {
-
         }
     }
 
@@ -43,7 +37,9 @@ new Vue({
 
         $('#FechaNacimiento').datepicker();
     },
-    computed: {},
+    computed: {
+
+    },
     methods: {
         submit: function () {
 
