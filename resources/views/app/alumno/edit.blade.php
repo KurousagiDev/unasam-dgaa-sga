@@ -191,18 +191,20 @@
          swal('Atención', '{{Session::get('error')}}', 'warning');
          });*/
         @endif
-         @if ($alumno->dnis()->count() < 1)
+         @if ($alumno->dnis()->count() <1)
              $(document).ready(function () {
             swal('Atención', 'Debes subir una imagen de tu DNI y actualizar tus datos para poder continuar', 'warning');
         });
-        @if ($alumno->dnis()->first()->revisado && !$alumno->dnis()->first()->validado)
+
+        @endif
+         @if ($alumno->dnis()->count() > 0)
+
+ @if ($alumno->dnis()->first()->revisado && !$alumno->dnis()->first()->validado)
            $(document).ready(function () {
             swal('Atención', 'La imagen de DNI que subiste no es válida, por favor sube una imagen clara y legible de tu DNI (Ambas caras) y espera a que sea validada.', 'error');
         });
         @endif
         @endif
-
-
         $("#btn_submit").on('click', function (e) {
             e.preventDefault();
 
