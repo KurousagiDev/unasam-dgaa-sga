@@ -43,7 +43,7 @@
                class="list-group-item">
                 <div class="media-left pos-rel">
                     <div class="icon-wrap icon-wrap-sm icon-circle bg-pink">
-                        <i class="fa fa -file-pdf-o"></i>
+                        <i class="fa fa-file-pdf-o"></i>
                     </div>
                 </div>
                 <div class="media-body">
