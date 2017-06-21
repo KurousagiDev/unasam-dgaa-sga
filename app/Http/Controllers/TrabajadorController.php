@@ -95,8 +95,7 @@ class TrabajadorController extends Controller
             $actividad_semestre = collect(json_decode($actividad_semestre));
 
             $actividad_semestre = $actividad_semestre['actividad']->horas;
-
-            $actividad_semestre = collect([
+            $actividad_semestre = [
                 ['value' => $actividad_semestre->horas_carga, 'name' => 'Carga'],
                 ['value' => $actividad_semestre->horas_preparacion, 'name' => 'Preparación de clases'],
                 ['value' => $actividad_semestre->horas_tutoria, 'name' => 'Tutoría y consejería'],
@@ -109,7 +108,12 @@ class TrabajadorController extends Controller
                 ['value' => $actividad_semestre->horas_capacitacion, 'name' => 'Capacitación'],
                 ['value' => $actividad_semestre->horas_produccion, 'name' => 'Producción Intelectual'],
                 ['value' => $actividad_semestre->horas_registro_digital, 'name' => 'Registro de información digital'],
-                ['value' => $actividad_semestre->horas_elaboracion_digital, 'name' => 'Elaboración de material digital']]);
+                ['value' => $actividad_semestre->horas_elaboracion_digital, 'name' => 'Elaboración de material digital']];
+
+            array_filter($actividad_semestre, function($dato){
+                return $dato['value'] != 0;
+            });
+            $actividad_semestre = collect($actividad_semestre);
         }
 
 
