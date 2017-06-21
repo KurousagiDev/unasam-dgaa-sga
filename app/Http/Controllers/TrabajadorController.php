@@ -197,7 +197,7 @@ class TrabajadorController extends Controller
         $c = 0;
         foreach ($cursos as $curso) {
             $c++;
-            $curso->color = DB::connection('sqlsrv')->table('color')->where('color', $c + 11)->first()->descripcion;
+            $curso->color = DB::connection('sqlsrv')->table('color')->where('color', $c)->first()->descripcion;
         }
         return $cursos;
     }
