@@ -17,7 +17,7 @@ class SemestreController extends Controller
     public function index(Request $request)
     {
         if ($request->ajax()) {
-            $semestres = Semestre::select('Semestre')->get();
+            $semestres = Semestre::select('Semestre')->orderBy('Semestre','Desc')->get();
             $semestre = config('settings')->semestre;
             return response([
                 'semestres' => $semestres,
