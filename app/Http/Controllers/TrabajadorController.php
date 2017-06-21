@@ -110,10 +110,10 @@ class TrabajadorController extends Controller
                 ['value' => $actividad_semestre->horas_registro_digital, 'name' => 'Registro de información digital'],
                 ['value' => $actividad_semestre->horas_elaboracion_digital, 'name' => 'Elaboración de material digital']];
 
-            array_filter($actividad_semestre, function($dato){
+
+            $actividad_semestre = collect(array_filter($actividad_semestre, function($dato){
                 return $dato['value'] != 0;
-            });
-            $actividad_semestre = collect($actividad_semestre);
+            }));
         }
 
 
