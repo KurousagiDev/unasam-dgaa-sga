@@ -53,7 +53,7 @@
         <div class="row">
             <table class="table table-bordered table-condensed" width="100%">
                 <thead>
-                <tr>
+                <tr style="page-break-inside: avoid">
                     <th>CODIGO</th>
                     <th>NOMBRE DE LA ASIGNATURA</th>
                     <th>Tipo</th>
@@ -102,7 +102,7 @@
                     @if ($ciclo != $curso->ciclo)
                         <?php $ciclo = $curso->ciclo ?>
                         {{--Quitar PHP!--}}
-                        <tr>
+                        <tr style="page-break-inside: avoid">
                             <td></td>
                             <td></td>
                             <td></td>
