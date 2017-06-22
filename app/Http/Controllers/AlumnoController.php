@@ -152,7 +152,7 @@ class AlumnoController extends Controller
             abort(403);
         }
 
-        if (!$request->has('password')) {
+        if (!$request->has('pago')) {
             $this->validate($request, [
                 'Dni' => 'required|digits:8',
                 'Direccion' => 'required',
@@ -161,6 +161,7 @@ class AlumnoController extends Controller
                 'Telefono' => 'required|digits:9'
             ]);
         }
+
         $datos = $request->all();
         $datos['Direccion'] = utf8_decode($datos['Direccion']);
 
