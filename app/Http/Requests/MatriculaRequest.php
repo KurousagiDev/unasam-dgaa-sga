@@ -24,6 +24,7 @@ class MatriculaRequest extends Request
             return user()->escuelas->contains('id', intval($alumno->Escuela));
         }
         if (guard() == 'alumno') {
+            dd(user()->getId() . ' - ' . $alumno->getId());
             return user()->getId() == $alumno->getId();
         }
 
