@@ -11,7 +11,6 @@ use App\Formula;
 use App\Nota;
 use App\Semestre;
 use PDF;
-use Illuminate\Http\Request;
 
 use App\Http\Requests;
 use Illuminate\Support\Facades\DB;
@@ -174,7 +173,7 @@ class ReporteAlumnoController extends Controller
             ->stream('Boleta de notas - ' . $alumno->id);
     }
 
-    public function  boletaNotas(MatriculaRequest $request, Alumno $alumno, Semestre $semestre)
+    public function  boletaNotas(Alumno $alumno, Semestre $semestre, MatriculaRequest $request)
     {
         $detalle = $this->boletaDeNotasDetalle('01', $alumno->Escuela, $semestre->Semestre, $alumno->getId());
         return PDF::loadView('pages.alumno.boleta_notas.show', compact('detalle', 'alumno', 'semestre'))->stream('Boleta de notas - ' . $alumno->id . ' - ' . $semestre->Semestre . '.pdf');
