@@ -29,8 +29,8 @@ class AlumnoController extends Controller
         if (guard() == 'admin') {
             $this->middleware('auth:admin');
         } else {
-            $this->middleware('auth:admin', ['only' => ['index', 'create', 'store', 'destroy', 'reportesIndex']]);
-            $this->middleware('auth:alumno', ['only' => ['edit', 'update', 'rci', 'uploadPhoto']]);
+            $this->middleware('auth:admin', ['only' => ['index', 'create', 'store', 'destroy']]);
+            $this->middleware('auth:alumno', ['only' => ['edit', 'update', 'rci', 'uploadPhoto','reportesIndex']]);
         }
     }
 
