@@ -151,7 +151,7 @@ class AlumnoController extends Controller
         if (user()->cannot('manage', [$alumno, guard()])) {
             abort(403);
         }
-
+        $datos = $request->all();
         if (!$request->has('pago')) {
             $this->validate($request, [
                 'Dni' => 'required|digits:8',
@@ -162,7 +162,6 @@ class AlumnoController extends Controller
             ]);
 
 
-            $datos = $request->all();
             $datos['Direccion'] = utf8_decode($datos['Direccion']);
         }
 
