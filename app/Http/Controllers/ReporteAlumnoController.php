@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Alumno;
 use App\Aplazado;
 use App\CursoProgramado;
+use App\Http\Requests\MatriculaRequest;
 use App\Rendimiento;
 use App\Formula;
 use App\Nota;
@@ -17,7 +18,7 @@ use Illuminate\Support\Facades\DB;
 
 class ReporteAlumnoController extends Controller
 {
-    public function notas2(Alumno $alumno, Semestre $semestre, Requests\MatriculaRequest $request)
+    public function notas2(MatriculaRequest $request, Alumno $alumno, Semestre $semestre)
     {
         $cursos_programados = Rendimiento::cursosProgramados($alumno, $semestre)->pluck('CursoProgramado');
 
@@ -49,7 +50,7 @@ class ReporteAlumnoController extends Controller
     }
 
 
-    public function analisisAcademico(Alumno $alumno, Semestre $semestre, Requests\MatriculaRequest $request)
+    public function analisisAcademico(MatriculaRequest $request, Alumno $alumno, Semestre $semestre)
     {
 
         $curriculaAnterior = Rendimiento::select('Curricula')->where('Alumno', $alumno->alumno)
@@ -103,7 +104,7 @@ class ReporteAlumnoController extends Controller
             ->stream('Análisis Académico Integral - ' . $alumno->NombreCompleto . '.pdf');
     }
 
-    public function notas(Alumno $alumno, Semestre $semestre, Requests\MatriculaRequest $request)
+    public function notas(MatriculaRequest $request, Alumno $alumno, Semestre $semestre)
     {
         $cursos_programados = Rendimiento::cursosProgramados($alumno, $semestre)->pluck('CursoProgramado');
 
@@ -173,13 +174,13 @@ class ReporteAlumnoController extends Controller
             ->stream('Boleta de notas - ' . $alumno->id);
     }
 
-    public function  boletaNotas(Alumno $alumno, Semestre $semestre, Requests\MatriculaRequest $request)
+    public function  boletaNotas(MatriculaRequest $request, Alumno $alumno, Semestre $semestre)
     {
         $detalle = $this->boletaDeNotasDetalle('01', $alumno->Escuela, $semestre->Semestre, $alumno->getId());
         return PDF::loadView('pages.alumno.boleta_notas.show', compact('detalle', 'alumno', 'semestre'))->stream('Boleta de notas - ' . $alumno->id . ' - ' . $semestre->Semestre . '.pdf');
     }
 
-    public function consolidado_notas(Alumno $alumno, Semestre $semestre, Request $request, Requests\MatriculaRequest $request)
+    public function consolidado_notas(MatriculaRequest $request, Alumno $alumno, Semestre $semestre)
     {
 
         $tipo = !$request->has('tipo') ? 'historico' : $request->get('tipo');
