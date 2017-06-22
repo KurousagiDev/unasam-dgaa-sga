@@ -152,14 +152,15 @@ class AlumnoController extends Controller
             abort(403);
         }
 
-        $this->validate($request, [
-            'Dni' => 'required|digits:8',
-            'Direccion' => 'required',
-            'FechaNacimiento' => 'required',
-            'Email' => 'required|email',
-            'Telefono' => 'required|digits:9'
-        ]);
-
+        if (!$request->has('password')) {
+            $this->validate($request, [
+                'Dni' => 'required|digits:8',
+                'Direccion' => 'required',
+                'FechaNacimiento' => 'required',
+                'Email' => 'required|email',
+                'Telefono' => 'required|digits:9'
+            ]);
+        }
         $datos = $request->all();
         $datos['Direccion'] = utf8_decode($datos['Direccion']);
 
