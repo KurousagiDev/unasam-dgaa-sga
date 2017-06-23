@@ -111,5 +111,10 @@
                 </tfoot>
             </table>
         </div>
+        <div class="row">
+            <div class="col-xs-4 pull-right text-right">
+                {!! QrCode::format()->size(100)->generate(route('alumno.matricula.show', [$alumno, config('settings')->semestre])) !!}
+            </div>
+        </div>
     </div>
 @endsection

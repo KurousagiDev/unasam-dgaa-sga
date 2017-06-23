@@ -26,7 +26,7 @@ require 'web/alumnos.php';
 require 'web/docentes.php';
 
 /**
- * Administradores
+ * Autoridades
  *
  */
 require 'web/autoridades.php';
