@@ -15,7 +15,7 @@
                     <div class="progress progress-xl progress-striped active">
                         <div style="width: 58%"
                              class="progress-bar progress-bar-danger active">
-                            65%
+                            58%
                         </div>
                     </div>
                 </div>
