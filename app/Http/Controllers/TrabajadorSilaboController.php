@@ -94,7 +94,7 @@ class TrabajadorSilaboController extends Controller
                 ])->first()
             ];
         });
-        return view('pages.silabo.create', compact('cursos', 'semestres'));
+        return view('app.trabajador.silabo.create', compact('cursos', 'semestres','trabajador'));
     }
 
     /**
