@@ -194,8 +194,20 @@ class TrabajadorSilaboController extends Controller
      * @param  Silabo $silabo
      * @return \Illuminate\Http\Response
      */
-    public function destroy(Silabo $silabo)
+    public function destroy(Requests\TrabajadorRequest $request, Trabajador $trabajador, Silabo $silabo)
     {
-        //
+
+        $semestre = $request->has('semestre') ? $request->get('semestre') : config('settings.semestre');
+        $cursos = $trabajador->cursoprogramado($semestre)->get();
+
+        $cursos->each(function ($curso) {
+            return Silabo::where([
+                'escuela_id' => $curso->Escuela,
+                'curricula' => $curso->Curricula,
+                'curso' => trim($curso->Curso),
+                'seccion' => $curso->Seccion,
+                'semestre' => config('settings')->semestre
+            ])->delete();
+        });
     }
 }

@@ -80,6 +80,13 @@
                     <div class="row">
                         <p v-if="!curso.silabo">* Debe subir un archivo en formato PDF.</p>
                     </div>
+                    <div class="row">
+                        <form action="{{route('trabajador.silabo.destroy', [$trabajador,'1'])}}" method="POST">
+                            {{csrf_field()}}
+                            {{method_field('DELETE')}}
+                            <button type="submit" class="btn btn-danger" >Eliminar</button>
+                        </form>
+                    </div>
                 </div>
             </div>
         </div>

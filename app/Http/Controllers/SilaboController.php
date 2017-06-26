@@ -44,11 +44,11 @@ class SilaboController extends Controller
                     $curso->nombre_curso = $curso->datoscurso->Nombre,
                     $curso->curricula = $curso->Curricula,
                     $curso->curso = trim($curso->Curso),
-                    $curso->datoscurso->Nombre =  utf8_encode($curso->datoscurso->Nombre),
-                    $curso->datoscurso->nombre_equipo_especializado =  utf8_encode($curso->datoscurso->nombre_equipo_especializado),
+                    $curso->datoscurso->Nombre = utf8_encode($curso->datoscurso->Nombre),
+                    $curso->datoscurso->nombre_equipo_especializado = utf8_encode($curso->datoscurso->nombre_equipo_especializado),
                     $curso->curso_programado_id = $curso->CursoProgramado,
 
-                    $curso->datoscurso->Mascara =  utf8_encode($curso->datoscurso->Mascara),
+                    $curso->datoscurso->Mascara = utf8_encode($curso->datoscurso->Mascara),
                     $curso->docente = $curso->Trabajador,
                     $curso->silabo = Silabo::where([
                         'escuela_id' => $curso->Escuela,
@@ -72,7 +72,7 @@ class SilaboController extends Controller
      */
     public function create()
     {
-       // return;
+        // return;
 
         $cursos = user()->cursoprogramado(config('settings')->semestre)->get();
         $semestres = user()->cursoprogramado()->select('Semestre')->orderBy('Semestre', 'desc')->distinct()->get()->lists('Semestre');
@@ -84,9 +84,9 @@ class SilaboController extends Controller
                 $curso->nombre_curso = $curso->datoscurso->Nombre,
                 $curso->curricula = $curso->Curricula,
                 $curso->curso = trim($curso->Curso),
-                $curso->datoscurso->Nombre =  utf8_encode($curso->datoscurso->Nombre),
-                $curso->datoscurso->Mascara =  utf8_encode($curso->datoscurso->Mascara),
-                $curso->datoscurso->nombre_equipo_especializado =  utf8_encode($curso->datoscurso->nombre_equipo_especializado),
+                $curso->datoscurso->Nombre = utf8_encode($curso->datoscurso->Nombre),
+                $curso->datoscurso->Mascara = utf8_encode($curso->datoscurso->Mascara),
+                $curso->datoscurso->nombre_equipo_especializado = utf8_encode($curso->datoscurso->nombre_equipo_especializado),
 
                 $curso->docente = $curso->Trabajador,
                 $curso->seccion = $curso->Seccion,
@@ -110,7 +110,7 @@ class SilaboController extends Controller
      */
     public function store(Request $request)
     {
-       //return;
+        //return;
         $this->validate($request, [
             'silabo' => 'required|mimes:pdf',
             'curso' => 'required|json',
@@ -203,9 +203,20 @@ class SilaboController extends Controller
      * @param  Silabo $silabo
      * @return \Illuminate\Http\Response
      */
-    public function destroy(Silabo $silabo)
+    public function destroy(Request $request, Silabo $silabo)
     {
-        //
+        $semestre = $request->has('semestre') ? $request->get('semestre') : config('settings.semestre');
+        $cursos = user()->cursoprogramado($semestre)->get();
+
+        $cursos->each(function ($curso) {
+            return Silabo::where([
+                'escuela_id' => $curso->Escuela,
+                'curricula' => $curso->Curricula,
+                'curso' => trim($curso->Curso),
+                'seccion' => $curso->Seccion,
+                'semestre' => config('settings')->semestre
+            ])->delete();
+        });
     }
 
     public function export(Semestre $semestre)
