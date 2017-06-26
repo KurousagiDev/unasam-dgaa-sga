@@ -194,7 +194,7 @@ class TrabajadorSilaboController extends Controller
      * @param  Silabo $silabo
      * @return \Illuminate\Http\Response
      */
-    public function destroy(Requests\TrabajadorRequest $request, Trabajador $trabajador, Silabo $silabo)
+    public function destroy(Requests\TrabajadorRequest $request, Trabajador $trabajador, $silabo)
     {
 
         $semestre = $request->has('semestre') ? $request->get('semestre') : config('settings.semestre');
