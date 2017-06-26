@@ -28,7 +28,7 @@ class EncuestaController extends Controller
         $escuelas = Escuela::where('activo', true)->get();
         $semestre = $request->has('semestre') ? $request->get('semestre') : config('settings.semestre');
 
-        $docentes = DB::connection('sqlsrv')->table('encuestageneral')->select('docente', 'nombredocente', DB::raw('SUM(valoracion) AS puntaje, COUNT(*) / 20 AS alumnos'))
+        $docentes = DB::connection('sqlsrv')->table('encuestageneral')->select('docente', 'nombredocente', DB::raw('SUM(valoracion) AS puntaje, (COUNT(*) / 20) AS alumnos'))
             ->where('semestre', $semestre);
 
         if (isset($escuela)) {
