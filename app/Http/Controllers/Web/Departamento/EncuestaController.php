@@ -28,18 +28,17 @@ class EncuestaController extends Controller
         $escuelas = Escuela::where('activo', true)->get();
         $semestre = $request->has('semestre') ? $request->get('semestre') : config('settings.semestre');
 
-        $docentes = DB::connection('sqlsrv')->table('encuestageneral')->select('docente', 'nombredocente', DB::raw('SUM(valoracion) AS puntaje, COUNT(DISTINCT alumno) AS alumnos'))
+        $docentes = DB::connection('sqlsrv')->table('encuestageneral')->select('docente', 'nombredocente', DB::raw('SUM(valoracion) AS puntaje, COUNT(*) / 20 AS alumnos'))
             ->where('semestre', $semestre);
 
         if (isset($escuela)) {
             $docentes = $docentes->where('escuela', $escuela)->groupBy('docente', 'nombredocente');
-            $docentes = collect($docentes->orderBy(DB::raw('SUM(valoracion) /COUNT(DISTINCT alumno)'), 'DESC')->get());
+            $docentes = collect($docentes->orderBy(DB::raw('SUM(valoracion) /COUNT(*) / 20'), 'DESC')->get());
         }
         if (isset($departamento)) {
             $docentes = $docentes->where('departamentoacademico', $departamento)->groupBy('docente', 'nombredocente');
-            $docentes = collect($docentes->orderBy(DB::raw('SUM(valoracion) /COUNT(DISTINCT alumno)'), 'DESC')->get());
+            $docentes = collect($docentes->orderBy(DB::raw('SUM(valoracion) /COUNT(*) / 20'), 'DESC')->get());
         }
-
 
         return view('app.departamento.encuesta.index', compact('departamentos', 'escuelas', 'semestre', 'docentes'));
     }

@@ -22,88 +22,90 @@
             </div>
         </div>
     </div>
-    <!--div class="row">
+    @if(user()->administrador())
+        <div class="row">
 
-        <div class="col-md-4 col-xs-12">
-            <div class="panel panel-bordered-primary">
-                <div class="panel-heading">
-                    <h3 class="panel-title">Tipo de reporte</h3>
-                </div>
-                <div class="panel-body">
-                    <form>
-                        <div class="col-md-12">
-                            <div class="form-group">
-                                <label for="escuela" class="control-label">Escuela</label>
-                                <select class="form-control" id="escuela" name="escuela">
-                                    @foreach($escuelas as $escuela)
-                                        <option value="{{$escuela->escuela_id}}">{{$escuela->nombre}}</option>
-                                    @endforeach
-                                </select>
-                            </div>
-                        </div>
-                        <div class="col-md-12">
-                            <button type="submit" class="btn btn-primary pull-right">
-                                Buscar
-                            </button>
-                        </div>
-                    </form>
-                    <hr>
-                    <form>
-                        <div class="col-md-12">
-                            <div class="form-group">
-                                <label for="departamento" class="control-label">Departamento</label>
-                                <select class="form-control" id="departamento" name="departamento">
-                                    @foreach($departamentos as $departamento)
-                                        <option value="{{$departamento->id}}">{{$departamento->nombre}}</option>
-                                    @endforeach
-                                </select>
-                            </div>
-                        </div>
-                        <div class="col-md-12">
-                            <button type="submit" class="btn btn-primary pull-right">
-                                Buscar
-                            </button>
-                        </div>
-                    </form>
-
-                </div>
-            </div>
-        </div>
-        @if($docentes->count() > 0)
-            <div class="col-md-8 col-xs-12">
-                <div class="panel">
+            <div class="col-md-4 col-xs-12">
+                <div class="panel panel-bordered-primary">
+                    <div class="panel-heading">
+                        <h3 class="panel-title">Tipo de reporte</h3>
+                    </div>
                     <div class="panel-body">
-                        <table class="table table-compact">
-                            <thead>
-                            <tr>
-                                <th>N°</th>
-                                <th>Código</th>
-                                <th class="nowrap">Apellidos y nombres</th>
-                                <th>Pun</th>
-                                <th>Enc</th>
-                                <th>Prom</th>
-                                <th>Calificación</th>
-                            </tr>
-                            </thead>
-                            <tbody>
-                            @foreach($docentes as $key=>$docente)
-                                <tr>
-                                    <td>{{$key+1}}</td>
-                                    <td>{{$docente->docente}}</td>
-                                    <td>{{utf8_encode($docente->nombredocente)}}</td>
-                                    <td>{{$docente->puntaje}}</td>
-                                    <td>{{$docente->alumnos}}</td>
-                                    <td>{{round($docente->puntaje / $docente->alumnos)}}</td>
-                                    <td></td>
-                                </tr>
-                            @endforeach
-                            </tbody>
-                        </table>
+                        <form>
+                            <div class="col-md-12">
+                                <div class="form-group">
+                                    <label for="escuela" class="control-label">Escuela</label>
+                                    <select class="form-control" id="escuela" name="escuela">
+                                        @foreach($escuelas as $escuela)
+                                            <option value="{{$escuela->escuela_id}}">{{$escuela->nombre}}</option>
+                                        @endforeach
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-md-12">
+                                <button type="submit" class="btn btn-primary pull-right">
+                                    Buscar
+                                </button>
+                            </div>
+                        </form>
+                        <hr>
+                        <form>
+                            <div class="col-md-12">
+                                <div class="form-group">
+                                    <label for="departamento" class="control-label">Departamento</label>
+                                    <select class="form-control" id="departamento" name="departamento">
+                                        @foreach($departamentos as $departamento)
+                                            <option value="{{$departamento->id}}">{{$departamento->nombre}}</option>
+                                        @endforeach
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-md-12">
+                                <button type="submit" class="btn btn-primary pull-right">
+                                    Buscar
+                                </button>
+                            </div>
+                        </form>
+
                     </div>
                 </div>
             </div>
-        @endif
-    </div-->
+            @if($docentes->count() > 0)
+                <div class="col-md-8 col-xs-12">
+                    <div class="panel">
+                        <div class="panel-body">
+                            <table class="table table-compact">
+                                <thead>
+                                <tr>
+                                    <th>N°</th>
+                                    <th>Código</th>
+                                    <th class="nowrap">Apellidos y nombres</th>
+                                    <th>Pun</th>
+                                    <th>Enc</th>
+                                    <th>Prom</th>
+                                    <th>Calificación</th>
+                                </tr>
+                                </thead>
+                                <tbody>
+                                @foreach($docentes as $key=>$docente)
+                                    <tr>
+                                        <td>{{$key+1}}</td>
+                                        <td>{{$docente->docente}}</td>
+                                        <td>{{utf8_encode($docente->nombredocente)}}</td>
+                                        <td>{{$docente->puntaje}}</td>
+                                        <td>{{$docente->alumnos}}</td>
+                                        <td>{{round($docente->puntaje / $docente->alumnos)}}</td>
+                                        <td></td>
+                                    </tr>
+                                @endforeach
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            @endif
+        </div>
+    @endif
 @endsection
 {{--Custom Imports--}}
 @section('css')
