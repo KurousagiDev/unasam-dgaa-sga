@@ -13,9 +13,9 @@
                 <div class="panel-body">
                     Las encuestas están siendo procesadas en estos momentos....
                     <div class="progress progress-lg">
-                        <div style="{{'width:'. $avance}}%"
+                        <div style="width: 65%"
                              class="progress-bar progress-bar-success active">
-                            {{65}}%
+                            65%
                         </div>
                     </div>
                 </div>
