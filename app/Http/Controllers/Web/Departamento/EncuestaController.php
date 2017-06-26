@@ -33,11 +33,11 @@ class EncuestaController extends Controller
 
         if (isset($escuela)) {
             $docentes = $docentes->where('escuela', $escuela)->groupBy('docente', 'nombredocente');
-            $docentes = collect($docentes->orderBy(DB::raw('SUM(valoracion) /COUNT(*) / 20'), 'DESC')->get());
+            $docentes = collect($docentes->orderBy(DB::raw('SUM(valoracion) / (COUNT(*) / 20)'), 'DESC')->get());
         }
         if (isset($departamento)) {
             $docentes = $docentes->where('departamentoacademico', $departamento)->groupBy('docente', 'nombredocente');
-            $docentes = collect($docentes->orderBy(DB::raw('SUM(valoracion) /COUNT(*) / 20'), 'DESC')->get());
+            $docentes = collect($docentes->orderBy(DB::raw('SUM(valoracion) / (COUNT(*) / 20)'), 'DESC')->get());
         }
 
         return view('app.departamento.encuesta.index', compact('departamentos', 'escuelas', 'semestre', 'docentes'));
