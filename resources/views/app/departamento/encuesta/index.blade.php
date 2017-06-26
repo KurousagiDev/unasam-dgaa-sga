@@ -13,8 +13,8 @@
                 <div class="panel-body">
                     Las encuestas están siendo procesadas en estos momentos....
                     <div class="progress progress-xl progress-striped active">
-                        <div style="width: 65%"
-                             class="progress-bar progress-bar-success active">
+                        <div style="width: 58%"
+                             class="progress-bar progress-bar-danger active">
                             65%
                         </div>
                     </div>
@@ -22,7 +22,6 @@
             </div>
         </div>
     </div>
-    @if(user()->administrador())
         <div class="row">
 
             <div class="col-md-4 col-xs-12">
@@ -109,7 +108,6 @@
                 </div>
             @endif
         </div>
-    @endif
 @endsection
 {{--Custom Imports--}}
 @section('css')
