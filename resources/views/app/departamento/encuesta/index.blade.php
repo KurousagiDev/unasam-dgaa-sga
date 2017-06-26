@@ -94,8 +94,12 @@
                                         <td>{{utf8_encode($docente->nombredocente)}}</td>
                                         <td>{{$docente->puntaje}}</td>
                                         <td>{{$docente->alumnos}}</td>
-                                        <td>{{round($docente->puntaje / $docente->alumnos)}}</td>
-                                        <td></td>
+                                        <td>{{number_format(round($docente->puntaje / $docente->alumnos, 2),2)}}</td>
+                                        <td>
+                                            <span class="label label-{{$docente->label}}">
+                                                {{$docente->calificacion}}
+                                            </span>
+                                        </td>
                                     </tr>
                                 @endforeach
                                 </tbody>

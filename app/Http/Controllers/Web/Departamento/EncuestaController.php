@@ -33,17 +33,24 @@ class EncuestaController extends Controller
 
         if (isset($escuela)) {
             $docentes = $docentes->where('escuela', $escuela)->groupBy('docente', 'nombredocente');
-            $docentes = $docentes->orderBy(DB::raw('SUM(valoracion) / (COUNT(*) / 20)'), 'DESC');
+            $docentes = $docentes->orderBy(DB::raw('SUM(CAST(valoracion AS FLOAT)) / (COUNT(*) / 20)'), 'DESC');
         }
         elseif (isset($departamento)) {
             $docentes = $docentes->where('departamentoacademico', $departamento)->groupBy('docente', 'nombredocente');
-            $docentes = $docentes->orderBy(DB::raw('SUM(valoracion) / (COUNT(*) / 20)'), 'DESC');
+            $docentes = $docentes->orderBy(DB::raw('SUM(CAST(valoracion AS FLOAT)) / (COUNT(*) / 20)'), 'DESC');
         }
         else{
             $docentes = $docentes->where('escuela','ASD')->groupBy('docente', 'nombredocente');
         }
 
         $docentes = collect($docentes->get());
+        $docentes->map(
+            function($docente){
+            $docente->label = $this->calificacionEncuesta($docente->puntaje, $docente->alumnos)->label;
+            $docente->calificacion = $this->calificacionEncuesta($docente->puntaje, $docente->alumnos)->calificacion;
+
+            return $docente;
+        });
 
         return view('app.departamento.encuesta.index', compact('departamentos', 'escuelas', 'semestre', 'docentes'));
     }
@@ -121,5 +128,31 @@ class EncuestaController extends Controller
     public function destroy($id)
     {
         //
+    }
+
+    private function calificacionEncuesta($puntaje, $alumnos)
+    {
+        $promedio = $puntaje / $alumnos;
+        switch($promedio) {
+            case $promedio >= 90:
+                $calificacion = ['label' => 'success', 'calificacion' => 'Sobresaliente'];
+                break;
+            case $promedio >= 80:
+                $calificacion = ['label' => 'mint', 'calificacion' => 'Muy bueno'];
+                break;
+            case $promedio >= 65:
+                $calificacion = ['label' => 'info', 'calificacion' => 'Bueno'];
+                break;
+            case $promedio >= 50:
+                $calificacion = ['label' => 'warning', 'calificacion' => 'Regular'];
+                break;
+            case $promedio >= 25:
+                $calificacion = ['label' => 'danger', 'calificacion' => 'Malo'];
+                break;
+                deafult:
+                $calificacion = ['label' => 'dark', 'calificacion' => 'Muy Malo'];
+                break;
+        }
+        return (object)$calificacion;
     }
 }
