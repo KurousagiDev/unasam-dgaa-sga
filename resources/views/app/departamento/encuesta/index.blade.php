@@ -8,11 +8,11 @@
 {{--Contenido--}}
 @section('content')
     <div class="row">
-        <div class="col-md-6 col-md-offset-4">
+        <div class="col-md-6 col-md-offset-3">
             <div class="panel">
                 <div class="panel-body">
                     Las encuestas están siendo procesadas en estos momentos....
-                    <div class="progress progress-lg">
+                    <div class="progress progress-xl progress-striped active">
                         <div style="width: 65%"
                              class="progress-bar progress-bar-success active">
                             65%
