@@ -40,7 +40,7 @@ class EncuestaController extends Controller
             $docentes = $docentes->orderBy(DB::raw('SUM(valoracion) / (COUNT(*) / 20)'), 'DESC');
         }
         else{
-            $docentes = $docentes->where('escuela','ASD');
+            $docentes = $docentes->where('escuela','ASD')->groupBy('docente', 'nombredocente');
         }
 
         $docentes = collect($docentes->get());
