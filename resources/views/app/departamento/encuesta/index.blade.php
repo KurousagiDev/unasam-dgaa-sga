@@ -8,6 +8,22 @@
 {{--Contenido--}}
 @section('content')
     <div class="row">
+        <div class="col-md-6 col-md-offset-4">
+            <div class="panel">
+                <div class="panel-body">
+                    Las encuestas están siendo procesadas en estos momentos....
+                    <div class="progress progress-lg">
+                        <div style="{{'width:'. $avance}}%"
+                             class="progress-bar progress-bar-success active">
+                            {{65}}%
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!--div class="row">
+
         <div class="col-md-4 col-xs-12">
             <div class="panel panel-bordered-primary">
                 <div class="panel-heading">
@@ -87,7 +103,7 @@
                 </div>
             </div>
         @endif
-    </div>
+    </div-->
 @endsection
 {{--Custom Imports--}}
 @section('css')
