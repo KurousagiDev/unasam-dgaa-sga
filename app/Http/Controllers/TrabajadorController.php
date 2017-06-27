@@ -5,8 +5,8 @@ namespace App\Http\Controllers;
 use App\CursoProgramado;
 use App\Trabajador;
 use DB;
+use App\Http\Requests\TrabajadorRequest as Request;
 use Carbon\Carbon;
-use Illuminate\Http\Request;
 
 use App\Http\Requests;
 
@@ -94,7 +94,7 @@ class TrabajadorController extends Controller
             $actividad_semestre = collect(json_decode($actividad_semestre));
 
             $actividad_semestre = $actividad_semestre['actividad']->horas;
-            $actividad_semestre = [
+            $actividad_semestre = collect([
                 ['value' => $actividad_semestre->horas_carga, 'name' => 'Carga'],
                 ['value' => $actividad_semestre->horas_preparacion, 'name' => 'Preparación de clases'],
                 ['value' => $actividad_semestre->horas_tutoria, 'name' => 'Tutoría y consejería'],
@@ -107,9 +107,9 @@ class TrabajadorController extends Controller
                 ['value' => $actividad_semestre->horas_capacitacion, 'name' => 'Capacitación'],
                 ['value' => $actividad_semestre->horas_produccion, 'name' => 'Producción Intelectual'],
                 ['value' => $actividad_semestre->horas_registro_digital, 'name' => 'Registro de información digital'],
-                ['value' => $actividad_semestre->horas_elaboracion_digital, 'name' => 'Elaboración de material digital']];
-            $actividad_semestre = json_encode($actividad_semestre);
+                ['value' => $actividad_semestre->horas_elaboracion_digital, 'name' => 'Elaboración de material digital']]);
         }
+
         $titulos = collect(['Carga', 'Preparación de clases', 'Tutoría y consejería', 'Investigación',
             'Proyección Social', 'Cargos directivos', 'Autoridades', 'Comisiones Permanentes', 'Comisiones Transitorias',
             'Producción Intelectual', 'Capacitación', 'Registro de información digital', 'Elaboración de material digital']);
