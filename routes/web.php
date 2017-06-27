@@ -26,35 +26,25 @@ require 'web/alumnos.php';
 require 'web/docentes.php';
 
 /**
- * Administradores
+ * Autoridades
  *
  */
 require 'web/autoridades.php';
+
+/**
+ * Administradores
+ *
+ */
+require 'web/administradores.php';
 
 /**
  * Reportes
  */
 require 'web/reportes.php';
 
-/**
- * Certificados
- */
-
-Route::group(['prefix' => 'certificados', 'middleware' => ['administrador']], function () {
-    // Route::resource('solicitudes', 'Certificados\Admin\SolicitudController');
-    Route::resource('alumno.solicitudes', 'Certificados\Alumno\SolicitudController');
-});
 
 
-/**
- * Autenticación
- */
-Route::group(['middleware' => ['administrador']], function () {
-    Route::resource('user.permiso', 'UserPermisoController');
-    Route::resource('rol.permiso', 'RolPermisoController');
-    Route::resource('rol', 'RoleController');
-    Route::resource('permiso', 'PermisoController');
-});
+
 
 /**
  * Trabajadores.
@@ -90,14 +80,6 @@ Route::group(['middleware' => ['web', 'auth:admin,docente']], function () {
  */
 
 
-Route::group(['middleware' => ['web']], function () {
-
-    // Route::resource('posts', 'PostsController');
-    Route::get('departamento', 'UbigeoController@departamento');
-    Route::get('provincia/{departamento}', 'UbigeoController@provincia');
-    Route::get('distrito/{provincia}', 'UbigeoController@distrito');
-});
-
 Route::group(['middleware' => ['web', 'auth:admin']], function () {
     Route::get('escuela/{escuela}/matricula/proyeccion', 'ResumenMatriculaController@proyeccion')->name('escuela.matricula.proyeccion');
 
@@ -130,6 +112,9 @@ Route::group(['middleware' => ['web', 'auth:admin']], function () {
 //Route::resource('lugar', 'Maestros\LugarController');
 Route::get('reportes', 'ReporteController@index');
 Route::get('desaprobados/general', 'ReporteController@desaprobadosGeneral');
+
+
+
 
 Route::get('test2', 'TestController@test2');
 

@@ -18,7 +18,7 @@ class EncuestaController extends Controller
      *
      * @return \Illuminate\Http\Response
      */
-    public function index(Request $request)
+    public function index($departamento, Request $request)
     {
         $escuela = $request->get('escuela');
         $departamento = $request->get('departamento');
