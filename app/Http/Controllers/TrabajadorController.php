@@ -15,6 +15,7 @@ class TrabajadorController extends Controller
     /**
      * Display a listing of the resource.
      *
+     * @param Request $request
      * @return \Illuminate\Http\Response
      */
     public function index(Request $request)
@@ -80,7 +81,7 @@ class TrabajadorController extends Controller
      * @param  int $id
      * @return \Illuminate\Http\Response
      */
-    public function show(Trabajador $trabajador)
+    public function show(Request $request, Trabajador $trabajador)
     {
         $cursos = collect(DB::connection('sqlsrv')->select('spIT_CAReporteCarga ?,?,?,?,?,?', array('01', $trabajador->DepartamentoAcademico,
             config('settings')->semestre, 'C', $trabajador->Trabajador, 'N')))->groupBy('curso');
@@ -123,7 +124,7 @@ class TrabajadorController extends Controller
      * @param  Trabajador $trabajador
      * @return \Illuminate\Http\Response
      */
-    public function edit(Trabajador $trabajador)
+    public function edit(Request $request, Trabajador $trabajador)
     {
         $trabajador->Direccion = utf8_encode($trabajador->Direccion);
         $trabajador->ApellidoPaterno = utf8_encode($trabajador->ApellidoPaterno);
