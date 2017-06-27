@@ -42,7 +42,6 @@ class TrabajadorController extends Controller
                 $resultados = $resultados->whereInLoose('Trabajador', $cursos_programados->toArray());
             }
 
-            //  dd($resultados);
             $time = array_get(DB::getQueryLog(), '0.time');
             DB::disableQueryLog();
             $time = number_format(($time / 1000), 2);
@@ -115,9 +114,11 @@ class TrabajadorController extends Controller
                 return $dato['value'] != 0;
             }));
         }
+        $titulos = collect(['Carga', 'Preparación de clases', 'Tutoría y consejería', 'Investigación',
+            'Proyección Social', 'Cargos directivos', 'Autoridades', 'Comisiones Permanentes', 'Comisiones Transitorias',
+            'Producción Intelectual', 'Capacitación', 'Registro de información digital', 'Elaboración de material digital']);
 
-
-        return view('app.trabajador.show', compact('trabajador', 'cursos', 'actividad_semestre'));
+        return view('app.trabajador.show', compact('trabajador', 'cursos', 'actividad_semestre','titulos'));
     }
 
     /**
