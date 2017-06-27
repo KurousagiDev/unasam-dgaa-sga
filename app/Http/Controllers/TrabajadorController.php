@@ -108,7 +108,7 @@ class TrabajadorController extends Controller
                 ['value' => $actividad_semestre->horas_produccion, 'name' => 'Producción Intelectual'],
                 ['value' => $actividad_semestre->horas_registro_digital, 'name' => 'Registro de información digital'],
                 ['value' => $actividad_semestre->horas_elaboracion_digital, 'name' => 'Elaboración de material digital']];
-
+            $actividad_semestre = json_encode($actividad_semestre);
         }
         $titulos = collect(['Carga', 'Preparación de clases', 'Tutoría y consejería', 'Investigación',
             'Proyección Social', 'Cargos directivos', 'Autoridades', 'Comisiones Permanentes', 'Comisiones Transitorias',
