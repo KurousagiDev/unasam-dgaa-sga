@@ -1,6 +1,6 @@
 <div class="panel widget">
     <div class="widget-header bg-info text-center">
-        <h4 class="mar-no pad-top">{{$trabajador->NombreCompleto}}</h4>
+        <h4 class="mar-no pad-top">{{utf8_encode($trabajador->NombreCompleto)}}</h4>
         <p class="mar-btm">{{$trabajador->departamento->nombre}}</p>
     </div>
     <div class="widget-body">

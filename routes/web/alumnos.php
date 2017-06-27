@@ -57,3 +57,13 @@ Route::group(['middleware' => ['web', 'auth:admin,alumno']], function () {
     Route::resource('alumno', 'AlumnoController');
     Route::resource('alumno.dni', 'Web\Alumno\DniController');
 });
+
+
+/**
+ * Certificados
+ */
+
+Route::group(['prefix' => 'certificados', 'middleware' => ['administrador']], function () {
+    // Route::resource('solicitudes', 'Certificados\Admin\SolicitudController');
+    Route::resource('alumno.solicitudes', 'Certificados\Alumno\SolicitudController');
+});

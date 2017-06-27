@@ -3,12 +3,11 @@
 namespace App\Http\Controllers;
 
 use App\ActividadSemestral;
-use App\Curso;
 use PDF;
 use DB;
+use App\Http\Requests\TrabajadorRequest as Request;
 use App\CursoProgramado;
 use App\Trabajador;
-use Illuminate\Http\Request;
 
 use App\Http\Requests;
 
@@ -30,7 +29,7 @@ class ActividadSemestralController extends Controller
      * @param Trabajador $trabajador
      * @return \Illuminate\Http\Response
      */
-    public function create(Trabajador $trabajador)
+    public function create(Request $request, Trabajador $trabajador)
     {
         $cursos = collect(DB::connection('sqlsrv')->select('kw_docente_carga_horas_reales ?,?,?,?,?,?', array('01', $trabajador->DepartamentoAcademico,
             config('settings')->semestre, 'C', $trabajador->Trabajador, 'N')));
@@ -77,7 +76,7 @@ class ActividadSemestralController extends Controller
      * @param  int $id
      * @return \Illuminate\Http\Response
      */
-    public function show(Trabajador $trabajador, $id)
+    public function show(Request $request, Trabajador $trabajador, $id)
     {
         $actividad_semestre = ActividadSemestral::where('trabajador_id', $trabajador->getId())->firstOrFail();
 

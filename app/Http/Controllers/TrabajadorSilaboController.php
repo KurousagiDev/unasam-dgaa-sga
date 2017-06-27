@@ -6,7 +6,7 @@ use App\CursoProgramado;
 use App\Escuela;
 use App\Silabo;
 use App\Trabajador;
-use Illuminate\Http\Request;
+use App\Http\Requests\TrabajadorRequest as Request;
 
 use App\Http\Requests;
 use Illuminate\Support\Facades\Storage;
@@ -64,7 +64,7 @@ class TrabajadorSilaboController extends Controller
      *
      * @return \Illuminate\Http\Response
      */
-    public function create(Trabajador $trabajador)
+    public function create(Request $request, Trabajador $trabajador)
     {
 
         //return;
@@ -94,7 +94,7 @@ class TrabajadorSilaboController extends Controller
                 ])->first()
             ];
         });
-        return view('pages.silabo.create', compact('cursos', 'semestres'));
+        return view('app.trabajador.silabo.create', compact('cursos', 'semestres','trabajador'));
     }
 
     /**
@@ -194,8 +194,20 @@ class TrabajadorSilaboController extends Controller
      * @param  Silabo $silabo
      * @return \Illuminate\Http\Response
      */
-    public function destroy(Silabo $silabo)
+    public function destroy(Request $request, Trabajador $trabajador, $silabo)
     {
-        //
+
+        $semestre = $request->has('semestre') ? $request->get('semestre') : config('settings.semestre');
+        $cursos = $trabajador->cursoprogramado($semestre)->get();
+
+        $cursos->each(function ($curso) {
+            return Silabo::where([
+                'escuela_id' => $curso->Escuela,
+                'curricula' => $curso->Curricula,
+                'curso' => trim($curso->Curso),
+                'seccion' => $curso->Seccion,
+                'semestre' => config('settings')->semestre
+            ])->delete();
+        });
     }
 }
