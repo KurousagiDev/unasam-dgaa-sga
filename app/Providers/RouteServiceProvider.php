@@ -70,8 +70,8 @@ class RouteServiceProvider extends ServiceProvider
     protected function mapApiRoutes(Router $router)
     {
         $router->group([
-        //    'middleware' => 'api',
             'namespace' => $this->namespace,
+            'middleware' => 'web',
             'prefix' => 'api',
         ], function ($router) {
             require base_path('routes/api.php');

@@ -1,0 +1,72 @@
+<div class="panel">
+    <div class="panel-heading">
+        <h3 class="panel-title">Mis documentos</h3>
+    </div>
+    <div class="row">
+        <div class="col-md-12">
+            <select class="form-control" id="semestre" name="semestre" v-modeL="semestre">
+                <option :value="semestre.Semestre" v-for="semestre in semestres">@{{ semestre.Semestre }}</option>
+            </select>
+        </div>
+    </div>
+    <div class="list-group bg-trans">
+        {{--Carga Académica--}}
+        <a target="_blank" :href="'/trabajador/{{$trabajador->Trabajador}}/carga/'+semestre" class="list-group-item">
+            <div class="media-left pos-rel">
+                <div class="icon-wrap icon-wrap-sm icon-circle bg-success">
+                    <i class="ti-file"></i>
+                </div>
+            </div>
+            <div class="media-body">
+                <p class="mar-no">Carga académica</p>
+                <small class="text-muted">@{{ semestre }}</small>
+            </div>
+        </a>
+        {{--Horario--}}
+        <a target="_blank"
+           :href="'/trabajador/{{$trabajador->Trabajador}}/horario/'+semestre"
+           class="list-group-item">
+            <div class="media-left pos-rel">
+                <div class="icon-wrap icon-wrap-sm icon-circle bg-primary">
+                    <i class="ti-id-badge"></i>
+                </div>
+            </div>
+            <div class="media-body">
+                <p class="mar-no">Horario</p>
+                <small class="text-muted">@{{ semestre }}</small>
+            </div>
+        </a>
+        @if($trabajador->docente()->count() > 0)
+            {{--Legajo--}}
+            <a target="_blank"
+               href="{{route('trabajador.docente.show', [$trabajador->Trabajador, 'docente' => $trabajador->docente()->first()->id])}}"
+               class="list-group-item">
+                <div class="media-left pos-rel">
+                    <div class="icon-wrap icon-wrap-sm icon-circle bg-pink">
+                        <i class="fa fa-file-pdf-o"></i>
+                    </div>
+                </div>
+                <div class="media-body">
+                    <p class="mar-no">Legajo docente</p>
+                    <small class="text-muted">Mi ficha de información docente</small>
+                </div>
+            </a>
+        @endif
+        @if($trabajador->actividad_semestral()->count() > 0)
+            {{--40 horas--}}
+            <a target="_blank"
+               href="{{route('trabajador.actividad_semestral.show', [$trabajador->Trabajador, 'actividad_semestral' => $trabajador->actividad_semestral()->first()->id])}}"
+               class="list-group-item">
+                <div class="media-left pos-rel">
+                    <div class="icon-wrap icon-wrap-sm icon-circle bg-mint">
+                        <i class="ti-calendar"></i>
+                    </div>
+                </div>
+                <div class="media-body">
+                    <p class="mar-no">Declaración de 40 horas</p>
+                    <small class="text-muted">Imprimir mi declaración académica semestral</small>
+                </div>
+            </a>
+        @endif
+    </div>
+</div>

@@ -17,7 +17,7 @@
     <div class="col-md-6 col-lg-6">
         <div class="panel media pad-all">
             <div class="media-left">
-                <a href="{{route('silabo.create')}}">
+                    <a href="{{route('silabo.create')}}">
 				<span class="icon-wrap icon-wrap-sm icon-bar bg-info">
 					<i class="fa fa-file-pdf-o fa-2x"></i>
 				</span>

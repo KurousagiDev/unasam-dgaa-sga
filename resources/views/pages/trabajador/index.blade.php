@@ -65,7 +65,7 @@
                                     <td>{{utf8_encode($resultado->NombreCompleto)}}</td>
                                     <td>{{$resultado->departamento?$resultado->departamento->nombre:'-No asignado-'}}</td>
                                     <td>
-                                        <a href="{{route('trabajador.edit', $resultado)}}"
+                                        <a href="{{route('trabajador.show', $resultado)}}"
                                            class="btn btn-xs btn-success">Seleccionar</a>
                                     </td>
                                 </tr>

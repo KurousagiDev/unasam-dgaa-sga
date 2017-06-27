@@ -2,7 +2,7 @@
 
 //Route::resource('lugar', 'Maestros\LugarController');
 
-Route::group([], function () {
+Route::group(['middleware' => ['auth:admin']], function () {
 
     Route::resource('cursos', 'Api\Maestros\CursoController');
     Route::resource('cursoprogramado', 'Api\Maestros\CursoProgramadoController');
@@ -17,4 +17,8 @@ Route::group([], function () {
     Route::resource('carga', 'Api\Departamento\CargaController');
     Route::resource('riesgo_academico', 'Api\Escuela\RiesgoAcademicoController');
 
+});
+
+Route::group(['middleware' => ['auth:admin,docente,alumno']], function () {
+    Route::resource('semestres', 'SemestreController');
 });

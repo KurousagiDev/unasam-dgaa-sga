@@ -2,46 +2,16 @@
 {{--Titulo--}}
 {{--Contenido--}}
 @section('content')
-    <div class="fixed-fluid">
+    <div class="fixed-fluid" id="app" data-target="#app">
         <div class="fluid">
             <div class="col-md-4">
-                <div class="panel widget">
-                    <div class="widget-header bg-warning text-center">
-                        <h4 class="mar-no pad-top">{{$trabajador->NombreCompleto}}</h4>
-                        <p class="mar-btm">{{$trabajador->condicion->Descripcion}}</p>
-                    </div>
-                    <div class="widget-body">
-                        <img alt="Profile Picture" class="widget-img img-circle img-border-light" src="/images/av4.png">
-
-                        <div class="list-group bg-trans mar-no">
-                            <a class="list-group-item list-item-sm" href="#">
-                                <span class="label label-primary pull-right">15</span>
-                                Recent Activity
-                            </a>
-                            <a class="list-group-item list-item-sm" href="#">
-                                <span class="label label-success pull-right">100</span>
-                                Following
-                            </a>
-                            <a class="list-group-item list-item-sm" href="#">
-                                <span class="label label-danger pull-right">300</span>
-                                Photos
-                            </a>
-                        </div>
-                    </div>
-                </div>
+                @include('app.trabajador/_show/perfil', ['trabajador' => $trabajador])
             </div>
-            <div class="col-md-6 col-xs-12">
-                <div class="panel panel-bordered-primary">
-                    <div class="panel-heading">
-                        <h3 class="panel-title">Declaración de actividad semestral</h3>
-                    </div>
-                    <div class="panel-body">
-                        <div class="row">
-                            Total de horas: {{$actividad_semestre->sum()}}
-                        </div>
-                        <div class="row" id="grafico_actividad_semestral" style="width: 100%; height:500px"></div>
-                    </div>
-                </div>
+            <div class="col-md-4">
+                @include('app.trabajador/_show/reportes', ['trabajador' => $trabajador])
+            </div>
+            <div class="col-md-4">
+                @include('app.trabajador/_show/procesos', ['trabajador' => $trabajador])
             </div>
             <div class="col-md-6 col-xs-12">
                 <div class="panel panel-bordered-primary">
@@ -104,6 +74,20 @@
                     </div>
                 </div>
             </div>
+            <div class="col-md-6 col-xs-12">
+                <div class="panel panel-bordered-primary">
+                    <div class="panel-heading">
+                        <h3 class="panel-title">Declaración de actividad semestral</h3>
+                    </div>
+                    <div class="panel-body">
+                        <div class="row">
+                            Total de horas: {{$actividad_semestre->sum()}}
+                        </div>
+                        <div class="row" id="grafico_actividad_semestral" style="width: 100%; height:500px"></div>
+                    </div>
+                </div>
+            </div>
+
         </div>
     </div>
 @endsection
@@ -122,6 +106,26 @@
 @endsection
 @section('js')
     <script src="{{asset('js/plugins/echarts/dist/echarts-all-english-v2.js')}}"></script>
+    <script>
+        new Vue({
+            el: "#app",
+            data: {
+                semestres: [],
+                semestre: ''
+            },
+            created: function () {
+                $('#app').niftyOverlay();
+                $('#app').niftyOverlay('show');
+                this.$http.get('/api/semestres').then(function (response) {
+                    this.semestres = response.data.semestres;
+                    this.semestre = response.data.semestre_activo;
+                    $('#app').niftyOverlay('hide');
+                }).catch(function (response) {
+                    $('#app').niftyOverlay('hide');
+                });
+            }
+        });
+    </script>
     <script>
         $('#trabajador_show').attr('class', 'active');
 

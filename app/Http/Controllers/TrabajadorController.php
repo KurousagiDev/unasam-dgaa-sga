@@ -81,9 +81,43 @@ class TrabajadorController extends Controller
      * @param  int $id
      * @return \Illuminate\Http\Response
      */
-    public function show($id)
+    public function show(Trabajador $trabajador)
     {
-        //
+        $cursos = collect(DB::connection('sqlsrv')->select('spIT_CAReporteCarga ?,?,?,?,?,?', array('01', $trabajador->DepartamentoAcademico,
+            config('settings')->semestre, 'C', $trabajador->Trabajador, 'N')))->groupBy('curso');
+
+        $cursos = $this->asignarColores($cursos);
+
+        $actividad_semestre = collect([]);
+
+        if ($trabajador->actividad_semestral(config('settings')->semestre)->first()) {
+            $actividad_semestre = $trabajador->actividad_semestral(config('settings')->semestre)->first()->contenido;
+            $actividad_semestre = collect(json_decode($actividad_semestre));
+
+            $actividad_semestre = $actividad_semestre['actividad']->horas;
+            $actividad_semestre = [
+                ['value' => $actividad_semestre->horas_carga, 'name' => 'Carga'],
+                ['value' => $actividad_semestre->horas_preparacion, 'name' => 'Preparación de clases'],
+                ['value' => $actividad_semestre->horas_tutoria, 'name' => 'Tutoría y consejería'],
+                ['value' => $actividad_semestre->horas_investigacion, 'name' => 'Investigación'],
+                ['value' => $actividad_semestre->horas_proyeccion, 'name' => 'Proyección Social'],
+                ['value' => $actividad_semestre->horas_cargos, 'name' => 'Cargos directivos'],
+                ['value' => $actividad_semestre->horas_autoridades, 'name' => 'Autoridades'],
+                ['value' => $actividad_semestre->horas_comision_permanente, 'name' => 'Comisiones Permanentes'],
+                ['value' => $actividad_semestre->horas_comision_transitorias, 'name' => 'Comisiones Transitorias'],
+                ['value' => $actividad_semestre->horas_capacitacion, 'name' => 'Capacitación'],
+                ['value' => $actividad_semestre->horas_produccion, 'name' => 'Producción Intelectual'],
+                ['value' => $actividad_semestre->horas_registro_digital, 'name' => 'Registro de información digital'],
+                ['value' => $actividad_semestre->horas_elaboracion_digital, 'name' => 'Elaboración de material digital']];
+
+
+            $actividad_semestre = collect(array_filter($actividad_semestre, function($dato){
+                return $dato['value'] != 0;
+            }));
+        }
+
+
+        return view('app.trabajador.show', compact('trabajador', 'cursos', 'actividad_semestre'));
     }
 
     /**
@@ -156,5 +190,19 @@ class TrabajadorController extends Controller
     function destroy($id)
     {
         //
+    }
+
+    /**
+     * @param Trabajador $trabajador
+     * @return static
+     */
+    private function asignarColores($cursos)
+    {
+        $c = 0;
+        foreach ($cursos as $curso) {
+            $c++;
+            $curso->color = DB::connection('sqlsrv')->table('color')->where('color', $c)->first()->descripcion;
+        }
+        return $cursos;
     }
 }

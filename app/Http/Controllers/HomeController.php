@@ -34,6 +34,10 @@ class HomeController extends Controller
             return redirect(route('alumno.show', user()));
         }
 
+        if (guard() == 'docente') {
+            return redirect(route('trabajador.show', user()));
+        }
+
         if (guard() == 'admin') {
             if (user()->esDirectorDepartamento()) {
                 return redirect(route('departamento.show', user()->departamentos->first()));

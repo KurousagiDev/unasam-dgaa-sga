@@ -46,6 +46,10 @@ class Trabajador extends Authenticatable
     }
 
 
+    /*
+     * Retorna la carga de teoría del docente
+     *
+     */
     public function cursoprogramado($semestre = null)
     {
         if ($semestre) {
@@ -116,26 +120,62 @@ class Trabajador extends Authenticatable
         return $this->Trabajador . ' - ' . $this->NombreCompleto;
     }
 
+    /**
+     * Retorna la condicion del docente
+     *
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo
+     */
     public function condicion()
     {
         return $this->belongsTo(Condicion::class, 'Condicion', 'Condicion');
     }
 
+    /**
+     * Retorna el régimen de dedicación del docente
+     *
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo
+     */
     public function dedicacion()
     {
         return $this->belongsTo(Dedicacion::class, 'Dedicacion', 'Dedicacion');
     }
 
+    /**
+     * Retorna la categoría del docente
+     *
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo
+     */
     public function categoria()
     {
         return $this->belongsTo(Categoria::class, 'Categoria', 'Categoria');
     }
 
+    /**
+     * Retorna el cargo administrativo del docente
+     *
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo
+     */
+    public function cargo()
+    {
+        return $this->belongsTo(Cargo::class, 'CargoAdministrativo', 'CargoAdministrativo');
+    }
+
+    /**
+     * Retorna la propuesta de precarga de los docentes
+     *
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany
+     */
     public function propuestasPrecarga()
     {
         return $this->hasMany(PropuestaPreCarga::class, 'trabajador_id', 'Trabajador');
     }
 
+    /*
+     * Retorna los fichas (legajos) docentes.
+     * Opcional: Semestre
+     *
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany
+     */
     public function docente($semestre = null)
     {
         if ($semestre) {
@@ -145,6 +185,13 @@ class Trabajador extends Authenticatable
         return $this->hasMany(Docente::class, 'trabajador', 'Trabajador');
     }
 
+    /*
+     * Retorna las declaraciones de actividad semestral (40 horas) de los docentes.
+     * Opcional: Semestre
+     *
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany
+     *
+     */
     public function actividad_semestral($semestre = null)
     {
         if ($semestre) {
@@ -154,6 +201,13 @@ class Trabajador extends Authenticatable
         return $this->hasMany(ActividadSemestral::class, 'trabajador_id', 'Trabajador');
     }
 
+    /**
+     * Scope. Solo docentes con cursos de teoria
+     *
+     * @param $query
+     * @param $semestre
+     * @return mixed
+     */
     public function scopeConCarga($query, $semestre)
     {
         return $query->join('CursoProgramado', function ($join) {
