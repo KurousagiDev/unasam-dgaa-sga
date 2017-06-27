@@ -10,7 +10,7 @@ use App\Semestre;
 use App\Trabajador;
 use DB;
 use PDF;
-use Illuminate\Http\Request;
+use App\Http\Requests\TrabajadorRequest as Request;
 
 use App\Http\Requests;
 use App\Http\Controllers\Controller;
