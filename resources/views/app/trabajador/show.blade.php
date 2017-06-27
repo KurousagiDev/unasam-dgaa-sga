@@ -17,7 +17,7 @@
                 <div class="panel panel-bordered-primary">
                     <div class="panel-heading">
                         <h3 class="panel-title">Mi carga académica</h3>
-                        <input type="hidden" id="actividad_semestre" value="{{$actividad_semestre}}">
+                        <input type="hidden" id="actividad_semestre" value="{!! $actividad_semestre !!}">
                     </div>
                     <div class="panel-body">
                         @if(!is_null($cursos))
