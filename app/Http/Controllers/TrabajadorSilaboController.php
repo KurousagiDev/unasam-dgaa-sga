@@ -6,7 +6,7 @@ use App\CursoProgramado;
 use App\Escuela;
 use App\Silabo;
 use App\Trabajador;
-use Illuminate\Http\Request;
+use App\Http\Requests\TrabajadorRequest as Request;
 
 use App\Http\Requests;
 use Illuminate\Support\Facades\Storage;
@@ -64,7 +64,7 @@ class TrabajadorSilaboController extends Controller
      *
      * @return \Illuminate\Http\Response
      */
-    public function create(Trabajador $trabajador)
+    public function create(Request $request, Trabajador $trabajador)
     {
 
         //return;
@@ -194,7 +194,7 @@ class TrabajadorSilaboController extends Controller
      * @param  Silabo $silabo
      * @return \Illuminate\Http\Response
      */
-    public function destroy(Requests\TrabajadorRequest $request, Trabajador $trabajador, $silabo)
+    public function destroy(Request $request, Trabajador $trabajador, $silabo)
     {
 
         $semestre = $request->has('semestre') ? $request->get('semestre') : config('settings.semestre');

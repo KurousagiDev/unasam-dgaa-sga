@@ -8,7 +8,7 @@ use App\Nota;
 use App\Rendimiento;
 use App\Trabajador;
 use Carbon\Carbon;
-use Illuminate\Http\Request;
+use App\Http\Requests\TrabajadorRequest as Request;
 
 use App\Http\Requests;
 
@@ -56,7 +56,7 @@ class TrabajadorFormulaController extends Controller
      *
      * @return \Illuminate\Http\Response
      */
-    public function create(Trabajador $trabajador)
+    public function create(Trabajador $trabajador, Request $request)
     {
         $cursos = $trabajador->cursoprogramado(config('settings')->semestre)->get();
         $semestres = $trabajador->cursoprogramado()->select('Semestre')->orderBy('Semestre', 'desc')->distinct()->get()->lists('Semestre');
@@ -171,7 +171,7 @@ class TrabajadorFormulaController extends Controller
      * @param  int $id
      * @return \Illuminate\Http\Response
      */
-    public function edit($id)
+    public function edit($id, Request $request)
     {
         $curso = CursoProgramado::findOrFail($id);
         if(guard()=='docente'){
@@ -296,7 +296,7 @@ class TrabajadorFormulaController extends Controller
      * @param  Formula $formula
      * @return \Illuminate\Http\Response
      */
-    public function destroy(Formula $formula)
+    public function destroy(Formula $formula, Request $request)
     {
         $formula->delete();
         return response([
