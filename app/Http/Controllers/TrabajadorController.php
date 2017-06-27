@@ -96,27 +96,23 @@ class TrabajadorController extends Controller
             $actividad_semestre = $actividad_semestre['actividad']->horas;
             $actividad_semestre = [
                 ['value' => $actividad_semestre->horas_carga, 'name' => 'Carga'],
-                ['value' => $actividad_semestre->horas_preparacion, 'name' => 'Preparacion de clases'],
-                ['value' => $actividad_semestre->horas_tutoria, 'name' => 'Tutoria y consejeria'],
-                ['value' => $actividad_semestre->horas_investigacion, 'name' => 'Investigacion'],
-                ['value' => $actividad_semestre->horas_proyeccion, 'name' => 'Proyeccion Social'],
+                ['value' => $actividad_semestre->horas_preparacion, 'name' => 'Preparación de clases'],
+                ['value' => $actividad_semestre->horas_tutoria, 'name' => 'Tutoría y consejería'],
+                ['value' => $actividad_semestre->horas_investigacion, 'name' => 'Investigación'],
+                ['value' => $actividad_semestre->horas_proyeccion, 'name' => 'Proyección Social'],
                 ['value' => $actividad_semestre->horas_cargos, 'name' => 'Cargos directivos'],
                 ['value' => $actividad_semestre->horas_autoridades, 'name' => 'Autoridades'],
                 ['value' => $actividad_semestre->horas_comision_permanente, 'name' => 'Comisiones Permanentes'],
                 ['value' => $actividad_semestre->horas_comision_transitorias, 'name' => 'Comisiones Transitorias'],
-                ['value' => $actividad_semestre->horas_capacitacion, 'name' => 'Capacitacion'],
-                ['value' => $actividad_semestre->horas_produccion, 'name' => 'Produccion Intelectual'],
-                ['value' => $actividad_semestre->horas_registro_digital, 'name' => 'Registro de informacion digital'],
-                ['value' => $actividad_semestre->horas_elaboracion_digital, 'name' => 'Elaboracion de material digital']];
+                ['value' => $actividad_semestre->horas_capacitacion, 'name' => 'Capacitación'],
+                ['value' => $actividad_semestre->horas_produccion, 'name' => 'Producción Intelectual'],
+                ['value' => $actividad_semestre->horas_registro_digital, 'name' => 'Registro de información digital'],
+                ['value' => $actividad_semestre->horas_elaboracion_digital, 'name' => 'Elaboración de material digital']];
 
-
-            $actividad_semestre = collect(array_filter($actividad_semestre, function($dato){
-                return $dato['value'] != 0;
-            }));
         }
-        $titulos = collect(['Carga', 'Preparacion de clases', 'Tutoria y consejeria', 'Investigacion',
-            'Proyeccion Social', 'Cargos directivos', 'Autoridades', 'Comisiones Permanentes', 'Comisiones Transitorias',
-            'Produccion Intelectual', 'Capacitacion', 'Registro de informacion digital', 'Elaboracion de material digital']);
+        $titulos = collect(['Carga', 'Preparación de clases', 'Tutoría y consejería', 'Investigación',
+            'Proyección Social', 'Cargos directivos', 'Autoridades', 'Comisiones Permanentes', 'Comisiones Transitorias',
+            'Producción Intelectual', 'Capacitación', 'Registro de información digital', 'Elaboración de material digital']);
 
         return view('app.trabajador.show', compact('trabajador', 'cursos', 'actividad_semestre','titulos'));
     }
