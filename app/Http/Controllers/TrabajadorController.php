@@ -96,7 +96,7 @@ class TrabajadorController extends Controller
             $actividad_semestre = $actividad_semestre['actividad']->horas;
             $actividad_semestre = [
                 ['value' => $actividad_semestre->horas_carga, 'name' => 'Carga'],
-                ['value' => $actividad_semestre->horas_preparacion, 'name' => 'Preparación de clases'],
+                ['value' => $actividad_semestre->horas_preparacion, 'name' => 'Preparacion de clases'],
                 ['value' => $actividad_semestre->horas_tutoria, 'name' => 'Tutoria y consejeria'],
                 ['value' => $actividad_semestre->horas_investigacion, 'name' => 'Investigacion'],
                 ['value' => $actividad_semestre->horas_proyeccion, 'name' => 'Proyeccion Social'],
