@@ -83,4 +83,9 @@ class ReporteController extends Controller
             ->setPaper('b4')
             ->stream('Ficha de análisis académico integral, estudiantes de 4ta matrícula desaprobada.pdf');
     }
+
+    public function indicadores()
+    {
+        return view('app.escuela.indicadores.index');
+    }
 }

@@ -21,4 +21,5 @@ Route::group(['middleware' => ['auth:admin']], function () {
 
 Route::group(['middleware' => ['auth:admin,docente,alumno']], function () {
     Route::resource('semestres', 'SemestreController');
+    Route::resource('escuelas', 'Api\Escuela\EscuelaController');
 });
