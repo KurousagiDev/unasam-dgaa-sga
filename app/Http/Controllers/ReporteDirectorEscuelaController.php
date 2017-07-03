@@ -62,6 +62,7 @@ class ReporteDirectorEscuelaController extends Controller
         $alternativas_curso->map(function ($curso) {
             $curso->docente = utf8_encode($curso->docente);
             $curso->nombre_curso = utf8_encode($curso->nombre_curso);
+            $curso->escuela = utf8_encode($curso->escuela);
 
             return $curso;
         });
@@ -71,6 +72,7 @@ class ReporteDirectorEscuelaController extends Controller
         $alternativas_docente->map(function ($curso) {
             $curso->docente = utf8_encode($curso->docente);
             $curso->nombre_curso = utf8_encode($curso->nombre_curso);
+            $curso->escuela = utf8_encode($curso->escuela);
 
             return $curso;
         });
