@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Alumno;
 use App\CursoProgramado;
 use App\Formula;
+use App\Http\Requests\MatriculaRequest;
 use App\Nota;
 use App\Rendimiento;
 use App\Semestre;
@@ -21,7 +22,7 @@ class AlumnoNotaController extends Controller
      *
      * @return \Illuminate\Http\Response
      */
-    public function index(Alumno $alumno)
+    public function index(MatriculaRequest $request, Alumno $alumno)
     {
         $semestres = $alumno->rendimientosSinCurricula()->where('TipoAprobado', 'M')
             ->select('Semestre', 'Escuela', 'Curricula', 'Curso', 'Seccion', 'Grupo')->orderBy('Semestre', 'ASC')
@@ -58,7 +59,7 @@ class AlumnoNotaController extends Controller
      * @param  int $id
      * @return \Illuminate\Http\Response
      */
-    public function show(Alumno $alumno, $semestre)
+    public function show(MatriculaRequest $request, Alumno $alumno, $semestre)
     {
         $semestre = Semestre::findOrFail($semestre);
 

@@ -21,6 +21,32 @@
                     @include('app.alumno._show.estado', ['alumno' => $alumno])
                     --}}
                     {{--Cursos matrículados--}}
+                    <div class="panel">
+                        <div class="panel-body">
+                            <h2 class="text-main">CLASES DE REFORZAMIENTO ACADEMICO – 2017-I <br>
+                                <small> FECHA DE INICIO 05 DE JULIO DEL PRESENTE AÑO</small>
+                            </h2>
+                            <hr>
+                            <h4>
+                                SE COMUNICA A TODOS LOS ESTUDIANTES QUE SE ENCUENTRAN EN RIESGO ACADEMICO,
+                                CORRESPONDIENTE AL SEMESTRE 2017-I; APERSONARSE A LA JEFATURA DE LA UNIDAD DE SALUD
+                                Y PSICOPEDAGOGIA (Mag. Bibiana Flores) Y AL SERVICIO DE PSICOLOGIA (Lic. Meryjhin
+                                Depaz) DE LA DIRECCION DE BIENESTAR UNIVERSITARIO - CIUDAD UNIVERSITARIA -
+                                SHANCAYAN.
+
+                                A FIN DE REALIZAR SU INSCRIPCION, EN EL HORARIO DE OFICINA de 8:00 a.m. a 1:00 p.m.
+                                y de 2:00 p.m. a 4:00 p.m.
+                                PARA ASISTIR A LAS CLASES DE REFORZAMIENTO ACADEMICO, DURANTE EL PRESENTE SEMESTRE
+                                ACADEMICO.
+                            </h4>
+                            <hr>
+                            <p class=text-right>
+                                DBU / USYP
+                            </p>
+                            <hr>
+                            <a href="/reforzamiento/2017-1/horario/1" class="btn btn-primary btn-block">Ver horarios y más detalles</a>
+                        </div>
+                    </div>
                     @include('app.alumno._show.cursos', ['alumno' => $alumno])
                     @include('app.alumno._show.dnis', ['alumno' => $alumno])
                 </div>

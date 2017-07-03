@@ -104,8 +104,8 @@
         <i class="arrow"></i>
     </a>
     <ul class="collapse">
-        {{--Plan Curricular--}}
-        @include('layout.sidebar._sidebar_item', ['id' => 'departamento_index', 'url' => route('facultad.index'), 'text' => 'Índice', 'is_title' => false])
+        {{--Encuesta Académica--}}
+        @include('layout.sidebar._sidebar_item', ['id' => 'encuesta_academica_index', 'url' => route('departamento.encuesta_academica.index', user()->departamentos()->first()), 'text' => 'Resultados encuesta 2017-1', 'is_title' => false])
     </ul>
 </li>
 

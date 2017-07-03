@@ -43,7 +43,7 @@
             </div>
         </a>
         {{--Actividad semestral--}}
-        <a href="{{route('trabajador.actividad_semestral.create', user())}}"
+        <a href="{{route('trabajador.actividad_semestral.create', $trabajador->Trabajador)}}"
            class="list-group-item" target="_blank">
             <div class="media-left pos-rel">
                 <div class="icon-wrap icon-wrap-sm icon-circle bg-danger">

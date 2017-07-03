@@ -5,8 +5,8 @@ namespace App\Http\Controllers;
 use App\CursoProgramado;
 use App\Trabajador;
 use DB;
+use App\Http\Requests\TrabajadorRequest as Request;
 use Carbon\Carbon;
-use Illuminate\Http\Request;
 
 use App\Http\Requests;
 
@@ -15,6 +15,7 @@ class TrabajadorController extends Controller
     /**
      * Display a listing of the resource.
      *
+     * @param Request $request
      * @return \Illuminate\Http\Response
      */
     public function index(Request $request)
@@ -42,7 +43,6 @@ class TrabajadorController extends Controller
                 $resultados = $resultados->whereInLoose('Trabajador', $cursos_programados->toArray());
             }
 
-            //  dd($resultados);
             $time = array_get(DB::getQueryLog(), '0.time');
             DB::disableQueryLog();
             $time = number_format(($time / 1000), 2);
@@ -81,7 +81,7 @@ class TrabajadorController extends Controller
      * @param  int $id
      * @return \Illuminate\Http\Response
      */
-    public function show(Trabajador $trabajador)
+    public function show(Request $request, Trabajador $trabajador)
     {
         $cursos = collect(DB::connection('sqlsrv')->select('spIT_CAReporteCarga ?,?,?,?,?,?', array('01', $trabajador->DepartamentoAcademico,
             config('settings')->semestre, 'C', $trabajador->Trabajador, 'N')))->groupBy('curso');
@@ -95,7 +95,7 @@ class TrabajadorController extends Controller
             $actividad_semestre = collect(json_decode($actividad_semestre));
 
             $actividad_semestre = $actividad_semestre['actividad']->horas;
-            $actividad_semestre = [
+            $actividad_semestre = collect([
                 ['value' => $actividad_semestre->horas_carga, 'name' => 'Carga'],
                 ['value' => $actividad_semestre->horas_preparacion, 'name' => 'Preparación de clases'],
                 ['value' => $actividad_semestre->horas_tutoria, 'name' => 'Tutoría y consejería'],
@@ -108,16 +108,14 @@ class TrabajadorController extends Controller
                 ['value' => $actividad_semestre->horas_capacitacion, 'name' => 'Capacitación'],
                 ['value' => $actividad_semestre->horas_produccion, 'name' => 'Producción Intelectual'],
                 ['value' => $actividad_semestre->horas_registro_digital, 'name' => 'Registro de información digital'],
-                ['value' => $actividad_semestre->horas_elaboracion_digital, 'name' => 'Elaboración de material digital']];
-
-
-            $actividad_semestre = collect(array_filter($actividad_semestre, function($dato){
-                return $dato['value'] != 0;
-            }));
+                ['value' => $actividad_semestre->horas_elaboracion_digital, 'name' => 'Elaboración de material digital']]);
         }
 
+        $titulos = collect(['Carga', 'Preparación de clases', 'Tutoría y consejería', 'Investigación',
+            'Proyección Social', 'Cargos directivos', 'Autoridades', 'Comisiones Permanentes', 'Comisiones Transitorias',
+            'Producción Intelectual', 'Capacitación', 'Registro de información digital', 'Elaboración de material digital']);
 
-        return view('app.trabajador.show', compact('trabajador', 'cursos', 'actividad_semestre'));
+        return view('app.trabajador.show', compact('trabajador', 'cursos', 'actividad_semestre','titulos'));
     }
 
     /**
@@ -126,7 +124,7 @@ class TrabajadorController extends Controller
      * @param  Trabajador $trabajador
      * @return \Illuminate\Http\Response
      */
-    public function edit(Trabajador $trabajador)
+    public function edit(Request $request, Trabajador $trabajador)
     {
         $trabajador->Direccion = utf8_encode($trabajador->Direccion);
         $trabajador->ApellidoPaterno = utf8_encode($trabajador->ApellidoPaterno);

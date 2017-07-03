@@ -29,8 +29,8 @@ class AlumnoController extends Controller
         if (guard() == 'admin') {
             $this->middleware('auth:admin');
         } else {
-            $this->middleware('auth:admin', ['only' => ['index', 'create', 'store', 'destroy', 'reportesIndex']]);
-            $this->middleware('auth:alumno', ['only' => ['edit', 'update', 'rci', 'uploadPhoto']]);
+            $this->middleware('auth:admin', ['only' => ['index', 'create', 'store', 'destroy']]);
+            $this->middleware('auth:alumno', ['only' => ['edit', 'update', 'rci', 'uploadPhoto','reportesIndex']]);
         }
     }
 
@@ -151,17 +151,19 @@ class AlumnoController extends Controller
         if (user()->cannot('manage', [$alumno, guard()])) {
             abort(403);
         }
-
-        $this->validate($request, [
-            'Dni' => 'required|digits:8',
-            'Direccion' => 'required',
-            'FechaNacimiento' => 'required',
-            'Email' => 'required|email',
-            'Telefono' => 'required|digits:9'
-        ]);
-
         $datos = $request->all();
-        $datos['Direccion'] = utf8_decode($datos['Direccion']);
+        if (!$request->has('pago')) {
+            $this->validate($request, [
+                'Dni' => 'required|digits:8',
+                'Direccion' => 'required',
+                'FechaNacimiento' => 'required',
+                'Email' => 'required|email',
+                'Telefono' => 'required|digits:9'
+            ]);
+
+
+            $datos['Direccion'] = utf8_decode($datos['Direccion']);
+        }
 
         $alumno->update($datos);
 

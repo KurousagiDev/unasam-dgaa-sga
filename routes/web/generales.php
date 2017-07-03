@@ -47,5 +47,17 @@ Route::get('/landing', function () {
 Route::group(['middleware' => ['auth:admin,docente,alumno']], function () {
     Route::resource('encuesta', 'EncuestaDocenteController');
     Route::resource('escuela.horario', 'HorarioController');
+    Route::resource('reforzamiento.horario', 'Web\Reforzamiento\HorarioController');
 });
+
 Route::resource('escuela.plancurricular', 'PlanCurricularController');
+
+
+
+Route::group(['middleware' => ['web']], function () {
+
+    // Route::resource('posts', 'PostsController');
+    Route::get('departamento', 'UbigeoController@departamento');
+    Route::get('provincia/{departamento}', 'UbigeoController@provincia');
+    Route::get('distrito/{provincia}', 'UbigeoController@distrito');
+});
