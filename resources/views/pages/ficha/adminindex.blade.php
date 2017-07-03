@@ -47,6 +47,7 @@
                                 <th>Clase</th>
                                 <th>Total</th>
                                 <th>Registrado en</th>
+                                <th>Control</th>
                             </tr>
                             </thead>
                             <tbody>
