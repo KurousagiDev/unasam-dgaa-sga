@@ -31,27 +31,38 @@
                                </div>--}}
                         </div>
                     </div>
-                    <div class="row">
+                    <div class="row table-responsive">
                         <table class="table table-bordered table-hover" id="fichas_table">
                             <thead>
                             <tr>
                                 <th>Código</th>
                                 <th>Alumno</th>
-                                <th>Observaciones</th>
-                                <th>Semestre</th>
-                                <th>Estado</th>
-                                <th>Fecha de registro</th>
-                                <th>Control</th>
+                                <th>Procedencia</th>
+                                <th>Carga familiar</th>
+                                <th>Situación orfandad</th>
+                                <th>Situación económica</th>
+                                <th>Dependencia familiar</th>
+                                <th>Dependencia familiar</th>
+                                <th>Pensión</th>
+                                <th>Situación vivienda</th>
+                                <th>Clase</th>
+                                <th>Total</th>
                             </tr>
                             </thead>
                             <tbody>
                             @foreach($fichas as $ficha)
                                 <tr>
-                                    <td>{{$ficha->alumno->id}}</td>
-                                    <td>{{$ficha->alumno->NombreCompleto}}</td>
-                                    <td>{{$ficha->observaciones}}</td>
-                                    <td>{{$ficha->semestre}}</td>
-                                    <td>{{$ficha->estado}}</td>
+                                    <td>{{$ficha->alumno?$ficha->alumno->id:'--'}}</td>
+                                    <td>{{$ficha->alumno?$ficha->alumno->NombreCompleto:'--'}}</td>
+                                    <td>{{$ficha->resumen['procedencia']}}</td>
+                                    <td>{{$ficha->resumen['carga']}}</td>
+                                    <td>{{$ficha->resumen['orfandad']}}</td>
+                                    <td>{{$ficha->resumen['economica']}}</td>
+                                    <td>{{$ficha->resumen['dependencia']}}</td>
+                                    <td>{{$ficha->resumen['pension']}}</td>
+                                    <td>{{$ficha->resumen['vivienda']}}</td>
+                                    <td>{{$ficha->clase}}</td>
+                                    <td>{{$ficha->total}}</td>
                                     <td>{{$ficha->created_at}}</td>
                                     <td>
                                         <a href="{{route('alumno.ficha.show',[$ficha->alumno, $ficha] )}}"
@@ -71,11 +82,8 @@
 @endsection
 {{--Custom Imports--}}
 @section('css')
-    <link rel="stylesheet" href="{{asset('css/plugins/datatables.css')}}">
 @endsection
 @section('js')
-    <script src="{{asset('js/plugins/datatables.js')}}"></script>
-    {{-- <script src="{{elixir('js/ficha_admin.js')}}"></script> --}}
     <script>
         $('#fichas_table').DataTable();
     </script>

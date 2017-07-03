@@ -2,7 +2,10 @@
 
 namespace App\Http\Controllers;
 
+use App\Alumno;
 use App\Ficha;
+use App\Http\Traits\Bienestar\CalculaFichaSocioeconomica;
+use DB;
 use App\Modalidad;
 use Illuminate\Http\Request;
 
@@ -10,6 +13,7 @@ use App\Http\Requests;
 
 class FichaSocioeconomicaController extends Controller
 {
+    use CalculaFichaSocioeconomica;
 
     public function __construct()
     {
@@ -31,7 +35,56 @@ class FichaSocioeconomicaController extends Controller
                 'fichas' => Ficha::with('alumno')->where('semestre', $request->get('semestre'))->take(2)
             ], 200);
         }
-        return view('pages.ficha.adminindex')->withFichas(Ficha::all());
+        $fichas = Ficha::where('semestre', '2017-1')->get();
+
+        $fichas->map(function ($ficha) {
+            $resumen = [
+                'procedencia' => $this->puntajeProcedencia($ficha),
+                'carga' => $this->puntajeCargaFamiliar($ficha),
+                'orfandad' => $this->puntajeOrfandad($ficha),
+                'economica' => $this->puntajeSituacionEconomica($ficha),
+                'dependencia' => $this->puntajeDependenciaEconomica($ficha),
+                'pension' => $this->puntajePension($ficha),
+                'vivienda' => $this->puntajeVivienda($ficha),
+            ];
+            $clase = '?';
+            $total = '--';
+            $alumno = Alumno::find($ficha->alumno_id);
+            if ($alumno) {
+                if ($alumno->esCachimbo()) {
+                    $clase = $this->obtenerClase(array_sum(array_flatten($resumen)), $alumno);
+                    $total = array_sum(array_flatten($resumen));
+                } else {
+                    $semestreAnterior = DB::connection('sqlsrv')->select("SELECT DISTINCT TOP 1 Semestre
+FROM Rendimiento WHERE Semestre < ? AND Alumno = ? AND Curricula = ? AND Escuela = ? ORDER BY Semestre DESC",
+                        [config('settings')->semestre, $alumno->id, $alumno->Curricula, $alumno->Escuela]);
+
+                    $semestreAnterior = isset($semestreAnterior[0]->Semestre) ? $semestreAnterior[0]->Semestre : config('settings')->semestre;
+
+                    $creditosMatriculados = DB::connection('sqlsrv')->select("SELECT SUM(C.Numerocreditos) AS 'suma'
+FROM Rendimiento R INNER JOIN Curso C ON R.Curso = C.Curso AND R.Escuela = C.Escuela AND R.Curricula = C.Curricula
+WHERE R.Semestre = ? AND R.Alumno = ?
+AND R.Escuela = ? AND R.Curricula = ? AND R.Promedio >= ?", [config('settings')->semestre, $alumno->id, $alumno->Escuela, $alumno->Curricula, 0]);
+
+                    $creditosAprobadosAnterior = DB::connection('sqlsrv')->select("SELECT SUM(C.Numerocreditos) AS 'suma'
+FROM Rendimiento R INNER JOIN Curso C ON R.Curso = C.Curso AND R.Escuela = C.Escuela AND R.Curricula = C.Curricula
+WHERE R.Semestre = ? AND R.Alumno = ?
+AND R.Escuela = ? AND R.Curricula = ? AND R.Promedio >= ?", [$semestreAnterior, $alumno->id, $alumno->Escuela, $alumno->Curricula, 11]);
+
+                    $matriculados1 = isset($creditosMatriculados[0]->suma) ? $creditosMatriculados[0]->suma : 0;
+                    $aprobados1 = isset($creditosAprobadosAnterior[0]->suma) ? $creditosAprobadosAnterior[0]->suma : 0;
+
+                    $matriculados = $this->puntajeMatriculados($matriculados1);
+                    $aprobados = $this->puntajeAprobados($aprobados1);
+                    $clase = $this->obtenerClase(array_sum(array_flatten($resumen)) + $matriculados + $aprobados, $alumno);
+                    $total = array_sum(array_flatten($resumen)) + $matriculados + $aprobados;
+                }
+            }
+            $ficha->resumen = $resumen;
+            $ficha->clase = $clase;
+            $ficha->total = $total;
+        });
+        return view('pages.ficha.adminindex')->withFichas($fichas);
     }
 
     /**
