@@ -42,11 +42,11 @@
                                 <th>Situación orfandad</th>
                                 <th>Situación económica</th>
                                 <th>Dependencia familiar</th>
-                                <th>Dependencia familiar</th>
                                 <th>Pensión</th>
                                 <th>Situación vivienda</th>
                                 <th>Clase</th>
                                 <th>Total</th>
+                                <th>Registrado en</th>
                             </tr>
                             </thead>
                             <tbody>
@@ -85,6 +85,8 @@
 @endsection
 @section('js')
     <script>
-        $('#fichas_table').DataTable();
+        $(document).ready(function(){
+            $('#fichas_table').DataTable();
+        });
     </script>
 @endsection
