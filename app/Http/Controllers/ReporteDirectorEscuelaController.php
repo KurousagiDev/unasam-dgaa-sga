@@ -62,6 +62,8 @@ class ReporteDirectorEscuelaController extends Controller
         $alternativas_curso->map(function ($curso) {
             $curso->docente = utf8_encode($curso->docente);
             $curso->nombre_curso = utf8_encode($curso->nombre_curso);
+
+            return $curso;
         });
 
         $alternativas_docente = collect(DB::connection('sqlsrv')->select('EXEC kw_alumnos_mismo_alternativas_docente ?', [$escuela->getId()]));
@@ -69,6 +71,8 @@ class ReporteDirectorEscuelaController extends Controller
         $alternativas_docente->map(function ($curso) {
             $curso->docente = utf8_encode($curso->docente);
             $curso->nombre_curso = utf8_encode($curso->nombre_curso);
+
+            return $curso;
         });
         $escuelas = user()->escuelas()->orderBy('Nombre', 'Asc')->get();
         return view('pages.director_escuela.alternativas_mismodocente.create',
