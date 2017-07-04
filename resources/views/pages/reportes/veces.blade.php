@@ -86,7 +86,7 @@
                             </tr>
                             </thead>
                             <tbody>
-                            <tr v-for="(alumno, index) in alumnos  | orderBy 'nombres'">
+                            <tr v-for="(index, alumno) in alumnos  | orderBy 'nombres'">
                                 <td>@{{ index }}</td>
                                 <td>@{{ alumno.alumno }}</td>
                                 <td>@{{ alumno.nombres }}</td>
