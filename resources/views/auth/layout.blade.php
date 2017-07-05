@@ -3,7 +3,7 @@
 <html class="no-js" lang="">
 <head>
     <meta charset="utf-8">
-    <title>Licenciamiento UNASAM</title>
+    <title>SGA UNASAM</title>
     <meta name="description" content="">
     <meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1, maximum-scale=1">
     <link rel="stylesheet" href="{{asset('css/login_layout.css')}}">
