@@ -31,10 +31,6 @@ class CrudGeneratorServiceProvider extends ServiceProvider
         $this->publishes([
             __DIR__ . '/stubs/' => base_path('resources/crud-generator/'),
         ]);
-
-        $this->publishes([
-            __DIR__ . '/../publish/components/' => base_path('resources/assets/js/components/util/'),
-        ]);
     }
 
     /**
@@ -50,8 +46,7 @@ class CrudGeneratorServiceProvider extends ServiceProvider
             'Appzcoder\CrudGenerator\Commands\CrudModelCommand',
             'Appzcoder\CrudGenerator\Commands\CrudMigrationCommand',
             'Appzcoder\CrudGenerator\Commands\CrudViewCommand',
-            'Appzcoder\CrudGenerator\Commands\CrudLangCommand',
-            'Appzcoder\CrudGenerator\Commands\CrudScriptCommand'
+            'Appzcoder\CrudGenerator\Commands\CrudLangCommand'
         );
     }
 }

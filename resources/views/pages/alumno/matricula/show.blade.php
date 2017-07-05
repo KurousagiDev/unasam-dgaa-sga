@@ -111,5 +111,10 @@
                 </tfoot>
             </table>
         </div>
+        <div class="row">
+            <div class="col-xs-4 pull-right text-right">
+                <img src="data:image/png;base64, {!! base64_encode(QrCode::errorCorrection('H')->format('png')->merge('/public/images/logo.png',.3)->size(100)->generate(route('alumno.matricula.show', [$alumno, config('settings')->semestre]))) !!}" alt="">
+            </div>
+        </div>
     </div>
 @endsection

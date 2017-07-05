@@ -22,8 +22,8 @@
                     <form action="{{route('alumno.photo.store', $alumno)}}" method="POST" enctype="multipart/form-data">
                         {{csrf_field()}}
                         <div class="row">
-                            <img src="/res/fotos/{{user()->alumno}}.jpg"
-                                 onerror="{{'this.src="'.asset("images/av".(user()->Varon?'1':'6').".png".'"')}}"
+                            <img src="/res/fotos/{{$alumno->alumno}}.jpg"
+                                 onerror="{{'this.src="'.asset("images/av".($alumno->Varon?'1':'6').".png".'"')}}"
                                  class="ui-draggable" id="image" width="240" height="280">
                         </div>
                         <input type="file" id="imgInp" class="btn" name="foto">
