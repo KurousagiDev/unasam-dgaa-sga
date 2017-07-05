@@ -76,6 +76,7 @@
                         <table class="table table-bordered table-striped table-condensed" v-if="alumnos.length > 0">
                             <thead>
                             <tr>
+                                <th width="5%">N°</th>
                                 <th>Código del alumno</th>
                                 <th>Apellidos y Nombres</th>
                                 <th>Código del curso</th>
@@ -85,7 +86,8 @@
                             </tr>
                             </thead>
                             <tbody>
-                            <tr v-for="alumno in alumnos  | orderBy 'nombres'">
+                            <tr v-for="(index, alumno) in alumnos  | orderBy 'nombres'">
+                                <td>@{{ index }}</td>
                                 <td>@{{ alumno.alumno }}</td>
                                 <td>@{{ alumno.nombres }}</td>
                                 <td>@{{ alumno.codigo_curso }}</td>

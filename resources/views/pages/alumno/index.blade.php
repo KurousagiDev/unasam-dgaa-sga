@@ -14,7 +14,8 @@
                         <input type="checkbox" name="a" class="form-control" checked value="true">
                     </label>
 				</span>
-                <input type="text" name="q" class="form-control input-lg" placeholder="Buscar..." minlength="4"  value="{{$criterio}}">
+                <input type="text" name="q" class="form-control input-lg" placeholder="Buscar..." minlength="4"
+                       value="{{$criterio}}">
             <span class="input-group-btn">
 			<button type="submit" class="btn btn-primary btn-lg btn-labeled fa fa-search" type="button">Buscar</button>
 			</span>
@@ -64,8 +65,10 @@
                                     <td>{{$resultado->escuela->nombre}}</td>
                                     <td>{{$resultado->Activo?'Sí':'No'}}</td>
                                     <td>
-                                        <a href="{{route('alumno.matricula.create', [$resultado->alumno])}}"
-                                           class="btn btn-xs btn-success">Matrícula</a>
+                                        @unless(user()->esPersonalBienestar())
+                                            <a href="{{route('alumno.matricula.create', [$resultado->alumno])}}"
+                                               class="btn btn-xs btn-success">Matrícula</a>
+                                        @endunless
                                         <a href="{{route('alumno.reportes', [$resultado->alumno])}}"
                                            class="btn btn-xs btn-mint">Reportes</a>
                                     </td>

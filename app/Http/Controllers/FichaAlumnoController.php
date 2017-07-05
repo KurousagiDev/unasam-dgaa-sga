@@ -10,7 +10,7 @@ use App\Distrito;
 use App\Ficha;
 use App\Http\Requests\StoreFichaRequest;
 use App\Modalidad;
-use App\Rendimiento;
+use App\Http\Traits\Bienestar\CalculaFichaSocioeconomica;
 use DB;
 use PDF;
 use App\SituacionEconomica;
@@ -23,6 +23,7 @@ use App\Http\Requests;
 
 class FichaAlumnoController extends Controller
 {
+    use CalculaFichaSocioeconomica;
 
     public function __construct()
     {
@@ -34,6 +35,7 @@ class FichaAlumnoController extends Controller
         if (user()->cannot('manage', [$alumno, guard()])) {
             abort(403);
         }
+
         return view('pages.ficha.index')->withFichas($alumno->fichas)->withAlumno($alumno);
     }
 
@@ -139,7 +141,7 @@ AND R.Escuela = ? AND R.Curricula = ? AND R.Promedio >= ?", [$semestreAnterior, 
         $ficha = $alumno->fichas()->save(new Ficha([
             'datos_socioenomonicos_id' => $datos_socioeconomicos->id, 'situacion_economica_id' => $situacion_economica->id,
             'situacion_salud_id' => $situacion_salud->id, 'situacion_vivienda_id' => $situacion_vivienda->id,
-            'observaciones' => $request->get('ficha')?$request->get('ficha')['observaciones']:'', 'situacion_orfandad' => $request->get('situacion_orfandad'),
+            'observaciones' => $request->get('ficha') ? $request->get('ficha')['observaciones'] : '', 'situacion_orfandad' => $request->get('situacion_orfandad'),
             'semestre' => config('settings')->semestre
         ]));
 
@@ -162,175 +164,5 @@ AND R.Escuela = ? AND R.Curricula = ? AND R.Promedio >= ?", [$semestreAnterior, 
         $ficha->salud_familiar()->insert($salud_familiar);
     }
 
-    private function puntajeProcedencia(Ficha $ficha)
-    {
-        if ($ficha->datos_generales->distrito_id == 19) {
-            return 14;
-        }
-        if ($ficha->datos_generales->departamento_id != 2) {
-            return 16;
-        }
-        if ($ficha->datos_generales->distrito->tipo == 'Lejano') {
-            return 20;
-        }
-
-        return 18;
-
-    }
-
-    private function puntajeCargaFamiliar(Ficha $ficha)
-    {
-        $hermanos = $ficha->datos_generales->hermanos_dependientes;
-
-        if ($hermanos >= 5) {
-            return 20;
-        }
-        if ($hermanos >= 3) {
-            return 18;
-        }
-        return 16;
-
-    }
-
-    private function puntajeOrfandad(Ficha $ficha)
-    {
-        switch ($ficha->situacion_orfandad) {
-            case 1:
-                return 20;
-                break;
-            case 2:
-                return 18;
-                break;
-            case 3:
-                return 16;
-                break;
-            case 4:
-                return 14;
-                break;
-            default:
-                return 14;
-        }
-    }
-
-    private function puntajeSituacionEconomica(Ficha $ficha)
-    {
-        $ingreso = $ficha->dependencia_economica->sum('ingreso');
-
-        if ($ingreso <= 500) {
-            return 20;
-        }
-        if ($ingreso <= 700) {
-            return 18;
-        }
-        if ($ingreso <= 900) {
-            return 16;
-        }
-        if ($ingreso <= 1100) {
-            return 14;
-        }
-        return 12;
-    }
-
-    private function puntajeDependenciaEconomica(Ficha $ficha)
-    {
-        $dependencia = $ficha->dependencia_economica->count();
-        $familiares = $ficha->dependencia_economica->whereIn('parentesco', ['Padre', 'Madre'])->count();
-
-        if ($dependencia == 0 && $ficha->situacion_economica->trabajo_estable) {
-            return 12;
-        }
-        if ($dependencia == 0 && $ficha->situacion_economica->trabajo_eventual) {
-            return 20;
-        }
-        if ($dependencia != 0 && $familiares == 0) {
-            return 18;
-        }
-        if ($dependencia != 0 && $familiares == 1) {
-            return 16;
-        }
-        if ($dependencia != 0 && $familiares == 2) {
-            return 14;
-        }
-        return 12;
-
-    }
-
-    private function puntajePension(Ficha $ficha)
-    {
-        $pension = $ficha->situacion_economica->pension;
-
-        if ($pension <= 100) {
-            return 20;
-        }
-        if ($pension <= 150) {
-            return 18;
-        }
-        if ($pension <= 200) {
-            return 16;
-        }
-        if ($pension <= 250) {
-            return 14;
-        }
-        return 12;
-    }
-
-    private function puntajeVivienda(Ficha $ficha)
-    {
-        $vivienda = $ficha->situacion_vivienda->lugar_vivienda;
-        if ($vivienda == 'Alquilada') {
-            return 20;
-        }
-        if ($vivienda == 'Amigos') {
-            return 18;
-        }
-        if ($vivienda == 'Parientes') {
-            return 16;
-        }
-        return 14;
-    }
-
-    private function puntajeMatriculados($value)
-    {
-        if ($value >= 19) {
-            return 20;
-        }
-        if ($value >= 16) {
-            return 18;
-        }
-        return 16;
-    }
-
-    private function puntajeAprobados($value)
-    {
-        if ($value >= 20) {
-            return 20;
-        }
-        if ($value >= 16) {
-            return 18;
-        }
-        return 16;
-    }
-
-    public function obtenerClase($puntaje, Alumno $alumno)
-    {
-        if ($alumno->esCachimbo()) {
-            if ($puntaje < 99) {
-                return 'A';
-            }
-            if ($puntaje < 123) {
-                return 'B';
-            }
-            return 'C';
-        }
-
-        if ($puntaje < 144) {
-            return 'A';
-        }
-        if ($puntaje < 164) {
-            return 'B';
-        }
-        return 'C';
-
-    }
 
 }
