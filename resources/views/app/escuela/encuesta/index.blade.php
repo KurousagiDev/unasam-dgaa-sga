@@ -7,17 +7,18 @@
 {{--Contenido--}}
 @section('content')
     <div class="row" id="app">
-        <div class="col-md-4 col-xs-12">
+        <div class="col-md-3 col-xs-12">
             <div class="panel panel-bordered-primary">
                 <div class="panel-heading">
                     <h3 class="panel-title">Filtros</h3>
                 </div>
-                <div class="panel-body" id="filtros" data-target="#filtros">
+                <div class="panel-body" id="panel_filtros" data-target="#panel_filtros">
                     <div class="col-md-12">
                         <div class="form-group">
                             <label for="semestre" class="control-label">Semestre</label>
                             <select class="form-control" id="semestre" name="semestre" v-model="semestre">
-                                <option :value="semestre.Semestre" v-for="semestre in semestres">@{{semestre.Semestre}}</option>
+                                <option :value="semestre.Semestre"
+                                        v-for="semestre in semestres">@{{semestre.Semestre}}</option>
                             </select>
                         </div>
                     </div>
@@ -25,16 +26,49 @@
                         <div class="form-group">
                             <label for="escuela" class="control-label">Escuela</label>
                             <select class="form-control" id="escuela" name="escuela" v-model="escuela">
-                                <option :value="escuela.escuela_id" v-for="escuela in escuelas">@{{escuela.nombre}}</option>
+                                <option :value="escuela.escuela_id"
+                                        v-for="escuela in escuelas">@{{escuela.nombre}}</option>
                             </select>
                         </div>
                     </div>
                     <div class="col-md-12">
-                        <button type="submit" class="btn btn-primary pull-right">
-                            Buscar
+                        <button type="submit" @click="buscarCursos()" class="btn btn-primary pull-right btn-labeled fa fa-send">
+                            Seleccionar
                         </button>
                     </div>
                     <hr>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-9 col-xs-12" id="panel_cursos" data-target="#panel_cursos" v-show="cursos.length > 0">
+            <div class="panel">
+                <div class="panel-body">
+                    <table class="table" id="tabla_cursos">
+                        <thead>
+                        <tr>
+                            <th>N°</th>
+                            <th>Currícula</th>
+                            <th>Ciclo</th>
+                            <th>Curso</th>
+                            <th>Nombre</th>
+                            <th>Sección</th>
+                            <th>Docente</th>
+                            <th>Matriculados</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr v-for="(index, curso) in cursos">
+                            <td>@{{ index + 1 }}</td>
+                            <td>@{{ curso.curricula }}</td>
+                            <td>@{{ curso.ciclo }}</td>
+                            <td>@{{ curso.curso }}</td>
+                            <td>@{{ curso.nombre }}</td>
+                            <td>@{{ curso.seccion }}</td>
+                            <td>@{{ curso.docente }}</td>
+                            <td>@{{ curso.matriculados }}</td>
+                        </tr>
+                        </tbody>
+                    </table>
                 </div>
             </div>
         </div>
@@ -61,27 +95,45 @@
                 escuelas: [],
                 escuela: 0,
                 semestres: [],
-                semestre: ''
+                semestre: '',
+                cursos: []
             },
             ready: function () {
-                $("#filtros").niftyOverlay();
-                $("#filtros").niftyOverlay('show');
-                this.$http.get('/api/escuelas').then(function (response) {
+                $("#panel_filtros").niftyOverlay();
+                $("#panel_cursos").niftyOverlay();
+
+                $("#panel_filtros").niftyOverlay('show');
+                this.$http.get('/api/escuela').then(function (response) {
                     this.escuelas = response.data.escuelas;
                     this.escuela = response.data.escuela;
-                    $("#filtros").niftyOverlay('hide');
+                    $("#panel_filtros").niftyOverlay('hide');
                 }).catch(function (response) {
                     swal('Error', response.data, 'error');
-                    $("#filtros").niftyOverlay('hide');
+                    $("#panel_filtros").niftyOverlay('hide');
                 });
                 this.$http.get('/api/semestres').then(function (response) {
                     this.semestres = response.data.semestres;
                     this.semestre = response.data.semestre_activo;
-                    $("#filtros").niftyOverlay('hide');
+                    $("#panel_filtros").niftyOverlay('hide');
                 }).catch(function (response) {
                     swal('Error', response.data, 'error');
-                    $("#filtros").niftyOverlay('hide');
+                    $("#panel_filtros").niftyOverlay('hide');
                 });
+            },
+            methods: {
+                buscarCursos: function(){
+                    $("#panel_cursos").niftyOverlay('show');
+
+                    this.$http.get('/escuela/'+this.escuela+'/encuesta',{
+                        semestre: this.semestre
+                    }).then(function (response) {
+                        this.cursos = response.data.cursos;
+                        $("#panel_cursos").niftyOverlay('hide');
+                    }).catch(function (response) {
+                        swal('Error', response.data, 'error');
+                        $("#panel_cursos").niftyOverlay('hide');
+                    });
+                }
             }
         });
     </script>
