@@ -156,13 +156,6 @@ class CrudViewCommand extends Command
     protected $formBodyHtml = '';
 
     /**
-     * Json data
-     *
-     * @var string
-     */
-    protected $jsonFieldsIndex = '';
-
-    /**
      * Html of view to show.
      *
      * @var string
@@ -179,8 +172,8 @@ class CrudViewCommand extends Command
         parent::__construct();
 
         $this->viewDirectoryPath = config('crudgenerator.custom_template')
-            ? config('crudgenerator.path')
-            : __DIR__ . '/../stubs/';
+        ? config('crudgenerator.path')
+        : __DIR__ . '/../stubs/';
 
         if (config('crudgenerator.view_columns_number')) {
             $this->defaultColumnsToShow = config('crudgenerator.view_columns_number');
@@ -204,8 +197,8 @@ class CrudViewCommand extends Command
 
         $viewDirectory = config('view.paths')[0] . '/';
         if ($this->option('view-path')) {
-            $userPath = $this->option('view-path');
-            $path = $viewDirectory . $userPath . '/' . $this->viewName . '/';
+            $this->userViewPath = $this->option('view-path');
+            $path = $viewDirectory . $this->userViewPath . '/' . $this->viewName . '/';
         } else {
             $path = $viewDirectory . $this->viewName . '/';
         }
@@ -217,7 +210,7 @@ class CrudViewCommand extends Command
         $fields = $this->option('fields');
         $fieldsArray = explode(';', $fields);
 
-        $this->formFields = array();
+        $this->formFields = [];
 
         $validations = $this->option('validations');
 
@@ -229,8 +222,6 @@ class CrudViewCommand extends Command
                 $this->formFields[$x]['name'] = trim($itemArray[0]);
                 $this->formFields[$x]['type'] = trim($itemArray[1]);
                 $this->formFields[$x]['required'] = preg_match('/' . $itemArray[0] . '/', $validations) ? true : false;
-                $this->formFields[$x]['title'] = isset($itemArray[3]) ? trim($itemArray[3]) : trim($itemArray[0]);
-                $this->formFields[$x]['visible'] = isset($itemArray[4]) ? (trim($itemArray[3]) == 'hidden' ? false : true) : true;
 
                 if ($this->formFields[$x]['type'] == 'select' && isset($itemArray[2])) {
                     $options = trim($itemArray[2]);
@@ -252,7 +243,6 @@ class CrudViewCommand extends Command
         }
 
         $i = 0;
-        $this->formHeadingHtml = '<th>N°</th>';
         foreach ($this->formFields as $key => $value) {
             if ($i == $this->defaultColumnsToShow) {
                 break;
@@ -264,7 +254,7 @@ class CrudViewCommand extends Command
                 $label = '{{ trans(\'' . $this->crudName . '.' . $field . '\') }}';
             }
             $this->formHeadingHtml .= '<th> ' . $label . ' </th>';
-            $this->formBodyHtml .= '<td class="pad-no">@{{ item?(item.' . $field . '.length>30?item.' . $field . '.substring(0,30)+"...":item.' . $field . '):"No encontrado" }}</td>';
+            $this->formBodyHtml .= '<td>{{ $item->' . $field . ' }}</td>';
             $this->formBodyHtmlForShowView .= '<tr><th> ' . $label . ' </th><td> {{ $%%crudNameSingular%%->' . $field . ' }} </td></tr>';
 
             $i++;
@@ -277,6 +267,15 @@ class CrudViewCommand extends Command
             echo "failed to copy $indexFile...\n";
         } else {
             $this->templateIndexVars($newIndexFile);
+        }
+
+        // For form.blade.php file
+        $formFile = $this->viewDirectoryPath . 'form.blade.stub';
+        $newFormFile = $path . 'form.blade.php';
+        if (!File::copy($formFile, $newFormFile)) {
+            echo "failed to copy $formFile...\n";
+        } else {
+            $this->templateFormVars($newFormFile);
         }
 
         // For create.blade.php file
@@ -325,9 +324,20 @@ class CrudViewCommand extends Command
         File::put($newIndexFile, str_replace('%%modelName%%', $this->modelName, File::get($newIndexFile)));
         File::put($newIndexFile, str_replace('%%viewName%%', $this->viewName, File::get($newIndexFile)));
         File::put($newIndexFile, str_replace('%%routeGroup%%', $this->routeGroup, File::get($newIndexFile)));
-        File::put($newIndexFile, str_replace('%%formFieldsHtml%%', $this->formFieldsHtml, File::get($newIndexFile)));
-        File::put($newIndexFile, str_replace('%%formFields%%', $this->prepareDataFormFields($this->formFields), File::get($newIndexFile)));
         File::put($newIndexFile, str_replace('%%primaryKey%%', $this->primaryKey, File::get($newIndexFile)));
+    }
+
+    /**
+     * Update values between %% with real values in form view.
+     *
+     * @param  string $newFormFile
+     *
+     * @return void
+     */
+    public function templateFormVars($newFormFile)
+    {
+        File::put($newFormFile, str_replace('%%formFieldsHtml%%', $this->formFieldsHtml, File::get($newFormFile)));
+
     }
 
     /**
@@ -339,13 +349,14 @@ class CrudViewCommand extends Command
      */
     public function templateCreateVars($newCreateFile)
     {
+        $viewTemplateDir = isset($this->userViewPath) ? $this->userViewPath . '.' . $this->viewName : $this->viewName;
+
         File::put($newCreateFile, str_replace('%%crudName%%', $this->crudName, File::get($newCreateFile)));
         File::put($newCreateFile, str_replace('%%crudNameCap%%', $this->crudNameCap, File::get($newCreateFile)));
         File::put($newCreateFile, str_replace('%%modelName%%', $this->modelName, File::get($newCreateFile)));
         File::put($newCreateFile, str_replace('%%viewName%%', $this->viewName, File::get($newCreateFile)));
         File::put($newCreateFile, str_replace('%%routeGroup%%', $this->routeGroup, File::get($newCreateFile)));
-        File::put($newCreateFile, str_replace('%%formFieldsHtml%%', $this->formFieldsHtml, File::get($newCreateFile)));
-
+        File::put($newCreateFile, str_replace('%%viewTemplateDir%%', $viewTemplateDir, File::get($newCreateFile)));
     }
 
     /**
@@ -357,14 +368,16 @@ class CrudViewCommand extends Command
      */
     public function templateEditVars($newEditFile)
     {
+        $viewTemplateDir = isset($this->userViewPath) ? $this->userViewPath . '.' . $this->viewName : $this->viewName;
+
         File::put($newEditFile, str_replace('%%crudName%%', $this->crudName, File::get($newEditFile)));
         File::put($newEditFile, str_replace('%%crudNameSingular%%', $this->crudNameSingular, File::get($newEditFile)));
         File::put($newEditFile, str_replace('%%crudNameCap%%', $this->crudNameCap, File::get($newEditFile)));
         File::put($newEditFile, str_replace('%%modelName%%', $this->modelName, File::get($newEditFile)));
         File::put($newEditFile, str_replace('%%viewName%%', $this->viewName, File::get($newEditFile)));
         File::put($newEditFile, str_replace('%%routeGroup%%', $this->routeGroup, File::get($newEditFile)));
-        File::put($newEditFile, str_replace('%%formFieldsHtml%%', $this->formFieldsHtml, File::get($newEditFile)));
         File::put($newEditFile, str_replace('%%primaryKey%%', $this->primaryKey, File::get($newEditFile)));
+        File::put($newEditFile, str_replace('%%viewTemplateDir%%', $viewTemplateDir, File::get($newEditFile)));
     }
 
     /**
@@ -394,29 +407,21 @@ class CrudViewCommand extends Command
      * @param  string $item
      * @param  string $field
      *
-     * @return string
+     * @return void
      */
     protected function wrapField($item, $field)
     {
-        switch ($this->typeLookup[$item['type']]) {
-            case 'textarea':
-                $colLength = 12;
-                break;
-            default: // text
-                $colLength = 6;
-        }
-
         $formGroup =
             <<<EOD
-            <div class="col-md-$colLength">
-                 <div class="form-group {{ \$errors->has('%1\$s') ? 'has-error' : ''}}">
-                    {!! Form::label('%1\$s', %2\$s, ['class' => 'control-label']) !!}
-                    %3\$s
-                    {!! \$errors->first('%1\$s', '<p class="help-block">:message</p>') !!}
-                </div>
-            </div>\n
+<div class="form-group {{ \$errors->has('%1\$s') ? 'has-error' : ''}}">
+    {!! Form::label('%1\$s', %2\$s, ['class' => 'col-md-4 control-label']) !!}
+    <div class="col-md-6">
+        %3\$s
+        {!! \$errors->first('%1\$s', '<p class="help-block">:message</p>') !!}
+    </div>
+</div>\n
 EOD;
-        $labelText = "'" . ucwords(strtolower(str_replace('_', ' ', $item['title']))) . "'";
+        $labelText = "'" . ucwords(strtolower(str_replace('_', ' ', $item['name']))) . "'";
 
         if ($this->option('localize') == 'yes') {
             $labelText = 'trans(\'' . $this->crudName . '.' . $item['name'] . '\')';
@@ -467,7 +472,7 @@ EOD;
 
         return $this->wrapField(
             $item,
-            "{!! Form::" . $this->typeLookup[$item['type']] . "('" . $item['name'] . "', null, ['v-model'=> 'item." . $item['name'] . "', 'class' => 'form-control'$required]) !!}"
+            "{!! Form::" . $this->typeLookup[$item['type']] . "('" . $item['name'] . "', null, ['class' => 'form-control'$required]) !!}"
         );
     }
 
@@ -484,7 +489,7 @@ EOD;
 
         return $this->wrapField(
             $item,
-            "{!! Form::password('" . $item['name'] . "', ['v-model'=> 'item." . $item['name'] . ", 'class' => 'form-control'$required]) !!}"
+            "{!! Form::password('" . $item['name'] . "', ['class' => 'form-control'$required]) !!}"
         );
     }
 
@@ -501,7 +506,7 @@ EOD;
 
         return $this->wrapField(
             $item,
-            "{!! Form::input('" . $this->typeLookup[$item['type']] . "', '" . $item['name'] . "', null, ['v-model'=> 'item." . $item['name'] . ", 'class' => 'form-control'$required]) !!}"
+            "{!! Form::input('" . $this->typeLookup[$item['type']] . "', '" . $item['name'] . "', null, ['class' => 'form-control'$required]) !!}"
         );
     }
 
@@ -514,12 +519,13 @@ EOD;
      */
     protected function createRadioField($item)
     {
-        $name = $item['name'];
         $field =
             <<<EOD
-            <div class="radio">
-                {!! Form::radio('%1\$s', '1', null ,['v-model'=> 'item.$name', 'class' => 'magic-radio', 'id' => '%1\$s_1']) !!} <label for="%1\$s_1">Sí</label>
-                 {!! Form::radio('%1\$s', '0',null, ['v-model'=> 'item.$name', 'class' => 'magic-radio', 'id' => '%1\$s_0']) !!} <label for="%1\$s_0">No</label>
+            <div class="checkbox">
+                <label>{!! Form::radio('%1\$s', '1') !!} Yes</label>
+            </div>
+            <div class="checkbox">
+                <label>{!! Form::radio('%1\$s', '0', true) !!} No</label>
             </div>
 EOD;
 
@@ -539,20 +545,7 @@ EOD;
 
         return $this->wrapField(
             $item,
-            "{!! Form::select('" . $item['name'] . "', " . $item['options'] . ", null, ['v-model'=> 'item." . $item['name'] . "', 'class' => 'form-control'$required]) !!}"
+            "{!! Form::select('" . $item['name'] . "', " . $item['options'] . ", null, ['class' => 'form-control'$required]) !!}"
         );
-    }
-
-    private function prepareDataFormFields($formFields)
-    {
-        $formFields = array_map(function ($field) {
-            $field['data'] = $field['name'];
-            unset($field['name']);
-            unset($field['type']);
-            //  unset($field['required']);
-            return $field;
-        }, $formFields);
-
-        return substr(json_encode($formFields), 1, -1);
     }
 }

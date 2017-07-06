@@ -23,9 +23,10 @@ class AlumnoPolicy
     {
         if ($guard == 'admin') {
             return $usuario->escuelas->contains('id', $alumno->Escuela);
-        } else {
-            return $usuario == $alumno;
         }
+
+        return $usuario == $alumno;
+
     }
 
     public function verFicha($usuario, Alumno $alumno, $guard = null)
@@ -39,7 +40,7 @@ class AlumnoPolicy
 
     public function before($user, $ability)
     {
-        if ($user->Nivelito == 8) {
+        if ($user->administrador()) {
             return true;
         }
 

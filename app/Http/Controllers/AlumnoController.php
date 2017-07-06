@@ -3,10 +3,8 @@
 namespace App\Http\Controllers;
 
 use App\Foto;
-use App\Http\Requests\MatriculaRequest;
-use App\Semestre;
+use App\Http\Requests\MatriculaRequest as Request;
 use Fenos\Notifynder\Facades\Notifynder;
-use Illuminate\Http\Request;
 
 use App\Http\Requests;
 use App\Alumno;
@@ -185,11 +183,6 @@ class AlumnoController extends Controller
         //
     }
 
-    public function uploadPhoto(Alumno $alumno)
-    {
-//return;
-        return view('pages.alumno.photo')->withAlumno($alumno);
-    }
 
     public function savePhoto(Alumno $alumno, Request $request)
     {
