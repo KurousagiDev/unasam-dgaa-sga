@@ -3,7 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Foto;
-use App\Http\Requests\MatriculaRequest as Request;
+use App\Http\Requests\MatriculaRequest AS Request;
 use Fenos\Notifynder\Facades\Notifynder;
 
 use App\Http\Requests;
@@ -59,17 +59,15 @@ class AlumnoController extends Controller
             DB::disableQueryLog();
             $time = number_format(($time / 1000), 2);
 
-
             if ($activos) {
                 $resultados = $resultados->whereLoose('Activo', 1);
             }
-
 
             $resultados->map(function ($resultado) {
                 return $resultado->nombre = $resultado->NombreCompleto;
             });
         }
-        return view('pages.alumno.index', compact('criterio', 'resultados', 'time'));
+        return view('app.alumno.index', compact('criterio', 'resultados', 'time'));
     }
 
     /**
@@ -216,7 +214,7 @@ class AlumnoController extends Controller
 
     }
 
-    public function reportesIndex(Alumno $alumno)
+    public function reportesIndex(Request $request, Alumno $alumno)
     {
         return view('pages.alumno.reportes_index', compact('alumno'));
     }

@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests;
 
+use App\Alumno;
 use App\Http\Requests\Request;
 
 class MatriculaRequest extends Request
@@ -17,8 +18,15 @@ class MatriculaRequest extends Request
         if (user()->administrador()) {
             return true;
         }
-
         $alumno = $this->route('alumno');
+
+        if (!isset($alumno)) {
+            return true;
+        }
+
+        if (is_string($alumno)) {
+            $alumno = Alumno::findOrFail($alumno);
+        }
 
         if (guard() == 'admin') {
             return user()->escuelas->contains('id', intval($alumno->Escuela));
