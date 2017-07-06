@@ -12,7 +12,6 @@ class Trabajador extends Authenticatable
     protected $primaryKey = 'Trabajador';
     public $timestamps = false;
 
-
     protected $fillable = [
         'password', 'Dni', 'FechaNacimiento', 'Telefono', 'Celular', 'Direccion', 'Email', 'Grado', 'FechaNacimiento', 'FechaIngreso'
     ];
