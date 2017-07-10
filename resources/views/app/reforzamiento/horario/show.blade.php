@@ -726,8 +726,8 @@
                                 <h4>
                                     SE COMUNICA A TODOS LOS ESTUDIANTES QUE SE ENCUENTRAN EN RIESGO ACADEMICO,
                                     CORRESPONDIENTE AL SEMESTRE 2017-I; APERSONARSE A LA JEFATURA DE LA UNIDAD DE SALUD
-                                    Y PSICOPEDAGOGIA (Mag. Bibiana Flores) Y AL SERVICIO DE PSICOLOGIA (Lic. Meryjhin
-                                    Depaz) DE LA DIRECCION DE BIENESTAR UNIVERSITARIO - CIUDAD UNIVERSITARIA -
+                                    Y PSICOPEDAGOGIA (Mag. Bibiana Flores) Y AL SERVICIO DE PSICOLOGIA (Bach. Lourdes
+                                    Caamaño) DE LA DIRECCION DE BIENESTAR UNIVERSITARIO - CIUDAD UNIVERSITARIA -
                                     SHANCAYAN.
 
                                     A FIN DE REALIZAR SU INSCRIPCION, EN EL HORARIO DE OFICINA de 8:00 a.m. a 1:00 p.m.
