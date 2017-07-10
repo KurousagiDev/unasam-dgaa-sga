@@ -624,7 +624,7 @@
                                             <td></td>
                                             <td></td>
                                             <td style="background-color: #FF3366">Física I <br> Auditorio Shancayan - 2do piso <br>
-                                                Guzmán Alor
+                                                Guzmán Alor Rubén
                                             </td>
                                             <td></td>
                                         </tr>
