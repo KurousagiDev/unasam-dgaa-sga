@@ -58,12 +58,11 @@
                                         <tr>
                                             <td>9:00 - 10:00</td>
                                             <td></td>
-                                            <td style="background-color: #FFFF99">FISICA <br> Aula: K401 - FIC <br>
-                                                Camacho Mamani
-                                                Wilson
+                                            <td style="background-color: #FFFF99">FISICA II <br> Aula: K401 - FIC <br>
+                                                Chanducas Tantaleán Heber
                                             </td>
                                             <td></td>
-                                            <td style="background-color: #FFFF99">FISICA <br> Aula: K501 - FIC <br>
+                                            <td style="background-color: #FFFF99">FISICA I <br> Aula: K501 - FIC <br>
                                                 Camacho Mamani
                                                 Wilson
                                             </td>
@@ -73,12 +72,11 @@
                                         <tr>
                                             <td>10:00 - 11:00</td>
                                             <td></td>
-                                            <td style="background-color: #FFFF99">FISICA <br> Aula: K401 - FIC <br>
-                                                Camacho Mamani
-                                                Wilson
+                                            <td style="background-color: #FFFF99">FISICA II <br> Aula: K401 - FIC <br>
+                                                Chanducas Tantaleán Heber
                                             </td>
                                             <td></td>
-                                            <td style="background-color: #FFFF99">FISICA <br> Aula: <K5></K5>01 - FIC <br>
+                                            <td style="background-color: #FFFF99">FISICA I<br> Aula: K501 - FIC <br>
                                                 Camacho Mamani
                                                 Wilson
                                             </td>
