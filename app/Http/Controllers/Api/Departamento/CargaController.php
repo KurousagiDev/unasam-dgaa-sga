@@ -32,6 +32,10 @@ class CargaController extends Controller
         });
 
         $docentes->map(function ($docente) use ($condiciones) {
+            $docente->nombre = ut8_encode($docente->nombre);
+            $docente->categoria = ut8_encode($docente->categoria);
+            $docente->condicion = ut8_encode($docente->condicion);
+            $docente->dedicacion = ut8_encode($docente->dedicacion);
             $docente->color_condicion = $condiciones->whereLoose('nombre', $docente->condicion)->first()['color'];
             return $docente;
         });
