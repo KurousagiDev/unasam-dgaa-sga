@@ -34,6 +34,7 @@ class CargaController extends Controller
         $docentes->map(function ($docente) use ($condiciones) {
             $docente->nombre = utf8_encode($docente->nombre);
             $docente->categoria = utf8_encode($docente->categoria);
+            $docente->cargo = utf8_encode($docente->cargo);
             $docente->condicion = utf8_encode($docente->condicion);
             $docente->dedicacion = utf8_encode($docente->dedicacion);
             $docente->color_condicion = $condiciones->whereLoose('nombre', $docente->condicion)->first()['color'];

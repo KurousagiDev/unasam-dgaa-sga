@@ -1,0 +1,111 @@
+<?php
+
+namespace App\Http\Controllers\Web\Departamento;
+
+use App\DepartamentoAcademico;
+use App\Models\Maestros\Semestre;
+use App\Trabajador;
+use DB;
+use PDF;
+use Illuminate\Http\Request;
+
+use App\Http\Requests;
+use App\Http\Controllers\Controller;
+
+class HorarioController extends Controller
+{
+
+
+    /**
+     * Display a listing of the resource.
+     *
+     * @return \Illuminate\Http\Response
+     */
+    public function index()
+    {
+    }
+
+    /**
+     * Show the form for creating a new resource.
+     *
+     * @return \Illuminate\Http\Response
+     */
+    public function create()
+    {
+        //
+    }
+
+    /**
+     * Store a newly created resource in storage.
+     *
+     * @param  \Illuminate\Http\Request $request
+     * @return \Illuminate\Http\Response
+     */
+    public function store(Request $request)
+    {
+        //
+    }
+
+    /**
+     * Display the specified resource.
+     *
+     * @param Trabajador $trabajador
+     * @return \Illumshow.blade.phpinate\Http\Response
+     * @internal param int $id
+     */
+    public function show($departamento, $semestre, Request $request)
+    {
+        $departamento = DepartamentoAcademico::findOrFail($departamento);
+        $sede = '01';
+
+        $docentes = collect(DB::connection('sqlsrv')
+            ->select('EXEC kw_departamento_docentes_con_carga ?,?,?', [$sede, $departamento->id, $semestre]));
+
+        $docentes->map(function ($docente) use ($semestre) {
+            $cabecera = DB::connection('sqlsrv')->select("spIT_CAReporteHorarioDocenteZetCabecera ?,?", array($docente->codigo, $semestre));
+            $cuerpo = DB::connection('sqlsrv')->select("spIT_CAReporteHorarioDocenteZetNuevo ?,?", array($docente->codigo, $semestre));
+            $docente->cabecera =  $cabecera;
+            $docente->horarios =  $cuerpo;
+            return $docente;
+        });
+
+        if ($request->has('pdf')) {
+            return PDF::loadView('app.departamento.horario.print', compact('docentes', 'departamento', 'semestre'))
+                ->stream('Carga académica - ' . $departamento->nombre . ' - ' . $semestre . '.pdf');
+        }
+        return view('app.departamento.horario.show', compact('docentes', 'departamento', 'semestre'));
+    }
+
+    /**
+     * Show the form for editing the specified resource.
+     *
+     * @param  int $id
+     * @return \Illuminate\Http\Response
+     */
+    public function edit($id)
+    {
+        //
+    }
+
+    /**
+     * Update the specified resource in storage.
+     *' '=>* @param  \Illuminate\Http\Request $request
+     * @param  int $id
+     * @return \Illuminate\Http\Response
+     */
+    public function update(Request $request, $id)
+    {
+        //
+    }
+
+    /**
+     * Remove the specified resource from storage.
+     *
+     * @param  int $id
+     * @return \Illuminate\Http\Response
+     */
+    public function destroy($id)
+    {
+        //
+    }
+}
