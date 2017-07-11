@@ -53,6 +53,7 @@ Route::group(['middleware' => ['web', 'auth:admin']], function () {
     Route::resource('departamento.encuesta_academica', 'Web\Departamento\EncuestaController');
     Route::resource('encuesta_academica', 'Web\Departamento\EncuestaController');
     Route::resource('departamento', 'Web\Departamento\DepartamentoController');
+    Route::resource('carga', 'Web\Departamento\CargaController');
     Route::resource('escuela.dni', 'Web\Escuela\DniController');
 
 //

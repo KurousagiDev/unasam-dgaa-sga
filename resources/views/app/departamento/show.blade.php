@@ -182,6 +182,20 @@
                             <small class="text-muted">Para alumnos que han llevado una misma materia por 3 veces con el mismo docente</small>
                         </div>
                     </a>
+                    {{--Alternativas--}}
+                    <a target="_blank"
+                       href="{{route('carga.index')}}"
+                       class="list-group-item">
+                        <div class="media-left pos-rel">
+                            <div class="icon-wrap icon-wrap-sm icon-circle bg-info">
+                                <i class="ti-table"></i>
+                            </div>
+                        </div>
+                        <div class="media-body">
+                            <p class="mar-no">Carga y horario</p>
+                            <small class="text-muted">Docentes que dictan cursos</small>
+                        </div>
+                    </a>
 
                 </div>
             </div>

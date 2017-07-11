@@ -74,20 +74,20 @@
                             </div>
                         </div>
                     </div>
-                    <div class="panel-heading" v-if="docentes.length > 0">
+                    <div class="panel-heading">
                         <h3 class="panel-title">Reportes Generales</h3>
                     </div>
-                    <div class="panel-body" v-if="docentes.length > 0">
+                    <div class="panel-body">
                         <div class="row">
                             <div class="col-md-6">
-                                <button class="btn btn-mint btn-labeled fa fa-folder-open-o">
+                                <a :href="'/carga/'+departamento+'?semestre='+semestre" class="btn btn-mint btn-labeled fa fa-folder-open-o">
                                     Cargas
-                                </button>
+                                </a>
                             </div>
                             <div class="col-md-6">
-                                <button class="btn btn-danger btn-labeled fa fa-calendar">
+                                <a class="btn btn-danger btn-labeled fa fa-calendar">
                                     Horarios
-                                </button>
+                                </a>
                             </div>
                         </div>
                     </div>
@@ -131,7 +131,8 @@
                                            class="btn btn-xs btn-icon btn-mint fa fa-folder-open-o"></a>
                                     </td>
                                     <td>
-                                        <a :href="'/trabajador/' + docente.codigo + '/horario/'+ semestre" target="_blank"
+                                        <a :href="'/trabajador/' + docente.codigo + '/horario/'+ semestre"
+                                           target="_blank"
                                            title="Horario" data-toggle="tooltip" data-placement="top"
                                            data-original-title="Ver horario"
                                            class="btn btn-xs btn-icon btn-danger fa fa-calendar"></a>
@@ -193,8 +194,7 @@
                 fetchDocentes: function () {
                     $('#btn_seleccionar').niftyOverlay('show');
 
-                    this.$http.get('/api/carga', {
-                        departamento: this.departamento,
+                    this.$http.get('/api/departamento/' + this.departamento + '/carga', {
                         semestre: this.semestre
                     }).then(function (response) {
                         this.docentes = response.data;

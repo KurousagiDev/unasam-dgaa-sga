@@ -3,7 +3,7 @@
 namespace App\Http\Controllers\Api\Departamento;
 
 use DB;
-use App\Http\Requests\TrabajadorRequest as Request;
+use App\Http\Requests\DepartamentoRequest as Request;
 
 use App\Http\Requests;
 use App\Http\Controllers\Controller;
@@ -16,13 +16,12 @@ class CargaController extends Controller
      *
      * @return \Illuminate\Http\Response
      */
-    public function index(Request $request)
+    public function index($departamento, Request $request)
     {
-        $departamento = $request->get('departamento');
         $semestre = $request->get('semestre');
         $sede = '01';
 
-        $colores = collect(DB::connection('sqlsrv')->table('color')->where('color', '>', '25')->get());
+        $colores = collect(DB::connection('sqlsrv')->table('color')->where('color','>','15')->get());
         $docentes = collect(DB::connection('sqlsrv')->select('EXEC kw_departamento_docentes_con_carga ?,?,?', [$sede, $departamento, $semestre]));
 
         $condiciones = $docentes->unique('condicion')->pluck('condicion')->zip($colores->take($docentes->unique('condicion')->count())->pluck('descripcion'));
