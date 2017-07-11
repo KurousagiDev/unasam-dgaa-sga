@@ -18,7 +18,7 @@ class EscuelaController extends Controller
     {
         return response([
             'escuelas' => user()->escuelas,
-            'escuela' => user()->escuelas()->first()->escuela_id
+            'escuela' => user()->escuelas()->first()->id
         ],200);
     }
 

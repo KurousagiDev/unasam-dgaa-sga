@@ -151,7 +151,6 @@
                         escuela: this.escuela,
                         veces: this.vez,
                         matriculados: this.matriculados
-
                     }).then(function (response) {
                         this.alumnos = response.data.alumnos;
                         this.consultado = true;

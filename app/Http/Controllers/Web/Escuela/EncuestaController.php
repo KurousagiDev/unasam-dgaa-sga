@@ -2,11 +2,14 @@
 
 namespace App\Http\Controllers\Web\Escuela;
 
+use App\CursoProgramado;
 use App\Escuela;
 use App\Http\Requests\EscuelaRequest as Request;
 
 use App\Http\Requests;
 use App\Http\Controllers\Controller;
+use App\Rendimiento;
+use App\Trabajador;
 
 class EncuestaController extends Controller
 {
@@ -36,7 +39,7 @@ class EncuestaController extends Controller
     /**
      * Store a newly created resource in storage.
      *
-     * @param  \Illuminate\Http\Request  $request
+     * @param  \Illuminate\Http\Request $request
      * @return \Illuminate\Http\Response
      */
     public function store(Request $request)
@@ -47,18 +50,23 @@ class EncuestaController extends Controller
     /**
      * Display the specified resource.
      *
-     * @param  int  $id
+     * @param  int $id
      * @return \Illuminate\Http\Response
      */
-    public function show($id)
+    public function show(Escuela $escuela, $id)
     {
-        //
+        $curso = CursoProgramado::findOrFail($id);
+        $alumnos = Rendimiento::select('Rendimiento.Alumno as alumno', 'Alumno.NombreCompleto as nombres', 'Rendimiento.encuesta')
+            ->conAlumnos($curso)->get();
+
+        $trabajador = Trabajador::findOrFail($curso->TrabajadorTeoria);
+        return view('app.escuela.encuesta.show', compact('curso', 'alumnos', 'escuela', 'trabajador'));
     }
 
     /**
      * Show the form for editing the specified resource.
      *
-     * @param  int  $id
+     * @param  int $id
      * @return \Illuminate\Http\Response
      */
     public function edit($id)
@@ -69,8 +77,8 @@ class EncuestaController extends Controller
     /**
      * Update the specified resource in storage.
      *
-     * @param  \Illuminate\Http\Request  $request
-     * @param  int  $id
+     * @param  \Illuminate\Http\Request $request
+     * @param  int $id
      * @return \Illuminate\Http\Response
      */
     public function update(Request $request, $id)
@@ -81,7 +89,7 @@ class EncuestaController extends Controller
     /**
      * Remove the specified resource from storage.
      *
-     * @param  int  $id
+     * @param  int $id
      * @return \Illuminate\Http\Response
      */
     public function destroy($id)

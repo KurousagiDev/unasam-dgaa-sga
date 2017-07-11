@@ -2,11 +2,14 @@
 
 namespace App\Http\Controllers\Api\Escuela;
 
-use App\CursoProgramado;
+use App\Curso;
+use App\Escuela;
+use App\Trabajador;
 use App\Http\Requests\EscuelaRequest as Request;
 
 use App\Http\Requests;
 use App\Http\Controllers\Controller;
+
 
 class EncuestaController extends Controller
 {
@@ -17,10 +20,18 @@ class EncuestaController extends Controller
      */
     public function index(Escuela $escuela, Request $request)
     {
-        $cursos = CursoProgramado::with('datoscurso','trabajadorteoria')
+        $semestre = $request->has('semestre') ? $request->get('semestre') : config('settings.semestre');
+        $cursos = Curso::programados($semestre)->where('Curso.Escuela', $escuela->getId())->orderBy('Nombre','Asc')->get();
+        $trabajadores = Trabajador::select('Trabajador', 'NombreCompleto')->whereIn('Trabajador', $cursos->unique('TrabajadorTeoria')->pluck('TrabajadorTeoria'))->get();
+        $cursos->map(function ($curso) use ($trabajadores) {
+            $curso->nombre = utf8_encode($curso->nombre);
+            $trabajador = $trabajadores->where('Trabajador', $curso->TrabajadorTeoria)->first() ? $trabajadores->where('Trabajador', $curso->TrabajadorTeoria)->first()->NombreCompleto : '--';
+            $curso->docente = utf8_encode($trabajador);
+            return $curso;
+        });
         return response([
             'cursos' => $cursos
-        ],200);
+        ], 200);
     }
 
     /**
@@ -36,7 +47,7 @@ class EncuestaController extends Controller
     /**
      * Store a newly created resource in storage.
      *
-     * @param  \Illuminate\Http\Request  $request
+     * @param  \Illuminate\Http\Request $request
      * @return \Illuminate\Http\Response
      */
     public function store(Request $request)
@@ -47,7 +58,7 @@ class EncuestaController extends Controller
     /**
      * Display the specified resource.
      *
-     * @param  int  $id
+     * @param  int $id
      * @return \Illuminate\Http\Response
      */
     public function show($id)
@@ -58,7 +69,7 @@ class EncuestaController extends Controller
     /**
      * Show the form for editing the specified resource.
      *
-     * @param  int  $id
+     * @param  int $id
      * @return \Illuminate\Http\Response
      */
     public function edit($id)
@@ -69,8 +80,8 @@ class EncuestaController extends Controller
     /**
      * Update the specified resource in storage.
      *
-     * @param  \Illuminate\Http\Request  $request
-     * @param  int  $id
+     * @param  \Illuminate\Http\Request $request
+     * @param  int $id
      * @return \Illuminate\Http\Response
      */
     public function update(Request $request, $id)
@@ -81,7 +92,7 @@ class EncuestaController extends Controller
     /**
      * Remove the specified resource from storage.
      *
-     * @param  int  $id
+     * @param  int $id
      * @return \Illuminate\Http\Response
      */
     public function destroy($id)
