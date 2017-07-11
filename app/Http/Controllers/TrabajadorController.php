@@ -6,7 +6,6 @@ use App\CursoProgramado;
 use App\Trabajador;
 use DB;
 use App\Http\Requests\TrabajadorRequest as Request;
-use Carbon\Carbon;
 
 use App\Http\Requests;
 

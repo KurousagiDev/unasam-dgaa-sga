@@ -6,6 +6,7 @@ use App\Horario;
 use App\ReforzamientoHorario;
 use App\Trabajador;
 use Illuminate\Http\Request;
+use PDF;
 
 use App\Http\Requests;
 use App\Http\Controllers\Controller;
@@ -57,8 +58,10 @@ class HorarioController extends Controller
      * @param  int $id
      * @return \Illuminate\Http\Response
      */
-    public function show($id)
+    public function show($id, Request $request)
     {
+        if ($request->has('pdf'))
+            return PDF::loadView('app.reforzamiento.horario.print')->stream('Horarios Clases de Reforzamiento 2017-1');
         return view('app.reforzamiento.horario.show');
 
     }

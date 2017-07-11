@@ -26,7 +26,7 @@ class CargaController extends Controller
         $departamentos = user()->departamentos()->orderBy('nombre')->get();
         $semestres = Semestre::select('Semestre')->get();
 //dd($departamentos);kw_departamento_docentes_con_carga
-        return view('app.autoridades.director_departamento.carga.index', compact('departamentos', 'semestres'));
+        return view('app.departamento.carga.index', compact('departamentos', 'semestres'));
     }
 
     /**
@@ -68,10 +68,10 @@ class CargaController extends Controller
             return $docente->groupBy('curso');
         });
         if ($request->has('pdf')) {
-            return PDF::loadView('app.autoridades.director_departamento.carga.print', compact('docentes','departamento'))
+            return PDF::loadView('app.departamento.carga.print', compact('docentes','departamento','semestre'))
                 ->stream('Carga académica - ' . $departamento->nombre . ' - ' . $semestre . '.pdf');
         }
-        return view('app.autoridades.director_departamento.carga.show', compact('docentes','departamento'));
+        return view('app.departamento.carga.show', compact('docentes','departamento','semestre'));
     }
 
     /**
