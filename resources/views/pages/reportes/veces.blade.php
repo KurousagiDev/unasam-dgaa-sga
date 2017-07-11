@@ -7,9 +7,9 @@
 @endsection
 @section('content')
     <div class="row">
-        <div class="panel panel-primary panel-bordered-primary" id="app">
+        <div class="panel panel-bordered-primary" id="app">
             <div class="panel-heading">
-                <h3 class="panel-title">Reporte de Alumnos Desaprobados por Número de Veces</h3>
+                <h3 class="panel-title">Reporte de Alumnos en riesgo académico</h3>
             </div>
             <div class="panel-body">
                 <div class="row">
@@ -31,6 +31,13 @@
                             </select>
                         </div>
                         <div class="col-md-1">
+                            <label>&nbsp;</label><br>
+                            <button class="btn btn-primary btn-labeled fa fa-search" v-on:click.prevent="getAlumnos()">
+                                Buscar
+                            </button>
+                        </div>
+
+                        <div class="col-md-1">
                             <br>
                             <label class="form-checkbox form-icon active form-text">
                                 <input type="checkbox" name="matriculados" v-model="matriculados" value="true"> Solo
@@ -41,12 +48,6 @@
                             <label class="form-checkbox form-icon active form-text">
                                 <input type="checkbox" name="docentes" v-model="docentes" value="true" checked> Incluir
                                 docentes</label>
-                        </div>
-                        <div class="col-md-1">
-                            <label>&nbsp;</label><br>
-                            <button class="btn btn-primary btn-labeled fa fa-search" v-on:click.prevent="getAlumnos()">
-                                Buscar
-                            </button>
                         </div>
 
                         <div class="col-md-2">
@@ -134,7 +135,7 @@
                 escuelas: [],
                 alumnos: [],
                 escuela: '',
-                vez: 4,
+                vez: 3,
                 matriculados: false,
                 veces: [2, 3, 4],
                 consultado: false

@@ -31,6 +31,16 @@ class Rendimiento extends Model
     }
 
     /**
+     * Retorna el alumno al que pertenece el rendimiento
+     *
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo
+     */
+    public function alumno()
+    {
+        return $this->belongsTo(Alumno::class, 'Alumno', 'Alumno');
+    }
+
+    /**
      * Scope Rendimiento -> CursoProgramados
      *
      * @param $query
@@ -82,5 +92,21 @@ class Rendimiento extends Model
         return $query->select('Escuela', 'Curricula', 'Curso')
             ->where('Alumno', $alumno->alumno)->where('TipoAprobado', 'M')
             ->whereRaw("Promedio < 11 AND Semestre != '" . $semestre . "'");
+    }
+
+    public function scopeConAlumnos($query, $curso_programado)
+    {
+        if (is_string($curso_programado)) {
+            $curso_programado = CursoProgramado::findOrFail($curso_programado);
+        }
+
+        return $query = $query->join('Alumno', 'Rendimiento.Alumno', ' = ', 'Alumno.Alumno')
+            ->where('Rendimiento.Curso', $curso_programado->Curso)
+            ->where('Rendimiento.Semestre', $curso_programado->Semestre)
+            ->where('Rendimiento.Sede', $curso_programado->Sede)
+            ->where('Rendimiento.Escuela', $curso_programado->Escuela)
+            ->where('Rendimiento.Seccion', $curso_programado->Seccion)
+            ->orderBy('Alumno.NombreCompleto');
+
     }
 }

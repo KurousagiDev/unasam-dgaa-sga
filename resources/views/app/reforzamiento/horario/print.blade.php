@@ -25,7 +25,7 @@
         <div class="row">
             <div class="col-md-12">
                 <h2 class="text-main">CLASES DE REFORZAMIENTO ACADEMICO – 2017-I <br>
-                    <small> FECHA DE INICIO 05 DE JULIO DEL PRESENTE AÑO</small>
+                    <small> FECHA DE INICIO 06 DE JULIO DEL PRESENTE AÑO</small>
                 </h2>
 
                 <h4 style="text-space: 10px">
@@ -69,7 +69,7 @@
         <div class="row">
             <div class="col-md-12">
                 <h4>Horario 1
-                    <small>Inicio 05/07/2017</small>
+                    <small>Inicio 06/07/2017</small>
                 </h4>
                 <hr>
                 <table class="table table-bordered table-condensed" style="font-size: 12px">
@@ -97,12 +97,12 @@
                     <tr>
                         <td>9:00 - 10:00</td>
                         <td></td>
-                        <td style="background-color: #FFFF99">FISICA <br> Aula: K401 - FIC <br>
+                        <td>FISICA <br> Aula: K401 - FIC <br>
                             Camacho Mamani
                             Wilson
                         </td>
                         <td></td>
-                        <td style="background-color: #FFFF99">FISICA <br> Aula: K501 - FIC <br>
+                        <td>FISICA <br> Aula: K501 - FIC <br>
                             Camacho Mamani
                             Wilson
                         </td>
@@ -112,12 +112,12 @@
                     <tr>
                         <td>10:00 - 11:00</td>
                         <td></td>
-                        <td style="background-color: #FFFF99">FISICA <br> Aula: K401 - FIC <br>
+                        <td>FISICA <br> Aula: K401 - FIC <br>
                             Camacho Mamani
                             Wilson
                         </td>
                         <td></td>
-                        <td style="background-color: #FFFF99">FISICA <br> Aula:
+                        <td>FISICA <br> Aula:
                             <K5></K5>
                             01 - FIC <br>
                             Camacho Mamani
@@ -174,12 +174,12 @@
                     <tr>
                         <td>16:00 - 17:00</td>
                         <td></td>
-                        <td style="background-color: #FF99FF">QUIMICA ORGANICA <br> Aula: K402 - FIC
+                        <td>QUIMICA ORGANICA <br> Aula: K402 - FIC
                             <br>
                             Espinoza Muñoz Einer
                         </td>
                         <td></td>
-                        <td style="background-color: #FF99FF">QUIMICA ORGANICA <br> Aula: K402 - FIC
+                        <td>QUIMICA ORGANICA <br> Aula: K402 - FIC
                             <br>
                             Espinoza Muñoz Einer
                         </td>
@@ -189,7 +189,7 @@
                     <tr>
                         <td>17:00 - 18:00</td>
                         <td></td>
-                        <td style="background-color: #FF99FF">QUIMICA ORGANICA <br> Aula: K402 - FIC
+                        <td>QUIMICA ORGANICA <br> Aula: K402 - FIC
                             <br>
                             Espinoza Muñoz Einer
                         </td>
@@ -225,7 +225,7 @@
         <div class="row">
             <div class="col-md-12">
                 <h4>Horario 2
-                    <small>Inicio 05/07/2017</small>
+                    <small>Inicio 06/07/2017</small>
                 </h4>
                 <hr>
                 <table class="table table-bordered table-condensed" style="font-size: 12px">
@@ -315,10 +315,10 @@
                     </tr>
                     <tr>
                         <td>16:00 - 17:00</td>
-                        <td style="background-color: #FFFF99">MATEMÁTICA BÁSICA <br> E406 - FEC <br>
+                        <td>MATEMÁTICA BÁSICA <br> E406 - FEC <br>
                             Hernandez Medina Edgar
                         </td>
-                        <td style="background-color: #FFFF99">MATEMÁTICA BÁSICA <br> E406 - FEC <br>
+                        <td>MATEMÁTICA BÁSICA <br> E406 - FEC <br>
                             Hernandez Medina Edgar
                         </td>
                         <td></td>
@@ -328,10 +328,10 @@
                     </tr>
                     <tr>
                         <td>17:00 - 18:00</td>
-                        <td style="background-color: #FFFF99">MATEMÁTICA BÁSICA<br> E406 - FEC <br>
+                        <td>MATEMÁTICA BÁSICA<br> E406 - FEC <br>
                             Hernandez Medina Edgar
                         </td>
-                        <td style="background-color: #FFFF99">MATEMÁTICA BÁSICA<br> E406 - FEC <br>
+                        <td>MATEMÁTICA BÁSICA<br> E406 - FEC <br>
                             Hernandez Medina Edgar
                         </td>
                         <td></td>
@@ -366,7 +366,7 @@
         <div class="row">
             <div class="col-md-12">
                 <h4>Horario 3
-                    <small>Inicio 05/07/2017</small>
+                    <small>Inicio 06/07/2017</small>
                 </h4>
                 <hr>
                 <table class="table table-bordered table-condensed" style="font-size: 12px">
@@ -448,11 +448,11 @@
                     <tr>
                         <td>15:00 - 16:00</td>
                         <td></td>
-                        <td style="background-color: #66CC99">MATEMÁTICA I <br> E401 - FEC <br>
+                        <td>MATEMÁTICA I <br> E401 - FEC <br>
                             Monzón Briceño Eli
                         </td>
                         <td></td>
-                        <td style="background-color: #66CC99">MATEMÁTICA I <br> E401 - FEC <br>
+                        <td>MATEMÁTICA I <br> E401 - FEC <br>
                             Monzón Briceño Eli
                         </td>
                         <td></td>
@@ -461,11 +461,11 @@
                     <tr>
                         <td>16:00 - 17:00</td>
                         <td></td>
-                        <td style="background-color: #66CC99">MATEMÁTICA I <br> E401 - FEC <br>
+                        <td>MATEMÁTICA I <br> E401 - FEC <br>
                             Monzón Briceño Eli
                         </td>
                         <td></td>
-                        <td style="background-color: #66CC99">MATEMÁTICA I <br> E401 - FEC <br>
+                        <td>MATEMÁTICA I <br> E401 - FEC <br>
                             Monzón Briceño Eli
                         </td>
                         <td></td>
@@ -507,7 +507,7 @@
         <div class="row">
             <div class="col-md-12">
                 <h3>Horario 4
-                    <small>Inicio 05/07/2017</small>
+                    <small>Inicio 06/07/2017</small>
                 </h3>
                 <hr>
                 <table class="table table-bordered table-condensed" style="font-size: 12px">
@@ -557,7 +557,7 @@
                     <tr>
                         <td>11:00 - 12:00</td>
                         <td></td>
-                        <td style="background-color: #FF3366">Física <br> DBU - 2do piso <br>
+                        <td>Física <br> DBU - 2do piso <br>
                             Celis Rojas Ricardo
                         </td>
                         <td></td>
@@ -568,7 +568,7 @@
                     <tr>
                         <td>12:00 - 13:00</td>
                         <td></td>
-                        <td style="background-color: #FF3366">Física <br> DBU - 2do piso <br>
+                        <td>Física <br> DBU - 2do piso <br>
                             Celis Rojas Ricardo
                         </td>
                         <td></td>
@@ -587,13 +587,13 @@
                     </tr>
                     <tr>
                         <td>14:00 - 15:00</td>
-                        <td style="background-color: #9966FF">Matemática I <br> DBU - 2do piso <br>
+                        <td>Matemática I <br> DBU - 2do piso <br>
                             Leiva Gonzales Jorge
                         </td>
                         <td></td>
                         <td></td>
                         <td></td>
-                        <td style="background-color: #00CCFF">Matemática Básica <br> DBU - 2do piso
+                        <td>Matemática Básica <br> DBU - 2do piso
                             <br>
                             Pari Soto Andrea Rosario
                         </td>
@@ -601,17 +601,17 @@
                     </tr>
                     <tr>
                         <td>15:00 - 16:00</td>
-                        <td style="background-color: #9966FF">Matemática I <br> DBU - 2do piso <br>
+                        <td>Matemática I <br> DBU - 2do piso <br>
                             Leiva Gonzales Jorge
                         </td>
-                        <td style="background-color: #33CC99">Cálculo I <br> DBU - 2do piso <br>
+                        <td>Cálculo I <br> DBU - 2do piso <br>
                             Silva Adanaque José
                         </td>
-                        <td style="background-color: #33CC99">Cálculo I <br> DBU - 2do piso <br>
+                        <td>Cálculo I <br> DBU - 2do piso <br>
                             Silva Adanaque José
                         </td>
                         <td></td>
-                        <td style="background-color: #00CCFF">Matemática Básica <br> DBU - 2do piso
+                        <td>Matemática Básica <br> DBU - 2do piso
                             <br>
                             Pari Soto Andrea Rosario
                         </td>
@@ -619,14 +619,14 @@
                     </tr>
                     <tr>
                         <td>16:00 - 17:00</td>
-                        <td style="background-color: #00CCFF">Matemática Básica <br> DBU - 2do piso
+                        <td>Matemática Básica <br> DBU - 2do piso
                             <br>
                             Pari Soto Andrea Rosario
                         </td>
-                        <td style="background-color: #33CC99">Cálculo I <br> DBU - 2do piso <br>
+                        <td>Cálculo I <br> DBU - 2do piso <br>
                             Silva Adanaque José
                         </td>
-                        <td style="background-color: #33CC99">Cálculo I <br> DBU - 2do piso <br>
+                        <td>Cálculo I <br> DBU - 2do piso <br>
                             Silva Adanaque José
                         </td>
                         <td></td>
@@ -635,7 +635,7 @@
                     </tr>
                     <tr>
                         <td>17:00 - 18:00</td>
-                        <td style="background-color: #00CCFF">Matemática Básica <br> DBU - 2do piso
+                        <td>Matemática Básica <br> DBU - 2do piso
                             <br>
                             Pari Soto Andrea Rosario
                         </td>
@@ -648,7 +648,7 @@
                     <tr>
                         <td>18:00 - 19:00</td>
                         <td></td>
-                        <td style="background-color: #9966FF">Matemática I <br> DBU - 2do piso <br>
+                        <td>Matemática I <br> DBU - 2do piso <br>
                             Leiva Gonzales Jorge
                         </td>
                         <td></td>
@@ -659,7 +659,7 @@
                     <tr>
                         <td>19:00 - 20:00</td>
                         <td></td>
-                        <td style="background-color: #9966FF">Matemática I <br> DBU - 2do piso <br>
+                        <td>Matemática I <br> DBU - 2do piso <br>
                             Leiva Gonzales Jorge
                         </td>
                         <td></td>
@@ -694,7 +694,7 @@
         <div class="row">
             <div class="col-md-12">
                 <h3>Horario 5
-                    <small>Inicio 05/07/2017</small>
+                    <small>Inicio 06/07/2017</small>
                 </h3>
                 <hr>
                 <table class="table table-bordered table-condensed" style="font-size: 12px">
@@ -722,10 +722,10 @@
                     <tr>
                         <td>9:00 - 10:00</td>
                         <td></td>
-                        <td style="background-color: #FFFF99">BIOLOGIA <br> Auditorio Shancayan <br>
+                        <td>BIOLOGIA <br> Auditorio Shancayan <br>
                             Mandujano Irma
                         </td>
-                        <td style="background-color: #FFFF99">BIOLOGIA <br> Auditorio Shancayan <br>
+                        <td>BIOLOGIA <br> Auditorio Shancayan <br>
                             Mandujano Irma
                         </td>
                         <td></td>
@@ -735,10 +735,10 @@
                     <tr>
                         <td>10:00 - 11:00</td>
                         <td></td>
-                        <td style="background-color: #FFFF99">BIOLOGIA <br> Auditorio Shancayan <br>
+                        <td>BIOLOGIA <br> Auditorio Shancayan <br>
                             Mandujano Irma
                         </td>
-                        <td style="background-color: #FFFF99">BIOLOGIA <br> Auditorio Shancayan <br>
+                        <td>BIOLOGIA <br> Auditorio Shancayan <br>
                             Mandujano Irma
                         </td>
                         <td></td>
@@ -751,7 +751,7 @@
                         <td></td>
                         <td></td>
                         <td></td>
-                        <td style="background-color: #FF3366">Física I <br> Auditorio Shancayan - 2do piso <br>
+                        <td>Física I <br> Auditorio Shancayan - 2do piso <br>
                             Guzmán Alor Rubén
                         </td>
                         <td></td>
@@ -762,7 +762,7 @@
                         <td></td>
                         <td></td>
                         <td></td>
-                        <td style="background-color: #FF3366">Física I <br> Auditorio Shancayan - 2do piso <br>
+                        <td>Física I <br> Auditorio Shancayan - 2do piso <br>
                             Guzmán Alor Rubén
                         </td>
                         <td></td>
@@ -778,67 +778,67 @@
                     </tr>
                     <tr>
                         <td>14:00 - 15:00</td>
-                        <td style="background-color: #9966FF">Estadística General <br> Auditorio Shancayan - 2do piso
+                        <td>Estadística General <br> Auditorio Shancayan - 2do piso
                             <br>
                             Llanos Tiznado Jorge
                         </td>
-                        <td style="background-color: #FF3366">Física I <br> Auditorio Shancayan - 2do piso <br>
+                        <td>Física I <br> Auditorio Shancayan - 2do piso <br>
                             Guzmán Alor Rubén
                         </td>
-                        <td style="background-color: #FF6699">Quimica General <br> Auditorio Shancayan - 2do piso <br>
+                        <td>Quimica General <br> Auditorio Shancayan - 2do piso <br>
                             Salvador Jara Paul
                         </td>
                         <td></td>
-                        <td style="background-color: #FF6699">Quimica General <br> Auditorio Shancayan - 2do piso <br>
+                        <td>Quimica General <br> Auditorio Shancayan - 2do piso <br>
                             Salvador Jara Paul
                         </td>
                         <td></td>
                     </tr>
                     <tr>
                         <td>15:00 - 16:00</td>
-                        <td style="background-color: #9966FF">Estadística General <br> Auditorio Shancayan - 2do piso
+                        <td>Estadística General <br> Auditorio Shancayan - 2do piso
                             <br>
                             Llanos Tiznado Jorge
                         </td>
-                        <td style="background-color: #FF3366">Física I <br> Auditorio Shancayan - 2do piso <br>
+                        <td >Física I <br> Auditorio Shancayan - 2do piso <br>
                             Guzmán Alor Rubén
                         </td>
-                        <td style="background-color: #FF6699">Quimica General <br> Auditorio Shancayan - 2do piso <br>
+                        <td>Quimica General <br> Auditorio Shancayan - 2do piso <br>
                             Salvador Jara Paul
                         </td>
                         <td></td>
-                        <td style="background-color: #CCFFFF">Matemática III <br> Auditorio Shancayan - 2do piso <br>
+                        <td>Matemática III <br> Auditorio Shancayan - 2do piso <br>
                             Olivera Sánchez Juan
                         </td>
                         <td></td>
                     </tr>
                     <tr>
                         <td>16:00 - 17:00</td>
-                        <td style="background-color: #00CCFF">Estadística I <br> Auditorio Shancayan - 2do piso <br>
+                        <td>Estadística I <br> Auditorio Shancayan - 2do piso <br>
                             Maldonado Hugo
                         </td>
-                        <td style="background-color: #00CCFF">Estadística I <br> Auditorio Shancayan - 2do piso <br>
+                        <td>Estadística I <br> Auditorio Shancayan - 2do piso <br>
                             Maldonado Hugo
                         </td>
                         <td></td>
-                        <td style="background-color: #CCFFFF">Matemática III <br> Auditorio Shancayan - 2do piso <br>
+                        <td >Matemática III <br> Auditorio Shancayan - 2do piso <br>
                             Olivera Sánchez Juan
                         </td>
-                        <td style="background-color: #CCFFFF">Matemática III <br> Auditorio Shancayan - 2do piso <br>
+                        <td>Matemática III <br> Auditorio Shancayan - 2do piso <br>
                             Olivera Sánchez Juan
                         </td>
                         <td></td>
                     </tr>
                     <tr>
                         <td>17:00 - 18:00</td>
-                        <td style="background-color: #00CCFF">Estadística I <br> Auditorio Shancayan - 2do piso <br>
+                        <td>Estadística I <br> Auditorio Shancayan - 2do piso <br>
                             Maldonado Hugo
                         </td>
-                        <td style="background-color: #00CCFF">Estadística I <br> Auditorio Shancayan - 2do piso <br>
+                        <td>Estadística I <br> Auditorio Shancayan - 2do piso <br>
                             Maldonado Hugo
                         </td>
                         <td></td>
-                        <td style="background-color: #CCFFFF">Matemática III <br> Auditorio Shancayan - 2do piso <br>
+                        <td>Matemática III <br> Auditorio Shancayan - 2do piso <br>
                             Olivera Sánchez Juan
                         </td>
                         <td></td>
