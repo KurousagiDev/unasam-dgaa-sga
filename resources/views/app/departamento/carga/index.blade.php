@@ -179,7 +179,7 @@
             data: {
                 docentes: [],
                 departamento: 0,
-                semestre: '2016-1'
+                semestre: '{{config('settings.semestre')}}'
             },
             ready: function () {
                 $('#btn_seleccionar').niftyOverlay({
