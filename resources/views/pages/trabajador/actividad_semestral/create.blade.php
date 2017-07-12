@@ -132,34 +132,34 @@
                             </td>
                         </tr>
                         <tr>
-                            <td colspan="2"><b>4. Investigación</b><br>(Mínimo 03 horas semanales)</td>
+                            <td colspan="2"><b>4. Investigación</b><br></td>
                             <td></td>
                             <td colspan="5">
                                 <input type="text" v-model="actividad.investigacion" class="form-control text-center">
                             </td>
                             <td class="text-center mar-no pad-no">
-                                <input type="number" class="form-control text-center" value="3"
+                                <input type="number" class="form-control text-center" value="0"
                                        v-model="actividad.horas.horas_investigacion" required>
                             </td>
                         </tr>
                         <tr>
-                            <td colspan="3"><b>5. Proyección Social y Extención Universitaria</b><br>(Mínimo 02 horas
+                            <td colspan="3"><b>5. Responsabilidad Social, Proyección Social y Extensión Universitaria</b>
+                                <br>(Máximo 02 horas
                                 semanales)
                             </td>
                             <td colspan="5">
                                 <input type="text" v-model="actividad.proyeccion" class="form-control text-center">
                             </td>
                             <td class="text-center mar-no pad-no">
-                                <input type="number" class="form-control text-center" value="2"
-                                       v-model="actividad.horas.horas_proyeccion" min="0" required>
+                                <input type="number" class="form-control text-center" value="0"
+                                       v-model="actividad.horas.horas_proyeccion" max="2" required>
                             </td>
                         </tr>
                         <tr>
                             <td colspan="2"><b>6. Cargos directivos</b><br>Director de la unidad de investigación,
                                 Director de la unidad de postgrado,
                                 Jefe de laboratorio, Jefe de sección, Secretario de consejo de facultad, Otros cargos
-                                similares. Libre y balanceada disponibilidad
-                                de horas semanales que compromete a este rubro.
+                                similares. Otros cargos similares.
                             </td>
                             <td>
                                 <button class="btn btn-xs btn-mint btn-labeled fa fa-edit"
@@ -176,8 +176,7 @@
                         </tr>
                         <tr>
                             <td colspan="2"><b>7. Autoridades</b><br>Decanos, Directores generales, Directores y Jefes
-                                de Oficina, Directores de Escuela, Director de Departamento,
-                                Libre y balanceada disponibilidad de horas semanales que compromete a este rubro.
+                                de Oficina, Directores de Escuela, Director de Departamento.
                             </td>
                             <td>
                                 <button class="btn btn-xs btn-mint btn-labeled fa fa-edit"
@@ -193,7 +192,7 @@
                             </td>
                         </tr>
                         <tr>
-                            <td colspan="2"><b>8. Comisiones Permanentes</b><br>(duración mínima un año)<br>(02 horas
+                            <td colspan="2"><b>8. Comisiones Permanentes</b><br>(Mínimo 02 horas
                                 semanales)
                             </td>
                             <td>
@@ -212,7 +211,7 @@
                         </tr>
                         <tr>
                             <td colspan="2"><b>9. Comisiones Transitorias</b><br>Jurado de Tesis, Asesor de Tesis, Apoyo
-                                Adm, Asesor de prácticas pre profesionales, Organización de eventos, etc.<br>(02 horas
+                                Adm, Asesor de prácticas pre profesionales, Organización de eventos, etc.<br>(Mínimo 02 horas
                                 semanales)
                             </td>
                             <td>
@@ -231,7 +230,7 @@
                         </tr>
                         <tr>
                             <td colspan="2"><b>10. Producción Intelectual</b><br>Formulación y desarrollo de proyectos,
-                                Publicaciones, Otros similares.<br>(01 hora semanal)
+                                Publicaciones, Otros similares.<br>(Mínimo 02 horas semanales)
                             </td>
                             <td>
                                 <button class="btn btn-xs btn-mint btn-labeled fa fa-edit"
@@ -243,7 +242,7 @@
                                     - @{{ produccion }}</p>
                             </td>
                             <td class="text-center mar-no pad-no">
-                                <input type="number" class="form-control text-center" value="0"
+                                <input type="number" class="form-control text-center" value="2"
                                        v-model="actividad.horas.horas_produccion" min="0" required>
                             </td>
                         </tr>
@@ -254,7 +253,7 @@
                                 <input type="text" v-model="actividad.capacitacion" class="form-control text-center">
                             </td>
                             <td class="text-center mar-no pad-no">
-                                <input type="number" class="form-control text-center" value="0"
+                                <input type="number" class="form-control text-center" value="1"
                                        v-model="actividad.horas.horas_capacitacion" min="0" required>
                             </td>
                         </tr>
