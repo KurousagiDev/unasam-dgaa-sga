@@ -97,9 +97,8 @@
                     <tr>
                         <td>9:00 - 10:00</td>
                         <td></td>
-                        <td>FISICA <br> Aula: K401 - FIC <br>
-                            Camacho Mamani
-                            Wilson
+                        <td>FISICA II <br> Aula: K401 - FIC <br>
+                            Chanducas Tantaleán Heber
                         </td>
                         <td></td>
                         <td>FISICA <br> Aula: K501 - FIC <br>
@@ -112,14 +111,12 @@
                     <tr>
                         <td>10:00 - 11:00</td>
                         <td></td>
-                        <td>FISICA <br> Aula: K401 - FIC <br>
-                            Camacho Mamani
-                            Wilson
+                        <td>FISICA II <br> Aula: K401 - FIC <br>
+                            Chanducas Tantaleán Heber
                         </td>
                         <td></td>
                         <td>FISICA <br> Aula:
-                            <K5></K5>
-                            01 - FIC <br>
+                            K501 - FIC <br>
                             Camacho Mamani
                             Wilson
                         </td>
