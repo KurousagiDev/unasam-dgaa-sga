@@ -40,6 +40,7 @@
     </a>
     <ul class="collapse">
         {{--Contraseñas--}}
+        @include('layout.sidebar._sidebar_item', ['id' => 'escuela_encuesta_index', 'url' => route('escuela.encuesta.index', user()->escuelas->first()), 'text' => 'Reporte Encuestas Alumno', 'is_title' => false])
         @include('layout.sidebar._sidebar_item', ['id' => 'password_alumno_index', 'url' => route('escuela.alumno.password.index', user()->escuelas->first()), 'text' => 'Matriculados por cursos', 'is_title' => false])
         {{--Matriculados sin pago--}}
         @include('layout.sidebar._sidebar_item', ['id' => 'sinpago_index', 'url' => route('escuela.matricula.sinpago.index', user()->escuelas->first()), 'text' => 'Matriculados por grupo', 'is_title' => false])

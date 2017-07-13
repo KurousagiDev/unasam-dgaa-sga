@@ -1,5 +1,6 @@
 @extends('layout.principal')
 {{--Titulo--}}
+@section('pagetitle','Reporte de encuestas por alumno')
 @section('title')
     <h1 class="page-header text-overflow">Reporte de encuestas por alumno
     </h1>
@@ -137,23 +138,8 @@
                 $("#panel_filtros").niftyOverlay();
                 $("#panel_cursos").niftyOverlay();
 
-                $("#panel_filtros").niftyOverlay('show');
-                this.$http.get('/api/escuela').then(function (response) {
-                    this.escuelas = response.data.escuelas;
-                    this.escuela = response.data.escuela;
-                    $("#panel_filtros").niftyOverlay('hide');
-                }).catch(function (response) {
-                    swal('Error', response.data, 'error');
-                    $("#panel_filtros").niftyOverlay('hide');
-                });
-                this.$http.get('/api/semestres').then(function (response) {
-                    this.semestres = response.data.semestres;
-                    this.semestre = response.data.semestre_activo;
-                    $("#panel_filtros").niftyOverlay('hide');
-                }).catch(function (response) {
-                    swal('Error', response.data, 'error');
-                    $("#panel_filtros").niftyOverlay('hide');
-                });
+                this.cargarEscuelas("#panel_filtros");
+                this.cargarSemestres();
             },
             methods: {
                 buscarCursos: function () {
@@ -163,94 +149,11 @@
                         semestre: this.semestre
                     }).then(function (response) {
                         this.cursos = response.data.cursos;
-                        this.iniciarDataTable();
+                        this.iniciarDataTable('#tabla_cursos','#table_buttons_container');
                         $("#panel_cursos").niftyOverlay('hide');
                     }).catch(function (response) {
                         swal('Error', response.data, 'error');
                         $("#panel_cursos").niftyOverlay('hide');
-                    });
-                },
-                iniciarDataTable: function () {
-                    this.$nextTick(function () {
-                        $('[data-toggle="tooltip"]').tooltip();
-                        var dtHandle = $("#tabla_cursos").DataTable({
-                            select: {
-                                style: 'os',
-                                selector: 'td:first-child'
-                            },
-                            //  rowId: this.primary_key,
-                            //  columns: this.headers,
-                            //   data: this.rows,
-                            pageLength: 25,
-                            language: {
-                                "sProcessing": "Procesando...",
-                                "sLengthMenu": "Mostrar _MENU_ registros",
-                                "sZeroRecords": "No se encontraron resultados",
-                                "sEmptyTable": "Ningún dato disponible en esta tabla",
-                                "sInfo": "Mostrando registros del _START_ al _END_ de un total de _TOTAL_ registros",
-                                "sInfoEmpty": "Mostrando registros del 0 al 0 de un total de 0 registros",
-                                "sInfoFiltered": "(filtrado de un total de _MAX_ registros)",
-                                "sInfoPostFix": "",
-                                "sSearch": "Buscar:",
-                                "sUrl": "",
-                                "sInfoThousands": ",",
-                                "sLoadingRecords": "Cargando...",
-                                "oPaginate": {
-                                    "sFirst": "Primero",
-                                    "sLast": "Último",
-                                    "sNext": "Siguiente",
-                                    "sPrevious": "Anterior"
-                                },
-                                "oAria": {
-                                    "sSortAscending": ": Activar para ordenar la columna de manera ascendente",
-                                    "sSortDescending": ": Activar para ordenar la columna de manera descendente"
-                                }
-                            },
-                            buttons: [
-                                {
-                                    extend: 'pdfHtml5',
-                                    className: 'btn btn-danger btn-labeled fa fa-file-pdf-o',
-                                    exportOptions: {
-                                        columns: ':visible'
-                                    }
-                                },
-                                {
-                                    extend: 'excelHtml5',
-                                    text: 'Excel',
-                                    className: 'btn btn-success btn-labeled fa fa-file-excel-o'
-                                },
-                                {
-                                    extend: 'print',
-                                    text: 'Imprimir',
-                                    className: 'btn btn-primary btn-labeled fa fa-print',
-                                    customize: function (win) {
-                                        $(win.document.body)
-                                                .css('font-size', '8pt !important')
-                                                .prepend(
-                                                        '<img src="/images/logo_fras_lg.png" />'
-                                                );
-
-                                        $(win.document.body).find('table')
-                                                .addClass('compact')
-                                                .addClass('table-condensed')
-                                                .css('font-size', '7pt');
-                                        $(win.document.body).find('tr')
-                                                .addClass('pad-no')
-                                    },
-                                    exportOptions: {
-                                        columns: ':visible',
-                                    }
-                                },
-                                {
-                                    extend: 'colvis',
-                                    text: 'Ver/Ocultar columnas',
-                                    className: 'btn btn-purple btn-labeled fa fa-eye'
-                                }
-                            ]
-                        });
-                        dtHandle.buttons()
-                                .container()
-                                .appendTo('#table_buttons_container');
                     });
                 }
             }
