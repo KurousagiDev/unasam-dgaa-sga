@@ -143,13 +143,16 @@
             },
             methods: {
                 buscarCursos: function () {
+                    var self = this;
                     $("#panel_cursos").niftyOverlay('show');
                     $("#tabla_cursos").DataTable().destroy();
                     this.$http.get('/api/escuela/' + this.escuela + '/encuesta', {
                         semestre: this.semestre
                     }).then(function (response) {
                         this.cursos = response.data.cursos;
-                        this.iniciarDataTable('#tabla_cursos','#table_buttons_container');
+                        Vue.nextTick(function(){
+                            self.iniciarDataTable('#tabla_cursos','#table_buttons_container');
+                        });
                         $("#panel_cursos").niftyOverlay('hide');
                     }).catch(function (response) {
                         swal('Error', response.data, 'error');

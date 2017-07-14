@@ -109,4 +109,19 @@ class Rendimiento extends Model
             ->orderBy('Alumno.NombreCompleto');
 
     }
+
+    /**
+     * Joins
+     */
+
+    public function scopeJoinAlumno($query)
+    {
+        return $query->join('Alumno', 'Rendimiento.Alumno', ' = ', 'Alumno.Alumno');
+    }
+
+    public function scopeConAmnistia($query)
+    {
+        return $query->where('Semestre', '>=', '2015-1')
+            ->where('Semestre', '!=', '2017-0');
+    }
 }

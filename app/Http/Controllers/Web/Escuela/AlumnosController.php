@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers\Web\Escuela;
 
+use App\CursoProgramado;
+use App\CursoProgramadoGrupo;
 use App\Escuela;
 use App\Http\Requests\EscuelaRequest as Request;
 
@@ -17,7 +19,7 @@ class AlumnosController extends Controller
      */
     public function index(Escuela $escuela)
     {
-            return view('app.escuela.alumnos.index', compact('escuela'));
+        return view('app.escuela.alumnos.index', compact('escuela'));
     }
 
     /**
@@ -33,7 +35,7 @@ class AlumnosController extends Controller
     /**
      * Store a newly created resource in storage.
      *
-     * @param  \Illuminate\Http\Request  $request
+     * @param  \Illuminate\Http\Request $request
      * @return \Illuminate\Http\Response
      */
     public function store(Request $request)
@@ -44,18 +46,28 @@ class AlumnosController extends Controller
     /**
      * Display the specified resource.
      *
-     * @param  int  $id
+     * @param  int $id
      * @return \Illuminate\Http\Response
      */
-    public function show($id)
+    public function show(Escuela $escuela, $id, Request $request)
     {
-        //
+        $tipo = $request->has('tipo') ? $request->get('tipo') : 0;
+
+        if ($tipo == 0) {
+            $curso = CursoProgramado::where('CursoProgramado', $id)->select('Escuela','Curso','Semestre','Curricula','Seccion')->first();
+        }
+        if ($tipo == 1) {
+            $curso = CursoProgramadoGrupo::where('CursoProgramadoGrupo', $id)->select('Escuela','Curso','Semestre','Curricula','Seccion')->first();
+        }
+        $curso_json = json_encode($curso);
+        return view('app.escuela.alumnos.show', compact('curso','escuela','tipo','curso_json'));
+
     }
 
     /**
      * Show the form for editing the specified resource.
      *
-     * @param  int  $id
+     * @param  int $id
      * @return \Illuminate\Http\Response
      */
     public function edit($id)
@@ -66,8 +78,8 @@ class AlumnosController extends Controller
     /**
      * Update the specified resource in storage.
      *
-     * @param  \Illuminate\Http\Request  $request
-     * @param  int  $id
+     * @param  \Illuminate\Http\Request $request
+     * @param  int $id
      * @return \Illuminate\Http\Response
      */
     public function update(Request $request, $id)
@@ -78,7 +90,7 @@ class AlumnosController extends Controller
     /**
      * Remove the specified resource from storage.
      *
-     * @param  int  $id
+     * @param  int $id
      * @return \Illuminate\Http\Response
      */
     public function destroy($id)

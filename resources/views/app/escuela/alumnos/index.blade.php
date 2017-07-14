@@ -90,7 +90,7 @@
                                 @{{ alumno.curso }}
                             </td>
                             <td>
-                                <a :href="'/escuela/'+ alumno.escuela + '/alumnos/'+ alumno.CursoProgramado">
+                                <a target="_blank" :href="'/escuela/'+ alumno.escuela + '/alumnos/'+ alumno.CursoProgramado+'?tipo='+alumno.tipo">
                                     @{{ alumno.nombre }}
                                 </a>
                             </td>
@@ -151,6 +151,7 @@
             },
             methods: {
                 buscarCursos: function () {
+                    var self = this;
                     $("#panel_alumnos").niftyOverlay('show');
                     $("#tabla_alumnos").DataTable().destroy();
                     this.$http.get('/api/escuela/' + this.escuela + '/alumnos', {
@@ -158,8 +159,8 @@
                         tipo: this.tipo
                     }).then(function (response) {
                         this.alumnos = response.data.alumnos;
-                        this.nextTick(function(){
-                            this.iniciarDataTable('#tabla_alumnos','#table_buttons_container');
+                        Vue.nextTick(function(){
+                            self.iniciarDataTable('#tabla_alumnos','#table_buttons_container');
                         });
 
                         $("#panel_alumnos").niftyOverlay('hide');

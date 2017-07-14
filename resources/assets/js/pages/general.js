@@ -117,6 +117,7 @@ Vue.mixin({
             dtHandle.buttons()
                 .container()
                 .appendTo(contenedor);
+            console.log(contenedor);
         }
     }
 });
