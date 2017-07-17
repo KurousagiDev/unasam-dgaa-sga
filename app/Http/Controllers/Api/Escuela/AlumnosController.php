@@ -100,7 +100,8 @@ class AlumnosController extends Controller
 
             return $alumno;
         });
-        $secciones = $alumnos->pluck('seccion','grupo');
+        $secciones = $alumnos->unique('grupo')->pluck('grupo');
+        $secciones->push(0);
 
 
         return response([

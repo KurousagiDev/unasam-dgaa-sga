@@ -15,8 +15,22 @@
                 </div>
                 <div class="panel-body">
                     <div class="row">
-
+                        <div class="col-md-12">
+                            <h4>Grupos</h4>
+                        </div>
                     </div>
+                    <div class="row">
+                        <div class="form-group" v-for="grupo in secciones">
+                            <label class="form-radio form-icon btn btn-labeled form-text"
+                                   :class="{'btn-active-mint':seccion==0,'btn-active-danger':seccion>0,'active':seccion==grupo}"
+                                   >
+                                <input type="radio" v-model="seccion" name="seccion"
+                                       :value="grupo">
+                                @{{ grupo==0?'Teoría':('Practica - ' + grupo) }}
+                            </label>
+                        </div>
+                    </div>
+                    <hr>
                     <div class="row">
                         <div class="form-group" id="table_buttons_container"></div>
                     </div>
@@ -118,6 +132,7 @@
             data: {
                 alumnos: [],
                 secciones: [],
+                seccion: 0,
                 curso: {}
             },
             ready: function () {
@@ -147,16 +162,16 @@
                         $("#btn_alumnos").niftyOverlay('hide');
                     });
                 },
-                getSeleccionado: function(){
-                    if(this.solo_seccion == true){
-                        return alumno.seccion == this.seccion
-                    }
-                    return alumno.grupo = this.grupo
+                getSeleccionado: function (alumno) {
+                    if (this.solo_seccion) {
+                        return true;
+                    };
+                    return alumno.grupo == this.seccion;
                 }
             },
             computed: {
-                solo_seccion: function(){
-
+                solo_seccion: function () {
+                    return this.seccion == 0;
                 }
             }
         });
