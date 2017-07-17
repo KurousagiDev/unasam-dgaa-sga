@@ -2,7 +2,6 @@
 
 namespace App\Http\Controllers\Api\Escuela;
 
-use App\Escuela;
 use Illuminate\Http\Request;
 
 use App\Http\Requests;
@@ -18,8 +17,9 @@ class EscuelaController extends Controller
     public function index()
     {
         return response([
-            'escuelas' => Escuela::where('activo', true)->orderBy('nombre', 'Asc')->get()
-        ], 200);
+            'escuelas' => user()->escuelas,
+            'escuela' => user()->escuelas()->first()->id
+        ],200);
     }
 
     /**
@@ -29,13 +29,13 @@ class EscuelaController extends Controller
      */
     public function create()
     {
-        //
+
     }
 
     /**
      * Store a newly created resource in storage.
      *
-     * @param  \Illuminate\Http\Request $request
+     * @param  \Illuminate\Http\Request  $request
      * @return \Illuminate\Http\Response
      */
     public function store(Request $request)
@@ -46,7 +46,7 @@ class EscuelaController extends Controller
     /**
      * Display the specified resource.
      *
-     * @param  int $id
+     * @param  int  $id
      * @return \Illuminate\Http\Response
      */
     public function show($id)
@@ -57,7 +57,7 @@ class EscuelaController extends Controller
     /**
      * Show the form for editing the specified resource.
      *
-     * @param  int $id
+     * @param  int  $id
      * @return \Illuminate\Http\Response
      */
     public function edit($id)
@@ -68,8 +68,8 @@ class EscuelaController extends Controller
     /**
      * Update the specified resource in storage.
      *
-     * @param  \Illuminate\Http\Request $request
-     * @param  int $id
+     * @param  \Illuminate\Http\Request  $request
+     * @param  int  $id
      * @return \Illuminate\Http\Response
      */
     public function update(Request $request, $id)
@@ -80,7 +80,7 @@ class EscuelaController extends Controller
     /**
      * Remove the specified resource from storage.
      *
-     * @param  int $id
+     * @param  int  $id
      * @return \Illuminate\Http\Response
      */
     public function destroy($id)

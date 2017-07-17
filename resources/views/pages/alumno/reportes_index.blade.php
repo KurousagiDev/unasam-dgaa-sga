@@ -2,7 +2,7 @@
 
 {{--Titulo--}}
 @section('title')
-    <h1 class="page-header text-overflow">Reportes: {{$alumno->NombreCompleto}}</h1>
+    <h1 class="page-header text-overflow">Reportes: {{$alumno->NombreCompleto}} <small>{{$alumno->getId()}}</small></h1>
 @endsection
 
 {{--Contenido--}}
@@ -13,6 +13,9 @@
         </div>
         <div class="col-md-4">
             @include('app.alumno._show.reportes', ['alumno' => $alumno, 'semestre' => true])
+        </div>
+        <div class="col-md-4">
+            @include('app.alumno._show.vinculos', ['alumno' => $alumno])
         </div>
     </div>
 @endsection

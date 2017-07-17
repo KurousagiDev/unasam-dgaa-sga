@@ -64,8 +64,9 @@ class Curso extends Model
         if(!is_string($semestre)){
             $semestre = $semestre->Semestre;
         }
-        return $query->select('Curso.Nombre as nombre', 'Curso.Curso as curso', 'Curso.Escuela as escuela', 'Curso.DepartamentoAcademico',
-            'Curso.Curricula as curricula', 'CursoProgramado.Seccion as seccion', 'CursoProgramado.Semestre as semestre', 'CursoProgramado.CursoProgramado')
+        return $query->select('Curso.Nombre as nombre', 'Curso.Curso as curso', 'Curso.Escuela as escuela', 'Curso.DepartamentoAcademico', 'Curso.Ciclo as ciclo',
+            'Curso.Curricula as curricula', 'CursoProgramado.Seccion as seccion', 'CursoProgramado.Semestre as semestre', 'CursoProgramado.CursoProgramado',
+            'CursoProgramado.TrabajadorTeoria','CursoProgramado.Matriculado as matriculados')
         ->join('CursoProgramado', function ($join) {
                 $join->on('CursoProgramado.Escuela', '=', 'Curso.Escuela');
                 $join->on('CursoProgramado.Curricula', '=', 'Curso.Curricula');

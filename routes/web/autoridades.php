@@ -33,6 +33,12 @@ Route::group(['middleware' => ['web', 'director_escuela']], function () {
     Route::get('escuela/{escuela}/mismodocente/alternativas', 'ReporteDirectorEscuelaController@alternativasMismoDocente')->name('escuela.report.alternativas_mismodocente');
     Route::get('escuela/{escuela}/mismodocente', 'ReporteDirectorEscuelaController@alternativasMismoDocenteShow')->name('escuela.report.alternativas_mismodocente.show');
     Route::resource('escuela.cruces', 'Escuela\CruceHorarioController');
+    Route::resource('escuela.encuesta', 'Web\Escuela\EncuestaController');
+    Route::resource('escuela.alumnos', 'Web\Escuela\AlumnosController');
+
+
+    Route::get('escuela/{escuela}/mismodocente', 'ReporteDirectorEscuelaController@alternativasMismoDocenteShow')->name('escuela.report.alternativas_mismodocente.show');
+
 });
 
 
@@ -53,6 +59,8 @@ Route::group(['middleware' => ['web', 'auth:admin']], function () {
     Route::resource('departamento.encuesta_academica', 'Web\Departamento\EncuestaController');
     Route::resource('encuesta_academica', 'Web\Departamento\EncuestaController');
     Route::resource('departamento', 'Web\Departamento\DepartamentoController');
+    Route::resource('departamento.horario', 'Web\Departamento\HorarioController');
+    Route::resource('carga', 'Web\Departamento\CargaController');
     Route::resource('escuela.dni', 'Web\Escuela\DniController');
 
 //

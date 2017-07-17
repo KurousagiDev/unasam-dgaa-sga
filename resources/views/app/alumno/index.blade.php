@@ -39,7 +39,7 @@
         </div>
         <div class="row">
             <div class="col-md-12">
-                <div class="panel panel-primary">
+                <div class="panel panel-bordered-primary">
                     <div class="panel-heading">
                         <h3 class="panel-title">Alumnos
                         </h3>
@@ -49,11 +49,11 @@
                                width="100%">
                             <thead>
                             <tr>
-                                <td>Código</td>
-                                <td>Alumno</td>
-                                <td>Escuela</td>
-                                <td>Activo</td>
-                                <td>Acción</td>
+                                <th>Código</th>
+                                <th>Alumno</th>
+                                <th>Escuela</th>
+                                <th>Activo</th>
+                                <th>Acción</th>
                             </tr>
                             </thead>
                             <tbody>
@@ -64,13 +64,15 @@
                                     <td>{{$resultado->NombreCompleto}}</td>
                                     <td>{{$resultado->escuela->nombre}}</td>
                                     <td>{{$resultado->Activo?'Sí':'No'}}</td>
-                                    <td>
+                                    <td class="text-center">
+                                        <div class="btn-group">
                                         @unless(user()->esPersonalBienestar())
                                             <a href="{{route('alumno.matricula.create', [$resultado->alumno])}}"
                                                class="btn btn-xs btn-success">Matrícula</a>
                                         @endunless
                                         <a href="{{route('alumno.reportes', [$resultado->alumno])}}"
                                            class="btn btn-xs btn-mint">Reportes</a>
+                                        </div>
                                     </td>
                                 </tr>
                                 {{--@endcan--}}

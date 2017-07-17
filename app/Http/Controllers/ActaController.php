@@ -204,8 +204,8 @@ class ActaController extends Controller
         $trabajador = Trabajador::where('Trabajador', $curso_programado->Trabajador)->first();
 
         // $curso = CursoProgramado::findOrFail($curso);
-        $rendimientos = $curso_programado->rendimientos()
-            ->where('CursoProgramado.CursoProgramado', $curso_programado->CursoProgramado)->pluck('Rendimiento');
+        $rendimientos = $curso_programado->joinRendimientos()->select('Rendimiento.Rendimiento')->distinct()
+            ->where('CursoProgramado.CursoProgramado', $curso_programado->CursoProgramado)->where('Rendimiento.TipoAprobado', 'M')->pluck('Rendimiento');
         $rendimientos = Rendimiento::whereIn('Rendimiento', $rendimientos)->get();
 
 
@@ -317,7 +317,7 @@ class ActaController extends Controller
 
 
         $curso = CursoProgramado::findOrFail($curso);
-        $rendimientos = $curso->rendimientos()->where('CursoProgramado.CursoProgramado', $curso->CursoProgramado)->pluck('Rendimiento');
+        $rendimientos = $curso->joinRendimientos()->select('Rendimiento.Rendimiento')->distinct()->where('Rendimiento.TipoAprobado', 'M')->where('CursoProgramado.CursoProgramado', $curso->CursoProgramado)->pluck('Rendimiento');
         $rendimientos = Rendimiento::whereIn('Rendimiento', $rendimientos)->get();
         /*if ($curso->acta) {
             if ($curso->acta->imprimir) {

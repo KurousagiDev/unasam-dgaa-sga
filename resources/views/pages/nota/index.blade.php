@@ -77,11 +77,11 @@
                                     <br>
                                     <br>
                                     <br>
-                                    <a :href="'/actas/' + curso.curso_programado_id + '/edit'" target="_blank"
+                                  {{--}}  <a :href="'/actas/' + curso.curso_programado_id + '/edit'" target="_blank"
                                        class="btn btn-success btn-labeled fa fa-check"
-                                       v-if="curso.tiene_acta !=2">
+                                       v-if="curso.tiene_acta !=2 ">
                                         VALIDACIÓN DE ACTAS
-                                    </a>
+                                    </a>--}}
                                     <hr>
                                     <div class="form-group">
                                         <p class="text-bold">

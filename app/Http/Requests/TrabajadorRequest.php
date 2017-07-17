@@ -23,10 +23,10 @@ class TrabajadorRequest extends Request
         if (is_string($trabajador)) {
             $trabajador = Trabajador::findOrFail($trabajador);
         }
-
         if (guard() == 'admin') {
             return user()->departamentos->contains('id', $trabajador->DepartamentoAcademico);
         }
+
         return $trabajador->Trabajador == user()->Trabajador;
     }
 

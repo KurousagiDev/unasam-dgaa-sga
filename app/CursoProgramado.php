@@ -90,16 +90,6 @@ class CursoProgramado extends Model
         return $result->revisado;
     }
 
-    public function scopeRendimientos($query)
-    {
-        return $query->select('Rendimiento.Rendimiento')->distinct()->join('Rendimiento', function ($join) {
-            $join->on('CursoProgramado.Escuela', '=', 'Rendimiento.Escuela');
-            $join->on('CursoProgramado.Curricula', '=', 'Rendimiento.Curricula');
-            $join->on('CursoProgramado.Curso', '=', 'Rendimiento.Curso');
-            $join->on('CursoProgramado.Semestre', '=', 'Rendimiento.Semestre');
-            $join->on('CursoProgramado.Seccion', '=', "Rendimiento.Seccion");
-        })->where('Rendimiento.TipoAprobado', 'M');
-    }
 
     public function scopeProgramados($query, $semestre = null)
     {
@@ -137,5 +127,41 @@ class CursoProgramado extends Model
             $new_query = $new_query->where('CursoProgramado.Semestre', '>=', $semestre);
         }
         return $new_query;
+    }
+
+    /**
+     * Scopes para joins
+     */
+
+    /**
+     * Join a la tabla rendimientos
+     *
+     * @param $query
+     * @return mixed
+     */
+    public function scopeJoinRendimientos($query)
+    {
+        return $query->join('Rendimiento', function ($join) {
+            $join->on('CursoProgramado.Escuela', '=', 'Rendimiento.Escuela');
+            $join->on('CursoProgramado.Curricula', '=', 'Rendimiento.Curricula');
+            $join->on('CursoProgramado.Curso', '=', 'Rendimiento.Curso');
+            $join->on('CursoProgramado.Semestre', '=', 'Rendimiento.Semestre');
+            $join->on('CursoProgramado.Seccion', '=', "Rendimiento.Seccion");
+        });
+    }
+
+    /**
+     * Join a la tabla cursos
+     *
+     * @param $query
+     * @return mixed
+     */
+    public function scopeJoinCursos($query)
+    {
+        return $query->join('Curso', function ($join) {
+            $join->on('CursoProgramado.Escuela', '=', 'Curso.Escuela');
+            $join->on('CursoProgramado.Curricula', '=', 'Curso.Curricula');
+            $join->on('CursoProgramado.Curso', '=', 'Curso.Curso');
+        });
     }
 }

@@ -38,6 +38,19 @@
                     <small class="text-muted">@{{ semestre }}</small>
                 </div>
             </a>
+            {{--Horario--}}
+            <a :href="'/alumno/{{$alumno->getId()}}/horario/'+semestre"
+               target="_blank" class="list-group-item">
+                <div class="media-left pos-rel">
+                    <div class="icon-wrap icon-wrap-sm icon-circle bg-mint">
+                        <i class="ti-layout"></i>
+                    </div>
+                </div>
+                <div class="media-body">
+                    <p class="mar-no">Horario personalizado</p>
+                    <small class="text-muted">Semestre @{{ semestre }}</small>
+                </div>
+            </a>
             {{--Boleta de notas--}}
             <a :href="'/alumno/{{$alumno->getId()}}/boleta_notas/'+semestre"
                target="_blank" class="list-group-item">
@@ -51,7 +64,7 @@
                     <small class="text-muted">Notas finales del semestre @{{ semestre }}</small>
                 </div>
             </a>
-            {{--Boleta de notas--}}
+            {{--Avance de notas--}}
             <a :href="'/alumno/{{$alumno->getId()}}/notas/'+semestre"
                target="_blank" class="list-group-item">
                 <div class="media-left pos-rel">

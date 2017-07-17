@@ -151,7 +151,7 @@
                     </td>
                 </tr>
                 <tr>
-                    <td colspan="3"><b>4. Investigación</b><br>(Mínimo 03 horas semanales)</td>
+                    <td colspan="3"><b>4. Investigación</b></td>
                     <td colspan="5">
                         {{isset($actividad_semestre->investigacion)?$actividad_semestre->investigacion:''}}
                     </td>
@@ -160,7 +160,7 @@
                     </td>
                 </tr>
                 <tr>
-                    <td colspan="3"><b>5. Proyección Social y Extención Universitaria</b><br>(Mínimo 02 horas
+                    <td colspan="3"><b>5. Responsabilidad Social, Proyección Social y Extensión Universitaria</b><br>(Máximo 02 horas
                         semanales)
                     </td>
                     <td colspan="5">{{isset($actividad_semestre->proyeccion)?$actividad_semestre->proyeccion:''}}</td>
@@ -172,8 +172,7 @@
                     <td colspan="2"><b>6. Cargos directivos</b><br>Director de la unidad de investigación,
                         Director de la unidad de postgrado,
                         Jefe de laboratorio, Jefe de sección, Secretario de consejo de facultad, Otros cargos
-                        similares. Libre y balanceada disponibilidad
-                        de horas semanales que compromete a este rubro.
+                        similares. Otros cargos similares.
                     </td>
                     <td>
                     </td>
@@ -190,8 +189,7 @@
                 </tr>
                 <tr>
                     <td colspan="2"><b>7. Autoridades</b><br>Decanos, Directores generales, Directores y Jefes
-                        de Oficina, Directores de Escuela, Director de Departamento,
-                        Libre y balanceada disponibilidad de horas semanales que compromete a este rubro.
+                        de Oficina, Directores de Escuela, Director de Departamento.
                     </td>
                     <td>
                     </td>
@@ -205,7 +203,7 @@
                     </td>
                 </tr>
                 <tr>
-                    <td colspan="2"><b>8. Comisiones Permanentes</b><br>(duración mínima un año)<br>(02 horas
+                    <td colspan="2"><b>8. Comisiones Permanentes</b><br>(Mínimo 02 horas
                         semanales)
                     </td>
                     <td>
@@ -221,7 +219,7 @@
                 </tr>
                 <tr>
                     <td colspan="2"><b>9. Comisiones Transitorias</b><br>Jurado de Tesis, Asesor de Tesis, Apoyo
-                        Adm, Asesor de prácticas pre profesionales, Organización de eventos, etc.<br>(02 horas
+                        Adm, Asesor de prácticas pre profesionales, Organización de eventos, etc.<br>(Mínimo 02 horas
                         semanales)
                     </td>
                     <td>
@@ -237,7 +235,7 @@
                 </tr>
                 <tr>
                     <td colspan="2"><b>10. Producción Intelectual</b><br>Formulación y desarrollo de proyectos,
-                        Publicaciones, Otros similares.<br>(01 hora semanal)
+                        Publicaciones, Otros similares.<br>(Mínimo 02 horas semanales)
                     </td>
                     <td>
                     </td>

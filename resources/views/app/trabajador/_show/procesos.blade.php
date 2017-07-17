@@ -3,7 +3,47 @@
         <h3 class="panel-title">Procesos académicos</h3>
     </div>
     <div class="list-group bg-trans">
+        @if(user()->administrador())
         {{--Silabos--}}
+        <a target="_blank" href="{{route('trabajador.silabo.create', $trabajador->Trabajador)}}"
+           class="list-group-item">
+            <div class="media-left pos-rel">
+                <div class="icon-wrap icon-wrap-sm icon-circle bg-purple">
+                    <i class="ti-bar-chart"></i>
+                </div>
+            </div>
+            <div class="media-body">
+                <p class="mar-no">Ingreso de silabos</p>
+                <small class="text-muted">Subir los silabos de mis cursos</small>
+            </div>
+        </a>
+        {{--Formulas--}}
+        <a target="_blank" href="{{route('trabajador.formula.create', $trabajador->Trabajador)}}"
+           class="list-group-item">
+            <div class="media-left pos-rel">
+                <div class="icon-wrap icon-wrap-sm icon-circle bg-success">
+                    <i class="fa fa-subscript"></i>
+                </div>
+            </div>
+            <div class="media-body">
+                <p class="mar-no">Ingreso de formulas</p>
+                <small class="text-muted">Registrar mis formulas de evaluación</small>
+            </div>
+        </a>
+        {{--Notas--}}
+        <a target="_blank" href="{{route('trabajador.nota.index', $trabajador->Trabajador)}}"
+           class="list-group-item">
+            <div class="media-left pos-rel">
+                <div class="icon-wrap icon-wrap-sm icon-circle bg-info">
+                    <i class="fa fa-sort-numeric-desc"></i>
+                </div>
+            </div>
+            <div class="media-body">
+                <p class="mar-no">Ingresar notas</p>
+                <small class="text-muted">Registrar las notas de los alumnos</small>
+            </div>
+        </a>
+            @else{{--Silabos--}}
         <a target="_blank" href="{{route('silabo.create')}}"
            class="list-group-item">
             <div class="media-left pos-rel">
@@ -42,6 +82,7 @@
                 <small class="text-muted">Registrar las notas de los alumnos</small>
             </div>
         </a>
+        @endif
         {{--Actividad semestral--}}
         <a href="{{route('trabajador.actividad_semestral.create', $trabajador->Trabajador)}}"
            class="list-group-item" target="_blank">

@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests;
 
+use App\DepartamentoAcademico;
 use App\Http\Requests\Request;
 
 class DepartamentoRequest extends Request
@@ -16,9 +17,12 @@ class DepartamentoRequest extends Request
         if (user()->administrador()) {
             return true;
         }
-
         $departamento = $this->route('departamento');
-        if (user()->departamentos->contains('id', $departamento)) {
+
+        if (is_string($departamento)) {
+            $departamento = DepartamentoAcademico::findOrFail($departamento);
+        }
+        if (user()->departamentos->contains('id', $departamento->id)) {
             return true;
         }
 

@@ -6,7 +6,11 @@
         <div class="col-md-10 col-md-offset-1">
             <div class="panel panel-bordered-primary" id="panel_docentes">
                 <div class="panel-heading">
-                    <h3 class="panel-title">Docentes con carga</h3>
+                    <div class="panel-control">
+                            <a href="/carga/{{$departamento->id}}?semestre={{$semestre}}&pdf=true" class="btn btn-labeled btn-primary fa fa-print">Imprimir
+                            </a>
+                    </div>
+                    <h3 class="panel-title">Carga académica - {{$departamento->nombre}} - {{$semestre}}</h3>
                 </div>
                 <div class="panel-body">
                     @foreach($docentes as $key=>$cursos)

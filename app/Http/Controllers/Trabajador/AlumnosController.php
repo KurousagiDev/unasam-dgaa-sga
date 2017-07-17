@@ -72,13 +72,7 @@ class AlumnosController extends Controller
             $curso_programado = CursoProgramadoGrupo::findOrFail($curso_programado);
 
         $query = Rendimiento::select('Rendimiento.Alumno', 'Alumno.NombreCompleto', 'Rendimiento.Vez')
-            ->join('Alumno', 'Rendimiento.Alumno', ' = ', 'Alumno.Alumno')
-            ->where('Rendimiento.Curso', $curso_programado->Curso)
-            ->where('Rendimiento.Semestre', $curso_programado->Semestre)
-            ->where('Rendimiento.Sede', $curso_programado->Sede)
-            ->where('Rendimiento.Escuela', $curso_programado->Escuela)
-            ->where('Rendimiento.Seccion', $curso_programado->Seccion)
-            ->orderBy('Alumno.NombreCompleto');
+            ->conAlumnos($curso_programado);
 
         if ($tipo == 'P') {
             $query = $query->where('Rendimiento.Grupo', $curso_programado->Grupo);
