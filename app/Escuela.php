@@ -3,6 +3,7 @@
 namespace App;
 
 use App\Models\Alumno\Dni;
+use DB;
 use Illuminate\Database\Eloquent\Model;
 
 class Escuela extends Model
@@ -20,6 +21,11 @@ class Escuela extends Model
     public function alumnos()
     {
         return $this->hasMany(Padron::class);
+    }
+
+    public function lista_alumnos()
+    {
+        return $this->hasMany(Alumno::class, 'Escuela', 'escuela_id');
     }
 
     public function facultad()
@@ -70,7 +76,7 @@ class Escuela extends Model
             return $this->hasMany(Curricula::class, 'Escuela', 'escuela_id');
         }
 
-        return $this->hasMany(Curricula::class, 'Escuela', 'escuela_id')
+        return $this->hasOne(Curricula::class, 'Escuela', 'escuela_id')
             ->where('Vigente', '1')->where('antiguo', '0');
     }
 
@@ -93,7 +99,7 @@ class Escuela extends Model
         }
         $rendimientos = Rendimiento::where('Escuela', $this->escuela_id)
             ->where('Semestre', $semestre)
-            ->select('Alumno')->distinct()->get()->count();
+            ->select(DB::raw('COUNT(DISTINCT Alumno) as numero'))->distinct()->first()->numero;
         // $alumnos = Alumno::whereIn('Alumno', $rendimientos->pluck('Alumno')->toArray())->get();
 
         return $rendimientos;
@@ -103,5 +109,14 @@ class Escuela extends Model
     public function rendimientos_eliminados()
     {
         return $this->hasMany(RendimientoEliminado::class, 'Escuela', 'escuela_id');
+    }
+
+    public function numero_alumnos_validados($semestre = null, $pago = true)
+    {
+        if (is_null($semestre)) {
+            $semestre = config('settings')->semestre;
+        }
+        return $this->lista_alumnos()->joinRendimiento()->select(DB::raw('COUNT(DISTINCT Rendimiento.Alumno) as numero'))
+            ->where('Rendimiento.Semestre', $semestre)->distinct()->where('pago', $pago)->first()->numero;
     }
 }
