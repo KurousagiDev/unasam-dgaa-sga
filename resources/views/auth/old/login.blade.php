@@ -4,7 +4,7 @@
     <div class="cls-content">
         <div class="cls-content-sm panel">
             <div class="panel-body">
-                <h4 class="pad-btm">Bienvenido al SIGA UNASAM</h4>
+                <h4 class="pad-btm">Bienvenido al SGA Unasam</h4>
 
                 <p> Por favor ingrese a su cuenta</p>
                 <hr>

@@ -5,7 +5,7 @@
     <meta charset="utf-8">
     <meta id="token" name="token" value="{{csrf_token()}}">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>@yield('title','SIGA Unasam')</title>
+    <title>@yield('title','SGA Unasam')</title>
     {{--CSS--}}
     <link href="{{elixir('css/main.css')}}" rel="stylesheet">
     <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.5.0/css/font-awesome.min.css">

@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="icon" type="images/png" href="{{asset('images/icons/icon.png')}}">
     <meta id="token" name="token" value="{{csrf_token()}}">
-    <title>@yield('pagetitle','SIGA Unasam')</title>
+    <title>@yield('pagetitle','SGA Unasam')</title>
 
     {{--CSS--}}
     <link rel="stylesheet" href="{{elixir('css/main.css')}}">
