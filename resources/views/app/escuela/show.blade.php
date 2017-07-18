@@ -16,7 +16,7 @@
                     </div>
                 </div>
                 <hr>
-                <p class="mar-all text-muted" style="font-size: 11px">El SIGA (Sistema Integral de Gestión Académica)
+                <p class="mar-all text-muted" style="font-size: 11px">El SGA (Sistema de Gestión Académica)
                     Web de la Univesidad Nacional Santiago Antúnez de
                     Mayolo, a travéz de la Oficina General de Estudios pone a disposición su nueva plataforma web para
                     la gestión académica, haciéndo uso de las últimas tecnologías de información con la finalidad de
