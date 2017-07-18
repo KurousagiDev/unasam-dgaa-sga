@@ -103,10 +103,12 @@
                                                       :title="horario.horario_ambiente[index].lunes.substring(7)">Ocupado</span>
                                             </div>
                                             <button class="add-tooltip btn btn-primary btn-icon fa fa-plus"
+                                                    v-on:click="programaHora(cuerpo.numeroloco)"
                                                     data-toggle="tooltip" data-original-title="Agregar hora"
                                                     v-if="horario.horario_ambiente.length>0 && horario.horario_ambiente[index].lunes == '#FFFFFF'
                                             && horario.horario_docente.length>0 && horario.horario_docente[index].lunes == '#FFFFFF'
-                                            && cuerpo.lunes.substring(7) == ''"></button>
+                                            && cuerpo.lunes.substring(7) == ''">
+                                            </button>
                                         </td>
                                         <td width="12.5%" class="text-center"
                                             :style="'background:'+cuerpo.martes.substring(0,7)">@{{cuerpo.martes.substring(7) }}
@@ -123,7 +125,10 @@
                                                     data-toggle="tooltip" data-original-title="Agregar hora"
                                                     v-if="horario.horario_ambiente.length>0 && horario.horario_ambiente[index].martes == '#FFFFFF'
                                             && horario.horario_docente.length>0 && horario.horario_docente[index].martes == '#FFFFFF'
-                                            && cuerpo.martes.substring(7) == ''"></button>
+                                            && cuerpo.martes.substring(7) == ''">
+                                                @{{ convertirEntero(cuerpo.numeroloco) + 15}}
+                                            </button>
+
                                         </td>
                                         <td width="12.5%" class="text-center"
                                             :style="'background:'+cuerpo.miercoles.substring(0,7)">@{{cuerpo.miercoles.substring(7) }}
@@ -390,6 +395,12 @@
                 },
                 toggleMostrar: function () {
                     this.mostrar_horarios = !this.mostrar_horarios;
+                },
+                convertirEntero: function(numero){
+                    return parseInt(numero);
+                },
+                programaHora: function(){
+
                 }
             }
         });
