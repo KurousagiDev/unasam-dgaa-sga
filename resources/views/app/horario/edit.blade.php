@@ -346,7 +346,7 @@
                         semestre: '{{$semestre->Semestre}}',
                     }).then(function (response) {
                         horario.horario_ambiente = response.data;
-                        //console.log(response);
+                        $('[data-toggle="tooltip"]').tooltip();
                     });
                 },
                 fetchCiclos: function () {
@@ -372,6 +372,7 @@
                 },
                 selectHorario: function (grupo, horario) {
                     horario.horario_docente = grupo.horario;
+                    $('[data-toggle="tooltip"]').tooltip();
                 },
                 fetchDocente: function (cabecera, horario) {
                     this.$http.get('/api/trabajador/' + cabecera.trabajador + '/horario' + cabecera.semestre, {
