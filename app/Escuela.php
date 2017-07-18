@@ -33,6 +33,16 @@ class Escuela extends Model
         return $this->belongsTo(Facultad::class);
     }
 
+    public function rendimientos()
+    {
+        return $this->hasMany(Rendimiento::class, 'Escuela', 'escuela_id');
+    }
+
+    public function silabos ()
+    {
+        return $this->hasMany(Silabo::class);
+    }
+
     public function getNombreAttribute($value)
     {
         return ucfirst(mb_strtolower($value, 'UTF-8'));

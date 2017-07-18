@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Escuela;
+use App\Silabo;
 use PDF;
 use App\Http\Requests\EscuelaRequest as Request;
 
@@ -57,6 +58,14 @@ class EscuelaController extends Controller
         $semestre = $request->has('semestre') ? $request->get('semestre') : config('settings.semestre');
         $escuela->matriculas_validadas = $escuela->numero_alumnos_validados($semestre);
         $escuela->matriculas_totales = $escuela->numero_alumnos($semestre);
+        $escuela->matriculas = $escuela->rendimientos()->where('semestre', $semestre)->count();
+        $escuela->encuestas = $escuela->rendimientos()->where('semestre', $semestre)->where('encuesta', true)->count();
+        $escuela->pocentaje_encuestas = $escuela->matriculas ? round($escuela->encuestas * 100 / $escuela->matriculas, 2) : 0;
+        $cursos= $escuela->cursos()->programados($semestre)->count();
+        $escuela->numero_silabos = $escuela->silabos()->where('semestre', $semestre)->count();
+        $escuela->cursos = $cursos;
+        $escuela->porcentaje_silabos = $cursos ? round($escuela->numero_silabos * 100 / $cursos, 2) : 0;
+
         return view('app.escuela.show', compact('escuela', 'semestre'));
     }
 

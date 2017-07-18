@@ -10,12 +10,18 @@
                         </div>
                         <div class="media-body pad-top">
                             <span class="text-lg text-semibold">{{$escuela->nombre}}</span>
+
                             <p class="text-sm">{{$escuela->facultad->nombre}}</p>
                         </div>
                     </div>
                 </div>
                 <hr>
-
+                <p class="mar-all text-muted" style="font-size: 11px">El SIGA (Sistema Integral de Gestión Académica)
+                    Web de la Univesidad Nacional Santiago Antúnez de
+                    Mayolo, a travéz de la Oficina General de Estudios pone a disposición su nueva plataforma web para
+                    la gestión académica, haciéndo uso de las últimas tecnologías de información con la finalidad de
+                    facilitar, agilizar y auditar la información.
+                </p>
                 <hr>
                 <div class="list-group bg-trans mar-no">
                     <a class="list-group-item list-item-sm" href="{{route('escuela.alumnos.index', [$escuela->id])}}">
@@ -35,9 +41,9 @@
 
                     <!--Placeholder-->
                     <div id="grafico_matriculas_validadas"
-                         data-percent="{{round($escuela->matriculas_validadas / $escuela->matriculas_totales,2)}}"
+                         data-percent="{{round(100*$escuela->matriculas_validadas / $escuela->matriculas_totales,2)}}"
                          class="pie-title-center">
-                        <span class="pie-value">{{round($escuela->matriculas_validadas / $escuela->matriculas_totales,2)}}
+                        <span class="pie-value">{{round(100*$escuela->matriculas_validadas / $escuela->matriculas_totales,2)}}
                             %</span>
                     </div>
 
@@ -48,8 +54,64 @@
                     <p class="text-2x">{{$escuela->matriculas_validadas}} de {{$escuela->matriculas_totales}}</p>
 
                     <div class="row">
-                        <a href="{{route('escuela.matricula.sinpago.index', $escuela)}}" class="btn btn-info btn-block">Ver matriculados sin pago</a>
+                        <a href="{{route('escuela.matricula.sinpago.index', $escuela)}}" class="btn btn-info btn-block">Ver
+                            matriculados sin pago</a>
                     </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="panel panel-danger panel-colorful">
+                <div class="pad-all media">
+                    <div class="media-left">
+                        <i class="ti-pencil-alt icon-3x icon-fw"></i>
+                    </div>
+                    <div class="media-body">
+                        <p class="h3 text-light mar-no media-heading">{{$escuela->encuestas}}
+                            de {{$escuela->matriculas}}</p>
+                        <span>Encuestas realizadas</span>
+                    </div>
+                </div>
+                <div class="progress progress-xs progress-success mar-no">
+                    <div role="progressbar" aria-valuenow="{{$escuela->pocentaje_encuestas}}" aria-valuemin="0"
+                         aria-valuemax="100" class="progress-bar progress-bar-light"
+                         style="width: {{$escuela->pocentaje_encuestas}}%"></div>
+                </div>
+                <div class="pad-all text-sm">
+                    <span class="text-semibold">{{$escuela->pocentaje_encuestas}}%</span> Del total de matrículas en el
+                    semestre
+                </div>
+            </div>
+            <div class="panel panel-primary panel-colorful">
+                <div class="pad-all media">
+                    <div class="media-left">
+                        <i class="ti-bookmark-alt icon-3x icon-fw"></i>
+                    </div>
+                    <div class="media-body">
+                        <p class="h3 text-light mar-no media-heading">{{$escuela->numero_silabos}}
+                            de {{$escuela->cursos}}</p>
+                        <span>Silabos</span>
+                    </div>
+                </div>
+                <div class="progress progress-xs progress-dark-base mar-no">
+                    <div role="progressbar" aria-valuenow="{{$escuela->porcentaje_silabos}}" aria-valuemin="0"
+                         aria-valuemax="100"
+                         class="progress-bar progress-bar-light" style="width: {{$escuela->porcentaje_silabos}}%"></div>
+                </div>
+                <div class="pad-all text-sm bg-trans-dark">
+                    <span class="text-semibold">{{$escuela->porcentaje_silabos}}%</span> De sílabos ingresados al
+                    sistema
+                </div>
+            </div>
+            <!--===================================================-->
+
+        </div>
+        <div class="col-md-2">
+            <div class="panel panel-bordered-{{$escuela->activo?'success':'danger'}}">
+                <div class="text-center pad-top">
+                    <p class="text-lg text-bold">
+                        <i class="ti-check-box icon-fw icon-2x"></i><br>Escuela {{$escuela->activo?'activa':'no activa'}}
+                    </p>
                 </div>
             </div>
         </div>

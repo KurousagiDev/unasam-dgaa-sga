@@ -8,9 +8,15 @@
     <div id="app">
         <div v-for="ciclo in ciclos">
             <div class="row" v-for="horario in ciclo.horarios">
-                <div class="col-md-8 col-md-offset-1">
+                <div class="col-md-9">
                     <div class="panel panel-bordered-primary">
                         <div class="panel-heading">
+                            <div class="panel-control">
+                                <button @click="toggleMostrar()" class="btn btn-default btn-labeled fa fa-search">
+                                Mostrar</button>
+                                <span v-if="mostrar_horarios" class="label label-success">Viendo horarios</span>
+                                <span v-if="!mostrar_horarios" class="label label-danger">Horarios ocultos</span>
+                            </div>
                             <h3 class="panel-title">
                                 Ciclo: @{{ciclo.ciclo}}
                             </h3>
@@ -87,87 +93,122 @@
                                         </td>
                                         <td width="12.5%" class="text-center"
                                             :style="'background:'+ cuerpo.lunes.substring(0,7)">@{{cuerpo.lunes.substring(7) }}
-                                            <div v-if="horario.horario_docente.length>0">
+                                            <div v-if="horario.horario_docente.length>0 && mostrar_horarios == true">
                                                 <span class="label label-danger"
                                                       v-if="horario.horario_docente[index].lunes != '#FFFFFF'">@{{ horario.horario_docente[index].lunes.substring(7)}}</span>
                                             </div>
-                                            <div v-if="horario.horario_ambiente.length>0">
+                                            <div v-if="horario.horario_ambiente.length>0 && mostrar_horarios == true">
                                                 <span class="label label-mint"
                                                       v-if="horario.horario_ambiente[index].lunes != '#FFFFFF'"
                                                       :title="horario.horario_ambiente[index].lunes.substring(7)">Ocupado</span>
                                             </div>
+                                            <button class="add-tooltip btn btn-primary btn-icon fa fa-plus"
+                                                    data-toggle="tooltip" data-original-title="Agregar hora"
+                                                    v-if="horario.horario_ambiente.length>0 && horario.horario_ambiente[index].lunes == '#FFFFFF'
+                                            && horario.horario_docente.length>0 && horario.horario_docente[index].lunes == '#FFFFFF'
+                                            && cuerpo.lunes.substring(7) == ''"></button>
                                         </td>
                                         <td width="12.5%" class="text-center"
                                             :style="'background:'+cuerpo.martes.substring(0,7)">@{{cuerpo.martes.substring(7) }}
-                                            <div v-if="horario.horario_docente.length>0">
+                                            <div v-if="horario.horario_docente.length>0 && mostrar_horarios == true">
                                                 <span class="label label-danger"
                                                       v-if="horario.horario_docente[index].martes != '#FFFFFF'">@{{ horario.horario_docente[index].martes.substring(7)}}</span>
                                             </div>
-                                            <div v-if="horario.horario_ambiente.length>0">
+                                            <div v-if="horario.horario_ambiente.length>0 && mostrar_horarios == true">
                                                 <span class="label label-mint"
                                                       v-if="horario.horario_ambiente[index].martes != '#FFFFFF'"
                                                       :title="horario.horario_ambiente[index].martes.substring(7)">Ocupado</span>
                                             </div>
+                                            <button class="add-tooltip btn btn-primary btn-icon fa fa-plus"
+                                                    data-toggle="tooltip" data-original-title="Agregar hora"
+                                                    v-if="horario.horario_ambiente.length>0 && horario.horario_ambiente[index].martes == '#FFFFFF'
+                                            && horario.horario_docente.length>0 && horario.horario_docente[index].martes == '#FFFFFF'
+                                            && cuerpo.martes.substring(7) == ''"></button>
                                         </td>
                                         <td width="12.5%" class="text-center"
                                             :style="'background:'+cuerpo.miercoles.substring(0,7)">@{{cuerpo.miercoles.substring(7) }}
-                                            <div v-if="horario.horario_docente.length>0">
+                                            <div v-if="horario.horario_docente.length>0 && mostrar_horarios == true">
                                                 <span class="label label-danger"
                                                       v-if="horario.horario_docente[index].miercoles != '#FFFFFF'">@{{ horario.horario_docente[index].miercoles.substring(7)}}</span>
                                             </div>
-                                            <div v-if="horario.horario_ambiente.length>0">
+                                            <div v-if="horario.horario_ambiente.length>0 && mostrar_horarios == true">
                                                 <span class="label label-mint"
                                                       v-if="horario.horario_ambiente[index].miercoles != '#FFFFFF'"
                                                       :title="horario.horario_ambiente[index].miercoles.substring(7)">Ocupado</span>
                                             </div>
+                                            <button class="add-tooltip btn btn-primary btn-icon fa fa-plus"
+                                                    data-toggle="tooltip" data-original-title="Agregar hora"
+                                                    v-if="horario.horario_ambiente.length>0 && horario.horario_ambiente[index].miercoles == '#FFFFFF'
+                                            && horario.horario_docente.length>0 && horario.horario_docente[index].miercoles == '#FFFFFF'
+                                            && cuerpo.miercoles.substring(7) == ''"></button>
                                         </td>
                                         <td width="12.5%" class="text-center"
                                             :style="'background:'+cuerpo.jueves.substring(0,7)">@{{cuerpo.jueves.substring(7) }}
-                                            <div v-if="horario.horario_docente.length>0">
+                                            <div v-if="horario.horario_docente.length>0 && mostrar_horarios == true">
                                                 <span class="label label-danger"
                                                       v-if="horario.horario_docente[index].jueves != '#FFFFFF'">@{{ horario.horario_docente[index].jueves.substring(7)}}</span>
                                             </div>
-                                            <div v-if="horario.horario_ambiente.length>0">
+                                            <div v-if="horario.horario_ambiente.length>0 && mostrar_horarios == true">
                                                 <span class="label label-mint"
                                                       v-if="horario.horario_ambiente[index].jueves != '#FFFFFF'"
                                                       :title="horario.horario_ambiente[index].jueves.substring(7)">Ocupado</span>
                                             </div>
+                                            <button class="add-tooltip btn btn-primary btn-icon fa fa-plus"
+                                                    data-toggle="tooltip" data-original-title="Agregar hora"
+                                                    v-if="horario.horario_ambiente.length>0 && horario.horario_ambiente[index].jueves == '#FFFFFF'
+                                            && horario.horario_docente.length>0 && horario.horario_docente[index].jueves == '#FFFFFF'
+                                            && cuerpo.jueves.substring(7) == ''"></button>
                                         </td>
                                         <td width="12.5%" class="text-center"
                                             :style="'background:'+cuerpo.viernes.substring(0,7)">@{{cuerpo.viernes.substring(7) }}
-                                            <div v-if="horario.horario_docente.length>0">
+                                            <div v-if="horario.horario_docente.length>0 && mostrar_horarios == true">
                                                 <span class="label label-danger"
                                                       v-if="horario.horario_docente[index].viernes != '#FFFFFF'">@{{ horario.horario_docente[index].viernes.substring(7)}}</span>
                                             </div>
-                                            <div v-if="horario.horario_ambiente.length>0">
+                                            <div v-if="horario.horario_ambiente.length>0 && mostrar_horarios == true">
                                                 <span class="label label-mint"
                                                       v-if="horario.horario_ambiente[index].viernes != '#FFFFFF'"
                                                       :title="horario.horario_ambiente[index].viernes.substring(7)">Ocupado</span>
                                             </div>
+                                            <button class="add-tooltip btn btn-primary btn-icon fa fa-plus"
+                                                    data-toggle="tooltip" data-original-title="Agregar hora"
+                                                    v-if="horario.horario_ambiente.length>0 && horario.horario_ambiente[index].viernes == '#FFFFFF'
+                                            && horario.horario_docente.length>0 && horario.horario_docente[index].viernes == '#FFFFFF'
+                                            && cuerpo.viernes.substring(7) == ''"></button>
                                         </td>
                                         <td width="12.5%" class="text-center"
                                             :style="'background:'+cuerpo.sabado.substring(0,7)">@{{cuerpo.sabado.substring(7) }}
-                                            <div v-if="horario.horario_docente.length>0">
+                                            <div v-if="horario.horario_docente.length>0 && mostrar_horarios == true">
                                                 <span class="label label-danger"
                                                       v-if="horario.horario_docente[index].sabado != '#FFFFFF'">@{{ horario.horario_docente[index].sabado.substring(7)}}</span>
                                             </div>
-                                            <div v-if="horario.horario_ambiente.length>0">
+                                            <div v-if="horario.horario_ambiente.length>0 && mostrar_horarios == true">
                                                 <span class="label label-mint"
                                                       v-if="horario.horario_ambiente[index].sabado != '#FFFFFF'"
                                                       :title="horario.horario_ambiente[index].sabado.substring(7)">Ocupado</span>
                                             </div>
+                                            <button class="add-tooltip btn btn-primary btn-icon fa fa-plus"
+                                                    data-toggle="tooltip" data-original-title="Agregar hora"
+                                                    v-if="horario.horario_ambiente.length>0 && horario.horario_ambiente[index].sabado == '#FFFFFF'
+                                            && horario.horario_docente.length>0 && horario.horario_docente[index].sabado == '#FFFFFF'
+                                            && cuerpo.sabado.substring(7) == ''"></button>
                                         </td>
                                         <td width="12.5%" class="text-center"
                                             :style="'background:'+cuerpo.domingo.substring(0,7)">@{{cuerpo.domingo.substring(7) }}
-                                            <div v-if="horario.horario_docente.length>0">
+                                            <div v-if="horario.horario_docente.length>0 && mostrar_horarios == true">
                                                 <span class="label label-danger"
                                                       v-if="horario.horario_docente[index].domingo != '#FFFFFF'">@{{ horario.horario_docente[index].domingo.substring(7)}}</span>
                                             </div>
-                                            <div v-if="horario.horario_ambiente.length>0">
+                                            <div v-if="horario.horario_ambiente.length>0 && mostrar_horarios == true">
                                                 <span class="label label-mint"
                                                       v-if="horario.horario_ambiente[index].domingo != '#FFFFFF'"
                                                       :title="horario.horario_ambiente[index].domingo.substring(7)">Ocupado</span>
                                             </div>
+                                            <button class="add-tooltip btn btn-primary btn-icon fa fa-plus"
+                                                    data-toggle="tooltip" data-original-title="Agregar hora"
+                                                    v-if="horario.horario_ambiente.length>0 && horario.horario_ambiente[index].domingo == '#FFFFFF'
+                                            && horario.horario_docente.length>0 && horario.horario_docente[index].domingo == '#FFFFFF'
+                                            && cuerpo.domingo.substring(7) == ''"></button>
                                         </td>
                                     </tr>
                                     </tbody>
@@ -281,7 +322,8 @@
                 ciclos: [],
                 ciclo: '{{$ciclo_original}}',
                 ambientes: [],
-                ambiente: 0
+                ambiente: 0,
+                mostrar_horarios: false
 
             },
             ready: function () {
@@ -325,10 +367,10 @@
                     }).then(function (response) {
                         horario.curso = response.data.item;
                         horario.curso_seleccionado = true;
+                        this.selectHorario(horario.curso.seccion, horario);
                     });
                 },
                 selectHorario: function (grupo, horario) {
-                    console.log('A');
                     horario.horario_docente = grupo.horario;
                 },
                 fetchDocente: function (cabecera, horario) {
@@ -344,6 +386,9 @@
                 },
                 seleccionarHoras: function (tipo, horario) {
                     horario.curso.seleccion_horas = tipo;
+                },
+                toggleMostrar: function () {
+                    this.mostrar_horarios = !this.mostrar_horarios;
                 }
             }
         });

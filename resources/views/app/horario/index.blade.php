@@ -1,14 +1,10 @@
 @extends('layout.principal')
 
 {{--Titulo--}}
-@section('pagetitle','Horario - ' . $escuela->nombre)
+@section('pagetitle','Horarios - ' . $escuela->nombre)
 
 @section('title')
     <h1 class="page-header text-overflow">Horario</h1>
-@endsection
-
-@section('breadcrumb')
-    <li><a href="{{url('/')}}">Inicio</a></li>
 @endsection
 
 {{--Contenido--}}
@@ -27,27 +23,47 @@
                     <div class="panel-body">
                         <div class="row">
                             <div class="col-md-4">
-                                <h4>Semestre</h4>
+                                <h3>Semestre</h3>
                                 <select v-model="semestre" id="semestre" class="form-control">
                                     <option :value="semestre.Semestre"
                                             v-for="semestre in semestres">@{{ semestre.Semestre }}</option>
                                 </select>
                             </div>
                         </div>
+                        <hr>
                         <div class="row">
-                            <div class="col-md-6">
-                                <h4>Horarios</h4>
+                            <div class="col-md-12">
+                                <h3>Horarios</h3>
+                                <h4>Ver</h4>
                                 <ul class="pagination mar-no">
                                     @foreach ($ciclos as $ciclo)
                                         <li>
-                                            <a href="/escuela/{{$escuela->id}}/horario/@{{ semestre }}?ciclo={{trim($ciclo->Ciclo)}}"
+                                            <a :href="'/escuela/{{$escuela->id}}/horario/'+ semestre +'?ciclo={{trim($ciclo->Ciclo)}}'"
                                                target="_blank">
                                                 {{trim($ciclo->Ciclo)}}
                                             </a>
                                         </li>
                                     @endforeach
                                     <li>
-                                        <a href="/escuela/{{$escuela->id}}/horario/@{{ semestre }}?ciclo=All"
+                                        <a :href="'/escuela/{{$escuela->id}}/horario/'+ semestre +'?ciclo=All'"
+                                           target="_blank">
+                                            Todos
+                                        </a>
+                                    </li>
+                                </ul>
+                                <hr>
+                                <h4>Modificar</h4>
+                                <ul class="pagination mar-no">
+                                    @foreach ($ciclos as $ciclo)
+                                        <li>
+                                            <a :href="'/escuela/{{$escuela->id}}/horario/'+ semestre +'/edit?ciclo={{trim($ciclo->Ciclo)}}'"
+                                               target="_blank">
+                                                {{trim($ciclo->Ciclo)}}
+                                            </a>
+                                        </li>
+                                    @endforeach
+                                    <li>
+                                        <a :href="'/escuela/{{$escuela->id}}/horario/'+semestre +'/edit?ciclo=All'"
                                            target="_blank">
                                             Todos
                                         </a>
