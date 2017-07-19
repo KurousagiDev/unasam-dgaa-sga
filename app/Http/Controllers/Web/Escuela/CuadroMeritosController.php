@@ -92,6 +92,12 @@ class CuadroMeritosController extends Controller
                 break;
         }
 
+        $alumnos->map(function ($alumno) {
+            $alumno->nombrecompleto = utf8_encode($alumno->nombrecompleto);
+            $alumno->escuelita = utf8_encode($alumno->escuelita);
+
+            return $alumno;
+        });
         return view('app.escuela.cuadro_meritos.show', compact('alumnos', 'cabecera', 'valor', 'escuela', 'semestre', 'titulo'));
     }
 
