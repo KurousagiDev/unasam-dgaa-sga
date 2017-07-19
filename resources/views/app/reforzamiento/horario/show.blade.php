@@ -449,7 +449,9 @@
                                         </tr>
                                         <tr>
                                             <td>11:00 - 12:00</td>
-                                            <td></td>
+                                            <td style="background-color: #3366FF">Matemática II <br> DBU - 2do piso <br>
+                                                Miranda Vega Robert
+                                            </td>
                                             <td style="background-color: #FF3366">Física <br> DBU - 2do piso <br>
                                                 Celis Rojas Ricardo
                                             </td>
@@ -460,7 +462,9 @@
                                         </tr>
                                         <tr>
                                             <td>12:00 - 13:00</td>
-                                            <td></td>
+                                            <td style="background-color: #3366FF">Matemática II <br> DBU - 2do piso <br>
+                                                Miranda Vega Robert
+                                            </td>
                                             <td style="background-color: #FF3366">Física <br> DBU - 2do piso <br>
                                                 Celis Rojas Ricardo
                                             </td>

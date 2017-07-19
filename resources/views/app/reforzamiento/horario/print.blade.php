@@ -553,7 +553,9 @@
                     </tr>
                     <tr>
                         <td>11:00 - 12:00</td>
-                        <td></td>
+                        <td>Matemática II <br> DBU - 2do piso <br>
+                            Miranda Vega Robert
+                        </td>
                         <td>Física <br> DBU - 2do piso <br>
                             Celis Rojas Ricardo
                         </td>
@@ -564,7 +566,9 @@
                     </tr>
                     <tr>
                         <td>12:00 - 13:00</td>
-                        <td></td>
+                        <td>Matemática II <br> DBU - 2do piso <br>
+                            Miranda Vega Robert
+                        </td>
                         <td>Física <br> DBU - 2do piso <br>
                             Celis Rojas Ricardo
                         </td>
@@ -797,7 +801,7 @@
                             <br>
                             Llanos Tiznado Jorge
                         </td>
-                        <td >Física I <br> Auditorio Shancayan - 2do piso <br>
+                        <td>Física I <br> Auditorio Shancayan - 2do piso <br>
                             Guzmán Alor Rubén
                         </td>
                         <td>Quimica General <br> Auditorio Shancayan - 2do piso <br>
@@ -818,7 +822,7 @@
                             Maldonado Hugo
                         </td>
                         <td></td>
-                        <td >Matemática III <br> Auditorio Shancayan - 2do piso <br>
+                        <td>Matemática III <br> Auditorio Shancayan - 2do piso <br>
                             Olivera Sánchez Juan
                         </td>
                         <td>Matemática III <br> Auditorio Shancayan - 2do piso <br>
