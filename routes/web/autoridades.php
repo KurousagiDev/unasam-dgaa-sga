@@ -35,6 +35,7 @@ Route::group(['middleware' => ['web', 'director_escuela']], function () {
     Route::resource('escuela.cruces', 'Escuela\CruceHorarioController');
     Route::resource('escuela.encuesta', 'Web\Escuela\EncuestaController');
     Route::resource('escuela.alumnos', 'Web\Escuela\AlumnosController');
+    Route::resource('escuela.cuadro_meritos', 'Web\Escuela\CuadroMeritosController');
     Route::resource('user.escuela', 'Web\User\EscuelaController');
 
 
