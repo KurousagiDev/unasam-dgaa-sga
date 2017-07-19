@@ -101,7 +101,7 @@
                             Chanducas Tantaleán Heber
                         </td>
                         <td></td>
-                        <td>FISICA <br> Aula: K501 - FIC <br>
+                        <td>FISICA I<br> Aula: K501 - FIC <br>
                             Camacho Mamani
                             Wilson
                         </td>
@@ -115,10 +115,9 @@
                             Chanducas Tantaleán Heber
                         </td>
                         <td></td>
-                        <td>FISICA <br> Aula:
+                        <td>FISICA I<br> Aula:
                             K501 - FIC <br>
-                            Camacho Mamani
-                            Wilson
+                            Camacho Mamani Wilson
                         </td>
                         <td></td>
                         <td></td>

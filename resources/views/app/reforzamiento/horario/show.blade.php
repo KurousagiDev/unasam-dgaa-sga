@@ -63,8 +63,7 @@
                                             </td>
                                             <td></td>
                                             <td style="background-color: #FFFF99">FISICA I <br> Aula: K501 - FIC <br>
-                                                Camacho Mamani
-                                                Wilson
+                                                Camacho Mamani Wilson
                                             </td>
                                             <td></td>
                                             <td></td>
@@ -77,8 +76,7 @@
                                             </td>
                                             <td></td>
                                             <td style="background-color: #FFFF99">FISICA I<br> Aula: K501 - FIC <br>
-                                                Camacho Mamani
-                                                Wilson
+                                                Camacho Mamani Wilson
                                             </td>
                                             <td></td>
                                             <td></td>
