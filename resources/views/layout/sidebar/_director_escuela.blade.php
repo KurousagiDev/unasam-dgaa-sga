@@ -36,5 +36,5 @@
 @include('layout.sidebar._sidebar_item', ['id' => 'escuela_cuadro_meritos_index', 'url' => route('escuela.cuadro_meritos.index', user()->escuelas->first()),'icon' => 'ti-star', 'text' => 'Reporte de cuadro de méritos', 'is_title' => true])
 @include('layout.sidebar._sidebar_item', ['id' => 'indicadores_index', 'url' => route('indicadores.index'),'icon' => 'ti-bar-chart', 'text' => 'Reportes estadísticos', 'is_title' => true])
 @include('layout.sidebar._sidebar_item', ['id' => 'escuela_plancurricular_index', 'url' => route('escuela.plancurricular.index', user()->escuelas->first()),'icon' => 'ti-notepad', 'text' => 'Reportes curriculares', 'is_title' => true])
-@include('layout.sidebar._sidebar_item', ['id' => 'escuela_plancurricular_index', 'url' => route('escuela.plancurricular.index', user()->escuelas->first()),'icon' => 'ti-printer', 'text' => 'Impresión de preactas', 'is_title' => true])
+@include('layout.sidebar._sidebar_item', ['id' => 'escuela_preactas_index', 'url' => route('escuela.preactas.index', user()->escuelas->first()),'icon' => 'ti-printer', 'text' => 'Impresión de preactas', 'is_title' => true])
 
