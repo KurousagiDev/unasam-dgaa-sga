@@ -88,7 +88,6 @@
 @endsection
 {{--Custom Imports--}}
 @section('css')
-    <link rel="stylesheet" href="{{asset('css/plugins/labelauty.css')}}">
     <style>
         td {
             vertical-align: middle !important;
@@ -100,7 +99,6 @@
     </style>
 @endsection
 @section('js')
-    <script src="{{asset('js/plugins/labelauty.js')}}"></script>
     <script>
         $('#escuela_cuadro_meritos_index').attr('class', 'active');
 

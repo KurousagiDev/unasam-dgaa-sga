@@ -242,3 +242,7 @@ Vue.directive('selectjson', {
         $(this.el).off().select2('destroy')
     }
 });
+
+$(document).ready(function(){
+    $(".labelauty").labelauty();
+});

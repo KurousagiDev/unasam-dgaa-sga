@@ -14,30 +14,31 @@
                 </div>
                 <div class="panel-body" id="panel_filtros" data-target="#panel_filtros">
 
-                        <div class="row">
-                            <div class="col-md-6">
-                                <div class="form-group">
-                                    <label for="escuela" class="control-label">Escuela</label>
-                                    <select name="escuela" v-model="escuela" id="escuela" class="form-control">
-                                        <option :value="escuela.id"
-                                                v-for="escuela in escuelas">@{{ escuela.nombre }}</option>
-                                    </select>
-                                </div>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label for="escuela" class="control-label">Escuela</label>
+                                <select name="escuela" v-model="escuela" id="escuela" class="form-control">
+                                    <option :value="escuela.id"
+                                            v-for="escuela in escuelas">@{{ escuela.nombre }}</option>
+                                </select>
                             </div>
                         </div>
-                        <div class="row">
-                            <div class="col-md-6">
-                                <div class="form-group">
-                                    <label for="semestre" class="control-label">Semestre</label>
-                                    <select class="form-control" id="semestre" name="semestre" v-model="semestre">
-                                        <option :value="semestre.Semestre"
-                                                v-for="semestre in semestres">@{{semestre.Semestre}}</option>
-                                    </select>
-                                </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label for="semestre" class="control-label">Semestre</label>
+                                <select class="form-control" id="semestre" name="semestre" v-model="semestre">
+                                    <option :value="semestre.Semestre"
+                                            v-for="semestre in semestres">@{{semestre.Semestre}}</option>
+                                </select>
                             </div>
                         </div>
-                        <hr>
-                        <h5>Tipo de reporte</h5>
+                    </div>
+                    <hr>
+                    <h5>Tipo de reporte</h5>
+
                     <form :action="'/escuela/'+escuela+'/cuadro_meritos/'+ semestre" method="GET">
                         <div class="row">
                             <div class="col-md-6">
@@ -97,7 +98,6 @@
 @endsection
 {{--Custom Imports--}}
 @section('css')
-    <link rel="stylesheet" href="{{asset('css/plugins/labelauty.css')}}">
     <style>
         .breadcrumb {
             padding: 0;
@@ -110,11 +110,11 @@
     </style>
 @endsection
 @section('js')
-    <script src="{{asset('js/plugins/labelauty.js')}}"></script>
-
     <script>
         $('#escuela_cuadro_meritos_index').attr('class', 'active');
-
+        $(document).ready(function () {
+            $(":radio").labelauty();
+        });
         new Vue({
             el: "#app",
             data: {
@@ -131,7 +131,7 @@
 
                 this.cargarEscuelas();
                 this.cargarSemestres("#panel_filtros");
-                $(":radio").labelauty();
+
             },
             methods: {
                 toggleVista: function () {

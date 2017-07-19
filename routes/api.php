@@ -35,3 +35,12 @@ Route::group(['middleware' => ['auth:admin']], function () {
     Route::resource('escuela.encuesta', 'Api\Escuela\EncuestaController');
     Route::resource('escuela.alumnos', 'Api\Escuela\AlumnosController');
 });
+
+
+/**
+ * Alumnos
+ */
+
+Route::group(['middleware' => ['auth:admin']], function () {
+    Route::resource('alumnos', 'Api\Alumno\AlumnosController');
+});
