@@ -205,7 +205,7 @@ class AlumnoController extends Controller
         return view('pages.alumno.notificacion')->withNotificacion($notificacion);
     }
 
-    public function rci(Alumno $alumno, MatriculaRequest $request)
+    public function rci(Alumno $alumno, Request $request)
     {
         $cursos = DB::connection('sqlsrv')->select('spIT_CAReporteCurricularIntegral ?,?,?', [$alumno->getId(), $alumno->Escuela, $alumno->Curricula]);
         //$semestre = Semestre::findOrFail(config('settings')->semestre);
