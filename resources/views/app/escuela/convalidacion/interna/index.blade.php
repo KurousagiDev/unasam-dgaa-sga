@@ -232,7 +232,7 @@
     <script src="{{asset('js/plugins/echarts/dist/echarts-all-english-v2.js')}}"></script>
     <script src="{{asset('js/plugins/select2.js')}}"></script>
     <script>
-        $('#escuela_encuesta_index').attr('class', 'active');
+        $('#escuela_convalidacion_interna_index').attr('class', 'active');
 
         new Vue({
             el: "#app",
