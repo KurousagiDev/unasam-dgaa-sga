@@ -23,13 +23,13 @@
                             <div class="col-md-3 col-xs-6 text-center">
                                 <div class="form-group">
                                     <input type="radio" class="labelauty" v-model="tipo" value="simple" name="tipo"
-                                           id="tipo1" data-labelauty="Simple">
+                                           id="tipo1" data-labelauty="Equivalencias simples">
                                 </div>
                             </div>
                             <div class="col-md-3 col-xs-6 text-center">
                                 <div class="form-group">
                                     <input type="radio" class="labelauty" v-model="tipo" value="doble" name="tipo"
-                                           id="tipo2" data-labelauty="Doble">
+                                           id="tipo2" data-labelauty="Equivalencias dobles">
                                 </div>
                             </div>
                         </div>
