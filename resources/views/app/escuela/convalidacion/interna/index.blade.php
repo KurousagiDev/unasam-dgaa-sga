@@ -15,14 +15,14 @@
                 </div>
                 <div class="panel-body" id="panel_filtros" data-target="#panel_filtros">
                     <div class="row">
-                        <div class="col-md-8">
+                        <div class="col-md-7">
                             <div class="form-group">
                                 <label for="alumno" class="control-label">Alumno </label>
                                 <input type="text" class="form-control" id="alumno" name="alumno" v-model="consulta"
                                        placeholder="Alumno">
                             </div>
                         </div>
-                        <div class="col-md-4">
+                        <div class="col-md-4 col-md-offset-1">
                             <label>&nbsp;</label><br>
                             <button type="submit" v-on:click="buscarAlumnos()"
                                     :disabled="alumno.length < 3"
@@ -127,51 +127,87 @@
                     <div class="row">
                         <h4>Convalidación</h4>
                     </div>
-                    <form>
-                        <div class="row">
-                            <div class="col-md-6">
-                                <div class="form-group">
-                                    <h5>Fecha</h5>
-                                    <input type="date" id="fecha" class="form-control" v-model="alumno.fecha" style="line-height: 1">
-                                </div>
-                            </div>
-                            <div class="col-md-6">
-                                <div class="form-group">
-                                    <h5>Resolución</h5>
-                                    <input type="text" class="form-control" v-model="alumno.resolucion">
-                                </div>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <h5>Fecha</h5>
+                                <input type="date" id="fecha" class="form-control" v-model="alumno.fecha"
+                                       style="line-height: 1">
                             </div>
                         </div>
-                        <div class="row">
-                            <div class="col-md-6">
-                                <div class="form-group">
-                                    <h5>Curso nuevo</h5>
-                                    <select v-model="alumno.curso_nuevo" class="form-control" style="width: 100%"
-                                            v-select="alumno.curso_nuevo">
-                                        <option :value="curso.cursito"
-                                                v-for="curso in alumno.cursos_nuevos">@{{ curso.curso }}
-                                            - @{{ curso.curricula }} - @{{ curso.nombre }}</option>
-                                    </select>
-                                </div>
-                            </div>
-                            <div class="col-md-6">
-                                <div class="form-group">
-                                    <h5>Curso anterior</h5>
-                                    <select v-model="alumno.curso_anterior" class="form-control"
-                                            v-select="alumno.curso_anterior">
-                                        <option :value="curso.rendimiento"
-                                                v-for="curso in alumno.cursos_anteriores">@{{ curso.curso }}
-                                            - @{{ curso.curricula }} - @{{ curso.nombre }}</option>
-                                    </select>
-                                </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <h5>Resolución</h5>
+                                <input type="text" class="form-control" v-model="alumno.resolucion_interna">
                             </div>
                         </div>
-
-                    </form>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <h5>Curso nuevo</h5>
+                                <select v-model="alumno.curso_nuevo" class="form-control" style="width: 100%"
+                                        v-select="alumno.curso_nuevo">
+                                    <option :value="curso.cursito"
+                                            v-for="curso in alumno.cursos_nuevos">@{{ curso.curso }}
+                                        - @{{ curso.curricula }} - @{{ curso.nombre }}</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <h5>Curso anterior</h5>
+                                <select v-model="alumno.curso_anterior" class="form-control" style="width: 100%"
+                                        v-select="alumno.curso_anterior">
+                                    <option :value="curso.rendimiento"
+                                            v-for="curso in alumno.cursos_anteriores">@{{ curso.curso }}
+                                        - @{{ curso.curricula }} - @{{ curso.nombre }}</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6 pull-right">
+                            <button v-on:click="agregarConvalidacion(alumno)"
+                                    class="btn btn-primary btn-labeled fa fa-save pull-right">Guardar
+                            </button>
+                        </div>
+                    </div>
+                    <hr>
+                    <div class="row">
+                        <h4>Cursos convalidados</h4>
+                    </div>
                 </div>
+                <table class="table table-bordered table-condensed">
+                    <thead>
+                    <tr>
+                        <th>Código</th>
+                        <th>Cur.</th>
+                        <th>Curso</th>
+                        <th>Créditos</th>
+                        <th>Promedio</th>
+                        <th>Semestre</th>
+                        <th></th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr v-for="curso in alumno.cursos_convalidados">
+                        <td>@{{ curso.curso }}</td>
+                        <td>@{{ curso.curricula }}</td>
+                        <td>@{{ curso.nombre }}</td>
+                        <td>@{{ curso.numerocreditos }}</td>
+                        <td>@{{ curso.promedio }}</td>
+                        <td>@{{ curso.semestre }}</td>
+                        <td class="text-center">
+                            <button v-on:click="eliminarConvalidacion(curso.rendimiento, alumno)"
+                                    class="btn btn-xs btn-default btn-hover-danger btn-labeled fa fa-remove">Eliminar
+                            </button>
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
             </div>
         </div>
-
     </div>
 @endsection
 {{--Custom Imports--}}
@@ -184,6 +220,10 @@
 
         table {
             font-size: 11px !important;
+        }
+
+        td, th {
+            vertical-align: middle !important;
         }
     </style>
     <link rel="stylesheet" href="{{asset('css/plugins/select2.css')}}">
@@ -201,7 +241,7 @@
                 alumnos: [],
                 consulta: '',
                 alumno: {
-                    curso_anterior: 0,
+                    curso_nuevo: 0,
                     curso_anterior: 0,
                     codigo: 0
                 }
@@ -236,7 +276,45 @@
                         swal('Error', response.data.msg, 'error');
                         $("#panel_convalidacion").niftyOverlay('hide');
                     })
-
+                },
+                eliminarConvalidacion: function (rendimiento, alumno) {
+                    var self = this;
+                    swal({
+                                title: "Eliminar convalidación",
+                                text: "¿Está seguro de que desea eliminar esta convalidación? Esta operación no se puede deshacer.",
+                                type: "warning",
+                                showCancelButton: true,
+                                closeOnConfirm: false,
+                                cancelButtonText: 'Cancelar',
+                                confirmButtonText: 'Sí, eliminar',
+                                showLoaderOnConfirm: true
+                            }, function () {
+                                self.$http.delete('/escuela/{{$escuela->id}}/convalidacion_interna/' + rendimiento)
+                                        .then(function (response) {
+                                            self.seleccionarAlumno(alumno);
+                                            swal('Correcto', 'Eliminado', 'success');
+                                        }).catch(function () {
+                                    swal('Error', 'No se pudo eliminar', 'error');
+                                });
+                            }
+                    );
+                },
+                agregarConvalidacion: function (alumno) {
+                    var self = this;
+                    this.$http.post('/escuela/{{$escuela->id}}/convalidacion_interna', {
+                        alumno: this.alumno.codigo,
+                        sede: this.alumno.sede,
+                        curso_nuevo: this.alumno.curso_nuevo,
+                        curso_anterior: this.alumno.curso_anterior,
+                        resolucion: this.alumno.resolucion,
+                        resolucion_interna: this.alumno.resolucion_interna,
+                        fecha: this.alumno.fecha
+                    }).then(function (response) {
+                        self.seleccionarAlumno(alumno);
+                        swal('Correcto', 'Agregado', 'success');
+                    }).catch(function () {
+                        swal('Error', 'No se pudo agregar', 'error');
+                    });
                 }
             }
         });
