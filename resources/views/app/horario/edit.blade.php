@@ -8,7 +8,7 @@
     <div id="app">
         <div v-for="ciclo in ciclos">
             <div class="row" v-for="horario in ciclo.horarios">
-                <div class="col-md-9">
+                <div class="col-md-8">
                     <div class="panel panel-bordered-primary">
                         <div class="panel-heading">
                             <div class="panel-control">
@@ -103,12 +103,16 @@
                                                       :title="horario.horario_ambiente[index].lunes.substring(7)">Ocupado</span>
                                             </div>
                                             <button class="add-tooltip btn btn-primary btn-icon fa fa-plus"
-                                                    v-on:click="programaHora(cuerpo.numeroloco)"
+                                                    v-on:click="programaHora(horario, cuerpo.numeroloco)"
                                                     data-toggle="tooltip" data-original-title="Agregar hora"
                                                     v-if="horario.horario_ambiente.length>0 && horario.horario_ambiente[index].lunes == '#FFFFFF'
                                             && horario.horario_docente.length>0 && horario.horario_docente[index].lunes == '#FFFFFF'
-                                            && cuerpo.lunes.substring(7) == ''">
+                                            && cuerpo.lunes.substring(7) == ''"
+                                                    v-on:click="programaHora(horario, convertirEntero(cuerpo.numeroloco))">
                                             </button>
+                                            <div v-if="horario.horario_nuevos.length>0">
+                                                <span class="label label-mint" v-if="horario.horario_nuevos[index] ==  1">ASDASD</span>
+                                            </div>
                                         </td>
                                         <td width="12.5%" class="text-center"
                                             :style="'background:'+cuerpo.martes.substring(0,7)">@{{cuerpo.martes.substring(7) }}
@@ -125,8 +129,8 @@
                                                     data-toggle="tooltip" data-original-title="Agregar hora"
                                                     v-if="horario.horario_ambiente.length>0 && horario.horario_ambiente[index].martes == '#FFFFFF'
                                             && horario.horario_docente.length>0 && horario.horario_docente[index].martes == '#FFFFFF'
-                                            && cuerpo.martes.substring(7) == ''">
-                                                @{{ convertirEntero(cuerpo.numeroloco) + 15}}
+                                            && cuerpo.martes.substring(7) == ''"
+                                                    v-on:click="programaHora(horario, convertirEntero(cuerpo.numeroloco) + 15)">
                                             </button>
 
                                         </td>
@@ -145,7 +149,9 @@
                                                     data-toggle="tooltip" data-original-title="Agregar hora"
                                                     v-if="horario.horario_ambiente.length>0 && horario.horario_ambiente[index].miercoles == '#FFFFFF'
                                             && horario.horario_docente.length>0 && horario.horario_docente[index].miercoles == '#FFFFFF'
-                                            && cuerpo.miercoles.substring(7) == ''"></button>
+                                            && cuerpo.miercoles.substring(7) == ''"
+                                                    v-on:click="programaHora(horario, convertirEntero(cuerpo.numeroloco) + 30)">
+                                            </button>
                                         </td>
                                         <td width="12.5%" class="text-center"
                                             :style="'background:'+cuerpo.jueves.substring(0,7)">@{{cuerpo.jueves.substring(7) }}
@@ -162,7 +168,8 @@
                                                     data-toggle="tooltip" data-original-title="Agregar hora"
                                                     v-if="horario.horario_ambiente.length>0 && horario.horario_ambiente[index].jueves == '#FFFFFF'
                                             && horario.horario_docente.length>0 && horario.horario_docente[index].jueves == '#FFFFFF'
-                                            && cuerpo.jueves.substring(7) == ''"></button>
+                                            && cuerpo.jueves.substring(7) == ''"
+                                                    v-on:click="programaHora(horario, convertirEntero(cuerpo.numeroloco) + 45)"></button>
                                         </td>
                                         <td width="12.5%" class="text-center"
                                             :style="'background:'+cuerpo.viernes.substring(0,7)">@{{cuerpo.viernes.substring(7) }}
@@ -179,7 +186,8 @@
                                                     data-toggle="tooltip" data-original-title="Agregar hora"
                                                     v-if="horario.horario_ambiente.length>0 && horario.horario_ambiente[index].viernes == '#FFFFFF'
                                             && horario.horario_docente.length>0 && horario.horario_docente[index].viernes == '#FFFFFF'
-                                            && cuerpo.viernes.substring(7) == ''"></button>
+                                            && cuerpo.viernes.substring(7) == ''"
+                                                    v-on:click="programaHora(horario, convertirEntero(cuerpo.numeroloco) + 60)"></button>
                                         </td>
                                         <td width="12.5%" class="text-center"
                                             :style="'background:'+cuerpo.sabado.substring(0,7)">@{{cuerpo.sabado.substring(7) }}
@@ -196,7 +204,8 @@
                                                     data-toggle="tooltip" data-original-title="Agregar hora"
                                                     v-if="horario.horario_ambiente.length>0 && horario.horario_ambiente[index].sabado == '#FFFFFF'
                                             && horario.horario_docente.length>0 && horario.horario_docente[index].sabado == '#FFFFFF'
-                                            && cuerpo.sabado.substring(7) == ''"></button>
+                                            && cuerpo.sabado.substring(7) == ''"
+                                                    v-on:click="programaHora(horario, convertirEntero(cuerpo.numeroloco) + 75)"></button>
                                         </td>
                                         <td width="12.5%" class="text-center"
                                             :style="'background:'+cuerpo.domingo.substring(0,7)">@{{cuerpo.domingo.substring(7) }}
@@ -213,7 +222,8 @@
                                                     data-toggle="tooltip" data-original-title="Agregar hora"
                                                     v-if="horario.horario_ambiente.length>0 && horario.horario_ambiente[index].domingo == '#FFFFFF'
                                             && horario.horario_docente.length>0 && horario.horario_docente[index].domingo == '#FFFFFF'
-                                            && cuerpo.domingo.substring(7) == ''"></button>
+                                            && cuerpo.domingo.substring(7) == ''"
+                                                    v-on:click="programaHora(horario, convertirEntero(cuerpo.numeroloco) + 90)"></button>
                                         </td>
                                     </tr>
                                     </tbody>
@@ -230,72 +240,92 @@
                             </h3>
                         </div>
                         <div class="panel-body" v-if="horario.curso_seleccionado">
-                            <div class="col-md-12">
-                                <h3>Curso:
-                                    <small>@{{ horario.curso.Nombre }}</small>
-                                </h3>
-                            </div>
-                            <div class="col-md-6">
-                                <h4>H.T.:
-                                    <small>@{{ horario.curso.HorasTeoria }}</small>
-                                </h4>
-                            </div>
-                            <div class="col-md-6">
-                                <h4>H.P.:
-                                    <small>@{{ horario.curso.HorasPractica }}</small>
-                                </h4>
-                            </div>
-                            <div class="col-md-12">
-                                <h4>Tipo:
-                                    <small>@{{ horario.curso.TipoCurso == 'O'?'Obligatorio':'Electivo' }}</small>
-                                </h4>
-                            </div>
-                            <hr>
-                            <div class="col-md-12">
-                                <h4>Secciones</h4>
-                            </div>
-                            <div class="col-md-12">
-                                <label class="form-radio form-icon btn btn-default btn-active-mint form-text"
-                                       :class="{'active' : horario.curso.seleccion_horas == 'T'}">
-                                    <input type="radio" v-model="horario.curso.seleccion_horas" @click="
-                                    selectHorario(horario.curso.seccion, horario)"
-                                    value="T" :name="'cl-btn'+horario.curso.Curso" id="T1">
-                                    Teoría
-                                </label>
 
-                            </div>
-                            <div class="col-md-12">
-                                <h5>Grupos</h5>
-                            </div>
-                            <div class="col-md-6 col-sm-6 col-xs-12"
-                                 v-for="grupo in horario.curso.seccion.grupos">
-                                <label class="form-radio form-icon btn btn-default btn-active-danger form-text"
-                                       :class="{'active' : horario.curso.seleccion_horas == 'P'+grupo.Grupo}">
-                                    <input type="radio" v-model="horario.curso.seleccion_horas"
-                                    @click="selectHorario(grupo, horario)"
-                                    :value="'P'+grupo.Grupo" :name="'cl-btn'+horario.curso.Curso" :id="
-                                        'P'+grupo.Grupo">
-                                    Práctica - @{{ grupo.Grupo }}
-                                </label>
-                            </div>
-                            <div class="col-md-12">
-                                <h5>Ambiente</h5>
-                            </div>
-                            <div class="col-md-12">
-                                <div class="row">
-                                    <select style="width: 100%" v-select="ambiente" class="form-control" id="ambiente"
-                                            v-model="ambiente"
-                                            placeholder="Ambiente">
-                                        <option value="0">Seleccione un ambiente...</option>
-                                        <option :value="ambiente.Ambiente" v-for="ambiente in ambientes">
-                                            @{{ambiente.Ambiente}}
-                                        </option>
-                                    </select>
-                                    <br>
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <h3>Curso:
+                                        <small>@{{ horario.curso.Nombre }}</small>
+                                    </h3>
                                 </div>
                             </div>
-                            <div class="col-md-12">
-                                <div class="row">
+                            <div class="row">
+
+                                <div class="col-md-6">
+                                    <h4>H.T.:
+                                        <small>@{{ horario.curso.HorasTeoria }}</small>
+                                    </h4>
+                                </div>
+                                <div class="col-md-6">
+                                    <h4>H.P.:
+                                        <small>@{{ horario.curso.HorasPractica }}</small>
+                                    </h4>
+                                </div>
+                            </div>
+                            <div class="row">
+
+                                <div class="col-md-12">
+                                    <h4>Tipo:
+                                        <small>@{{ horario.curso.TipoCurso == 'O'?'Obligatorio':'Electivo' }}</small>
+                                    </h4>
+                                </div>
+                            </div>
+                            <hr>
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <h4>Secciones</h4>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <label class="form-radio form-icon btn btn-default btn-active-mint form-text"
+                                           :class="{'active' : horario.curso.seleccion_horas == 'T'}">
+                                        <input type="radio" v-model="horario.curso.seleccion_horas" @click="
+                                    selectHorario(horario.curso.seccion, horario)"
+                                        value="T" :name="'cl-btn'+horario.curso.Curso" id="T1">
+                                        Teoría
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <h5>Grupos</h5>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6 col-sm-6 col-xs-12"
+                                     v-for="grupo in horario.curso.seccion.grupos">
+                                    <label class="form-radio form-icon btn btn-default btn-active-danger form-text"
+                                           :class="{'active' : horario.curso.seleccion_horas == 'P'+grupo.Grupo}">
+                                        <input type="radio" v-model="horario.curso.seleccion_horas"
+                                        @click="selectHorario(grupo, horario)"
+                                        :value="'P'+grupo.Grupo" :name="'cl-btn'+horario.curso.Curso" :id="
+                                        'P'+grupo.Grupo">
+                                        Práctica - @{{ grupo.Grupo }}
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <h5>Ambiente</h5>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <div class="form-group">
+                                        <select style="width: 100%" v-select="ambiente" class="form-control"
+                                                id="ambiente"
+                                                v-model="ambiente"
+                                                placeholder="Ambiente">
+                                            <option value="0">Seleccione un ambiente...</option>
+                                            <option :value="ambiente.Ambiente" v-for="ambiente in ambientes">
+                                                @{{ambiente.Ambiente}}
+                                            </option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-12">
                                     <button @click.prevent="fetchAmbiente(ambiente, horario)" class="btn btn-primary">
                                         Seleccionar Ambiente
                                     </button>
@@ -342,6 +372,7 @@
                         semestre: '{{$semestre->Semestre}}',
                     }).then(function (response) {
                         this.ambientes = response.data;
+
                         //console.log(response);
                     });
                 },
@@ -373,6 +404,10 @@
                         horario.curso = response.data.item;
                         horario.curso_seleccionado = true;
                         this.selectHorario(horario.curso.seccion, horario);
+                        if (this.ambiente == 0) {
+                            this.ambiente = this.ambientes[0].Ambiente;
+                            this.fetchAmbiente(this.ambientes[0], horario);
+                        }
                     });
                 },
                 selectHorario: function (grupo, horario) {
@@ -396,10 +431,20 @@
                 toggleMostrar: function () {
                     this.mostrar_horarios = !this.mostrar_horarios;
                 },
-                convertirEntero: function(numero){
+                convertirEntero: function (numero) {
                     return parseInt(numero);
                 },
-                programaHora: function(){
+                programaHora: function (horario, hora) {
+                    this.$http.post('/escuela/{{$escuela->id}}/horario',{
+                        hora: hora,
+                        semestre: '{{$semestre->Semestre}}',
+                        curso: horario.curso,
+                        seccion: horario.seccion,
+                        seleccion: horario.curso.seleccion_horas,
+                        ambiente: this.ambiente
+                    }).then(function(){
+                        horario.horario_nuevos[hora] = 1;
+                    });
 
                 }
             }
