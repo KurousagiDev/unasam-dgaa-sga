@@ -122,7 +122,7 @@
                         <td style="padding-bottom: 0px;padding-top: 0px;">{{$curso->promedio}}</td>
                         <td style="padding-bottom: 0px;padding-top: 0px;">{{$curso->tipoaprobado}}</td>
                     </tr>
-                @endforea
+                @endforeach
                 </tbody>
                 <tfoot>
                 <tr>
