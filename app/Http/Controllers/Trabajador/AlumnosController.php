@@ -80,8 +80,9 @@ class AlumnosController extends Controller
         $alumnos = $query->get();
 
         $alumnos->map(function ($alumno) use ($request, $curso_programado) {
-            $alumno->veces = Rendimiento::where('Alumno', $alumno->codigo)->where('Escuela', $curso_programado->Escuela)
-                    ->where('Curso', $curso_programado->Curso)->where('Semestre', '!=', '2017-0')->where('Semestre', '>=', '2015-1')->where('Promedio', '<', '11')
+            $alumno->veces = Rendimiento::where('Alumno', $alumno->alumno)->where('Escuela', $curso_programado->Escuela)
+                    ->where('Curso', $curso_programado->Curso)->where('Semestre', '>=', '2015-1')
+                    ->where('Semestre', '!=', '2017-0')->where('Promedio', '<', '11')
                     ->where('Semestre', '<', $curso_programado->Semestre)->count() + 1;
 
             return $alumno;
