@@ -79,6 +79,15 @@ class AlumnosController extends Controller
         }
         $alumnos = $query->get();
 
+        $alumnos->map(function ($alumno) use ($request, $curso_programado) {
+            $alumno->veces = Rendimiento::where('Alumno', $alumno->Alumno)->where('Escuela', $curso_programado->Escuela)
+                    ->where('Curso', $curso_programado->Curso)->where('Semestre', '>=', '2015-1')
+                    ->where('Semestre', '!=', '2017-0')->where('Promedio', '<', '11')
+                    ->where('Semestre', '<', $curso_programado->Semestre)->count() + 1;
+
+            return $alumno;
+        });
+
         $escuela = Escuela::findOrFail($curso_programado->Escuela);
 
         if ($request->has('pdf')) {

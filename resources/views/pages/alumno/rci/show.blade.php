@@ -58,7 +58,6 @@
                     <th>NOMBRE DE LA ASIGNATURA</th>
                     <th>Tipo</th>
                     <th>Cre.</th>
-                    <th>Vez</th>
                     <th>Con</th>
                     <th>Sem</th>
                     <th>Prom</th>
@@ -111,7 +110,6 @@
                             <td></td>
                             <td></td>
                             <td></td>
-                            <td></td>
                         </tr>
                     @endif
                     <tr style="page-break-inside: avoid">
@@ -119,7 +117,6 @@
                         <td style="padding-bottom: 0px;padding-top: 0px;">{{utf8_encode($curso->nombre)}}</td>
                         <td style="padding-bottom: 0px;padding-top: 0px;">{{$curso->tipocurso}}</td>
                         <td style="padding-bottom: 0px;padding-top: 0px;">{{$curso->numerocreditos}}</td>
-                        <td style="padding-bottom: 0px;padding-top: 0px;">{{$curso->vez}}</td>
                         <td style="padding-bottom: 0px;padding-top: 0px;">{{$curso->condicion}}</td>
                         <td style="padding-bottom: 0px;padding-top: 0px;">{{$curso->semestre}}</td>
                         <td style="padding-bottom: 0px;padding-top: 0px;">{{$curso->promedio}}</td>
@@ -131,13 +128,13 @@
                 <tr>
                     <td colspan="3" class="text-bold">TOTAL CRE. OBLIGATORIOS APROBADOS :</td>
                     <td>{{$totalCredObligatoriosAprob}}/{{$totalCredObligatorios}}</td>
-                    <td colspan="4" class="text-bold">PROMEDIO PONDERADO SEM. ANTERIOR :</td>
+                    <td colspan="3" class="text-bold">PROMEDIO PONDERADO SEM. ANTERIOR :</td>
                     <td>{{round($promedioSemestreAnterior, 2)}}</td>
                 </tr>
                 <tr>
                     <td colspan="3" class="text-bold">TOTAL CRE. ELECTIVOS APROBADOS :</td>
                     <td>{{$totalCredElectivosAprob}}/{{$totalCredElectivos}}</td>
-                    <td colspan="4" class="text-bold">PROMEDIO PONDERADO ACUMULADO :</td>
+                    <td colspan="3" class="text-bold">PROMEDIO PONDERADO ACUMULADO :</td>
                     <td>{{round($promedioAcumulado, 2)}}</td>
                 </tr>
                 </tfoot>
