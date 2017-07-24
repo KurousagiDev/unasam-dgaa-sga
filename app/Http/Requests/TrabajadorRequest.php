@@ -18,8 +18,11 @@ class TrabajadorRequest extends Request
             return true;
         }
 
-        $trabajador = $this->route('trabajador');
 
+        $trabajador = $this->route('trabajador');
+        if (is_null($trabajador)) {
+            return true;
+        }
         if (is_string($trabajador)) {
             $trabajador = Trabajador::findOrFail($trabajador);
         }

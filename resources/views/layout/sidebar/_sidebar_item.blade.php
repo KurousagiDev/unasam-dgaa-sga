@@ -5,11 +5,11 @@
         @endif
         @if($is_title)
             <span class="menu-title">
-            <strong>
+            <!--strong-->
                 @endif
                 {{$text}}
                 @if($is_title)
-            </strong>
+            <!--/strong-->
             </span>
         @endif
     </a>

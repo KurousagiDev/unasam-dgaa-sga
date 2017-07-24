@@ -146,7 +146,7 @@
                        class="list-group-item">
                         <div class="media-left pos-rel">
                             <div class="icon-wrap icon-wrap-sm icon-circle bg-success">
-                                <i class="ti-thumb-up"></i>
+                                <i class="ti-check-box"></i>
                             </div>
                         </div>
                         <div class="media-body">

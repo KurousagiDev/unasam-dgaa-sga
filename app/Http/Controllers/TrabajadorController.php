@@ -60,7 +60,12 @@ class TrabajadorController extends Controller
      */
     public function create()
     {
-        //
+        if (guard() != 'admin') {
+            abort(403);
+        }
+
+
+        return view('app.trabajador.create');
     }
 
     /**
@@ -71,7 +76,17 @@ class TrabajadorController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        if (guard() != 'admin') {
+            abort(403);
+        }
+        $datos = $request->all();
+
+        $datos['NombreCompleto'] = $request->get('ApellidoPaterno') . ' ' . $request->get('ApellidoMaterno') . ' ' . $request->get('Nombre');
+        $datos['Observaciones'] = 'Creado por dir. departamento - ' . user()->getName();
+        $datos['Activo'] = 0;
+        Trabajador::create($datos);
+
+        return back()->withSuccess('Completado');
     }
 
     /**
@@ -114,7 +129,7 @@ class TrabajadorController extends Controller
             'Proyección Social', 'Cargos directivos', 'Autoridades', 'Comisiones Permanentes', 'Comisiones Transitorias',
             'Producción Intelectual', 'Capacitación', 'Registro de información digital', 'Elaboración de material digital']);
 
-        return view('app.trabajador.show', compact('trabajador', 'cursos', 'actividad_semestre','titulos'));
+        return view('app.trabajador.show', compact('trabajador', 'cursos', 'actividad_semestre', 'titulos'));
     }
 
     /**
@@ -167,9 +182,9 @@ class TrabajadorController extends Controller
                 'message' => 'Password cambiado correctamente'
             ], 200);
         }
-
-//dd($request->all());
-        $trabajador->update($request->all());
+        $datos = $request->all();
+        $datos['Direccion'] = utf8_decode($datos['Direccion']);
+        $trabajador->update($datos);
         return back();
         return response([
             'message' => 'Modificado correctamente'

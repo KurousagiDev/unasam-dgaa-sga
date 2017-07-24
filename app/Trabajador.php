@@ -13,7 +13,8 @@ class Trabajador extends Authenticatable
     public $timestamps = false;
 
     protected $fillable = [
-        'password', 'Dni', 'FechaNacimiento', 'Telefono', 'Celular', 'Direccion', 'Email', 'Grado', 'FechaNacimiento', 'FechaIngreso'
+        'password', 'Dni', 'FechaNacimiento', 'Telefono', 'Celular', 'Direccion', 'Email', 'Grado', 'FechaNacimiento', 'FechaIngreso',
+        'Trabajador', 'ApellidoPaterno', 'ApellidoMaterno', 'Nombre', 'NombreCompleto', 'Observaciones', 'Activo'
     ];
 
     protected $hidden = [
@@ -44,6 +45,25 @@ class Trabajador extends Authenticatable
         $this->attributes['FechaIngreso'] = Carbon::createFromFormat('Y-m-d', $value)->format('Y-m-d');
     }
 
+    public function setApellidopaternoAttribute($value)
+    {
+        $this->attributes['ApellidoPaterno'] = strtoupper($value);
+    }
+
+    public function setApellidomaternoAttribute($value)
+    {
+        $this->attributes['ApellidoMaterno'] = strtoupper($value);
+    }
+
+    public function setNombreAttribute($value)
+    {
+        $this->attributes['Nombre'] = strtoupper($value);
+    }
+
+    public function setNombrecompletoAttribute($value)
+    {
+        $this->attributes['NombreCompleto'] = strtoupper($value);
+    }
 
     /*
      * Retorna la carga de teoría del docente
