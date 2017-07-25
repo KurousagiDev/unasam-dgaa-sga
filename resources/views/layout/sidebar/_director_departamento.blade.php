@@ -10,7 +10,7 @@
 <li class="list-header">Procesos</li>
 @include('layout.sidebar._sidebar_item', ['id' => 'departamento_formula_index', 'url' => route('director_departamento.formula', user()->departamentos->first()),
 'icon' => 'ti-pencil-alt', 'text' => 'Revisión de fórmulas', 'is_title' => true])
-@include('layout.sidebar._sidebar_item', ['id' => 'departamento_carga_index', 'url' => route('departamento.precarga.create', user()->departamentos()->first()),
+@include('layout.sidebar._sidebar_item', ['id' => 'departamento_carga_index', 'url' => route('departamento.carga.create', user()->departamentos()->first()),
 'icon' => 'ti-ruler-pencil', 'text' => 'Programación de carga', 'is_title' => true])
 <li class="list-divider"></li>
 <li class="list-header">Reportes</li>
