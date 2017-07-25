@@ -77,7 +77,7 @@ class CargaController extends Controller
             if ($request->get('ajax') == 'cursos') {
                 $cursos = Curso::activos()->select('Curso.DepartamentoAcademico', 'Curso.Nombre', 'Curso.Curso', 'Curso.Ciclo',
                     'Curso.Escuela', 'Curso.Curricula', 'Curso.HorasTeoria', 'Curso.HorasPractica', 'Curso.NumeroCreditos')
-                    ->where('antiguo', 0)
+                    //->where('antiguo', 0)
                     //  ->where('Curso.Ciclo', '!=', 'II')
                     ->where('DepartamentoAcademico', $departamento->id)
                     ->orderBy('Curso.Nombre', 'ASC')

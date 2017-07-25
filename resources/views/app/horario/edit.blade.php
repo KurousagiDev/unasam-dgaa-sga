@@ -443,9 +443,8 @@
                         seleccion: horario.curso.seleccion_horas,
                         ambiente: this.ambiente
                     }).then(function(){
-                        horario.horario_nuevos[hora] = 1;
+                        this.fetchCiclos();
                     });
-
                 }
             }
         });

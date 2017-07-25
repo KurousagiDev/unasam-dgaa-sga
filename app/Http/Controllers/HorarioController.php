@@ -128,18 +128,21 @@ class HorarioController extends Controller
         $curso = (object)$request->get('curso');
         $grupo = '1';
         $tipoHora = 'T';
+        $trabajador = $curso->seccion['TrabajadorTeoria'];
+
         if ($request->get('seleccion') != 'T') {
-            $grupo = substr($request->get('seleccion'), 1, -1);
+            $grupo = substr($request->get('seleccion'), -1);
             $tipoHora = 'P';
+            $trabajador = collect($curso->seccion['grupos'])->where('Grupo', $grupo)->first()['Trabajador'];
         }
 
         $datos = [
             $sede, $escuela->escuela_id, $curso->Curricula, $curso->Curso, $request->get('semestre'), $request->get('seccion')
-            , $grupo, $request->get('hora'), $request->get('ambiente'), $tipoHora, $curso->seccion['TrabajadorTeoria']
+            , $grupo, $request->get('hora'), $request->get('ambiente'), $tipoHora, $trabajador
         ];
 
-        DB::connection('sqlsrv')->select("spIT_CACargaLectivaNuevo ?,?,?,?,?,?,?,?,?,?,?", $datos);
+        $dato = DB::connection('sqlsrv')->insert("exec spIT_CACargaLectivaNuevo ?,?,?,?,?,?,?,?,?,?,?", $datos);
 
-
+        dd($datos);
     }
 }

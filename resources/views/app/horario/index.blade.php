@@ -1,19 +1,15 @@
 @extends('layout.principal')
 
 {{--Titulo--}}
-@section('pagetitle','Horarios - ' . $escuela->nombre)
-
-@section('title')
-    <h1 class="page-header text-overflow">Horario</h1>
-@endsection
+@section('pagetitle','Programación de horarios - ' . $escuela->nombre)
 
 {{--Contenido--}}
 @section('content')
     <div class="row">
         <div class="col-md-12">
-            <div class="panel panel-primary panel-bordered-primary" id="app">
+            <div class="panel panel-bordered-primary" id="app">
                 <div class="panel-heading">
-                    <h3 class="panel-title">Horarios
+                    <h3 class="panel-title">Programación de horarios
                         <small>{{$escuela->nombre}}</small>
                         <input type="hidden" id="semestres" value="{{$semestres}}">
                         <input type="hidden" id="semestre" value="{{$semestre}}">

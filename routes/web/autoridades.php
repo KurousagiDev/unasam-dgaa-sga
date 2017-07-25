@@ -58,21 +58,20 @@ Route::group(['middleware' => ['web', 'auth:admin']], function () {
     Route::get('departamento/{departamentoacademico}/mismodocente/alternativas', 'ReporteDirectorDepartamentoController@alternativasMismoDocente')->name('departamento.report.alternativas_mismodocente');
     Route::get('departamento/{departamentoacademico}/mismodocente', 'ReporteDirectorDepartamentoController@alternativasMismoDocenteShow')->name('departamento.report.alternativas_mismodocente.show');
 
-    Route::resource('departamento.precarga', 'Programacion\Departamentos\CargaController');
-
     Route::resource('departamento.ajuste', 'Programacion\Departamentos\AjusteCargaController');
     Route::resource('departamento.cumplimiento', 'Web\Departamento\Supervision\CumplimientoController');
     Route::resource('departamento.encuesta_academica', 'Web\Departamento\EncuestaController');
     Route::resource('encuesta_academica', 'Web\Departamento\EncuestaController');
     Route::resource('departamento', 'Web\Departamento\DepartamentoController');
     Route::resource('departamento.horario', 'Web\Departamento\HorarioController');
-    Route::resource('carga', 'Web\Departamento\CargaController');
+    Route::resource('departamento.carga', 'Web\Departamento\CargaController');
     Route::resource('escuela.dni', 'Web\Escuela\DniController');
 
 //
 });
 Route::group(['middleware' => ['web', 'auth:admin'], 'prefix' => 'nivelacion'], function () {
-    Route::resource('departamento.precarga', 'Nivelacion\Departamentos\CargaController');
+    Route::resource('departamento.precarga', 'Programacion\Departamentos\CargaController');
+    Route::resource('departamento.carga', 'Nivelacion\Departamentos\CargaController');
     Route::resource('boletas', 'Nivelacion\BoletaController');
 
 });

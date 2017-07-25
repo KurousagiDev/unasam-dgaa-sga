@@ -30,7 +30,7 @@ class CursoProgramado extends Model
         'Nombredocente'
     ];
     protected $fillable = [
-        'Escuela', 'Curricula', 'Curso', 'Seccion', 'Semestre', 'Trabajador', 'TrabajadorTeoria', 'Nombredocente', 'tipo'
+        'Sede', 'Escuela', 'Curricula', 'Curso', 'Seccion', 'Semestre', 'Trabajador', 'TrabajadorTeoria', 'Nombredocente', 'tipo', 'Capacidad'
     ];
 
     public function datoscurso()

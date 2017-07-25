@@ -2,14 +2,21 @@
 
 namespace App\Http\Controllers\Api\Departamento;
 
+use App\CursoProgramado;
+use App\CursoProgramadoGrupo;
+use App\DepartamentoAcademico;
+use App\Trabajador;
 use DB;
+
 use App\Http\Requests\DepartamentoRequest as Request;
+use App\Traits\AsignaVariables;
 
 use App\Http\Requests;
 use App\Http\Controllers\Controller;
 
 class CargaController extends Controller
 {
+    use AsignaVariables;
 
     /**
      * Display a listing of the resource.
@@ -21,7 +28,7 @@ class CargaController extends Controller
         $semestre = $request->get('semestre');
         $sede = '01';
 
-        $colores = collect(DB::connection('sqlsrv')->table('color')->where('color','>','15')->get());
+        $colores = collect(DB::connection('sqlsrv')->table('color')->where('color', '>', '15')->get());
         $docentes = collect(DB::connection('sqlsrv')->select('EXEC kw_departamento_docentes_con_carga ?,?,?', [$sede, $departamento, $semestre]));
 
         $condiciones = $docentes->unique('condicion')->pluck('condicion')->zip($colores->take($docentes->unique('condicion')->count())->pluck('descripcion'));
@@ -48,20 +55,44 @@ class CargaController extends Controller
      *
      * @return \Illuminate\Http\Response
      */
-    public function create()
+    public function create($departamento, Request $request)
     {
-        //
+        $departamento = DepartamentoAcademico::findOrFail($departamento);
+        $semestre = $this->asignarVariable('semestre', config('settings.semestre'), $request);
+
+        $docentes = $this->fetchDocentes($departamento);
+        $cursos = $this->fetchCursos($departamento, $semestre);
+
+        return response([
+            'docentes' => $docentes,
+            'cursos' => $cursos
+        ], 200);
     }
 
     /**
      * Store a newly created resource in storage.
      *
-     * @param  \Illuminate\Http\Request $request
+     * @param Request|\Illuminate\Http\Request $request
      * @return \Illuminate\Http\Response
      */
     public function store(Request $request)
     {
-        //
+        $this->validate($request, [
+            'curso.Escuela' => 'required',
+            'curso.Curricula' => 'required',
+            'curso.Curso' => 'required'
+        ]);
+
+        list($semestre, $sede) = $this->recolectarParametros($request);
+        $tipo = $this->asignarVariable('tipo', 'T', $request);
+        $curso = (object)$request->get('curso');
+        $seccion = (object)$request->get('seccion');
+
+        if ($tipo == 'T') {
+            return $this->guardarSeccion($seccion, $sede, $curso, $semestre);
+        }
+
+
     }
 
     /**
@@ -81,9 +112,13 @@ class CargaController extends Controller
      * @param  int $id
      * @return \Illuminate\Http\Response
      */
-    public function edit($id)
+    public function edit($departamento, $id, Request $request)
     {
-        //
+        $secciones = [1, 2, 3, 4, 5, 6, 7, 8, 9];
+        return response([
+            'seccion' => CursoProgramado::findOrFail($id),
+            'secciones' => $secciones
+        ], 200);
     }
 
     /**
@@ -107,5 +142,87 @@ class CargaController extends Controller
     public function destroy($id)
     {
         //
+    }
+
+    /**
+     * @param $departamento
+     * @param $semestre
+     * @return mixed
+     */
+    private function fetchCursos($departamento, $semestre)
+    {
+        $cursos = $departamento->cursos()->activos()->select('Curso.DepartamentoAcademico', 'Curso.Nombre', 'Curso.Curso', 'Curso.Ciclo',
+            'Curso.Escuela', 'Curso.Curricula', 'Curso.HorasTeoria', 'Curso.HorasPractica', 'Curso.NumeroCreditos')
+            //->where('antiguo', 0)->where('Curso.Ciclo', '!=', 'II')
+            ->orderBy('Curso.Nombre', 'ASC')->get();
+
+        $cursos->map(function ($curso) use ($semestre) {
+            $curso->Nombre = $curso->Nombre;
+            $curso->escuela;
+            $curso->secciones = CursoProgramado::where('Semestre', $semestre)->where('Curso', $curso->Curso)
+                ->where('Escuela', $curso->Escuela)->where('Curricula', $curso->Curricula)
+                ->get();
+            $curso->secciones->map(function ($seccion) use ($curso, $semestre) {
+                $grupos = CursoProgramadoGrupo::where('Semestre', $semestre)->where('Curso', $curso->Curso)
+                    ->where('Escuela', $curso->Escuela)->where('Curricula', $curso->Curricula)
+                    ->where('Seccion', $seccion->Seccion)
+                    ->get();
+                $grupos->map(function ($grupo) {
+                    $trabajador = Trabajador::find($grupo->Trabajador);
+                    $grupo->Nombredocente = $trabajador ? utf8_encode($trabajador->NombreCompleto) : '---';
+                    return $grupo;
+                });
+                $seccion->grupos = $grupos;
+                $seccion->nombre_docente = utf8_encode($seccion->Nombredocente);
+
+                return $seccion;
+            });
+            return $curso;
+        });
+        return $cursos;
+    }
+
+
+    /**
+     * @param $departamento
+     */
+    private function fetchDocentes($departamento)
+    {
+        $docentes = $departamento->trabajadores()->select('Trabajador', 'NombreCompleto')->get();
+        $docentes->map(function ($docente) {
+            return $docente->NombreCompleto = utf8_encode($docente->NombreCompleto);
+        });
+
+        return $docentes;
+    }
+
+    /**
+     * @param $seccion
+     * @param $sede
+     * @param $curso
+     * @param $semestre
+     * @return \Illuminate\Contracts\Routing\ResponseFactory|\Symfony\Component\HttpFoundation\Response
+     */
+    private function guardarSeccion($seccion, $sede, $curso, $semestre)
+    {
+        $docente = Trabajador::find($seccion->TrabajadorTeoria);
+        $docente = $docente ? utf8_encode($docente->NombreCompleto) : '-- Sin asignacion --';
+        $datos_seccion = [
+            'Sede' => $sede, 'Escuela' => $curso->Escuela, 'Curricula' => $curso->Curricula, 'Seccion' => $seccion->Seccion,
+            'Semestre' => $semestre, 'Trabajador' => $seccion->Trabajador, 'TrabajadorTeoria' => $seccion->TrabajadorTeoria,
+            'Nombredocente' => $docente, 'tipo' => 'N', 'Capacidad' => $seccion->Capacidad, 'Curso' => $curso->Curso
+        ];
+        $seccion_creada = CursoProgramado::create($datos_seccion);
+        $datos_grupo = [
+            'Sede' => $seccion_creada->Sede, 'Escuela' => $seccion_creada->Escuela, 'Curricula' => $seccion_creada->Curricula,
+            'Seccion' => $seccion_creada->Seccion, 'Semestre' => $seccion_creada->Semestre, 'Trabajador' => $seccion_creada->TrabajadorTeoria,
+            'Capacidad' => $seccion->Capacidad, 'Curso' => $seccion_creada->Curso, 'Grupo' => '1'
+        ];
+        $grupo = CursoProgramadoGrupo::create($datos_grupo);
+        $seccion_creada->grupos = collect([$grupo]);
+
+        return response([
+            'seccion' => $seccion_creada
+        ], 200);
     }
 }
