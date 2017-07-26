@@ -222,8 +222,10 @@ class CargaController extends Controller
             'Capacidad' => $seccion->Capacidad, 'Curso' => $seccion_creada->Curso, 'Grupo' => '1'
         ];
         $grupo = CursoProgramadoGrupo::create($datos_grupo);
+        $trabajador = Trabajador::find($grupo->Trabajador);
+        $grupo->Nombredocente = $trabajador ? utf8_encode($trabajador->NombreCompleto) : '---';
         $seccion_creada->grupos = collect([$grupo]);
-
+        $seccion_creada->nombre_docente = utf8_encode($seccion_creada->Nombredocente);
         return $seccion_creada;
     }
 }
