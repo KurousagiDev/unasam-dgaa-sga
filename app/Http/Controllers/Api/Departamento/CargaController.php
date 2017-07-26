@@ -89,7 +89,10 @@ class CargaController extends Controller
         $seccion = (object)$request->get('seccion');
 
         if ($tipo == 'T') {
-            return $this->guardarSeccion($seccion, $sede, $curso, $semestre);
+            $seccion_creada = $this->guardarSeccion($seccion, $sede, $curso, $semestre);
+            return response([
+                'seccion' => $seccion_creada
+            ], 200);
         }
 
 
@@ -221,8 +224,6 @@ class CargaController extends Controller
         $grupo = CursoProgramadoGrupo::create($datos_grupo);
         $seccion_creada->grupos = collect([$grupo]);
 
-        return response([
-            'seccion' => $seccion_creada
-        ], 200);
+        return $seccion_creada;
     }
 }

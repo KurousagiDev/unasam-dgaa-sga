@@ -394,9 +394,9 @@
                         curso: this.curso,
                         semestre: '{{$semestre}}'
                     }).then(function (response) {
+                        this.docentes_agregar.push(response.data.seccion);
                         $("#agregar_seccion_modal").modal('hide');
                         $("#modal_agregar_seccion").niftyOverlay('hide');
-                        this.docetn
                     }).catch(function (response) {
                         $("#modal_agregar_seccion").niftyOverlay('hide');
                         swal('Error','No se pudo guardar','error');
