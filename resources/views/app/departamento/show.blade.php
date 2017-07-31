@@ -184,7 +184,7 @@
                     </a>
                     {{--Alternativas--}}
                     <a target="_blank"
-                       href="{{route('departamento.carga.create', user()->departamentos()->first())}}"
+                       href="{{route('departamento.carga.index', user()->departamentos()->first())}}"
                        class="list-group-item">
                         <div class="media-left pos-rel">
                             <div class="icon-wrap icon-wrap-sm icon-circle bg-info">
