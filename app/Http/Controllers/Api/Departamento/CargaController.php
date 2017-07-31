@@ -120,13 +120,18 @@ class CargaController extends Controller
 
         if ($tipo == 'T') {
             $curso = CursoProgramado::findOrFail($id);
+            return response([
+                'seccion' => $curso,
+                'secciones' => $secciones
+            ], 200);
         } else {
             $curso = CursoProgramadoGrupo::findOrFail($id);
+            return response([
+                'grupo' => $curso,
+                'grupos' => $secciones
+            ], 200);
         }
-        return response([
-            'seccion' => $curso,
-            'secciones' => $secciones
-        ], 200);
+
     }
 
     /**

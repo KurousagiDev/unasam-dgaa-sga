@@ -95,7 +95,12 @@
                                                     )
                                                     - @{{ seccion.nombre_docente }} </a>
                                             </td>
-                                            <td>(@{{ grupo.Grupo }}) - @{{ grupo.Nombredocente }}</td>
+                                            <td>
+                                                <a href="#"
+                                                   @click.prevent="modificarGrupo(grupo, seccion.grupos)">
+                                                    (@{{ grupo.Grupo }}) - @{{ grupo.Nombredocente }}
+                                                </a>
+                                            </td>
                                             <td v-if="index3 == 0"
                                                 :rowspan="seccion.grupos?seccion.grupos.length:1">
                                                 <button class="btn btn-xs btn-default btn-hover-primary btn-icon fa fa-plus mar-no"
@@ -177,39 +182,10 @@
                 </div>
             </div>
         </div>
-        <div class="sweet-alert" v-if="agregandoGrupoNuevo"
-             style="display: block; z-index: 1020">
-            <h2>Agregar docente</h2>
-
-            <p style="display: block;">Por favor seleccione un docente para el grupo:</p>
-            <fieldset>
-                <select v-model="docente" class="form-control" style="width: 100%; z-index: 1021"
-                        v-selectjson="docente">
-                    <option :value="docente|json" v-for="docente in docentes">@{{ docente.NombreCompleto }}</option>
-                </select>
-
-                <div class="sa-input-error"></div>
-            </fieldset>
-            <div class="sa-button-container">
-                <button class="cancel" style="display: inline-block; box-shadow: none;"
-                        @click.prevent="agregandoGrupoNuevo = false">Cancelar
-                </button>
-                <div class="sa-confirm-button-container">
-                    <button class="confirm"
-                            @click.prevent="guardarGrupo()"
-                            style="display: inline-block; background-color: rgb(140, 212, 245); box-shadow: rgba(140, 212, 245, 0.8) 0px 0px 2px, rgba(0, 0, 0, 0.0470588) 0px 0px 0px 1px inset;">
-                        Agregar
-                    </button>
-                    <div class="la-ball-fall">
-                        <div></div>
-                        <div></div>
-                        <div></div>
-                    </div>
-                </div>
-            </div>
-        </div>
         @include('app.departamento.carga.create.modal_agregar_seccion')
         @include('app.departamento.carga.create.modal_modificar_seccion')
+        @include('app.departamento.carga.create.modal_agregar_grupo')
+        @include('app.departamento.carga.create.modal_modificar_grupo')
 
     </div>
 
@@ -234,6 +210,8 @@
                 docentes_agregar: [],
                 docentes_agregar_grupo: [],
                 secciones_modificar: [],
+                grupos_modificar: [],
+                grupo_modificar: [],
                 seccion_modificar: {},
                 agregandoGrupoNuevo: false,
                 docente: {},
@@ -244,10 +222,16 @@
                 capacidad: 40,
                 modalSeccion: false,
                 secciones: [1, 2, 3, 4, 5, 6, 7, 8, 9],
+                grupos: [1, 2, 3, 4, 5, 6, 7, 8, 9],
                 seccion: {
                     Trabajador: '',
                     TrabajadorTeoria: '',
                     Seccion: 1,
+                    Capacidad: 40
+                },
+                grupo: {
+                    Trabajador: '',
+                    Grupo: 1,
                     Capacidad: 40
                 },
                 semestre: '{{$semestre}}'
@@ -354,12 +338,21 @@
                     });
                 },
                 agregarGrupo: function (grupos, curso) {
+                    $("#agregar_grupo_modal").modal('show');
+                    var grupos = [1, 2, 3, 4, 5, 6, 7, 8, 9];
+                    var diferencia = _.map(grupos, function (curso) {
+                        return parseInt(curso.Grupo);
+                    });
+                    //this.grupos = _.difference(grupo, diferencia);
+                    this.grupo.Grupo = this.grupos[0];
+                    this.grupo.Capacidad = 40;
                     this.docentes_agregar_grupo = grupos;
                     this.curso = curso;
-                    this.agregandoGrupoNuevo = true;
                 },
-
                 guardarGrupo: function () {
+                    console.log('AA');
+                    $("#agregar_grupo_modal").modal('hide');
+
                     this.docentes_agregar_grupo.push({
                         Trabajador: this.docente.Trabajador,
                         Nombredocente: this.docente.NombreCompleto,
@@ -370,6 +363,18 @@
                         Semestre: '2017-1'
                     });
                     this.agregandoGrupoNuevo = false;
+                },
+                modificarGrupo: function (grupo, grupos) {
+                    this.$http.get('/api/departamento/{{$departamento->id}}/carga/' + grupo.CursoProgramadoGrupo + '/edit', {
+                        tipo: 'P'
+                    }).then(function (response) {
+                        this.grupo_modificar = grupo;
+                        this.grupos_modificar = grupos;
+
+                        this.grupo = response.data.grupo;
+                        this.grupos = response.data.grupos;
+                        $("#modificar_grupo_modal").modal('show');
+                    });
                 },
                 obtenerLongitud: function (curso) {
                     var cont = 0;

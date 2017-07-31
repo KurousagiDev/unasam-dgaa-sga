@@ -16,8 +16,6 @@ class CursoProgramadoGrupo extends Model
         'revisado' => 'boolean',
         'completado' => 'boolean'
     ];
-    protected $visible = [
-    ];
 
     protected $fillable = [
         'Sede','Escuela', 'Curricula', 'Curso', 'Seccion', 'Semestre', 'Trabajador', 'Grupo' ,'Sede'
