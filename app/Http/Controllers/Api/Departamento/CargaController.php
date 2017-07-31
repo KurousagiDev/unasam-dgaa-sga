@@ -89,10 +89,7 @@ class CargaController extends Controller
         $seccion = (object)$request->get('seccion');
 
         if ($tipo == 'T') {
-            $seccion_creada = $this->guardarSeccion($seccion, $sede, $curso, $semestre);
-            return response([
-                'seccion' => $seccion_creada
-            ], 200);
+            return $this->guardarSeccion($seccion, $sede, $curso, $semestre);
         }
 
 
@@ -131,9 +128,27 @@ class CargaController extends Controller
      * @param  int $id
      * @return \Illuminate\Http\Response
      */
-    public function update(Request $request, $id)
+    public function update($departamento, $id, Request $request)
     {
-        //
+        $curso = CursoProgramado::findOrFail($id);
+        $datos = $request->get('seccion');
+
+        $docente = Trabajador::find($request->get('seccion')['TrabajadorTeoria']);
+        $docente = $docente ? utf8_encode($docente->NombreCompleto) : '-- Sin asignacion --';
+
+        $datos['Nombredocente'] = $docente;
+        $curso->update($datos);
+
+        $grupos = CursoProgramadoGrupo::where('Semestre', $curso->Semestre)->where('Curso', $curso->Curso)
+            ->where('Escuela', $curso->Escuela)->where('Curricula', $curso->Curricula)
+            ->where('Seccion', $curso->Seccion)
+            ->get();
+        $curso->grupos = $grupos;
+        $curso->nombre_docente = $docente;
+
+        return response([
+            'seccion' => $curso
+        ], 200);
     }
 
     /**
@@ -142,9 +157,14 @@ class CargaController extends Controller
      * @param  int $id
      * @return \Illuminate\Http\Response
      */
-    public function destroy($id)
+    public function destroy($departamento, $id)
     {
-        //
+        $curso = CursoProgramado::findOrFail($id);
+
+        return response([
+            'msg' => 'La seccion fue eliminada'
+        ], 200);
+
     }
 
     /**
@@ -222,10 +242,10 @@ class CargaController extends Controller
             'Capacidad' => $seccion->Capacidad, 'Curso' => $seccion_creada->Curso, 'Grupo' => '1'
         ];
         $grupo = CursoProgramadoGrupo::create($datos_grupo);
-        $trabajador = Trabajador::find($grupo->Trabajador);
-        $grupo->Nombredocente = $trabajador ? utf8_encode($trabajador->NombreCompleto) : '---';
         $seccion_creada->grupos = collect([$grupo]);
-        $seccion_creada->nombre_docente = utf8_encode($seccion_creada->Nombredocente);
-        return $seccion_creada;
+
+        return response([
+            'seccion' => $seccion_creada
+        ], 200);
     }
 }

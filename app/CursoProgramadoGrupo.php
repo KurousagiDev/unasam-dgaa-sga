@@ -45,6 +45,9 @@ class CursoProgramadoGrupo extends Model
         return $this->belongsTo(Trabajador::class, 'Trabajador', 'Trabajador');
     }
 
+
+
+
     public function scopeProgramados($query, $semestre = null)
     {
         $new_query = $query->select('Curso.Nombre as nombre', 'Curso.Curso as curso', 'Curso.Escuela as escuela', 'Curso.DepartamentoAcademico',

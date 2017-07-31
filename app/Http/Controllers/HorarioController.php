@@ -68,6 +68,7 @@ class HorarioController extends Controller
 
     public function edit(Escuela $escuela, $semestre, Request $request)
     {
+        $sede = $this->inicializarSede($request);
         $ciclos = [];
         $semestre = Semestre::findOrFail($semestre);
         $ciclo = $request->get('ciclo');
@@ -116,6 +117,8 @@ class HorarioController extends Controller
         if ($request->has('ajax') && $request->ajax()) {
             return $ciclos;
         }
+
+
         $ciclo_original = $request->get('ciclo');
         return view('app.horario.edit', compact('semestre', 'secciones', 'horarios', 'escuela', 'ciclos', 'ciclo_original'));
         // return PDF::loadView('app.horario.show', compact('semestre', 'secciones', 'escuela', 'ciclos','horarios'    ))
