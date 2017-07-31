@@ -115,8 +115,16 @@ class CargaController extends Controller
     public function edit($departamento, $id, Request $request)
     {
         $secciones = [1, 2, 3, 4, 5, 6, 7, 8, 9];
+
+        $tipo = $this->asignarVariable('tipo', 'T', $request);
+
+        if ($tipo == 'T') {
+            $curso = CursoProgramado::findOrFail($id);
+        } else {
+            $curso = CursoProgramadoGrupo::findOrFail($id);
+        }
         return response([
-            'seccion' => CursoProgramado::findOrFail($id),
+            'seccion' => $curso,
             'secciones' => $secciones
         ], 200);
     }
@@ -242,8 +250,9 @@ class CargaController extends Controller
             'Capacidad' => $seccion->Capacidad, 'Curso' => $seccion_creada->Curso, 'Grupo' => '1'
         ];
         $grupo = CursoProgramadoGrupo::create($datos_grupo);
+        $grupo->Nombredocente = $docente;
         $seccion_creada->grupos = collect([$grupo]);
-
+        $seccion_creada->nombre_docente = $docente;
         return response([
             'seccion' => $seccion_creada
         ], 200);
