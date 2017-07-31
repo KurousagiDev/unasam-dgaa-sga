@@ -184,11 +184,11 @@
                     </a>
                     {{--Alternativas--}}
                     <a target="_blank"
-                       href="{{route('carga.index')}}"
+                       href="{{route('departamento.carga.create', user()->departamentos()->first())}}"
                        class="list-group-item">
                         <div class="media-left pos-rel">
                             <div class="icon-wrap icon-wrap-sm icon-circle bg-info">
-                                <i class="ti-table"></i>
+                                <i class="fa fa-table"></i>
                             </div>
                         </div>
                         <div class="media-body">
