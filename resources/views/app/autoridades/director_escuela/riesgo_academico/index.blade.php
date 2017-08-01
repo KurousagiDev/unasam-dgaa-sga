@@ -117,6 +117,7 @@
                                     <th>Curso</th>
                                     <th>Escuela</th>
                                     <th>Veces</th>
+                                    <th>Promedio</th>
                                 </tr>
                                 </thead>
                                 <tbody>
@@ -127,6 +128,7 @@
                                     <td>@{{ alumno.curso }}</td>
                                     <td>@{{ alumno.escuela }}</td>
                                     <td>@{{ alumno.veces }}</td>
+                                    <td>@{{ alumno.PromedioPonderado }}</td>
                                 </tr>
                                 </tbody>
                             </table>
