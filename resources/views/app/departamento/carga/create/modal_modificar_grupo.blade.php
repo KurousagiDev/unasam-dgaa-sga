@@ -45,7 +45,7 @@
                 <div class="row">
                     <div class="col-md-3 text-left">
                         <button type="button" class="btn btn-danger btn-labeled fa fa-remove"
-                                v-on:click="eliminargrupo(grupo)">
+                                v-on:click="eliminarGrupo(grupo)">
                             Eliminar
                         </button>
                     </div>
