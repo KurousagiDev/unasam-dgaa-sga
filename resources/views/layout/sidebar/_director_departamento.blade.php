@@ -28,7 +28,7 @@
 <li class="list-divider"></li>
 <li class="list-header">Otros</li>
 @include('layout.sidebar._sidebar_item', ['id' => 'encuesta_academica_index', 'url' => route('encuesta_academica.index'),
-'icon' => 'ti-calendar', 'text' => 'Resultados encuesta 2017-1', 'is_title' => true])
+'icon' => 'ti-calendar', 'text' => 'Resultados encuestas', 'is_title' => true])
 @if(user()->escuelas()->count() > 0)
     @include('layout.sidebar._sidebar_item', ['id' => 'plan_index', 'url' => route('escuela.plancurricular.index', user()->escuelas()->first()->escuela_id),
     'icon' => 'fa fa-file', 'text' => 'Planes curriculares', 'is_title' => true])

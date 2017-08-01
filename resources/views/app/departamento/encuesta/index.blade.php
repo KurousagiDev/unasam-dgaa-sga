@@ -33,22 +33,15 @@
                         <form>
                             <div class="col-md-12">
                                 <div class="form-group">
-                                    <label for="escuela" class="control-label">Escuela</label>
-                                    <select class="form-control" id="escuela" name="escuela">
-                                        @foreach($escuelas as $escuela)
-                                            <option value="{{$escuela->escuela_id}}">{{$escuela->nombre}}</option>
+                                    <label for="semestre" class="control-label">Semestre</label>
+                                    <select class="form-control" id="semestre" name="semestre">
+                                        @foreach($semestres as $semestre)
+                                            <option value="{{$semestre->Semestre}}">{{$semestre->Semestre}}</option>
                                         @endforeach
                                     </select>
                                 </div>
                             </div>
-                            <div class="col-md-12">
-                                <button type="submit" class="btn btn-primary pull-right">
-                                    Buscar
-                                </button>
-                            </div>
-                        </form>
                         <hr>
-                        <form>
                             <div class="col-md-12">
                                 <div class="form-group">
                                     <label for="departamento" class="control-label">Departamento</label>
@@ -90,7 +83,10 @@
                                     <tr>
                                         <td>{{$key+1}}</td>
                                         <td>{{$docente->docente}}</td>
-                                        <td>{{utf8_encode($docente->nombredocente)}}</td>
+                                        <td>
+                                            <a href="/trabajador/{{$docente->docente}}/encuesta/{{$semestre}}">
+                                                {{utf8_encode($docente->nombredocente)}}
+                                            </a></td>
                                         <td>{{$docente->puntaje}}</td>
                                         <td>{{$docente->alumnos}}</td>
                                         <td>{{number_format(round($docente->puntaje / $docente->alumnos, 2),2)}}</td>
