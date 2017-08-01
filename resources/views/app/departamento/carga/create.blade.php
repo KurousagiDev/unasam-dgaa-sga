@@ -338,8 +338,8 @@
                     });
                 }, eliminarGrupo: function (grupo) {
                     this.grupos_modificar.$remove(this.grupo_modificar);
-                    $("#modificar_seccion_modal").modal('hide');
-                    $("#modal_modificar_seccion").niftyOverlay('hide');
+                    $("#modal_modificar_grupo").modal('hide');
+                    $("#modal_modificar_grupo").niftyOverlay('hide');
                     swal('Completado', response.data.msg, 'success');
                 },
                 agregarGrupo: function (grupos, curso) {
