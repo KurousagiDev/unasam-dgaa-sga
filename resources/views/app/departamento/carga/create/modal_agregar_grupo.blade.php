@@ -11,12 +11,9 @@
                     <div class="col-md-12">
                         <div class="form-group">
                             <label for="grupo_docente_acta">Docente: </label>
-                            <select v-model="grupo.Trabajador" class="form-control"
-                                    style="width: 100%; z-index: 9999"
-                                    v-select="grupo.Trabajador" id="grupo_docente_acta">
-                                <option value="">-- Sin Asignación--</option>
-                                <option :value="docente.Trabajador"
-                                        v-for="docente in docentes">@{{ docente.NombreCompleto }}</option>
+                            <select v-model="docente" class="form-control" style="width: 100%; z-index: 1021"
+                                    v-selectjson="docente">
+                                <option :value="docente|json" v-for="docente in docentes">@{{ docente.NombreCompleto }}</option>
                             </select>
                         </div>
                     </div>
