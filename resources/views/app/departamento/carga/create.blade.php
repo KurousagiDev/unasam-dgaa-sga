@@ -339,6 +339,7 @@
                 },
                 agregarGrupo: function (grupos, curso) {
                     $("#agregar_grupo_modal").modal('show');
+                    this.docentes_agregar_grupo = grupos;
                     var grupos = [1, 2, 3, 4, 5, 6, 7, 8, 9];
                     var diferencia = _.map(grupos, function (curso) {
                         return parseInt(curso.Grupo);
@@ -346,7 +347,7 @@
                     //this.grupos = _.difference(grupo, diferencia);
                     this.grupo.Grupo = this.grupos[0];
                     this.grupo.Capacidad = 40;
-                    this.docentes_agregar_grupo = grupos;
+
                     this.curso = curso;
                 },
                 guardarGrupo: function () {
