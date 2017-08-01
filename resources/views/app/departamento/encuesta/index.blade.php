@@ -11,7 +11,7 @@
         <div class="col-md-6 col-md-offset-3">
             <div class="panel">
                 <div class="panel-body">
-                    Porentaje de encuestas realizadas:
+                    Porcentaje de encuestas realizadas:
                     <div class="progress progress-xl progress-striped active">
                         <div style="width: 58%"
                              class="progress-bar progress-bar-info active">
