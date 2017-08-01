@@ -11,10 +11,10 @@
         <div class="col-md-6 col-md-offset-3">
             <div class="panel">
                 <div class="panel-body">
-                    Las encuestas están siendo procesadas en estos momentos....
+                    Porentaje de encuestas realizadas:
                     <div class="progress progress-xl progress-striped active">
                         <div style="width: 58%"
-                             class="progress-bar progress-bar-danger active">
+                             class="progress-bar progress-bar-info active">
                             58%
                         </div>
                     </div>
@@ -35,8 +35,8 @@
                                 <div class="form-group">
                                     <label for="semestre" class="control-label">Semestre</label>
                                     <select class="form-control" id="semestre" name="semestre">
-                                        @foreach($semestres as $semestre)
-                                            <option value="{{$semestre->Semestre}}">{{$semestre->Semestre}}</option>
+                                        @foreach($semestres as $sem)
+                                            <option value="{{$sem->Semestre}}" {{$sem->Semestre == $semestre?'selected':''}}>{{$sem->Semestre}}</option>
                                         @endforeach
                                     </select>
                                 </div>

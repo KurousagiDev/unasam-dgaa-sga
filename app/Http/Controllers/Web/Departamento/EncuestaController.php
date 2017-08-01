@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Web\Departamento;
 
 use App\DepartamentoAcademico;
 use App\Escuela;
+use App\Semestre;
 use DB;
 use App\Http\Requests\DepartamentoRequest;
 use Illuminate\Http\Request;
