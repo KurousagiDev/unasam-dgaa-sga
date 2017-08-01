@@ -128,7 +128,7 @@
                                     <td>@{{ alumno.curso }}</td>
                                     <td>@{{ alumno.escuela }}</td>
                                     <td>@{{ alumno.veces }}</td>
-                                    <td>@{{ alumno.PromedioPonderado }}</td>
+                                    <td>@{{ alumno.promedio }}</td>
                                 </tr>
                                 </tbody>
                             </table>
