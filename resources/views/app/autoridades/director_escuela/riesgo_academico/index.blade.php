@@ -117,6 +117,7 @@
                                     <th>Curso</th>
                                     <th>Escuela</th>
                                     <th>Veces</th>
+                                    <th>Promedio</th>
                                 </tr>
                                 </thead>
                                 <tbody>
@@ -127,6 +128,7 @@
                                     <td>@{{ alumno.curso }}</td>
                                     <td>@{{ alumno.escuela }}</td>
                                     <td>@{{ alumno.veces }}</td>
+                                    <td>@{{ alumno.PromedioPonderado }}</td>
                                 </tr>
                                 </tbody>
                             </table>
@@ -206,9 +208,9 @@
                                     style:    'os',
                                     selector: 'td:first-child'
                                 },
-                              //  rowId: this.primary_key,
-                              //  columns: this.headers,
-                             //   data: this.rows,
+                                //  rowId: this.primary_key,
+                                //  columns: this.headers,
+                                //   data: this.rows,
                                 pageLength: 25,
                                 language: {
                                     "sProcessing": "Procesando...",
