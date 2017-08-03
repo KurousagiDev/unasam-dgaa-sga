@@ -223,7 +223,7 @@
     <div class="row">
         <div class="col-xs-3">
             <p>
-                <span class="text-bold">Ciclo Académico Actual: </span>{{$cursos_desaprobados->whereLoose('condicion', '[P]')->first()?$cursos_desaprobados->whereLoose('condicion', '[P]')->first()->ciclo:'Terminado'}}
+                <span class="text-bold">Ciclo Académico Actual: </span>{{$cursos_desaprobados->whereLoose('condicion', '[P]')->whereLoose('tipo','O')->first()?$cursos_desaprobados->whereLoose('condicion', '[P]')->whereLoose('tipo','O')->first()->ciclo:'Terminado'}}
             </p>
         </div>
         <div class="col-xs-3">
@@ -235,7 +235,7 @@
             </p>
         </div>
         <div class="col-xs-3">
-            <p><span class="text-bold">Promedio ponderado acumulado: </span>{{$promedioAcumulado}}</p>
+            <p><span class="text-bold">Promedio ponderado acumulado: </span>{{$promedio}}</p>
         </div>
     </div>
     <div class="row">
@@ -306,7 +306,6 @@
             <thead>
             <tr>
                 <th>CODIGO</th>
-                <th>Cur.</th>
                 <th>NOMBRE DE LA ASIGNATURA</th>
                 <th>Tipo</th>
                 <th>Cre.</th>
@@ -320,7 +319,6 @@
                 {{--!Quitar PHP--}}
                 <tr>
                     <td style="padding-bottom: 0px;padding-top: 0px;">{{$curso->Curso}}</td>
-                    <td style="padding-bottom: 0px;padding-top: 0px;">{{$curso->Curricula}}</td>
                     <td style="padding-bottom: 0px;padding-top: 0px;">{{utf8_encode($curso->Nombre)}}</td>
                     <td style="padding-bottom: 0px;padding-top: 0px;">{{$curso->TipoCurso}}</td>
                     <td style="padding-bottom: 0px;padding-top: 0px;">{{$curso->NumeroCreditos}}</td>

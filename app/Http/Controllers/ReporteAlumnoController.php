@@ -53,7 +53,7 @@ class ReporteAlumnoController extends Controller
 
         $curriculaAnterior = Rendimiento::select('Curricula')->where('Alumno', $alumno->alumno)
             ->where('TipoAprobado', 'M')
-            ->whereIn('Semestre', ['2016-1','2015-2','2015-1','2014-2'])->firstOrFail();
+            ->whereIn('Semestre', ['2016-1', '2015-2', '2015-1', '2014-2'])->firstOrFail();
         $curriculaAnterior = $curriculaAnterior->Curricula;
 
         $curriculaActual = $alumno->Curricula;
@@ -94,10 +94,14 @@ class ReporteAlumnoController extends Controller
             return $jaladosMasDeUnaVez || $jaladosUnaVez;
         });
 
-
+        $promedio = DB::select("SELECT dbo.kw_alumno_promedio_ponderado(?,?,?,?) AS promedio", [
+            $alumno->getId(),$alumno->Escuela,$alumno->Curricula,$semestre->Semestre
+        ]);
+        $promedio = $promedio ? $promedio['promedio'] : 0;
         //   $alumno->update(['Curricula' => $curriculaActual]);
 
-        return PDF::loadView('app.alumno.analisis_academico.show', compact('alumno', 'datos', 'cursos', 'cursos_curricula_anterior', 'cursos_curricula_nueva', 'cursos_desaprobados'))
+        return PDF::loadView('app.alumno.analisis_academico.show',
+            compact('alumno', 'datos', 'cursos', 'cursos_curricula_anterior', 'cursos_curricula_nueva', 'cursos_desaprobados', 'promedio'))
             ->setPaper('a4')
             ->stream('Análisis Académico Integral - ' . $alumno->NombreCompleto . '.pdf');
     }
@@ -203,7 +207,7 @@ class ReporteAlumnoController extends Controller
                 }
                 if ($contador == 1) {
                     $semestre_index = $curso->semestre;
-                    $table .= "<tr style='page-break-inside: avoid'><td colspan='6'>" . $curso->semestre . ", Escuela: " . utf8_encode($curso->nombreescuela) ."</td></tr>";
+                    $table .= "<tr style='page-break-inside: avoid'><td colspan='6'>" . $curso->semestre . ", Escuela: " . utf8_encode($curso->nombreescuela) . "</td></tr>";
                 }
                 if ($contador >= 2 and $semestre_index != $curso->semestre) {
                     $semestre_index = $curso->semestre;
