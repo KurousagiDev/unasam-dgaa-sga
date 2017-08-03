@@ -224,8 +224,8 @@
         <div class="col-xs-3">
             <p>
                 <span class="text-bold">Ciclo Académico Actual:
-                </span>{{$cursos_desaprobados->whereLoose('condicion', '[P]')->whereLoose('tipo','O')->first()?$cursos_desaprobados->whereLoose('condicion', '[P]')->whereLoose('tipo','O')->first()->ciclo:'Terminado'}}(O)
-               , {{$cursos_desaprobados->whereLoose('condicion', '[P]')->whereLoose('tipo','E')->first()?$cursos_desaprobados->whereLoose('condicion', '[P]')->whereLoose('tipo','E')->first()->ciclo:'--'}}(E)
+                </span>{{$cursos_desaprobados->whereLoose('condicion', '[P]')->whereLoose('TipoCurso','O')->first()?$cursos_desaprobados->whereLoose('condicion', '[P]')->whereLoose('TipoCurso','O')->first()->ciclo:'Terminado'}}(O)
+               , {{$cursos_desaprobados->whereLoose('condicion', '[P]')->whereLoose('TipoCurso','E')->first()?$cursos_desaprobados->whereLoose('condicion', '[P]')->whereLoose('TipoCurso','E')->first()->ciclo:'--'}}(E)
 
             </p>
         </div>
