@@ -94,7 +94,7 @@ class ReporteAlumnoController extends Controller
             return $jaladosMasDeUnaVez || $jaladosUnaVez;
         });
 
-        $promedio = DB::select("SELECT dbo.kw_alumno_promedio_ponderado(?,?,?,?) AS promedio", [
+        $promedio = DB::select("SELECT kw_alumno_promedio_ponderado(?,?,?,?) AS promedio", [
             $alumno->getId(),$alumno->Escuela,$alumno->Curricula,$semestre->Semestre
         ]);
         $promedio = $promedio ? $promedio['promedio'] : 0;
