@@ -351,7 +351,7 @@ class ReporteAlumnoController extends Controller
                 $table .= "<tr style='page-break-inside: avoid'>";
                 $table .= "<td>" . $curso->curricula . '&nbsp;' . $curso->curso . "</td>";
                 $table .= "<td>" . $curso->seccion . "</td>";
-                $table .= "<td style='text-align:left'>" . $curso->nombre . "</td>";
+                $table .= "<td style='text-align:left'>" . utf8_encode($curso->nombre) . "</td>";
                 $table .= "<td>" . $curso->numerocreditos . "</td>";
                 $table .= "<td>" . $curso->promedio . "</td>";
                 $table .= "</tr>";
