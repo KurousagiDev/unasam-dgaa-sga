@@ -98,7 +98,7 @@ class ReporteAlumnoController extends Controller
             $alumno->getId(),$alumno->Escuela,$alumno->Curricula,$semestre->Semestre
         ]);
 
-        $promedio = $promedio ? $promedio['promedio'] : 0;
+        $promedio = $promedio ? $promedio->promedio : 0;
         //   $alumno->update(['Curricula' => $curriculaActual]);
 
         return PDF::loadView('app.alumno.analisis_academico.show',
