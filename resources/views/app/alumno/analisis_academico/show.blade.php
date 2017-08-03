@@ -223,7 +223,10 @@
     <div class="row">
         <div class="col-xs-3">
             <p>
-                <span class="text-bold">Ciclo Académico Actual: </span>{{$cursos_desaprobados->whereLoose('condicion', '[P]')->whereLoose('tipo','O')->first()?$cursos_desaprobados->whereLoose('condicion', '[P]')->whereLoose('tipo','O')->first()->ciclo:'Terminado'}}
+                <span class="text-bold">Ciclo Académico Actual:
+                </span>{{$cursos_desaprobados->whereLoose('condicion', '[P]')->whereLoose('tipo','O')->first()?$cursos_desaprobados->whereLoose('condicion', '[P]')->whereLoose('tipo','O')->first()->ciclo:'Terminado'}}(O)
+               , {{$cursos_desaprobados->whereLoose('condicion', '[P]')->whereLoose('tipo','E')->first()?$cursos_desaprobados->whereLoose('condicion', '[P]')->whereLoose('tipo','E')->first()->ciclo:'--'}}(E)
+
             </p>
         </div>
         <div class="col-xs-3">
