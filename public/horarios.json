@@ -1,0 +1,1819 @@
+{
+  "1": {
+    "hora": 1,
+    "ciclo": {
+      "ocupado": false,
+      "curso": {}
+    },
+    "docente": {
+      "ocupado": true,
+      "curso": {}
+    },
+    "ambiente": {
+      "ocupado": false,
+      "curso": {}
+    }
+  },
+  "2": {
+    "hora": 2,
+    "ciclo": {
+      "ocupado": true,
+      "curso": {}
+    },
+    "docente": {
+      "ocupado": false,
+      "curso": {}
+    },
+    "ambiente": {
+      "ocupado": false,
+      "curso": {}
+    }
+  },
+  "3": {
+    "hora": 3,
+    "ciclo": {
+      "ocupado": false,
+      "curso": {}
+    },
+    "docente": {
+      "ocupado": false,
+      "curso": {}
+    },
+    "ambiente": {
+      "ocupado": true,
+      "curso": {}
+    }
+  },
+  "4": {
+    "hora": 4,
+    "ciclo": {
+      "ocupado": false,
+      "curso": {}
+    },
+    "docente": {
+      "ocupado": false,
+      "curso": {}
+    },
+    "ambiente": {
+      "ocupado": false,
+      "curso": {}
+    }
+  },
+  "5": {
+    "hora": 5,
+    "ciclo": {
+      "ocupado": false,
+      "curso": {}
+    },
+    "docente": {
+      "ocupado": false,
+      "curso": {}
+    },
+    "ambiente": {
+      "ocupado": false,
+      "curso": {}
+    }
+  },
+  "6": {
+    "hora": 6,
+    "ciclo": {
+      "ocupado": false,
+      "curso": {}
+    },
+    "docente": {
+      "ocupado": false,
+      "curso": {}
+    },
+    "ambiente": {
+      "ocupado": false,
+      "curso": {}
+    }
+  },
+  "7": {
+    "hora": 7,
+    "ciclo": {
+      "ocupado": false,
+      "curso": {}
+    },
+    "docente": {
+      "ocupado": false,
+      "curso": {}
+    },
+    "ambiente": {
+      "ocupado": false,
+      "curso": {}
+    }
+  },
+  "8": {
+    "hora": 8,
+    "ciclo": {
+      "ocupado": false,
+      "curso": {}
+    },
+    "docente": {
+      "ocupado": false,
+      "curso": {}
+    },
+    "ambiente": {
+      "ocupado": false,
+      "curso": {}
+    }
+  },
+  "9": {
+    "hora": 9,
+    "ciclo": {
+      "ocupado": false,
+      "curso": {}
+    },
+    "docente": {
+      "ocupado": false,
+      "curso": {}
+    },
+    "ambiente": {
+      "ocupado": false,
+      "curso": {}
+    }
+  },
+  "10": {
+    "hora": 10,
+    "ciclo": {
+      "ocupado": true,
+      "curso": {
+        "nombre": "Matemática I",
+        "escuela": "Ing. Sistemas",
+        "ambiente": "B200",
+        "color": "#FF6600"
+      }
+    },
+    "docente": {
+      "ocupado": false,
+      "curso": {
+        "nombre": "Matemática I",
+        "escuela": "Ing. Sistemas"
+      }
+    },
+    "ambiente": {
+      "ocupado": false,
+      "curso": {
+        "nombre": "Matemática I",
+        "escuela": "Ing. Sistemas"
+      }
+    }
+  },
+  "11": {
+    "hora": 11,
+    "ciclo": {
+      "ocupado": false,
+      "curso": {}
+    },
+    "docente": {
+      "ocupado": false,
+      "curso": {}
+    },
+    "ambiente": {
+      "ocupado": false,
+      "curso": {}
+    }
+  },
+  "12": {
+    "hora": 12,
+    "ciclo": {
+      "ocupado": false,
+      "curso": {}
+    },
+    "docente": {
+      "ocupado": false,
+      "curso": {}
+    },
+    "ambiente": {
+      "ocupado": false,
+      "curso": {}
+    }
+  },
+  "13": {
+    "hora": 13,
+    "ciclo": {
+      "ocupado": false,
+      "curso": {}
+    },
+    "docente": {
+      "ocupado": false,
+      "curso": {}
+    },
+    "ambiente": {
+      "ocupado": false,
+      "curso": {}
+    }
+  },
+  "14": {
+    "hora": 14,
+    "ciclo": {
+      "ocupado": false,
+      "curso": {}
+    },
+    "docente": {
+      "ocupado": false,
+      "curso": {}
+    },
+    "ambiente": {
+      "ocupado": false,
+      "curso": {}
+    }
+  },
+  "15": {
+    "hora": 15,
+    "ciclo": {
+      "ocupado": false,
+      "curso": {}
+    },
+    "docente": {
+      "ocupado": false,
+      "curso": {}
+    },
+    "ambiente": {
+      "ocupado": false,
+      "curso": {}
+    }
+  },
+  "16": {
+    "hora": 16,
+    "ciclo": {
+      "ocupado": true,
+      "curso": {}
+    },
+    "docente": {
+      "ocupado": true,
+      "curso": {}
+    },
+    "ambiente": {
+      "ocupado": false,
+      "curso": {}
+    }
+  },
+  "17": {
+    "hora": 17,
+    "ciclo": {
+      "ocupado": false,
+      "curso": {}
+    },
+    "docente": {
+      "ocupado": false,
+      "curso": {}
+    },
+    "ambiente": {
+      "ocupado": false,
+      "curso": {}
+    }
+  },
+  "18": {
+    "hora": 18,
+    "ciclo": {
+      "ocupado": false,
+      "curso": {}
+    },
+    "docente": {
+      "ocupado": false,
+      "curso": {}
+    },
+    "ambiente": {
+      "ocupado": false,
+      "curso": {}
+    }
+  },
+  "19": {
+    "hora": 19,
+    "ciclo": {
+      "ocupado": false,
+      "curso": {}
+    },
+    "docente": {
+      "ocupado": false,
+      "curso": {}
+    },
+    "ambiente": {
+      "ocupado": false,
+      "curso": {}
+    }
+  },
+  "20": {
+    "hora": 20,
+    "ciclo": {
+      "ocupado": false,
+      "curso": {}
+    },
+    "docente": {
+      "ocupado": false,
+      "curso": {}
+    },
+    "ambiente": {
+      "ocupado": false,
+      "curso": {}
+    }
+  },
+  "21": {
+    "hora": 21,
+    "ciclo": {
+      "ocupado": false,
+      "curso": {}
+    },
+    "docente": {
+      "ocupado": false,
+      "curso": {}
+    },
+    "ambiente": {
+      "ocupado": false,
+      "curso": {}
+    }
+  },
+  "22": {
+    "hora": 22,
+    "ciclo": {
+      "ocupado": false,
+      "curso": {}
+    },
+    "docente": {
+      "ocupado": false,
+      "curso": {}
+    },
+    "ambiente": {
+      "ocupado": false,
+      "curso": {}
+    }
+  },
+  "23": {
+    "hora": 23,
+    "ciclo": {
+      "ocupado": false,
+      "curso": {}
+    },
+    "docente": {
+      "ocupado": false,
+      "curso": {}
+    },
+    "ambiente": {
+      "ocupado": false,
+      "curso": {}
+    }
+  },
+  "24": {
+    "hora": 24,
+    "ciclo": {
+      "ocupado": false,
+      "curso": {}
+    },
+    "docente": {
+      "ocupado": false,
+      "curso": {}
+    },
+    "ambiente": {
+      "ocupado": false,
+      "curso": {}
+    }
+  },
+  "25": {
+    "hora": 25,
+    "ciclo": {
+      "ocupado": false,
+      "curso": {}
+    },
+    "docente": {
+      "ocupado": false,
+      "curso": {}
+    },
+    "ambiente": {
+      "ocupado": false,
+      "curso": {}
+    }
+  },
+  "26": {
+    "hora": 26,
+    "ciclo": {
+      "ocupado": false,
+      "curso": {}
+    },
+    "docente": {
+      "ocupado": false,
+      "curso": {}
+    },
+    "ambiente": {
+      "ocupado": false,
+      "curso": {}
+    }
+  },
+  "27": {
+    "hora": 27,
+    "ciclo": {
+      "ocupado": false,
+      "curso": {}
+    },
+    "docente": {
+      "ocupado": false,
+      "curso": {}
+    },
+    "ambiente": {
+      "ocupado": false,
+      "curso": {}
+    }
+  },
+  "28": {
+    "hora": 28,
+    "ciclo": {
+      "ocupado": false,
+      "curso": {}
+    },
+    "docente": {
+      "ocupado": false,
+      "curso": {}
+    },
+    "ambiente": {
+      "ocupado": false,
+      "curso": {}
+    }
+  },
+  "29": {
+    "hora": 29,
+    "ciclo": {
+      "ocupado": false,
+      "curso": {}
+    },
+    "docente": {
+      "ocupado": false,
+      "curso": {}
+    },
+    "ambiente": {
+      "ocupado": false,
+      "curso": {}
+    }
+  },
+  "30": {
+    "hora": 30,
+    "ciclo": {
+      "ocupado": false,
+      "curso": {}
+    },
+    "docente": {
+      "ocupado": false,
+      "curso": {}
+    },
+    "ambiente": {
+      "ocupado": false,
+      "curso": {}
+    }
+  },
+  "31": {
+    "hora": 31,
+    "ciclo": {
+      "ocupado": false,
+      "curso": {}
+    },
+    "docente": {
+      "ocupado": false,
+      "curso": {}
+    },
+    "ambiente": {
+      "ocupado": false,
+      "curso": {}
+    }
+  },
+  "32": {
+    "hora": 32,
+    "ciclo": {
+      "ocupado": false,
+      "curso": {}
+    },
+    "docente": {
+      "ocupado": false,
+      "curso": {}
+    },
+    "ambiente": {
+      "ocupado": false,
+      "curso": {}
+    }
+  },
+  "33": {
+    "hora": 33,
+    "ciclo": {
+      "ocupado": false,
+      "curso": {}
+    },
+    "docente": {
+      "ocupado": true,
+      "curso": {
+        "nombre": "Matemática I",
+        "escuela": "Ing. Sistemas"
+      }
+    },
+    "ambiente": {
+      "ocupado": true,
+      "curso": {
+        "nombre": "Matemática I",
+        "escuela": "Ing. Sistemas"
+      }
+    }
+  },
+  "34": {
+    "hora": 34,
+    "ciclo": {
+      "ocupado": false,
+      "curso": {}
+    },
+    "docente": {
+      "ocupado": false,
+      "curso": {}
+    },
+    "ambiente": {
+      "ocupado": false,
+      "curso": {}
+    }
+  },
+  "35": {
+    "hora": 35,
+    "ciclo": {
+      "ocupado": false,
+      "curso": {}
+    },
+    "docente": {
+      "ocupado": false,
+      "curso": {}
+    },
+    "ambiente": {
+      "ocupado": false,
+      "curso": {}
+    }
+  },
+  "36": {
+    "hora": 36,
+    "ciclo": {
+      "ocupado": false,
+      "curso": {}
+    },
+    "docente": {
+      "ocupado": false,
+      "curso": {}
+    },
+    "ambiente": {
+      "ocupado": false,
+      "curso": {}
+    }
+  },
+  "37": {
+    "hora": 37,
+    "ciclo": {
+      "ocupado": true,
+      "curso": {}
+    },
+    "docente": {
+      "ocupado": false,
+      "curso": {}
+    },
+    "ambiente": {
+      "ocupado": true,
+      "curso": {}
+    }
+  },
+  "38": {
+    "hora": 38,
+    "ciclo": {
+      "ocupado": false,
+      "curso": {}
+    },
+    "docente": {
+      "ocupado": false,
+      "curso": {}
+    },
+    "ambiente": {
+      "ocupado": false,
+      "curso": {}
+    }
+  },
+  "39": {
+    "hora": 39,
+    "ciclo": {
+      "ocupado": false,
+      "curso": {}
+    },
+    "docente": {
+      "ocupado": false,
+      "curso": {}
+    },
+    "ambiente": {
+      "ocupado": false,
+      "curso": {}
+    }
+  },
+  "40": {
+    "hora": 40,
+    "ciclo": {
+      "ocupado": false,
+      "curso": {}
+    },
+    "docente": {
+      "ocupado": false,
+      "curso": {}
+    },
+    "ambiente": {
+      "ocupado": false,
+      "curso": {}
+    }
+  },
+  "41": {
+    "hora": 41,
+    "ciclo": {
+      "ocupado": false,
+      "curso": {}
+    },
+    "docente": {
+      "ocupado": false,
+      "curso": {}
+    },
+    "ambiente": {
+      "ocupado": false,
+      "curso": {}
+    }
+  },
+  "42": {
+    "hora": 42,
+    "ciclo": {
+      "ocupado": false,
+      "curso": {}
+    },
+    "docente": {
+      "ocupado": false,
+      "curso": {}
+    },
+    "ambiente": {
+      "ocupado": false,
+      "curso": {}
+    }
+  },
+  "43": {
+    "hora": 43,
+    "ciclo": {
+      "ocupado": false,
+      "curso": {}
+    },
+    "docente": {
+      "ocupado": false,
+      "curso": {}
+    },
+    "ambiente": {
+      "ocupado": false,
+      "curso": {}
+    }
+  },
+  "44": {
+    "hora": 44,
+    "ciclo": {
+      "ocupado": false,
+      "curso": {}
+    },
+    "docente": {
+      "ocupado": false,
+      "curso": {}
+    },
+    "ambiente": {
+      "ocupado": false,
+      "curso": {}
+    }
+  },
+  "45": {
+    "hora": 45,
+    "ciclo": {
+      "ocupado": false,
+      "curso": {}
+    },
+    "docente": {
+      "ocupado": false,
+      "curso": {}
+    },
+    "ambiente": {
+      "ocupado": false,
+      "curso": {}
+    }
+  },
+  "46": {
+    "hora": 46,
+    "ciclo": {
+      "ocupado": false,
+      "curso": {}
+    },
+    "docente": {
+      "ocupado": false,
+      "curso": {}
+    },
+    "ambiente": {
+      "ocupado": false,
+      "curso": {}
+    }
+  },
+  "47": {
+    "hora": 47,
+    "ciclo": {
+      "ocupado": false,
+      "curso": {}
+    },
+    "docente": {
+      "ocupado": false,
+      "curso": {}
+    },
+    "ambiente": {
+      "ocupado": false,
+      "curso": {}
+    }
+  },
+  "48": {
+    "hora": 48,
+    "ciclo": {
+      "ocupado": false,
+      "curso": {}
+    },
+    "docente": {
+      "ocupado": false,
+      "curso": {}
+    },
+    "ambiente": {
+      "ocupado": false,
+      "curso": {}
+    }
+  },
+  "49": {
+    "hora": 49,
+    "ciclo": {
+      "ocupado": false,
+      "curso": {}
+    },
+    "docente": {
+      "ocupado": false,
+      "curso": {}
+    },
+    "ambiente": {
+      "ocupado": false,
+      "curso": {}
+    }
+  },
+  "50": {
+    "hora": 50,
+    "ciclo": {
+      "ocupado": false,
+      "curso": {}
+    },
+    "docente": {
+      "ocupado": false,
+      "curso": {}
+    },
+    "ambiente": {
+      "ocupado": false,
+      "curso": {}
+    }
+  },
+  "51": {
+    "hora": 51,
+    "ciclo": {
+      "ocupado": false,
+      "curso": {}
+    },
+    "docente": {
+      "ocupado": false,
+      "curso": {}
+    },
+    "ambiente": {
+      "ocupado": false,
+      "curso": {}
+    }
+  },
+  "52": {
+    "hora": 52,
+    "ciclo": {
+      "ocupado": false,
+      "curso": {}
+    },
+    "docente": {
+      "ocupado": false,
+      "curso": {}
+    },
+    "ambiente": {
+      "ocupado": false,
+      "curso": {}
+    }
+  },
+  "53": {
+    "hora": 53,
+    "ciclo": {
+      "ocupado": false,
+      "curso": {}
+    },
+    "docente": {
+      "ocupado": false,
+      "curso": {}
+    },
+    "ambiente": {
+      "ocupado": false,
+      "curso": {}
+    }
+  },
+  "54": {
+    "hora": 54,
+    "ciclo": {
+      "ocupado": false,
+      "curso": {}
+    },
+    "docente": {
+      "ocupado": false,
+      "curso": {}
+    },
+    "ambiente": {
+      "ocupado": false,
+      "curso": {}
+    }
+  },
+  "55": {
+    "hora": 55,
+    "ciclo": {
+      "ocupado": false,
+      "curso": {}
+    },
+    "docente": {
+      "ocupado": false,
+      "curso": {}
+    },
+    "ambiente": {
+      "ocupado": false,
+      "curso": {}
+    }
+  },
+  "56": {
+    "hora": 56,
+    "ciclo": {
+      "ocupado": false,
+      "curso": {}
+    },
+    "docente": {
+      "ocupado": false,
+      "curso": {}
+    },
+    "ambiente": {
+      "ocupado": false,
+      "curso": {}
+    }
+  },
+  "57": {
+    "hora": 57,
+    "ciclo": {
+      "ocupado": true,
+      "curso": {}
+    },
+    "docente": {
+      "ocupado": true,
+      "curso": {}
+    },
+    "ambiente": {
+      "ocupado": true,
+      "curso": {}
+    }
+  },
+  "58": {
+    "hora": 58,
+    "ciclo": {
+      "ocupado": false,
+      "curso": {}
+    },
+    "docente": {
+      "ocupado": false,
+      "curso": {}
+    },
+    "ambiente": {
+      "ocupado": false,
+      "curso": {}
+    }
+  },
+  "59": {
+    "hora": 59,
+    "ciclo": {
+      "ocupado": false,
+      "curso": {}
+    },
+    "docente": {
+      "ocupado": false,
+      "curso": {}
+    },
+    "ambiente": {
+      "ocupado": false,
+      "curso": {}
+    }
+  },
+  "60": {
+    "hora": 60,
+    "ciclo": {
+      "ocupado": false,
+      "curso": {}
+    },
+    "docente": {
+      "ocupado": false,
+      "curso": {}
+    },
+    "ambiente": {
+      "ocupado": false,
+      "curso": {}
+    }
+  },
+  "61": {
+    "hora": 61,
+    "ciclo": {
+      "ocupado": false,
+      "curso": {}
+    },
+    "docente": {
+      "ocupado": false,
+      "curso": {}
+    },
+    "ambiente": {
+      "ocupado": false,
+      "curso": {}
+    }
+  },
+  "62": {
+    "hora": 62,
+    "ciclo": {
+      "ocupado": false,
+      "curso": {}
+    },
+    "docente": {
+      "ocupado": false,
+      "curso": {}
+    },
+    "ambiente": {
+      "ocupado": false,
+      "curso": {}
+    }
+  },
+  "63": {
+    "hora": 63,
+    "ciclo": {
+      "ocupado": false,
+      "curso": {}
+    },
+    "docente": {
+      "ocupado": false,
+      "curso": {}
+    },
+    "ambiente": {
+      "ocupado": false,
+      "curso": {}
+    }
+  },
+  "64": {
+    "hora": 64,
+    "ciclo": {
+      "ocupado": false,
+      "curso": {}
+    },
+    "docente": {
+      "ocupado": false,
+      "curso": {}
+    },
+    "ambiente": {
+      "ocupado": false,
+      "curso": {}
+    }
+  },
+  "65": {
+    "hora": 65,
+    "ciclo": {
+      "ocupado": false,
+      "curso": {}
+    },
+    "docente": {
+      "ocupado": false,
+      "curso": {}
+    },
+    "ambiente": {
+      "ocupado": false,
+      "curso": {}
+    }
+  },
+  "66": {
+    "hora": 66,
+    "ciclo": {
+      "ocupado": false,
+      "curso": {}
+    },
+    "docente": {
+      "ocupado": false,
+      "curso": {}
+    },
+    "ambiente": {
+      "ocupado": false,
+      "curso": {}
+    }
+  },
+  "67": {
+    "hora": 67,
+    "ciclo": {
+      "ocupado": false,
+      "curso": {}
+    },
+    "docente": {
+      "ocupado": false,
+      "curso": {}
+    },
+    "ambiente": {
+      "ocupado": false,
+      "curso": {}
+    }
+  },
+  "68": {
+    "hora": 68,
+    "ciclo": {
+      "ocupado": false,
+      "curso": {}
+    },
+    "docente": {
+      "ocupado": false,
+      "curso": {}
+    },
+    "ambiente": {
+      "ocupado": false,
+      "curso": {}
+    }
+  },
+  "69": {
+    "hora": 69,
+    "ciclo": {
+      "ocupado": false,
+      "curso": {}
+    },
+    "docente": {
+      "ocupado": false,
+      "curso": {}
+    },
+    "ambiente": {
+      "ocupado": false,
+      "curso": {}
+    }
+  },
+  "70": {
+    "hora": 70,
+    "ciclo": {
+      "ocupado": false,
+      "curso": {}
+    },
+    "docente": {
+      "ocupado": false,
+      "curso": {}
+    },
+    "ambiente": {
+      "ocupado": false,
+      "curso": {}
+    }
+  },
+  "71": {
+    "hora": 71,
+    "ciclo": {
+      "ocupado": false,
+      "curso": {}
+    },
+    "docente": {
+      "ocupado": false,
+      "curso": {}
+    },
+    "ambiente": {
+      "ocupado": false,
+      "curso": {}
+    }
+  },
+  "72": {
+    "hora": 72,
+    "ciclo": {
+      "ocupado": false,
+      "curso": {}
+    },
+    "docente": {
+      "ocupado": false,
+      "curso": {}
+    },
+    "ambiente": {
+      "ocupado": false,
+      "curso": {}
+    }
+  },
+  "73": {
+    "hora": 73,
+    "ciclo": {
+      "ocupado": false,
+      "curso": {}
+    },
+    "docente": {
+      "ocupado": false,
+      "curso": {}
+    },
+    "ambiente": {
+      "ocupado": false,
+      "curso": {}
+    }
+  },
+  "74": {
+    "hora": 74,
+    "ciclo": {
+      "ocupado": false,
+      "curso": {}
+    },
+    "docente": {
+      "ocupado": false,
+      "curso": {}
+    },
+    "ambiente": {
+      "ocupado": false,
+      "curso": {}
+    }
+  },
+  "75": {
+    "hora": 75,
+    "ciclo": {
+      "ocupado": false,
+      "curso": {}
+    },
+    "docente": {
+      "ocupado": false,
+      "curso": {}
+    },
+    "ambiente": {
+      "ocupado": false,
+      "curso": {}
+    }
+  },
+  "76": {
+    "hora": 76,
+    "ciclo": {
+      "ocupado": false,
+      "curso": {}
+    },
+    "docente": {
+      "ocupado": false,
+      "curso": {}
+    },
+    "ambiente": {
+      "ocupado": false,
+      "curso": {}
+    }
+  },
+  "77": {
+    "hora": 77,
+    "ciclo": {
+      "ocupado": false,
+      "curso": {}
+    },
+    "docente": {
+      "ocupado": false,
+      "curso": {}
+    },
+    "ambiente": {
+      "ocupado": false,
+      "curso": {}
+    }
+  },
+  "78": {
+    "hora": 78,
+    "ciclo": {
+      "ocupado": false,
+      "curso": {}
+    },
+    "docente": {
+      "ocupado": false,
+      "curso": {}
+    },
+    "ambiente": {
+      "ocupado": false,
+      "curso": {}
+    }
+  },
+  "79": {
+    "hora": 79,
+    "ciclo": {
+      "ocupado": false,
+      "curso": {}
+    },
+    "docente": {
+      "ocupado": false,
+      "curso": {}
+    },
+    "ambiente": {
+      "ocupado": false,
+      "curso": {}
+    }
+  },
+  "80": {
+    "hora": 80,
+    "ciclo": {
+      "ocupado": false,
+      "curso": {}
+    },
+    "docente": {
+      "ocupado": false,
+      "curso": {}
+    },
+    "ambiente": {
+      "ocupado": false,
+      "curso": {}
+    }
+  },
+  "81": {
+    "hora": 81,
+    "ciclo": {
+      "ocupado": false,
+      "curso": {}
+    },
+    "docente": {
+      "ocupado": false,
+      "curso": {}
+    },
+    "ambiente": {
+      "ocupado": false,
+      "curso": {}
+    }
+  },
+  "82": {
+    "hora": 82,
+    "ciclo": {
+      "ocupado": false,
+      "curso": {}
+    },
+    "docente": {
+      "ocupado": false,
+      "curso": {}
+    },
+    "ambiente": {
+      "ocupado": false,
+      "curso": {}
+    }
+  },
+  "83": {
+    "hora": 83,
+    "ciclo": {
+      "ocupado": false,
+      "curso": {}
+    },
+    "docente": {
+      "ocupado": false,
+      "curso": {}
+    },
+    "ambiente": {
+      "ocupado": false,
+      "curso": {}
+    }
+  },
+  "84": {
+    "hora": 84,
+    "ciclo": {
+      "ocupado": false,
+      "curso": {}
+    },
+    "docente": {
+      "ocupado": false,
+      "curso": {}
+    },
+    "ambiente": {
+      "ocupado": false,
+      "curso": {}
+    }
+  },
+  "85": {
+    "hora": 85,
+    "ciclo": {
+      "ocupado": false,
+      "curso": {}
+    },
+    "docente": {
+      "ocupado": false,
+      "curso": {}
+    },
+    "ambiente": {
+      "ocupado": false,
+      "curso": {}
+    }
+  },
+  "86": {
+    "hora": 86,
+    "ciclo": {
+      "ocupado": false,
+      "curso": {}
+    },
+    "docente": {
+      "ocupado": false,
+      "curso": {}
+    },
+    "ambiente": {
+      "ocupado": false,
+      "curso": {}
+    }
+  },
+  "87": {
+    "hora": 87,
+    "ciclo": {
+      "ocupado": false,
+      "curso": {}
+    },
+    "docente": {
+      "ocupado": false,
+      "curso": {}
+    },
+    "ambiente": {
+      "ocupado": false,
+      "curso": {}
+    }
+  },
+  "88": {
+    "hora": 88,
+    "ciclo": {
+      "ocupado": false,
+      "curso": {}
+    },
+    "docente": {
+      "ocupado": false,
+      "curso": {}
+    },
+    "ambiente": {
+      "ocupado": false,
+      "curso": {}
+    }
+  },
+  "89": {
+    "hora": 89,
+    "ciclo": {
+      "ocupado": false,
+      "curso": {}
+    },
+    "docente": {
+      "ocupado": false,
+      "curso": {}
+    },
+    "ambiente": {
+      "ocupado": false,
+      "curso": {}
+    }
+  },
+  "90": {
+    "hora": 90,
+    "ciclo": {
+      "ocupado": false,
+      "curso": {}
+    },
+    "docente": {
+      "ocupado": false,
+      "curso": {}
+    },
+    "ambiente": {
+      "ocupado": false,
+      "curso": {}
+    }
+  },
+  "91": {
+    "hora": 91,
+    "ciclo": {
+      "ocupado": false,
+      "curso": {}
+    },
+    "docente": {
+      "ocupado": false,
+      "curso": {}
+    },
+    "ambiente": {
+      "ocupado": false,
+      "curso": {}
+    }
+  },
+  "92": {
+    "hora": 92,
+    "ciclo": {
+      "ocupado": false,
+      "curso": {}
+    },
+    "docente": {
+      "ocupado": false,
+      "curso": {}
+    },
+    "ambiente": {
+      "ocupado": false,
+      "curso": {}
+    }
+  },
+  "93": {
+    "hora": 93,
+    "ciclo": {
+      "ocupado": false,
+      "curso": {}
+    },
+    "docente": {
+      "ocupado": false,
+      "curso": {}
+    },
+    "ambiente": {
+      "ocupado": false,
+      "curso": {}
+    }
+  },
+  "94": {
+    "hora": 94,
+    "ciclo": {
+      "ocupado": false,
+      "curso": {}
+    },
+    "docente": {
+      "ocupado": false,
+      "curso": {}
+    },
+    "ambiente": {
+      "ocupado": false,
+      "curso": {}
+    }
+  },
+  "95": {
+    "hora": 95,
+    "ciclo": {
+      "ocupado": false,
+      "curso": {}
+    },
+    "docente": {
+      "ocupado": false,
+      "curso": {}
+    },
+    "ambiente": {
+      "ocupado": false,
+      "curso": {}
+    }
+  },
+  "96": {
+    "hora": 96,
+    "ciclo": {
+      "ocupado": false,
+      "curso": {}
+    },
+    "docente": {
+      "ocupado": false,
+      "curso": {}
+    },
+    "ambiente": {
+      "ocupado": false,
+      "curso": {}
+    }
+  },
+  "97": {
+    "hora": 97,
+    "ciclo": {
+      "ocupado": false,
+      "curso": {}
+    },
+    "docente": {
+      "ocupado": false,
+      "curso": {}
+    },
+    "ambiente": {
+      "ocupado": false,
+      "curso": {}
+    }
+  },
+  "98": {
+    "hora": 98,
+    "ciclo": {
+      "ocupado": false,
+      "curso": {}
+    },
+    "docente": {
+      "ocupado": false,
+      "curso": {}
+    },
+    "ambiente": {
+      "ocupado": false,
+      "curso": {}
+    }
+  },
+  "99": {
+    "hora": 99,
+    "ciclo": {
+      "ocupado": false,
+      "curso": {}
+    },
+    "docente": {
+      "ocupado": false,
+      "curso": {}
+    },
+    "ambiente": {
+      "ocupado": false,
+      "curso": {}
+    }
+  },
+  "100": {
+    "hora": 100,
+    "ciclo": {
+      "ocupado": false,
+      "curso": {}
+    },
+    "docente": {
+      "ocupado": false,
+      "curso": {}
+    },
+    "ambiente": {
+      "ocupado": false,
+      "curso": {}
+    }
+  },
+  "101": {
+    "hora": 101,
+    "ciclo": {
+      "ocupado": false,
+      "curso": {}
+    },
+    "docente": {
+      "ocupado": false,
+      "curso": {}
+    },
+    "ambiente": {
+      "ocupado": false,
+      "curso": {}
+    }
+  },
+  "102": {
+    "hora": 102,
+    "ciclo": {
+      "ocupado": false,
+      "curso": {}
+    },
+    "docente": {
+      "ocupado": false,
+      "curso": {}
+    },
+    "ambiente": {
+      "ocupado": false,
+      "curso": {}
+    }
+  },
+  "103": {
+    "hora": 103,
+    "ciclo": {
+      "ocupado": false,
+      "curso": {}
+    },
+    "docente": {
+      "ocupado": false,
+      "curso": {}
+    },
+    "ambiente": {
+      "ocupado": false,
+      "curso": {}
+    }
+  },
+  "104": {
+    "hora": 104,
+    "ciclo": {
+      "ocupado": false,
+      "curso": {}
+    },
+    "docente": {
+      "ocupado": false,
+      "curso": {}
+    },
+    "ambiente": {
+      "ocupado": false,
+      "curso": {}
+    }
+  },
+  "105": {
+    "hora": 105,
+    "ciclo": {
+      "ocupado": false,
+      "curso": {}
+    },
+    "docente": {
+      "ocupado": false,
+      "curso": {}
+    },
+    "ambiente": {
+      "ocupado": false,
+      "curso": {}
+    }
+  },
+  "106": {
+    "hora": 106,
+    "ciclo": {
+      "ocupado": false,
+      "curso": {}
+    },
+    "docente": {
+      "ocupado": false,
+      "curso": {}
+    },
+    "ambiente": {
+      "ocupado": false,
+      "curso": {}
+    }
+  },
+  "107": {
+    "hora": 107,
+    "ciclo": {
+      "ocupado": false,
+      "curso": {}
+    },
+    "docente": {
+      "ocupado": false,
+      "curso": {}
+    },
+    "ambiente": {
+      "ocupado": false,
+      "curso": {}
+    }
+  },
+  "108": {
+    "hora": 108,
+    "ciclo": {
+      "ocupado": false,
+      "curso": {}
+    },
+    "docente": {
+      "ocupado": false,
+      "curso": {}
+    },
+    "ambiente": {
+      "ocupado": false,
+      "curso": {}
+    }
+  },
+  "109": {
+    "hora": 109,
+    "ciclo": {
+      "ocupado": false,
+      "curso": {}
+    },
+    "docente": {
+      "ocupado": false,
+      "curso": {}
+    },
+    "ambiente": {
+      "ocupado": false,
+      "curso": {}
+    }
+  },
+  "110": {
+    "hora": 110,
+    "ciclo": {
+      "ocupado": false,
+      "curso": {}
+    },
+    "docente": {
+      "ocupado": false,
+      "curso": {}
+    },
+    "ambiente": {
+      "ocupado": false,
+      "curso": {}
+    }
+  },
+  "111": {
+    "hora": 111,
+    "ciclo": {
+      "ocupado": false,
+      "curso": {}
+    },
+    "docente": {
+      "ocupado": false,
+      "curso": {}
+    },
+    "ambiente": {
+      "ocupado": false,
+      "curso": {}
+    }
+  },
+  "112": {
+    "hora": 112,
+    "ciclo": {
+      "ocupado": false,
+      "curso": {}
+    },
+    "docente": {
+      "ocupado": false,
+      "curso": {}
+    },
+    "ambiente": {
+      "ocupado": false,
+      "curso": {}
+    }
+  },
+  "113": {
+    "hora": 113,
+    "ciclo": {
+      "ocupado": false,
+      "curso": {}
+    },
+    "docente": {
+      "ocupado": false,
+      "curso": {}
+    },
+    "ambiente": {
+      "ocupado": false,
+      "curso": {}
+    }
+  },
+  "114": {
+    "hora": 114,
+    "ciclo": {
+      "ocupado": false,
+      "curso": {}
+    },
+    "docente": {
+      "ocupado": false,
+      "curso": {}
+    },
+    "ambiente": {
+      "ocupado": false,
+      "curso": {}
+    }
+  },
+  "115": {
+    "hora": 115,
+    "ciclo": {
+      "ocupado": false,
+      "curso": {}
+    },
+    "docente": {
+      "ocupado": false,
+      "curso": {}
+    },
+    "ambiente": {
+      "ocupado": false,
+      "curso": {}
+    }
+  },
+  "116": {
+    "hora": 116,
+    "ciclo": {
+      "ocupado": false,
+      "curso": {}
+    },
+    "docente": {
+      "ocupado": false,
+      "curso": {}
+    },
+    "ambiente": {
+      "ocupado": false,
+      "curso": {}
+    }
+  },
+  "117": {
+    "hora": 117,
+    "ciclo": {
+      "ocupado": false,
+      "curso": {}
+    },
+    "docente": {
+      "ocupado": false,
+      "curso": {}
+    },
+    "ambiente": {
+      "ocupado": false,
+      "curso": {}
+    }
+  },
+  "118": {
+    "hora": 118,
+    "ciclo": {
+      "ocupado": false,
+      "curso": {}
+    },
+    "docente": {
+      "ocupado": false,
+      "curso": {}
+    },
+    "ambiente": {
+      "ocupado": false,
+      "curso": {}
+    }
+  },
+  "119": {
+    "hora": 119,
+    "ciclo": {
+      "ocupado": false,
+      "curso": {}
+    },
+    "docente": {
+      "ocupado": false,
+      "curso": {}
+    },
+    "ambiente": {
+      "ocupado": false,
+      "curso": {}
+    }
+  },
+  "120": {
+    "hora": 120,
+    "ciclo": {
+      "ocupado": false,
+      "curso": {}
+    },
+    "docente": {
+      "ocupado": false,
+      "curso": {}
+    },
+    "ambiente": {
+      "ocupado": false,
+      "curso": {}
+    }
+  }
+}
