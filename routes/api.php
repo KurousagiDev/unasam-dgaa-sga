@@ -37,6 +37,7 @@ Route::group(['middleware' => ['auth:admin']], function () {
 
 
     Route::resource('escuela.horario', 'Api\Escuela\HorarioController');
+    Route::get('horario/curso/{curso}', 'Api\Escuela\HorarioController@secciones');
 });
 
 

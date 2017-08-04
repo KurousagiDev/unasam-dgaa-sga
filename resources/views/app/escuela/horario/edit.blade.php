@@ -14,13 +14,13 @@
                             Recargar
                         </button>
                     </div>
-                    <h3 class="panel-title">  {{$escuela->nombre}}</h3>
+                    <h3 class="panel-title">  {{$escuela->nombre}} <small>{{$semestre->Semestre}}</small></h3>
                 </div>
                 <div class="panel-body">
-                    <div class="row">
+                    <div class="row" v-if="curso">
                         <div class="col-xs-8">
-                            <h3>Semestre
-                                <small>{{$semestre->Semestre}}</small>
+                            <h3>Curso seleccionado:
+                                @{{ curso.nombre }}
                             </h3>
                         </div>
                     </div>
@@ -88,6 +88,23 @@
                             </div>
                         </div>
                     </div>
+                </div>
+                <div class="panel-heading">
+                    <h3 class="panel-title">
+                        Ambientes
+                    </h3>
+                </div>
+                <div class="panel-body">
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="form-group">
+                                <div class="input-group mar-btm">
+                                    <input type="text" v-model="filtro_ambientes" class="form-control" placeholder="Filtrar">
+                                    <span class="input-group-addon"><i class="ti-search "></i></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
                     <div class="row">
                         <div class="col-md-12">
                             <div class="nano" style="height: 200px;" id="lista_ambientes" data-target="#lista_ambientes">
@@ -96,7 +113,7 @@
                                         <a href="#" class="list-group-item" v-for="ambiente in ambientes | filterBy filtro_ambientes in 'nombre' 'codigo'"
                                            :class="{'active' : ambiente.seleccionado}">
                                             <div class="media-left pos-rel">
-                                                <span class="badge badge-info">@{{ ambiente.codigo }}</span>
+                                                <span class="badge badge-purple">@{{ ambiente.codigo }}</span>
                                             </div>
                                             <div class="media-body">
                                                 <p class="mar-no text-bold">@{{ ambiente.nombre }}</p>

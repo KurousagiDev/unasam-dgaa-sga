@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers\Api\Escuela;
 
+use App\Curso;
+use App\CursoProgramado;
 use App\Escuela;
 use DB;
 use App\Traits\AsignaVariables;
@@ -27,10 +29,34 @@ class HorarioController extends Controller
         ]));
 
         $cursos->map(function ($curso) {
-            return $curso->seleccionado = $curso->seleccionado == 0 ? false : true;
+            $curso->nombre = utf8_encode($curso->nombre);
+            $curso->seleccionado = $curso->seleccionado == 0 ? false : true;
+            return $curso;
         });
 
         return response(compact('cursos'), 200);
+    }
+
+    public function secciones($curso, Request $request)
+    {
+        list($semestre, $sede) = $this->recolectarParametros($request);
+
+        $curso = Curso::select('Curso as codigo', 'Nombre as nombre', 'Ciclo as ciclo', 'TipoCurso as tipo','Escuela as escuela_id','Curricula as curricula')
+            ->where('Escuela', $request->get('escuela'))->where('Curricula', $request->get('curricula'))
+            ->where('Curso', $curso)->firstOrFail();
+
+        $curso->nombre;
+
+        $secciones = collect(DB::connection('sqlsrv')->select('EXEC kw_escuela_horario_secciones_curso ?,?,?,?,?', [
+            $sede, $curso->escuela_id, $curso->curricula, $curso->codigo, $semestre
+        ]));
+
+        $secciones->map(function ($seccion) {
+            return $seccion->docente = utf8_encode($seccion->docente);
+        });
+
+        $curso->secciones = $secciones;
+        return response(compact('curso'),200);
     }
 
     /**

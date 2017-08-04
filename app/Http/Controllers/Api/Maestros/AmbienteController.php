@@ -30,7 +30,9 @@ class AmbienteController extends Controller
 
 
         $ambientes->map(function ($ambiente) {
-            return $ambiente->seleccionado = false;
+            $ambiente->seleccionado = false;
+            $ambiente->nombre = utf8_encode($ambiente->nombre);
+            return $ambiente;
         });
 
         return $ambientes;

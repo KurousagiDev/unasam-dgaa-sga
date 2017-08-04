@@ -3,10 +3,13 @@ import horario from '../escuela/hora.vue';
 new Vue({
     el: '#app',
     data: {
+        semestre: '2017-1',
         horarios: {},
         cursos: [],
+        curso: {},
         ambientes: [],
-        filtro_cursos: ''
+        filtro_cursos: '',
+        filtro_ambientes: ''
     },
     components: {horario},
     created: function () {
@@ -31,7 +34,7 @@ new Vue({
         },
         fetchCursos: function () {
             this.$http.get('/api/escuela/25/horario', {
-                semestre: '2017-1'
+                semestre: this.semestre
             }).then(function (response) {
                 this.cursos = response.data.cursos;
                 Vue.nextTick(function () {
@@ -51,16 +54,21 @@ new Vue({
         },
         seleccionarCurso: function (curso) {
             $("#lista_cursos").niftyOverlay('show');
-
-            var self = this;
-            setTimeout(function () {
-                _.forEach(self.cursos, function (c) {
+            this.$http.get('/api/horario/curso/' + curso.codigo, {
+                curricula: curso.curricula,
+                semestre: this.semestre,
+                escuela: curso.escuela_id
+            }).then(function (response) {
+                this.curso = response.data.curso;
+                _.forEach(this.cursos, function (c) {
                     c.seleccionado = false;
                 });
                 curso.seleccionado = true;
                 $("#lista_cursos").niftyOverlay('hide');
-            }, 1000);
-
+            }).catch(function (response) {
+                swal('Error', response.data.msg, 'error');
+                $("#lista_cursos").niftyOverlay('hide');
+            });
         }
     }
 });
