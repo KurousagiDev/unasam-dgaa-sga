@@ -17,8 +17,30 @@ Route::group(['middleware' => ['auth:admin']], function () {
     Route::resource('departamento.carga', 'Api\Departamento\CargaController');
     Route::resource('riesgo_academico', 'Api\Escuela\RiesgoAcademicoController');
 
+
+
 });
 
 Route::group(['middleware' => ['auth:admin,docente,alumno']], function () {
     Route::resource('semestres', 'SemestreController');
+});
+
+/**
+ * Directores de escuela
+ */
+
+
+Route::group(['middleware' => ['auth:admin']], function () {
+    Route::resource('escuela', 'Api\Escuela\EscuelaController');
+    Route::resource('escuela.encuesta', 'Api\Escuela\EncuestaController');
+    Route::resource('escuela.alumnos', 'Api\Escuela\AlumnosController');
+});
+
+
+/**
+ * Alumnos
+ */
+
+Route::group(['middleware' => ['auth:admin']], function () {
+    Route::resource('alumnos', 'Api\Alumno\AlumnosController');
 });

@@ -10,12 +10,21 @@
  * Rutas accesibles exclusivamente para alumnos y administradores, 'encuesta'
  */
 Route::group(['middleware' => ['web', 'auth:admin,alumno']], function () {
+
     /**
      * Perfil alumno
      */
+    Route::resource('alumno', 'AlumnoController');
+    Route::resource('alumno.dni', 'Web\Alumno\DniController');
+    Route::resource('alumno.foto', 'Web\Alumno\FotoController');
 
-    Route::get('alumno/{alumno}/reportes', 'AlumnoController@reportesIndex')->name('alumno.reportes');
-
+    /*
+     * TODO
+     *
+     * Separar a su propio controlador
+     */
+    Route::get('alumno/{alumno}/photo', 'AlumnoController@uploadPhoto')->name('alumno.photo');
+    Route::post('alumno/{alumno}/photo', 'AlumnoController@savePhoto')->name('alumno.photo.store');
 
     /**
      * Reportes académicos
@@ -23,20 +32,24 @@ Route::group(['middleware' => ['web', 'auth:admin,alumno']], function () {
     Route::get('alumno/{alumno}/rci', 'AlumnoController@rci')->name('alumno.rci.show');
     Route::get('alumno/{alumno}/boleta_notas/{semestre}', 'ReporteAlumnoController@boletaNotas')->name('alumno.boleta_notas.show');
     Route::get('alumno/{alumno}/consolidado_notas/{semestre}', 'ReporteAlumnoController@consolidado_notas')->name('alumno.consolidado_notas.show');
-    Route::get('alumno/{alumno}/notas/{semestre}', 'ReporteAlumnoController@notas')->name('alumno.notas');
-    Route::get('alumno/{alumno}/notas2/{semestre}', 'ReporteAlumnoController@notas2')->name('alumno.notas2');
-
     Route::resource('alumno.nota', 'AlumnoNotaController');
-    Route::resource('alumno.horario', 'AlumnoController');
+
+
+    /**
+     * Documentos
+     */
+
     Route::resource('alumno.silabo', 'AlumnoSilaboController');
+    Route::resource('alumno.horario', 'AlumnoController');
+    Route::get('alumno/{alumno}/reportes', 'AlumnoController@reportesIndex')->name('alumno.reportes');
 
     /**
      * Procesos académicos
      */
-    Route::get('alumno/{alumno}/photo', 'AlumnoController@uploadPhoto')->name('alumno.photo');
-    Route::post('alumno/{alumno}/photo', 'AlumnoController@savePhoto')->name('alumno.photo.store');
+
     Route::resource('alumno.encuesta', 'EncuestaController');
     Route::resource('alumno.horario', 'Alumno\HorarioController');
+    Route::resource('alumno.matricula', 'Nivelacion\Alumnos\MatriculaController');
     //Route::resource('alumno.matricula', 'MatriculaController');
     Route::resource('alumno.prematricula', 'PreMatriculaController');
 
@@ -53,9 +66,7 @@ Route::group(['middleware' => ['web', 'auth:admin,alumno']], function () {
  */
 
 Route::group(['middleware' => ['web', 'auth:admin,alumno']], function () {
-    Route::resource('alumno.matricula', 'Nivelacion\Alumnos\MatriculaController');
-    Route::resource('alumno', 'AlumnoController');
-    Route::resource('alumno.dni', 'Web\Alumno\DniController');
+
 });
 
 
@@ -67,3 +78,10 @@ Route::group(['prefix' => 'certificados', 'middleware' => ['administrador']], fu
     // Route::resource('solicitudes', 'Certificados\Admin\SolicitudController');
     Route::resource('alumno.solicitudes', 'Certificados\Alumno\SolicitudController');
 });
+
+/**
+ * Por Eliminar
+ */
+
+Route::get('alumno/{alumno}/notas/{semestre}', 'ReporteAlumnoController@notas')->name('alumno.notas');
+Route::get('alumno/{alumno}/notas2/{semestre}', 'ReporteAlumnoController@notas2')->name('alumno.notas2');

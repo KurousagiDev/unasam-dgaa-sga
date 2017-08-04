@@ -158,5 +158,36 @@ class User extends Authenticatable
         return $this->id . ' - ' . $this->username;
     }
 
+    /**
+     * Autorizacion
+     */
+
+    /**
+     * Revisa si el usuario tiene acceso a un permiso
+     *
+     * @param $permiso_nombre
+     * @return bool
+     */
+    public function hasAccess($permiso_nombre)
+    {
+        foreach (user()->roles as $rol) {
+            if ($rol->hasAccess($permiso_nombre)) {
+                return true;
+                break;
+            }
+        }
+        return false;
+    }
+
+    /**
+     * Equivalente a hasAccess
+     *
+     * @param $nombre
+     * @return bool
+     */
+    public function tienePermiso($nombre)
+    {
+        return $this->hasAccess($nombre);
+    }
 
 }

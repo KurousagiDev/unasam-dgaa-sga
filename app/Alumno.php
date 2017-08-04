@@ -15,12 +15,19 @@ class Alumno extends Authenticatable
     protected $primaryKey = 'alumno';
     public $timestamps = false;
 
-    protected $visible = [
-        'id', 'NombreCompleto', 'Curricula', 'Escuela', 'escuelas', 'Direccion', 'notas', 'EP', 'EF',
-        'nota_id', 'E', 'E1', 'E2', 'Dni', 'Telefono', 'Celular', 'Email', 'pago', 'alumno', 'aplazado',
-        'sustitutorio', 'variable', 'fotos', 'sustitorio', 'sustituibles', 'notas_sustituir', 'escuela', 'razon_desactivado',
-        'Varon'
+    /**
+     * protected $visible = [
+     * 'id', 'NombreCompleto', 'Curricula', 'Escuela', 'escuelas', 'Direccion', 'notas', 'EP', 'EF',
+     * 'nota_id', 'E', 'E1', 'E2', 'Dni', 'Telefono', 'Celular', 'Email', 'pago', 'alumno', 'aplazado',
+     * 'sustitutorio', 'variable', 'fotos', 'sustitorio', 'sustituibles', 'notas_sustituir', 'escuela', 'razon_desactivado',
+     * 'Varon'
+     * ];
+     * */
+
+    protected $hidden = [
+        'password'
     ];
+
 
     protected $fillable = [
         'Dni', 'Direccion', 'Telefono', 'Celular', 'Email', 'PaginaWeb', 'pago', 'FechaNacimiento',
@@ -32,7 +39,7 @@ class Alumno extends Authenticatable
     ];
 
     protected $appends = [
-      'tiene_dni_valido'
+        'tiene_dni_valido'
     ];
 
     /**
@@ -81,6 +88,7 @@ class Alumno extends Authenticatable
     {
         return $this->hasMany(Models\Alumno\Dni::class, 'alumno_id', 'alumno');
     }
+
     /**
      * Casts
      *
@@ -90,6 +98,7 @@ class Alumno extends Authenticatable
         'id' => 'string',
         'alumno' => 'string',
         'Activo' => 'boolean',
+        'activo' => 'boolean',
         'pago' => 'boolean',
         'tiene_dni_valido' => 'boolean',
         'matricula_especial' => 'boolean',
@@ -243,6 +252,7 @@ class Alumno extends Authenticatable
     {
         return $this->alumno;
     }
+
     public function getName()
     {
         return $this->alumno . ' - ' . $this->NombreCompleto;
@@ -263,7 +273,7 @@ class Alumno extends Authenticatable
         return $this->hasMany(Solicitud::class);
     }
 
-    public function getTieneDniValidoAttribute ()
+    public function getTieneDniValidoAttribute()
     {
         if ($this->dnis()->count() < 1)
             return false;
@@ -277,4 +287,22 @@ class Alumno extends Authenticatable
         return true;
     }
 
+    /**
+     * Joins
+     */
+    public function scopeJoinRendimiento($query)
+    {
+        return $query->join('Rendimiento', 'Rendimiento.Alumno', '=', 'alumnos.id');
+    }
+
+    /**
+     * Join a escuela
+     *
+     * @param $query
+     * @return mixed
+     */
+    public function scopeJoinEscuela($query)
+    {
+        return $query->join('Escuela', 'Escuela.Escuela', '=', 'alumnos.Escuela');
+    }
 }

@@ -11,10 +11,10 @@
         <div class="col-md-6 col-md-offset-3">
             <div class="panel">
                 <div class="panel-body">
-                    Las encuestas están siendo procesadas en estos momentos....
+                    Porcentaje de encuestas realizadas:
                     <div class="progress progress-xl progress-striped active">
                         <div style="width: 58%"
-                             class="progress-bar progress-bar-danger active">
+                             class="progress-bar progress-bar-info active">
                             58%
                         </div>
                     </div>
@@ -33,22 +33,15 @@
                         <form>
                             <div class="col-md-12">
                                 <div class="form-group">
-                                    <label for="escuela" class="control-label">Escuela</label>
-                                    <select class="form-control" id="escuela" name="escuela">
-                                        @foreach($escuelas as $escuela)
-                                            <option value="{{$escuela->escuela_id}}">{{$escuela->nombre}}</option>
+                                    <label for="semestre" class="control-label">Semestre</label>
+                                    <select class="form-control" id="semestre" name="semestre">
+                                        @foreach($semestres as $sem)
+                                            <option value="{{$sem->Semestre}}" {{$sem->Semestre == $semestre?'selected':''}}>{{$sem->Semestre}}</option>
                                         @endforeach
                                     </select>
                                 </div>
                             </div>
-                            <div class="col-md-12">
-                                <button type="submit" class="btn btn-primary pull-right">
-                                    Buscar
-                                </button>
-                            </div>
-                        </form>
                         <hr>
-                        <form>
                             <div class="col-md-12">
                                 <div class="form-group">
                                     <label for="departamento" class="control-label">Departamento</label>
@@ -90,7 +83,10 @@
                                     <tr>
                                         <td>{{$key+1}}</td>
                                         <td>{{$docente->docente}}</td>
-                                        <td>{{utf8_encode($docente->nombredocente)}}</td>
+                                        <td>
+                                            <a href="/trabajador/{{$docente->docente}}/encuesta/{{$semestre}}">
+                                                {{utf8_encode($docente->nombredocente)}}
+                                            </a></td>
                                         <td>{{$docente->puntaje}}</td>
                                         <td>{{$docente->alumnos}}</td>
                                         <td>{{number_format(round($docente->puntaje / $docente->alumnos, 2),2)}}</td>

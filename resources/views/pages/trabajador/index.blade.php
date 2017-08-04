@@ -14,7 +14,8 @@
                         <input type="checkbox" name="a" class="form-control" checked value="true">
                     </label>
 				</span>
-                <input type="text" name="q" class="form-control input-lg" placeholder="Buscar..." minlength="4" value="{{$criterio}}">
+                <input type="text" name="q" class="form-control input-lg" placeholder="Buscar..." minlength="4"
+                       value="{{$criterio}}">
             <span class="input-group-btn">
 			<button type="submit" class="btn btn-primary btn-lg btn-labeled fa fa-search" type="button">Buscar</button>
 
@@ -41,7 +42,7 @@
         </div>
         <div class="row">
             <div class="col-md-12">
-                <div class="panel panel-primary">
+                <div class="panel panel-bordered-primary">
                     <div class="panel-heading">
                         <h3 class="panel-title">Docentes
                         </h3>
@@ -59,17 +60,22 @@
                             </thead>
                             <tbody>
                             @foreach($resultados as $resultado)
-                                {{--@can ('manage', $resultado)--}}
                                 <tr>
                                     <td>{{$resultado->Dni}}</td>
                                     <td>{{utf8_encode($resultado->NombreCompleto)}}</td>
                                     <td>{{$resultado->departamento?$resultado->departamento->nombre:'-No asignado-'}}</td>
-                                    <td>
-                                        <a href="{{route('trabajador.show', $resultado)}}"
-                                           class="btn btn-xs btn-success">Seleccionar</a>
+                                    <td class="text-center">
+                                        <div class="btn-group">
+                                            <a href="{{route('trabajador.show', $resultado)}}"
+                                               class="btn btn-xs btn-success">Seleccionar</a>
+                                            <a href="{{route('trabajador.edit', $resultado)}}"
+                                               data-original-title="Modificar"
+                                               class="btn btn-xs btn-info btn-icon add-tooltip fa fa-edit">
+                                            </a>
+                                        </div>
+
                                     </td>
                                 </tr>
-                                {{--@endcan--}}
                             @endforeach
                             </tbody>
                         </table>

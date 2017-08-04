@@ -66,9 +66,11 @@ class UserController extends Controller
      * @param  int $id
      * @return \Illuminate\Http\Response
      */
-    public function show($id)
+    public function show($id, Request $request)
     {
-        //
+        $usuario = User::findOrFail($id);
+        $semestre = $request->has('semestre') ? $request->get('semestre') : config('settings.semestre');
+        return view('auth.users.show', compact('usuario', 'semestre'));
     }
 
     /**
@@ -100,9 +102,9 @@ class UserController extends Controller
         $datos['user_id_update'] = user()->getName();
 
         $user->update($datos);
-        $user->roles()->sync($request->get('role')?:[]);
-        $user->escuelas()->sync($request->get('escuela')?:[]);
-        $user->departamentos()->sync($request->get('departamento')?:[]);
+        $user->roles()->sync($request->get('role') ?: []);
+        $user->escuelas()->sync($request->get('escuela') ?: []);
+        $user->departamentos()->sync($request->get('departamento') ?: []);
 
         return back();
     }

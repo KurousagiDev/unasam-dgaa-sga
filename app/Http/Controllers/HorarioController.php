@@ -2,10 +2,10 @@
 
 namespace App\Http\Controllers;
 
-use App\CargaLectiva;
 use App\Ciclo;
 use App\Escuela;
 use App\Semestre;
+use App\Traits\AsignaVariables;
 use DB;
 use PDF;
 use Illuminate\Http\Request;
@@ -14,6 +14,7 @@ use App\Http\Requests;
 
 class HorarioController extends Controller
 {
+    use AsignaVariables;
 
     public function show(Escuela $escuela, $semestre, Request $request)
     {
@@ -67,6 +68,7 @@ class HorarioController extends Controller
 
     public function edit(Escuela $escuela, $semestre, Request $request)
     {
+        $sede = $this->inicializarSede($request);
         $ciclos = [];
         $semestre = Semestre::findOrFail($semestre);
         $ciclo = $request->get('ciclo');
@@ -89,7 +91,7 @@ class HorarioController extends Controller
                 $cabecera = DB::connection('sqlsrv')->select('EXEC spIT_CAReporteHorarioCicloZetCabecera ?,?,?,?,?', $binds);
                 array_map(function ($item) {
                     $item->nombrecompleto = utf8_encode($item->nombrecompleto);
-                    $item->nombrecurso  = utf8_encode($item->nombrecurso);
+                    $item->nombrecurso = utf8_encode($item->nombrecurso);
 
                     return $item;
                 }, $cabecera);
@@ -101,6 +103,7 @@ class HorarioController extends Controller
                     'curso_seleccionado' => false,
                     'horario_docente' => [],
                     'horario_ambiente' => [],
+                    'horario_nuevos' => [],
                     'seccion' => $seccion->seccion
                 ]);
             }
@@ -114,9 +117,35 @@ class HorarioController extends Controller
         if ($request->has('ajax') && $request->ajax()) {
             return $ciclos;
         }
+
+
         $ciclo_original = $request->get('ciclo');
         return view('app.horario.edit', compact('semestre', 'secciones', 'horarios', 'escuela', 'ciclos', 'ciclo_original'));
         // return PDF::loadView('app.horario.show', compact('semestre', 'secciones', 'escuela', 'ciclos','horarios'    ))
         //     ->setOption('footer-center', 'P-[page]')->stream('Horario - ' . $escuela->abreviatura . ' - ' . $ciclo . '.pdf');
+    }
+
+    public function store(Escuela $escuela, Request $request)
+    {
+        $sede = $this->asignarVariable('sede', '01', $request);
+        $curso = (object)$request->get('curso');
+        $grupo = '1';
+        $tipoHora = 'T';
+        $trabajador = $curso->seccion['TrabajadorTeoria'];
+
+        if ($request->get('seleccion') != 'T') {
+            $grupo = substr($request->get('seleccion'), -1);
+            $tipoHora = 'P';
+            $trabajador = collect($curso->seccion['grupos'])->where('Grupo', $grupo)->first()['Trabajador'];
+        }
+
+        $datos = [
+            $sede, $escuela->escuela_id, $curso->Curricula, $curso->Curso, $request->get('semestre'), $request->get('seccion')
+            , $grupo, $request->get('hora'), $request->get('ambiente'), $tipoHora, $trabajador
+        ];
+
+        $dato = DB::connection('sqlsrv')->insert("exec spIT_CACargaLectivaNuevo ?,?,?,?,?,?,?,?,?,?,?", $datos);
+
+        dd($datos);
     }
 }

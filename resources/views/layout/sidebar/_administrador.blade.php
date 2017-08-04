@@ -67,6 +67,7 @@
 </li>
 <li class="list-divider"></li>
 <li class="list-header">Universidad</li>
+@include('layout.sidebar._sidebar_item', ['id' => 'alumno_index', 'url' => '/indicadores', 'icon' => 'fa fa-bar-chart','text' => 'Indicadores de gestión', 'is_title' => true])
 <li>
     <a href="#">
         <i class="fa fa-book"></i>

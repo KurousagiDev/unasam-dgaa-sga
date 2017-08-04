@@ -40,7 +40,6 @@
 @endsection
 @section('js')
     @if(Session::has('message'))
-        @include('messages.alertMessage',['message' => Session::get('message'), 'type' => 'danger'])
         <script>
             swal('Error', '{{Session::get('message')}}', 'error');
         </script>

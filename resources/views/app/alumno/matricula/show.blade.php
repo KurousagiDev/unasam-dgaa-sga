@@ -46,7 +46,8 @@
                 <p><strong>Currícula: </strong>{{$alumno->Curricula}}</p>
             </div>
             <div class="col-xs-4 text-right">
-                <p><strong>Fecha de matrícula: </strong>{{$matricula->fecha_creacion}} <br> {{$matricula->usuario_creacion}}</p>
+                <p><strong>Fecha de matrícula: </strong>{{$matricula->fecha_creacion}}
+                    <br> {{$matricula->usuario_creacion}}</p>
             </div>
         </div>
         <div class="row">
@@ -65,7 +66,7 @@
                     <th>Ciclo</th>
                     <th>Créditos</th>
                     <th>Vez</th>
-                   <th>{{--}} Costo--}}</th>
+                    <th>{{--}} Costo--}}</th>
                 </tr>
                 </thead>
                 <tbody>
@@ -78,7 +79,7 @@
                         <td>{{$curso?$curso->curso->Ciclo:''}}</td>
                         <td>{{$curso?$curso->curso->NumeroCreditos:''}}</td>
                         <td>{{$curso->veces}}</td>
-                     <td class="text-right">  {{$curso?$curso->costo=$curso->curso->NumeroCreditos*40:''}}.00</td>
+                        <td class="text-right">  {{$curso?$curso->costo=$curso->curso->NumeroCreditos*40:''}}.00</td>
                     </tr>
                 @endforeach
                 </tbody>
@@ -88,23 +89,25 @@
                     <td class="text-bold">Créditos:</td>
                     <td class="text-bold">{{$cursos->sum('curso.NumeroCreditos')}}</td>
                     <td class="text-bold">Costo:</td>
-                 <td class="text-bold text-right">  S/. {{$cursos->sum('costo')}}.00</td>
+                    <td class="text-bold text-right"> S/. {{$cursos->sum('costo')}}.00</td>
                 </tr>
                 <tr>
                     <td colspan="5"></td>
                     <td colspan="2" class="text-bold">Costo por matrícula:</td>
-                  <td class="text-bold text-right">S/. {{config('settings')->monto_matricula}}</td>
+                    <td class="text-bold text-right">S/. {{config('settings')->monto_matricula}}</td>
                 </tr>
                 <tr>
                     <td colspan="5"></td>
                     <td colspan="2" class="text-bold">Costo total:</td>
-                    <td class="text-bold text-right">S/. {{$cursos->sum('costo') + config('settings')->monto_matricula}}.00</td>
+                    <td class="text-bold text-right">S/. {{$cursos->sum('costo') + config('settings')->monto_matricula}}
+                        .00
+                    </td>
                 </tr>
                 </tfoot>
             </table>
         </div>
         <div class="row">
-            {{--}}<h3 class="text-bold text-danger">El costo por crédito puede variar dependiendo del número de alumnos matriculados a los cursos seleccionados.</h3>
-     --}}   </div>
+
+        </div>
     </div>
 @endsection

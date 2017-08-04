@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Web\Departamento;
 
 use App\DepartamentoAcademico;
 use App\Escuela;
+use App\Semestre;
 use DB;
 use App\Http\Requests\DepartamentoRequest;
 use Illuminate\Http\Request;
@@ -34,25 +35,24 @@ class EncuestaController extends Controller
         if (isset($escuela)) {
             $docentes = $docentes->where('escuela', $escuela)->groupBy('docente', 'nombredocente');
             $docentes = $docentes->orderBy(DB::raw('SUM(CAST(valoracion AS FLOAT)) / (COUNT(*) / 20)'), 'DESC');
-        }
-        elseif (isset($departamento)) {
+        } elseif (isset($departamento)) {
             $docentes = $docentes->where('departamentoacademico', $departamento)->groupBy('docente', 'nombredocente');
             $docentes = $docentes->orderBy(DB::raw('SUM(CAST(valoracion AS FLOAT)) / (COUNT(*) / 20)'), 'DESC');
-        }
-        else{
-            $docentes = $docentes->where('escuela','ASD')->groupBy('docente', 'nombredocente');
+        } else {
+            $docentes = $docentes->where('escuela', 'ASD')->groupBy('docente', 'nombredocente');
         }
 
         $docentes = collect($docentes->get());
         $docentes->map(
-            function($docente){
-            $docente->label = $this->calificacionEncuesta($docente->puntaje, $docente->alumnos)->label;
-            $docente->calificacion = $this->calificacionEncuesta($docente->puntaje, $docente->alumnos)->calificacion;
+            function ($docente) {
+                $docente->label = $this->calificacionEncuesta($docente->puntaje, $docente->alumnos)->label;
+                $docente->calificacion = $this->calificacionEncuesta($docente->puntaje, $docente->alumnos)->calificacion;
 
-            return $docente;
-        });
+                return $docente;
+            });
 
-        return view('app.departamento.encuesta.index', compact('departamentos', 'escuelas', 'semestre', 'docentes'));
+        $semestres = Semestre::orderBy('Semestre','Desc')->select('Semestre')->get()->take(5);
+        return view('app.departamento.encuesta.index', compact('departamentos', 'escuelas', 'semestre', 'docentes', 'semestres'));
     }
 
     /**
@@ -133,7 +133,7 @@ class EncuestaController extends Controller
     private function calificacionEncuesta($puntaje, $alumnos)
     {
         $promedio = $puntaje / $alumnos;
-        switch($promedio) {
+        switch ($promedio) {
             case $promedio >= 90:
                 $calificacion = ['label' => 'success', 'calificacion' => 'Sobresaliente'];
                 break;

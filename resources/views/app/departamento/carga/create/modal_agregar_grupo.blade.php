@@ -1,0 +1,50 @@
+<div class="modal fade" tabindex="-1" id="agregar_grupo_modal" role="dialog">
+    <div class="modal-dialog" role="document" id="modal_agregar_grupo" data-target="#modal_agregar_grupo">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span
+                            aria-hidden="true">&times;</span></button>
+                <h4 class="modal-title">Agregar una seccion</h4>
+            </div>
+            <div class="modal-body" >
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="form-group">
+                            <label for="grupo_docente_acta">Docente: </label>
+                            <select v-model="docente" class="form-control" style="width: 100%; z-index: 1021"
+                                    v-selectjson="docente">
+                                <option :value="docente|json" v-for="docente in docentes">@{{ docente.NombreCompleto }}</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label for="capacidad" class="control-label">Capacidad</label>
+                            <input type="text" class="form-control" id="capacidad" name="capacidad"
+                                   v-model="grupo.Capacidad"
+                                   placeholder="Capacidad">
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="form-group">
+                            <label for="grupo">Grupo: </label>
+                            <select v-model="grupo.Grupo" class="form-control"
+                                    id="grupo">
+                                <option :value="sec" v-for="sec in grupos">@{{ sec }}</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default btn-hover-danger" data-dismiss="modal">Cancelar
+                </button>
+                <button type="button" class="btn btn-primary btn-labeled fa fa-save"
+                        v-on:click="guardarGrupo()">Guardar sección
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
