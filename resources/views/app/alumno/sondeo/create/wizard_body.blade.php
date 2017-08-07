@@ -102,7 +102,7 @@
                                 <td class="text-center">
                                     <input type="radio" class="labelauty" data-labelauty="O|X" required
                                            name="respuesta[{{$pregunta->tipo + 1}}][respuesta]"
-                                           value="{{$i}}" {{$i==3?'checked':''}}>
+                                           value="{{$i}}">
                                 </td>
                             @endfor
                             <td class="text-center">
