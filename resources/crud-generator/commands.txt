@@ -8,7 +8,11 @@ php artisan crud:controller Maestros\SemestreController --fields="Semestre#strin
 
 php artisan crud:generate Lugar --fields="Lugar#string; Descripcion#string; Activo#boolean" --view-path=app --controller-namespace=Maestros  --model-namespace=Models/Maestros --pk=Lugar --validations="Lugar#required;Descripcion#required;Activo#required"
 
-php artisan crud:generate Lugar --fields="id#integer; Descripcion#string; Activo#boolean" --view-path=app --controller-namespace=Maestros  --model-namespace=Models/Maestros --pk=Lugar --validations="Lugar#required;Descripcion#required;Activo#required"
+php artisan crud:generate Lugar --fields="id#integer; Descripcion#string; Activo#boolean" --view-path=app --controller-namespace=Maestros  --model-namespace=Models/Alumno --pk=Lugar --validations="Lugar#required;Descripcion#required;Activo#required"
+php artisan crud:generate Sondeo --fields="id#integer; alumno_id#string; semestre#string; codigo#string; nombre#string" --view-path=app --controller-namespace=Maestros  --model-namespace=Models/Misc --validations="alumno_id#required;semestre#required;codigo#required;nombre#required" --view-path=app/alumno --controller-namespace=Web\Alumno
+php artisan crud:generate Respuesta --fields="alumno_id#string; pregunta_id#integer; semestre#string; respuesta#integer" --model-namespace=Models/Alumno --validations="alumno_id#required;semestre#required;pregunta_id#required;respuesta#required" --view-path=app/alumno --controller-namespace=Web\Alumno
+
+php artisan crud:generate Pregunta --fields="sondeo_id#integer; titulo#string; descripcion#string; tipo#string" --view-path=app --model-namespace=Models/Misc --validations="sondeo_id#required;tipo#required;titulo#required;descripcion#required" --view-path=app/misc --controller-namespace=Web\Misc
 
 
 <script>

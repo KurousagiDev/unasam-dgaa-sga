@@ -9,7 +9,7 @@
 /**
  * Rutas accesibles exclusivamente para alumnos y administradores, 'encuesta'
  */
-Route::group(['middleware' => ['web', 'auth:admin,alumno']], function () {
+Route::group(['middleware' => ['web', 'auth:admin,alumno', 'encuesta']], function () {
     /**
      * Perfil alumno
      */
@@ -39,7 +39,12 @@ Route::group(['middleware' => ['web', 'auth:admin,alumno']], function () {
     Route::resource('alumno.horario', 'Alumno\HorarioController');
     //Route::resource('alumno.matricula', 'MatriculaController');
     Route::resource('alumno.prematricula', 'PreMatriculaController');
+    Route::resource('alumno.matricula', 'Nivelacion\Alumnos\MatriculaController');
 
+
+    Route::resource('sondeo', 'Web\Misc\SondeoController');
+    Route::resource('pregunta', 'Web\Misc\PreguntaController');
+    Route::resource('respuesta', 'Web\Alumno\RespuestaController');
     /**
      * TODO
      * Refactor
@@ -53,9 +58,10 @@ Route::group(['middleware' => ['web', 'auth:admin,alumno']], function () {
  */
 
 Route::group(['middleware' => ['web', 'auth:admin,alumno']], function () {
-    Route::resource('alumno.matricula', 'Nivelacion\Alumnos\MatriculaController');
     Route::resource('alumno', 'AlumnoController');
     Route::resource('alumno.dni', 'Web\Alumno\DniController');
+    Route::resource('alumno.sondeo', 'Web\Alumno\SondeoController');
+
 });
 
 
