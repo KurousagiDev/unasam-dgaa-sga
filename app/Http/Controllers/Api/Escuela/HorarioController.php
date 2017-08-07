@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Api\Escuela;
 use App\Curso;
 use App\CursoProgramado;
 use App\Escuela;
+use App\Horario;
 use DB;
 use App\Traits\AsignaVariables;
 use Illuminate\Http\Request;
@@ -41,7 +42,7 @@ class HorarioController extends Controller
     {
         list($semestre, $sede) = $this->recolectarParametros($request);
 
-        $curso = Curso::select('Curso as codigo', 'Nombre as nombre', 'Ciclo as ciclo', 'TipoCurso as tipo','Escuela as escuela_id','Curricula as curricula')
+        $curso = Curso::select('Curso as codigo', 'Nombre as nombre', 'Ciclo as ciclo', 'TipoCurso as tipo', 'Escuela as escuela_id', 'Curricula as curricula')
             ->where('Escuela', $request->get('escuela'))->where('Curricula', $request->get('curricula'))
             ->where('Curso', $curso)->firstOrFail();
 
@@ -56,7 +57,7 @@ class HorarioController extends Controller
         });
 
         $curso->secciones = $secciones;
-        return response(compact('curso'),200);
+        return response(compact('curso'), 200);
     }
 
     /**
@@ -86,9 +87,32 @@ class HorarioController extends Controller
      * @param  int $id
      * @return \Illuminate\Http\Response
      */
-    public function show($id)
+    public function show(Escuela $escuela, $semestre, Request $request)
     {
-        //
+        $sede = $this->inicializarSede($request);
+        $curso = (object)$request->get('seccion');
+        $ambiente = (object)$request->get('ambiente');
+
+        $horarios = DB::connection('sqlsrv')->select('EXEC kw_escuela_horarios_editar ?,?,?,?,?,?,?,?', [
+            $sede, $curso->escuela_id, $curso->curricula, $curso->codigo, $curso->semestre, $ambiente->codigo, $curso->docente_id, $curso->seccion
+        ]);
+
+        $horarios_finales = collect([]);
+        foreach ($horarios as $key => $campo) {
+            $array = [];
+            foreach ($campo as $key => $value) {
+                if (substr($key, -7) == 'ocupado') {
+                    $valor = $value == '1' ? true : false;
+                    array_set($array, $key, $valor);
+                    continue;
+                }
+                array_set($array, $key, $value);
+            }
+            $horarios_finales->push($array);
+        }
+        return response([
+            'horarios' => $horarios_finales
+        ], 200);
     }
 
     /**

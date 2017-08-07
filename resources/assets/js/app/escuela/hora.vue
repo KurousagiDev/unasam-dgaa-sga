@@ -43,19 +43,19 @@
             },
             datosCiclo: function () {
                 if (this.ocupado('ciclo'))
-                    return '<span class="label label-primary">' + this.horario.ciclo.curso.nombre + ' - ' + this.horario.ciclo.curso.escuela + ' - ' + this.horario.ciclo.curso.ambiente + '</span>';
+                    return '<span class="label label-primary">' + this.horario.ciclo.curso.curso + ' - ' + this.horario.ciclo.curso.escuela + ' - ' + this.horario.ciclo.curso.ambiente + '</span>';
 
                 return '<span class="label label-default">Libre</span>'
             },
             datosDocente: function () {
                 if (this.ocupado('docente'))
-                    return '<span class="label label-danger">' + this.horario.docente.curso.nombre + ' - ' + this.horario.docente.curso.escuela + '</span>';
+                    return '<span class="label label-danger">' + this.horario.docente.curso.curso + ' - ' + this.horario.docente.curso.escuela + '</span>';
 
                 return '<span class="label label-default">Libre</span>'
             },
             datosAmbiente: function () {
                 if (this.ocupado('ambiente'))
-                    return '<span class="label label-success">' + this.horario.ambiente.curso.nombre + ' - ' + this.horario.ambiente.curso.escuela + '</span>';
+                    return '<span class="label label-success">' + this.horario.ambiente.curso.curso + ' - ' + this.horario.ambiente.curso.escuela + '</span>';
 
                 return '<span class="label label-default">Libre</span>'
             },

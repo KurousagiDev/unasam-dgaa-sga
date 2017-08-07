@@ -3,28 +3,37 @@ import horario from '../escuela/hora.vue';
 new Vue({
     el: '#app',
     data: {
-        semestre: '2017-1',
+        semestre: '2016-1',
         horarios: {},
         cursos: [],
         curso: {},
         ambientes: [],
-        filtro_cursos: '',
-        filtro_ambientes: ''
+        filtro: {
+            cursos: '',
+            ambientes: ''
+        },
+        selecciones: {
+            ambiente: {},
+            curso: {},
+            seccion: {}
+        }
     },
     components: {horario},
     created: function () {
-        this.fetchHorarios();
+        //this.fetchHorarios();
         this.fetchCursos();
         this.fetchAmbientes();
     },
     ready: function () {
         $("#lista_cursos").niftyOverlay();
+        $("#lista_ambientes").niftyOverlay();
+        $("#tabla_horarios").niftyOverlay();
     },
     methods: {
         convertirEntero: function (numero) {
             return parseInt(numero);
         },
-        fetchHorarios: function () {
+        fetchHorariosTemp: function () {
             this.$http.get('/horarios.json').then(function (response) {
                 this.horarios = response.data;
                 Vue.nextTick(function () {
@@ -60,15 +69,66 @@ new Vue({
                 escuela: curso.escuela_id
             }).then(function (response) {
                 this.curso = response.data.curso;
+                this.selecciones.seccion = this.curso.secciones[0];
                 _.forEach(this.cursos, function (c) {
                     c.seleccionado = false;
                 });
                 curso.seleccionado = true;
+                Vue.nextTick(function () {
+                    $(".labelauty").labelauty();
+                });
                 $("#lista_cursos").niftyOverlay('hide');
             }).catch(function (response) {
                 swal('Error', response.data.msg, 'error');
                 $("#lista_cursos").niftyOverlay('hide');
             });
+        },
+        seleccionaAmbiente: function (ambiente) {
+            _.forEach(this.ambientes, function (a) {
+                a.seleccionado = false;
+            });
+            ambiente.seleccionado = true;
+            this.selecciones.ambiente = ambiente;
+        },
+        fetchHorarios: function () {
+            $("#tabla_horarios").niftyOverlay('show');
+
+            this.$http.get('/api/escuela/25/horario/' + this.semestre, {
+                seccion: this.selecciones.seccion,
+                ambiente: this.selecciones.ambiente
+            }).then(function (response) {
+                this.horarios = response.data.horarios;
+                $("#tabla_horarios").niftyOverlay('hide');
+                Vue.nextTick(function () {
+                    $('[data-toggle="popover"]').popover();
+                });
+            });
+        }
+    },
+    computed: {
+        secciones: function () {
+            return _.groupBy(this.curso.secciones, 'seccion');
+        },
+        horariosInicializados: function () {
+            return !$.isEmptyObject(this.horarios);
+        }
+    },
+    watch: {
+        'secciones': function (new_value, old_value) {
+            this.selecciones.curso = this.curso;
+        },
+        'selecciones': {
+            handler: function (new_value, old_value) {
+                var ambiente = $.isEmptyObject(new_value.ambiente);
+                var seccion = $.isEmptyObject(new_value.seccion);
+
+                if (ambiente || seccion) {
+                    console.log('vacio');
+                    return;
+                }
+                this.fetchHorarios();
+            },
+            deep: true
         }
     }
 });
