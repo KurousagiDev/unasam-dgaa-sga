@@ -3,29 +3,31 @@
 namespace App\Http\Controllers\Web\Departamento;
 
 use App\DepartamentoAcademico;
+use App\Escuela;
 use App\Models\Maestros\Semestre;
 use App\Trabajador;
 use DB;
 use PDF;
 use Illuminate\Http\Request;
 
+use App\Traits\AsignaVariables;
+
 use App\Http\Requests;
 use App\Http\Controllers\Controller;
 
 class CargaController extends Controller
 {
-
+    use AsignaVariables;
 
     /**
      * Display a listing of the resource.
      *
      * @return \Illuminate\Http\Response
      */
-    public function index()
+    public function index($departamento)
     {
         $departamentos = user()->departamentos()->orderBy('nombre')->get();
         $semestres = Semestre::select('Semestre')->get();
-//dd($departamentos);kw_departamento_docentes_con_carga
         return view('app.departamento.carga.index', compact('departamentos', 'semestres'));
     }
 
@@ -34,9 +36,17 @@ class CargaController extends Controller
      *
      * @return \Illuminate\Http\Response
      */
-    public function create()
+    public function create($departamento, Request $request)
     {
-        //
+        $departamento = DepartamentoAcademico::findOrFail($departamento);
+        $semestre = $this->asignarVariable('semestre', config('settings.semestre'), $request);
+
+        if (!user()->departamentos->contains('id', $departamento->id)) {
+            return back();
+        }
+
+        $escuelas = Escuela::select('nombre', 'abreviatura')->where('activo', 1)->get();
+        return view('app.departamento.carga.create', compact('escuelas', 'departamento', 'semestre'));
     }
 
     /**
@@ -68,10 +78,10 @@ class CargaController extends Controller
             return $docente->groupBy('curso');
         });
         if ($request->has('pdf')) {
-            return PDF::loadView('app.departamento.carga.print', compact('docentes','departamento','semestre'))
+            return PDF::loadView('app.departamento.carga.print', compact('docentes', 'departamento', 'semestre'))
                 ->stream('Carga académica - ' . $departamento->nombre . ' - ' . $semestre . '.pdf');
         }
-        return view('app.departamento.carga.show', compact('docentes','departamento','semestre'));
+        return view('app.departamento.carga.show', compact('docentes', 'departamento', 'semestre'));
     }
 
     /**

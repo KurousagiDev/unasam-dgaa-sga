@@ -1,9 +1,14 @@
 <div class="panel widget">
     <div class="widget-header bg-info text-center">
         <h4 class="mar-no pad-top">{{utf8_encode($trabajador->NombreCompleto)}}</h4>
+
         <p class="mar-btm">{{$trabajador->departamento->nombre}}</p>
     </div>
     <div class="widget-body">
+        <a href="{{route('trabajador.edit', $trabajador->Trabajador)}}"
+           class="add-tooltip btn btn-icon btn-circle bord-no ti-pencil-alt icon-lg pull-right btn-mint"
+           data-original-title="Modificar" style="left: 75% ; position: absolute; margin-left: -26px;
+    top: -26px;"></a>
         <img alt="Profile Picture" class="widget-img img-circle img-border-light" src="/images/av7.png">
 
         <div class="list-group bg-trans mar-no">

@@ -11,8 +11,8 @@
 
 {{--Content--}}
 @section('content')
-    <div class="col-md-4">
-        <div class="panel panel-primary panel-bordered-primary" id="app_datos">
+    <div class="col-md-6">
+        <div class="panel panel-bordered-primary" id="app_datos">
             <div class="panel-heading">
                 <h3 class="panel-title">Cambio de datos</h3>
             </div>
@@ -35,7 +35,7 @@
                             <div class="form-group" :class="{'has-error': !trabajador.FechaNacimiento}">
                                 <label for="FechaNacimiento" class="control-label">Fecha de nacimiento</label>
                                 <input type="date" class="form-control" id="FechaNacimiento2"
-                                        {{--}}v-model="trabajador.FechaNacimiento"--}}
+                                       style="line-height: 1"
                                        required name="FechaNacimiento"
                                        value="{{$trabajador->FechaNacimiento}}"
                                        placeholder="Fecha de nacimiento">
@@ -87,7 +87,7 @@
                             <div class="form-group" :class="{'has-error': !trabajador.FechaIngreso}">
                                 <label for="FechaNacimiento" class="control-label">Fecha de ingreso a la UNASAM</label>
                                 <input type="date" class="form-control" id="FechaNacimiento2"
-                                        {{--}}v-model="trabajador.FechaNacimiento"--}}
+                                       style="line-height: 1"
                                        required name="FechaIngreso"
                                        value="{{$trabajador->FechaIngreso}}">
                             </div>
@@ -97,8 +97,8 @@
 
                     <div class="row">
                         <div class="form-group">
-                            <div class="col-md-6">
-                                <button type="submit" class="btn btn-hover-primary btn-default btn-labeled fa fa-save">
+                            <div class="col-md-12">
+                                <button type="submit" class="btn btn-primary btn-labeled fa fa-save  pull-right">
                                     Guardar
                                 </button>
                             </div>
@@ -110,61 +110,50 @@
             </div>
         </div>
     </div>
-    <div class="col-md-3">
-        <div class="panel panel-primary panel-bordered-primary" id="app">
-            <div class="panel-heading">
-                <h3 class="panel-title">Cambio de password</h3>
-            </div>
-            <div class="panel-body">
-                <form action="{{route('trabajador.update', $trabajador)}}" method="POST" v-ajax complete="Completado">
-                    {{method_field('PATCH')}}
-                    <div class="form-group has-feedback"
-                         :class="{'has-success': validPassword }">
-                        <label for="password" class="control-label">Nuevo password</label>
-                        <input type="password" class="form-control" id="password" v-model="password"
-                               placeholder="Password">
-                        <span class="fa fa-lg form-control-feedback" :class="validPassword?'fa-check':'fa-lock'"></span>
-                        <small class="help-block" v-if="password.length < 4">El password es muy corto</small>
-                    </div>
-                    <div class="form-group has-feedback"
-                         :class="{'has-success': validPassword }">
-                        <label for="password_confirmation" class="control-label">Confirmar password:</label>
-                        <input type="password" class="form-control" id="password_confirmation"
-                               v-model="password_confirmation" placeholder="Confirmacion de password">
+    @if(guard()!='admin')
+        <div class="col-md-4">
+            <div class="panel panel-bordered-primary" id="app">
+                <div class="panel-heading">
+                    <h3 class="panel-title">Cambio de password</h3>
+                </div>
+                <div class="panel-body">
+                    <form action="{{route('trabajador.update', $trabajador)}}" method="POST" v-ajax
+                          complete="Completado">
+                        {{method_field('PATCH')}}
+                        <div class="form-group has-feedback"
+                             :class="{'has-success': validPassword }">
+                            <label for="password" class="control-label">Nuevo password</label>
+                            <input type="password" class="form-control" id="password" v-model="password"
+                                   placeholder="Password">
+                            <span class="fa fa-lg form-control-feedback"
+                                  :class="validPassword?'fa-check':'fa-lock'"></span>
+                            <small class="help-block" v-if="password.length < 4">El password es muy corto</small>
+                        </div>
+                        <div class="form-group has-feedback"
+                             :class="{'has-success': validPassword }">
+                            <label for="password_confirmation" class="control-label">Confirmar password:</label>
+                            <input type="password" class="form-control" id="password_confirmation"
+                                   v-model="password_confirmation" placeholder="Confirmacion de password">
                         <span class="fa  fa-lg form-control-feedback"
                               :class="validPassword?'fa-check':'fa-archive'"></span>
-                        <small class="help-block" v-if="!validPassword">Los password no concuerdan</small>
-                    </div>
-                    <hr>
-                    <div class="form-group" :class="{'has-error': !currentPassword}">
-                        <label for="currentPassword" class="control-label">Password actual</label>
-                        <input type="password" class="form-control" id="currentPassword" v-model="currentPassword"
-                               placeholder="Password actual">
-                    </div>
-                    <div class="form-group">
-                        <button type="submit" class="btn btn-hover-primary btn-default btn-labeled fa fa-save">
-                            Guardar
-                        </button>
-                    </div>
-                </form>
+                            <small class="help-block" v-if="!validPassword">Los password no concuerdan</small>
+                        </div>
+                        <hr>
+                        <div class="form-group" :class="{'has-error': !currentPassword}">
+                            <label for="currentPassword" class="control-label">Password actual</label>
+                            <input type="password" class="form-control" id="currentPassword" v-model="currentPassword"
+                                   placeholder="Password actual">
+                        </div>
+                        <div class="form-group">
+                            <button type="submit" class="btn btn-primary pull-right btn-labeled fa fa-save">
+                                Guardar
+                            </button>
+                        </div>
+                    </form>
+                </div>
             </div>
         </div>
-    </div>
-    <div class="col-md-5">
-        @include('home.widgets._widget_mainlink_small', ['size' => 12, 'bg' => 'warning', 'icon' => 'fa-file',
-                 'text' => 'Legajo docente', 'a' => route('trabajador.docente.index', $trabajador)])
-        @include('home.widgets._widget_mainlink_small', ['size' => 12, 'bg' => 'info', 'icon' => 'fa-book',
-                 'text' => 'Subir silabos', 'a' => route('trabajador.silabo.create', $trabajador)])
-        @include('home.widgets._widget_mainlink_small', ['size' => 12, 'bg' => 'primary', 'icon' => 'fa-subscript',
-                     'text' => 'Registro de fórmulas', 'a' => route('trabajador.formula.create', $trabajador)])
-        @include('home.widgets._widget_mainlink_small', ['size' => 12, 'bg' => 'mint', 'icon' => 'fa-sort-numeric-desc',
-                     'text' => 'Ingreso de notas', 'a' => route('trabajador.nota.index', $trabajador)])
-        @include('home.widgets._widget_mainlink_small', ['size' => 12, 'bg' => 'danger', 'icon' => 'fa-list',
-                    'text' => 'Encuesta', 'a' => route('trabajador.encuesta.index', [$trabajador, config('settings')->semestre])])
-        @include('home.widgets._widget_mainlink_small', ['size' => 12, 'bg' => 'purple', 'icon' => 'fa-table',
-                    'text' => 'Precarga 2017-1', 'a' => route('trabajador.precarga.show', [$trabajador, '2017-1'])])
-
-    </div>
+    @endif
 
 @endsection
 {{--Custom Imports--}}

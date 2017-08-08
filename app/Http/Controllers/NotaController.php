@@ -243,9 +243,6 @@ class NotaController extends Controller
             }
         }
 
-
-
-
         $curso = $this->compararNumeroAlumnos($curso);
         $this->repairSecciones($curso);
         if (!$curso->correcto) {

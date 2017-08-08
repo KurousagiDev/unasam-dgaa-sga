@@ -4,7 +4,7 @@
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>@yield('title','SIGA Unasam')</title>
+    <title>@yield('title','SGA Unasam')</title>
     {{--CSS--}}
     <link href="http://104.196.49.12/build/css/main-a788f8fffc.css" rel="stylesheet">
     <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.5.0/css/font-awesome.min.css">

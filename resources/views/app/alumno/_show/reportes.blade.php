@@ -2,6 +2,15 @@
     <div class="panel-heading">
         <h3 class="panel-title">Mis documentos</h3>
     </div>
+    @if(isset($semestre) && $semestre)
+        <div class="row">
+            <div class="col-md-12">
+                <select class="form-control" id="semestre" name="semestre" v-modeL="semestre">
+                    <option :value="semestre.Semestre" v-for="semestre in semestres">@{{ semestre.Semestre }}</option>
+                </select>
+            </div>
+        </div>
+    @endif
     <div class="list-group bg-trans">
         {{--RCI--}}
         <a target="_blank" href="{{route('alumno.rci.show', $alumno)}}" class="list-group-item">
@@ -15,60 +24,140 @@
                 <small class="text-muted">Record Curricular Integral</small>
             </div>
         </a>
-        {{--Ficha de Matricula--}}
-        <a target="_blank"
-           href="{{route('alumno.matricula.show', [$alumno, config('settings')->semestre])}}"
-           class="list-group-item">
-            <div class="media-left pos-rel">
-                <div class="icon-wrap icon-wrap-sm icon-circle bg-primary">
-                    <i class="ti-id-badge"></i>
+        @if(isset($semestre) && $semestre)
+            {{--Ficha de Matricula--}}
+            <a :href="'/alumno/{{$alumno->getId()}}/matricula/'+semestre"
+               target="_blank" class="list-group-item">
+                <div class="media-left pos-rel">
+                    <div class="icon-wrap icon-wrap-sm icon-circle bg-primary">
+                        <i class="ti-id-badge"></i>
+                    </div>
                 </div>
-            </div>
-            <div class="media-body">
-                <p class="mar-no">Ficha de Matrícula</p>
-                <small class="text-muted">{{config('settings')->semestre}}</small>
-            </div>
-        </a>
-        {{--Boleta de notas--}}
-        <a target="_blank"
-           href="{{route('alumno.boleta_notas.show', [$alumno, config('settings')->semestre])}}"
-           class="list-group-item">
-            <div class="media-left pos-rel">
-                <div class="icon-wrap icon-wrap-sm icon-circle bg-purple">
-                    <i class="ti-bar-chart"></i>
+                <div class="media-body">
+                    <p class="mar-no">Ficha de Matrícula</p>
+                    <small class="text-muted">@{{ semestre }}</small>
                 </div>
-            </div>
-            <div class="media-body">
-                <p class="mar-no">Boleta de notas</p>
-                <small class="text-muted">Avance de notas ingresadas</small>
-            </div>
-        </a>
-        {{--Consolidado Histórico--}}
-        <a href="{{route('alumno.consolidado_notas.show', [$alumno, config('settings')->semestre, 'tipo' => 'historico'])}}"
-           class="list-group-item" target="_blank">
-            <div class="media-left pos-rel">
-                <div class="icon-wrap icon-wrap-sm icon-circle bg-danger">
-                    <i class="ti-agenda"></i>
+            </a>
+            {{--Horario--}}
+            <a :href="'/alumno/{{$alumno->getId()}}/horario/'+semestre"
+               target="_blank" class="list-group-item">
+                <div class="media-left pos-rel">
+                    <div class="icon-wrap icon-wrap-sm icon-circle bg-mint">
+                        <i class="ti-layout"></i>
+                    </div>
                 </div>
-            </div>
-            <div class="media-body">
-                <p class="mar-no">Consolidado Histórico</p>
-                <small class="text-muted">Consolidado de notas histórico</small>
-            </div>
-        </a>
-        {{--Consolidado Aprobados--}}
-        <a href="{{route('alumno.consolidado_notas.show', [$alumno, config('settings')->semestre, 'tipo' => 'aprobados'])}}"
-           class="list-group-item" target="_blank">
-            <div class="media-left pos-rel">
-                <div class="icon-wrap icon-wrap-sm icon-circle bg-warning">
-                    <i class="ti-check-box"></i>
+                <div class="media-body">
+                    <p class="mar-no">Horario personalizado</p>
+                    <small class="text-muted">Semestre @{{ semestre }}</small>
                 </div>
-            </div>
-            <div class="media-body">
-                <p class="mar-no">Boleta de notas</p>
-                <small class="text-muted">Avance de notas ingresadas</small>
-            </div>
-        </a>
-
+            </a>
+            {{--Boleta de notas--}}
+            <a :href="'/alumno/{{$alumno->getId()}}/boleta_notas/'+semestre"
+               target="_blank" class="list-group-item">
+                <div class="media-left pos-rel">
+                    <div class="icon-wrap icon-wrap-sm icon-circle bg-purple">
+                        <i class="ti-bar-chart"></i>
+                    </div>
+                </div>
+                <div class="media-body">
+                    <p class="mar-no">Boleta de notas</p>
+                    <small class="text-muted">Notas finales del semestre @{{ semestre }}</small>
+                </div>
+            </a>
+            {{--Avance de notas--}}
+            <a :href="'/alumno/{{$alumno->getId()}}/notas/'+semestre"
+               target="_blank" class="list-group-item">
+                <div class="media-left pos-rel">
+                    <div class="icon-wrap icon-wrap-sm icon-circle bg-info">
+                        <i class="ti-calendar"></i>
+                    </div>
+                </div>
+                <div class="media-body">
+                    <p class="mar-no">Avance de notas</p>
+                    <small class="text-muted">Detalle de notas del semestre @{{ semestre }}</small>
+                </div>
+            </a>
+            {{--Consolidado Histórico--}}
+            <a :href="'/alumno/{{$alumno->getId()}}/conslidado_notas/'+semestre+'?tipo=historico'"
+               class="list-group-item" target="_blank">
+                <div class="media-left pos-rel">
+                    <div class="icon-wrap icon-wrap-sm icon-circle bg-danger">
+                        <i class="ti-agenda"></i>
+                    </div>
+                </div>
+                <div class="media-body">
+                    <p class="mar-no">Consolidado Histórico</p>
+                    <small class="text-muted">Consolidado de notas histórico</small>
+                </div>
+            </a>
+            {{--Consolidado Aprobados--}}
+            <a :href="'/alumno/{{$alumno->getId()}}/conslidado_notas/'+semestre+'?tipo=aprobados'"
+               class="list-group-item" target="_blank">
+                <div class="media-left pos-rel">
+                    <div class="icon-wrap icon-wrap-sm icon-circle bg-warning">
+                        <i class="ti-check-box"></i>
+                    </div>
+                </div>
+                <div class="media-body">
+                    <p class="mar-no">Consolidado de notas</p>
+                    <small class="text-muted">Solo notas aprobatorias</small>
+                </div>
+            </a>
+        @else
+            {{--Ficha de Matricula--}}
+            <a target="_blank"
+               href="{{route('alumno.matricula.show', [$alumno, config('settings')->semestre])}}"
+               class="list-group-item">
+                <div class="media-left pos-rel">
+                    <div class="icon-wrap icon-wrap-sm icon-circle bg-primary">
+                        <i class="ti-id-badge"></i>
+                    </div>
+                </div>
+                <div class="media-body">
+                    <p class="mar-no">Ficha de Matrícula</p>
+                    <small class="text-muted">{{config('settings')->semestre}}</small>
+                </div>
+            </a>
+            {{--Boleta de notas--}}
+            <a target="_blank"
+               href="{{route('alumno.boleta_notas.show', [$alumno, config('settings')->semestre])}}"
+               class="list-group-item">
+                <div class="media-left pos-rel">
+                    <div class="icon-wrap icon-wrap-sm icon-circle bg-purple">
+                        <i class="ti-bar-chart"></i>
+                    </div>
+                </div>
+                <div class="media-body">
+                    <p class="mar-no">Boleta de notas</p>
+                    <small class="text-muted">Avance de notas ingresadas</small>
+                </div>
+            </a>
+            {{--Consolidado Histórico--}}
+            <a href="{{route('alumno.consolidado_notas.show', [$alumno, config('settings')->semestre, 'tipo' => 'historico'])}}"
+               class="list-group-item" target="_blank">
+                <div class="media-left pos-rel">
+                    <div class="icon-wrap icon-wrap-sm icon-circle bg-danger">
+                        <i class="ti-agenda"></i>
+                    </div>
+                </div>
+                <div class="media-body">
+                    <p class="mar-no">Consolidado Histórico</p>
+                    <small class="text-muted">Consolidado de notas histórico</small>
+                </div>
+            </a>
+            {{--Consolidado Aprobados--}}
+            <a href="{{route('alumno.consolidado_notas.show', [$alumno, config('settings')->semestre, 'tipo' => 'aprobados'])}}"
+               class="list-group-item" target="_blank">
+                <div class="media-left pos-rel">
+                    <div class="icon-wrap icon-wrap-sm icon-circle bg-warning">
+                        <i class="ti-check-box"></i>
+                    </div>
+                </div>
+                <div class="media-body">
+                    <p class="mar-no">Consolidado de notas</p>
+                    <small class="text-muted">Solo notas aprobatorias</small>
+                </div>
+            </a>
+        @endif
     </div>
 </div>

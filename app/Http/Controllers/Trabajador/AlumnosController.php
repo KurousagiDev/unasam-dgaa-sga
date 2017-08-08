@@ -84,7 +84,6 @@ class AlumnosController extends Controller
                     ->where('Curso', $curso_programado->Curso)->where('Semestre', '>=', '2015-1')
                     ->where('Semestre', '!=', '2017-0')->where('Promedio', '<', '11')
                     ->where('Semestre', '<', $curso_programado->Semestre)->count() + 1;
-
             return $alumno;
         });
 

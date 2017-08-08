@@ -3,8 +3,9 @@
 namespace App\Http\Controllers;
 
 use App\Escuela;
+use App\Silabo;
 use PDF;
-use Illuminate\Http\Request;
+use App\Http\Requests\EscuelaRequest as Request;
 
 use App\Http\Requests;
 
@@ -17,9 +18,9 @@ class EscuelaController extends Controller
      */
     public function index()
     {
-        $escuelas = Escuela::where('activo','1')->get();
-        $semestre = request()->has('semestre')?request()->get('semestre'):config('settings')->semestre;
-        return PDF::loadView('pages.escuela.index', compact('escuelas','semestre'))->stream('Lista de alumnos por escuela.pdf');
+        $escuelas = Escuela::where('activo', '1')->get();
+        $semestre = request()->has('semestre') ? request()->get('semestre') : config('settings')->semestre;
+        return PDF::loadView('pages.escuela.index', compact('escuelas', 'semestre'))->stream('Lista de alumnos por escuela.pdf');
 
     }
 
@@ -36,7 +37,7 @@ class EscuelaController extends Controller
     /**
      * Store a newly created resource in storage.
      *
-     * @param  \Illuminate\Http\Request  $request
+     * @param  \Illuminate\Http\Request $request
      * @return \Illuminate\Http\Response
      */
     public function store(Request $request)
@@ -47,18 +48,31 @@ class EscuelaController extends Controller
     /**
      * Display the specified resource.
      *
-     * @param  int  $id
+     * @param Escuela $escuela
+     * @param Request $request
      * @return \Illuminate\Http\Response
+     * @internal param int $id
      */
-    public function show($id)
+    public function show(Escuela $escuela, Request $request)
     {
-        //
+        $semestre = $request->has('semestre') ? $request->get('semestre') : config('settings.semestre');
+        $escuela->matriculas_validadas = $escuela->numero_alumnos_validados($semestre);
+        $escuela->matriculas_totales = $escuela->numero_alumnos($semestre);
+        $escuela->matriculas = $escuela->rendimientos()->where('semestre', $semestre)->count();
+        $escuela->encuestas = $escuela->rendimientos()->where('semestre', $semestre)->where('encuesta', true)->count();
+        $escuela->pocentaje_encuestas = $escuela->matriculas ? round($escuela->encuestas * 100 / $escuela->matriculas, 2) : 0;
+        $cursos= $escuela->cursos()->programados($semestre)->count();
+        $escuela->numero_silabos = $escuela->silabos()->where('semestre', $semestre)->count();
+        $escuela->cursos = $cursos;
+        $escuela->porcentaje_silabos = $cursos ? round($escuela->numero_silabos * 100 / $cursos, 2) : 0;
+
+        return view('app.escuela.show', compact('escuela', 'semestre'));
     }
 
     /**
      * Show the form for editing the specified resource.
      *
-     * @param  int  $id
+     * @param  int $id
      * @return \Illuminate\Http\Response
      */
     public function edit($id)
@@ -69,8 +83,8 @@ class EscuelaController extends Controller
     /**
      * Update the specified resource in storage.
      *
-     * @param  \Illuminate\Http\Request  $request
-     * @param  int  $id
+     * @param  \Illuminate\Http\Request $request
+     * @param  int $id
      * @return \Illuminate\Http\Response
      */
     public function update(Request $request, $id)
@@ -81,7 +95,7 @@ class EscuelaController extends Controller
     /**
      * Remove the specified resource from storage.
      *
-     * @param  int  $id
+     * @param  int $id
      * @return \Illuminate\Http\Response
      */
     public function destroy($id)

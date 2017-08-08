@@ -3,10 +3,8 @@
 namespace App\Http\Controllers;
 
 use App\Foto;
-use App\Http\Requests\MatriculaRequest;
-use App\Semestre;
+use App\Http\Requests\MatriculaRequest AS Request;
 use Fenos\Notifynder\Facades\Notifynder;
-use Illuminate\Http\Request;
 
 use App\Http\Requests;
 use App\Alumno;
@@ -61,17 +59,15 @@ class AlumnoController extends Controller
             DB::disableQueryLog();
             $time = number_format(($time / 1000), 2);
 
-
             if ($activos) {
                 $resultados = $resultados->whereLoose('Activo', 1);
             }
-
 
             $resultados->map(function ($resultado) {
                 return $resultado->nombre = $resultado->NombreCompleto;
             });
         }
-        return view('pages.alumno.index', compact('criterio', 'resultados', 'time'));
+        return view('app.alumno.index', compact('criterio', 'resultados', 'time'));
     }
 
     /**
@@ -185,11 +181,6 @@ class AlumnoController extends Controller
         //
     }
 
-    public function uploadPhoto(Alumno $alumno)
-    {
-//return;
-        return view('pages.alumno.photo')->withAlumno($alumno);
-    }
 
     public function savePhoto(Alumno $alumno, Request $request)
     {
@@ -214,7 +205,7 @@ class AlumnoController extends Controller
         return view('pages.alumno.notificacion')->withNotificacion($notificacion);
     }
 
-    public function rci(Alumno $alumno, MatriculaRequest $request)
+    public function rci(Alumno $alumno, Request $request)
     {
         $cursos = DB::connection('sqlsrv')->select('spIT_CAReporteCurricularIntegral ?,?,?', [$alumno->getId(), $alumno->Escuela, $alumno->Curricula]);
         //$semestre = Semestre::findOrFail(config('settings')->semestre);
@@ -223,7 +214,7 @@ class AlumnoController extends Controller
 
     }
 
-    public function reportesIndex(Alumno $alumno)
+    public function reportesIndex(Request $request, Alumno $alumno)
     {
         return view('pages.alumno.reportes_index', compact('alumno'));
     }

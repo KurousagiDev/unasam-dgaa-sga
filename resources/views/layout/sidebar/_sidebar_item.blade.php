@@ -1,15 +1,15 @@
 <li id="{{$id}}">
-    <a href="{{$url}}">
+    <a href="{{$url}}" target="{{isset($target)?$target:''}}">
         @if(isset($icon))
-        <i class="{{$icon}}"></i>
+            <i class="{{$icon}}"></i>
         @endif
         @if($is_title)
             <span class="menu-title">
-            <strong>
+            <!--strong-->
                 @endif
                 {{$text}}
                 @if($is_title)
-            </strong>
+                        <!--/strong-->
             </span>
         @endif
     </a>

@@ -1,16 +1,10 @@
 @extends('layout.principal')
 
 {{--Titulo--}}
-@section('pagetitle','Horario - ' . $escuela->nombre)
-
+@section('pagetitle','Horarios - ' . $escuela->nombre)
 @section('title')
     <h1 class="page-header text-overflow">Horario</h1>
 @endsection
-
-@section('breadcrumb')
-    <li><a href="{{url('/')}}">Inicio</a></li>
-@endsection
-
 {{--Contenido--}}
 @section('content')
     <div class="row">
@@ -26,7 +20,7 @@
                 <div class="collapse-in panel-overlay-wrap">
                     <div class="panel-body">
                         <div class="row">
-                            <div class="col-md-4">
+                            <div class="col-md-12">
                                 <h4>Semestre</h4>
                                 <select v-model="semestre" id="semestre" class="form-control">
                                     <option :value="semestre.Semestre"
@@ -35,7 +29,7 @@
                             </div>
                         </div>
                         <div class="row">
-                            <div class="col-md-6">
+                            <div class="col-md-12">
                                 <h4>Horarios</h4>
                                 <ul class="pagination mar-no">
                                     @foreach ($ciclos as $ciclo)

@@ -13,9 +13,17 @@ Route::group(['middleware' => ['web', 'auth:admin,alumno', 'encuesta']], functio
     /**
      * Perfil alumno
      */
+    Route::resource('alumno', 'AlumnoController');
+    Route::resource('alumno.dni', 'Web\Alumno\DniController');
+    Route::resource('alumno.foto', 'Web\Alumno\FotoController');
 
-    Route::get('alumno/{alumno}/reportes', 'AlumnoController@reportesIndex')->name('alumno.reportes');
-
+    /*
+     * TODO
+     *
+     * Separar a su propio controlador
+     */
+    Route::get('alumno/{alumno}/photo', 'AlumnoController@uploadPhoto')->name('alumno.photo');
+    Route::post('alumno/{alumno}/photo', 'AlumnoController@savePhoto')->name('alumno.photo.store');
 
     /**
      * Reportes académicos
@@ -27,8 +35,15 @@ Route::group(['middleware' => ['web', 'auth:admin,alumno', 'encuesta']], functio
     Route::get('alumno/{alumno}/notas2/{semestre}', 'ReporteAlumnoController@notas2')->name('alumno.notas2');
 
     Route::resource('alumno.nota', 'AlumnoNotaController');
-    Route::resource('alumno.horario', 'AlumnoController');
+
+
+    /**
+     * Documentos
+     */
+
     Route::resource('alumno.silabo', 'AlumnoSilaboController');
+    Route::resource('alumno.horario', 'AlumnoController');
+    Route::get('alumno/{alumno}/reportes', 'AlumnoController@reportesIndex')->name('alumno.reportes');
 
     /**
      * Procesos académicos
@@ -37,6 +52,7 @@ Route::group(['middleware' => ['web', 'auth:admin,alumno', 'encuesta']], functio
     Route::post('alumno/{alumno}/photo', 'AlumnoController@savePhoto')->name('alumno.photo.store');
     Route::resource('alumno.encuesta', 'EncuestaController');
     Route::resource('alumno.horario', 'Alumno\HorarioController');
+    Route::resource('alumno.matricula', 'Nivelacion\Alumnos\MatriculaController');
     //Route::resource('alumno.matricula', 'MatriculaController');
     Route::resource('alumno.prematricula', 'PreMatriculaController');
     Route::resource('alumno.matricula', 'Nivelacion\Alumnos\MatriculaController');
@@ -73,3 +89,10 @@ Route::group(['prefix' => 'certificados', 'middleware' => ['administrador']], fu
     // Route::resource('solicitudes', 'Certificados\Admin\SolicitudController');
     Route::resource('alumno.solicitudes', 'Certificados\Alumno\SolicitudController');
 });
+
+/**
+ * Por Eliminar
+ */
+
+Route::get('alumno/{alumno}/notas/{semestre}', 'ReporteAlumnoController@notas')->name('alumno.notas');
+Route::get('alumno/{alumno}/notas2/{semestre}', 'ReporteAlumnoController@notas2')->name('alumno.notas2');

@@ -146,7 +146,7 @@
                        class="list-group-item">
                         <div class="media-left pos-rel">
                             <div class="icon-wrap icon-wrap-sm icon-circle bg-success">
-                                <i class="ti-thumb-up"></i>
+                                <i class="ti-check-box"></i>
                             </div>
                         </div>
                         <div class="media-body">
@@ -184,11 +184,11 @@
                     </a>
                     {{--Alternativas--}}
                     <a target="_blank"
-                       href="{{route('carga.index')}}"
+                       href="{{route('departamento.carga.index', user()->departamentos()->first())}}"
                        class="list-group-item">
                         <div class="media-left pos-rel">
                             <div class="icon-wrap icon-wrap-sm icon-circle bg-info">
-                                <i class="ti-table"></i>
+                                <i class="fa fa-table"></i>
                             </div>
                         </div>
                         <div class="media-body">
