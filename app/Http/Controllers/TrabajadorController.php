@@ -63,7 +63,9 @@ class TrabajadorController extends Controller
         if (guard() != 'admin') {
             abort(403);
         }
-
+        if(user()->esConsultas()){
+            abort(403);
+        }
 
         return view('app.trabajador.create');
     }
@@ -77,6 +79,9 @@ class TrabajadorController extends Controller
     public function store(Request $request)
     {
         if (guard() != 'admin') {
+            abort(403);
+        }
+        if(user()->esConsultas()){
             abort(403);
         }
         $datos = $request->all();
@@ -140,6 +145,9 @@ class TrabajadorController extends Controller
      */
     public function edit(Request $request, Trabajador $trabajador)
     {
+        if(user()->esConsultas()){
+            abort(403);
+        }
         $trabajador->Direccion = utf8_encode($trabajador->Direccion);
         $trabajador->ApellidoPaterno = utf8_encode($trabajador->ApellidoPaterno);
         $trabajador->ApellidoMaterno = utf8_encode($trabajador->ApellidoMaterno);
@@ -160,6 +168,9 @@ class TrabajadorController extends Controller
      */
     public function update(Request $request, Trabajador $trabajador)
     {
+        if(user()->esConsultas()){
+            abort(403);
+        }
         if ($request->has('password')) {
 
             $this->validate($request, [

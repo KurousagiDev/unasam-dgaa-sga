@@ -36,36 +36,39 @@
                 <small class="text-muted">@{{ semestre }}</small>
             </div>
         </a>
-        {{--Encuesta--}}
-        <a target="_blank"
-           :href="'/trabajador/{{$trabajador->Trabajador}}/encuesta?semestre='+semestre"
-           class="list-group-item">
-            <div class="media-left pos-rel">
-                <div class="icon-wrap icon-wrap-sm icon-circle bg-warning">
-                    <i class="fa fa-archive"></i>
-                </div>
-            </div>
-            <div class="media-body">
-                <p class="mar-no">Encuesta académica</p>
-                <small class="text-muted">@{{ semestre }}</small>
-            </div>
-        </a>
-        @if($trabajador->docente()->count() > 0)
-            @unless(user()->esConsultas())
-            {{--Legajo--}}
+        @unless(user()->esConsultas())
+            {{--Encuesta--}}
             <a target="_blank"
-               href="{{route('trabajador.docente.index', [$trabajador->Trabajador])}}"
+               :href="'/trabajador/{{$trabajador->Trabajador}}/encuesta?semestre='+semestre"
                class="list-group-item">
                 <div class="media-left pos-rel">
-                    <div class="icon-wrap icon-wrap-sm icon-circle bg-pink">
-                        <i class="fa fa-file-pdf-o"></i>
+                    <div class="icon-wrap icon-wrap-sm icon-circle bg-warning">
+                        <i class="fa fa-archive"></i>
                     </div>
                 </div>
                 <div class="media-body">
-                    <p class="mar-no">Legajo docente</p>
-                    <small class="text-muted">Mi ficha de información docente</small>
+                    <p class="mar-no">Encuesta académica</p>
+                    <small class="text-muted">@{{ semestre }}</small>
                 </div>
             </a>
+        @endunless
+
+        @if($trabajador->docente()->count() > 0)
+            @unless(user()->esConsultas())
+                {{--Legajo--}}
+                <a target="_blank"
+                   href="{{route('trabajador.docente.index', [$trabajador->Trabajador])}}"
+                   class="list-group-item">
+                    <div class="media-left pos-rel">
+                        <div class="icon-wrap icon-wrap-sm icon-circle bg-pink">
+                            <i class="fa fa-file-pdf-o"></i>
+                        </div>
+                    </div>
+                    <div class="media-body">
+                        <p class="mar-no">Legajo docente</p>
+                        <small class="text-muted">Mi ficha de información docente</small>
+                    </div>
+                </a>
             @endunless
         @endif
         @if($trabajador->actividad_semestral()->count() > 0)

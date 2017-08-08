@@ -74,3 +74,8 @@
         'text' => 'Carga y horarios docentes', 'is_title' => false])
     </ul>
 </li>
+
+<li class="list-divider"></li>
+<li class="list-header">Otros</li>
+@include('layout.sidebar._sidebar_item', ['id' => 'encuesta_academica_index', 'url' => route('encuesta_academica.index'),
+'icon' => 'ti-calendar', 'text' => 'Resultados encuestas', 'is_title' => true])
