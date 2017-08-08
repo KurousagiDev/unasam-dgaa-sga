@@ -5,110 +5,119 @@
     <div class="list-group bg-trans">
         @if(guard() == 'admin')
             {{--Silabos--}}
-            <a target="_blank" href="{{route('trabajador.silabo.create', $trabajador->Trabajador)}}"
-               class="list-group-item">
-                <div class="media-left pos-rel">
-                    <div class="icon-wrap icon-wrap-sm icon-circle bg-purple">
-                        <i class="ti-bar-chart"></i>
+            @unless(user()->esConsultas())
+
+                <a target="_blank" href="{{route('trabajador.silabo.create', $trabajador->Trabajador)}}"
+                   class="list-group-item">
+                    <div class="media-left pos-rel">
+                        <div class="icon-wrap icon-wrap-sm icon-circle bg-purple">
+                            <i class="ti-bar-chart"></i>
+                        </div>
                     </div>
-                </div>
-                <div class="media-body">
-                    <p class="mar-no">Ingreso de silabos</p>
-                    <small class="text-muted">Subir los silabos de mis cursos</small>
-                </div>
-            </a>
-            {{--Formulas--}}
-            <a target="_blank" href="{{route('trabajador.formula.create', $trabajador->Trabajador)}}"
-               class="list-group-item">
-                <div class="media-left pos-rel">
-                    <div class="icon-wrap icon-wrap-sm icon-circle bg-success">
-                        <i class="fa fa-subscript"></i>
+                    <div class="media-body">
+                        <p class="mar-no">Ingreso de silabos</p>
+                        <small class="text-muted">Subir los silabos de mis cursos</small>
                     </div>
-                </div>
-                <div class="media-body">
-                    <p class="mar-no">Ingreso de formulas</p>
-                    <small class="text-muted">Registrar mis formulas de evaluación</small>
-                </div>
-            </a>
-            {{--Notas--}}
-            <a target="_blank" href="{{route('trabajador.nota.index', $trabajador->Trabajador)}}"
-               class="list-group-item">
-                <div class="media-left pos-rel">
-                    <div class="icon-wrap icon-wrap-sm icon-circle bg-info">
-                        <i class="fa fa-sort-numeric-desc"></i>
+                </a>
+                {{--Formulas--}}
+                <a target="_blank" href="{{route('trabajador.formula.create', $trabajador->Trabajador)}}"
+                   class="list-group-item">
+                    <div class="media-left pos-rel">
+                        <div class="icon-wrap icon-wrap-sm icon-circle bg-success">
+                            <i class="fa fa-subscript"></i>
+                        </div>
                     </div>
-                </div>
-                <div class="media-body">
-                    <p class="mar-no">Ingresar notas</p>
-                    <small class="text-muted">Registrar las notas de los alumnos</small>
-                </div>
-            </a>
+                    <div class="media-body">
+                        <p class="mar-no">Ingreso de formulas</p>
+                        <small class="text-muted">Registrar mis formulas de evaluación</small>
+                    </div>
+                </a>
+                {{--Notas--}}
+                <a target="_blank" href="{{route('trabajador.nota.index', $trabajador->Trabajador)}}"
+                   class="list-group-item">
+                    <div class="media-left pos-rel">
+                        <div class="icon-wrap icon-wrap-sm icon-circle bg-info">
+                            <i class="fa fa-sort-numeric-desc"></i>
+                        </div>
+                    </div>
+                    <div class="media-body">
+                        <p class="mar-no">Ingresar notas</p>
+                        <small class="text-muted">Registrar las notas de los alumnos</small>
+                    </div>
+                </a>
+            @endunless
+
         @else{{--Silabos--}}
+        @unless(user()->esConsultas())
+
         <a target="_blank" href="{{route('silabo.create')}}"
-           class="list-group-item">
-            <div class="media-left pos-rel">
-                <div class="icon-wrap icon-wrap-sm icon-circle bg-purple">
-                    <i class="ti-bar-chart"></i>
-                </div>
-            </div>
-            <div class="media-body">
-                <p class="mar-no">Ingreso de silabos</p>
-                <small class="text-muted">Subir los silabos de mis cursos</small>
-            </div>
-        </a>
-        {{--Formulas--}}
-        <a target="_blank" href="{{route('formula.create')}}"
-           class="list-group-item">
-            <div class="media-left pos-rel">
-                <div class="icon-wrap icon-wrap-sm icon-circle bg-success">
-                    <i class="fa fa-subscript"></i>
-                </div>
-            </div>
-            <div class="media-body">
-                <p class="mar-no">Ingreso de formulas</p>
-                <small class="text-muted">Registrar mis formulas de evaluación</small>
-            </div>
-        </a>
-        {{--Notas--}}
-        <a target="_blank" href="{{route('nota.index')}}"
-           class="list-group-item">
-            <div class="media-left pos-rel">
-                <div class="icon-wrap icon-wrap-sm icon-circle bg-info">
-                    <i class="fa fa-sort-numeric-desc"></i>
-                </div>
-            </div>
-            <div class="media-body">
-                <p class="mar-no">Ingresar notas</p>
-                <small class="text-muted">Registrar las notas de los alumnos</small>
-            </div>
-        </a>
+                   class="list-group-item">
+                    <div class="media-left pos-rel">
+                        <div class="icon-wrap icon-wrap-sm icon-circle bg-purple">
+                            <i class="ti-bar-chart"></i>
+                        </div>
+                    </div>
+                    <div class="media-body">
+                        <p class="mar-no">Ingreso de silabos</p>
+                        <small class="text-muted">Subir los silabos de mis cursos</small>
+                    </div>
+                </a>
+                {{--Formulas--}}
+                <a target="_blank" href="{{route('formula.create')}}"
+                   class="list-group-item">
+                    <div class="media-left pos-rel">
+                        <div class="icon-wrap icon-wrap-sm icon-circle bg-success">
+                            <i class="fa fa-subscript"></i>
+                        </div>
+                    </div>
+                    <div class="media-body">
+                        <p class="mar-no">Ingreso de formulas</p>
+                        <small class="text-muted">Registrar mis formulas de evaluación</small>
+                    </div>
+                </a>
+                {{--Notas--}}
+                <a target="_blank" href="{{route('nota.index')}}"
+                   class="list-group-item">
+                    <div class="media-left pos-rel">
+                        <div class="icon-wrap icon-wrap-sm icon-circle bg-info">
+                            <i class="fa fa-sort-numeric-desc"></i>
+                        </div>
+                    </div>
+                    <div class="media-body">
+                        <p class="mar-no">Ingresar notas</p>
+                        <small class="text-muted">Registrar las notas de los alumnos</small>
+                    </div>
+                </a>
+        @endunless
+
         @endif
-        {{--Actividad semestral--}}
-        <a href="{{route('trabajador.actividad_semestral.create', $trabajador->Trabajador)}}"
-           class="list-group-item" target="_blank">
-            <div class="media-left pos-rel">
-                <div class="icon-wrap icon-wrap-sm icon-circle bg-danger">
-                    <i class="ti-agenda"></i>
+
+            {{--Actividad semestral--}}
+            <a href="{{route('trabajador.actividad_semestral.create', $trabajador->Trabajador)}}"
+               class="list-group-item" target="_blank">
+                <div class="media-left pos-rel">
+                    <div class="icon-wrap icon-wrap-sm icon-circle bg-danger">
+                        <i class="ti-agenda"></i>
+                    </div>
                 </div>
-            </div>
-            <div class="media-body">
-                <p class="mar-no">Actividad semestral</p>
-                <small class="text-muted">Declaración de actividades semestrales (40 horas)</small>
-            </div>
-        </a>
-        {{--Listas de alumnos--}}
-        <a href="/trabajador/{{$trabajador->Trabajador}}/alumnos"
-           class="list-group-item" target="_blank">
-            <div class="media-left pos-rel">
-                <div class="icon-wrap icon-wrap-sm icon-circle bg-warning">
-                    <i class="ti-check-box"></i>
+                <div class="media-body">
+                    <p class="mar-no">Actividad semestral</p>
+                    <small class="text-muted">Declaración de actividades semestrales (40 horas)</small>
                 </div>
-            </div>
-            <div class="media-body">
-                <p class="mar-no">Listas de alumnos</p>
-                <small class="text-muted">Relación de alumnos matriculados en mis cursos</small>
-            </div>
-        </a>
+            </a>
+            {{--Listas de alumnos--}}
+            <a href="/trabajador/{{$trabajador->Trabajador}}/alumnos"
+               class="list-group-item" target="_blank">
+                <div class="media-left pos-rel">
+                    <div class="icon-wrap icon-wrap-sm icon-circle bg-warning">
+                        <i class="ti-check-box"></i>
+                    </div>
+                </div>
+                <div class="media-body">
+                    <p class="mar-no">Listas de alumnos</p>
+                    <small class="text-muted">Relación de alumnos matriculados en mis cursos</small>
+                </div>
+            </a>
 
     </div>
 </div>

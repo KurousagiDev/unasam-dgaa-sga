@@ -51,6 +51,7 @@
             </div>
         </a>
         @if($trabajador->docente()->count() > 0)
+            @unless(user()->esConsultas())
             {{--Legajo--}}
             <a target="_blank"
                href="{{route('trabajador.docente.index', [$trabajador->Trabajador])}}"
@@ -65,6 +66,7 @@
                     <small class="text-muted">Mi ficha de información docente</small>
                 </div>
             </a>
+            @endunless
         @endif
         @if($trabajador->actividad_semestral()->count() > 0)
             {{--40 horas--}}

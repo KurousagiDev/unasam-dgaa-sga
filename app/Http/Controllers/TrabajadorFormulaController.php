@@ -58,6 +58,10 @@ class TrabajadorFormulaController extends Controller
      */
     public function create(Trabajador $trabajador, Request $request)
     {
+        if(user()->esConsultas()){
+            abort(403);
+        }
+
         $cursos = $trabajador->cursoprogramado(config('settings')->semestre)->get();
         $semestres = $trabajador->cursoprogramado()->select('Semestre')->orderBy('Semestre', 'desc')->distinct()->get()->lists('Semestre');
         $cursos->map(function ($curso, $key) {
@@ -91,6 +95,10 @@ class TrabajadorFormulaController extends Controller
      */
     public function store(Trabajador $trabajador, Request $request)
     {
+
+        if(user()->esConsultas()){
+            abort(403);
+        }
 
         $this->validate($request, [
             'variables.*.peso' => 'required',
@@ -210,6 +218,10 @@ class TrabajadorFormulaController extends Controller
      */
     public function update(Request $request, $id)
     {
+        if(user()->esConsultas()){
+            abort(403);
+        }
+
         $variable = $request->get('variable');
         $curso = CursoProgramado::findOrFail($id);
         if(guard()=='docente'){
