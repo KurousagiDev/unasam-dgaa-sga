@@ -31,6 +31,9 @@ class ActividadSemestralController extends Controller
      */
     public function create(Request $request, Trabajador $trabajador)
     {
+        if(user()->esConsultas()){
+            abort(403);
+        }
         $cursos = collect(DB::connection('sqlsrv')->select('kw_docente_carga_horas_reales ?,?,?,?,?,?', array('01', $trabajador->DepartamentoAcademico,
             config('settings')->semestre, 'C', $trabajador->Trabajador, 'N')));
         //  dd($cursos);
@@ -59,6 +62,9 @@ class ActividadSemestralController extends Controller
      */
     public function store(Trabajador $trabajador, Request $request)
     {
+        if(user()->esConsultas()){
+            abort(403);
+        }
         ActividadSemestral::where('trabajador_id', $trabajador->getId())->delete();
         ActividadSemestral::create([
             'trabajador_id' => $trabajador->getId(),
