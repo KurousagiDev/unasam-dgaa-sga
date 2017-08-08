@@ -16,7 +16,7 @@
                 <small class="text-muted">Perfil del estudiante</small>
             </div>
         </a>
-        @unless(user()->administrador())
+        @unless(user()->esConsultas())
             {{--Edición de datos--}}
             <a target="_blank"
                href="{{route('alumno.edit', $alumno->getId())}}"
