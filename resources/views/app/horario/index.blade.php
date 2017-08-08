@@ -48,6 +48,7 @@
                                     </li>
                                 </ul>
                                 <hr>
+                                @unless(user()->esConsultas())
                                 <h4>Modificar</h4>
                                 <ul class="pagination mar-no">
                                     @foreach ($ciclos as $ciclo)
@@ -65,6 +66,7 @@
                                         </a>
                                     </li>
                                 </ul>
+                                @endunless
                             </div>
                         </div>
                     </div>

@@ -17,7 +17,12 @@ class EscuelaController extends Controller
      */
     public function index($usuario)
     {
+
         $usuario = User::findOrFail($usuario);
+
+        if(user()->id != $usuario->id){
+            abort(403);
+        }
         $semestre = request()->has('semestre') ? request()->get('semestre') : config('settings.semestre');
 
         return view('app.user.escuela.index', compact('usuario', 'semestre'));

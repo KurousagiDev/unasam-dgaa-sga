@@ -45,6 +45,9 @@ class HomeController extends Controller
             if (user()->esDirectorEscuela()) {
                 return redirect(route('escuela.show', user()->escuelas->first()));
             }
+
+            return redirect(route('user.show', user()));
+
         }
         return view('pages.inicio');
     }

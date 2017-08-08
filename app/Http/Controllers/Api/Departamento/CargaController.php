@@ -82,7 +82,9 @@ class CargaController extends Controller
             'curso.Curricula' => 'required',
             'curso.Curso' => 'required'
         ]);
-
+        if (user()->esConsultas()) {
+            abort(403);
+        }
         list($semestre, $sede) = $this->recolectarParametros($request);
         $tipo = $this->asignarVariable('tipo', 'T', $request);
         $curso = (object)$request->get('curso');

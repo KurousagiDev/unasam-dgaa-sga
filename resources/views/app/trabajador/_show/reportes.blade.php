@@ -53,7 +53,7 @@
         @if($trabajador->docente()->count() > 0)
             {{--Legajo--}}
             <a target="_blank"
-               href="{{route('trabajador.docente.show', [$trabajador->Trabajador, 'docente' => $trabajador->docente()->first()->id])}}"
+               href="{{route('trabajador.docente.index', [$trabajador->Trabajador])}}"
                class="list-group-item">
                 <div class="media-left pos-rel">
                     <div class="icon-wrap icon-wrap-sm icon-circle bg-pink">

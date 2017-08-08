@@ -43,12 +43,16 @@ class MatriculaController extends Controller
     {
         if (guard() == 'alumno') {
             return redirect(route('alumno.matricula.index', $alumno));
-           /* if (!in_array($alumno->escuela->escuela_id,
-                ['06','07','16','08','10','11'])
-            ) {
-                return redirect(route('alumno.matricula.create', $alumno));
-            }*/
+            /* if (!in_array($alumno->escuela->escuela_id,
+                 ['06','07','16','08','10','11'])
+             ) {
+                 return redirect(route('alumno.matricula.create', $alumno));
+             }*/
             return back();
+        }
+
+        if (user()->esConsultas()) {
+            abort(403);
         }
 
         $semestre = '2017-1';
@@ -133,10 +137,10 @@ class MatriculaController extends Controller
      */
     public function store(Alumno $alumno, MatriculaRequest $request)
     {
-        if (guard() == 'alumno') {
+        if (guard() == 'alumno' || user()->esConsultas()) {
             return back();
             if (!in_array($alumno->escuela->escuela_id,
-                ['06','07','16','08','10','11'])
+                ['06', '07', '16', '08', '10', '11'])
             ) {
                 return abort(403);
             }
