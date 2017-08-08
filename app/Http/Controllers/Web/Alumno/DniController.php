@@ -44,6 +44,10 @@ class DniController extends Controller
         if (user()->cannot('manage', [$alumno, guard()])) {
             abort(403);
         }
+
+        if (user()->esConsultas()) {
+            abort(403);
+        }
         if ($alumno->dnis()->count() >= 2) {
             return response(['Solo se puede subir un máximo de dos imágenes para el DNI'], 404);
         }

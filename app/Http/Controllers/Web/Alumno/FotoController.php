@@ -11,9 +11,10 @@ use App\Http\Controllers\Controller;
 class FotoController extends Controller
 {
 
-    public function __construct ()
+    public function __construct()
     {
     }
+
     /**
      * Display a listing of the resource.
      *
@@ -43,6 +44,11 @@ class FotoController extends Controller
      */
     public function store(Alumno $alumno, Request $request)
     {
+        if (guard() == 'admin') {
+            if (user()->esConsultas()) {
+                abort(403);
+            }
+        }
         Storage::disk('fotos')->put($alumno->alumno . '.jpg', File::get($request->file('foto')));
         Session::put('message', 'Foto subida');
         Foto::updateOrCreate(['alumno_id' => $alumno->alumno, 'semestre' => config('settings')->semestre], [
@@ -59,7 +65,7 @@ class FotoController extends Controller
     /**
      * Display the specified resource.
      *
-     * @param  int  $id
+     * @param  int $id
      * @return \Illuminate\Http\Response
      */
     public function show($id)
@@ -70,7 +76,7 @@ class FotoController extends Controller
     /**
      * Show the form for editing the specified resource.
      *
-     * @param  int  $id
+     * @param  int $id
      * @return \Illuminate\Http\Response
      */
     public function edit($id)
@@ -81,8 +87,8 @@ class FotoController extends Controller
     /**
      * Update the specified resource in storage.
      *
-     * @param  \Illuminate\Http\Request  $request
-     * @param  int  $id
+     * @param  \Illuminate\Http\Request $request
+     * @param  int $id
      * @return \Illuminate\Http\Response
      */
     public function update(Request $request, $id)
@@ -93,7 +99,7 @@ class FotoController extends Controller
     /**
      * Remove the specified resource from storage.
      *
-     * @param  int  $id
+     * @param  int $id
      * @return \Illuminate\Http\Response
      */
     public function destroy($id)

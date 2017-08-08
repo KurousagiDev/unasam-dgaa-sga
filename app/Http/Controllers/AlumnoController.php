@@ -132,6 +132,10 @@ class AlumnoController extends Controller
             abort(403);
         }
 
+        if(user()->esConsultas()){
+            abort(403);
+        }
+
         return view('app.alumno.edit')->withAlumno($alumno);
     }
 
@@ -147,6 +151,10 @@ class AlumnoController extends Controller
         if (user()->cannot('manage', [$alumno, guard()])) {
             abort(403);
         }
+        if(user()->esConsultas()){
+            abort(403);
+        }
+
         $datos = $request->all();
         if (!$request->has('pago')) {
             $this->validate($request, [
@@ -189,6 +197,9 @@ class AlumnoController extends Controller
 
     public function savePhoto(Alumno $alumno, Request $request)
     {
+        if(user()->esConsultas()){
+            abort(403);
+        }
         // return;
         Storage::disk('fotos')->put($alumno->alumno . '.jpg', File::get($request->file('foto')));
         Session::put('message', 'Foto subida');

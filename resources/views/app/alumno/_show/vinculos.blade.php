@@ -16,19 +16,21 @@
                 <small class="text-muted">Perfil del estudiante</small>
             </div>
         </a>
-        {{--Edición de datos--}}
-        <a target="_blank"
-           href="{{route('alumno.edit', $alumno->getId())}}"
-           class="list-group-item">
-            <div class="media-left pos-rel">
-                <div class="icon-wrap icon-wrap-sm icon-circle bg-pink">
-                    <i class="ti-id-badge"></i>
+        @unless(user()->administrador())
+            {{--Edición de datos--}}
+            <a target="_blank"
+               href="{{route('alumno.edit', $alumno->getId())}}"
+               class="list-group-item">
+                <div class="media-left pos-rel">
+                    <div class="icon-wrap icon-wrap-sm icon-circle bg-pink">
+                        <i class="ti-id-badge"></i>
+                    </div>
                 </div>
-            </div>
-            <div class="media-body">
-                <p class="mar-no">Modificar datos</p>
-                <small class="text-muted">Datos de contacto e información del alumno</small>
-            </div>
-        </a>
+                <div class="media-body">
+                    <p class="mar-no">Modificar datos</p>
+                    <small class="text-muted">Datos de contacto e información del alumno</small>
+                </div>
+            </a>
+        @endunless
     </div>
 </div>
