@@ -78,7 +78,7 @@
                 </div>
             </a>
             {{--Consolidado Histórico--}}
-            <a :href="'/alumno/{{$alumno->getId()}}/conslidado_notas/'+semestre+'?tipo=historico'"
+            <a :href="'/alumno/{{$alumno->getId()}}/consolidado_notas/'+semestre+'?tipo=historico'"
                class="list-group-item" target="_blank">
                 <div class="media-left pos-rel">
                     <div class="icon-wrap icon-wrap-sm icon-circle bg-danger">
@@ -91,7 +91,7 @@
                 </div>
             </a>
             {{--Consolidado Aprobados--}}
-            <a :href="'/alumno/{{$alumno->getId()}}/conslidado_notas/'+semestre+'?tipo=aprobados'"
+            <a :href="'/alumno/{{$alumno->getId()}}/consolidado_notas/'+semestre+'?tipo=aprobados'"
                class="list-group-item" target="_blank">
                 <div class="media-left pos-rel">
                     <div class="icon-wrap icon-wrap-sm icon-circle bg-warning">
