@@ -181,6 +181,11 @@ class AlumnoController extends Controller
         //
     }
 
+    public function uploadPhoto(Alumno $alumno)
+    {
+//return;
+        return view('pages.alumno.photo')->withAlumno($alumno);
+    }
 
     public function savePhoto(Alumno $alumno, Request $request)
     {
