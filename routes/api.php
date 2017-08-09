@@ -48,3 +48,6 @@ Route::group(['middleware' => ['auth:admin']], function () {
 Route::group(['middleware' => ['auth:admin']], function () {
     Route::resource('alumnos', 'Api\Alumno\AlumnosController');
 });
+Route::group(['middleware' => ['auth:admin,alumno']], function () {
+    Route::resource('alumno.cuadro_meritos', 'Api\Alumno\CuadroMeritosController');
+});

@@ -120,9 +120,6 @@ class AlumnoController extends Controller
             'estado' => $promedios->creditosaprobados >= 12 ? ($promedios->promediosemestreanterior >= 13 ? 'Regular destacado' : 'Regular') : 'Irregular',
             'creditos' => $promedios->creditosaprobados >= 12 ? ($promedios->promediosemestreanterior >= 13 ? 25 : 24) : 11];
 
-        $cuadro_meritos = collect(DB::connection('sqlsrv')->select('spIT_CACuadroMeritos ?,?,?,?,?', array('01', $alumno->Escuela, $promedios->periodo, 'g', 'i')));
-
-        //dd($cuadro_meritos->whereLoose('alumno', $alumno->getid())->first());
 
 
         return view('app.alumno.show', compact('alumno', 'promedios', 'cursos', 'estado_alumno'));

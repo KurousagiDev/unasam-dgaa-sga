@@ -35,6 +35,7 @@ Route::group(['middleware' => ['web', 'auth:admin,alumno']], function () {
     Route::get('alumno/{alumno}/consolidado_notas/{semestre}', 'ReporteAlumnoController@consolidado_notas')->name('alumno.consolidado_notas.show');
 
     Route::resource('alumno.nota', 'AlumnoNotaController');
+    Route::resource('alumno.cuadro_meritos', 'Web\Alumno\CuadroMeritosController');
 
 
     /**

@@ -79,7 +79,7 @@
                 </tbody>
                 <tfoot>
                 <tr>
-                    <td colspan="3" class="text-right"><b>TOTAL: </b></td>
+                    <td colspan="5" class="text-right"><b>TOTAL: </b></td>
                     <td class="text-right"><b>{{$totalCreditos}}</b></td>
                 </tr>
                 </tfoot>
