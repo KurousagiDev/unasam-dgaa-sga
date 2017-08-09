@@ -27,3 +27,24 @@ Route::group(['middleware' => ['auth:admin,docente,alumno']], function () {
 });
 
 
+/**
+ * Directores de escuela
+ */
+Route::group(['middleware' => ['auth:admin']], function () {
+    Route::resource('escuela', 'Api\Escuela\EscuelaController');
+    Route::resource('escuela.encuesta', 'Api\Escuela\EncuestaController');
+    Route::resource('escuela.alumnos', 'Api\Escuela\AlumnosController');
+
+
+    Route::resource('escuela.horario', 'Api\Escuela\HorarioController');
+    Route::get('horario/curso/{curso}', 'Api\Escuela\HorarioController@secciones');
+});
+
+
+/**
+ * Alumnos
+ */
+
+Route::group(['middleware' => ['auth:admin']], function () {
+    Route::resource('alumnos', 'Api\Alumno\AlumnosController');
+});
