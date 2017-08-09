@@ -234,4 +234,8 @@ class Trabajador extends Authenticatable
         })->where('CursoProgramado.Semestre', $semestre);
     }
 
+    public function esConsultas()
+    {
+        return false;
+    }
 }
