@@ -44,6 +44,7 @@ class SondeoController extends Controller
         $iconos = collect([
             'wand', 'target', 'tag', 'ruler', 'medall-alt', 'comments', 'world', 'ticket', 'panel', 'hummer'
         ]);
+
         return view('app.alumno.sondeo.create', compact('alumno', 'categorias', 'iconos'));
     }
 
