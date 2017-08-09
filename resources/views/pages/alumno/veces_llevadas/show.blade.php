@@ -64,7 +64,7 @@
                 <tbody>
                 <?php $totalCreditos = 0; ?>
                 @if(!is_null($cursos))
-                    @foreach ($cursos->sortBy('Nombre') as $k=>$curso)
+                    @foreach ($cursos as $k=>$curso)
                         <?php $totalCreditos += $curso->Veces ?>
                         <tr>
                             <td>{{$curso->Curricula.' '.$curso->Curso}}</td>
