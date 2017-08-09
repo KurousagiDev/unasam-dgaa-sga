@@ -53,7 +53,7 @@ class CuadroMeritosController extends Controller
 
         foreach ($posicion as $key => $item) {
             $posicion = $key;
-            $datos = $item;
+            $datos = '';
             break;
         }
         $total = $cuadro_meritos->count();
