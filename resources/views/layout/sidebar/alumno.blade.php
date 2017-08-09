@@ -53,6 +53,7 @@ user()), 'icon' => 'ti-bar-chart', 'text' => 'Todos los reportes', 'is_title' =>
         <li><a href="{{route('alumno.rci.show', user())}}">RCI</a></li>
         <li><a href="{{route('alumno.cursos_faltantes.show', user())}}">Cursos faltantes</a></li>
         <li><a href="{{route('alumno.veces_llevadas.show', user())}}">Veces desaprobadas</a></li>
+        <li><a href="{{route('alumno.cuadro_meritos.index', user())}}">Cuadro de méritos</a></li>
     </ul>
 </li>
 
