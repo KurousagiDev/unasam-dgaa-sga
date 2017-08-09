@@ -108,6 +108,18 @@
                         <small class="text-muted">Solo notas aprobatorias</small>
                     </div>
                 </a>
+                <a :href="'/alumno/{{$alumno->getId()}}/cursos_faltantes?semestre='+semestre"
+                   class="list-group-item" target="_blank">
+                    <div class="media-left pos-rel">
+                        <div class="icon-wrap icon-wrap-sm icon-circle bg-dark">
+                            <i class="ti-layout-list-thumb-alt"></i>
+                        </div>
+                    </div>
+                    <div class="media-body">
+                        <p class="mar-no">Cursos Faltantes</p>
+                        <small class="text-muted">Cursos pendientes de aprobar</small>
+                    </div>
+                </a>
             @endunless
         @else
             {{--Ficha de Matricula--}}

@@ -24,7 +24,6 @@
                         {{csrf_field()}}
                         <div class="panel-body">
                             <div class="tab-content">
-
                                 @include('app.alumno.sondeo.create.wizard_body')
 
                             </div>
