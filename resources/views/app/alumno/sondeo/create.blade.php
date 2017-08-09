@@ -65,7 +65,7 @@
 
 
         $(document).ready(function () {
-            $('.labelauty').labelauty({icon: false});
+            $('.labelauty3').labelauty({icon: false});
 
             $('.labelauty2').labelauty();
 

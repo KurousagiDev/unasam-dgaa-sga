@@ -106,7 +106,7 @@
                                 </td>
                             @endfor
                             <td class="text-center">
-                                <input type="radio" class="labelauty" data-labelauty="O|X" required
+                                <input type="radio" class="labelauty3" data-labelauty="O|X" required
                                        data-numero="{{$pregunta->tipo}}"
                                        name="respuesta[{{$pregunta->tipo + 1}}][respuesta]" value="0">
                                 <input type="hidden" name="respuesta[{{$pregunta->tipo + 1}}][pregunta_id]"
