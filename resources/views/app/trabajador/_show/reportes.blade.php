@@ -39,7 +39,7 @@
         @unless(user()->esConsultas())
             {{--Encuesta--}}
             <a target="_blank"
-               :href="'/trabajador/{{$trabajador->Trabajador}}/encuesta?semestre='+semestre"
+               :href="'/trabajador/{{$trabajador->Trabajador}}/encuesta/'+semestre"
                class="list-group-item">
                 <div class="media-left pos-rel">
                     <div class="icon-wrap icon-wrap-sm icon-circle bg-warning">
