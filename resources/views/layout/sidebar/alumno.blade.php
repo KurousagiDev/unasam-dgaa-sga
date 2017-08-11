@@ -121,3 +121,8 @@ user()), 'icon' => 'ti-bar-chart', 'text' => 'Todos los reportes', 'is_title' =>
         </li>
     </ul>
 </li>
+
+{{--Curricula--}}
+@include('layout.sidebar._sidebar_item', ['id' => 'plan_index', 'url' => route('escuela.plancurricular.index',
+user()->escuela), 'icon' => 'ti-file', 'text' => 'Plan curricular', 'is_title' => true])
+
