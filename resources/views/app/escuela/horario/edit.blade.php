@@ -38,7 +38,7 @@
                         | <span class="label label-mint">@{{ selecciones.ambiente.nombre }}</span>
                     </h3>
                 </div>
-                <div class="panel-body" >
+                <div class="panel-body">
                     <div class="row" v-if="horariosInicializados">
                         <table class="table table-bordered table-condensed">
                             <thead>
@@ -56,7 +56,7 @@
                             <tr v-for="i in 15">
                                 <td class="text-center"><span class="label label-success">xx:00 - yy:00</span></td>
                                 <td v-for="j in 6" class="text-center pad-no">
-                                    <horario :horario="horarios[i+1 + 15*j]"></horario>
+                                    <horario :horario="horarios[i+1 + 15*j]" :seccion="selecciones.seccion"></horario>
                                 </td>
                             </tr>
                             </tbody>

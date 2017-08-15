@@ -78,7 +78,8 @@ class HorarioController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        dd($request->all());
+        return;
     }
 
     /**
@@ -110,6 +111,7 @@ class HorarioController extends Controller
             }
             $horarios_finales->push($array);
         }
+
         return response([
             'horarios' => $horarios_finales
         ], 200);
