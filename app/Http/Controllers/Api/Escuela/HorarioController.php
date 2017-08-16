@@ -76,10 +76,31 @@ class HorarioController extends Controller
      * @param  \Illuminate\Http\Request $request
      * @return \Illuminate\Http\Response
      */
-    public function store(Request $request)
+    public function store(Escuela $escuela, Request $request)
     {
-        dd($request->all());
-        return;
+        $sede = $this->inicializarSede($request);
+        $curso = (object)$request->get('seccion');
+        $horario = (object)$request->get('horario');
+        $ambiente = $request->get('ambiente');
+
+        try {
+            $resultado = DB::connection('sqlsrv')
+                ->select("spIT_CACargaLectivaNuevo ?,?,?,?,?,?,?,?,?,?,?", array($sede, $escuela->escuela_id,
+                    $curso->curricula, $curso->codigo, $curso->semestre, $curso->seccion
+                , $curso->grupo == 0 ? 1 : $curso->grupo, $horario->hora, $ambiente, $curso->tipo, $curso->docente_id));
+
+            if ($resultado != Null) {
+                $mensaje = $resultado[0]->mensaje;
+            } else {
+                $mensaje = "Error...";
+            }o =
+        } catch (Exception $e) {
+            echo $e;
+            exit();
+            $mensaje = "Error al procesar la petición a la base de datos";
+        }
+        $horai
+        return response(compact('mensaje', 'resultado', 'horario'), 200);
     }
 
     /**
@@ -112,8 +133,14 @@ class HorarioController extends Controller
             $horarios_finales->push($array);
         }
 
+        $horario_programado = collect(DB::connection('sqlsrv')
+            ->select("spIT_CAMostrarHorarioCursoZet ?,?,?,?,?,?,?,?", array($sede, $escuela->escuela_id,
+                $curso->curricula, $curso->codigo, $curso->semestre, $curso->seccion,
+                $curso->tipo == 'T' ? '0' : '1', $curso->grupo)));
+
         return response([
-            'horarios' => $horarios_finales
+            'horarios' => $horarios_finales->groupBy('hora'),
+            'horario_programado' => $horario_programado
         ], 200);
     }
 

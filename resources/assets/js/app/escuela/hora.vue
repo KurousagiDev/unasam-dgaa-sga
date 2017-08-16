@@ -4,11 +4,12 @@
                 v-if="!estaOcupado() && !cargando" @click="agregarHorario()">
         </button>
 
-        <button class="add-tooltip btn btn-danger btn-xs btn-labeled fa fa-remove alineado-medio" data-trigger="hover click"
-             data-toggle="popover" title="Ocupado en:"
-             :data-content="datosOcupado()" style="font-size: 10px"
-             v-if="estaOcupado() && !cargando"
-             data-html="true">
+        <button class="add-tooltip btn btn-danger btn-xs btn-labeled fa fa-remove alineado-medio"
+                data-trigger="hover click"
+                data-toggle="popover" title="Ocupado en:"
+                :data-content="datosOcupado()" style="font-size: 10px"
+                v-if="estaOcupado() && !cargando"
+                data-html="true">
             Ocupado
         </button>
         <i v-if="cargando" class="fa fa-cog fa-spin fa-2x alineado-medio text-muted"></i>
@@ -37,7 +38,7 @@
                 cargando: false
             }
         },
-        props: ['horario', 'seccion'],
+        props: ['horario', 'seccion', 'ambiente'],
         methods: {
             estaOcupado: function () {
                 if (this.horario)
@@ -70,19 +71,18 @@
 
             },
             agregarHorario: function () {
-
                 if (this.cargando) {
                     return alert('No se puede completar la acción');
                 }
                 this.cargando = true;
                 this.$http.post('/api/escuela/25/horario', {
                     seccion: this.seccion,
-                    horario: this.horario
+                    horario: this.horario,
+                    ambiente: this.ambiente
                 }).then(function (response) {
                     this.cargando = false;
                     this.horario = response.data.horario;
                 });
-
             }
         }
     }
