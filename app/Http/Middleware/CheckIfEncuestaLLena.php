@@ -61,6 +61,12 @@ SUM(CASE WHEN C.TipoCurso ='E' THEN C.NumeroCreditos END) AS 'electivos' FROM Cu
                 if (Respuesta::where('alumno_id', $alumno->id)->count() == 0) {
                     return redirect(route('alumno.sondeo.create', $alumno));
                 }
+                if (strpos($alumno->getId(), '171.') !== false) {
+                    if (Encuesta::where('user', user()->id)->get()->isEmpty()) {
+                        return redirect(route('encuesta_alumno.index'));
+                    }
+                }
+
             }
         }
         return $next($request);
