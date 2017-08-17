@@ -65,7 +65,7 @@ SUM(CASE WHEN C.TipoCurso ='E' THEN C.NumeroCreditos END) AS 'electivos' FROM Cu
             }
             if (strpos($alumno->getId(), '171.') !== false) {
                 if (Encuesta::where('user', user()->id)->get()->isEmpty()) {
-                    return redirect(route('encuesta_alumno.index'));
+                    return redirect(route('encuesta.index'));
                 }
             }
 
