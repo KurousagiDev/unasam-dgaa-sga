@@ -93,13 +93,13 @@ class HorarioController extends Controller
                 $mensaje = $resultado[0]->mensaje;
             } else {
                 $mensaje = "Error...";
-            }o =
+            }
         } catch (Exception $e) {
             echo $e;
             exit();
             $mensaje = "Error al procesar la petición a la base de datos";
         }
-        $horai
+
         return response(compact('mensaje', 'resultado', 'horario'), 200);
     }
 
