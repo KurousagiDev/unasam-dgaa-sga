@@ -38,6 +38,9 @@ class RevisionFormulaController extends Controller
      */
     public function store(Request $request)
     {
+        if (user()->consultas()) {
+            abort(403);
+        }
 
         $curso = CursoProgramado::findOrFail($request->get('curso')['CursoProgramado']);
         $revision = RevisionFormula::find($request->get('curso')['CursoProgramado']);
@@ -51,7 +54,7 @@ class RevisionFormulaController extends Controller
                 'completado' => $request->get('completado'),
                 'comentario' => $request->get('comentario')
             ]);
-            return response (['mensaje' => 'Completado correctamente'],200);
+            return response(['mensaje' => 'Completado correctamente'], 200);
         }
 
         $revision->update([
@@ -62,7 +65,7 @@ class RevisionFormulaController extends Controller
             'completado' => $request->get('completado'),
             'comentario' => $request->get('comentario')
         ]);
-        return response (['mensaje' => 'Completado correctamente'],200);
+        return response(['mensaje' => 'Completado correctamente'], 200);
     }
 
     /**

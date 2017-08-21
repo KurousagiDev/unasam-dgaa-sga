@@ -114,8 +114,4 @@ Route::get('reportes', 'ReporteController@index');
 Route::get('indicadores', 'ReporteController@indicadores')->name('indicadores.index');
 Route::get('desaprobados/general', 'ReporteController@desaprobadosGeneral');
 
-
-
-
 Route::get('test2', 'TestController@test2');
-

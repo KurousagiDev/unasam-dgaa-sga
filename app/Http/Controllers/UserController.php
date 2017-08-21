@@ -19,6 +19,9 @@ class UserController extends Controller
      */
     public function index()
     {
+        if (!user()->administrador()) {
+            abort(403);
+        }
         $usuarios = User::all();
         return view('auth.users.index', compact('usuarios'));
 
@@ -31,6 +34,9 @@ class UserController extends Controller
      */
     public function create()
     {
+        if (!user()->administrador()) {
+            abort(403);
+        }
         $escuelas = Escuela::all();
         $departamentos = DepartamentoAcademico::all();
         $roles = Role::all();
@@ -45,6 +51,9 @@ class UserController extends Controller
      */
     public function store(Request $request)
     {
+        if (!user()->administrador()) {
+            abort(403);
+        }
         $this->validate($request, [
             'username' => 'required',
             'password' => 'required|confirmed'
@@ -68,7 +77,12 @@ class UserController extends Controller
      */
     public function show($id, Request $request)
     {
+
         $usuario = User::findOrFail($id);
+
+        if(user()->id != $usuario->id){
+            abort(403);
+        }
         $semestre = $request->has('semestre') ? $request->get('semestre') : config('settings.semestre');
         return view('auth.users.show', compact('usuario', 'semestre'));
     }
@@ -82,6 +96,9 @@ class UserController extends Controller
      */
     public function edit($usuario)
     {
+        if (!user()->administrador()) {
+            abort(403);
+        }
         $usuario = User::findOrFail($usuario);
         $escuelas = Escuela::all();
         $departamentos = DepartamentoAcademico::all();
@@ -98,6 +115,9 @@ class UserController extends Controller
      */
     public function update(Request $request, User $user)
     {
+        if (!user()->administrador()) {
+            abort(403);
+        }
         $datos = $request->all();
         $datos['user_id_update'] = user()->getName();
 

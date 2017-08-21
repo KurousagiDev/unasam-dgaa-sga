@@ -9,8 +9,7 @@
 /**
  * Rutas accesibles exclusivamente para alumnos y administradores, 'encuesta'
  */
-Route::group(['middleware' => ['web', 'auth:admin,alumno']], function () {
-
+Route::group(['middleware' => ['web', 'auth:admin,alumno','encuesta']], function () {
     /**
      * Perfil alumno
      */
@@ -30,9 +29,13 @@ Route::group(['middleware' => ['web', 'auth:admin,alumno']], function () {
      * Reportes académicos
      */
     Route::get('alumno/{alumno}/rci', 'AlumnoController@rci')->name('alumno.rci.show');
+    Route::get('alumno/{alumno}/cursos_faltantes', 'AlumnoController@cursosFaltantes')->name('alumno.cursos_faltantes.show');
+    Route::get('alumno/{alumno}/veces_llevadas', 'AlumnoController@vecesLlevadas')->name('alumno.veces_llevadas.show');
     Route::get('alumno/{alumno}/boleta_notas/{semestre}', 'ReporteAlumnoController@boletaNotas')->name('alumno.boleta_notas.show');
     Route::get('alumno/{alumno}/consolidado_notas/{semestre}', 'ReporteAlumnoController@consolidado_notas')->name('alumno.consolidado_notas.show');
+
     Route::resource('alumno.nota', 'AlumnoNotaController');
+    Route::resource('alumno.cuadro_meritos', 'Web\Alumno\CuadroMeritosController');
 
 
     /**
@@ -46,13 +49,18 @@ Route::group(['middleware' => ['web', 'auth:admin,alumno']], function () {
     /**
      * Procesos académicos
      */
-
+    Route::get('alumno/{alumno}/photo', 'AlumnoController@uploadPhoto')->name('alumno.photo');
+    Route::post('alumno/{alumno}/photo', 'AlumnoController@savePhoto')->name('alumno.photo.store');
     Route::resource('alumno.encuesta', 'EncuestaController');
     Route::resource('alumno.horario', 'Alumno\HorarioController');
     Route::resource('alumno.matricula', 'Nivelacion\Alumnos\MatriculaController');
     //Route::resource('alumno.matricula', 'MatriculaController');
     Route::resource('alumno.prematricula', 'PreMatriculaController');
 
+
+    Route::resource('sondeo', 'Web\Misc\SondeoController');
+    Route::resource('pregunta', 'Web\Misc\PreguntaController');
+    Route::resource('respuesta', 'Web\Alumno\RespuestaController');
     /**
      * TODO
      * Refactor
@@ -66,6 +74,9 @@ Route::group(['middleware' => ['web', 'auth:admin,alumno']], function () {
  */
 
 Route::group(['middleware' => ['web', 'auth:admin,alumno']], function () {
+    Route::resource('alumno', 'AlumnoController');
+    Route::resource('alumno.dni', 'Web\Alumno\DniController');
+    Route::resource('alumno.sondeo', 'Web\Alumno\SondeoController');
 
 });
 

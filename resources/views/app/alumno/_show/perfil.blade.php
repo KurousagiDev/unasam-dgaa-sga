@@ -20,7 +20,10 @@
             <a title="" href="#" class="btn btn-icon btn-hover-mint fa fa-envelope icon-lg add-tooltip"
                data-original-title="Email" data-container="body"></a>
         </div>
-        <a class="btn btn-block btn-success" href="{{route('alumno.photo', user())}}">Subir mi foto</a>
+        @unless(user()->esConsultas())
+            <a class="btn btn-block btn-success" href="{{route('alumno.foto.create', [$alumno->getId()])}}">Subir mi
+                foto</a>
+        @endunless
     </div>
     <p class="text-semibold text-main pad-all mar-no">Sobre mí</p>
     <ul class="list-group bg-trans text-sm">

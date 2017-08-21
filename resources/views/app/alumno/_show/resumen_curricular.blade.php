@@ -15,8 +15,7 @@
                 <small class="text-muted">Promedio Ponderado</small>
             </div>
             <div class="col-xs-3">
-                <p class="h4 mar-no"><i
-                            class="demo-psi-star icon-fw text-warning"></i>{{$promedios->periodo?:'--'}}</p>
+                <p class="h4 mar-no">{{$promedios->periodo?:'--'}}</p>
                 <small class="text-muted">Útima matrícula</small>
             </div>
         </div>

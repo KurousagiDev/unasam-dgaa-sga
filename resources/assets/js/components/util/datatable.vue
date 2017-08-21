@@ -7,7 +7,6 @@
             data: function () {
                 return {
                     rows: [],
-                    headers: this.headers,
                     dtHandle: null
                 }
             },

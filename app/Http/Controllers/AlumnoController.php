@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Foto;
 use App\Http\Requests\MatriculaRequest AS Request;
+use App\Traits\AsignaVariables;
 use Fenos\Notifynder\Facades\Notifynder;
 
 use App\Http\Requests;
@@ -18,6 +19,8 @@ use App\Http\Controllers\Controller;
 
 class AlumnoController extends Controller
 {
+    use AsignaVariables;
+
     /**
      * Create a new controller instance.
      *
@@ -28,7 +31,7 @@ class AlumnoController extends Controller
             $this->middleware('auth:admin');
         } else {
             $this->middleware('auth:admin', ['only' => ['index', 'create', 'store', 'destroy']]);
-            $this->middleware('auth:alumno', ['only' => ['edit', 'update', 'rci', 'uploadPhoto','reportesIndex']]);
+            $this->middleware('auth:alumno', ['only' => ['edit', 'update', 'rci', 'uploadPhoto', 'reportesIndex','cursosFaltantes','vecesLlevadas']]);
         }
     }
 
@@ -117,6 +120,8 @@ class AlumnoController extends Controller
             'estado' => $promedios->creditosaprobados >= 12 ? ($promedios->promediosemestreanterior >= 13 ? 'Regular destacado' : 'Regular') : 'Irregular',
             'creditos' => $promedios->creditosaprobados >= 12 ? ($promedios->promediosemestreanterior >= 13 ? 25 : 24) : 11];
 
+
+
         return view('app.alumno.show', compact('alumno', 'promedios', 'cursos', 'estado_alumno'));
     }
 
@@ -129,6 +134,10 @@ class AlumnoController extends Controller
     public function edit(Alumno $alumno)
     {
         if (user()->cannot('manage', [$alumno, guard()])) {
+            abort(403);
+        }
+
+        if (user()->esConsultas()) {
             abort(403);
         }
 
@@ -147,6 +156,10 @@ class AlumnoController extends Controller
         if (user()->cannot('manage', [$alumno, guard()])) {
             abort(403);
         }
+        if (user()->esConsultas()) {
+            abort(403);
+        }
+
         $datos = $request->all();
         if (!$request->has('pago')) {
             $this->validate($request, [
@@ -181,9 +194,17 @@ class AlumnoController extends Controller
         //
     }
 
+    public function uploadPhoto(Alumno $alumno)
+    {
+//return;
+        return view('pages.alumno.photo')->withAlumno($alumno);
+    }
 
     public function savePhoto(Alumno $alumno, Request $request)
     {
+        if (user()->esConsultas()) {
+            abort(403);
+        }
         // return;
         Storage::disk('fotos')->put($alumno->alumno . '.jpg', File::get($request->file('foto')));
         Session::put('message', 'Foto subida');
@@ -207,10 +228,39 @@ class AlumnoController extends Controller
 
     public function rci(Alumno $alumno, Request $request)
     {
+        if (user()->esConsultas()) {
+            abort(403);
+        }
         $cursos = DB::connection('sqlsrv')->select('spIT_CAReporteCurricularIntegral ?,?,?', [$alumno->getId(), $alumno->Escuela, $alumno->Curricula]);
         //$semestre = Semestre::findOrFail(config('settings')->semestre);
 
         return PDF::loadView('pages.alumno.rci.show', compact('cursos', 'alumno', 'semestre'))->setOption('footer-center', 'P-[page]')->stream('RCI - ' . $alumno->getId() . '.pdf');
+
+    }
+
+    public function cursosFaltantes(Alumno $alumno, Request $request)
+    {
+        if (user()->esConsultas()) {
+            abort(403);
+        }
+        $semestre = $this->inicializarSemestre($request);
+        $cursos = DB::connection('sqlsrv')->select('spIT_CACursosFaltantesZet ?,?,?,?,?,?,?', [$alumno->getId(), $alumno->Escuela, $alumno->Curricula, $semestre, 'B', 'A', 'O']);
+        //$semestre = Semestre::findOrFail(config('settings')->semestre);
+
+        return PDF::loadView('pages.alumno.cursos_faltantes.show', compact('cursos', 'alumno', 'semestre'))->setOption('footer-center', 'P-[page]')->stream('Cursos Faltantes - ' . $alumno->getId() . '.pdf');
+
+    }
+
+    public function vecesLlevadas(Alumno $alumno, Request $request)
+    {
+        if (user()->esConsultas()) {
+            abort(403);
+        }
+        $semestre = $this->inicializarSemestre($request);
+        $cursos = DB::connection('sqlsrv')->select('kw_analisis_academico_curricula_nueva ?', [$alumno->getId()]);
+        //$semestre = Semestre::findOrFail(config('settings')->semestre);
+
+        return PDF::loadView('pages.alumno.veces_llevadas.show', compact('cursos', 'alumno', 'semestre'))->setOption('footer-center', 'P-[page]')->stream('Veces llevadas - ' . $alumno->getId() . '.pdf');
 
     }
 
