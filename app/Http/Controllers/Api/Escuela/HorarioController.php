@@ -112,7 +112,7 @@ class HorarioController extends Controller
             $horarios_finales->push($array); 
         }
         return response([
-            'horarios' => $horarios_finales
+            'horarios' => $horarios_finales->groupBy('hora')
         ], 200);
     }
 
