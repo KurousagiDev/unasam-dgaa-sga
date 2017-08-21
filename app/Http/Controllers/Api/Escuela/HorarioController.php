@@ -97,12 +97,6 @@ class HorarioController extends Controller
             $sede, $curso->escuela_id, $curso->curricula, $curso->codigo, $curso->semestre, $ambiente->codigo, $curso->docente_id, $curso->seccion
         ]);
 
-        array_map(function($horario){
-            $horario->curso = utf8_encode($horario->curso);
-            $horario->docente = utf8_encode($horario->docente);
-            return $horario;
-        },$horarios);
-
         $horarios_finales = collect([]);
         foreach ($horarios as $key => $campo) {
             $array = [];
@@ -112,7 +106,8 @@ class HorarioController extends Controller
                     array_set($array, $key, $valor);
                     continue;
                 }
-                array_set($array, $key, $value);
+                $valor = utf8_encode($value);
+                array_set($array, $key, $valor);
             }
             $horarios_finales->push($array); 
         }
