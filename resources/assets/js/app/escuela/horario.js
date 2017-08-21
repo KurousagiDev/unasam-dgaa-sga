@@ -5,6 +5,7 @@ new Vue({
     data: {
         semestre: '2016-1',
         horarios: {},
+        horario_curso: [],
         cursos: [],
         curso: {},
         ambientes: [],
@@ -16,7 +17,8 @@ new Vue({
             ambiente: {},
             curso: {},
             seccion: {}
-        }
+        },
+        lista_horas_visible: false
     },
     components: {horario},
     created: function () {
@@ -30,16 +32,11 @@ new Vue({
         $("#tabla_horarios").niftyOverlay();
     },
     methods: {
+        toggleListaHoras: function () {
+            this.lista_horas_visible = !this.lista_horas_visible;
+        },
         convertirEntero: function (numero) {
             return parseInt(numero);
-        },
-        fetchHorariosTemp: function () {
-            this.$http.get('/horarios.json').then(function (response) {
-                this.horarios = response.data;
-                Vue.nextTick(function () {
-                    $('[data-toggle="popover"]').popover();
-                });
-            });
         },
         fetchCursos: function () {
             this.$http.get('/api/escuela/25/horario', {
@@ -98,12 +95,16 @@ new Vue({
                 ambiente: this.selecciones.ambiente
             }).then(function (response) {
                 this.horarios = response.data.horarios;
+                this.horario_curso = response.data.horario_programado;
+                this.lista_horas_visible = true;
+
                 $("#tabla_horarios").niftyOverlay('hide');
                 Vue.nextTick(function () {
                     $('[data-toggle="popover"]').popover();
                 });
             });
-        }
+        },
+
     },
     computed: {
         secciones: function () {

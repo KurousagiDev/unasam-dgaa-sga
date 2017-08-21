@@ -1,19 +1,18 @@
 <template>
     <div>
         <button class="btn btn-primary btn-xs btn-icon mar-5-all btn-icon fa fa-plus"
-                v-if="!estaOcupado()">
+                v-if="!estaOcupado() && !cargando" @click="agregarHorario()">
         </button>
-        <button data-toggle="tooltip" data-original-title="Eliminar"
-                class="add-tooltip btn btn-danger btn-xs pull-right btn-icon fa fa-remove"
-                v-if="estaOcupado()">
-        </button>
-        <div class="label label-default alineado-medio" data-trigger="hover click"
-             data-toggle="popover" title="Ocupado en:"
-             :data-content="datosOcupado()"
-             v-if="estaOcupado()"
-             data-html="true">
+
+        <button class="add-tooltip btn btn-danger btn-xs btn-labeled fa fa-remove alineado-medio"
+                data-trigger="hover click"
+                data-toggle="popover" title="Ocupado en:"
+                :data-content="datosOcupado()" style="font-size: 10px"
+                v-if="estaOcupado() && !cargando"
+                data-html="true">
             Ocupado
-        </div>
+        </button>
+        <i v-if="cargando" class="fa fa-cog fa-spin fa-2x alineado-medio text-muted"></i>
     </div>
 </template>
 <style>
@@ -25,13 +24,21 @@
     .mar-5-all {
         margin: 5px;
     }
+
+    .popover {
+        max-width: 100%; /* Max Width of the popover (depending on the container!) */
+    }
 </style>
 <script>
     export default{
-        ready: function(){
-
+        ready: function () {
         },
-        props: ['horario'],
+        data: function () {
+            return {
+                cargando: false
+            }
+        },
+        props: ['horario', 'seccion', 'ambiente'],
         methods: {
             estaOcupado: function () {
                 if (this.horario)
@@ -62,6 +69,20 @@
             datosOcupado: function () {
                 return '<h5>Ciclo: </h5>' + this.datosCiclo() + ' <hr> <h5>Docente: </h5> ' + this.datosDocente() + '<hr> <h5>Ambiente: </h5> ' + this.datosAmbiente();
 
+            },
+            agregarHorario: function () {
+                if (this.cargando) {
+                    return alert('No se puede completar la acción');
+                }
+                this.cargando = true;
+                this.$http.post('/api/escuela/25/horario', {
+                    seccion: this.seccion,
+                    horario: this.horario,
+                    ambiente: this.ambiente
+                }).then(function (response) {
+                    this.cargando = false;
+                    this.horario = response.data.horario;
+                });
             }
         }
     }
