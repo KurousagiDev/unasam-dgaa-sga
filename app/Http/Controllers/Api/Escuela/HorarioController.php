@@ -96,7 +96,12 @@ class HorarioController extends Controller
         $horarios = DB::connection('sqlsrv')->select('EXEC kw_escuela_horarios_editar ?,?,?,?,?,?,?,?', [
             $sede, $curso->escuela_id, $curso->curricula, $curso->codigo, $curso->semestre, $ambiente->codigo, $curso->docente_id, $curso->seccion
         ]);
-        
+
+        array_map(function($horario){
+            $horario->curso = utf8_encode($horario->curso);
+            $horario->docente = utf8_encode($horario->docente);
+            return $horario;
+        },$horarios);
 
         $horarios_finales = collect([]);
         foreach ($horarios as $key => $campo) {
@@ -104,10 +109,10 @@ class HorarioController extends Controller
             foreach ($campo as $key => $value) {
                 if (substr($key, -7) == 'ocupado') {
                     $valor = $value == '1' ? true : false;
-                    array_set($array, $key, utf8_encode($valor));
+                    array_set($array, $key, $valor);
                     continue;
                 }
-                array_set($array, $key, utf8_encode($value));
+                array_set($array, $key, $value);
             }
             $horarios_finales->push($array); 
         }
