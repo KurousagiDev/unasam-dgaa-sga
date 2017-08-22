@@ -18,7 +18,8 @@ new Vue({
             curso: {},
             seccion: {}
         },
-        lista_horas_visible: false
+        lista_horas_visible: false,
+        hora_12: false,
     },
     components: {horario},
     created: function () {

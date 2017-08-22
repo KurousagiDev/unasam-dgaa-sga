@@ -1,16 +1,28 @@
 <template>
-    <div>
+    <div v-if="indice == 0" class="btn-group">
         <button class="btn btn-primary btn-xs btn-icon mar-5-all btn-icon fa fa-plus"
                 v-if="!estaOcupado() && !cargando" @click="agregarHorario()">
         </button>
 
-        <button class="add-tooltip btn btn-danger btn-xs btn-labeled fa fa-remove alineado-medio"
+        <button class="add-tooltip btn btn-danger btn-xs btn-labeled fa fa-remove alineado-medio btn-hover-danger"
                 data-trigger="hover click"
                 data-toggle="popover" title="Ocupado en:"
                 :data-content="datosOcupado()" style="font-size: 10px"
                 v-if="estaOcupado() && !cargando"
+                @click="eliminarHorario()"
                 data-html="true">
             Ocupado
+        </button>
+        <i v-if="cargando" class="fa fa-cog fa-spin fa-2x alineado-medio text-muted"></i>
+    </div>
+    <div v-else class="btn-group">
+        <button class="add-tooltip btn btn-danger btn-xs btn-icon fa fa-remove alineado-medio btn-hover-danger"
+                data-trigger="hover click"
+                data-toggle="popover" title="Ocupado en:"
+                :data-content="datosOcupado()" style="font-size: 10px"
+                v-if="estaOcupado() && !cargando"
+                @click="eliminarHorario()"
+                data-html="true">
         </button>
         <i v-if="cargando" class="fa fa-cog fa-spin fa-2x alineado-medio text-muted"></i>
     </div>
@@ -25,9 +37,6 @@
         margin: 5px;
     }
 
-    .popover {
-        max-width: 100%; /* Max Width of the popover (depending on the container!) */
-    }
 </style>
 <script>
     export default{
@@ -38,7 +47,7 @@
                 cargando: false
             }
         },
-        props: ['horario', 'seccion', 'ambiente'],
+        props: ['horario', 'seccion', 'ambiente','indice'],
         methods: {
             estaOcupado: function () {
                 if (this.horario)
@@ -82,6 +91,31 @@
                 }).then(function (response) {
                     this.cargando = false;
                     this.horario = response.data.horario;
+                    Vue.nextTick(function () {
+                        $('[data-toggle="popover"]').popover();
+                    });
+                }).catch(function (response) {
+                    this.cargando = false;
+                    this.notify('info',response.data.mensaje)
+                });
+            }, eliminarHorario: function () {
+                if (this.cargando) {
+                    return alert('No se puede completar la acción');
+                }
+                this.cargando = true;
+                this.$http.delete('/api/escuela/25/horario/1', {
+                    seccion: this.seccion,
+                    horario: this.horario,
+                    ambiente: this.ambiente
+                }).then(function (response) {
+                    this.cargando = false;
+                    this.horario = response.data.horario;
+                    Vue.nextTick(function () {
+                        $('[data-toggle="popover"]').popover();
+                    });
+                }).catch(function (response) {
+                    this.cargando = false;
+                    this.notify('info',response.data.mensaje);
                 });
             }
         }

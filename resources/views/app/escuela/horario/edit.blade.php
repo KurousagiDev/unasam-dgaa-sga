@@ -43,7 +43,7 @@
                         <table class="table table-bordered table-condensed">
                             <thead>
                             <tr>
-                                <th class="text-center">Hora</th>
+                                <th class="text-center" v-on:click="hora_12 = !hora_12">Hora</th>
                                 <th class="text-center">Lunes</th>
                                 <th class="text-center">Martes</th>
                                 <th class="text-center">Miércoles</th>
@@ -54,9 +54,15 @@
                             </thead>
                             <tbody>
                             <tr v-for="i in 15">
-                                <td class="text-center"><span class="label label-success">@{{ i+6 }}:00 - @{{ i+7 }}:00</span></td>
+                                <td class="text-center">
+                                    <span class="label label-success" v-if="hora_12">@{{ i+7 }}:00 - @{{ i+8 }}:00</span>
+                                    <span class="label label-success" v-if="!hora_12">@{{ i + 7 > 12?i-5+':00':i+7+':00'}} - @{{ i + 7 > 11?i-4+':00' + 'pm':i+8+':00' + i+8>=12?'pm':'am' }}</span>
+
+                                </td>
                                 <td v-for="j in 6" class="text-center pad-no">
-                                    <horario v-for="hora in horarios[i+1 + 15*j]" :horario="hora" :seccion="selecciones.seccion" :ambiente="selecciones.ambiente.codigo"></horario>
+                                    <horario v-for="(index, hora) in horarios[i+1 + 15*j]"
+                                             :indice="index"
+                                             :horario="hora" :seccion="selecciones.seccion" :ambiente="selecciones.ambiente.codigo"></horario>
                                 </td>
                             </tr>
                             </tbody>
@@ -191,6 +197,12 @@
     <style>
         td {
             border-color: #7f7f7f !important;
+        }
+
+        .btn-hover-danger {
+            background-color: #fff;
+            border-color: #ef5350 !important;
+            color: #ee4a47;
         }
     </style>
     <link rel="stylesheet" href="{{asset('css/plugins/select2.css')}}">
