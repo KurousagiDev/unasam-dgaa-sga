@@ -48,9 +48,12 @@ elixir(function (mix) {
     /**
      * Maestros
      //  */
-//    mix.browserify('app/maestros/semestres.js', 'public/js/app/maestros/semestres.js');
+  //  mix.browserify('app/maestros/sondeos.js', 'public/js/app/maestros/sondeos.js');
     //   mix.browserify('app/maestros/lugar.js', 'public/js/app/maestros/lugar.js');
     //  mix.browserify('app/maestros/cursos.js', 'public/js/app/maestros/cursos.js');
+    mix.browserify('app/maestros/sondeo.js', 'public/js/app/maestros/sondeo.js');
+    mix.browserify('app/maestros/pregunta.js', 'public/js/app/maestros/pregunta.js');
+    mix.browserify('app/maestros/respuesta.js', 'public/js/app/maestros/respuesta.js');
 
     /**
      * Versiones
@@ -59,6 +62,9 @@ elixir(function (mix) {
     mix.version(['js/main.js', 'js/plugins/datatables.js', 'css/main.css', 'css/plugins/datatables.css',
         'js/ficha.js', 'js/docente.js', 'js/trabajador.js', 'js/nota.js','js/ficha_admin.js']);
 });
+
+
+
 
 
 

@@ -66,7 +66,7 @@
                                     <td>{{$resultado->Activo?'Sí':'No'}}</td>
                                     <td class="text-center">
                                         <div class="btn-group">
-                                        @unless(user()->esPersonalBienestar())
+                                        @unless(user()->esPersonalBienestar() || user()->esConsultas())
                                             <a href="{{route('alumno.matricula.create', [$resultado->alumno])}}"
                                                class="btn btn-xs btn-success">Matrícula</a>
                                         @endunless

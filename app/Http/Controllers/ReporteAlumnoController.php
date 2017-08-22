@@ -19,6 +19,10 @@ class ReporteAlumnoController extends Controller
 {
     public function notas2(Alumno $alumno, Semestre $semestre, MatriculaRequest $request)
     {
+        if(user()->esConsultas()){
+            abort(403);
+        }
+
         $cursos_programados = Rendimiento::cursosProgramados($alumno, $semestre)->pluck('CursoProgramado');
 
         $cursos = CursoProgramado::whereIn('CursoProgramado', $cursos_programados)->get();
@@ -50,6 +54,10 @@ class ReporteAlumnoController extends Controller
 
     public function analisisAcademico(Alumno $alumno, Semestre $semestre, MatriculaRequest $request)
     {
+
+        if(user()->esConsultas()){
+            abort(403);
+        }
 
         $curriculaAnterior = Rendimiento::select('Curricula')->where('Alumno', $alumno->alumno)
             ->where('TipoAprobado', 'M')
@@ -109,6 +117,10 @@ class ReporteAlumnoController extends Controller
 
     public function notas(Alumno $alumno, Semestre $semestre, MatriculaRequest $request)
     {
+        if(user()->esConsultas()){
+            abort(403);
+        }
+
         $cursos_programados = Rendimiento::cursosProgramados($alumno, $semestre)->pluck('CursoProgramado');
 
         $cursos = CursoProgramado::whereIn('CursoProgramado', $cursos_programados)->get();
@@ -179,6 +191,10 @@ class ReporteAlumnoController extends Controller
 
     public function  boletaNotas(Alumno $alumno, Semestre $semestre, MatriculaRequest $request)
     {
+        if(user()->esConsultas()){
+            abort(403);
+        }
+
         $detalle = $this->boletaDeNotasDetalle('01', $alumno->Escuela, $semestre->Semestre, $alumno->getId());
         return PDF::loadView('pages.alumno.boleta_notas.show', compact('detalle', 'alumno', 'semestre'))->stream('Boleta de notas - ' . $alumno->id . ' - ' . $semestre->Semestre . '.pdf');
     }
@@ -186,6 +202,9 @@ class ReporteAlumnoController extends Controller
     public function consolidado_notas(Alumno $alumno, Semestre $semestre, MatriculaRequest $request)
     {
 
+        if(user()->esConsultas()){
+            abort(403);
+        }
         $tipo = !$request->has('tipo') ? 'historico' : $request->get('tipo');
 
         $table = "";
@@ -317,7 +336,9 @@ class ReporteAlumnoController extends Controller
 
     private function boletaDeNotasDetalle($sede, $escuela, $semestre, $alumno)
     {
-
+        if(user()->esConsultas()){
+            abort(403);
+        }
         $cursos = DB::connection('sqlsrv')->select("spIT_CAFichaMatriculaImpresion ?,?,?,?,?", array($sede, $escuela, $semestre, 'I', $alumno));
         $dni = '';
         $facultad = '';

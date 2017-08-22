@@ -129,3 +129,4 @@ Route::group(['middleware' => ['web', 'auth:admin']], function () {
 
 Route::get('reportes', 'ReporteController@index');
 
+

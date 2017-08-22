@@ -76,31 +76,9 @@ class HorarioController extends Controller
      * @param  \Illuminate\Http\Request $request
      * @return \Illuminate\Http\Response
      */
-    public function store(Escuela $escuela, Request $request)
+    public function store(Request $request)
     {
-        $sede = $this->inicializarSede($request);
-        $curso = (object)$request->get('seccion');
-        $horario = (object)$request->get('horario');
-        $ambiente = $request->get('ambiente');
-
-        try {
-            $resultado = DB::connection('sqlsrv')
-                ->select("spIT_CACargaLectivaNuevo ?,?,?,?,?,?,?,?,?,?,?", array($sede, $escuela->escuela_id,
-                    $curso->curricula, $curso->codigo, $curso->semestre, $curso->seccion
-                , $curso->grupo == 0 ? 1 : $curso->grupo, $horario->hora, $ambiente, $curso->tipo, $curso->docente_id));
-
-            if ($resultado != Null) {
-                $mensaje = $resultado[0]->mensaje;
-            } else {
-                $mensaje = "Error...";
-            }
-        } catch (Exception $e) {
-            echo $e;
-            exit();
-            $mensaje = "Error al procesar la petición a la base de datos";
-        }
-
-        return response(compact('mensaje', 'resultado', 'horario'), 200);
+        //
     }
 
     /**
@@ -128,19 +106,13 @@ class HorarioController extends Controller
                     array_set($array, $key, $valor);
                     continue;
                 }
-                array_set($array, $key, $value);
+                $valor = utf8_encode($value);
+                array_set($array, $key, $valor);
             }
-            $horarios_finales->push($array);
+            $horarios_finales->push($array); 
         }
-
-        $horario_programado = collect(DB::connection('sqlsrv')
-            ->select("spIT_CAMostrarHorarioCursoZet ?,?,?,?,?,?,?,?", array($sede, $escuela->escuela_id,
-                $curso->curricula, $curso->codigo, $curso->semestre, $curso->seccion,
-                $curso->tipo == 'T' ? '0' : '1', $curso->grupo)));
-
         return response([
-            'horarios' => $horarios_finales->groupBy('hora'),
-            'horario_programado' => $horario_programado
+            'horarios' => $horarios_finales->groupBy('hora')
         ], 200);
     }
 

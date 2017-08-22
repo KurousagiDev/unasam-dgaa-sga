@@ -118,6 +118,16 @@ class User extends Authenticatable
     }
 
     /**
+     * Comprueba si el usuario es solo para consultas
+     *
+     * @return mixed
+     */
+    public function esConsultas()
+    {
+        return $this->roles->contains('codigo', 'consultas');
+    }
+
+    /**
      * Comprueba si el usuario es director de departamento
      *
      * @return mixed

@@ -32,6 +32,9 @@ class TrabajadorNotaController extends Controller
                 return response('No puede acceder', 403);
             }
         }
+        if(user()->esConsultas()){
+            abort(403);
+        }
 
         if (request()->ajax()) {
             $cursos = $trabajador->cursoprogramado(request()->get('semestre'))->get();
@@ -96,6 +99,10 @@ class TrabajadorNotaController extends Controller
      */
     public function create(Trabajador $trabajador, Request $request)
     {
+        if(user()->esConsultas()){
+            abort(403);
+        }
+
         $curso = CursoProgramado::findOrFail($request->get('curso'));
         if (guard() == 'docente') {
             if ($curso->TrabajadorTeoria != user()->getId()) {
@@ -140,6 +147,10 @@ class TrabajadorNotaController extends Controller
      */
     public function store(Trabajador $trabajador, Request $request)
     {
+        if(user()->esConsultas()){
+            abort(403);
+        }
+
         foreach ($request->get('notas') as $variables) {
             foreach ($variables['variables'] as $variable) {
                 if ($variable['tipo'] == 1) {

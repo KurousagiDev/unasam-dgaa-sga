@@ -89,10 +89,10 @@ Route::group(['middleware' => ['web', 'permisos']], function () {
     Route::get('download/{semestre}/foto', 'FotoController@download')->name('alumno.foto.export');
 
 });
-
+Route::resource('facultad', 'FacultadController');
+Route::resource('escuela', 'EscuelaController');
 Route::group(['middleware' => ['web', 'auth:admin']], function () {
-    Route::resource('facultad', 'FacultadController');
-    Route::resource('escuela', 'EscuelaController');
+
     Route::resource('cursos', 'Maestros\CursoController');
 
 

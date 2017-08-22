@@ -15,10 +15,18 @@
 </li>
 
 {{--Reportes del Alumno--}}
+<li class="list-divider"></li>
+
+
+<li class="list-header">Reportes</li>
+
+@include('layout.sidebar._sidebar_item', ['id' => 'plan_index', 'url' => route('alumno.reportes',
+user()), 'icon' => 'ti-bar-chart', 'text' => 'Todos los reportes', 'is_title' => true])
+
 <li>
     <a href="#">
         <i class="fa fa-bar-chart"></i>
-        <span class="menu-title">Reportes</span>
+        <span class="menu-title">Actuales</span>
         <i class="arrow"></i>
     </a>
 
@@ -42,17 +50,15 @@
         </li>
         <li><a href="{{route('alumno.boleta_notas.show', [user()->getId(), config('settings')->semestre])}}">Boleta de
                 notas general</a></li>
-        <li>
-            <a href="{{route('alumno.rci.show', user())}}">RCI</a>
-        </li>
+        <li><a href="{{route('alumno.rci.show', user())}}">RCI</a></li>
+        <li><a href="{{route('alumno.cursos_faltantes.show', user())}}">Cursos faltantes</a></li>
+        <li><a href="{{route('alumno.veces_llevadas.show', user())}}">Veces desaprobadas</a></li>
+        <li><a href="{{route('alumno.cuadro_meritos.index', user())}}">Cuadro de méritos</a></li>
     </ul>
 </li>
 
-{{--Procesos--}}
-<li class="list-divider"></li>
+{{--Sílabos--}}
 
-
-<li class="list-header">Documentos</li>
 <li>
     <a href="{{route('alumno.silabo.index',[user()])}}">
         <i class="fa fa-file-pdf-o"></i>
@@ -118,5 +124,5 @@
 
 {{--Curricula--}}
 @include('layout.sidebar._sidebar_item', ['id' => 'plan_index', 'url' => route('escuela.plancurricular.index',
-user()->escuela), 'icon' => 'fa fa-file-pdf', 'text' => 'Plan curricular', 'is_title' => true])
+user()->escuela), 'icon' => 'ti-file', 'text' => 'Plan curricular', 'is_title' => true])
 
