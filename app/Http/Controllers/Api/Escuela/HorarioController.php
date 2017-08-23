@@ -101,7 +101,7 @@ class HorarioController extends Controller
         }
         $horarios_finales = $this->prepararHorarios($sede, $curso, $ambiente);
         $horario = $horarios_finales->where('hora', $horario->hora)->first();
-        return response(compact('mensaje', 'resultado', 'horario'), 200);
+        return response(compact('mensaje', 'horario'), 200);
     }
 
     /**
