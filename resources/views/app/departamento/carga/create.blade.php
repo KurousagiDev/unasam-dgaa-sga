@@ -1,7 +1,7 @@
 @extends('layout.principal')
 @section('title')
-    <h1 class="page-header text-overflow">Propuesta de precarga docente
-        <small>Para el semestre 2017-1</small>
+    <h1 class="page-header text-overflow">Asignación de Carga Docente
+        <small>Para el semestre {{config('settings.semestre')}}</small>
     </h1>
 @endsection
 @section('content')
