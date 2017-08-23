@@ -28,9 +28,12 @@ new Vue({
         this.fetchAmbientes();
     },
     ready: function () {
-        $("#lista_cursos").niftyOverlay();
-        $("#lista_ambientes").niftyOverlay();
-        $("#tabla_horarios").niftyOverlay();
+        Vue.nextTick(function(){
+            $("#lista_cursos").niftyOverlay();
+            $("#panel_horario_curso").niftyOverlay();
+            $("#lista_ambientes").niftyOverlay();
+            $("#tabla_horarios").niftyOverlay();
+        });
     },
     methods: {
         toggleListaHoras: function () {
@@ -131,6 +134,21 @@ new Vue({
                 this.fetchHorarios();
             },
             deep: true
+        }
+    },
+    events: {
+        updateHoras: function () {
+            $("#panel_horario_curso").niftyOverlay('show');
+
+            this.$http.get('/api/escuela/25/horario/' + this.semestre + '/edit', {
+                seccion: this.selecciones.seccion
+            }).then(function (response) {
+                this.horario_curso = response.data.horarios;
+                $("#panel_horario_curso").niftyOverlay('hide');
+            }).catch(function (response) {
+                swal('Error', response.data.msg, 'error');
+                $("#panel_horario_curso").niftyOverlay('hide');
+            });
         }
     }
 });

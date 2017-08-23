@@ -5,7 +5,7 @@
         </button>
 
         <button class="add-tooltip btn btn-danger btn-xs btn-labeled fa fa-remove alineado-medio btn-hover-danger"
-                data-trigger="hover click"
+                data-trigger="hover" :id="'btn_ocupado_'+horario.hora"
                 data-toggle="popover" title="Ocupado en:"
                 :data-content="datosOcupado()" style="font-size: 10px"
                 v-if="estaOcupado() && !cargando"
@@ -17,7 +17,7 @@
     </div>
     <div v-else class="btn-group">
         <button class="add-tooltip btn btn-danger btn-xs btn-icon fa fa-remove alineado-medio btn-hover-danger"
-                data-trigger="hover click"
+                data-trigger="hover"  :id="'btn_ocupado_'+horario.hora"
                 data-toggle="popover" title="Ocupado en:"
                 :data-content="datosOcupado()" style="font-size: 10px"
                 v-if="estaOcupado() && !cargando"
@@ -47,7 +47,7 @@
                 cargando: false
             }
         },
-        props: ['horario', 'seccion', 'ambiente','indice'],
+        props: ['horario', 'seccion', 'ambiente', 'indice'],
         methods: {
             estaOcupado: function () {
                 if (this.horario)
@@ -91,12 +91,14 @@
                 }).then(function (response) {
                     this.cargando = false;
                     this.horario = response.data.horario;
+                    this.$dispatch('updateHoras');
+
                     Vue.nextTick(function () {
                         $('[data-toggle="popover"]').popover();
                     });
                 }).catch(function (response) {
                     this.cargando = false;
-                    this.notify('info',response.data.mensaje)
+                    this.notify('info', response.data.mensaje)
                 });
             }, eliminarHorario: function () {
                 if (this.cargando) {
@@ -113,9 +115,10 @@
                     Vue.nextTick(function () {
                         $('[data-toggle="popover"]').popover();
                     });
+                    this.$dispatch('updateHoras');
                 }).catch(function (response) {
                     this.cargando = false;
-                    this.notify('info',response.data.mensaje);
+                    this.notify('info', response.data.mensaje);
                 });
             }
         }

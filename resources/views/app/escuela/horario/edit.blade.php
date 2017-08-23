@@ -161,7 +161,7 @@
 
                     </div>
                 </div>
-                <div class="panel-body" v-if="lista_horas_visible">
+                <div class="panel-body" v-if="lista_horas_visible" id="panel_horario_curso" data-target="#panel_horario_curso">
                     <div class="row">
                         <div class="col-md-12">
                             <table class="table table-condensed">
@@ -181,7 +181,8 @@
                                     <td>@{{horario.tipohora}}</td>
                                     <td>@{{horario.ambiente}}</td>
                                     <td>
-                                        <button class="btn btn-danger btn-xs btn-icon fa fa-remove"></button>
+                                        <button class="btn btn-danger btn-xs btn-icon fa fa-remove"
+                                        :onclick="'$(\'#btn_ocupado_'+horario.horario+'\').click()'"></button>
                                     </td>
                                 </tr>
                                 </tbody>

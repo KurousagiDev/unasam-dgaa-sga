@@ -135,9 +135,19 @@ class HorarioController extends Controller
      * @param  int $id
      * @return \Illuminate\Http\Response
      */
-    public function edit($id)
+    public function edit(Escuela $escuela, Request $request)
     {
-        //
+        $sede = $this->inicializarSede($request);
+        $curso = (object)$request->get('seccion');
+
+        $horario_programado = collect(DB::connection('sqlsrv')
+            ->select("spIT_CAMostrarHorarioCursoZet ?,?,?,?,?,?,?,?", array($sede, $escuela->escuela_id,
+                $curso->curricula, $curso->codigo, $curso->semestre, $curso->seccion,
+                $curso->tipo == 'T' ? '0' : '1', $curso->grupo)));
+
+        return response([
+            'horarios' => $horario_programado
+        ],200);
     }
 
     /**
