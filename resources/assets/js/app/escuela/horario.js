@@ -138,16 +138,12 @@ new Vue({
     },
     events: {
         updateHoras: function () {
-            $("#panel_horario_curso").niftyOverlay('show');
-
             this.$http.get('/api/escuela/25/horario/' + this.semestre + '/edit', {
                 seccion: this.selecciones.seccion
             }).then(function (response) {
                 this.horario_curso = response.data.horarios;
-                $("#panel_horario_curso").niftyOverlay('hide');
             }).catch(function (response) {
                 swal('Error', response.data.msg, 'error');
-                $("#panel_horario_curso").niftyOverlay('hide');
             });
         }
     }
