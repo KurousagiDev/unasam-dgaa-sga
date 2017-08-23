@@ -178,7 +178,12 @@ class CargaController extends Controller
     public function destroy($departamento, $id, Request $request)
     {
         if ($request->get('tipo') == 'T') {
-            $curso = CursoProgramado::findOrFail($id)->delete();
+            $curso = CursoProgramado::findOrFail($id);
+            $grupos = CursoProgramadoGrupo::where('Semestre', $curso->Semestre)->where('Curso', $curso->Curso)
+                ->where('Escuela', $curso->Escuela)->where('Curricula', $curso->Curricula)
+                ->where('Seccion', $curso->Seccion)
+                ->delete();
+            $curso->delete();
             return response([
                 'msg' => 'La seccion fue eliminada'
             ], 200);
