@@ -115,9 +115,8 @@
                     Vue.nextTick(function () {
                         $('[data-toggle="popover"]').popover();
                     });
-                    this.$dispatch('updateHoras');
                     this.notify('info', response.data.mensaje);
-
+                    this.$dispatch('updateHoras');
                 }).catch(function (response) {
                     this.cargando = false;
                     this.notify('danger', response.data.mensaje);
