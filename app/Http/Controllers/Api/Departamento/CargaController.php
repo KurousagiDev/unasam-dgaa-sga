@@ -270,7 +270,7 @@ class CargaController extends Controller
     private function guardarGrupo ($seccion, $sede, $curso, $semestre){
         $datos_grupo = [
             'Sede' => $sede, 'Escuela' => $curso->Escuela, 'Curricula' => $curso->Curricula, 'Seccion' => $seccion->Seccion,
-            'Semestre' => $semestre, 'Trabajador' => $seccion->Trabajador, 'TrabajadorTeoria' => $seccion->Trabajador,
+            'Semestre' => $semestre, 'Trabajador' => $seccion->Trabajador,
             'Capacidad' => $seccion->Capacidad, 'Curso' => $curso->Curso
         ];
 
