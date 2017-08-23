@@ -276,6 +276,9 @@ class CargaController extends Controller
 
     private function guardarGrupo($seccion, $sede, $curso, $semestre)
     {
+        $docente = Trabajador::find($seccion->Trabajador);
+        $docente = $docente ? utf8_encode($docente->NombreCompleto) : '-- Sin asignacion --';
+
         $datos_grupo = [
             'Sede' => $sede, 'Escuela' => $curso->Escuela, 'Curricula' => $curso->Curricula, 'Seccion' => $seccion->Seccion,
             'Semestre' => $semestre, 'Trabajador' => $seccion->Trabajador, 'Grupo' => $seccion->Grupo,
@@ -283,7 +286,7 @@ class CargaController extends Controller
         ];
 
         $grupo = CursoProgramadoGrupo::create($datos_grupo);
-
+        $grupo->Nombredocente = $docente;
         return response([
             'grupo' => $grupo
         ], 200);

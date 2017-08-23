@@ -336,7 +336,7 @@
 
                     $("#modal_modificar_grupo").niftyOverlay('show');
                     this.$http.delete('/api/departamento/{{$departamento->id}}/carga/' + grupo.CursoProgramadoGrupo, {
-                        tipo: 'T'
+                        tipo: 'P'
                     }).then(function (response) {
                         this.grupos_modificar.$remove(this.grupo_modificar);
                         $("#modificar_grupo_modal").modal('hide');
