@@ -92,7 +92,7 @@
                     this.cargando = false;
                     this.horario = response.data.horario;
                     this.$dispatch('updateHoras');
-
+                    this.notify('info', response.data.mensaje, '');
                     Vue.nextTick(function () {
                         $('[data-toggle="popover"]').popover();
                     });
@@ -112,10 +112,10 @@
                 }).then(function (response) {
                     this.cargando = false;
                     this.horario = response.data.horario;
+                    this.notify('info', response.data.mensaje, '');
                     Vue.nextTick(function () {
                         $('[data-toggle="popover"]').popover();
                     });
-                    this.notify('info', response.data.mensaje,'');
                     this.$dispatch('updateHoras');
                 }).catch(function (response) {
                     this.cargando = false;
