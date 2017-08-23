@@ -17,7 +17,7 @@
             <div class="panel panel-primary panel-bordered-primary">
                 <div class="panel-heading">
                     <h3 class="panel-title">
-                        Lista de Sílabos y Formulas por Docente
+                        Lista de Sílabos y Fórmulas por Docente
                     </h3>
                     <input type="hidden" value="{{$docentes}}" id="docentes">
                 </div>
@@ -173,12 +173,12 @@
                     }
 
                     if (cont == cursos.length) {
-                        return {class: 'label-success', text: 'Revision completada'};
+                        return {class: 'label-success', text: 'Revisión completada'};
                     }
                     if (cont == 0) {
                         return {class: 'label-danger', text: 'No revisado'};
                     }
-                    return {class: 'label-warning', text: 'Revision no completada'};
+                    return {class: 'label-warning', text: 'Revisión no completada'};
                 },
                 checkIfCompletado: function (cursos) {
                     var cont = 0;
@@ -189,10 +189,10 @@
                     }
 
                     if (cont == cursos.length) {
-                        return {class: 'label-success', text: 'Formulas correctas'};
+                        return {class: 'label-success', text: 'Fórmulas correctas'};
                     }
                     if (cont == 0) {
-                        return {class: 'label-danger', text: 'Formulas incorrectas'};
+                        return {class: 'label-danger', text: 'Fórmulas incorrectas'};
                     }
                     return {class: 'label-warning', text: 'Parcialmente correctas'};
                 },
