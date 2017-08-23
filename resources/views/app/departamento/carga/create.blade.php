@@ -321,12 +321,8 @@
                 },
                 eliminarSeccion: function (seccion) {
                     $("#modal_modificar_seccion").niftyOverlay('show');
-
                     this.$http.delete('/api/departamento/{{$departamento->id}}/carga/' + seccion.CursoProgramado, {
-                        tipo: 'T',
-                        seccion: this.seccion,
-                        curso: this.curso,
-                        semestre: this.semestre
+                        tipo: 'T'
                     }).then(function (response) {
                         this.secciones_modificar.$remove(this.seccion_modificar);
                         $("#modificar_seccion_modal").modal('hide');
@@ -337,10 +333,19 @@
                         swal('Error', 'No se pudo eliminar', 'error');
                     });
                 }, eliminarGrupo: function (grupo) {
-                    this.grupos_modificar.$remove(this.grupo_modificar);
-                    $("#modal_modificar_grupo").modal('hide');
-                    $("#modal_modificar_grupo").niftyOverlay('hide');
-                    swal('Completado', response.data.msg, 'success');
+
+                    $("#modal_modificar_grupo").niftyOverlay('show');
+                    this.$http.delete('/api/departamento/{{$departamento->id}}/carga/' + grupo.CursoProgramadoGrupo, {
+                        tipo: 'T'
+                    }).then(function (response) {
+                        this.grupos_modificar.$remove(this.grupo_modificar);
+                        $("#modificar_grupo_modal").modal('hide');
+                        $("#modal_modificar_grupo").niftyOverlay('hide');
+                        swal('Completado', response.data.msg, 'success');
+                    }).catch(function (response) {
+                        $("#modal_modificar_grupo").niftyOverlay('hide');
+                        swal('Error', 'No se pudo eliminar', 'error');
+                    });
                 },
                 agregarGrupo: function (seccion, curso) {
                     $("#agregar_grupo_modal").modal('show');

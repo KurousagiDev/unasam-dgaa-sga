@@ -175,14 +175,20 @@ class CargaController extends Controller
      * @param  int $id
      * @return \Illuminate\Http\Response
      */
-    public function destroy($departamento, $id)
+    public function destroy($departamento, $id, Request $request)
     {
-        $curso = CursoProgramado::findOrFail($id);
-
-        return response([
-            'msg' => 'La seccion fue eliminada'
-        ], 200);
-
+        if ($request->get('tipo') == 'T') {
+            $curso = CursoProgramado::findOrFail($id)->delete();
+            return response([
+                'msg' => 'La seccion fue eliminada'
+            ], 200);
+        }
+        if ($request->get('tipo') == 'P') {
+            $curso = CursoProgramadoGrupo::findOrFail($id)->delete();
+            return response([
+                'msg' => 'El grupo fue eliminado'
+            ], 200);
+        }
     }
 
     /**
@@ -267,7 +273,9 @@ class CargaController extends Controller
             'seccion' => $seccion_creada
         ], 200);
     }
-    private function guardarGrupo ($seccion, $sede, $curso, $semestre){
+
+    private function guardarGrupo($seccion, $sede, $curso, $semestre)
+    {
         $datos_grupo = [
             'Sede' => $sede, 'Escuela' => $curso->Escuela, 'Curricula' => $curso->Curricula, 'Seccion' => $seccion->Seccion,
             'Semestre' => $semestre, 'Trabajador' => $seccion->Trabajador, 'Grupo' => $seccion->Grupo,
