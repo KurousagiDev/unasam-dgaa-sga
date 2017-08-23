@@ -116,9 +116,11 @@
                         $('[data-toggle="popover"]').popover();
                     });
                     this.$dispatch('updateHoras');
+                    this.notify('info', response.data.mensaje);
+
                 }).catch(function (response) {
                     this.cargando = false;
-                    this.notify('info', response.data.mensaje);
+                    this.notify('danger', response.data.mensaje);
                 });
             }
         }
