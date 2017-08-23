@@ -366,7 +366,7 @@
                         Escuela: this.curso.escuela.id,
                         Curricula: this.curso.Curricula,
                         Curso: this.curso.Curso,
-                        Semestre: '2017-1'
+                        Semestre: '{{config('settings.semestre')}}'
                     });
                     this.agregandoGrupoNuevo = false;
                 },
