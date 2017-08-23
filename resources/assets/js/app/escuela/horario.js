@@ -3,7 +3,7 @@ import horario from '../escuela/hora.vue';
 new Vue({
     el: '#app',
     data: {
-        semestre: '2016-1',
+        semestre: '2017-2',
         horarios: {},
         horario_curso: [],
         cursos: [],
@@ -54,7 +54,7 @@ new Vue({
         },
         fetchAmbientes: function () {
             this.$http.get('/api/escuela/25/ambientes', {
-                semestre: '2016-1'
+                semestre: '2017-2'
             }).then(function (response) {
                 this.ambientes = response.data;
                 Vue.nextTick(function () {

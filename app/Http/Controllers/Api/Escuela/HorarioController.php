@@ -176,7 +176,7 @@ class HorarioController extends Controller
         $horario = (object)$request->get('horario');
 
         DB::connection('sqlsrv')->statement("EXEC spIT_CACargaLectivaEliminar ?,?,?,?", array($sede, $curso->semestre, $horario->hora, $ambiente));
-
+dd(array($sede, $curso->semestre, $horario->hora, $ambiente));
         $horarios_finales = $this->prepararHorarios($sede, $curso, $ambiente);
         $horario = $horarios_finales->where('hora', $horario->hora)->first();
         $mensaje = 'Eliminado correctamente';
