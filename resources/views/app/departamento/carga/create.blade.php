@@ -104,7 +104,7 @@
                                             <td v-if="index3 == 0"
                                                 :rowspan="seccion.grupos?seccion.grupos.length:1">
                                                 <button class="btn btn-xs btn-default btn-hover-primary btn-icon fa fa-plus mar-no"
-                                                        @click.prevent="agregarGrupo(seccion.grupos, curso)"
+                                                        @click.prevent="agregarGrupo(seccion, curso)"
                                                         title="Agregar grupo">
                                                 </button>
                                             </td>
@@ -342,33 +342,36 @@
                     $("#modal_modificar_grupo").niftyOverlay('hide');
                     swal('Completado', response.data.msg, 'success');
                 },
-                agregarGrupo: function (grupos, curso) {
+                agregarGrupo: function (seccion, curso) {
                     $("#agregar_grupo_modal").modal('show');
-                    this.docentes_agregar_grupo = grupos;
+                    this.docentes_agregar_grupo = seccion.grupos;
+
                     var grupos = [1, 2, 3, 4, 5, 6, 7, 8, 9];
                     var diferencia = _.map(grupos, function (curso) {
                         return parseInt(curso.Grupo);
                     });
                     //this.grupos = _.difference(grupo, diferencia);
                     this.grupo.Grupo = this.grupos[0];
+                    this.grupo.Seccion = seccion.Seccion;
                     this.grupo.Capacidad = 40;
 
                     this.curso = curso;
                 },
                 guardarGrupo: function () {
-                    console.log('AA');
-                    $("#agregar_grupo_modal").modal('hide');
-
-                    this.docentes_agregar_grupo.push({
-                        Trabajador: this.docente.Trabajador,
-                        Nombredocente: this.docente.NombreCompleto,
-                        Capacidad: this.capacidad,
-                        Escuela: this.curso.escuela.id,
-                        Curricula: this.curso.Curricula,
-                        Curso: this.curso.Curso,
-                        Semestre: '{{config('settings.semestre')}}'
+                    $("#modal_agregar_grupo").niftyOverlay('show');
+                    this.$http.post('/api/departamento/{{$departamento->id}}/carga', {
+                        tipo: 'P',
+                        seccion: this.grupo,
+                        curso: this.curso,
+                        semestre: this.semestre
+                    }).then(function (response) {
+                        this.docentes_agregar_grupo.push(response.data.grupo);
+                        $("#agregar_grupo_modal").modal('hide');
+                        $("#modal_agregar_grupo").niftyOverlay('hide');
+                    }).catch(function (response) {
+                        $("#modal_agregar_grupo").niftyOverlay('hide');
+                        swal('Error', 'No se pudo guardar', 'error');
                     });
-                    this.agregandoGrupoNuevo = false;
                 },
                 modificarGrupo: function (grupo, grupos) {
                     this.$http.get('/api/departamento/{{$departamento->id}}/carga/' + grupo.CursoProgramadoGrupo + '/edit', {

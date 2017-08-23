@@ -93,6 +93,9 @@ class CargaController extends Controller
         if ($tipo == 'T') {
             return $this->guardarSeccion($seccion, $sede, $curso, $semestre);
         }
+        if ($tipo == 'P') {
+            return $this->guardarGrupo($seccion, $sede, $curso, $semestre);
+        }
 
 
     }
@@ -262,6 +265,19 @@ class CargaController extends Controller
         $seccion_creada->nombre_docente = $docente;
         return response([
             'seccion' => $seccion_creada
+        ], 200);
+    }
+    private function guardarGrupo ($seccion, $sede, $curso, $semestre){
+        $datos_grupo = [
+            'Sede' => $sede, 'Escuela' => $curso->Escuela, 'Curricula' => $curso->Curricula, 'Seccion' => $seccion->Seccion,
+            'Semestre' => $semestre, 'Trabajador' => $seccion->Trabajador, 'TrabajadorTeoria' => $seccion->Trabajador,
+            'Capacidad' => $seccion->Capacidad, 'Curso' => $curso->Curso
+        ];
+
+        $grupo = CursoProgramadoGrupo::create($datos_grupo);
+
+        return response([
+            'grupo' => $grupo
         ], 200);
     }
 }
