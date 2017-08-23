@@ -90,7 +90,7 @@ class HorarioController extends Controller
                 , $curso->grupo == 0 ? 1 : $curso->grupo, $horario->hora, $ambiente, $curso->tipo, $curso->docente_id));
 
             if ($resultado != Null) {
-                $mensaje = $resultado[0]->mensaje;
+                $mensaje = utf8_encode($resultado[0]->mensaje);
             } else {
                 $mensaje = "Error...";
             }
