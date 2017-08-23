@@ -88,7 +88,6 @@
                                             <a href="/trabajador/{{$docente->docente}}/encuesta/{{$semestre}}">
                                                 {{utf8_encode($docente->nombredocente)}}
                                             </a>
-                                            {{utf8_encode($docente->nombredocente)}}
                                         @else
                                             {{utf8_encode($docente->nombredocente)}}
                                         @endif
