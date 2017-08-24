@@ -281,9 +281,9 @@ class MatriculaController extends Controller
     {
 
         if (!user()->administrador()) {
-            return response([
-                'msg' => 'No se puede modificar'
-            ], 401);
+            //return response([
+           //     'msg' => 'No se puede modificar'
+           // ], 401);
         }
         Rendimiento::findOrFail($id)->delete();
     }
