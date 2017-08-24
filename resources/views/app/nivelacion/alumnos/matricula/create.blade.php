@@ -1,7 +1,7 @@
 @extends('layout.principal')
 
 {{--Titulo--}}
-@section('pagetitle','Matricula')
+@section('pagetitle','Matrícula')
 
 @section('title')
     <h1 class="page-header text-overflow">Matrícula</h1>
@@ -21,7 +21,7 @@
                             </span>
                             <h4 class="panel-overlay-title">{{$alumno->razon_desactivado}}</h4>
 
-                            <p>Matricula Desactivada
+                            <p>Matrícula Desactivada
                             </p>
                         </div>
                     </div>
@@ -53,7 +53,7 @@
                         <div class="row">
                             <div class="col-md-4 col-sm-6 col-xs-8">
                                 <p>
-                                    <span class="text-bold"> Total de Creditos Matriculados:</span> @{{creditosMatriculados}}
+                                    <span class="text-bold"> Total de Créditos Matriculados:</span> @{{creditosMatriculados}}
                                 </p>
                             </div>
                         </div>
