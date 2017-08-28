@@ -9,3 +9,8 @@ Route::group(['middleware' => ['administrador']], function () {
     Route::resource('rol', 'RoleController');
     Route::resource('permiso', 'PermisoController');
 });
+
+Route::group(['prefix' => 'indicadores'], function () {
+    Route::resource('actas', 'Web\Indicadores\ActasController');
+});
+
