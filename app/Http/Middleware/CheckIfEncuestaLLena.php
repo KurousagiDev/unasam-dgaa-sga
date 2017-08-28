@@ -28,8 +28,7 @@ class CheckIfEncuestaLlena
             }
         }
         if (guard() == 'admin') {
-            return $next($request);
-            if (Encuesta::where('user', user()->id)->get()->isEmpty()) {
+            if (Encuesta::where('user', user()->id)->get()->isEmpty() && user()->esDirectorEscuela()) {
                 return redirect(route('encuesta.index'));
             }
         }//
