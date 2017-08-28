@@ -28,7 +28,7 @@
                 @endunless
 
                 <div class="panel-heading">
-                    <h3 class="panel-title">{{$alumno->Activo?'Matricula - '.$alumno->NombreCompleto:'Matricula Deshabilitada'}}
+                    <h3 class="panel-title">{{$alumno->Activo?'Matrícula - '.$alumno->NombreCompleto:'Matricula Deshabilitada'}}
                         <small>{{$alumno->Activo?'':'El alumno se encuentra inactivo'}}</small>
                     </h3>
                 </div>
@@ -120,7 +120,7 @@
                             </div>
                         </div>
 
-                        <h4 class="text-danger" v-else>La matricula ha sido validada</h4>
+                        <h4 class="text-danger" v-else>La matrícula ha sido validada</h4>
                     </div>
                 </div>
             </div>
@@ -216,7 +216,7 @@
                        href="{{route('alumno.rci.show',$alumno)}}">RCI</a>
                     <a target="_blank" class="btn btn-mint btn-labeled fa fa-angellist hidden-print"
                        href="{{route('alumno.matricula.show',[$alumno, '2017-1'])}}">Ficha de
-                        Matricula</a>
+                        Matrícula</a>
                     <a target="_blank" class="btn btn-mint btn-labeled fa fa-table hidden-print"
                        href="{{route('alumno.horario.show',[$alumno, '2017-1'])}}">Horario</a>
                     <hr>
