@@ -211,6 +211,8 @@ class ActaController extends Controller
 
 
             $codigo = $curso_programado->Semestre . '-' . sprintf('%09d', $curso_programado->CursoProgramado) . '-' . Carbon::now()->timestamp;
+            $curso_programado->acta->detalles()->delete();
+
             $curso_programado->acta()->delete();
             $curso_programado->acta()->create([
                 'aprobado' => '1',
@@ -222,7 +224,6 @@ class ActaController extends Controller
                 'codigo' => $codigo
             ]);
 
-            $curso_programado->acta->detalles()->delete();
             foreach (array_collapse($request->get('notas')) as $alumno) {
                 $alumno['promedio_final'] = $alumno['promedio_final'] === '' ? 21 : $alumno['promedio_final'];
                 $alumno['promedio_sustituido'] = isset($alumno['promedio_sustituido']) ? ($alumno['promedio_sustituido'] === '--' || $alumno['promedio_sustituido'] === '' ? 21 : $alumno['promedio_sustituido']) : 21;
