@@ -211,14 +211,13 @@ class ActaController extends Controller
 
 
             $codigo = $curso_programado->Semestre . '-' . sprintf('%09d', $curso_programado->CursoProgramado) . '-' . Carbon::now()->timestamp;
-            $acta = $curso_programado->acta;
             $curso_programado->acta()->delete();
             $curso_programado->acta()->create([
                 'aprobado' => '1',
                 'correcto' => '1',
                 'imprimir' => '1',
-                'semestre' => $acta->semestre,
-                'curso_programado_id' => $acta->curso_programado_id,
+                'semestre' => $curso_programado->Semestre,
+                'curso_programado_id' => $curso_programado->CursoProgramado,
                 'usuario_aprueba' => user()->getId(),
                 'codigo' => $codigo
             ]);
