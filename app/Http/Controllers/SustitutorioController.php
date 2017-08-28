@@ -115,7 +115,7 @@ class SustitutorioController extends Controller
             'TipoAprobado' => 'M'
         ])->lists('Alumno');
 
-        $alumnos = Alumno::whereIn('Alumno', $alumnos)->orderBy('NombreCompleto')->get();
+        $alumnos = Alumno::select('Email','NombreCompleto','Direccion','id','alumno')->whereIn('Alumno', $alumnos)->orderBy('NombreCompleto')->get();
 
 
         $variables = Formula::where('curso_programado_id', $curso->CursoProgramado)->where('variable_id', 0)->get();
