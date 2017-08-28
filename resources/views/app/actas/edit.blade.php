@@ -17,7 +17,7 @@
                         <div class="pad-all unselectable">
                         </div>
                     </div>
-                    @if($curso_programado->acta->aprobado)
+                    @if($curso_programado->acta && $curso_programado->acta->aprobado)
                         <div class="panel-overlay">
                             <div class="panel-overlay-content pad-all unselectable">
                             <span class="panel-overlay-icon text-dark">
@@ -216,7 +216,7 @@
                         <h4>Validación final de preacta</h4>
                     </div>
                     <div class="row">
-                        @if(!$curso_programado->acta->aprobado || user()->administrador())
+                        @if($curso_programado->acta && !$curso_programado->acta->aprobado || user()->administrador())
                             <button class="btn btn-mint btn-labeled fa fa-check" @click.prevent="validarPreActa()">
                                 Validar preacta
                             </button>

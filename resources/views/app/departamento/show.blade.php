@@ -121,12 +121,12 @@
                                data-original-title="Ver lista general" target="_blank"></a>
                         </div>
                         <div class="col-xs-4 text-center">
-                            <a href="/docente/{{$departamento->id}}/export/2016-1?op=download"
+                            <a href="/docente/{{$departamento->id}}/export/2016-1"
                                class="btn btn-icon btn-lg icon-2x fa fa-file-pdf-o btn-mint add-tooltip"
                                data-original-title="Ver Pdf" target="_blank"></a>
                         </div>
                         <div class="col-xs-4 text-center">
-                            <a href="/docente/{{$departamento->id}}/export/2016-1"
+                            <a href="/docente/{{$departamento->id}}/export/2016-1?op=download"
                                class="btn btn-icon btn-lg icon-2x ti-layout-list-thumb btn-danger add-tooltip"
                                data-original-title="Descargar" target="_blank"></a>
                         </div>

@@ -31,6 +31,14 @@
                          <input type="hidden" id="notas" value="{{$notas}}">--}}
                     </div>
                     <div class="panel-body" style="font-size: 11px">
+                        <div class="alert alert-info">
+                            <i class="fa fa-warning fa-2x">
+                            </i>
+                            <strong>Atención:</strong>
+                            No olvide seleccionar el examen (Examen Parcial o Examen Final) que va a reemplazar en
+                            el sustitorio. De no hacerse la selección, se seleccionará el primer examen tomado
+                            automáticamente.
+                        </div>
                         {{--}}  <h3 class="text-danger">Atención: Se está en proceso de impresión de Actas. El cambio realizado en este
                               periodo no será reflejado oficialmente hasta que el docente se apersone a la Oficina General de
                               Estudios.</h3> --}}
@@ -67,7 +75,8 @@
                                     <select v-model="alumno.nota_id" v-on:change="recoverPromedio(alumno)"
                                             class="mar-no"
                                             style="width: 100%; height: 100%">
-                                        <option :value="sustituible.id" v-for="sustituible in alumno.sustituibles">
+                                        <option :value="sustituible.id" v-for="sustituible in alumno.sustituibles"
+                                                :selected="menorSustituible(sustituible, alumno.sustituibles)">
                                             @{{ sustituible.valor }} | @{{  sustituible.peso}}
                                             | @{{ sustituible.descripcion }}
                                         </option>
@@ -163,6 +172,7 @@
 @endsection
 @section('js')
     <script src="{{asset('js/plugins/bootbox.js')}}"></script>
+    <script src="{{asset('js/plugins/lodash.js')}}"></script>
     <script>
         $.niftyNav('collapse');
 
@@ -222,6 +232,11 @@
                     for (alumno in this.alumnos) {
                         this.alumnos[alumno].variable = variable;
                     }
+                },
+                menorSustituible: function (sustitutorio, sustituibles) {
+                    var menor = _.minBy(sustituibles, 'valor');
+
+                    return sustitutorio == menor;
                 },
                 submit: function () {
                     console.log('asdas');
@@ -316,7 +331,7 @@
                                 $('#submitButton').niftyOverlay('hide');
                                 bootbox.confirm("¿Está seguro de que desea validar esta preacta? Esto autoriza a la " +
                                         "Unidad de Registros y Certificaciones Académicas a Imprimir las actas finales del curso. " +
-                                        "Las notas ingresadas no podrán ser modificadas.", function (result) {
+                                        "Las notas ingresad as no podrán ser modificadas.", function (result) {
                                     if (result) {
                                         self.submit();
                                         self.$http.patch('/actas/' + self.curso.CursoProgramado, self.$data).then(function (response) {
@@ -338,8 +353,6 @@
                                 $('#submitButton').niftyOverlay('hide');
                                 self.notify('danger', 'No se pudieron guardar los sustitorios');
                             });
-
-
                 }
             }
         });

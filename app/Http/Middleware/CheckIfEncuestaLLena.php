@@ -23,14 +23,12 @@ class CheckIfEncuestaLlena
     {
         //dd('docente');
         if (guard() == 'docente') {
-            return $next($request);
             if (Encuesta::where('user', user()->Trabajador)->get()->isEmpty()) {
                 return redirect(route('encuesta.index'));
             }
         }
         if (guard() == 'admin') {
-            return $next($request);
-            if (Encuesta::where('user', user()->id)->get()->isEmpty()) {
+            if (Encuesta::where('user', user()->id)->get()->isEmpty() && user()->esDirectorEscuela()) {
                 return redirect(route('encuesta.index'));
             }
         }//
@@ -63,11 +61,11 @@ SUM(CASE WHEN C.TipoCurso ='E' THEN C.NumeroCreditos END) AS 'electivos' FROM Cu
                 }
 
             }
-            if (strpos($alumno->getId(), '171.') !== false) {
+
                 if (Encuesta::where('user', user()->id)->get()->isEmpty()) {
                     return redirect(route('encuesta.index'));
                 }
-            }
+
 
         }
         return $next($request);
