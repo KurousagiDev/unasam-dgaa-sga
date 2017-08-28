@@ -31,6 +31,13 @@
                          <input type="hidden" id="notas" value="{{$notas}}">--}}
                     </div>
                     <div class="panel-body" style="font-size: 11px">
+                        <div class="alert alert-danger">
+                            <i class="fa fa-warning fa-2x">
+                                <strong>Atención:</strong>
+                                No olvide seleccionar el examen (Examen Parcial o Examen Final) que va a reemplazar en
+                                el sustitorio. De no hacerse la selección, se seleccionará el primer examen tomado automáticamente.
+                            </i>
+                        </div>
                         {{--}}  <h3 class="text-danger">Atención: Se está en proceso de impresión de Actas. El cambio realizado en este
                               periodo no será reflejado oficialmente hasta que el docente se apersone a la Oficina General de
                               Estudios.</h3> --}}
