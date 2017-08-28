@@ -159,7 +159,7 @@ class ActaController extends Controller
 
         $curso_programado = CursoProgramado::findOrFail($curso);
         if (guard() == 'docente') {
-            return ['message'=> 'Validación finalizada'];
+            // return ['message'=> 'Validación finalizada'];
             if ($curso_programado->TrabajadorTeoria != user()->getId()) {
                 return response('No puede acceder', 403);
             }
@@ -175,7 +175,7 @@ class ActaController extends Controller
             }
         }
         if (guard() == 'admin') {
-            if (user()->esDirectorDepartamento()) {
+            if (!user()->administrador()) {
                 return response('No puede validar', 403);
             }
         }
@@ -194,58 +194,64 @@ class ActaController extends Controller
         $notas = $this->getNotas($alumnos, $variables, $notas_bd, $curso_programado);
         $notas = array_chunk($notas, 25);
         $notas = json_encode($notas);
+        DB::transaction(function () use ($curso_programado, $request, $notas, $variables, $escuela) {
 
 
-        $curso = Curso::where([
-            'Escuela' => $curso_programado->Escuela,
-            'Curso' => $curso_programado->Curso,
-            'Curricula' => $curso_programado->Curricula
-        ])->firstOrFail();
-        $trabajador = Trabajador::where('Trabajador', $curso_programado->Trabajador)->first();
+            $curso = Curso::where([
+                'Escuela' => $curso_programado->Escuela,
+                'Curso' => $curso_programado->Curso,
+                'Curricula' => $curso_programado->Curricula
+            ])->firstOrFail();
+            $trabajador = Trabajador::where('Trabajador', $curso_programado->Trabajador)->first();
 
-        // $curso = CursoProgramado::findOrFail($curso);
-        $rendimientos = $curso_programado->joinRendimientos()->select('Rendimiento.Rendimiento')->distinct()
-            ->where('CursoProgramado.CursoProgramado', $curso_programado->CursoProgramado)->where('Rendimiento.TipoAprobado', 'M')->pluck('Rendimiento');
-        $rendimientos = Rendimiento::whereIn('Rendimiento', $rendimientos)->get();
+            // $curso = CursoProgramado::findOrFail($curso);
+            $rendimientos = $curso_programado->joinRendimientos()->select('Rendimiento.Rendimiento')->distinct()
+                ->where('CursoProgramado.CursoProgramado', $curso_programado->CursoProgramado)->where('Rendimiento.TipoAprobado', 'M')->pluck('Rendimiento');
+            $rendimientos = Rendimiento::whereIn('Rendimiento', $rendimientos)->get();
 
 
-        $codigo = $curso_programado->Semestre . '-' . sprintf('%09d', $curso_programado->CursoProgramado) . '-' . Carbon::now()->timestamp;
-
-        $curso_programado->acta()->update([
-            'aprobado' => '1',
-            'correcto' => '1',
-            'usuario_aprueba' => user()->getId(),
-            'codigo' => $codigo
-        ]);
-
-        $curso_programado->acta->detalles()->delete();
-        foreach (array_collapse($request->get('notas')) as $alumno) {
-            $alumno['promedio_final'] = $alumno['promedio_final'] === '' ? 21 : $alumno['promedio_final'];
-            $alumno['promedio_sustituido'] = isset($alumno['promedio_sustituido']) ? ($alumno['promedio_sustituido'] === '--' || $alumno['promedio_sustituido'] === '' ? 21 : $alumno['promedio_sustituido']) : 21;
-            $alumno['aplazado'] = isset($alumno['aplazado']) ? ($alumno['aplazado'] === '--' || $alumno['aplazado'] === '' ? 21 : $alumno['aplazado']) : 21;
-            $alumno['promedio_calculado_final'] = isset($alumno['promedio_calculado_final']) ? ($alumno['promedio_calculado_final'] === '--' || $alumno['promedio_calculado_final'] === '' ? 21 : $alumno['promedio_calculado_final']) : 21;
-
-            $curso_programado->acta->detalles()->create($alumno);
-        }
-
-        foreach ($curso_programado->acta->detalles as $nota) {
-            $rendimiento = $rendimientos->whereLoose('Alumno', $nota->alumno)->first();
-            $rendimiento->update([
-                'Promedio' => $nota->promedio_calculado_final,
-                'PromedioAntes' => $nota->aplazado > 20 || $nota->aplazado < 0 ? $nota->promedio_calculado_final : ($nota->promedio_sustituido > 20 || $nota->promedio_sustituido < 0 ? $nota->promedio_final : $nota->promedio_sustituido),
-                'Aplazado' => $nota->aplazado > 20 || $nota->aplazado < 0 ? 'NP' : $nota->aplazado,
-                'EsAplazado' => $nota->aplazado > 20 || $nota->aplazado < 0 ? '0' : '1'
+            $codigo = $curso_programado->Semestre . '-' . sprintf('%09d', $curso_programado->CursoProgramado) . '-' . Carbon::now()->timestamp;
+            $acta = $curso_programado->acta;
+            $curso_programado->acta()->delete();
+            $curso_programado->acta()->create([
+                'aprobado' => '1',
+                'correcto' => '1',
+                'imprimir' => '1',
+                'semestre' => $acta->semestre,
+                'curso_programado_id' => $acta->curso_programado_id,
+                'usuario_aprueba' => user()->getId(),
+                'codigo' => $codigo
             ]);
-        }
+
+            $curso_programado->acta->detalles()->delete();
+            foreach (array_collapse($request->get('notas')) as $alumno) {
+                $alumno['promedio_final'] = $alumno['promedio_final'] === '' ? 21 : $alumno['promedio_final'];
+                $alumno['promedio_sustituido'] = isset($alumno['promedio_sustituido']) ? ($alumno['promedio_sustituido'] === '--' || $alumno['promedio_sustituido'] === '' ? 21 : $alumno['promedio_sustituido']) : 21;
+                $alumno['aplazado'] = isset($alumno['aplazado']) ? ($alumno['aplazado'] === '--' || $alumno['aplazado'] === '' ? 21 : $alumno['aplazado']) : 21;
+                $alumno['promedio_calculado_final'] = isset($alumno['promedio_calculado_final']) ? ($alumno['promedio_calculado_final'] === '--' || $alumno['promedio_calculado_final'] === '' ? 21 : $alumno['promedio_calculado_final']) : 21;
+
+                $curso_programado->acta->detalles()->create($alumno);
+            }
+
+            foreach ($curso_programado->acta->detalles as $nota) {
+                $rendimiento = $rendimientos->whereLoose('Alumno', $nota->alumno)->first();
+                $rendimiento->update([
+                    'Promedio' => $nota->promedio_calculado_final,
+                    'PromedioAntes' => $nota->aplazado > 20 || $nota->aplazado < 0 ? $nota->promedio_calculado_final : ($nota->promedio_sustituido > 20 || $nota->promedio_sustituido < 0 ? $nota->promedio_final : $nota->promedio_sustituido),
+                    'Aplazado' => $nota->aplazado > 20 || $nota->aplazado < 0 ? 'NP' : $nota->aplazado,
+                    'EsAplazado' => $nota->aplazado > 20 || $nota->aplazado < 0 ? '0' : '1'
+                ]);
+            }
 
 
-        $pdf = App::make('snappy.pdf.wrapper');
-        $pdf->setOption('enable-javascript', true);
-        //    sad$pdf->setOption('javascript-delay', 2000);
-        $pdf->setOption('no-stop-slow-scripts', true);
+            $pdf = App::make('snappy.pdf.wrapper');
+            $pdf->setOption('enable-javascript', true);
+            //    sad$pdf->setOption('javascript-delay', 2000);
+            $pdf->setOption('no-stop-slow-scripts', true);
 
-        $pdf->loadView('pages.nota.show2', compact('notas', 'curso', 'escuela', 'curso_programado', 'variables', 'trabajador'))->setPaper('a4')->setOrientation('landscape');
-        $pdf->save('res/actas/' . $codigo . '.pdf', true);
+            $pdf->loadView('pages.nota.show2', compact('notas', 'curso', 'escuela', 'curso_programado', 'variables', 'trabajador'))->setPaper('a4')->setOrientation('landscape');
+            $pdf->save('res/actas/' . $codigo . '.pdf', true);
+        });
 
         return response(['message' => 'Finalizado', 200]);
     }
