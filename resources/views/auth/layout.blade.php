@@ -32,7 +32,6 @@
         <div class="push"></div>
     </div>
 </div>
-    <script src="{{asset('js/plugins/sweetalert.js')}}"></script>
 <script>
     <?php if (!isset($_SERVER['HTTP_USER_AGENT']) || stripos($_SERVER['HTTP_USER_AGENT'], 'Speed Insights') === false): ?>
 
@@ -52,3 +51,4 @@
 </html>
 <link rel="stylesheet" href="{{asset('css/login_layout.css')}}">
 <link rel="stylesheet" href="{{asset('css/plugins/sweetalert.css')}}">
+<script src="{{asset('js/plugins/sweetalert.js')}}"></script>
