@@ -214,7 +214,7 @@ class ActaController extends Controller
             //$curso_programado->acta->detalles()->delete();
 
             $curso_programado->acta()->delete();
-            $curso_programado->acta()->create([
+          $acta =  $curso_programado->acta()->create([
                 'aprobado' => '1',
                 'correcto' => '1',
                 'imprimir' => '1',
@@ -230,10 +230,10 @@ class ActaController extends Controller
                 $alumno['aplazado'] = isset($alumno['aplazado']) ? ($alumno['aplazado'] === '--' || $alumno['aplazado'] === '' ? 21 : $alumno['aplazado']) : 21;
                 $alumno['promedio_calculado_final'] = isset($alumno['promedio_calculado_final']) ? ($alumno['promedio_calculado_final'] === '--' || $alumno['promedio_calculado_final'] === '' ? 21 : $alumno['promedio_calculado_final']) : 21;
 
-                $curso_programado->acta->detalles()->create($alumno);
+                $acta->detalles()->create($alumno);
             }
 
-            foreach ($curso_programado->acta->detalles as $nota) {
+            foreach ($acta->detalles as $nota) {
                 $rendimiento = $rendimientos->whereLoose('Alumno', $nota->alumno)->first();
                 $rendimiento->update([
                     'Promedio' => $nota->promedio_calculado_final,
