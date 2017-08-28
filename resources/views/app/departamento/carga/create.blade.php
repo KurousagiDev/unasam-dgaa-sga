@@ -394,7 +394,7 @@
                     $("#modal_modificar_grupo").niftyOverlay('show');
 
                     this.$http.patch('/api/departamento/{{$departamento->id}}/carga/' + grupo.CursoProgramadoGrupo, {
-                        tipo: 'T',
+                        tipo: 'P',
                         grupo: this.grupo,
                         curso: this.curso,
                         semestre: this.semestre
