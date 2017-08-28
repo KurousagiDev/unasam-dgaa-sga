@@ -53,7 +53,10 @@ class ActasController extends Controller
      */
     public function show($semestre)
     {
-        $cursos_programados = CursoProgramado::select(DB::raw('COUNT(*) as total, MAX(CursoProgramado) as maximo, MIN(CursoProgramado) as minimo'))->where('Semestre', $semestre)->where('Tipo', '!=', 'H')->first();
+        $cursos_programados = CursoProgramado::select(DB::raw('COUNT(*) as total, MAX(CursoProgramado) as maximo, MIN(CursoProgramado) as minimo'))
+            ->where('Semestre', $semestre)
+            //->where('Tipo', '!=', 'H')
+            ->first();
         $actas_transferidas = Acta::where('semestre', $semestre)->count();
         $actas_validadas = Acta::where('semestre', $semestre)->where('aprobado', 1)->count();
         $formulas = Formula::whereBetween('curso_programado_id', [$cursos_programados->minimo, $cursos_programados->maximo])

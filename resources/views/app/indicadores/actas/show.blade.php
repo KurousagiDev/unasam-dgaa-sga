@@ -16,7 +16,7 @@
 
                 </div>
                 <div class="pad-all text-center">
-                    <p class="text-semibold mar-no">Matrículas validadas</p>
+                    <p class="text-semibold mar-no">Preactas validadas</p>
 
                     <p class="text-2x">{{$indicadores->actas_validadas}} de {{$indicadores->actas_transferidas}}</p>
 
