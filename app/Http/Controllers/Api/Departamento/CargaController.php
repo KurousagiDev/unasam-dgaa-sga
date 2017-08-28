@@ -148,25 +148,37 @@ class CargaController extends Controller
      */
     public function update($departamento, $id, Request $request)
     {
-        $curso = CursoProgramado::findOrFail($id);
-        $datos = $request->get('seccion');
+        if ($request->get('tipo') == 'T') {
+            $curso = CursoProgramado::findOrFail($id);
+            $datos = $request->get('seccion');
 
-        $docente = Trabajador::find($request->get('seccion')['TrabajadorTeoria']);
-        $docente = $docente ? utf8_encode($docente->NombreCompleto) : '-- Sin asignacion --';
+            $docente = Trabajador::find($request->get('seccion')['TrabajadorTeoria']);
+            $docente = $docente ? utf8_encode($docente->NombreCompleto) : '-- Sin asignacion --';
 
-        $datos['Nombredocente'] = $docente;
-        $curso->update($datos);
+            $datos['Nombredocente'] = $docente;
+            $curso->update($datos);
 
-        $grupos = CursoProgramadoGrupo::where('Semestre', $curso->Semestre)->where('Curso', $curso->Curso)
-            ->where('Escuela', $curso->Escuela)->where('Curricula', $curso->Curricula)
-            ->where('Seccion', $curso->Seccion)
-            ->get();
-        $curso->grupos = $grupos;
-        $curso->nombre_docente = $docente;
+            $grupos = CursoProgramadoGrupo::where('Semestre', $curso->Semestre)->where('Curso', $curso->Curso)
+                ->where('Escuela', $curso->Escuela)->where('Curricula', $curso->Curricula)
+                ->where('Seccion', $curso->Seccion)
+                ->get();
+            $curso->grupos = $grupos;
+            $curso->nombre_docente = $docente;
 
-        return response([
-            'seccion' => $curso
-        ], 200);
+            return response([
+                'seccion' => $curso
+            ], 200);
+        }
+        if ($request->get('tipo') == 'P') {
+            $curso = CursoProgramadoGrupo::findOrFail($id);
+            $datos = $request->get('seccion');
+
+            $curso->update($datos);
+
+            return response([
+                'grupo' => $curso
+            ], 200);
+        }
     }
 
     /**

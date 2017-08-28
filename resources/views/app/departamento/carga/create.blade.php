@@ -390,6 +390,25 @@
                         $("#modificar_grupo_modal").modal('show');
                     });
                 },
+                actualizarGrupo: function (grupo) {
+                    $("#modal_modificar_grupo").niftyOverlay('show');
+
+                    this.$http.patch('/api/departamento/{{$departamento->id}}/carga/' + seccion.CursoProgramado, {
+                        tipo: 'T',
+                        grupo: this.grupo,
+                        curso: this.curso,
+                        semestre: this.semestre
+                    }).then(function (response) {
+                        this.grupo_modificar.Capacidad = response.data.grupo.Capacidad;
+                        this.grupo_modificar.Trabajador = response.data.grupo.Trabajador;
+                        this.grupo_modificar.Grupo = response.data.grupo.Grupo;
+                        $("#modificar_grupo_modal").modal('hide');
+                        $("#modal_modificar_grupo").niftyOverlay('hide');
+                    }).catch(function (response) {
+                        $("#modal_modificar_grupo").niftyOverlay('hide');
+                        swal('Error', 'No se pudo guardar', 'error');
+                    });
+                },
                 obtenerLongitud: function (curso) {
                     var cont = 0;
 
