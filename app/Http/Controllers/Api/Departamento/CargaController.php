@@ -150,7 +150,7 @@ class CargaController extends Controller
     {
         if ($request->get('tipo') == 'T') {
             $curso = CursoProgramado::findOrFail($id);
-            $datos = $request->get('seccion');
+            $datos = $request->get('grupo');
 
             $docente = Trabajador::find($request->get('seccion')['TrabajadorTeoria']);
             $docente = $docente ? utf8_encode($docente->NombreCompleto) : '-- Sin asignacion --';
