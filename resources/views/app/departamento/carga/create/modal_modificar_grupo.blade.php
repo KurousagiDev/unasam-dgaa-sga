@@ -54,7 +54,7 @@
                         <button type="button" class="btn btn-default" data-dismiss="modal">Cancelar</button>
 
                         <button type="button" class="btn btn-primary btn-labeled fa fa-save"
-                                v-on:click="actualizargrupo(grupo)">Guardar sección
+                                v-on:click="modificarGrupo(grupo)">Guardar grupo
                         </button>
                     </div>
                 </div>
