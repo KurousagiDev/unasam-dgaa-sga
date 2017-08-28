@@ -6,8 +6,7 @@
     <title>SGA UNASAM</title>
     <meta name="description" content="">
     <meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1, maximum-scale=1">
-    <link rel="stylesheet" href="{{asset('css/login_layout.css')}}">
-    <link rel="stylesheet" href="{{asset('css/plugins/sweetalert.css')}}">
+
 
 </head>
 <body>
@@ -51,3 +50,5 @@
 @yield('js')
 </body>
 </html>
+<link rel="stylesheet" href="{{asset('css/login_layout.css')}}">
+<link rel="stylesheet" href="{{asset('css/plugins/sweetalert.css')}}">
