@@ -393,7 +393,7 @@
                 actualizarGrupo: function (grupo) {
                     $("#modal_modificar_grupo").niftyOverlay('show');
 
-                    this.$http.patch('/api/departamento/{{$departamento->id}}/carga/' + seccion.CursoProgramado, {
+                    this.$http.patch('/api/departamento/{{$departamento->id}}/carga/' + grupo.CursoProgramadoGrupo, {
                         tipo: 'T',
                         grupo: this.grupo,
                         curso: this.curso,
