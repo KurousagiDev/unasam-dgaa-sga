@@ -14,12 +14,11 @@
     <div class="col-md-12">
         <div class="panel panel-primary panel-colorful-primary" id="app">
             <div class="panel-heading">
-                <h3 class="panel-title">Encuesta</h3>
+                <h3 class="panel-title">DIRECTIVA 2017-II</h3>
             </div>
             <div class="panel-body">
                 <div class="row">
-                    <h5>Por favor complete la encuesta, si ya lo hizo, active el botón "Declaro haber completado la
-                        encuesta al final de la página. Gracias</h5>
+                    <h5>Proyecto de directiva 2017-II. Por favor lea el documento y haga click en el botón "He leído y acepto tener conociemiento de los contenidos del proyecto de Directiva 005-2017" para continuar.</h5>
                 </div>
                 <form action="{{route('encuesta.store')}}" method="POST">
                     {{csrf_field()}}
