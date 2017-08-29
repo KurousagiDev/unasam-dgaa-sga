@@ -57,10 +57,11 @@ class CumplimientoSGAController extends Controller
      */
     public function show($semestre, Request $request)
     {
+        $cantidad = $this->asignarVariable('cantidad',50,$request);
         $trabajadores = Trabajador::conCarga($semestre)
             ->select('Trabajador.DepartamentoAcademico','Trabajador.Trabajador',
                 'Trabajador.Trabajador as codigo', 'Trabajador.NombreCompleto')
-            ->distinct()->get()->take(50);
+            ->distinct()->get()->take($cantidad);
         $fecha_fin = $this->asignarVariable('fecha_fin', Carbon::now(), $request);
         $trabajadores->map(function ($trabajador) use ($semestre, $fecha_fin) {
             $trabajador->NombreCompleto =utf8_encode($trabajador->NombreCompleto);
