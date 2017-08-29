@@ -84,7 +84,7 @@
                                 <tbody>
                                 <tr v-for="docente in docentes">
                                     <td>@{{ docente.codigo }}</td>
-                                    <td>@{{ docente.nombre_completo }}</td>
+                                    <td>@{{ docente.NombreCompleto }}</td>
                                     <td>@{{ docente.departamento.nombre }}</td>
                                     <td>@{{ docente.silabo.silabos }}/@{{ docente.silabo.total }}</td>
                                     <td>@{{ docente.silabo.formulas }}/@{{ docente.silabo.total }}</td>
