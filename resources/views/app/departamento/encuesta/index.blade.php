@@ -5,6 +5,7 @@
         <small>Semestre: {{$semestre}}</small>
     </h1>
 @endsection
+@section('pagetitle','Resultados de las encuestas - ' . $semestre . ' - ' . $departamento->nombre)
 {{--Contenido--}}
 @section('content')
     <div class="row">
