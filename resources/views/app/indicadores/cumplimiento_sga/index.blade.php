@@ -33,7 +33,14 @@
                                        placeholder="Fecha de fin" style="line-height: 1">
                             </div>
                         </div>
-                        <div class="col-md-3">
+                        <div class="col-md-1">
+                            <div class="form-group">
+                                <label for="cantidad" class="control-label">Cantidad: </label>
+                                <input type="text" class="form-control" id="cantidad" name="cantidad" v-model="cantidad"
+                                       placeholder="Cantidad">
+                            </div>
+                        </div>
+                        <div class="col-md-2">
                             <div class="form-group pull-right">
                                 <label class="control-label">&nbsp;</label><br>
                                 <button class="btn btn-primary btn-labeled fa fa-send"
@@ -137,6 +144,7 @@
             data: {
                 semestres: [],
                 semestre: '',
+                cantidad: 50,
                 departamento: 0,
                 fecha_inicio: '2017-04-24',
                 fecha_fin: '2017-08-08',
@@ -150,7 +158,8 @@
                 consultaCumplimiento: function () {
                     $("#panel_cumplimiento").niftyOverlay('show');
                     this.$http.get('/indicadores/cumplimiento_sga/' + this.semestre, {
-                        fecha_fin: this.fecha_fin
+                        fecha_fin: this.fecha_fin,
+                        cantidad: this.cantidad
                     }).then(function (response) {
                         this.docentes = response.data;
                         $("#panel_cumplimiento").niftyOverlay('hide');
