@@ -58,12 +58,13 @@ class CumplimientoSGAController extends Controller
     public function show($semestre, Request $request)
     {
         $trabajadores = Trabajador::conCarga($semestre)
-            ->select('Trabajador.DepartamentoAcademico','Trabajador.Trabajador', 'Trabajador.Trabajador as codigo', 'Trabajador.NombreCompleto as nombre_completo')
-            ->distinct()->get()->take(2);
+            ->select('Trabajador.DepartamentoAcademico','Trabajador.Trabajador',
+                'Trabajador.Trabajador as codigo', 'Trabajador.NombreCompleto as nombre_completo')
+            ->distinct()->get();
         $fecha_fin = $this->asignarVariable('fecha_fin', Carbon::now(), $request);
-
         $trabajadores->map(function ($trabajador) use ($semestre, $fecha_fin) {
-            $trabajador->nombre_completo = utf8_encode($trabajador->nombre_completo);
+            $trabajador->nombre_completo =utf8_encode($trabajador->nombre_completo);
+            $trabajador->NombreCompleto =utf8_encode($trabajador->NombreCompleto);
             $trabajador->departamento = $trabajador->departamento?$trabajador->departamento->nombre:'--No encontrado--';
             $trabajador->legajo = $trabajador->docente($semestre)->select('id')->where('created_at','<=',$fecha_fin)->first();
             $trabajador->actividad_semestral = $trabajador->actividad_semestral($semestre)->select('id')->where('created_at','<=',$fecha_fin)->first();
@@ -96,6 +97,7 @@ class CumplimientoSGAController extends Controller
             ]);
             return $trabajador;
         });
+
         return $trabajadores;
     }
 
