@@ -59,7 +59,7 @@ class CumplimientoSGAController extends Controller
     {
         $trabajadores = Trabajador::conCarga($semestre)
             ->select('Trabajador.DepartamentoAcademico','Trabajador.Trabajador', 'Trabajador.Trabajador as codigo', 'Trabajador.NombreCompleto as nombre_completo')
-            ->distinct()->get()->take(4);
+            ->distinct()->get()->take(2);
         $fecha_fin = $this->asignarVariable('fecha_fin', Carbon::now(), $request);
 
         $trabajadores->map(function ($trabajador) use ($semestre, $fecha_fin) {
