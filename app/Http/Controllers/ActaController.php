@@ -310,7 +310,9 @@ class ActaController extends Controller
      */
     public function destroy($id)
     {
-        //
+        if (user()->administrador()) {
+            Acta::findOrFail($id)->delete();
+        }
     }
 
 
