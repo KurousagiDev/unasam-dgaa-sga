@@ -22,12 +22,11 @@ Route::group(['middleware' => ['auth:admin,alumno']], function () {
 /**
  * Para directores de escuela
  */
-Route::group(['middleware' => ['web', 'director_escuela']], function () {
+Route::group(['middleware' => ['web', 'director_escuela','encuesta']], function () {
     Route::resource('escuela.malla', 'MallaController');
     Route::get('escuela/{escuela}/matricula/comparacion', 'ResumenMatriculaController@comparacion')->name('escuela.matricula.comparacion');
     //Route::get('escuela/{escuela}/matricula/proyeccion', 'ResumenMatriculaController@proyeccion')->name('escuela.matricula.proyeccion');
     //Route::post('escuela/{escuela}/matricula/proyeccion', 'ResumenMatriculaController@store')->name('escuela.matricula.proyeccion.store');
-    Route::resource('resolucion', 'ResolucionController');
     Route::get('escuela/{escuela}/riesgoacademico', 'ReporteDirectorEscuelaController@riesgoAcademico')->name('escuela.report.riesgoacademico');
     Route::get('mismodocente', 'ReporteDirectorEscuelaController@mismoDocente')->name('report.terceravez_mismodocente');
     Route::get('escuela/{escuela}/mismodocente/alternativas', 'ReporteDirectorEscuelaController@alternativasMismoDocente')->name('escuela.report.alternativas_mismodocente');
@@ -74,6 +73,13 @@ Route::group(['middleware' => ['web', 'auth:admin'], 'prefix' => 'nivelacion'], 
     Route::resource('departamento.carga', 'Nivelacion\Departamentos\CargaController');
     Route::resource('boletas', 'Nivelacion\BoletaController');
 
+});
+
+/**
+ * Secretarios de facultad
+ */
+Route::group(['middleware' => ['web', 'auth:admin']], function () {
+    Route::resource('resolucion', 'Web\Resolucion\ResolucionController');
 });
 
 /**

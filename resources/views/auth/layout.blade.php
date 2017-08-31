@@ -6,8 +6,7 @@
     <title>SGA UNASAM</title>
     <meta name="description" content="">
     <meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1, maximum-scale=1">
-    <link rel="stylesheet" href="{{asset('css/login_layout.css')}}">
-    <link rel="stylesheet" href="{{asset('css/plugins/sweetalert.css')}}">
+
 
 </head>
 <body>
@@ -17,7 +16,7 @@
     <div class="session-wrapper">
         <div class="session-carousel slide" data-ride="carousel" data-interval="3000">
             <div class="carousel-inner" role="listbox">
-                <div class="item active" style="background-image:url(/images/bg/bg-tamizaje.jpg);background-size:cover;background-repeat: no-repeat;background-position: 50% 50%;">
+                <div class="item active" style="background-image:url(/images/bg/bg-comunicado.png);background-size:cover;background-repeat: no-repeat;background-position: 50% 50%;">
                 </div>
            {{--}}     <div class="item" style="background-image:url(http://lorempixel.com/1200/800?2);background-size:cover;background-repeat: no-repeat;background-position: 50% 50%;">
                 </div>
@@ -33,7 +32,6 @@
         <div class="push"></div>
     </div>
 </div>
-    <script src="{{asset('js/plugins/sweetalert.js')}}"></script>
 <script>
     <?php if (!isset($_SERVER['HTTP_USER_AGENT']) || stripos($_SERVER['HTTP_USER_AGENT'], 'Speed Insights') === false): ?>
 
@@ -51,3 +49,6 @@
 @yield('js')
 </body>
 </html>
+<link rel="stylesheet" href="{{asset('css/login_layout.css')}}">
+<link rel="stylesheet" href="{{asset('css/plugins/sweetalert.css')}}">
+<script src="{{asset('js/plugins/sweetalert.js')}}"></script>

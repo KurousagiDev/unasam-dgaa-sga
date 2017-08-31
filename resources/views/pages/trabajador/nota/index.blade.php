@@ -78,6 +78,13 @@
                                    v-if="curso.tiene_acta !=2">
                                     VALIDACIÓN DE ACTAS
                                 </a>
+                                @if(user()->administrador())
+                                    <a :href="'/actas/' + curso.curso_programado_id + '/edit'" target="_blank"
+                                       class="btn btn-success btn-labeled fa fa-check"
+                                       v-if="curso.tiene_acta ==2">
+                                        REVALIDACIÓN DE ACTAS - ADMINISTRADORES
+                                    </a>
+                                @endif
                                 <hr>
                                 <div class="form-group">
                                     <p class="text-bold">

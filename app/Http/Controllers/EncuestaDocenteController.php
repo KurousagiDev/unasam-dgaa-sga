@@ -19,6 +19,9 @@ class EncuestaDocenteController extends Controller
         if(guard() == 'alumno'){
             return view('pages.encuesta_alumno');
         }
+        if(guard() == 'admin'){
+            return view('pages.encuesta_admin');
+        }
         return view('pages.encuesta');
     }
 

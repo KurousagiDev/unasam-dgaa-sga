@@ -5,6 +5,7 @@
         <small>Semestre: {{$semestre}}</small>
     </h1>
 @endsection
+@section('pagetitle','Resultados de las encuestas - ' . $semestre . ' - ' . $departamento->nombre)
 {{--Contenido--}}
 @section('content')
     <div class="row">
@@ -66,7 +67,7 @@
             <div class="col-md-8 col-xs-12">
                 <div class="panel">
                     <div class="panel-body">
-                        <table class="table table-compact">
+                        <table class="table table-compact" id="tabla_encuesta">
                             <thead>
                             <tr>
                                 <th>N°</th>
@@ -88,7 +89,6 @@
                                             <a href="/trabajador/{{$docente->docente}}/encuesta/{{$semestre}}">
                                                 {{utf8_encode($docente->nombredocente)}}
                                             </a>
-                                            {{utf8_encode($docente->nombredocente)}}
                                         @else
                                             {{utf8_encode($docente->nombredocente)}}
                                         @endif
@@ -124,5 +124,11 @@
     <script src="{{asset('js/plugins/echarts/dist/echarts-all-english-v2.js')}}"></script>
     <script>
         $('#encuesta_academica_index').attr('class', 'active');
+        @if($docentes->count() > 0)
+                    $(document).ready(function () {
+            $("#tabla_encuesta").DataTable();
+        });
+
+        @endif
     </script>
 @endsection

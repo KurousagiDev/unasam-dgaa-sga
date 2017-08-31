@@ -35,8 +35,8 @@ class ReporteDocenteController extends Controller
 
     public function encuestaIndex(Trabajador $trabajador, Semestre $semestre)
     {
-        $cursos = DB::connection('sqlsrv')->select('spIT_CAEncuestaReporte ?,?,?,?,?,?,?,?,?,?,?,?,?', [
-            $semestre->Semestre, '01', '20', '', '', '', $trabajador->Trabajador, '', '', '', '', 'A', 'Y'
+            $cursos = DB::connection('sqlsrv')->select('spIT_CAEncuestaReporte ?,?,?,?,?,?,?,?,?,?,?,?,?', [
+                $semestre->Semestre, '01', '20', '', '', '', $trabajador->Trabajador, '', '', '', '', 'A', 'Y'
         ]);
         array_map(function($curso){
             return $curso->nombrecurso = utf8_encode($curso->nombrecurso);
