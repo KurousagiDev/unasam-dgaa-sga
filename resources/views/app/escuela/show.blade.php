@@ -115,7 +115,7 @@
                 </div>
             </div>
         </div>
-        @include('home.widgets._widget_mainlink_small', ['size' => 4, 'bg' => 'pink', 'icon' => 'fa-file', 'desc' => 'Proyecto de Directiva 2017-II', 'a' => '/encuesta'])
+        @include('home.widgets._widget_mainlink_small', ['size' => 4, 'bg' => 'pink', 'icon' => 'fa-file', 'text'=>'','desc' => 'Proyecto de Directiva 2017-II', 'a' => '/encuesta'])
     </div>
 @endsection
 
