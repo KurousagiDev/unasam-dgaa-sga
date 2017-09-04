@@ -32,10 +32,10 @@
                             </h4>
                             <hr>
                             <p class=text-right>
-                                DBU / USYP
+                               OGE / VICERRECTORADO ACADÉMICO
                             </p>
                             <hr>
-                            <a href="/reforzamiento/2017-1/horario/1" class="btn btn-primary btn-block">Ver horarios y más detalles</a>
+                            <!--a href="/reforzamiento/2017-1/horario/1" class="btn btn-primary btn-block">Ver horarios y más detalles</a-->
                         </div>
                     </div>
                     @include('app.alumno._show.cursos', ['alumno' => $alumno])
