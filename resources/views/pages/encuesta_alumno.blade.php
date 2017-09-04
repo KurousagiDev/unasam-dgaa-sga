@@ -25,8 +25,8 @@
                 <form action="{{route('encuesta.store')}}" method="POST">
                     {{csrf_field()}}
                     <div class="col-md-12">
-                        <h3> SE COMUNICA A TODOS LOS ESTUDIANTES QUE LA PREMÁTRICULA SE REALIZARÁ A PARTIR DEL DÍA 07 DE
-                            SETIEMBRE HASTA EL DÍA 09 DEL MISMO.
+                        <h3> SE COMUNICA A TODOS LOS ESTUDIANTES QUE LA PREMÁTRICULA SE REALIZARÁ <strong>A PARTIR DEL DÍA 07 DE
+                            SETIEMBRE HASTA EL DÍA 09 DEL MISMO.</strong>
                             ESTE PROCESO ES OBLIGATORIO Y NECESARIO PARA LA MATRÍCULA.</h3>
 
                         <h4 class="text-thin">
