@@ -18,22 +18,28 @@
             </div>
             <div class="panel-body">
                 <div class="row">
-                    <h5>Por favor complete la encuesta, si ya lo hizo, active el botón "Declaro haber completado la
-                        encuesta al final de la página. Gracias</h5>
+                    <h2>SOBRE LA PREMATRÍCULA – 2017-II</h2>
                 </div>
                 <form action="{{route('encuesta.store')}}" method="POST">
                     {{csrf_field()}}
                     <div class="col-md-12">
-                        {{----}}
+                        <h3> SE COMUNICA A TODOS LOS ESTUDIANTES QUE LA PREMÁTRICULA SE REALIZARÁ A PARTIR DEL DÍA 07 DE
+                            SETIEMBRE HASTA EL DÍA 09 DEL MISMO.
+                            ESTE PROCESO ES OBLIGATORIO Y NECESARIO PARA LA MATRÍCULA.</h3>
+
+                        <h4>
+                            Por favor hacer click sobre el siguiente botón para continuar.
+                        </h4>
+                        {{--
                         <iframe src="https://docs.google.com/forms/d/e/1FAIpQLScOUaUH5Vk8PpNXg1hFQsjc0Ed5cVheKoZUvDgugZfVOghSYQ/viewform?embedded=true"
                                 width="100%" height="550" frameborder="0" marginheight="0" marginwidth="0">Loading...
-                        </iframe>
+                        </iframe>--}}
                     </div>
                     <div class="col-md-12">
                         <div class="form-group">
                             <button type="submit"
                                     class="btn btn-hover-primary btn-default btn-lg btn-labeled fa fa-save">
-                                Declaro haber completado la encuesta.
+                                Acepto haber leído este aviso.
                             </button>
                         </div>
                     </div>
