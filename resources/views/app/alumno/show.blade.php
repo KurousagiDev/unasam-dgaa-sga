@@ -35,7 +35,7 @@
                                OGE / VICERRECTORADO ACADÉMICO
                             </p>
                             <hr>
-                            <a href="/reforzamiento/2017-1/horario/1" class="btn btn-primary btn-block">Acepto haber leído el comu</a>
+                            {{--}}<a href="/reforzamiento/2017-1/horario/1" class="btn btn-primary btn-block">Acepto haber leído el comu</a>--}}
                         </div>
                     </div>
                     @include('app.alumno._show.cursos', ['alumno' => $alumno])

@@ -14,12 +14,14 @@
     <div class="col-md-12">
         <div class="panel panel-primary panel-colorful-primary" id="app">
             <div class="panel-heading">
-                <h3 class="panel-title">Encuesta</h3>
+                <h3 class="panel-title">COMUNICADO  IMPORTANTE</h3>
             </div>
+
             <div class="panel-body">
                 <div class="row">
                     <h2>SOBRE LA PREMATRÍCULA – 2017-II</h2>
                 </div>
+                <hr>
                 <form action="{{route('encuesta.store')}}" method="POST">
                     {{csrf_field()}}
                     <div class="col-md-12">
@@ -27,7 +29,7 @@
                             SETIEMBRE HASTA EL DÍA 09 DEL MISMO.
                             ESTE PROCESO ES OBLIGATORIO Y NECESARIO PARA LA MATRÍCULA.</h3>
 
-                        <h4>
+                        <h4 class="text-thin">
                             Por favor hacer click sobre el siguiente botón para continuar.
                         </h4>
                         {{--
