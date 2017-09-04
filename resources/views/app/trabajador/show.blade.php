@@ -13,6 +13,26 @@
             <div class="col-md-4">
                 @include('app.trabajador/_show/procesos', ['trabajador' => $trabajador])
             </div>
+            <div class="col-md-6">
+                <div class="panel">
+                    <div class="panel-body">
+                        <h2 class="text-main">DIRECTIVA DE SUBSANACION DE INGRESO DE NOTAS – 2017-I <br>
+                        </h2>
+                        <hr>
+                        <h4>
+                            SE COMUNICA A TODOS LOS DOCENTES CON CARGA ACADÉMICA EN EL SEMESTRE 2017-I, QUE LA DIRECTIVA PARA SUBSANACIÓN DE INGRESO DE NOTAS E IMPRESIÓN DE ACTAS
+                            DE NOTAS FINALES FUERA DE FECHA SEGUN CALENDARIO ACADEMICO, QUE NORMA EL INGRESO Y VALIDACIÓN DE NOTAS, IMPRESIÓN, ARCHIVO Y CUSTODIA DE ACTAS FINALES
+                            ESTA DISPONIBLE EN EL SIGUIENTE VÍNCULO.
+                        </h4>
+                        <hr>
+                        <p class=text-right>
+                            OGE / VICERRECTORADO ACADÉMICO
+                        </p>
+                        <hr>
+                        <a href="/res/DirectivaNotas.pdf" class="btn btn-primary btn-block">Ver directiva de subsanación</a>
+                    </div>
+                </div>
+            </div>
             <div class="col-md-6 col-xs-12">
                 <div class="panel panel-bordered-primary">
                     <div class="panel-heading">
