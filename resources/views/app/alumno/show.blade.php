@@ -21,7 +21,7 @@
                     @include('app.alumno._show.estado', ['alumno' => $alumno])
                     --}}
                     {{--Cursos matrículados--}}
-                    <div class="panel">
+                    <div class="panel panel-colorful-info">
                         <div class="panel-body">
                             <h2 class="text-main">PREMATRÍCULA – 2017-II <br>
                             </h2>
