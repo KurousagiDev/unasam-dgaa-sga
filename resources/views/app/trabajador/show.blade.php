@@ -14,8 +14,8 @@
                 @include('app.trabajador/_show/procesos', ['trabajador' => $trabajador])
             </div>
             <div class="col-md-6">
-                <div class="panel panel-colorful-info">
-                    <div class="panel-body">
+                <div class="panel panel-colorful panel-info">
+                    <div class="panel-body text-light">
                         <h2 class="text-main">RESOLUCIÓN RECTORAL N° 826 - 2017 - UNASAM <br>
                         </h2>
                         <hr>
@@ -29,7 +29,7 @@
                             OGE / VICERRECTORADO ACADÉMICO
                         </p>
                         <hr>
-                        <a href="/res/DirectivaNotas.pdf" class="btn btn-primary btn-block">Ver directiva de
+                        <a href="/res/DirectivaNotas.pdf" class="btn btn-default btn-block">Ver directiva de
                             subsanación</a>
                     </div>
                 </div>
