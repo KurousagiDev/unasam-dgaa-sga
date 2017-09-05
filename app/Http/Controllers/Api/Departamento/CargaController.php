@@ -174,7 +174,10 @@ class CargaController extends Controller
             $datos = $request->get('grupo');
 
             $curso->update($datos);
+            $docente = Trabajador::find($request->get('grupo')['Trabajador']);
+            $docente = $docente ? utf8_encode($docente->NombreCompleto) : '-- Sin asignacion --';
 
+            $curso->Nombredocente = $docente;
             return response([
                 'grupo' => $curso
             ], 200);

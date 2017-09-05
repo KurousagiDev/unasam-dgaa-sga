@@ -93,7 +93,7 @@
                                                 <a href="#"
                                                    @click.prevent="modificarSeccion(seccion, curso.secciones)">(@{{ seccion.Seccion }}
                                                     )
-                                                    - @{{ seccion.nombre_docente }} </a>
+                                                    - @{{ seccion.nombre_docente }} - (@{{ seccion.Matriculado }}) </a>
                                             </td>
                                             <td>
                                                 <a href="#"
@@ -186,6 +186,7 @@
         @include('app.departamento.carga.create.modal_modificar_seccion')
         @include('app.departamento.carga.create.modal_agregar_grupo')
         @include('app.departamento.carga.create.modal_modificar_grupo')
+        @include('app.departamento.carga.create.modal_integrar_seccion')
 
     </div>
 
@@ -234,13 +235,15 @@
                     Grupo: 1,
                     Capacidad: 40
                 },
-                semestre: '{{$semestre}}'
+                semestre: '{{$semestre}}',
+                escuela_integrar: 25
             },
             ready: function () {
                 $.niftyNav('collapse');
                 $("#panel_carga").niftyOverlay();
                 $("#modal_agregar_seccion").niftyOverlay();
                 $("#modal_modificar_seccion").niftyOverlay();
+                $("#modal_modificar_grupo").niftyOverlay();
 
                 this.fetchData();
             },
@@ -402,12 +405,15 @@
                         this.grupo_modificar.Capacidad = response.data.grupo.Capacidad;
                         this.grupo_modificar.Trabajador = response.data.grupo.Trabajador;
                         this.grupo_modificar.Grupo = response.data.grupo.Grupo;
+                        this.grupo_modificar.Nombredocente = response.data.grupo.Nombredocente;
                         $("#modificar_grupo_modal").modal('hide');
                         $("#modal_modificar_grupo").niftyOverlay('hide');
                     }).catch(function (response) {
                         $("#modal_modificar_grupo").niftyOverlay('hide');
                         swal('Error', 'No se pudo guardar', 'error');
                     });
+                }, integrarSeccion: function (seccion) {
+                    $("#modal_integrar_seccion").modal('show');
                 },
                 obtenerLongitud: function (curso) {
                     var cont = 0;
