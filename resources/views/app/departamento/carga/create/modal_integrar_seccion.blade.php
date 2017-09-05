@@ -1,5 +1,6 @@
 <div class="modal fade" tabindex="-1" id="modal_integrar_seccion" role="dialog">
-    <div class="modal-dialog modal-lg" role="document" id="modal_modificar_seccion" data-target="#modal_modificar_seccion">
+    <div class="modal-dialog modal-lg" role="document" id="modal_modificar_seccion"
+         data-target="#modal_modificar_seccion">
         <div class="modal-content">
             <div class="modal-header">
                 <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span
@@ -15,15 +16,48 @@
                 <div class="row">
                     <div class="col-md-12">
                         <table class="table table-bordered">
-                            <thead>
                             <tr>
-                                <th>Escuela</th>
+                                <td colspan="8" class="bold" style="text-align: right">Total Padre</td>
+                                <td>@{{integrados.total_padre}}</td>
+                                <td></td>
+                            </tr>
+                            <tr>
+                                <th>Cur</th>
                                 <th>Curso</th>
                                 <th>Nombre</th>
-                                <th>Matriculados</th>
-                                <th></th>
+                                <th>Sec</th>
+                                <th>Escuela</th>
+                                <th>Ht</th>
+                                <th>Hp</th>
+                                <th>Cre</th>
+                                <th>Tot</th>
+                                <th>-</th>
                             </tr>
-                            </thead>
+
+                            <tr v-for="curso in integrados.cursos">
+
+                                <td>@{{curso.curriculai}}</td>
+                                <td>@{{curso.cursoi}}</td>
+                                <td>@{{curso.nombrei}}</td>
+                                <td>@{{curso.seccioni}}</td>
+                                <td>@{{curso.descripcion}}</td>
+                                <td>@{{curso.numeroCreditosi}}</td>
+                                <td>@{{curso.horasTeoriai}}</td>
+                                <td>@{{curso.horasPracticai}}</td>
+                                <td>@{{curso.totalhijo}}</td>
+                                <td style="width:2px">
+                                    <button type="submit"
+                                            value="@{{curso.cursointegrado.'@@'.$escuelaCombo}}"
+                                            name="btnEliminarIntegracion"
+                                            class="btn btnNoMargin btn-eliminar"><i class="icon-trash"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td colspan="8" class="bold" style="text-align: right">Total</td>
+                                <td>@{{ 'TOTAL' }}</td>
+                                <td></td>
+                            </tr>
                         </table>
                     </div>
                 </div>

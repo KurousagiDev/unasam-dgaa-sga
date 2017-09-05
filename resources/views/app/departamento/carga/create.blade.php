@@ -93,7 +93,7 @@
                                                 <a href="#"
                                                    @click.prevent="modificarSeccion(seccion, curso.secciones)">(@{{ seccion.Seccion }}
                                                     )
-                                                    - @{{ seccion.nombre_docente }} - (@{{ seccion.Matriculado }}) </a>
+                                                    - @{{ seccion.nombre_docente }} - (@{{ seccion.Matriculado }}) -  [@{{ seccion.Tipo }}]</a>
                                             </td>
                                             <td>
                                                 <a href="#"
@@ -236,7 +236,11 @@
                     Capacidad: 40
                 },
                 semestre: '{{$semestre}}',
-                escuela_integrar: 25
+                escuela_integrar: 25,
+                integrados: {
+                    cursos: [],
+                    total_padre: {}
+                }
             },
             ready: function () {
                 $.niftyNav('collapse');
@@ -413,7 +417,13 @@
                         swal('Error', 'No se pudo guardar', 'error');
                     });
                 }, integrarSeccion: function (seccion) {
-                    $("#modal_integrar_seccion").modal('show');
+                    this.$http.get('/api/departamento/{{$departamento->id}}/integrados/' + seccion.CursoProgramado, {
+                        tipo: 'T'
+                    }).then(function (response) {
+                        this.integrados.cursos = response.data.integrados;
+                        this.integrados.total_padre = response.data.total_padre;
+                        $("#modal_integrar_seccion").modal('show');
+                    });
                 },
                 obtenerLongitud: function (curso) {
                     var cont = 0;
