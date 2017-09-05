@@ -98,6 +98,16 @@ class User extends Authenticatable
     }
 
     /**
+     * Comprueba si el usuario es secretario de facultad
+     *
+     * @return mixed
+     */
+    public function esSecretarioFacultad()
+    {
+        return $this->roles->contains('codigo', 'FAC');
+    }
+
+    /**
      * Comprueba si el usuario es director de departamento
      *
      * @return mixed

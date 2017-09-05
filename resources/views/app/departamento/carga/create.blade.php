@@ -93,7 +93,7 @@
                                                 <a href="#"
                                                    @click.prevent="modificarSeccion(seccion, curso.secciones)">(@{{ seccion.Seccion }}
                                                     )
-                                                    - @{{ seccion.nombre_docente }} </a>
+                                                    - @{{ seccion.nombre_docente }} - (0)</a>
                                             </td>
                                             <td>
                                                 <a href="#"
@@ -186,6 +186,7 @@
         @include('app.departamento.carga.create.modal_modificar_seccion')
         @include('app.departamento.carga.create.modal_agregar_grupo')
         @include('app.departamento.carga.create.modal_modificar_grupo')
+        @include('app.departamento.carga.create.modal_integrar_seccion')
 
     </div>
 
@@ -234,7 +235,8 @@
                     Grupo: 1,
                     Capacidad: 40
                 },
-                semestre: '{{$semestre}}'
+                semestre: '{{$semestre}}',
+                escuela_integrar: 25
             },
             ready: function () {
                 $.niftyNav('collapse');
@@ -381,6 +383,8 @@
                         this.grupos = response.data.grupos;
                         $("#modificar_grupo_modal").modal('show');
                     });
+                }, integrarSeccion: function (seccion) {
+                    $("#modal_integrar_seccion").modal('show');
                 },
                 obtenerLongitud: function (curso) {
                     var cont = 0;
