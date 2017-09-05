@@ -234,9 +234,9 @@
                     }
                 },
                 menorSustituible: function (sustitutorio, sustituibles) {
-                    var menor = _.minBy(sustituibles, 'valor');
+                    //var menor = _.minBy(sustituibles, 'valor');
 
-                    return sustitutorio == menor;
+                  //  return sustitutorio == menor;
                 },
                 submit: function () {
                     console.log('asdas');

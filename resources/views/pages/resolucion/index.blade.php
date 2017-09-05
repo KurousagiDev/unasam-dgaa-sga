@@ -16,11 +16,13 @@
                 </div>
                 <div class="row">
                     <div class="col-md-4">
-                        <div class="form-group">
-                            <label for="motivo" class="control-label">Motivo</label>
-                            <input type="text" class="form-control" id="motivo" name="motivo" v-model="motivo"
-                                   placeholder="Motivo">
-                        </div>
+                        <label for="motivo" class="control-label">Motivo</label>
+
+                        <select name="motivo" id="motivo" class="form-control">
+                            <option value="reincorporacion">Reincorporación</option>
+                            <option value="reserva">Reserva</option>
+                            <option value="reincorporacion">Retiro</option>
+                        </select>
                     </div>
                     <div class="col-md-4">
                         <div class="form-group">
@@ -36,19 +38,12 @@
                                    v-model="fecha_resolucion" placeholder="Fecha resolucion">
                         </div>
                     </div>
-                    <div class="col-md-4">
-                        <label for="motivo" class="control-label">Motivo</label>
 
-                        <select name="motivo" id="motivo" class="form-control">
-                            <option value="reincorporacion">Reincorporación</option>
-                            <option value="reserva">Reserva</option>
-                            <option value="reincorporacion">Retiro</option>
-                        </select>
-                    </div>
                     <div class="col-md-8">
                         <label for="involucrados" class="control-label">Involucrados</label>
-                        <textarea name="involucrados" class="form-control" id="involucrados" cols="30"
-                                  rows="10"></textarea>
+                        <select name="involucrados" id="involucrados" class="form-control select2" multiple>
+
+                        </select>
                     </div>
                 </div>
                 <div class="row">

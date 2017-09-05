@@ -72,7 +72,7 @@
                                 </a>
                                 <a :href="'/sustitorio/' + curso.curso_programado_id + '/edit'" target="_blank"
                                    class="btn btn-primary btn-labeled fa fa-external-link"
-                                   v-if="curso.tiene_acta == 1">
+                                   v-if="curso.tiene_acta != 2">
                                     Sustiturios y aplazados
                                 </a>
                                 <br>

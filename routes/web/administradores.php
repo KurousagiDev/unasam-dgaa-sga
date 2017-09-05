@@ -12,5 +12,6 @@ Route::group(['middleware' => ['administrador']], function () {
 
 Route::group(['prefix' => 'indicadores'], function () {
     Route::resource('actas', 'Web\Indicadores\ActasController');
+    Route::resource('cumplimiento_sga', 'Web\Indicadores\CumplimientoSGAController');
 });
 
