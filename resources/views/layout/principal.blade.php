@@ -34,7 +34,7 @@
             color: #ee4a47;
         }
 
-        .btn-hover-primary {
+        .btn-bordered-primary {
             background-color: #fff;
             border-color: #42a5f5 !important;
             color: #38a0f4;

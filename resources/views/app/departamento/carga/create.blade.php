@@ -93,7 +93,7 @@
                                                 <a href="#"
                                                    @click.prevent="modificarSeccion(seccion, curso.secciones)">(@{{ seccion.Seccion }}
                                                     )
-                                                    - @{{ seccion.nombre_docente }} - (@{{ seccion.Matriculado }}) -  [@{{ seccion.Tipo }}]</a>
+                                                    - @{{ seccion.nombre_docente }} - (@{{ seccion.Matriculado }}) -  [@{{ seccion.tipo }}]</a>
                                             </td>
                                             <td>
                                                 <a href="#"

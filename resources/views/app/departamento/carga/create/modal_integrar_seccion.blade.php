@@ -15,7 +15,7 @@
                 </div>
                 <div class="row">
                     <div class="col-md-12">
-                        <table class="table table-bordered" style="font-size: 11px">
+                        <table class="table table-bordered table-condensed" style="font-size: 11px">
                             <thead>
                             <tr>
                                 <td colspan="8" class="bold" style="text-align: right">Total Padre</td>
@@ -51,7 +51,7 @@
                                     <button type="submit"
                                             value="@{{curso.cursointegrado+'@@'+escuela_integrar}}"
                                             name="btnEliminarIntegracion"
-                                            class="btn btn-hover-danger"><i class="fa fa-remove"></i>
+                                            class="btn btn-hover-danger btn-xs"><i class="fa fa-remove"></i>
                                     </button>
                                 </td>
                             </tr>
@@ -66,6 +66,11 @@
                 </div>
                 <hr>
                 <div class="row">
+                    <div class="col-md-12">
+<h4>Cursos para integrar:</h4>
+                    </div>
+                </div>
+                <div class="row">
                     <div class="col-md-6">
                         <div class="form-group">
                             <label for="escuela">Escuela: </label>
@@ -79,7 +84,7 @@
                     </div>
                     <div class="col-md-3">
                         <label>&nbsp;</label><br>
-                        <button class="btn btn-labeled btn-hover-primary fa fa-send">Seleccionar</button>
+                        <button class="btn btn-labeled btn-primary fa fa-send">Seleccionar</button>
                     </div>
                 </div>
                 <div class="row">
