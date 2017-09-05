@@ -159,7 +159,7 @@ class ActaController extends Controller
 
         $curso_programado = CursoProgramado::findOrFail($curso);
         if (guard() == 'docente') {
-            // return ['message'=> 'Validación finalizada'];
+             return ['message'=> 'Validación finalizada'];
             if ($curso_programado->TrabajadorTeoria != user()->getId()) {
                 return response('No puede acceder', 403);
             }
@@ -217,7 +217,7 @@ class ActaController extends Controller
           $acta =  $curso_programado->acta()->create([
                 'aprobado' => '1',
                 'correcto' => '1',
-                'imprimir' => '1',
+                'imprimir' => '0',
                 'semestre' => $curso_programado->Semestre,
                 'curso_programado_id' => $curso_programado->CursoProgramado,
                 'usuario_aprueba' => user()->getId(),
@@ -239,7 +239,8 @@ class ActaController extends Controller
                     'Promedio' => $nota->promedio_calculado_final,
                     'PromedioAntes' => $nota->aplazado > 20 || $nota->aplazado < 0 ? $nota->promedio_calculado_final : ($nota->promedio_sustituido > 20 || $nota->promedio_sustituido < 0 ? $nota->promedio_final : $nota->promedio_sustituido),
                     'Aplazado' => $nota->aplazado > 20 || $nota->aplazado < 0 ? 'NP' : $nota->aplazado,
-                    'EsAplazado' => $nota->aplazado > 20 || $nota->aplazado < 0 ? '0' : '1'
+                    'EsAplazado' => $nota->aplazado > 20 || $nota->aplazado < 0 ? '0' : '1',
+                    'Observaciones' => 'Validado fuera de fecha'
                 ]);
             }
 
