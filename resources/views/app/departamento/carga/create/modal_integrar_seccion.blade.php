@@ -15,7 +15,8 @@
                 </div>
                 <div class="row">
                     <div class="col-md-12">
-                        <table class="table table-bordered">
+                        <table class="table table-bordered" style="font-size: 11px">
+                            <thead>
                             <tr>
                                 <td colspan="8" class="bold" style="text-align: right">Total Padre</td>
                                 <td>@{{integrados.total_padre}}</td>
@@ -33,7 +34,8 @@
                                 <th>Tot</th>
                                 <th>-</th>
                             </tr>
-
+                            </thead>
+                            <tbody>
                             <tr v-for="curso in integrados.cursos">
 
                                 <td>@{{curso.curriculai}}</td>
@@ -47,9 +49,9 @@
                                 <td>@{{curso.totalhijo}}</td>
                                 <td style="width:2px">
                                     <button type="submit"
-                                            value="@{{curso.cursointegrado.'@@'.$escuelaCombo}}"
+                                            value="@{{curso.cursointegrado+'@@'+escuela_integrar}}"
                                             name="btnEliminarIntegracion"
-                                            class="btn btnNoMargin btn-eliminar"><i class="icon-trash"></i>
+                                            class="btn btn-hover-danger"><i class="fa fa-remove"></i>
                                     </button>
                                 </td>
                             </tr>
@@ -58,6 +60,7 @@
                                 <td>@{{ 'TOTAL' }}</td>
                                 <td></td>
                             </tr>
+                            </tbody>
                         </table>
                     </div>
                 </div>
@@ -73,6 +76,10 @@
                                 @endforeach
                             </select>
                         </div>
+                    </div>
+                    <div class="col-md-3">
+                        <label>&nbsp;</label><br>
+                        <button class="btn btn-labeled btn-hover-primary fa fa-send">Seleccionar</button>
                     </div>
                 </div>
                 <div class="row">
