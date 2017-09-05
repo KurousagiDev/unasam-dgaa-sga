@@ -119,6 +119,7 @@
     </a>
     <ul class="collapse">
         @include('layout.sidebar._sidebar_item', ['id' => 'semestre_index', 'url' => route('semestres.index'), 'text' => 'Apertura de semestre', 'is_title' => false])
+        @include('layout.sidebar._sidebar_item', ['id' => 'actas_create', 'url' => route('actas.create'), 'text' => 'Validación de preactas', 'is_title' => false])
     </ul>
 </li>
 <li>

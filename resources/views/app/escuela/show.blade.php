@@ -41,9 +41,9 @@
 
                     <!--Placeholder-->
                     <div id="grafico_matriculas_validadas"
-                         data-percent="{{round(100*$escuela->matriculas_validadas / $escuela->matriculas_totales>0?$escuela->matriculas_totales:1,2)}}"
+                         data-percent="{{round(100*$escuela->matriculas_validadas / ($escuela->matriculas_totales>0?$escuela->matriculas_totales:1),2)}}"
                          class="pie-title-center">
-                        <span class="pie-value">{{round(100*$escuela->matriculas_validadas / $escuela->matriculas_totales>0?$escuela->matriculas_totales:1,2)}}
+                        <span class="pie-value">{{round(100*$escuela->matriculas_validadas / ($escuela->matriculas_totales>0?$escuela->matriculas_totales:1),2)}}
                             %</span>
                     </div>
 
@@ -115,6 +115,7 @@
                 </div>
             </div>
         </div>
+        @include('home.widgets._widget_mainlink_small', ['size' => 4, 'bg' => 'pink', 'icon' => 'fa-file', 'text'=>'Directiva 2017-II','desc' => 'Proyecto de Directiva de implementación del semestre académico 2017-II', 'a' => '/encuesta'])
     </div>
 @endsection
 

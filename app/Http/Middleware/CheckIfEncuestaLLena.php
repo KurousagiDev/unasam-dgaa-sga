@@ -54,14 +54,14 @@ SUM(CASE WHEN C.TipoCurso ='E' THEN C.NumeroCreditos END) AS 'electivos' FROM Cu
             }
             */
             $alumno = Alumno::where('alumno', user()->getId())->first();
-
+/*
             if (in_array($alumno->Escuela, ['25', '03', '09', '08'])) {
                 if (Respuesta::where('alumno_id', $alumno->id)->count() == 0) {
                     return redirect(route('alumno.sondeo.create', $alumno));
                 }
 
             }
-
+*/
                 if (Encuesta::where('user', user()->id)->get()->isEmpty()) {
                     return redirect(route('encuesta.index'));
                 }

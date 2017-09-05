@@ -67,13 +67,17 @@
                         </thead>
                         <tbody>
                         <tr v-for="curso in cursos">
-                            <td>@{{curso.CursoProgramado}}</td>
+                            <td>
+                                <a :href="'/nota/'+curso.CursoProgramado+'/edit'"
+                                   target="_blank">@{{curso.CursoProgramado}}</a>
+                            </td>
                             <td>@{{curso.nombre_escuela}}</td>
                             <td>@{{curso.curricula}}</td>
                             <td>@{{curso.curso}}</td>
                             <td>@{{curso.ciclo}}</td>
                             <td>
-                                <a :href="'/trabajador/'+curso.TrabajadorTeoria+'/nota'" target="_blank">@{{curso.nombre}}</a>
+                                <a :href="'/trabajador/'+curso.TrabajadorTeoria+'/nota'"
+                                   target="_blank">@{{curso.nombre}}</a>
                             </td>
                             <td>
                                 <span class="label label-success" v-if="curso.acta">Transferido</span>

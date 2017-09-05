@@ -84,6 +84,11 @@
                                        v-if="curso.tiene_acta ==2">
                                         REVALIDACIÓN DE ACTAS - ADMINISTRADORES
                                     </a>
+                                    <button @click="quitarValidacion(curso.acta.id)" target="_blank"
+                                    class="btn btn-danger btn-labeled fa fa-remove"
+                                    v-if="curso.tiene_acta == 2 && curso.acta">
+                                    Quitar validación de actas
+                                    </button>
                                 @endif
                                 <hr>
                                 <div class="form-group">
@@ -137,6 +142,11 @@
                         return;
                     }
                     this.curso = curso;
+                },
+                quitarValidacion: function (curso) {
+                    this.$http.delete('/actas/' + curso).then(function (response) {
+                        this.showCursos(this.semestre);
+                    });
                 }
             }
         });

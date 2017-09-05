@@ -13,6 +13,27 @@
             <div class="col-md-4">
                 @include('app.trabajador/_show/procesos', ['trabajador' => $trabajador])
             </div>
+            <div class="col-md-6">
+                <div class="panel panel-colorful panel-info">
+                    <div class="panel-body">
+                        <h2 class="text-light">RESOLUCIÓN RECTORAL N° 826 - 2017 - UNASAM <br>
+                        </h2>
+                        <hr>
+                        <h4 class="text-light  ">
+                            SE RESUELVE. APROBAR LA DIRECTIVA N°006-2017-UNASAM-VRACD-OGE <strong>"Procedimiento de
+                                subsanación de ingreso de notas e impresión de atas de notas finales fuera de fecha
+                                según calendario académico", disponible en el siguiente enlace:</strong>
+                        </h4>
+                        <hr>
+                        <p class=text-right>
+                            OGE / VICERRECTORADO ACADÉMICO
+                        </p>
+                        <hr>
+                        <a href="/res/DirectivaNotas.pdf" class="btn btn-danger btn-block">Ver directiva de
+                            subsanación</a>
+                    </div>
+                </div>
+            </div>
             <div class="col-md-6 col-xs-12">
                 <div class="panel panel-bordered-primary">
                     <div class="panel-heading">

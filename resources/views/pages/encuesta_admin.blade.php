@@ -18,7 +18,7 @@
             </div>
             <div class="panel-body">
                 <div class="row">
-                    <h5>Proyecto de directiva 2017-II. Por favor lea el documento y haga click en el botón "He leído y acepto tener conociemiento de los contenidos del proyecto de Directiva 005-2017" para continuar.</h5>
+                    <h5>Proyecto de directiva 2017-II. Por favor lea el documento, recuerde enviar sus observaciones al correo <strong>ogeunasamoficial@gmail.com</strong>, y haga click en el botón "He leído y acepto tener conociemiento de los contenidos del proyecto de Directiva 005-2017" para continuar.</h5>
                 </div>
                 <form action="{{route('encuesta.store')}}" method="POST">
                     {{csrf_field()}}
