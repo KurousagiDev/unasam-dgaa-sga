@@ -48,7 +48,7 @@ class MatriculaController extends Controller
              ) {
                  return redirect(route('alumno.matricula.create', $alumno));
              }*/
-            return back();
+            //return back();
         }
 
         if (user()->esConsultas()) {
