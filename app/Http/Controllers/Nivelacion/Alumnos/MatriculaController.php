@@ -57,7 +57,7 @@ class MatriculaController extends Controller
             abort(403);
         }
 
-        $semestre = '2017-1';
+        $semestre = '2017-2';
         $cursos = collect(DB::connection('sqlsrv')->select('EXEC kw_cursos_faltantes ?,?,?,?,?,?,?', [
             $alumno->getId(), $alumno->Escuela, $alumno->Curricula, $semestre, 'E', 'A', 'Z'
         ]));
@@ -73,7 +73,7 @@ class MatriculaController extends Controller
             $curso->veces = $alumno->rendimientosSinCurricula()->where('Promedio', '<', '11')
                 ->where('Curso', $curso->curso)->where('Semestre', '>=', '2015-1')
                 ->where('Semestre', '!=', '2017-0')
-                ->where('Semestre', '!=', '2017-1')
+              //  ->where('Semestre', '!=', '2017-1')
                 ->count();
 
             if ($curso->veces >= 3) {
@@ -95,10 +95,10 @@ class MatriculaController extends Controller
         $semestreoriginalEstudiante = $semestreoriginalEstudiante ? $semestreoriginalEstudiante->Semestre : '2017-1';
 
         $ciclo_maximo = Semestre::select('Semestre')->where('Semestre', '>=', $semestreoriginalEstudiante)
-            ->where('Semestre', 'NOT LIKE', '%-0')->where('Semestre', '<', '2017-1')->where('Activo', 1)->distinct()->count();
+            ->where('Semestre', 'NOT LIKE', '%-0')->where('Semestre', '<', '2017-2')->where('Activo', 1)->distinct()->count();
 
-        $boleta_matricula = Boleta::where('alumno', $alumno->getId())->where('semestre', '2017-1')->where('tipo', 'M')->first();
-        $boletas_creditos = Boleta::where('alumno', $alumno->getId())->where('semestre', '2017-1')->where('tipo', 'C')->get();
+        $boleta_matricula = Boleta::where('alumno', $alumno->getId())->where('semestre', '2017-2')->where('tipo', 'M')->first();
+        $boletas_creditos = Boleta::where('alumno', $alumno->getId())->where('semestre', '2017-2')->where('tipo', 'C')->get();
 
         $promedios = DB::connection('sqlsrv')->select("exec spIT_CAPromedioAnteriorNuevisimo ?,?,?,?", [$alumno->alumno, $alumno->Escuela, $alumno->Curricula, $semestre])[0];
         $creditos_aprobados = DB::connection('sqlsrv')->select("SELECT SUM(NumeroCreditos) AS suma FROM Curso C INNER JOIN Rendimiento R ON C.Curso = R.Curso AND C.Escuela = R.Escuela AND C.Curricula = R.Curricula
@@ -165,7 +165,7 @@ class MatriculaController extends Controller
         $cruces = DB::connection('sqlsrv')->select("exec kw_cruce_horario ?,?,?,?,?,?,?", [
             $alumno->getId(), $alumno->Escuela, $alumno->Curricula, $request->get('curso'),
             explode('-', $request->get('seccion'))[0] ?: '1', explode('-', $request->get('seccion'))[1] ?: '1',
-            '2017-1'
+            '2017-2'
         ]);
 
         array_map(function ($cruce) {
@@ -182,7 +182,7 @@ class MatriculaController extends Controller
 
         /**
          * Revisa si la capacidad esta cumplida
-         */
+
         $carga_completa = DB::connection('sqlsrv')->selectOne("exec kw_revisar_capacidad_maxima ?,?,?,?,?,?,?", [
             '01', $alumno->Escuela, $alumno->Curricula, $request->get('curso'), '2017-1',
             explode('-', $request->get('seccion'))[0] ?: '1', explode('-', $request->get('seccion'))[1] ?: '1'
@@ -195,7 +195,7 @@ class MatriculaController extends Controller
                 'message' => 'No se puede matricular a este curso, su capacidad esta completa'
             ], 403);
         }
-
+        */
         $rendimiento = Rendimiento::create([
             'Alumno' => $alumno->getId(),
             'Curso' => $request->get('curso'),
@@ -203,7 +203,7 @@ class MatriculaController extends Controller
             'Curricula' => $request->get('curricula'),
             'Seccion' => explode('-', $request->get('seccion'))[0] ?: '1',
             'Grupo' => explode('-', $request->get('seccion'))[1] ?: '1',
-            'Semestre' => '2017-1',
+            'Semestre' => '2017-2',
             'TipoAprobado' => 'M',
             'Vez' => $request->get('veces') + 1,
             'Promedio' => 0,
@@ -211,7 +211,7 @@ class MatriculaController extends Controller
             'UsuarioRegistro' => user()->getId(),
             'Aplazado' => 'NP',
             'EsAplazado' => 0,
-            'Observaciones' => 'Matricula 2017-1'
+            'Observaciones' => 'Prematricula 2017-2'
         ]);
 
         return response([

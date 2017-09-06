@@ -28,7 +28,7 @@
                 @endunless
 
                 <div class="panel-heading">
-                    <h3 class="panel-title">{{$alumno->Activo?'Matrícula - '.$alumno->NombreCompleto:'Matricula Deshabilitada'}}
+                    <h3 class="panel-title">{{$alumno->Activo?'Pre matrícula - '.$alumno->NombreCompleto:'Pre matricula Deshabilitada'}}
                         <small>{{$alumno->Activo?'':'El alumno se encuentra inactivo'}}</small>
                     </h3>
                 </div>
