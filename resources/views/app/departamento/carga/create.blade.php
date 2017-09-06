@@ -239,6 +239,7 @@
                 escuela_integrar: 25,
                 integrados: {
                     cursos: [],
+                    disponibles: [],
                     total_padre: {}
                 }
             },
@@ -423,6 +424,13 @@
                         this.integrados.cursos = response.data.integrados;
                         this.integrados.total_padre = response.data.total_padre;
                         $("#modal_integrar_seccion").modal('show');
+                    });
+                },
+                seleccionarEscuelaIntegrar: function (seccion) {
+                    this.$http.get('/api/departamento/{{$departamento->id}}/integrados/' + seccion.CursoProgramado + '/edit', {
+                        escuela: this.escuela_integrar
+                    }).then(function (response) {
+                        this.integrados.disponibles = response.data.para_integrar;
                     });
                 },
                 obtenerLongitud: function (curso) {

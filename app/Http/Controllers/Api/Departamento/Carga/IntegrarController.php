@@ -54,10 +54,17 @@ class IntegrarController extends Controller
 
         $integrados = DB::connection('sqlsrv')->select("exec spweb_CAIntegradoMostrar ?,?,?,?,?,?,?", [$curso->Sede, $curso->Escuela, $curso->Curricula, $curso->Curso,
             $curso->Seccion, $curso->Semestre, 'P']);
+
+        array_map(function($curso){
+            $curso->descripcion = utf8_encode($curso->descripcion);
+            $curso->nombre = utf8_encode($curso->nombre);
+            $curso->nombrei = utf8_encode($curso->nombrei);
+        }, $integrados);
         $total_padre = 0;
         //obteniendo el total de matriculados en el curso padre
         if ($integrados != Null && count($total_padre) > 0)
-            $totalPadre = $integrados[0]->totalpadre;
+            $total_padre = $integrados[0]->totalpadre;
+
 
 
         return compact('integrados','total_padre');
@@ -69,9 +76,18 @@ class IntegrarController extends Controller
      * @param  int $id
      * @return \Illuminate\Http\Response
      */
-    public function edit($id)
+    public function edit($departamento, $curso, Request $request)
     {
-        //
+        $curso = CursoProgramado::findorFail($curso);
+
+        $para_integrar = DB::connection('sqlsrv')->select("exec spIT_CAMostrarCursosProgramadosGeneralNuevo_especial ?,?,?,?", [$curso->Sede, $request->get('escuela'),
+            $curso->Escuela . $curso->Curricula . $curso->Curso,
+            $curso->Semestre]);
+        array_map(function($curso){
+            $curso->nombre = utf8_encode($curso->nombre);
+            $curso->nombredocente = utf8_encode($curso->nombredocente);
+        }, $para_integrar);
+        return compact('para_integrar');
     }
 
     /**
