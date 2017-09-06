@@ -87,7 +87,7 @@ class PreMatriculaController extends Controller
     public function create(Alumno $alumno, MatriculaRequest $request)
     {
         if (!user()->administrador()) {
-            return 'Prematricula Finalizada';
+            //return 'Prematricula Finalizada';
         }
         $semestre = '2017-1';
 

@@ -55,6 +55,9 @@ class ActaController extends Controller
         $cursos_programados->map(function ($curso) {
             $curso->nombre = utf8_encode($curso->nombre);
             $curso->nombre_escuela = utf8_encode($curso->nombre_escuela);
+            $docente = $curso->trabajadorteoria()->select('NombreCompleto','Trabajador','DepartamentoAcademico')->first();
+            $curso->docente = utf8_encode($docente?$docente->NombreCompleto:'--');
+            $curso->departamento_academico = $docente?($docente->departamento?$docente->departamento->nombre:'-'):'--';
             return $curso;
         });
         return response([
@@ -159,19 +162,18 @@ class ActaController extends Controller
 
         $curso_programado = CursoProgramado::findOrFail($curso);
         if (guard() == 'docente') {
-        //     return ['message'=> 'Validación finalizada'];
+
+            return response(['message' => 'Validación finalizada'], 401);
             if ($curso_programado->TrabajadorTeoria != user()->getId()) {
                 return response('No puede acceder', 403);
             }
         }
-        if ($curso_programado->acta) {
-            if (!user()->administrador()) {
-                if ($curso_programado->acta->aprobado) {
-                    return response(['No puede modificar esta acta'], 403);
-                }
-                if ($curso_programado->acta->imprimir) {
-                    return response(['Acta impresa'], 403);
-                }
+        if (!user()->administrador()) {
+            if ($curso_programado->acta->aprobado) {
+                return response(['No puede modificar esta acta'], 403);
+            }
+            if ($curso_programado->acta->imprimir) {
+                return response(['Acta impresa'], 403);
             }
         }
         if (guard() == 'admin') {
@@ -214,13 +216,14 @@ class ActaController extends Controller
             //$curso_programado->acta->detalles()->delete();
 
             $curso_programado->acta()->delete();
-          $acta =  $curso_programado->acta()->create([
+            $acta = $curso_programado->acta()->create([
                 'aprobado' => '1',
                 'correcto' => '1',
                 'imprimir' => '0',
                 'semestre' => $curso_programado->Semestre,
                 'curso_programado_id' => $curso_programado->CursoProgramado,
                 'usuario_aprueba' => user()->getId() . ' - Extemporaneo',
+                //'usuario_aprueba' => 'Autocorregido por el sistema',
                 'codigo' => $codigo
             ]);
 

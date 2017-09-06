@@ -27,7 +27,7 @@
                             </h2>
                             <hr>
                             <h4>
-                                SE COMUNICA A TODOS LOS ESTUDIANTES QUE LA PREMÁTRICULA SE REALIZARÁ A PARTIR DEL DÍA 07 DE SETIEMBRE HASTA EL DÍA 09 DEL MISMO.
+                                SE COMUNICA A TODOS LOS ESTUDIANTES QUE LA PREMÁTRICULA SE REALIZARÁ A PARTIR DEL DÍA 06 DE SETIEMBRE HASTA EL DÍA 08 DEL MISMO.
                                 ESTE PROCESO ES OBLIGATORIO Y NECESARIO PARA LA MATRÍCULA.
                             </h4>
                             <hr>
@@ -35,7 +35,7 @@
                                OGE / VICERRECTORADO ACADÉMICO
                             </p>
                             <hr>
-                            {{--}}<a href="/reforzamiento/2017-1/horario/1" class="btn btn-primary btn-block">Acepto haber leído el comu</a>--}}
+                            <a href="{{route('alumno.matricula.create', $alumno)}}" class="btn btn-primary btn-block">Pre matricularme</a>
                         </div>
                     </div>
                     @include('app.alumno._show.cursos', ['alumno' => $alumno])

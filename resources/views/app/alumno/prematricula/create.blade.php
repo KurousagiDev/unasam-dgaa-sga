@@ -28,7 +28,7 @@
                 @endunless
 
                 <div class="panel-heading">
-                    <h3 class="panel-title">{{$alumno->Activo?'Matrícula - '.$alumno->NombreCompleto:'Matricula Deshabilitada'}}
+                    <h3 class="panel-title">{{$alumno->Activo?'Pre matrícula - '.$alumno->NombreCompleto:'Pre matricula Deshabilitada'}}
                         <small>{{$alumno->Activo?'':'El alumno se encuentra inactivo'}}</small>
                     </h3>
                 </div>
@@ -106,12 +106,10 @@
                                                     Quitar
                                                 </button>
                                                 <button @click.prevent="agregaMatricula(curso)"
-                                                        v-if="curso.estoyMatriculado == 0 && curso.grupos.length > 0"
+                                                        v-if="curso.estoyMatriculado == 0"
                                                         class="btn btn-success btn-xs">
                                                     Inscribirse
                                                 </button>
-                                                    <span v-if="curso.estoyMatriculado == 0 && curso.grupos.length <= 0"
-                                                          class="label label-danger">NO PROGRAMADO</span>
                                             </td>
                                         </tr>
                                         </tbody>
@@ -215,10 +213,10 @@
                     <a target="_blank" class="btn btn-mint btn-labeled fa fa-rebel hidden-print mar-all"
                        href="{{route('alumno.rci.show',$alumno)}}">RCI</a>
                     <a target="_blank" class="btn btn-mint btn-labeled fa fa-angellist hidden-print"
-                       href="{{route('alumno.matricula.show',[$alumno, '2017-1'])}}">Ficha de
-                        Matrícula</a>
+                       href="{{route('alumno.matricula.show',[$alumno, '2017-2'])}}">Ficha de
+                        pre matrícula</a>
                     <a target="_blank" class="btn btn-mint btn-labeled fa fa-table hidden-print"
-                       href="{{route('alumno.horario.show',[$alumno, '2017-1'])}}">Horario</a>
+                       href="{{route('alumno.horario.show',[$alumno, '2017-2'])}}">Horario</a>
                     <hr>
                     <ul class="list-group">
                         <li class="list-group-item list-item-sm">

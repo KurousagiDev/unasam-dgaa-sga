@@ -60,7 +60,11 @@
                             <th>Curricula</th>
                             <th>Curso</th>
                             <th>Ciclo</th>
+                            <th>Mat</th>
+                            <th>Tipo</th>
                             <th>Nombre</th>
+                            <th>Dep.</th>
+                            <th>Docente</th>
                             <th>Acta transferida</th>
                             <th>Validado</th>
                         </tr>
@@ -75,10 +79,20 @@
                             <td>@{{curso.curricula}}</td>
                             <td>@{{curso.curso}}</td>
                             <td>@{{curso.ciclo}}</td>
+                            <td>@{{curso.Matriculado}}</td>
+                            <td>@{{curso.tipo}}</td>
                             <td>
                                 <a :href="'/trabajador/'+curso.TrabajadorTeoria+'/nota'"
                                    target="_blank">@{{curso.nombre}}</a>
                             </td>
+                            <td>
+                                @{{ curso.departamento_academico }}
+                            </td>
+                            <td>
+                                <a :href="'/trabajador/'+curso.TrabajadorTeoria+'/nota'"
+                                   target="_blank">@{{curso.docente}}</a>
+                            </td>
+
                             <td>
                                 <span class="label label-success" v-if="curso.acta">Transferido</span>
                                 <span class="label label-danger" v-else>No transferido</span>
