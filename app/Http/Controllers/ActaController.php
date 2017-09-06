@@ -219,8 +219,8 @@ class ActaController extends Controller
                 'imprimir' => '0',
                 'semestre' => $curso_programado->Semestre,
                 'curso_programado_id' => $curso_programado->CursoProgramado,
-               // 'usuario_aprueba' => user()->getId() . ' - Extemporaneo',
-                'usuario_aprueba' => 'Autocorregido por el sistema',
+                'usuario_aprueba' => user()->getId() . ' - Extemporaneo',
+                //'usuario_aprueba' => 'Autocorregido por el sistema',
                 'codigo' => $codigo
             ]);
 
