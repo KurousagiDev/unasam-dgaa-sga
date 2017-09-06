@@ -61,6 +61,7 @@
                             <th>Curso</th>
                             <th>Ciclo</th>
                             <th>Nombre</th>
+                            <th>Dep.</th>
                             <th>Docente</th>
                             <th>Acta transferida</th>
                             <th>Validado</th>
@@ -79,6 +80,9 @@
                             <td>
                                 <a :href="'/trabajador/'+curso.TrabajadorTeoria+'/nota'"
                                    target="_blank">@{{curso.nombre}}</a>
+                            </td>
+                            <td>
+                                @{{ curso.departamento_academico }}
                             </td>
                             <td>
                                 <a :href="'/trabajador/'+curso.TrabajadorTeoria+'/nota'"
