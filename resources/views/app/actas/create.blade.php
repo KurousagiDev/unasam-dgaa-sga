@@ -60,6 +60,7 @@
                             <th>Curricula</th>
                             <th>Curso</th>
                             <th>Ciclo</th>
+                            <th>Mat</th>
                             <th>Nombre</th>
                             <th>Dep.</th>
                             <th>Docente</th>
@@ -77,6 +78,7 @@
                             <td>@{{curso.curricula}}</td>
                             <td>@{{curso.curso}}</td>
                             <td>@{{curso.ciclo}}</td>
+                            <td>@{{curso.Matriculado}}</td>
                             <td>
                                 <a :href="'/trabajador/'+curso.TrabajadorTeoria+'/nota'"
                                    target="_blank">@{{curso.nombre}}</a>
