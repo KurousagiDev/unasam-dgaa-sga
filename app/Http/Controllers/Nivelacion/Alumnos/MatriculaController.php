@@ -50,7 +50,7 @@ class MatriculaController extends Controller
                  return redirect(route('alumno.matricula.create', $alumno));
              }*/
             //return back();
-            return 'La pre matrícula se habilitará a partir de las 9:30 am';
+            //return 'La pre matrícula se habilitará a partir de las 9:30 am';
         }
 
         if (user()->esConsultas()) {
