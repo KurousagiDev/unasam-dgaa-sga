@@ -96,7 +96,7 @@ class CursoProgramado extends Model
         $new_query = $query->select('Curso.Nombre as nombre', 'Curso.Curso as curso', 'Curso.Escuela as escuela', 'Curso.DepartamentoAcademico',
             'Curso.Curricula as curricula', 'CursoProgramado.Seccion as seccion', 'CursoProgramado.Semestre as semestre',
             'Curso.HorasTeoria as horas_teoria', 'Curso.HorasPractica as horas_practica', 'CursoProgramado.TrabajadorTeoria',
-            'CursoProgramado.CursoProgramado', 'Escuela.Descripcion as nombre_escuela', 'Curso.Ciclo as ciclo','CursoProgramado.Matriculado')
+            'CursoProgramado.CursoProgramado', 'Escuela.Descripcion as nombre_escuela', 'Curso.Ciclo as ciclo','CursoProgramado.Matriculado','Curso.tipo')
             ->join('Curso', function ($join) {
                 $join->on('CursoProgramado.Escuela', '=', 'Curso.Escuela');
                 $join->on('CursoProgramado.Curricula', '=', 'Curso.Curricula');
