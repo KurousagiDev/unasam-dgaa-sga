@@ -41,6 +41,7 @@ class MatriculaController extends Controller
      */
     public function create(Alumno $alumno, MatriculaRequest $request)
     {
+        return 'La pre matrícula se habilitará a partir de las 9:30 am';
         if (guard() == 'alumno') {
            // return redirect(route('alumno.matricula.index', $alumno));
             /* if (!in_array($alumno->escuela->escuela_id,
