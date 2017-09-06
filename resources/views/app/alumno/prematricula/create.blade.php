@@ -213,10 +213,10 @@
                     <a target="_blank" class="btn btn-mint btn-labeled fa fa-rebel hidden-print mar-all"
                        href="{{route('alumno.rci.show',$alumno)}}">RCI</a>
                     <a target="_blank" class="btn btn-mint btn-labeled fa fa-angellist hidden-print"
-                       href="{{route('alumno.matricula.show',[$alumno, '2017-1'])}}">Ficha de
-                        Matrícula</a>
+                       href="{{route('alumno.matricula.show',[$alumno, '2017-2'])}}">Ficha de
+                        pre matrícula</a>
                     <a target="_blank" class="btn btn-mint btn-labeled fa fa-table hidden-print"
-                       href="{{route('alumno.horario.show',[$alumno, '2017-1'])}}">Horario</a>
+                       href="{{route('alumno.horario.show',[$alumno, '2017-2'])}}">Horario</a>
                     <hr>
                     <ul class="list-group">
                         <li class="list-group-item list-item-sm">

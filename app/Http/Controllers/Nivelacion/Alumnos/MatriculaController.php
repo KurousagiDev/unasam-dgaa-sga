@@ -162,6 +162,9 @@ class MatriculaController extends Controller
             }
         }
 
+        /**
+         * Revisa si el alumno tiene cruces de horario
+
         $cruces = DB::connection('sqlsrv')->select("exec kw_cruce_horario ?,?,?,?,?,?,?", [
             $alumno->getId(), $alumno->Escuela, $alumno->Curricula, $request->get('curso'),
             explode('-', $request->get('seccion'))[0] ?: '1', explode('-', $request->get('seccion'))[1] ?: '1',
@@ -179,7 +182,7 @@ class MatriculaController extends Controller
                 'message' => 'Tiene un cruce de horarios con: ' . implode(', ', array_column($cruces, 'Nombre'))
             ], 403);
         }
-
+         */
         /**
          * Revisa si la capacidad esta cumplida
 
