@@ -55,6 +55,7 @@ class ActaController extends Controller
         $cursos_programados->map(function ($curso) {
             $curso->nombre = utf8_encode($curso->nombre);
             $curso->nombre_escuela = utf8_encode($curso->nombre_escuela);
+            $curso->docente = utf8_encode($curso->trabajadorteoria()->select('NombreCompleto')->first()->NombreCompleto);
             return $curso;
         });
         return response([

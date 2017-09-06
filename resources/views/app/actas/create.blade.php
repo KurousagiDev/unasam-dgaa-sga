@@ -61,6 +61,7 @@
                             <th>Curso</th>
                             <th>Ciclo</th>
                             <th>Nombre</th>
+                            <th>Docente</th>
                             <th>Acta transferida</th>
                             <th>Validado</th>
                         </tr>
@@ -79,6 +80,11 @@
                                 <a :href="'/trabajador/'+curso.TrabajadorTeoria+'/nota'"
                                    target="_blank">@{{curso.nombre}}</a>
                             </td>
+                            <td>
+                                <a :href="'/trabajador/'+curso.TrabajadorTeoria+'/nota'"
+                                   target="_blank">@{{curso.docente}}</a>
+                            </td>
+
                             <td>
                                 <span class="label label-success" v-if="curso.acta">Transferido</span>
                                 <span class="label label-danger" v-else>No transferido</span>
