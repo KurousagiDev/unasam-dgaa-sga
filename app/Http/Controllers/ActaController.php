@@ -57,6 +57,7 @@ class ActaController extends Controller
             $curso->nombre_escuela = utf8_encode($curso->nombre_escuela);
             $docente = $curso->trabajadorteoria()->select('NombreCompleto')->first();
             $curso->docente = utf8_encode($docente?$docente->NombreCompleto:'--');
+            $curso->departamento = utf8_encode($docente?$docente->departamento->nombre:'--');
             return $curso;
         });
         return response([
