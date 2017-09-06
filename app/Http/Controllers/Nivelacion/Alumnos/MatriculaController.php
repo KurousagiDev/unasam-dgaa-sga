@@ -42,7 +42,7 @@ class MatriculaController extends Controller
     public function create(Alumno $alumno, MatriculaRequest $request)
     {
         if (guard() == 'alumno') {
-            return redirect(route('alumno.matricula.index', $alumno));
+           // return redirect(route('alumno.matricula.index', $alumno));
             /* if (!in_array($alumno->escuela->escuela_id,
                  ['06','07','16','08','10','11'])
              ) {
@@ -124,7 +124,7 @@ class MatriculaController extends Controller
                 compact('cursos', 'alumno', 'ciclo_maximo', 'boleta_matricula', 'boletas_creditos'));
         }
 
-        return view('app.nivelacion.alumnos.matricula.create',
+        return view('app.alumno.prematricula.create',
             compact('cursos', 'alumno', 'ciclo_maximo', 'boleta_matricula', 'boletas_creditos', 'promedios', 'creditos_posibles'));
     }
 
@@ -137,7 +137,7 @@ class MatriculaController extends Controller
      */
     public function store(Alumno $alumno, MatriculaRequest $request)
     {
-        if (guard() == 'alumno' || user()->esConsultas()) {
+        if (/*guard() == 'alumno' || */user()->esConsultas()) {
             return back();
             if (!in_array($alumno->escuela->escuela_id,
                 ['06', '07', '16', '08', '10', '11'])
@@ -243,7 +243,7 @@ class MatriculaController extends Controller
             $matricula->codigo = '-----';
         }
 
-        return PDF::loadView('pages.alumno.matricula.show', compact('cursos', 'alumno', 'semestre', 'matricula'))->stream('Ficha de matricula - ' . $alumno->getId() . '.pdf');
+        return PDF::loadView('app.alumno.prematricula.show', compact('cursos', 'alumno', 'semestre', 'matricula'))->stream('Ficha de matricula - ' . $alumno->getId() . '.pdf');
         // return view('pages.alumno.matricula.show', compact('cursos', 'alumno', 'semestre','matricula'));
     }
 
