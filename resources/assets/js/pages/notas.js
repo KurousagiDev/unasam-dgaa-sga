@@ -42,8 +42,8 @@ new Vue({
                     self.$http.patch('.', self.$data).then(function () {
                         swal('Correcto', 'Acta validada', 'success');
                         location.reload;
-                    }).catch(function () {
-                        swal('Error', 'No se pudo validar', 'error');
+                    }).catch(function (response) {
+                        swal('Error', response.data.message, 'error');
                     //    self.cargando = false;
                     });
                 }
