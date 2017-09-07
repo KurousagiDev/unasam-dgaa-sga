@@ -5,7 +5,7 @@
             <div class="modal-header">
                 <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span
                             aria-hidden="true">&times;</span></button>
-                <h4 class="modal-title">Integrar sección</h4>
+                <h4 class="modal-title">Integrar - @{{ curso_seleccionado.Nombre }} <small> Seccion: @{{ seccion.Seccion }}</small></h4>
             </div>
             <div class="modal-body">
                 <div class="row">
@@ -91,7 +91,7 @@
                 </div>
                 <div class="row">
                     <div class="col-md-12">
-                        <div class="nano" style="height: 300px">
+                        <div class="nano" v-if="integrados.disponibles.length > 0" style="height: 300px">
                             <div class="nano-content">
                                 <div class="form-group">
                                     <label for="escuela">Cursos: </label>
@@ -133,6 +133,11 @@
                                         </tbody>
                                     </table>
                                 </div>
+                            </div>
+                        </div>
+                        <div class="alert">
+                            <div class="alert-info">
+                                No se encontraron cursos que puedan integrarse
                             </div>
                         </div>
                     </div>

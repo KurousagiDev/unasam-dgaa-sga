@@ -92,14 +92,14 @@
                                             <td v-if="index3 == 0"
                                                 :rowspan="seccion.grupos?seccion.grupos.length:1">
                                                 <a href="#"
-                                                   @click.prevent="modificarSeccion(seccion, curso.secciones)">(@{{ seccion.Seccion }}
+                                                   @click.prevent="modificarSeccion(seccion, curso.secciones, curso)">(@{{ seccion.Seccion }}
                                                     )
                                                     - @{{ seccion.nombre_docente }} - (@{{ seccion.Matriculado }}) -
                                                     [@{{ seccion.tipo }}]</a>
                                             </td>
                                             <td>
                                                 <button class="btn btn-info btn-block btn-xs"
-                                                        v-on:click="integrarSeccion(seccion)"
+                                                        v-on:click="integrarSeccion(seccion, curso)"
                                                         v-if="seccion.tipo != 'H'">
                                                     I
                                                 </button>
@@ -247,6 +247,7 @@
                 },
                 semestre: '{{$semestre}}',
                 escuela_integrar: 25,
+                curso_seleccionado: {},
                 integrados: {
                     cursos: [],
                     disponibles: [],
@@ -304,13 +305,13 @@
                         swal('Error', 'No se pudo guardar', 'error');
                     });
                 },
-                modificarSeccion: function (seccion, secciones) {
+                modificarSeccion: function (seccion, secciones, curso) {
                     this.$http.get('/api/departamento/{{$departamento->id}}/carga/' + seccion.CursoProgramado + '/edit', {
                         tipo: 'T'
                     }).then(function (response) {
                         this.seccion_modificar = seccion;
                         this.secciones_modificar = secciones;
-
+                        this.curso_seleccionado = curso;
                         this.seccion = response.data.seccion;
                         this.secciones = response.data.secciones;
                         $("#modificar_seccion_modal").modal('show');
@@ -427,11 +428,12 @@
                         $("#modal_modificar_grupo").niftyOverlay('hide');
                         swal('Error', 'No se pudo guardar', 'error');
                     });
-                }, integrarSeccion: function (seccion) {
+                }, integrarSeccion: function (seccion, curso) {
                     this.$http.get('/api/departamento/{{$departamento->id}}/integrados/' + seccion.CursoProgramado, {
                         tipo: 'T'
                     }).then(function (response) {
                         this.seccion = seccion;
+                        this.curso_seleccionado = curso;
                         this.integrados.cursos = response.data.integrados;
                         this.integrados.total_padre = response.data.total_padre;
                         $("#modal_integrar_seccion").modal('show');
