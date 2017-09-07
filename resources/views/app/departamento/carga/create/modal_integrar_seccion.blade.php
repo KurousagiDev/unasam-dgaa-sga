@@ -5,7 +5,9 @@
             <div class="modal-header">
                 <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span
                             aria-hidden="true">&times;</span></button>
-                <h4 class="modal-title">Integrar - @{{ curso_seleccionado.Nombre }} <small> Seccion: @{{ seccion.Seccion }}</small></h4>
+                <h4 class="modal-title">Integrar - @{{ curso_seleccionado.Nombre }}
+                    <small> Seccion: @{{ seccion.Seccion }}</small>
+                </h4>
             </div>
             <div class="modal-body">
                 <div class="row">
@@ -135,10 +137,8 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="alert">
-                            <div class="alert-info">
-                                No se encontraron cursos que puedan integrarse
-                            </div>
+                        <div v-else class="alert alert-info">
+                            Seleccione una escuela y haga click en seleccionar para comenzar
                         </div>
                     </div>
                 </div>
