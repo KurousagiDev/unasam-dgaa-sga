@@ -95,6 +95,9 @@ class MatriculaController extends Controller
         $semestreoriginalEstudiante = $semestreoriginalEstudiante ? $semestreoriginalEstudiante->Semestre : '2017-1';
         $semestreoriginalEstudiante = $alumno->SemestreIngreso ? $alumno->SemestreIngreso : $semestreoriginalEstudiante;
 
+        if(user()->administrador()){
+            dd($semestreoriginalEstudiante);
+        }
         $ciclo_maximo = Semestre::select('Semestre')->where('Semestre', '>=', $semestreoriginalEstudiante)
             ->where('Semestre', 'NOT LIKE', '%-0')->where('Semestre', '<', '2017-2')->where('Activo', 1)->distinct()->count();
 
@@ -110,7 +113,7 @@ class MatriculaController extends Controller
 
         $promedios->creditosaprobados = $creditos_aprobados ? $creditos_aprobados[0]->suma : 0;
 
-        $creditos_posibles = $promedios->creditosaprobados >= 12 ? ($promedios->promediosemestreanterior >= 13 ? 25 : 24) : 11;
+        $creditos_posibles = $promedios->creditosaprobados >= 12 ? ($promedios->promediosemestreanterior >= 13 ? 25 : 24) : 24;
 
         if ($alumno->forzar_regular == 1) {
             $creditos_posibles = 24;
