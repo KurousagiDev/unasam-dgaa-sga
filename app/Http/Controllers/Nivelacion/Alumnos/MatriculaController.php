@@ -96,6 +96,7 @@ class MatriculaController extends Controller
         $semestreoriginalEstudiante = $alumno->SemestreIngreso ? $alumno->SemestreIngreso : $semestreoriginalEstudiante;
 
         if(user()->administrador()){
+            dd($alumno->SemestreIngreso);
             //dd($semestreoriginalEstudiante);
         }
         $ciclo_maximo = Semestre::select('Semestre')->where('Semestre', '>=', $semestreoriginalEstudiante)
