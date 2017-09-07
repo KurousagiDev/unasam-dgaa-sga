@@ -77,7 +77,6 @@ class MatriculaController extends Controller
                 ->count();
 
             if ($curso->veces >= 3) {
-                dd($curso);
                 $alumno->update([
                     'Activo' => 0,
                     'razon_desactivado' => 'Situación académica en proceso de normalización. (' . $curso->veces . ')',
@@ -93,7 +92,7 @@ class MatriculaController extends Controller
         $semestreoriginalEstudiante = $alumno->rendimientosSinCurriculaSinSemestre()->select('Semestre', 'Alumno')->where('TipoAprobado', 'M')
             ->distinct()->orderBy('Semestre', 'ASC')->first();
 
-        $semestreoriginalEstudiante = $semestreoriginalEstudiante ? $semestreoriginalEstudiante->Semestre : '2017-1';
+        $semestreoriginalEstudiante = $semestreoriginalEstudiante ? $semestreoriginalEstudiante->Semestre : ($alumno->SemestreIngreso?$alumno->SemestreIngreso:'2017-1');
 
         $ciclo_maximo = Semestre::select('Semestre')->where('Semestre', '>=', $semestreoriginalEstudiante)
             ->where('Semestre', 'NOT LIKE', '%-0')->where('Semestre', '<', '2017-2')->where('Activo', 1)->distinct()->count();
