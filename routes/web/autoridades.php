@@ -39,6 +39,9 @@ Route::group(['middleware' => ['web', 'director_escuela','encuesta']], function 
     Route::resource('escuela.convalidacion_interna', 'Web\Escuela\ConvalidacionInternaController');
     Route::resource('escuela.equivalencias', 'Web\Escuela\EquivalenciasController');
 
+
+    Route::resource('escuela.matriculados_general', 'Web\Escuela\MatriculadosGeneralController');
+
     Route::resource('user.escuela', 'Web\User\EscuelaController');
 
 
