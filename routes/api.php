@@ -15,6 +15,7 @@ Route::group(['middleware' => ['auth:admin']], function () {
 
     Route::resource('departamento.cumplimiento', 'Api\Departamento\Supervision\CumplimientoController');
     Route::resource('departamento.carga', 'Api\Departamento\CargaController');
+    Route::resource('departamento.integrados', 'Api\Departamento\Carga\IntegrarController');
     Route::resource('riesgo_academico', 'Api\Escuela\RiesgoAcademicoController');
 
 });
@@ -50,4 +51,12 @@ Route::group(['middleware' => ['auth:admin']], function () {
 });
 Route::group(['middleware' => ['auth:admin,alumno']], function () {
     Route::resource('alumno.cuadro_meritos', 'Api\Alumno\CuadroMeritosController');
+});
+
+
+/**
+ * Secretarios de facultad
+ */
+Route::group(['middleware' => ['auth:admin']], function () {
+    Route::resource('resolucion', 'Api\Resolucion\ResolucionController');
 });

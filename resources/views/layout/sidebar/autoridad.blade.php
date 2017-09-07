@@ -1,6 +1,9 @@
 @if(user()->esPersonalOge())
     @include('layout.sidebar._personaloge')
 @endif
+@if(user()->esSecretarioFacultad())
+    @include('layout.sidebar._secretario_facultad')
+@endif
 @if(user()->administrador())
     @include('layout.sidebar._administrador')
 @endif

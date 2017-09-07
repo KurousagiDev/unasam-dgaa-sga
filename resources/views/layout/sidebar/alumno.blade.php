@@ -72,7 +72,7 @@ user()), 'icon' => 'ti-bar-chart', 'text' => 'Todos los reportes', 'is_title' =>
 <li>
     <a href="{{route('alumno.matricula.create', user())}}">
         <i class="fa fa-newspaper-o"></i>
-        <span class="menu-title">Matrícula 2017-1</span>
+        <span class="menu-title">Pre matrícula 2017-2</span>
     </a>
 </li>
 

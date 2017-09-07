@@ -78,6 +78,9 @@
                                         <span v-if="docente.actividad_semestral" class="badge badge-mint">Llenado</span>
                                         <span v-else class="badge badge-danger">No llenado</span>
                                     </td>
+                                    <td>
+                                        <fa-rating glyph="fa-user"></fa-rating>
+                                    </td>
                                 </tr>
                                 </tbody>
                             </table>
@@ -103,6 +106,7 @@
             },
             created: function () {
             },
+
             ready: function () {
 
                 $('#btn_cumplimiento_docente').niftyOverlay({

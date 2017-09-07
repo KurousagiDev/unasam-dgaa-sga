@@ -93,7 +93,7 @@
                                                 <a href="#"
                                                    @click.prevent="modificarSeccion(seccion, curso.secciones)">(@{{ seccion.Seccion }}
                                                     )
-                                                    - @{{ seccion.nombre_docente }} </a>
+                                                    - @{{ seccion.nombre_docente }} - (@{{ seccion.Matriculado }}) -  [@{{ seccion.tipo }}]</a>
                                             </td>
                                             <td>
                                                 <a href="#"
@@ -186,6 +186,7 @@
         @include('app.departamento.carga.create.modal_modificar_seccion')
         @include('app.departamento.carga.create.modal_agregar_grupo')
         @include('app.departamento.carga.create.modal_modificar_grupo')
+        @include('app.departamento.carga.create.modal_integrar_seccion')
 
     </div>
 
@@ -234,13 +235,20 @@
                     Grupo: 1,
                     Capacidad: 40
                 },
-                semestre: '{{$semestre}}'
+                semestre: '{{$semestre}}',
+                escuela_integrar: 25,
+                integrados: {
+                    cursos: [],
+                    disponibles: [],
+                    total_padre: {}
+                }
             },
             ready: function () {
                 $.niftyNav('collapse');
                 $("#panel_carga").niftyOverlay();
                 $("#modal_agregar_seccion").niftyOverlay();
                 $("#modal_modificar_seccion").niftyOverlay();
+                $("#modal_modificar_grupo").niftyOverlay();
 
                 this.fetchData();
             },
@@ -402,11 +410,27 @@
                         this.grupo_modificar.Capacidad = response.data.grupo.Capacidad;
                         this.grupo_modificar.Trabajador = response.data.grupo.Trabajador;
                         this.grupo_modificar.Grupo = response.data.grupo.Grupo;
+                        this.grupo_modificar.Nombredocente = response.data.grupo.Nombredocente;
                         $("#modificar_grupo_modal").modal('hide');
                         $("#modal_modificar_grupo").niftyOverlay('hide');
                     }).catch(function (response) {
                         $("#modal_modificar_grupo").niftyOverlay('hide');
                         swal('Error', 'No se pudo guardar', 'error');
+                    });
+                }, integrarSeccion: function (seccion) {
+                    this.$http.get('/api/departamento/{{$departamento->id}}/integrados/' + seccion.CursoProgramado, {
+                        tipo: 'T'
+                    }).then(function (response) {
+                        this.integrados.cursos = response.data.integrados;
+                        this.integrados.total_padre = response.data.total_padre;
+                        $("#modal_integrar_seccion").modal('show');
+                    });
+                },
+                seleccionarEscuelaIntegrar: function (seccion) {
+                    this.$http.get('/api/departamento/{{$departamento->id}}/integrados/' + seccion.CursoProgramado + '/edit', {
+                        escuela: this.escuela_integrar
+                    }).then(function (response) {
+                        this.integrados.disponibles = response.data.para_integrar;
                     });
                 },
                 obtenerLongitud: function (curso) {

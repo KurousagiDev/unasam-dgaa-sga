@@ -200,11 +200,6 @@
             border-color: #7f7f7f !important;
         }
 
-        .btn-hover-danger {
-            background-color: #fff;
-            border-color: #ef5350 !important;
-            color: #ee4a47;
-        }
     </style>
     <link rel="stylesheet" href="{{asset('css/plugins/select2.css')}}">
 @endsection

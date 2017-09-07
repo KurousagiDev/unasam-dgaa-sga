@@ -51,8 +51,9 @@ class EncuestaController extends Controller
                 return $docente;
             });
 
-        $semestres = Semestre::orderBy('Semestre','Desc')->select('Semestre')->get()->take(5);
-        return view('app.departamento.encuesta.index', compact('departamentos', 'escuelas', 'semestre', 'docentes', 'semestres'));
+        $semestres = Semestre::orderBy('Semestre', 'Desc')->select('Semestre')->get()->take(5);
+        $departamento = DepartamentoAcademico::findOrFail($departamento);
+        return view('app.departamento.encuesta.index', compact('departamentos', 'escuelas', 'semestre', 'docentes', 'semestres', 'departamento'));
     }
 
     /**

@@ -174,7 +174,10 @@ class CargaController extends Controller
             $datos = $request->get('grupo');
 
             $curso->update($datos);
+            $docente = Trabajador::find($request->get('grupo')['Trabajador']);
+            $docente = $docente ? utf8_encode($docente->NombreCompleto) : '-- Sin asignacion --';
 
+            $curso->Nombredocente = $docente;
             return response([
                 'grupo' => $curso
             ], 200);
@@ -218,7 +221,7 @@ class CargaController extends Controller
         $cursos = $departamento->cursos()->activos()->select('Curso.DepartamentoAcademico', 'Curso.Nombre', 'Curso.Curso', 'Curso.Ciclo',
             'Curso.Escuela', 'Curso.Curricula', 'Curso.HorasTeoria', 'Curso.HorasPractica', 'Curso.NumeroCreditos')
             //->where('antiguo', 0)->where('Curso.Ciclo', '!=', 'II')
-            ->orderBy('Curso.Nombre', 'ASC')->get();
+            ->orderBy('Curso.Nombre', 'ASC')->take(50)->get();
 
         $cursos->map(function ($curso) use ($semestre) {
             $curso->Nombre = $curso->Nombre;

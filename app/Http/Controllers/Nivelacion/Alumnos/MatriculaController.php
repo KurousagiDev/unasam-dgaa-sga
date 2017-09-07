@@ -41,21 +41,23 @@ class MatriculaController extends Controller
      */
     public function create(Alumno $alumno, MatriculaRequest $request)
     {
+
         if (guard() == 'alumno') {
-            return redirect(route('alumno.matricula.index', $alumno));
+           // return redirect(route('alumno.matricula.index', $alumno));
             /* if (!in_array($alumno->escuela->escuela_id,
                  ['06','07','16','08','10','11'])
              ) {
                  return redirect(route('alumno.matricula.create', $alumno));
              }*/
-            return back();
+            //return back();
+            //return 'La pre matrícula se habilitará a partir de las 9:30 am';
         }
 
         if (user()->esConsultas()) {
             abort(403);
         }
 
-        $semestre = config('settings.semestre');
+        $semestre = '2017-2';
         $cursos = collect(DB::connection('sqlsrv')->select('EXEC kw_cursos_faltantes ?,?,?,?,?,?,?', [
             $alumno->getId(), $alumno->Escuela, $alumno->Curricula, $semestre, 'E', 'A', 'Z'
         ]));
@@ -71,7 +73,7 @@ class MatriculaController extends Controller
             $curso->veces = $alumno->rendimientosSinCurricula()->where('Promedio', '<', '11')
                 ->where('Curso', $curso->curso)->where('Semestre', '>=', '2015-1')
                 ->where('Semestre', '!=', '2017-0')
-                ->where('Semestre', '!=', config('settings.semestre'))
+              //  ->where('Semestre', '!=', '2017-1')
                 ->count();
 
             if ($curso->veces >= 3) {
@@ -90,13 +92,13 @@ class MatriculaController extends Controller
         $semestreoriginalEstudiante = $alumno->rendimientosSinCurriculaSinSemestre()->select('Semestre', 'Alumno')->where('TipoAprobado', 'M')
             ->distinct()->orderBy('Semestre', 'ASC')->first();
 
-        $semestreoriginalEstudiante = $semestreoriginalEstudiante ? $semestreoriginalEstudiante->Semestre : config('settings.semestre');
+        $semestreoriginalEstudiante = $semestreoriginalEstudiante ? $semestreoriginalEstudiante->Semestre : '2017-1';
 
         $ciclo_maximo = Semestre::select('Semestre')->where('Semestre', '>=', $semestreoriginalEstudiante)
-            ->where('Semestre', 'NOT LIKE', '%-0')->where('Semestre', '<', config('settings.semestre'))->where('Activo', 1)->distinct()->count();
+            ->where('Semestre', 'NOT LIKE', '%-0')->where('Semestre', '<', '2017-2')->where('Activo', 1)->distinct()->count();
 
-        $boleta_matricula = Boleta::where('alumno', $alumno->getId())->where('semestre', config('settings.semestre'))->where('tipo', 'M')->first();
-        $boletas_creditos = Boleta::where('alumno', $alumno->getId())->where('semestre', config('settings.semestre'))->where('tipo', 'C')->get();
+        $boleta_matricula = Boleta::where('alumno', $alumno->getId())->where('semestre', '2017-2')->where('tipo', 'M')->first();
+        $boletas_creditos = Boleta::where('alumno', $alumno->getId())->where('semestre', '2017-2')->where('tipo', 'C')->get();
 
         $promedios = DB::connection('sqlsrv')->select("exec spIT_CAPromedioAnteriorNuevisimo ?,?,?,?", [$alumno->alumno, $alumno->Escuela, $alumno->Curricula, $semestre])[0];
         $creditos_aprobados = DB::connection('sqlsrv')->select("SELECT SUM(NumeroCreditos) AS suma FROM Curso C INNER JOIN Rendimiento R ON C.Curso = R.Curso AND C.Escuela = R.Escuela AND C.Curricula = R.Curricula
@@ -124,7 +126,7 @@ class MatriculaController extends Controller
                 compact('cursos', 'alumno', 'ciclo_maximo', 'boleta_matricula', 'boletas_creditos'));
         }
 
-        return view('app.nivelacion.alumnos.matricula.create',
+        return view('app.alumno.prematricula.create',
             compact('cursos', 'alumno', 'ciclo_maximo', 'boleta_matricula', 'boletas_creditos', 'promedios', 'creditos_posibles'));
     }
 
@@ -137,7 +139,7 @@ class MatriculaController extends Controller
      */
     public function store(Alumno $alumno, MatriculaRequest $request)
     {
-        if (guard() == 'alumno' || user()->esConsultas()) {
+        if (/*guard() == 'alumno' || */user()->esConsultas()) {
             return back();
             if (!in_array($alumno->escuela->escuela_id,
                 ['06', '07', '16', '08', '10', '11'])
@@ -160,10 +162,13 @@ class MatriculaController extends Controller
             }
         }
 
+        /**
+         * Revisa si el alumno tiene cruces de horario
+
         $cruces = DB::connection('sqlsrv')->select("exec kw_cruce_horario ?,?,?,?,?,?,?", [
             $alumno->getId(), $alumno->Escuela, $alumno->Curricula, $request->get('curso'),
             explode('-', $request->get('seccion'))[0] ?: '1', explode('-', $request->get('seccion'))[1] ?: '1',
-            config('settings.semestre')
+            '2017-2'
         ]);
 
         array_map(function ($cruce) {
@@ -177,12 +182,12 @@ class MatriculaController extends Controller
                 'message' => 'Tiene un cruce de horarios con: ' . implode(', ', array_column($cruces, 'Nombre'))
             ], 403);
         }
-
+         */
         /**
          * Revisa si la capacidad esta cumplida
-         */
+
         $carga_completa = DB::connection('sqlsrv')->selectOne("exec kw_revisar_capacidad_maxima ?,?,?,?,?,?,?", [
-            '01', $alumno->Escuela, $alumno->Curricula, $request->get('curso'), config('settings.semestre'),
+            '01', $alumno->Escuela, $alumno->Curricula, $request->get('curso'), '2017-1',
             explode('-', $request->get('seccion'))[0] ?: '1', explode('-', $request->get('seccion'))[1] ?: '1'
         ]);
 
@@ -193,7 +198,7 @@ class MatriculaController extends Controller
                 'message' => 'No se puede matricular a este curso, su capacidad esta completa'
             ], 403);
         }
-
+        */
         $rendimiento = Rendimiento::create([
             'Alumno' => $alumno->getId(),
             'Curso' => $request->get('curso'),
@@ -201,7 +206,7 @@ class MatriculaController extends Controller
             'Curricula' => $request->get('curricula'),
             'Seccion' => explode('-', $request->get('seccion'))[0] ?: '1',
             'Grupo' => explode('-', $request->get('seccion'))[1] ?: '1',
-            'Semestre' => config('settings.semestre'),
+            'Semestre' => '2017-2',
             'TipoAprobado' => 'M',
             'Vez' => $request->get('veces') + 1,
             'Promedio' => 0,
@@ -209,7 +214,7 @@ class MatriculaController extends Controller
             'UsuarioRegistro' => user()->getId(),
             'Aplazado' => 'NP',
             'EsAplazado' => 0,
-            'Observaciones' => 'Matricula 2017-1'
+            'Observaciones' => 'Prematricula 2017-2'
         ]);
 
         return response([
@@ -243,7 +248,7 @@ class MatriculaController extends Controller
             $matricula->codigo = '-----';
         }
 
-        return PDF::loadView('pages.alumno.matricula.show', compact('cursos', 'alumno', 'semestre', 'matricula'))->stream('Ficha de matricula - ' . $alumno->getId() . '.pdf');
+        return PDF::loadView('app.alumno.prematricula.show', compact('cursos', 'alumno', 'semestre', 'matricula'))->stream('Ficha de matricula - ' . $alumno->getId() . '.pdf');
         // return view('pages.alumno.matricula.show', compact('cursos', 'alumno', 'semestre','matricula'));
     }
 
@@ -280,10 +285,10 @@ class MatriculaController extends Controller
     public function destroy(Alumno $alumno, $id)
     {
 
-        if (!user()->administrador()) {
-            //return response([
-           //     'msg' => 'No se puede modificar'
-           // ], 401);
+        if (user()->esConsultas()) {
+            return response([
+                'msg' => 'No se puede modificar'
+            ], 401);
         }
         Rendimiento::findOrFail($id)->delete();
     }
