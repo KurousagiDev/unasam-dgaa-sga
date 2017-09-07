@@ -39,6 +39,9 @@
                                    v-model="fecha_resolucion" placeholder="Fecha resolucion">
                         </div>
                     </div>
+                </div>
+                <div class="row">
+
                     <div class="col-md-6">
                         <div class="form-group">
                             <label for="alumnos" class="control-label">Alumnos</label>
@@ -52,7 +55,21 @@
                     <div class="col-md-6">
                         <label for="descripcion" class="control-label">Descripcion</label>
                         <textarea name="descripcion" class="form-control" id="descripcion" cols="30" name="descripcion"
-                                  rows="5" v-model="descripcion"></textarea>
+                                  rows="2" v-model="descripcion"></textarea>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-3">
+                        <input type="checkbox" name="ejecutado" v-model="ejecutado" class="labelauty"
+                               data-labelauty="Posponer ejecución|Ejecutar inmediatamente">
+                    </div>
+                    <div class="col-md-3" v-if="!ejecutado">
+                        <div class="form-group">
+                            <label for="fecha_ejecucion" class="control-label">Fecha ejecución</label>
+                            <input type="date" style="line-height: 1;" class="form-control" id="fecha_ejecucion"
+                                   name="fecha_ejecucion"
+                                   v-model="fecha_ejecucion" placeholder="Fecha resolucion">
+                        </div>
                     </div>
                 </div>
                 <hr>
@@ -89,6 +106,7 @@
                 descripcion: '',
                 fecha_resolucion: '',
                 numero_resoulcion: '',
+                ejecutado: true
 
             },
             ready: function () {
@@ -113,7 +131,7 @@
                     }).then(function (response) {
                         swal('Completado', 'Resolucion Guardada', 'success');
                         $("#panel_resolucion").niftyOverlay('hide');
-                        window.location = '/resolucion';
+                       // window.location = '/resolucion';
                     }).catch(function (response) {
                         $("#panel_resolucion").niftyOverlay('hide');
                         swal('Error', 'No se pudo guardar, compruebe su conexión a internet e inteéntelo nuevamente', 'error');

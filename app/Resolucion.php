@@ -18,5 +18,8 @@ class Resolucion extends Model
         'ejecutado' => 'boolean'
     ];
 
-
+    public function getAlumnosAttribute($value)
+    {
+        return collect(json_decode($value));
+    }
 }

@@ -4,7 +4,7 @@
 {{--Content--}}
 @section('content')
     <div class="row" id="app">
-        <div class="col-md-8 col-md-offset-2">
+        <div class="col-md-10 col-md-offset-1">
             <div class="panel panel-bordered-primary">
                 <div class="panel-heading">
                     <h3 class="panel-title">
@@ -40,13 +40,15 @@
                     <hr>
                     <div class="row">
                         <div class="col-md-12">
-                            <table class="table table-condensed table-bordered">
+                            <table class="table table-condensed table-bordered" style="font-size: 12px;"
+                                   id="tabla_resoluciones">
                                 <thead>
                                 <tr>
                                     <th>Motivo</th>
-                                    <th>Fecha</th>
+                                    <th>Fecha resolución</th>
+                                    <th>Fecha registro</th>
                                     <th>Numero</th>
-                                    <th>Alumnos</th>
+                                    <th>Alumnos afectados</th>
                                     <th>Ejecutado</th>
                                     <th></th>
                                 </tr>
@@ -56,15 +58,20 @@
                                     <tr>
                                         <td>{{ucfirst($resolucion->motivo)}}</td>
                                         <td>{{$resolucion->fecha_resolucion->format('d/m/Y')}}</td>
+                                        <td>{{$resolucion->created_at->format('d/m/Y')}}</td>
                                         <td>{{$resolucion->numero_resolucion}}</td>
-                                        <td>{{$resolucion->alumnos}}</td>
-                                        <td>{{$resolucion->ejectudo?'Sí':'No'}}</td>
+                                        <td>{{$resolucion->alumnos->count()}}</td>
+                                        <td>{{$resolucion->ejecutado?'Sí':'No'}}</td>
                                         <td>
                                             @if(!$resolucion->ejecutado)
-                                                <button class="btn btn-xs btn-primary">Editar</button>
-                                                <button class="btn btn-xs btn-danger">
-                                                    <i class="fa fa-remove"></i>
-                                                </button>
+                                                <div class="btn-group">
+                                                    <a href="{{route('resolucion.edit', $resolucion)}}"
+                                                       class="btn btn-xs btn-primary">Editar</a>
+                                                    <button class="add-tooltip btn btn-xs btn-hover-danger"
+                                                            data-original-title="Eliminar">
+                                                        <i class="fa fa-remove"></i>
+                                                    </button>
+                                                </div>
                                             @endif
                                         </td>
                                     </tr>
@@ -82,43 +89,11 @@
 @endsection
 {{--Custom Imports--}}
 @section('css')
-    <link rel="stylesheet" href="{{asset('css/plugins/select2.css')}}">
 @endsection
 @section('js')
-    <script src="{{asset('js/plugins/select2.js')}}"></script>
-
     <script>
-        new Vue({
-            el: "#app",
-            data: {
-                motivo: 'reserva',
-                alumnos: [],
-                alumno: {},
-                descripcion: '',
-                fecha_resolucion: '',
-                numero_resoulcion: '',
-
-            },
-            ready: function () {
-                $("#panel_resolucion").niftyOverlay();
-
-                this.obtenerAlumnos();
-            },
-            methods: {
-                obtenerAlumnos: function () {
-                    $("#panel_resolucion").niftyOverlay('show');
-                    this.$http.get('/api/resolucion').then(function (response) {
-                        this.alumnos = response.data.alumnos;
-                        $("#panel_resolucion").niftyOverlay('hide');
-                    }).catch(function (response) {
-                        $("#panel_resolucion").niftyOverlay('hide');
-                    });
-                },
-                save: function () {
-                    swal('Completado', 'Resolucion Guardada', 'success');
-                }
-            }
-
+        $(document).ready(function () {
+            $("#tabla_resoluciones").DataTable();
         });
     </script>
 @endsection
