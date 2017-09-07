@@ -55,6 +55,7 @@
                                     <th>H.P.</th>
                                     <th>T</th>
                                     <th>Secciones (T)</th>
+                                    <th>I</th>
                                     <th>Grupos (P)</th>
                                     <th>P</th>
                                 </tr>
@@ -93,7 +94,15 @@
                                                 <a href="#"
                                                    @click.prevent="modificarSeccion(seccion, curso.secciones)">(@{{ seccion.Seccion }}
                                                     )
-                                                    - @{{ seccion.nombre_docente }} - (@{{ seccion.Matriculado }}) -  [@{{ seccion.tipo }}]</a>
+                                                    - @{{ seccion.nombre_docente }} - (@{{ seccion.Matriculado }}) -
+                                                    [@{{ seccion.tipo }}]</a>
+                                            </td>
+                                            <td>
+                                                <button class="btn btn-info btn-block btn-xs"
+                                                        v-on:click="integrarSeccion(seccion)"
+                                                        v-if="seccion.tipo != 'H'">
+                                                    I
+                                                </button>
                                             </td>
                                             <td>
                                                 <a href="#"
@@ -127,6 +136,7 @@
                                                         title="Agregar sección">
                                                 </button>
                                             </td>
+                                            <td></td>
                                             <td></td>
                                             <td></td>
                                             <td></td>
@@ -421,6 +431,7 @@
                     this.$http.get('/api/departamento/{{$departamento->id}}/integrados/' + seccion.CursoProgramado, {
                         tipo: 'T'
                     }).then(function (response) {
+                        this.seccion = seccion;
                         this.integrados.cursos = response.data.integrados;
                         this.integrados.total_padre = response.data.total_padre;
                         $("#modal_integrar_seccion").modal('show');

@@ -91,24 +91,27 @@
                 </div>
                 <div class="row">
                     <div class="col-md-12">
-                        <div class="form-group">
-                            <label for="escuela">Cursos: </label>
-                            <table class="table table-bordered table-condensed" style="font-size:11px" id="tabla_integrar">
-                                <thead>
-                                <tr>
-                                    <th>Cur</th>
-                                    <th>Curso</th>
-                                    <th>Nombre</th>
-                                    <th>Sec</th>
-                                    <th>Cre</th>
-                                    <th>Cic</th>
-                                    <th>Ht</th>
-                                    <th>Hp</th>
-                                    <th>Mat</th>
-                                    <th>I</th>
-                                </tr>
-                                </thead>
-                                <tbody>
+                        <div class="nano" style="height: 300px">
+                            <div class="nano-content">
+                                <div class="form-group">
+                                    <label for="escuela">Cursos: </label>
+                                    <table class="table table-bordered table-condensed" style="font-size:11px"
+                                           id="tabla_integrar">
+                                        <thead>
+                                        <tr>
+                                            <th>Cur</th>
+                                            <th>Curso</th>
+                                            <th>Nombre</th>
+                                            <th>Sec</th>
+                                            <th>Cre</th>
+                                            <th>Cic</th>
+                                            <th>Ht</th>
+                                            <th>Hp</th>
+                                            <th>Mat</th>
+                                            <th>I</th>
+                                        </tr>
+                                        </thead>
+                                        <tbody>
                                         <tr v-for="curso in integrados.disponibles">
                                             <td>@{{curso.curricula}}</td>
                                             <td>@{{curso.curso}}</td>
@@ -120,14 +123,17 @@
                                             <td>@{{curso.horaspractica}}</td>
                                             <td>@{{curso.total}}</td>
                                             <td style="width:2px">
-                                                    <button type="submit"
-                                                            value="@{{escuela_integrar+'@@'+curso.curricula+'@@'+curso.curso+'@@'+curso.seccion}}"
-                                                            name="btnIntegrar" class="btn btn-bordered-primary btn-hover-primary btn-xs"><i
-                                                                class="fa fa-plus"></i></button>
+                                                <button type="submit"
+                                                        value="@{{escuela_integrar+'@@'+curso.curricula+'@@'+curso.curso+'@@'+curso.seccion}}"
+                                                        name="btnIntegrar"
+                                                        class="btn btn-bordered-primary btn-hover-primary btn-xs"><i
+                                                            class="fa fa-plus"></i></button>
                                             </td>
                                         </tr>
-                                </tbody>
-                            </table>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -135,7 +141,7 @@
             <div class="modal-footer">
                 <div class="row">
                     <div class="col-md-12 text-right">
-                        <button type="button" class="btn btn-default" data-dismiss="modal">Cancelar</button>
+                        <button type="button" class="btn btn-danger" data-dismiss="modal">Cancelar</button>
                     </div>
                 </div>
             </div>
