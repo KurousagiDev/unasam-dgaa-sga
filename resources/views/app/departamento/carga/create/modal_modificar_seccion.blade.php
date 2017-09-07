@@ -53,7 +53,7 @@
                             </select>
                         </div>
                     </div>
-                    <div class="col-md-3">
+                    <div class="col-md-3" v-if="seccion.tipo != 'H'">
                         <label>&nbsp;</label><br>
                         <button class="btn btn-info btn-block" v-on:click="integrarSeccion(seccion)">
                             Integrar
