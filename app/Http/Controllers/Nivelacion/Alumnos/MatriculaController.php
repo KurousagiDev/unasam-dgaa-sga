@@ -73,7 +73,7 @@ class MatriculaController extends Controller
             $curso->veces = $alumno->rendimientosSinCurricula()->where('Promedio', '<', '11')
                 ->where('Curso', $curso->curso)->where('Semestre', '>=', '2015-1')
                 ->where('Semestre', '!=', '2017-0')
-              //  ->where('Semestre', '!=', '2017-1')
+                ->where('Semestre', '!=', '2017-2')
                 ->count();
 
             if ($curso->veces >= 3) {
