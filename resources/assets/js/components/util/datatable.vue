@@ -139,7 +139,4 @@
                 this.$dispatch('table', this.dtHandle);
             }
         }
-
-
-
 </script>
