@@ -54,10 +54,11 @@ class TrabajadorController extends Controller
 
             $resultados = Trabajador::select('Dni', 'NombreCompleto', 'Trabajador', 'DepartamentoAcademico')
                 ->whereIn('DepartamentoAcademico', user()->departamentos()->pluck('id')->toArray())->get()->take(5);
-            dd($resultados);
             $resultados->map(function ($resultado) {
                 return $resultado->nombre = $resultado->NombreCompleto;
             });
+            dd($resultados);
+
             $time = array_get(DB::getQueryLog(), '0.time');
             DB::disableQueryLog();
             $time = number_format(($time / 1000), 2);
