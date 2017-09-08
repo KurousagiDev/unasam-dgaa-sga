@@ -359,10 +359,10 @@
                     this.docentes_agregar_grupo = seccion.grupos;
 
                     var grupos = [1, 2, 3, 4, 5, 6, 7, 8, 9];
-                    var diferencia = _.map(grupos, function (curso) {
+                    var diferencia = _.map(seccion.grupos, function (curso) {
                         return parseInt(curso.Grupo);
                     });
-                    //this.grupos = _.difference(grupo, diferencia);
+                    this.grupos = _.difference(grupos, diferencia);
                     this.grupo.Grupo = this.grupos[0];
                     this.grupo.Seccion = seccion.Seccion;
                     this.grupo.Capacidad = 40;
