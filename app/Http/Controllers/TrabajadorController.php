@@ -52,15 +52,15 @@ class TrabajadorController extends Controller
         } else {
             DB::enableQueryLog();
             $resultados = Trabajador::select('Dni', 'NombreCompleto', 'Trabajador', 'DepartamentoAcademico')
-                ->get()->take(2);
-               // ->whereInLoose('DepartamentoAcademico', user()->departamentos()->pluck('id')->toArray());
+                ->get()
+                ->whereInLoose('DepartamentoAcademico', user()->departamentos()->pluck('id')->toArray())->take(2);
             $resultados->map(function ($resultado) {
                 return $resultado->nombre = $resultado->NombreCompleto;
             });
             $time = array_get(DB::getQueryLog(), '0.time');
             DB::disableQueryLog();
             $time = number_format(($time / 1000), 2);
-            dd($resultados);
+
         }
         return view('pages.trabajador.index', compact('criterio', 'resultados', 'time'));
     }
