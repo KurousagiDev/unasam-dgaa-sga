@@ -65,12 +65,16 @@
                                         <td>
                                             @if(!$resolucion->ejecutado)
                                                 <div class="btn-group">
-                                                    <a href="{{route('resolucion.edit', $resolucion)}}"
-                                                       class="btn btn-xs btn-primary">Editar</a>
+                                                   {{--}} <a href="{{route('resolucion.edit', $resolucion)}}"
+                                                       class="btn btn-xs btn-primary">Editar</a>--}}
+                                                    <form action="{{route('resolucion.eliminar', $resolucion)}}" method="POST">
+                                                        {{csrf_field()}}
+                                                        {{method_field('DELETE')}}
                                                     <button class="add-tooltip btn btn-xs btn-hover-danger"
                                                             data-original-title="Eliminar">
                                                         <i class="fa fa-remove"></i>
                                                     </button>
+                                                    </form>
                                                 </div>
                                             @endif
                                         </td>

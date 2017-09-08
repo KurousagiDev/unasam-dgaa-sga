@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Web\Resolucion;
 
 use App\Models\Maestros\Semestre;
+use App\Resolucion;
 use App\Traits\AsignaVariables;
 use Illuminate\Http\Request;
 
@@ -40,5 +41,11 @@ class ResolucionController extends Controller
         $datos['semestre'] = config('settings.semestre');
         unset($datos['alumno']);
         user()->resoluciones()->create($datos);
+    }
+
+    public function delete(Resolucion $resolucion, Request $request)
+    {
+        $resolucion->delete();
+        return back();
     }
 }
