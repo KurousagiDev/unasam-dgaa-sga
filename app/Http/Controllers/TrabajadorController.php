@@ -93,7 +93,7 @@ class TrabajadorController extends Controller
 
         $repetidos = Trabajador::where('Trabajador',$datos['Trabajador'])->get();
 
-        if($repetidos){
+        if($repetidos->count() > 0){
             abort(403, 'YA EXISTE UN DOCENTE CON ESTE CODIGO');
         }
         Trabajador::create($datos);
