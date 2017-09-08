@@ -50,6 +50,11 @@ class TrabajadorController extends Controller
                 return $resultado->nombre = $resultado->NombreCompleto;
             });
         }
+        else {
+            Trabajador::select('Dni', 'NombreCompleto', 'Trabajador', 'DepartamentoAcademico')
+                ->whereInLoose('DepartamentoAcademico', user()->departamentos()->pluck('id')->toArray())
+            ->take(2)->get();
+        }
         return view('pages.trabajador.index', compact('criterio', 'resultados', 'time'));
     }
 
