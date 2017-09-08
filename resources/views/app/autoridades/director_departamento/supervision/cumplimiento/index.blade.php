@@ -45,7 +45,9 @@
                                 </thead>
                                 <tbody>
                                 <tr v-for="docente in docentes">
-                                    <td class="text-left">@{{docente.NombreCompleto}}</td>
+                                    <td class="text-left">
+                                        <a :href="'/trabajador/'+docente.Trabajador">@{{docente.NombreCompleto}}</a>
+                                    </td>
                                     <td>
                                         <span v-if="docente.legajo" class="badge badge-mint">Llenado</span>
                                         <span v-else class="badge badge-danger">No llenado</span>
