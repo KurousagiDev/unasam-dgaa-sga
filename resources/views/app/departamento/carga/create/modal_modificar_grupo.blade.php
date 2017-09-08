@@ -1,4 +1,4 @@
-<div class="modal fade" tabindex="-1" id="modificar_grupo_modal" role="dialog">
+<div class="modal fade" id="modificar_grupo_modal" role="dialog">
     <div class="modal-dialog" role="document" id="modal_modificar_grupo" data-target="#modal_modificar_grupo">
         <div class="modal-content">
             <div class="modal-header">

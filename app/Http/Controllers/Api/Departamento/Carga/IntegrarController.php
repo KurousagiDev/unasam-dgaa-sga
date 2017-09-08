@@ -38,8 +38,19 @@ class IntegrarController extends Controller
      * @return \Illuminate\Http\Response
      */
     public function store(Request $request)
-    {
-        //
+    {                //separamos los codigos ya que tiene la sig forma escuela@@curricula@@curso@@seccion
+
+        $datos = (object)$request->get('seccion');
+        $curso = (object)$request->get('curso');
+        $respuesta = DB::connection('sqlsrv')->selectOne("exec spIT_CAIntegrarCursosNuevisimo ?,?,?,?,?,?,?,?,?,?,?",
+            array($datos->Sede, $datos->Escuela,
+                $datos->Curricula, $datos->Curso,
+                $datos->Semestre, $datos->Seccion,
+                $curso->escuela, $curso->curricula, $curso->curso, $datos->Semestre, $curso->seccion));
+
+        $mensaje = $respuesta->mensaje;
+
+        return compact('mensaje');
     }
 
     /**
@@ -55,7 +66,7 @@ class IntegrarController extends Controller
         $integrados = DB::connection('sqlsrv')->select("exec spweb_CAIntegradoMostrar ?,?,?,?,?,?,?", [$curso->Sede, $curso->Escuela, $curso->Curricula, $curso->Curso,
             $curso->Seccion, $curso->Semestre, 'P']);
 
-        array_map(function($curso){
+        array_map(function ($curso) {
             $curso->descripcion = utf8_encode($curso->descripcion);
             $curso->nombre = utf8_encode($curso->nombre);
             $curso->nombrei = utf8_encode($curso->nombrei);
@@ -66,8 +77,7 @@ class IntegrarController extends Controller
             $total_padre = $integrados[0]->totalpadre;
 
 
-
-        return compact('integrados','total_padre');
+        return compact('integrados', 'total_padre');
     }
 
     /**
@@ -83,7 +93,7 @@ class IntegrarController extends Controller
         $para_integrar = DB::connection('sqlsrv')->select("exec spIT_CAMostrarCursosProgramadosGeneralNuevo_especial ?,?,?,?", [$curso->Sede, $request->get('escuela'),
             $curso->Escuela . $curso->Curricula . $curso->Curso,
             $curso->Semestre]);
-        array_map(function($curso){
+        array_map(function ($curso) {
             $curso->nombre = utf8_encode($curso->nombre);
             $curso->nombredocente = utf8_encode($curso->nombredocente);
         }, $para_integrar);
@@ -108,8 +118,8 @@ class IntegrarController extends Controller
      * @param  int $id
      * @return \Illuminate\Http\Response
      */
-    public function destroy($id)
+    public function destroy($departamento, $id)
     {
-        //
+        DB::connection('sqlsrv')->statement("EXEC spIT_CACursoIntegradoEliminarNuevo ?", array($id));
     }
 }

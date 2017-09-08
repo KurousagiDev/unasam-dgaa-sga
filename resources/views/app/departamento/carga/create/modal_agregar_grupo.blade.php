@@ -1,4 +1,4 @@
-<div class="modal fade" tabindex="-1" id="agregar_grupo_modal" role="dialog">
+<div class="modal fade" id="agregar_grupo_modal" role="dialog">
     <div class="modal-dialog" role="document" id="modal_agregar_grupo" data-target="#modal_agregar_grupo">
         <div class="modal-content">
             <div class="modal-header">

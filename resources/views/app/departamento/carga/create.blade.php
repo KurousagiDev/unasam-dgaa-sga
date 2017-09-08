@@ -99,7 +99,7 @@
                                             </td>
                                             <td>
                                                 <button class="btn btn-info btn-block btn-xs"
-                                                        v-on:click="integrarSeccion(seccion, curso)"
+                                                        v-on:click="integrarSeccion(seccion, curso, true)"
                                                         v-if="seccion.tipo != 'H'">
                                                     I
                                                 </button>
@@ -260,6 +260,7 @@
                 $("#modal_agregar_seccion").niftyOverlay();
                 $("#modal_modificar_seccion").niftyOverlay();
                 $("#modal_modificar_grupo").niftyOverlay();
+                $("#modal_integrar").niftyOverlay();
 
                 this.fetchData();
             },
@@ -428,7 +429,7 @@
                         $("#modal_modificar_grupo").niftyOverlay('hide');
                         swal('Error', 'No se pudo guardar', 'error');
                     });
-                }, integrarSeccion: function (seccion, curso) {
+                }, integrarSeccion: function (seccion, curso, mostrar) {
                     this.$http.get('/api/departamento/{{$departamento->id}}/integrados/' + seccion.CursoProgramado, {
                         tipo: 'T'
                     }).then(function (response) {
@@ -436,14 +437,21 @@
                         this.curso_seleccionado = curso;
                         this.integrados.cursos = response.data.integrados;
                         this.integrados.total_padre = response.data.total_padre;
-                        $("#modal_integrar_seccion").modal('show');
+                        if (mostrar) {
+                            $("#modal_integrar_seccion").modal('show');
+                        }
                     });
                 },
                 seleccionarEscuelaIntegrar: function (seccion) {
+                    $("#modal_integrar").niftyOverlay('show');
                     this.$http.get('/api/departamento/{{$departamento->id}}/integrados/' + seccion.CursoProgramado + '/edit', {
                         escuela: this.escuela_integrar
                     }).then(function (response) {
+                        $("#modal_integrar").niftyOverlay('hide');
                         this.integrados.disponibles = response.data.para_integrar;
+                    }).catch(function (response) {
+                        $("#modal_integrar").niftyOverlay('hide');
+                        swal('Error', 'Compruebe su conexión a internet', 'error');
                     });
                 },
                 obtenerLongitud: function (curso) {
@@ -457,6 +465,44 @@
                     }
 
                     return cont == 0 ? 1 : cont;
+                },
+                agregarIntegracion: function (curso, seccion) {
+                    var self = this;
+                    $("#modal_integrar").niftyOverlay('show');
+                    this.$http.post('/api/departamento/{{$departamento->id}}/integrados/', {
+                        curso: curso,
+                        seccion: seccion
+                    }).then(function (response) {
+                        $("#modal_integrar").niftyOverlay('hide');
+                        Vue.nextTick(function () {
+                            self.integrarSeccion(seccion, curso, false);
+                            self.seleccionarEscuelaIntegrar(seccion);
+                        });
+                        if (response.data.mensaje) {
+                            self.notify('info', '', response.data.mensaje);
+                        }
+                    }).catch(function (response) {
+                        $("#modal_integrar").niftyOverlay('hide');
+                        swal('Error', 'Compruebe su conexión a internet', 'error');
+                    });
+                },
+                eliminarIntegracion: function (curso, seccion) {
+                    var self = this;
+                    $("#modal_integrar").niftyOverlay('show');
+                    this.$http.delete('/api/departamento/{{$departamento->id}}/integrados/'+curso.cursointegrado, {
+                    }).then(function (response) {
+                        $("#modal_integrar").niftyOverlay('hide');
+                        Vue.nextTick(function () {
+                            self.integrarSeccion(seccion, curso, false);
+                            self.seleccionarEscuelaIntegrar(seccion);
+                        });
+                        if (response.data.mensaje) {
+                            self.notify('info', '', response.data.mensaje);
+                        }
+                    }).catch(function (response) {
+                        $("#modal_integrar").niftyOverlay('hide');
+                        swal('Error', 'Compruebe su conexión a internet', 'error');
+                    });
                 }
             },
             computed: {}

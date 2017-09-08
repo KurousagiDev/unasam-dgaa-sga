@@ -1,6 +1,6 @@
-<div class="modal fade" tabindex="-1" id="modal_integrar_seccion" role="dialog">
-    <div class="modal-dialog modal-lg" role="document" id="modal_modificar_seccion"
-         data-target="#modal_modificar_seccion">
+<div class="modal fade"  id="modal_integrar_seccion" role="dialog">
+    <div class="modal-dialog modal-lg" role="document" id="modal_integrar"
+         data-target="#modal_integrar">
         <div class="modal-content">
             <div class="modal-header">
                 <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span
@@ -38,20 +38,20 @@
                             </tr>
                             </thead>
                             <tbody>
-                            <tr v-for="curso in integrados.cursos">
+                            <tr v-for="cur in integrados.cursos">
 
-                                <td>@{{curso.curriculai}}</td>
-                                <td>@{{curso.cursoi}}</td>
-                                <td>@{{curso.nombrei}}</td>
-                                <td>@{{curso.seccioni}}</td>
-                                <td>@{{curso.descripcion}}</td>
-                                <td>@{{curso.numeroCreditosi}}</td>
-                                <td>@{{curso.horasTeoriai}}</td>
-                                <td>@{{curso.horasPracticai}}</td>
-                                <td>@{{curso.totalhijo}}</td>
+                                <td>@{{cur.curriculai}}</td>
+                                <td>@{{cur.cursoi}}</td>
+                                <td>@{{cur.nombrei}}</td>
+                                <td>@{{cur.seccioni}}</td>
+                                <td>@{{cur.descripcion}}</td>
+                                <td>@{{cur.numeroCreditosi}}</td>
+                                <td>@{{cur.horasTeoriai}}</td>
+                                <td>@{{cur.horasPracticai}}</td>
+                                <td>@{{cur.totalhijo}}</td>
                                 <td style="width:2px">
                                     <button type="submit"
-                                            value="@{{curso.cursointegrado+'@@'+escuela_integrar}}"
+                                            v-on:click="eliminarIntegracion(cur, seccion)"
                                             name="btnEliminarIntegracion"
                                             class="btn btn-hover-danger btn-xs"><i class="fa fa-remove"></i>
                                     </button>
@@ -114,19 +114,18 @@
                                         </tr>
                                         </thead>
                                         <tbody>
-                                        <tr v-for="curso in integrados.disponibles">
-                                            <td>@{{curso.curricula}}</td>
-                                            <td>@{{curso.curso}}</td>
-                                            <td>@{{curso.nombre}}</td>
-                                            <td>@{{curso.seccion}}</td>
-                                            <td>@{{curso.numerocreditos}}</td>
-                                            <td>@{{curso.ciclo}}</td>
-                                            <td>@{{curso.horasteoria}}</td>
-                                            <td>@{{curso.horaspractica}}</td>
-                                            <td>@{{curso.total}}</td>
+                                        <tr v-for="cur in integrados.disponibles">
+                                            <td>@{{cur.curricula}}</td>
+                                            <td>@{{cur.curso}}</td>
+                                            <td>@{{cur.nombre}}</td>
+                                            <td>@{{cur.seccion}}</td>
+                                            <td>@{{cur.numerocreditos}}</td>
+                                            <td>@{{cur.ciclo}}</td>
+                                            <td>@{{cur.horasteoria}}</td>
+                                            <td>@{{cur.horaspractica}}</td>
+                                            <td>@{{cur.total}}</td>
                                             <td style="width:2px">
-                                                <button type="submit"
-                                                        value="@{{escuela_integrar+'@@'+curso.curricula+'@@'+curso.curso+'@@'+curso.seccion}}"
+                                                <button v-on:click="agregarIntegracion(cur, seccion)"
                                                         name="btnIntegrar"
                                                         class="btn btn-bordered-primary btn-hover-primary btn-xs"><i
                                                             class="fa fa-plus"></i></button>

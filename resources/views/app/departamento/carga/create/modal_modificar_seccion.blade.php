@@ -1,4 +1,4 @@
-<div class="modal fade" tabindex="-1" id="modificar_seccion_modal" role="dialog">
+<div class="modal fade"  id="modificar_seccion_modal" role="dialog">
     <div class="modal-dialog" role="document" id="modal_modificar_seccion" data-target="#modal_modificar_seccion">
         <div class="modal-content">
             <div class="modal-header">
@@ -55,7 +55,7 @@
                     </div>
                     <div class="col-md-3"  v-if="seccion.tipo != 'H'">
                         <label>&nbsp;</label><br>
-                        <button class="btn btn-info btn-block" v-on:click="integrarSeccion(seccion, curso_seleccionado)">
+                        <button class="btn btn-info btn-block" v-on:click="integrarSeccion(seccion, curso_seleccionado, true)">
                             Integrar
                         </button>
                     </div>
