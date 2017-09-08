@@ -54,6 +54,7 @@ class TrabajadorController extends Controller
 
             $resultados = Trabajador::select('Dni', 'NombreCompleto', 'Trabajador', 'DepartamentoAcademico')
                 ->whereIn('DepartamentoAcademico', user()->departamentos()->pluck('id')->toArray())->get()->take(5);
+            dd($resultados);
             $resultados->map(function ($resultado) {
                 return $resultado->nombre = $resultado->NombreCompleto;
             });
