@@ -34,7 +34,10 @@
                                 <th>Hp</th>
                                 <th>Cre</th>
                                 <th>Tot</th>
-                                <th>-</th>
+                                <th>-
+                                 <span style="display: none;">
+                                    @{{ c = convertirEntero(integrados.total_padre)}}
+                                </span></th>
                             </tr>
                             </thead>
                             <tbody>
@@ -48,7 +51,11 @@
                                 <td>@{{cur.numeroCreditosi}}</td>
                                 <td>@{{cur.horasTeoriai}}</td>
                                 <td>@{{cur.horasPracticai}}</td>
-                                <td>@{{cur.totalhijo}}</td>
+                                <td>@{{cur.totalhijo}}
+                                <span style="display: none;">
+                                    @{{ c = c + convertirEntero(cur.totalhijo)}}
+                                </span>
+                                </td>
                                 <td style="width:2px">
                                     <button type="submit"
                                             v-on:click="eliminarIntegracion(cur, seccion)"

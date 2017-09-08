@@ -503,6 +503,9 @@
                         $("#modal_integrar").niftyOverlay('hide');
                         swal('Error', 'Compruebe su conexión a internet', 'error');
                     });
+                },
+                convertirEntero: function(numero){
+                    return parseInt(numero);
                 }
             },
             computed: {}
