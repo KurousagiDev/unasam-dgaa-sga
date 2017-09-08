@@ -43,7 +43,7 @@ class ResolucionController extends Controller
         user()->resoluciones()->create($datos);
     }
 
-    public function delete(Resolucion $resolucion, Request $request)
+    public function destroy(Resolucion $resolucion, Request $request)
     {
         $resolucion->delete();
         return back();
