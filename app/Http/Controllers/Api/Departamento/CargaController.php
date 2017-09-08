@@ -221,7 +221,7 @@ class CargaController extends Controller
         $cursos = $departamento->cursos()->activos()->select('Curso.DepartamentoAcademico', 'Curso.Nombre', 'Curso.Curso', 'Curso.Ciclo',
             'Curso.Escuela', 'Curso.Curricula', 'Curso.HorasTeoria', 'Curso.HorasPractica', 'Curso.NumeroCreditos')
             //->where('antiguo', 0)->where('Curso.Ciclo', '!=', 'II')
-            ->orderBy('Curso.Ciclo', 'DESC')->orderBy('Curso.Nombre', 'ASC')->take(50)->get();
+            ->orderBy('Curso.Ciclo', 'ASC')->orderBy('Curso.Nombre', 'ASC')->take(50)->get();
 
         $cursos->map(function ($curso) use ($semestre) {
             $curso->Nombre = $curso->Nombre;
