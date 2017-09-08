@@ -253,10 +253,10 @@ class SilaboController extends Controller
 
 
         $files = glob('res/silabos/new/');
-
-        Zipper::make('res/silabos/new/silabos.zip')->add($files);
-
-        return redirect('res/silabos/new/silabos.zip');
+$name='res/silabos/new/silabos.zip'.rand(1,100);
+        Zipper::make($name)->add($files);
+        sleep(2);
+        return redirect($name);
 
     }
 }
