@@ -66,7 +66,7 @@
                             </tr>
                             <tr>
                                 <td colspan="8" class="bold" style="text-align: right">Total</td>
-                                <td>@{{ 'TOTAL' }}</td>
+                                <td>@{{ c }}</td>
                                 <td></td>
                             </tr>
                             </tbody>
