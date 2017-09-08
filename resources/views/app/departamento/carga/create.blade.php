@@ -502,7 +502,7 @@
                     }
                     var c = this.integrados.total_padre;
                     for (var i = 0; i<=this.integrados.cursos.length; i++){
-                        c = c + parseInt(this.integrados.cursos[i].totalhijo);
+                        c = c + parseInt(this.integrados.cursos[i].totalhijo?this.integrados.cursos[i].totalhijo:0);
                     }
                     return c;
                 }
