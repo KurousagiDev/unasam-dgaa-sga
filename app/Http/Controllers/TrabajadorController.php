@@ -52,7 +52,7 @@ class TrabajadorController extends Controller
         }
         else {
             Trabajador::select('Dni', 'NombreCompleto', 'Trabajador', 'DepartamentoAcademico')
-                ->whereInLoose('DepartamentoAcademico', user()->departamentos()->pluck('id')->toArray())
+                ->whereIn('DepartamentoAcademico', user()->departamentos()->pluck('id')->toArray())
             ->take(2)->get();
         }
         return view('pages.trabajador.index', compact('criterio', 'resultados', 'time'));
