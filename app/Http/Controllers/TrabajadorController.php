@@ -51,6 +51,7 @@ class TrabajadorController extends Controller
             });
         } else {
             DB::enableQueryLog();
+            dd(user()->departamentos()->pluck('id')->toArray());
             $resultados = Trabajador::select('Dni', 'NombreCompleto', 'Trabajador', 'DepartamentoAcademico')
                 ->get()
                 ->whereInLoose('DepartamentoAcademico', user()->departamentos()->pluck('id')->toArray())->take(2);
