@@ -67,7 +67,7 @@
                                                 <div class="btn-group">
                                                    {{--}} <a href="{{route('resolucion.edit', $resolucion)}}"
                                                        class="btn btn-xs btn-primary">Editar</a>--}}
-                                                    <form action="{{route('resolucion.eliminar', $resolucion)}}" method="POST">
+                                                    <form action="{{route('resolucion.delete', $resolucion)}}" method="POST">
                                                         {{csrf_field()}}
                                                         {{method_field('DELETE')}}
                                                     <button class="add-tooltip btn btn-xs btn-hover-danger"
