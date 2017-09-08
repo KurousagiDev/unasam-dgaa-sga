@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Api\Departamento;
 
+use App\CargaLectiva;
 use App\CursoProgramado;
 use App\CursoProgramadoGrupo;
 use App\DepartamentoAcademico;
@@ -194,6 +195,9 @@ class CargaController extends Controller
     {
         if ($request->get('tipo') == 'T') {
             $curso = CursoProgramado::findOrFail($id);
+            CargaLectiva::where('Curso', $curso->Curso)->where('Escuela', $curso->Escuela)->where('Curricula', $curso->Curricula)
+                ->where('Seccion', $curso->Seccion)->where('Semestre', $curso->Semestre)->delete();
+            $curso->delete();
             $grupos = CursoProgramadoGrupo::where('Semestre', $curso->Semestre)->where('Curso', $curso->Curso)
                 ->where('Escuela', $curso->Escuela)->where('Curricula', $curso->Curricula)
                 ->where('Seccion', $curso->Seccion)
@@ -204,7 +208,10 @@ class CargaController extends Controller
             ], 200);
         }
         if ($request->get('tipo') == 'P') {
-            $curso = CursoProgramadoGrupo::findOrFail($id)->delete();
+            $curso = CursoProgramadoGrupo::findOrFail($id);
+            CargaLectiva::where('Curso', $curso->Curso)->where('Escuela', $curso->Escuela)->where('Curricula', $curso->Curricula)
+                ->where('Seccion', $curso->Seccion)->where('Grupo', $curso->Grupo)->where('Semestre', $curso->Semestre)->delete();
+            $curso->delete();
             return response([
                 'msg' => 'El grupo fue eliminado'
             ], 200);
