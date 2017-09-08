@@ -165,25 +165,12 @@
                         </div>
                         <hr>
                         <div class="row" style="font-size: 12px">
-                            <p>
-                                En la tabla en el lado izquierdo, se muestran todos los cursos pertenecientes a su
-                                departamento académico.
-                                Cada uno de estos cursos tiene una relación de docentes que desean dictarlos.
-                            </p>
-
-                            <p>Para seleccionar un docente <b>debe hacer click sobre los botones T(Teoría) o
-                                    P(Práctica)</b>,
-                                cuando el botón correspondiente esté marcado de color, significa que ese docente dictará
-                                la sección o grupo señalado.
-                            </p>
-
-                            <p>Seleccione la opción "Guardar precarga" cuando este satisfecho con sus elecciones.</p>
                             <hr>
                             {{Carbon::setLocale('es')}}
                             <h4>
                                 El registro de precarga cerrará el día 15 de febrero, 23:59:59
                                 <b>
-                                    ({{Carbon::parse('2017-08-15 23:59:59')->diffForHumans()}})
+                                    ({{Carbon::parse('2017-09-15 23:59:59')->diffForHumans()}})
                                 </b>
                             </h4>
                         </div>
