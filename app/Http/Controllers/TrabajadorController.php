@@ -52,8 +52,8 @@ class TrabajadorController extends Controller
         } else {
             DB::enableQueryLog();
             $resultados = Trabajador::select('Dni', 'NombreCompleto', 'Trabajador', 'DepartamentoAcademico')
-                ->get()->take(2)
-                ->whereInLoose('DepartamentoAcademico', user()->departamentos()->pluck('id')->toArray());
+                ->get()->take(2);
+               // ->whereInLoose('DepartamentoAcademico', user()->departamentos()->pluck('id')->toArray());
             $resultados->map(function ($resultado) {
                 return $resultado->nombre = $resultado->NombreCompleto;
             });
