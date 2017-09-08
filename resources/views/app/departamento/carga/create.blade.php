@@ -29,7 +29,7 @@
 
                             <div class="checkbox">
                                 <input id="cursos_con_carga" class="magic-checkbox" type="checkbox"
-                                       v-model="cursos_con_carga">
+                                       v-model="cursos_con_carga" disabled>
                                 <label for="cursos_con_carga">Ver solo los cursos que tienen docentes</label>
                             </div>
                         </div>
