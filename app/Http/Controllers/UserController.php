@@ -62,9 +62,9 @@ class UserController extends Controller
         $datos['user_id'] = user()->getName();
 
         $usuario = User::create($datos);
-        $usuario->roles()->sync($request->get('role'));
-        $usuario->escuelas()->sync($request->get('escuela'));
-        $usuario->departamentos()->sync($request->get('departamento'));
+        $usuario->roles()->sync($request->get('role') ?: []);
+        $usuario->escuelas()->sync($request->get('escuela') ?: []);
+        $usuario->departamentos()->sync($request->get('departamento') ?: []);
 
         return back();
     }
