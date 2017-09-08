@@ -508,7 +508,18 @@
                     return parseInt(numero);
                 }
             },
-            computed: {}
+            computed: {
+                totalHorasIntegradas: function(){
+                    if(this.integrados.cursos.length <= 0){
+                        return 0;
+                    }
+                    var c = this.integrados.total_padre;
+                    for (var i = 0; i<=this.integrados.cursos.length; i++){
+                        c = c + parseInt(this.integrados.cursos[i].totalhijo);
+                    }
+                    return c;
+                }
+            }
         });
     </script>
 @endsection

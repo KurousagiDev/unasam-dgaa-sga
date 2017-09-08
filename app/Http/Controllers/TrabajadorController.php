@@ -63,7 +63,7 @@ class TrabajadorController extends Controller
         if (guard() != 'admin') {
             abort(403);
         }
-        if(user()->esConsultas()){
+        if (user()->esConsultas()) {
             abort(403);
         }
 
@@ -81,7 +81,7 @@ class TrabajadorController extends Controller
         if (guard() != 'admin') {
             abort(403);
         }
-        if(user()->esConsultas()){
+        if (user()->esConsultas()) {
             abort(403);
         }
         $datos = $request->all();
@@ -89,6 +89,7 @@ class TrabajadorController extends Controller
         $datos['NombreCompleto'] = $request->get('ApellidoPaterno') . ' ' . $request->get('ApellidoMaterno') . ' ' . $request->get('Nombre');
         $datos['Observaciones'] = 'Creado por dir. departamento - ' . user()->getName();
         $datos['Activo'] = 0;
+        $datos['DepartamentoAcademico'] = user()->departamentos()->first()->id;
         Trabajador::create($datos);
 
         return back()->withSuccess('Completado');
@@ -145,7 +146,7 @@ class TrabajadorController extends Controller
      */
     public function edit(Request $request, Trabajador $trabajador)
     {
-        if(user()->esConsultas()){
+        if (user()->esConsultas()) {
             abort(403);
         }
         $trabajador->Direccion = utf8_encode($trabajador->Direccion);
@@ -168,7 +169,7 @@ class TrabajadorController extends Controller
      */
     public function update(Request $request, Trabajador $trabajador)
     {
-        if(user()->esConsultas()){
+        if (user()->esConsultas()) {
             abort(403);
         }
         if ($request->has('password')) {
