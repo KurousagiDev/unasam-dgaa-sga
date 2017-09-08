@@ -90,6 +90,12 @@ class TrabajadorController extends Controller
         $datos['Observaciones'] = 'Creado por dir. departamento - ' . user()->getName();
         $datos['Activo'] = 0;
         $datos['DepartamentoAcademico'] = user()->departamentos()->first()->id;
+
+        $repetidos = Trabajador::where('Trabajador',$datos['Trabajador'])->get();
+
+        if($repetidos){
+            abort(403, 'YA EXISTE UN DOCENTE CON ESTE CODIGO');
+        }
         Trabajador::create($datos);
 
         return back()->withSuccess('Completado');
