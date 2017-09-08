@@ -61,7 +61,6 @@ class TrabajadorController extends Controller
             DB::disableQueryLog();
             $time = number_format(($time / 1000), 2);
         }
-        dd($resultados);
 
         return view('pages.trabajador.index', compact('criterio', 'resultados', 'time'));
     }
