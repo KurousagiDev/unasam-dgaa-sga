@@ -21,7 +21,7 @@
                         <select v-model="motivo" name="motivo" id="motivo" class="form-control">
                             <option value="reincorporacion">Reincorporación</option>
                             <option value="reserva">Reserva</option>
-                            <option value="reincorporacion">Retiro</option>
+                            <option value="retiro">Retiro</option>
                         </select>
                     </div>
                     <div class="col-md-4">
