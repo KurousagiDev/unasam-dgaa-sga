@@ -1,70 +1,60 @@
-@extends('layouts.app')
-
-@section('content')
-<div class="container">
-    <div class="row">
-        <div class="col-md-8 col-md-offset-2">
-            <div class="panel panel-default">
-                <div class="panel-heading">Reset Password</div>
-
-                <div class="panel-body">
-                    <form class="form-horizontal" role="form" method="POST" action="{{ url('/password/reset') }}">
-                        {!! csrf_field() !!}
-
-                        <input type="hidden" name="token" value="{{ $token }}">
-
-                        <div class="form-group{{ $errors->has('email') ? ' has-error' : '' }}">
-                            <label class="col-md-4 control-label">E-Mail Address</label>
-
-                            <div class="col-md-6">
-                                <input type="email" class="form-control" name="email" value="{{ $email or old('email') }}">
-
-                                @if ($errors->has('email'))
-                                    <span class="help-block">
-                                        <strong>{{ $errors->first('email') }}</strong>
-                                    </span>
-                                @endif
-                            </div>
-                        </div>
-
-                        <div class="form-group{{ $errors->has('password') ? ' has-error' : '' }}">
-                            <label class="col-md-4 control-label">Password</label>
-
-                            <div class="col-md-6">
-                                <input type="password" class="form-control" name="password">
-
-                                @if ($errors->has('password'))
-                                    <span class="help-block">
-                                        <strong>{{ $errors->first('password') }}</strong>
-                                    </span>
-                                @endif
-                            </div>
-                        </div>
-
-                        <div class="form-group{{ $errors->has('password_confirmation') ? ' has-error' : '' }}">
-                            <label class="col-md-4 control-label">Confirm Password</label>
-                            <div class="col-md-6">
-                                <input type="password" class="form-control" name="password_confirmation">
-
-                                @if ($errors->has('password_confirmation'))
-                                    <span class="help-block">
-                                        <strong>{{ $errors->first('password_confirmation') }}</strong>
-                                    </span>
-                                @endif
-                            </div>
-                        </div>
-
-                        <div class="form-group">
-                            <div class="col-md-6 col-md-offset-4">
-                                <button type="submit" class="btn btn-primary">
-                                    <i class="fa fa-btn fa-refresh"></i>Reset Password
-                                </button>
-                            </div>
-                        </div>
-                    </form>
-                </div>
-            </div>
+@extends('auth.layout')
+@section('form')
+    <form role="form" class="form-layout" action="/password/reset" method="POST" id="app">
+        {{csrf_field()}}
+        <div class="text-center m-a-0">
+            <img src="/images/logo_frase.png" alt="">
+            <h4 class="text-uppercase">Sistema de Gestión Académica <br>UNASAM</h4>
+            <hr>
+            <div class="alert alert-info"><strong>Para continuar con el ingreso al sistema, debe cambiar su
+                    contraseña</strong></div>
         </div>
-    </div>
-</div>
+        <div class="form-inputs p-b">
+            <label class="text-uppercase">Nuevo Password</label>
+            <input type="password" class="form-control input-lg" placeholder="Password" name="password"
+                   v-model="password" required>
+            <label for="password_confirmation" class="text-uppercase">Confirmar password: </label>
+            <input type="password" class="form-control input-lg" id="password_confirmation"
+                   v-model="password_confirmation" name="password_confirmation"
+                   placeholder="Confirmar password" required>
+            <!--a ui-sref="user.forgot">¿Olvidó su contraseña?</a-->
+        </div>
+        <button class="btn btn-info btn-block btn-lg m-b bg-teal" v-if="passwords_concuerdan && !passwords_muy_cortos"
+                type="submit">Cambiar mi
+            contraseña
+        </button>
+        <button class="btn btn-danger btn-block btn-lg m-b" v-if="passwords_muy_cortos" disabled type="submit">
+            Contraseña demasiado corta
+        </button>
+        <button class="btn btn-danger btn-block btn-lg m-b" v-if="!passwords_concuerdan" type="submit" disabled>Las contraseñas
+            ingresadas no concuerdan
+        </button>
+        <p class="text-center">
+            <small><em><a href="#">Oficina General de Estudios - Vicerrectorado Académico</a></em></small>
+        </p>
+    </form>
+
+@endsection
+@section('js')
+    <script>
+        new Vue({
+            el: "#app",
+            data: {
+                password_confirmation: '',
+                password: ''
+            },
+            computed: {
+                passwords_concuerdan: function () {
+                    return this.password_confirmation == this.password;
+                }, passwords_muy_cortos: function () {
+                    return this.password.length < 6 || this.password_confirmation.length < 6;
+                }
+            }
+        });
+    </script>
+    @if(Session::has('message'))
+        <script>
+            swal('Error', '{{Session::get('message')}}', 'error');
+        </script>
+    @endif
 @endsection

@@ -38,6 +38,9 @@ class CargaController extends Controller
      */
     public function create($departamento, Request $request)
     {
+        return view('aviso', [
+            'mensaje' => 'La programación de carga estará habilitada a partir del día <strong>11 de setiembre</strong>'
+        ]);
         $departamento = DepartamentoAcademico::findOrFail($departamento);
         $semestre = $this->asignarVariable('semestre', config('settings.semestre'), $request);
 

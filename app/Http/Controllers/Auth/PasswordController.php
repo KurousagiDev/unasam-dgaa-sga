@@ -3,7 +3,7 @@
 namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
-use Illuminate\Foundation\Auth\ResetsPasswords;
+use Illuminate\Http\Request;
 
 class PasswordController extends Controller
 {
@@ -18,7 +18,7 @@ class PasswordController extends Controller
     |
     */
 
-    use ResetsPasswords;
+    // use ResetsPasswords;
 
     /**
      * Create a new password controller instance.
@@ -27,6 +27,28 @@ class PasswordController extends Controller
      */
     public function __construct()
     {
-        $this->middleware('guest');
+        $this->middleware('auth:admin');
+    }
+
+    public function saveFirstChange(Request $request)
+    {
+        $this->validate($request, [
+            'password' => 'required|confirmed'
+        ]);
+
+        $datos = $request->all();
+        $datos['password_cambiado'] = 1;
+        user()->update($datos);
+
+        return redirect('/');
+    }
+
+    public function firstChange()
+    {
+        if (!user()->password_cambiado) {
+            return view('auth.passwords.reset');
+        }
+
+        return redirect('/');
     }
 }

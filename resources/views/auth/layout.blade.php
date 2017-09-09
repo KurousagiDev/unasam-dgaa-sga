@@ -46,6 +46,8 @@
     <?php endif; ?>
 
 </script>
+<script src="{{asset('js/vue.min.js')}}"></script>
+
 @yield('js')
 </body>
 </html>
