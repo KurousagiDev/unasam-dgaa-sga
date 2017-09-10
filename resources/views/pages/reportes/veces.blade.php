@@ -118,7 +118,7 @@
                                     <td>@{{ alumno.veces }}</td>
                                     <td>
                                         <div class="btn-group">
-                                            <a :href="'/alumno/'+alumno.alumno+'/reporte/cuartamatricula'"
+                                            <a :href="'/alumno/'+alumno.alumno+'/analisis_academico/2017-1'"
                                                class="btn btn-default btn-xs btn-hover-mint">Análisis académico</a>
                                             <button class="btn btn-default btn-xs btn-hover-mint dropdown-toggle dropdown-toggle-icon"
                                                     data-toggle="dropdown" type="button" aria-expanded="false">
