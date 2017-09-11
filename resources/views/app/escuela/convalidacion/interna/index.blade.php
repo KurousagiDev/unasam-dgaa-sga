@@ -263,7 +263,7 @@
                             $(".nano").nanoScroller();
                         });
                     }).catch(function (response) {
-                        swal('Error', response.data, 'error');
+                        swal('Error', 'Compruebe su conexión a internet', 'error');
                         $("#panel_alumnos").niftyOverlay('hide');
                     });
                 },
@@ -278,7 +278,7 @@
                             $(".nano").nanoScroller();
                         });
                     }).catch(function (response) {
-                        swal('Error', response.data, 'error');
+                        swal('Error', 'Compruebe su conexión a internet', 'error');
                         $("#panel_alumnos").niftyOverlay('hide');
                     });
                 },
