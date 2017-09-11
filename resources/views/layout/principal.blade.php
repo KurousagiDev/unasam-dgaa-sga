@@ -23,8 +23,21 @@
         #mainnav-menu a {
             padding: 8px 15px !important;
         }
+
         .menu-popover .sub-menu ul li > a {
             padding: 6px 17px;
+        }
+
+        .btn-hover-danger {
+            background-color: #fff;
+            border-color: #ef5350 !important;
+            color: #ee4a47;
+        }
+
+        .btn-bordered-primary {
+            background-color: #fff;
+            border-color: #42a5f5 !important;
+            color: #38a0f4;
         }
     </style>
 </head>
@@ -68,10 +81,17 @@
 <script src="{{asset('js/plugins/datatables.js')}}"></script>
 <script src="{{asset('js/plugins/sweetalert.js')}}"></script>
 <script>
-    (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
-                (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
-            m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
-    })(window,document,'script','https://www.google-analytics.com/analytics.js','ga');
+    (function (i, s, o, g, r, a, m) {
+        i['GoogleAnalyticsObject'] = r;
+        i[r] = i[r] || function () {
+                    (i[r].q = i[r].q || []).push(arguments)
+                }, i[r].l = 1 * new Date();
+        a = s.createElement(o),
+                m = s.getElementsByTagName(o)[0];
+        a.async = 1;
+        a.src = g;
+        m.parentNode.insertBefore(a, m)
+    })(window, document, 'script', 'https://www.google-analytics.com/analytics.js', 'ga');
 
     ga('create', 'UA-87942645-1', 'auto');
     ga('send', 'pageview');
@@ -159,16 +179,16 @@
 </script>
 <!--Start of Tawk.to Script-->
 <script type="text/javascript">
-   /* var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
-    (function(){
-        var s1=document.createElement("script"),s0=document.getElementsByTagName("script")[0];
-        s1.async=true;
-        s1.src='https://embed.tawk.to/594ae6a1e9c6d324a4736aae/default';
-        s1.charset='UTF-8';
-        s1.setAttribute('crossorigin','*');
-        s0.parentNode.insertBefore(s1,s0);
-    })();
-    */
+    /* var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
+     (function(){
+     var s1=document.createElement("script"),s0=document.getElementsByTagName("script")[0];
+     s1.async=true;
+     s1.src='https://embed.tawk.to/594ae6a1e9c6d324a4736aae/default';
+     s1.charset='UTF-8';
+     s1.setAttribute('crossorigin','*');
+     s0.parentNode.insertBefore(s1,s0);
+     })();
+     */
 </script>
 <!--End of Tawk.to Script-->
 </body>

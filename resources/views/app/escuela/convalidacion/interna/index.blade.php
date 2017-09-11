@@ -145,22 +145,22 @@
                     <div class="row">
                         <div class="col-md-6">
                             <div class="form-group">
-                                <h5>Curso nuevo</h5>
-                                <select v-model="alumno.curso_nuevo" class="form-control" style="width: 100%"
-                                        v-select="alumno.curso_nuevo">
-                                    <option :value="curso.cursito"
-                                            v-for="curso in alumno.cursos_nuevos">@{{ curso.curso }}
+                                <h5>Curso anterior</h5>
+                                <select v-model="alumno.curso_anterior" class="form-control" style="width: 100%"
+                                        v-select="alumno.curso_anterior">
+                                    <option :value="curso.rendimiento"
+                                            v-for="curso in alumno.cursos_anteriores">@{{ curso.curso }}
                                         - @{{ curso.curricula }} - @{{ curso.nombre }}</option>
                                 </select>
                             </div>
                         </div>
                         <div class="col-md-6">
                             <div class="form-group">
-                                <h5>Curso anterior</h5>
-                                <select v-model="alumno.curso_anterior" class="form-control" style="width: 100%"
-                                        v-select="alumno.curso_anterior">
-                                    <option :value="curso.rendimiento"
-                                            v-for="curso in alumno.cursos_anteriores">@{{ curso.curso }}
+                                <h5>Curso nuevo</h5>
+                                <select v-model="alumno.curso_nuevo" class="form-control" style="width: 100%"
+                                        v-select="alumno.curso_nuevo">
+                                    <option :value="curso.cursito"
+                                            v-for="curso in alumno.cursos_nuevos">@{{ curso.curso }}
                                         - @{{ curso.curricula }} - @{{ curso.nombre }}</option>
                                 </select>
                             </div>

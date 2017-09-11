@@ -49,6 +49,9 @@ Route::group(['middleware' => ['web', 'director_escuela','encuesta']], function 
 
     Route::get('escuela/{escuela}/mismodocente', 'ReporteDirectorEscuelaController@alternativasMismoDocenteShow')->name('escuela.report.alternativas_mismodocente.show');
 
+
+    Route::resource('escuela.horario', 'Web\Escuela\HorarioController');
+
 });
 
 

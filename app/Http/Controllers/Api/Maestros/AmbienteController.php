@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Api\Maestros;
 
 use App\Escuela;
 use App\Models\Maestros\AmbienteSemestre;
+use App\Traits\AsignaVariables;
 use Illuminate\Http\Request;
 use DB;
 
@@ -12,6 +13,8 @@ use App\Http\Controllers\Controller;
 
 class AmbienteController extends Controller
 {
+    use AsignaVariables;
+
     /**
      * Display a listing of the resource.
      *
@@ -19,7 +22,20 @@ class AmbienteController extends Controller
      */
     public function index(Escuela $escuela, Request $request)
     {
-        return AmbienteSemestre::where('Escuela', $escuela->escuela_id)->where('Semestre', $request->get('semestre'))->get();
+        $semestre = $this->inicializarSemestre($request);
+
+        $ambientes = AmbienteSemestre::select('AmbienteSemestre.Ambiente as codigo', 'Ambiente.Descripcion as nombre', 'Ambiente.Capacidad as capacidad')
+            ->join('Ambiente', 'AmbienteSemestre.Ambiente', '=', 'Ambiente.Ambiente')
+            ->where('AmbienteSemestre.Escuela', $escuela->escuela_id)->where('AmbienteSemestre.Semestre', $semestre)->get();
+
+
+        $ambientes->map(function ($ambiente) {
+            $ambiente->seleccionado = false;
+            $ambiente->nombre = utf8_encode($ambiente->nombre);
+            return $ambiente;
+        });
+
+        return $ambientes;
     }
 
     /**

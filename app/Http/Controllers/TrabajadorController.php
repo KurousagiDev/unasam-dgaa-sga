@@ -49,7 +49,19 @@ class TrabajadorController extends Controller
             $resultados->map(function ($resultado) {
                 return $resultado->nombre = $resultado->NombreCompleto;
             });
+        } else {
+            DB::enableQueryLog();
+            $resultados = Trabajador::select('Dni', 'NombreCompleto', 'Trabajador', 'DepartamentoAcademico')
+                ->whereIn('DepartamentoAcademico', user()->departamentos()->pluck('id')->toArray())->get()->take(5);
+            $resultados->map(function ($resultado) {
+                return $resultado->nombre = $resultado->NombreCompleto;
+            });
+
+            $time = array_get(DB::getQueryLog(), '0.time');
+            DB::disableQueryLog();
+            $time = number_format(($time / 1000), 2);
         }
+
         return view('pages.trabajador.index', compact('criterio', 'resultados', 'time'));
     }
 
@@ -63,7 +75,7 @@ class TrabajadorController extends Controller
         if (guard() != 'admin') {
             abort(403);
         }
-        if(user()->esConsultas()){
+        if (user()->esConsultas()) {
             abort(403);
         }
 
@@ -81,7 +93,7 @@ class TrabajadorController extends Controller
         if (guard() != 'admin') {
             abort(403);
         }
-        if(user()->esConsultas()){
+        if (user()->esConsultas()) {
             abort(403);
         }
         $datos = $request->all();
@@ -89,6 +101,13 @@ class TrabajadorController extends Controller
         $datos['NombreCompleto'] = $request->get('ApellidoPaterno') . ' ' . $request->get('ApellidoMaterno') . ' ' . $request->get('Nombre');
         $datos['Observaciones'] = 'Creado por dir. departamento - ' . user()->getName();
         $datos['Activo'] = 0;
+        $datos['DepartamentoAcademico'] = user()->departamentos()->first()->id;
+
+        $repetidos = Trabajador::where('Trabajador', $datos['Trabajador'])->get();
+
+        if ($repetidos->count() > 0) {
+            abort(403, 'YA EXISTE UN DOCENTE CON ESTE CODIGO');
+        }
         Trabajador::create($datos);
 
         return back()->withSuccess('Completado');
@@ -145,7 +164,7 @@ class TrabajadorController extends Controller
      */
     public function edit(Request $request, Trabajador $trabajador)
     {
-        if(user()->esConsultas()){
+        if (user()->esConsultas()) {
             abort(403);
         }
         $trabajador->Direccion = utf8_encode($trabajador->Direccion);
@@ -168,7 +187,7 @@ class TrabajadorController extends Controller
      */
     public function update(Request $request, Trabajador $trabajador)
     {
-        if(user()->esConsultas()){
+        if (user()->esConsultas()) {
             abort(403);
         }
         if ($request->has('password')) {

@@ -61,13 +61,13 @@ class Curso extends Model
      */
     public function scopeProgramados($query, $semestre)
     {
-        if(!is_string($semestre)){
+        if (!is_string($semestre)) {
             $semestre = $semestre->Semestre;
         }
         return $query->select('Curso.Nombre as nombre', 'Curso.Curso as curso', 'Curso.Escuela as escuela', 'Curso.DepartamentoAcademico', 'Curso.Ciclo as ciclo',
             'Curso.Curricula as curricula', 'CursoProgramado.Seccion as seccion', 'CursoProgramado.Semestre as semestre', 'CursoProgramado.CursoProgramado',
-            'CursoProgramado.TrabajadorTeoria','CursoProgramado.Matriculado as matriculados')
-        ->join('CursoProgramado', function ($join) {
+            'CursoProgramado.TrabajadorTeoria', 'CursoProgramado.Matriculado as matriculados')
+            ->join('CursoProgramado', function ($join) {
                 $join->on('CursoProgramado.Escuela', '=', 'Curso.Escuela');
                 $join->on('CursoProgramado.Curricula', '=', 'Curso.Curricula');
                 $join->on('CursoProgramado.Curso', '=', 'Curso.Curso');
@@ -88,6 +88,15 @@ class Curso extends Model
                 $join->on('Curricula.Escuela', '=', 'Curso.Escuela');
                 $join->on('Curricula.Curricula', '=', 'Curso.Curricula');
             })->where('Curricula.Activo', '1');
+    }
+
+    public function scopeJoinRendimiento($query)
+    {
+        return $query->leftJoin('Rendimiento', function ($join) {
+                $join->on('Rendimiento.Escuela', '=', 'Curso.Escuela');
+                $join->on('Rendimiento.Curricula', '=', 'Curso.Curricula');
+                $join->on('Rendimiento.Curso', '=', 'Curso.Curso');
+            });
     }
 
     public function silabo()

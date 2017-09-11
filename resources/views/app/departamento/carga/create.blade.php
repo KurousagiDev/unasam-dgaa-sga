@@ -1,7 +1,7 @@
 @extends('layout.principal')
 @section('title')
-    <h1 class="page-header text-overflow">Propuesta de precarga docente
-        <small>Para el semestre 2017-1</small>
+    <h1 class="page-header text-overflow">Asignación de Carga Docente
+        <small>Para el semestre {{config('settings.semestre')}}</small>
     </h1>
 @endsection
 @section('content')
@@ -29,7 +29,7 @@
 
                             <div class="checkbox">
                                 <input id="cursos_con_carga" class="magic-checkbox" type="checkbox"
-                                       v-model="cursos_con_carga">
+                                       v-model="cursos_con_carga" disabled>
                                 <label for="cursos_con_carga">Ver solo los cursos que tienen docentes</label>
                             </div>
                         </div>
@@ -53,23 +53,25 @@
                                     <th>Ciclo</th>
                                     <th>H.T.</th>
                                     <th>H.P.</th>
+                                    <th>Matri</th>
                                     <th>T</th>
                                     <th>Secciones (T)</th>
+                                    <th>I</th>
                                     <th>Grupos (P)</th>
                                     <th>P</th>
                                 </tr>
                                 </thead>
                                 <tbody>
                                 <template {{--}}v-if="(curso.secciones.length > 0 && cursos_con_carga) || !cursos_con_carga"--}}
-                                        v-for="(index, curso) in cursos | filterBy escuela in 'escuela.abreviatura'">
+                                        v-for="(index, curso) in cursos | filterBy escuela in 'abreviatura_escuela'">
                                     <template v-for="(index2, seccion) in curso.secciones"
                                               v-if="curso.secciones.length != 0">
                                         <tr v-for="(index3, grupo) in seccion.grupos">
                                             <td style="white-space: nowrap;" v-if="index2 == 0 && index3 == 0"
                                                 :rowspan="obtenerLongitud(curso)">@{{ index + 1}}</td>
                                             <td style="white-space: nowrap;" v-if="index2 == 0 && index3 == 0"
-                                                :rowspan="obtenerLongitud(curso)">@{{ curso.escuela.abreviatura}}</td>
-                                            <td style="white-space: nowrap;" v-if="index2 == 0 && index3 == 0"
+                                                :rowspan="obtenerLongitud(curso)">@{{ curso.abreviatura_escuela}}</td>
+                                            <td style="" v-if="index2 == 0 && index3 == 0"
                                                 :rowspan="obtenerLongitud(curso)">@{{ curso.Curso}}</td>
                                             <td v-if="index2 == 0 && index3 == 0"
                                                 :rowspan="obtenerLongitud(curso)">@{{ curso.Curricula}}</td>
@@ -82,6 +84,13 @@
                                                 class="text-right">@{{ curso.HorasTeoria}}</td>
                                             <td v-if="index2 == 0 && index3 == 0" :rowspan="obtenerLongitud(curso)"
                                                 class="text-right">@{{ curso.HorasPractica}}</td>
+                                            <td v-if="index2 == 0 && index3 == 0" :rowspan="obtenerLongitud(curso)"
+                                                class="text-right">
+                                                <span class="label label-success"  data-original-title="Suficientes secciones programadas" data-toggle="tooltip"
+                                                      v-if="curso.pre_matriculados <= curso.secciones.length * 40">@{{ curso.pre_matriculados}}</span>
+                                                <span class="label label-warning"  data-original-title="No hay suficientes secciones programadas" data-toggle="tooltip"
+                                                      v-if="curso.pre_matriculados > curso.secciones.length * 40">@{{ curso.pre_matriculados}}</span>
+                                            </td>
                                             <td v-if="index2 == 0 && index3 == 0" :rowspan="obtenerLongitud(curso)">
                                                 <button class="btn btn-xs btn-default btn-hover-primary btn-icon fa fa-plus mar-no"
                                                         @click.prevent="agregarSeccion(curso.secciones, curso)"
@@ -91,9 +100,17 @@
                                             <td v-if="index3 == 0"
                                                 :rowspan="seccion.grupos?seccion.grupos.length:1">
                                                 <a href="#"
-                                                   @click.prevent="modificarSeccion(seccion, curso.secciones)">(@{{ seccion.Seccion }}
+                                                   @click.prevent="modificarSeccion(seccion, curso.secciones, curso)">(@{{ seccion.Seccion }}
                                                     )
-                                                    - @{{ seccion.nombre_docente }} - (0)</a>
+                                                    - @{{ seccion.nombre_docente }} - (@{{ seccion.Matriculado }}) -
+                                                    [@{{ seccion.tipo }}]</a>
+                                            </td>
+                                            <td>
+                                                <button class="btn btn-info btn-block btn-xs"
+                                                        v-on:click="integrarSeccion(seccion, curso, true)"
+                                                        v-if="seccion.tipo != 'H'">
+                                                    I
+                                                </button>
                                             </td>
                                             <td>
                                                 <a href="#"
@@ -104,7 +121,7 @@
                                             <td v-if="index3 == 0"
                                                 :rowspan="seccion.grupos?seccion.grupos.length:1">
                                                 <button class="btn btn-xs btn-default btn-hover-primary btn-icon fa fa-plus mar-no"
-                                                        @click.prevent="agregarGrupo(seccion.grupos, curso)"
+                                                        @click.prevent="agregarGrupo(seccion, curso)"
                                                         title="Agregar grupo">
                                                 </button>
                                             </td>
@@ -113,7 +130,7 @@
                                     <template v-if="curso.secciones.length == 0">
                                         <tr>
                                             <td style="white-space: nowrap;">@{{ index + 1}}</td>
-                                            <td style="white-space: nowrap;">@{{ curso.escuela.abreviatura}}</td>
+                                            <td style="white-space: nowrap;">@{{ curso.abreviatura_escuela}}</td>
                                             <td style="white-space: nowrap;">@{{ curso.Curso}}</td>
                                             <td>@{{ curso.Curricula}}</td>
                                             <td width="40%">
@@ -121,12 +138,16 @@
                                             <td>@{{ curso.Ciclo}}</td>
                                             <td class="text-right">@{{ curso.HorasTeoria}}</td>
                                             <td class="text-right">@{{ curso.HorasPractica}}</td>
+                                            <td class="text-right">
+                                                <span class="label label-danger" data-original-title="No hay secciones programadas" data-toggle="tooltip">@{{ curso.pre_matriculados}}</span>
+                                            </td>
                                             <td>
                                                 <button class="btn btn-xs btn-default btn-hover-primary btn-icon fa fa-plus mar-no"
                                                         @click.prevent="agregarSeccion(curso.secciones, curso)"
                                                         title="Agregar sección">
                                                 </button>
                                             </td>
+                                            <td></td>
                                             <td></td>
                                             <td></td>
                                             <td></td>
@@ -155,25 +176,12 @@
                         </div>
                         <hr>
                         <div class="row" style="font-size: 12px">
-                            <p>
-                                En la tabla en el lado izquierdo, se muestran todos los cursos pertenecientes a su
-                                departamento académico.
-                                Cada uno de estos cursos tiene una relación de docentes que desean dictarlos.
-                            </p>
-
-                            <p>Para seleccionar un docente <b>debe hacer click sobre los botones T(Teoría) o
-                                    P(Práctica)</b>,
-                                cuando el botón correspondiente esté marcado de color, significa que ese docente dictará
-                                la sección o grupo señalado.
-                            </p>
-
-                            <p>Seleccione la opción "Guardar precarga" cuando este satisfecho con sus elecciones.</p>
                             <hr>
                             {{Carbon::setLocale('es')}}
                             <h4>
                                 El registro de precarga cerrará el día 15 de febrero, 23:59:59
                                 <b>
-                                    ({{Carbon::parse('2017-08-15 23:59:59')->diffForHumans()}})
+                                    ({{Carbon::parse('2017-09-15 23:59:59')->diffForHumans()}})
                                 </b>
                             </h4>
                         </div>
@@ -236,13 +244,21 @@
                     Capacidad: 40
                 },
                 semestre: '{{$semestre}}',
-                escuela_integrar: 25
+                escuela_integrar: 25,
+                curso_seleccionado: {},
+                integrados: {
+                    cursos: [],
+                    disponibles: [],
+                    total_padre: {}
+                }
             },
             ready: function () {
                 $.niftyNav('collapse');
                 $("#panel_carga").niftyOverlay();
                 $("#modal_agregar_seccion").niftyOverlay();
                 $("#modal_modificar_seccion").niftyOverlay();
+                $("#modal_modificar_grupo").niftyOverlay();
+                $("#modal_integrar").niftyOverlay();
 
                 this.fetchData();
             },
@@ -255,6 +271,9 @@
                         this.cursos = response.data.cursos;
                         this.docentes = response.data.docentes;
                         $("#panel_carga").niftyOverlay('hide');
+                        Vue.nextTick(function(){
+                            $('[data-toggle="tooltip"]').tooltip();
+                        });
                     }).catch(function (response) {
                         swal('Error', response.data.msg, 'error');
                         $("#panel_carga").niftyOverlay('hide');
@@ -288,13 +307,13 @@
                         swal('Error', 'No se pudo guardar', 'error');
                     });
                 },
-                modificarSeccion: function (seccion, secciones) {
+                modificarSeccion: function (seccion, secciones, curso) {
                     this.$http.get('/api/departamento/{{$departamento->id}}/carga/' + seccion.CursoProgramado + '/edit', {
                         tipo: 'T'
                     }).then(function (response) {
                         this.seccion_modificar = seccion;
                         this.secciones_modificar = secciones;
-
+                        this.curso_seleccionado = curso;
                         this.seccion = response.data.seccion;
                         this.secciones = response.data.secciones;
                         $("#modificar_seccion_modal").modal('show');
@@ -323,12 +342,8 @@
                 },
                 eliminarSeccion: function (seccion) {
                     $("#modal_modificar_seccion").niftyOverlay('show');
-
                     this.$http.delete('/api/departamento/{{$departamento->id}}/carga/' + seccion.CursoProgramado, {
-                        tipo: 'T',
-                        seccion: this.seccion,
-                        curso: this.curso,
-                        semestre: this.semestre
+                        tipo: 'T'
                     }).then(function (response) {
                         this.secciones_modificar.$remove(this.seccion_modificar);
                         $("#modificar_seccion_modal").modal('hide');
@@ -336,41 +351,53 @@
                         swal('Completado', response.data.msg, 'success');
                     }).catch(function (response) {
                         $("#modal_modificar_seccion").niftyOverlay('hide');
-                        swal('Error', 'No se pudo eliminar', 'error');
+                        swal('Error', 'No se pudo eliminar, el curso tiene horarios asignados', 'error');
                     });
                 }, eliminarGrupo: function (grupo) {
-                    this.grupos_modificar.$remove(this.grupo_modificar);
-                    $("#modal_modificar_grupo").modal('hide');
-                    $("#modal_modificar_grupo").niftyOverlay('hide');
-                    swal('Completado', response.data.msg, 'success');
+
+                    $("#modal_modificar_grupo").niftyOverlay('show');
+                    this.$http.delete('/api/departamento/{{$departamento->id}}/carga/' + grupo.CursoProgramadoGrupo, {
+                        tipo: 'P'
+                    }).then(function (response) {
+                        this.grupos_modificar.$remove(this.grupo_modificar);
+                        $("#modificar_grupo_modal").modal('hide');
+                        $("#modal_modificar_grupo").niftyOverlay('hide');
+                        swal('Completado', response.data.msg, 'success');
+                    }).catch(function (response) {
+                        $("#modal_modificar_grupo").niftyOverlay('hide');
+                        swal('Error', 'No se pudo eliminar, el curso tiene horarios asignados', 'error');
+                    });
                 },
-                agregarGrupo: function (grupos, curso) {
+                agregarGrupo: function (seccion, curso) {
                     $("#agregar_grupo_modal").modal('show');
-                    this.docentes_agregar_grupo = grupos;
+                    this.docentes_agregar_grupo = seccion.grupos;
+
                     var grupos = [1, 2, 3, 4, 5, 6, 7, 8, 9];
-                    var diferencia = _.map(grupos, function (curso) {
+                    var diferencia = _.map(seccion.grupos, function (curso) {
                         return parseInt(curso.Grupo);
                     });
-                    //this.grupos = _.difference(grupo, diferencia);
+                    this.grupos = _.difference(grupos, diferencia);
                     this.grupo.Grupo = this.grupos[0];
+                    this.grupo.Seccion = seccion.Seccion;
                     this.grupo.Capacidad = 40;
 
                     this.curso = curso;
                 },
                 guardarGrupo: function () {
-                    console.log('AA');
-                    $("#agregar_grupo_modal").modal('hide');
-
-                    this.docentes_agregar_grupo.push({
-                        Trabajador: this.docente.Trabajador,
-                        Nombredocente: this.docente.NombreCompleto,
-                        Capacidad: this.capacidad,
-                        Escuela: this.curso.escuela.id,
-                        Curricula: this.curso.Curricula,
-                        Curso: this.curso.Curso,
-                        Semestre: '2017-1'
+                    $("#modal_agregar_grupo").niftyOverlay('show');
+                    this.$http.post('/api/departamento/{{$departamento->id}}/carga', {
+                        tipo: 'P',
+                        seccion: this.grupo,
+                        curso: this.curso,
+                        semestre: this.semestre
+                    }).then(function (response) {
+                        this.docentes_agregar_grupo.push(response.data.grupo);
+                        $("#agregar_grupo_modal").modal('hide');
+                        $("#modal_agregar_grupo").niftyOverlay('hide');
+                    }).catch(function (response) {
+                        $("#modal_agregar_grupo").niftyOverlay('hide');
+                        swal('Error', 'No se pudo guardar', 'error');
                     });
-                    this.agregandoGrupoNuevo = false;
                 },
                 modificarGrupo: function (grupo, grupos) {
                     this.$http.get('/api/departamento/{{$departamento->id}}/carga/' + grupo.CursoProgramadoGrupo + '/edit', {
@@ -383,8 +410,50 @@
                         this.grupos = response.data.grupos;
                         $("#modificar_grupo_modal").modal('show');
                     });
-                }, integrarSeccion: function (seccion) {
-                    $("#modal_integrar_seccion").modal('show');
+                },
+                actualizarGrupo: function (grupo) {
+                    $("#modal_modificar_grupo").niftyOverlay('show');
+
+                    this.$http.patch('/api/departamento/{{$departamento->id}}/carga/' + grupo.CursoProgramadoGrupo, {
+                        tipo: 'P',
+                        grupo: this.grupo,
+                        curso: this.curso,
+                        semestre: this.semestre
+                    }).then(function (response) {
+                        this.grupo_modificar.Capacidad = response.data.grupo.Capacidad;
+                        this.grupo_modificar.Trabajador = response.data.grupo.Trabajador;
+                        this.grupo_modificar.Grupo = response.data.grupo.Grupo;
+                        this.grupo_modificar.Nombredocente = response.data.grupo.Nombredocente;
+                        $("#modificar_grupo_modal").modal('hide');
+                        $("#modal_modificar_grupo").niftyOverlay('hide');
+                    }).catch(function (response) {
+                        $("#modal_modificar_grupo").niftyOverlay('hide');
+                        swal('Error', 'No se pudo guardar', 'error');
+                    });
+                }, integrarSeccion: function (seccion, curso, mostrar) {
+                    this.$http.get('/api/departamento/{{$departamento->id}}/integrados/' + seccion.CursoProgramado, {
+                        tipo: 'T'
+                    }).then(function (response) {
+                        this.seccion = seccion;
+                        this.curso_seleccionado = curso;
+                        this.integrados.cursos = response.data.integrados;
+                        this.integrados.total_padre = response.data.total_padre;
+                        if (mostrar) {
+                            $("#modal_integrar_seccion").modal('show');
+                        }
+                    });
+                },
+                seleccionarEscuelaIntegrar: function (seccion) {
+                    $("#modal_integrar").niftyOverlay('show');
+                    this.$http.get('/api/departamento/{{$departamento->id}}/integrados/' + seccion.CursoProgramado + '/edit', {
+                        escuela: this.escuela_integrar
+                    }).then(function (response) {
+                        $("#modal_integrar").niftyOverlay('hide');
+                        this.integrados.disponibles = response.data.para_integrar;
+                    }).catch(function (response) {
+                        $("#modal_integrar").niftyOverlay('hide');
+                        swal('Error', 'Compruebe su conexión a internet', 'error');
+                    });
                 },
                 obtenerLongitud: function (curso) {
                     var cont = 0;
@@ -397,9 +466,71 @@
                     }
 
                     return cont == 0 ? 1 : cont;
+                },
+                agregarIntegracion: function (curso, seccion) {
+                    var self = this;
+                    $("#modal_integrar").niftyOverlay('show');
+                    this.$http.post('/api/departamento/{{$departamento->id}}/integrados/', {
+                        curso: curso,
+                        seccion: seccion
+                    }).then(function (response) {
+                        $("#modal_integrar").niftyOverlay('hide');
+                        Vue.nextTick(function () {
+                            self.integrarSeccion(seccion, curso, false);
+                            self.seleccionarEscuelaIntegrar(seccion);
+                        });
+                        if (response.data.mensaje) {
+                            self.notify('info', '', response.data.mensaje);
+                        }
+                    }).catch(function (response) {
+                        $("#modal_integrar").niftyOverlay('hide');
+                        swal('Error', 'Compruebe su conexión a internet', 'error');
+                    });
+                },
+                eliminarIntegracion: function (curso, seccion) {
+                    var self = this;
+                    $("#modal_integrar").niftyOverlay('show');
+                    this.$http.delete('/api/departamento/{{$departamento->id}}/integrados/' + curso.cursointegrado, {}).then(function (response) {
+                        $("#modal_integrar").niftyOverlay('hide');
+                        Vue.nextTick(function () {
+                            self.integrarSeccion(seccion, curso, false);
+                            self.seleccionarEscuelaIntegrar(seccion);
+                        });
+                        if (response.data.mensaje) {
+                            self.notify('info', '', response.data.mensaje);
+                        }
+                    }).catch(function (response) {
+                        $("#modal_integrar").niftyOverlay('hide');
+                        swal('Error', 'Compruebe su conexión a internet', 'error');
+                    });
+                },
+                convertirEntero: function (numero) {
+                    return parseInt(numero);
                 }
             },
-            computed: {}
+            computed: {
+                totalHorasIntegradas: function () {
+                    return 0;
+                    /*if(this.integrados.cursos.length <= 0){
+                     return 0;
+                     }
+                     var c = parseInt(this.integrados.total_padre);
+                     for (var i = 0; i<=this.integrados.cursos.length; i++){
+                     c = c + parseInt(this.integrados.cursos[i].totalhijo?this.integrados.cursos[i].totalhijo:0);
+                     }
+                     return c;*/
+                }
+            },
+            watch: {
+                cursos: {
+                    handler: function(){
+                        Vue.nextTick(function(){
+                            $('[data-toggle="tooltip"]').tooltip();
+                        });
+                    },
+                    deep: true
+                }
+            }
         });
     </script>
 @endsection

@@ -1,0 +1,129 @@
+<template>
+    <div v-if="indice == 0" class="btn-group">
+        <button class="btn btn-primary btn-xs btn-icon mar-5-all btn-icon fa fa-plus"
+                v-if="!estaOcupado() && !cargando" @click="agregarHorario()">
+        </button>
+
+        <button class="add-tooltip btn btn-danger btn-xs btn-labeled fa fa-remove alineado-medio btn-hover-danger"
+                data-trigger="hover" :id="'btn_ocupado_'+horario.hora"
+                data-toggle="popover" title="Ocupado en:"
+                :data-content="datosOcupado()" style="font-size: 10px"
+                v-if="estaOcupado() && !cargando"
+                @click="eliminarHorario()"
+                data-html="true">
+            Ocupado
+        </button>
+        <i v-if="cargando" class="fa fa-cog fa-spin fa-2x alineado-medio text-muted"></i>
+    </div>
+    <div v-else class="btn-group">
+        <button class="add-tooltip btn btn-danger btn-xs btn-icon fa fa-remove alineado-medio btn-hover-danger"
+                data-trigger="hover" :id="'btn_ocupado_'+horario.hora"
+                data-toggle="popover" title="Ocupado en:"
+                :data-content="datosOcupado()" style="font-size: 10px"
+                v-if="estaOcupado() && !cargando"
+                @click="eliminarHorario()"
+                data-html="true">
+        </button>
+        <i v-if="cargando" class="fa fa-cog fa-spin fa-2x alineado-medio text-muted"></i>
+    </div>
+</template>
+<style>
+    .alineado-medio {
+        position: relative;
+        top: 5px;
+    }
+
+    .mar-5-all {
+        margin: 5px;
+    }
+
+</style>
+<script>
+    export default{
+        ready: function () {
+        },
+        data: function () {
+            return {
+                cargando: false
+            }
+        },
+        props: ['horario', 'seccion', 'ambiente', 'indice', 'escuela'],
+        methods: {
+            estaOcupado: function () {
+                if (this.horario)
+                    return this.horario.ciclo.ocupado || this.horario.docente.ocupado || this.horario.ambiente.ocupado;
+            },
+            ocupado: function (tipo) {
+                if (this.horario)
+                    return this.horario[tipo].ocupado;
+            },
+            datosCiclo: function () {
+                if (this.ocupado('ciclo'))
+                    return '<span class="label label-primary">' + this.horario.ciclo.curso.curso + ' - ' + this.horario.ciclo.curso.escuela + ' - ' + this.horario.ciclo.curso.ambiente + '</span>';
+
+                return '<span class="label label-default">Libre</span>'
+            },
+            datosDocente: function () {
+                if (this.ocupado('docente'))
+                    return '<span class="label label-danger">' + this.horario.docente.curso.curso + ' - ' + this.horario.docente.curso.escuela + '</span>';
+
+                return '<span class="label label-default">Libre</span>'
+            },
+            datosAmbiente: function () {
+                if (this.ocupado('ambiente'))
+                    return '<span class="label label-success">' + this.horario.ambiente.curso.curso + ' - ' + this.horario.ambiente.curso.escuela + '</span>';
+
+                return '<span class="label label-default">Libre</span>'
+            },
+            datosOcupado: function () {
+                return '<h5>Ciclo: </h5>' + this.datosCiclo() + ' <hr> <h5>Docente: </h5> ' + this.datosDocente() + '<hr> <h5>Ambiente: </h5> ' + this.datosAmbiente();
+
+            },
+            agregarHorario: function () {
+                if (this.cargando) {
+                    return alert('No se puede completar la acción');
+                }
+                this.cargando = true;
+                this.$http.post('/api/escuela/' + this.escuela + '/horario', {
+                    seccion: this.seccion,
+                    horario: this.horario,
+                    ambiente: this.ambiente
+                }).then(function (response) {
+                    this.cargando = false;
+                    this.horario = response.data.horario;
+                    this.$dispatch('updateHoras');
+                    this.notify('info', '', response.data.mensaje);
+                    Vue.nextTick(function () {
+                        $('[data-toggle="popover"]').popover();
+                    });
+                }).catch(function (response) {
+                    this.cargando = false;
+                    this.notify('info', response.data.mensaje)
+                });
+            }, eliminarHorario: function () {
+                if (this.cargando) {
+                    return alert('No se puede completar la acción');
+                }
+                this.cargando = true;
+                this.$http.delete('/api/escuela/' + this.escuela + '/horario/1', {
+                    seccion: this.seccion,
+                    horario: this.horario,
+                    ambiente: this.ambiente,
+                    cargas: this.horario.cargas
+                }).then(function (response) {
+                    this.cargando = false;
+                    this.horario = response.data.horario;
+                    this.notify('info', '', response.data.mensaje);
+                    $(".popover").remove();
+                    Vue.nextTick(function () {
+                        $('[data-toggle="popover"]').popover();
+                    });
+                    this.$dispatch('updateHoras');
+                }).catch(function (response) {
+                    this.cargando = false;
+                    this.notify('danger', response.data.mensaje);
+                });
+            }
+        }
+    }
+</script>

@@ -38,7 +38,7 @@ class RevisionFormulaController extends Controller
      */
     public function store(Request $request)
     {
-        if (user()->consultas()) {
+        if (user()->esConsultas()) {
             abort(403);
         }
 

@@ -22,8 +22,10 @@ Route::post('register', ['as' => 'auth.register', 'uses' => 'Auth\AuthController
 // Password Reset Routes...
 Route::get('password/reset/{token?}', ['as' => 'auth.password.reset', 'uses' => 'Auth\PasswordController@showResetForm']);
 Route::post('password/email', ['as' => 'auth.password.email', 'uses' => 'Auth\PasswordController@sendResetLinkEmail']);
-Route::post('password/reset', ['as' => 'auth.password.reset', 'uses' => 'Auth\PasswordController@reset']);
 */
+Route::get('password/reset', ['as' => 'auth.password.reset', 'uses' => 'Auth\PasswordController@firstChange']);
+Route::post('password/reset', ['as' => 'auth.password.reset', 'uses' => 'Auth\PasswordController@saveFirstChange']);
+
 /**
  * Rutas generales sin autentificación.
  */
@@ -46,7 +48,6 @@ Route::get('/landing', function () {
  */
 Route::group(['middleware' => ['auth:admin,docente,alumno']], function () {
     Route::resource('encuesta', 'EncuestaDocenteController');
-    Route::resource('escuela.horario', 'HorarioController');
     Route::resource('reforzamiento.horario', 'Web\Reforzamiento\HorarioController');
 });
 

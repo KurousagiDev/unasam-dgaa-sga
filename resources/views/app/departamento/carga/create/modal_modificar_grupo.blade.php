@@ -1,4 +1,4 @@
-<div class="modal fade" tabindex="-1" id="modificar_grupo_modal" role="dialog">
+<div class="modal fade" id="modificar_grupo_modal" role="dialog">
     <div class="modal-dialog" role="document" id="modal_modificar_grupo" data-target="#modal_modificar_grupo">
         <div class="modal-content">
             <div class="modal-header">
@@ -54,7 +54,7 @@
                         <button type="button" class="btn btn-default" data-dismiss="modal">Cancelar</button>
 
                         <button type="button" class="btn btn-primary btn-labeled fa fa-save"
-                                v-on:click="modificarGrupo(grupo)">Guardar grupo
+                                v-on:click="actualizarGrupo(grupo)">Guardar grupo
                         </button>
                     </div>
                 </div>

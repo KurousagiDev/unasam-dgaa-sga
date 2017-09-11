@@ -1,7 +1,7 @@
 @extends('layout.principal')
 
 {{--Titulo--}}
-@section('pagetitle','Matricula')
+@section('pagetitle','Matrícula')
 
 @section('title')
     <h1 class="page-header text-overflow">Matrícula</h1>
@@ -21,14 +21,14 @@
                             </span>
                             <h4 class="panel-overlay-title">{{$alumno->razon_desactivado}}</h4>
 
-                            <p>Matricula Desactivada
+                            <p>Matrícula Desactivada
                             </p>
                         </div>
                     </div>
                 @endunless
 
                 <div class="panel-heading">
-                    <h3 class="panel-title">{{$alumno->Activo?'Matricula - '.$alumno->NombreCompleto:'Matricula Deshabilitada'}}
+                    <h3 class="panel-title">{{$alumno->Activo?'Matrícula - '.$alumno->NombreCompleto:'Matricula Deshabilitada'}}
                         <small>{{$alumno->Activo?'':'El alumno se encuentra inactivo'}}</small>
                     </h3>
                 </div>
@@ -53,7 +53,7 @@
                         <div class="row">
                             <div class="col-md-4 col-sm-6 col-xs-8">
                                 <p>
-                                    <span class="text-bold"> Total de Creditos Matriculados:</span> @{{creditosMatriculados}}
+                                    <span class="text-bold"> Total de Créditos Matriculados:</span> @{{creditosMatriculados}}
                                 </p>
                             </div>
                         </div>
@@ -120,7 +120,7 @@
                             </div>
                         </div>
 
-                        <h4 class="text-danger" v-else>La matricula ha sido validada</h4>
+                        <h4 class="text-danger" v-else>La matrícula ha sido validada</h4>
                     </div>
                 </div>
             </div>
@@ -216,7 +216,7 @@
                        href="{{route('alumno.rci.show',$alumno)}}">RCI</a>
                     <a target="_blank" class="btn btn-mint btn-labeled fa fa-angellist hidden-print"
                        href="{{route('alumno.matricula.show',[$alumno, '2017-1'])}}">Ficha de
-                        Matricula</a>
+                        Matrícula</a>
                     <a target="_blank" class="btn btn-mint btn-labeled fa fa-table hidden-print"
                        href="{{route('alumno.horario.show',[$alumno, '2017-1'])}}">Horario</a>
                     <hr>

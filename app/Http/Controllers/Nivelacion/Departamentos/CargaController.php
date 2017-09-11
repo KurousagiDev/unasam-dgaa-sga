@@ -57,6 +57,7 @@ class CargaController extends Controller
      */
     public function create($departamento, Request $request)
     {
+
         $departamento = DepartamentoAcademico::findOrFail($departamento);
         if (!user()->departamentos->contains('id', $departamento->id)) {
             return back();

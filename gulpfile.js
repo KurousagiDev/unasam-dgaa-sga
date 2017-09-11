@@ -39,7 +39,8 @@ elixir(function (mix) {
         .browserify('pages/trabajador.js', 'public/js/trabajador.js')
         .browserify('pages/notas.js', 'public/js/nota.js')
         .browserify('pages/notas2.js', 'public/js/nota2.js')
-        .browserify('pages/ficha_admin.js', 'public/js/ficha_admin.js');
+        .browserify('pages/ficha_admin.js', 'public/js/ficha_admin.js')
+        .browserify('app/escuela/horario.js', 'public/js/app/escuela/horario.js');
       //  .browserify('pages/matricula.js', 'public/js/matricula.js')
      //   .browserify('pages/matriculacursos.js', 'public/js/pages/matriculacursos.js');
        //.browserify('app/maestros/modulo.js', 'public/js/app/maestros/modulo.js');

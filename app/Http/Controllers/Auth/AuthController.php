@@ -32,8 +32,7 @@ class AuthController extends Controller
      */
     public function showLoginForm()
     {
-        $semestres = Semestre::where('Semestre', '>=', '2005-1')->orderBy('Semestre', 'Desc')->get();
-        return view('auth.login', compact('semestres'))->withEscuelas(Escuela::all());
+        return view('auth.login');
     }
 
     /**
@@ -67,11 +66,13 @@ class AuthController extends Controller
         }
         if (!is_null($usuario)) {
             $auth->login($usuario, $request->get('remember') == 1);
+
+
             return redirect('/');
-        } else {
-            Session::flash('message', 'Credenciales incorrectas');
-            return redirect('login');
         }
+        Session::flash('message', 'Credenciales incorrectas');
+        return redirect('login');
+
     }
 
     /**

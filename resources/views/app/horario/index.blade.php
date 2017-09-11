@@ -51,18 +51,10 @@
                                 @unless(user()->esConsultas())
                                 <h4>Modificar</h4>
                                 <ul class="pagination mar-no">
-                                    @foreach ($ciclos as $ciclo)
-                                        <li>
-                                            <a :href="'/escuela/{{$escuela->id}}/horario/'+ semestre +'/edit?ciclo={{trim($ciclo->Ciclo)}}'"
-                                               target="_blank">
-                                                {{trim($ciclo->Ciclo)}}
-                                            </a>
-                                        </li>
-                                    @endforeach
                                     <li>
-                                        <a :href="'/escuela/{{$escuela->id}}/horario/'+semestre +'/edit?ciclo=All'"
+                                        <a :href="'/escuela/{{$escuela->id}}/horario/'+semestre +'/edit'"
                                            target="_blank">
-                                            Todos
+                                            PROGRAMAR HORARIOS
                                         </a>
                                     </li>
                                 </ul>

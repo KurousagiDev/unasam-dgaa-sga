@@ -9,11 +9,12 @@
         </p>
 
         <div class="row mar-btm">
-            <form class="col-xs-12 col-sm-10 col-sm-offset-1" method="post" action="pages-search-results.html">
-                <input type="text" placeholder="Search.." class="form-control input-lg error-search">
-            </form>
+            <div class="alert alert-danger">
+                {{ $exception->getMessage() }}
+            </div>
         </div>
         <br>
+
         <div class="pad-top"><a class="btn-link" href="{{url('/')}}">Ir a la Página Principal</a></div>
     </div>
 @endsection

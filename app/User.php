@@ -12,7 +12,7 @@ class User extends Authenticatable
      * @var array
      */
     protected $fillable = [
-        'username', 'nivel', 'password', 'user_id', 'user_id_update'
+        'username', 'nivel', 'password', 'user_id', 'user_id_update', 'password_cambiado'
     ];
 
     /**
@@ -64,6 +64,15 @@ class User extends Authenticatable
         return $this->belongsToMany(DepartamentoAcademico::class, 'departamento_academico_user');
     }
 
+    /**
+     * Retorna las registradas por el usuario
+     *
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany
+     */
+    public function resoluciones()
+    {
+        return $this->hasMany(Resolucion::class);
+    }
 
     /**
      * Retorna si el modelo es un administrador

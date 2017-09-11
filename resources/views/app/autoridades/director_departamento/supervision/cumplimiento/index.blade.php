@@ -45,7 +45,9 @@
                                 </thead>
                                 <tbody>
                                 <tr v-for="docente in docentes">
-                                    <td class="text-left">@{{docente.NombreCompleto}}</td>
+                                    <td class="text-left">
+                                        <a target="_blank" :href="'/trabajador/'+docente.Trabajador">@{{docente.NombreCompleto}}</a>
+                                    </td>
                                     <td>
                                         <span v-if="docente.legajo" class="badge badge-mint">Llenado</span>
                                         <span v-else class="badge badge-danger">No llenado</span>
@@ -77,9 +79,6 @@
                                     <td>
                                         <span v-if="docente.actividad_semestral" class="badge badge-mint">Llenado</span>
                                         <span v-else class="badge badge-danger">No llenado</span>
-                                    </td>
-                                    <td>
-                                        <fa-rating glyph="fa-user"></fa-rating>
                                     </td>
                                 </tr>
                                 </tbody>

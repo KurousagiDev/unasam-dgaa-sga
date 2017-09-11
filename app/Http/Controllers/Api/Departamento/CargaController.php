@@ -2,9 +2,11 @@
 
 namespace App\Http\Controllers\Api\Departamento;
 
+use App\CargaLectiva;
 use App\CursoProgramado;
 use App\CursoProgramadoGrupo;
 use App\DepartamentoAcademico;
+use App\Rendimiento;
 use App\Trabajador;
 use DB;
 
@@ -93,6 +95,9 @@ class CargaController extends Controller
         if ($tipo == 'T') {
             return $this->guardarSeccion($seccion, $sede, $curso, $semestre);
         }
+        if ($tipo == 'P') {
+            return $this->guardarGrupo($seccion, $sede, $curso, $semestre);
+        }
 
 
     }
@@ -145,25 +150,40 @@ class CargaController extends Controller
      */
     public function update($departamento, $id, Request $request)
     {
-        $curso = CursoProgramado::findOrFail($id);
-        $datos = $request->get('seccion');
+        if ($request->get('tipo') == 'T') {
+            $curso = CursoProgramado::findOrFail($id);
+            $datos = $request->get('seccion');
 
-        $docente = Trabajador::find($request->get('seccion')['TrabajadorTeoria']);
-        $docente = $docente ? utf8_encode($docente->NombreCompleto) : '-- Sin asignacion --';
+            $docente = Trabajador::find($request->get('seccion')['TrabajadorTeoria']);
+            $docente = $docente ? utf8_encode($docente->NombreCompleto) : '-- Sin asignacion --';
 
-        $datos['Nombredocente'] = $docente;
-        $curso->update($datos);
+            $datos['Nombredocente'] = $docente;
+            $curso->update($datos);
 
-        $grupos = CursoProgramadoGrupo::where('Semestre', $curso->Semestre)->where('Curso', $curso->Curso)
-            ->where('Escuela', $curso->Escuela)->where('Curricula', $curso->Curricula)
-            ->where('Seccion', $curso->Seccion)
-            ->get();
-        $curso->grupos = $grupos;
-        $curso->nombre_docente = $docente;
+            $grupos = CursoProgramadoGrupo::where('Semestre', $curso->Semestre)->where('Curso', $curso->Curso)
+                ->where('Escuela', $curso->Escuela)->where('Curricula', $curso->Curricula)
+                ->where('Seccion', $curso->Seccion)
+                ->get();
+            $curso->grupos = $grupos;
+            $curso->nombre_docente = $docente;
 
-        return response([
-            'seccion' => $curso
-        ], 200);
+            return response([
+                'seccion' => $curso
+            ], 200);
+        }
+        if ($request->get('tipo') == 'P') {
+            $curso = CursoProgramadoGrupo::findOrFail($id);
+            $datos = $request->get('grupo');
+
+            $curso->update($datos);
+            $docente = Trabajador::find($request->get('grupo')['Trabajador']);
+            $docente = $docente ? utf8_encode($docente->NombreCompleto) : '-- Sin asignacion --';
+
+            $curso->Nombredocente = $docente;
+            return response([
+                'grupo' => $curso
+            ], 200);
+        }
     }
 
     /**
@@ -172,14 +192,30 @@ class CargaController extends Controller
      * @param  int $id
      * @return \Illuminate\Http\Response
      */
-    public function destroy($departamento, $id)
+    public function destroy($departamento, $id, Request $request)
     {
-        $curso = CursoProgramado::findOrFail($id);
-
-        return response([
-            'msg' => 'La seccion fue eliminada'
-        ], 200);
-
+        if ($request->get('tipo') == 'T') {
+            $curso = CursoProgramado::findOrFail($id);
+            CargaLectiva::where('Curso', $curso->Curso)->where('Escuela', $curso->Escuela)->where('Curricula', $curso->Curricula)
+                ->where('Seccion', $curso->Seccion)->where('Semestre', $curso->Semestre)->delete();
+            $grupos = CursoProgramadoGrupo::where('Semestre', $curso->Semestre)->where('Curso', $curso->Curso)
+                ->where('Escuela', $curso->Escuela)->where('Curricula', $curso->Curricula)
+                ->where('Seccion', $curso->Seccion)
+                ->delete();
+            $curso->delete();
+            return response([
+                'msg' => 'La seccion fue eliminada'
+            ], 200);
+        }
+        if ($request->get('tipo') == 'P') {
+            $curso = CursoProgramadoGrupo::findOrFail($id);
+            CargaLectiva::where('Curso', $curso->Curso)->where('Escuela', $curso->Escuela)->where('Curricula', $curso->Curricula)
+                ->where('Seccion', $curso->Seccion)->where('Grupo', $curso->Grupo)->where('Semestre', $curso->Semestre)->delete();
+            $curso->delete();
+            return response([
+                'msg' => 'El grupo fue eliminado'
+            ], 200);
+        }
     }
 
     /**
@@ -189,14 +225,13 @@ class CargaController extends Controller
      */
     private function fetchCursos($departamento, $semestre)
     {
-        $cursos = $departamento->cursos()->activos()->select('Curso.DepartamentoAcademico', 'Curso.Nombre', 'Curso.Curso', 'Curso.Ciclo',
-            'Curso.Escuela', 'Curso.Curricula', 'Curso.HorasTeoria', 'Curso.HorasPractica', 'Curso.NumeroCreditos')
-            //->where('antiguo', 0)->where('Curso.Ciclo', '!=', 'II')
-            ->orderBy('Curso.Nombre', 'ASC')->take(30)->get();
+        $cursos = collect(DB::connection('sqlsrv')->select('EXEC kw_departamento_obtener_carga ?,?', [$departamento->id, $semestre]));
 
         $cursos->map(function ($curso) use ($semestre) {
-            $curso->Nombre = $curso->Nombre;
-            $curso->escuela;
+            $curso->Nombre = utf8_encode($curso->Nombre);
+            $curso->nombre_escuela = utf8_encode($curso->nombre_escuela);
+            $curso->abreviatura_escuela = utf8_encode($curso->abreviatura_escuela);
+
             $curso->secciones = CursoProgramado::where('Semestre', $semestre)->where('Curso', $curso->Curso)
                 ->where('Escuela', $curso->Escuela)->where('Curricula', $curso->Curricula)
                 ->get();
@@ -204,9 +239,10 @@ class CargaController extends Controller
                 $grupos = CursoProgramadoGrupo::where('Semestre', $semestre)->where('Curso', $curso->Curso)
                     ->where('Escuela', $curso->Escuela)->where('Curricula', $curso->Curricula)
                     ->where('Seccion', $seccion->Seccion)
+                    ->with('trabajador')
                     ->get();
                 $grupos->map(function ($grupo) {
-                    $trabajador = Trabajador::find($grupo->Trabajador);
+                    $trabajador = $grupo->trabajador;
                     $grupo->Nombredocente = $trabajador ? utf8_encode($trabajador->NombreCompleto) : '---';
                     return $grupo;
                 });
@@ -262,6 +298,24 @@ class CargaController extends Controller
         $seccion_creada->nombre_docente = $docente;
         return response([
             'seccion' => $seccion_creada
+        ], 200);
+    }
+
+    private function guardarGrupo($seccion, $sede, $curso, $semestre)
+    {
+        $docente = Trabajador::find($seccion->Trabajador);
+        $docente = $docente ? utf8_encode($docente->NombreCompleto) : '-- Sin asignacion --';
+
+        $datos_grupo = [
+            'Sede' => $sede, 'Escuela' => $curso->Escuela, 'Curricula' => $curso->Curricula, 'Seccion' => $seccion->Seccion,
+            'Semestre' => $semestre, 'Trabajador' => $seccion->Trabajador, 'Grupo' => $seccion->Grupo,
+            'Capacidad' => $seccion->Capacidad, 'Curso' => $curso->Curso
+        ];
+
+        $grupo = CursoProgramadoGrupo::create($datos_grupo);
+        $grupo->Nombredocente = $docente;
+        return response([
+            'grupo' => $grupo
         ], 200);
     }
 }

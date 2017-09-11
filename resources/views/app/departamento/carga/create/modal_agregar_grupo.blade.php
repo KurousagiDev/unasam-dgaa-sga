@@ -1,19 +1,22 @@
-<div class="modal fade" tabindex="-1" id="agregar_grupo_modal" role="dialog">
+<div class="modal fade" id="agregar_grupo_modal" role="dialog">
     <div class="modal-dialog" role="document" id="modal_agregar_grupo" data-target="#modal_agregar_grupo">
         <div class="modal-content">
             <div class="modal-header">
                 <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span
                             aria-hidden="true">&times;</span></button>
-                <h4 class="modal-title">Agregar una seccion</h4>
+                <h4 class="modal-title">Agregar un grupo</h4>
             </div>
             <div class="modal-body" >
                 <div class="row">
                     <div class="col-md-12">
                         <div class="form-group">
                             <label for="grupo_docente_acta">Docente: </label>
-                            <select v-model="docente" class="form-control" style="width: 100%; z-index: 1021"
-                                    v-selectjson="docente">
-                                <option :value="docente|json" v-for="docente in docentes">@{{ docente.NombreCompleto }}</option>
+                            <select v-model="grupo.Trabajador" class="form-control"
+                                    style="width: 100%; z-index: 1021"
+                                    v-select="grupo.Trabajador" id="grupo_docente_acta">
+                                <option value="">-- Sin Asignación--</option>
+                                <option :value="docente.Trabajador"
+                                        v-for="docente in docentes">@{{ docente.NombreCompleto }}</option>
                             </select>
                         </div>
                     </div>
@@ -42,7 +45,7 @@
                 <button type="button" class="btn btn-default btn-hover-danger" data-dismiss="modal">Cancelar
                 </button>
                 <button type="button" class="btn btn-primary btn-labeled fa fa-save"
-                        v-on:click="guardarGrupo()">Guardar sección
+                        v-on:click="guardarGrupo()">Guardar grupo
                 </button>
             </div>
         </div>

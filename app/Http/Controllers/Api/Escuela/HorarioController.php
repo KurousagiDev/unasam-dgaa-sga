@@ -1,0 +1,217 @@
+<?php
+
+namespace App\Http\Controllers\Api\Escuela;
+
+use App\CargaLectiva;
+use App\Curso;
+use App\CursoProgramado;
+use App\Escuela;
+use App\Horario;
+use DB;
+use App\Traits\AsignaVariables;
+use Illuminate\Http\Request;
+
+use App\Http\Requests;
+use App\Http\Controllers\Controller;
+
+class HorarioController extends Controller
+{
+    use AsignaVariables;
+
+    /**
+     * Display a listing of the resource.
+     *
+     * @return \Illuminate\Http\Response
+     */
+    public function index(Escuela $escuela, Request $request)
+    {
+        list($semestre, $sede) = $this->recolectarParametros($request);
+        $cursos = collect(DB::connection('sqlsrv')->select('EXEC kw_escuela_horario_lista_cursos ?,?,?', [
+            $sede, $escuela->escuela_id, $semestre
+        ]));
+
+        $cursos->map(function ($curso) {
+            $curso->nombre = utf8_encode($curso->nombre);
+            $curso->seleccionado = $curso->seleccionado == 0 ? false : true;
+            return $curso;
+        });
+
+        return response(compact('cursos'), 200);
+    }
+
+    public function secciones($curso, Request $request)
+    {
+        list($semestre, $sede) = $this->recolectarParametros($request);
+
+        $curso = Curso::select('Curso as codigo', 'Nombre as nombre', 'Ciclo as ciclo', 'TipoCurso as tipo', 'Escuela as escuela_id', 'Curricula as curricula')
+            ->where('Escuela', $request->get('escuela'))->where('Curricula', $request->get('curricula'))
+            ->where('Curso', $curso)->firstOrFail();
+
+        $curso->nombre;
+
+        $secciones = collect(DB::connection('sqlsrv')->select('EXEC kw_escuela_horario_secciones_curso ?,?,?,?,?', [
+            $sede, $curso->escuela_id, $curso->curricula, $curso->codigo, $semestre
+        ]));
+
+        $secciones->map(function ($seccion) {
+            return $seccion->docente = utf8_encode($seccion->docente);
+        });
+
+        $curso->secciones = $secciones;
+        return response(compact('curso'), 200);
+    }
+
+    /**
+     * Show the form for creating a new resource.
+     *
+     * @return \Illuminate\Http\Response
+     */
+    public function create()
+    {
+        //
+    }
+
+    /**
+     * Store a newly created resource in storage.
+     *
+     * @param  \Illuminate\Http\Request $request
+     * @return \Illuminate\Http\Response
+     */
+    public function store(Escuela $escuela, Request $request)
+    {
+        $sede = $this->inicializarSede($request);
+        $curso = (object)$request->get('seccion');
+        $horario = (object)$request->get('horario');
+        $ambiente = $request->get('ambiente');
+
+        try {
+            $resultado = DB::connection('sqlsrv')
+                ->select("spIT_CACargaLectivaNuevo ?,?,?,?,?,?,?,?,?,?,?", array($sede, $escuela->escuela_id,
+                    $curso->curricula, $curso->codigo, $curso->semestre, $curso->seccion
+                , $curso->grupo == 0 ? 1 : $curso->grupo, $horario->hora, $ambiente, $curso->tipo, $curso->docente_id));
+
+            if ($resultado != Null) {
+                $mensaje = utf8_encode($resultado[0]->mensaje);
+            } else {
+                $mensaje = "Error...";
+            }
+        } catch (Exception $e) {
+            echo $e;
+            exit();
+            $mensaje = "Error al procesar la petición a la base de datos";
+        }
+        $horarios_finales = $this->prepararHorarios($sede, $curso, $ambiente);
+        $horario = $horarios_finales->where('hora', $horario->hora)->first();
+        return response(compact('mensaje', 'horario'), 200);
+    }
+
+    /**
+     * Display the specified resource.
+     *
+     * @param  int $id
+     * @return \Illuminate\Http\Response
+     */
+    public function show(Escuela $escuela, $semestre, Request $request)
+    {
+        $sede = $this->inicializarSede($request);
+        $curso = (object)$request->get('seccion');
+        $ambiente = (object)$request->get('ambiente');
+
+        $horarios_finales = $this->prepararHorarios($sede, $curso, $ambiente->codigo);
+
+        $horario_programado = collect(DB::connection('sqlsrv')
+            ->select("spIT_CAMostrarHorarioCursoZet ?,?,?,?,?,?,?,?", array($sede, $escuela->escuela_id,
+                $curso->curricula, $curso->codigo, $curso->semestre, $curso->seccion,
+                $curso->tipo == 'T' ? '0' : '1', $curso->grupo)));
+
+        return response([
+            'horarios' => $horarios_finales->groupBy('hora'),
+            'horario_programado' => $horario_programado
+        ], 200);
+    }
+
+    /**
+     * Show the form for editing the specified resource.
+     *
+     * @param  int $id
+     * @return \Illuminate\Http\Response
+     */
+    public function edit(Escuela $escuela, Request $request)
+    {
+        $sede = $this->inicializarSede($request);
+        $curso = (object)$request->get('seccion');
+
+        $horario_programado = collect(DB::connection('sqlsrv')
+            ->select("spIT_CAMostrarHorarioCursoZet ?,?,?,?,?,?,?,?", array($sede, $escuela->escuela_id,
+                $curso->curricula, $curso->codigo, $curso->semestre, $curso->seccion,
+                $curso->tipo == 'T' ? '0' : '1', $curso->grupo)));
+
+        return response([
+            'horarios' => $horario_programado
+        ], 200);
+    }
+
+    /**
+     * Update the specified resource in storage.
+     *
+     * @param  \Illuminate\Http\Request $request
+     * @param  int $id
+     * @return \Illuminate\Http\Response
+     */
+    public function update(Request $request, $id)
+    {
+        //
+    }
+
+    /**
+     * Remove the specified resource from storage.
+     *
+     * @param  int $id
+     * @return \Illuminate\Http\Response
+     */
+    public function destroy($id, Request $request)
+    {
+        $sede = $this->inicializarSede($request);
+        $curso = (object)$request->get('seccion');
+        $ambiente = $request->get('ambiente');
+        $horario = (object)$request->get('horario');
+        $cargas = $request->get('cargas');
+        //  dd(collect($cargas)->flatten());
+        //  DB::connection('sqlsrv')->statement("EXEC spIT_CACargaLectivaEliminar ?,?,?,?", array($sede, $curso->semestre, $horario->hora, $ambiente));
+        CargaLectiva::whereIn('CargaLectiva', collect($cargas)->flatten()->toArray())->delete();
+
+        $horarios_finales = $this->prepararHorarios($sede, $curso, $ambiente);
+        $horario = $horarios_finales->where('hora', $horario->hora)->first();
+        $mensaje = 'Eliminado correctamente';
+        return response(compact('mensaje', 'resultado', 'horario'), 200);
+    }
+
+    /**
+     * @param $sede
+     * @param $curso
+     * @param $ambiente
+     * @return \Illuminate\Support\Collection
+     */
+    private function prepararHorarios($sede, $curso, $ambiente)
+    {
+        $horarios = DB::connection('sqlsrv')->select('EXEC kw_escuela_horarios_editar ?,?,?,?,?,?,?,?', [
+            $sede, $curso->escuela_id, $curso->curricula, $curso->codigo, $curso->semestre, $ambiente, $curso->docente_id, $curso->seccion
+        ]);
+
+        $horarios_finales = collect([]);
+        foreach ($horarios as $key => $campo) {
+            $array = [];
+            foreach ($campo as $key => $value) {
+                if (substr($key, -7) == 'ocupado') {
+                    $valor = $value == '1' ? true : false;
+                    array_set($array, $key, $valor);
+                    continue;
+                }
+                $valor = utf8_encode($value);
+                array_set($array, $key, $valor);
+            }
+            $horarios_finales->push($array);
+        }
+        return $horarios_finales;
+    }
+}

@@ -30,7 +30,7 @@
 {{--Content--}}
 @section('content')
     @include('errors.common')
-    @if (!empty($criterio))
+    @if ($resultados->count()>0)
         <div class="row">
             <div class="pad-btm mar-btm text-center">
                 <h2 class="text-thin mar-no">
