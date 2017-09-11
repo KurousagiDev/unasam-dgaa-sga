@@ -149,7 +149,11 @@ class HorarioController extends Controller
             ->select("spIT_CAMostrarHorarioCursoZet ?,?,?,?,?,?,?,?", array($sede, $escuela->escuela_id,
                 $curso->curricula, $curso->codigo, $curso->semestre, $curso->seccion,
                 $curso->tipo == 'T' ? '0' : '1', $curso->grupo)));
+        $horario_programado->map(function ($hora) {
+            $hora->nombrecompleto = utf8_encode($hora->nombrecompleto);
 
+            return $hora;
+        });
         return response([
             'horarios' => $horario_programado
         ], 200);
