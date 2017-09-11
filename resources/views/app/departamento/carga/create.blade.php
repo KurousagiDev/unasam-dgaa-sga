@@ -271,6 +271,9 @@
                         this.cursos = response.data.cursos;
                         this.docentes = response.data.docentes;
                         $("#panel_carga").niftyOverlay('hide');
+                        Vue.nextTick(function(){
+                            $('[data-toggle="tooltip"]').tooltip();
+                        });
                     }).catch(function (response) {
                         swal('Error', response.data.msg, 'error');
                         $("#panel_carga").niftyOverlay('hide');
