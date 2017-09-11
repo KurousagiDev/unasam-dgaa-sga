@@ -12,7 +12,7 @@
 
                     <p class="text-sm">
                     </p>
-                    <button class="btn btn-primary mar-ver"><i class="ti-pencil icon-fw"></i>Modificar</button>
+                    <button class="btn btn-primary mar-ver" disabled><i class="ti-pencil icon-fw"></i>Modificar</button>
                     <ul class="list-unstyled text-center bord-top pad-top mar-no row">
                         <li class="col-xs-4">
                             <span class="text-lg text-semibold text-main">{{$usuario->escuelas()->count()}}</span>
