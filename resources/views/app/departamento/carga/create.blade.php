@@ -86,9 +86,9 @@
                                                 class="text-right">@{{ curso.HorasPractica}}</td>
                                             <td v-if="index2 == 0 && index3 == 0" :rowspan="obtenerLongitud(curso)"
                                                 class="text-right">
-                                                <span class="label label-success"
+                                                <span class="label label-success"  data-original-title="Suficientes secciones programadas" data-toggle="tooltip"
                                                       v-if="curso.pre_matriculados <= curso.secciones.length * 40">@{{ curso.pre_matriculados}}</span>
-                                                <span class="label label-warning"
+                                                <span class="label label-warning"  data-original-title="No hay suficientes secciones programadas" data-toggle="tooltip"
                                                       v-if="curso.pre_matriculados > curso.secciones.length * 40">@{{ curso.pre_matriculados}}</span>
                                             </td>
                                             <td v-if="index2 == 0 && index3 == 0" :rowspan="obtenerLongitud(curso)">
@@ -139,7 +139,7 @@
                                             <td class="text-right">@{{ curso.HorasTeoria}}</td>
                                             <td class="text-right">@{{ curso.HorasPractica}}</td>
                                             <td class="text-right">
-                                                <span class="label label-danger">@{{ curso.pre_matriculados}}</span>s
+                                                <span class="label label-danger" data-original-title="No hay secciones programadas" data-toggle="tooltip">@{{ curso.pre_matriculados}}</span>
                                             </td>
                                             <td>
                                                 <button class="btn btn-xs btn-default btn-hover-primary btn-icon fa fa-plus mar-no"
