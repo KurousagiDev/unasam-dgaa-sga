@@ -55,7 +55,8 @@ C.NumeroCreditos AS creditos, C.HorasTeoria AS ht, C.HorasPractica AS hp, D.Desc
 FROM Curso C INNER JOIN Rendimiento R ON C.Curso = R.Curso AND C.Escuela = R.Escuela AND C.curricula = R.curricula
 INNER JOIN DepartamentoAcademico D ON D.DepartamentoAcademico = C.DepartamentoAcademico
 WHERE R.Escuela = ? AND R.Semestre = ?
-GROUP BY R.Curso, R.Curricula, C.Nombre, C.Ciclo, C.TipoCurso, C.NumeroCreditos, C.HorasTeoria, C.HorasPractica, D.Descripcion', [
+GROUP BY R.Curso, R.Curricula, C.Nombre, C.Ciclo, C.TipoCurso, C.NumeroCreditos, C.HorasTeoria, C.HorasPractica, D.Descripcion
+ORDER BY C.ciclo, C.Nombre', [
             $escuela->escuela_id, $semestre
         ]));
 
