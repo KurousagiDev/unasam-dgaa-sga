@@ -51,7 +51,7 @@ class AlumnosController extends Controller
      */
     public function create()
     {
-        $traslados = Rendimiento::where('Semestre', '>=', '2015-1')->where(DB::raw('COUNT(DISTINCT Escuela) > 2'))->pluck('Alumno');
+        $traslados = Rendimiento::where('Semestre', '>=', '2015-1')->where(DB::raw('COUNT(DISTINCT Escuela)','>','2'))->pluck('Alumno');
         $resultados = Alumno::select('alumno as codigo', 'NombreCompleto as nombres', 'Curricula as curricula', 'Activo as activo',
             'Escuela as escuela_id')
             ->whereIn('Alumno', $traslados)
