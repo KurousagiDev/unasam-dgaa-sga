@@ -520,6 +520,16 @@
                      }
                      return c;*/
                 }
+            },
+            watch: {
+                cursos: {
+                    handler: function(){
+                        Vue.nextTick(function(){
+                            $('[data-toggle="tooltip"]').tooltip();
+                        });
+                    },
+                    deep: true
+                }
             }
         });
     </script>
