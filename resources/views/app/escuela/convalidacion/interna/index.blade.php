@@ -39,7 +39,7 @@
                         </div>
                     </div>
                     <hr>
-                    <button class="btn bt-default" v-on:click="buscarTrasladados()">Buscar trasladados</button>
+                    <button class="btn btn-default" v-on:click="buscarTrasladados()">Buscar trasladados</button>
                 </div>
                 <div class="panel-body" :class="{'pad-no': alumnos.length > 0 }" id="panel_alumnos"
                      data-target="#panel_alumnos">
