@@ -50,7 +50,7 @@ class PreMatriculaController extends Controller
      */
     public function show(Escuela $escuela, $semestre)
     {
-        $cursos = collect(DB::select('SELECT R.Curso AS codigo_curso, R.Curricula AS curricula, C.Nombre AS nombre_curso, C.Ciclo AS ciclo, C.TipoCurso AS tipo_curso,
+        $cursos = collect(DB::connection('sqlsrv')->select('SELECT R.Curso AS codigo_curso, R.Curricula AS curricula, C.Nombre AS nombre_curso, C.Ciclo AS ciclo, C.TipoCurso AS tipo_curso,
 C.NumeroCreditos AS creditos, C.HorasTeoria AS ht, C.HorasPractica AS hp, D.Descripcion AS departamento, COUNT(DISTINCT R.Alumno) AS alumnos
 FROM Curso C INNER JOIN Rendimiento R ON C.Curso = R.Curso AND C.Escuela = R.Escuela AND C.curricula = R.curricula
 INNER JOIN DepartamentoAcademico D ON D.DepartamentoAcademico = C.DepartamentoAcademico
