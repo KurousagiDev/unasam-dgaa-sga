@@ -85,7 +85,12 @@
                                             <td v-if="index2 == 0 && index3 == 0" :rowspan="obtenerLongitud(curso)"
                                                 class="text-right">@{{ curso.HorasPractica}}</td>
                                             <td v-if="index2 == 0 && index3 == 0" :rowspan="obtenerLongitud(curso)"
-                                                class="text-right">@{{ curso.pre_matriculados}}</td>
+                                                class="text-right">
+                                                <span class="label label-success"
+                                                      v-if="curso.pre_matriculados < curso.secciones.length * 40">@{{ curso.pre_matriculados}}</span>
+                                                <span class="label label-warning"
+                                                      v-if="curso.pre_matriculados > curso.secciones.length * 40">@{{ curso.pre_matriculados}}</span>
+                                            </td>
                                             <td v-if="index2 == 0 && index3 == 0" :rowspan="obtenerLongitud(curso)">
                                                 <button class="btn btn-xs btn-default btn-hover-primary btn-icon fa fa-plus mar-no"
                                                         @click.prevent="agregarSeccion(curso.secciones, curso)"
@@ -133,7 +138,9 @@
                                             <td>@{{ curso.Ciclo}}</td>
                                             <td class="text-right">@{{ curso.HorasTeoria}}</td>
                                             <td class="text-right">@{{ curso.HorasPractica}}</td>
-                                            <td class="text-right">@{{ curso.pre_matriculados}}</td>
+                                            <td class="text-right">
+                                                <span class="label label-danger">@{{ curso.pre_matriculados}}</span>s
+                                            </td>
                                             <td>
                                                 <button class="btn btn-xs btn-default btn-hover-primary btn-icon fa fa-plus mar-no"
                                                         @click.prevent="agregarSeccion(curso.secciones, curso)"
