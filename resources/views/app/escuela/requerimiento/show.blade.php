@@ -22,7 +22,7 @@
                     <div class="panel-body">
                        <div class="row">
                            <div class="col-md-12">
-                               <table id="tabla_cruces" style="font-size: 11px" class="table table-condensed table-bordered">
+                               <table id="tabla_cruces" style="font-size: 11px; width: 100%" class="table table-condensed table-bordered">
                                    <thead>
                                    <tr>
                                        <th>N°</th>
