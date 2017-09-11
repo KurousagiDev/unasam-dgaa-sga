@@ -24,7 +24,6 @@ class AlumnosController extends Controller
 
         $resultados = Alumno::select('alumno as codigo', 'NombreCompleto as nombres', 'Curricula as curricula', 'Activo as activo',
             'Escuela as escuela_id')
-
             ->whereIn('Escuela', user()->escuelas()->select('escuelas.escuela_id')->pluck('escuela_id')->toArray())
             ->where(function ($query) use ($criterio) {
                 $query->where('alumno', 'LIKE', '%' . $criterio . '%')
@@ -32,7 +31,12 @@ class AlumnosController extends Controller
             })
             ->take(100)->get();
 
+        $resultados->map(function($resultado){
+            $resultado->nombres = utf8_encode($resultado->nombres);
+            $resultado->codigo = utf8_encode($resultado->codigo);
 
+                return $resultado;
+        });
         return response([
             'alumnos' => $resultados
         ], 200);

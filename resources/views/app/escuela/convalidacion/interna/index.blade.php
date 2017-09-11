@@ -273,7 +273,7 @@
                         this.alumno = response.data.alumno;
                         $("#panel_convalidacion").niftyOverlay('hide');
                     }).catch(function (response) {
-                        swal('Error', response.data.msg, 'error');
+                        swal('Error', '', 'error');
                         $("#panel_convalidacion").niftyOverlay('hide');
                     })
                 },
