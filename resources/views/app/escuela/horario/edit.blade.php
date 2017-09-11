@@ -114,6 +114,9 @@
                                             <div class="media-body">
                                                 <p class="mar-no text-bold">@{{ curso.nombre }}</p>
                                             </div>
+                                            <div class="media-right pos-rel">
+                                                <span class="badge badge-mint">@{{ curso.matriculados }}</span>
+                                            </div>
                                         </a>
                                     </div>
                                 </div>
