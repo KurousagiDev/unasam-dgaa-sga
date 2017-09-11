@@ -18,48 +18,47 @@
                         <small>{{$escuela->nombre}}</small>
                     </h3>
                 </div>
-                <div class="collapse-in panel-overlay-wrap">
-                    <div class="panel-body">
-                       <div class="row">
-                           <div class="col-md-12">
-                               <table id="tabla_cruces" style="font-size: 11px; width: 100%" class="table table-condensed table-bordered">
-                                   <thead>
-                                   <tr>
-                                       <th>N°</th>
-                                       <th>Código</th>
-                                       <th>Currícula</th>
-                                       <th>Curso</th>
-                                       <th>Ciclo</th>
-                                       <th>Tipo</th>
-                                       <th>Cred</th>
-                                       <th>HT</th>
-                                       <th>HP</th>
-                                       <th>Departamento Académico</th>
-                                       <th>Prematriculados</th>
-                                   </tr>
-                                   </thead>
-                                   <tbody>
-                                   @foreach($cursos as $key=>$curso)
-                                       <tr>
-                                           <td>
-                                               {{$key+1}}
-                                           </td>
-                                           <td>{{$curso->codigo_curso}}</td>
-                                           <td>{{$curso->curricula}}</td>
-                                           <td>{{$curso->nombre_curso}}</td>
-                                           <td>{{$curso->ciclo}}</td>
-                                           <td>{{$curso->tipo_curso}}</td>
-                                           <td>{{$curso->creditos}}</td>
-                                           <td>{{$curso->ht}}</td>
-                                           <td>{{$curso->hp}}</td>
-                                           <td>{{$curso->departamento}}</td>
-                                           <td>{{$curso->alumnos}}</td>
-                                       </tr>
-                                   @endforeach
-                                   </tbody>
-                               </table>
-                           </div>
-                       </div>
+                <div class="panel-body">
+                    <div class="row">
+                        <div class="col-md-12">
+                            <table id="tabla_cruces" style="font-size: 11px; width: 100%"
+                                   class="table table-condensed table-bordered">
+                                <thead>
+                                <tr>
+                                    <th>N°</th>
+                                    <th>Código</th>
+                                    <th>Currícula</th>
+                                    <th>Curso</th>
+                                    <th>Ciclo</th>
+                                    <th>Tipo</th>
+                                    <th>Cred</th>
+                                    <th>HT</th>
+                                    <th>HP</th>
+                                    <th>Departamento Académico</th>
+                                    <th>Prematriculados</th>
+                                </tr>
+                                </thead>
+                                <tbody>
+                                @foreach($cursos as $key=>$curso)
+                                    <tr>
+                                        <td>
+                                            {{$key+1}}
+                                        </td>
+                                        <td>{{$curso->codigo_curso}}</td>
+                                        <td>{{$curso->curricula}}</td>
+                                        <td>{{$curso->nombre_curso}}</td>
+                                        <td>{{$curso->ciclo}}</td>
+                                        <td>{{$curso->tipo_curso}}</td>
+                                        <td>{{$curso->creditos}}</td>
+                                        <td>{{$curso->ht}}</td>
+                                        <td>{{$curso->hp}}</td>
+                                        <td>{{$curso->departamento}}</td>
+                                        <td>{{$curso->alumnos}}</td>
+                                    </tr>
+                                @endforeach
+                                </tbody>
+                            </table>
+                        </div>
                     </div>
                 </div>
             </div>
