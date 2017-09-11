@@ -1,6 +1,6 @@
 @extends('layout.principal')
 @section('title')
-    <h1 class="page-header text-overflow">Asignación de Carga Docente
+    <h1 class="page-header text-overflow">Programación de horarios
         <small>Para el semestre {{config('settings.semestre')}}</small>
     </h1>
 @endsection
