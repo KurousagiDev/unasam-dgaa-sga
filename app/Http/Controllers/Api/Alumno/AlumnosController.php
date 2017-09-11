@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Api\Alumno;
 
 use App\Alumno;
+use App\Rendimiento;
 use App\Traits\AsignaVariables;
 use Illuminate\Http\Request;
 
@@ -31,11 +32,11 @@ class AlumnosController extends Controller
             })
             ->take(100)->get();
 
-        $resultados->map(function($resultado){
+        $resultados->map(function ($resultado) {
             $resultado->nombres = utf8_encode($resultado->nombres);
             $resultado->codigo = utf8_encode($resultado->codigo);
 
-                return $resultado;
+            return $resultado;
         });
         return response([
             'alumnos' => $resultados
@@ -49,7 +50,22 @@ class AlumnosController extends Controller
      */
     public function create()
     {
-        //
+        $traslados = Rendimiento::where('Semestre', '>=', '2015-1')->where('COUNT(DISTINCT Escuela)', '>', '2')->pluck('Alumno');
+        $resultados = Alumno::select('alumno as codigo', 'NombreCompleto as nombres', 'Curricula as curricula', 'Activo as activo',
+            'Escuela as escuela_id')
+            ->whereIn('Alumno', $traslados)
+            ->whereIn('Escuela', user()->escuelas()->select('escuelas.escuela_id')->pluck('escuela_id')->toArray())
+            ->take(5)->get();
+
+        $resultados->map(function ($resultado) {
+            $resultado->nombres = utf8_encode($resultado->nombres);
+            $resultado->codigo = utf8_encode($resultado->codigo);
+
+            return $resultado;
+        });
+        return response([
+            'alumnos' => $resultados
+        ], 200);
     }
 
     /**

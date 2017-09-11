@@ -39,6 +39,7 @@
                         </div>
                     </div>
                     <hr>
+                    <button class="btn bt-default" v-on:click="buscarTrasladados()">Buscar trasladados</button>
                 </div>
                 <div class="panel-body" :class="{'pad-no': alumnos.length > 0 }" id="panel_alumnos"
                      data-target="#panel_alumnos">
@@ -254,6 +255,21 @@
                 buscarAlumnos: function () {
                     $("#panel_alumnos").niftyOverlay('show');
                     this.$http.get('/api/alumnos', {
+                        q: this.consulta
+                    }).then(function (response) {
+                        this.alumnos = response.data.alumnos;
+                        $("#panel_alumnos").niftyOverlay('hide');
+                        Vue.nextTick(function () {
+                            $(".nano").nanoScroller();
+                        });
+                    }).catch(function (response) {
+                        swal('Error', response.data, 'error');
+                        $("#panel_alumnos").niftyOverlay('hide');
+                    });
+                },
+                buscarTrasladados: function () {
+                    $("#panel_alumnos").niftyOverlay('show');
+                    this.$http.get('/api/alumnos/create', {
                         q: this.consulta
                     }).then(function (response) {
                         this.alumnos = response.data.alumnos;
