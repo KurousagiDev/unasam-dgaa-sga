@@ -12,6 +12,7 @@
                     <h3 class="panel-title">  {{$escuela->nombre}}
                         <small>{{$semestre->Semestre}}</small>
                     </h3>
+                    <input type="hidden" id="escuela_datos" value="{{$escuela}}">
                 </div>
                 <div class="panel-body" v-if="curso">
                     <div class="row">
@@ -35,7 +36,7 @@
                     <h3 class="panel-title">
                         <span class="label label-default">@{{ curso.nombre }}</span> | <span
                                 class="label label-info">@{{ selecciones.ambiente.codigo }}</span>
-                        | <span class="label label-mint">@{{ selecciones.ambiente.nombre }}</span>
+                        | <span class="label label-mint">@{{ selecciones.seccion.tipo }} - @{{ selecciones.seccion.seccion }} - @{{ selecciones.seccion.grupo }}</span>
                     </h3>
                 </div>
                 <div class="panel-body">
@@ -55,14 +56,17 @@
                             <tbody>
                             <tr v-for="i in 15">
                                 <td class="text-center">
-                                    <span class="label label-success" v-if="hora_12">@{{ i+7 }}:00 - @{{ i+8 }}:00</span>
-                                    <span class="label label-success" v-if="!hora_12">@{{ i + 7 > 12?i-5+':00':i+7+':00'}} - @{{ i + 7 > 11?i-4+':00' + 'pm':i+8+':00' + i+8>=12?'pm':'am' }}</span>
+                                    <span class="label label-success" v-if="hora_12">@{{ i+7 }}:00 - @{{ i+8 }}
+                                        :00</span>
+                                    <span class="label label-success" v-if="!hora_12">@{{ i + 7 > 12?i-5+':00':i+7+':00'}}
+                                        - @{{ i + 7 > 11?i-4+':00' + 'pm':i+8+':00' + i+8>=12?'pm':'am' }}</span>
 
                                 </td>
                                 <td v-for="j in 6" class="text-center pad-no">
                                     <horario v-for="(index, hora) in horarios[i+1 + 15*j]"
-                                             :indice="index"
-                                             :horario="hora" :seccion="selecciones.seccion" :ambiente="selecciones.ambiente.codigo"></horario>
+                                             :indice="index" :escuela="escuela.id"
+                                             :horario="hora" :seccion="selecciones.seccion"
+                                             :ambiente="selecciones.ambiente.codigo"></horario>
                                 </td>
                             </tr>
                             </tbody>
@@ -161,7 +165,8 @@
 
                     </div>
                 </div>
-                <div class="panel-body" v-if="lista_horas_visible" id="panel_horario_curso" data-target="#panel_horario_curso">
+                <div class="panel-body" v-if="lista_horas_visible" id="panel_horario_curso"
+                     data-target="#panel_horario_curso">
                     <div class="row">
                         <div class="col-md-12">
                             <table class="table table-condensed">
@@ -182,7 +187,7 @@
                                     <td>@{{horario.ambiente}}</td>
                                     <td>
                                         <button class="btn btn-danger btn-xs btn-icon fa fa-remove"
-                                        :onclick="'$(\'#btn_ocupado_'+horario.horario+'\').click()'"></button>
+                                                :onclick="'$(\'#btn_ocupado_'+horario.horario+'\').click()'"></button>
                                     </td>
                                 </tr>
                                 </tbody>

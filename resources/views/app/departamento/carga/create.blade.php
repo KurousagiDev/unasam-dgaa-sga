@@ -53,6 +53,7 @@
                                     <th>Ciclo</th>
                                     <th>H.T.</th>
                                     <th>H.P.</th>
+                                    <th>Matri</th>
                                     <th>T</th>
                                     <th>Secciones (T)</th>
                                     <th>I</th>
@@ -62,15 +63,15 @@
                                 </thead>
                                 <tbody>
                                 <template {{--}}v-if="(curso.secciones.length > 0 && cursos_con_carga) || !cursos_con_carga"--}}
-                                        v-for="(index, curso) in cursos | filterBy escuela in 'escuela.abreviatura'">
+                                        v-for="(index, curso) in cursos | filterBy escuela in 'abreviatura_escuela'">
                                     <template v-for="(index2, seccion) in curso.secciones"
                                               v-if="curso.secciones.length != 0">
                                         <tr v-for="(index3, grupo) in seccion.grupos">
                                             <td style="white-space: nowrap;" v-if="index2 == 0 && index3 == 0"
                                                 :rowspan="obtenerLongitud(curso)">@{{ index + 1}}</td>
                                             <td style="white-space: nowrap;" v-if="index2 == 0 && index3 == 0"
-                                                :rowspan="obtenerLongitud(curso)">@{{ curso.escuela.abreviatura}}</td>
-                                            <td style="white-space: nowrap;" v-if="index2 == 0 && index3 == 0"
+                                                :rowspan="obtenerLongitud(curso)">@{{ curso.abreviatura_escuela}}</td>
+                                            <td style="" v-if="index2 == 0 && index3 == 0"
                                                 :rowspan="obtenerLongitud(curso)">@{{ curso.Curso}}</td>
                                             <td v-if="index2 == 0 && index3 == 0"
                                                 :rowspan="obtenerLongitud(curso)">@{{ curso.Curricula}}</td>
@@ -83,6 +84,8 @@
                                                 class="text-right">@{{ curso.HorasTeoria}}</td>
                                             <td v-if="index2 == 0 && index3 == 0" :rowspan="obtenerLongitud(curso)"
                                                 class="text-right">@{{ curso.HorasPractica}}</td>
+                                            <td v-if="index2 == 0 && index3 == 0" :rowspan="obtenerLongitud(curso)"
+                                                class="text-right">@{{ curso.pre_matriculados}}</td>
                                             <td v-if="index2 == 0 && index3 == 0" :rowspan="obtenerLongitud(curso)">
                                                 <button class="btn btn-xs btn-default btn-hover-primary btn-icon fa fa-plus mar-no"
                                                         @click.prevent="agregarSeccion(curso.secciones, curso)"
@@ -122,7 +125,7 @@
                                     <template v-if="curso.secciones.length == 0">
                                         <tr>
                                             <td style="white-space: nowrap;">@{{ index + 1}}</td>
-                                            <td style="white-space: nowrap;">@{{ curso.escuela.abreviatura}}</td>
+                                            <td style="white-space: nowrap;">@{{ curso.abreviatura_escuela}}</td>
                                             <td style="white-space: nowrap;">@{{ curso.Curso}}</td>
                                             <td>@{{ curso.Curricula}}</td>
                                             <td width="40%">
@@ -130,6 +133,7 @@
                                             <td>@{{ curso.Ciclo}}</td>
                                             <td class="text-right">@{{ curso.HorasTeoria}}</td>
                                             <td class="text-right">@{{ curso.HorasPractica}}</td>
+                                            <td class="text-right">0</td>
                                             <td>
                                                 <button class="btn btn-xs btn-default btn-hover-primary btn-icon fa fa-plus mar-no"
                                                         @click.prevent="agregarSeccion(curso.secciones, curso)"
@@ -337,7 +341,7 @@
                         swal('Completado', response.data.msg, 'success');
                     }).catch(function (response) {
                         $("#modal_modificar_seccion").niftyOverlay('hide');
-                        swal('Error',  'No se pudo eliminar, el curso tiene horarios asignados', 'error');
+                        swal('Error', 'No se pudo eliminar, el curso tiene horarios asignados', 'error');
                     });
                 }, eliminarGrupo: function (grupo) {
 
@@ -476,8 +480,7 @@
                 eliminarIntegracion: function (curso, seccion) {
                     var self = this;
                     $("#modal_integrar").niftyOverlay('show');
-                    this.$http.delete('/api/departamento/{{$departamento->id}}/integrados/'+curso.cursointegrado, {
-                    }).then(function (response) {
+                    this.$http.delete('/api/departamento/{{$departamento->id}}/integrados/' + curso.cursointegrado, {}).then(function (response) {
                         $("#modal_integrar").niftyOverlay('hide');
                         Vue.nextTick(function () {
                             self.integrarSeccion(seccion, curso, false);
@@ -491,21 +494,21 @@
                         swal('Error', 'Compruebe su conexión a internet', 'error');
                     });
                 },
-                convertirEntero: function(numero){
+                convertirEntero: function (numero) {
                     return parseInt(numero);
                 }
             },
             computed: {
-                totalHorasIntegradas: function(){
+                totalHorasIntegradas: function () {
                     return 0;
                     /*if(this.integrados.cursos.length <= 0){
-                        return 0;
-                    }
-                    var c = parseInt(this.integrados.total_padre);
-                    for (var i = 0; i<=this.integrados.cursos.length; i++){
-                        c = c + parseInt(this.integrados.cursos[i].totalhijo?this.integrados.cursos[i].totalhijo:0);
-                    }
-                    return c;*/
+                     return 0;
+                     }
+                     var c = parseInt(this.integrados.total_padre);
+                     for (var i = 0; i<=this.integrados.cursos.length; i++){
+                     c = c + parseInt(this.integrados.cursos[i].totalhijo?this.integrados.cursos[i].totalhijo:0);
+                     }
+                     return c;*/
                 }
             }
         });

@@ -26,5 +26,9 @@ class DepartamentoAcademico extends Model
     {
         return $this->hasMany(Curso::class, 'DepartamentoAcademico');
     }
+    public function scopeJoinCurso($query)
+    {
+        return $query->join('Curso', 'Curso.DepartamentoAcademico', '=', 'DepartamentoAcademico.DepartamentoAcademico');
+    }
 
 }

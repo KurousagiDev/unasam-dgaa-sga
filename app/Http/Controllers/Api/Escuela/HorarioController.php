@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Api\Escuela;
 
+use App\CargaLectiva;
 use App\Curso;
 use App\CursoProgramado;
 use App\Escuela;
@@ -147,7 +148,7 @@ class HorarioController extends Controller
 
         return response([
             'horarios' => $horario_programado
-        ],200);
+        ], 200);
     }
 
     /**
@@ -174,9 +175,11 @@ class HorarioController extends Controller
         $curso = (object)$request->get('seccion');
         $ambiente = $request->get('ambiente');
         $horario = (object)$request->get('horario');
+        $cargas = $request->get('cargas');
+        //  dd(collect($cargas)->flatten());
+        //  DB::connection('sqlsrv')->statement("EXEC spIT_CACargaLectivaEliminar ?,?,?,?", array($sede, $curso->semestre, $horario->hora, $ambiente));
+        CargaLectiva::whereIn('CargaLectiva', collect($cargas)->flatten()->toArray())->delete();
 
-        DB::connection('sqlsrv')->statement("EXEC spIT_CACargaLectivaEliminar ?,?,?,?", array($sede, $curso->semestre, $horario->hora, $ambiente));
-dd(array($sede, $curso->semestre, $horario->hora, $ambiente));
         $horarios_finales = $this->prepararHorarios($sede, $curso, $ambiente);
         $horario = $horarios_finales->where('hora', $horario->hora)->first();
         $mensaje = 'Eliminado correctamente';

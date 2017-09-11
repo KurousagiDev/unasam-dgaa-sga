@@ -17,7 +17,7 @@
     </div>
     <div v-else class="btn-group">
         <button class="add-tooltip btn btn-danger btn-xs btn-icon fa fa-remove alineado-medio btn-hover-danger"
-                data-trigger="hover"  :id="'btn_ocupado_'+horario.hora"
+                data-trigger="hover" :id="'btn_ocupado_'+horario.hora"
                 data-toggle="popover" title="Ocupado en:"
                 :data-content="datosOcupado()" style="font-size: 10px"
                 v-if="estaOcupado() && !cargando"
@@ -47,7 +47,7 @@
                 cargando: false
             }
         },
-        props: ['horario', 'seccion', 'ambiente', 'indice'],
+        props: ['horario', 'seccion', 'ambiente', 'indice', 'escuela'],
         methods: {
             estaOcupado: function () {
                 if (this.horario)
@@ -84,7 +84,7 @@
                     return alert('No se puede completar la acción');
                 }
                 this.cargando = true;
-                this.$http.post('/api/escuela/25/horario', {
+                this.$http.post('/api/escuela/' + this.escuela + '/horario', {
                     seccion: this.seccion,
                     horario: this.horario,
                     ambiente: this.ambiente
@@ -105,14 +105,16 @@
                     return alert('No se puede completar la acción');
                 }
                 this.cargando = true;
-                this.$http.delete('/api/escuela/25/horario/1', {
+                this.$http.delete('/api/escuela/' + this.escuela + '/horario/1', {
                     seccion: this.seccion,
                     horario: this.horario,
-                    ambiente: this.ambiente
+                    ambiente: this.ambiente,
+                    cargas: this.horario.cargas
                 }).then(function (response) {
                     this.cargando = false;
                     this.horario = response.data.horario;
                     this.notify('info', '', response.data.mensaje);
+                    $(".popover").remove();
                     Vue.nextTick(function () {
                         $('[data-toggle="popover"]').popover();
                     });

@@ -3,7 +3,7 @@ import horario from '../escuela/hora.vue';
 new Vue({
     el: '#app',
     data: {
-        semestre: '2017-2',
+        semestre: '2017-1',
         horarios: {},
         horario_curso: [],
         cursos: [],
@@ -20,20 +20,30 @@ new Vue({
         },
         lista_horas_visible: false,
         hora_12: false,
+        escuela: {},
+        semestre: ''
     },
     components: {horario},
     created: function () {
-        //this.fetchHorarios();
-        this.fetchCursos();
-        this.fetchAmbientes();
-    },
-    ready: function () {
-        Vue.nextTick(function(){
+        Vue.nextTick(function () {
             $("#lista_cursos").niftyOverlay();
             $("#panel_horario_curso").niftyOverlay();
             $("#lista_ambientes").niftyOverlay();
             $("#tabla_horarios").niftyOverlay();
         });
+        this.escuela = JSON.parse($("#escuela_datos").val());
+        this.$http.get('/api/semestres').then(function (response) {
+            this.semestre = response.data.semestre_activo;
+            this.fetchAmbientes(response.data.semestre_activo);
+            this.fetchCursos(response.data.semestre_activo);
+        }).catch(function (response) {
+            swal('Error', '', 'error');
+            //      window.location = '';
+        });
+    },
+    ready: function () {
+
+
     },
     methods: {
         toggleListaHoras: function () {
@@ -42,9 +52,9 @@ new Vue({
         convertirEntero: function (numero) {
             return parseInt(numero);
         },
-        fetchCursos: function () {
-            this.$http.get('/api/escuela/25/horario', {
-                semestre: this.semestre
+        fetchCursos: function (semestre) {
+            this.$http.get('/api/escuela/' + this.escuela.id + '/horario', {
+                semestre: semestre
             }).then(function (response) {
                 this.cursos = response.data.cursos;
                 Vue.nextTick(function () {
@@ -52,9 +62,9 @@ new Vue({
                 });
             });
         },
-        fetchAmbientes: function () {
-            this.$http.get('/api/escuela/25/ambientes', {
-                semestre: '2017-2'
+        fetchAmbientes: function (semestre) {
+            this.$http.get('/api/escuela/' + this.escuela.id + '/ambientes', {
+                semestre: semestre
             }).then(function (response) {
                 this.ambientes = response.data;
                 Vue.nextTick(function () {
@@ -94,7 +104,7 @@ new Vue({
         fetchHorarios: function () {
             $("#tabla_horarios").niftyOverlay('show');
 
-            this.$http.get('/api/escuela/25/horario/' + this.semestre, {
+            this.$http.get('/api/escuela/' + this.escuela.id + '/horario/' + this.semestre, {
                 seccion: this.selecciones.seccion,
                 ambiente: this.selecciones.ambiente
             }).then(function (response) {
@@ -138,7 +148,7 @@ new Vue({
     },
     events: {
         updateHoras: function () {
-            this.$http.get('/api/escuela/25/horario/' + this.semestre + '/edit', {
+            this.$http.get('/api/escuela/' + this.escuela.id + '/horario/' + this.semestre + '/edit', {
                 seccion: this.selecciones.seccion
             }).then(function (response) {
                 this.horario_curso = response.data.horarios;
