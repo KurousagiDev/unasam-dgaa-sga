@@ -133,7 +133,7 @@
                                             <td>@{{ curso.Ciclo}}</td>
                                             <td class="text-right">@{{ curso.HorasTeoria}}</td>
                                             <td class="text-right">@{{ curso.HorasPractica}}</td>
-                                            <td class="text-right">0</td>
+                                            <td class="text-right">@{{ curso.pre_matriculados}}</td>
                                             <td>
                                                 <button class="btn btn-xs btn-default btn-hover-primary btn-icon fa fa-plus mar-no"
                                                         @click.prevent="agregarSeccion(curso.secciones, curso)"
