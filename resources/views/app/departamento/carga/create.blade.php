@@ -87,7 +87,7 @@
                                             <td v-if="index2 == 0 && index3 == 0" :rowspan="obtenerLongitud(curso)"
                                                 class="text-right">
                                                 <span class="label label-success"
-                                                      v-if="curso.pre_matriculados < curso.secciones.length * 40">@{{ curso.pre_matriculados}}</span>
+                                                      v-if="curso.pre_matriculados <= curso.secciones.length * 40">@{{ curso.pre_matriculados}}</span>
                                                 <span class="label label-warning"
                                                       v-if="curso.pre_matriculados > curso.secciones.length * 40">@{{ curso.pre_matriculados}}</span>
                                             </td>
