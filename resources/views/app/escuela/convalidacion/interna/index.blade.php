@@ -284,13 +284,16 @@
                 },
                 seleccionarAlumno: function (alumno) {
                     $("#panel_convalidacion").niftyOverlay('show');
+                    $("#panel_alumnos").niftyOverlay('show');
                     this.$http.get('/escuela/{{$escuela->id}}/convalidacion_interna/' + alumno.codigo
                     ).then(function (response) {
                         this.alumno = response.data.alumno;
                         $("#panel_convalidacion").niftyOverlay('hide');
+                        $("#panel_alumnos").niftyOverlay('hide');
                     }).catch(function (response) {
                         swal('Error', '', 'error');
                         $("#panel_convalidacion").niftyOverlay('hide');
+                        $("#panel_alumnos").niftyOverlay('hide');
                     })
                 },
                 eliminarConvalidacion: function (rendimiento, alumno) {
