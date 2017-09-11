@@ -91,6 +91,9 @@ class ConvalidacionInternaController extends Controller
         $alumno->cursos_anteriores->map(function ($curso) {
             return $curso->nombre = utf8_encode($curso->nombre);
         });
+        $alumno->cursos_convalidados->map(function ($curso) {
+            return $curso->nombre = utf8_encode($curso->nombre);
+        });
 
         $alumno->curso_nuevo = $alumno->cursos_nuevos->first() ? $alumno->cursos_nuevos->first()->cursito : '';
         $alumno->curso_anterior = $alumno->cursos_anteriores->first() ? $alumno->cursos_anteriores->first()->rendimiento : '';
