@@ -70,61 +70,10 @@ class HorarioController extends Controller
     public function edit(Escuela $escuela, $semestre, Request $request)
     {
         $sede = $this->inicializarSede($request);
-        $ciclos = [];
         $semestre = Semestre::findOrFail($semestre);
-        $ciclo = $request->get('ciclo');
-        $ciclos_nombres = [$ciclo];
-        if ($ciclo == 'All') {
-            $ciclos_nombres = Ciclo::where('Ciclo', 'not like', 'E%')->pluck('Ciclo');
-        }
-        $ciclos = collect([]);
-        foreach ($ciclos_nombres as $ciclo) {
-            $secciones = DB::connection('sqlsrv')->select('EXEC spIT_CAReporteHorarioCiclo ?,?,?,?', [
-                '01', $semestre->Semestre, $escuela->getId(), $ciclo
-            ]);
 
-            $horarios = collect([]);
-
-            foreach ($secciones as $seccion) {
-                $binds = [
-                    '01', $semestre->Semestre, $escuela->getId(), $ciclo, $seccion->seccion
-                ];
-                $cabecera = DB::connection('sqlsrv')->select('EXEC spIT_CAReporteHorarioCicloZetCabecera ?,?,?,?,?', $binds);
-                array_map(function ($item) {
-                    $item->nombrecompleto = utf8_encode($item->nombrecompleto);
-                    $item->nombrecurso = utf8_encode($item->nombrecurso);
-
-                    return $item;
-                }, $cabecera);
-                $cuerpo = DB::connection('sqlsrv')->select('EXEC spIT_CAReporteHorarioCicloZetNuevo ?,?,?,?,?', $binds);
-                $horarios->push([
-                    'cabecera' => $cabecera,
-                    'cuerpo' => $cuerpo,
-                    'curso' => [],
-                    'curso_seleccionado' => false,
-                    'horario_docente' => [],
-                    'horario_ambiente' => [],
-                    'horario_nuevos' => [],
-                    'seccion' => $seccion->seccion
-                ]);
-            }
-            $ciclos->push([
-                'horarios' => $horarios,
-                'ciclo' => $ciclo,
-            ]);
-        }
-        // dd($ciclos);
-
-        if ($request->has('ajax') && $request->ajax()) {
-            return $ciclos;
-        }
-
-
-        $ciclo_original = $request->get('ciclo');
-        return view('app.escuela.horario.edit', compact('semestre', 'secciones', 'horarios', 'escuela', 'ciclos', 'ciclo_original'));
-        // return PDF::loadView('app.horario.show', compact('semestre', 'secciones', 'escuela', 'ciclos','horarios'    ))
-        //     ->setOption('footer-center', 'P-[page]')->stream('Horario - ' . $escuela->abreviatura . ' - ' . $ciclo . '.pdf');
-    }
+        return view('app.escuela.horario.edit', compact('semestre','escuela'));
+         }
 
     public function store(Escuela $escuela, Request $request)
     {

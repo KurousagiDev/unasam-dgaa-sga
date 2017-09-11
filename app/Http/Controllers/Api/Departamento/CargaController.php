@@ -6,6 +6,7 @@ use App\CargaLectiva;
 use App\CursoProgramado;
 use App\CursoProgramadoGrupo;
 use App\DepartamentoAcademico;
+use App\Rendimiento;
 use App\Trabajador;
 use DB;
 
@@ -224,15 +225,13 @@ class CargaController extends Controller
      */
     private function fetchCursos($departamento, $semestre)
     {
-        $cursos = $departamento->cursos()->activos()->select('Curso.DepartamentoAcademico', 'Curso.Nombre', 'Curso.Curso', 'Curso.Ciclo',
-            'Curso.Escuela', 'Curso.Curricula', 'Curso.HorasTeoria', 'Curso.HorasPractica', 'Curso.NumeroCreditos')
-            ->join('Ciclo','Ciclo.Ciclo', '=', 'Curso.Ciclo')
-            //->where('antiguo', 0)->where('Curso.Ciclo', '!=', 'II')
-            ->orderBy('Ciclo.Valor', 'ASC')->orderBy('Curso.Nombre', 'ASC')->take(50)->get();
+        $cursos = collect(DB::connection('sqlsrv')->select('EXEC kw_departamento_obtener_carga ?,?', [$departamento->id, $semestre]));
 
         $cursos->map(function ($curso) use ($semestre) {
             $curso->Nombre = $curso->Nombre;
-            $curso->escuela;
+            $curso->nombre_escuela = utf8_encode($curso->nombre_escuela);
+            $curso->abreviatura_escuela = utf8_encode($curso->abreviatura_escuela);
+
             $curso->secciones = CursoProgramado::where('Semestre', $semestre)->where('Curso', $curso->Curso)
                 ->where('Escuela', $curso->Escuela)->where('Curricula', $curso->Curricula)
                 ->get();
@@ -240,9 +239,10 @@ class CargaController extends Controller
                 $grupos = CursoProgramadoGrupo::where('Semestre', $semestre)->where('Curso', $curso->Curso)
                     ->where('Escuela', $curso->Escuela)->where('Curricula', $curso->Curricula)
                     ->where('Seccion', $seccion->Seccion)
+                    ->with('trabajador')
                     ->get();
                 $grupos->map(function ($grupo) {
-                    $trabajador = Trabajador::find($grupo->Trabajador);
+                    $trabajador = $grupo->trabajador;
                     $grupo->Nombredocente = $trabajador ? utf8_encode($trabajador->NombreCompleto) : '---';
                     return $grupo;
                 });
