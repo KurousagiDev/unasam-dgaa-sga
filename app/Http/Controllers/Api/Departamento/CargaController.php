@@ -243,7 +243,7 @@ class CargaController extends Controller
                     ->with('trabajador')
                     ->get();
                 $grupos->transform(function ($grupo) {
-                    $trabajador = $grupo->trabajador;
+                    $trabajador = Trabajador::find($grupo->Trabajador);
                     $grupo->Nombredocente = $trabajador ? utf8_encode($trabajador->NombreCompleto) : '---';
                     return $grupo;
                 });
@@ -255,9 +255,7 @@ class CargaController extends Controller
             });
             return $curso;
         });
-        if(user()->administrador()){
-            dd($cursos->toArray()[5]);
-        }
+
         return $cursos;
     }
 
