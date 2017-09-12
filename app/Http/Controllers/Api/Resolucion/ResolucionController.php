@@ -13,7 +13,7 @@ class ResolucionController extends Controller
     public function index()
     {
         $escuelas = user()->escuelas()->pluck('escuelas.escuela_id');
-        $alumnos = Alumno::whereIn('Escuela', $escuelas)->select('id', 'NombreCompleto as nombre_completo', 'Activo as activo')->take(15)->get();
+        $alumnos = Alumno::whereIn('Escuela', $escuelas)->select('id', 'NombreCompleto as nombre_completo', 'Activo as activo')->get();
         $alumnos->map(function ($alumno) {
             return $alumno->nombre_completo = utf8_encode($alumno->nombre_completo);
         });
