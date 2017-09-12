@@ -97,7 +97,7 @@ class CargaController extends Controller
         $escuelas = Escuela::select('nombre', 'abreviatura', 'escuela_id')->where('activo', 1)->get();
 
         return PDF::loadView('app.departamento.carga.create_print', compact('escuelas', 'departamento', 'semestre', 'cursos'))
-            ->setOrientation('landscape')->stream();
+            ->setOrientation('landscape')->stream('Carga académica por curso - ' . $departamento->nombre . ' - ' . $semestre . '.pdf');
     }
 
     /**
