@@ -20,7 +20,7 @@
                 </div>
                 <div class="panel-body">
                     <div class="row">
-                        <div class="col-md-12">
+                        <div class="col-md-12 table-responsive">
                             <table id="tabla_cruces" style="font-size: 11px; width: 100%"
                                    class="table table-condensed table-bordered">
                                 <thead>
@@ -73,7 +73,7 @@
     <!--Family-->
     <div class="list-group bg-trans">
         @foreach($escuelas->sortBy('nombre') as $escuela)
-            <a href="{{route('escuela.cruces.index', $escuela)}}" class="list-group-item">
+            <a href="{{route('escuela.requerimientos.show', [$escuela, '2017-2'])}}" class="list-group-item">
                 <div class="media-left pos-rel">
                     <img class="img-circle img-xs" src="{{asset('images/square.png')}}" alt="{{$escuela->nombre}}">
                 </div>
