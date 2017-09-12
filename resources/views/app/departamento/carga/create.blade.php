@@ -235,9 +235,9 @@
                         <hr>
                         <div class="row" style="font-size: 12px">
                             <hr>
-                            {{Carbon::setLocale('es')}}
+
                             <h4>
-                                El registro de precarga cerrará el día 13 de setiembre, 23:59:59
+                                {{Carbon::setLocale('es')}} - El registro de carga cerrará el día 13 de setiembre, 23:59:59
                                 <b>
                                     ({{Carbon::parse('2017-09-13 23:59:59')->diffForHumans()}})
                                 </b>
