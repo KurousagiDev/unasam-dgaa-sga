@@ -95,8 +95,7 @@
                                                 {{$curso->pre_matriculados}} </td>
                                             <td v-if="index3 == 0" class="text-thin"
                                                 :rowspan="seccion.grupos?seccion.grupos.length:1">
-                                               ({{ $seccion->Seccion }}
-                                                    )
+                                               ({{ $seccion->Seccion }})
                                                     - {{ $seccion->nombre_docente }} -
                                                     ({{ $seccion->Matriculado }}) -
                                                     [{{ $seccion->tipo }}]
