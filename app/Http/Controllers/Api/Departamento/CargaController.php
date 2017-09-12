@@ -248,7 +248,7 @@ class CargaController extends Controller
                 });
                 $seccion->grupos = $grupos;
                 $seccion->nombre_docente = utf8_encode($seccion->Nombredocente);
-                $seccion->Nombredocente = utf8_encode($seccion->Nombredocente);
+          //      $seccion->Nombredocente = utf8_encode($seccion->Nombredocente);
 
                 return $seccion;
             });
