@@ -44,7 +44,7 @@
         <div class="row">
             <div class="col-xs-12">
                 <table class="table table-hover table-condensed table-bordered" id="table_teoria"
-                       style="width: 100%; font-size: 11px">
+                       style="width: 100%; font-size: 10px">
                     <thead>
                     <tr>
                         <th>N°</th>
