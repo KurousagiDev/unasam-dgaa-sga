@@ -29,8 +29,8 @@
 
                             <div class="checkbox">
                                 <input id="cursos_con_carga" class="magic-checkbox" type="checkbox"
-                                       v-model="cursos_con_carga" disabled>
-                                <label for="cursos_con_carga">Ver solo los cursos que tienen docentes</label>
+                                       v-model="cursos_con_carga">
+                                <label for="cursos_con_carga">Ver solo los cursos con alumnos</label>
                             </div>
                         </div>
                         <div class="col-md-4">
@@ -62,7 +62,7 @@
                                 </tr>
                                 </thead>
                                 <tbody>
-                                <template {{--}}v-if="(curso.secciones.length > 0 && cursos_con_carga) || !cursos_con_carga"--}}
+                                <template
                                         v-for="(index, curso) in cursos | filterBy escuela in 'abreviatura_escuela'">
                                     <template v-for="(index2, seccion) in curso.secciones"
                                               v-if="curso.secciones.length != 0">
@@ -237,9 +237,9 @@
                             <hr>
                             {{Carbon::setLocale('es')}}
                             <h4>
-                                El registro de precarga cerrará el día 15 de febrero, 23:59:59
+                                El registro de precarga cerrará el día 13 de setiembre, 23:59:59
                                 <b>
-                                    ({{Carbon::parse('2017-09-15 23:59:59')->diffForHumans()}})
+                                    ({{Carbon::parse('2017-09-13 23:59:59')->diffForHumans()}})
                                 </b>
                             </h4>
                         </div>
