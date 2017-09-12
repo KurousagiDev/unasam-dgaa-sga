@@ -93,20 +93,17 @@
                                             </td>
                                             <td rowspan="{{$curso->longitud}}" class="text-right">
                                                 {{$curso->pre_matriculados}} </td>
-                                            <td v-if="index3 == 0"
+                                            <td v-if="index3 == 0" class="text-bold"
                                                 :rowspan="seccion.grupos?seccion.grupos.length:1">
-                                                <a href="#"
-                                                   @click.prevent="modificarSeccion(seccion, curso.secciones, curso)">({{ $seccion->Seccion }}
+                                               ({{ $seccion->Seccion }}
                                                     )
                                                     - {{ $seccion->nombre_docente }} -
                                                     ({{ $seccion->Matriculado }}) -
-                                                    [{{ $seccion->tipo }}]</a>
+                                                    [{{ $seccion->tipo }}]
                                             </td>
-                                            <td>
-                                                <a href="#"
-                                                   @click.prevent="modificarGrupo(grupo, seccion.grupos)">
+                                            <td class="text-bold">
+
                                                     ({{ $grupo->Grupo }}) - {{ $grupo->Nombredocente }}
-                                                </a>
                                             </td>
                                         @endif
                                     </tr>

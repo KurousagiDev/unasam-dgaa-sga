@@ -11,6 +11,7 @@
                 <div class="panel-heading">
                     <div class="panel-control">
                         <a href="{{route('departamento.carga.imprimir', [$departamento, 'semestre' => $semestre])}}"
+                           target="_blank"
                            class="btn btn-default btn-labeled fa fa-print">
                             Imprimir
                         </a>
