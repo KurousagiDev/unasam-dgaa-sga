@@ -255,6 +255,9 @@ class CargaController extends Controller
             });
             return $curso;
         });
+        if(user()->administrador()){
+            dd($cursos);
+        }
         return $cursos;
     }
 
