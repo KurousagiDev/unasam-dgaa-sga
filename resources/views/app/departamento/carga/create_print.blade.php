@@ -28,13 +28,15 @@
 
         </div>
         <div class="row">
-                <div class="col-xs-12">
+            <div class="col-xs-12">
                 <h2>Carga académica por curso</h2>
             </div>
         </div>
         <div class="row">
             <div class="col-xs-12">
-                <h3>{{$departamento->nombre}} <small>{{$semestre}}</small></h3>
+                <h3>{{$departamento->nombre}}
+                    <small>{{$semestre}}</small>
+                </h3>
             </div>
         </div>
         <hr>
@@ -93,18 +95,21 @@
                                             </td>
                                             <td rowspan="{{$curso->longitud}}" class="text-right">
                                                 {{$curso->pre_matriculados}} </td>
-                                            <td v-if="index3 == 0" class="text-thin"
+                                        @endif
+                                        @if($index3 == 0)
+                                            <td class="text-thin"
                                                 :rowspan="seccion.grupos?seccion.grupos.length:1">
-                                               ({{ $seccion->Seccion }})
-                                                    - {{ $seccion->nombre_docente }} -
-                                                    ({{ $seccion->Matriculado }}) -
-                                                    [{{ $seccion->tipo }}]
-                                            </td>
-                                            <td>
-
-                                                    ({{ $grupo->Grupo }}) - {{ $grupo->Nombredocente }}
+                                                ({{ $seccion->Seccion }})
+                                                - {{ $seccion->nombre_docente }} -
+                                                ({{ $seccion->Matriculado }}) -
+                                                [{{ $seccion->tipo }}]
                                             </td>
                                         @endif
+                                        <td>
+
+                                            ({{ $grupo->Grupo }}) - {{ $grupo->Nombredocente }}
+                                        </td>
+
                                     </tr>
                                 @endforeach
                                 @if(count($seccion->grupos)==0)
