@@ -11,12 +11,12 @@
                      width="350px" height="90px" alt="Unasam">
             </div>
             <div class="col-xs-4">
-                <h1 class="text-center">Carga académica</h1>
+
             </div>
             <div class="col-xs-4">
-                <h4 class="text-center pull-right">Vicerrectorado académico <br>
+                <h3 class="text-center pull-right">Vicerrectorado académico <br>
                     <small> Oficina General de Estudios</small>
-                </h4>
+                </h3>
             </div>
         </div>
         <div class="row">
