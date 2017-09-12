@@ -53,6 +53,9 @@ class HomeController extends Controller
             }
 
             if (user()->esDirectorEscuela()) {
+                if (!user()->password_cambiado) {
+                    return redirect(route('auth.password.reset'));
+                }
                 return redirect(route('escuela.show', user()->escuelas->first()));
             }
 
