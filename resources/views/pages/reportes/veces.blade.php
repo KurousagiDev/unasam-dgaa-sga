@@ -122,7 +122,7 @@
                                                class="btn btn-default btn-xs btn-hover-mint">Análisis académico</a>
                                             <button class="btn btn-default btn-xs btn-hover-mint dropdown-toggle dropdown-toggle-icon"
                                                     data-toggle="dropdown" type="button" aria-expanded="false">
-                                                <i cplass="dropdown-caret"></i>
+                                                <i class="dropdown-caret"></i>
                                             </button>
                                             <ul class="dropdown-menu">
                                                 <li><a :href="'/alumno/'+alumno.alumno+'/ficha'">Ficha

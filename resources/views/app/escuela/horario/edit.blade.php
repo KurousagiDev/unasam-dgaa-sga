@@ -29,14 +29,20 @@
                 </div>
                 <div class="panel-heading">
                     <div class="panel-control">
-                        <button v-on:click="fetchCursos()" class="btn btn-default btn-labeled fa fa-refresh">
-                            Recargar
-                        </button>
+                        <a :href="'/trabajador/'+selecciones.seccion.docente_id+'/horario/{{config('settings.semestre')}}'"
+                           class="btn btn-default btn-labeled" target="_blank">
+                            Horario docente
+                        </a>
+                        <a :href="'/escuela/'+{{$escuela->id}}+'/horario/{{config('settings.semestre')}}?ciclo='+selecciones.curso.ciclo"
+                           class="btn btn-default btn-labeled" target="_blank">
+                            Horario del ciclo
+                        </a>
                     </div>
                     <h3 class="panel-title">
                         <span class="label label-default">@{{ curso.nombre }}</span> | <span
                                 class="label label-info">@{{ selecciones.ambiente.codigo }}</span>
-                        | <span class="label label-mint">@{{ selecciones.seccion.tipo }} - @{{ selecciones.seccion.seccion }} - @{{ selecciones.seccion.grupo }}</span>
+                        | <span class="label label-mint">@{{ selecciones.seccion.tipo }}
+                            - @{{ selecciones.seccion.seccion }} - @{{ selecciones.seccion.grupo }}</span>
                     </h3>
                 </div>
                 <div class="panel-body">
@@ -113,6 +119,9 @@
                                             </div>
                                             <div class="media-body">
                                                 <p class="mar-no text-bold">@{{ curso.nombre }}</p>
+                                            </div>
+                                            <div class="media-right pos-rel">
+                                                <span class="badge badge-mint">@{{ curso.matriculados }}</span>
                                             </div>
                                         </a>
                                     </div>

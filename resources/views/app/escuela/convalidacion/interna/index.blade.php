@@ -39,6 +39,7 @@
                         </div>
                     </div>
                     <hr>
+                    <button class="btn btn-default" v-on:click="buscarTrasladados()">Buscar trasladados</button>
                 </div>
                 <div class="panel-body" :class="{'pad-no': alumnos.length > 0 }" id="panel_alumnos"
                      data-target="#panel_alumnos">
@@ -262,19 +263,37 @@
                             $(".nano").nanoScroller();
                         });
                     }).catch(function (response) {
-                        swal('Error', response.data, 'error');
+                        swal('Error', 'Compruebe su conexión a internet', 'error');
+                        $("#panel_alumnos").niftyOverlay('hide');
+                    });
+                },
+                buscarTrasladados: function () {
+                    $("#panel_alumnos").niftyOverlay('show');
+                    this.$http.get('/api/alumnos/create', {
+                        q: this.consulta
+                    }).then(function (response) {
+                        this.alumnos = response.data.alumnos;
+                        $("#panel_alumnos").niftyOverlay('hide');
+                        Vue.nextTick(function () {
+                            $(".nano").nanoScroller();
+                        });
+                    }).catch(function (response) {
+                        swal('Error', 'Compruebe su conexión a internet', 'error');
                         $("#panel_alumnos").niftyOverlay('hide');
                     });
                 },
                 seleccionarAlumno: function (alumno) {
                     $("#panel_convalidacion").niftyOverlay('show');
+                    $("#panel_alumnos").niftyOverlay('show');
                     this.$http.get('/escuela/{{$escuela->id}}/convalidacion_interna/' + alumno.codigo
                     ).then(function (response) {
                         this.alumno = response.data.alumno;
                         $("#panel_convalidacion").niftyOverlay('hide');
+                        $("#panel_alumnos").niftyOverlay('hide');
                     }).catch(function (response) {
-                        swal('Error', response.data.msg, 'error');
+                        swal('Error', '', 'error');
                         $("#panel_convalidacion").niftyOverlay('hide');
+                        $("#panel_alumnos").niftyOverlay('hide');
                     })
                 },
                 eliminarConvalidacion: function (rendimiento, alumno) {

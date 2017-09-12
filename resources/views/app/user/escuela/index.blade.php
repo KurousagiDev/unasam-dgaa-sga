@@ -32,7 +32,7 @@
                                     /
                                     <div class="btn-group">
                                         <a class="add-tooltip btn btn-primary btn-xs "
-                                           data-toggle="tooltip" data-original-title="Modificar"
+                                           data-toggle="tooltip" data-original-title="Modificar" disabled
                                            href="{{route('escuela.edit', $escuela)}}"><i class="fa fa-edit icon-2x"></i></a>
                                         @if(user()->administrador())
                                             <a class="add-tooltip btn btn-danger btn-xs btn-icon fa fa-remove"
