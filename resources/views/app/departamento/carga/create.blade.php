@@ -126,6 +126,64 @@
                                                 </button>
                                             </td>
                                         </tr>
+                                        <tr v-if="seccion.grupos.length == 0">
+                                            <td style="white-space: nowrap;" v-if="index2 == 0 "
+                                                :rowspan="obtenerLongitud(curso)">@{{ index + 1}}</td>
+                                            <td style="white-space: nowrap;" v-if="index2 == 0 "
+                                                :rowspan="obtenerLongitud(curso)">@{{ curso.abreviatura_escuela}}</td>
+                                            <td style="" v-if="index2 == 0 "
+                                                :rowspan="obtenerLongitud(curso)">@{{ curso.Curso}}</td>
+                                            <td v-if="index2 == 0 "
+                                                :rowspan="obtenerLongitud(curso)">@{{ curso.Curricula}}</td>
+                                            <td width="40%" v-if="index2 == 0 "
+                                                :rowspan="obtenerLongitud(curso)">
+                                                <b>@{{ curso.Nombre}}</b></td>
+                                            <td v-if="index2 == 0 "
+                                                :rowspan="obtenerLongitud(curso)">@{{ curso.Ciclo}}</td>
+                                            <td v-if="index2 == 0 " :rowspan="obtenerLongitud(curso)"
+                                                class="text-right">@{{ curso.HorasTeoria}}</td>
+                                            <td v-if="index2 == 0 " :rowspan="obtenerLongitud(curso)"
+                                                class="text-right">@{{ curso.HorasPractica}}</td>
+                                            <td v-if="index2 == 0 " :rowspan="obtenerLongitud(curso)"
+                                                class="text-right">
+                                                <span class="label label-success"  data-original-title="Suficientes secciones programadas" data-toggle="tooltip"
+                                                      v-if="curso.pre_matriculados <= curso.secciones.length * 40">@{{ curso.pre_matriculados}}</span>
+                                                <span class="label label-warning"  data-original-title="No hay suficientes secciones programadas" data-toggle="tooltip"
+                                                      v-if="curso.pre_matriculados > curso.secciones.length * 40">@{{ curso.pre_matriculados}}</span>
+                                            </td>
+                                            <td v-if="index2 == 0 " :rowspan="obtenerLongitud(curso)">
+                                                <button class="btn btn-xs btn-default btn-hover-primary btn-icon fa fa-plus mar-no"
+                                                        @click.prevent="agregarSeccion(curso.secciones, curso)"
+                                                        title="Agregar sección">
+                                                </button>
+                                            </td>
+                                            <td>
+                                                <a href="#"
+                                                   @click.prevent="modificarSeccion(seccion, curso.secciones, curso)">(@{{ seccion.Seccion }}
+                                                    )
+                                                    - @{{ seccion.nombre_docente }} - (@{{ seccion.Matriculado }}) -
+                                                    [@{{ seccion.tipo }}]</a>
+                                            </td>
+                                            <td>
+                                                <button class="btn btn-info btn-block btn-xs"
+                                                        v-on:click="integrarSeccion(seccion, curso, true)"
+                                                        v-if="seccion.tipo != 'H'">
+                                                    I
+                                                </button>
+                                            </td>
+                                            <td>
+                                                <a href="#"
+                                                   @click.prevent="modificarGrupo(grupo, seccion.grupos)">
+                                                    No hay grupos en esta sección
+                                                </a>
+                                            </td>
+                                            <td>
+                                                <button class="btn btn-xs btn-default btn-hover-primary btn-icon fa fa-plus mar-no"
+                                                        @click.prevent="agregarGrupo(seccion, curso)"
+                                                        title="Agregar grupo">
+                                                </button>
+                                            </td>
+                                        </tr>
                                     </template>
                                     <template v-if="curso.secciones.length == 0">
                                         <tr>
