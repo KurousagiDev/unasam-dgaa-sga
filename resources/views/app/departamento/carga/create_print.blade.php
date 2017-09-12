@@ -97,8 +97,7 @@
                                                 {{$curso->pre_matriculados}} </td>
                                         @endif
                                         @if($index3 == 0)
-                                            <td class="text-thin"
-                                                :rowspan="seccion.grupos?seccion.grupos.length:1">
+                                            <td class="text-thin" rowspan="{{$seccion->longitud}}">
                                                 ({{ $seccion->Seccion }})
                                                 - {{ $seccion->nombre_docente }} -
                                                 ({{ $seccion->Matriculado }}) -
@@ -136,18 +135,13 @@
                                             {{$curso->pre_matriculados}}
                                         </td>
                                         <td>
-                                            <a href="#"
-                                               @click.prevent="modificarSeccion(seccion, curso.secciones, curso)">({{ $seccion->Seccion }}
-                                                )
+                                           ({{ $seccion->Seccion }})
                                                 - {{ $seccion->nombre_docente }} -
                                                 ({{ $seccion->Matriculado }}) -
-                                                [{{ $seccion->tipo }}]</a>
+                                                [{{ $seccion->tipo }}]
                                         </td>
                                         <td>
-                                            <a href="#"
-                                               @click.prevent="modificarGrupo(grupo, seccion.grupos)">
                                                 No hay grupos en esta sección
-                                            </a>
                                         </td>
                                     </tr>
                                 @endif
@@ -195,5 +189,7 @@
     </style>
 @endsection
 @section('js')
+    <script>
 
+    </script>
 @endsection
