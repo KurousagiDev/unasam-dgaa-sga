@@ -236,7 +236,8 @@ class CargaController extends Controller
                 ->where('Escuela', $curso->Escuela)->where('Curricula', $curso->Curricula)
                 ->get();
             $curso->secciones->transform(function ($seccion) use ($curso, $semestre) {
-                $grupos = CursoProgramadoGrupo::where('Escuela', $curso->Escuela)->where('Curricula', $curso->Curricula)
+                $grupos = CursoProgramadoGrupo::where('Semestre', $semestre)->where('Curso', $curso->Curso)
+                    ->where('Escuela', $curso->Escuela)->where('Curricula', $curso->Curricula)
                     ->where('Seccion', $seccion->Seccion)
                     ->get();
                 $grupos->transform(function ($grupo) {
