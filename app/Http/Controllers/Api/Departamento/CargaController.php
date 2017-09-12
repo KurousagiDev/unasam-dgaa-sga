@@ -232,11 +232,12 @@ class CargaController extends Controller
             $curso->nombre_escuela = utf8_encode($curso->nombre_escuela);
             $curso->abreviatura_escuela = utf8_encode($curso->abreviatura_escuela);
 
-            $curso->secciones = CursoProgramado::where('Semestre', $semestre)->where('Curso', $curso->Curso)
+            $curso->secciones = CursoProgramado::select('Semestre','Curso','Escuela','Curricula','Nombredocente','Seccion','Matriculado','tipo')
+                ->where('Semestre', $semestre)->where('Curso', $curso->Curso)
                 ->where('Escuela', $curso->Escuela)->where('Curricula', $curso->Curricula)
                 ->get();
             $curso->secciones->map(function ($seccion) use ($curso, $semestre) {
-                $grupos = CursoProgramadoGrupo::where('Semestre', $semestre)->where('Curso', $curso->Curso)
+                $grupos = CursoProgramadoGrupo::select('Semestre','Curso','Escuela','Curricula','Nombredocente','Seccion','Grupo')->where('Semestre', $semestre)->where('Curso', $curso->Curso)
                     ->where('Escuela', $curso->Escuela)->where('Curricula', $curso->Curricula)
                     ->where('Seccion', $seccion->Seccion)
                     ->with('trabajador')
