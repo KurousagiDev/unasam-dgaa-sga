@@ -9,6 +9,12 @@
         <div class="col-md-12">
             <div class="panel panel-bordered-primary">
                 <div class="panel-heading">
+                    <div class="panel-control">
+                        <a href="{{route('departamento.carga.imprimir', [$departamento, 'semestre' => $semestre])}}"
+                           class="btn btn-default btn-labeled fa fa-print">
+                            Imprimir
+                        </a>
+                    </div>
                     <h3 class="panel-title">Listado de cursos en su departamento académico</h3>
                 </div>
                 <div class="panel-body" id="panel_carga" data-target="#panel_carga">
@@ -243,7 +249,6 @@
                                 </b>
                             </h4>
                         </div>
-
                     </div>
                 </div>
             </div>

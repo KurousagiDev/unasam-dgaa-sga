@@ -71,6 +71,7 @@ Route::group(['middleware' => ['web', 'auth:admin']], function () {
     Route::resource('encuesta_academica', 'Web\Departamento\EncuestaController');
     Route::resource('departamento', 'Web\Departamento\DepartamentoController');
     Route::resource('departamento.horario', 'Web\Departamento\HorarioController');
+    Route::get('departamento/{departamento}/carga/imprimir', 'Web\Departamento\CargaController@create_print')->name('departamento.carga.imprimir');
     Route::resource('departamento.carga', 'Web\Departamento\CargaController');
     Route::resource('escuela.dni', 'Web\Escuela\DniController');
 

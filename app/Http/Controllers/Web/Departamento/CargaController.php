@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers\Web\Departamento;
 
+use App\CursoProgramado;
+use App\CursoProgramadoGrupo;
 use App\DepartamentoAcademico;
 use App\Escuela;
 use App\Models\Maestros\Semestre;
@@ -38,11 +40,11 @@ class CargaController extends Controller
      */
     public function create($departamento, Request $request)
     {
-       /* if(!user()->administrador()){
-        return view('aviso', [
-            'mensaje' => 'La programación de carga estará habilitada a partir del día <strong>11 de setiembre</strong>'
-        ]);}
-       */
+        /* if(!user()->administrador()){
+         return view('aviso', [
+             'mensaje' => 'La programación de carga estará habilitada a partir del día <strong>11 de setiembre</strong>'
+         ]);}
+        */
         $departamento = DepartamentoAcademico::findOrFail($departamento);
         $semestre = $this->asignarVariable('semestre', config('settings.semestre'), $request);
 
@@ -52,6 +54,50 @@ class CargaController extends Controller
 
         $escuelas = Escuela::select('nombre', 'abreviatura', 'escuela_id')->where('activo', 1)->get();
         return view('app.departamento.carga.create', compact('escuelas', 'departamento', 'semestre'));
+    }
+
+    public function create_print($departamento, Request $request)
+    {
+
+        $departamento = DepartamentoAcademico::findOrFail($departamento);
+        $semestre = $this->asignarVariable('semestre', config('settings.semestre'), $request);
+
+        if (!user()->departamentos->contains('id', $departamento->id)) {
+            return abort(403);
+        }
+
+        $cursos = collect(DB::connection('sqlsrv')->select('EXEC kw_departamento_obtener_carga ?,?', [$departamento->id, $semestre]));
+        $cursos->map(function ($curso) use ($semestre) {
+            $curso->Nombre = utf8_encode($curso->Nombre);
+            $curso->nombre_escuela = utf8_encode($curso->nombre_escuela);
+            $curso->abreviatura_escuela = utf8_encode($curso->abreviatura_escuela);
+
+            $curso->secciones = CursoProgramado::where('Semestre', $semestre)->where('Curso', $curso->Curso)
+                ->where('Escuela', $curso->Escuela)->where('Curricula', $curso->Curricula)
+                ->get();
+            $curso->secciones->transform(function ($seccion) use ($curso, $semestre) {
+                $grupos = CursoProgramadoGrupo::where('Semestre', $semestre)->where('Curso', $curso->Curso)
+                    ->where('Escuela', $curso->Escuela)->where('Curricula', $curso->Curricula)
+                    ->where('Seccion', $seccion->Seccion)
+                    ->get();
+                $grupos->transform(function ($grupo) {
+                    $trabajador = Trabajador::find($grupo->Trabajador);
+                    $grupo->Nombredocente = $trabajador ? utf8_encode($trabajador->NombreCompleto) : '---';
+                    return $grupo;
+                });
+                $seccion->grupos = $grupos;
+                $seccion->longitud = $grupos->count();
+                $seccion->nombre_docente = utf8_encode($seccion->Nombredocente);
+                return $seccion;
+            });
+
+            $curso->longitud = $curso->secciones->sum('longitud');
+            return $curso;
+        });
+        $escuelas = Escuela::select('nombre', 'abreviatura', 'escuela_id')->where('activo', 1)->get();
+
+        return PDF::loadView('app.departamento.carga.create_print', compact('escuelas', 'departamento', 'semestre', 'cursos'))
+            ->setOrientation('landscape')->stream();
     }
 
     /**
