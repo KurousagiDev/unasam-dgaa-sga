@@ -255,7 +255,7 @@ class CargaController extends Controller
             return $curso;
         });
         if(user()->administrador()){
-            dd($cursos->first());
+          //  dd($cursos->first());
         }
         return $cursos;
     }
