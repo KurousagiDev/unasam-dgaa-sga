@@ -183,6 +183,10 @@
             page-break-inside: avoid !important;
         }
 
+        td {
+            vertical-align: middle !important;
+        }
+
         tr, thead, tbody, table {
             page-break-inside: avoid !important;
         }
