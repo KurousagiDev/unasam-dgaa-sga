@@ -49,7 +49,7 @@
                     <div class="row">
                         <div class="col-md-12 table-responsive">
                             <table class="table table-hover table-condensed table-bordered" id="table_teoria"
-                                   style="width: 100%; font-size: 11px">
+                                   style="width: 100%; font-size: 10px">
                                 <thead>
                                 <tr class="bg-gray-dark">
                                     <th>N°</th>
