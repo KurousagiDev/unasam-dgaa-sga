@@ -256,7 +256,7 @@ class CargaController extends Controller
             return $curso;
         });
         if(user()->administrador()){
-            dd($cursos);
+            dd($cursos->toArray()[5]);
         }
         return $cursos;
     }
