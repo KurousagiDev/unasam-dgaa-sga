@@ -237,13 +237,13 @@ class CargaController extends Controller
                 ->where('Escuela', $curso->Escuela)->where('Curricula', $curso->Curricula)
                 ->get();
             $curso->secciones->transform(function ($seccion) use ($curso, $semestre) {
-                $grupos = CursoProgramadoGrupo::select('Trabajador','Semestre','Curso','Escuela','Curricula','Seccion','Grupo')->where('Semestre', $semestre)->where('Curso', $curso->Curso)
+                $grupos = CursoProgramadoGrupo::select('Trabajador as docente','Semestre','Curso','Escuela','Curricula','Seccion','Grupo')->where('Semestre', $semestre)->where('Curso', $curso->Curso)
                     ->where('Escuela', $curso->Escuela)->where('Curricula', $curso->Curricula)
                     ->where('Seccion', $seccion->Seccion)
                     ->with('trabajador')
                     ->get();
                 $grupos->transform(function ($grupo) {
-                    $trabajador = Trabajador::find($grupo->Trabajador);
+                    $trabajador = Trabajador::find($grupo->docente);
                     $grupo->Nombredocente = $trabajador ? utf8_encode($trabajador->NombreCompleto) : '---';
                     return $grupo;
                 });
