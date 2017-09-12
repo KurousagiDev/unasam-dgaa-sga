@@ -93,7 +93,7 @@
                                             </td>
                                             <td rowspan="{{$curso->longitud}}" class="text-right">
                                                 {{$curso->pre_matriculados}} </td>
-                                            <td v-if="index3 == 0" class="text-bold"
+                                            <td v-if="index3 == 0" class="text-thin"
                                                 :rowspan="seccion.grupos?seccion.grupos.length:1">
                                                ({{ $seccion->Seccion }}
                                                     )
@@ -101,7 +101,7 @@
                                                     ({{ $seccion->Matriculado }}) -
                                                     [{{ $seccion->tipo }}]
                                             </td>
-                                            <td class="text-bold">
+                                            <td>
 
                                                     ({{ $grupo->Grupo }}) - {{ $grupo->Nombredocente }}
                                             </td>
