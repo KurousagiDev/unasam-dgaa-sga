@@ -282,18 +282,21 @@ class CargaController extends Controller
     private function guardarSeccion($seccion, $sede, $curso, $semestre)
     {
         $docente = Trabajador::find($seccion->TrabajadorTeoria);
+
         $docente = $docente ? utf8_encode($docente->NombreCompleto) : '-- Sin asignacion --';
         $datos_seccion = [
             'Sede' => $sede, 'Escuela' => $curso->Escuela, 'Curricula' => $curso->Curricula, 'Seccion' => $seccion->Seccion,
-            'Semestre' => $semestre, 'Trabajador' => $seccion->Trabajador, 'TrabajadorTeoria' => $seccion->TrabajadorTeoria,
+            'Semestre' => $semestre, 'Trabajador' => $seccion->Trabajador?$seccion->Trabajador:null, 'TrabajadorTeoria' => $seccion->TrabajadorTeoria?$seccion->TrabajadorTeoria:null,
             'Nombredocente' => $docente, 'tipo' => 'N', 'Capacidad' => $seccion->Capacidad, 'Curso' => $curso->Curso
         ];
+
         $seccion_creada = CursoProgramado::create($datos_seccion);
         $datos_grupo = [
             'Sede' => $seccion_creada->Sede, 'Escuela' => $seccion_creada->Escuela, 'Curricula' => $seccion_creada->Curricula,
             'Seccion' => $seccion_creada->Seccion, 'Semestre' => $seccion_creada->Semestre, 'Trabajador' => $seccion_creada->TrabajadorTeoria,
             'Capacidad' => $seccion->Capacidad, 'Curso' => $seccion_creada->Curso, 'Grupo' => '1'
         ];
+
         $grupo = CursoProgramadoGrupo::create($datos_grupo);
         $grupo->Nombredocente = $docente;
         $seccion_creada->grupos = collect([$grupo]);
@@ -310,7 +313,7 @@ class CargaController extends Controller
 
         $datos_grupo = [
             'Sede' => $sede, 'Escuela' => $curso->Escuela, 'Curricula' => $curso->Curricula, 'Seccion' => $seccion->Seccion,
-            'Semestre' => $semestre, 'Trabajador' => $seccion->Trabajador, 'Grupo' => $seccion->Grupo,
+            'Semestre' => $semestre, 'Trabajador' => $seccion->Trabajador?$seccion->Trabajador:null, 'Grupo' => $seccion->Grupo,
             'Capacidad' => $seccion->Capacidad, 'Curso' => $curso->Curso
         ];
 
