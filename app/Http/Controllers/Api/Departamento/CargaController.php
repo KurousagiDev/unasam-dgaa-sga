@@ -79,6 +79,12 @@ class CargaController extends Controller
      */
     public function store(Request $request)
     {
+        if (!user()->administrador()) {
+            return [
+                'mensaje' => 'La programación de carga estará ha terminado'
+            ];
+        }
+
         $this->validate($request, [
             'curso.Escuela' => 'required',
             'curso.Curricula' => 'required',
@@ -150,6 +156,12 @@ class CargaController extends Controller
      */
     public function update($departamento, $id, Request $request)
     {
+        if (!user()->administrador()) {
+            return [
+                'mensaje' => 'La programación de carga estará ha terminado'
+            ];
+        }
+
         if ($request->get('tipo') == 'T') {
             $curso = CursoProgramado::findOrFail($id);
             $datos = $request->get('seccion');
@@ -194,10 +206,17 @@ class CargaController extends Controller
      */
     public function destroy($departamento, $id, Request $request)
     {
+        if (!user()->administrador()) {
+            return [
+                'mensaje' => 'La programación de carga estará ha terminado'
+            ];
+        }
+
         if ($request->get('tipo') == 'T') {
             $curso = CursoProgramado::findOrFail($id);
-            CargaLectiva::where('Curso', $curso->Curso)->where('Escuela', $curso->Escuela)->where('Curricula', $curso->Curricula)
+         /*   CargaLectiva::where('Curso', $curso->Curso)->where('Escuela', $curso->Escuela)->where('Curricula', $curso->Curricula)
                 ->where('Seccion', $curso->Seccion)->where('Semestre', $curso->Semestre)->delete();
+         */
             $grupos = CursoProgramadoGrupo::where('Semestre', $curso->Semestre)->where('Curso', $curso->Curso)
                 ->where('Escuela', $curso->Escuela)->where('Curricula', $curso->Curricula)
                 ->where('Seccion', $curso->Seccion)
@@ -209,9 +228,9 @@ class CargaController extends Controller
         }
         if ($request->get('tipo') == 'P') {
             $curso = CursoProgramadoGrupo::findOrFail($id);
-            CargaLectiva::where('Curso', $curso->Curso)->where('Escuela', $curso->Escuela)->where('Curricula', $curso->Curricula)
+       /*     CargaLectiva::where('Curso', $curso->Curso)->where('Escuela', $curso->Escuela)->where('Curricula', $curso->Curricula)
                 ->where('Seccion', $curso->Seccion)->where('Grupo', $curso->Grupo)->where('Semestre', $curso->Semestre)->delete();
-            $curso->delete();
+         */   $curso->delete();
             return response([
                 'msg' => 'El grupo fue eliminado'
             ], 200);
@@ -246,14 +265,14 @@ class CargaController extends Controller
                 });
                 $seccion->grupos = $grupos;
                 $seccion->nombre_docente = utf8_encode($seccion->Nombredocente);
-          //      $seccion->Nombredocente = utf8_encode($seccion->Nombredocente);
+                //      $seccion->Nombredocente = utf8_encode($seccion->Nombredocente);
 
                 return $seccion;
             });
             return $curso;
         });
-        if(user()->administrador()){
-          //  dd($cursos->first());
+        if (user()->administrador()) {
+            //  dd($cursos->first());
         }
         return $cursos;
     }
@@ -286,7 +305,7 @@ class CargaController extends Controller
         $docente = $docente ? utf8_encode($docente->NombreCompleto) : '-- Sin asignacion --';
         $datos_seccion = [
             'Sede' => $sede, 'Escuela' => $curso->Escuela, 'Curricula' => $curso->Curricula, 'Seccion' => $seccion->Seccion,
-            'Semestre' => $semestre, 'Trabajador' => $seccion->Trabajador?$seccion->Trabajador:null, 'TrabajadorTeoria' => $seccion->TrabajadorTeoria?$seccion->TrabajadorTeoria:null,
+            'Semestre' => $semestre, 'Trabajador' => $seccion->Trabajador ? $seccion->Trabajador : null, 'TrabajadorTeoria' => $seccion->TrabajadorTeoria ? $seccion->TrabajadorTeoria : null,
             'Nombredocente' => $docente, 'tipo' => 'N', 'Capacidad' => $seccion->Capacidad, 'Curso' => $curso->Curso
         ];
 
@@ -313,7 +332,7 @@ class CargaController extends Controller
 
         $datos_grupo = [
             'Sede' => $sede, 'Escuela' => $curso->Escuela, 'Curricula' => $curso->Curricula, 'Seccion' => $seccion->Seccion,
-            'Semestre' => $semestre, 'Trabajador' => $seccion->Trabajador?$seccion->Trabajador:null, 'Grupo' => $seccion->Grupo,
+            'Semestre' => $semestre, 'Trabajador' => $seccion->Trabajador ? $seccion->Trabajador : null, 'Grupo' => $seccion->Grupo,
             'Capacidad' => $seccion->Capacidad, 'Curso' => $curso->Curso
         ];
 

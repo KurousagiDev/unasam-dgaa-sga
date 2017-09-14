@@ -69,13 +69,14 @@ class HorarioController extends Controller
 
     public function edit(Escuela $escuela, $semestre, Request $request)
     {
-        if (!user()->administrador()) {
+       /* if (!user()->administrador()) {
             if (!user()->escuelas->contains('id', '25')) {
                 return view('aviso', [
                     'mensaje' => 'La programación de horarios estará habilitada a partir del día <strong>14 de setiembre</strong>'
                 ]);
             }
         }
+       */
         $sede = $this->inicializarSede($request);
         $semestre = Semestre::findOrFail($semestre);
 
