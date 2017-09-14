@@ -79,12 +79,12 @@ class CargaController extends Controller
      */
     public function store(Request $request)
     {
-      /*  if (!user()->administrador()) {
-            return [
-                'mensaje' => 'La programación de carga estará ha terminado'
-            ];
-        }
-*/
+        /*  if (!user()->administrador()) {
+              return [
+                  'mensaje' => 'La programación de carga estará ha terminado'
+              ];
+          }
+  */
         $this->validate($request, [
             'curso.Escuela' => 'required',
             'curso.Curricula' => 'required',
@@ -208,16 +208,18 @@ class CargaController extends Controller
     public function destroy($departamento, $id, Request $request)
     {
         if (!user()->administrador()) {
-            return [
-                'mensaje' => 'La programación de carga estará ha terminado'
-            ];
+            if (!user()->departamentos->contains('id', '53') && !user()->departamentos->contains('id', '40')) {
+                return [
+                    'mensaje' => 'La programación de carga estará ha terminado'
+                ];
+            }
         }
 
         if ($request->get('tipo') == 'T') {
             $curso = CursoProgramado::findOrFail($id);
-         /*   CargaLectiva::where('Curso', $curso->Curso)->where('Escuela', $curso->Escuela)->where('Curricula', $curso->Curricula)
-                ->where('Seccion', $curso->Seccion)->where('Semestre', $curso->Semestre)->delete();
-         */
+            /*   CargaLectiva::where('Curso', $curso->Curso)->where('Escuela', $curso->Escuela)->where('Curricula', $curso->Curricula)
+                   ->where('Seccion', $curso->Seccion)->where('Semestre', $curso->Semestre)->delete();
+            */
             $grupos = CursoProgramadoGrupo::where('Semestre', $curso->Semestre)->where('Curso', $curso->Curso)
                 ->where('Escuela', $curso->Escuela)->where('Curricula', $curso->Curricula)
                 ->where('Seccion', $curso->Seccion)
@@ -229,9 +231,10 @@ class CargaController extends Controller
         }
         if ($request->get('tipo') == 'P') {
             $curso = CursoProgramadoGrupo::findOrFail($id);
-       /*     CargaLectiva::where('Curso', $curso->Curso)->where('Escuela', $curso->Escuela)->where('Curricula', $curso->Curricula)
-                ->where('Seccion', $curso->Seccion)->where('Grupo', $curso->Grupo)->where('Semestre', $curso->Semestre)->delete();
-         */   $curso->delete();
+            /*     CargaLectiva::where('Curso', $curso->Curso)->where('Escuela', $curso->Escuela)->where('Curricula', $curso->Curricula)
+                     ->where('Seccion', $curso->Seccion)->where('Grupo', $curso->Grupo)->where('Semestre', $curso->Semestre)->delete();
+              */
+            $curso->delete();
             return response([
                 'msg' => 'El grupo fue eliminado'
             ], 200);
