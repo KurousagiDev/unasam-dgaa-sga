@@ -8,6 +8,7 @@ use App\Curso;
 use App\CursoProgramado;
 use App\Escuela;
 use App\Horario;
+use Carbon\Carbon;
 use DB;
 use App\Traits\AsignaVariables;
 use Illuminate\Http\Request;
@@ -221,7 +222,18 @@ class HorarioController extends Controller
         //  dd(collect($cargas)->flatten());
         //  DB::connection('sqlsrv')->statement("EXEC spIT_CACargaLectivaEliminar ?,?,?,?", array($sede, $curso->semestre, $horario->hora, $ambiente));
         $escuelas_usuario = user()->escuelas()->pluck('escuelas.escuela_id');
-        CargaLectiva::whereIn('CargaLectiva', collect($cargas)->flatten()->toArray())->whereIn('Escuela', $escuelas_usuario)->where('modificable', 1)->delete();
+
+        $cargas_a_eliminar = json_encode(CargaLectiva::whereIn('CargaLectiva', collect($cargas)->flatten()->toArray())->get());
+        DB::table('auditoria_carga')->insert([
+            'accion' => 'Eliminar',
+            'descripcion' => $cargas_a_eliminar,
+            'usuario' => user()->getName(),
+            'created_at' => Carbon::now()->toDateString()
+        ]);
+
+        CargaLectiva::whereIn('CargaLectiva', collect($cargas)->flatten()->toArray())->whereIn('Escuela', $escuelas_usuario)
+            //->where('modificable', 1)
+            ->delete();
 
         $horarios_finales = $this->prepararHorarios($sede, $curso, $ambiente);
         $horario = $horarios_finales->where('hora', $horario->hora)->first();
