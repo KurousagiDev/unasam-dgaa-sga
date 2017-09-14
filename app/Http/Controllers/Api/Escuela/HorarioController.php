@@ -85,48 +85,53 @@ class HorarioController extends Controller
         $curso = (object)$request->get('seccion');
         $horario = (object)$request->get('horario');
         $ambiente = $request->get('ambiente');
-
+        $sin_errores = true;
         $ciclo = Curso::where('Escuela', $curso->escuela_id)->where('Curricula', $curso->curricula)
             ->where('Curso', $curso->codigo)->firstOrFail();
 
-        $turno = Horario::where('Horario', $horario->hora)->select('Turno','Dia')->firstOrFail();
+        $turno = Horario::where('Horario', $horario->hora)->select('Turno', 'Dia')->firstOrFail();
         $ciclo = Ciclo::where('Ciclo', $ciclo->Ciclo)->firstOrFail()->Valor;
         $seccion = $curso->seccion;
         $grupo = $curso->grupo == 0 ? 1 : $curso->grupo;
 
         if (user()->administrador()) {
             if ($ciclo % 2 == 0 && $turno->Turno == 'M' && $seccion == '1' & $grupo == '1') {
-                return ['mensaje' => 'No se pueden asignar horas a un curso par en el turno de mañana'];
+                $sin_errores = false;
+                $mensaje = 'No se pueden asignar horas a un curso par en el turno de mañana';
             }
             if ($ciclo % 2 != 0 && $turno->Turno == 'T' && $seccion == '1' & $grupo == '1') {
-                return ['mensaje' => 'No se pueden asignar horas a un curso impar en el turno de tarde'];
+                $sin_errores = false;
+                $mensaje = 'No se pueden asignar horas a un curso impar en el turno de tarde';
             }
 
             $horas_por_dia = CargaLectiva::join('Horario', 'CargaLectivaZet.Horario', '=', 'Horario.Horario')
                 ->where('CargaLectivaZet.Semestre', $curso->semestre)->where('CargaLectivaZet.Trabajador', $curso->docente_id)
                 ->where('Horario.Dia', $turno->Dia)->get()->count();
             if ($horas_por_dia + 1 > 6) {
-                return ['mensaje' => 'No se pueden asignar más de 6 horas a un docente por día. Directiva 005 - 2017, 6.5 m)'];
+                $sin_errores = false;
+               $mensaje = 'No se pueden asignar más de 6 horas a un docente por día. Directiva 005 - 2017, 6.5 m)';
             }
         }
 
+        if ($sin_errores) {
+            try {
+                $resultado = DB::connection('sqlsrv')
+                    ->select("spIT_CACargaLectivaNuevo ?,?,?,?,?,?,?,?,?,?,?", array($sede, $escuela->escuela_id,
+                        $curso->curricula, $curso->codigo, $curso->semestre, $curso->seccion
+                    , $curso->grupo == 0 ? 1 : $curso->grupo, $horario->hora, $ambiente, $curso->tipo, $curso->docente_id));
 
-        try {
-            $resultado = DB::connection('sqlsrv')
-                ->select("spIT_CACargaLectivaNuevo ?,?,?,?,?,?,?,?,?,?,?", array($sede, $escuela->escuela_id,
-                    $curso->curricula, $curso->codigo, $curso->semestre, $curso->seccion
-                , $curso->grupo == 0 ? 1 : $curso->grupo, $horario->hora, $ambiente, $curso->tipo, $curso->docente_id));
-
-            if ($resultado != Null) {
-                $mensaje = utf8_encode($resultado[0]->mensaje);
-            } else {
-                $mensaje = "Error...";
+                if ($resultado != Null) {
+                    $mensaje = utf8_encode($resultado[0]->mensaje);
+                } else {
+                    $mensaje = "Error...";
+                }
+            } catch (Exception $e) {
+                echo $e;
+                exit();
+                $mensaje = "Error al procesar la petición a la base de datos";
             }
-        } catch (Exception $e) {
-            echo $e;
-            exit();
-            $mensaje = "Error al procesar la petición a la base de datos";
         }
+
         $horarios_finales = $this->prepararHorarios($sede, $curso, $ambiente);
         $horario = $horarios_finales->where('hora', $horario->hora)->first();
         return response(compact('mensaje', 'horario'), 200);
