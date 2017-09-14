@@ -89,7 +89,7 @@ class HorarioController extends Controller
         $ciclo = Curso::where('Escuela', $curso->escuela_id)->where('Curricula', $curso->curricula)
             ->where('Curso', $curso->codigo)->firstOrFail();
 
-        $turno = Horario::where('Horario', $horario->hora)->select('Turno')->firstOrFail();
+        $turno = Horario::where('Horario', $horario->hora)->select('Turno','Dia')->firstOrFail();
         $ciclo = Ciclo::where('Ciclo', $ciclo->Ciclo)->firstOrFail()->Valor;
         $seccion = $curso->seccion;
         $grupo = $curso->grupo == 0 ? 1 : $curso->grupo;
@@ -104,7 +104,7 @@ class HorarioController extends Controller
 
             $horas_por_dia = CargaLectiva::join('Horario', 'CargaLectivaZet.Horario', '=', 'Horario.Horario')
                 ->where('CargaLectivaZet.Semestre', $curso->semestre)->where('CargaLectivaZet.Trabajador', $curso->docente_id)
-                ->where('Horario.Dia', $turno->Dia)->toSql();
+                ->where('Horario.Dia', $turno->Dia)->get();
             dd([$horas_por_dia, $turno]);
             if ($horas_por_dia + 1 > 6) {
                 return ['mensaje' => 'No se pueden asignar más de 6 horas a un docente por día'];
