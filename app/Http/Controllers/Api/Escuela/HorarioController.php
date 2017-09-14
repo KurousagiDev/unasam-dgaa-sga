@@ -105,7 +105,7 @@ class HorarioController extends Controller
             $horas_por_dia = CargaLectiva::join('Horario', 'CargaLectivaZet.Horario', '=', 'Horario.Horario')
                 ->where('CargaLectivaZet.Semestre', $curso->semestre)->where('CargaLectivaZet.Trabajador', $curso->docente_id)
                 ->where('Horario.Dia', $turno->Dia)->distinct('CargaLectivaZet.Horario')->count();
-
+            dd($horas_por_dia);
             if ($horas_por_dia + 1 > 6) {
                 return ['mensaje' => 'No se pueden asignar más de 6 horas a un docente por día'];
             }
