@@ -228,7 +228,7 @@ class HorarioController extends Controller
             'accion' => 'Eliminar',
             'descripcion' => $cargas_a_eliminar,
             'usuario' => user()->getName(),
-            'created_at' => Carbon::now()->toDateString()
+            'created_at' => Carbon::now()->toDateTimeString()
         ]);
 
         CargaLectiva::whereIn('CargaLectiva', collect($cargas)->flatten()->toArray())->whereIn('Escuela', $escuelas_usuario)
