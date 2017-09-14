@@ -60,6 +60,7 @@
                                         v-model="tipo">
                                     <option value="A">Veces desaprobadas</option>
                                     <option value="B">Veces matriculadas</option>
+                                    <option value="C">Veces desaprobadas con matricula en el semestre</option>
                                 </select>
                             </div>
                         </div>
