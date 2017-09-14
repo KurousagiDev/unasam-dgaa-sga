@@ -220,7 +220,7 @@ class HorarioController extends Controller
         $cargas = $request->get('cargas');
         //  dd(collect($cargas)->flatten());
         //  DB::connection('sqlsrv')->statement("EXEC spIT_CACargaLectivaEliminar ?,?,?,?", array($sede, $curso->semestre, $horario->hora, $ambiente));
-        $escuelas_usuario = user()->escuelas()->pluck('escuela_id');
+        $escuelas_usuario = user()->escuelas()->pluck('escuelas.escuela_id');
         CargaLectiva::whereIn('CargaLectiva', collect($cargas)->flatten()->toArray())->whereIn('Escuela', $escuelas_usuario)->delete();
 
         $horarios_finales = $this->prepararHorarios($sede, $curso, $ambiente);
