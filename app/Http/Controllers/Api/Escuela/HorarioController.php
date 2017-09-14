@@ -94,7 +94,7 @@ class HorarioController extends Controller
         $seccion = $curso->seccion;
         $grupo = $curso->grupo == 0 ? 1 : $curso->grupo;
 
-        if (user()->administrador()) {
+        if (!user()->administrador()) {
             if ($ciclo % 2 == 0 && $turno->Turno == 'M' && $seccion == '1' & $grupo == '1') {
                 $sin_errores = false;
                 $mensaje = 'No se pueden asignar horas a un curso par en el turno de mañana';
