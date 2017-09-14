@@ -87,6 +87,7 @@ new Vue({
                 curso.seleccionado = true;
                 Vue.nextTick(function () {
                     $(".labelauty").labelauty();
+                    $('[data-toggle="tooltip"]').tooltip();
                 });
                 $("#lista_cursos").niftyOverlay('hide');
             }).catch(function (response) {
@@ -126,6 +127,9 @@ new Vue({
         },
         horariosInicializados: function () {
             return !$.isEmptyObject(this.horarios);
+        },
+        curso_iniciado: function(){
+           return !_.isEmpty(this.curso);
         }
     },
     watch: {

@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Api\Escuela;
 
 use App\CargaLectiva;
+use App\Ciclo;
 use App\Curso;
 use App\CursoProgramado;
 use App\Escuela;
@@ -43,7 +44,8 @@ class HorarioController extends Controller
     {
         list($semestre, $sede) = $this->recolectarParametros($request);
 
-        $curso = Curso::select('Curso as codigo', 'Nombre as nombre', 'Ciclo as ciclo', 'TipoCurso as tipo', 'Escuela as escuela_id', 'Curricula as curricula')
+        $curso = Curso::select('Curso as codigo', 'Nombre as nombre', 'Ciclo as ciclo', 'TipoCurso as tipo', 'Escuela as escuela_id',
+            'Curricula as curricula', 'HorasTeoria as horas_teoria', 'HorasPractica as horas_practica', 'HorasReales as horas_reales')
             ->where('Escuela', $request->get('escuela'))->where('Curricula', $request->get('curricula'))
             ->where('Curso', $curso)->firstOrFail();
 
@@ -83,6 +85,32 @@ class HorarioController extends Controller
         $curso = (object)$request->get('seccion');
         $horario = (object)$request->get('horario');
         $ambiente = $request->get('ambiente');
+
+        $ciclo = Curso::where('Escuela', $curso->escuela_id)->where('Curricula', $curso->curricula)
+            ->where('Curso', $curso->codigo)->firstOrFail();
+
+        $turno = Horario::where('Horario', $horario->hora)->select('Turno')->firstOrFail();
+        $ciclo = Ciclo::where('Ciclo', $ciclo->Ciclo)->firstOrFail()->Valor;
+        $seccion = $curso->seccion;
+        $grupo = $curso->grupo == 0 ? 1 : $curso->grupo;
+
+        if (user()->administrador()) {
+            if ($ciclo % 2 == 0 && $turno->Turno == 'M' && $seccion == '1' & $grupo == '1') {
+                return ['mensaje' => 'No se pueden asignar horas a un curso par en el turno de mañana'];
+            }
+            if ($ciclo % 2 != 0 && $turno->Turno == 'T' && $seccion == '1' & $grupo == '1') {
+                return ['mensaje' => 'No se pueden asignar horas a un curso impar en el turno de tarde'];
+            }
+
+            $horas_por_dia = CargaLectiva::join('Horario', 'CargaLectivaZet.Horario', '=', 'Horario.Horario')
+                ->where('CargaLectivaZet.Semestre', $curso->semestre)->where('CargaLectivaZet.Trabajador', $curso->docente_id)
+                ->where('Horario.Dia', $turno->Dia)->distinct('CargaLectivaZet.Horario')->count();
+
+            if ($horas_por_dia + 1 > 6) {
+                return ['mensaje' => 'No se pueden asignar más de 6 horas a un docente por día'];
+            }
+        }
+
 
         try {
             $resultado = DB::connection('sqlsrv')
@@ -217,6 +245,7 @@ class HorarioController extends Controller
                 }
                 $valor = utf8_encode($value);
                 array_set($array, $key, $valor);
+                array_set($array, 'habilitado', true);
             }
             $horarios_finales->push($array);
         }

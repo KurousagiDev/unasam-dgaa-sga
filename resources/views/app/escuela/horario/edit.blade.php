@@ -9,8 +9,15 @@
         <div class="col-md-8">
             <div class="panel panel-bordered-primary" id="tabla_horarios" data-target="#tabla_horarios">
                 <div class="panel-heading">
-                    <h3 class="panel-title">  {{$escuela->nombre}}
-                        <small>{{$semestre->Semestre}}</small>
+                    <h3 class="panel-title" v-if="curso_iniciado">  @{{curso.nombre}}
+                        <small>{{$escuela->abreviatura}}</small>
+                        |
+                        <span class="label label-primary">Horas Teoría: @{{ curso.horas_teoria }}</span>
+                           <span class="label label-danger">Horas Práctica: @{{ curso.horas_practica }}
+                               (@{{ curso.horas_reales - curso.horas_teoria}})</span>
+                    </h3>
+                    <h3 class="panel-title" v-else>
+                        Curso no seleccionado
                     </h3>
                     <input type="hidden" id="escuela_datos" value="{{$escuela}}">
                 </div>
@@ -18,10 +25,12 @@
                     <div class="row">
                         <div class="col-xs-6" v-for="(key, seccion) in secciones">
                             <div class="row"><h4>Sección @{{ key }}</h4></div>
-                            <div class="" v-for="grupo in seccion">
-
+                            <div class="" v-for="grupo in seccion"
+                                 :data-original-title="grupo.integrado == 'H'?'No se puede programar, este grupo corresponde a un grupo HIJO.':'Seleccionar'"
+                                 :data-toggle="grupo.integrado == 'H'?'tooltip':'none'">
                                 <input type="radio" name="seccion" :id="'seccion'+key+grupo.grupo"
                                        class="labelauty" v-model="selecciones.seccion" :value="grupo"
+                                       :disabled="grupo.integrado == 'H'"
                                        :data-labelauty="grupo.tipo + ' - ' + (grupo.tipo=='P'?grupo.grupo:'')+ ' - ' + grupo.docente">
                             </div>
                         </div>
@@ -121,7 +130,8 @@
                                                 <p class="mar-no text-bold">@{{ curso.nombre }}</p>
                                             </div>
                                             <div class="media-right pos-rel">
-                                                <span class="badge badge-mint">@{{ curso.matriculados }} | @{{ curso.secciones }}</span>
+                                                <span class="badge badge-mint">@{{ curso.matriculados }}
+                                                    | @{{ curso.secciones }}</span>
                                             </div>
                                         </a>
                                     </div>
