@@ -121,7 +121,7 @@
                                                 <p class="mar-no text-bold">@{{ curso.nombre }}</p>
                                             </div>
                                             <div class="media-right pos-rel">
-                                                <span class="badge badge-mint">@{{ curso.secciones }} | @{{ curso.matriculados }}</span>
+                                                <span class="badge badge-mint">@{{ curso.matriculados }} | @{{ curso.secciones }}</span>
                                             </div>
                                         </a>
                                     </div>
