@@ -111,7 +111,7 @@ class HorarioController extends Controller
                 ->distinct('CargaLectivaZet.Horario')->get()->count();
             if ($horas_por_dia + 1 > 6) {
                 $sin_errores = false;
-               $mensaje = 'No se pueden asignar más de 6 horas a un docente por día. Directiva 005 - 2017, 6.5 m)';
+                $mensaje = 'No se pueden asignar más de 6 horas a un docente por día. Directiva 005 - 2017, 6.5 m)';
             }
         }
 
@@ -221,7 +221,7 @@ class HorarioController extends Controller
         //  dd(collect($cargas)->flatten());
         //  DB::connection('sqlsrv')->statement("EXEC spIT_CACargaLectivaEliminar ?,?,?,?", array($sede, $curso->semestre, $horario->hora, $ambiente));
         $escuelas_usuario = user()->escuelas()->pluck('escuelas.escuela_id');
-        CargaLectiva::whereIn('CargaLectiva', collect($cargas)->flatten()->toArray())->whereIn('Escuela', $escuelas_usuario)->delete();
+        CargaLectiva::whereIn('CargaLectiva', collect($cargas)->flatten()->toArray())->whereIn('Escuela', $escuelas_usuario)->where('modificable', 1)->delete();
 
         $horarios_finales = $this->prepararHorarios($sede, $curso, $ambiente);
         $horario = $horarios_finales->where('hora', $horario->hora)->first();
