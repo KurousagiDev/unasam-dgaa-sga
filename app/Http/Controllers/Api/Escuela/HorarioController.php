@@ -230,7 +230,7 @@ class HorarioController extends Controller
             'usuario' => user()->getName(),
             'created_at' => Carbon::now()->toDateTimeString()
         ]);
-
+/*
         foreach(collect($cargas)->flatten()->toArray() as $carga){
             $carga_lectiva = CargaLectiva::find($carga);
             if($carga_lectiva){
@@ -238,6 +238,7 @@ class HorarioController extends Controller
                 ->where('Horario', $carga_lectiva->Horario)->where('Ambiente', $carga_lectiva->Ambiente)->delete();
             $carga_lectiva->delete();}
         }
+*/
         CargaLectiva::whereIn('CargaLectiva', collect($cargas)->flatten()->toArray())->whereIn('Escuela', $escuelas_usuario)
             //->where('modificable', 1)
             ->delete();
