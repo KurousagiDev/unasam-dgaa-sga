@@ -40,14 +40,7 @@ class CargaController extends Controller
      */
     public function create($departamento, Request $request)
     {
-        if (!user()->administrador()) {
-            if (!user()->departamentos->contains('id', '53') && !user()->departamentos->contains('id', '40')) {
 
-                return view('aviso', [
-                    'mensaje' => 'La programación de carga ha finalizado'
-                ]);
-            }
-        }
 
         $departamento = DepartamentoAcademico::findOrFail($departamento);
         $semestre = $this->asignarVariable('semestre', config('settings.semestre'), $request);

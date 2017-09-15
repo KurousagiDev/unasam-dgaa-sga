@@ -79,12 +79,12 @@ class CargaController extends Controller
      */
     public function store(Request $request)
     {
-        /*  if (!user()->administrador()) {
+         if (!user()->administrador()) {
               return [
                   'mensaje' => 'La programación de carga estará ha terminado'
               ];
           }
-  */
+
         $this->validate($request, [
             'curso.Escuela' => 'required',
             'curso.Curricula' => 'required',
@@ -156,13 +156,12 @@ class CargaController extends Controller
      */
     public function update($departamento, $id, Request $request)
     {
-        /*
         if (!user()->administrador()) {
             return [
                 'mensaje' => 'La programación de carga estará ha terminado'
             ];
         }
-*/
+
         if ($request->get('tipo') == 'T') {
             $curso = CursoProgramado::findOrFail($id);
             $datos = $request->get('seccion');
@@ -208,11 +207,9 @@ class CargaController extends Controller
     public function destroy($departamento, $id, Request $request)
     {
         if (!user()->administrador()) {
-            if (!user()->departamentos->contains('id', '53') && !user()->departamentos->contains('id', '40')) {
-                return [
-                    'mensaje' => 'La programación de carga estará ha terminado'
-                ];
-            }
+            return [
+                'mensaje' => 'La programación de carga estará ha terminado'
+            ];
         }
 
         if ($request->get('tipo') == 'T') {
