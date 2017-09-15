@@ -16,4 +16,8 @@ class Ambiente extends Model
      * @var string
      */
     protected $primaryKey = 'Ambiente';
+
+    protected $casts = [
+        'Ambiente' => 'string'
+    ];
 }

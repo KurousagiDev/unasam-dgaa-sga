@@ -96,7 +96,7 @@ class HorarioController extends Controller
         $grupo = $curso->grupo == 0 ? 1 : $curso->grupo;
 
         if (!user()->administrador()) {
-            if (!user()->escuelas->contains('id', '10')) {
+            if (!user()->escuelas->contains('id', '10') && !user()->escuelas->contains('id', '12')) {
 
 
                 if ($ciclo % 2 == 0 && $turno->Turno == 'M' && $seccion == '1' & $grupo == '1') {
@@ -108,15 +108,15 @@ class HorarioController extends Controller
                     $mensaje = 'No se pueden asignar horas a un curso impar en el turno de tarde';
                 }
 
-            $horas_por_dia = CargaLectiva::join('Horario', 'CargaLectivaZet.Horario', '=', 'Horario.Horario')
-                ->where('CargaLectivaZet.Semestre', $curso->semestre)->where('CargaLectivaZet.Trabajador', $curso->docente_id)
-                ->where('Horario.Dia', $turno->Dia)
-                ->select('CargaLectivaZet.Horario')
-                ->distinct('CargaLectivaZet.Horario')->get()->count();
-            if ($horas_por_dia + 1 > 6) {
-                $sin_errores = false;
-                $mensaje = 'No se pueden asignar más de 6 horas a un docente por día. Directiva 005 - 2017, 6.5 m)';
-            }
+                $horas_por_dia = CargaLectiva::join('Horario', 'CargaLectivaZet.Horario', '=', 'Horario.Horario')
+                    ->where('CargaLectivaZet.Semestre', $curso->semestre)->where('CargaLectivaZet.Trabajador', $curso->docente_id)
+                    ->where('Horario.Dia', $turno->Dia)
+                    ->select('CargaLectivaZet.Horario')
+                    ->distinct('CargaLectivaZet.Horario')->get()->count();
+                if ($horas_por_dia + 1 > 6) {
+                    $sin_errores = false;
+                    $mensaje = 'No se pueden asignar más de 6 horas a un docente por día. Directiva 005 - 2017, 6.5 m)';
+                }
             }
         }
 
@@ -234,15 +234,15 @@ class HorarioController extends Controller
             'usuario' => user()->getName(),
             'created_at' => Carbon::now()->toDateTimeString()
         ]);
-/*
-        foreach(collect($cargas)->flatten()->toArray() as $carga){
-            $carga_lectiva = CargaLectiva::find($carga);
-            if($carga_lectiva){
-            CargaLectiva::where('Sede', $carga_lectiva->Sede)->where('Semestre', $carga_lectiva->Semestre)
-                ->where('Horario', $carga_lectiva->Horario)->where('Ambiente', $carga_lectiva->Ambiente)->delete();
-            $carga_lectiva->delete();}
-        }
-*/
+        /*
+                foreach(collect($cargas)->flatten()->toArray() as $carga){
+                    $carga_lectiva = CargaLectiva::find($carga);
+                    if($carga_lectiva){
+                    CargaLectiva::where('Sede', $carga_lectiva->Sede)->where('Semestre', $carga_lectiva->Semestre)
+                        ->where('Horario', $carga_lectiva->Horario)->where('Ambiente', $carga_lectiva->Ambiente)->delete();
+                    $carga_lectiva->delete();}
+                }
+        */
         CargaLectiva::whereIn('CargaLectiva', collect($cargas)->flatten()->toArray())->whereIn('Escuela', $escuelas_usuario)
             //->where('modificable', 1)
             ->delete();

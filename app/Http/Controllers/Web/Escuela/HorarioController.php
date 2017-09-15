@@ -2,10 +2,13 @@
 
 namespace App\Http\Controllers\Web\Escuela;
 
+use App\CargaLectiva;
 use App\Ciclo;
 use App\Escuela;
 use App\Http\Controllers\Controller;
+use App\Models\Maestros\Ambiente;
 use App\Semestre;
+use App\Trabajador;
 use App\Traits\AsignaVariables;
 use DB;
 use PDF;
@@ -64,19 +67,25 @@ class HorarioController extends Controller
         $semestres = Semestre::orderBy('Semestre', 'Desc')->get();
         $semestre = config('settings')->semestre;
         $escuelas = user()->escuelas;
-        return view('app.horario.index', compact('escuela', 'ciclos', 'semestres', 'escuelas', 'semestre'));
+        $ambientes = Ambiente::select('Ambiente')->get();
+
+        $trabajadores = CargaLectiva::where('Semestre', $semestre)->where('Escuela', $escuela->escuela_id)
+            ->select('Trabajador')->pluck('Trabajador');
+        $docentes = Trabajador::whereIn('Trabajador', $trabajadores)->select('Trabajador', 'NombreCompleto')->get();
+
+        return view('app.horario.index', compact('escuela', 'ciclos', 'semestres', 'escuelas', 'semestre', 'ambientes', 'docentes'));
     }
 
     public function edit(Escuela $escuela, $semestre, Request $request)
     {
-       /* if (!user()->administrador()) {
-            if (!user()->escuelas->contains('id', '25')) {
-                return view('aviso', [
-                    'mensaje' => 'La programación de horarios estará habilitada a partir del día <strong>14 de setiembre</strong>'
-                ]);
-            }
-        }
-       */
+        /* if (!user()->administrador()) {
+             if (!user()->escuelas->contains('id', '25')) {
+                 return view('aviso', [
+                     'mensaje' => 'La programación de horarios estará habilitada a partir del día <strong>14 de setiembre</strong>'
+                 ]);
+             }
+         }
+        */
         $sede = $this->inicializarSede($request);
         $semestre = Semestre::findOrFail($semestre);
 

@@ -106,6 +106,7 @@ Route::resource('escuela', 'EscuelaController');
 Route::group(['middleware' => ['web', 'auth:admin']], function () {
 
     Route::resource('cursos', 'Maestros\CursoController');
+    Route::resource('ambiente.horario', 'Web\Ambiente\HorarioController');
 
 
     //Route::resource('modulo', 'Maestros\ModuloController');
