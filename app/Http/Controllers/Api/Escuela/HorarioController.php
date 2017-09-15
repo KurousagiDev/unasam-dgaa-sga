@@ -96,7 +96,7 @@ class HorarioController extends Controller
         $grupo = $curso->grupo == 0 ? 1 : $curso->grupo;
 
         if (!user()->administrador()) {
-            if (!user()->escuelas->contains('id', '10') && !user()->escuelas->contains('id', '12') && !user()->escuelas->contains('id', '14')) {
+            if (!user()->escuelas->contains('id', '11') && !user()->escuelas->contains('id', '10') && !user()->escuelas->contains('id', '12') && !user()->escuelas->contains('id', '14')) {
 
 
                 if ($ciclo % 2 == 0 && $turno->Turno == 'M' && $seccion == '1' & $grupo == '1') {
