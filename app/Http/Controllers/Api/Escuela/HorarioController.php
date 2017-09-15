@@ -233,10 +233,10 @@ class HorarioController extends Controller
 
         foreach(collect($cargas)->flatten()->toArray() as $carga){
             $carga_lectiva = CargaLectiva::find($carga);
-            dd($carga_lectiva);
+            if($carga_lectiva){
             CargaLectiva::where('Sede', $carga_lectiva->Sede)->where('Semestre', $carga_lectiva->Semestre)
                 ->where('Horario', $carga_lectiva->Horario)->where('Ambiente', $carga_lectiva->Ambiente)->delete();
-            $carga_lectiva->delete();
+            $carga_lectiva->delete();}
         }
         CargaLectiva::whereIn('CargaLectiva', collect($cargas)->flatten()->toArray())->whereIn('Escuela', $escuelas_usuario)
             //->where('modificable', 1)
