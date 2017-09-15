@@ -55,6 +55,41 @@ class HorarioController extends Controller
      */
     public function show($departamento, $semestre, Request $request)
     {
+        if($request->has('con_carga')){
+            $departamento = DepartamentoAcademico::findOrFail($departamento);
+            $sede = '01';
+            $docentes = collect(DB::connection('sqlsrv')
+                ->select('EXEC kw_departamento_docentes_con_carga ?,?,?', [$sede, $departamento->id, $semestre]));
+            $docentes = $docentes->take(1);
+
+            $docentes->map(function ($docente) use ($semestre) {
+                $cargas = collect(DB::connection('sqlsrv')->select('kw_reporte_carga_siga ?,?,?,?,?,?', array('01', $docente->departamento_academico,
+                    $semestre, 'C', $docente->codigo, 'N')))->groupBy('codigo_agrupacion');
+                $cabecera = collect(DB::connection('sqlsrv')->select("kw_departamento_horario_cabecera ?,?", array($docente->codigo, $semestre)));
+
+                $cargas_codificadas = collect();
+                $cargas->each(function ($carga, $key) use ($cabecera, $cargas_codificadas) {
+                    $color = $cabecera->whereLoose('codigo_agrupacion', $key)->first();
+                    $cargas_codificadas->push((object)[
+                        'cursos' => $carga,
+                        'color' => $color ? $color->color : '0',
+                        'codigo_color' => $color ? $color->codigo : '#FFFFFF'
+                    ]);
+                });
+
+                $cuerpo = DB::connection('sqlsrv')->select("spIT_CAReporteHorarioDocenteZetNuevo ?,?", array($docente->codigo, $semestre));
+                $docente->cabecera = $cabecera;
+                $docente->horarios = $cuerpo;
+                $docente->cargas = $cargas_codificadas;
+                return $docente;
+            });
+
+            if ($request->has('pdf')) {
+                return PDF::loadView('app.departamento.horario.print_con_carga', compact('docentes', 'departamento', 'semestre'))
+                    ->stream('Carga académica - ' . $departamento->nombre . ' - ' . $semestre . '.pdf');
+            }
+            return view('app.departamento.horario.show_con_carga', compact('docentes', 'departamento', 'semestre'));
+        }
         $departamento = DepartamentoAcademico::findOrFail($departamento);
         $sede = '01';
 

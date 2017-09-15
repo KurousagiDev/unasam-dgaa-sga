@@ -79,14 +79,19 @@
                     </div>
                     <div class="panel-body">
                         <div class="row">
-                            <div class="col-md-6">
+                            <div class="col-md-4">
                                 <a target="_blank" :href="'/carga/'+departamento+'?semestre='+semestre" class="btn btn-mint btn-labeled fa fa-folder-open-o">
                                     Cargas
                                 </a>
                             </div>
-                            <div class="col-md-6">
+                            <div class="col-md-4">
                                 <a target="_blank" :href="'/departamento/'+departamento+'/horario/'+semestre" class="btn btn-danger btn-labeled fa fa-calendar">
                                     Horarios
+                                </a>
+                            </div>
+                            <div class="col-md-4">
+                                <a target="_blank" :href="'/departamento/'+departamento+'/horario/'+semestre+'?con_carga=1&pdf=1'" class="btn btn-info btn-labeled fa fa-calendar">
+                                    Carga y horarios
                                 </a>
                             </div>
                         </div>
