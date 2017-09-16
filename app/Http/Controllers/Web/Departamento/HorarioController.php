@@ -60,7 +60,6 @@ class HorarioController extends Controller
             $sede = '01';
             $docentes = collect(DB::connection('sqlsrv')
                 ->select('EXEC kw_departamento_docentes_con_carga ?,?,?', [$sede, $departamento->id, $semestre]));
-            $docentes = $docentes->take(1);
 
             $docentes->map(function ($docente) use ($semestre) {
                 $cargas = collect(DB::connection('sqlsrv')->select('kw_reporte_carga_siga ?,?,?,?,?,?', array('01', $docente->departamento_academico,

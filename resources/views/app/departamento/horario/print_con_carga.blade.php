@@ -75,7 +75,7 @@
                     <th width="5%">Sec.</th>
                     <th width="4%">Grup.</th>
                     <th width="4%">HT</th>
-                    <th width="4%">HP</th>
+                    <th width="6%">HP</th>
                     <th width="4%">Total</th>
                 </tr>
                 {{-- */$x=0;/* --}}
@@ -95,7 +95,7 @@
                             <td class="text-center">{{$hora->seccion?:'--'}}</td>
                             <td class="text-center">{{$hora->grupo?:'--'}}</td>
                             <td class="text-center">{{$hora->horasteoria?:'--'}}</td>
-                            <td class="text-center">{{$hora->horaspractica?:'--'}} ({{$hora->horasreales?:'--'}})</td>
+                            <td class="text-center" style="white-space: nowrap">{{$hora->horaspractica?:'--'}} ({{$hora->horasreales?:'--'}})</td>
                             <td class="text-center">{{$hora->horasteoria + $hora->horasreales}}</td>
                         </tr>
                     @endforeach
