@@ -41,7 +41,7 @@
 
                 <div class="row">
                     <div class="col-xs-4">
-                        <h4>Seccion: {{$horario['seccion']}}</h4>
+                        <h4>Sección: {{$horario['seccion']}}</h4>
                     </div>
                     <div class="col-xs-4">
                         <h4>Currícula: {{$curricula}}</h4>

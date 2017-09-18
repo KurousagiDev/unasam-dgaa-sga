@@ -25,17 +25,9 @@
                 <form action="{{route('encuesta.store')}}" method="POST">
                     {{csrf_field()}}
                     <div class="col-md-12">
-                        <h3> SE COMUNICA A TODOS LOS ESTUDIANTES QUE LA PREMÁTRICULA SE REALIZARÁ <strong>A PARTIR DEL DÍA 07 DE
-                            SETIEMBRE HASTA EL DÍA 09 DEL MISMO.</strong>
-                            ESTE PROCESO ES OBLIGATORIO Y NECESARIO PARA LA MATRÍCULA.</h3>
-
-                        <h4 class="text-thin">
-                            Por favor hacer click sobre el siguiente botón para continuar.
-                        </h4>
-                        {{--
-                        <iframe src="https://docs.google.com/forms/d/e/1FAIpQLScOUaUH5Vk8PpNXg1hFQsjc0Ed5cVheKoZUvDgugZfVOghSYQ/viewform?embedded=true"
+                        <iframe src="http://form.jotformz.com/71296561349666"
                                 width="100%" height="550" frameborder="0" marginheight="0" marginwidth="0">Loading...
-                        </iframe>--}}
+                        </iframe>
                     </div>
                     <div class="col-md-12">
                         <div class="form-group">
