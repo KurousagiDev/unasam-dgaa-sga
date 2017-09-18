@@ -5,21 +5,21 @@
 @section('content')
     <div class="container">
         <div class="row">
-            <div class="col-xs-12">
+            <div class="col-xs-4">
                 <img src="{{ public_path() .'/images/logo_frase_md.png'}}"
                      style="float: left;"
                      width="200px" height="50px" alt="Unasam">
+            </div>
+            <div class="col-xs-4">
+                <h1 class="pad-no mar-no">Horario por ambiente</h1>
+            </div>
+            <div class="col-xs-4">
                 <h4 class="text-center pull-right">Vicerrectorado académico <br>
                     <small> Oficina General de Estudios</small>
                 </h4>
             </div>
         </div>
         <hr>
-        <div class="row">
-            <div class="col-xs-12">
-                <h1 class="pad-no mar-no">Horario por ambiente</h1>
-            </div>
-        </div>
         <div class="row">
             <div class="col-xs-5">
                 <h2>{{$ambiente->Ambiente}}
