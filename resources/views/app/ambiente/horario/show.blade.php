@@ -22,12 +22,12 @@
         <hr>
         <div class="row">
             <div class="col-xs-5">
-                <h2>{{$ambiente->Ambiente}}
+                <h2 class="pad-no mar-no">{{$ambiente->Ambiente}}
                     <small>Ambiente</small>
                 </h2>
             </div>
             <div class="col-xs-5">
-                <h3>Horarios
+                <h3 class="pad-no mar-no">Horarios
                     <small>{{$semestre}}</small>
                 </h3>
             </div>
