@@ -11,7 +11,7 @@ use App\Horario;
 use Carbon\Carbon;
 use DB;
 use App\Traits\AsignaVariables;
-use Illuminate\Http\Request;
+use App\Http\Requests\EscuelaRequest as Request;
 
 use App\Http\Requests;
 use App\Http\Controllers\Controller;
