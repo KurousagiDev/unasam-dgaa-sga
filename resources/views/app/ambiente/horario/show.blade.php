@@ -43,7 +43,7 @@
         </div>
         <hr>
         <div class="row" style="page-break-after: always">
-            <table class="table table-bordered table-condensed" style="min-width:1000px;max-width:1000px;width:1000px">
+            <table class="table table-bordered table-condensed" width="100%" style="font-size: 11px">
                 <tr>
                     <th>Hora</th>
                     <th>Lunes</th>
