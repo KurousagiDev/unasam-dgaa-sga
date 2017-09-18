@@ -182,7 +182,7 @@ class CargaController extends Controller
                 $curso->Semestre,
                 $curso->Sede,
                 $curso->Semestre,
-                $datos['Trabajador']));
+                $request->get('seccion')['TrabajadorTeoria']));
 
             $existeCruze = $cruzeHorario->cantidad > 0;
 
@@ -213,6 +213,29 @@ class CargaController extends Controller
         if ($request->get('tipo') == 'P') {
             $curso = CursoProgramadoGrupo::findOrFail($id);
             $datos = $request->get('grupo');
+
+            $cruzeHorario = DB::connection('sqlsrv')->selectOne("SELECT COUNT(c.Semestre) AS cantidad FROM cargalectivazet c WHERE c.sede=? AND c.escuela=? AND c.curricula=?
+                    AND c.curso=? AND c.seccion=? AND C.Grupo = ? AND c.semestre=? AND c.tipohora='P' AND c.horario in
+                    (SELECT horario FROM cargalectivazet WHERE sede=? AND semestre=?
+                    AND Trabajador=?)", array($curso->Sede,
+                $curso->Escuela,
+                $curso->Curricula,
+                $curso->Curso,
+                $curso->Seccion,
+                $curso->Grupo,
+                $curso->Semestre,
+                $curso->Sede,
+                $curso->Semestre,
+                $request->get('grupo')['Trabajador']));
+
+            $existeCruze = $cruzeHorario->cantidad > 0;
+
+            if ($existeCruze) {
+
+                return response([
+                    'mensaje' => 'El docente tiene cruces de horarios'
+                ], 200);
+            }
 
             $curso->update($datos);
             $docente = Trabajador::find($request->get('grupo')['Trabajador']);
