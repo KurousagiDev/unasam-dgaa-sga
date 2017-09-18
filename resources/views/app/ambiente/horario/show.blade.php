@@ -21,10 +21,15 @@
             </div>
         </div>
         <div class="row">
-            <div class="col-xs-10">
+            <div class="col-xs-5">
                 <h2>{{$ambiente->Ambiente}}
                     <small>Ambiente</small>
                 </h2>
+            </div>
+            <div class="col-xs-5">
+                <h3>Horarios
+                    <small>{{$semestre}}</small>
+                </h3>
             </div>
             <div class="col-xs-2 pull-right">
                 <div class="text-right">
@@ -32,13 +37,6 @@
                     <br>
                     {{user()->getId()}}
                 </div>
-            </div>
-        </div>
-        <div class="row">
-            <div class="col-xs-8">
-                <h3>Horarios
-                    <small>{{$semestre}}</small>
-                </h3>
             </div>
         </div>
         <hr>
