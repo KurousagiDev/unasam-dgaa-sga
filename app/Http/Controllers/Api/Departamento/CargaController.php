@@ -79,11 +79,13 @@ class CargaController extends Controller
      */
     public function store(Request $request)
     {
-         if (!user()->administrador()) {
-              return [
-                  'mensaje' => 'La programación de carga estará ha terminado'
-              ];
-          }
+        if (!user()->administrador()) {
+            if (!user()->departamentos->contains('id', '56')) {
+                return [
+                    'mensaje' => 'La programación de carga estará ha terminado'
+                ];
+            }
+        }
 
         $this->validate($request, [
             'curso.Escuela' => 'required',
@@ -157,14 +159,39 @@ class CargaController extends Controller
     public function update($departamento, $id, Request $request)
     {
         if (!user()->administrador()) {
-            return [
-                'mensaje' => 'La programación de carga estará ha terminado'
-            ];
+            if (!user()->departamentos->contains('id', '56')) {
+                return [
+                    'mensaje' => 'La programación de carga estará ha terminado'
+                ];
+            }
         }
 
         if ($request->get('tipo') == 'T') {
+
             $curso = CursoProgramado::findOrFail($id);
             $datos = $request->get('seccion');
+
+            $cruzeHorario = DB::connection('sqlsrv')->selectOne("SELECT COUNT(c.Semestre) AS cantidad FROM cargalectivazet c WHERE c.sede=? AND c.escuela=? AND c.curricula=?
+                    AND c.curso=? AND c.seccion=? AND c.semestre=? AND c.tipohora='T' AND c.horario in
+                    (SELECT horario FROM cargalectivazet WHERE sede=? AND semestre=?
+                    AND Trabajador=?)", array($curso->Sede,
+                $curso->Escuela,
+                $curso->Curricula,
+                $curso->Curso,
+                $curso->Seccion,
+                $curso->Semestre,
+                $curso->Sede,
+                $curso->Semestre,
+                $datos['Trabajador']));
+
+            $existeCruze = $cruzeHorario->cantidad > 0;
+
+            if ($existeCruze) {
+
+                return response([
+                    'mensaje' => 'El docente tiene cruces de horarios'
+                ], 200);
+            }
 
             $docente = Trabajador::find($request->get('seccion')['TrabajadorTeoria']);
             $docente = $docente ? utf8_encode($docente->NombreCompleto) : '-- Sin asignacion --';
@@ -207,9 +234,10 @@ class CargaController extends Controller
     public function destroy($departamento, $id, Request $request)
     {
         if (!user()->administrador()) {
-            return [
-                'mensaje' => 'La programación de carga estará ha terminado'
-            ];
+            if(!user()->departamentos->contains('id','56')){
+                return [
+                    'mensaje' => 'La programación de carga estará ha terminado'
+                ];}
         }
 
         if ($request->get('tipo') == 'T') {
