@@ -31,22 +31,40 @@
                             <div class="col-md-12">
                                 <h3>Horarios</h3>
                                 <h4>Por ciclo</h4>
-                                <ul class="pagination mar-no">
-                                    @foreach ($ciclos as $ciclo)
-                                        <li>
-                                            <a :href="'/escuela/{{$escuela->id}}/horario/'+ semestre +'?ciclo={{trim($ciclo->Ciclo)}}'"
-                                               target="_blank">
-                                                {{trim($ciclo->Ciclo)}}
-                                            </a>
-                                        </li>
-                                    @endforeach
-                                    <li>
-                                        <a :href="'/escuela/{{$escuela->id}}/horario/'+ semestre +'?ciclo=All'"
-                                           target="_blank">
-                                            Todos
-                                        </a>
-                                    </li>
-                                </ul>
+
+                                <div class="row">
+                                    <div class="col-md-4">
+                                        <div class="form-group">
+                                            <select name="ambiente" id="ambiente" v-model="curricula"
+                                                    class="form-control">
+                                                @foreach($curriculas as $curricula)
+                                                    <option value="{{$curricula}}" selected>{{$curricula}}</option>
+                                                @endforeach
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-12">
+                                        <ul class="pagination mar-no">
+                                            @foreach ($ciclos as $ciclo)
+                                                <li>
+                                                    <a :href="'/escuela/{{$escuela->id}}/horario/'+ semestre +'?curricula='+curricula+'&ciclo={{trim($ciclo->Ciclo)}}'"
+                                                       target="_blank">
+                                                        {{trim($ciclo->Ciclo)}}
+                                                    </a>
+                                                </li>
+                                            @endforeach
+                                            <li>
+                                                <a :href="'/escuela/{{$escuela->id}}/horario/'+ semestre +'?curricula='+curricula+'&ciclo=All'"
+                                                   target="_blank">
+                                                    Todos
+                                                </a>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </div>
+
                                 <div data-target="#seccion_semestres" id="seccion_semestres">
                                     <h4>Por ambiente</h4>
 

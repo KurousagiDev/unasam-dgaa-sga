@@ -190,7 +190,7 @@ class CargaController extends Controller
 
                 return response([
                     'mensaje' => 'El docente tiene cruces de horarios'
-                ], 200);
+                ], 403);
             }
 
             $docente = Trabajador::find($request->get('seccion')['TrabajadorTeoria']);
@@ -231,10 +231,9 @@ class CargaController extends Controller
             $existeCruze = $cruzeHorario->cantidad > 0;
 
             if ($existeCruze) {
-
                 return response([
                     'mensaje' => 'El docente tiene cruces de horarios'
-                ], 200);
+                ], 403);
             }
 
             $curso->update($datos);

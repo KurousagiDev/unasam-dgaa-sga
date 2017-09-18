@@ -24,6 +24,8 @@ class HorarioController extends Controller
     {
         $ciclos = [];
         $semestre = Semestre::findOrFail($semestre);
+
+        $curricula = $this->asignarVariable('curricula', $escuela->curricula(true)->firstOrFail()->Curricula, $request);
         $ciclo = $request->get('ciclo');
         $ciclos_nombres = [$ciclo];
         if ($ciclo == 'All') {
@@ -31,19 +33,19 @@ class HorarioController extends Controller
         }
         $ciclos = collect([]);
         foreach ($ciclos_nombres as $ciclo) {
-            $secciones = DB::connection('sqlsrv')->select('EXEC spIT_CAReporteHorarioCiclo ?,?,?,?', [
-                '01', $semestre->Semestre, $escuela->getId(), $ciclo
+            $secciones = DB::connection('sqlsrv')->select('EXEC kw_horario_listar_secciones ?,?,?,?,?', [
+                '01', $semestre->Semestre, $escuela->getId(), $curricula, $ciclo
             ]);
 
             $horarios = collect([]);
 
             foreach ($secciones as $seccion) {
                 $binds = [
-                    '01', $semestre->Semestre, $escuela->getId(), $ciclo, $seccion->seccion
+                    '01', $semestre->Semestre, $escuela->getId(), $ciclo, $seccion->seccion, $curricula
                 ];
-                $cabecera = DB::connection('sqlsrv')->select('EXEC spIT_CAReporteHorarioCicloZetCabecera ?,?,?,?,?', $binds);
+                $cabecera = DB::connection('sqlsrv')->select('EXEC kw_horario_ciclo_cabecera ?,?,?,?,?,?', $binds);
 
-                $cuerpo = DB::connection('sqlsrv')->select('EXEC spIT_CAReporteHorarioCicloZetNuevo ?,?,?,?,?', $binds);
+                $cuerpo = DB::connection('sqlsrv')->select('EXEC kw_horario_ciclo_cuerpo ?,?,?,?,?;?', $binds);
                 $horarios->push([
                     'cabecera' => $cabecera,
                     'cuerpo' => $cuerpo,
@@ -68,12 +70,14 @@ class HorarioController extends Controller
         $semestre = config('settings')->semestre;
         $escuelas = user()->escuelas;
         $ambientes = Ambiente::select('Ambiente')->get();
+        $curriculas = CargaLectiva::where('Semestre', $semestre)->where('Escuela', $escuela->escuela_id)
+            ->select('Curricula')->distinct('Curricula')->pluck('Curricula');
 
         $trabajadores = CargaLectiva::where('Semestre', $semestre)->where('Escuela', $escuela->escuela_id)
             ->select('Trabajador')->pluck('Trabajador');
         $docentes = Trabajador::whereIn('Trabajador', $trabajadores)->select('Trabajador', 'NombreCompleto')->get();
 
-        return view('app.horario.index', compact('escuela', 'ciclos', 'semestres', 'escuelas', 'semestre', 'ambientes', 'docentes'));
+        return view('app.horario.index', compact('escuela', 'curriculas', 'ciclos', 'semestres', 'escuelas', 'semestre', 'ambientes', 'docentes'));
     }
 
     public function edit(Escuela $escuela, $semestre, Request $request)
