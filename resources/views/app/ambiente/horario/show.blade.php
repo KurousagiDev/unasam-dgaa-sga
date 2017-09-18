@@ -8,7 +8,7 @@
             <div class="col-xs-12">
                 <img src="{{ public_path() .'/images/logo_frase_md.png'}}"
                      style="float: left;"
-                     width="350px" height="90px" alt="Unasam">
+                     width="200px" height="50px" alt="Unasam">
                 <h4 class="text-center pull-right">Vicerrectorado académico <br>
                     <small> Oficina General de Estudios</small>
                 </h4>
