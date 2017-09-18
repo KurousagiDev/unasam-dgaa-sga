@@ -40,8 +40,11 @@
                 </div>
 
                 <div class="row">
-                    <div class="col-xs-12">
+                    <div class="col-xs-4">
                         <h4>Seccion: {{$horario['seccion']}}</h4>
+                    </div>
+                    <div class="col-xs-4">
+                        <h4>Currícula: {{$curricula}}</h4>
                     </div>
                 </div>
                 <div class="row" style="page-break-after: always">

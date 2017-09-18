@@ -59,7 +59,7 @@ class HorarioController extends Controller
         }
         //dd($ciclos);
         //  return view('pages.horario.show', compact('semestre', 'secciones', 'horarios', 'escuela', 'ciclo'));
-        return PDF::loadView('app.horario.show', compact('semestre', 'secciones', 'escuela', 'ciclos'))
+        return PDF::loadView('app.horario.show', compact('semestre', 'secciones', 'escuela', 'ciclos', 'curricula'))
             ->setOption('footer-center', 'P-[page]')->stream('Horario - ' . $escuela->abreviatura . ' - ' . $ciclo . '.pdf');
     }
 
