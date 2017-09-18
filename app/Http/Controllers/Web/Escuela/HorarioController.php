@@ -45,7 +45,7 @@ class HorarioController extends Controller
                 ];
                 $cabecera = DB::connection('sqlsrv')->select('EXEC kw_horario_ciclo_cabecera ?,?,?,?,?,?', $binds);
 
-                $cuerpo = DB::connection('sqlsrv')->select('EXEC kw_horario_ciclo_cuerpo ?,?,?,?,?;?', $binds);
+                $cuerpo = DB::connection('sqlsrv')->select('EXEC kw_horario_ciclo_cuerpo ?,?,?,?,?,?', $binds);
                 $horarios->push([
                     'cabecera' => $cabecera,
                     'cuerpo' => $cuerpo,
