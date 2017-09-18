@@ -55,6 +55,7 @@ class HorarioController extends Controller
 
         $sede = '01';
         return PDF::loadView('app.ambiente.horario.show', compact('ambiente', 'semestre', 'sede'))
+            ->setOrientation('landscape')
             ->stream('Horario ambiente - ' . $ambiente->Ambiente . '.pdf');
     }
 
