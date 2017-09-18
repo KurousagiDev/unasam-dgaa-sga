@@ -17,7 +17,7 @@
         <hr>
         <div class="row">
             <div class="col-xs-12">
-                <h1>Horario por ambiente</h1>
+                <h1 class="pad-no mar-no">Horario por ambiente</h1>
             </div>
         </div>
         <div class="row">
@@ -56,7 +56,7 @@
                 ?>
                 @if(!is_null($horasProgramadas))
                     @foreach($horasProgramadas as $hora)
-                        <tr>
+                        <tr style="font-size: 8px">
                             <td class="text-center"
                                 style="background: {{substr($hora->horario,0,7)}}">{{utf8_encode($hora->horario)}}</td>
                             <td width="14.28%" class="text-center"
