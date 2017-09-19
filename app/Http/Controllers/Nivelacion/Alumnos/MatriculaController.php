@@ -294,7 +294,7 @@ class MatriculaController extends Controller
         $rendimiento_audit['usuario'] = user()->getName();
         $rendimiento_audit['fecha_eliminacion'] = Carbon::now()->toDateTimeString();
 
-        RendimientoEliminado::create($rendimiento);
+        RendimientoEliminado::create($rendimiento_audit);
 
         $rendimiento->delete();
     }
