@@ -52,7 +52,7 @@ class BoletaController extends Controller
             'monto' => $request->get('boleta_matricula')['monto'],
             'tipo' => 'M',
         ]);
-
+/*
         if (count($request->get('boletas_creditos')) > 0) {
             foreach ($request->get('boletas_creditos') as $boleta) {
                 Boleta::create([
@@ -64,7 +64,7 @@ class BoletaController extends Controller
                 ]);
             }
         }
-
+*/
     }
 
     /**
