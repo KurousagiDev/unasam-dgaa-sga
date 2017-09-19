@@ -19,7 +19,7 @@
 
             <div class="panel-body">
                 <div class="row">
-                    <h2>SOBRE LA PREMATRÍCULA – 2017-II</h2>
+                    <h2>POR FAVOR COMPLETE LA SIGUIENTE ENCUESTA</h2>
                 </div>
                 <hr>
                 <form action="{{route('encuesta.store')}}" method="POST">
@@ -33,7 +33,7 @@
                         <div class="form-group">
                             <button type="submit"
                                     class="btn btn-hover-primary btn-default btn-lg btn-labeled fa fa-save">
-                                Acepto haber leído este aviso.
+                                Acepto haber completado esta encuesta.
                             </button>
                         </div>
                     </div>
