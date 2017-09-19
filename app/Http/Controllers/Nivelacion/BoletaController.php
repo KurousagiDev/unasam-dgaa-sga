@@ -53,15 +53,18 @@ class BoletaController extends Controller
             'tipo' => 'M',
         ]);
 
-        foreach ($request->get('boletas_creditos') as $boleta) {
-            Boleta::create([
-                'alumno' => $request->get('alumno'),
-                'semestre' => '2017-2',
-                'numero' => $boleta['numero'],
-                'monto' => $boleta['monto'],
-                'tipo' => 'C',
-            ]);
+        if (count($request->get('boletas_creditos')) > 0) {
+            foreach ($request->get('boletas_creditos') as $boleta) {
+                Boleta::create([
+                    'alumno' => $request->get('alumno'),
+                    'semestre' => '2017-2',
+                    'numero' => $boleta['numero'],
+                    'monto' => $boleta['monto'],
+                    'tipo' => 'C',
+                ]);
+            }
         }
+
     }
 
     /**
