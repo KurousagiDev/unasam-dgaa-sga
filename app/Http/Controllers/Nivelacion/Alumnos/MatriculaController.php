@@ -209,7 +209,7 @@ class MatriculaController extends Controller
             'UsuarioRegistro' => user()->getId(),
             'Aplazado' => 'NP',
             'EsAplazado' => 0,
-            'Observaciones' => 'Prematricula 2017-2'
+            'Observaciones' => 'Matricula 2017-2'
         ]);
 
         return response([
