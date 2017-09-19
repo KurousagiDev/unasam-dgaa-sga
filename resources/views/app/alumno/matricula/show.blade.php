@@ -111,5 +111,11 @@
                 </tfoot>
             </table>
         </div>
+        <div class="row">
+            <h5>
+                Mediante la impresión de esta ficha de matrícula, reconozco no tener cruces de horarios ni inconsistencias en mi matrícula.
+                En caso contrario, tengo conocimiento de que tales inconsistencias serán corregidas automáticamente por el SGA.
+            </h5>
+        </div>
     </div>
 @endsection
