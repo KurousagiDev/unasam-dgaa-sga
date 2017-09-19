@@ -44,7 +44,12 @@ class MatriculaController extends Controller
     {
 
         if (guard() == 'alumno') {
-            return redirect(route('alumno.matricula.index', $alumno));
+            if (!in_array($alumno->Escuela, [
+                '01', '03', '17', '18', '24', '27', '22', '26', '33', '29', '20', '21', '23', '34', '19', '28', '35', '02', '09', '36'
+            ])
+            ) {
+                return redirect(route('alumno.matricula.index', $alumno));
+            }
         }
 
         if (user()->esConsultas()) {
@@ -290,7 +295,7 @@ class MatriculaController extends Controller
         $rendimiento = Rendimiento::findOrFail($id);
         $rendimiento_audit = $rendimiento->toArray();
         unset($rendimiento_audit['Rendimiento']);
-        $rendimiento_audit['razon_eliminacion'] = utf8_decode('Insuficientes créditos');
+        $rendimiento_audit['razon_eliminacion'] = utf8_decode('Eliminado normalmente');
         $rendimiento_audit['usuario'] = user()->getName();
         $rendimiento_audit['fecha_eliminacion'] = Carbon::now()->toDateTimeString();
 

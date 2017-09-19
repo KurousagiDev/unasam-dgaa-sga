@@ -23,19 +23,29 @@
                     {{--Cursos matrículados--}}
                     <div class="panel panel-colorful-info">
                         <div class="panel-body">
-                            <h2 class="text-main">PREMATRÍCULA – 2017-II <br>
+                            <h2 class="text-main">MATRÍCULA – 2017-II <br>
                             </h2>
                             <hr>
                             <h4>
-                                SE COMUNICA A TODOS LOS ESTUDIANTES QUE LA PREMÁTRICULA SE REALIZARÁ A PARTIR DEL DÍA 06 DE SETIEMBRE HASTA EL DÍA 08 DEL MISMO.
-                                ESTE PROCESO ES OBLIGATORIO Y NECESARIO PARA LA MATRÍCULA.
+                                @if(in_array($alumno->Escuela, [
+              '01', '03', '17', '18', '24', '27', '22', '26', '33', '29', '20', '21', '23', '34', '19', '28', '35', '02', '09', '36'
+          ]))
+                                    Está en fechas de matrícula
+                                @else
+                                    No está en fechas de matrícula
+                                @endif
                             </h4>
                             <hr>
                             <p class=text-right>
-                               OGE / VICERRECTORADO ACADÉMICO
+                                OGE / VICERRECTORADO ACADÉMICO
                             </p>
                             <hr>
-                            <a href="{{route('alumno.matricula.create', $alumno)}}" class="btn btn-primary btn-block">Pre matricularme</a>
+                            @if(in_array($alumno->Escuela, [
+              '01', '03', '17', '18', '24', '27', '22', '26', '33', '29', '20', '21', '23', '34', '19', '28', '35', '02', '09', '36'
+          ]))
+                                <a href="{{route('alumno.matricula.create', $alumno)}}"
+                                   class="btn btn-primary btn-block">Matricularme</a>
+                            @endif
                         </div>
                     </div>
                     @include('app.alumno._show.cursos', ['alumno' => $alumno])

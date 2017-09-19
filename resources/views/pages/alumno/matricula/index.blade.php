@@ -61,10 +61,16 @@
                                          Modificar matrícula
                                      </a>
                                  @else--}}
+                            @if(in_array($alumno->Escuela, [
+                '01', '03', '17', '18', '24', '27', '22', '26', '33', '29', '20', '21', '23', '34', '19', '28', '35', '02', '09', '36'
+            ]))
                                 <a href="{{route('alumno.matricula.create', [$alumno])}}"
                                    class="btn btn-labeled btn-default btn-hover-info fa fa-edit">
                                     Matricularse
                                 </a>
+                                @else
+                                No está en fechas de matrícula
+                                @endif
                                 {{--@endif--}}
                             @else
                                 <h3>Matrícula no habilitada</h3>
