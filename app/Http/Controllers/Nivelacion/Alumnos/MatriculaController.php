@@ -290,7 +290,7 @@ class MatriculaController extends Controller
         $rendimiento = Rendimiento::findOrFail($id);
         $rendimiento_audit = $rendimiento->toArray();
         unset($rendimiento_audit['Rendimiento']);
-        $rendimiento_audit['razon_eliminacion'] = 'Insuficientes créditos';
+        $rendimiento_audit['razon_eliminacion'] = utf8_decode('Insuficientes créditos');
         $rendimiento_audit['usuario'] = user()->getName();
         $rendimiento_audit['fecha_eliminacion'] = Carbon::now()->toDateTimeString();
 
