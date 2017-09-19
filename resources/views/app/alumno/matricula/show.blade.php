@@ -93,9 +93,9 @@
                 <tr>
                     <td colspan="5"></td>
                     <td colspan="2" class="text-bold">Costo por matrícula:</td>
-                    <td class="text-bold text-right">S/. {{$matricula->fecha_creacion >= Carbon\Carbon::parse('2017-04-27 23:59:59')?'45':'30'}}
+                    <td class="text-bold text-right">S/. {{$matricula->fecha_creacion >= Carbon\Carbon::parse('2017-09-22 23:59:59')?'45':'30'}}
                         @if(user()->administrador())
-                            -- {{$matricula->fecha_creacion >= Carbon\Carbon::parse('2017-04-27 23:59:59')?'45':'30'}}
+                            -- {{$matricula->fecha_creacion >= Carbon\Carbon::parse('2017-09-22 23:59:59')?'45':'30'}}
                         @endif</td>
                 </tr>
                 <tr>
