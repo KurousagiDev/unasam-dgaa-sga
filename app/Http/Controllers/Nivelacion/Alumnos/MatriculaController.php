@@ -121,8 +121,12 @@ class MatriculaController extends Controller
                 compact('cursos', 'alumno', 'ciclo_maximo', 'boleta_matricula', 'boletas_creditos'));
         }
 
+        $rendimientos_eliminados = (object)DB::connection('sqlsrv')->select('EXEC kw_alumno_rendimientos_eliminados ?,?', [
+            $alumno->getId(), $semestre
+        ]);
+
         return view('app.alumno.matricula.create',
-            compact('cursos', 'semestre', 'alumno', 'ciclo_maximo', 'boleta_matricula', 'boletas_creditos', 'promedios', 'creditos_posibles'));
+            compact('cursos', 'semestre', 'alumno', 'ciclo_maximo', 'boleta_matricula', 'boletas_creditos', 'promedios', 'creditos_posibles','rendimientos_eliminados'));
     }
 
     /**
