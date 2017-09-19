@@ -1,6 +1,6 @@
 @extends('print.layout')
 
-@section('title', 'Ficha de matrícula - ' . $alumno->id)
+@section('title', 'Ficha de matricula - ' . $alumno->id)
 
 @section('content')
     <div class="container">
@@ -17,7 +17,7 @@
         <hr>
         <div class="row">
             <div class="col-xs-8">
-                <h2>Ficha de matrícula, ciclo de recuperación
+                <h2>Ficha de Matricula
                     <small>{{$semestre->Semestre}}</small>
                 </h2>
             </div>
@@ -46,8 +46,7 @@
                 <p><strong>Currícula: </strong>{{$alumno->Curricula}}</p>
             </div>
             <div class="col-xs-4 text-right">
-                <p><strong>Fecha de matrícula: </strong>{{$matricula->fecha_creacion}}
-                    <br> {{$matricula->usuario_creacion}}</p>
+                <p><strong>Fecha de matrícula: </strong>{{$matricula->fecha_creacion}} <br> {{$matricula->usuario_creacion}}</p>
             </div>
         </div>
         <div class="row">
@@ -66,7 +65,7 @@
                     <th>Ciclo</th>
                     <th>Créditos</th>
                     <th>Vez</th>
-                    <th>{{--}} Costo--}}</th>
+                    <th>Costo</th>
                 </tr>
                 </thead>
                 <tbody>
@@ -79,7 +78,7 @@
                         <td>{{$curso?$curso->curso->Ciclo:''}}</td>
                         <td>{{$curso?$curso->curso->NumeroCreditos:''}}</td>
                         <td>{{$curso->veces}}</td>
-                        <td class="text-right">  {{$curso?$curso->costo=$curso->curso->NumeroCreditos*40:''}}.00</td>
+                        <td class="text-right">{{$curso?$curso->costo=$curso->curso->NumeroCreditos*(($curso->veces<=4?$curso->veces:4)-($curso->veces>0?1:0)):''}}.00</td>
                     </tr>
                 @endforeach
                 </tbody>
@@ -89,25 +88,28 @@
                     <td class="text-bold">Créditos:</td>
                     <td class="text-bold">{{$cursos->sum('curso.NumeroCreditos')}}</td>
                     <td class="text-bold">Costo:</td>
-                    <td class="text-bold text-right"> S/. {{$cursos->sum('costo')}}.00</td>
+                    <td class="text-bold text-right">S/. {{$cursos->sum('costo')}}.00</td>
                 </tr>
                 <tr>
                     <td colspan="5"></td>
                     <td colspan="2" class="text-bold">Costo por matrícula:</td>
-                    <td class="text-bold text-right">S/. {{config('settings')->monto_matricula}}</td>
+                    <td class="text-bold text-right">S/. {{$matricula->fecha_creacion >= Carbon\Carbon::parse('2017-04-27 23:59:59')?'45':'30'}}
+                        @if(user()->administrador())
+                            -- {{$matricula->fecha_creacion >= Carbon\Carbon::parse('2017-04-27 23:59:59')?'45':'30'}}
+                        @endif</td>
                 </tr>
                 <tr>
                     <td colspan="5"></td>
                     <td colspan="2" class="text-bold">Costo total:</td>
-                    <td class="text-bold text-right">S/. {{$cursos->sum('costo') + config('settings')->monto_matricula}}
-                        .00
+                    <td class="text-bold text-right">
+                        S/. {{$cursos->sum('costo') + ($matricula->fecha_creacion >= Carbon\Carbon::parse('2017-04-27 23:59:59')?45:30)}}.00
+                        @if(user()->administrador())
+                            -- {{$cursos->sum('costo') + ($matricula->fecha_creacion >= Carbon\Carbon::parse('2017-04-27 23:59:59')?45:30)}}
+                        @endif
                     </td>
                 </tr>
                 </tfoot>
             </table>
-        </div>
-        <div class="row">
-
         </div>
     </div>
 @endsection
