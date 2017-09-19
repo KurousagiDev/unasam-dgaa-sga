@@ -127,7 +127,7 @@
                 </div>
             </div>
            <div class="row">
-               <div class="panel panel-borderd-primary">
+               <div class="panel panel-bordere  d-primary">
                     <div class="panel-heading">
                          <h3 class="panel-title">Matrículas eliminadas</h3>
                     </div>

@@ -126,7 +126,7 @@ class MatriculaController extends Controller
         ]);
 
         return view('app.alumno.matricula.create',
-            compact('cursos', 'semestre', 'alumno', 'ciclo_maximo', 'boleta_matricula', 'boletas_creditos', 'promedios', 'creditos_posibles','rendimientos_eliminados'));
+            compact('cursos', 'semestre', 'alumno', 'ciclo_maximo', 'boleta_matricula', 'boletas_creditos', 'promedios', 'creditos_posibles', 'rendimientos_eliminados'));
     }
 
     /**
@@ -163,43 +163,44 @@ class MatriculaController extends Controller
             }
         }
 
-        /**
-         * Revisa si el alumno tiene cruces de horario
-         *
-         * $cruces = DB::connection('sqlsrv')->select("exec kw_cruce_horario ?,?,?,?,?,?,?", [
-         * $alumno->getId(), $alumno->Escuela, $alumno->Curricula, $request->get('curso'),
-         * explode('-', $request->get('seccion'))[0] ?: '1', explode('-', $request->get('seccion'))[1] ?: '1',
-         * '2017-2'
-         * ]);
-         *
-         * array_map(function ($cruce) {
-         * return $cruce->Nombre = utf8_encode($cruce->Nombre);
-         * }, $cruces);
-         * $cruces = json_decode(json_encode($cruces), true);
-         *
-         *
-         * if ($cruces) {
-         * return response([
-         * 'message' => 'Tiene un cruce de horarios con: ' . implode(', ', array_column($cruces, 'Nombre'))
-         * ], 403);
-         * }
-         */
+        /*
+         *Revisa si el alumno tiene cruces de horario
+    */
+        $cruces = DB::connection('sqlsrv')->select("exec kw_cruce_horario ?,?,?,?,?,?,?", [
+            $alumno->getId(), $alumno->Escuela, $alumno->Curricula, $request->get('curso'),
+            explode('-', $request->get('seccion'))[0] ?: '1', explode('-', $request->get('seccion'))[1] ?: '1',
+            '2017-2'
+        ]);
+
+        array_map(function ($cruce) {
+            return $cruce->Nombre = utf8_encode($cruce->Nombre);
+        }, $cruces);
+        $cruces = json_decode(json_encode($cruces), true);
+
+
+        if ($cruces) {
+            return response([
+                'message' => 'Tiene un cruce de horarios con: ' . implode(', ', array_column($cruces, 'Nombre'))
+            ], 403);
+        }
+
         /**
          * Revisa si la capacidad esta cumplida
-         *
-         * $carga_completa = DB::connection('sqlsrv')->selectOne("exec kw_revisar_capacidad_maxima ?,?,?,?,?,?,?", [
-         * '01', $alumno->Escuela, $alumno->Curricula, $request->get('curso'), '2017-1',
-         * explode('-', $request->get('seccion'))[0] ?: '1', explode('-', $request->get('seccion'))[1] ?: '1'
-         * ]);
-         *
-         * $carga_completa = $carga_completa ? $carga_completa->permitido : 0;
-         * //dd
-         * if ($carga_completa == 0) {
-         * return response([
-         * 'message' => 'No se puede matricular a este curso, su capacidad esta completa'
-         * ], 403);
-         * }
          */
+
+        $carga_completa = DB::connection('sqlsrv')->selectOne("exec kw_revisar_capacidad_maxima ?,?,?,?,?,?,?", [
+            '01', $alumno->Escuela, $alumno->Curricula, $request->get('curso'), '2017-2',
+            explode('-', $request->get('seccion'))[0] ?: '1', explode('-', $request->get('seccion'))[1] ?: '1'
+        ]);
+
+        $carga_completa = $carga_completa ? $carga_completa->permitido : 0;
+        //dd
+        if ($carga_completa == 0) {
+            return response([
+                'message' => 'No se puede matricular a este curso, su capacidad esta completa'
+            ], 403);
+        }
+
         $rendimiento = Rendimiento::create([
             'Alumno' => $alumno->getId(),
             'Curso' => $request->get('curso'),
