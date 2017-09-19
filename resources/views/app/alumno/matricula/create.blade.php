@@ -100,6 +100,9 @@
                                                         @click.prevent="quitarMatricula(curso)"
                                                         @if(guard()=='alumno')
                                                         :disabled="!curso.modificable"
+                                                        @else
+                                                        :disabled="!curso.modificable"
+
                                                         @endif
                                                         class="btn btn-danger btn-xs">
                                                     Quitar
