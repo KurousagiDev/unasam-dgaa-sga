@@ -104,7 +104,7 @@ class MatriculaController extends Controller
         $promedios = DB::connection('sqlsrv')->select("exec spIT_CAPromedioAnteriorNuevisimo ?,?,?,?", [$alumno->alumno, $alumno->Escuela, $alumno->Curricula, $semestre])[0];
         //dd($creditos_aprobados);
 
-        $creditos_posibles = $promedios->creditosaprobados >= 12 ? ($promedios->promediosemestreanterior >= 13 ? 25 : 24) : 11;
+        $creditos_posibles = $promedios->creditosaprobados >= 11 ? ($promedios->promediosemestreanterior >= 13 ? 25 : 24) : 11;
 
         if ($alumno->forzar_regular == 1) {
             $creditos_posibles = 24;
