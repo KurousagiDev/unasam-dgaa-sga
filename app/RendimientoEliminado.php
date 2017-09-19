@@ -10,9 +10,11 @@ class RendimientoEliminado extends Model
     protected $table = 'Rendimiento_Eliminados';
     protected $primaryKey = 'Rendimiento';
 
-    public function datos_alumno ()
+    protected $guarded = ['Rendimiento'];
+
+    public function datos_alumno()
     {
-        return $this->belongsTo(Alumno::class, 'Alumno','Alumno');
+        return $this->belongsTo(Alumno::class, 'Alumno', 'Alumno');
     }
 
     public function curso()
