@@ -100,9 +100,6 @@
                                                             @click.prevent="quitarMatricula(curso)"
                                                             @if(guard()=='alumno')
                                                             :disabled="!curso.modificable"
-                                                            @else
-                                                            :disabled="!curso.modificable"
-
                                                             @endif
                                                             class="btn btn-danger btn-xs">
                                                         Quitar
@@ -126,10 +123,10 @@
                     </div>
                 </div>
             </div>
-           <div class="row">
-               <div class="panel panel-bordere  d-primary">
+            <div class="row">
+                <div class="panel panel-bordere  d-primary">
                     <div class="panel-heading">
-                         <h3 class="panel-title">Matrículas eliminadas</h3>
+                        <h3 class="panel-title">Matrículas eliminadas</h3>
                     </div>
                     <div class="panel-body">
                         <table class="table table-codensed" style="font-size: 11px">
@@ -155,12 +152,12 @@
                                     <td>{{$rendimiento->NumeroCreditos}}</td>
                                     <td>{{utf8_encode($rendimiento->razon_eliminacion)}}</td>
                                 </tr>
-                                @endforeach
+                            @endforeach
                             </tbody>
                         </table>
                     </div>
-               </div>
-           </div>
+                </div>
+            </div>
         </div>
         <div class="col-md-4">
             <div class="panel panel-bordered-primary">

@@ -8,6 +8,7 @@ use App\Ciclo;
 use App\Http\Requests\MatriculaRequest;
 use App\Matricula;
 use App\Rendimiento;
+use App\RendimientoEliminado;
 use App\Semestre;
 use Carbon\Carbon;
 use DB;
@@ -286,7 +287,16 @@ class MatriculaController extends Controller
                 'msg' => 'No se puede modificar'
             ], 401);
         }
-        Rendimiento::findOrFail($id)->delete();
+        $rendimiento = Rendimiento::findOrFail($id);
+        $rendimiento_audit = $rendimiento->toArray();
+        unset($rendimiento_audit['Rendimiento']);
+        $rendimiento_audit['razon_eliminacion'] = 'Insuficientes créditos';
+        $rendimiento_audit['usuario'] = user()->getName();
+        $rendimiento_audit['fecha_eliminacion'] = Carbon::now()->toDateTimeString();
+
+        RendimientoEliminado::create($rendimiento);
+
+        $rendimiento->delete();
     }
 
     private function checkIfMatriculaHabilitada($alumno)
