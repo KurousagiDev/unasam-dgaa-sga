@@ -27,6 +27,10 @@ class HorarioController extends Controller
      */
     public function index(Escuela $escuela, Request $request)
     {
+        if (!user()->administrador()) {
+            abort(403, 'Periodo finalizado');
+        }
+
         list($semestre, $sede) = $this->recolectarParametros($request);
         $cursos = collect(DB::connection('sqlsrv')->select('EXEC kw_escuela_horario_lista_cursos ?,?,?', [
             $sede, $escuela->escuela_id, $semestre
@@ -82,7 +86,10 @@ class HorarioController extends Controller
      */
     public function store(Escuela $escuela, Request $request)
     {
-        $sede = $this->inicializarSede($request);
+        if (!user()->administrador()) {
+            abort(403, 'Periodo finalizado');
+        }
+            $sede = $this->inicializarSede($request);
         $curso = (object)$request->get('seccion');
         $horario = (object)$request->get('horario');
         $ambiente = $request->get('ambiente');
@@ -96,8 +103,6 @@ class HorarioController extends Controller
         $grupo = $curso->grupo == 0 ? 1 : $curso->grupo;
 
         if (!user()->administrador()) {
-            if (!user()->escuelas->contains('id', '35') && !user()->escuelas->contains('id', '10') && !user()->escuelas->contains('id', '12') && !user()->escuelas->contains('id', '14')) {
-
                 if ($ciclo <= 10) {
                     if ($ciclo % 2 == 0 && $turno->Turno == 'M' && $seccion == '1' & $grupo == '1') {
                         $sin_errores = false;
@@ -108,7 +113,6 @@ class HorarioController extends Controller
                         $mensaje = 'No se pueden asignar horas a un curso impar en el turno de tarde';
                     }
                 }
-
                 $horas_por_dia = CargaLectiva::join('Horario', 'CargaLectivaZet.Horario', '=', 'Horario.Horario')
                     ->where('CargaLectivaZet.Semestre', $curso->semestre)->where('CargaLectivaZet.Trabajador', $curso->docente_id)
                     ->where('Horario.Dia', $turno->Dia)
@@ -118,7 +122,6 @@ class HorarioController extends Controller
                     $sin_errores = false;
                     $mensaje = 'No se pueden asignar más de 6 horas a un docente por día. Directiva 005 - 2017, 6.5 m)';
                 }
-            }
         }
 
         if ($sin_errores) {
@@ -153,6 +156,10 @@ class HorarioController extends Controller
      */
     public function show(Escuela $escuela, $semestre, Request $request)
     {
+        if (!user()->administrador()) {
+            abort(403, 'Periodo finalizado');
+        }
+
         $sede = $this->inicializarSede($request);
         $curso = (object)$request->get('seccion');
         $ambiente = (object)$request->get('ambiente');
@@ -182,6 +189,10 @@ class HorarioController extends Controller
      */
     public function edit(Escuela $escuela, Request $request)
     {
+        if (!user()->administrador()) {
+            abort(403, 'Periodo finalizado');
+        }
+
         $sede = $this->inicializarSede($request);
         $curso = (object)$request->get('seccion');
 
@@ -219,6 +230,10 @@ class HorarioController extends Controller
      */
     public function destroy($id, Request $request)
     {
+        if (!user()->administrador()) {
+            abort(403, 'Periodo finalizado');
+        }
+
         $sede = $this->inicializarSede($request);
         $curso = (object)$request->get('seccion');
         $ambiente = $request->get('ambiente');

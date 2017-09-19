@@ -85,8 +85,8 @@ class HorarioController extends Controller
 
     public function edit(Escuela $escuela, $semestre, Request $request)
     {
-        if(!user()->esDirectorEscuela() && !user()->administrador()){
-            abort(403);
+        if (!user()->administrador()) {
+            abort(403, 'Periodo finalizado');
         }
         /* if (!user()->administrador()) {
              if (!user()->escuelas->contains('id', '25')) {
@@ -106,6 +106,9 @@ class HorarioController extends Controller
     {
         if(!user()->esDirectorEscuela() && !user()->administrador()){
             abort(403);
+        }
+        if (!user()->administrador()) {
+            abort(403, 'Periodo finalizado');
         }
         $sede = $this->asignarVariable('sede', '01', $request);
         $curso = (object)$request->get('curso');

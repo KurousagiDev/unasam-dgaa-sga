@@ -80,11 +80,9 @@ class CargaController extends Controller
     public function store(Request $request)
     {
         if (!user()->administrador()) {
-            if (!user()->departamentos->contains('id', '56')) {
-                return [
-                    'mensaje' => 'La programación de carga estará ha terminado'
-                ];
-            }
+            return response([
+                'mensaje' => 'La programación de carga ha terminado'
+            ], 403);
         }
 
         $this->validate($request, [
@@ -159,11 +157,9 @@ class CargaController extends Controller
     public function update($departamento, $id, Request $request)
     {
         if (!user()->administrador()) {
-            if (!user()->departamentos->contains('id', '56')) {
-                return [
-                    'mensaje' => 'La programación de carga estará ha terminado'
-                ];
-            }
+            return response([
+                'mensaje' => 'La programación de carga ha terminado'
+            ], 403);
         }
 
         if ($request->get('tipo') == 'T') {
@@ -256,10 +252,9 @@ class CargaController extends Controller
     public function destroy($departamento, $id, Request $request)
     {
         if (!user()->administrador()) {
-            if(!user()->departamentos->contains('id','56')){
-                return [
-                    'mensaje' => 'La programación de carga estará ha terminado'
-                ];}
+            return response([
+                'mensaje' => 'La programación de carga ha terminado'
+            ], 403);
         }
 
         if ($request->get('tipo') == 'T') {

@@ -123,7 +123,7 @@ class CargaController extends Controller
             $semestre, 'A', '', 'N']))->groupBy('trabajador');
 
         $docentes->transform(function ($docente) {
-            return $docente->groupBy('curso');
+            return $docente->groupBy('codigo');
         });
         if ($request->has('pdf')) {
             return PDF::loadView('app.departamento.carga.print', compact('docentes', 'departamento', 'semestre'))
