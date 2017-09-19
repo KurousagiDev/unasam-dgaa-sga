@@ -10,6 +10,8 @@ class RendimientoEliminado extends Model
     protected $table = 'Rendimiento_Eliminados';
     protected $primaryKey = 'Rendimiento';
 
+    public $timestamps = false;
+
     protected $guarded = ['Rendimiento'];
 
     public function datos_alumno()
