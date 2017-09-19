@@ -138,15 +138,8 @@ class MatriculaController extends Controller
      */
     public function store(Alumno $alumno, MatriculaRequest $request)
     {
-        if (guard() == 'alumno' ||
-            user()->esConsultas()
-        ) {
+        if (user()->esConsultas()) {
             return back();
-            if (!in_array($alumno->escuela->escuela_id,
-                ['06', '07', '16', '08', '10', '11'])
-            ) {
-                return abort(403);
-            }
         }
         if (!$alumno->Activo) {
             return response(['message' => 'Alumno Desactivado'], 403);
