@@ -100,7 +100,7 @@ class MatriculaController extends Controller
         //dd($creditos_aprobados);
 
         $creditos_posibles = $promedios->creditosaprobados >= 12 ? ($promedios->promediosemestreanterior >= 13 ? 25 : 24) : 11;
-
+dd($creditos_posibles);
         if ($alumno->forzar_regular == 1) {
             $creditos_posibles = 24;
         }
