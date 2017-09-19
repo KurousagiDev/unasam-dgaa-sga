@@ -43,14 +43,7 @@ class MatriculaController extends Controller
     {
 
         if (guard() == 'alumno') {
-             return redirect(route('alumno.matricula.index', $alumno));
-            /* if (!in_array($alumno->escuela->escuela_id,
-                 ['06','07','16','08','10','11'])
-             ) {
-                 return redirect(route('alumno.matricula.create', $alumno));
-             }*/
-            //return back();
-            //return 'La pre matrícula se habilitará a partir de las 9:30 am';
+            return redirect(route('alumno.matricula.index', $alumno));
         }
 
         if (user()->esConsultas()) {
@@ -69,6 +62,7 @@ class MatriculaController extends Controller
             $rendimiento = Rendimiento::where('Alumno', $curso->alumno)->where('Semestre', $semestre)
                 ->where('Curso', $curso->curso)->first();
             $curso->rendimiento = $rendimiento ? $rendimiento->Rendimiento : 0;
+            $curso->modificable = $rendimiento ? $rendimiento->modificable : true;
             $curso->seccion = $rendimiento ? $rendimiento->Seccion . '-' . $rendimiento->Grupo : '1-1';
             $curso->veces = $alumno->rendimientosSinCurricula()->where('Promedio', '<', '11')
                 ->where('Curso', $curso->curso)->where('Semestre', '>=', '2015-1')
@@ -95,10 +89,6 @@ class MatriculaController extends Controller
         $semestreoriginalEstudiante = $semestreoriginalEstudiante ? $semestreoriginalEstudiante->Semestre : '2017-1';
         $semestreoriginalEstudiante = $alumno->SemestreIngreso ? $alumno->SemestreIngreso : $semestreoriginalEstudiante;
 
-        if(user()->administrador()){
-           // dd($alumno->SemestreIngreso);
-            //dd($semestreoriginalEstudiante);
-        }
         $ciclo_maximo = Semestre::select('Semestre')->where('Semestre', '>=', $semestreoriginalEstudiante)
             ->where('Semestre', 'NOT LIKE', '%-0')->where('Semestre', '<', '2017-2')->where('Activo', 1)->distinct()->count();
 
@@ -131,8 +121,8 @@ class MatriculaController extends Controller
                 compact('cursos', 'alumno', 'ciclo_maximo', 'boleta_matricula', 'boletas_creditos'));
         }
 
-        return view('app.alumno.prematricula.create',
-            compact('cursos', 'alumno', 'ciclo_maximo', 'boleta_matricula', 'boletas_creditos', 'promedios', 'creditos_posibles'));
+        return view('app.alumno.matricula.create',
+            compact('cursos', 'semestre', 'alumno', 'ciclo_maximo', 'boleta_matricula', 'boletas_creditos', 'promedios', 'creditos_posibles'));
     }
 
     /**
@@ -145,7 +135,7 @@ class MatriculaController extends Controller
     public function store(Alumno $alumno, MatriculaRequest $request)
     {
         if (guard() == 'alumno' ||
-        user()->esConsultas()
+            user()->esConsultas()
         ) {
             return back();
             if (!in_array($alumno->escuela->escuela_id,

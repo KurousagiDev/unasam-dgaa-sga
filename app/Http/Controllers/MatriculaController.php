@@ -41,10 +41,6 @@ class MatriculaController extends Controller
     public function create(Alumno $alumno, MatriculaRequest $request)
     {
         if (guard() == 'alumno') {
-            return back();
-        }
-        
-        if (guard() == 'alumno') {
             $valido = $this->checkIfDatosCompletos($alumno);
             if (!$valido) {
                 return redirect(route('alumno.edit', $alumno))->with('error', 'Necesitas actualizar tu DNI y otros datos antes de poder matricularte');

@@ -12,7 +12,8 @@ class Rendimiento extends Model
     public $timestamps = false;
 
     protected $casts = [
-        'Encuesta' => 'boolean'
+        'Encuesta' => 'boolean',
+        'modificable' => 'boolean'
     ];
     protected $fillable = [
         'Alumno', 'Curso', 'Escuela', 'Curricula', 'Seccion', 'Grupo', 'UsuarioRegistro', 'Semestre', 'TipoAprobado', 'Vez', 'Promedio', 'PromedioAntes', 'Aplazado', 'EsAplazado', 'ES', 'Observaciones'
