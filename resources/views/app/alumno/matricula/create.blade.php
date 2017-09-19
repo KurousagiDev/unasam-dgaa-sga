@@ -49,7 +49,7 @@
                             <div class="row">
                                 <div class="col-md-4 col-sm-6 col-xs-8">
                                     <p>
-                                        <span class="text-bold"> Total de Créditos Pre matriculados:</span> @{{creditosMatriculados}}
+                                        <span class="text-bold"> Total de créditos matriculados:</span> @{{creditosMatriculados}}
                                     </p>
                                 </div>
                             </div>
@@ -252,7 +252,7 @@
                        href="{{route('alumno.rci.show',$alumno)}}">RCI</a>
                     <a target="_blank" class="btn btn-mint btn-labeled fa fa-angellist hidden-print"
                        href="{{route('alumno.matricula.show',[$alumno, '2017-2'])}}">Ficha de
-                        pre matrícula</a>
+                        matrícula</a>
                     <a target="_blank" class="btn btn-mint btn-labeled fa fa-table hidden-print"
                        href="{{route('alumno.horario.show',[$alumno, '2017-2'])}}">Horario</a>
                     <hr>

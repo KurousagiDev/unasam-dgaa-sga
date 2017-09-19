@@ -73,7 +73,7 @@ class MatriculaController extends Controller
             if ($curso->veces >= 3) {
                 $alumno->update([
                     'Activo' => 0,
-                    'razon_desactivado' => 'Situación académica en proceso de normalización. (' . $curso->veces . ')',
+                    'razon_desactivado' => '2017-2. Situación académica en proceso de normalización. (' . $curso->veces . ')',
                     'matricula_especial' => 1
                 ]);
             }
@@ -96,10 +96,6 @@ class MatriculaController extends Controller
         $boletas_creditos = Boleta::where('alumno', $alumno->getId())->where('semestre', '2017-2')->where('tipo', 'C')->get();
 
         $promedios = DB::connection('sqlsrv')->select("exec spIT_CAPromedioAnteriorNuevisimo ?,?,?,?", [$alumno->alumno, $alumno->Escuela, $alumno->Curricula, $semestre])[0];
-        $creditos_aprobados = DB::connection('sqlsrv')->select("SELECT SUM(NumeroCreditos) AS suma FROM Curso C INNER JOIN Rendimiento R ON C.Curso = R.Curso AND C.Escuela = R.Escuela AND C.Curricula = R.Curricula
-        WHERE R.Alumno = ? AND R.Escuela = ? AND R.TipoAprobado = ? AND R.Semestre IN ( '" . $promedios->periodo . "' , '2017-0')", [
-            $alumno->alumno, $alumno->Escuela, 'M'
-        ]);
         //dd($creditos_aprobados);
 
         $promedios->creditosaprobados = $creditos_aprobados ? $creditos_aprobados[0]->suma : 0;
@@ -116,7 +112,7 @@ class MatriculaController extends Controller
             $creditos_posibles = 29;
         }
         if ($alumno->matricula_especial) {
-            return 'Situación académica en proceso de normalización';
+            return 'Situación académica en proceso de normalización, ley 30220.';
             return view('app.nivelacion.alumnos.matricula.create_alt',
                 compact('cursos', 'alumno', 'ciclo_maximo', 'boleta_matricula', 'boletas_creditos'));
         }
