@@ -36,7 +36,7 @@
                                 <td>@{{ curso.curricula }}</td>
                                 <td>@{{ curso.nombre }}</td>
                                 <td>@{{ curso.seccion }}</td>
-                                <td>@{{ curso.grupos }}</td>
+                                <td>@{{ curso.grupo }}</td>
                                 <td>@{{ curso.fecha_matricula }}</td>
                                 <td>@{{ curso.usuario }}</td>
                                 <td>
