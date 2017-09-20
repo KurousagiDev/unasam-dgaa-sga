@@ -251,7 +251,7 @@ class MatriculaController extends Controller
      */
     public function edit(Alumno $alumno, $semestre)
     {
-        if (!user()->administrador() || !user()->esDirectorEscuela()) {
+        if (!user()->administrador() && !user()->esDirectorEscuela()) {
             abort(403, 'No puede modificar esta matricula');
         }
 
