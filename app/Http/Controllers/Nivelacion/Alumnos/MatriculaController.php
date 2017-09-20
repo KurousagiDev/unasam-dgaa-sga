@@ -45,7 +45,7 @@ class MatriculaController extends Controller
 
         if (guard() == 'alumno') {
             if (!in_array($alumno->Escuela, [
-                '01', '03', '17', '18', '24', '27', '22', '26', '33', '29', '20', '21', '23', '34', '19', '28', '35', '02', '09', '36'
+                '100'
             ])
             ) {
                 return redirect(route('alumno.matricula.index', $alumno));
@@ -85,6 +85,8 @@ class MatriculaController extends Controller
             }
             $curso->grupos = collect(DB::connection('sqlsrv')->select('EXEC kw_secciones_programadas ?,?,?,?,?,?',
                 [$alumno->Sede, $alumno->Escuela, $alumno->Curricula, $curso->curso, $semestre, 'B']));
+
+
             return $curso;
         });
         $cursos = json_encode($cursos);
@@ -101,20 +103,8 @@ class MatriculaController extends Controller
         $boleta_matricula = Boleta::where('alumno', $alumno->getId())->where('semestre', '2017-2')->where('tipo', 'M')->first();
         $boletas_creditos = Boleta::where('alumno', $alumno->getId())->where('semestre', '2017-2')->where('tipo', 'C')->get();
 
-        $promedios = DB::connection('sqlsrv')->select("exec spIT_CAPromedioAnteriorNuevisimo ?,?,?,?", [$alumno->alumno, $alumno->Escuela, $alumno->Curricula, $semestre])[0];
-        //dd($creditos_aprobados);
+        list($promedios, $creditos_posibles) = $this->getPromedioAnterior($alumno, $semestre);
 
-        $creditos_posibles = $promedios->creditosaprobados > 11 ? ($promedios->promediosemestreanterior >= 13 ? 25 : 24) : 11;
-
-        if ($alumno->forzar_regular == 1) {
-            $creditos_posibles = 24;
-        }
-        if ($alumno->forzar_regular == 2) {
-            $creditos_posibles = 25;
-        }
-        if ($alumno->forzar_regular == 3) {
-            $creditos_posibles = 29;
-        }
         if ($alumno->matricula_especial) {
             return 'Situación académica en proceso de normalización, ley 30220.';
             return view('app.nivelacion.alumnos.matricula.create_alt',
@@ -299,5 +289,30 @@ class MatriculaController extends Controller
 
     private function checkIfMatriculaHabilitada($alumno)
     {
+    }
+
+    /**
+     * @param Alumno $alumno
+     * @param $semestre
+     * @return array
+     */
+    private function getPromedioAnterior(Alumno $alumno, $semestre)
+    {
+        $promedios = DB::connection('sqlsrv')->select("exec spIT_CAPromedioAnteriorNuevisimo ?,?,?,?", [$alumno->alumno, $alumno->Escuela, $alumno->Curricula, $semestre])[0];
+        //dd($creditos_aprobados);
+
+        $creditos_posibles = $promedios->creditosaprobados > 11 ? ($promedios->promediosemestreanterior >= 13 ? 25 : 24) : 11;
+
+        if ($alumno->forzar_regular == 1) {
+            $creditos_posibles = 24;
+        }
+        if ($alumno->forzar_regular == 2) {
+            $creditos_posibles = 25;
+        }
+        if ($alumno->forzar_regular == 3) {
+            $creditos_posibles = 29;
+            return array($promedios, $creditos_posibles);
+        }
+        return array($promedios, $creditos_posibles);
     }
 }

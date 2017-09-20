@@ -8,6 +8,8 @@ Route::group(['middleware' => ['administrador']], function () {
     Route::resource('rol.permiso', 'RolPermisoController');
     Route::resource('rol', 'RoleController');
     Route::resource('permiso', 'PermisoController');
+    Route::resource('escuela.cambio_grupos', 'Web\Escuela\CambioGruposController');
+
 });
 
 Route::group(['prefix' => 'indicadores'], function () {

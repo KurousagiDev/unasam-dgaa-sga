@@ -60,3 +60,9 @@ Route::group(['middleware' => ['auth:admin,alumno']], function () {
 Route::group(['middleware' => ['auth:admin']], function () {
     Route::resource('resolucion', 'Api\Resolucion\ResolucionController');
 });
+
+
+Route::group(['middleware' => ['administrador']], function () {
+    Route::resource('escuela.cambio_grupos', 'Api\Escuela\CambioGruposController');
+
+});
