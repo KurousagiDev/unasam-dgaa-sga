@@ -32,7 +32,7 @@
                             </thead>
                             <tbody>
                             <tr v-for="curso in cursos">
-                                <td>@{{ curso.codigo }}</td>
+                                <td>@{{ curso.curso }}</td>
                                 <td>@{{ curso.curricula }}</td>
                                 <td>@{{ curso.nombre }}</td>
                                 <td>@{{ curso.seccion }}</td>
@@ -41,7 +41,7 @@
                                 <td>@{{ curso.usuario }}</td>
                                 <td>
                                     <button class="btn btn-hover-danger btn-xs">
-                                        <i class="ti-remove"></i>
+                                        <i class="fa fa-remove"></i>
                                     </button>
                                 </td>
                             </tr>
