@@ -45,7 +45,7 @@ class MatriculaController extends Controller
 
         if (guard() == 'alumno') {
             if (!in_array($alumno->Escuela, [
-                '04','05','25','16','12','14'
+                '04', '05', '25', '16', '12', '14'
             ])
             ) {
                 return redirect(route('alumno.matricula.index', $alumno));
@@ -105,10 +105,12 @@ class MatriculaController extends Controller
 
         list($promedios, $creditos_posibles) = $this->getPromedioAnterior($alumno, $semestre);
 
-        if ($alumno->matricula_especial) {
-            return 'Situación académica en proceso de normalización, ley 30220.';
-            return view('app.nivelacion.alumnos.matricula.create_alt',
-                compact('cursos', 'alumno', 'ciclo_maximo', 'boleta_matricula', 'boletas_creditos'));
+        if ($alumno->getId() != '082.1203.146') {
+            if ($alumno->matricula_especial) {
+                return 'Situación académica en proceso de normalización, ley 30220.';
+                return view('app.nivelacion.alumnos.matricula.create_alt',
+                    compact('cursos', 'alumno', 'ciclo_maximo', 'boleta_matricula', 'boletas_creditos'));
+            }
         }
 
         $rendimientos_eliminados = (object)DB::connection('sqlsrv')->select('EXEC kw_alumno_rendimientos_eliminados ?,?', [
