@@ -244,12 +244,28 @@ class MatriculaController extends Controller
     /**
      * Show the form for editing the specified resource.
      *
-     * @param  int $id
+     * @param Alumno $alumno
+     * @param $semestre
      * @return \Illuminate\Http\Response
+     * @internal param int $id
      */
-    public function edit($id)
+    public function edit(Alumno $alumno, $semestre)
     {
-        //
+        if (!user()->administrador() || !user()->esDirectorEscuela()) {
+            abort(403, 'No puede modificar esta matricula');
+        }
+
+        $cursos = collect(DB::connection('sqlsrv')->select('EXEC kw_alumnos_cursos_matriculados ?,?,?', [
+            $alumno->getId(), $alumno->Escuela, $semestre
+        ]));;
+
+        $cursos->map(function ($curso) {
+            $curso->nombre = utf8_encode($curso->nombre);
+            return $curso;
+        });
+
+        return view('app.alumno.matricula.edit', compact('cursos', 'alumno', 'semestre'));
+
     }
 
     /**
@@ -305,10 +321,11 @@ class MatriculaController extends Controller
         $promedios = DB::connection('sqlsrv')->select("exec spIT_CAPromedioAnteriorNuevisimo ?,?,?,?", [$alumno->alumno, $alumno->Escuela, $alumno->Curricula, $semestre])[0];
         //dd($creditos_aprobados);
 
+
         $creditos_posibles = $promedios->creditosaprobados > 11 ? ($promedios->promediosemestreanterior >= 13 ? 25 : 24) : 11;
 
         if ($alumno->forzar_regular == 1) {
-            $creditos_posibles = 24;
+            $creditos_posibles = $creditos_posibles > 24 ? $creditos_posibles : 24;
         }
         if ($alumno->forzar_regular == 2) {
             $creditos_posibles = 25;
@@ -317,6 +334,7 @@ class MatriculaController extends Controller
             $creditos_posibles = 29;
             return array($promedios, $creditos_posibles);
         }
+
         return array($promedios, $creditos_posibles);
     }
 }
