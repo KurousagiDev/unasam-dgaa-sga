@@ -96,9 +96,12 @@
                                         </select>
                                     </td>
                                     <td v-if="!alumno.cargando">
-                                        <span v-if="alumno.veces <= 1" class="label label-success">@{{ alumno.veces }}</span>
-                                        <span v-if="alumno.veces == 2" class="label label-warning">@{{ alumno.veces }}</span>
-                                        <span v-if="alumno.veces >= 3" class="label label-danger">@{{ alumno.veces }}</span>
+                                        <span v-if="alumno.veces <= 1"
+                                              class="label label-success">@{{ alumno.veces }}</span>
+                                        <span v-if="alumno.veces == 2"
+                                              class="label label-warning">@{{ alumno.veces }}</span>
+                                        <span v-if="alumno.veces >= 3"
+                                              class="label label-danger">@{{ alumno.veces }}</span>
                                     </td>
                                     <td v-else>
                                         <div class="cssload-loader">Cargando</div>
@@ -121,7 +124,6 @@
             vertical-align: middle !important;
         }
 
-
         .cssload-loader {
             width: 150px;
             height: 30px;
@@ -137,16 +139,17 @@
             font-family: helvetica, arial, sans-serif;
             text-transform: uppercase;
             font-weight: 900;
-            font-size:11px;
-            color: rgba(0,0,0,0.75);
+            font-size: 11px;
+            color: rgba(0, 0, 0, 0.75);
             letter-spacing: 0.2em;
         }
+
         .cssload-loader::before, .cssload-loader::after {
             content: "";
             display: block;
             width: 9px;
             height: 9px;
-            background: rgb(8,165,204);
+            background: rgb(8, 165, 204);
             position: absolute;
             animation: cssload-load 0.81s infinite alternate ease-in-out;
             -o-animation: cssload-load 0.81s infinite alternate ease-in-out;
@@ -154,14 +157,14 @@
             -webkit-animation: cssload-load 0.81s infinite alternate ease-in-out;
             -moz-animation: cssload-load 0.81s infinite alternate ease-in-out;
         }
+
         .cssload-loader::before {
             top: 0;
         }
+
         .cssload-loader::after {
             bottom: 0;
         }
-
-
 
         @keyframes cssload-load {
             0% {
@@ -198,19 +201,34 @@
         }
 
         @-ms-keyframes cssload-load {
-        0% {
-            left: 0;
-            height: 18px;
-            width: 9px;
+
+        0
+        %
+        {
+            left: 0
+        ;
+            height: 18px
+        ;
+            width: 9px
+        ;
         }
-        50% {
-            height: 5px;
-            width: 24px;
+        50
+        %
+        {
+            height: 5px
+        ;
+            width: 24px
+        ;
         }
-        100% {
-            left: 141px;
-            height: 18px;
-            width: 9px;
+        100
+        %
+        {
+            left: 141px
+        ;
+            height: 18px
+        ;
+            width: 9px
+        ;
         }
         }
 
@@ -282,7 +300,7 @@
                         });
                         $("#btn_alumnos").niftyOverlay('hide');
                     }).catch(function (response) {
-                        swal('Error', response.data.msg, 'error');
+                        this.notify('danger', 'Error', response.data.msg);
                         $("#btn_alumnos").niftyOverlay('hide');
                     });
                 },
