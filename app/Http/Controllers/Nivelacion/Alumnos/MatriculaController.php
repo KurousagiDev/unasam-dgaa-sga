@@ -77,11 +77,13 @@ class MatriculaController extends Controller
                 ->count();
 
             if ($curso->veces >= 3) {
-                $alumno->update([
-                    'Activo' => 0,
-                    'razon_desactivado' => '2017-2. Situación académica en proceso de normalización. (' . $curso->veces . ')',
-                    'matricula_especial' => 1
-                ]);
+                if ($alumno->getId() != '082.1203.146') {
+                    $alumno->update([
+                        'Activo' => 0,
+                        'razon_desactivado' => '2017-2. Situación académica en proceso de normalización. (' . $curso->veces . ')',
+                        'matricula_especial' => 1
+                    ]);
+                }
             }
             $curso->grupos = collect(DB::connection('sqlsrv')->select('EXEC kw_secciones_programadas ?,?,?,?,?,?',
                 [$alumno->Sede, $alumno->Escuela, $alumno->Curricula, $curso->curso, $semestre, 'B']));
