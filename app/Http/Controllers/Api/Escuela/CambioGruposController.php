@@ -186,7 +186,7 @@ class CambioGruposController extends Controller
      */
     private function revisaCruces($rendimiento, $seccion, $grupo)
     {
-        $cruces = DB::connection('sqlsrv')->select("exec kw_cruce_horario ?,?,?,?,?,?,?", [
+        $cruces = DB::connection('sqlsrv')->select("exec kw_cruce_horario_cambio_grupo ?,?,?,?,?,?,?", [
             $rendimiento->Alumno, $rendimiento->Escuela, $rendimiento->Curricula, $rendimiento->Curso,
             $seccion, $grupo, $rendimiento->Semestre
         ]);
