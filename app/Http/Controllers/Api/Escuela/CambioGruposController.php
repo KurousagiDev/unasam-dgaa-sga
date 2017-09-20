@@ -138,7 +138,8 @@ class CambioGruposController extends Controller
 
         if (!in_array($rendimiento->Escuela, user()->escuelas()->pluck('escuelas.escuela_id')->toArray())) {
             return response([
-                'message' => 'No puede modificar esta matricula'
+                'message' => 'No puede modificar esta matricula',
+                'seccion_seleccionada' => $rendimiento->Seccion . '-' . $rendimiento->Grupo
             ], 403);
         }
 
@@ -148,7 +149,9 @@ class CambioGruposController extends Controller
         $cruces = $this->revisaCruces($rendimiento, $seccion, $grupo);
         if ($cruces) {
             return response([
-                'message' => 'Tiene un cruce de horarios con: ' . implode(', ', array_column($cruces, 'Nombre'))
+                'message' => 'Tiene un cruce de horarios con: ' . implode(', ', array_column($cruces, 'Nombre')),
+                'seccion_seleccionada' => $rendimiento->Seccion . '-' . $rendimiento->Grupo
+
             ], 403);
         }
 

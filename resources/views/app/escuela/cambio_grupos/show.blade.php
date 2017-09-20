@@ -300,7 +300,7 @@
                         });
                         $("#btn_alumnos").niftyOverlay('hide');
                     }).catch(function (response) {
-                        this.notify('danger', 'Error', response.data.msg);
+                        swal('Error', response.data.msg, 'error');
                         $("#btn_alumnos").niftyOverlay('hide');
                     });
                 },
@@ -319,8 +319,10 @@
                         alumno.cargando = false;
                         alumno.seccion_seleccionada = response.data.seccion_seleccionada;
                     }).catch(function (response) {
-                        swal('Error', response.data.message, 'error');
+                        this.notify('danger', 'Error', response.data.message);
                         alumno.cargando = false;
+                        alumno.seccion_seleccionada = response.data.seccion_seleccionada ? response.data.seccion_seleccionada : '1-1';
+
                     });
                 }
             },
