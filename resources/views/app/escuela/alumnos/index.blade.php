@@ -70,7 +70,7 @@
         <div class="col-md-9 col-xs-12">
             <div class="panel panel-bordered-primary">
                 <div class="panel-body" id="panel_alumnos" data-target="#panel_alumnos">
-                    <table v-if="alumnos.length > 0 && tipo != 2 && cargado" class="table" id="tabla_alumnos">
+                    <table v-if="alumnos.length > 0 && tipo_selccionado != 2" class="table" id="tabla_alumnos">
                         <thead>
                         <tr>
                             <th width="3%">N°</th>
@@ -105,8 +105,7 @@
                         </tr>
                         </tbody>
                     </table>
-
-                    <table v-if="alumnos.length > 0 && tipo == 2 && cargado" class="table" id="tabla_alumnos">
+                    <table v-if="alumnos.length > 0 && tipo_selccionado == 2" class="table" id="tabla_alumnos">
                         <thead>
                         <tr>
                             <th width="3%">N°</th>
@@ -169,6 +168,7 @@
                 semestres: [],
                 semestre: '',
                 tipo: 2,
+                tipo_selccionado: 2,
                 alumnos: [],
                 cargado: false
             },
@@ -190,7 +190,7 @@
                         semestre: this.semestre,
                         tipo: this.tipo
                     }).then(function (response) {
-                        this.cargado = true;
+                        this.tipo_selccionado = response.data.tipo;
 
                         this.alumnos = response.data.alumnos;
                         Vue.nextTick(function () {

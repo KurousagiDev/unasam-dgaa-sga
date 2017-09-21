@@ -63,7 +63,8 @@ class AlumnosController extends Controller
         }
 
         return response([
-            'alumnos' => $alumnos
+            'alumnos' => $alumnos,
+            'tipo' => $tipo
         ], 200);
     }
 
