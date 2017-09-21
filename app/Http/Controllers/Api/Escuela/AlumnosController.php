@@ -57,6 +57,7 @@ class AlumnosController extends Controller
         } else {
             $alumnos->map(function ($curso) {
                 $curso->nombrecompleto = utf8_encode($curso->nombrecompleto);
+                $curso->escuelita = utf8_encode($curso->escuelita);
                 return $curso;
             });
         }

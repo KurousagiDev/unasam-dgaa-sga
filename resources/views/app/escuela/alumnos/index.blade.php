@@ -105,6 +105,7 @@
                         </tr>
                         </tbody>
                     </table>
+
                     <table v-if="alumnos.length > 0 && tipo == 2 && cargado" class="table" id="tabla_alumnos">
                         <thead>
                         <tr>
@@ -125,7 +126,7 @@
                             <td>@{{alumno.totalcreditos}}</td>
                             <td>@{{alumno.total}}</td>
                             <td>@{{alumno.aprobados}}</td>
-                            <td>@{{redondea(alumno.promedio)}}</td>@
+                            <td>@{{redondea(alumno.promedio)}}</td>
                         </tr>
                         </tbody>
                     </table>
