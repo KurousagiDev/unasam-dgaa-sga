@@ -83,7 +83,7 @@
             },
             methods: {
                 eliminarMatricula: function (curso) {
-                    this.$http.delete('./' + curso.rendimiento).then(function () {
+                    this.$http.delete('/alumno/{{$alumno->getId()}}/matricula/' + curso.rendimiento).then(function () {
                         this.cursos.$remove(curso);
                     }).catch(function () {
                         swal('Error', '', 'error');
