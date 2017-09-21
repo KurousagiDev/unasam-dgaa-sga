@@ -31,12 +31,6 @@
                     <div class="collapse-in panel-overlay-wrap">
                         <div class="panel-body">
                             <div class="row">
-                                @if($alumno->Activo)
-                                    <input type="hidden" value="{{$cursos}}" id="cursos">
-                                    <input type="hidden" value="{{$alumno->pago}}" id="validado">
-                                    <input type="hidden" value="{{$boleta_matricula}}" id="boleta_matricula">
-                                    <input type="hidden" value="{{$boletas_creditos}}" id="boletas_creditos">
-                                @endif
                                 <div class="col-md-8">
                                     <h4>{{$promedios->creditosaprobados>=12?'Estudiante Regular':'Estudiante Irregular'}}
                                         <small>Puede llevar hasta {{$creditos_posibles}} créditos</small>
@@ -45,7 +39,15 @@
                                 <div class="col-md-4">
                                     <a href="{{route('alumno.matricula.edit', [$alumno->getId(), $semestre])}}" class="btn btn-info">Modificar matrícula</a>
                                 </div>
-                                <br>
+                            </div>
+                            <hr>
+                            <div class="row">
+                                @if($alumno->Activo)
+                                    <input type="hidden" value="{{$cursos}}" id="cursos">
+                                    <input type="hidden" value="{{$alumno->pago}}" id="validado">
+                                    <input type="hidden" value="{{$boleta_matricula}}" id="boleta_matricula">
+                                    <input type="hidden" value="{{$boletas_creditos}}" id="boletas_creditos">
+                                @endif
                                 <h4>
                                     Aviso: Cualquier matrícula con CRUCE DE HORARIOS será eliminada automaticamente.
                                 </h4>
