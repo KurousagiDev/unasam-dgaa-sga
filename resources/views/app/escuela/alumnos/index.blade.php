@@ -29,7 +29,7 @@
                         <div class="col-md-12 col-sm-12">
                             <div class="form-group">
                                 <label for="tipo" class="control-label">Tipo de reporte</label>
-                                <select class="form-control" id="tipo" name="tipo" v-model="tipo">
+                                <select class="form-control" id="tipo" name="tipo" v-model="tipo" v-on:change="cambiaSeleccion()">
                                     <option value="2">General</option>
                                     <option value="0">Por sección</option>
                                     <option value="1">Por grupo</option>
