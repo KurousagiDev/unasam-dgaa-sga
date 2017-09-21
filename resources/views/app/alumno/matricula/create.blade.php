@@ -36,9 +36,12 @@
                                         <small>Puede llevar hasta {{$creditos_posibles}} créditos</small>
                                     </h4>
                                 </div>
-                                <div class="col-md-4">
-                                    <a href="{{route('alumno.matricula.edit', [$alumno->getId(), $semestre])}}" class="btn btn-info">Modificar matrícula</a>
-                                </div>
+                                @if(guard()=='admin')
+                                    <div class="col-md-4">
+                                        <a href="{{route('alumno.matricula.edit', [$alumno->getId(), $semestre])}}"
+                                           class="btn btn-info">Modificar matrícula</a>
+                                    </div>
+                                @endif
                             </div>
                             <hr>
                             <div class="row">
