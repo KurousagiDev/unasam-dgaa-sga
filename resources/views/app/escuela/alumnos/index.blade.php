@@ -70,7 +70,7 @@
         <div class="col-md-9 col-xs-12">
             <div class="panel panel-bordered-primary">
                 <div class="panel-body" id="panel_alumnos" data-target="#panel_alumnos">
-                    <table v-if="alumnos.length > 0 && tipo != 2" class="table" id="tabla_alumnos">
+                    <table v-if="alumnos.length > 0 && tipo != 2 && cargado" class="table" id="tabla_alumnos">
                         <thead>
                         <tr>
                             <th width="3%">N°</th>
@@ -105,7 +105,7 @@
                         </tr>
                         </tbody>
                     </table>
-                    <table v-if="alumnos.length > 0 && tipo == 2" class="table" id="tabla_alumnos_general">
+                    <table v-if="alumnos.length > 0 && tipo == 2 && cargado" class="table" id="tabla_alumnos">
                         <thead>
                         <tr>
                             <th width="3%">N°</th>
@@ -140,7 +140,6 @@
                 </div>
             </div>
         </div>
-
     </div>
 @endsection
 {{--Custom Imports--}}
@@ -168,8 +167,9 @@
                 escuela: 0,
                 semestres: [],
                 semestre: '',
-                tipo: 0,
-                alumnos: []
+                tipo: 2,
+                alumnos: [],
+                cargado: false
             },
             ready: function () {
                 $("#panel_filtros").niftyOverlay();
@@ -178,6 +178,9 @@
                 this.cargarSemestres();
             },
             methods: {
+                cambiaSeleccion: function () {
+                    this.cargado = false;
+                },
                 buscarCursos: function () {
                     var self = this;
                     $("#panel_alumnos").niftyOverlay('show');
@@ -186,6 +189,8 @@
                         semestre: this.semestre,
                         tipo: this.tipo
                     }).then(function (response) {
+                        this.cargado = true;
+
                         this.alumnos = response.data.alumnos;
                         Vue.nextTick(function () {
                             self.iniciarDataTable('#tabla_alumnos', '#table_buttons_container');

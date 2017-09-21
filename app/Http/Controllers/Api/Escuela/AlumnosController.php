@@ -43,7 +43,7 @@ class AlumnosController extends Controller
                 ->get();
         }
         if ($tipo == 2) {
-            $alumnos = DB::connection('sqlsrv')->select('spIT_CAReporteMatriculados ?,?,?', array('01', $escuela->escuela_id, $semestre));
+            $alumnos = collect(DB::connection('sqlsrv')->select('spIT_CAReporteMatriculados ?,?,?', array('01', $escuela->escuela_id, $semestre)));
         }
 
         if ($tipo != 2) {
