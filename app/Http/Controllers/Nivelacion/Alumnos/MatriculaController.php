@@ -77,7 +77,7 @@ class MatriculaController extends Controller
                 ->count();
 
             if ($curso->veces >= 3) {
-                if ($alumno->getId() != '082.1203.146') {
+                if ($alumno->getId() != '072.0608.296') {
                     $alumno->update([
                         'Activo' => 0,
                         'razon_desactivado' => '2017-2. Situación académica en proceso de normalización. (' . $curso->veces . ')',
