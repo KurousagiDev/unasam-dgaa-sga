@@ -15,7 +15,7 @@
                 </div>
                 <div class="panel-body" id="panel_filtros" data-target="#panel_filtros">
                     <div class="row">
-                        <div class="col-md-5 col-sm-12">
+                        <div class="col-md-12 col-sm-12">
                             <div class="form-group">
                                 <label for="semestre" class="control-label">Semestre</label>
                                 <select class="form-control" id="semestre" name="semestre" v-model="semestre">
@@ -24,11 +24,14 @@
                                 </select>
                             </div>
                         </div>
-                        <div class="col-md-7 col-sm-12">
+                    </div>
+                    <div class="row">
+                        <div class="col-md-12 col-sm-12">
                             <div class="form-group">
                                 <label for="tipo" class="control-label">Tipo de reporte</label>
                                 <select class="form-control" id="tipo" name="tipo" v-model="tipo">
-                                    <option value="0">Por curso (sección)</option>
+                                    <option value="2">General</option>
+                                    <option value="0">Por sección</option>
                                     <option value="1">Por grupo</option>
                                 </select>
                             </div>
@@ -67,7 +70,7 @@
         <div class="col-md-9 col-xs-12">
             <div class="panel panel-bordered-primary">
                 <div class="panel-body" id="panel_alumnos" data-target="#panel_alumnos">
-                    <table v-if="alumnos.length > 0" class="table" id="tabla_alumnos">
+                    <table v-if="alumnos.length > 0 && tipo != 2" class="table" id="tabla_alumnos">
                         <thead>
                         <tr>
                             <th width="3%">N°</th>
@@ -90,7 +93,8 @@
                                 @{{ alumno.curso }}
                             </td>
                             <td>
-                                <a target="_blank" :href="'/escuela/'+ alumno.escuela + '/alumnos/'+ alumno.CursoProgramado+'?tipo='+alumno.tipo">
+                                <a target="_blank"
+                                   :href="'/escuela/'+ alumno.escuela + '/alumnos/'+ alumno.CursoProgramado+'?tipo='+alumno.tipo">
                                     @{{ alumno.nombre }}
                                 </a>
                             </td>
@@ -101,7 +105,31 @@
                         </tr>
                         </tbody>
                     </table>
-                    <div class="row" v-else>
+                    <table v-if="alumnos.length > 0 && tipo == 2" class="table" id="tabla_alumnos_general">
+                        <thead>
+                        <tr>
+                            <th width="3%">N°</th>
+                            <th>Código</th>
+                            <th>Alumno</th>
+                            <th>Cred</th>
+                            <th>Cursos.</th>
+                            <th>Aprob.</th>
+                            <th>Promedio</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr v-for="(index, alumno) in alumnos">
+                            <td>@{{ index + 1 }}</td>
+                            <td>@{{alumno.alumno}}</td>
+                            <td>@{{alumno.nombrecompleto}}</td>
+                            <td>@{{alumno.totalcreditos}}</td>
+                            <td>@{{alumno.total}}</td>
+                            <td>@{{alumno.aprobados}}</td>
+                            <td>@{{redondea(alumno.promedio)}}</td>@
+                        </tr>
+                        </tbody>
+                    </table>
+                    <div class="row" v-if="alumno.length = 0">
                         <div class="col-md-12">
                             <div class="alert alert-info">
                                 Debe seleccionar una escuela y un semestre, y hacer click en
@@ -159,15 +187,18 @@
                         tipo: this.tipo
                     }).then(function (response) {
                         this.alumnos = response.data.alumnos;
-                        Vue.nextTick(function(){
-                            self.iniciarDataTable('#tabla_alumnos','#table_buttons_container');
+                        Vue.nextTick(function () {
+                            self.iniciarDataTable('#tabla_alumnos', '#table_buttons_container');
                         });
 
                         $("#panel_alumnos").niftyOverlay('hide');
                     }).catch(function (response) {
-                    //    swal('Error', response.data, 'error');
+                        //    swal('Error', response.data, 'error');
                         $("#panel_alumnos").niftyOverlay('hide');
                     });
+                },
+                redondea: function (numero) {
+                    return Math.round(parseFloat(numero), 2);
                 }
             }
         });

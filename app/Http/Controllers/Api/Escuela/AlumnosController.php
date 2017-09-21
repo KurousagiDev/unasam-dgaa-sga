@@ -42,15 +42,24 @@ class AlumnosController extends Controller
                 ->groupBy('CursoProgramadoGrupo.Trabajador', 'CursoProgramadoGrupo.CursoProgramadoGrupo', 'CursoProgramadoGrupo.Escuela', 'CursoProgramadoGrupo.Curricula', 'CursoProgramadoGrupo.Curso', 'Curso.Ciclo', 'Curso.Nombre', 'CursoProgramadoGrupo.Seccion', 'CursoProgramadoGrupo.Grupo')
                 ->get();
         }
+        if ($tipo == 2) {
+            $alumnos = DB::connection('sqlsrv')->select('spIT_CAReporteMatriculados ?,?,?', array('01', $escuela->escuela_id, $semestre));
+        }
 
-        $trabajadores = Trabajador::select('Trabajador', 'NombreCompleto')->whereIn('Trabajador', $alumnos->unique('TrabajadorTeoria')->pluck('TrabajadorTeoria'))->get();
-        $alumnos->map(function ($curso) use ($trabajadores) {
-            $curso->nombre = utf8_encode($curso->nombre);
-            $trabajador = $trabajadores->where('Trabajador', $curso->TrabajadorTeoria)->first() ? $trabajadores->where('Trabajador', $curso->TrabajadorTeoria)->first()->NombreCompleto : '--';
-            $curso->docente = utf8_encode($trabajador);
-            return $curso;
-        });
-
+        if ($tipo != 2) {
+            $trabajadores = Trabajador::select('Trabajador', 'NombreCompleto')->whereIn('Trabajador', $alumnos->unique('TrabajadorTeoria')->pluck('TrabajadorTeoria'))->get();
+            $alumnos->map(function ($curso) use ($trabajadores) {
+                $curso->nombre = utf8_encode($curso->nombre);
+                $trabajador = $trabajadores->where('Trabajador', $curso->TrabajadorTeoria)->first() ? $trabajadores->where('Trabajador', $curso->TrabajadorTeoria)->first()->NombreCompleto : '--';
+                $curso->docente = utf8_encode($trabajador);
+                return $curso;
+            });
+        } else {
+            $alumnos->map(function ($curso) {
+                $curso->nombrecompleto = utf8_encode($curso->nombrecompleto);
+                return $curso;
+            });
+        }
 
         return response([
             'alumnos' => $alumnos
