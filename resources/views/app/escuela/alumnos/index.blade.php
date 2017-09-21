@@ -129,7 +129,7 @@
                         </tr>
                         </tbody>
                     </table>
-                    <div class="row" v-if="alumno.length = 0">
+                    <div class="row" v-if="alumnos.length == 0">
                         <div class="col-md-12">
                             <div class="alert alert-info">
                                 Debe seleccionar una escuela y un semestre, y hacer click en
