@@ -37,9 +37,14 @@
                                     <input type="hidden" value="{{$boleta_matricula}}" id="boleta_matricula">
                                     <input type="hidden" value="{{$boletas_creditos}}" id="boletas_creditos">
                                 @endif
-                                <h4>{{$promedios->creditosaprobados>=12?'Estudiante Regular':'Estudiante Irregular'}}
-                                    <small>Puede llevar hasta {{$creditos_posibles}} créditos</small>
-                                </h4>
+                                <div class="col-md-8">
+                                    <h4>{{$promedios->creditosaprobados>=12?'Estudiante Regular':'Estudiante Irregular'}}
+                                        <small>Puede llevar hasta {{$creditos_posibles}} créditos</small>
+                                    </h4>
+                                </div>
+                                <div class="col-md-4">
+                                    <a href="{{route('alumno.matricula.edit', [$alumno->getId(), $semestre])}}" class="btn btn-info">Modificar matrícula</a>
+                                </div>
                                 <br>
                                 <h4>
                                     Aviso: Cualquier matrícula con CRUCE DE HORARIOS será eliminada automaticamente.
