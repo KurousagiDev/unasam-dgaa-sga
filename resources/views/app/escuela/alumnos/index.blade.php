@@ -29,7 +29,8 @@
                         <div class="col-md-12 col-sm-12">
                             <div class="form-group">
                                 <label for="tipo" class="control-label">Tipo de reporte</label>
-                                <select class="form-control" id="tipo" name="tipo" v-model="tipo" v-on:change="cambiaSeleccion()">
+                                <select class="form-control" id="tipo" name="tipo" v-model="tipo"
+                                        v-on:change="cambiaSeleccion()">
                                     <option value="2">General</option>
                                     <option value="0">Por sección</option>
                                     <option value="1">Por grupo</option>
@@ -125,7 +126,7 @@
                             <td>@{{alumno.totalcreditos}}</td>
                             <td>@{{alumno.total}}</td>
                             <td>@{{alumno.aprobados}}</td>
-                            <td>@{{redondea(alumno.promedio)}}</td>
+                            <td class="text-right">@{{redondea(alumno.promedio)}}</td>
                         </tr>
                         </tbody>
                     </table>
@@ -173,8 +174,9 @@
                 cargado: false
             },
             ready: function () {
-                $("#panel_filtros").niftyOverlay();
                 $("#panel_alumnos").niftyOverlay();
+
+                $("#panel_filtros").niftyOverlay();
                 this.cargarEscuelas("#panel_filtros");
                 this.cargarSemestres();
             },
@@ -204,7 +206,7 @@
                     });
                 },
                 redondea: function (numero) {
-                    return Math.round(parseFloat(numero), 2);
+                    return parseFloat(numero).toFixed(2);
                 }
             }
         });
