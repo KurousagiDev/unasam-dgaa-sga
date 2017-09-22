@@ -413,7 +413,7 @@
                                     }, function () {
                                     });
                                     self.boleta_matricula = {};
-                                    self.boletas_creditos = [{}];
+                                    self.boletas_creditos = [];
                                 }).catch(function (response) {
                                     swal('Error', 'Revise los datos seleccionados e intente nuevamente', 'error');
                                 });
