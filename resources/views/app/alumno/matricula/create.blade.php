@@ -305,7 +305,7 @@
                 cursos: [],
                 validado: false,
                 boleta_matricula: {},
-                boletas_creditos: [{}],
+                boletas_creditos: [],
                 creditos_maximos: '{{$creditos_posibles}}'
             },
             ready: function () {

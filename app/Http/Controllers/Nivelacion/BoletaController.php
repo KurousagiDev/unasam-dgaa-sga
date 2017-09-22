@@ -58,8 +58,8 @@ class BoletaController extends Controller
                 Boleta::create([
                     'alumno' => $request->get('alumno'),
                     'semestre' => '2017-2',
-                    'numero' => $boleta['numero'],
-                    'monto' => $boleta['monto'],
+                    'numero' => $boleta['numero']?$boleta['numero']:'--',
+                    'monto' => $boleta['monto']?$boleta['numero']:'--',
                     'tipo' => 'C',
                 ]);
             }
