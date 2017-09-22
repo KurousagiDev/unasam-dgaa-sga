@@ -28,8 +28,7 @@
                             <hr>
                             <h4>
                                 @if(in_array($alumno->Escuela, [
-              '01', '03', '17', '18', '24', '27', '22', '26', '33', '29', '20', '21', '23', '34', '19', '28', '35', '02', '09', '36'
-          ]))
+'10','11'          ]))
                                     Está en fechas de matrícula
                                 @else
                                     No está en fechas de matrícula
@@ -41,7 +40,7 @@
                             </p>
                             <hr>
                             @if(in_array($alumno->Escuela, [
-                   '06','07','08','13','15'
+                  '10','11'
          ]))
                                 <a href="{{route('alumno.matricula.create', $alumno)}}"
                                    class="btn btn-primary btn-block">Matricularme</a>

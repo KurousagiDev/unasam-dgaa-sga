@@ -62,7 +62,7 @@
                                      </a>
                                  @else--}}
                             @if(in_array($alumno->Escuela, [
-                   '06','07','08','13','15'
+                  '10','11'
             ]))
                                 <a href="{{route('alumno.matricula.create', [$alumno])}}"
                                    class="btn btn-labeled btn-default btn-hover-info fa fa-edit">
