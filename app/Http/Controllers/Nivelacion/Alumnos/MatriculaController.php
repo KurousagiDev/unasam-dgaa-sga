@@ -44,12 +44,9 @@ class MatriculaController extends Controller
     {
 
         if (guard() == 'alumno') {
-            if (!in_array($alumno->Escuela, [
-                '10','11'
-            ])
-            ) {
+
                 return redirect(route('alumno.matricula.index', $alumno));
-            }
+
         }
 
         if (user()->esConsultas()) {
