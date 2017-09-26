@@ -35,6 +35,7 @@ Route::group(['middleware' => ['auth:admin']], function () {
     Route::resource('escuela', 'Api\Escuela\EscuelaController');
     Route::resource('escuela.encuesta', 'Api\Escuela\EncuestaController');
     Route::resource('escuela.alumnos', 'Api\Escuela\AlumnosController');
+    Route::resource('escuela.cambio_grupos', 'Api\Escuela\CambioGruposController');
 
 
     Route::resource('escuela.horario', 'Api\Escuela\HorarioController');
@@ -63,6 +64,5 @@ Route::group(['middleware' => ['auth:admin']], function () {
 
 
 Route::group(['middleware' => ['administrador']], function () {
-    Route::resource('escuela.cambio_grupos', 'Api\Escuela\CambioGruposController');
 
 });
