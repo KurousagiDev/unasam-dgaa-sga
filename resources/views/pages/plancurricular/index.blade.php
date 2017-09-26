@@ -1,10 +1,10 @@
 @extends('layout.principal')
 
 {{--Titulo--}}
-@section('pagetitle','Plan Curricular - ' . $escuela->nombre)
+@section('pagetitle','Plan de estudios - ' . $escuela->nombre)
 
 @section('title')
-    <h1 class="page-header text-overflow">Plan Curricular {{$escuela->nombre}}</h1>
+    <h1 class="page-header text-overflow">Plan de estudios {{$escuela->nombre}}</h1>
 @endsection
 
 @section('breadcrumb')
@@ -17,7 +17,7 @@
         <div class="col-md-6">
             <div class="panel panel-primary panel-bordered-primary" id="app">
                 <div class="panel-heading">
-                    <h3 class="panel-title">Planes Curriculares
+                    <h3 class="panel-title">Planes de estudios
                         <small>{{$escuela->nombre}}</small>
                     </h3>
                 </div>

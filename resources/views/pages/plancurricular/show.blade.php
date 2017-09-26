@@ -1,6 +1,6 @@
 @extends('print.layout')
 
-@section('title', 'Plan curricular - ' . $escuela->abreviatura)
+@section('title', 'Plan de estudios - ' . $escuela->abreviatura)
 
 @section('content')
     <div class="container">
