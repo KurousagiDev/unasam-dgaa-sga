@@ -33,7 +33,7 @@
         <div class="row">
             <div class="col-xs-12">
                 <h3>Declaración de Actividad Semestral
-                    <small>2017-1</small>
+                    <small>2017-2</small>
                 </h3>
             </div>
         </div>
@@ -292,7 +292,7 @@
         <div class="row">
             <div class="col-md-4 pull-right">
 
-                Huaraz, 8 de Mayo de 2017
+                Huaraz, 29 de Setiembre de 2017
             </div>
         </div>
         <hr>
