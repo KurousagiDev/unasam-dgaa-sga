@@ -45,7 +45,7 @@ class MatriculaController extends Controller
 
         if (guard() == 'alumno') {
 
-                return redirect(route('alumno.matricula.index', $alumno));
+            return redirect(route('alumno.matricula.index', $alumno));
 
         }
 
@@ -74,7 +74,7 @@ class MatriculaController extends Controller
                 ->count();
 
             if ($curso->veces >= 3) {
-                if ($alumno->getId() != '072.0608.296' && $alumno->getId() !=  '082.1203.146' && $alumno->getId() != '98.0638.5.AM' && $alumno->getId() != '00.0059.5.AM') {
+                if ($alumno->getId() != '072.0608.296' && $alumno->getId() != '082.1203.146' && $alumno->getId() != '98.0638.5.AM' && $alumno->getId() != '00.0059.5.AM') {
                     $alumno->update([
                         'Activo' => 0,
                         'razon_desactivado' => '2017-2. Situación académica en proceso de normalización. (' . $curso->veces . ')',
@@ -104,7 +104,7 @@ class MatriculaController extends Controller
 
         list($promedios, $creditos_posibles) = $this->getPromedioAnterior($alumno, $semestre);
 
-        if ($alumno->getId() !=  '072.0608.296' && $alumno->getId() !=  '082.1203.146' && $alumno->getId() != '98.0638.5.AM' && $alumno->getId() != '00.0059.5.AM') {
+        if ($alumno->getId() != '072.0608.296' && $alumno->getId() != '082.1203.146' && $alumno->getId() != '98.0638.5.AM' && $alumno->getId() != '00.0059.5.AM') {
             if ($alumno->matricula_especial) {
                 return abort(403, 'Situación académica en proceso de normalización, ley 30220.');
                 return view('app.nivelacion.alumnos.matricula.create_alt',
@@ -162,9 +162,10 @@ class MatriculaController extends Controller
         $cruces = json_decode(json_encode($cruces), true);
 
 
-        if ($cruces) {
+        if (count($cruces) > 0) {
             return response([
-                'message' => 'Tiene un cruce de horarios con: ' . implode(', ', array_column($cruces, 'Nombre'))
+                'message' => 'Tiene un cruce de horarios con: ' . implode(', ', array_column($cruces, 'Nombre')),
+                'cantidad' => count($cruces)
             ], 403);
         }
 
