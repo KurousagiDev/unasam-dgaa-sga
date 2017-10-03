@@ -162,7 +162,7 @@ class MatriculaController extends Controller
         $cruces = json_decode(json_encode($cruces), true);
 
 
-        if (count($cruces) > 0) {
+        if ($cruces) {
             return response([
                 'message' => 'Tiene un cruce de horarios con: ' . implode(', ', array_column($cruces, 'Nombre')),
                 'cantidad' => count($cruces)
