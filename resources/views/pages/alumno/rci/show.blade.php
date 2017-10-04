@@ -134,7 +134,7 @@
                 <tr>
                     <td colspan="3" class="text-bold">TOTAL CRE. ELECTIVOS APROBADOS :</td>
                     <td>{{$totalCredElectivosAprob}}/{{$totalCredElectivos}}</td>
-                    <td colspan="3" class="text-bold">PROMEDIO PONDERADO ACUMULADO :</td>
+                    <td colspan="3" class="text-bold">PROMEDIO PONDERADO ACUMULADO (Última Currícula) :</td>
                     <td>{{round($promedioAcumulado, 2)}}</td>
                 </tr>
                 </tfoot>
