@@ -282,7 +282,7 @@ class ReporteAlumnoController extends Controller
                     <td colspan='3'><b>$totalCreditosAprobados</b></td>
                 </tr>";
         $table .= "<tr style='page-break-inside: avoid'>
-                    <td colspan='3'><b>Promedio Ponderado: </b></td>
+                    <td colspan='3'><b>Promedio Ponderado Acumulado: </b></td>
                     <td colspan='3'><b>" . ($totalCreditos == 0 ? 0 : round($totalPromedio / $totalCreditos, 2)) . "</b></td>
                 </tr>";
 
