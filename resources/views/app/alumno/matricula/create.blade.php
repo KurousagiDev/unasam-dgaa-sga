@@ -333,10 +333,12 @@
                     });
                 },
                 agregaMatricula: function (curso) {
+                    @if(!user()->administrador())
                     if (this.creditosMatriculados + parseInt(curso.numerocreditos) > this.creditos_maximos) {
                         swal('Error', 'No puede matricularse a mas de ' + this.creditos_maximos + ' créditos', 'error');
                         return;
                     }
+                    @endif
                     this.$http.post('.', {
                         curso: curso.curso,
                         escuela: curso.escuela,
