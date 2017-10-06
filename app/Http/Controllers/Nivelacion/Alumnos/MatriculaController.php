@@ -164,7 +164,7 @@ class MatriculaController extends Controller
 
         if ($cruces) {
             return response([
-                'message' => 'Tiene un cruce de horarios con: ' . implode(', ', array_column($cruces, 'Nombre') . ' - ' . array_column($cruces, 'horas')),
+                'message' => 'Tiene un cruce de horarios con: ' . implode(', ', array_column($cruces, 'Nombre')) . ' - ' . implode(', ', array_column($cruces, 'horas')),
                 'cantidad' => count($cruces)
             ], 403);
         }
