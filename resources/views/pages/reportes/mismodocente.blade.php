@@ -1,15 +1,10 @@
 @extends('layout.principal')
-@section('title')
-    <h1 class="page-header text-overflow">Inicio</h1>
-@endsection
-@section('breadcrumb')
 
-@endsection
 @section('content')
     <div class="row">
-        <div class="panel panel-primary panel-bordered-primary" id="app">
+        <div class="panel panel-bordered-primary" id="app">
             <div class="panel-heading">
-                <h3 class="panel-title">Reporte de Alumnos que llevan un curso con el mismo docente por tercera vez</h3>
+                <h3 class="panel-title">Reporte de Alumnos que llevan un curso con el mismo docente por tercera vez o más</h3>
             </div>
             <div class="panel-body">
                 <div class="row">
@@ -32,7 +27,7 @@
                 <div class="row">
                     <div class="col-md-12">
                         <table id="table_mismo_docente" class="table table-bordered table-striped table-condensed"
-                               v-if="alumnos.length > 0">
+                               v-if="alumnos.length > 0" style="font-size: 11px">
                             <thead>
                             <tr>
                                 <th>Código del alumno</th>
@@ -54,19 +49,19 @@
                                 <td>@{{ alumno.veces }}</td>
                                 <td>
                                     <div class="btn-group">
-                                        <a :href="'/alumno/'+alumno.alumno+'/reporte/cuartamatricula'"
+                                        <a :href="'/alumno/'+alumno.alumno_id+'/analisis_academico/2017-2'"
                                            class="btn btn-default btn-sm btn-hover-mint">Análisis académico</a>
                                         <button class="btn btn-default btn-sm btn-hover-mint dropdown-toggle dropdown-toggle-icon"
                                                 data-toggle="dropdown" type="button" aria-expanded="false">
                                             <i class="dropdown-caret"></i>
                                         </button>
                                         <ul class="dropdown-menu">
-                                            <li><a :href="'/alumno/'+alumno.alumno+'/ficha'">Ficha
+                                            <li><a :href="'/alumno/'+alumno.alumno_id+'/ficha'">Ficha
                                                     Socioeconómica</a></li>
-                                            <li><a :href="'/alumno/'+alumno.alumno+'/notas/2016-1'">Boleta de notas</a>
+                                            <li><a :href="'/alumno/'+alumno.alumno_id+'/notas/2016-1'">Boleta de notas</a>
                                             </li>
                                             <li class="divider"></li>
-                                            <li><a :href="'/alumno/'+alumno.alumno+'/matricula/create'">Pre
+                                            <li><a :href="'/alumno/'+alumno.alumno_id+'/matricula/create'">Pre
                                                     Matricula</a></li>
                                         </ul>
                                     </div>
@@ -84,10 +79,8 @@
     </div>
 @endsection
 @section('css')
-    <link rel="stylesheet" href="{{asset('css/plugins/datatables.css')}}">
 @endsection
 @section('js')
-    <script src="{{asset('js/plugins/datatables.js')}}"></script>
 
     <script>
         new Vue({
@@ -116,12 +109,7 @@
                         this.alumnos = response.data.alumnos;
                         this.consultado = true;
                         Vue.nextTick(function () {
-                            $("#table_mismo_docente").DataTable({
-                                dom: 'Bfrtip',
-                                buttons: [
-                                    'excelHtml5'
-                                ]
-                            });
+                            $("#table_mismo_docente").DataTable();
                         });
                     });
                 }
