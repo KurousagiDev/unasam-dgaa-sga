@@ -24,9 +24,9 @@ class ReporteDirectorEscuelaController extends Controller
             $alumnos = $this->getAlumnosVeces($escuela);
 
             array_map(function ($alumno) {
-                $alumno->nombres = utf8_encode($alumno->nombres);
+                $alumno->alumno = utf8_encode($alumno->alumno);
                 $alumno->curso = utf8_encode($alumno->curso);
-                $alumno->docente = utf8_encode($alumno->docente);
+                $alumno->trabajador = utf8_encode($alumno->trabajador);
                 return $alumno;
             }, $alumnos);
 

@@ -46,11 +46,11 @@
                             </thead>
                             <tbody>
                             <tr v-for="alumno in alumnos | orderBy 'nombres'">
+                                <td>@{{ alumno.alumno_id }}</td>
                                 <td>@{{ alumno.alumno }}</td>
-                                <td>@{{ alumno.nombres }}</td>
-                                <td>@{{ alumno.codigo_curso }}</td>
+                                <td>@{{ alumno.curso_id }}</td>
                                 <td>@{{ alumno.curso }}</td>
-                                <td>@{{ alumno.docente }}</td>
+                                <td>@{{ alumno.trabajador }}</td>
                                 <td>@{{ alumno.veces }}</td>
                                 <td>
                                     <div class="btn-group">
