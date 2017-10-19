@@ -46,7 +46,7 @@ class ReporteDirectorEscuelaController extends Controller
      */
     private function getAlumnosVeces($escuela)
     {
-        return DB::connection('sqlsrv')->select('EXEC kw_alumnos_mismo_docente_alternativas ?', [sprintf('%02d', $escuela)]);
+        return DB::connection('sqlsrv')->select('EXEC kw_alumnos_mismo_docente_4_veces ?', [sprintf('%02d', $escuela)]);
     }
 
     /**
