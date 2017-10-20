@@ -4,7 +4,8 @@
     <div class="row">
         <div class="panel panel-bordered-primary" id="app">
             <div class="panel-heading">
-                <h3 class="panel-title">Reporte de Alumnos que llevan un curso con el mismo docente por tercera vez o más</h3>
+                <h3 class="panel-title">Reporte de Alumnos que llevan un curso con el mismo docente por tercera vez o
+                    más</h3>
             </div>
             <div class="panel-body">
                 <div class="row">
@@ -58,14 +59,14 @@
                                         <ul class="dropdown-menu">
                                             <li><a :href="'/alumno/'+alumno.alumno_id+'/ficha'">Ficha
                                                     Socioeconómica</a></li>
-                                            <li><a :href="'/alumno/'+alumno.alumno_id+'/notas/2016-1'">Boleta de notas</a>
+                                            <li><a :href="'/alumno/'+alumno.alumno_id+'/notas/2016-1'">Boleta de
+                                                    notas</a>
                                             </li>
                                             <li class="divider"></li>
                                             <li><a :href="'/alumno/'+alumno.alumno_id+'/matricula/create'">Pre
                                                     Matricula</a></li>
                                         </ul>
                                     </div>
-
                                 </td>
                             </tr>
                             </tbody>
