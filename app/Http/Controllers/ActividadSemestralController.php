@@ -49,7 +49,7 @@ class ActividadSemestralController extends Controller
 
         if (request()->has('ajax')) {
             //dd(ActividadSemestral::where('trabajador_id', $trabajador->getId())->get());
-            return ActividadSemestral::where('trabajador_id', $trabajador->getId())->first();
+            return ActividadSemestral::where('semestre', config('settings')->semestre)->where('trabajador_id', $trabajador->getId())->first();
         }
         return view('pages.trabajador.actividad_semestral.create', compact('trabajador', 'cursos', 'actividades', 'cargas'));
     }
