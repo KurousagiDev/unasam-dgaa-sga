@@ -190,7 +190,7 @@
                         <h4>Carta de compromiso</h4>
                         <h5>Fecha de firma de carta</h5>
                         <div class="form-group">
-                            <input type="datetime" v-model="fecha_compromiso" style="line-height: 1"
+                            <input type="date" v-model="fecha_compromiso" style="line-height: 1"
                                    class="form-control">
                         </div>
                         <button class="btn btn-primary btn-labeled fa fa-save hidden-print"
