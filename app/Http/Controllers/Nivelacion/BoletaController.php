@@ -59,7 +59,7 @@ class BoletaController extends Controller
                     'alumno' => $request->get('alumno'),
                     'semestre' => '2017-2',
                     'numero' => $boleta['numero']?$boleta['numero']:'--',
-                    'monto' => $boleta['monto']?$boleta['numero']:'--',
+                    'monto' => $boleta['monto']?$boleta['monto']:'--',
                     'tipo' => 'C',
                 ]);
             }
