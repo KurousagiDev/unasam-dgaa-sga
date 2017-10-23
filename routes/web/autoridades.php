@@ -1,4 +1,3 @@
-
 <?php
 /**
  * Created by PhpStorm.
@@ -23,7 +22,7 @@ Route::group(['middleware' => ['auth:admin,alumno']], function () {
 /**
  * Para directores de escuela
  */
-Route::group(['middleware' => ['web', 'director_escuela','encuesta']], function () {
+Route::group(['middleware' => ['web', 'director_escuela', 'encuesta']], function () {
     Route::resource('escuela.malla', 'MallaController');
     Route::get('escuela/{escuela}/matricula/comparacion', 'ResumenMatriculaController@comparacion')->name('escuela.matricula.comparacion');
     //Route::get('escuela/{escuela}/matricula/proyeccion', 'ResumenMatriculaController@proyeccion')->name('escuela.matricula.proyeccion');
@@ -41,7 +40,7 @@ Route::group(['middleware' => ['web', 'director_escuela','encuesta']], function 
     Route::resource('escuela.equivalencias', 'Web\Escuela\EquivalenciasController');
     Route::resource('escuela.requerimientos', 'Web\Escuela\PreMatriculaController');
     Route::resource('escuela.cambio_grupos', 'Web\Escuela\CambioGruposController');
-
+    Route::resource('carta', 'CartaController');
 
 
     Route::resource('escuela.matriculados_general', 'Web\Escuela\MatriculadosGeneralController');
@@ -50,7 +49,6 @@ Route::group(['middleware' => ['web', 'director_escuela','encuesta']], function 
 
 
     Route::get('escuela/{escuela}/mismodocente', 'ReporteDirectorEscuelaController@alternativasMismoDocenteShow')->name('escuela.report.alternativas_mismodocente.show');
-
 
 
 });
@@ -85,7 +83,6 @@ Route::group(['middleware' => ['web', 'auth:admin'], 'prefix' => 'nivelacion'], 
     Route::resource('departamento.precarga', 'Programacion\Departamentos\CargaController');
     Route::resource('departamento.carga', 'Nivelacion\Departamentos\CargaController');
     Route::resource('boletas', 'Nivelacion\BoletaController');
-
 });
 
 /**

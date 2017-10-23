@@ -106,19 +106,21 @@
                                                     <span v-else class="label label-danger">NO PROGRAMADO</span>
                                                 </td>
                                                 <td>
-                                                    <button v-if="curso.estoyMatriculado == 1"
-                                                            @click.prevent="quitarMatricula(curso)"
-                                                            @if(guard()=='alumno')
-                                                            :disabled="!curso.modificable"
-                                                            @endif
-                                                            class="btn btn-danger btn-xs">
-                                                        Quitar
-                                                    </button>
-                                                    <button @click.prevent="agregaMatricula(curso)"
-                                                            v-if="curso.estoyMatriculado == 0 && curso.grupos.length > 0"
-                                                            class="btn btn-success btn-xs">
-                                                        Inscribirse
-                                                    </button>
+                                                    @if(guard()=='admin')
+                                                        <button v-if="curso.estoyMatriculado == 1"
+                                                                @click.prevent="quitarMatricula(curso)"
+                                                                @if(guard()=='alumno')
+                                                                :disabled="!curso.modificable"
+                                                                @endif
+                                                                class="btn btn-danger btn-xs">
+                                                            Quitar
+                                                        </button>
+                                                        <button @click.prevent="agregaMatricula(curso)"
+                                                                v-if="curso.estoyMatriculado == 0 && curso.grupos.length > 0"
+                                                                class="btn btn-success btn-xs">
+                                                            Inscribirse
+                                                        </button>
+                                                    @endif
                                                 </td>
                                             </tr>
                                             </tbody>
@@ -183,6 +185,21 @@
                         <button class="btn btn-danger btn-labeled fa fa-remove hidden-print" v-else
                                 v-on:click="verificar()">
                             Quitar verificación
+                        </button>
+                        <hr>
+                        <h4>Carta de compromiso</h4>
+                        <h5>Fecha de firma de carta</h5>
+                        <div class="form-group">
+                            <input type="datetime" v-model="fecha_compromiso" style="line-height: 1"
+                                   class="form-control">
+                        </div>
+                        <button class="btn btn-primary btn-labeled fa fa-save hidden-print"
+                                v-on:click="guardarCarta()">
+                            Guardar y validar
+                        </button>
+                        <button class="btn btn-primary btn-labeled fa fa-trash hidden-print"
+                                v-on:click="eliminarCarta()">
+                            Eliminar carta
                         </button>
                         <hr>
                         <div class="form-group">
@@ -254,6 +271,7 @@
                             Eliminar boletas
                         </button>
                         <hr>
+
                     @endif
                     <a target="_blank" class="btn btn-mint btn-labeled fa fa-rebel hidden-print mar-all"
                        href="{{route('alumno.rci.show',$alumno)}}">RCI</a>
@@ -306,6 +324,7 @@
                 validado: false,
                 boleta_matricula: {},
                 boletas_creditos: [],
+                fecha_compromiso: '',
                 creditos_maximos: '{{$creditos_posibles}}'
             },
             ready: function () {
@@ -383,6 +402,34 @@
                                     swal({
                                         title: "Completado",
                                         text: "Boletas guardadas",
+                                        type: "success"
+                                    }, function () {
+                                    });
+                                }).catch(function (response) {
+                                    swal('Error', 'Revise los datos seleccionados e intente nuevamente', 'error');
+                                });
+                            }
+                    );
+                }, guardarCarta: function () {
+                    var self = this;
+                    swal({
+                                title: "Guardar carta de compromiso",
+                                text: "¿Está seguro de que desea guardar?",
+                                type: "warning",
+                                showCancelButton: true,
+                                closeOnConfirm: false,
+                                cancelButtonText: 'Cancelar',
+                                confirmButtonText: 'Guardar',
+                                showLoaderOnConfirm: true
+                            }, function () {
+                                self.$http.post('/carta', {
+                                    alumno: '{{$alumno->getId()}}',
+                                    fecha_compromiso: self.fecha_compromiso,
+                                    validado: 1
+                                }).then(function () {
+                                    swal({
+                                        title: "Completado",
+                                        text: "Carta guardada",
                                         type: "success"
                                     }, function () {
                                     });
