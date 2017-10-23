@@ -19,13 +19,13 @@
 
             <div class="panel-body">
                 <div class="row">
-                    <h2>POR FAVOR COMPLETE LA SIGUIENTE ENCUESTA</h2>
+                    <h2>POR FAVOR LEA EL SIGUIENTE COMUNICADO</h2>
                 </div>
                 <hr>
                 <form action="{{route('encuesta.store')}}" method="POST">
                     {{csrf_field()}}
                     <div class="col-md-12">
-                        <iframe src="http://form.jotformz.com/71296561349666"
+                        <iframe src="/images/bg/bg_aviso_oge.png"
                                 width="100%" height="550" frameborder="0" marginheight="0" marginwidth="0">Loading...
                         </iframe>
                     </div>
@@ -33,7 +33,7 @@
                         <div class="form-group">
                             <button type="submit"
                                     class="btn btn-hover-primary btn-default btn-lg btn-labeled fa fa-save">
-                                Acepto haber completado esta encuesta.
+                                Acepto haber completado leído este aviso.
                             </button>
                         </div>
                     </div>
@@ -49,5 +49,4 @@
 @endsection
 @section('js')
     <script src="{{asset('js//plugins/bootstrap-datepicker.js')}}"></script>
-    <script src="{{elixir('js/trabajador.js')}}"></script>
 @endsection
