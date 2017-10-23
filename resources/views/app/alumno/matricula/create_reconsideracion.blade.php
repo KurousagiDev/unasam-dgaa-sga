@@ -188,7 +188,7 @@
                                 v-on:click="guardarCarta()">
                             Guardar carta y validar matrícula
                         </button>
-                        <br>
+                        <hr>
                         <button class="btn btn-hover-danger btn-labeled fa fa-trash hidden-print"
                                 v-on:click="eliminarCarta()">
                             Eliminar carta
