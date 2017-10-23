@@ -324,7 +324,7 @@
                 validado: false,
                 boleta_matricula: {},
                 boletas_creditos: [],
-                fecha_compromiso: '{{$fecha_compromiso?$fecha_compromiso->fecha_compromiso->format('d/m/Y'):''}}',
+                fecha_compromiso: '{{$fecha_compromiso?$fecha_compromiso->fecha_compromiso->format('Y-m-d'):''}}',
                 creditos_maximos: '{{$creditos_posibles}}'
             },
             ready: function () {
