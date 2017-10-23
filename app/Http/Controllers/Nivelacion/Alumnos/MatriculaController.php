@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Nivelacion\Alumnos;
 use App\Alumno;
 use App\Boleta;
 use App\Ciclo;
+use App\Fundado;
 use App\Http\Requests\MatriculaRequest;
 use App\Matricula;
 use App\Rendimiento;
@@ -112,8 +113,9 @@ class MatriculaController extends Controller
 
         if ($alumno->getId() != '072.0608.296' && $alumno->getId() != '082.1203.146' && $alumno->getId() != '98.0638.5.AM' && $alumno->getId() != '00.0059.5.AM') {
             if ($alumno->reconsiderado) {
+                $fecha_compromiso = Fundado::where('alumno_id', $alumno->getid())->first();
                 return view('app.alumno.matricula.create_reconsideracion',
-                    compact('cursos', 'semestre', 'alumno', 'ciclo_maximo', 'boleta_matricula', 'boletas_creditos', 'promedios', 'creditos_posibles', 'rendimientos_eliminados'));
+                    compact('cursos', 'semestre', 'alumno', 'ciclo_maximo', 'fecha_compromiso','boleta_matricula', 'boletas_creditos', 'promedios', 'creditos_posibles', 'rendimientos_eliminados'));
             }
             if ($alumno->matricula_especial) {
                 return abort(403, 'Situación académica en proceso de normalización, ley 30220.');

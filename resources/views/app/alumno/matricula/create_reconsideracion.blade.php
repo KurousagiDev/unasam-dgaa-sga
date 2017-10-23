@@ -324,7 +324,7 @@
                 validado: false,
                 boleta_matricula: {},
                 boletas_creditos: [],
-                fecha_compromiso: '',
+                fecha_compromiso: '{{$fecha_compromiso?$fecha_compromiso->fecha_compromiso:''}}',
                 creditos_maximos: '{{$creditos_posibles}}'
             },
             ready: function () {
@@ -423,7 +423,7 @@
                                 showLoaderOnConfirm: true
                             }, function () {
                                 self.$http.post('/carta', {
-                                    alumno: '{{$alumno->getId()}}',
+                                    alumno_id: '{{$alumno->getId()}}',
                                     fecha_compromiso: self.fecha_compromiso,
                                     validado: 1
                                 }).then(function () {
