@@ -178,15 +178,6 @@
                 </div>
                 <div class="panel-body">
                     @if (guard()=='admin')
-                        <button class="btn btn-mint btn-labeled fa fa-check-square hidden-print" v-if="!validado"
-                                v-on:click="verificar()">
-                            Verificar Matrícula
-                        </button>
-                        <button class="btn btn-danger btn-labeled fa fa-remove hidden-print" v-else
-                                v-on:click="verificar()">
-                            Quitar verificación
-                        </button>
-                        <hr>
                         <h4>Carta de compromiso</h4>
                         <h5>Fecha de firma de carta</h5>
                         <div class="form-group">
@@ -195,13 +186,17 @@
                         </div>
                         <button class="btn btn-primary btn-labeled fa fa-save hidden-print"
                                 v-on:click="guardarCarta()">
-                            Guardar y validar
+                            Guardar carta y validar matrícula
                         </button>
-                        <button class="btn btn-primary btn-labeled fa fa-trash hidden-print"
+                        <br>
+                        <button class="btn btn-hover-danger btn-labeled fa fa-trash hidden-print"
                                 v-on:click="eliminarCarta()">
                             Eliminar carta
                         </button>
                         <hr>
+                        <br>
+                        <hr>
+                        <h4>Boletas</h4>
                         <div class="form-group">
                             <label for="boleta_matricula" class="control-label">Boleta de matrícula:</label>
                             <table class="table table-condensed table-bordered">
