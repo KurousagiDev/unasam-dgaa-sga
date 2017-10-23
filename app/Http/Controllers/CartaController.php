@@ -37,7 +37,9 @@ class CartaController extends Controller
      */
     public function store(Request $request)
     {
-
+        $this->validate($request, [
+            'fecha_compromiso' => 'required'
+        ]);
         Fundado::create($request->all());
     }
 
