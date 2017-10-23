@@ -75,11 +75,13 @@ class MatriculaController extends Controller
 
             if ($curso->veces >= 3) {
                 if ($alumno->getId() != '072.0608.296' && $alumno->getId() != '082.1203.146' && $alumno->getId() != '98.0638.5.AM' && $alumno->getId() != '00.0059.5.AM') {
-                    $alumno->update([
-                        'Activo' => 0,
-                        'razon_desactivado' => '2017-2. Situación académica en proceso de normalización. (' . $curso->veces . ')',
-                        'matricula_especial' => 1
-                    ]);
+                    if (!$alumno->reconsiderado) {
+                        $alumno->update([
+                            'Activo' => 0,
+                            'razon_desactivado' => '2017-2. Situación académica en proceso de normalización. (' . $curso->veces . ')',
+                            'matricula_especial' => 1
+                        ]);
+                    }
                 }
             }
             $curso->grupos = collect(DB::connection('sqlsrv')->select('EXEC kw_secciones_programadas ?,?,?,?,?,?',
@@ -104,6 +106,10 @@ class MatriculaController extends Controller
 
         list($promedios, $creditos_posibles) = $this->getPromedioAnterior($alumno, $semestre);
 
+        $rendimientos_eliminados = (object)DB::connection('sqlsrv')->select('EXEC kw_alumno_rendimientos_eliminados ?,?', [
+            $alumno->getId(), $semestre
+        ]);
+
         if ($alumno->getId() != '072.0608.296' && $alumno->getId() != '082.1203.146' && $alumno->getId() != '98.0638.5.AM' && $alumno->getId() != '00.0059.5.AM') {
             if ($alumno->matricula_especial) {
                 return abort(403, 'Situación académica en proceso de normalización, ley 30220.');
@@ -111,10 +117,6 @@ class MatriculaController extends Controller
                     compact('cursos', 'alumno', 'ciclo_maximo', 'boleta_matricula', 'boletas_creditos'));
             }
         }
-
-        $rendimientos_eliminados = (object)DB::connection('sqlsrv')->select('EXEC kw_alumno_rendimientos_eliminados ?,?', [
-            $alumno->getId(), $semestre
-        ]);
 
         return view('app.alumno.matricula.create',
             compact('cursos', 'semestre', 'alumno', 'ciclo_maximo', 'boleta_matricula', 'boletas_creditos', 'promedios', 'creditos_posibles', 'rendimientos_eliminados'));
@@ -235,6 +237,10 @@ class MatriculaController extends Controller
             $matricula->codigo = '-----';
         }
 
+        if ($alumno->reconsiderado) {
+            return PDF::loadView('app.alumno.matricula.show_reconsideracion', compact('cursos', 'alumno', 'semestre', 'matricula'))->stream('Ficha de matricula - ' . $alumno->getId() . '.pdf');
+
+        }
         return PDF::loadView('app.alumno.matricula.show', compact('cursos', 'alumno', 'semestre', 'matricula'))->stream('Ficha de matricula - ' . $alumno->getId() . '.pdf');
         // return view('pages.alumno.matricula.show', compact('cursos', 'alumno', 'semestre','matricula'));
     }
