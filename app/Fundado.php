@@ -10,4 +10,7 @@ class Fundado extends Model
         'alumno_id', 'tiene_carta_compromiso', 'fecha_compromiso', 'validado'
     ];
 
+    protected $dates = [
+        'fecha_compromiso'
+    ];
 }
