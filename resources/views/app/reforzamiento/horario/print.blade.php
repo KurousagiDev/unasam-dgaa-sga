@@ -18,7 +18,7 @@
         <div class="row">
             <div class="col-xs-8">
                 <h3>Horario
-                    <small>Clases de reforzamiento academico 2017-1</small>
+                    <small>Clases de reforzamiento academico 2017-2</small>
                 </h3>
             </div>
         </div>
@@ -61,7 +61,7 @@
         <div class="row">
             <div class="col-xs-8">
                 <h3>Horario
-                    <small>Clases de reforzamiento academico 2017-1</small>
+                    <small>Clases de reforzamiento academico 2017-2</small>
                 </h3>
             </div>
         </div>
@@ -243,7 +243,7 @@
         <div class="row">
             <div class="col-xs-8">
                 <h3>Horario
-                    <small>Clases de reforzamiento academico 2017-1</small>
+                    <small>Clases de reforzamiento academico 2017-2</small>
                 </h3>
             </div>
         </div>
@@ -425,7 +425,7 @@
         <div class="row">
             <div class="col-xs-8">
                 <h3>Horario
-                    <small>Clases de reforzamiento academico 2017-1</small>
+                    <small>Clases de reforzamiento academico 2017-2</small>
                 </h3>
             </div>
         </div>
@@ -608,7 +608,7 @@
         <div class="row">
             <div class="col-xs-8">
                 <h3>Horario
-                    <small>Clases de reforzamiento academico 2017-1</small>
+                    <small>Clases de reforzamiento academico 2017-2</small>
                 </h3>
             </div>
         </div>
