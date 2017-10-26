@@ -36,7 +36,6 @@
             <small><em><a href="#">Oficina General de Estudios - Vicerrectorado Académico</a></em></small>
         </p>
     </form>
-
 @endsection
 @section('js')
     @if(Session::has('message'))

@@ -138,6 +138,9 @@ class MatriculaController extends Controller
         if (user()->esConsultas()) {
             return back();
         }
+        if (!user()->administrador()) {
+            return back();
+        }
         if (!$alumno->Activo) {
             return response(['message' => 'Alumno Desactivado'], 403);
         }
@@ -297,7 +300,11 @@ class MatriculaController extends Controller
      */
     public function destroy(Alumno $alumno, $id)
     {
-
+        if (!user()->administrador()) {
+            return response([
+                'msg' => 'No se puede modificar'
+            ], 401);
+        }
         if (user()->esConsultas()) {
             return response([
                 'msg' => 'No se puede modificar'
