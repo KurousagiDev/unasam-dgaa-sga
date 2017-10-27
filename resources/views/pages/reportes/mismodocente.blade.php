@@ -80,6 +80,11 @@
     </div>
 @endsection
 @section('css')
+    <style>
+        td {
+            vertical-align: middle !important;
+        }
+    </style>
 @endsection
 @section('js')
 

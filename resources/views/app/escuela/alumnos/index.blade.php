@@ -51,14 +51,24 @@
                     </div>
                     <div class="row">
 
-                        <div class="col-md-12">
+                        <div class="col-md-6">
                             <button type="submit" @click="buscarCursos()" class="
                        btn btn-primary pull-right btn-labeled fa fa-send">
                             Seleccionar
                             </button>
                         </div>
+                        <div class="col-md-6">
+                            <a type="submit" target="_blank"
+                               :href="'/escuela/'+escuela+'/alumnos/'+semestre+'/edit?tipo='+tipo_selccionado"
+                               class="btn btn-default bth-hover-mint pull-right btn-labeled fa fa-print">
+                                Imprimir
+                            </a>
+                        </div>
                     </div>
                     <hr>
+                    <div class="row">
+                        <h4>Exportado rápido</h4>
+                    </div>
                     <div class="row">
                         <div class="col-md-12" id="table_buttons_container">
 
@@ -157,7 +167,6 @@
     </style>
 @endsection
 @section('js')
-    <script src="{{asset('js/plugins/echarts/dist/echarts-all-english-v2.js')}}"></script>
     <script>
         $('#escuela_encuesta_index').attr('class', 'active');
 

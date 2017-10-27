@@ -90,8 +90,8 @@
                     <tbody>
                     <tr>
                         <td>7:00 - 9:00</td>
-                        <td>MATEMÁTICA I <br> Jorge Leiva Gonzales</td>
-                        <td>MATEMÁTICA I <br> Jorge Leiva Gonzales</td>
+                        <td></td>
+                        <td></td>
                         <td></td>
                         <td></td>
                         <td></td>
@@ -99,8 +99,8 @@
                     </tr>
                     <tr>
                         <td>8:00 - 9:00</td>
-                        <td>MATEMÁTICA I <br> Jorge Leiva Gonzales</td>
-                        <td>MATEMÁTICA I <br> Jorge Leiva Gonzales</td>
+                        <td></td>
+                        <td></td>
                         <td></td>
                         <td></td>
                         <td></td>
@@ -155,8 +155,8 @@
                         <td>14:00 - 15:00</td>
                         <td></td>
                         <td></td>
-                        <td>MATEMÁTICA II <br> Jorge Leiva Gonzales</td>
-                        <td>MATEMÁTICA II <br> Jorge Leiva Gonzales</td>
+                        <td></td>
+                        <td></td>
                         <td></td>
                         <td></td>
                     </tr>
@@ -164,8 +164,8 @@
                         <td>15:00 - 16:00</td>
                         <td>QUÍMICA I <br> Paul Salvador</td>
                         <td></td>
-                        <td>MATEMÁTICA II <br> Jorge Leiva Gonzales</td>
-                        <td>MATEMÁTICA II <br> Jorge Leiva Gonzales</td>
+                        <td></td>
+                        <td></td>
                         <td></td>
                         <td></td>
                     </tr>
@@ -173,8 +173,8 @@
                         <td>16:00 - 17:00</td>
                         <td>QUÍMICA I <br> Paul Salvador</td>
                         <td></td>
-                        <td>MATEMÁTICA II <br> Jorge Leiva Gonzales</td>
-                        <td>MATEMÁTICA II <br> Jorge Leiva Gonzales</td>
+                        <td></td>
+                        <td></td>
                         <td></td>
                         <td></td>
                     </tr>
@@ -182,8 +182,8 @@
                         <td>17:00 - 18:00</td>
                         <td></td>
                         <td></td>
-                        <td>MATEMÁTICA II <br> Jorge Leiva Gonzales</td>
-                        <td>MATEMÁTICA II <br> Jorge Leiva Gonzales</td>
+                        <td></td>
+                        <td></td>
                         <td></td>
                         <td></td>
                     </tr>
@@ -290,20 +290,20 @@
                     </tr>
                     <tr>
                         <td>9:00 - 10:00</td>
+                        <td>ESTADÍSTICA <br>Walter Varela Rojas</td>
                         <td></td>
                         <td></td>
                         <td></td>
-                        <td>ESTADÍSTICA I <br> Jorge Llanos Tiznado</td>
-                        <td></td>
+                        <td>ESTADÍSTICA <br>Walter Varela Rojas</td>
                         <td></td>
                     </tr>
                     <tr>
                         <td>10:00 - 11:00</td>
-                        <td></td>
+                        <td>ESTADÍSTICA <br>Walter Varela Rojas</td>
                         <td></td>
                         <td></td>
                         <td>ESTADÍSTICA I <br> Jorge Llanos Tiznado</td>
-                        <td></td>
+                        <td>ESTADÍSTICA <br>Walter Varela Rojas</td>
                         <td></td>
                     </tr>
                     <tr>
@@ -311,7 +311,7 @@
                         <td></td>
                         <td></td>
                         <td></td>
-                        <td></td>
+                        <td>ESTADÍSTICA I <br> Jorge Llanos Tiznado</td>
                         <td></td>
                         <td></td>
                     </tr>
@@ -353,8 +353,8 @@
                     </tr>
                     <tr>
                         <td>16:00 - 17:00</td>
-                        <td></td>
-                        <td></td>
+                        <td>MATEMÁTICA BÁSICA <br> Andrea Luisa Pari Soto</td>
+                        <td>MATEMÁTICA BÁSICA <br> Andrea Luisa Pari Soto</td>
                         <td></td>
                         <td>FÍSICA I <br> Wilson Camacho Mamani</td>
                         <td>QUÍMICA I <br> Paul Salvador</td>
@@ -362,8 +362,8 @@
                     </tr>
                     <tr>
                         <td>17:00 - 18:00</td>
-                        <td></td>
-                        <td></td>
+                        <td>MATEMÁTICA BÁSICA <br> Andrea Luisa Pari Soto</td>
+                        <td>MATEMÁTICA BÁSICA <br> Andrea Luisa Pari Soto</td>
                         <td></td>
                         <td>FÍSICA I <br> Wilson Camacho Mamani</td>
                         <td></td>
