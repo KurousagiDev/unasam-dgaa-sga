@@ -111,3 +111,10 @@
      --}}   </div>
     </div>
 @endsection
+@section('css')
+    <style>
+        td, th, tr, thead {
+            page-break-inside: avoid !important;
+        }
+    </style>
+@endsection
