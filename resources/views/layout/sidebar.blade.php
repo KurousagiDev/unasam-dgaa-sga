@@ -48,6 +48,14 @@
                         @if (guard()=='admin')
                             @include('layout.sidebar.autoridad')
                         @endif
+
+
+                        <li class="list-divider"></li>
+                        <li class="list-header">Directivas</li>
+
+                        @include('layout.sidebar._sidebar_item', ['id' => 'plan_index', 'url' => '/manual/directiva2017-1.pdf',
+                         'icon' => 'ti-file', 'text' => 'Plan curricular', 'is_title' => false])
+
                     </ul>
                 </div>
             </div>

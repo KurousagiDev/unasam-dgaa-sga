@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Web\Reforzamiento;
 use App\Horario;
 use App\ReforzamientoHorario;
 use App\Trabajador;
+use Carbon\Carbon;
 use Illuminate\Http\Request;
 use PDF;
 
@@ -61,7 +62,7 @@ class HorarioController extends Controller
     public function show($id, Request $request)
     {
         if ($request->has('pdf'))
-            return PDF::loadView('app.reforzamiento.horario.print')->stream('Horarios Clases de Reforzamiento 2017-1');
+            return PDF::loadView('app.reforzamiento.horario.print')->stream('Horarios Clases de Reforzamiento 2017-2, '.Carbon::now()->format('d-m-Y').'.pdf');
         return view('app.reforzamiento.horario.show');
 
     }

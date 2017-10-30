@@ -180,7 +180,7 @@
                     </tr>
                     <tr>
                         <td>17:00 - 18:00</td>
-                        <td></td>
+                        <td>MATEMÁTICA II <br> Robert Miranda Vega</td>
                         <td></td>
                         <td></td>
                         <td></td>
@@ -189,7 +189,7 @@
                     </tr>
                     <tr>
                         <td>18:00 - 19:00</td>
-                        <td></td>
+                        <td>MATEMÁTICA II <br> Robert Miranda Vega</td>
                         <td></td>
                         <td></td>
                         <td></td>
@@ -593,7 +593,7 @@
             </div>
         </div>
     </div>
-    <div class="container" style="page-break-after: always">
+    {{--}}<div class="container" style="page-break-after: always">
         <div class="row">
             <div class="col-xs-12">
                 <img src="{{ public_path() .'/images/logo_frase_md.png'}}"
@@ -775,7 +775,7 @@
                 </table>
             </div>
         </div>
-    </div>
+    </div>--}}
 @endsection
 @section('css')
     <style>
