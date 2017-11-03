@@ -39,7 +39,7 @@
                 </div>
             </div>
         </div>
-        <hr>
+
         <div class="row" style="page-break-after: always">
             <table class="table table-bordered table-condensed" width="100%" style="font-size: 9px">
                 <tr>
