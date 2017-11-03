@@ -61,7 +61,7 @@ class AlumnosController extends Controller
      * @param  int $id
      * @return \Illuminate\Http\Response
      */
-    public function show($trabajador, $curso_programado, Request $request)
+    public function show(Trabajador $trabajador, $curso_programado, Request $request)
     {
 
         $tipo = $request->has('tipo') ? $request->get('tipo') : 'T';
