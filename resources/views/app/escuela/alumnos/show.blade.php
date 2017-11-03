@@ -48,7 +48,7 @@
                             <i class="fa fa-rotate-right fa-fw"></i> Recargar
                         </button>
                         <a class="btn btn-primary btn-labeled fa fa-print" target="_blank"
-                           :href="'/trabajador/'+{{$curso->Trabajador}}+'/alumnos/'+{{$curso->CursoProgramado}}+'?tipo=T&pdf=true'">Imprimir</a>
+                           :href="'/trabajador/{{$curso->Trabajador}}/alumnos/'+{{$curso->CursoProgramado}}+'?tipo=T&pdf=true'">Imprimir</a>
                     </div>
                     <h3 class="panel-title">{{$curso->datoscurso->Nombre}}</h3>
                 </div>/
