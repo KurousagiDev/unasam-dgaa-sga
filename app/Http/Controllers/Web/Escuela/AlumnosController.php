@@ -57,10 +57,10 @@ class AlumnosController extends Controller
         $tipo = $request->has('tipo') ? $request->get('tipo') : 0;
 
         if ($tipo == 0) {
-            $curso = CursoProgramado::where('CursoProgramado', $id)->select('Escuela', 'Curso', 'Semestre', 'Curricula', 'Seccion')->first();
+            $curso = CursoProgramado::where('CursoProgramado', $id)->select('Escuela', 'Curso', 'Semestre', 'Curricula', 'Seccion','TrabajadorTeoria as Trabajador','CursoProgramado')->first();
         }
         if ($tipo == 1) {
-            $curso = CursoProgramadoGrupo::where('CursoProgramadoGrupo', $id)->select('Escuela', 'Curso', 'Semestre', 'Curricula', 'Seccion')->first();
+            $curso = CursoProgramadoGrupo::where('CursoProgramadoGrupo', $id)->select('Escuela', 'Curso', 'Semestre', 'Curricula', 'Seccion','Trabajador','CursoProgramadoGrupo as CursoProgramado')->first();
         }
         $curso_json = json_encode($curso);
 
