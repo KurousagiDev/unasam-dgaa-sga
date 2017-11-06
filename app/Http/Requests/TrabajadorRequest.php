@@ -14,7 +14,7 @@ class TrabajadorRequest extends Request
      */
     public function authorize()
     {
-        if (user()->administrador()) {
+        if (user()->administrador() || user()->esDirectorEscuela()) {
             return true;
         }
 
