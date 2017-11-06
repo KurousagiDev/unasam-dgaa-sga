@@ -14,7 +14,7 @@ class EscuelaRequest extends Request
      */
     public function authorize()
     {
-        if (user()->administrador() || user()->esDirectorEscuela()) {
+        if (user()->administrador()) {
             return true;
         }
 
