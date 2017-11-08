@@ -10,7 +10,7 @@
             <div class="col-xs-12">
                 <img src="{{ public_path() .'/images/logo_frase_md.png'}}"
                      style="float: left;"
-                     width="350px" height="90px" alt="Unasam">
+                     width="250px" height="70px" alt="Unasam">
                 <h4 class="text-center pull-right">Vicerrectorado académico <br>
                     <small> Oficina General de Estudios</small>
                 </h4>
@@ -19,7 +19,7 @@
         <hr>
         <div class="row">
             <div class="col-xs-10">
-                <h3>{{$trabajador->NombreCompleto}}
+                <h3 class="mar-no">{{$trabajador->NombreCompleto}}
                 </h3>
             </div>
             <div class="col-xs-2 pull-right">
@@ -41,7 +41,7 @@
     <div class="col-xs-12">
         <h4>I. Datos actualizados del docente</h4>
         <div class="row">
-            <table class="table table-condensed table-bordered" style="font-size: 11px">
+            <table class="table table-condensed table-bordered" style="font-size: 10px">
                 <tbody>
                 <tr>
                     <th>Apellidos y Nombres Completos</th>
@@ -83,7 +83,7 @@
         <h4 class="mar-no">II. Distribución horaria semanal</h4>
 
         <div class="row">
-            <table class="table table-condensed table-bordered" style="font-size: 11px">
+            <table class="table table-condensed table-bordered" style="font-size: 10px">
                 <tbody>
                 <tr>
                     <th colspan="9">1. Carga académica <span
@@ -318,7 +318,7 @@
         }
 
         td  {
-            padding: 2px !important;
+            padding: 3px !important;
         }
     </style>
 @endsection
