@@ -318,7 +318,7 @@
         }
 
         td  {
-            padding: 3px !important;
+            padding: 2px !important;
         }
     </style>
 @endsection
