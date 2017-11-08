@@ -19,8 +19,8 @@
         <hr>
         <div class="row">
             <div class="col-xs-10">
-                <h2>{{$trabajador->NombreCompleto}}
-                </h2>
+                <h3>{{$trabajador->NombreCompleto}}
+                </h3>
             </div>
             <div class="col-xs-2 pull-right">
                 <div class="text-right">
@@ -32,9 +32,9 @@
         </div>
         <div class="row">
             <div class="col-xs-12">
-                <h3>Declaración de Actividad Semestral
+                <h4>Declaración de Actividad Semestral
                     <small>2017-2</small>
-                </h3>
+                </h4>
             </div>
         </div>
 
@@ -48,7 +48,7 @@
                     <th>Condición</th>
                     <th>Categoria</th>
                     <th>Regimen de dedicación</th>
-                    <th>Regimen de dedicación</th>
+                    <th>Departamento académico</th>
                 </tr>
                 </tbody>
                 <tbody>
@@ -80,7 +80,7 @@
                 </tbody>
             </table>
         </div>
-        <h4>II. Distribución horaria semanal</h4>
+        <h4 class="mar-no">II. Distribución horaria semanal</h4>
 
         <div class="row">
             <table class="table table-condensed table-bordered">
@@ -132,10 +132,10 @@
                 </tr>
                 <tbody>
                 <tr>
-                    <td colspan="3"><b>2. Preparación de clases y evaluaciones</b><br>
+                    <td colspan="4"><b>2. Preparación de clases y evaluaciones</b><br>
                         60% de la carga académica total
                     </td>
-                    <td colspan="5"></td>
+                    <td colspan="4"></td>
                     <td class="text-center">{{$actividad_semestre->horas->horas_preparacion}}
                         <input type="hidden" v-model="actividad.horas.horas_preparacion"
                                value="{{round(($cursos->sum('horasteoria') + $cursos->sum('horaspractica'))*0.6,0)}}">
@@ -143,16 +143,16 @@
 
                 </tr>
                 <tr>
-                    <td colspan="3"><b>3. Tutoría y consejería estudiantil</b><br>(02 horas/curso)</td>
-                    <td colspan="5"></td>
+                    <td colspan="4"><b>3. Tutoría y consejería estudiantil</b><br>(02 horas/curso)</td>
+                    <td colspan="4"></td>
                     <td class="text-center">{{$actividad_semestre->horas->horas_tutoria}}
                         <input type="hidden" v-model="actividad.horas.horas_tutoria"
                                value="{{count($cargas) * 2}}">
                     </td>
                 </tr>
                 <tr>
-                    <td colspan="3"><b>4. Investigación</b></td>
-                    <td colspan="5">
+                    <td colspan="4"><b>4. Investigación</b></td>
+                    <td colspan="4">
                         {{isset($actividad_semestre->investigacion)?$actividad_semestre->investigacion:''}}
                     </td>
                     <td class="text-center mar-no pad-no">
@@ -160,23 +160,21 @@
                     </td>
                 </tr>
                 <tr>
-                    <td colspan="3"><b>5. Responsabilidad Social, Proyección Social y Extensión Universitaria</b><br>(Máximo 02 horas
+                    <td colspan="4"><b>5. Responsabilidad Social, Proyección Social y Extensión Universitaria</b><br>(Máximo 02 horas
                         semanales)
                     </td>
-                    <td colspan="5">{{isset($actividad_semestre->proyeccion)?$actividad_semestre->proyeccion:''}}</td>
+                    <td colspan="4">{{isset($actividad_semestre->proyeccion)?$actividad_semestre->proyeccion:''}}</td>
                     <td class="text-center mar-no pad-no">
                         {{$actividad_semestre->horas->horas_proyeccion}}
                     </td>
                 </tr>
                 <tr>
-                    <td colspan="2"><b>6. Cargos directivos</b><br>Director de la unidad de investigación,
+                    <td colspan="4"><b>6. Cargos directivos</b><br>Director de la unidad de investigación,
                         Director de la unidad de postgrado,
                         Jefe de laboratorio, Jefe de sección, Secretario de consejo de facultad, Otros cargos
                         similares. Otros cargos similares.
                     </td>
-                    <td>
-                    </td>
-                    <td colspan="5">
+                    <td colspan="4">
                         @foreach($actividad_semestre->cargos as $cargo)
                             -  {{$cargo}} <br>
                         @endforeach
@@ -188,12 +186,10 @@
                     </td>
                 </tr>
                 <tr>
-                    <td colspan="2"><b>7. Autoridades</b><br>Decanos, Directores generales, Directores y Jefes
+                    <td colspan="4"><b>7. Autoridades</b><br>Decanos, Directores generales, Directores y Jefes
                         de Oficina, Directores de Escuela, Director de Departamento.
                     </td>
-                    <td>
-                    </td>
-                    <td colspan="5">
+                    <td colspan="4">
                         @foreach($actividad_semestre->autoridades as $autoridad)
                             -  {{$autoridad}} <br>
                         @endforeach
@@ -203,12 +199,10 @@
                     </td>
                 </tr>
                 <tr>
-                    <td colspan="2"><b>8. Comisiones Permanentes</b><br>(Mínimo 02 horas
+                    <td colspan="4"><b>8. Comisiones Permanentes</b><br>(Mínimo 02 horas
                         semanales)
                     </td>
-                    <td>
-                    </td>
-                    <td colspan="5">
+                    <td colspan="4">
                         @foreach($actividad_semestre->comisiones_permanentes as $comision)
                             -  {{$comision}} <br>
                         @endforeach
@@ -218,13 +212,11 @@
                     </td>
                 </tr>
                 <tr>
-                    <td colspan="2"><b>9. Comisiones Transitorias</b><br>Jurado de Tesis, Asesor de Tesis, Apoyo
+                    <td colspan="4"><b>9. Comisiones Transitorias</b><br>Jurado de Tesis, Asesor de Tesis, Apoyo
                         Adm, Asesor de prácticas pre profesionales, Organización de eventos, etc.<br>(Mínimo 02 horas
                         semanales)
                     </td>
-                    <td>
-                    </td>
-                    <td colspan="5">
+                    <td colspan="4">
                         @foreach($actividad_semestre->comisiones_transitorias as $comision)
                             -  {{$comision}} <br>
                         @endforeach
@@ -234,12 +226,10 @@
                     </td>
                 </tr>
                 <tr>
-                    <td colspan="2"><b>10. Producción Intelectual</b><br>Formulación y desarrollo de proyectos,
+                    <td colspan="4"><b>10. Producción Intelectual</b><br>Formulación y desarrollo de proyectos,
                         Publicaciones, Otros similares.<br>(Mínimo 02 horas semanales)
                     </td>
-                    <td>
-                    </td>
-                    <td colspan="5">
+                    <td colspan="4">
                         @foreach($actividad_semestre->producciones as $produccion)
                             -  {{$produccion}} <br>
                         @endforeach
@@ -249,27 +239,27 @@
                     </td>
                 </tr>
                 <tr>
-                    <td colspan="3"><b>11. Capacitación</b><br>(Mínimo 01 hora semanal)
+                    <td colspan="4"><b>11. Capacitación</b><br>(Mínimo 01 hora semanal)
                     </td>
-                    <td colspan="5"></td>
+                    <td colspan="4"></td>
                     <td class="text-center mar-no pad-no">
                         {{$actividad_semestre->horas->horas_capacitacion}}
                     </td>
                 </tr>
                 <tr>
-                    <td colspan="3"><b>12. Registro de información digital</b><br>(Mínimo 02 horas semanales /
+                    <td colspan="4"><b>12. Registro de información digital</b><br>(Mínimo 02 horas semanales /
                         materia)
                     </td>
-                    <td colspan="5">{{isset($actividad_semestre->registro)?$actividad_semestre->registro:''}}</td>
+                    <td colspan="4">{{isset($actividad_semestre->registro)?$actividad_semestre->registro:''}}</td>
                     <td class="text-center mar-no pad-no">
                         {{$actividad_semestre->horas->horas_registro_digital}}
                     </td>
                 </tr>
                 <tr>
-                    <td colspan="3"><b>13. Elaboración de material digital</b><br>(Mínimo 02 horas semanales /
+                    <td colspan="4"><b>13. Elaboración de material digital</b><br>(Mínimo 02 horas semanales /
                         materia)
                     </td>
-                    <td colspan="5">{{isset($actividad_semestre->elaboracion)?$actividad_semestre->elaboracion:''}}</td>
+                    <td colspan="4">{{isset($actividad_semestre->elaboracion)?$actividad_semestre->elaboracion:''}}</td>
                     <td class="text-center mar-no pad-no">
                         {{$actividad_semestre->horas->horas_elaboracion_digital}}
                     </td>
@@ -283,7 +273,6 @@
                 </tr>
             </table>
         </div>
-        <hr>
         <div class="row">
             <div class="col-md-12">
                {{-- <b>Declaro bajo juramento que la información consignada en este documento es veraz.</b>--}}
@@ -326,6 +315,10 @@
 
         tr {
             page-break-inside: avoid !important;
+        }
+
+        td  {
+            padding: 2px !important;
         }
     </style>
 @endsection

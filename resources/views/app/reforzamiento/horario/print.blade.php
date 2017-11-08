@@ -164,7 +164,7 @@
                         <td>15:00 - 16:00</td>
                         <td>QUÍMICA I <br> Paul Salvador</td>
                         <td></td>
-                        <td></td>
+                        <td>QUÍMICA ORGÁNICA <br> Flormila Vicuña Perez</td>
                         <td></td>
                         <td></td>
                         <td></td>
@@ -173,7 +173,7 @@
                         <td>16:00 - 17:00</td>
                         <td>QUÍMICA I <br> Paul Salvador</td>
                         <td></td>
-                        <td></td>
+                        <td>QUÍMICA ORGÁNICA <br> Flormila Vicuña Perez</td>
                         <td></td>
                         <td></td>
                         <td></td>
@@ -184,7 +184,7 @@
                         <td></td>
                         <td></td>
                         <td></td>
-                        <td></td>
+                        <td>QUÍMICA ORGÁNICA <br> Flormila Vicuña Perez</td>
                         <td></td>
                     </tr>
                     <tr>
@@ -193,7 +193,7 @@
                         <td></td>
                         <td></td>
                         <td></td>
-                        <td></td>
+                        <td>QUÍMICA ORGÁNICA <br> Flormila Vicuña Perez</td>
                         <td></td>
                     </tr>
                     <tr>
@@ -530,8 +530,8 @@
                         <td>MATEMÁTICA I <br> Elí Monzón Briceño</td>
                         <td>MATEMÁTICA I <br> Elí Monzón Briceño</td>
                         <td>QUÍMICA I <br> Paul Salvador</td>
-                        <td>MATEMÁTICA I <br> Elí Monzón Briceño</td>
-                        <td>FÍSICA II <br> Heber Chanducas Tantaleán</td>
+                            <td></td>                 
+                            <td>FÍSICA II <br> Heber Chanducas Tantaleán</td>
                         <td></td>
                     </tr>
                     <tr>
@@ -539,7 +539,7 @@
                         <td>MATEMÁTICA I <br> Elí Monzón Briceño</td>
                         <td>MATEMÁTICA I <br> Elí Monzón Briceño</td>
                         <td>QUÍMICA I <br> Paul Salvador</td>
-                        <td>MATEMÁTICA I <br> Elí Monzón Briceño</td>
+                        <td></td>
                         <td>FÍSICA II <br> Heber Chanducas Tantaleán</td>
                         <td></td>
                     </tr>
