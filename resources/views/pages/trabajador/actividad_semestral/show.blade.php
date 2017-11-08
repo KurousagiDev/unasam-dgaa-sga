@@ -285,7 +285,7 @@
             </div>
         </div>
         <hr>
-        <div class="row" style="padding-top: 80px">
+        <div class="row" style="padding-top: 60px">
             <div class="col-md-4 pull-left text-center">
                 ____________________________________________
                 <br>
