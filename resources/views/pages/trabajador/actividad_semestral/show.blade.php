@@ -86,9 +86,9 @@
             <table class="table table-condensed table-bordered" style="font-size: 10px">
                 <tbody>
                 <tr>
-                    <th colspan="9">1. Carga académica <span
-                                class="text-right pull-right">AÑO Y SEMESTRE ACADEMICO: {{config('settings')->semestre}}</span>
+                    <th colspan="3">1. Carga académica
                     </th>
+                    <th colspan="6" class="text-right">AÑO Y SEMESTRE ACADEMICO: {{config('settings')->semestre}}</th>
                 </tr>
                 <tr>
                     <th colspan="2" width="35%">Cursos asignados</th>
