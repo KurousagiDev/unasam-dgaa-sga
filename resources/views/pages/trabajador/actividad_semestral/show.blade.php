@@ -41,7 +41,7 @@
     <div class="col-xs-12">
         <h4>I. Datos actualizados del docente</h4>
         <div class="row">
-            <table class="table table-condensed table-bordered">
+            <table class="table table-condensed table-bordered" style="font-size: 11px">
                 <tbody>
                 <tr>
                     <th>Apellidos y Nombres Completos</th>
@@ -83,7 +83,7 @@
         <h4 class="mar-no">II. Distribución horaria semanal</h4>
 
         <div class="row">
-            <table class="table table-condensed table-bordered">
+            <table class="table table-condensed table-bordered" style="font-size: 11px">
                 <tbody>
                 <tr>
                     <th colspan="9">1. Carga académica <span
@@ -318,7 +318,7 @@
         }
 
         td  {
-            padding: 2px !important;
+            padding: 3px !important;
         }
     </style>
 @endsection
