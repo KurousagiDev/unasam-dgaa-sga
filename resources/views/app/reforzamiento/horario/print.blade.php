@@ -336,18 +336,18 @@
                     <tr>
                         <td>14:00 - 15:00</td>
                         <td></td>
-                        <td>MATEMÁTICA BÁSICA <br> Andrea Rosario Pari Soto</td>
+                        <td>MATEMÁTICA I <br> Andrea Rosario Pari Soto</td>
                         <td></td>
-                        <td>MATEMÁTICA BÁSICA <br> Andrea Rosario Pari Soto</td>
+                        <td>MATEMÁTICA I <br> Andrea Rosario Pari Soto</td>
                         <td></td>
                         <td></td>
                     </tr>
                     <tr>
                         <td>15:00 - 16:00</td>
                         <td></td>
-                        <td>MATEMÁTICA BÁSICA <br> Andrea Rosario Pari Soto</td>
+                        <td>MATEMÁTICA I <br> Andrea Rosario Pari Soto</td>
                         <td></td>
-                        <td>MATEMÁTICA BÁSICA <br> Andrea Rosario Pari Soto</td>
+                        <td>MATEMÁTICA I <br> Andrea Rosario Pari Soto</td>
                         <td>QUÍMICA I <br> Paul Salvador</td>
                         <td></td>
                     </tr>
