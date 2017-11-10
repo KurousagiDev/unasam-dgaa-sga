@@ -101,7 +101,7 @@ class ReporteDirectorEscuelaController extends Controller
         $index = 0;
 
         $alumnos->map(function ($alumno) use ($semestre, $incluir_docentes) {
-            $rendimiento = Rendimiento::where('alumno', $alumno->alumno)->where('semestre', '2017-1')
+            $rendimiento = Rendimiento::where('alumno', $alumno->alumno)->where('semestre', '2017-2')
                 ->where('curso', $alumno->codigo_curso)->first();
 
             if ($incluir_docentes) {
