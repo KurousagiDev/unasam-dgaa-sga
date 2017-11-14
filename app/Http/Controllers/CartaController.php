@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Alumno;
 use App\Fundado;
 use Illuminate\Http\Request;
 
@@ -41,6 +42,9 @@ class CartaController extends Controller
             'fecha_compromiso' => 'required'
         ]);
         Fundado::create($request->all());
+        Alumno::findOrFail($request->get('alumno_id'))->update([
+            'pago' => 1
+        ]);
     }
 
     /**
