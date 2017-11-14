@@ -86,7 +86,7 @@
                 @endforeach
                 </tbody>
                 <tfoot>
-                @if($alumno->pago)
+                @if(!$alumno->pago)
                     <tr>
                         <td colspan="8">PROFORMA DE MATRICULA</td>
                     </tr>

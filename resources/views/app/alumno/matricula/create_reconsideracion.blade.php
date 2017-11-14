@@ -178,13 +178,19 @@
                 </div>
                 <div class="panel-body">
                     @if (guard()=='admin')
+                        <button class="btn btn-danger btn-labeled fa fa-remove hidden-print" v-if="validado"
+                                v-on:click="verificar()">
+                            Quitar verificación
+                        </button>
+                        <hr v-if="validado">
+
                         <h4>Carta de compromiso</h4>
                         <h5>Fecha de firma de carta</h5>
                         <div class="form-group">
                             <input type="date" v-model="fecha_compromiso" style="line-height: 1"
                                    class="form-control">
                         </div>
-                        <button class="btn btn-primary btn-labeled fa fa-save hidden-print"
+                        <button class="btn btn-primary btn-labeled fa fa-save hidden-print" v-if="!validado"
                                 v-on:click="guardarCarta()">
                             Guardar carta y validar matrícula
                         </button>
