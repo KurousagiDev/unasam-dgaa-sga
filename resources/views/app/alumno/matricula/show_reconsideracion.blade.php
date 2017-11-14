@@ -17,7 +17,7 @@
         <hr>
         <div class="row">
             <div class="col-xs-8">
-                <h2>Ficha de Matricula
+                <h2>{{$alumno->pago?'Ficha de Matricula':'Vista previa de Matrícula'}}
                     <small>{{$semestre->Semestre}}</small>
                 </h2>
             </div>
@@ -46,7 +46,7 @@
                 <p><strong>Currícula: </strong>{{$alumno->Curricula}}</p>
             </div>
             <div class="col-xs-4 text-right">
-                <p><strong>Fecha de matrícula: </strong>{{$matricula->fecha_creacion}}
+                <p><strong>Fecha {{$alumno->pago?' de matrícula':''}}: </strong>{{$matricula->fecha_creacion}}
                     <br> {{$matricula->usuario_creacion}}</p>
             </div>
         </div>
@@ -86,6 +86,11 @@
                 @endforeach
                 </tbody>
                 <tfoot>
+                @if($alumno->pago)
+                    <tr>
+                        <td colspan="8">PROFORMA DE MATRICULA</td>
+                    </tr>
+                @endif
                 <tr>
                     <td colspan="4"></td>
                     <td class="text-bold">Créditos:</td>
