@@ -219,7 +219,7 @@ class SilaboController extends Controller
         });
     }
 
-    public function export(Semestre $semestre)
+    public function export(Semestre $semestre, Request $request)
     {
 
         $storage = Storage::disk('silabos');
@@ -230,7 +230,13 @@ class SilaboController extends Controller
 
         $departamentos = user()->departamentos;
 
-        $cursos = Curso::programados($semestre)->whereIn('DepartamentoAcademico', $departamentos->pluck('id')->toArray())->get();
+        if ($request->has('escuela')) {
+            $cursos = Curso::programados($semestre)->where('escuela_id', $request->get('escuela'))->get();
+        }else {
+            $cursos = Curso::programados($semestre)->whereIn('DepartamentoAcademico', $departamentos->pluck('id')->toArray())->get();
+        }
+
+
 
         foreach ($cursos as $curso) {
             $silabo = Silabo::where([
@@ -253,7 +259,7 @@ class SilaboController extends Controller
 
 
         $files = glob('res/silabos/new/');
-$name='res/silabos/new/silabos'.rand(1,100).'.zip';
+        $name = 'res/silabos/new/silabos' . rand(1, 100) . '.zip';
         Zipper::make($name)->add($files)->close();
         sleep(2);
         return redirect($name);
