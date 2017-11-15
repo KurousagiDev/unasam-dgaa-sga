@@ -237,5 +237,8 @@ class Trabajador extends Authenticatable
     public function esConsultas()
     {
         return false;
+    }public function esDirectorEscuela()
+    {
+        return false;
     }
 }
