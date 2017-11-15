@@ -231,11 +231,10 @@ class SilaboController extends Controller
         $departamentos = user()->departamentos;
 
         if ($request->has('escuela')) {
-            $cursos = Curso::programados($semestre)->where('Curso.Escuela', $request->get('escuela'))->whereIn('Curso.Ciclo', ['I','II','III','IV','V'])->get();
-        }else {
+            $cursos = Curso::programados($semestre)->where('Curso.Escuela', $request->get('escuela'))->whereIn('Curso.Ciclo', ['I', 'II', 'III', 'IV', 'V'])->get();
+        } else {
             $cursos = Curso::programados($semestre)->whereIn('DepartamentoAcademico', $departamentos->pluck('id')->toArray())->get();
         }
-
 
 
         foreach ($cursos as $curso) {
@@ -246,7 +245,11 @@ class SilaboController extends Controller
                 'seccion' => $curso->seccion,
                 'semestre' => $curso->semestre
             ])->first();
-            $departamento = $curso->departamento ? $curso->departamento->nombre : 'Sin departamento';
+            if ($request->has('escuela')) {
+                $departamento = $curso->departamento ? $curso->ciclo : 'Sin departamento';
+            } else {
+                $departamento = $curso->departamento ? $curso->departamento->nombre : 'Sin departamento';
+            }
             try {
                 if ($silabo) {
                     $storage->copy($silabo->slug . '.pdf', 'new/' . $departamento . '/' . $silabo->slug . '.pdf');
