@@ -246,7 +246,7 @@ class SilaboController extends Controller
                 'semestre' => $curso->semestre
             ])->first();
             if ($request->has('escuela')) {
-                $departamento = $curso->departamento ? $curso->ciclo : 'Sin departamento';
+                $departamento = $curso->departamento ? trim($curso->ciclo) : 'Sin departamento';
             } else {
                 $departamento = $curso->departamento ? $curso->departamento->nombre : 'Sin departamento';
             }
