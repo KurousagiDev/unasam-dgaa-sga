@@ -27,7 +27,7 @@ class ReporteEscuelaController extends Controller
             array_map(function ($alumno) {
                 $alumno->nombres = utf8_encode($alumno->nombres);
                 $alumno->curso = utf8_encode($alumno->curso);
-                $alumno->esta_matriculado = !Rendimiento::where('alumno', $alumno->alumno)->where('semestre', '2016-2')
+                $alumno->esta_matriculado = !Rendimiento::where('alumno', $alumno->alumno)->where('semestre', '2017-2')
                     ->where('curso', $alumno->codigo_curso)->get()->isEmpty();
                 return $alumno;
             }, $alumnos);
