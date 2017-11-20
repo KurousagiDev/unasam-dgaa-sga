@@ -109,8 +109,8 @@
                                                     @if(guard()=='admin')
                                                         <button v-if="curso.estoyMatriculado == 1"
                                                                 @click.prevent="quitarMatricula(curso)"
-                                                                @if(guard()=='alumno')
-                                                                :disabled="!curso.modificable"
+                                                                @if(!user()->administrador())
+                                                                disabled
                                                                 @endif
                                                                 class="btn btn-danger btn-xs">
                                                             Quitar
@@ -190,23 +190,32 @@
                             <input type="date" v-model="fecha_compromiso" style="line-height: 1"
                                    class="form-control">
                         </div>
-                        <button class="btn btn-primary btn-labeled fa fa-save hidden-print" v-if="!validado"
-                                v-on:click="guardarCarta()">
-                            Guardar carta y validar matrícula
-                        </button>
-                        <hr>
-                        <button class="btn btn-hover-danger btn-labeled fa fa-trash hidden-print"
-                                v-on:click="eliminarCarta()">
-                            Eliminar carta
-                        </button>
-                        <hr>
-                        <br>
-                        <hr>
+                        <div class="col-md-6">
+                            <button class="btn btn-primary btn-labeled fa fa-save hidden-print" v-if="!validado"
+                                    v-on:click="guardarCarta()">
+                                Guardar carta
+                            </button>
+                        </div>
+                        <div class="col-md-6">
+                            <button class="btn btn-hover-danger btn-labeled fa fa-trash hidden-print"
+                                    v-on:click="eliminarCarta()">
+                                Eliminar carta
+                            </button>
+                        </div>
+                        <hr>{{--}}
+                        <h4>Postergación de matrícula</h4>
+                        <h5>Retiro de curso</h5>
+                        <input type="radio" class="labelauty" data-labelauty="Retiro de curso|Postergación de matrícula"
+                        v-model="tipo_retiro">
+                        <h5>Postergacion de solicitud de matrícula</h5>
+                        <input type="date" v-model="fecha_compromiso_retiro" style="line-height: 1"
+                               class="form-control">
+                        <hr>--}}
                         <h4>Boletas</h4>
                         <div class="form-group">
                             <label for="boleta_matricula" class="control-label">Boleta de matrícula:</label>
                             <table class="table table-condensed table-bordered">
-                                <thead>
+                                   <thead>
                                 <tr>
                                     <th>Número</th>
                                     <th>Monto</th>
