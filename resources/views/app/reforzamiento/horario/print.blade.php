@@ -302,7 +302,7 @@
                         <td>ESTADÍSTICA <br>Walter Varela Rojas</td>
                         <td></td>
                         <td></td>
-                        <td>ESTADÍSTICA I <br> Jorge Llanos Tiznado</td>
+                        <td></td>
                         <td>ESTADÍSTICA <br>Walter Varela Rojas</td>
                         <td></td>
                     </tr>
@@ -311,7 +311,7 @@
                         <td></td>
                         <td></td>
                         <td></td>
-                        <td>ESTADÍSTICA I <br> Jorge Llanos Tiznado</td>
+                        <td></td>
                         <td></td>
                         <td></td>
                     </tr>
@@ -346,18 +346,18 @@
                         <td>15:00 - 16:00</td>
                         <td></td>
                         <td>MATEMÁTICA I <br> Andrea Rosario Pari Soto</td>
-                        <td></td>
-                        <td>MATEMÁTICA I <br> Andrea Rosario Pari Soto</td>
                         <td>QUÍMICA I <br> Paul Salvador</td>
+                        <td>MATEMÁTICA I <br> Andrea Rosario Pari Soto</td>
+                        <td></td>
                         <td></td>
                     </tr>
                     <tr>
                         <td>16:00 - 17:00</td>
                         <td>MATEMÁTICA BÁSICA <br> Andrea Luisa Pari Soto</td>
                         <td>MATEMÁTICA BÁSICA <br> Andrea Luisa Pari Soto</td>
-                        <td></td>
-                        <td>FÍSICA I <br> Wilson Camacho Mamani</td>
                         <td>QUÍMICA I <br> Paul Salvador</td>
+                        <td></td>
+                        <td></td>
                         <td></td>
                     </tr>
                     <tr>
@@ -374,7 +374,7 @@
                         <td></td>
                         <td></td>
                         <td></td>
-                        <td></td>
+                        <td>FÍSICA I <br> Wilson Camacho Mamani</td>
                         <td></td>
                         <td></td>
                     </tr>
@@ -521,7 +521,7 @@
                         <td></td>
                         <td></td>
                         <td></td>
-                        <td></td>
+                        <td>ESTADÍSTICA I <br> Jorge Llanos Tiznado</td>
                         <td></td>
                         <td></td>
                     </tr>
@@ -530,8 +530,8 @@
                         <td>MATEMÁTICA I <br> Elí Monzón Briceño</td>
                         <td>MATEMÁTICA I <br> Elí Monzón Briceño</td>
                         <td>QUÍMICA I <br> Paul Salvador</td>
-                            <td></td>                 
-                            <td>FÍSICA II <br> Heber Chanducas Tantaleán</td>
+                        <td>ESTADÍSTICA I <br> Jorge Llanos Tiznado</td>
+                        <td>FÍSICA II <br> Heber Chanducas Tantaleán</td>
                         <td></td>
                     </tr>
                     <tr>
