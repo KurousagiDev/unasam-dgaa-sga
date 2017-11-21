@@ -1,3 +1,4 @@
+
 @extends('layout.principal')
 @section('pagetitle', 'Silabo')
 
@@ -68,7 +69,7 @@
                     </div>
                     <div class="row">
                         <object v-if="curso.silabo" id="silabo-container"
-                                :data="'/res/silabos/' + curso.silabo.nombre + '.pdf'"
+                                :data="'/res/silabos/' + curso.silabo.nombre + '.pdf?v={{random_int(1,1000)}}'"
                                 type="application/pdf"
                                 width="100%"
                                 height="600px">
