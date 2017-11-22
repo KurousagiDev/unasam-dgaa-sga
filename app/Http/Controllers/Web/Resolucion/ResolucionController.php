@@ -2,7 +2,10 @@
 
 namespace App\Http\Controllers\Web\Resolucion;
 
+use App\Alumno;
 use App\Models\Maestros\Semestre;
+use App\Rendimiento;
+use App\RendimientoEliminado;
 use App\Resolucion;
 use App\Traits\AsignaVariables;
 use Illuminate\Http\Request;
@@ -60,14 +63,16 @@ class ResolucionController extends Controller
             }
             if ($datos['motivo'] == 'retiro') {
                 Alumno::whereIn('alumno', $datos['alumno'])->update(['Activo' => false, 'Observaciones' => 'Retiro ' . $datos['semestre']]);
+                $rendimientos = Rendimiento::whereIn('alumno', $datos['alumno'])->where('Semestre', $datos['semestre'])->get();
+
                 $rendimientos->each(function ($rendimiento) {
-                    $rendimiento_audit = $rendimiento->toArray();
-                    unset($rendimiento_audit['Rendimiento']);
-                    $rendimiento_audit['razon_eliminacion'] = utf8_decode('Eliminado por retiro de matrícula');
-                    $rendimiento_audit['usuario'] = user()->getName();
-                    $rendimiento_audit['fecha_eliminacion'] = Carbon::now()->toDateTimeString();
-                    RendimientoEliminado::create($rendimiento_audit);
-                });
+                        $rendimiento_audit = $rendimiento->toArray();
+                        unset($rendimiento_audit['Rendimiento']);
+                        $rendimiento_audit['razon_eliminacion'] = utf8_decode('Eliminado por retiro de matrícula');
+                        $rendimiento_audit['usuario'] = user()->getName();
+                        $rendimiento_audit['fecha_eliminacion'] = Carbon::now()->toDateTimeString();
+                        RendimientoEliminado::create($rendimiento_audit);
+                    });
                 $rendimientos->delete();
 
             }
