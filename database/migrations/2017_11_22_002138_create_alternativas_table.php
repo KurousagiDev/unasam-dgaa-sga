@@ -15,6 +15,7 @@ class CreateAlternativasTable extends Migration
         Schema::create('alternativas', function (Blueprint $table) {
             $table->increments('id');
             $table->integer('pregunta_id');
+            $table->string('letra');
             $table->string('descripcion');
             $table->boolean('correcta');
             $table->integer('valor')->default(1);
