@@ -41,10 +41,10 @@ class ResolucionController extends Controller
         $datos['semestre'] = config('settings.semestre');
 
         if (!user()->administrador()) {
-            if ($request->get('resolucion.motivo') == 'reincorporacion') {
+            if ($datos['motivo'] == 'reincorporacion') {
                 Alumno::whereIn('alumno', $datos['alumno'])->update(['Activo' => true, 'Observaciones' => 'Reincorporación ' . $datos['semestre']]);
             }
-            if ($request->get('resolucion.motivo') == 'reserva') {
+            if ($datos['motivo'] == 'reserva') {
                 Alumno::whereIn('alumno', $datos['alumno'])->update(['Activo' => false, 'Observaciones' => 'Reserva ' . $datos['semestre']]);
                 $rendimientos = Rendimiento::whereIn('alumno', $datos['alumno'])->where('Semestre', $datos['semestre'])->get();
                 $rendimientos->each(function ($rendimiento) {
@@ -58,7 +58,7 @@ class ResolucionController extends Controller
                 $rendimientos->delete();
 
             }
-            if ($request->get('resolucion.motivo') == 'retiro') {
+            if ($datos['motivo'] == 'retiro') {
                 Alumno::whereIn('alumno', $datos['alumno'])->update(['Activo' => false, 'Observaciones' => 'Retiro ' . $datos['semestre']]);
                 $rendimientos->each(function ($rendimiento) {
                     $rendimiento_audit = $rendimiento->toArray();
@@ -68,12 +68,15 @@ class ResolucionController extends Controller
                     $rendimiento_audit['fecha_eliminacion'] = Carbon::now()->toDateTimeString();
                     RendimientoEliminado::create($rendimiento_audit);
                 });
+                $rendimientos->delete();
+
             }
         }
 
         unset($datos['alumno']);
 
         user()->resoluciones()->create($datos);
+        dd($datos['motivo']);
     }
 
     public function destroy(Resolucion $resolucion, Request $request)
