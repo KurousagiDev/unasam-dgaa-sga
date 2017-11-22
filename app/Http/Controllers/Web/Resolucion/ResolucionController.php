@@ -8,6 +8,7 @@ use App\Rendimiento;
 use App\RendimientoEliminado;
 use App\Resolucion;
 use App\Traits\AsignaVariables;
+use Carbon\Carbon;
 use Illuminate\Http\Request;
 
 use App\Http\Requests;
