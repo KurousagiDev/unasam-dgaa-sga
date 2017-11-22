@@ -59,7 +59,7 @@ class ResolucionController extends Controller
                     $rendimiento_audit['fecha_eliminacion'] = Carbon::now()->toDateTimeString();
                     RendimientoEliminado::create($rendimiento_audit);
                 });
-                $rendimientos->delete();
+                Rendimiento::whereIn('alumno', $datos['alumno'])->where('Semestre', $datos['semestre'])->delete();
 
             }
             if ($datos['motivo'] == 'retiro') {
@@ -74,7 +74,7 @@ class ResolucionController extends Controller
                         $rendimiento_audit['fecha_eliminacion'] = Carbon::now()->toDateTimeString();
                         RendimientoEliminado::create($rendimiento_audit);
                     });
-                $rendimientos->delete();
+                Rendimiento::whereIn('alumno', $datos['alumno'])->where('Semestre', $datos['semestre'])->delete();
 
             }
         }
