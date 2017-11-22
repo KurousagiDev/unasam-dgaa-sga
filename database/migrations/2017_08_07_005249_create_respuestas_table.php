@@ -3,7 +3,7 @@
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 
-class CreateRespuestasTable extends Migration
+class CreateRespuestasGeneralTable extends Migration
 {
     /**
      * Run the migrations.
