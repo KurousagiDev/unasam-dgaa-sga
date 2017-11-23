@@ -38,6 +38,7 @@
                                 @endif
                             </div>
                             <div class="col-md-6">
+                                <input type="hidden" name="pregunta_id" value={{$numero_pregunta}}>
                                 <button type="submit" class="btn btn-bordered-primary btn-hover-primary pull-right">
                                     Guardar mi respuesta
                                 </button>
