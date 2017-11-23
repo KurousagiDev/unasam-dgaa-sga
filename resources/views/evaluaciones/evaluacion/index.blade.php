@@ -16,6 +16,7 @@
                         <ul class="list-unstyled text-center pad-top mar-no row">
                             <li class="col-xs-6">
                                 <span class="text-lg text-semibold">{{$evaluacion->preguntas()->count()}}</span>
+
                                 <p class="text-sm mar-no">Preguntas</p>
                             </li>
                             <li class="col-xs-6">
@@ -25,10 +26,15 @@
                             </li>
                         </ul>
                     </div>
-                    <div class="list-group bg-trans pad-btm">
-                        <a class="list-group-item" href="#"><i class="ti-pencil-alt pull-right"></i> Modificar evaluación</a>
-                        <a class="list-group-item" href="#"><i class="ti-ruler-pencil pull-right"></i> Modificar preguntas</a>
+                    <div class="list-group">
+                        <a class="list-group-item" href="#"><i class="ti-pencil-alt pull-right"></i> Modificar
+                            evaluación</a>
+                        <a class="list-group-item" href="#"><i class="ti-ruler-pencil pull-right"></i> Modificar
+                            preguntas</a>
                         <a class="list-group-item" href="#"><i class="ti-search pull-right"></i> Ver resultados</a>
+                        <a class="list-group-item list-group-item-primary"
+                           href="{{route('evaluaciones.progreso.create', ['evaluacion' => $evaluacion->id])}}"><i
+                                    class="ti-check pull-right"></i> Comenzar evaluación</a>
                     </div>
                 </div>
                 <!--===================================================-->

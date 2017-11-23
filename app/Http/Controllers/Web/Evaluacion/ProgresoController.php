@@ -106,15 +106,16 @@ class ProgresoController extends Controller
         $preguntas_pendientes = collect(json_decode($progreso->preguntas_pendientes));
         $siguiente_pregunta = $request->has('pregunta') ? $request->get('pregunta') : 0;
         $pregunta = $preguntas_pendientes->get($siguiente_pregunta);
-        $numero_pregunta = $preguntas_pendientes->search($pregunta) ? $preguntas_pendientes->search($pregunta) : -1;
+        $numero_pregunta = $preguntas_pendientes->search($pregunta) ? $preguntas_pendientes->search($pregunta) : 0;
 
-        if($numero_pregunta==-1){
-            dd('Fin');
+        if (!$pregunta) {
+            return view('evaluaciones.progreso.finalizar', compact('progreso'));
         }
+
         $pregunta = Pregunta::findOrFail($pregunta);
 
         $respuesta = $progreso->respuestas()->where('pregunta_id', $pregunta->id)->first();
-        $respuesta = $respuesta?$respuesta->alternativa_id:'Sin alternativa disponible';
+        $respuesta = $respuesta ? $respuesta->alternativa_id : 'Sin alternativa disponible';
 
         return view('evaluaciones.progreso.edit', compact('pregunta', 'progreso', 'preguntas_pendientes', 'numero_pregunta', 'respuesta'));
     }
@@ -132,6 +133,12 @@ class ProgresoController extends Controller
             'alternativa_id' => 'required',
             'pregunta_id' => 'required'
         ]);
+
+        if ($request->has('finalizar_evaluacion')) {
+            $progreso->update($request->all());
+            return redirect(route('evaluaciones.progreso.index'));
+        }
+
         $preguntas_pendientes = collect(json_decode($progreso->preguntas_pendientes));
         $pregunta = Pregunta::findOrFail($preguntas_pendientes->get($request->get('pregunta_id')));
         $data = $request->all();
