@@ -12,12 +12,11 @@ class CreateRespuestasTable extends Migration
      */
     public function up()
     {
-        Schema::create('respuestas', function (Blueprint $table) {
+        Schema::connection('sqlsrv')->create('evaluaciones.respuestas', function (Blueprint $table) {
             $table->increments('id');
-            $table->string('usuario_id');
-            $table->string('usuario_type');
-            $table->integer('pregunta_id');
-            $table->integer('alternativa_id');
+            $table->integer('progreso_id')->unsigned();
+            $table->integer('pregunta_id')->unsigned();
+            $table->integer('alternativa_id')->unsigned();
             $table->timestamps();
             $table->softDeletes();
         });
@@ -30,6 +29,6 @@ class CreateRespuestasTable extends Migration
      */
     public function down()
     {
-        Schema::drop('respuestas');
+        Schema::connection('sqlsrv')->drop('evaluaciones.respuestas');
     }
 }

@@ -3,8 +3,15 @@
 namespace App\Models\Evaluacion;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Respuesta extends Model
 {
-    //
+    use SoftDeletes;
+    protected $table = 'evaluaciones.respuestas';
+    protected $connection = 'sqlsrv';
+
+    protected $fillable = [
+        'progreso_id', 'alternativa_id', 'pregunta_id'
+    ];
 }

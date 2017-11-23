@@ -62,3 +62,8 @@ Route::group(['middleware' => ['web']], function () {
     Route::get('provincia/{departamento}', 'UbigeoController@provincia');
     Route::get('distrito/{provincia}', 'UbigeoController@distrito');
 });
+
+Route::group(['prefix' => 'evaluaciones','middleware' => ['auth:admin,docente,alumno']], function () {
+    Route::resource('evaluacion', 'Web\Evaluacion\EvaluacionController');
+    Route::resource('progreso', 'Web\Evaluacion\ProgresoController');
+});

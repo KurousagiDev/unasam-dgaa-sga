@@ -12,10 +12,11 @@ class CreatePreguntasTable extends Migration
      */
     public function up()
     {
-        Schema::create('preguntas', function (Blueprint $table) {
+        Schema::connection('sqlsrv')->create('evaluaciones.preguntas', function (Blueprint $table) {
             $table->increments('id');
+            $table->integer('evaluacion_id')->unsigned();
             $table->integer('numero')->unsigned();
-            $table->string('descripcion');
+            $table->text('descripcion');
             $table->float('valor', 8, 2);
             $table->integer('respuestas');
             $table->string('tipo')->default('multiple');
@@ -31,6 +32,6 @@ class CreatePreguntasTable extends Migration
      */
     public function down()
     {
-        Schema::drop('preguntas');
+        Schema::connection('sqlsrv')->drop('evaluaciones.preguntas');
     }
 }

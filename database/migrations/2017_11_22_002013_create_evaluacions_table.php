@@ -12,11 +12,12 @@ class CreateEvaluacionsTable extends Migration
      */
     public function up()
     {
-        Schema::create('evaluacions', function (Blueprint $table) {
+        Schema::connection('sqlsrv')->create('evaluaciones.evaluaciones', function (Blueprint $table) {
             $table->increments('id');
             $table->string('titulo');
-            $table->string('descripcion')->nullable();
+            $table->text('descripcion')->nullable();
             $table->string('semestre');
+            $table->string('dirigido_a');
             $table->string('motivo')->nullable();
             $table->timestamps();
             $table->softDeletes();
@@ -30,6 +31,6 @@ class CreateEvaluacionsTable extends Migration
      */
     public function down()
     {
-        Schema::drop('evaluacions');
+        Schema::connection('sqlsrv')->drop('evaluaciones.evaluaciones');
     }
 }

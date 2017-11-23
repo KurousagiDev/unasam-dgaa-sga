@@ -12,9 +12,9 @@ class CreateAlternativasTable extends Migration
      */
     public function up()
     {
-        Schema::create('alternativas', function (Blueprint $table) {
+        Schema::connection('sqlsrv')->create('evaluaciones.alternativas', function (Blueprint $table) {
             $table->increments('id');
-            $table->integer('pregunta_id');
+            $table->integer('pregunta_id')->unsigned();
             $table->string('letra');
             $table->string('descripcion');
             $table->boolean('correcta');
@@ -31,6 +31,6 @@ class CreateAlternativasTable extends Migration
      */
     public function down()
     {
-        Schema::drop('alternativas');
+        Schema::connection('sqlsrv')->drop('evaluaciones.alternativas');
     }
 }
