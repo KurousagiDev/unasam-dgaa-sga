@@ -23,7 +23,7 @@
                             @foreach($pregunta->alternativas->shuffle() as $key=>$alternativa)
                                 <input type="radio" class="labelauty" name="alternativa_id" value="{{$alternativa->id}}"
                                        required {{$respuesta==$alternativa->id?'checked':''}}
-                                       data-labelauty="{{chr(64 + $key+1)}}) {{$alternativa->descripcion}}">
+                                       data-labelauty="{{chr(64 + $key+1)}}) {{utf8_encode($alternativa->descripcion)}}">
                             @endforeach
                         </div>
                     </div>
@@ -31,8 +31,6 @@
                         <div class="row">
                             {{csrf_field()}}
                             {{method_field('PUT')}}
-                            <input type="hidden" name="pregunta_id" value="{{$numero_pregunta}}">
-
                             <div class="col-md-6">
                                 @if($numero_pregunta>0)
                                     <a href="{{route('evaluaciones.progreso.edit', [$progreso, 'pregunta' => $numero_pregunta-1])}}"
