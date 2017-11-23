@@ -23,7 +23,7 @@
                             @foreach($pregunta->alternativas->shuffle() as $key=>$alternativa)
                                 <input type="radio" class="labelauty" name="alternativa_id" value="{{$alternativa->id}}"
                                        required {{$respuesta==$alternativa->id?'checked':''}}
-                                       data-labelauty="{{chr(64 + $key+1)}}) {{utf8_encode($alternativa->descripcion)}}">
+                                       data-labelauty="{{chr(64 + $key+1)}}) {{$alternativa->descripcion}}">
                             @endforeach
                         </div>
                     </div>
