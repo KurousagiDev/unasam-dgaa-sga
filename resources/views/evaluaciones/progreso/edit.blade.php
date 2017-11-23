@@ -34,13 +34,14 @@
                             <div class="col-md-6">
                                 @if($numero_pregunta>0)
                                     <a href="{{route('evaluaciones.progreso.edit', [$progreso, 'pregunta' => $numero_pregunta-1])}}"
-                                       class="btn btn-bordered-danger btn-hover-danger">Anterior</a>
+                                       class="btn btn-bordered-danger btn-hover-danger">
+                                        <i class="ti-arrow-left"></i> Anterior</a>
                                 @endif
                             </div>
                             <div class="col-md-6">
                                 <input type="hidden" name="pregunta_id" value={{$numero_pregunta}}>
                                 <button type="submit" class="btn btn-bordered-primary btn-hover-primary pull-right">
-                                    Guardar mi respuesta
+                                    <i class="ti-save"></i> Guardar mi respuesta
                                 </button>
                             </div>
 
