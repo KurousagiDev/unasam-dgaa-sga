@@ -91,6 +91,10 @@ Route::group(['middleware' => ['web', 'auth:admin'], 'prefix' => 'nivelacion'], 
     Route::resource('departamento.carga', 'Nivelacion\Departamentos\CargaController');
     Route::resource('boletas', 'Nivelacion\BoletaController');
 });
+Route::group(['prefix' => 'supervision', 'middleware' => ['web', 'auth:admin']], function () {
+    Route::resource('s06', 'Web\Supervision\S06Controller');
+});
+
 
 /**
  * Secretarios de facultad

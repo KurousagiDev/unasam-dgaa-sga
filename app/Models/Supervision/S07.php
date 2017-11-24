@@ -19,8 +19,9 @@ class S07 extends Model
         'asignaturas_supervisadas', 'asignaturas_programadas', 'integrados', 'dirigidos', 'user_id', 'user_type'
     ];
 
+
     public function respuestas()
     {
-        return $this->hasMany(Respuesta::class);
+        return $this->morphMany(Respuesta::class, 'formato');
     }
 }

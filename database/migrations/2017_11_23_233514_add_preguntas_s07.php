@@ -52,10 +52,12 @@ class AddPreguntasS07 extends Migration
         });
         Schema::connection('sqlsrv')->create('supervisiones.respuestas', function (Blueprint $table) {
             $table->increments('id');
-            $table->integer('s07_id')->unsigned();
+            $table->integer('formato_id')->unsigned();
+            $table->string('formato_type');
             $table->integer('pregunta_id')->unsigned();
             $table->integer('alternativa_id')->unsigned();
             $table->integer('cantidad')->unsigned();
+            $table->integer('memos_emitidos')->unsigned()->default(0);
             $table->timestamps();
             $table->softDeletes();
         });
@@ -69,7 +71,6 @@ class AddPreguntasS07 extends Migration
         Schema::connection('sqlsrv')->table('supervisiones.respuestas', function (Blueprint $table) {
             $table->foreign('pregunta_id', 'fk_pregunta_respuesta')->references('id')->on('supervisiones.preguntas');
             $table->foreign('alternativa_id', 'fk_alternativa_respuesta')->references('id')->on('supervisiones.alternativas');
-            $table->foreign('s07_id', 'fk_s07_respuesta')->references('id')->on('supervisiones.s07s');
         });
     }
 

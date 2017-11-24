@@ -12,6 +12,6 @@ class Respuesta extends Model
     protected $connection = 'sqlsrv';
 
     protected $fillable = [
-        's07_id', 'alternativa_id', 'pregunta_id', 'cantidad'
+        's07_id', 'alternativa_id', 'pregunta_id', 'cantidad','memos_emitidos'
     ];
 }

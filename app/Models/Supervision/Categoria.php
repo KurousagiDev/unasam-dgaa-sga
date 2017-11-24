@@ -13,4 +13,8 @@ class Categoria extends Model
     {
         return $this->hasMany(Pregunta::class);
     }
+    public function alternativas ()
+    {
+        return $this->hasManyThrough(Alternativa::class, Pregunta::class);
+    }
 }
