@@ -52,6 +52,13 @@ Route::group(['middleware' => ['web', 'director_escuela', 'encuesta']], function
 
 
 });
+/**
+ * Supervisión
+ */
+Route::group(['prefix' => 'supervision', 'middleware' => ['web', 'director_escuela']], function () {
+    Route::resource('s07', 'Web\Supervision\S07Controller');
+});
+
 Route::group(['middleware' => ['web', 'auth:admin,alumno']], function () {
     Route::resource('escuela.horario', 'Web\Escuela\HorarioController');
 });

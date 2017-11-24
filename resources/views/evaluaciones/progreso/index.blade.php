@@ -16,12 +16,10 @@
                         <ul class="list-unstyled text-center pad-top mar-no row">
                             <li class="col-xs-6">
                                 <span class="text-lg text-semibold">{{$progreso->evaluacion->preguntas()->count()}}</span>
-
                                 <p class="text-sm mar-no">Preguntas</p>
                             </li>
                             <li class="col-xs-6">
                                 <span class="text-lg text-semibold">{{$progreso->respuestas()->count()}}</span>
-
                                 <p class="text-sm mar-no">Respuestas</p>
                             </li>
                         </ul>

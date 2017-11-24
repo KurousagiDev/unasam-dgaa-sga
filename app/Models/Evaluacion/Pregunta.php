@@ -13,4 +13,9 @@ class Pregunta extends Model
     {
         return $this->hasMany(Alternativa::class);
     }
+
+    public function categoria ()
+    {
+        return $this->belongsTo(Categoria::class);
+    }
 }
