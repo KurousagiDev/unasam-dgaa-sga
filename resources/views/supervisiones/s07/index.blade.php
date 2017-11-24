@@ -39,26 +39,30 @@
                         <hr class="mar-ver">
                         <div class="row">
                             <div class="col-xs-4">
-                                <button class="btn btn-hover-info">
+                                <a class="btn btn-hover-info" href="{{route('supervision.s07.show', $supervision)}}">
                                     <i class="ti-agenda icon-2x" width="32" height="32"></i>
 
                                     <p class="text-sm text-semibold mar-no">Ver</p>
-                                </button>
+                                </a>
 
                             </div>
                             <div class="col-xs-4">
-                                <button class="btn btn-hover-info">
+                                <a class="btn btn-hover-info" href="{{route('supervision.s07.edit', $supervision)}}">
                                     <i class="ti-pencil-alt icon-2x" width="32" height="32"></i>
 
                                     <p class="text-sm mar-no">Modificar</p>
-                                </button>
+                                </a>
                             </div>
                             <div class="col-xs-4">
+                                <form action="{{route('supervision.s07.destroy', $supervision)}}" method="POST">
+                                    {{csrf_field()}}
+                                    {{method_field('DELETE')}}
                                 <button class="btn btn-hover-info">
                                     <i class="ti-trash icon-2x" width="32" height="32"></i>
 
                                     <p class="text-sm mar-no">Eliminar</p>
                                 </button>
+                                </form>
                             </div>
                         </div>
                     </div>

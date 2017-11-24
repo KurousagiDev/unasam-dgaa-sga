@@ -27,6 +27,7 @@ class CreateS07sTable extends Migration
             $table->date('fecha_inicio');
             $table->date('fecha_fin');
             $table->timestamps();
+            $table->softDeletes();
         });
     }
 

@@ -91,7 +91,7 @@
                         <h4>Contenido</h4>
 
                         <div class="row">
-                            @foreach($categorias as $categoria)
+                            @foreach($categorias as $key0=>$categoria)
                                 <table class="table table-bordered" style="font-size: 11px">
                                     <tbody>
                                     <tr>
@@ -102,12 +102,12 @@
                                     <tr>
                                         @foreach($categoria->preguntas->first()->alternativas as $key=>$alternativa)
                                             <td width="8%" class="pad-no">
-                                                <input type="hidden" name="respuestas[0][alternativa_id]"
+                                                <input type="hidden" name="respuestas[{{$key0}}{{$key}}0][alternativa_id]"
                                                        value="{{$alternativa->id}}">
-                                                <input type="hidden" name="respuestas[0][pregunta_id]"
+                                                <input type="hidden" name="respuestas[{{$key0}}{{$key}}0][pregunta_id]"
                                                        value="{{$categoria->preguntas->first()->id}}">
                                                 <input required type="number" class="form-control pad-no"
-                                                       name="respuestas[0][cantidad]" value="1"
+                                                       name="respuestas[{{$key0}}{{$key}}0][cantidad]" value="1"
                                                        width="45px" style="text-align: right;" step="1">
                                             </td>
                                             <td class="pad-hor">{{utf8_encode($alternativa->descripcion)}}</td>
@@ -122,12 +122,12 @@
                                             <tr>
                                                 @foreach($pregunta->alternativas as $key2=>$alternativa)
                                                     <td width="8%" class="pad-no">
-                                                        <input type="hidden" name="respuestas[{{($key+1)}}{{($key2+1)}}][alternativa_id]"
+                                                        <input type="hidden" name="respuestas[{{$key0+1}}{{($key+1)}}{{($key2+1)}}][alternativa_id]"
                                                                value="{{$alternativa->id}}">
-                                                        <input type="hidden" name="respuestas[{{($key+1)}}{{($key2+1)}}][pregunta_id]"
+                                                        <input type="hidden" name="respuestas[{{$key0+1}}{{($key+1)}}{{($key2+1)}}][pregunta_id]"
                                                                value="{{$pregunta->id}}">
                                                         <input required type="number" class="form-control pad-no"
-                                                               width="45px" name="respuestas[{{($key+1)}}{{($key2+1)}}][cantidad]"
+                                                               width="45px" name="respuestas[{{$key0+1}}{{($key+1)}}{{($key2+1)}}][cantidad]"
                                                                value="1"
                                                                style="text-align: right;" step="1">
                                                     </td>
@@ -180,7 +180,9 @@
             pad-top: 0;
             pad-bottom: 0;
         }
-
+        .control-label {
+            font-weight: bold;
+        }
         input::-webkit-outer-spin-button,
         input::-webkit-inner-spin-button {
             /* display: none; <- Crashes Chrome on hover */

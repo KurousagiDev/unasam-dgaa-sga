@@ -66,9 +66,14 @@ class S07Controller extends Controller
      * @param  int $id
      * @return \Illuminate\Http\Response
      */
-    public function show($id)
+    public function show(S07 $s07)
     {
-        //
+        $preguntas = Pregunta::where('formato_id', 1)->select('categoria_id')->distinct('categoria_id')->pluck('categoria_id');
+        $categorias = Categoria::whereIn('id', $preguntas->toArray())->with('preguntas', 'preguntas.alternativas')->get();
+
+        $respuestas = $s07->respuestas;
+        return view('supervisiones.s07.show', compact('categorias', 's07', 'respuestas'));
+
     }
 
     /**
@@ -77,9 +82,13 @@ class S07Controller extends Controller
      * @param  int $id
      * @return \Illuminate\Http\Response
      */
-    public function edit($id)
+    public function edit(S07 $s07)
     {
-        //
+        $preguntas = Pregunta::where('formato_id', 1)->select('categoria_id')->distinct('categoria_id')->pluck('categoria_id');
+        $categorias = Categoria::whereIn('id', $preguntas->toArray())->with('preguntas', 'preguntas.alternativas')->get();
+
+        $respuestas = $s07->respuestas;
+        return view('supervisiones.s07.edit', compact('categorias', 's07', 'respuestas'));
     }
 
     /**
@@ -89,9 +98,24 @@ class S07Controller extends Controller
      * @param  int $id
      * @return \Illuminate\Http\Response
      */
-    public function update(Request $request, $id)
+    public function update(Request $request, S07 $s07)
     {
-        //
+        $data = $request->all();
+        $data['user_id'] = user()->getId();
+        $data['user_type'] = get_class(user());
+        $data['asignaturas_programadas'] = 1400;
+        $data['semestre'] = config('settings.semestre');
+
+        $s07->respuestas()->delete();
+        $s07->delete();
+
+        $s07 = S07::create($data);
+
+        foreach ($request->get('respuestas') as $respuesta) {
+            $s07->respuestas()->create($respuesta);
+        }
+
+        return redirect(route('supervision.s07.show', $s07));
     }
 
     /**
@@ -100,8 +124,11 @@ class S07Controller extends Controller
      * @param  int $id
      * @return \Illuminate\Http\Response
      */
-    public function destroy($id)
+    public function destroy(S07 $s07)
     {
-        //
+        $s07->respuestas()->delete();
+        $s07->delete();
+        return redirect(route('supervision.s07.index'));
+
     }
 }
