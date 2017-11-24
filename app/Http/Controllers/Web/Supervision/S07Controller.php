@@ -19,7 +19,9 @@ class S07Controller extends Controller
      */
     public function index()
     {
-        //
+        $supervisiones = S07::where('user_id', user()->getId())->where('user_type', get_class(user()))->get();
+
+        return view('supervisiones.s07.index', compact('supervisiones'));
     }
 
     /**
@@ -43,9 +45,19 @@ class S07Controller extends Controller
      */
     public function store(Request $request)
     {
-        $s07 = S07::create($request->all());
+        $data = $request->all();
+        $data['user_id'] = user()->getId();
+        $data['user_type'] = get_class(user());
+        $data['asignaturas_programadas'] = 1400;
+        $data['semestre'] = config('settings.semestre');
 
-        $s07->respuestas()->insert($request->get('respuestas'));
+        $s07 = S07::create($data);
+
+        foreach ($request->get('respuestas') as $respuesta) {
+            $s07->respuestas()->create($respuesta);
+        }
+
+        return redirect(route('supervision.s07.index'));
     }
 
     /**

@@ -10,7 +10,8 @@ class S07 extends Model
     protected $connection = 'sqlsrv';
 
     protected $fillable = [
-        'numero', 'semana_lectiva', 'semana_supervision', 'fecha_inicio', 'fecha_fin', 'asignaturas_supervisadas', 'integrados', 'dirigidos'
+        'numero', 'semana_lectiva', 'semana_supervision', 'fecha_inicio', 'fecha_fin', 'semestre',
+        'asignaturas_supervisadas','asignaturas_programadas', 'integrados', 'dirigidos', 'user_id', 'user_type'
     ];
 
     public function respuestas()

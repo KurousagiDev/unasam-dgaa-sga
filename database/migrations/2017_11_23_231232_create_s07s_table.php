@@ -14,11 +14,15 @@ class CreateS07sTable extends Migration
     {
         Schema::connection('sqlsrv')->create('supervisiones.s07s', function (Blueprint $table) {
             $table->increments('id');
+            $table->string('user_id');
+            $table->string('user_type');
+            $table->string('semestre');
             $table->integer('numero');
             $table->integer('semana_lectiva');
             $table->integer('integrados');
             $table->integer('dirigidos');
             $table->integer('asignaturas_supervisadas');
+            $table->integer('asignaturas_programadas');
             $table->integer('semana_supervision');
             $table->date('fecha_inicio');
             $table->date('fecha_fin');
