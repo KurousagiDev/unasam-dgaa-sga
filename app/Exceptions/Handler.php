@@ -45,14 +45,14 @@ class Handler extends ExceptionHandler
      */
     public function render($request, Exception $e)
     {
-        /*
+
                 if ($request->wantsJson() || $request->ajax()){
                     return response([
                         'success' => false,
                         'message' => $e->getMessage()
                     ],404);
                 }
-        */
+
 
       //  if (config('app')['debug']) {
             return parent::render($request, $e);
