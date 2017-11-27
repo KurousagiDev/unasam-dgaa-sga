@@ -38,6 +38,7 @@ class RouteServiceProvider extends ServiceProvider
     public function map(Router $router)
     {
         $this->mapApiRoutes($router);
+        $this->mapAllRoutes($router);
         $this->mapWebRoutes($router);
 
         //
@@ -75,6 +76,14 @@ class RouteServiceProvider extends ServiceProvider
             'prefix' => 'api',
         ], function ($router) {
             require base_path('routes/api.php');
+        });
+    }
+    protected function mapAllRoutes(Router $router)
+    {
+        $router->group([
+            'namespace' => $this->namespace,
+        ], function ($router) {
+            require base_path('routes/all.php');
         });
     }
 }
