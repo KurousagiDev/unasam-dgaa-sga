@@ -16,7 +16,7 @@ class AsistenciaController extends Controller
         $tk = $request->get('tk');
         $sql = "";
 
-        $resultados = DB::connection('sqlsrv_cap')->select("select cod,est,dni,semestre,grupo,seccion,curso from App.students order by est")->get();
+        $resultados = DB::connection('sqlsrv_cap')->select("select cod,est,dni,semestre,grupo,seccion,curso from App.students order by est");
         $json = array();
 
         foreach ($resultados as $row) {
