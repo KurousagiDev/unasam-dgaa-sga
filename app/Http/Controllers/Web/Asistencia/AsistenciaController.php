@@ -14,14 +14,13 @@ class AsistenciaController extends Controller
     {
         $data = $request->get('p');
         $tk = $request->get('tk');
-        $sql = "select cod,est,dni from App.students where curso=? and Escuela='01'
-                and Semestre='2017-1' and curricula='05' and Grupo='1' and Seccion='1' order by est";
+        $sql = "";
 
-        $resultados = DB::connection('sqlsrv_cap')->select($sql, [$data])->get();
+        $resultados = DB::connection('sqlsrv_cap')->select("select cod,est,dni,semestre,grupo,seccion,curso from App.students order by est")->get();
         $json = array();
 
         foreach ($resultados as $row) {
-            DB::connection('sqlsrv_cap')->select('exec app.reg_asist ?,?,?', [$row->cod, $data, $tk]);
+            DB::connection('sqlsrv_cap')->select('exec app.reg_asist ?,?,?,?,?,?', [$row->cod, $row->curso,$tk,$row->semestre,$row->grupo,$row->seccion]);
             $json[] = $row;
         }
 
@@ -32,7 +31,7 @@ class AsistenciaController extends Controller
     public function course(Request $request)
     {
         $tk = $request->get('phone');
-        $sql = "select id,course_name,ciclo from App.courses where apart_acad='51' and app= ? and Semestre='2017-1'";
+        $sql = "select id,course_name,ciclo from App.courses where app= ?";
         $resultados = DB::connection('sqlsrv_cap')->select($sql, [$tk])->get();
 
         $json = array();
