@@ -43,4 +43,26 @@ class AsistenciaController extends Controller
         $json = array('course' => $json);
         echo json_encode($json, JSON_UNESCAPED_UNICODE);
     }
+
+    public function start_session (Request $request)
+    {
+        require "conn.php";
+        $uname = $request->get("user_name");
+        $upass = $request->get("password");
+        $tk = $request->get("phone");
+        if($uname===""):
+            return "Debe de ingresar el Usuario";
+        elseif($upass===""):
+            return "Debe de ingresar el Password";
+        else:
+            $sql = "select Trabajador from Trabajador where Dni=? and password=? and Activo='1'";
+            $resultados = DB::connection('sqlsrv_cap')->select($sql, [$uname, $upass]);
+
+            if($resultados){
+                $sql = "exec app.make_config ?,?,?";
+                $resultados = DB::connection('sqlsrv_cap')->select($sql, [$uname, $upass, $tk]);
+            }
+
+        endif;
+    }
 }
