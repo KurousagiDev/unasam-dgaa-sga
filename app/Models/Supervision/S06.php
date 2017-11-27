@@ -16,7 +16,7 @@ class S06 extends Model
     ];
     protected $fillable = [
         'numero', 'semana_supervision', 'fecha_inicio', 'fecha_fin', 'semestre',
-        'asignaturas_programadas', 'user_id', 'user_type'
+        'asignaturas_programadas', 'user_id', 'user_type', 'semana_lectiva'
     ];
 
 

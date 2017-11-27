@@ -43,9 +43,6 @@ require 'web/administradores.php';
 require 'web/reportes.php';
 
 
-
-
-
 /**
  * Trabajadores.
  */
@@ -115,3 +112,14 @@ Route::get('indicadores', 'ReporteController@indicadores')->name('indicadores.in
 Route::get('desaprobados/general', 'ReporteController@desaprobadosGeneral');
 
 Route::get('test2', 'TestController@test2');
+
+Route::group(['prefix' => 'asistencia'], function () {
+    Route::get('client', 'Web\Asistencia\AsistenciaController@client');
+    Route::get('course', 'Web\Asistencia\AsistenciaController@course');
+    Route::get('start_session', 'Web\Asistencia\AsistenciaController@start_session');
+    Route::get('unasist', 'Web\Asistencia\AsistenciaController@unasist');
+});
+
+/**
+ * Econometria 2 - Economia - Desde 2014.
+ */

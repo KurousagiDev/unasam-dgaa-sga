@@ -88,6 +88,17 @@ return [
            // 'charset' => 'latin1',
             'prefix' => '',
         ],
+        'sqlsrv_cap' => [
+            'driver' => 'sqlsrv',
+            'host' => env('DB_HOST2_MSSQL', 'localhost'),
+            'database' => env('DB_DATABASE2_MSSQL', 'forge'),
+            'username' => env('DB_USERNAME2_MSSQL', 'forge'),
+            'password' => env('DB_PASSWORD2_MSSQL', ''),
+          //  'collation' => 'Modern_Spanish_CI_AS',
+           'charset' => 'utf8',
+           // 'charset' => 'latin1',
+            'prefix' => '',
+        ],
 
     ],
 

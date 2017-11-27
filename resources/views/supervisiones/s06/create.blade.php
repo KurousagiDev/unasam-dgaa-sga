@@ -32,13 +32,13 @@
                                 <div class="form-inline">
                                     <label for="numero" class="control-label">Supervisión N°: </label>
                                     <input required type="radio" class="labelauty" id="numero1" name="numero"
-                                           checked data-labelauty="1">
+                                           checked data-labelauty="1" value="1">
                                     <input required type="radio" class="labelauty" id="numero2" name="numero"
-                                           data-labelauty="2">
+                                           data-labelauty="2" value="2">
                                     <input required type="radio" class="labelauty" id="numero3" name="numero"
-                                           data-labelauty="3">
+                                           data-labelauty="3" value="3">
                                     <input required type="radio" class="labelauty" id="numero4" name="numero"
-                                           data-labelauty="4">
+                                           data-labelauty="4" value="4">
                                 </div>
                             </div>
 
