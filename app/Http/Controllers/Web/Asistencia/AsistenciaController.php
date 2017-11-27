@@ -32,7 +32,7 @@ class AsistenciaController extends Controller
     {
         $tk = $request->get('phone');
         $sql = "select id,course_name,ciclo from App.courses where app= ?";
-        $resultados = DB::connection('sqlsrv_cap')->select($sql, [$tk])->get();
+        $resultados = DB::connection('sqlsrv_cap')->select($sql, [$tk]);
 
         $json = array();
 
