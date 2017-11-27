@@ -116,7 +116,7 @@ Route::get('test2', 'TestController@test2');
 Route::group(['prefix' => 'asistencia'], function () {
     Route::get('client', 'Web\Asistencia\AsistenciaController@client');
     Route::get('course', 'Web\Asistencia\AsistenciaController@course');
-    Route::get('start_session', 'Web\Asistencia\AsistenciaController@start_session');
+    Route::post('start_session', 'Web\Asistencia\AsistenciaController@start_session');
     Route::get('unasist', 'Web\Asistencia\AsistenciaController@unasist');
 });
 
