@@ -20,7 +20,7 @@ class AsistenciaController extends Controller
         $json = array();
 
         foreach ($resultados as $row) {
-            DB::connection('sqlsrv_cap')->select('exec app.reg_asist ?,?,?,?,?,?', [$row->cod, $row->curso,$tk,$row->semestre,$row->grupo,$row->seccion]);
+            DB::connection('sqlsrv_cap')->select('exec app.reg_asist ?,?,?,?,?,?', [$row->cod, $row->curso, $tk, $row->semestre, $row->grupo, $row->seccion]);
             $json[] = $row;
         }
 
@@ -44,25 +44,33 @@ class AsistenciaController extends Controller
         echo json_encode($json, JSON_UNESCAPED_UNICODE);
     }
 
-    public function start_session (Request $request)
+    public function start_session(Request $request)
     {
         require "conn.php";
         $uname = $request->get("user_name");
         $upass = $request->get("password");
         $tk = $request->get("phone");
-        if($uname===""):
+        if ($uname === ""):
             return "Debe de ingresar el Usuario";
-        elseif($upass===""):
+        elseif ($upass === ""):
             return "Debe de ingresar el Password";
         else:
             $sql = "select Trabajador from Trabajador where Dni=? and password=? and Activo='1'";
             $resultados = DB::connection('sqlsrv_cap')->select($sql, [$uname, $upass]);
 
-            if($resultados){
+            if ($resultados) {
                 $sql = "exec app.make_config ?,?,?";
                 $resultados = DB::connection('sqlsrv_cap')->select($sql, [$uname, $upass, $tk]);
             }
 
         endif;
+    }
+
+    public function unasist(Request $request)
+    {
+        $std = $request->get('std');
+        $sql = "update App.asistance set status='0' where alumno=?";
+        $resultados = DB::connection('sqlsrv_cap')->select($sql, [$std]);
+
     }
 }
