@@ -46,7 +46,6 @@ class AsistenciaController extends Controller
 
     public function start_session(Request $request)
     {
-        require "conn.php";
         $uname = $request->get("user_name");
         $upass = $request->get("password");
         $tk = $request->get("phone");
