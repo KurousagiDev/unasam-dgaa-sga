@@ -37,11 +37,12 @@ class AsistenciaController extends Controller
         $json = array();
 
         foreach ($resultados as $row) {
+            $row['course_name'] = utf8_encode($row['course_name']);
             $json[] = $row;
         }
 
         $json = array('course' => $json);
-        echo json_encode($json, JSON_UNESCAPED_UNICODE);
+        return json_encode($json, JSON_UNESCAPED_UNICODE);
     }
 
     public function start_session(Request $request)
