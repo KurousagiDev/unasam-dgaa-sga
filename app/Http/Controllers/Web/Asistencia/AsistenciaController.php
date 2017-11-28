@@ -37,7 +37,7 @@ class AsistenciaController extends Controller
         $json = array();
 
         foreach ($resultados as $row) {
-            $row['course_name'] = utf8_encode($row['course_name']);
+            $row->course_name = utf8_encode($row->course_name);
             $json[] = $row;
         }
 
