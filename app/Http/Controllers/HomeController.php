@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Evaluacion\Progreso;
 use Illuminate\Http\Request;
 
 use App\Http\Requests;
@@ -35,6 +36,9 @@ class HomeController extends Controller
         }
 
         if (guard() == 'docente') {
+            if (Progreso::where('usuario_id', user()->getId())->get()->isEmpty()) {
+                return redirect(route('evaluaciones.progreso.create', ['evaluacion' => '1']));
+            }
             return redirect(route('trabajador.show', user()));
         }
 
