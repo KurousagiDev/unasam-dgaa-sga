@@ -105,3 +105,17 @@
            </span>
     </a>
 </li>
+<li class="list-divider"></li>
+<li class="list-header">Evaluaciones</li>
+
+<li>
+    <a href="#">
+        <i class="ti-layout-accordion-list"></i>
+        <span class="menu-title">Evaluaciones</span>
+        <i class="arrow"></i>
+    </a>
+    <ul class="collapse">
+        @include('layout.sidebar._sidebar_item', ['id' => 'evaluaciones_progresos_index', 'url' => route('evaluaciones.evaluacion.index'), 'text' => 'Lista de evaluaciones', 'is_title' => false])
+        @include('layout.sidebar._sidebar_item', ['id' => 'evaluaciones_progresos_index', 'url' => route('evaluaciones.progreso.index'), 'text' => 'Mis evaluaciones tomadas', 'is_title' => false])
+    </ul>
+</li>
