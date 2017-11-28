@@ -22,7 +22,7 @@ class CheckIfEncuestaLlena
         //dd('docente');
         if (guard() == 'docente') {
             if (Progreso::where('usuario_id', user()->getId())->get()->isEmpty()) {
-                return redirect(route('evaluaciones.progreso.index'));
+                return redirect(route('evaluaciones.progreso.create'));
             }
         }
         if (guard() == 'admin') {
