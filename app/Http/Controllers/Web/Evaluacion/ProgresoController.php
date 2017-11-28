@@ -19,7 +19,7 @@ class ProgresoController extends Controller
      */
     public function index()
     {
-        $progresos = Progreso::all();
+        $progresos = Progreso::where('usuario_id', user()->getId())->get();
         return view('evaluaciones.progreso.index', compact('progresos'));
     }
 
