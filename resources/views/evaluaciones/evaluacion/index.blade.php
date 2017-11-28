@@ -27,11 +27,13 @@
                         </ul>
                     </div>
                     <div class="list-group">
-                        <a class="list-group-item" href="#"><i class="ti-pencil-alt pull-right"></i> Modificar
-                            evaluación</a>
-                        <a class="list-group-item" href="#"><i class="ti-ruler-pencil pull-right"></i> Modificar
-                            preguntas</a>
-                        <a class="list-group-item" href="#"><i class="ti-search pull-right"></i> Ver resultados</a>
+                        @if(user()->admnistrador())
+                            <a class="list-group-item" href="#"><i class="ti-pencil-alt pull-right"></i> Modificar
+                                evaluación</a>
+                            <a class="list-group-item" href="#"><i class="ti-ruler-pencil pull-right"></i> Modificar
+                                preguntas</a>
+                            <a class="list-group-item" href="#"><i class="ti-search pull-right"></i> Ver resultados</a>
+                        @endif
                         <a class="list-group-item list-group-item-primary"
                            href="{{route('evaluaciones.progreso.create', ['evaluacion' => $evaluacion->id])}}"><i
                                     class="ti-check pull-right"></i> Comenzar evaluación</a>

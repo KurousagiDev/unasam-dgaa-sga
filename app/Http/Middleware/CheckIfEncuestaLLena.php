@@ -3,9 +3,7 @@
 namespace App\Http\Middleware;
 
 use App\Alumno;
-use App\Curricula;
-use App\Curso;
-use App\Models\Alumno\Respuesta;
+use App\Models\Evaluacion\Progreso;
 use DB;
 use App\Encuesta;
 use Closure;
@@ -23,8 +21,8 @@ class CheckIfEncuestaLlena
     {
         //dd('docente');
         if (guard() == 'docente') {
-            if (Encuesta::where('user', user()->Trabajador)->get()->isEmpty()) {
-                return redirect(route('encuesta.index'));
+            if (Progreso::where('usuario_id', user()->getId())->get()->isEmpty()) {
+                return redirect(route('evaluaciones.progreso.index'));
             }
         }
         if (guard() == 'admin') {
