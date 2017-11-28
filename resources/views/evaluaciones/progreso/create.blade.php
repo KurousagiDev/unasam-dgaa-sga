@@ -18,6 +18,10 @@
                         {!! utf8_encode($evaluacion->descripcion) !!}
                     </div>
                     <hr>
+                    <h4>
+                       Atención
+                    </h4>
+                    <h5>Usted dispondrá de 24 horas para realizar el examen desde que haga click en el botón Comenzar evaluación</h5>
                     <div class="row">
                         <div class="col-md-6">
 
