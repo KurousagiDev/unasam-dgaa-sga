@@ -73,7 +73,7 @@ class AsistenciaController extends Controller
     {
         $std = $request->get('std');
         $sql = "update App.asistance set status='0' where alumno=?";
-        $resultados = DB::connection('sqlsrv_cap')->select($sql, [$std]);
+        DB::connection('sqlsrv_cap')->update($sql, [$std]);
 
     }
 }
