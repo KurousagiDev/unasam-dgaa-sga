@@ -72,8 +72,8 @@ class AsistenciaController extends Controller
     public function unasist(Request $request)
     {
         $std = $request->get('std');
-        $sql = "update App.asistance set status='0' where alumno=?";
-        DB::connection('sqlsrv_cap')->update($sql, [$std]);
+        $sql = "update App.asistance set status='0' where alumno=? AND day_asist =  (SELECT MAX(day_asist) FROM App.asistance where alumno=?)";
+        DB::connection('sqlsrv_cap')->update($sql, [$std,$std]);
 
     }
 }
