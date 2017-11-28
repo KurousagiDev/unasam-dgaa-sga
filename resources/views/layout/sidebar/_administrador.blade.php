@@ -140,7 +140,7 @@
         <i class="arrow"></i>
     </a>
     <ul class="collapse">
-        @include('layout.sidebar._sidebar_item', ['id' => 'supervisiones_s07index', 'url' => route('supervision.s07.index'), 'text' => 'Formatos S06', 'is_title' => false])
+        @include('layout.sidebar._sidebar_item', ['id' => 'supervisiones_s07index', 'url' => route('supervision.s06.index'), 'text' => 'Formatos S06', 'is_title' => false])
         @include('layout.sidebar._sidebar_item', ['id' => 'supervisiones_s07index', 'url' => route('supervision.s07.index'), 'text' => 'Formatos S07', 'is_title' => false])
     </ul>
 </li>
