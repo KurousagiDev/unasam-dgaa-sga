@@ -27,7 +27,7 @@
                         </ul>
                     </div>
                     <div class="list-group">
-                        @if(user()->admnistrador())
+                        @if(user()->administrador())
                             <a class="list-group-item" href="#"><i class="ti-pencil-alt pull-right"></i> Modificar
                                 evaluación</a>
                             <a class="list-group-item" href="#"><i class="ti-ruler-pencil pull-right"></i> Modificar
