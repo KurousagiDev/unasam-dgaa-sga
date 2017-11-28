@@ -21,6 +21,7 @@ class AsistenciaController extends Controller
 
         foreach ($resultados as $row) {
             DB::connection('sqlsrv_cap')->select('exec app.reg_asist ?,?,?,?,?,?', [$row->cod, $row->curso, $tk, $row->semestre, $row->grupo, $row->seccion]);
+            $row->est = utf8_encode($row->est);
             $json[] = $row;
         }
 
