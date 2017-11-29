@@ -94,6 +94,10 @@
             padding: 0;
             margin: 0;
         }
+
+        th {
+            padding: 5 !important;
+        }
     </style>
 @endsection
 @section('js')
