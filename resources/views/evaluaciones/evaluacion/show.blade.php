@@ -96,7 +96,7 @@
         }
 
         th {
-            padding: 5 !important;
+            padding: 5px !important;
         }
     </style>
 @endsection
