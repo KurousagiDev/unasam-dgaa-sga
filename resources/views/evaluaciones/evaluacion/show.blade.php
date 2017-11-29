@@ -50,7 +50,17 @@
                                     @foreach($evaluacion->preguntas as $pregunta)
                                         <?php $respuesta = $progreso->respuestas->whereloose('pregunta_id', $pregunta->id)->first();?>
                                         <?php $suma = $suma + ($respuesta ? ($respuesta->alternativa->correcta * $respuesta->alternativa->valor) : 0);?>
-                                        <td class="text-center">{{$respuesta?($respuesta->alternativa->correcta * $respuesta->alternativa->valor):'--'}}</td>
+                                        <td class="text-center">
+                                            @if($respuesta)
+                                                @if($respuesta->alternativa->correcta * $respuesta->alternativa->valor > 0)
+                                                    <span class="label label-success">{{$respuesta->alternativa->correcta * $respuesta->alternativa->valor}}</span>
+                                                @else
+                                                    <span class="label label-danger">{{$respuesta->alternativa->correcta * $respuesta->alternativa->valor}}</span>
+                                                @endif
+                                            @else
+                                                <span class="label label-warning">--</span>
+                                            @endif
+                                        </td>
                                     @endforeach
                                     <td class="text-right">
                                         {{$suma}}
