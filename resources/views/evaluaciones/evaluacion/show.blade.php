@@ -46,7 +46,7 @@
                             @foreach($evaluacion->progresos as $progreso)
                                 <tr>
                                     <?php $suma = 0;?>
-                                    <td>{{$progreso->usuario->getName() }}</td>
+                                    <td style="white-space: nowrap;">{{utf8_encode($progreso->usuario->getName()) }}</td>
                                     @foreach($evaluacion->preguntas as $pregunta)
                                         <?php $respuesta = $progreso->respuestas->whereloose('pregunta_id', $pregunta->id)->first();?>
                                         <?php $suma = $suma + ($respuesta ? ($respuesta->alternativa->correcta * $respuesta->alternativa->valor) : 0);?>
