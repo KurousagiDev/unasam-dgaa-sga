@@ -103,6 +103,13 @@ class ProgresoController extends Controller
      */
     public function edit(Progreso $progreso, Request $request)
     {
+        if(!user()->administrador()){
+            if(user()->getId() != $progreso->usuario_id  || $progreso->terminado    ){
+                return response([
+                    'No se puede modificar'
+                ], 404);
+            }
+        }
         $preguntas_pendientes = collect(json_decode($progreso->preguntas_pendientes));
         $siguiente_pregunta = $request->has('pregunta') ? $request->get('pregunta') : 0;
         $pregunta = $preguntas_pendientes->get($siguiente_pregunta);

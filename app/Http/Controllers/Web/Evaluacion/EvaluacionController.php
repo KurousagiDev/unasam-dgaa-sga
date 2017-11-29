@@ -45,12 +45,16 @@ class EvaluacionController extends Controller
     /**
      * Display the specified resource.
      *
-     * @param  int $id
+     * @param Evaluacion $evaluacion
      * @return \Illuminate\Http\Response
+     * @internal param int $id
      */
-    public function show($id)
+    public function show(Evaluacion $evaluacion)
     {
-        //
+        //dd($evaluacion);
+
+        return view('evaluaciones.evaluacion.show', compact('evaluacion'));
+
     }
 
     /**

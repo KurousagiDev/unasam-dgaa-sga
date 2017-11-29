@@ -26,4 +26,9 @@ class Progreso extends Model
     {
         return $this->belongsTo(Evaluacion::class);
     }
+
+    public function usuario()
+    {
+        return $this->morphTo();
+    }
 }

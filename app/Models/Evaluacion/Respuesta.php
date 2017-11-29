@@ -14,4 +14,9 @@ class Respuesta extends Model
     protected $fillable = [
         'progreso_id', 'alternativa_id', 'pregunta_id'
     ];
+
+    public function alternativa()
+    {
+        return $this->belongsTo(Alternativa::class);
+    }
 }

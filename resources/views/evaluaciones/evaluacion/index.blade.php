@@ -32,7 +32,7 @@
                                 evaluación</a>
                             <a class="list-group-item" href="#"><i class="ti-ruler-pencil pull-right"></i> Modificar
                                 preguntas</a>
-                            <a class="list-group-item" href="#"><i class="ti-search pull-right"></i> Ver resultados</a>
+                            <a class="list-group-item" href="{{route('evaluaciones.evaluacion.show', ['evaluacion' => $evaluacion->id])}}"><i class="ti-search pull-right"></i> Ver resultados</a>
                         @endif
                         <a class="list-group-item list-group-item-primary"
                            href="{{route('evaluaciones.progreso.create', ['evaluacion' => $evaluacion->id])}}"><i
