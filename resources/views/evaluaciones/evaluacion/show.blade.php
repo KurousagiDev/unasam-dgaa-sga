@@ -2,7 +2,7 @@
 {{--Titulo--}}
 @section('title')
     <h2 class="page-header text-overflow">Resultados
-        <small>{{$evaluacion->titulo}}</small>
+        <small>{{utf8_encode($evaluacion->titulo)}}</small>
     </h2>
 @endsection
 {{--Contenido--}}
