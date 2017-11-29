@@ -27,7 +27,7 @@
                     <div class="row">
                         <div class="col-md-4">
                             <h5 class="control-label">Fecha de creación: </h5>
-                            {{$evaluacion->created_at->format('d/m/Y')}}
+                            {{$evaluacion->created_at}}
                         </div>
                     </div>
                     <hr>
