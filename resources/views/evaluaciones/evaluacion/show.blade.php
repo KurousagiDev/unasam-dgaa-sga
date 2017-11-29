@@ -43,7 +43,7 @@
                             </tr>
                             </thead>
                             <tbody>
-                            @foreach($evaluacion->progresos as $progreso)
+                            @foreach($evaluacion->progresos->take(6) as $progreso)
                                 <tr>
                                     <?php $suma = 0;?>
                                     <td style="white-space: nowrap;">{{utf8_encode($progreso->usuario->getName()) }}</td>
@@ -53,12 +53,12 @@
                                         <td class="text-center">
                                             @if($respuesta)
                                                 @if($respuesta->alternativa->correcta * $respuesta->alternativa->valor > 0)
-                                                    <span class="label label-success">{{$respuesta->alternativa->correcta * $respuesta->alternativa->valor}}</span>
+                                                    <i class="text-success fa fa-check add-tooltip" data-toggle="tooltip" data-original-title="{{$respuesta->alternativa->correcta * $respuesta->alternativa->valor}} puntos(s)."></i>
                                                 @else
-                                                    <span class="label label-danger">{{$respuesta->alternativa->correcta * $respuesta->alternativa->valor}}</span>
+                                                    <i class="text-danger fa fa-remove add-tooltip" data-toggle="tooltip" data-original-title="{{$respuesta->alternativa->correcta * $respuesta->alternativa->valor}} puntos(s)."></i>
                                                 @endif
                                             @else
-                                                <span class="label label-warning">--</span>
+                                                <i class="text-info fa fa-minus add-tooltip" data-toggle="tooltip" data-original-title="No respondió"></i>
                                             @endif
                                         </td>
                                     @endforeach
