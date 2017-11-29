@@ -62,7 +62,7 @@
                                                        data-original-title="{{$respuesta->alternativa->correcta * $respuesta->alternativa->valor}} puntos(s)."></i>
                                                 @endif
                                             @else
-                                                <i class="text-info text-thin fa fa-minus add-tooltip"
+                                                <i class="text-primary ti-more-alt add-tooltip"
                                                    data-toggle="tooltip" data-original-title="No respondió"></i>
                                             @endif
                                         </td>
