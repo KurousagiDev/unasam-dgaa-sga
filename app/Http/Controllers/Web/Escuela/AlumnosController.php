@@ -84,7 +84,7 @@ class AlumnosController extends Controller
                 ->select('CursoProgramado.TrabajadorTeoria', 'Cursoprogramado.Curso as curso', 'Cursoprogramado.Curricula as curricula', 'Curso.Nombre as nombre', 'Curso.Ciclo as ciclo',
                     'CursoProgramado.Seccion AS seccion', 'CursoProgramado.CursoProgramado', 'CursoProgramado.Escuela as escuela', DB::raw("COUNT(DISTINCT Rendimiento.Alumno) AS 'matriculados', '--' AS 'grupo', '0' AS 'tipo'"))
                 ->groupBy('CursoProgramado.TrabajadorTeoria', 'CursoProgramado.CursoProgramado', 'Cursoprogramado.Curricula', 'CursoProgramado.Escuela', 'Cursoprogramado.Curso', 'Curso.Nombre', 'CursoProgramado.Seccion', 'Curso.Ciclo')
-                ->orderBy('Cursoprogramado.Curso')
+                ->orderBy('Curso.Nombre')
                 ->get();
             $tipo_texto = 'Listado maestro - Matriculados por curso';
         }
@@ -93,7 +93,7 @@ class AlumnosController extends Controller
                 ->select('CursoProgramadoGrupo.Trabajador as TrabajadorTeoria', 'CursoProgramadoGrupo.CursoProgramadoGrupo as CursoProgramado', 'CursoProgramadoGrupo.Curso as curso', 'CursoProgramadoGrupo.Curricula as curricula', 'Curso.Nombre as nombre', 'Curso.Ciclo as ciclo',
                     'CursoProgramadoGrupo.Seccion as seccion', 'CursoProgramadoGrupo.Escuela as escuela', 'CursoProgramadoGrupo.Grupo as grupo', DB::raw("COUNT(DISTINCT Rendimiento.Alumno) AS 'matriculados', '1' AS 'tipo'"))
                 ->groupBy('CursoProgramadoGrupo.Trabajador', 'CursoProgramadoGrupo.CursoProgramadoGrupo', 'CursoProgramadoGrupo.Escuela', 'CursoProgramadoGrupo.Curricula', 'CursoProgramadoGrupo.Curso', 'Curso.Ciclo', 'Curso.Nombre', 'CursoProgramadoGrupo.Seccion', 'CursoProgramadoGrupo.Grupo')
-                ->orderBy('Cursoprogramado.Curso')
+                ->orderBy('Curso.Nombre')
                 ->get();
             $tipo_texto = 'Matriculados por grupo';
         }
