@@ -24,6 +24,11 @@
 'icon' => 'ti ti-file', 'text' => 'Sílabos docentes', 'is_title' => true])
 @include('layout.sidebar._sidebar_item', ['id' => 'trabajador_index', 'url' => route('departamento.carga.index', user()->departamentos()->first()),
 'icon' => 'fa fa-table', 'text' => 'Carga y horarios docentes', 'is_title' => true])
+<li class="list-divider"></li>
+<li class="list-header">Supervisiones</li>
+
+@include('layout.sidebar._sidebar_item', ['id' => 'supervisiones_s07index', 'url' => route('supervision.s07.index'),
+'text' => 'Formatos S07', 'icon' => 'ti-agenda', 'is_title' => true])
 
 <li class="list-divider"></li>
 <li class="list-header">Otros</li>
