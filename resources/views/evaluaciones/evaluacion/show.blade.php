@@ -128,8 +128,7 @@
          //  $("#tabla_resultados").DataTable();
             $('#tabla_resultados').dataTable( {
                 "columnDefs": [
-                    { "visible": false, "targets": 0 },
-                    { "visible": false, "targets": 1 }
+                    { "visible": false, "targets": [0,1] }
                 ]
             } );
         })
