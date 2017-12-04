@@ -31,8 +31,8 @@
                         </div>
                     </div>
                     <hr>
-                    <div class="row">
-                        <table class="table table-bordered" style="font-size: 11px" id="tabla_resultados">
+                    <div class="row table-responsive">
+                        <table class="table table-bordered" style="font-size: 11px" width="100%" id="tabla_resultados">
                             <thead>
                             <tr>
                                 <th>Departamento</th>
