@@ -35,6 +35,7 @@
                         <table class="table table-bordered" style="font-size: 11px" width="100%" id="tabla_resultados">
                             <thead>
                             <tr>
+                                <th>Facultad</th>
                                 <th>Departamento</th>
                                 <th>Usuario</th>
                                 @foreach($evaluacion->preguntas as $pregunta)
@@ -59,10 +60,12 @@
                                                     <i class="text-success fa fa-check add-tooltip"
                                                        data-toggle="tooltip"
                                                        data-original-title="{{$respuesta->alternativa->correcta * $respuesta->alternativa->valor}} punto(s)."></i>
+                                                    {{$respuesta->alternativa->correcta * $respuesta->alternativa->valor}}
                                                 @else
                                                     <i class="text-danger fa fa-remove add-tooltip"
                                                        data-toggle="tooltip"
                                                        data-original-title="{{$respuesta->alternativa->correcta * $respuesta->alternativa->valor}} punto(s)."></i>
+                                                    {{$respuesta->alternativa->correcta * $respuesta->alternativa->valor}}
                                                 @endif
                                             @else
                                                 <i class="text-primary ti-line-dashed add-tooltip"
