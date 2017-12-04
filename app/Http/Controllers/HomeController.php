@@ -36,9 +36,10 @@ class HomeController extends Controller
         }
 
         if (guard() == 'docente') {
-            if (Progreso::where('usuario_id', user()->getId())->get()->isEmpty()) {
+            /*if (Progreso::where('usuario_id', user()->getId())->get()->isEmpty()) {
                 return redirect(route('evaluaciones.progreso.create', ['evaluacion' => '1']));
             }
+            */
             return redirect(route('trabajador.show', user()));
         }
 
