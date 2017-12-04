@@ -12,8 +12,8 @@
             </div>
             @if(user()->administrador())
                 <div class="col-md-4">
-                    <form action="">
-                    <select name="escuela" id="escuela" class="form-control" onchange="submit()">
+                    <form action="/resolucion/create" id="form_escuela">
+                    <select name="escuela" id="escuela" class="form-control" onchange="$('#form_escuela').submit()">
                         @foreach(user()->escuelas as $escuela)
                             <option value="{{$escuela->escuela_id}}">
                                 {{$escuela->nombre}}
