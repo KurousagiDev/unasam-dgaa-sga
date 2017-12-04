@@ -83,10 +83,10 @@
                                         </td>
                                         @if($alternativa->valor == 0)
                                             <td class="pad-no">
-                                                <input required type="number" class="form-control pad-no"
-                                                       name="respuestas[{{$key0}}{{$key}}0][memos_emitidos]"
-                                                       value="1"
-                                                       width="45px" style="text-align: right;" step="1">
+                                                {{$respuestas->whereLoose('alternativa_id',$alternativa->id)
+                                            ->whereLoose('pregunta_id',$categoria->preguntas->first()->id)->first()?
+                                            $respuestas->whereLoose('alternativa_id',$alternativa->id)
+                                            ->whereLoose('pregunta_id',$categoria->preguntas->first()->id)->first()->memos_emitidos:'--'}}
                                             </td>
                                         @endif
                                         @if($alternativa->id==120)
@@ -109,24 +109,17 @@
                                                     width="70%">{{utf8_encode($alternativa->descripcion)}}</td>
                                                 <td class="pad-no"
                                                     colspan="{{$alternativa->valor == 0 || $alternativa->id==120?'1':'2'}}">
-                                                    <input type="hidden"
-                                                           name="respuestas[{{$key0+1}}{{($key+1)}}{{($key2+1)}}][alternativa_id]"
-                                                           value="{{$alternativa->id}}">
-                                                    <input type="hidden"
-                                                           name="respuestas[{{$key0+1}}{{($key+1)}}{{($key2+1)}}][pregunta_id]"
-                                                           value="{{$pregunta->id}}">
-                                                    <input required type="number" class="form-control pad-no"
-                                                           width="45px"
-                                                           name="respuestas[{{$key0+1}}{{($key+1)}}{{($key2+1)}}][cantidad]"
-                                                           value="1"
-                                                           style="text-align: right;" step="1">
+                                                    {{$respuestas->whereLoose('alternativa_id',$alternativa->id)
+                                           ->whereLoose('pregunta_id',$pregunta->id)->first()?
+                                           $respuestas->whereLoose('alternativa_id',$alternativa->id)
+                                           ->whereLoose('pregunta_id',$pregunta->id)->first()->cantidad:'--'}}
                                                 </td>
                                                 @if($alternativa->valor == 0)
                                                     <td class="pad-no">
-                                                        <input required type="number" class="form-control pad-no"
-                                                               name="respuestas[{{$key0+1}}{{($key+1)}}{{($key2+1)}}][memos_emitidos]"
-                                                               value="1"
-                                                               width="45px" style="text-align: right;" step="1">
+                                                        {{$respuestas->whereLoose('alternativa_id',$alternativa->id)
+                                           ->whereLoose('pregunta_id',$pregunta->id)->first()?
+                                           $respuestas->whereLoose('alternativa_id',$alternativa->id)
+                                           ->whereLoose('pregunta_id',$pregunta->id)->first()->memos_emitidos:'--'}}
                                                     </td>
                                                 @endif
                                                 @if($alternativa->id==120)

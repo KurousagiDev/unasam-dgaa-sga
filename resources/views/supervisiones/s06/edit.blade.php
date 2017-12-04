@@ -10,7 +10,7 @@
 {{--Contenido--}}
 @section('content')
     <div class="row">
-        <div class="col-md-12">
+        <div class="col-md-8 col-md-offset-2">
             <div class="panel panel-bordered-primary">
                 <div class="panel-heading">
                     <h3 class="panel-title">
@@ -22,34 +22,36 @@
                 </div>
                 <form action="{{route('supervision.s06.update', $s06)}}" method="POST">
                     <div class="panel-body">
+                        <h4>Datos generales</h4>
+
                         <div class="row">
                             <div class="col-md-4">
                                 <h4 class="text-thin"><b>Semestre:</b> {{config('settings.semestre')}}</h4>
                             </div>
-                            <div class="col-md-4">
-                                <div class="form-group">
+                            <div class="col-md-8">
+                                <div class="form-inline">
                                     <label for="numero" class="control-label">Supervisión N°: </label>
-                                    <input required type="number" class="form-control" id="numero" name="numero"
-                                           v-model="numero" value="{{$s06->numero}}"
-                                           style="">
+                                    <input required type="radio" class="labelauty" id="numero1" name="numero"
+                                           checked data-labelauty="1" value="1" {{$s06->numero=='1'?'checked':''}}>
+                                    <input required type="radio" class="labelauty" id="numero2" name="numero"
+                                           data-labelauty="2" value="2"{{$s06->numero=='2'?'checked':''}}>
+                                    <input required type="radio" class="labelauty" id="numero3" name="numero"
+                                           data-labelauty="3" value="3"{{$s06->numero=='3'?'checked':''}}>
+                                    <input required type="radio" class="labelauty" id="numero4" name="numero"
+                                           data-labelauty="4" value="4"{{$s06->numero=='4'?'checked':''}}>
                                 </div>
                             </div>
+
+                        </div>
+                        <h4>Periodo de supervisión en el departamento académico</h4>
+
+                        <div class="row">
                             <div class="col-md-4">
                                 <div class="form-group">
                                     <label for="semana_lectiva" class="control-label">Semana lectiva N°: </label>
                                     <input required type="number" class="form-control" id="semana_lectiva"
                                            name="semana_lectiva" value="{{$s06->semana_lectiva}}"
                                            style="" v-model="semana_lectiva">
-                                </div>
-                            </div>
-                        </div>
-                        <div class="row">
-                            <div class="col-md-4">
-                                <div class="form-group">
-                                    <label for="semana_supervision" class="control-label">Semana: </label>
-                                    <input required type="number" class="form-control" id="semana_supervision"
-                                           value="{{$s06->semana_supervision}}"
-                                           name="semana_supervision" v-model="semana_supervision" style="">
                                 </div>
                             </div>
                             <div class="col-md-4">
@@ -69,33 +71,6 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="row">
-                            <div class="col-md-4">
-                                <div class="form-group">
-                                    <label for="asignaturas_supervisadas" class="control-label">Asignaturas
-                                        supervisadas</label>
-                                    <input type="number" class="form-control" id="asignaturas_supervisadas"
-                                           value="{{$s06->asignaturas_supervisadas}}"
-                                           name="asignaturas_supervisadas" v-model="asignaturas_supervisadas">
-                                </div>
-                            </div>
-                            <div class="col-md-4">
-                                <div class="form-group">
-                                    <label for="integrados" class="control-label">Integrados: </label>
-                                    <input type="number" class="form-control" id="integrados" name="integrados"
-                                           value="{{$s06->integrados}}"
-                                           v-model="integrados">
-                                </div>
-                            </div>
-                            <div class="col-md-4">
-                                <div class="form-group">
-                                    <label for="dirigidos" class="control-label">Dirigidos: </label>
-                                    <input type="number" class="form-control" id="dirigidos" name="dirigidos"
-                                           value="{{$s06->dirigidos}}"
-                                           v-model="dirigidos">
-                                </div>
-                            </div>
-                        </div>
                         <hr>
                         <h4>Contenido</h4>
 
@@ -105,12 +80,16 @@
                                     <tbody>
                                     <tr>
                                         <th style="vertical-align: middle" class="text-center" width="15%"
-                                            rowspan="{{$categoria->preguntas->count()*2}}">{{utf8_encode($categoria->descripcion)}}</th>
-                                        <th colspan="{{$categoria->preguntas->first()->alternativas->count()*2}}">{{utf8_encode($categoria->preguntas->first()->descripcion)}}</th>
+                                            rowspan="{{$categoria->preguntas()->count()+$categoria->alternativas()->count()}}">
+                                            {{utf8_encode($categoria->descripcion)}}</th>
+                                        <th colspan="3">{{utf8_encode($categoria->preguntas->first()->descripcion)}}</th>
                                     </tr>
-                                    <tr>
-                                        @foreach($categoria->preguntas->first()->alternativas as $key=>$alternativa)
-                                            <td width="8%" class="pad-no">
+                                    @foreach($categoria->preguntas->first()->alternativas as $key=>$alternativa)
+                                        <tr>
+                                            <td class="pad-hor"
+                                                width="70%">{{utf8_encode($alternativa->descripcion)}}</td>
+                                            <td class="pad-no"
+                                                colspan="{{$alternativa->valor == 0 || $alternativa->id==120?'1':'2'}}">
                                                 <input type="hidden"
                                                        name="respuestas[{{$key0}}{{$key}}0][alternativa_id]"
                                                        value="{{$alternativa->id}}">
@@ -118,26 +97,42 @@
                                                        value="{{$categoria->preguntas->first()->id}}">
                                                 <input required type="number" class="form-control pad-no"
                                                        name="respuestas[{{$key0}}{{$key}}0][cantidad]" value="{{$respuestas->whereLoose('alternativa_id',$alternativa->id)
-                                                ->whereLoose('pregunta_id',$categoria->preguntas->first()->id)
-                                                ->whereLoose('s06_id', $s06->id)
-                                                ->first()?$respuestas->whereLoose('alternativa_id',$alternativa->id)
-                                                ->whereLoose('pregunta_id',$categoria->preguntas->first()->id)
-                                                ->whereLoose('s06_id', $s06->id)
-                                                ->first()->cantidad:'--'}}"
+                                            ->whereLoose('pregunta_id',$categoria->preguntas->first()->id)->first()?
+                                            $respuestas->whereLoose('alternativa_id',$alternativa->id)
+                                            ->whereLoose('pregunta_id',$categoria->preguntas->first()->id)->first()->cantidad:'--'}}"
                                                        width="45px" style="text-align: right;" step="1">
                                             </td>
-                                            <td class="pad-hor">{{utf8_encode($alternativa->descripcion)}}</td>
-                                        @endforeach
-                                    </tr>
+                                            @if($alternativa->valor == 0)
+                                                <td class="pad-no">
+                                                    <input required type="number" class="form-control pad-no"
+                                                           name="respuestas[{{$key0}}{{$key}}0][memos_emitidos]"
+                                                           value="{{$respuestas->whereLoose('alternativa_id',$alternativa->id)
+                                            ->whereLoose('pregunta_id',$categoria->preguntas->first()->id)->first()?
+                                            $respuestas->whereLoose('alternativa_id',$alternativa->id)
+                                            ->whereLoose('pregunta_id',$categoria->preguntas->first()->id)->first()->memos_emitidos:'--'}}"
+                                                           width="45px" style="text-align: right;" step="1">
+                                                </td>
+                                            @endif
+                                            @if($alternativa->id==120)
+                                                <th class="pad-no text-center">
+                                                    Memos emitidos
+                                                </th>
+                                            @endif
+                                        </tr>
+                                    @endforeach
                                     <?php $categoria->preguntas->shift(); ?>
                                     @if($categoria->preguntas()->count() > 1)
                                         @foreach($categoria->preguntas as $key=>$pregunta)
                                             <tr>
-                                                <th colspan="{{$pregunta->alternativas->count()*2}}">{{utf8_encode($pregunta->descripcion)}}</th>
+                                                <th colspan="3">{{utf8_encode($pregunta->descripcion)}}</th>
                                             </tr>
-                                            <tr>
-                                                @foreach($pregunta->alternativas as $key2=>$alternativa)
-                                                    <td width="8%" class="pad-no">
+                                            @foreach($pregunta->alternativas as $key2=>$alternativa)
+
+                                                <tr>
+                                                    <td class="pad-hor"
+                                                        width="70%">{{utf8_encode($alternativa->descripcion)}}</td>
+                                                    <td class="pad-no"
+                                                        colspan="{{$alternativa->valor == 0 || $alternativa->id==120?'1':'2'}}">
                                                         <input type="hidden"
                                                                name="respuestas[{{$key0+1}}{{($key+1)}}{{($key2+1)}}][alternativa_id]"
                                                                value="{{$alternativa->id}}">
@@ -148,21 +143,34 @@
                                                                width="45px"
                                                                name="respuestas[{{$key0+1}}{{($key+1)}}{{($key2+1)}}][cantidad]"
                                                                value="{{$respuestas->whereLoose('alternativa_id',$alternativa->id)
-                                                ->whereLoose('pregunta_id',$pregunta->id)->whereLoose('s06_id', $s06->id)
-                                                ->first()?$respuestas->whereLoose('alternativa_id',$alternativa->id)
-                                                ->whereLoose('pregunta_id',$pregunta->id)->whereLoose('s06_id', $s06->id)
-                                                ->first()->cantidad:'--'}}"
+                                           ->whereLoose('pregunta_id',$pregunta->id)->first()?
+                                           $respuestas->whereLoose('alternativa_id',$alternativa->id)
+                                           ->whereLoose('pregunta_id',$pregunta->id)->first()->cantidad:'--'}}"
                                                                style="text-align: right;" step="1">
                                                     </td>
-                                                    <td class="pad-hor">{{utf8_encode($alternativa->descripcion)}}</td>
-                                                @endforeach
-                                            </tr>
+                                                    @if($alternativa->valor == 0)
+                                                        <td class="pad-no">
+                                                            <input required type="number" class="form-control pad-no"
+                                                                   name="respuestas[{{$key0+1}}{{($key+1)}}{{($key2+1)}}][memos_emitidos]"
+                                                                   value="{{$respuestas->whereLoose('alternativa_id',$alternativa->id)
+                                           ->whereLoose('pregunta_id',$pregunta->id)->first()?
+                                           $respuestas->whereLoose('alternativa_id',$alternativa->id)
+                                           ->whereLoose('pregunta_id',$pregunta->id)->first()->memos_emitidos:'--'}}"
+                                                                   width="45px" style="text-align: right;" step="1">
+                                                        </td>
+                                                    @endif
+                                                    @if($alternativa->id==120)
+                                                        <th class="pad-no text-center">
+                                                            Memos emitidos
+                                                        </th>
+                                                    @endif
+                                                </tr>
+                                            @endforeach
                                         @endforeach
                                     @endif
                                     </tbody>
                                 </table>
                             @endforeach
-
                         </div>
                     </div>
                     <div class="panel-footer">
@@ -191,6 +199,10 @@
         .breadcrumb {
             padding: 0;
             margin: 0;
+        }
+
+        input.labelauty + label {
+            display: inline-block !important;
         }
 
         td {

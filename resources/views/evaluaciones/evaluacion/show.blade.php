@@ -57,11 +57,11 @@
                                                 @if($respuesta->alternativa->correcta * $respuesta->alternativa->valor > 0)
                                                     <i class="text-success fa fa-check add-tooltip"
                                                        data-toggle="tooltip"
-                                                       data-original-title="{{$respuesta->alternativa->correcta * $respuesta->alternativa->valor}} puntos(s)."></i>
+                                                       data-original-title="{{$respuesta->alternativa->correcta * $respuesta->alternativa->valor}} punto(s)."></i>
                                                 @else
                                                     <i class="text-danger fa fa-remove add-tooltip"
                                                        data-toggle="tooltip"
-                                                       data-original-title="{{$respuesta->alternativa->correcta * $respuesta->alternativa->valor}} puntos(s)."></i>
+                                                       data-original-title="{{$respuesta->alternativa->correcta * $respuesta->alternativa->valor}} punto(s)."></i>
                                                 @endif
                                             @else
                                                 <i class="text-primary ti-line-dashed add-tooltip"
