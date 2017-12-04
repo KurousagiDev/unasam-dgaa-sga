@@ -5,9 +5,24 @@
 @section('content')
     <div class="panel panel-bordered-primary" id="app">
         <div class="panel-heading">
-            <h3 class="panel-title">
-                Registro de resoluciones
-            </h3>
+            <div class="col-md-8">
+                <h3 class="panel-title">
+                    Registro de resoluciones
+                </h3>
+            </div>
+            @if(user()->administrador())
+                <div class="col-md-4">
+                    <form action="">
+                    <select name="escuela" id="escuela" class="form-control" onchange="submit()">
+                        @foreach(user()->escuelas as $escuela)
+                            <option value="{{$escuela->escuela_id}}">
+                                {{$escuela->nombre}}
+                            </option>
+                        @endforeach
+                    </select>
+                    </form>
+                </div>
+            @endif
         </div>
         <div class="panel-body" id="panel_resolucion" data-target="#panel_resolucion">
             <div class="row">
@@ -131,7 +146,7 @@
                     }).then(function (response) {
                         swal('Completado', 'Resolucion Guardada', 'success');
                         $("#panel_resolucion").niftyOverlay('hide');
-                       // window.location = '/resolucion';
+                        // window.location = '/resolucion';
                     }).catch(function (response) {
                         $("#panel_resolucion").niftyOverlay('hide');
                         swal('Error', 'No se pudo guardar, compruebe su conexión a internet e inteéntelo nuevamente', 'error');
