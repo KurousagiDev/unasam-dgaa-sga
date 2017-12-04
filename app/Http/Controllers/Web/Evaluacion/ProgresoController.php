@@ -30,9 +30,7 @@ class ProgresoController extends Controller
      */
     public function create(Request $request)
     {
-        return response([
-            'El plazo finalizo el dia Domigo 03/12/2017'
-        ], 404);
+        return redirect('/');
 
         $this->validate($request, [
             'evaluacion' => 'required'
@@ -60,7 +58,7 @@ class ProgresoController extends Controller
     public function store(Request $request)
     {
         return response([
-            'El plazo finalizo el dia Domigo 03/12/2017'
+            'El plazo finalizo el dia Domingo 03/12/2017'
         ], 404);
 
         $this->validate($request, [
@@ -112,7 +110,7 @@ class ProgresoController extends Controller
     public function edit(Progreso $progreso, Request $request)
     {
         return response([
-            'El plazo finalizo el dia Domigo 03/12/2017'
+            'El plazo finalizo el dia Domingo 03/12/2017'
         ], 404);
 
         if(!user()->administrador()){
