@@ -219,4 +219,9 @@ class User extends Authenticatable
         return $this->hasAccess($nombre);
     }
 
+    public function getDepartamento()
+    {
+        return '--';
+    }
+
 }

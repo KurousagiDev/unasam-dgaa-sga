@@ -14,7 +14,7 @@ class Trabajador extends Authenticatable
 
     protected $fillable = [
         'password', 'Dni', 'FechaNacimiento', 'Telefono', 'Celular', 'Direccion', 'Email', 'Grado', 'FechaNacimiento', 'FechaIngreso',
-        'Trabajador', 'ApellidoPaterno', 'ApellidoMaterno', 'Nombre', 'NombreCompleto', 'Observaciones', 'Activo','DepartamentoAcademico'
+        'Trabajador', 'ApellidoPaterno', 'ApellidoMaterno', 'Nombre', 'NombreCompleto', 'Observaciones', 'Activo', 'DepartamentoAcademico'
     ];
 
     protected $hidden = [
@@ -139,6 +139,12 @@ class Trabajador extends Authenticatable
         return $this->Trabajador . ' - ' . $this->NombreCompleto;
     }
 
+
+    public function getDepartamento()
+    {
+        return $this->departamento->nombre;
+    }
+
     /**
      * Retorna la condicion del docente
      *
@@ -237,7 +243,9 @@ class Trabajador extends Authenticatable
     public function esConsultas()
     {
         return false;
-    }public function esDirectorEscuela()
+    }
+
+    public function esDirectorEscuela()
     {
         return false;
     }

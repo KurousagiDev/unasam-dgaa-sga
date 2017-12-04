@@ -35,7 +35,8 @@
                         <table class="table table-bordered" style="font-size: 11px" id="tabla_resultados">
                             <thead>
                             <tr>
-                                <th>Alumno</th>
+                                <th>Departamento</th>
+                                <th>Usuario</th>
                                 @foreach($evaluacion->preguntas as $pregunta)
                                     <th class="text-center">{{$pregunta->numero}}</th>
                                 @endforeach
@@ -46,6 +47,7 @@
                             @foreach($evaluacion->progresos as $progreso)
                                 <tr>
                                     <?php $suma = 0;?>
+                                    <td style="white-space: nowrap;">{{utf8_encode($progreso->usuario->getDepartamento()) }}</td>
                                     <td style="white-space: nowrap;">{{utf8_encode($progreso->usuario->getName()) }}</td>
                                     @foreach($evaluacion->preguntas as $pregunta)
                                         <?php $respuesta = $progreso->respuestas->whereloose('pregunta_id', $pregunta->id)->first();?>
