@@ -148,9 +148,6 @@ class ProgresoController extends Controller
      */
     public function update(Request $request, Progreso $progreso)
     {
-        return response([
-            'El plazo finalizo el dia Domigo 03/12/2017'
-        ], 404);
 
         $this->validate($request, [
             'alternativa_id' => 'required',
