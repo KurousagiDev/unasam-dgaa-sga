@@ -13,13 +13,13 @@
             @if(user()->administrador())
                 <div class="col-md-4">
                     <form action="/resolucion/create" id="form_escuela">
-                    <select name="escuela" id="escuela" class="form-control" onchange="$('#form_escuela').submit()">
-                        @foreach(user()->escuelas as $escuela)
-                            <option value="{{$escuela->escuela_id}}">
-                                {{$escuela->nombre}}
-                            </option>
-                        @endforeach
-                    </select>
+                        <select name="escuela" id="escuela" class="form-control" v-on:change="obtenerAlumnos()">
+                            @foreach(user()->escuelas as $escuela)
+                                <option value="{{$escuela->escuela_id}}">
+                                    {{$escuela->nombre}}
+                                </option>
+                            @endforeach
+                        </select>
                     </form>
                 </div>
             @endif
@@ -121,18 +121,26 @@
                 descripcion: '',
                 fecha_resolucion: '',
                 numero_resoulcion: '',
-                ejecutado: true
+                ejecutado: true,
+                escuela: '01'
 
             },
             ready: function () {
                 $("#panel_resolucion").niftyOverlay();
+                @if(!user()->administrador())
+                   this.obtenerAlumnos();
+                @endif
 
-                this.obtenerAlumnos();
             },
             methods: {
                 obtenerAlumnos: function () {
                     $("#panel_resolucion").niftyOverlay('show');
-                    this.$http.get('/api/resolucion').then(function (response) {
+                    this.$http.get('/api/resolucion', {
+                        @if(!user()->administrador())
+                          escuela: this.escuela
+                        @endif
+
+                    }).then(function (response) {
                         this.alumnos = response.data.alumnos;
                         $("#panel_resolucion").niftyOverlay('hide');
                     }).catch(function (response) {
