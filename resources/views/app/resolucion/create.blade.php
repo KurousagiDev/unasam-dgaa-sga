@@ -136,7 +136,7 @@
                 obtenerAlumnos: function () {
                     $("#panel_resolucion").niftyOverlay('show');
                     this.$http.get('/api/resolucion', {
-                        @if(!user()->administrador())
+                        @if(user()->administrador())
                           escuela: this.escuela
                         @endif
 
