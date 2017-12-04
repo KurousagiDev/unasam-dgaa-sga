@@ -10,7 +10,7 @@
 {{--Contenido--}}
 @section('content')
     <div class="row">
-        <div class="col-md-12">
+        <div class="col-md-8 col-md-offset-2">
             <div class="panel panel-bordered-primary">
                 <div class="panel-heading">
                     <h3 class="panel-title">
@@ -20,140 +20,129 @@
                         </small>
                     </h3>
                 </div>
-                <form action="{{route('supervision.s06.store')}}" method="POST">
-                    <div class="panel-body">
-                        <div class="row">
-                            <div class="col-md-4">
-                                <label for="semana_supervision" class="control-label">Semana: </label>
-                                {{$s06->semestre}}
-                            </div>
-                            <div class="col-md-4">
-                                <div class="form-group">
-                                    <label for="numero" class="control-label">Supervisión N°: </label>
-                                    {{$s06->numero}}
-                                </div>
-                            </div>
-                            <div class="col-md-4">
-                                <div class="form-group">
-                                    <label for="semana_lectiva" class="control-label">Semana lectiva N°: </label>
-                                    {{$s06->semana_lectiva}}
-                                </div>
-                            </div>
-                        </div>
-                        <div class="row">
-                            <div class="col-md-4">
-                                <div class="form-group">
-                                    <label for="semana_supervision" class="control-label">Semana: </label>
-                                    {{$s06->semana_supervision}}
-                                </div>
-                            </div>
-                            <div class="col-md-4">
-                                <div class="form-group">
-                                    <label for="fecha_inicio" class="control-label">Fecha inicio: </label>
-                                    {{$s06->fecha_inicio->format('d/m/Y')}}
-                                </div>
-                            </div>
-                            <div class="col-md-4">
-                                <div class="form-group">
-                                    <label for="fecha_fin" class="control-label">Fecha culminación: </label>
-                                    {{$s06->fecha_fin->format('d/m/Y')}}
-                                </div>
-                            </div>
-                        </div>
-                        <div class="row">
-                            <div class="col-md-3">
-                                <div class="form-group">
-                                    <label for="asignaturas_programadas" class="control-label">Asignaturas
-                                        programadas</label>
-                                    {{$s06->asignaturas_programadas}}
-                                </div>
-                            </div>
-                            <div class="col-md-3">
-                                <div class="form-group">
-                                    <label for="asignaturas_supervisadas" class="control-label">Asignaturas
-                                        supervisadas</label>
-                                    {{$s06->asignaturas_supervisadas}}
-                                </div>
-                            </div>
-                            <div class="col-md-3">
-                                <div class="form-group">
-                                    <label for="integrados" class="control-label">Integrados: </label>
-                                    {{$s06->integrados}}
-                                </div>
-                            </div>
-                            <div class="col-md-3">
-                                <div class="form-group">
-                                    <label for="dirigidos" class="control-label">Dirigidos: </label>
-                                    {{$s06->dirigidos}}
-                                </div>
-                            </div>
-                        </div>
-                        <hr>
-                        <h4>Contenido</h4>
+                <div class="panel-body">
+                    <h4>Datos generales</h4>
 
-                        <div class="row">
-                            @foreach($categorias as $categoria)
-                                <table class="table table-bordered" style="font-size: 11px">
-                                    <tbody>
+                    <div class="row">
+                        <div class="col-md-4">
+                            <h4 class="text-thin"><b>Semestre:</b> {{config('settings.semestre')}}</h4>
+                        </div>
+                        <div class="col-md-8">
+                            <div class="form-inline">
+                                <label for="numero" class="control-label">Supervisión N°: </label>
+                                {{$s06->numero}}
+                            </div>
+                        </div>
+
+                    </div>
+                    <h4>Periodo de supervisión en el departamento académico</h4>
+
+                    <div class="row">
+                        <div class="col-md-4">
+                            <div class="form-group">
+                                <label for="semana_lectiva" class="control-label">Semana lectiva N°: </label>
+                                {{$s06->semana_lectiva}}
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="form-group">
+                                <label for="fecha_inicio" class="control-label">Fecha inicio: </label>
+                                {{$s06->fecha_inicio}}
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="form-group">
+                                <label for="fecha_fin" class="control-label">Fecha culminación: </label>
+                                {{$s06->fecha_fin}}
+                            </div>
+                        </div>
+                    </div>
+                    <hr>
+                    <h4>Contenido</h4>
+
+                    <div class="row">
+                        @foreach($categorias as $key0=>$categoria)
+                            <table class="table table-bordered" style="font-size: 11px">
+                                <tbody>
+                                <tr>
+                                    <th style="vertical-align: middle" class="text-center" width="15%"
+                                        rowspan="{{$categoria->preguntas()->count()+$categoria->alternativas()->count()}}">
+                                        {{utf8_encode($categoria->descripcion)}}</th>
+                                    <th colspan="3">{{utf8_encode($categoria->preguntas->first()->descripcion)}}</th>
+                                </tr>
+                                @foreach($categoria->preguntas->first()->alternativas as $key=>$alternativa)
                                     <tr>
-                                        <th style="vertical-align: middle" class="text-center" width="15%"
-                                            rowspan="{{$categoria->preguntas->count()*2}}">{{utf8_encode($categoria->descripcion)}}</th>
-                                        <th colspan="{{$categoria->preguntas->first()->alternativas->count()*2}}">{{utf8_encode($categoria->preguntas->first()->descripcion)}}</th>
-                                    </tr>
-                                    <tr>
-                                        @foreach($categoria->preguntas->first()->alternativas as $key=>$alternativa)
-                                            <td width="8%" class="pad-no text-center">
-                                                {{$respuestas->whereLoose('alternativa_id',$alternativa->id)
-                                                ->whereLoose('pregunta_id',$categoria->preguntas->first()->id)
-                                                ->whereLoose('s06_id', $s06->id)
-                                                ->first()?$respuestas->whereLoose('alternativa_id',$alternativa->id)
-                                                ->whereLoose('pregunta_id',$categoria->preguntas->first()->id)
-                                                ->whereLoose('s06_id', $s06->id)
-                                                ->first()->cantidad:'--'}}
+                                        <td class="pad-hor"
+                                            width="70%">{{utf8_encode($alternativa->descripcion)}}</td>
+                                        <td class="pad-no"
+                                            colspan="{{$alternativa->valor == 0 || $alternativa->id==120?'1':'2'}}">
+                                            {{$respuestas->whereLoose('alternativa_id',$alternativa->id)
+                                            ->whereLoose('pregunta_id',$categoria->preguntas->first()->id)->first()?
+                                            $respuestas->whereLoose('alternativa_id',$alternativa->id)
+                                            ->whereLoose('pregunta_id',$categoria->preguntas->first()->id)->first()->cantidad:'--'}}
+                                        </td>
+                                        @if($alternativa->valor == 0)
+                                            <td class="pad-no">
+                                                <input required type="number" class="form-control pad-no"
+                                                       name="respuestas[{{$key0}}{{$key}}0][memos_emitidos]"
+                                                       value="1"
+                                                       width="45px" style="text-align: right;" step="1">
                                             </td>
-                                            <td class="pad-hor">{{utf8_encode($alternativa->descripcion)}}</td>
-                                        @endforeach
+                                        @endif
+                                        @if($alternativa->id==120)
+                                            <th class="pad-no text-center">
+                                                Memos emitidos
+                                            </th>
+                                        @endif
                                     </tr>
-                                    <?php $categoria->preguntas->shift(); ?>
-                                    @if($categoria->preguntas()->count() > 1)
-                                        @foreach($categoria->preguntas as $key=>$pregunta)
+                                @endforeach
+                                <?php $categoria->preguntas->shift(); ?>
+                                @if($categoria->preguntas()->count() > 1)
+                                    @foreach($categoria->preguntas as $key=>$pregunta)
+                                        <tr>
+                                            <th colspan="3">{{utf8_encode($pregunta->descripcion)}}</th>
+                                        </tr>
+                                        @foreach($pregunta->alternativas as $key2=>$alternativa)
+
                                             <tr>
-                                                <th colspan="{{$pregunta->alternativas->count()*2}}">{{utf8_encode($pregunta->descripcion)}}</th>
-                                            </tr>
-                                            <tr>
-                                                @foreach($pregunta->alternativas as $key2=>$alternativa)
-                                                    <td width="8%" class="pad-no text-center">
-                                                        {{$respuestas->whereLoose('alternativa_id',$alternativa->id)
-                                                ->whereLoose('pregunta_id',$pregunta->id)->whereLoose('s06_id', $s06->id)
-                                                ->first()?$respuestas->whereLoose('alternativa_id',$alternativa->id)
-                                                ->whereLoose('pregunta_id',$pregunta->id)->whereLoose('s06_id', $s06->id)
-                                                ->first()->cantidad:'--'}}
+                                                <td class="pad-hor"
+                                                    width="70%">{{utf8_encode($alternativa->descripcion)}}</td>
+                                                <td class="pad-no"
+                                                    colspan="{{$alternativa->valor == 0 || $alternativa->id==120?'1':'2'}}">
+                                                    <input type="hidden"
+                                                           name="respuestas[{{$key0+1}}{{($key+1)}}{{($key2+1)}}][alternativa_id]"
+                                                           value="{{$alternativa->id}}">
+                                                    <input type="hidden"
+                                                           name="respuestas[{{$key0+1}}{{($key+1)}}{{($key2+1)}}][pregunta_id]"
+                                                           value="{{$pregunta->id}}">
+                                                    <input required type="number" class="form-control pad-no"
+                                                           width="45px"
+                                                           name="respuestas[{{$key0+1}}{{($key+1)}}{{($key2+1)}}][cantidad]"
+                                                           value="1"
+                                                           style="text-align: right;" step="1">
+                                                </td>
+                                                @if($alternativa->valor == 0)
+                                                    <td class="pad-no">
+                                                        <input required type="number" class="form-control pad-no"
+                                                               name="respuestas[{{$key0+1}}{{($key+1)}}{{($key2+1)}}][memos_emitidos]"
+                                                               value="1"
+                                                               width="45px" style="text-align: right;" step="1">
                                                     </td>
-                                                    <td class="pad-hor">{{utf8_encode($alternativa->descripcion)}}</td>
-                                                @endforeach
+                                                @endif
+                                                @if($alternativa->id==120)
+                                                    <th class="pad-no text-center">
+                                                        Memos emitidos
+                                                    </th>
+                                                @endif
                                             </tr>
                                         @endforeach
-                                    @endif
-                                    </tbody>
-                                </table>
-                            @endforeach
-
-                        </div>
+                                    @endforeach
+                                @endif
+                                </tbody>
+                            </table>
+                        @endforeach
                     </div>
-                    <div class="panel-footer">
-                        <div class="row">
-                            {{csrf_field()}}
-                            <div class="col-md-6">
-                            </div>
-                            <div class="col-md-6">
-                                <button type="submit" class="btn btn-bordered-primary btn-hover-primary pull-right">
-                                    <i class="ti-save"></i> Guardar formato S06
-                                </button>
-                            </div>
-
-                        </div>
-                    </div>
-                </form>
+                </div>
             </div>
         </div>
 
@@ -165,6 +154,10 @@
         .breadcrumb {
             padding: 0;
             margin: 0;
+        }
+
+        input.labelauty + label {
+            display: inline-block !important;
         }
 
         td {
