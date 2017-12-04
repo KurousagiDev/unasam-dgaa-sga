@@ -145,6 +145,11 @@ class Trabajador extends Authenticatable
         return $this->departamento->nombre;
     }
 
+    public function getFacultad()
+    {
+        return $this->departamento->facultad->nombre;
+    }
+
     /**
      * Retorna la condicion del docente
      *

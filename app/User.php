@@ -224,4 +224,9 @@ class User extends Authenticatable
         return '--';
     }
 
+    public function getFacultad()
+    {
+        return '--';
+    }
+
 }

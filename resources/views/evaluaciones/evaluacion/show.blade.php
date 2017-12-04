@@ -47,6 +47,7 @@
                             @foreach($evaluacion->progresos as $progreso)
                                 <tr>
                                     <?php $suma = 0;?>
+                                    <td style="white-space: nowrap;">{{$progreso->usuario->getFacultad() }}</td>
                                     <td style="white-space: nowrap;">{{$progreso->usuario->getDepartamento() }}</td>
                                     <td style="white-space: nowrap;">{{utf8_encode($progreso->usuario->getName()) }}</td>
                                     @foreach($evaluacion->preguntas as $pregunta)
@@ -127,7 +128,8 @@
          //  $("#tabla_resultados").DataTable();
             $('#tabla_resultados').dataTable( {
                 "columnDefs": [
-                    { "visible": false, "targets": 0 }
+                    { "visible": false, "targets": 0 },
+                    { "visible": false, "targets": 1 }
                 ]
             } );
         })
