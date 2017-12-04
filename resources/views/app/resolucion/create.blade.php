@@ -13,7 +13,7 @@
             @if(user()->administrador())
                 <div class="col-md-4">
                     <form action="/resolucion/create" id="form_escuela">
-                        <select name="escuela" id="escuela" class="form-control" v-on:change="obtenerAlumnos()">
+                        <select v-model="escuela" id="escuela" class="form-control" v-on:change="obtenerAlumnos()">
                             @foreach(user()->escuelas as $escuela)
                                 <option value="{{$escuela->escuela_id}}">
                                     {{$escuela->nombre}}
