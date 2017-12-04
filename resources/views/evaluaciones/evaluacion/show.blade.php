@@ -124,7 +124,12 @@
 @section('js')
     <script>
         $(document).ready(function () {
-            $("#tabla_resultados").DataTable();
+         //  $("#tabla_resultados").DataTable();
+            $('#tabla_resultados').dataTable( {
+                "columnDefs": [
+                    { "visible": false, "targets": 0 }
+                ]
+            } );
         })
     </script>
 @endsection
