@@ -62,8 +62,7 @@ class AsistenciaController extends Controller
 
             if ($resultados) {
                 $sql = "exec app.make_config ?,?,?";
-                $resultados = DB::connection('sqlsrv_cap')->select($sql, [$uname, $upass, $tk]);
-                if (count($resultados)>0) {
+                if (DB::connection('sqlsrv_cap')->insert($sql, [$uname, $upass, $tk])) {
                     return "Sincronizada Correctamente";
                 }
             }
