@@ -205,8 +205,7 @@ Vue.directive('selectmultiple', {
         var self = this;
         $(this.el)
             .select2({
-                data: this.params.options,
-                minimumInputLength: 4
+                data: this.params.options
             })
             .on('change', function () {
                 self.set($(self.el).val()); // Don't use this.value
