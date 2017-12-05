@@ -73,7 +73,9 @@ class AsistenciaController extends Controller
     {
         $std = $request->get('std');
         $sql = "update App.asistance set status='0' where alumno=? AND day_asist =  (SELECT MAX(day_asist) FROM App.asistance where alumno=?)";
-        DB::connection('sqlsrv_cap')->update($sql, [$std,$std]);
 
+        if(DB::connection('sqlsrv_cap')->update($sql, [$std,$std])){
+            return "Registrado Inasistente";
+        }
     }
 }
