@@ -16,12 +16,12 @@ class AsistenciaController extends Controller
         $tk = $request->get('tk');
         $sql = "";
 
-        $resultados = DB::connection('sqlsrv_cap')
-            ->select("select cod,est,dni,semestre,grupo,seccion,curso from App.students where app = ? order by est", [$tk]);
+        $resultados = DB::connection('sqlsrv')
+            ->select("select cod,est,dni,semestre,grupo,seccion,curso from asistencia.students where app = ? order by est", [$tk]);
         $json = array();
 
         foreach ($resultados as $row) {
-            DB::connection('sqlsrv_cap')->select('exec app.reg_asist ?,?,?,?,?,?', [$row->cod, $row->curso, $tk, $row->semestre, $row->grupo, $row->seccion]);
+            DB::connection('sqlsrv')->select('exec asistencia.reg_asist ?,?,?,?,?,?', [$row->cod, $row->curso, $tk, $row->semestre, $row->grupo, $row->seccion]);
             $row->est = utf8_encode($row->est);
             $json[] = $row;
         }
@@ -33,8 +33,8 @@ class AsistenciaController extends Controller
     public function course(Request $request)
     {
         $tk = $request->get('phone');
-        $sql = "select id,course_name,ciclo from App.courses where app= ?";
-        $resultados = DB::connection('sqlsrv_cap')->select($sql, [$tk]);
+        $sql = "select id,course_name,ciclo from asistencia.courses where app= ?";
+        $resultados = DB::connection('sqlsrv')->select($sql, [$tk]);
 
         $json = array();
 
@@ -58,11 +58,11 @@ class AsistenciaController extends Controller
             return "Debe de ingresar el Password";
         else:
             $sql = "select Trabajador from Trabajador where Dni=? and password=? and Activo='1'";
-            $resultados = DB::connection('sqlsrv_cap')->select($sql, [$uname, $upass]);
+            $resultados = DB::connection('sqlsrv')->select($sql, [$uname, $upass]);
 
             if ($resultados) {
-                $sql = "exec app.make_config ?,?,?";
-                if (DB::connection('sqlsrv_cap')->insert($sql, [$uname, $upass, $tk])) {
+                $sql = "exec asistencia.make_config ?,?,?";
+                if (DB::connection('sqlsrv')->insert($sql, [$uname, $upass, $tk])) {
                     return "Sincronizada Correctamente";
                 }
             }
@@ -72,9 +72,9 @@ class AsistenciaController extends Controller
     public function unasist(Request $request)
     {
         $std = $request->get('std');
-        $sql = "update App.asistance set status='0' where alumno=? AND day_asist =  (SELECT MAX(day_asist) FROM App.asistance where alumno=?)";
+        $sql = "update asistencia.asistance set status='0' where alumno=? AND day_asist =  (SELECT MAX(day_asist) FROM asistencia.asistance where alumno=?)";
 
-        if(DB::connection('sqlsrv_cap')->update($sql, [$std,$std])){
+        if (DB::connection('sqlsrv')->update($sql, [$std, $std])) {
             return "Registrado Inasistente";
         }
     }
