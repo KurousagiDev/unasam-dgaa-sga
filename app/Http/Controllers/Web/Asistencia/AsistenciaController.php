@@ -16,7 +16,8 @@ class AsistenciaController extends Controller
         $tk = $request->get('tk');
         $sql = "";
 
-        $resultados = DB::connection('sqlsrv_cap')->select("select cod,est,dni,semestre,grupo,seccion,curso from App.students where app = ? order by est", [$tk]);
+        $resultados = DB::connection('sqlsrv_cap')
+            ->select("select cod,est,dni,semestre,grupo,seccion,curso from App.students where app = ? order by est", [$tk]);
         $json = array();
 
         foreach ($resultados as $row) {
@@ -62,7 +63,7 @@ class AsistenciaController extends Controller
             if ($resultados) {
                 $sql = "exec app.make_config ?,?,?";
                 $resultados = DB::connection('sqlsrv_cap')->select($sql, [$uname, $upass, $tk]);
-                if ($resultados) {
+                if (count($resultados)>0) {
                     return "Sincronizada Correctamente";
                 }
             }
