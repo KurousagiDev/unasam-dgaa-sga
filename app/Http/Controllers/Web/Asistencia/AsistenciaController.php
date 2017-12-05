@@ -57,7 +57,7 @@ class AsistenciaController extends Controller
         elseif ($upass === ""):
             return "Debe de ingresar el Password";
         else:
-            $sql = "select Trabajador from Trabajador where Dni=? and password=? and Activo='1'";
+            $sql = "select Trabajador from Trabajador where Dni=? and password=?";
             $resultados = DB::connection('sqlsrv')->select($sql, [$uname, $upass]);
 
             if ($resultados) {
