@@ -29,7 +29,7 @@ class MatriculaController extends Controller
      */
     public function index(Alumno $alumno)
     {
-        $semestres = $alumno->rendimientosSinCurricula()->where('TipoAprobado', 'M')->select('Semestre')->distinct()->lists('Semestre');
+        $semestres = $alumno->rendimientosSinCurricula()->where('TipoAprobado', 'M')->select('Semestre', 'Escuela')->distinct()->lists('Semestre');
         $ciclos = Ciclo::whereBetween('Valor', [1, 12])->orderBy('Valor')->get();
         return view('pages.alumno.matricula.index', compact('semestres', 'alumno', 'ciclos'));
     }
@@ -113,7 +113,7 @@ class MatriculaController extends Controller
             if ($alumno->reconsiderado) {
                 $fecha_compromiso = Fundado::where('alumno_id', $alumno->getid())->first();
                 return view('app.alumno.matricula.create_reconsideracion',
-                    compact('cursos', 'semestre', 'alumno', 'ciclo_maximo', 'fecha_compromiso','boleta_matricula', 'boletas_creditos', 'promedios', 'creditos_posibles', 'rendimientos_eliminados'));
+                    compact('cursos', 'semestre', 'alumno', 'ciclo_maximo', 'fecha_compromiso', 'boleta_matricula', 'boletas_creditos', 'promedios', 'creditos_posibles', 'rendimientos_eliminados'));
             }
             if ($alumno->matricula_especial) {
                 return abort(403, 'Situación académica en proceso de normalización, ley 30220.');

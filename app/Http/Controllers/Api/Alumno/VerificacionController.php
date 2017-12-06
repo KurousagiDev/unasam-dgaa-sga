@@ -1,0 +1,118 @@
+<?php
+
+namespace App\Http\Controllers\Api\Alumno;
+
+use App\Alumno;
+use App\Models\Alumno\Matricula;
+use App\Traits\AsignaVariables;
+use Illuminate\Http\Request;
+
+use App\Http\Requests;
+use App\Http\Controllers\Controller;
+
+class VerificacionController extends Controller
+{
+    use AsignaVariables;
+
+    /**
+     * Display a listing of the resource.
+     *
+     * @return \Illuminate\Http\Response
+     */
+    public function index(Alumno $alumno)
+    {
+        $semestres = $alumno->rendimientosSinCurriculaSinSemestre()->select('Semestre as semestre')->distinct('Semestre')->get();
+
+        $semestres->map(function ($semestre) use ($alumno) {
+            $matriculas = $alumno->matriculas;
+            $semestre->estado = $matriculas->whereLoose('semestre', $semestre->semestre)->first() ?: [];
+            $semestre->seleccionado = false;
+            return $semestre;
+        });
+        return compact('semestres');
+    }
+
+    /**
+     * Show the form for creating a new resource.
+     *
+     * @return \Illuminate\Http\Response
+     */
+    public function create()
+    {
+        //
+    }
+
+    /**
+     * Store a newly created resource in storage.
+     *
+     * @param  \Illuminate\Http\Request $request
+     * @return \Illuminate\Http\Response
+     */
+    public function store(Request $request)
+    {
+        //
+    }
+
+    /**
+     * Display the specified resource.
+     *
+     * @param  int $id
+     * @return \Illuminate\Http\Response
+     */
+    public function show(Alumno $alumno, $semestre)
+    {
+        $cursos = $alumno->rendimientosSinCurriculaSinSemestre()
+            ->select('Escuela', 'Curricula', 'Curso', 'Alumno as alumno_id',
+                'Semestre as semestre', 'Seccion as seccion', 'Grupo as grupo')->where('Semestre', $semestre)->get();
+
+        $cursos->map(function ($curso) use ($alumno) {
+            $curso->veces = $alumno->rendimientosSinCurricula()->where('Promedio', '<', '11')
+                    ->where('Curso', $curso->Curso)->where('Semestre', '>=', '2015-1')
+                    ->where('Semestre', '!=', '2017-0')
+                    ->where('Semestre', '<', $curso->semestre)
+                    ->count() + 1;
+            $curso->nombre = utf8_encode($curso->curso ? $curso->curso->Nombre : '--');
+            $curso->ciclo = utf8_encode($curso->curso ? $curso->curso->Ciclo : '--');
+            $curso->creditos = $curso->curso ? $curso->curso->NumeroCreditos : '--';
+            unset($curso->curso);
+            return $curso;
+        });
+
+        return compact('cursos');
+
+    }
+
+    /**
+     * Show the form for editing the specified resource.
+     *
+     * @param  int $id
+     * @return \Illuminate\Http\Response
+     */
+    public function edit($id)
+    {
+        //
+    }
+
+    /**
+     * Update the specified resource in storage.
+     *
+     * @param  \Illuminate\Http\Request $request
+     * @param  int $id
+     * @return \Illuminate\Http\Response
+     */
+    public function update(Request $request, $id)
+    {
+        //
+    }
+
+    /**
+     * Remove the specified resource from storage.
+     *
+     * @param  int $id
+     * @return \Illuminate\Http\Response
+     */
+    public function destroy($id)
+    {
+        //
+    }
+}

@@ -76,16 +76,16 @@
                                             width="70%">{{utf8_encode($alternativa->descripcion)}}</td>
                                         <td class="pad-no"
                                             colspan="{{$alternativa->valor == 0 || $alternativa->id==120?'1':'2'}}">
-                                            {{$respuestas->whereLoose('alternativa_id',$alternativa->id)
+                                            {{$respuestas->whereLoose('alternativa_id',$alternativa->id)->whereLoose('formato_id', $s06->id)
                                             ->whereLoose('pregunta_id',$categoria->preguntas->first()->id)->first()?
-                                            $respuestas->whereLoose('alternativa_id',$alternativa->id)
+                                            $respuestas->whereLoose('alternativa_id',$alternativa->id)->whereLoose('formato_id', $s06->id)
                                             ->whereLoose('pregunta_id',$categoria->preguntas->first()->id)->first()->cantidad:'--'}}
                                         </td>
                                         @if($alternativa->valor == 0)
                                             <td class="pad-no">
-                                                {{$respuestas->whereLoose('alternativa_id',$alternativa->id)
+                                                {{$respuestas->whereLoose('alternativa_id',$alternativa->id)->whereLoose('formato_id', $s06->id)
                                             ->whereLoose('pregunta_id',$categoria->preguntas->first()->id)->first()?
-                                            $respuestas->whereLoose('alternativa_id',$alternativa->id)
+                                            $respuestas->whereLoose('alternativa_id',$alternativa->id)->whereLoose('formato_id', $s06->id)
                                             ->whereLoose('pregunta_id',$categoria->preguntas->first()->id)->first()->memos_emitidos:'--'}}
                                             </td>
                                         @endif
@@ -100,7 +100,11 @@
                                 @if($categoria->preguntas()->count() > 1)
                                     @foreach($categoria->preguntas as $key=>$pregunta)
                                         <tr>
-                                            <th colspan="3">{{utf8_encode($pregunta->descripcion)}}</th>
+                                            <th colspan="2">{{utf8_encode($pregunta->descripcion)}}</th>
+                                            <th>
+                                                {{$respuestas->whereLoose('alternativa_id',$alternativa->id)->whereLoose('formato_id', $s06->id)
+                                          ->whereLoose('pregunta_id',$pregunta->id)->sum('')}}
+                                            </th>
                                         </tr>
                                         @foreach($pregunta->alternativas as $key2=>$alternativa)
 
@@ -109,16 +113,16 @@
                                                     width="70%">{{utf8_encode($alternativa->descripcion)}}</td>
                                                 <td class="pad-no"
                                                     colspan="{{$alternativa->valor == 0 || $alternativa->id==120?'1':'2'}}">
-                                                    {{$respuestas->whereLoose('alternativa_id',$alternativa->id)
+                                                    {{$respuestas->whereLoose('alternativa_id',$alternativa->id)->whereLoose('formato_id', $s06->id)
                                            ->whereLoose('pregunta_id',$pregunta->id)->first()?
-                                           $respuestas->whereLoose('alternativa_id',$alternativa->id)
+                                           $respuestas->whereLoose('alternativa_id',$alternativa->id)->whereLoose('formato_id', $s06->id)
                                            ->whereLoose('pregunta_id',$pregunta->id)->first()->cantidad:'--'}}
                                                 </td>
                                                 @if($alternativa->valor == 0)
                                                     <td class="pad-no">
-                                                        {{$respuestas->whereLoose('alternativa_id',$alternativa->id)
+                                                        {{$respuestas->whereLoose('alternativa_id',$alternativa->id)->whereLoose('formato_id', $s06->id)
                                            ->whereLoose('pregunta_id',$pregunta->id)->first()?
-                                           $respuestas->whereLoose('alternativa_id',$alternativa->id)
+                                           $respuestas->whereLoose('alternativa_id',$alternativa->id)->whereLoose('formato_id', $s06->id)
                                            ->whereLoose('pregunta_id',$pregunta->id)->first()->memos_emitidos:'--'}}
                                                     </td>
                                                 @endif

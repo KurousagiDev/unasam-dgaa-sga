@@ -20,31 +20,42 @@
                     </h3>
                 </div>
                 <div class="panel-body">
-                    <div class="table-responsive">
-                        <table class="table table-bordered table-hover table-condensed" id="table_sin_pago_alumnos"
-                               style="font-size: 12px">
-                            <thead>
-                            <tr>
-                                <th>N°</th>
-                                <th>Código</th>
-                                <th>Apellidos y Nombres</th>
-                                <th>Control</th>
-                            </tr>
-                            </thead>
-                            <tbody>
-                            @foreach($alumnos as $key=>$alumno)
+                    <div class="row">
+                        <h5>
+                            Según Resolución de Consejo Universitario-Rector N° 476—2017—UNASAM <br>
+                            CRONOGRAMA DE ACTIVlDADES PARA EL SEMESTREACADEMlCO 2017-|| <br>
+                            Proceso de validación de la matrícula por parte de las Direcciones de Escuela en el SGA.
+                            Cuenta con plazo hasta el viernes 08 de diciembre para realizar la validación de matrículas.
+                        </h5>
+                    </div>
+                    <hr>
+                    <div class="row">
+                        <div class="table-responsive">
+                            <table class="table table-bordered table-hover table-condensed" id="table_sin_pago_alumnos"
+                                   style="font-size: 12px">
+                                <thead>
                                 <tr>
-                                    <td>{{$key + 1}}</td>
-                                    <td>{{$alumno->Alumno}}</td>
-                                    <td>{{utf8_encode($alumno->NombreCompleto)}}</td>
-                                    <td>
-                                        <a href="{{route('alumno.matricula.create', [$alumno->Alumno])}}"
-                                           class="btn btn-xs btn-mint" target="_blank">Seleccionar</a>
-                                    </td>
+                                    <th>N°</th>
+                                    <th>Código</th>
+                                    <th>Apellidos y Nombres</th>
+                                    <th>Control</th>
                                 </tr>
-                            @endforeach
-                            </tbody>
-                        </table>
+                                </thead>
+                                <tbody>
+                                @foreach($alumnos as $key=>$alumno)
+                                    <tr>
+                                        <td>{{$key + 1}}</td>
+                                        <td>{{$alumno->Alumno}}</td>
+                                        <td>{{utf8_encode($alumno->NombreCompleto)}}</td>
+                                        <td>
+                                            <a href="{{route('alumno.matricula.create', [$alumno->Alumno])}}"
+                                               class="btn btn-xs btn-mint" target="_blank">Seleccionar</a>
+                                        </td>
+                                    </tr>
+                                @endforeach
+                                </tbody>
+                            </table>
+                        </div>
                     </div>
                 </div>
             </div>

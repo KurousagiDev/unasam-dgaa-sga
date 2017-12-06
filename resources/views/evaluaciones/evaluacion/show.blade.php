@@ -60,12 +60,10 @@
                                                     <i class="text-success fa fa-check add-tooltip"
                                                        data-toggle="tooltip"
                                                        data-original-title="{{$respuesta->alternativa->correcta * $respuesta->alternativa->valor}} punto(s)."></i>
-                                                    {{$respuesta->alternativa->correcta * $respuesta->alternativa->valor}}
                                                 @else
                                                     <i class="text-danger fa fa-remove add-tooltip"
                                                        data-toggle="tooltip"
                                                        data-original-title="{{$respuesta->alternativa->correcta * $respuesta->alternativa->valor}} punto(s)."></i>
-                                                    {{$respuesta->alternativa->correcta * $respuesta->alternativa->valor}}
                                                 @endif
                                             @else
                                                 <i class="text-primary ti-line-dashed add-tooltip"

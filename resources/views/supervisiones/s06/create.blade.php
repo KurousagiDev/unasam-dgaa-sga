@@ -32,7 +32,7 @@
                                 <div class="form-inline">
                                     <label for="numero" class="control-label">Supervisión N°: </label>
                                     <input required type="radio" class="labelauty" id="numero1" name="numero"
-                                           checked data-labelauty="1" value="1">
+                                           checked data-labelauty="1" value="0">
                                     <input required type="radio" class="labelauty" id="numero2" name="numero"
                                            data-labelauty="2" value="2">
                                     <input required type="radio" class="labelauty" id="numero3" name="numero"
@@ -95,14 +95,14 @@
                                                 <input type="hidden" name="respuestas[{{$key0}}{{$key}}0][pregunta_id]"
                                                        value="{{$categoria->preguntas->first()->id}}">
                                                 <input required type="number" class="form-control pad-no"
-                                                       name="respuestas[{{$key0}}{{$key}}0][cantidad]" value="1"
+                                                       name="respuestas[{{$key0}}{{$key}}0][cantidad]" value="0"
                                                        width="45px" style="text-align: right;" step="1">
                                             </td>
                                             @if($alternativa->valor == 0)
                                                 <td class="pad-no">
                                                     <input required type="number" class="form-control pad-no"
                                                            name="respuestas[{{$key0}}{{$key}}0][memos_emitidos]"
-                                                           value="1"
+                                                           value="0"
                                                            width="45px" style="text-align: right;" step="1">
                                                 </td>
                                             @endif
@@ -135,14 +135,14 @@
                                                         <input required type="number" class="form-control pad-no"
                                                                width="45px"
                                                                name="respuestas[{{$key0+1}}{{($key+1)}}{{($key2+1)}}][cantidad]"
-                                                               value="1"
+                                                               value="0"
                                                                style="text-align: right;" step="1">
                                                     </td>
                                                     @if($alternativa->valor == 0)
                                                         <td class="pad-no">
                                                             <input required type="number" class="form-control pad-no"
                                                                    name="respuestas[{{$key0+1}}{{($key+1)}}{{($key2+1)}}][memos_emitidos]"
-                                                                   value="1"
+                                                                   value="0"
                                                                    width="45px" style="text-align: right;" step="1">
                                                         </td>
                                                     @endif

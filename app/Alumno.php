@@ -2,6 +2,7 @@
 
 namespace App;
 
+use App\Models\Alumno\Matricula;
 use App\Models\Certificados\Solicitud;
 use Carbon\Carbon;
 use Fenos\Notifynder\Notifable;
@@ -274,6 +275,12 @@ class Alumno extends Authenticatable
         return $this->hasMany(Solicitud::class);
     }
 
+    public function matriculas()
+    {
+        return $this->hasMany(Matricula::class);
+
+    }
+
     public function getTieneDniValidoAttribute()
     {
         if ($this->dnis()->count() < 1)
@@ -309,6 +316,6 @@ class Alumno extends Authenticatable
 
     public function esConsultas()
     {
-           return false;
+        return false;
     }
 }
