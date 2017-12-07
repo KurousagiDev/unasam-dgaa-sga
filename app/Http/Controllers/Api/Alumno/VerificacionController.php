@@ -3,8 +3,8 @@
 namespace App\Http\Controllers\Api\Alumno;
 
 use App\Alumno;
-use App\Models\Alumno\Matricula;
 use App\Traits\AsignaVariables;
+use Carbon\Carbon;
 use Illuminate\Http\Request;
 
 use App\Http\Requests;
@@ -21,12 +21,15 @@ class VerificacionController extends Controller
      */
     public function index(Alumno $alumno)
     {
-        $semestres = $alumno->rendimientosSinCurriculaSinSemestre()->select('Semestre as semestre')->distinct('Semestre')->get();
+        $semestres = $alumno->rendimientosSinCurriculaSinSemestre()->select('Rendimiento.Semestre as semestre','Escuela.Descripcion as escuela')
+            ->join('Escuela', 'Escuela.Escuela', '=', 'Rendimiento.Escuela')
+            ->distinct()->get();
 
         $semestres->map(function ($semestre) use ($alumno) {
             $matriculas = $alumno->matriculas;
             $semestre->estado = $matriculas->whereLoose('semestre', $semestre->semestre)->first() ?: [];
             $semestre->seleccionado = false;
+            $semestre->escuela = utf8_encode($semestre->escuela);
             return $semestre;
         });
         return compact('semestres');
@@ -63,7 +66,8 @@ class VerificacionController extends Controller
     {
         $cursos = $alumno->rendimientosSinCurriculaSinSemestre()
             ->select('Escuela', 'Curricula', 'Curso', 'Alumno as alumno_id',
-                'Semestre as semestre', 'Seccion as seccion', 'Grupo as grupo')->where('Semestre', $semestre)->get();
+                'Semestre as semestre', 'Seccion as seccion', 'Grupo as grupo','FechaRegistro as fecha_registro','UsuarioRegistro as usuario_registro')
+            ->where('Semestre', $semestre)->get();
 
         $cursos->map(function ($curso) use ($alumno) {
             $curso->veces = $alumno->rendimientosSinCurricula()->where('Promedio', '<', '11')
@@ -71,6 +75,7 @@ class VerificacionController extends Controller
                     ->where('Semestre', '!=', '2017-0')
                     ->where('Semestre', '<', $curso->semestre)
                     ->count() + 1;
+            $curso->fecha_registro = Carbon::parse($curso->fecha_registro)->format('d/m/Y H:m:i');
             $curso->nombre = utf8_encode($curso->curso ? $curso->curso->Nombre : '--');
             $curso->ciclo = utf8_encode($curso->curso ? $curso->curso->Ciclo : '--');
             $curso->creditos = $curso->curso ? $curso->curso->NumeroCreditos : '--';

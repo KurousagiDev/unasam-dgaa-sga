@@ -49,84 +49,45 @@
             <div class="fluid">
                 <div class="panel">
                     <div id="demo-email-list" class="panel-body">
-                        <h1 class="page-header text-overflow pad-btm">Inbox (17)</h1>
-                        {{--}}
-                                                <div class="row">
-                                                    <div class="col-sm-7">
+                        <div class="row">
+                            <div class="col-md-8">
+                                <h1 class="page-header text-overflow pad-btm">Resumen de matrícula
+                                    (@{{ matricula.semestre }})</h1>
+                            </div>
+                            <div class="col-md-4">
+                                <button class="btn btn-sm btn-rounded btn-bordered-primary btn-hover-primary pull-right">
+                                    <i class="ti-printer"></i> Imprimir
+                                </button>
+                            </div>
+                        </div>
 
-                                                        <!-- Mail toolbar -->
-                                                        <!-- ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ -->
-
-                                                        <!--Split button dropdowns-->
-                                                        <div class="btn-group">
-                                                            <div id="demo-checked-all-mail" class="btn btn-sm btn-default">
-                                                                <input id="select-all-mail" class="magic-checkbox" type="checkbox">
-                                                                <label for="select-all-mail"></label>
-                                                            </div>
-                                                            <button data-toggle="dropdown" class="btn btn-sm btn-default dropdown-toggle"><i
-                                                                        class="dropdown-caret"></i></button>
-                                                            <ul class="dropdown-menu">
-                                                                <li><a href="javascript:void(0)" id="demo-select-all-list">All</a></li>
-                                                                <li><a href="javascript:void(0)" id="demo-select-none-list">None</a></li>
-                                                                <li><a href="javascript:void(0)" id="demo-select-toggle-list">Toggle</a></li>
-                                                                <li class="divider"></li>
-                                                                <li><a href="javascript:void(0)" id="demo-select-read-list">Read</a></li>
-                                                                <li><a href="javascript:void(0)" id="demo-select-unread-list">Unread</a></li>
-                                                                <li><a href="javascript:void(0)" id="demo-select-starred-list">Starred</a></li>
-                                                            </ul>
-                                                        </div>
-
-                                                        <!--Refresh button-->
-                                                        <button id="demo-mail-ref-btn" data-toggle="panel-overlay"
-                                                                data-target="#demo-email-list" class="btn btn-default btn-sm" type="button">
-                                                            <i class="demo-psi-repeat-2"></i>
-                                                        </button>
-
-                                                        <!--Dropdown button (More Action)-->
-                                                        <div class="btn-group">
-                                                            <button data-toggle="dropdown" class="btn btn-sm btn-default dropdown-toggle"
-                                                                    type="button">
-                                                                More <i class="dropdown-caret"></i>
-                                                            </button>
-                                                            <ul class="dropdown-menu">
-                                                                <li><a href="#">Mark as read</a></li>
-                                                                <li><a href="#">Mark as unread</a></li>
-                                                                <li class="divider"></li>
-                                                                <li><a href="#">Star</a></li>
-                                                                <li><a href="#">Clear Star</a></li>
-                                                            </ul>
-                                                        </div>
-                                                    </div>
-                                                    <hr class="hr-sm visible-xs">
-                                                    <div class="col-sm-5 clearfix">
-                                                        <div class="pull-right">
-
-                                                            <!--Pager buttons-->
-                                                                        <span class="text-muted">
-                                                                            <strong>1-50</strong>
-                                                                            of
-                                                                            <strong>160</strong>
-                                                                        </span>
-
-                                                            <div class="btn-group btn-group">
-                                                                <button class="btn btn-sm btn-default" type="button">
-                                                                    <i class="demo-psi-arrow-left"></i>
-                                                                </button>
-                                                                <button class="btn btn-sm btn-default" type="button">
-                                                                    <i class="demo-psi-arrow-right"></i>
-                                                                </button>
-                                                            </div>
-                                                        </div>
-                                                    </div>
-                                                </div>--}}
-                        <h4>Cursos</h4>
-                        <hr class="hr-sm">
+                        <div class="row">
+                            <div class="col-md-8">
+                               <h4>{{$alumno->NombreCompleto}} <small>@{{ alumno }}</small></h4>
+                            </div>
+                            <div class="col-md-4 text-right">
+                                <span v-if="matricula.estado.validado" class="label label-success">Validado <i class="fa fa-check"></i></span>
+                                <span v-if="matricula.estado.verificado" class="label label-info">Verificado <i class="fa fa-check"></i></span>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-8">
+                                <h5>@{{matricula.escuela}}</h5>
+                            </div>
+                        </div>
+                        <hr>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <h4>Cursos</h4>
+                            </div>
+                        </div>
+                        <!--hr class="hr-sm"-->
 
                         <!--Mail list group-->
                         <div class="row">
                             <div class="col-md-12 table-responsive">
                                 <table width="100%" class="table table-striped table-hover table-condensed"
-                                style="font-size: 11px">
+                                       style="font-size: 11px">
                                     <thead>
                                     <tr>
                                         <th>Código</th>
@@ -135,6 +96,8 @@
                                         <th>Ciclo</th>
                                         <th>Créditos</th>
                                         <th>Vez</th>
+                                        <th>Fecha</th>
+                                        <th>Usuario</th>
                                     </tr>
                                     </thead>
                                     <tbody>
@@ -145,6 +108,8 @@
                                         <td>@{{ curso.ciclo }}</td>
                                         <td>@{{ curso.creditos }}</td>
                                         <td>@{{ curso.veces }}</td>
+                                        <td>@{{ curso.fecha_registro }}</td>
+                                        <td>@{{ curso.usuario_registro }}</td>
                                     </tr>
                                     </tbody>
                                 </table>
@@ -202,7 +167,8 @@
                 matricula: {
                     cursos: [],
                     estado: {},
-                    semestre: ''
+                    semestre: '',
+                    escuela: ''
                 },
             },
             created: function () {
@@ -228,11 +194,14 @@
                     _.forEach(this.semestres, function (semestre) {
                         semestre.seleccionado = false;
                     });
+
                     $("#list_matriculas").niftyOverlay('show');
                     this.$http.get('/api/alumno/' + this.alumno + '/verificacion/' + semestre.semestre).then(function (response) {
+                        console.log(semestre);
                         $("#list_matriculas").niftyOverlay('hide');
                         this.matricula.estado = semestre.estado;
                         this.matricula.semestre = semestre.semestre;
+                        this.matricula.escuela = semestre.escuela;
                         this.matricula.cursos = response.data.cursos;
                         semestre.seleccionado = true;
                     }).catch(function (response) {
