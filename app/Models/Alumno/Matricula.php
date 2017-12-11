@@ -14,14 +14,14 @@ class Matricula extends Model
         'validado' => 'boolean',
         'verificado' => 'boolean'
     ];
-
+/*
     protected $dates = [
         'fecha_validacion', 'fecha_verificacion'
     ];
 
     protected $dateFormat = 'Y-d-m H:i:s.u';
 
-    /*
+    */
     public function validador()
     {
         return $this->morphTo();
@@ -31,7 +31,7 @@ class Matricula extends Model
     {
         return $this->morphTo();
     }
-    */
+
 
     public function getFechaValidacionAttribute($value)
     {
