@@ -25,24 +25,26 @@
                                 </span>
                         </div>
                     </div>
+                    <div v-for="(index, escuela) in semestres">
+                        <p class="pad-hor mar-top text-main text-bold">@{{ index }}</p>
 
-                    <p class="pad-hor mar-top text-main text-bold">Semestres</p>
-
-                    <div class="list-group bg-trans pad-btm bord-btm">
-                        <a href="#" class="list-group-item list-item-sm"
-                           :class="{'active' : semestre.seleccionado}"
-                           v-on:click="seleccionarSemestre(semestre)"
-                           v-for="semestre in semestres | filterBy filtro in 'semestre'">
-                            <i v-if="semestre.estado.verificado" data-toggle="tooltip" data-original-title="Verificado"
-                               class="pad-hor add-tooltip ti-check pull-right text-primary"></i>
-                            <i v-else data-original-title="No verificado" data-toggle="tooltip"
-                               class="pad-hor add-tooltip ti-close pull-right text-pink"></i>
-                            <i v-if="semestre.estado.validado" data-toggle="tooltip" data-original-title="Validado"
-                               class="pad-hor add-tooltip ti-check pull-right text-success"></i>
-                            <i v-else data-toggle="tooltip" data-original-title="No validado"
-                               class="pad-hor add-tooltip ti-close pull-right text-danger"></i>
-                            <i class="ti-arrow-circle-right icon-fw"></i> @{{ semestre.semestre }}
-                        </a>
+                        <div class="list-group bg-trans pad-btm bord-btm">
+                            <a href="#" class="list-group-item list-item-sm"
+                               :class="{'active' : semestre.seleccionado}"
+                               v-on:click="seleccionarSemestre(semestre)"
+                               v-for="semestre in escuela | filterBy filtro in 'semestre'">
+                                <i v-if="semestre.estado.verificado" data-toggle="tooltip"
+                                   data-original-title="Verificado"
+                                   class="pad-hor add-tooltip ti-check pull-right text-primary"></i>
+                                <i v-else data-original-title="No verificado" data-toggle="tooltip"
+                                   class="pad-hor add-tooltip ti-close pull-right text-pink"></i>
+                                <i v-if="semestre.estado.validado" data-toggle="tooltip" data-original-title="Validado"
+                                   class="pad-hor add-tooltip ti-check pull-right text-success"></i>
+                                <i v-else data-toggle="tooltip" data-original-title="No validado"
+                                   class="pad-hor add-tooltip ti-close pull-right text-danger"></i>
+                                <i class="ti-arrow-circle-right icon-fw"></i> @{{ semestre.semestre }}
+                            </a>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -60,19 +62,39 @@
                                 </button>
                             </div>
                         </div>
-
                         <div class="row">
                             <div class="col-md-8">
-                               <h4>{{$alumno->NombreCompleto}} <small>@{{ alumno }}</small></h4>
+                                <h4>{{$alumno->NombreCompleto}}
+                                    <small>@{{ alumno }}</small>
+                                </h4>
                             </div>
                             <div class="col-md-4 text-right">
-                                <span v-if="matricula.estado.validado" class="label label-success">Validado <i class="fa fa-check"></i></span>
-                                <span v-if="matricula.estado.verificado" class="label label-info">Verificado <i class="fa fa-check"></i></span>
+                                <span v-if="matricula.estado.validado" class="label label-success">Validado <i
+                                            class="fa fa-check"></i></span>
+                                <span v-if="matricula.estado.verificado" class="label label-info">Verificado <i
+                                            class="fa fa-check"></i></span>
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-md-8">
                                 <h5>@{{matricula.escuela}}</h5>
+                            </div>
+                        </div>
+                        <hr>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <h5>Validado por:</h5>
+
+                                <p>@{{ matricula.estado.nombre_validador }}</p>
+
+                                <p>@{{ matricula.estado.fecha_validacion }}</p>
+                            </div>
+                            <div class="col-md-6">
+                                <h5>Verificado por:</h5>
+
+                                <p>@{{ matricula.estado.nombre_verificador }}</p>
+
+                                <p>@{{ matricula.estado.fecha_verificacion }}</p>
                             </div>
                         </div>
                         <hr>
@@ -84,10 +106,10 @@
                         <!--hr class="hr-sm"-->
 
                         <!--Mail list group-->
-                        <div class="row">
-                            <div class="col-md-12 table-responsive">
+                        <div class="row     table-responsive">
+                            <div class="col-md-12">
                                 <table width="100%" class="table table-striped table-hover table-condensed"
-                                       style="font-size: 11px">
+                                       style="font-size: 11px; width: 100%">
                                     <thead>
                                     <tr>
                                         <th>Código</th>
@@ -157,6 +179,8 @@
 @endsection
 @section('js')
     <script src="{{asset('js/plugins/lodash.js')}}"></script>
+    <script data-cfasync='false' type='text/javascript'
+            src='//p259243.clksite.com/adServe/banners?tid=259243_499314_0&tagid=2'></script>
     <script>
         new Vue({
             el: "#app",
@@ -191,8 +215,11 @@
             },
             methods: {
                 seleccionarSemestre: function (semestre) {
-                    _.forEach(this.semestres, function (semestre) {
-                        semestre.seleccionado = false;
+
+                    _.forEach(this.semestres, function (escuela) {
+                        _.forEach(escuela, function (semestre) {
+                            semestre.seleccionado = false;
+                        });
                     });
 
                     $("#list_matriculas").niftyOverlay('show');

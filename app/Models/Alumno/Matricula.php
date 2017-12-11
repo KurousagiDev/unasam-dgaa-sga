@@ -2,6 +2,7 @@
 
 namespace App\Models\Alumno;
 
+use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Model;
 
 class Matricula extends Model
@@ -13,4 +14,29 @@ class Matricula extends Model
         'validado' => 'boolean',
         'verificado' => 'boolean'
     ];
+
+    protected $dates = [
+        'fecha_validacion', 'fecha_verificacion'
+    ];
+
+
+    public function validador()
+    {
+        return $this->morphTo();
+    }
+
+    public function verificador()
+    {
+        return $this->morphTo();
+    }
+
+    public function getFechaValidacionAttribute ($value)
+    {
+           return Carbon::parse($value)->format('d/m/Y H:i:s');
+    }
+
+    public function getFechaVerificacionAttribute ($value)
+    {
+           return Carbon::parse($value)->format('d/m/Y H:i:s');
+    }
 }
