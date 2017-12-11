@@ -33,11 +33,11 @@ class Matricula extends Model
 
     public function getFechaValidacionAttribute($value)
     {
-        return Carbon::parse($value)->format('d/m/Y H:i:s');
+        return Carbon::createFromFormat('Y-d-m H:i:s.u', $value)->format('d/m/Y H:i:s');
     }
 
     public function getFechaVerificacionAttribute($value)
     {
-        return Carbon::parse($value)->format('d/m/Y H:i:s');
+        return Carbon::createFromFormat('Y-d-m H:i:s.u', $value)->format('d/m/Y H:i:s');
     }
 }
