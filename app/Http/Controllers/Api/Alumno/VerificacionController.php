@@ -40,7 +40,7 @@ class VerificacionController extends Controller
 
             return $semestre;
         });
-        $semestres = $semestres->groupBy('escuela');
+        $semestres = json_encode($semestres->groupBy('escuela'));
 
         return compact('semestres');
     }
