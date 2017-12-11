@@ -19,6 +19,7 @@ class Matricula extends Model
         'fecha_validacion', 'fecha_verificacion'
     ];
 
+    protected $dateFormat = 'Y-d-m H:i:s.u';
 
     public function validador()
     {
@@ -30,13 +31,13 @@ class Matricula extends Model
         return $this->morphTo();
     }
 
-    public function getFechaValidacionAttribute ($value)
+    public function getFechaValidacionAttribute($value)
     {
-           return Carbon::parse($value)->format('d/m/Y H:i:s');
+        return Carbon::parse($value)->format('d/m/Y H:i:s');
     }
 
-    public function getFechaVerificacionAttribute ($value)
+    public function getFechaVerificacionAttribute($value)
     {
-           return Carbon::parse($value)->format('d/m/Y H:i:s');
+        return Carbon::parse($value)->format('d/m/Y H:i:s');
     }
 }
