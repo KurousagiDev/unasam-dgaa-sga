@@ -6,6 +6,16 @@
             <small>{{$semestre}}</small>
         </h1>
     </div>
+    <div class="col-md-4">
+        <form action="">
+            <select name="semestre" id="semestre" class="form-control" title="Semestre"
+                    onchange="submit()">
+                @foreach($semestres as $sem)
+                    <option value="{{$sem->Semestre}}" {{$sem->Semestre == $semestre?'selected':''}}>{{$sem->Semestre}}</option>
+                @endforeach
+            </select>
+        </form>
+    </div>
 
 @endsection
 
