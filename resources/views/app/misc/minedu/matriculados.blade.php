@@ -1,0 +1,79 @@
+@extends('layout.principal')
+{{--Titulo--}}
+@section('title')
+    <div class="col-md-8">
+        <h1 class="page-header text-overflow">Reporte de matrículados MINEDU
+            <small>{{$semestre}}</small>
+        </h1>
+    </div>
+
+@endsection
+
+{{--Contenido--}}
+@section('content')
+    <div class="row table-responsive" id="app">
+        <div class="panel">
+            <div class="panel-body">
+                <table class="table table-bordered table-condensed" id="tabla_minedu">
+                    <thead>
+                    <tr>
+                        <th>nombre_carrera</th>
+                        <th>sede_matricula</th>
+                        <th>tipo_documento</th>
+                        <th>numero_documento</th>
+                        <th>apellido_paterno</th>
+                        <th>apellido_materno</th>
+                        <th>nombres</th>
+                        <th>nota_promedio</th>
+                        <th>escala_pago</th>
+                        <th>periodo_lectivo_ingreso</th>
+                        <th>primer_periodo_lectivo_matricula</th>
+                        <th>periodo_lectivo_matricula</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    @foreach($matriculados as $$matriculado)
+                        <tr>
+                            <td>{{ $matriculado->nombre_carrera}}</td>
+                            <td>{{ $matriculado->sede_matricula}}</td>
+                            <td>{{ $matriculado->tipo_documento}}</td>
+                            <td>{{ $matriculado->numero_documento}}</td>
+                            <td>{{ $matriculado->apellido_paterno}}</td>
+                            <td>{{ $matriculado->apellido_materno}}</td>
+                            <td>{{ $matriculado->nombres}}</td>
+                            <td>{{ $matriculado->nota_promedio}}</td>
+                            <td>{{ $matriculado->escala_pago}}</td>
+                            <td>{{ $matriculado->periodo_lectivo_ingreso}}</td>
+                            <td>{{ $matriculado->primer_periodo_lectivo_matricula}}</td>
+                            <td>{{ $matriculado->periodo_lectivo_matricula}}</td>
+                        </tr>
+                    @endforeach
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+@endsection
+{{--Custom Imports--}}
+@section('css')
+    <style>
+        .breadcrumb {
+            padding: 0;
+            margin: 0;
+        }
+
+        .pad-hor {
+            pad-left: 10px;
+            pad-right: 10px;
+            pad-top: 0;
+            pad-bottom: 0;
+        }
+    </style>
+@endsection
+@section('js')
+    <script>
+        $(document).ready(function () {
+            $("#tabla_minedu").DataTable();
+        })
+    </script>
+@endsection
