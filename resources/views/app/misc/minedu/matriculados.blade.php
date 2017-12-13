@@ -42,7 +42,7 @@
                     </tr>
                     </thead>
                     <tbody>
-                    @foreach($matriculados as $$matriculado)
+                    @foreach($matriculados as $matriculado)
                         <tr>
                             <td>{{ $matriculado->nombre_carrera}}</td>
                             <td>{{ $matriculado->sede_matricula}}</td>
