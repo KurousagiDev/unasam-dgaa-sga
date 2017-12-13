@@ -21,9 +21,9 @@
 
 {{--Contenido--}}
 @section('content')
-    <div class="row table-responsive" id="app">
+    <div class="row" id="app">
         <div class="panel">
-            <div class="panel-body">
+            <div class="panel-body  table-responsive">
                 <table class="table table-bordered table-condensed" id="tabla_minedu" style="font-size: 11px">
                     <thead>
                     <tr>
