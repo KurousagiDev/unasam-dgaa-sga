@@ -51,7 +51,7 @@
                                 <td>{{ $matriculado->numero_documento}}</td>
                                 <td>{{ utf8_encode($matriculado->apellido_paterno)}}</td>
                                 <td>{{ utf8_encode($matriculado->apellido_materno)}}</td>
-                                <td>{{ $matriculado->nombres}}</td>
+                                <td style="white-space: nowrap">{{ $matriculado->nombres}}</td>
                                 <td>{{ $matriculado->nota_promedio}}</td>
                                 <td>{{ $matriculado->escala_pago}}</td>
                                 <td>{{ $matriculado->periodo_lectivo_ingreso}}</td>
