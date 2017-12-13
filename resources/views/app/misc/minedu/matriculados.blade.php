@@ -54,8 +54,8 @@
                             <td>{{ $matriculado->nota_promedio}}</td>
                             <td>{{ $matriculado->escala_pago}}</td>
                             <td>{{ $matriculado->periodo_lectivo_ingreso}}</td>
-                            <td>{{ $matriculado->primer_periodo_lectivo_matricula}}</td>
-                            <td>{{ $matriculado->periodo_lectivo_matricula}}</td>
+                            <td>{{ $matriculado->primer_periodo_lectivo_matricula?:'--'}}</td>
+                            <td>{{ $matriculado->periodo_lectivo_matricula?:'--'}}</td>
                         </tr>
                     @endforeach
                     </tbody>
