@@ -23,43 +23,46 @@
 @section('content')
     <div class="row" id="app">
         <div class="panel">
-            <div class="panel-body  table-responsive">
-                <table class="table table-bordered table-condensed" id="tabla_minedu" style="font-size: 11px">
-                    <thead>
-                    <tr>
-                        <th>nombre_carrera</th>
-                        <th>sede_matricula</th>
-                        <th>tipo_documento</th>
-                        <th>numero_documento</th>
-                        <th>apellido_paterno</th>
-                        <th>apellido_materno</th>
-                        <th>nombres</th>
-                        <th>nota_promedio</th>
-                        <th>escala_pago</th>
-                        <th>periodo_lectivo_ingreso</th>
-                        <th>primer_periodo_lectivo_matricula</th>
-                        <th>periodo_lectivo_matricula</th>
-                    </tr>
-                    </thead>
-                    <tbody>
-                    @foreach($matriculados as $matriculado)
+            <div class="panel-body">
+                <div class="row table-responsive">
+                    <table class="table table-bordered table-condensed" id="tabla_minedu" style="font-size: 11px">
+                        <thead>
                         <tr>
-                            <td>{{ utf8_encode($matriculado->nombre_carrera) }}</td>
-                            <td>{{ $matriculado->sede_matricula}}</td>
-                            <td>{{ $matriculado->tipo_documento}}</td>
-                            <td>{{ $matriculado->numero_documento}}</td>
-                            <td>{{ utf8_encode($matriculado->apellido_paterno)}}</td>
-                            <td>{{ utf8_encode($matriculado->apellido_materno)}}</td>
-                            <td>{{ $matriculado->nombres}}</td>
-                            <td>{{ $matriculado->nota_promedio}}</td>
-                            <td>{{ $matriculado->escala_pago}}</td>
-                            <td>{{ $matriculado->periodo_lectivo_ingreso}}</td>
-                            <td>{{ $matriculado->primer_periodo_matricula?:'--'}}</td>
-                            <td>{{ $matriculado->periodo_lectivo_matricula?:'--'}}</td>
+                            <th>nombre_carrera</th>
+                            <th>sede_matricula</th>
+                            <th>tipo_documento</th>
+                            <th>numero_documento</th>
+                            <th>apellido_paterno</th>
+                            <th>apellido_materno</th>
+                            <th>nombres</th>
+                            <th>nota_promedio</th>
+                            <th>escala_pago</th>
+                            <th>periodo_lectivo_ingreso</th>
+                            <th>primer_periodo_lectivo_matricula</th>
+                            <th>periodo_lectivo_matricula</th>
                         </tr>
-                    @endforeach
-                    </tbody>
-                </table>
+                        </thead>
+                        <tbody>
+                        @foreach($matriculados as $matriculado)
+                            <tr>
+                                <td>{{ utf8_encode($matriculado->nombre_carrera) }}</td>
+                                <td>{{ $matriculado->sede_matricula}}</td>
+                                <td>{{ $matriculado->tipo_documento}}</td>
+                                <td>{{ $matriculado->numero_documento}}</td>
+                                <td>{{ utf8_encode($matriculado->apellido_paterno)}}</td>
+                                <td>{{ utf8_encode($matriculado->apellido_materno)}}</td>
+                                <td>{{ $matriculado->nombres}}</td>
+                                <td>{{ $matriculado->nota_promedio}}</td>
+                                <td>{{ $matriculado->escala_pago}}</td>
+                                <td>{{ $matriculado->periodo_lectivo_ingreso}}</td>
+                                <td>{{ $matriculado->primer_periodo_matricula?:'--'}}</td>
+                                <td>{{ $matriculado->periodo_lectivo_matricula?:'--'}}</td>
+                            </tr>
+                        @endforeach
+                        </tbody>
+                    </table>
+
+                </div>
             </div>
         </div>
     </div>
