@@ -24,7 +24,7 @@
     <div class="row table-responsive" id="app">
         <div class="panel">
             <div class="panel-body">
-                <table class="table table-bordered table-condensed" id="tabla_minedu">
+                <table class="table table-bordered table-condensed" id="tabla_minedu" style="font-size: 11px">
                     <thead>
                     <tr>
                         <th>nombre_carrera</th>
