@@ -27,6 +27,7 @@ class MineduMatriculadosController extends Controller
                return $matriculado;
            });
         */
+        dd($matriculados);
         $semestres = Semestre::orderBy('Semestre')->select('Semestre')->get();
         return view('app.misc.minedu.matriculados', compact('semestre', 'matriculados', 'semestres'));
     }
