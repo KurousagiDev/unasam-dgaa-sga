@@ -44,7 +44,6 @@ class ResolucionController extends Controller
         $datos['alumnos'] = json_encode($datos['alumno']);
         $datos['semestre'] = config('settings.semestre');
 
-        if (!user()->administrador()) {
             if ($datos['motivo'] == 'reincorporacion') {
                 Alumno::whereIn('alumno', $datos['alumno'])->update(['Activo' => true, 'Observaciones' => 'Reincorporación ' . $datos['semestre']]);
             }
@@ -77,7 +76,7 @@ class ResolucionController extends Controller
                 Rendimiento::whereIn('alumno', $datos['alumno'])->where('Semestre', $datos['semestre'])->delete();
 
             }
-        }
+
 
         unset($datos['alumno']);
 
