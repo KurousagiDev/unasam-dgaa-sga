@@ -14,26 +14,26 @@
     <div class="col-md-12">
         <div class="panel panel-primary panel-colorful-primary" id="app">
             <div class="panel-heading">
-                <h3 class="panel-title">COMUNICADO  IMPORTANTE</h3>
+                <h3 class="panel-title">Encuesta</h3>
             </div>
-
             <div class="panel-body">
                 <div class="row">
-                    <h2>POR FAVOR LEA EL SIGUIENTE COMUNICADO</h2>
+                    <h5>Por favor complete la encuesta, si ya lo hizo, active el botón "Declaro haber comlpetado la
+                        encuesta al final de la página. Gracias</h5>
                 </div>
                 <hr>
                 <form action="{{route('encuesta.store')}}" method="POST">
                     {{csrf_field()}}
                     <div class="col-md-12">
                         <iframe src="/images/bg/bg_aviso_oge.png"
-                                width="100%" height="550" frameborder="0" marginheight="0" marginwidth="0">Loading...
+                                width="100%" height="600" frameborder="0" marginheight="0" marginwidth="0">Loading...
                         </iframe>
                     </div>
                     <div class="col-md-12">
                         <div class="form-group">
                             <button type="submit"
                                     class="btn btn-hover-primary btn-default btn-lg btn-labeled fa fa-save">
-                                Acepto haber completado leído este aviso.
+                                Declaro haber completado la encuesta.
                             </button>
                         </div>
                     </div>
