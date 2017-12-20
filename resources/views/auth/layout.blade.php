@@ -7,7 +7,7 @@
     <meta name="description" content="">
     <meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1, maximum-scale=1">
 
-
+    <link rel="icon" type="images/png" href="{{asset('images/icons/icon.png')}}">
 </head>
 <body>
 
@@ -16,7 +16,7 @@
     <div class="session-wrapper">
         <div class="session-carousel slide" data-ride="carousel" data-interval="3000">
             <div class="carousel-inner" role="listbox">
-                <div class="item active" style="background-image:url(/images/bg/bg_aviso_oge.png);
+                <div class="item active" style="background-image:url(/images/comunicado_minedu.png);
                 background-size:cover;background-repeat: no-repeat;background-position: 50% 50%;">
                 </div>
            {{--}}     <div class="item" style="background-image:url(http://lorempixel.com/1200/800?2);background-size:cover;background-repeat: no-repeat;background-position: 50% 50%;">
