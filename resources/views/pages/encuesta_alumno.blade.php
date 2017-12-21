@@ -40,9 +40,6 @@
                     <div class="col-md-12 text-center">
                         <img src="{{ asset('/images/logo_ministerio_educacion.png')}}"
                              width="200px" height="50px" alt="MINEDU">
-                        <h5 class="text-center">Vicerrectorado académico <br>
-                            <small> Oficina General de Estudios</small>
-                        </h5>
                     </div>
                 </div>
                 <hr>
