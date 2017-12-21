@@ -50,10 +50,11 @@
                                 width="100%" height="700" frameborder="0" marginheight="0" marginwidth="0">Loading...
                         </iframe>
                     </div>
-                    <div class="col-md-12">
+                    <hr>
+                    <div class="col-md-2 col-md-offset-5">
                         <div class="form-group">
                             <button type="submit"
-                                    class="btn btn-hover-primary btn-default btn-lg btn-labeled fa fa-save">
+                                    class="btn btn-block btn-round btn-hover-primary btn-bordered-primary btn-default btn-lg btn-labeled fa fa-save">
                                 Declaro haber completado la encuesta.
                             </button>
                         </div>
