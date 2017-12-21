@@ -32,6 +32,9 @@ class HomeController extends Controller
     public function index()
     {
         if (guard() == 'alumno') {
+            if (Encuesta::where('user', user()->id)->get()->isEmpty()) {
+                return redirect(route('encuesta.index'));
+            }
             return redirect(route('alumno.show', user()));
         }
 
