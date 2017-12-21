@@ -19,29 +19,27 @@
                 </div>
                 <div class="panel-body">
                     <div class="row">
-                        <div class="col-md-12 text-center">
+                        <div class="col-md-6 text-center">
                             <img src="{{ asset('/images/logo_frase_md.png')}}"
                                  width="200px" height="50px" alt="Unasam">
                             <h5 class="text-center">Vicerrectorado académico <br>
                                 <small> Oficina General de Estudios</small>
                             </h5>
                         </div>
+                        <div class="col-md-6 text-center">
+                            <img src="{{ asset('/images/logo_ministerio_educacion.png')}}"
+                                 width="200px" height="50px" alt="MINEDU">
+                        </div>
                     </div>
                     <div class="row">
                         <h4>
                             Srs. Estudiantes Santiaguinos: <br>
                             Se les solicita acceder al link: <a href="https://form.jotformz.com/71296561349666">https://form.jotformz.com/71296561349666</a>
-                            o en la parte inferior y responder responsablemente la encuesta requerida, la cual
+                            (insertado en la parte inferior) y responder responsablemente la encuesta requerida, la cual
                             <b>es requisito para el proceso de licenciamiento</b> de nuestra Universidad.
                             <br>
                             Gracias por su apoyo
                         </h4>
-                    </div>
-                    <div class="row">
-                        <div class="col-md-12 text-center">
-                            <img src="{{ asset('/images/logo_ministerio_educacion.png')}}"
-                                 width="200px" height="50px" alt="MINEDU">
-                        </div>
                     </div>
                     <hr>
                     <form action="{{route('encuesta.store')}}" method="POST">
