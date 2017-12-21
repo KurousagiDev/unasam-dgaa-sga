@@ -18,8 +18,8 @@
             </div>
             <div class="panel-body">
                 <div class="row">
-                    <div class="col-md-12 text-right">
-                        <img src="{{ public_path() .'/images/logo_frase_md.png'}}"
+                    <div class="col-md-12 text-center">
+                        <img src="{{ asset('/images/logo_frase_md.png')}}"
                              width="350px" height="90px" alt="Unasam">
                         <h4 class="text-center pull-right">Vicerrectorado académico <br>
                             <small> Oficina General de Estudios</small>
@@ -36,8 +36,8 @@
                     </h5>
                 </div>
                 <div class="row">
-                    <div class="col-md-12 text-right">
-                        <img src="{{ public_path() .'/images/logo_frase_md.png'}}"
+                    <div class="col-md-12 text-center">
+                        <img src="{{ asset('/images/logo_ministerio_educacion.png')}}"
                              width="350px" height="90px" alt="Unasam">
                         <h4 class="text-center pull-right">Vicerrectorado académico <br>
                             <small> Oficina General de Estudios</small>
