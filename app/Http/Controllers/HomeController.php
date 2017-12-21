@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Encuesta;
 use App\Models\Evaluacion\Progreso;
 use Illuminate\Http\Request;
 
