@@ -33,6 +33,7 @@
                                  width="200px" height="50px" alt="MINEDU">
                         </div>
                     </div>
+                    <hr>
                     <div class="row">
                         <h4 class="text-thin">
                             Srs. Estudiantes Santiaguinos: <br>
