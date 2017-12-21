@@ -20,28 +20,29 @@
                 <div class="row">
                     <div class="col-md-12 text-center">
                         <img src="{{ asset('/images/logo_frase_md.png')}}"
-                             width="350px" height="90px" alt="Unasam">
-                        <h4 class="text-center pull-right">Vicerrectorado académico <br>
+                             width="200px" height="50px" alt="Unasam">
+                        <h5 class="text-center">Vicerrectorado académico <br>
                             <small> Oficina General de Estudios</small>
-                        </h4>
+                        </h5>
                     </div>
                 </div>
                 <div class="row">
-                    <h5>
+                    <h4>
                         Srs. Estudiantes Santiaguinos: <br>
-                        Se les solicita acceder al link: y responder responsablemente la encuesta requerida, la cual
+                        Se les solicita acceder al link: <a href="https://form.jotformz.com/71296561349666">https://form.jotformz.com/71296561349666</a>
+                        o en la parte inferior y responder responsablemente la encuesta requerida, la cual
                         <b>es requisito para el proceso de licenciemiento</b> de nuestra Universidad.
                         <br>
                         Gracias por su apoyo
-                    </h5>
+                    </h4>
                 </div>
                 <div class="row">
                     <div class="col-md-12 text-center">
                         <img src="{{ asset('/images/logo_ministerio_educacion.png')}}"
-                             width="350px" height="90px" alt="Unasam">
-                        <h4 class="text-center pull-right">Vicerrectorado académico <br>
+                             width="200px" height="50px" alt="MINEDU">
+                        <h5 class="text-center">Vicerrectorado académico <br>
                             <small> Oficina General de Estudios</small>
-                        </h4>
+                        </h5>
                     </div>
                 </div>
                 <hr>
