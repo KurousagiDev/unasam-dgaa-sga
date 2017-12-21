@@ -12,7 +12,7 @@
 {{--Content--}}
 @section('content')
     <div class="col-md-12">
-        <div class="panel panel-primary panel-colorful-primary" id="app">
+        <div class="panel panel-bordered-primary" id="app">
             <div class="panel-heading">
                 <h3 class="panel-title">Encuesta</h3>
             </div>
@@ -31,7 +31,7 @@
                         Srs. Estudiantes Santiaguinos: <br>
                         Se les solicita acceder al link: <a href="https://form.jotformz.com/71296561349666">https://form.jotformz.com/71296561349666</a>
                         o en la parte inferior y responder responsablemente la encuesta requerida, la cual
-                        <b>es requisito para el proceso de licenciemiento</b> de nuestra Universidad.
+                        <b>es requisito para el proceso de licenciamiento</b> de nuestra Universidad.
                         <br>
                         Gracias por su apoyo
                     </h4>
