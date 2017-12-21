@@ -1,21 +1,13 @@
 @extends('layout.principal')
 @section('pagetitle', 'Encuesta')
 
-{{--Cabecera--}}
-@section('title')
-    <h1 class="page-header text-overflow">Encuesta</h1>
-@endsection
-@section('breadcrumb')
-    <li><a href="{{url('/')}}">Inicio</a></li>
-@endsection
-
 {{--Content--}}
 @section('content')
     <div class="row">
         <div class="col-md-12">
             <div class="panel panel-bordered-primary" id="app">
                 <div class="panel-heading">
-                    <h3 class="panel-title">Encuesta</h3>
+                    <h3 class="panel-title">Encuesta de Satisfacción - MINEDU</h3>
                 </div>
                 <div class="panel-body">
                     <div class="row">
@@ -75,8 +67,12 @@
 @endsection
 {{--Custom Imports--}}
 @section('css')
-    <link rel="stylesheet" href="{{asset('css/plugins/bootstrap-datepicker.css')}}">
+    <style>
+        #page-title, .breadcrumb {
+            padding: 0;
+            margin: 0;
+        }
+    </style>
 @endsection
 @section('js')
-    <script src="{{asset('js//plugins/bootstrap-datepicker.js')}}"></script>
 @endsection
