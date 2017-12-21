@@ -45,18 +45,23 @@
                 <hr>
                 <form action="{{route('encuesta.store')}}" method="POST">
                     {{csrf_field()}}
-                    <div class="col-md-12">
-                        <iframe src="https://form.jotformz.com/71296561349666"
-                                width="100%" height="700" frameborder="0" marginheight="0" marginwidth="0">Loading...
-                        </iframe>
+                    <div class="row">
+                        <div class="col-md-12">
+                            <iframe src="https://form.jotformz.com/71296561349666"
+                                    width="100%" height="700" frameborder="0" marginheight="0" marginwidth="0">
+                                Loading...
+                            </iframe>
+                        </div>
                     </div>
                     <hr>
-                    <div class="col-md-2 col-md-offset-5">
-                        <div class="form-group">
-                            <button type="submit"
-                                    class="btn btn-block btn-round btn-hover-primary btn-bordered-primary btn-default btn-lg btn-labeled fa fa-save">
-                                Declaro haber completado la encuesta.
-                            </button>
+                    <div class="row">
+                        <div class="col-md-4 col-md-offset-4">
+                            <div class="form-group">
+                                <button type="submit"
+                                        class="btn btn-block btn-rounded btn-hover-primary btn-bordered-primary btn-default btn-lg btn-labeled fa fa-save">
+                                    Declaro haber completado la encuesta.
+                                </button>
+                            </div>
                         </div>
                     </div>
                 </form>
