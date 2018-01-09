@@ -81,11 +81,11 @@
         @include('layout.sidebar._sidebar_item', ['id' => 'plan_index', 'url' => route('escuela.plancurricular.index', user()->escuelas->first()), 'text' => 'Plan curricular', 'is_title' => false])
         {{--Horarios--}}
         @include('layout.sidebar._sidebar_item', ['id' => 'horario_index', 'url' => route('escuela.horario.index', user()->escuelas->first()), 'text' => 'Horarios', 'is_title' => false])
-        @include('layout.sidebar._sidebar_item', ['id' => 'escuela_convalidacion_interna_index', 'url' => route('escuela.convalidacion_interna.index', user()->escuelas->first()),'icon' => 'ti-split-v-alt', 'text' => 'Convalidaciones internas', 'is_title' => true])
-        @include('layout.sidebar._sidebar_item', ['id' => 'escuela_cuadro_meritos_index', 'url' => route('escuela.cuadro_meritos.index', user()->escuelas->first()),'icon' => 'ti-star', 'text' => 'Reporte de cuadro de méritos', 'is_title' => true])
-        @include('layout.sidebar._sidebar_item', ['id' => 'escuela_equivalencias_index', 'url' => route('escuela.equivalencias.index', user()->escuelas->first()),'icon' => 'ti-notepad', 'text' => 'Reportes curriculares', 'is_title' => true])
-        @include('layout.sidebar._sidebar_item', ['id' => 'escuela_preactas_index', 'url' => route('escuela.preactas.index', user()->escuelas->first()),'icon' => 'ti-printer', 'text' => 'Impresión de preactas', 'is_title' => true])
-        @include('layout.sidebar._sidebar_item', ['id' => 'escuela_cambio_grupos_index', 'url' => route('escuela.cambio_grupos.index', user()->escuelas->first()),'icon' => 'ti-id-badge', 'text' => 'Cambio de grupos', 'is_title' => true])
+        @include('layout.sidebar._sidebar_item', ['id' => 'escuela_convalidacion_interna_index', 'url' => route('escuela.convalidacion_interna.index', user()->escuelas->first()), 'text' => 'Convalidaciones internas', 'is_title' => true])
+        @include('layout.sidebar._sidebar_item', ['id' => 'escuela_cuadro_meritos_index', 'url' => route('escuela.cuadro_meritos.index', user()->escuelas->first()),'text' => 'Reporte de cuadro de méritos', 'is_title' => true])
+        @include('layout.sidebar._sidebar_item', ['id' => 'escuela_equivalencias_index', 'url' => route('escuela.equivalencias.index', user()->escuelas->first()), 'text' => 'Reportes curriculares', 'is_title' => true])
+        @include('layout.sidebar._sidebar_item', ['id' => 'escuela_preactas_index', 'url' => route('escuela.preactas.index', user()->escuelas->first()), 'text' => 'Impresión de preactas', 'is_title' => true])
+        @include('layout.sidebar._sidebar_item', ['id' => 'escuela_cambio_grupos_index', 'url' => route('escuela.cambio_grupos.index', user()->escuelas->first()), 'text' => 'Cambio de grupos', 'is_title' => true])
 
 
     </ul>
@@ -114,9 +114,9 @@
         {{--Encuesta Académica--}}
         @include('layout.sidebar._sidebar_item', ['id' => 'encuesta_academica_index', 'url' => route('departamento.encuesta_academica.index', user()->departamentos()->first()), 'text' => 'Resultados encuesta 2017-1', 'is_title' => false])
         @include('layout.sidebar._sidebar_item', ['id' => 'trabajador_index', 'url' => route('departamento.carga.index', user()->departamentos()->first()),
-     'icon' => 'fa fa-table', 'text' => 'Carga y horarios docentes', 'is_title' => true])
+         'text' => 'Carga y horarios docentes', 'is_title' => true])
         @include('layout.sidebar._sidebar_item', ['id' => 'departamento_carga_index', 'url' => route('departamento.carga.create', user()->departamentos()->first()),
-'icon' => 'ti-ruler-pencil', 'text' => 'Programación de carga', 'is_title' => true])
+        'text' => 'Programación de carga', 'is_title' => true])
     </ul>
 </li>
 
