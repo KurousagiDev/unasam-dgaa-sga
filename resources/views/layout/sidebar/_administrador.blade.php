@@ -86,6 +86,7 @@
         @include('layout.sidebar._sidebar_item', ['id' => 'escuela_equivalencias_index', 'url' => route('escuela.equivalencias.index', user()->escuelas->first()), 'text' => 'Reportes curriculares', 'is_title' => true])
         @include('layout.sidebar._sidebar_item', ['id' => 'escuela_preactas_index', 'url' => route('escuela.preactas.index', user()->escuelas->first()), 'text' => 'Impresión de preactas', 'is_title' => true])
         @include('layout.sidebar._sidebar_item', ['id' => 'escuela_cambio_grupos_index', 'url' => route('escuela.cambio_grupos.index', user()->escuelas->first()), 'text' => 'Cambio de grupos', 'is_title' => true])
+        @include('layout.sidebar._sidebar_item', ['id' => 'escuela_encuestas_index', 'url' => route('escuela.encuesta.index', user()->escuelas->first()),'text' => 'Encuestas por alumno', 'is_title' => true])
 
 
     </ul>
