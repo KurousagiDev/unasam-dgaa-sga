@@ -74,9 +74,9 @@ class S07Controller extends Controller
 
         $respuestas = $s07->respuestas;
 
-        if(request()->has('pdf'))
-            return PDF::loadView('supervisiones.s07.show', compact('categorias', 's07', 'respuestas'))->stream('S07.pdf');
-
+        if(request()->has('pdf')) {
+            return PDF::loadView('supervisiones.s07.print', compact('categorias', 's07', 'respuestas'))->stream('S07.pdf');
+        }
 
         return view('supervisiones.s07.show', compact('categorias', 's07', 'respuestas'));
 
