@@ -155,7 +155,7 @@
         td, th {
             border-color: #7f7f7f !important;
         }
-        td, th, tr {
+        td, th, tr, thead, tbody {
             page-break-inside: avoid !important;
         }
         .row {
