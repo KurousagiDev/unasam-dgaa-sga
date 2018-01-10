@@ -30,17 +30,17 @@
         </div>
         <div class="panel-body">
             <div class="row">
-                <div class="col-md-4">
+                <div class="col-xs-4">
                     <label for="semana_supervision" class="control-label">Semana: </label>
                     {{$s07->semestre}}
                 </div>
-                <div class="col-md-4">
+                <div class="col-xs-4">
                     <div class="form-group">
                         <label for="numero" class="control-label">Supervisión N°: </label>
                         {{$s07->numero}}
                     </div>
                 </div>
-                <div class="col-md-4">
+                <div class="col-xs-4">
                     <div class="form-group">
                         <label for="semana_lectiva" class="control-label">Semana lectiva N°: </label>
                         {{$s07->semana_lectiva}}
@@ -48,19 +48,19 @@
                 </div>
             </div>
             <div class="row">
-                <div class="col-md-4">
+                <div class="col-xs-4">
                     <div class="form-group">
                         <label for="semana_supervision" class="control-label">Semana: </label>
                         {{$s07->semana_supervision}}
                     </div>
                 </div>
-                <div class="col-md-4">
+                <div class="col-xs-4">
                     <div class="form-group">
                         <label for="fecha_inicio" class="control-label">Fecha inicio: </label>
                         {{$s07->fecha_inicio->format('d/m/Y')}}
                     </div>
                 </div>
-                <div class="col-md-4">
+                <div class="col-xs-4">
                     <div class="form-group">
                         <label for="fecha_fin" class="control-label">Fecha culminación: </label>
                         {{$s07->fecha_fin->format('d/m/Y')}}
@@ -68,27 +68,27 @@
                 </div>
             </div>
             <div class="row">
-                <div class="col-md-3">
+                <div class="col-xs-3">
                     <div class="form-group">
                         <label for="asignaturas_programadas" class="control-label">Asignaturas
                             programadas</label>
                         {{$s07->asignaturas_programadas}}
                     </div>
                 </div>
-                <div class="col-md-3">
+                <div class="col-xs-3">
                     <div class="form-group">
                         <label for="asignaturas_supervisadas" class="control-label">Asignaturas
                             supervisadas</label>
                         {{$s07->asignaturas_supervisadas}}
                     </div>
                 </div>
-                <div class="col-md-3">
+                <div class="col-xs-3">
                     <div class="form-group">
                         <label for="integrados" class="control-label">Integrados: </label>
                         {{$s07->integrados}}
                     </div>
                 </div>
-                <div class="col-md-3">
+                <div class="col-xs-3">
                     <div class="form-group">
                         <label for="dirigidos" class="control-label">Dirigidos: </label>
                         {{$s07->dirigidos}}
@@ -154,6 +154,9 @@
     <style>
         td, th {
             border-color: #7f7f7f !important;
+        }
+        td, th, tr {
+            page-break-inside: avoid !important;
         }
         .row {
             page-break-inside: avoid !important;
