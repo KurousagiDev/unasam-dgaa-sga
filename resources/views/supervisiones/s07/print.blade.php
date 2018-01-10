@@ -1,5 +1,5 @@
 @extends('print.layout')
-@section('title', 'Horario - ' . $alumno->NombreCompleto)
+@section('title', 'Formato S07')
 
 {{--Content--}}
 @section('content')
