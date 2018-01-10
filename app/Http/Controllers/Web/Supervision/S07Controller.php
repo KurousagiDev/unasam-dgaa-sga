@@ -6,6 +6,7 @@ use App\Models\Supervision\Categoria;
 use App\Models\Supervision\Pregunta;
 use App\Models\Supervision\S07;
 use Illuminate\Http\Request;
+use PDF;
 
 use App\Http\Requests;
 use App\Http\Controllers\Controller;
@@ -72,7 +73,13 @@ class S07Controller extends Controller
         $categorias = Categoria::whereIn('id', $preguntas->toArray())->with('preguntas', 'preguntas.alternativas')->get();
 
         $respuestas = $s07->respuestas;
+
+        if(request()->has('pdf'))
+            return PDF::loadView('supervisiones.s07.show', compact('categorias', 's07', 'respuestas'))->stream('S07.pdf');
+
+
         return view('supervisiones.s07.show', compact('categorias', 's07', 'respuestas'));
+
 
     }
 
