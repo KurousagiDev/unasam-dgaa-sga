@@ -45,6 +45,20 @@
                     <small class="text-muted">Número de veces que desaprobó un curso en la última currícula</small>
                 </div>
             </a>
+            {{--Analisis académico--}}
+            <a target="_blank"
+               href="{{route('report.cuartaMatricula', [$alumno->getId(), config('settings.semestre')])}}"
+               class="list-group-item">
+                <div class="media-left pos-rel">
+                    <div class="icon-wrap icon-wrap-sm icon-circle bg-danger">
+                        <i class="ti-check"></i>
+                    </div>
+                </div>
+                <div class="media-body">
+                    <p class="mar-no">Análisis Académico Integral</p>
+                    <small class="text-muted">Análisis del historial de desempeño académico del alumno</small>
+                </div>
+            </a>
         @endunless
     </div>
 </div>
