@@ -113,7 +113,8 @@
     </a>
     <ul class="collapse">
         {{--Encuesta Académica--}}
-        @include('layout.sidebar._sidebar_item', ['id' => 'encuesta_academica_index', 'url' => route('departamento.encuesta_academica.index', user()->departamentos()->first()), 'text' => 'Resultados encuesta 2017-1', 'is_title' => false])
+        @include('layout.sidebar._sidebar_item', ['id' => 'encuesta_academica_index', 'url' => route('encuesta_academica.index', ['departamento' => user()->departamentos()->first()->id]),
+        'icon' => 'ti-calendar', 'text' => 'Resultados encuestas', 'is_title' => true])
         @include('layout.sidebar._sidebar_item', ['id' => 'trabajador_index', 'url' => route('departamento.carga.index', user()->departamentos()->first()),
          'text' => 'Carga y horarios docentes', 'is_title' => true])
         @include('layout.sidebar._sidebar_item', ['id' => 'departamento_carga_index', 'url' => route('departamento.carga.create', user()->departamentos()->first()),
