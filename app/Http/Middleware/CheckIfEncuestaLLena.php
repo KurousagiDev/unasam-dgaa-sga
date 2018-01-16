@@ -3,6 +3,7 @@
 namespace App\Http\Middleware;
 
 use App\Alumno;
+use App\Models\Alumno\Matricula;
 use App\Models\Evaluacion\Progreso;
 use DB;
 use App\Encuesta;
@@ -21,9 +22,9 @@ class CheckIfEncuestaLlena
     {
         //dd('docente');
         if (guard() == 'docente') {
-           /* if (Progreso::where('usuario_id', user()->getId())->get()->isEmpty()) {
-                return redirect(route('evaluaciones.progreso.create', ['evaluacion' => '1']));
-            }*/
+            /* if (Progreso::where('usuario_id', user()->getId())->get()->isEmpty()) {
+                 return redirect(route('evaluaciones.progreso.create', ['evaluacion' => '1']));
+             }*/
             if (Encuesta::where('user', user()->getId())->get()->isEmpty()) {
                 return redirect(route('encuesta.index'));
             }
@@ -63,8 +64,8 @@ SUM(CASE WHEN C.TipoCurso ='E' THEN C.NumeroCreditos END) AS 'electivos' FROM Cu
 
                         }
             */
-            if (Encuesta::where('user', user()->id)->get()->isEmpty()) {
-                return redirect(route('encuesta.index'));
+            if (Matricula::where('alumno_id', user()->id)->get()->isEmpty()) {
+                return redirect(route('alumno.verificacion.create', user()->id));
             }
 
 

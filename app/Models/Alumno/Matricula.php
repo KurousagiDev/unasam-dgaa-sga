@@ -14,14 +14,19 @@ class Matricula extends Model
         'validado' => 'boolean',
         'verificado' => 'boolean'
     ];
-/*
-    protected $dates = [
-        'fecha_validacion', 'fecha_verificacion'
+
+    protected $fillable = [
+        'validado', 'verificado', 'verificador_id', 'verificador_type', 'fecha_verificacion', 'semestre'
     ];
 
-    protected $dateFormat = 'Y-d-m H:i:s.u';
+    /*
+        protected $dates = [
+            'fecha_validacion', 'fecha_verificacion'
+        ];
 
-    */
+        protected $dateFormat = 'Y-d-m H:i:s.u';
+
+        */
     public function validador()
     {
         return $this->morphTo();
@@ -36,7 +41,7 @@ class Matricula extends Model
     public function getFechaValidacionAttribute($value)
     {
         return $value;
-       // return Carbon::createFromFormat('Y-d-m H:i:s', $value)->format('d/m/Y H:i:s');
+        // return Carbon::createFromFormat('Y-d-m H:i:s', $value)->format('d/m/Y H:i:s');
     }
 
     public function getFechaVerificacionAttribute($value)

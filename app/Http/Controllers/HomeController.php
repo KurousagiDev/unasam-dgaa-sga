@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Encuesta;
+use App\Models\Alumno\Matricula;
 use App\Models\Evaluacion\Progreso;
 use Illuminate\Http\Request;
 
@@ -33,8 +34,8 @@ class HomeController extends Controller
     public function index()
     {
         if (guard() == 'alumno') {
-            if (Encuesta::where('user', user()->id)->get()->isEmpty()) {
-                return redirect(route('encuesta.index'));
+            if (Matricula::where('alumno_id', user()->id)->get()->isEmpty()) {
+                return redirect(route('alumno.verificacion.create', user()->id));
             }
             return redirect(route('alumno.show', user()));
         }
