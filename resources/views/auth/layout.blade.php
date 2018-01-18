@@ -48,7 +48,7 @@
 
 </script>
 <script src="{{asset('js/vue.min.js')}}"></script>
-
+<script src="/js/login_layout.js"></script>
 @yield('js')
 </body>
 </html>
