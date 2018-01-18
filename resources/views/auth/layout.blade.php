@@ -19,8 +19,8 @@
                 <div class="item active" style="background-image:url(/images/bg/bg-comunicado-18-01-2016.png);
                 background-size:cover;background-repeat: no-repeat;background-position: 50% 50%;">
                 </div>
-           {{--}}     <div class="item" style="background-image:url(http://lorempixel.com/1200/800?2);background-size:cover;background-repeat: no-repeat;background-position: 50% 50%;">
-                </div>
+               <div class="item" style="background-image:url(/images/bg/bg-seminario.png);background-size:cover;background-repeat: no-repeat;background-position: 50% 50%;">
+                </div>{{--}}
                 <div class="item" style="background-image:url(http://lorempixel.com/1200/800?3);background-size:cover;background-repeat: no-repeat;background-position: 50% 50%;">
                 </div>--}}
             </div>
