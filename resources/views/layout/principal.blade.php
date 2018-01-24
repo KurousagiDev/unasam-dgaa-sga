@@ -148,6 +148,10 @@
                 extend: 'excelHtml5',
                 text: 'Excel',
                 className: 'btn btn-default btn-labeled fa fa-file-excel-o pad-all'
+            },{
+                extend: 'copyHtml5',
+                text: 'Copiar',
+                className: 'btn btn-default btn-labeled fa fa-copy pad-all'
             },
             {
                 extend: 'colvis',
