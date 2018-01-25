@@ -100,20 +100,20 @@
                                     <tr>
                                         <th style="vertical-align: middle" class="text-center" width="15%"
                                             rowspan="{{$categoria->preguntas->count()*2}}">{{utf8_encode($categoria->descripcion)}}</th>
-                                        <th colspan="{{$categoria->preguntas->first()->alternativas->count()*2}}">{{utf8_encode($categoria->preguntas->first()->descripcion)}}</th>
+                                        <th colspan="{{$categoria->preguntas->first()->alternativas->count()*2}}">{{utf8_encode($categoria->preguntas->first()->descripcion)}} (Cantidad)</th>
                                     </tr>
                                     <tr>
                                         @foreach($categoria->preguntas->first()->alternativas as $key=>$alternativa)
+                                            <td class="pad-hor">{{utf8_encode($alternativa->descripcion)}}</td>
                                             <td width="8%" class="pad-no">
                                                 <input type="hidden" name="respuestas[{{$key0}}{{$key}}0][alternativa_id]"
                                                        value="{{$alternativa->id}}">
                                                 <input type="hidden" name="respuestas[{{$key0}}{{$key}}0][pregunta_id]"
                                                        value="{{$categoria->preguntas->first()->id}}">
                                                 <input required type="number" class="form-control pad-no"
-                                                       name="respuestas[{{$key0}}{{$key}}0][cantidad]" value="1"
+                                                       name="respuestas[{{$key0}}{{$key}}0][cantidad]" value="0"
                                                        width="45px" style="text-align: right;" step="1">
                                             </td>
-                                            <td class="pad-hor">{{utf8_encode($alternativa->descripcion)}}</td>
                                         @endforeach
                                     </tr>
                                     <?php $categoria->preguntas->shift(); ?>
@@ -132,7 +132,7 @@
                                                                value="{{$pregunta->id}}">
                                                         <input required type="number" class="form-control pad-no"
                                                                width="45px" name="respuestas[{{$key0+1}}{{($key+1)}}{{($key2+1)}}][cantidad]"
-                                                               value="1"
+                                                               value="0"
                                                                style="text-align: right;" step="1">
                                                     </td>
                                                 @endforeach
