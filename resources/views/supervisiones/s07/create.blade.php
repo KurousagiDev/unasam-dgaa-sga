@@ -37,9 +37,12 @@
                             <div class="col-md-4">
                                 <div class="form-group">
                                     <label for="semana_lectiva" class="control-label">Semana lectiva N°: </label>
-                                    <input required type="number" class="form-control" id="semana_lectiva"
-                                           name="semana_lectiva"
-                                           style="" v-model="semana_lectiva">
+                                    <select name="semana_lectiva" id="semana_lectiva">
+                                        <option value="1" selected>1</option>
+                                        <option value="2">2</option>
+                                        <option value="3">3</option>
+                                        <option value="4">4</option>
+                                    </select>
                                 </div>
                             </div>
                         </div>
@@ -117,10 +120,11 @@
                                     @if($categoria->preguntas()->count() > 1)
                                         @foreach($categoria->preguntas as $key=>$pregunta)
                                             <tr>
-                                                <th colspan="{{$pregunta->alternativas->count()*2}}">{{utf8_encode($pregunta->descripcion)}}</th>
+                                                <th colspan="{{$pregunta->alternativas->count()*2}}">{{utf8_encode($pregunta->descripcion)}} (Cantidad)</th>
                                             </tr>
                                             <tr>
                                                 @foreach($pregunta->alternativas as $key2=>$alternativa)
+                                                    <td class="pad-hor">{{utf8_encode($alternativa->descripcion)}}</td>
                                                     <td width="8%" class="pad-no">
                                                         <input type="hidden" name="respuestas[{{$key0+1}}{{($key+1)}}{{($key2+1)}}][alternativa_id]"
                                                                value="{{$alternativa->id}}">
@@ -131,7 +135,6 @@
                                                                value="1"
                                                                style="text-align: right;" step="1">
                                                     </td>
-                                                    <td class="pad-hor">{{utf8_encode($alternativa->descripcion)}}</td>
                                                 @endforeach
                                             </tr>
                                         @endforeach
