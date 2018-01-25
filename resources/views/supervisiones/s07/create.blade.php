@@ -29,20 +29,20 @@
                             <div class="col-md-4">
                                 <div class="form-group">
                                     <label for="numero" class="control-label">Supervisión N°: </label>
-                                    <input required type="number" class="form-control" id="numero" name="numero"
-                                           v-model="numero"
-                                           style="">
-                                </div>
-                            </div>
-                            <div class="col-md-4">
-                                <div class="form-group">
-                                    <label for="semana_lectiva" class="control-label">Semana lectiva N°: </label>
-                                    <select name="semana_lectiva" id="semana_lectiva">
+                                    <select name="numero" id="numero" class="form_control">
                                         <option value="1" selected>1</option>
                                         <option value="2">2</option>
                                         <option value="3">3</option>
                                         <option value="4">4</option>
                                     </select>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="form-group">
+                                    <label for="semana_lectiva" class="control-label">Semana lectiva N°: </label>
+                                    <input required type="number" class="form-control" id="semana_lectiva" name="semana_lectiva"
+                                           v-model="semana_lectiva"
+                                           style="">
                                 </div>
                             </div>
                         </div>
