@@ -31,7 +31,7 @@
 @include('layout.sidebar._sidebar_item', ['id' => 'escuela_convalidacion_interna_index', 'url' => route('escuela.convalidacion_interna.index', user()->escuelas->first()),'icon' => 'ti-split-v-alt', 'text' => 'Convalidaciones internas', 'is_title' => true])
 <li class="list-divider"></li>
 <li class="list-header">Supervisiones</li>
-@include('layout.sidebar._sidebar_item', ['id' => 'supervisiones_s06index', 'url' => route('supervision.s06.index'), 'text' => 'Formatos S06', 'is_title' => false])
+@include('layout.sidebar._sidebar_item', ['id' => 'supervisiones_s07index', 'url' => route('supervision.s07.index'), 'text' => 'Formatos S07', 'is_title' => false])
 
 <li class="list-divider"></li>
 <li class="list-header">Reportes</li>
