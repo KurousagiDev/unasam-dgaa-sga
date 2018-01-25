@@ -44,41 +44,41 @@
             </div>
         </div>
         <div class="row">
-            <table>
-                <table class="table table-condensed">
-                    <thead class="bg-dark-grey">
+            <table class="table table-condensed">
+                <thead class="bg-dark-grey">
+                <tr>
+                    <th>Escuela</th>
+                    <th>Currícula</th>
+                    <th>Curso</th>
+                    <th>Nombre</th>
+                    <th>Estado</th>
+                    <th>Fecha validación</th>
+                </tr>
+                </thead>
+                <tbody>
+                @foreach($docente->cursos as $curso)
                     <tr>
-                        <th>Escuela</th>
-                        <th>Currícula</th>
-                        <th>Curso</th>
-                        <th>Nombre</th>
-                        <th>Estado</th>
-                        <th>Fecha validación</th>
+                        <td class="text-left">{{ $curso->escuela->nombre }}</td>
+                        <td class="text-left">{{ $curso->Curricula }}</td>
+                        <td class="text-left">{{ $curso->Curso }}</td>
+                        <td class="text-left">
+                            {{ $curso->nombre_curso }}
+                        </td>
+                        <td>
+                            @if($curso->acta->aprobado)
+                                <div class="label label-success">
+                                    Validado
+                                </div>
+                            @else
+                                <div class="label label-danger">No validado</div>
+                            @endif
+                        </td>
+                        <td class="text-left">
+                            {{ $curso->acta->updated_at->format('d/m/Y H:i:s') }}
+                        </td>
                     </tr>
-                    </thead>
-                    @foreach($docente->cursos as $curso)
-                        <tr>
-                            <td class="text-left">{{ $curso->escuela->nombre }}</td>
-                            <td class="text-left">{{ $curso->Curricula }}</td>
-                            <td class="text-left">{{ $curso->Curso }}</td>
-                            <td class="text-left">
-                                {{ $curso->nombre_curso }}
-                            </td>
-                            <td>
-                                @if($curso->acta->aprobado)
-                                    <div class="label label-success">
-                                        Validado
-                                    </div>
-                                @else
-                                    <div class="label label-danger">No validado</div>
-                                @endif
-                            </td>
-                            <td class="text-left">
-                                {{ $curso->acta->updated_at->format('d/m/Y H:i:s') }}
-                            </td>
-                        </tr>
-                    @endforeach
-                </table>
+                @endforeach
+                </tbody>
             </table>
         </div>
     </div>
