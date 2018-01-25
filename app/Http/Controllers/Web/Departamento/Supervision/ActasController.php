@@ -84,7 +84,7 @@ class ActasController extends Controller
         ]);
         $docente = $trabajador;
         return PDF::loadView('app.autoridades.director_departamento.supervision.validacion.show', compact('departamento', 'curso', 'semestre', 'docente'))
-            ->stram('Contancia de verificación de preactas - ' . $docente->NombreCompleto . '.pdf');
+            ->stream('Contancia de verificación de preactas - ' . $docente->NombreCompleto . '.pdf');
     }
 
     /**
