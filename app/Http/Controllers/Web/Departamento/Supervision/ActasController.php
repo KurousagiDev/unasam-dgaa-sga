@@ -63,26 +63,26 @@ class ActasController extends Controller
     {
         $departamento = DepartamentoAcademico::findOrFail($departamento_academico);
         $semestre = $request->has('semestre') ? $request->get('semestre') : config('settings')->semestre;
-        $trabajador = Trabajador::select('NombreCompleto')->where('Trabajador', $trabajador)->first();
+        $docente = Trabajador::select('NombreCompleto')->where('Trabajador', $trabajador)->first();
 
-        $trabajador->cursos = $trabajador->cursoprogramado($semestre)
+        $docente->cursos = $docente->cursoprogramado($semestre)
             ->select('CursoProgramado.CursoProgramado', 'CursoProgramado.Escuela', 'CursoProgramado.Curricula', 'CursoProgramado.Curso', 'CursoProgramado.Seccion', 'CursoProgramado.Semestre')
             ->get();
-        $trabajador->viendo_cursos = false;
-        $trabajador->cursos->map(function ($curso) use ($semestre) {
+        $docente->viendo_cursos = false;
+        $docente->cursos->map(function ($curso) use ($semestre) {
             $curso->acta = Acta::where('curso_programado_id', $curso->CursoProgramado)->first();
             $curso->nombre_curso = utf8_encode($curso->datoscurso->Nombre);
             $curso->escuela;
             unset($curso->datos_curso);
             return $curso;
         });
-        $trabajador->resumen = collect([
+        $docente->resumen = collect([
             'total' => $trabajador->cursoprogramado($semestre)->count(),
             'actas' => $trabajador->cursos->filter(function ($curso) {
                 return $curso->acta->aprobado;
             })->count()
         ]);
-        $docente = $trabajador;
+
         return PDF::loadView('app.autoridades.director_departamento.supervision.validacion.show', compact('departamento', 'curso', 'semestre', 'docente'))
             ->stream('Contancia de verificación de preactas - ' . $docente->NombreCompleto . '.pdf');
     }
