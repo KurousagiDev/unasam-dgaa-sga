@@ -126,7 +126,7 @@
                     });
                 },
                 obtenerPorcentaje: function (ingresados, total) {
-                    return (ingresados / total) * 100;
+                    return +((ingresados / total) * 100).toFixed(2);
                 },
                 obtenerClase: function (ingresados, total) {
                     if (this.obtenerPorcentaje(ingresados, total) <= 25) {

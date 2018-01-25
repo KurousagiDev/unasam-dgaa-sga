@@ -243,6 +243,7 @@ class AlumnoController extends Controller
         if (user()->esConsultas()) {
             abort(403);
         }
+
         $semestre = $this->inicializarSemestre($request);
         $cursos = DB::connection('sqlsrv')->select('spIT_CACursosFaltantesZet ?,?,?,?,?,?,?', [$alumno->getId(), $alumno->Escuela, $alumno->Curricula, $semestre, 'B', 'A', 'O']);
         //$semestre = Semestre::findOrFail(config('settings')->semestre);

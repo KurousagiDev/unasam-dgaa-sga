@@ -23,7 +23,6 @@ if (!function_exists('guard')) {
      */
     function guard()
     {
-
         return Session::get('guard');
     }
 }

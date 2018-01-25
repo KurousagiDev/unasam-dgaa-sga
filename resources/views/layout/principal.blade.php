@@ -39,6 +39,12 @@
             border-color: #42a5f5 !important;
             color: #38a0f4;
         }
+
+        .btn-bordered-mint {
+            background-color: #fff;
+            border-color: #1f897f !important;
+            color: #1d8177;
+        }
     </style>
 </head>
 <body class="nifty-ready">
@@ -148,7 +154,7 @@
                 extend: 'excelHtml5',
                 text: 'Excel',
                 className: 'btn btn-default btn-labeled fa fa-file-excel-o pad-all'
-            },{
+            }, {
                 extend: 'copyHtml5',
                 text: 'Copiar',
                 className: 'btn btn-default btn-labeled fa fa-copy pad-all'
