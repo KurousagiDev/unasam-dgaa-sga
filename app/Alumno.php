@@ -248,7 +248,7 @@ class Alumno extends Authenticatable
             if ($this->suspension->separado) {
                 return false;
             }
-            if ($this->suspension->semestre_reincorporacion <= config('settings.semestre')) {
+            if ($this->suspension->semestre_reincorporacion <= config('settings.semestre') && $this->suspension->reconsiderado ==0) {
                 return true;
             }
             return false;

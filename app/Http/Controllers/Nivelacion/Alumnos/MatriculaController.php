@@ -187,7 +187,11 @@ class MatriculaController extends Controller
      */
     public function show(Alumno $alumno, $semestre, MatriculaRequest $request)
     {
-        return abort(403, 'Ficha de matrícula procesándose, por favor espere a que hayan más alumnos matriculados en los cursos que seleccionó');
+	if(!user()->administrador()){  
+		if($alumno->reintegrado() || $alumno->reconsiderado){
+		      return abort(403, 'Ficha de matrícula en proceso de normalización');
+		}
+	}
 
         $semestre = Semestre::findOrFail($semestre);
         $cursos = $alumno->rendimientosSinCurricula($semestre->Semestre)->get();
@@ -212,7 +216,7 @@ class MatriculaController extends Controller
             return PDF::loadView('app.alumno.matricula.show_reconsideracion', compact('cursos', 'alumno', 'semestre', 'matricula'))->stream('Ficha de matricula - ' . $alumno->getId() . '.pdf');
 
         }
-        return PDF::loadView('app.alumno.matricula.show', compact('cursos', 'alumno', 'semestre', 'matricula'))->stream('Ficha de matricula - ' . $alumno->getId() . '.pdf');
+        return PDF::loadView('app.nivelacion.alumnos.matricula.show', compact('cursos', 'alumno', 'semestre', 'matricula'))->stream('Ficha de matricula - ' . $alumno->getId() . '.pdf');
         // return view('pages.alumno.matricula.show', compact('cursos', 'alumno', 'semestre','matricula'));
     }
 

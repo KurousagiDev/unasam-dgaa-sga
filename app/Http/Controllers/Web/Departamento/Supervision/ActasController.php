@@ -22,7 +22,7 @@ class ActasController extends Controller
     public function index($departamento_academico, Request $request)
     {
         $departamento_academico = DepartamentoAcademico::findOrFail($departamento_academico);
-        $semestre = $request->has('semestre') ? $request->get('semestre') : config('settings')->semestre;
+        $semestre = '2017-2';
         $departamentos = user()->departamentos;
 
 
@@ -62,7 +62,7 @@ class ActasController extends Controller
     public function show($departamento_academico, $trabajador, Request $request)
     {
         $departamento = DepartamentoAcademico::findOrFail($departamento_academico);
-        $semestre = $request->has('semestre') ? $request->get('semestre') : config('settings')->semestre;
+        $semestre = '2017-2';
         $docente = Trabajador::select('NombreCompleto','Trabajador')->where('Trabajador', $trabajador)->first();
 
         $docente->cursos = $docente->cursoprogramado($semestre)

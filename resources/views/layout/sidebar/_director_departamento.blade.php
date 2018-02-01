@@ -29,8 +29,8 @@
 <li class="list-divider"></li>
 <li class="list-header">Supervisiones</li>
 
-@include('layout.sidebar._sidebar_item', ['id' => 'supervisiones_s07index', 'url' => route('supervision.s07.index'),
-'text' => 'Formatos S07', 'icon' => 'ti-agenda', 'is_title' => true])
+@include('layout.sidebar._sidebar_item', ['id' => 'supervisiones_s06index', 'url' => route('supervision.s06.index'),
+'text' => 'Formatos S06', 'icon' => 'ti-agenda', 'is_title' => true])
 
 <li class="list-divider"></li>
 <li class="list-header">Otros</li>

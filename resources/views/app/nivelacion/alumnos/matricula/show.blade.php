@@ -1,6 +1,6 @@
 @extends('print.layout')
 
-@section('title', 'Ficha de matrícula - ' . $alumno->id)
+@section('title', 'Vista Previa de matrícula - ' . $alumno->id)
 
 @section('content')
     <div class="container">
@@ -17,7 +17,7 @@
         <hr>
         <div class="row">
             <div class="col-xs-8">
-                <h2>Ficha de inscripción, ciclo de recuperación
+                <h2>Vista previa de matrícula, ciclo de recuperación
                     <small>{{$semestre->Semestre}}</small>
                 </h2>
             </div>
@@ -49,6 +49,11 @@
                 <p><strong>Fecha de matrícula: </strong>{{$matricula->fecha_creacion}} <br> {{$matricula->usuario_creacion}}</p>
             </div>
         </div>
+	<div class="row">
+		<div class="col-xs-12">
+		<h3>Proforma de pago</h3>
+		</div>
+	</div>
         <div class="row">
             <div class="col-xs-12">
                 <h4>Cursos</h4>
@@ -104,7 +109,7 @@
             </table>
         </div>
         <div class="row">
-            {{--}}<h3 class="text-bold text-danger">El costo por crédito puede variar dependiendo del número de alumnos matriculados a los cursos seleccionados.</h3>
-     --}}   </div>
+            <h3 class="text-bold">Documento de caracter informativo. La información contenidad en este documento es solamente de índole informativo.</h3>
+       </div>
     </div>
 @endsection

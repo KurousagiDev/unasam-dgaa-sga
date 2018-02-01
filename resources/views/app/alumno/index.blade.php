@@ -67,7 +67,7 @@
                                     <td class="text-center">
                                         <div class="btn-group">
                                         @unless(user()->esPersonalBienestar() || user()->esConsultas())
-                                            <a href="{{route('alumno.matricula.create', [$resultado->alumno])}}"
+                                            <a href="{{route('nivelacion.alumno.matricula.create', [$resultado->alumno])}}"
                                                class="btn btn-xs btn-success">Matrícula</a>
                                         @endunless
                                         <a href="{{route('alumno.reportes', [$resultado->alumno])}}"
