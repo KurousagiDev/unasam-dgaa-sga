@@ -94,7 +94,7 @@
                                             </thead>
                                             <tbody>
                                             <tr v-for="curso in cursos | orderBy ciclo"
-                                                v-if="curso.ciclo <= {{$ciclo_maximo}} + 3">
+                                                v-if="curso.ciclo <= {{$ciclo_maximo}}">
                                                 <td>
                                                     <span v-if="curso.estoyMatriculado == 1"
                                                           class="label label-success">Matriculado</span>
