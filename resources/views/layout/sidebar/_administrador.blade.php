@@ -75,6 +75,7 @@
         <i class="arrow"></i>
     </a>
     <ul class="collapse">
+        @include('layout.sidebar._sidebar_item', ['id' => 'escuela_requerimientos_index', 'url' => route('escuela.requerimientos.show', [user()->escuelas->first(),'2018-0']),'icon' => 'ti-file', 'text' => 'Requerimientos prematrícula', 'is_title' => true])
         {{--Escuelas--}}
         @include('layout.sidebar._sidebar_item', ['id' => 'escuela_index', 'url' => route('escuela.index'), 'text' => 'Índice', 'is_title' => false])
         {{--Plan Curricular--}}
