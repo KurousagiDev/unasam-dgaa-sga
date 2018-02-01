@@ -4,7 +4,7 @@
 @section('pagetitle','Matrícula')
 
 @section('title')
-    <h1 class="page-header text-overflow">Matrícula</h1>
+    <h1 class="page-header text-overflow">Matrícula - {{$semestre}}</h1>
 @endsection
 
 {{--Contenido--}}
@@ -41,14 +41,25 @@
                                 <input type="hidden" value="{{$boleta_matricula}}" id="boleta_matricula">
                                 <input type="hidden" value="{{$boletas_creditos}}" id="boletas_creditos">
                             @endif
-                            <h4>{{$promedios->creditosaprobados>=12?'Estudiante Regular':'Estudiante Irregular'}}
-                                <small>Puede llevar hasta {{$creditos_posibles}} créditos</small>
+                            <h4>
+                                Puede matricularse hasta en 2 cursos.
                             </h4>
-                                <br>
+                            <br>
                             <h4>
                                 Aviso: Cualquier matrícula con CRUCE DE HORARIOS será eliminada automaticamente.
                             </h4>
                         </div>
+                        @if(guard()=='admin')
+                            <hr>
+                            <div class="row">
+                                <div class="col-md-8 col-md-offset-2">
+                                    <a class="btn btn-primary btn-block"
+                                       href="{{route('nivelacion.alumno.disponibilidad.index',$alumno)}}">
+                                        <i class="ti-external-link"></i>Ver disponibilidad de los cursos del alumno
+                                    </a>
+                                </div>
+                            </div>
+                        @endif
                         <hr>
                         <div class="row">
                             <div class="col-md-4 col-sm-6 col-xs-8">
@@ -63,16 +74,16 @@
                                     <h4 class="text-thin">Cursos</h4>
                                     <table id="matricula"
                                            class="table table-bordered table-condensed table-hover"
-                                           style="width: 100%; font-size: 12px">
+                                           style="width: 100%; font-size: 11px">
                                         <thead>
                                         <tr>
                                             <th>Estado</th>
                                             <th>Curso</th>
                                             <th>Ciclo</th>
-                                            <th class="hidden-xs">Créditos</th>
+                                            <th class="hidden-xs">Créd.</th>
                                             <th class="hidden-xs">Tipo</th>
                                             <th class="hidden-xs">Vez</th>
-                                            <th class="hidden-xs">Grupos</th>
+                                            {{--}}   <th class="hidden-xs">Grupos</th>--}}
                                             <th>Control</th>
                                         </tr>
                                         </thead>
@@ -84,21 +95,21 @@
                                                           class="label label-success">Matriculado</span>
                                             </td>
                                             <td>@{{ curso.nombre }}</td>
-                                            <td>@{{ curso.ciclito }}</td>
-                                            <td>@{{ curso.numerocreditos }}</td>
-                                            <td>@{{ curso.tipocurso }}</td>
-                                            <td>@{{ curso.veces }}</td>
-                                            <td>
-                                                <select title="Seccion - Grupo" v-model="curso.seccion"
-                                                        class="form-control pad-no"
-                                                        v-if="curso.grupos.length > 0">
-                                                    <option v-for="grupo in curso.grupos"
-                                                            :value="grupo.seccion + '-' + grupo.grupo">@{{ grupo.seccion + '-' + grupo.grupo }}
-                                                        (@{{ grupo.matriculados }})
-                                                    </option>
-                                                </select>
-                                                <span v-else class="label label-danger">NO PROGRAMADO</span>
-                                            </td>
+                                            <td class="text-center">@{{ curso.ciclito }}</td>
+                                            <td class="text-center">@{{ curso.numerocreditos }}</td>
+                                            <td class="text-center">@{{ curso.tipocurso }}</td>
+                                            <td class="text-center">@{{ curso.veces }}</td>
+                                            {{--}} <td>
+                                                 <select title="Seccion - Grupo" v-model="curso.seccion"
+                                                         class="form-control pad-no"
+                                                         v-if="curso.grupos.length > 0">
+                                                     <option v-for="grupo in curso.grupos"
+                                                             :value="grupo.seccion + '-' + grupo.grupo">@{{ grupo.seccion + '-' + grupo.grupo }}
+                                                         (@{{ grupo.matriculados }})
+                                                     </option>
+                                                 </select>
+                                                 <span v-else class="label label-danger">NO PROGRAMADO</span>
+                                             </td>--}}
                                             <td>
                                                 <button v-if="curso.estoyMatriculado == 1"
                                                         @click.prevent="quitarMatricula(curso)"
@@ -106,12 +117,10 @@
                                                     Quitar
                                                 </button>
                                                 <button @click.prevent="agregaMatricula(curso)"
-                                                        v-if="curso.estoyMatriculado == 0 && curso.grupos.length > 0"
+                                                        v-if="curso.estoyMatriculado == 0 && !cursosMatriculados"
                                                         class="btn btn-success btn-xs">
                                                     Inscribirse
                                                 </button>
-                                                    <span v-if="curso.estoyMatriculado == 0 && curso.grupos.length <= 0"
-                                                          class="label label-danger">NO PROGRAMADO</span>
                                             </td>
                                         </tr>
                                         </tbody>
@@ -215,10 +224,10 @@
                     <a target="_blank" class="btn btn-mint btn-labeled fa fa-rebel hidden-print mar-all"
                        href="{{route('alumno.rci.show',$alumno)}}">RCI</a>
                     <a target="_blank" class="btn btn-mint btn-labeled fa fa-angellist hidden-print"
-                       href="{{route('alumno.matricula.show',[$alumno, '2017-1'])}}">Ficha de
+                       href="{{route('nivelacion.alumno.matricula.show',[$alumno, '2018-0'])}}">Ficha de
                         Matrícula</a>
-                    <a target="_blank" class="btn btn-mint btn-labeled fa fa-table hidden-print"
-                       href="{{route('alumno.horario.show',[$alumno, '2017-1'])}}">Horario</a>
+                    <!--a target="_blank" class="btn btn-mint btn-labeled fa fa-table hidden-print"
+                       href="{{route('alumno.horario.show',[$alumno, '2018-0'])}}">Horario</a-->
                     <hr>
                     <ul class="list-group">
                         <li class="list-group-item list-item-sm">
@@ -290,8 +299,8 @@
                     });
                 },
                 agregaMatricula: function (curso) {
-                    if (this.creditosMatriculados + parseInt(curso.numerocreditos) > this.creditos_maximos) {
-                        swal('Error', 'No puede matricularse a mas de ' + this.creditos_maximos + ' créditos', 'error');
+                    if (this.cursosMatriculados) {
+                        swal('Error', 'No puede matricularse a mas de 2 cursos', 'error');
                         return;
                     }
                     this.$http.post('.', {

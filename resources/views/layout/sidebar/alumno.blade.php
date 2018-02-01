@@ -70,9 +70,9 @@ user()), 'icon' => 'ti-bar-chart', 'text' => 'Todos los reportes', 'is_title' =>
 <li class="list-header">Procesos</li>
 {{--Matricula--}}
 <li>
-    <a href="{{route('alumno.matricula.create', user())}}">
+    <a href="{{route('nivelacion.alumno.matricula.create', user())}}">
         <i class="fa fa-newspaper-o"></i>
-        <span class="menu-title">Matrícula 2017-2</span>
+        <span class="menu-title">Matrícula 2018-0</span>
     </a>
 </li>
 

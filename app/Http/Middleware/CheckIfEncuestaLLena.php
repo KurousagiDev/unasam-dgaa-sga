@@ -67,7 +67,7 @@ SUM(CASE WHEN C.TipoCurso ='E' THEN C.NumeroCreditos END) AS 'electivos' FROM Cu
                         }
             */
             if (Matricula::where('alumno_id', user()->id)->get()->isEmpty()) {
-                return redirect(route('alumno.verificacion.create', user()->id));
+           //     return redirect(route('alumno.verificacion.create', user()->id));
             }
 
 

@@ -35,7 +35,7 @@ class HomeController extends Controller
     {
         if (guard() == 'alumno') {
             if (Matricula::where('alumno_id', user()->id)->get()->isEmpty()) {
-                return redirect(route('alumno.verificacion.create', user()->id));
+            //    return redirect(route('alumno.verificacion.create', user()->id));
             }
             return redirect(route('alumno.show', user()));
         }

@@ -53,7 +53,10 @@ Route::group(['middleware' => ['web', 'auth:admin,alumno', 'encuesta']], functio
     Route::post('alumno/{alumno}/photo', 'AlumnoController@savePhoto')->name('alumno.photo.store');
     Route::resource('alumno.encuesta', 'EncuestaController');
     Route::resource('alumno.horario', 'Alumno\HorarioController');
-    Route::resource('alumno.matricula', 'Nivelacion\Alumnos\MatriculaController');
+    /**
+     * Esta matrícula es la antigua NIvelacion/Alumnos/AMtricula Usada el 2017-2
+     */
+    Route::resource('alumno.matricula', 'Web\Alumno\MatriculaController');
     //Route::resource('alumno.matricula', 'MatriculaController');
     Route::resource('alumno.prematricula', 'PreMatriculaController');
 
@@ -78,7 +81,10 @@ Route::group(['middleware' => ['web', 'auth:admin,alumno']], function () {
     Route::resource('alumno.dni', 'Web\Alumno\DniController');
     Route::resource('alumno.sondeo', 'Web\Alumno\SondeoController');
     Route::resource('alumno.verificacion', 'Web\Alumno\VerificacionController');
-
+});
+Route::group(['prefix' => 'nivelacion', 'middleware' => ['web', 'auth:admin,alumno']], function () {
+    Route::resource('alumno.matricula', 'Nivelacion\Alumnos\MatriculaController');
+    Route::resource('alumno.disponibilidad', 'Nivelacion\Escuela\DisponibilidadMatriculaController');
 });
 
 

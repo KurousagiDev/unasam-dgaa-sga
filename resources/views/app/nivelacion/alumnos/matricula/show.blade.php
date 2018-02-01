@@ -17,7 +17,7 @@
         <hr>
         <div class="row">
             <div class="col-xs-8">
-                <h2>Ficha de matrícula, ciclo de recuperación
+                <h2>Ficha de inscripción, ciclo de recuperación
                     <small>{{$semestre->Semestre}}</small>
                 </h2>
             </div>

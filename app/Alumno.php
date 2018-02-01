@@ -3,6 +3,7 @@
 namespace App;
 
 use App\Models\Alumno\Matricula;
+use App\Models\Alumno\Suspension;
 use App\Models\Certificados\Solicitud;
 use Carbon\Carbon;
 use Fenos\Notifynder\Notifable;
@@ -88,6 +89,15 @@ class Alumno extends Authenticatable
     public function dnis()
     {
         return $this->hasMany(Models\Alumno\Dni::class, 'alumno_id', 'alumno');
+    }
+
+    /**
+     * Retorna las suspensiones del alumno por 3ra o 4ta matricula
+     */
+
+    public function suspension()
+    {
+        return $this->hasOne(Suspension::class);
     }
 
     /**
@@ -229,6 +239,25 @@ class Alumno extends Authenticatable
 
 
     /**
+     * Retorna si el estudiante fue suspendido y se está reintegrando
+     */
+
+    public function reintegrado()
+    {
+        if ($this->suspension) {
+            if ($this->suspension->separado) {
+                return false;
+            }
+            if ($this->suspension->semestre_reincorporacion <= config('settings.semestre')) {
+                return true;
+            }
+            return false;
+        }
+        return false;
+
+    }
+
+    /**
      * Retorna si el alumno es cachimbo.
      *
      * @return bool
@@ -278,7 +307,6 @@ class Alumno extends Authenticatable
     public function matriculas()
     {
         return $this->hasMany(Matricula::class);
-
     }
 
     public function getTieneDniValidoAttribute()
