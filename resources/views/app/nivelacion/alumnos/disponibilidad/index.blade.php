@@ -107,14 +107,14 @@
                                                 <td class="text-center">{{ $curso->tipocurso }}</td>
                                                 <td class="text-center">{{ $curso->veces }}</td>
                                                 <td class="text-center">
-                                                    @if(($curso->ciclo <= $ciclo_maximo + 1) && (($alumno->matricula_condicionada && $curso->veces >= 3 ) || !$alumno->matricula_condicionada))
+                                                    @if(($curso->ciclo <= $ciclo_maximo) && (($alumno->matricula_condicionada && $curso->veces >= 3 ) || !$alumno->matricula_condicionada))
                                                         <span class="label label-success">Sí</span>
                                                     @else
                                                         <span class="label label-danger">No</span>
                                                     @endif
                                                 </td>
                                                 <td>
-                                                    @if($curso->ciclo <= $ciclo_maximo + 1)
+                                                    @if($curso->ciclo <= $ciclo_maximo)
 
                                                     @else
                                                         Si se matricula a este curso, existe la posibilidad de que
