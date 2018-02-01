@@ -13,7 +13,7 @@
         <div class="col-md-10 col-md-offset-1">
             <div class="panel panel-bordered-primary">
                 <div class="panel-heading">
-                    <div class="panel-control">
+                    <!--div class="panel-control">
                         <button class="btn btn-default" id="btn_cumplimiento_docente"
                                 data-target="#panel_cumplimiento_docente" v-on:click="fetchDocentes()"
                                 data-toggle="panel-overlay">
@@ -21,7 +21,7 @@
                         </button>
                         <a class="btn btn-labeled btn-primary fa fa-print "
                            href="{{route('departamento.cumplimiento.show', [$departamento_academico,'semestre'=>$semestre])}}">Imprimir</a>
-                    </div>
+                    </div-->
                     <h3 class="panel-title">
                         Listado general de docentes
                     </h3>
@@ -74,8 +74,9 @@
                                             </button>
                                         </td>
                                         <td>
-                                            <a :href="'/departamento/{{$departamento_academico->id}}/actas/' + docente.CursoProgramado"
+                                            <a :href="'/departamento/{{$departamento_academico->id}}/actas/' + docente.Trabajador"
                                                target="_blank"
+                                               v-if="docente.resumen.actas == docente.resumen.total"
                                                class="btn btn-hover-primary btn-default btn-xs btn-bordered-primary btn-round btn-labeled fa fa-print">
                                                 Imprimir constancia
                                             </a>
@@ -182,3 +183,4 @@
         });
     </script>
 @endsection
+

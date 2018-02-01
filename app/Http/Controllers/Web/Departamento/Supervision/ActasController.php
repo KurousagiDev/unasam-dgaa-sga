@@ -63,17 +63,17 @@ class ActasController extends Controller
     {
         $departamento = DepartamentoAcademico::findOrFail($departamento_academico);
         $semestre = $request->has('semestre') ? $request->get('semestre') : config('settings')->semestre;
-        $docente = Trabajador::select('NombreCompleto')->where('Trabajador', $trabajador)->first();
+        $docente = Trabajador::select('NombreCompleto','Trabajador')->where('Trabajador', $trabajador)->first();
 
         $docente->cursos = $docente->cursoprogramado($semestre)
             ->select('CursoProgramado.CursoProgramado', 'CursoProgramado.Escuela', 'CursoProgramado.Curricula', 'CursoProgramado.Curso', 'CursoProgramado.Seccion', 'CursoProgramado.Semestre')
             ->get();
-        $docente->viendo_cursos = false;
-        $docente->cursos->map(function ($curso) use ($semestre) {
+            $docente->cursos->map(function ($curso) use ($semestre) {
             $curso->acta = Acta::where('curso_programado_id', $curso->CursoProgramado)->first();
-            $curso->nombre_curso = utf8_encode($curso->datoscurso->Nombre);
+            $curso->nombre_curso = $curso->datoscurso->Nombre;
             $curso->escuela;
-            unset($curso->datos_curso);
+            unset($curso->datoscurso);
+		$curso->datoscurso = null;
             return $curso;
         });
         $docente->resumen = collect([
@@ -121,3 +121,4 @@ class ActasController extends Controller
         //
     }
 }
+

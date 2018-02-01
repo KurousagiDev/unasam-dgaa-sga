@@ -112,10 +112,10 @@
                                 <td width="8%" class="pad-no text-center">
                                     {{$respuestas->whereLoose('alternativa_id',$alternativa->id)
                                     ->whereLoose('pregunta_id',$categoria->preguntas->first()->id)
-                                    ->whereLoose('s07_id', $s07->id)
+                                    ->whereLoose('formato_id', $s07->id)
                                     ->first()?$respuestas->whereLoose('alternativa_id',$alternativa->id)
                                     ->whereLoose('pregunta_id',$categoria->preguntas->first()->id)
-                                    ->whereLoose('s07_id', $s07->id)
+                                    ->whereLoose('formato_id', $s07->id)
                                     ->first()->cantidad:'--'}}
                                 </td>
                                 <td class="pad-hor">{{utf8_encode($alternativa->descripcion)}}</td>
@@ -131,9 +131,9 @@
                                     @foreach($pregunta->alternativas as $key2=>$alternativa)
                                         <td width="8%" class="pad-no text-center">
                                             {{$respuestas->whereLoose('alternativa_id',$alternativa->id)
-                                    ->whereLoose('pregunta_id',$pregunta->id)->whereLoose('s07_id', $s07->id)
+                                    ->whereLoose('pregunta_id',$pregunta->id)->whereLoose('formato_id', $s07->id)
                                     ->first()?$respuestas->whereLoose('alternativa_id',$alternativa->id)
-                                    ->whereLoose('pregunta_id',$pregunta->id)->whereLoose('s07_id', $s07->id)
+                                    ->whereLoose('pregunta_id',$pregunta->id)->whereLoose('formato_id', $s07->id)
                                     ->first()->cantidad:'--'}}
                                         </td>
                                         <td class="pad-hor">{{utf8_encode($alternativa->descripcion)}}</td>
@@ -155,6 +155,9 @@
         td, th {
             border-color: #7f7f7f !important;
         }
+	td {
+		vertical-align: middle !important;
+	}
         td, th, tr, thead, tbody {
             page-break-inside: avoid !important;
         }

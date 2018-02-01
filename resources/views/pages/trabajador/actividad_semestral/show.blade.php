@@ -19,8 +19,8 @@
         <hr>
         <div class="row">
             <div class="col-xs-10">
-                <h3 class="mar-no">{{$trabajador->NombreCompleto}}
-                </h3>
+                <h2 class="mar-no">{{$trabajador->NombreCompleto}}
+                </h2>
             </div>
             <div class="col-xs-2 pull-right">
                 <div class="text-right">
@@ -32,16 +32,16 @@
         </div>
         <div class="row">
             <div class="col-xs-12">
-                <h4>Declaración de Actividad Semestral
+                <h3>Declaración de Actividad Semestral
                     <small>2017-2</small>
-                </h4>
+                </h3>
             </div>
         </div>
-
+	<br>
     <div class="col-xs-12">
         <h4>I. Datos actualizados del docente</h4>
         <div class="row">
-            <table class="table table-condensed table-bordered" style="font-size: 10px">
+            <table class="table table-condensed table-bordered" style="font-size: 11px">
                 <tbody>
                 <tr>
                     <th>Apellidos y Nombres Completos</th>
@@ -80,10 +80,11 @@
                 </tbody>
             </table>
         </div>
+	<br><br><br>
         <h4 class="mar-no">II. Distribución horaria semanal</h4>
 
         <div class="row">
-            <table class="table table-condensed table-bordered" style="font-size: 10px">
+            <table class="table table-condensed table-bordered" style="font-size: 11px">
                 <tbody>
                 <tr>
                     <th colspan="3">1. Carga académica
@@ -285,7 +286,7 @@
             </div>
         </div>
         <hr>
-        <div class="row" style="padding-top: 60px">
+        <div class="row" style="padding-top: 100px">
             <div class="col-md-4 pull-left text-center">
                 ____________________________________________
                 <br>

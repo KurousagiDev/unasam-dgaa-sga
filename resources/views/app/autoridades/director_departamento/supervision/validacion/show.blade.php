@@ -29,22 +29,35 @@
             </div>
         </div>
         <div class="row">
-            <div class="col-xs-6">
-                <h2>{{utf8_encode($departamento->nombre)}}</h2>
+            <div class="col-xs-12">
+                <h2>{{$departamento->nombre}}</h2>
+            </div>
+        </div>
+        <hr>
+        <div class="row" style="padding-top: 100px">
+
+        </div>
+        <div class="row">
+            <div class="row">
+                <h3 class="text-center">
+                    CONSTANCIA
+                </h3>
+            </div>
+            <div class="col-xs-8 col-xs-offset-2">
+                <h4 class="text-justify">
+                    Mediante el presente documento, el Director del Departamento Académico de {{$departamento->nombre}},
+                    hace constar que el
+                    docente {{utf8_encode($docente->NombreCompleto)}} ha completado el proceso de validación de preactas para el
+                    semestre {{$semestre}} según especificado a continuación.
+                </h4>
             </div>
         </div>
         <hr>
         <div class="row">
-            <div class="col-xs-12">
-                <p>
-                    El Director del Departamento Académico de {{$departamento->nombre}}, hace constar que el
-                    docente {{$docente->NombreCompleto}} ha completado el proceso de validación de preactas para el
-                    semestre {{$semestre}} según especificado a continuación.
-                </p>
-            </div>
+            <h3>Cursos</h3>
         </div>
         <div class="row">
-            <table class="table table-condensed">
+            <table class="table table-bordered table-condensed">
                 <thead class="bg-dark-grey">
                 <tr>
                     <th>Escuela</th>
@@ -66,7 +79,7 @@
                         </td>
                         <td>
                             @if($curso->acta->aprobado)
-                                <div class="label label-success">
+                                <div class="label label-primary">
                                     Validado
                                 </div>
                             @else
@@ -74,12 +87,27 @@
                             @endif
                         </td>
                         <td class="text-left">
-                            {{ $curso->acta->updated_at->format('d/m/Y H:i:s') }}
+                            {{ $curso->acta->updated_at?$curso->acta->updated_at->format('d/m/Y H:i:s'):'--' }}
                         </td>
                     </tr>
                 @endforeach
                 </tbody>
             </table>
+        </div>
+        <div class="row" style="padding-top: 250px">
+
+        </div>
+        <div class="row">
+            <div class="col-xs-8">
+
+            </div>
+            <div class="col-xs-4">
+                <p class="text-center">
+                    _______________________________ <br>
+                    Director del Departamento Académico <br>
+                    {{$departamento->nombre}}
+                </p>
+            </div>
         </div>
     </div>
 @endsection

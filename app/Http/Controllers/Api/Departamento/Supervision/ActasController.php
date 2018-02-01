@@ -39,7 +39,8 @@ class ActasController extends Controller
                 $curso->acta = Acta::where('curso_programado_id', $curso->CursoProgramado)->first();
                 $curso->nombre_curso = utf8_encode($curso->datoscurso->Nombre);
                 $curso->escuela;
-                unset($curso->datos_curso);
+                unset($curso->datoscurso);
+		$curso->datoscurso = null;
                 return $curso;
             });
             $trabajador->resumen = collect([

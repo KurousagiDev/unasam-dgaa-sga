@@ -14,6 +14,8 @@
 'icon' => 'ti-ruler-pencil', 'text' => 'Programación de carga', 'is_title' => true])
 <li class="list-divider"></li>
 <li class="list-header">Reportes</li>
+@include('layout.sidebar._sidebar_item', ['id' => 'departamento_actas_index', 'url' => route('departamento.actas.index', user()->departamentos()->first()),
+'icon' => 'ti-check', 'text' => 'Constancia de validación de actas', 'is_title' => true])
 @include('layout.sidebar._sidebar_item', ['id' => 'departamento_cumplimiento_index', 'url' => route('departamento.cumplimiento.index', user()->departamentos()->first()),
 'icon' => 'ti-check-box', 'text' => 'Cumplimiento SGA', 'is_title' => true])
 @include('layout.sidebar._sidebar_item', ['id' => 'departamento_alternativas_index', 'url' => route('departamento.report.alternativas_mismodocente', user()->departamentos->first()),
@@ -38,3 +40,4 @@
     @include('layout.sidebar._sidebar_item', ['id' => 'plan_index', 'url' => route('escuela.plancurricular.index', user()->escuelas()->first()->escuela_id),
     'icon' => 'fa fa-file', 'text' => 'Planes curriculares', 'is_title' => true])
 @endif
+

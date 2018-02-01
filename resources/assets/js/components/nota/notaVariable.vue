@@ -25,9 +25,12 @@
                 {{ nota.promedio_sustituido = Math.round(getPromedioFinalReemplazo(nota, nota.sustitutorio,
                 nota.nota_id))}}
             </p>
+
             <p v-else class="text-right text-bold mar-no">--</p>
         </td>
-        <td style="padding-bottom: 1px; padding-top: 1px; text-align: right">{{nota.aplazado>20?'--':nota.aplazado}}
+        <td style="padding-bottom: 1px; padding-top: 1px; text-align: right">
+            {{calculaAplazado(nota)}}
+
         </td>
         <td style="padding-bottom: 1px; padding-top: 1px; text-align: right" class="bg-gray-dark">
             <p style="color: #000000" class="pad-no mar-no">
@@ -85,25 +88,63 @@
                 }
                 return promedio;
             },
-             calculaFinal: function (nota) {
-                    var sustituido = Math.round(this.getPromedioFinalReemplazo(nota, nota.sustitutorio, nota.nota_id));
-                    if (nota.aplazado <= 20 && nota.aplazado != "") {
-                        return nota.aplazado;
+            calculaAplazado: function (nota) {
+                var apla = '';
+                if (nota.sustitutorio <= 20 && nota.sustitutorio >= 0) {
+                    if (nota.promedio_sustituido < 8) {
+                        apla = '--';
                     }
+                    if (nota.promedio_sustituido >= 8) {
+                        apla = nota.aplazado > 20 ? '--' : nota.aplazado;
+                    }
+                }
+                else {
+                    if (nota.promedio_final < 8) {
+                        apla = '--';
+                    }
+                    if (nota.promedio_final >= 8) {
+                        apla = nota.aplazado > 20 ? '--' : nota.aplazado;
+                    }
+                }
+
+                return apla;
+            },
+            calculaFinal: function (nota) {
+                var sustituido = Math.round(this.getPromedioFinalReemplazo(nota, nota.sustitutorio, nota.nota_id));
+
+  if (nota.aplazado <= 20 && nota.aplazado != "") {
                     if (nota.sustitutorio <= 20 && nota.sustitutorio >= 0) {
-                        return sustituido;
+                        if (nota.promedio_sustituido < 8) {
+              //              apla = '--';
+                        }
+                        if (nota.promedio_sustituido >= 8) {
+                            return nota.aplazado;
+                        }
                     }
-                    return nota.promedio_final;
-                },
+                    else {
+                        if (nota.promedio_final < 8) {
+                //            apla = '--';
+                        }
+                        if (nota.promedio_final >= 8) {
+                            return nota.aplazado;
+                        }
+                    }
+                 //   return nota.aplazado;
+                }
+                if (nota.sustitutorio <= 20 && nota.sustitutorio >= 0) {
+                    return sustituido;
+                }
+                return nota.promedio_final;
+            },
             getPromedioFinalReemplazo: function (nota, sustitutorio, nota_id) {
-               // console.log('1');
+                // console.log('1');
                 /*if (parseFloat(nota.aplazado) <= 20) {
-                    return parseFloat(nota.aplazado);
-                }
-                if (sustitutorio > 20) {
-                    return Math.round(this.getPromedioFinal(nota).toFixed(2));
-                }
-                */
+                 return parseFloat(nota.aplazado);
+                 }
+                 if (sustitutorio > 20) {
+                 return Math.round(this.getPromedioFinal(nota).toFixed(2));
+                 }
+                 */
                 for (var i in nota.variables) {
                     var variables = nota.variables;
                     if (variables[i].tipo == 1) {

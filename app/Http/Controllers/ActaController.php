@@ -117,7 +117,7 @@ class ActaController extends Controller
     {
         $curso_programado = CursoProgramado::find($curso);
         if (guard() == 'docente') {
-            //  return;
+              return;
             if ($curso_programado->TrabajadorTeoria != user()->getId()) {
                 return response('No puede acceder', 403);
             }
@@ -163,7 +163,7 @@ class ActaController extends Controller
         $curso_programado = CursoProgramado::findOrFail($curso);
         if (guard() == 'docente') {
 
-       //     return response(['message' => 'Validación finalizada'], 401);
+            return response(['message' => 'Validación finalizada'], 401);
             if ($curso_programado->TrabajadorTeoria != user()->getId()) {
                 return response('No puede acceder', 403);
             }
@@ -222,7 +222,7 @@ class ActaController extends Controller
                 'imprimir' => '0',
                 'semestre' => $curso_programado->Semestre,
                 'curso_programado_id' => $curso_programado->CursoProgramado,
-                'usuario_aprueba' => user()->getName(),
+                'usuario_aprueba' => user()->getName() . ' - EXTEMPORANEO',
                 //'usuario_aprueba' => 'Autocorregido por el sistema',
                 'codigo' => $codigo
             ]);
@@ -237,15 +237,26 @@ class ActaController extends Controller
             }
 
             foreach ($acta->detalles as $nota) {
-                $rendimiento = $rendimientos->whereLoose('Alumno', $nota->alumno)->first();
+ $rendimiento = $rendimientos->whereLoose('Alumno', $nota->alumno)->first();
+                $nota_antes = $nota->aplazado > 20 || $nota->aplazado < 0 ? $nota->promedio_calculado_final : ($nota->promedio_sustituido > 20 || $nota->promedio_sustituido < 0 ? $nota->promedio_final : $nota->promedio_sustituido);
+                $aplazado = $nota->aplazado > 20 || $nota->aplazado < 0 ? 'NP' : $nota->aplazado;
+                $promedio = $nota->promedio_calculado_final;
+                $es_aplazado = $nota->aplazado > 20 || $nota->aplazado < 0 ? '0' : '1';
+                if ($aplazado != 'NP') {
+                    if ($nota_antes < 8) {
+                        $promedio = $nota_antes;
+                        $aplazado = 'NP';
+                        $es_aplazado = '0';
+                    }
+                }
+
                 $rendimiento->update([
-                    'Promedio' => $nota->promedio_calculado_final,
-                    'PromedioAntes' => $nota->aplazado > 20 || $nota->aplazado < 0 ? $nota->promedio_calculado_final : ($nota->promedio_sustituido > 20 || $nota->promedio_sustituido < 0 ? $nota->promedio_final : $nota->promedio_sustituido),
-                    'Aplazado' => $nota->aplazado > 20 || $nota->aplazado < 0 ? 'NP' : $nota->aplazado,
-                    'EsAplazado' => $nota->aplazado > 20 || $nota->aplazado < 0 ? '0' : '1',
-                    'Observaciones' => 'Validado fuera de fecha'
-                ]);
-            }
+                    'Promedio' => $promedio,
+                    'PromedioAntes' => $nota_antes,
+                    'Aplazado' => $aplazado,
+                    'EsAplazado' => $es_aplazado,
+                    'Observaciones' => 'EXT'
+                ]);            }
 
 
             $pdf = App::make('snappy.pdf.wrapper');

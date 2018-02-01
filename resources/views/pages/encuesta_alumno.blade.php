@@ -20,19 +20,12 @@
                                 <small> Oficina General de Estudios</small>
                             </h5>
                         </div>
-                        <div class="col-md-4 text-center">
-                            <img src="{{ asset('/images/logo_ministerio_educacion.png')}}"
-                                 width="200px" height="50px" alt="MINEDU">
-                        </div>
                     </div>
                     <hr>
                     <div class="row">
                         <h4 class="text-thin">
                             Srs. Estudiantes Santiaguinos: <br>
-                            Se les solicita acceder al link: <a href="https://form.jotformz.com/71296561349666">https://form.jotformz.com/71296561349666</a>
-                            (insertado en la parte inferior) y responder responsablemente la encuesta requerida, la cual
-                            <b>es requisito para el proceso de licenciamiento</b> de nuestra Universidad.
-                            <br>
+                            Se les solicita completar la encuesta:
                             Gracias por su apoyo
                         </h4>
                     </div>
@@ -41,10 +34,28 @@
                         {{csrf_field()}}
                         <div class="row">
                             <div class="col-md-12">
-                                <iframe src="https://form.jotformz.com/71296561349666"
-                                        width="100%" height="700" frameborder="0" marginheight="0" marginwidth="0">
-                                    Loading...
-                                </iframe>
+                                <?php
+                                $suma = DB::connection('sqlsrv')->select("SELECT SUM(CASE WHEN C.TipoCurso ='O' THEN C.NumeroCreditos END) AS 'obligatorios',
+                        SUM(CASE WHEN C.TipoCurso ='E' THEN C.NumeroCreditos END) AS 'electivos' FROM Curso C
+                        INNER JOIN Rendimiento R ON C.Curso = R.Curso AND C.Escuela = R.Escuela AND C.Curricula = R.Curricula
+                        WHERE R.Alumno = ? AND R.Escuela = ? AND R.Curricula = ? AND (R.TipoAprobado = ? OR R.TipoAprobado = ?) AND R.Promedio > ?", [
+                                        user()->alumno, user()->Escuela,user()->Curricula, 'M', 'E', 10
+                                ])[0];
+
+                                $curricula = App\Curricula::where('Escuela', user()->Escuela)->where('Curricula', user()->Curricula)->first();
+
+                                ?>
+                                @if($suma->obligatorios >= $curricula->CreditosMinimosObligatorios && $suma->electivos >= $curricula->CreditosMinimosElectivos)
+                                    <iframe src="https://docs.google.com/forms/d/e/1FAIpQLSe6hG1E9q0K8oP5yPV_1e_80pT9I3Dcz9ZuqX1spHzHYxPZgg/viewform?embedded=true"
+                                            width="100%" height="700" frameborder="0" marginheight="0" marginwidth="0">
+                                        Loading...
+                                    </iframe>
+                                @elseif($suma->obligatorios + $suma->electivos >= 100)
+                                    <iframe src="https://docs.google.com/forms/d/e/1FAIpQLSeTdSfU1wt_2V5HbYKZJhVsKJP4iNgwfnEdTXla3S1uIxs9jg/viewform?embedded=true"
+                                            width="100%" height="700" frameborder="0" marginheight="0" marginwidth="0">
+                                        Loading...
+                                    </iframe>
+                                @endif
                             </div>
                         </div>
                         <hr>

@@ -563,3 +563,4 @@ class NotaController extends Controller
         Nota::insert($notas);
     }
 }
+
