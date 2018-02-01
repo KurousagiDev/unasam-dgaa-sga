@@ -1,0 +1,125 @@
+@extends('print.layout')
+
+@section('title', 'Vista Previa de matrícula - ' . $alumno->id)
+
+@section('content')
+    <div class="container">
+        <div class="row">
+            <div class="col-xs-12">
+                <img src="{{ public_path() .'/images/logo_frase_md.png'}}"
+                     style="float: left;"
+                     width="350px" height="90px" alt="Unasam">
+                <h4 class="text-center pull-right">Vicerrectorado académico <br>
+                    <small> Oficina General de Estudios</small>
+                </h4>
+            </div>
+        </div>
+        <hr>
+        <div class="row">
+            <div class="col-xs-8">
+                <h2>Vista previa de matrícula, ciclo de recuperación
+                    <small>{{$semestre->Semestre}}</small>
+                </h2>
+            </div>
+            <div class="col-xs-4 pull-right">
+                <div class="text-right">
+                    {{Carbon::now()}}
+                    <br>
+                    {{user()->getId()}}
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-xs-8">
+                <h4>{{$alumno->NombreCompleto}}
+                    <small>{{$alumno->getId()}}</small>
+                </h4>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-xs-4">
+                <p>
+                    <strong>Escuela: </strong>{{$alumno->escuela->nombre}}
+                </p>
+            </div>
+            <div class="col-xs-4">
+                <p><strong>Currícula: </strong>{{$alumno->Curricula}}</p>
+            </div>
+            <div class="col-xs-4 text-right">
+                <p><strong>Fecha de matrícula: </strong>{{$matricula->fecha_creacion}}
+                    <br> {{$matricula->usuario_creacion}}</p>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-xs-12">
+                <h3>Proforma de pago</h3>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-xs-12">
+                <h4>Cursos</h4>
+            </div>
+        </div>
+        <div class="row">
+            <table class="table table-bordered" width="100%">
+                <thead>
+                <tr>
+                    <th>N°</th>
+                    <th>Código</th>
+                    <th>Grupo</th>
+                    <th>Curso</th>
+                    <th>Ciclo</th>
+                    <th>Créditos</th>
+                    <th>Vez</th>
+                    <th>{{--}} Costo--}}</th>
+                </tr>
+                </thead>
+                <tbody>
+                @foreach($cursos as $key=>$curso)
+                    <tr>
+                        <td class="text-center">{{$key+1}}</td>
+                        <td>{{$curso->Curricula}} {{$curso->Curso}}</td>
+                        <td>{{$curso->Seccion}} - {{$curso->Grupo}}</td>
+                        <td>{{$curso?$curso->curso->Nombre:''}}</td>
+                        <td>{{$curso?$curso->curso->Ciclo:''}}</td>
+                        <td>{{$curso?$curso->curso->NumeroCreditos:''}}</td>
+                        <td>{{$curso->veces}}</td>
+                        <td class="text-right">  {{$curso?$curso->costo=$curso->curso->NumeroCreditos*40:''}}.00</td>
+                    </tr>
+                @endforeach
+                </tbody>
+                <tfoot>
+                <tr>
+                    <td colspan="4"></td>
+                    <td class="text-bold">Créditos:</td>
+                    <td class="text-bold">{{$cursos->sum('curso.NumeroCreditos')}}</td>
+                    <td class="text-bold">Costo:</td>
+                    <td class="text-bold text-right"> S/. {{$cursos->sum('costo')}}.00</td>
+                </tr>
+                <tr>
+                    <td colspan="5"></td>
+                    <td colspan="2" class="text-bold">Costo por matrícula:</td>
+                    <td class="text-bold text-right">S/. {{config('settings')->monto_matricula}}</td>
+                </tr>
+                <tr>
+                    <td colspan="5"></td>
+                    <td colspan="2" class="text-bold">Costo por derecho de reincorporacion - Art 102, ley 30220
+                    </td>
+                    <td class="text-bold text-right">S/. 70.00</td>
+                </tr>
+                <tr>
+                    <td colspan="5"></td>
+                    <td colspan="2" class="text-bold">Costo total:</td>
+                    <td class="text-bold text-right">
+                        S/. {{$cursos->sum('costo') + 70 + config('settings')->monto_matricula}}.00
+                    </td>
+                </tr>
+                </tfoot>
+            </table>
+        </div>
+        <div class="row">
+            <h3 class="text-bold">Documento de caracter informativo. La información contenidad en este documento es
+                solamente de índole informativo.</h3>
+        </div>
+    </div>
+@endsection
