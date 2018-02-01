@@ -73,7 +73,7 @@
     <!--Family-->
     <div class="list-group bg-trans">
         @foreach($escuelas->sortBy('nombre') as $escuela)
-            <a href="{{route('escuela.requerimientos.show', [$escuela, '2017-2'])}}" class="list-group-item">
+            <a href="{{route('escuela.requerimientos.show', [$escuela, '2018-0'])}}" class="list-group-item">
                 <div class="media-left pos-rel">
                     <img class="img-circle img-xs" src="{{asset('images/square.png')}}" alt="{{$escuela->nombre}}">
                 </div>
