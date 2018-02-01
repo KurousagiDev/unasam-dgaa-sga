@@ -37,7 +37,7 @@ class DisponibilidadMatriculaController extends Controller
         ]));
 
         $cursos->map(function ($curso) use ($semestre, $alumno) {
-            $curso->nombre = $curso->nombre;
+            $curso->nombre = utf8_encode($curso->nombre);
             $curso->nombrecompleto = utf8_encode($curso->nombrecompleto);
             $curso->nombreescuela = utf8_encode($curso->nombreescuela);
             $curso->correlativo = utf8_encode($curso->correlativo);
