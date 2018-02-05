@@ -7,7 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 class Estado extends Model
 {
     protected $table = 'sga.estado_alumnos';
-
+    protected $connection = 'sqlsrv';
     protected $casts = [
         'puede_matricularse' => 'boolean'
     ];
