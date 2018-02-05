@@ -2,6 +2,7 @@
 
 namespace App;
 
+use App\Models\Alumno\Estado;
 use App\Models\Alumno\Matricula;
 use App\Models\Alumno\Suspension;
 use App\Models\Certificados\Solicitud;
@@ -98,6 +99,15 @@ class Alumno extends Authenticatable
     public function suspension()
     {
         return $this->hasOne(Suspension::class);
+    }
+
+    /**
+     * Retorna el estado de matrícula del alumno
+     */
+
+    public function estado()
+    {
+        return $this->hasOne(Estado::class);
     }
 
     /**

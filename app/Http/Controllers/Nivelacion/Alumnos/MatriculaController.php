@@ -48,10 +48,13 @@ class MatriculaController extends Controller
     {
 
         if (guard() == 'alumno') {
-           // return redirect(route('alumno.matricula.index', $alumno));
+            // return redirect(route('alumno.matricula.index', $alumno));
         }
         if (user()->esConsultas()) {
             abort(403);
+        }
+        if (!$alumno->estado->puede_matricularse) {
+            abort(403, 'Matricula Inhabilitada');
         }
 
         $semestre = $this->inicializarSemestre($request);
@@ -108,11 +111,13 @@ class MatriculaController extends Controller
         list($promedios, $creditos_posibles) = $this->getPromedioAnterior($alumno, $semestre);
 
 
-        if ($alumno->reconsiderado || $alumno->reintegrado()) {
-            $fecha_compromiso = Fundado::where('alumno_id', $alumno->getid())->first();
+        //if ($alumno->reconsiderado || $alumno->reintegrado()) {
+        if ($alumno->estado->tipo_matricula == 'condicionada') {
+            $fecha_compromiso = Fundado::where('alumno_id', $alumno->getId())->first();
             return view('app.nivelacion.alumnos.matricula.create_reconsideracion',
                 compact('cursos', 'semestre', 'alumno', 'ciclo_maximo', 'fecha_compromiso', 'boleta_matricula', 'boletas_creditos', 'promedios', 'creditos_posibles', 'rendimientos_eliminados'));
         }
+
         if ($alumno->matricula_especial) {
             return abort(403, 'Situación académica en proceso de normalización, ley 30220.');
             return view('app.nivelacion.alumnos.matricula.create_alt',
