@@ -39,7 +39,7 @@ class BoletaController extends Controller
     public function store(Request $request)
     {
         //   dd($request->all());
-        Boleta::where('semestre', '2018-1')->where('alumno', $request->get('alumno'))->delete();
+        Boleta::where('semestre', '2018-0')->where('alumno', $request->get('alumno'))->delete();
 
         if ($request->has('delete')) {
             return ['correcto'];
@@ -47,7 +47,7 @@ class BoletaController extends Controller
 
         Boleta::create([
             'alumno' => $request->get('alumno'),
-            'semestre' => '2018-1',
+            'semestre' => '2018-0',
             'numero' => $request->get('boleta_matricula')['numero'],
             'monto' => $request->get('boleta_matricula')['monto'],
             'tipo' => 'M',
@@ -57,7 +57,7 @@ class BoletaController extends Controller
             foreach ($request->get('boletas_creditos') as $boleta) {
                 Boleta::create([
                     'alumno' => $request->get('alumno'),
-                    'semestre' => '2018-1',
+                    'semestre' => '2018-0',
                     'numero' => $boleta['numero']?$boleta['numero']:'--',
                     'monto' => $boleta['monto']?$boleta['monto']:'--',
                     'tipo' => 'C',
