@@ -83,6 +83,13 @@ class MatriculaController extends Controller
                 ->count();
 
             if ($curso->veces >= 3) {
+                if (!$alumno->reconsiderado && !$alumno->reintegrado()) {
+                    $alumno->update([
+                        'Activo' => 0,
+                        'razon_desactivado' => '2018-0. Situacion academica en proceso de normalizacion. (' . $curso->veces . ')',
+                        'matricula_especial' => 1
+                    ]);
+                }
                 //   if (!$alumno->reconsiderado && !$alumno->reintegrado()) {
                 if ($alumno->estado->estado_id == 1) {
                     if (!$alumno->reconsiderado && !$alumno->reintegrado()) {
