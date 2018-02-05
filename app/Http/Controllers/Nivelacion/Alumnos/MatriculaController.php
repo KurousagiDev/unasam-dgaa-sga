@@ -55,7 +55,7 @@ class MatriculaController extends Controller
         }
         if (!$alumno->estado->puede_matricularse) {
             $razon = DB::connection('sqlsrv')->table('sga.estados')->where('id', $alumno->estado->estado_id)->first();
-            $razon = $razon?$razon->descripcion : '';
+            $razon = $razon ? $razon->descripcion : '';
             abort(403, 'Matricula Inhabilitada' . (guard() == 'admin' ? ' - ' . $razon : ''));
         }
 
@@ -83,12 +83,20 @@ class MatriculaController extends Controller
                 ->count();
 
             if ($curso->veces >= 3) {
-                if (!$alumno->reconsiderado && !$alumno->reintegrado()) {
-                    $alumno->update([
-                        'Activo' => 0,
-                        'razon_desactivado' => '2018-0. Situacion academica en proceso de normalizacion. (' . $curso->veces . ')',
-                        'matricula_especial' => 1
-                    ]);
+                //   if (!$alumno->reconsiderado && !$alumno->reintegrado()) {
+                if ($alumno->estado->estado_id == 1) {
+                    if (!$alumno->reconsiderado && !$alumno->reintegrado()) {
+                        $alumno->update([
+                            'Activo' => 0,
+                            'razon_desactivado' => '2018-0. Situacion academica en proceso de normalizacion. (' . $curso->veces . ')',
+                            'matricula_especial' => 1
+                        ]);
+                        $alumno->estado->update([
+                            'puede_matricularse' => 0,
+                            'tipo_matricula' => 'ninguna',
+                            'estado_id' => 23
+                        ]);
+                    }
                 }
             }
             //   $curso->grupos = collect(DB::connection('sqlsrv')->select('EXEC kw_secciones_programadas ?,?,?,?,?,?',
