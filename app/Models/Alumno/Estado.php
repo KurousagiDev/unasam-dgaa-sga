@@ -1,0 +1,14 @@
+<?php
+
+namespace App\Models\Alumno;
+
+use Illuminate\Database\Eloquent\Model;
+
+class Estado extends Model
+{
+    protected $table = 'sga.estado_alumnos';
+
+    protected $casts = [
+        'puede_matricularse' => 'boolean'
+    ];
+}
