@@ -11,4 +11,5 @@ class Estado extends Model
     protected $casts = [
         'puede_matricularse' => 'boolean'
     ];
+
 }

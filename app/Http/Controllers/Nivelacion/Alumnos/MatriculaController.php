@@ -54,7 +54,8 @@ class MatriculaController extends Controller
             abort(403);
         }
         if (!$alumno->estado->puede_matricularse) {
-            abort(403, 'Matricula Inhabilitada');
+            $razon = DB::table('sga.estados')->where('id',$alumno->estado->estado_id)->first();
+            abort(403, 'Matricula Inhabilitada' . guard()=='admin'?' - ' . ($razon?$razon->descripcion:''):'');
         }
 
         $semestre = $this->inicializarSemestre($request);
