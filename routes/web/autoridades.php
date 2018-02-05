@@ -52,6 +52,11 @@ Route::group(['middleware' => ['web', 'director_escuela', 'encuesta']], function
 
 
 });
+
+
+Route::group(['middleware' => ['web', 'director_escuela']], function () {
+    Route::resource('escuela.carga', 'Web\Escuela\CargaController');
+});
 /**
  * Supervisión
  */

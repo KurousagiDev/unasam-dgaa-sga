@@ -19,6 +19,9 @@ Route::group(['middleware' => ['auth:admin']], function () {
     Route::resource('departamento.integrados', 'Api\Departamento\Carga\IntegrarController');
     Route::resource('riesgo_academico', 'Api\Escuela\RiesgoAcademicoController');
 
+    Route::resource('escuela.carga', 'Api\Escuela\CargaController');
+
+
 });
 
 Route::group(['middleware' => ['auth:admin,docente,alumno']], function () {
