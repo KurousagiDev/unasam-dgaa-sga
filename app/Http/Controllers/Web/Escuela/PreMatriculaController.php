@@ -94,7 +94,7 @@ ORDER BY C.ciclo, C.Nombre', [
         });
         $curso = Curso::where('Escuela', $escuela->escuela_id)->where('Curricula', $request->get('curricula'))
             ->where('Curso', $request->get('curso'))->first();
-        return view('app.escuela.requerimiento.show', compact('escuela', 'semestre', 'cursos', 'escuelas', 'curso', 'semestre'));
+        return view('app.escuela.requerimiento.show', compact('alumnos', 'escuela', 'semestre', 'cursos', 'escuelas', 'curso', 'semestre'));
     }
 
     /**
