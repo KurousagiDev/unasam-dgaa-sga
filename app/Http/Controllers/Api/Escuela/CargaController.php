@@ -297,7 +297,7 @@ class CargaController extends Controller
      */
     private function fetchCursos($escuela, $semestre)
     {
-        $cursos = collect(DB::connection('sqlsrv')->select('EXEC kw_escuela_obtener_carga ?,?', [$escuela->id, $semestre]));
+        $cursos = collect(DB::connection('sqlsrv')->select('EXEC kw_escuela_obtener_carga ?,?', [$escuela->escuela_id, $semestre]));
         $cursos->map(function ($curso) use ($semestre) {
             $curso->Nombre = utf8_encode($curso->Nombre);
             $curso->nombre_escuela = utf8_encode($curso->nombre_escuela);
