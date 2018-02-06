@@ -46,7 +46,12 @@
                                         </td>
                                         <td>{{$curso->codigo_curso}}</td>
                                         <td>{{$curso->curricula}}</td>
-                                        <td>{{$curso->nombre_curso}}</td>
+                                        <td>
+                                            <a href="{{route('escuela.requerimiento.show', [
+                                            $escuela->id, $semestre,
+                                            'curso' =>$curso->codigo_curso,
+                                            'curricula' => $curso->curricula])}}"></a>
+                                            {{$curso->nombre_curso}}</td>
                                         <td>{{$curso->ciclo}}</td>
                                         <td>{{$curso->tipo_curso}}</td>
                                         <td>{{$curso->creditos}}</td>
