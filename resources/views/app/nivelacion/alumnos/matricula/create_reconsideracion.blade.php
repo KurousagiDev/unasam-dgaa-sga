@@ -145,7 +145,7 @@
                                 v-on:click="verificar()">
                             Validar Matrícula
                         </button>
-                        <hr v-if="validado">
+                        <hr>
                         {{--
                                                 <h4>Carta de compromiso</h4>
                                                 <h5>Fecha de firma de carta</h5>

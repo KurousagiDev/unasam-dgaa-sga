@@ -1,59 +1,57 @@
 @extends('layout.principal')
-
-{{--Titulo--}}
-@section('pagetitle','Requerimientos de prematrícula - ' . $escuela->nombre)
-
+@section('pagetitle', 'Lista de matriculados')
 @section('title')
-    <h1 class="page-header text-overflow">Requerimientos de prematrícula - {{ $escuela->nombre}}
-        <small>{{$semestre}}</small>
+    <h1 class="page-header text-overflow">Lista de matriculados - {{$curso->Nombre}}
+        - {{$semestre}}<br>
     </h1>
 @endsection
-{{--Contenido--}}
+{{--Content--}}
 @section('content')
     <div class="row">
         <div class="col-md-8 col-md-offset-2">
             <div class="panel panel-bordered-primary" id="app">
-                <div class="panel-heading">
-                    <h3 class="panel-title">Requerimientos de prematrícula
-                        <small>{{$escuela->nombre}}</small>
-                    </h3>
+                <div class="panel-title">
+                    <h3 class="panel-heading">{{$curso->Nombre}}</h3>
                 </div>
                 <div class="panel-body">
                     <div class="row">
-                        <div class="col-md-12 table-responsive">
-                            <table id="tabla_cruces" style="font-size: 11px; width: 100%"
-                                   class="table table-condensed table-bordered">
-                                <thead>
+                        <div class="col-md-6">
+                            <h4>Escuela:
+                                <small>{{$escuela->nombre}}</small>
+                            </h4>
+                        </div>
+                        <div class="col-md-6">
+                            <h4>Docente:
+                                <small>{{utf8_encode($trabajador->NombreCompleto)}}</small>
+                            </h4>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-3">
+                            <h4>Semestre:
+                                <small>{{$curso_programado->Semestre}}</small>
+                            </h4>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-12">
+                            <table class="table table-bordered table-hover table-condensed" id="docentes_table"
+                                   style="width: 100%">
+                                <thead class="bg-gray-dark">
                                 <tr>
                                     <th>N°</th>
                                     <th>Código</th>
-                                    <th>Currícula</th>
-                                    <th>Curso</th>
-                                    <th>Ciclo</th>
-                                    <th>Tipo</th>
-                                    <th>Cred</th>
-                                    <th>HT</th>
-                                    <th>HP</th>
-                                    <th>Departamento Académico</th>
-                                    <th>Prematriculados</th>
+                                    <th>Alumno</th>
+                                    <th>Vez</th>
                                 </tr>
                                 </thead>
                                 <tbody>
-                                @foreach($cursos as $key=>$curso)
+                                @foreach($alumnos as $key=>$alumno)
                                     <tr>
-                                        <td>
-                                            {{$key+1}}
-                                        </td>
-                                        <td>{{$curso->codigo_curso}}</td>
-                                        <td>{{$curso->curricula}}</td>
-                                        <td>{{$curso->nombre_curso}}</td>
-                                        <td>{{$curso->ciclo}}</td>
-                                        <td>{{$curso->tipo_curso}}</td>
-                                        <td>{{$curso->creditos}}</td>
-                                        <td>{{$curso->ht}}</td>
-                                        <td>{{$curso->hp}}</td>
-                                        <td>{{$curso->departamento}}</td>
-                                        <td>{{$curso->alumnos}}</td>
+                                        <td>{{$key+1}}</td>
+                                        <td>{{$alumno->Alumno}}</td>
+                                        <td>{{utf8_encode($alumno->NombreCompleto)}}</td>
+                                        <td>{{$alumno->veces}}</td>
                                     </tr>
                                 @endforeach
                                 </tbody>
@@ -65,33 +63,13 @@
         </div>
     </div>
 @endsection
-@section('containerclass','aside-bright')
-@section('aside')
-    <p class="pad-hor mar-top text-semibold text-main">
-        <span class="pull-right badge badge-warning">{{$escuelas->count()}}</span>Escuelas
-    </p>
-    <!--Family-->
-    <div class="list-group bg-trans">
-        @foreach($escuelas->sortBy('nombre') as $escuela)
-            <a href="{{route('escuela.requerimientos.show', [$escuela, '2018-0'])}}" class="list-group-item">
-                <div class="media-left pos-rel">
-                    <img class="img-circle img-xs" src="{{asset('images/square.png')}}" alt="{{$escuela->nombre}}">
-                </div>
-                <div class="media-body">
-                    <p class="mar-no">{{$escuela->nombre}}</p>
-                    <small class="text-muted">{{$escuela->facultad->nombre}}</small>
-                </div>
-            </a>
-        @endforeach
-    </div>
-@endsection
 {{--Custom Imports--}}
 @section('css')
+    <style>
+        td {
+            vertical-align: middle !important;
+        }
+    </style>
 @endsection
 @section('js')
-    <script>
-        $(document).ready(function () {
-            $("#tabla_cruces").DataTable();
-        })
-    </script>
 @endsection
