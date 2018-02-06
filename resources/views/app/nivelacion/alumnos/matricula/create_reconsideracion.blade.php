@@ -141,6 +141,10 @@
                                 v-on:click="verificar()">
                             Quitar verificación
                         </button>
+                        <button class="btn btn-mint btn-labeled fa fa-check-square hidden-print" v-if="!validado"
+                                v-on:click="verificar()">
+                            Verificar Matrícula
+                        </button>
                         <hr v-if="validado">
 
                         <h4>Carta de compromiso</h4>
@@ -149,21 +153,7 @@
                             <input type="date" v-model="fecha_compromiso" style="line-height: 1"
                                    class="form-control">
                         </div>
-                        <div class="row">
 
-                            <div class="col-md-6">
-                                <button class="btn btn-primary btn-labeled fa fa-save hidden-print" v-if="!validado"
-                                        v-on:click="guardarCarta()">
-                                    Guardar carta
-                                </button>
-                            </div>
-                            <div class="col-md-6">
-                                <button class="btn btn-hover-danger btn-labeled fa fa-trash hidden-print"
-                                        v-on:click="eliminarCarta()">
-                                    Eliminar carta
-                                </button>
-                            </div>
-                        </div>
                         <hr>{{--}}
                         <h4>Postergación de matrícula</h4>
                         <h5>Retiro de curso</h5>
