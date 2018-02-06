@@ -101,17 +101,17 @@
                     <td colspan="2" class="text-bold">Costo por matrícula:</td>
                     <td class="text-bold text-right">S/. {{config('settings')->monto_matricula}}</td>
                 </tr>
-                <tr>
-                    <td colspan="5"></td>
-                    <td colspan="2" class="text-bold">Costo por derecho de reincorporacion - Art 102, ley 30220
-                    </td>
-                    <td class="text-bold text-right">S/. 70.00</td>
-                </tr>
+                {{--}}  <tr>
+                      <td colspan="5"></td>
+                      <td colspan="2" class="text-bold">Costo por derecho de reincorporacion - Art 102, ley 30220
+                      </td>
+                      <td class="text-bold text-right">S/. 70.00</td>
+                  </tr>--}}
                 <tr>
                     <td colspan="5"></td>
                     <td colspan="2" class="text-bold">Costo total:</td>
                     <td class="text-bold text-right">
-                        S/. {{$cursos->sum('costo') + 70 + config('settings')->monto_matricula}}.00
+                        S/. {{$cursos->sum('costo') + config('settings')->monto_matricula}}.00
                     </td>
                 </tr>
                 </tfoot>
