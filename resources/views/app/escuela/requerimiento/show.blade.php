@@ -24,7 +24,7 @@
                     <div class="row">
                         <div class="col-md-3">
                             <h4>Semestre:
-                                <small>{{$curso_programado->Semestre}}</small>
+                                <small>{{$semestre}}</small>
                             </h4>
                         </div>
                     </div>
