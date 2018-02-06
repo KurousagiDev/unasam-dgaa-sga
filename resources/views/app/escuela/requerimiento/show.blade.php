@@ -67,4 +67,9 @@
     </style>
 @endsection
 @section('js')
+    <script>
+        $(document).ready(function () {
+            $("#docentes_table").DataTable();
+        })
+    </script>
 @endsection
