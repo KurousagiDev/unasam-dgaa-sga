@@ -12,9 +12,9 @@
                     <h3 class="panel-title" v-if="curso_iniciado">  @{{curso.nombre}}
                         <small>{{$escuela->abreviatura}}</small>
                         |
-                        <span class="label label-primary">Horas Teoría: @{{ curso.horas_teoria }}</span>
-                           <span class="label label-danger">Horas Práctica: @{{ curso.horas_practica }}
-                               (@{{ curso.horas_reales - curso.horas_teoria}})</span>
+                        <span class="label label-primary">Horas Teoría: @{{ curso.horas_teoria*2 }}</span>
+                           <span class="label label-danger">Horas Práctica: @{{ curso.horas_practica*2 }}
+                               (@{{ (curso.horas_reales - curso.horas_teoria)*2}})</span>
                     </h3>
                     <h3 class="panel-title" v-else>
                         Curso no seleccionado

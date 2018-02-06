@@ -41,7 +41,6 @@ class CargaController extends Controller
     public function create($escuela, Request $request)
     {
 
-
         $escuela = Escuela::findOrFail($escuela);
         $semestre = $this->asignarVariable('semestre', config('settings.semestre'), $request);
 
@@ -49,21 +48,21 @@ class CargaController extends Controller
             return back();
         }
 
-        $escuelas = Escuela::select('nombre',   'abreviatura', 'escuela_id')->where('activo', 1)->get();
+        $escuelas = user()->escuelas()->select('escuelas.id', 'escuelas.nombre', 'escuelas.abreviatura', 'escuelas.escuela_id')->where('activo', 1)->get();
         return view('app.escuela.carga.create', compact('escuelas', 'escuela', 'semestre'));
     }
 
-    public function create_print($departamento, Request $request)
+    public function create_print($escuela, Request $request)
     {
 
-        $departamento = DepartamentoAcademico::findOrFail($departamento);
+        $escuela = Escuela::findOrFail($escuela);
         $semestre = $this->asignarVariable('semestre', config('settings.semestre'), $request);
 
-        if (!user()->departamentos->contains('id', $departamento->id)) {
+        if (!user()->escuelas->contains('id', $escuela->id)) {
             return abort(403);
         }
 
-        $cursos = collect(DB::connection('sqlsrv')->select('EXEC kw_departamento_obtener_carga ?,?', [$departamento->id, $semestre]));
+        $cursos = collect(DB::connection('sqlsrv')->select('EXEC kw_escuela_obtener_carga ?,?', [$escuela->id, $semestre]));
         $cursos->map(function ($curso) use ($semestre) {
             $curso->Nombre = utf8_encode($curso->Nombre);
             $curso->nombre_escuela = utf8_encode($curso->nombre_escuela);
@@ -93,8 +92,8 @@ class CargaController extends Controller
         });
         $escuelas = Escuela::select('nombre', 'abreviatura', 'escuela_id')->where('activo', 1)->get();
 
-        return PDF::loadView('app.departamento.carga.create_print', compact('escuelas', 'departamento', 'semestre', 'cursos'))
-            ->setOrientation('landscape')->stream('Carga académica por curso - ' . $departamento->nombre . ' - ' . $semestre . '.pdf');
+        return PDF::loadView('app.escuela.carga.create_print', compact('escuelas', 'escuela', 'semestre', 'cursos'))
+            ->setOrientation('landscape')->stream('Carga académica por curso - ' . $escuela->nombre . ' - ' . $semestre . '.pdf');
     }
 
     /**

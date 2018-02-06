@@ -11,7 +11,7 @@ use App\Rendimiento;
 use App\Trabajador;
 use DB;
 
-use App\Http\Requests\DepartamentoRequest as Request;
+use App\Http\Requests\EscuelaRequest as Request;
 use App\Traits\AsignaVariables;
 
 use App\Http\Requests;
@@ -80,12 +80,12 @@ class CargaController extends Controller
      */
     public function store(Request $request)
     {
-        if (!user()->administrador()) {
-            return response([
-                'mensaje' => 'La programación de carga ha terminado'
-            ], 403);
-        }
-
+        /*  if (!user()->administrador()) {
+              return response([
+                  'mensaje' => 'La programación de carga ha terminado'
+              ], 403);
+          }
+  */
         $this->validate($request, [
             'curso.Escuela' => 'required',
             'curso.Curricula' => 'required',
@@ -157,12 +157,12 @@ class CargaController extends Controller
      */
     public function update($departamento, $id, Request $request)
     {
-        if (!user()->administrador()) {
+        /*if (!user()->administrador()) {
             return response([
                 'mensaje' => 'La programación de carga ha terminado'
             ], 403);
         }
-
+*/
         if ($request->get('tipo') == 'T') {
 
             $curso = CursoProgramado::findOrFail($id);
@@ -252,17 +252,17 @@ class CargaController extends Controller
      */
     public function destroy($departamento, $id, Request $request)
     {
-        if (!user()->administrador()) {
-            return response([
-                'mensaje' => 'La programación de carga ha terminado'
-            ], 403);
-        }
+        /*  if (!user()->administrador()) {
+              return response([
+                  'mensaje' => 'La programación de carga ha terminado'
+              ], 403);
+        } */
 
         if ($request->get('tipo') == 'T') {
             $curso = CursoProgramado::findOrFail($id);
-            Rendimiento::where('Curso', $curso->Curso)->where('Escuela', $curso->Escuela)->where('Curricula', $curso->Curricula)
-                ->where('Seccion', $curso->Seccion)->where('Semestre', $curso->Semestre)->where('Sede','01')->delete();
-
+         /*   Rendimiento::where('Curso', $curso->Curso)->where('Escuela', $curso->Escuela)->where('Curricula', $curso->Curricula)
+                ->where('Seccion', $curso->Seccion)->where('Semestre', $curso->Semestre)->where('Sede', '01')->delete();
+*/
             CargaLectiva::where('Curso', $curso->Curso)->where('Escuela', $curso->Escuela)->where('Curricula', $curso->Curricula)
                 ->where('Seccion', $curso->Seccion)->where('Semestre', $curso->Semestre)->delete();
 
@@ -277,9 +277,9 @@ class CargaController extends Controller
         }
         if ($request->get('tipo') == 'P') {
             $curso = CursoProgramadoGrupo::findOrFail($id);
-            Rendimiento::where('Curso', $curso->Curso)->where('Escuela', $curso->Escuela)->where('Curricula', $curso->Curricula)
-                ->where('Seccion', $curso->Seccion)->where('Grupo', $curso->Grupo)->where('Semestre', $curso->Semestre)->where('Sede','01')->delete();
-
+   /*         Rendimiento::where('Curso', $curso->Curso)->where('Escuela', $curso->Escuela)->where('Curricula', $curso->Curricula)
+                ->where('Seccion', $curso->Seccion)->where('Grupo', $curso->Grupo)->where('Semestre', $curso->Semestre)->where('Sede', '01')->delete();
+*/
             CargaLectiva::where('Curso', $curso->Curso)->where('Escuela', $curso->Escuela)->where('Curricula', $curso->Curricula)
                 ->where('Seccion', $curso->Seccion)->where('Grupo', $curso->Grupo)->where('Semestre', $curso->Semestre)->delete();
 
@@ -336,7 +336,8 @@ class CargaController extends Controller
      */
     private function fetchDocentes($escuela)
     {
-        $docentes = DepartamentoAcademico::find(52)->trabajadores()->select('Trabajador', 'NombreCompleto')->get();
+        //  $docentes = DepartamentoAcademico::find(52)->trabajadores()->select('Trabajador', 'NombreCompleto')->get();
+        $docentes = Trabajador::select('Trabajador', 'NombreCompleto')->where('Condicion', '01')->orWhere('contratado_ro', 1)->get();
         $docentes->map(function ($docente) {
             return $docente->NombreCompleto = utf8_encode($docente->NombreCompleto);
         });
@@ -352,6 +353,9 @@ class CargaController extends Controller
      */
     private function guardarSeccion($seccion, $sede, $curso, $semestre)
     {
+        if (CursoProgramado::where('semestre', $semestre)->where('TrabajadorTeoria', $seccion->TrabajadorTeoria)->count() >= 2) {
+            abort(403);
+        }
         $docente = Trabajador::find($seccion->TrabajadorTeoria);
 
         $docente = $docente ? utf8_encode($docente->NombreCompleto) : '-- Sin asignacion --';

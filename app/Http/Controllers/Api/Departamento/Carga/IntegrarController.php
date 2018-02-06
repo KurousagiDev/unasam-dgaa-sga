@@ -37,7 +37,7 @@ class IntegrarController extends Controller
      * @param  \Illuminate\Http\Request $request
      * @return \Illuminate\Http\Response
      */
-    public function store(Request $request)
+    public function store($departamento, Request $request)
     {                //separamos los codigos ya que tiene la sig forma escuela@@curricula@@curso@@seccion
 
         $datos = (object)$request->get('seccion');

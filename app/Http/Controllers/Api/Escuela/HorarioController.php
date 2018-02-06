@@ -28,9 +28,7 @@ class HorarioController extends Controller
     public function index(Escuela $escuela, Request $request)
     {
         if (!user()->administrador()) {
-            if (user()->id != '14') {
-                abort(403, 'Periodo finalizado');
-            }
+
         }
 
         list($semestre, $sede) = $this->recolectarParametros($request);
@@ -90,9 +88,7 @@ class HorarioController extends Controller
     {
 
         if (!user()->administrador()) {
-            if (user()->id != '14') {
-                abort(403, 'Periodo finalizado');
-            }
+
         }
 
         $sede = $this->inicializarSede($request);
@@ -110,8 +106,8 @@ class HorarioController extends Controller
 
 
         if (!user()->administrador()) {
-            if ($ciclo <= 10) {
-                abort(403, 'Periodo finalizado');
+          /*  if ($ciclo <= 10) {
+           //     abort(403, 'Periodo finalizado');
                 if ($ciclo % 2 == 0 && $turno->Turno == 'M' && $seccion == '1' & $grupo == '1') {
                     $sin_errores = false;
                     $mensaje = 'No se pueden asignar horas a un curso par en el turno de mañana';
@@ -129,7 +125,7 @@ class HorarioController extends Controller
             if ($horas_por_dia + 1 > 6) {
                 $sin_errores = false;
                 $mensaje = 'No se pueden asignar más de 6 horas a un docente por día. Directiva 005 - 2017, 6.5 m)';
-            }
+            }*/
         }
 
         if ($sin_errores) {
@@ -165,9 +161,7 @@ class HorarioController extends Controller
     public function show(Escuela $escuela, $semestre, Request $request)
     {
         if (!user()->administrador()) {
-            if (user()->id != '14') {
-                abort(403, 'Periodo finalizado');
-            }
+
         }
 
         $sede = $this->inicializarSede($request);
@@ -200,9 +194,7 @@ class HorarioController extends Controller
     public function edit(Escuela $escuela, Request $request)
     {
         if (!user()->administrador()) {
-            if (user()->id != '14') {
-                abort(403, 'Periodo finalizado');
-            }
+
         }
 
         $sede = $this->inicializarSede($request);
@@ -243,9 +235,7 @@ class HorarioController extends Controller
     public function destroy($id, Request $request)
     {
         if (!user()->administrador()) {
-            if (user()->id != '14') {
-                abort(403, 'Periodo finalizado');
-            }
+
         }
 
         $sede = $this->inicializarSede($request);
@@ -273,9 +263,10 @@ class HorarioController extends Controller
                     $carga_lectiva->delete();}
                 }
         */
-        CargaLectiva::whereIn('CargaLectiva', collect($cargas)->flatten()->toArray())->whereIn('Escuela', $escuelas_usuario)
+      CargaLectiva::whereIn('CargaLectiva', collect($cargas)->flatten()->toArray())->whereIn('Escuela', $escuelas_usuario)
             //->where('modificable', 1)
             ->delete();
+
 
         $horarios_finales = $this->prepararHorarios($sede, $curso, $ambiente);
         $horario = $horarios_finales->where('hora', $horario->hora)->first();

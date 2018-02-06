@@ -10,7 +10,7 @@
             <div class="panel panel-bordered-primary">
                 <div class="panel-heading">
                     <div class="panel-control">
-                        <a href="{{route('escuela.carga.create', [$escuela, 'semestre' => $semestre])}}"
+                        <a href="{{route('escuela.carga.imprimir', [$escuela, 'semestre' => $semestre])}}"
                            target="_blank"
                            class="btn btn-default btn-labeled fa fa-print">
                             Imprimir
@@ -26,23 +26,21 @@
                                 <select v-model="escuela" id="escuela" class="form-control">
                                     <option value="" selected>Todas las escuelas</option>
                                     @foreach($escuelas as $esc)
-                                        <option value="{{$esc->abreviatura}}">{{$esc->nombre}}</option>
+                                        <option value="{{$esc->id}}">{{$esc->nombre}}</option>
                                     @endforeach
                                 </select>
                             </div>
                         </div>
                         <div class="col-md-4">
-                            <label class="control-label text-bold">Filtro de docentes:</label>
+                            <label class="control-label text-bold">&nbsp;</label><br>
 
-                            <div class="checkbox">
-                                <input id="cursos_con_carga" class="magic-checkbox" type="checkbox"
-                                       v-model="cursos_con_carga">
-                                <label for="cursos_con_carga">Ver solo los cursos con alumnos</label>
-                            </div>
+                            <a type="submit" :href="'/escuela/'+escuela+'/carga/create?semestre=2018-0'" class="btn btn-bordered-primary btn-hover-primary btn-rounded">
+                                <i class="ti-check"> </i> Seleccionar
+                            </a>
                         </div>
                         <div class="col-md-4">
                             <h4>{{$escuela->nombre}} <br>
-                                <small>Departamento Académico</small>
+                                <small>Escuela</small>
                             </h4>
                         </div>
                     </div>
@@ -70,7 +68,7 @@
                                 </thead>
                                 <tbody>
                                 <template
-                                        v-for="(index, curso) in cursos | filterBy escuela in 'abreviatura_escuela'">
+                                        v-for="(index, curso) in cursos">
                                     <template v-for="(index2, seccion) in curso.secciones"
                                               v-if="curso.secciones.length != 0">
                                         <tr v-for="(index3, grupo) in seccion.grupos">
@@ -93,9 +91,13 @@
                                                 class="text-right">@{{ curso.HorasPractica}}</td>
                                             <td v-if="index2 == 0 && index3 == 0" :rowspan="obtenerLongitud(curso)"
                                                 class="text-right">
-                                                <span class="label label-success"  data-original-title="Suficientes secciones programadas" data-toggle="tooltip"
+                                                <span class="label label-success"
+                                                      data-original-title="Suficientes secciones programadas"
+                                                      data-toggle="tooltip"
                                                       v-if="curso.pre_matriculados <= curso.secciones.length * 40">@{{ curso.pre_matriculados}}</span>
-                                                <span class="label label-warning"  data-original-title="No hay suficientes secciones programadas" data-toggle="tooltip"
+                                                <span class="label label-warning"
+                                                      data-original-title="No hay suficientes secciones programadas"
+                                                      data-toggle="tooltip"
                                                       v-if="curso.pre_matriculados > curso.secciones.length * 40">@{{ curso.pre_matriculados}}</span>
                                             </td>
                                             <td v-if="index2 == 0 && index3 == 0" :rowspan="obtenerLongitud(curso)">
@@ -153,9 +155,13 @@
                                                 class="text-right">@{{ curso.HorasPractica}}</td>
                                             <td v-if="index2 == 0 " :rowspan="obtenerLongitud(curso)"
                                                 class="text-right">
-                                                <span class="label label-success"  data-original-title="Suficientes secciones programadas" data-toggle="tooltip"
+                                                <span class="label label-success"
+                                                      data-original-title="Suficientes secciones programadas"
+                                                      data-toggle="tooltip"
                                                       v-if="curso.pre_matriculados <= curso.secciones.length * 40">@{{ curso.pre_matriculados}}</span>
-                                                <span class="label label-warning"  data-original-title="No hay suficientes secciones programadas" data-toggle="tooltip"
+                                                <span class="label label-warning"
+                                                      data-original-title="No hay suficientes secciones programadas"
+                                                      data-toggle="tooltip"
                                                       v-if="curso.pre_matriculados > curso.secciones.length * 40">@{{ curso.pre_matriculados}}</span>
                                             </td>
                                             <td v-if="index2 == 0 " :rowspan="obtenerLongitud(curso)">
@@ -204,7 +210,9 @@
                                             <td class="text-right">@{{ curso.HorasTeoria}}</td>
                                             <td class="text-right">@{{ curso.HorasPractica}}</td>
                                             <td class="text-right">
-                                                <span class="label label-danger" data-original-title="No hay secciones programadas" data-toggle="tooltip">@{{ curso.pre_matriculados}}</span>
+                                                <span class="label label-danger"
+                                                      data-original-title="No hay secciones programadas"
+                                                      data-toggle="tooltip">@{{ curso.pre_matriculados}}</span>
                                             </td>
                                             <td>
                                                 <button class="btn btn-xs btn-default btn-hover-primary btn-icon fa fa-plus mar-no"
@@ -244,7 +252,8 @@
                             <hr>
 
                             <h4>
-                                {{Carbon::setLocale('es')}} - El registro de carga cerrará el día 13 de setiembre, 23:59:59
+                                {{Carbon::setLocale('es')}} - El registro de carga cerrará el día 13 de setiembre,
+                                23:59:59
                                 <b>
                                     ({{Carbon::parse('2017-09-13 23:59:59')->diffForHumans()}})
                                 </b>
@@ -335,7 +344,7 @@
                         this.cursos = response.data.cursos;
                         this.docentes = response.data.docentes;
                         $("#panel_carga").niftyOverlay('hide');
-                        Vue.nextTick(function(){
+                        Vue.nextTick(function () {
                             $('[data-toggle="tooltip"]').tooltip();
                         });
                     }).catch(function (response) {
@@ -357,7 +366,7 @@
                 },
                 guardarSeccion: function () {
                     $("#modal_agregar_seccion").niftyOverlay('show');
-                    this.$http.post('/api/departamento/{{$escuela->id}}/carga', {
+                    this.$http.post('/api/escuela/{{$escuela->id}}/carga', {
                         tipo: 'T',
                         seccion: this.seccion,
                         curso: this.curso,
@@ -368,11 +377,11 @@
                         $("#modal_agregar_seccion").niftyOverlay('hide');
                     }).catch(function (response) {
                         $("#modal_agregar_seccion").niftyOverlay('hide');
-                        swal('Error', 'No se pudo guardar', 'error');
+                        swal('Error', 'No se pudo guardar, compruebe si el docente tiene mas de 2 cursos programados.', 'error');
                     });
                 },
                 modificarSeccion: function (seccion, secciones, curso) {
-                    this.$http.get('/api/departamento/{{$escuela->id}}/carga/' + seccion.CursoProgramado + '/edit', {
+                    this.$http.get('/api/escuela/{{$escuela->id}}/carga/' + seccion.CursoProgramado + '/edit', {
                         tipo: 'T'
                     }).then(function (response) {
                         this.seccion_modificar = seccion;
@@ -386,7 +395,7 @@
                 actualizarSeccion: function (seccion) {
                     $("#modal_modificar_seccion").niftyOverlay('show');
 
-                    this.$http.patch('/api/departamento/{{$escuela->id}}/carga/' + seccion.CursoProgramado, {
+                    this.$http.patch('/api/escuela/{{$escuela->id}}/carga/' + seccion.CursoProgramado, {
                         tipo: 'T',
                         seccion: this.seccion,
                         curso: this.curso,
@@ -406,7 +415,7 @@
                 },
                 eliminarSeccion: function (seccion) {
                     $("#modal_modificar_seccion").niftyOverlay('show');
-                    this.$http.delete('/api/departamento/{{$escuela->id}}/carga/' + seccion.CursoProgramado, {
+                    this.$http.delete('/api/escuela/{{$escuela->id}}/carga/' + seccion.CursoProgramado, {
                         tipo: 'T'
                     }).then(function (response) {
                         this.secciones_modificar.$remove(this.seccion_modificar);
@@ -420,7 +429,7 @@
                 }, eliminarGrupo: function (grupo) {
 
                     $("#modal_modificar_grupo").niftyOverlay('show');
-                    this.$http.delete('/api/departamento/{{$escuela->id}}/carga/' + grupo.CursoProgramadoGrupo, {
+                    this.$http.delete('/api/escuela/{{$escuela->id}}/carga/' + grupo.CursoProgramadoGrupo, {
                         tipo: 'P'
                     }).then(function (response) {
                         this.grupos_modificar.$remove(this.grupo_modificar);
@@ -449,7 +458,7 @@
                 },
                 guardarGrupo: function () {
                     $("#modal_agregar_grupo").niftyOverlay('show');
-                    this.$http.post('/api/departamento/{{$escuela->id}}/carga', {
+                    this.$http.post('/api/escuela/{{$escuela->id}}/carga', {
                         tipo: 'P',
                         seccion: this.grupo,
                         curso: this.curso,
@@ -464,7 +473,7 @@
                     });
                 },
                 modificarGrupo: function (grupo, grupos) {
-                    this.$http.get('/api/departamento/{{$escuela->id}}/carga/' + grupo.CursoProgramadoGrupo + '/edit', {
+                    this.$http.get('/api/escuela/{{$escuela->id}}/carga/' + grupo.CursoProgramadoGrupo + '/edit', {
                         tipo: 'P'
                     }).then(function (response) {
                         this.grupo_modificar = grupo;
@@ -478,7 +487,7 @@
                 actualizarGrupo: function (grupo) {
                     $("#modal_modificar_grupo").niftyOverlay('show');
 
-                    this.$http.patch('/api/departamento/{{$escuela->id}}/carga/' + grupo.CursoProgramadoGrupo, {
+                    this.$http.patch('/api/escuela/{{$escuela->id}}/carga/' + grupo.CursoProgramadoGrupo, {
                         tipo: 'P',
                         grupo: this.grupo,
                         curso: this.curso,
@@ -494,7 +503,8 @@
                         $("#modal_modificar_grupo").niftyOverlay('hide');
                         swal('Error', response.data.mensaje, 'error');
                     });
-                }, integrarSeccion: function (seccion, curso, mostrar) {
+                },
+                integrarSeccion: function (seccion, curso, mostrar) {
                     this.$http.get('/api/departamento/{{$escuela->id}}/integrados/' + seccion.CursoProgramado, {
                         tipo: 'T'
                     }).then(function (response) {
@@ -587,8 +597,8 @@
             },
             watch: {
                 cursos: {
-                    handler: function(){
-                        Vue.nextTick(function(){
+                    handler: function () {
+                        Vue.nextTick(function () {
                             $('[data-toggle="tooltip"]').tooltip();
                         });
                     },

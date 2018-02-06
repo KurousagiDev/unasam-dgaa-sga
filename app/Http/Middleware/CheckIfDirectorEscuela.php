@@ -18,7 +18,12 @@ class CheckIfDirectorEscuela
         if (guard() != 'admin') {
             abort(403);
         }
-        if (user()->administrador() || user()->roles->contains('codigo', 'consultas')) {
+        /*
+         * TODO
+         *
+         * Normamlizar permisos
+         */
+        if (user()->administrador() || user()->roles->contains('codigo', 'consultas') || user()->roles->contains('codigo', 'coordinador')) {
             return $next($request);
         }
         if (user()->esDirectorEscuela()) {

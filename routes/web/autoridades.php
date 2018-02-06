@@ -55,7 +55,9 @@ Route::group(['middleware' => ['web', 'director_escuela', 'encuesta']], function
 
 
 Route::group(['middleware' => ['web', 'director_escuela']], function () {
+    Route::get('escuela/{escuela}/carga/imprimir', 'Web\Escuela\CargaController@create_print')->name('escuela.carga.imprimir');
     Route::resource('escuela.carga', 'Web\Escuela\CargaController');
+
 });
 /**
  * Supervisión

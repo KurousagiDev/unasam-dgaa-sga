@@ -65,7 +65,7 @@ class HorarioController extends Controller
 
     public function index(Escuela $escuela)
     {
-        if(!user()->esDirectorEscuela() && !user()->administrador()){
+        if(!user()->esDirectorEscuela() && !user()->administrador() && !user()->esCoordinadorNivelacion()){
             abort(403);
         }
         $ciclos = Ciclo::whereBetween('Valor', [1, 12])->orderBy('Valor')->get();
@@ -86,9 +86,7 @@ class HorarioController extends Controller
     public function edit(Escuela $escuela, $semestre, Request $request)
     {
         if (!user()->administrador()) {
-            if (user()->id != '14') {
-                abort(403, 'Periodo finalizado');
-            }
+
         }
         /* if (!user()->administrador()) {
              if (!user()->escuelas->contains('id', '25')) {
@@ -106,14 +104,10 @@ class HorarioController extends Controller
 
     public function store(Escuela $escuela, Request $request)
     {
-        if(!user()->esDirectorEscuela() && !user()->administrador()){
+        if(!user()->esDirectorEscuela() && !user()->administrador() && !user()->esCoordinadorNivelacion()){
             abort(403);
         }
-        if (!user()->administrador()) {
-            if (user()->id != '14') {
-                abort(403, 'Periodo finalizado');
-            }
-        }
+
         $sede = $this->asignarVariable('sede', '01', $request);
         $curso = (object)$request->get('curso');
         $grupo = '1';

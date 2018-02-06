@@ -127,6 +127,16 @@ class User extends Authenticatable
     }
 
     /**
+     * Comprueba si el usuario es coordinador de nivelación
+     *
+     * @return mixed
+     */
+    public function esCoordinadorNivelacion()
+    {
+        return $this->roles->contains('codigo', 'coordinador');
+    }
+
+    /**
      * Comprueba si el usuario es un decano
      *
      * @return mixed
@@ -143,7 +153,7 @@ class User extends Authenticatable
      */
     public function esConsultas()
     {
-        return $this->username == 'URCA'?false:$this->roles->contains('codigo', 'consultas');
+        return $this->username == 'URCA' ? false : $this->roles->contains('codigo', 'consultas');
     }
 
     /**

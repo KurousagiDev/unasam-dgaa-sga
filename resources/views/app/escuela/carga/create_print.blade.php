@@ -1,5 +1,5 @@
 @extends('print.layout')
-@section('title', 'Carga académica - ' . $departamento->nombre)
+@section('title', 'Carga académica - ' . $escuela->nombre)
 
 {{--Content--}}
 @section('content')
@@ -34,7 +34,7 @@
         </div>
         <div class="row">
             <div class="col-xs-12">
-                <h3>{{$departamento->nombre}}
+                <h3>{{$escuela->nombre}}
                     <small>{{$semestre}}</small>
                 </h3>
             </div>
