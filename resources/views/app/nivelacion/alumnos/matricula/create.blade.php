@@ -144,7 +144,7 @@
                     @if (guard()=='admin')
                         <button class="btn btn-mint btn-labeled fa fa-check-square hidden-print" v-if="!validado"
                                 v-on:click="verificar()">
-                            Verificar Matrícula
+                            Validar Matrícula
                         </button>
                         <button class="btn btn-danger btn-labeled fa fa-remove hidden-print" v-else
                                 v-on:click="verificar()">

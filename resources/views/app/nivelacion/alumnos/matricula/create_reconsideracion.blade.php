@@ -143,18 +143,18 @@
                         </button>
                         <button class="btn btn-mint btn-labeled fa fa-check-square hidden-print" v-if="!validado"
                                 v-on:click="verificar()">
-                            Verificar Matrícula
+                            Validar Matrícula
                         </button>
                         <hr v-if="validado">
+                        {{--
+                                                <h4>Carta de compromiso</h4>
+                                                <h5>Fecha de firma de carta</h5>
+                                                <div class="form-group">
+                                                    <input type="date" v-model="fecha_compromiso" style="line-height: 1"
+                                                           class="form-control">
+                                                </div>
 
-                        <h4>Carta de compromiso</h4>
-                        <h5>Fecha de firma de carta</h5>
-                        <div class="form-group">
-                            <input type="date" v-model="fecha_compromiso" style="line-height: 1"
-                                   class="form-control">
-                        </div>
-
-                        <hr>{{--}}
+                                                <hr>}}
                         <h4>Postergación de matrícula</h4>
                         <h5>Retiro de curso</h5>
                         <input type="radio" class="labelauty" data-labelauty="Retiro de curso|Postergación de matrícula"
