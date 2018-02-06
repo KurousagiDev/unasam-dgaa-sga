@@ -1,5 +1,5 @@
 @extends('layout.principal')
-@section('pagetitle', 'Lista de matriculados')
+@section('pagetitle', 'Lista de matriculados - ' . $semestre . ' - ' . $curso->Nombre . ' - ' . $escuela->nombre)
 @section('title')
     <h1 class="page-header text-overflow">Lista de matriculados - {{$curso->Nombre}}
         - {{$semestre}}<br>
