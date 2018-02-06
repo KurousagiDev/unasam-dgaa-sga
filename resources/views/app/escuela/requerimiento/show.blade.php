@@ -20,11 +20,6 @@
                                 <small>{{$escuela->nombre}}</small>
                             </h4>
                         </div>
-                        <div class="col-md-6">
-                            <h4>Docente:
-                                <small>{{utf8_encode($trabajador->NombreCompleto)}}</small>
-                            </h4>
-                        </div>
                     </div>
                     <div class="row">
                         <div class="col-md-3">
