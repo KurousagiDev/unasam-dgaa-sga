@@ -234,35 +234,6 @@
                 </div>
             </div>
         </div>
-        <div class="col-md-6">
-            <div class="row">
-                <div class="panel panel-bordered-primary">
-                    <div class="panel-heading">
-                        <h3 class="panel-title">Instrucciones de llenado</h3>
-                    </div>
-                    <div class="panel-body">
-                        <div class="row">
-                            <a href="/manual/precarga_departamento.pdf" target="_blank"
-                               class="btn btn-labeled fa fa-external-link btn-danger">
-                                MANUAL DE REGISTRO
-                            </a>
-                        </div>
-                        <hr>
-                        <div class="row" style="font-size: 12px">
-                            <hr>
-
-                            <h4>
-                                {{Carbon::setLocale('es')}} - El registro de carga cerrará el día 13 de setiembre,
-                                23:59:59
-                                <b>
-                                    ({{Carbon::parse('2017-09-13 23:59:59')->diffForHumans()}})
-                                </b>
-                            </h4>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
         @include('app.departamento.carga.create.modal_agregar_seccion')
         @include('app.departamento.carga.create.modal_modificar_seccion')
         @include('app.departamento.carga.create.modal_agregar_grupo')

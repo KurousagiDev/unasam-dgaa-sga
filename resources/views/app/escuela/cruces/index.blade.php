@@ -30,7 +30,7 @@
                             </tr>
                             </thead>
                             <tbody>
-                            @foreach($escuela->rendimientos_eliminados()->orderBy('Alumno')->get() as $key=>$alumno)
+                            @foreach($escuela->rendimientos_eliminados()->where('semestre', config('settings.semestre'))->orderBy('Alumno')->get() as $key=>$alumno)
                             <tr>
                                 <td>
                                     {{$key+1}}
