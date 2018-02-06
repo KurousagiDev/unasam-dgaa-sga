@@ -50,8 +50,10 @@
                                             <a href="{{route('escuela.requerimientos.show', [
                                             $escuela->id, $semestre,
                                             'curso' =>$curso->codigo_curso,
-                                            'curricula' => $curso->curricula])}}"></a>
-                                            {{$curso->nombre_curso}}</td>
+                                            'curricula' => $curso->curricula])}}">
+                                                {{$curso->nombre_curso}}
+                                            </a>
+                                        </td>
                                         <td>{{$curso->ciclo}}</td>
                                         <td>{{$curso->tipo_curso}}</td>
                                         <td>{{$curso->creditos}}</td>
