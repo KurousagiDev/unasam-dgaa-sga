@@ -93,10 +93,17 @@
                                                 class="text-right">@{{ curso.HorasPractica}}</td>
                                             <td v-if="index2 == 0 && index3 == 0" :rowspan="obtenerLongitud(curso)"
                                                 class="text-right">
-                                                <span class="label label-success"  data-original-title="Suficientes secciones programadas" data-toggle="tooltip"
-                                                      v-if="curso.pre_matriculados <= curso.secciones.length * 40">@{{ curso.pre_matriculados}}</span>
-                                                <span class="label label-warning"  data-original-title="No hay suficientes secciones programadas" data-toggle="tooltip"
-                                                      v-if="curso.pre_matriculados > curso.secciones.length * 40">@{{ curso.pre_matriculados}}</span>
+                                                {{--}}   <span class="label label-success"  data-original-title="Suficientes secciones programadas" data-toggle="tooltip"
+                                                         v-if="curso.pre_matriculados <= curso.secciones.length * 40">@{{ curso.pre_matriculados}}</span>
+                                                   <span class="label label-warning"  data-original-title="No hay suficientes secciones programadas" data-toggle="tooltip"
+                                                         v-if="curso.pre_matriculados > curso.secciones.length * 40">@{{ curso.pre_matriculados}}</span>
+                                              --}}
+
+                                                <span class="label label-success"
+                                                      data-original-title="Matriculados / Prematriculados">
+                                                    @{{ curso.pre_matriculados_con_pago}}/
+                                                    @{{ curso.pre_matriculados}}</span>
+
                                             </td>
                                             <td v-if="index2 == 0 && index3 == 0" :rowspan="obtenerLongitud(curso)">
                                                 <button class="btn btn-xs btn-default btn-hover-primary btn-icon fa fa-plus mar-no"
@@ -153,9 +160,13 @@
                                                 class="text-right">@{{ curso.HorasPractica}}</td>
                                             <td v-if="index2 == 0 " :rowspan="obtenerLongitud(curso)"
                                                 class="text-right">
-                                                <span class="label label-success"  data-original-title="Suficientes secciones programadas" data-toggle="tooltip"
+                                                <span class="label label-success"
+                                                      data-original-title="Suficientes secciones programadas"
+                                                      data-toggle="tooltip"
                                                       v-if="curso.pre_matriculados <= curso.secciones.length * 40">@{{ curso.pre_matriculados}}</span>
-                                                <span class="label label-warning"  data-original-title="No hay suficientes secciones programadas" data-toggle="tooltip"
+                                                <span class="label label-warning"
+                                                      data-original-title="No hay suficientes secciones programadas"
+                                                      data-toggle="tooltip"
                                                       v-if="curso.pre_matriculados > curso.secciones.length * 40">@{{ curso.pre_matriculados}}</span>
                                             </td>
                                             <td v-if="index2 == 0 " :rowspan="obtenerLongitud(curso)">
@@ -204,7 +215,9 @@
                                             <td class="text-right">@{{ curso.HorasTeoria}}</td>
                                             <td class="text-right">@{{ curso.HorasPractica}}</td>
                                             <td class="text-right">
-                                                <span class="label label-danger" data-original-title="No hay secciones programadas" data-toggle="tooltip">@{{ curso.pre_matriculados}}</span>
+                                                <span class="label label-danger"
+                                                      data-original-title="No hay secciones programadas"
+                                                      data-toggle="tooltip">@{{ curso.pre_matriculados}}</span>
                                             </td>
                                             <td>
                                                 <button class="btn btn-xs btn-default btn-hover-primary btn-icon fa fa-plus mar-no"
@@ -244,7 +257,8 @@
                             <hr>
 
                             <h4>
-                                {{Carbon::setLocale('es')}} - El registro de carga cerrará el día 13 de setiembre, 23:59:59
+                                {{Carbon::setLocale('es')}} - El registro de carga cerrará el día 13 de setiembre,
+                                23:59:59
                                 <b>
                                     ({{Carbon::parse('2017-09-13 23:59:59')->diffForHumans()}})
                                 </b>
@@ -335,7 +349,7 @@
                         this.cursos = response.data.cursos;
                         this.docentes = response.data.docentes;
                         $("#panel_carga").niftyOverlay('hide');
-                        Vue.nextTick(function(){
+                        Vue.nextTick(function () {
                             $('[data-toggle="tooltip"]').tooltip();
                         });
                     }).catch(function (response) {
@@ -587,8 +601,8 @@
             },
             watch: {
                 cursos: {
-                    handler: function(){
-                        Vue.nextTick(function(){
+                    handler: function () {
+                        Vue.nextTick(function () {
                             $('[data-toggle="tooltip"]').tooltip();
                         });
                     },
