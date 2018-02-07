@@ -99,7 +99,7 @@
                                                          v-if="curso.pre_matriculados > curso.secciones.length * 40">@{{ curso.pre_matriculados}}</span>
                                               --}}
 
-                                                <span class="label label-success"
+                                                <span class="label label-success"  data-toggle="tooltip"
                                                       data-original-title="Matriculados / Prematriculados">
                                                     @{{ curso.pre_matriculados_con_pago}}/
                                                     @{{ curso.pre_matriculados}}</span>
@@ -114,8 +114,7 @@
                                             <td v-if="index3 == 0"
                                                 :rowspan="seccion.grupos?seccion.grupos.length:1">
                                                 <a href="#"
-                                                   @click.prevent="modificarSeccion(seccion, curso.secciones, curso)">(@{{ seccion.Seccion }}
-                                                    )
+                                                   @click.prevent="modificarSeccion(seccion, curso.secciones, curso)">(@{{ seccion.Seccion }})
                                                     - @{{ seccion.nombre_docente }} - (@{{ seccion.Matriculado }}) -
                                                     [@{{ seccion.tipo }}]</a>
                                             </td>
@@ -160,14 +159,19 @@
                                                 class="text-right">@{{ curso.HorasPractica}}</td>
                                             <td v-if="index2 == 0 " :rowspan="obtenerLongitud(curso)"
                                                 class="text-right">
-                                                <span class="label label-success"
+                                               {{--}} <span class="label label-success"
                                                       data-original-title="Suficientes secciones programadas"
                                                       data-toggle="tooltip"
                                                       v-if="curso.pre_matriculados <= curso.secciones.length * 40">@{{ curso.pre_matriculados}}</span>
                                                 <span class="label label-warning"
                                                       data-original-title="No hay suficientes secciones programadas"
                                                       data-toggle="tooltip"
-                                                      v-if="curso.pre_matriculados > curso.secciones.length * 40">@{{ curso.pre_matriculados}}</span>
+                                                      v-if="curso.pre_matriculados > curso.secciones.length * 40">@{{ curso.pre_matriculados}}</span>--}}
+                                                   <span class="label label-success"  data-toggle="tooltip"
+                                                         data-original-title="Matriculados / Prematriculados">
+                                                    @{{ curso.pre_matriculados_con_pago}}/
+                                                       @{{ curso.pre_matriculados}}</span>
+
                                             </td>
                                             <td v-if="index2 == 0 " :rowspan="obtenerLongitud(curso)">
                                                 <button class="btn btn-xs btn-default btn-hover-primary btn-icon fa fa-plus mar-no"
@@ -215,9 +219,14 @@
                                             <td class="text-right">@{{ curso.HorasTeoria}}</td>
                                             <td class="text-right">@{{ curso.HorasPractica}}</td>
                                             <td class="text-right">
-                                                <span class="label label-danger"
+                                           {{--}}     <span class="label label-danger"
                                                       data-original-title="No hay secciones programadas"
-                                                      data-toggle="tooltip">@{{ curso.pre_matriculados}}</span>
+                                                      data-toggle="tooltip">@{{ curso.pre_matriculados}}</span>--}}
+                                                <span class="label label-success"  data-toggle="tooltip"
+                                                      data-original-title="Matriculados / Prematriculados">
+                                                    @{{ curso.pre_matriculados_con_pago}}/
+                                                    @{{ curso.pre_matriculados}}</span>
+
                                             </td>
                                             <td>
                                                 <button class="btn btn-xs btn-default btn-hover-primary btn-icon fa fa-plus mar-no"
