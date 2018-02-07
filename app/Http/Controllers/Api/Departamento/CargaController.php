@@ -189,8 +189,8 @@ class CargaController extends Controller
             $docente = $docente ? utf8_encode($docente->NombreCompleto) : '-- Sin asignacion --';
 
             $datos['Nombredocente'] = $docente;
-            $datos['TrabajadorTeoria'] = $datos['TrabajadorTeoria']?$datos['TrabajadorTeoria']:null;
-            $datos['Trabajador'] = $datos['Trabajador']?$datos['Trabajador']:null;
+            $datos['TrabajadorTeoria'] = $datos['TrabajadorTeoria'] ? $datos['TrabajadorTeoria'] : null;
+            $datos['Trabajador'] = $datos['Trabajador'] ? $datos['Trabajador'] : null;
             $curso->update($datos);
 
             $grupos = CursoProgramadoGrupo::where('Semestre', $curso->Semestre)->where('Curso', $curso->Curso)
@@ -229,7 +229,7 @@ class CargaController extends Controller
                     'mensaje' => 'El docente tiene cruces de horarios'
                 ], 403);
             }
-            $datos['Trabajador'] = $datos['Trabajador']?$datos['Trabajador']:null;
+            $datos['Trabajador'] = $datos['Trabajador'] ? $datos['Trabajador'] : null;
 
             $curso->update($datos);
             $docente = Trabajador::find($request->get('grupo')['Trabajador']);
@@ -255,9 +255,9 @@ class CargaController extends Controller
 
         if ($request->get('tipo') == 'T') {
             $curso = CursoProgramado::findOrFail($id);
-            Rendimiento::where('Curso', $curso->Curso)->where('Escuela', $curso->Escuela)->where('Curricula', $curso->Curricula)
-                ->where('Seccion', $curso->Seccion)->where('Semestre', $curso->Semestre)->where('Sede','01')->delete();
-
+       /*     Rendimiento::where('Curso', $curso->Curso)->where('Escuela', $curso->Escuela)->where('Curricula', $curso->Curricula)
+                ->where('Seccion', $curso->Seccion)->where('Semestre', $curso->Semestre)->where('Sede', '01')->delete();
+*/
             CargaLectiva::where('Curso', $curso->Curso)->where('Escuela', $curso->Escuela)->where('Curricula', $curso->Curricula)
                 ->where('Seccion', $curso->Seccion)->where('Semestre', $curso->Semestre)->delete();
 
@@ -272,24 +272,24 @@ class CargaController extends Controller
         }
         if ($request->get('tipo') == 'P') {
             $curso = CursoProgramadoGrupo::findOrFail($id);
-            Rendimiento::where('Curso', $curso->Curso)->where('Escuela', $curso->Escuela)->where('Curricula', $curso->Curricula)
-                ->where('Seccion', $curso->Seccion)->where('Grupo', $curso->Grupo)->where('Semestre', $curso->Semestre)->where('Sede','01')->delete();
+            /*    Rendimiento::where('Curso', $curso->Curso)->where('Escuela', $curso->Escuela)->where('Curricula', $curso->Curricula)
+                  ->where('Seccion', $curso->Seccion)->where('Grupo', $curso->Grupo)->where('Semestre', $curso->Semestre)->where('Sede', '01')->delete();
+  */
+              CargaLectiva::where('Curso', $curso->Curso)->where('Escuela', $curso->Escuela)->where('Curricula', $curso->Curricula)
+                  ->where('Seccion', $curso->Seccion)->where('Grupo', $curso->Grupo)->where('Semestre', $curso->Semestre)->delete();
 
-            CargaLectiva::where('Curso', $curso->Curso)->where('Escuela', $curso->Escuela)->where('Curricula', $curso->Curricula)
-                ->where('Seccion', $curso->Seccion)->where('Grupo', $curso->Grupo)->where('Semestre', $curso->Semestre)->delete();
+              $curso->delete();
+              return response([
+                  'msg' => 'El grupo fue eliminado'
+              ], 200);
+          }
+      }
 
-            $curso->delete();
-            return response([
-                'msg' => 'El grupo fue eliminado'
-            ], 200);
-        }
-    }
-
-    /**
-     * @param $departamento
-     * @param $semestre
-     * @return mixed
-     */
+      /**
+       * @param $departamento
+       * @param $semestre
+       * @return mixed
+       */
     private function fetchCursos($departamento, $semestre)
     {
         $cursos = collect(DB::connection('sqlsrv')->select('EXEC kw_departamento_obtener_carga ?,?', [$departamento->id, $semestre]));
