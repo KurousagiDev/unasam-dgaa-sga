@@ -7,7 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class Suspension extends Model
 {
-    protected $table = 'sga.suspensiones';
+    protected $table = 'reconsideracion.suspensiones';
     protected $connection = 'sqlsrv';
 
     protected $casts = [

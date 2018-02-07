@@ -226,7 +226,6 @@
                                                       data-original-title="Matriculados / Prematriculados">
                                                     @{{ curso.pre_matriculados_con_pago}}/
                                                     @{{ curso.pre_matriculados}}</span>
-
                                             </td>
                                             <td>
                                                 <button class="btn btn-xs btn-default btn-hover-primary btn-icon fa fa-plus mar-no"
