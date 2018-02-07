@@ -27,9 +27,14 @@
 <li class="list-header">Escuela</li>
 @include('layout.sidebar._sidebar_item', ['id' => 'escuela_horario_index', 'url' => route('escuela.horario.index', user()->escuelas->first()), 'icon' => 'ti-calendar','text' => 'Programación de horarios', 'is_title' => true])
 @include('layout.sidebar._sidebar_item', ['id' => 'escuela_plancurricular_index', 'url' => route('escuela.plancurricular.index', user()->escuelas->first()),'icon' => 'ti-agenda', 'text' => 'Planes curriculares', 'is_title' => true])
-@include('layout.sidebar._sidebar_item', ['id' => 'escuela_carga_create', 'url' => route('escuela.carga.create', user()->escuelas->first()),'icon' => 'ti-ruler-pencil', 'text' => 'Programación de carga', 'is_title' => true])
+@include('layout.sidebar._sidebar_item', ['id' => 'escuela_carga_create', 'url' => route('escuela.carga.create', user()->escuelas->first()),'icon' => 'ti-ruler-pencil', 'text' => 'Carga por escuela', 'is_title' => true])
 
-
+@if(user()->departamentos()->count()>0)
+    <li class="list-divider"></li>
+    <li class="list-header">Departamento</li>
+    @include('layout.sidebar._sidebar_item', ['id' => 'departamento_carga_index', 'url' => route('departamento.carga.create', user()->departamentos()->first()),
+    'icon' => 'ti-ruler-pencil', 'text' => 'Programación de carga', 'is_title' => true])
+@endif
 <li class="list-divider"></li>
 <li class="list-header">Reportes</li>
 @include('layout.sidebar._sidebar_item', ['id' => 'escuela_requerimientos_index', 'url' => route('escuela.requerimientos.index', [user()->escuelas->first(),'semestre'=>'2018-0']),'icon' => 'ti-file', 'text' => 'Requerimientos prematrícula', 'is_title' => true])

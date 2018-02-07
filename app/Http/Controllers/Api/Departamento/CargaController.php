@@ -80,9 +80,7 @@ class CargaController extends Controller
     public function store(Request $request)
     {
         if (!user()->administrador()) {
-            return response([
-                'mensaje' => 'La programación de carga ha terminado'
-            ], 403);
+
         }
 
         $this->validate($request, [
@@ -157,9 +155,7 @@ class CargaController extends Controller
     public function update($departamento, $id, Request $request)
     {
         if (!user()->administrador()) {
-            return response([
-                'mensaje' => 'La programación de carga ha terminado'
-            ], 403);
+
         }
 
         if ($request->get('tipo') == 'T') {
@@ -193,6 +189,8 @@ class CargaController extends Controller
             $docente = $docente ? utf8_encode($docente->NombreCompleto) : '-- Sin asignacion --';
 
             $datos['Nombredocente'] = $docente;
+            $datos['TrabajadorTeoria'] = $datos['TrabajadorTeoria']?$datos['TrabajadorTeoria']:null;
+            $datos['Trabajador'] = $datos['Trabajador']?$datos['Trabajador']:null;
             $curso->update($datos);
 
             $grupos = CursoProgramadoGrupo::where('Semestre', $curso->Semestre)->where('Curso', $curso->Curso)
@@ -231,11 +229,11 @@ class CargaController extends Controller
                     'mensaje' => 'El docente tiene cruces de horarios'
                 ], 403);
             }
+            $datos['Trabajador'] = $datos['Trabajador']?$datos['Trabajador']:null;
 
             $curso->update($datos);
             $docente = Trabajador::find($request->get('grupo')['Trabajador']);
             $docente = $docente ? utf8_encode($docente->NombreCompleto) : '-- Sin asignacion --';
-
             $curso->Nombredocente = $docente;
             return response([
                 'grupo' => $curso
@@ -252,9 +250,7 @@ class CargaController extends Controller
     public function destroy($departamento, $id, Request $request)
     {
         if (!user()->administrador()) {
-            return response([
-                'mensaje' => 'La programación de carga ha terminado'
-            ], 403);
+
         }
 
         if ($request->get('tipo') == 'T') {
