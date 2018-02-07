@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Api\Escuela;
 
 use App\CargaLectiva;
+use App\Curso;
 use App\CursoProgramado;
 use App\CursoProgramadoGrupo;
 use App\DepartamentoAcademico;
