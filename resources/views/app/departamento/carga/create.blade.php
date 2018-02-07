@@ -99,7 +99,7 @@
                                                          v-if="curso.pre_matriculados > curso.secciones.length * 40">@{{ curso.pre_matriculados}}</span>
                                               --}}
 
-                                                <span data-toggle="tooltip"
+                                                <span class="label label-primary" style="font-size:11px" data-toggle="tooltip"
                                                       data-original-title="Matriculados / Prematriculados">
                                                     @{{ curso.pre_matriculados_con_pago}}/
                                                     @{{ curso.pre_matriculados}}</span>
@@ -167,7 +167,7 @@
                                                       data-original-title="No hay suficientes secciones programadas"
                                                       data-toggle="tooltip"
                                                       v-if="curso.pre_matriculados > curso.secciones.length * 40">@{{ curso.pre_matriculados}}</span>--}}
-                                                   <span data-toggle="tooltip"
+                                                   <span class="label label-primary" style="font-size:11px" data-toggle="tooltip"
                                                          data-original-title="Matriculados / Prematriculados">
                                                     @{{ curso.pre_matriculados_con_pago}}/
                                                        @{{ curso.pre_matriculados}}</span>
@@ -222,7 +222,7 @@
                                            {{--}}     <span class="label label-danger"
                                                       data-original-title="No hay secciones programadas"
                                                       data-toggle="tooltip">@{{ curso.pre_matriculados}}</span>--}}
-                                                <span data-toggle="tooltip"
+                                                <span class="label label-primary" style="font-size:11px" data-toggle="tooltip"
                                                       data-original-title="Matriculados / Prematriculados">
                                                     @{{ curso.pre_matriculados_con_pago}}/
                                                     @{{ curso.pre_matriculados}}</span>
