@@ -48,7 +48,7 @@ class MatriculaController extends Controller
     {
 
         if (guard() == 'alumno') {
-            // return redirect(route('alumno.matricula.index', $alumno));
+             return redirect(route('alumno.matricula.index', $alumno));
         }
         if (user()->esConsultas()) {
             abort(403);
@@ -157,6 +157,9 @@ class MatriculaController extends Controller
     {
         if (user()->esConsultas()) {
             return back();
+        }
+        if (guard() == 'alumno') {
+            abort(403);
         }
         $semestre = $this->inicializarSemestre($request);
         /*  if (!user()->administrador()) {
@@ -292,6 +295,11 @@ class MatriculaController extends Controller
             ], 401);
         }
         */
+        if (guard() == 'alumno') {
+            return response([
+                'msg' => 'No se puede modificar'
+            ], 401);
+        }
         if (user()->esConsultas()) {
             return response([
                 'msg' => 'No se puede modificar'
