@@ -194,6 +194,9 @@ class CargaController extends Controller
             $docente = $docente ? utf8_encode($docente->NombreCompleto) : '-- Sin asignacion --';
 
             $datos['Nombredocente'] = $docente;
+            $datos['TrabajadorTeoria'] = $datos['TrabajadorTeoria']?$datos['TrabajadorTeoria']:null;
+            $datos['Trabajador'] = $datos['Trabajador']?$datos['Trabajador']:null;
+
             $curso->update($datos);
 
             $grupos = CursoProgramadoGrupo::where('Semestre', $curso->Semestre)->where('Curso', $curso->Curso)
@@ -232,6 +235,7 @@ class CargaController extends Controller
                     'mensaje' => 'El docente tiene cruces de horarios'
                 ], 403);
             }
+            $datos['Trabajador'] = $datos['Trabajador']?$datos['Trabajador']:null;
 
             $curso->update($datos);
             $docente = Trabajador::find($request->get('grupo')['Trabajador']);

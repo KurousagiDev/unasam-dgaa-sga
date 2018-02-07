@@ -239,7 +239,6 @@
         @include('app.departamento.carga.create.modal_agregar_grupo')
         @include('app.departamento.carga.create.modal_modificar_grupo')
         @include('app.departamento.carga.create.modal_integrar_seccion')
-
     </div>
 
 @endsection
