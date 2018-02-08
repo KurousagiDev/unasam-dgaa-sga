@@ -25,9 +25,12 @@ class PreMatriculaController extends Controller
     {
         $semestre = $this->inicializarSemestre($request);
         $cursos = collect(DB::connection('sqlsrv')->select('SELECT R.Curso AS codigo_curso, R.Curricula AS curricula, C.Nombre AS nombre_curso, C.Ciclo AS ciclo, C.TipoCurso AS tipo_curso,
-C.NumeroCreditos AS creditos, C.HorasTeoria AS ht, C.HorasPractica AS hp, D.Descripcion AS departamento, COUNT(DISTINCT R.Alumno) AS alumnos
+C.NumeroCreditos AS creditos, C.HorasTeoria AS ht, C.HorasPractica AS hp, D.Descripcion AS departamento, COUNT(DISTINCT R.Alumno) AS alumnos,
+COUNT(DISTINCT CASE WHEN A.pago = 1 THEN R.Alumno END) AS alumnos_con_pago
 FROM Curso C INNER JOIN Rendimiento R ON C.Curso = R.Curso AND C.Escuela = R.Escuela AND C.curricula = R.curricula
 INNER JOIN DepartamentoAcademico D ON D.DepartamentoAcademico = C.DepartamentoAcademico
+INNER JOIN Alumno A ON A.Alumno = R.Alumno
+
 WHERE R.Escuela = ? AND R.Semestre = ?
 GROUP BY R.Curso, R.Curricula, C.Nombre, C.Ciclo, C.TipoCurso, C.NumeroCreditos, C.HorasTeoria, C.HorasPractica, D.Descripcion
 ORDER BY C.ciclo, C.Nombre', [

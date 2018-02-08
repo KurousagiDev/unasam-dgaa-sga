@@ -35,6 +35,7 @@
                                     <th>HT</th>
                                     <th>HP</th>
                                     <th>Departamento Académico</th>
+                                    <th>Matriculados con pago</th>
                                     <th>Prematriculados</th>
                                 </tr>
                                 </thead>
@@ -60,6 +61,7 @@
                                         <td>{{$curso->ht}}</td>
                                         <td>{{$curso->hp}}</td>
                                         <td>{{$curso->departamento}}</td>
+                                        <td>{{$curso->alumnos_con_pago}}</td>
                                         <td>{{$curso->alumnos}}</td>
                                     </tr>
                                 @endforeach
