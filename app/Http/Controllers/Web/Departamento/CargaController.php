@@ -46,7 +46,7 @@ class CargaController extends Controller
         $semestre = $this->asignarVariable('semestre', config('settings.semestre'), $request);
 
         if (!user()->departamentos->contains('id', $departamento->id)) {
-            return back();
+            return abort(403);
         }
 
         $escuelas = Escuela::select('nombre', 'abreviatura', 'escuela_id')->where('activo', 1)->get();

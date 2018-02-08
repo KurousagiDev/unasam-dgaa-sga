@@ -22,6 +22,26 @@
                     <div class="row">
                         <div class="col-md-4">
                             <div class="form-group">
+                                <label for="escuela" class="control-label text-bold">Cambiar departamento académico</label>
+                                <select v-model="departamento" id="departamento" class="form-control">
+                                    @foreach(user()->departamentos as $dep)
+                                        <option value="{{$dep->id}}">{{$dep->nombre}}</option>
+                                    @endforeach
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="control-label text-bold">&nbsp;</label><br>
+
+                            <a type="submit" :href="'/departamento/'+departamento+'/carga/create?semestre=2018-0'" class="btn btn-bordered-primary btn-hover-primary btn-rounded">
+                                <i class="ti-check"> </i> Seleccionar
+                            </a>
+                        </div>
+                    </div>
+                    <hr>
+                    <div class="row">
+                        <div class="col-md-4">
+                            <div class="form-group">
                                 <label for="escuela" class="control-label text-bold">Escuela</label>
                                 <select v-model="escuela" id="escuela" class="form-control">
                                     <option value="" selected>Todas las escuelas</option>
@@ -300,6 +320,7 @@
         new Vue({
             el: "#app",
             data: {
+                departamento: '{{$departamento->id}}',
                 cursos: [],
                 docentes: [],
                 docentes_agregar: [],
