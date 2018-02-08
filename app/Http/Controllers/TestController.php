@@ -4,7 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Alumno;
 use App\Models\Maestros\Lugar;
-use App\User;
+use PDF;
 use DB;
 use Illuminate\Http\Request;
 
@@ -28,6 +28,6 @@ class TestController extends Controller
 
     public function test2()
     {
-        return ['dog'];
+        return PDF::loadView('tests.test2')->stream();
     }
 }

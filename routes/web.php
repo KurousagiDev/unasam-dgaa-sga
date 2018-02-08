@@ -103,6 +103,7 @@ Route::resource('semestres', 'Maestros\SemestreController');
 
 Route::group(['middleware' => ['web', 'auth:admin']], function () {
     Route::get('test', 'TestController@test');
+    Route::get('test2', 'TestController@test2');
     Route::get('api/test', 'TestController@api');
 });
 

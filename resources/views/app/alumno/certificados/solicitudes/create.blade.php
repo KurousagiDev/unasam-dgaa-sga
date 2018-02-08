@@ -17,7 +17,7 @@
                             <h3 class="text-main">Fotografía</h3>
 
                             <div class="pad-ver">
-                                <i class="demo-pli-bag-coins icon-5x"></i>
+                                <i class="pli-bag-coins icon-5x"></i>
                             </div>
                             <div class="col-md-12">
                                 <img class="img-lg img-border" src="/res/fotos/{{user()->getId()}}.jpg"
@@ -43,28 +43,28 @@
                             <ul class="row wz-step wz-icon-bw wz-nav-off mar-top wz-steps">
                                 <li class="col-xs-3 active">
                                     <a data-toggle="tab" href="#tab_datos_personales" aria-expanded="true">
-                                        <span class="text-danger"><i class="demo-pli-information icon-2x"></i></span>
+                                        <span class="text-danger"><i class="pli-information icon-2x"></i></span>
 
                                         <p class="text-semibold mar-no">Actualizar Datos Personales</p>
                                     </a>
                                 </li>
                                 <li class="col-xs-3">
                                     <a data-toggle="tab" href="#tab_sobre_certificado">
-                                        <span class="text-warning"><i class="demo-pli-male icon-2x"></i></span>
+                                        <span class="text-warning"><i class="pli-male icon-2x"></i></span>
 
                                         <p class="text-semibold mar-no">Sobre el certificado</p>
                                     </a>
                                 </li>
                                 <li class="col-xs-3">
                                     <a data-toggle="tab" href="#tab_modalidad_pago">
-                                        <span class="text-info"><i class="demo-pli-home icon-2x"></i></span>
+                                        <span class="text-info"><i class="pli-home icon-2x"></i></span>
 
                                         <p class="text-semibold mar-no">Modalidad de Pago</p>
                                     </a>
                                 </li>
                                 <li class="col-xs-3">
                                     <a data-toggle="tab" href="#tab_finalizar">
-                                        <span class="text-success"><i class="demo-pli-medal-2 icon-2x"></i></span>
+                                        <span class="text-success"><i class="pli-medal-2 icon-2x"></i></span>
 
                                         <p class="text-semibold mar-no">Finalizar</p>
                                     </a>

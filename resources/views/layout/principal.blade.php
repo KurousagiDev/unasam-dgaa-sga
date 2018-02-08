@@ -12,10 +12,12 @@
     <link rel="stylesheet" href="{{elixir('css/main.css')}}">
     <link rel="stylesheet" href="{{asset('css/plugins/datatables.css')}}">
     <link rel="stylesheet" href="{{asset('icons/themify/themify-icons.css')}}">
+    <link rel="stylesheet" href="{{asset('icons/premium-line-icons.css')}}">
+    <link rel="stylesheet" href="{{asset('icons/premium-solid-icons.css')}}">
     <link rel="stylesheet" href="{{asset('css/plugins/sweetalert.css')}}">
     @yield('css')
     <link rel="stylesheet" href="{{asset('css/font/css/font-awesome.min.css')}}">
-    <link id="theme" href="{{asset('css/themes/type-a/theme-ocean.min.css')}}" rel="stylesheet">
+    <link id="theme" href="{{asset('css/themes/type-e/theme-ocean.min.css')}}" rel="stylesheet">
     {{--Pace--}}
     <link href="{{asset('css/pace.min.css')}}" rel="stylesheet">
     <script src="{{asset('js/pace.min.js')}}"></script>
@@ -55,8 +57,10 @@
     <div class="boxed">
         <div id="content-container">
             {{--Titulo de la Pagina--}}
-            <div id="page-title">
-                @yield('title')
+            <div id="page-head">
+                <div id="page-title">
+                    @yield('title')
+                </div>
             </div>
             <ol class="breadcrumb">
                 @yield('breadcrumb')
