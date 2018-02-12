@@ -95,10 +95,8 @@
 @endsection
 {{--Custom Imports--}}
 @section('css')
-    <link rel="stylesheet" href="{{asset('css/plugins/dropzone.css')}}">
 @endsection
 @section('js')
-    <script src="{{asset('js/plugins/dropzone.js')}}"></script>
     <script>
         new Vue({
             el: '#app',
@@ -112,7 +110,7 @@
             },
             methods: {
                 showCursos: function (semestre) {
-                    this.$http.get('.', {
+                    this.$http.get('/trabajador/{{$trabajador->Trabajador}}/silabo', {
                         semestre: semestre
                     }).then(function (response) {
                         console.log(response.data);
