@@ -25,14 +25,14 @@ class TrabajadorSilaboController extends Controller
      *
      * @return \Illuminate\Http\Response
      */
-    public function index(Request $request)
+    public function index(Trabajador $trabajador, Request $request)
     {
         $alumno = user();
 
         if ($request->ajax()) {
 
             $semestre = $request->get('semestre');
-            $cursos = user()->cursoprogramado($request->get('semestre'))->get();
+            $cursos = $trabajador->cursoprogramado($request->get('semestre'))->get();
 
             $cursos->map(function ($curso) use ($semestre) {
                 return [
@@ -42,6 +42,11 @@ class TrabajadorSilaboController extends Controller
                     $curso->nombre_curso = $curso->datoscurso->Nombre,
                     $curso->curricula = $curso->Curricula,
                     $curso->curso = trim($curso->Curso),
+                    $curso->datoscurso->Nombre = utf8_encode($curso->datoscurso->Nombre),
+                    $curso->datoscurso->nombre_equipo_especializado = utf8_encode($curso->datoscurso->nombre_equipo_especializado),
+                    $curso->curso_programado_id = $curso->CursoProgramado,
+
+                    $curso->datoscurso->Mascara = utf8_encode($curso->datoscurso->Mascara),
 
                     $curso->docente = $curso->Trabajador,
                     $curso->silabo = Silabo::where([
