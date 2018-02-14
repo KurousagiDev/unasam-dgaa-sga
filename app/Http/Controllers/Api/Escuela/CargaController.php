@@ -170,6 +170,10 @@ class CargaController extends Controller
             if($curso->datoscurso->DepartamentoAcademico == '57' && !user()->departamentos->contains('id','57')){
                 return abort(403);
             }
+            if(!user()->administrador()){
+            if (CursoProgramado::where('semestre', $curso->Semestre)->where('TrabajadorTeoria',  $request->get('seccion')['TrabajadorTeoria'])->count() >= 2) {
+                abort(403);
+            }}
             $datos = $request->get('seccion');
 
             $cruzeHorario = DB::connection('sqlsrv')->selectOne("SELECT COUNT(c.Semestre) AS cantidad FROM cargalectivazet c WHERE c.sede=? AND c.escuela=? AND c.curricula=?
