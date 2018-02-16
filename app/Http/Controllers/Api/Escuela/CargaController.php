@@ -167,13 +167,14 @@ class CargaController extends Controller
         if ($request->get('tipo') == 'T') {
 
             $curso = CursoProgramado::findOrFail($id);
-            if($curso->datoscurso->DepartamentoAcademico == '57' && !user()->departamentos->contains('id','57')){
+            if ($curso->datoscurso->DepartamentoAcademico == '57' && !user()->departamentos->contains('id', '57')) {
                 return abort(403);
             }
-            if(!user()->administrador()){
-            if (CursoProgramado::where('semestre', $curso->Semestre)->where('TrabajadorTeoria',  $request->get('seccion')['TrabajadorTeoria'])->count() >= 2) {
-                abort(403);
-            }}
+            if (!user()->administrador()) {
+                if (CursoProgramado::where('semestre', $curso->Semestre)->where('TrabajadorTeoria', $request->get('seccion')['TrabajadorTeoria'])->count() >= 2) {
+                    abort(403);
+                }
+            }
             $datos = $request->get('seccion');
 
             $cruzeHorario = DB::connection('sqlsrv')->selectOne("SELECT COUNT(c.Semestre) AS cantidad FROM cargalectivazet c WHERE c.sede=? AND c.escuela=? AND c.curricula=?
@@ -202,8 +203,8 @@ class CargaController extends Controller
             $docente = $docente ? utf8_encode($docente->NombreCompleto) : '-- Sin asignacion --';
 
             $datos['Nombredocente'] = $docente;
-            $datos['TrabajadorTeoria'] = $datos['TrabajadorTeoria']?$datos['TrabajadorTeoria']:null;
-            $datos['Trabajador'] = $datos['Trabajador']?$datos['Trabajador']:null;
+            $datos['TrabajadorTeoria'] = $datos['TrabajadorTeoria'] ? $datos['TrabajadorTeoria'] : null;
+            $datos['Trabajador'] = $datos['Trabajador'] ? $datos['Trabajador'] : null;
 
             $curso->update($datos);
 
@@ -221,7 +222,7 @@ class CargaController extends Controller
         if ($request->get('tipo') == 'P') {
             $curso = CursoProgramadoGrupo::findOrFail($id);
             $datos = $request->get('grupo');
-            if($curso->datoscurso->DepartamentoAcademico == '57' && !user()->departamentos->contains('id','57')){
+            if ($curso->datoscurso->DepartamentoAcademico == '57' && !user()->departamentos->contains('id', '57')) {
                 return abort(403);
             }
             $cruzeHorario = DB::connection('sqlsrv')->selectOne("SELECT COUNT(c.Semestre) AS cantidad FROM cargalectivazet c WHERE c.sede=? AND c.escuela=? AND c.curricula=?
@@ -245,7 +246,7 @@ class CargaController extends Controller
                     'mensaje' => 'El docente tiene cruces de horarios'
                 ], 403);
             }
-            $datos['Trabajador'] = $datos['Trabajador']?$datos['Trabajador']:null;
+            $datos['Trabajador'] = $datos['Trabajador'] ? $datos['Trabajador'] : null;
 
             $curso->update($datos);
             $docente = Trabajador::find($request->get('grupo')['Trabajador']);
@@ -274,12 +275,12 @@ class CargaController extends Controller
 
         if ($request->get('tipo') == 'T') {
             $curso = CursoProgramado::findOrFail($id);
-            if($curso->datoscurso->DepartamentoAcademico == '57' && !user()->departamentos->contains('id','57')){
+            if ($curso->datoscurso->DepartamentoAcademico == '57' && !user()->departamentos->contains('id', '57')) {
                 return abort(403);
             }
-         /*   Rendimiento::where('Curso', $curso->Curso)->where('Escuela', $curso->Escuela)->where('Curricula', $curso->Curricula)
-                ->where('Seccion', $curso->Seccion)->where('Semestre', $curso->Semestre)->where('Sede', '01')->delete();
-*/
+            /*   Rendimiento::where('Curso', $curso->Curso)->where('Escuela', $curso->Escuela)->where('Curricula', $curso->Curricula)
+                   ->where('Seccion', $curso->Seccion)->where('Semestre', $curso->Semestre)->where('Sede', '01')->delete();
+   */
             CargaLectiva::where('Curso', $curso->Curso)->where('Escuela', $curso->Escuela)->where('Curricula', $curso->Curricula)
                 ->where('Seccion', $curso->Seccion)->where('Semestre', $curso->Semestre)->delete();
 
@@ -294,9 +295,9 @@ class CargaController extends Controller
         }
         if ($request->get('tipo') == 'P') {
             $curso = CursoProgramadoGrupo::findOrFail($id);
-   /*         Rendimiento::where('Curso', $curso->Curso)->where('Escuela', $curso->Escuela)->where('Curricula', $curso->Curricula)
-                ->where('Seccion', $curso->Seccion)->where('Grupo', $curso->Grupo)->where('Semestre', $curso->Semestre)->where('Sede', '01')->delete();
-*/
+            /*         Rendimiento::where('Curso', $curso->Curso)->where('Escuela', $curso->Escuela)->where('Curricula', $curso->Curricula)
+                         ->where('Seccion', $curso->Seccion)->where('Grupo', $curso->Grupo)->where('Semestre', $curso->Semestre)->where('Sede', '01')->delete();
+         */
             CargaLectiva::where('Curso', $curso->Curso)->where('Escuela', $curso->Escuela)->where('Curricula', $curso->Curricula)
                 ->where('Seccion', $curso->Seccion)->where('Grupo', $curso->Grupo)->where('Semestre', $curso->Semestre)->delete();
 
@@ -374,8 +375,8 @@ class CargaController extends Controller
             abort(403);
         }
         $curso_a_crear = Curso::where('Escuela', $curso->Escuela)->where('Curricula', $curso->Curricula)
-            ->where('Curso',$curso->Curso)->first();
-        if($curso_a_crear->DepartamentoAcademico == '57' && !user()->departamentos->contains('id','57')){
+            ->where('Curso', $curso->Curso)->first();
+        if ($curso_a_crear->DepartamentoAcademico == '57' && !user()->departamentos->contains('id', '57')) {
             return abort(403);
         }
         $docente = Trabajador::find($seccion->TrabajadorTeoria);
@@ -408,8 +409,8 @@ class CargaController extends Controller
         $docente = Trabajador::find($seccion->Trabajador);
         $docente = $docente ? utf8_encode($docente->NombreCompleto) : '-- Sin asignacion --';
         $curso_a_crear = Curso::where('Escuela', $curso->Escuela)->where('Curricula', $curso->Curricula)
-            ->where('Curso',$curso->Curso)->first();
-        if($curso_a_crear->DepartamentoAcademico == '57' && !user()->departamentos->contains('id','57')){
+            ->where('Curso', $curso->Curso)->first();
+        if ($curso_a_crear->DepartamentoAcademico == '57' && !user()->departamentos->contains('id', '57')) {
             return abort(403);
         }
         $datos_grupo = [
