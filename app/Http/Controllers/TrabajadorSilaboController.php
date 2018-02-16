@@ -47,6 +47,7 @@ class TrabajadorSilaboController extends Controller
                     $curso->curso_programado_id = $curso->CursoProgramado,
 
                     $curso->datoscurso->Mascara = utf8_encode($curso->datoscurso->Mascara),
+                    $curso->seccion = $curso->Seccion,
 
                     $curso->docente = $curso->Trabajador,
                     $curso->silabo = Silabo::where([
