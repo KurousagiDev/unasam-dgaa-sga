@@ -35,6 +35,12 @@
     @include('layout.sidebar._sidebar_item', ['id' => 'departamento_carga_index', 'url' => route('departamento.carga.create', user()->departamentos()->first()),
     'icon' => 'ti-ruler-pencil', 'text' => 'Programación de carga', 'is_title' => true])
 @endif
+
+<li class="list-divider"></li>
+<li class="list-header">Supervisiones</li>
+@include('layout.sidebar._sidebar_item', ['id' => 'supervisiones_s07index', 'url' => route('supervision.s07.index'), 'text' => 'Formatos S07', 'is_title' => false])
+
+
 <li class="list-divider"></li>
 <li class="list-header">Reportes</li>
 @include('layout.sidebar._sidebar_item', ['id' => 'escuela_requerimientos_index', 'url' => route('escuela.requerimientos.index', [user()->escuelas->first(),'semestre'=>'2018-0']),'icon' => 'ti-file', 'text' => 'Requerimientos prematrícula', 'is_title' => true])
