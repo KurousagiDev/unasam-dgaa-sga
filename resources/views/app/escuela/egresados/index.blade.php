@@ -49,7 +49,7 @@
                     <tbody>
                     @foreach($escuelas as $escuela)
                         <tr>
-                            <td>{{$escuela->escuela}}</td>
+                            <td>{{utf8_encode($escuela->escuela)}}</td>
                             <td>Bachiller</td>
                             <td>{{$escuela->egresados}}</td>
                         </tr>
