@@ -1,6 +1,6 @@
 @extends('print.layout')
 
-@section('title', 'Lista de alumnos matriculados por programa de estudio - ' . $semestre)
+@section('title', 'Lista de estudiantes matriculados por programa de estudio - ' . $semestre)
 
 @section('content')
     <div class="container">

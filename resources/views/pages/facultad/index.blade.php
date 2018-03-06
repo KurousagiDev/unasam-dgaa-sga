@@ -1,6 +1,6 @@
 @extends('print.layout')
 
-@section('title', 'Lista de alumnos por facultad - ' . $semestre)
+@section('title', 'Lista de estudiantes por facultad - ' . $semestre)
 
 @section('content')
     <div class="container">
@@ -17,7 +17,7 @@
         <hr>
         <div class="row">
             <div class="col-xs-10">
-                <h2>Lista de alumnos por facultad</h2>
+                <h2>Lista de estudiantes por facultad</h2>
             </div>
             <div class="col-xs-2 pull-right">
                 <div class="text-right">
