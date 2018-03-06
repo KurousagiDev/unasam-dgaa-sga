@@ -42,18 +42,20 @@
                     <thead>
                     <tr>
                         <th>Programa de estudio</th>
-                        <th>Grado académico</th>
-                        <th>N° matriculados</th>
+                        <th>N° egresados</th>
                     </tr>
                     </thead>
                     <tbody>
                     @foreach($escuelas as $escuela)
                         <tr>
                             <td>{{utf8_encode($escuela->escuela)}}</td>
-                            <td>Bachiller</td>
-                            <td>{{$escuela->egresados}}</td>
+                            <td class="text-right">{{$escuela->egresados}}</td>
                         </tr>
                     @endforeach
+                    <tr>
+                        <td colspan="2" class="text-right text-bold">Total: </td>
+                        <td class="text-right">{{$escuelas->sum('egresados')}}</td>
+                    </tr>
                     </tbody>
                 </table>
             </div>
