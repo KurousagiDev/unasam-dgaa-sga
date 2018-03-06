@@ -53,7 +53,7 @@
                         </tr>
                     @endforeach
                     <tr>
-                        <td colspan="2" class="text-right text-bold">Total: </td>
+                        <td class="text-right text-bold">Total: </td>
                         <td class="text-right">{{$escuelas->sum('egresados')}}</td>
                     </tr>
                     </tbody>
