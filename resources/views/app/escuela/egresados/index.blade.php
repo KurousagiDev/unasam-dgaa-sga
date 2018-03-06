@@ -1,6 +1,6 @@
 @extends('print.layout')
 
-@section('title', 'Lista de alumnos egresados por programa de estudio - ' . $semestre)
+@section('title', 'Lista de alumnos egresados por '. ($por_facultad?'facultad':'programa de estudio'). ' - ' . $semestre)
 
 @section('content')
     <div class="container">
@@ -17,7 +17,7 @@
         <hr>
         <div class="row">
             <div class="col-xs-10">
-                <h2>Lista de estudiantes egresados por programa de estudio</h2>
+                <h2>Lista de estudiantes egresados por {{$por_facultad?'facultad':'programa de estudio'}}</h2>
             </div>
             <div class="col-xs-2 pull-right">
                 <div class="text-right">
@@ -41,7 +41,7 @@
                        style="font-size: 12px">
                     <thead>
                     <tr>
-                        <th>Programa de estudio</th>
+                        <th>{{$por_facultad?'Facultad':'Programa de estudio'}}</th>
                         <th>N° egresados</th>
                     </tr>
                     </thead>
@@ -53,7 +53,7 @@
                         </tr>
                     @endforeach
                     <tr>
-                        <td class="text-right text-bold">Total: </td>
+                        <td class="text-right text-bold">Total:</td>
                         <td class="text-right">{{$escuelas->sum('egresados')}}</td>
                     </tr>
                     </tbody>

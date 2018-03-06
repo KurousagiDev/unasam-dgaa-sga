@@ -22,10 +22,15 @@ class EgresadosController extends Controller
     public function index()
     {
         $semestre = $this->inicializarSemestre(request());
-        $escuelas = collect(DB::connection('sqlsrv')->select('EXEC kw_escuela_alumnos_egresados_general ?', [$semestre]));
+        $por_facultad = request()->has('facultad') ? true : false;
+        if ($por_facultad) {
+            $escuelas = collect(DB::connection('sqlsrv')->select('EXEC kw_facultad_alumnos_egresados_general ?', [$semestre]));
+        } else {
+            $escuelas = collect(DB::connection('sqlsrv')->select('EXEC kw_escuela_alumnos_egresados_general ?', [$semestre]));
+        }
 
 
-        return PDF::loadView('app.escuela.egresados.index', compact('escuelas', 'semestre', 'egresados'))->stream('Lista de alumnos egresados por programa de estudio ' . $semestre . '.pdf');
+        return PDF::loadView('app.escuela.egresados.index', compact('escuelas', 'semestre', 'por_facultad'))->stream('Lista de alumnos egresados por ' . ($por_facultad ? 'facultad' : 'programa de estudio') . ' - ' . $semestre . '.pdf');
 
     }
 
