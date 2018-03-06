@@ -21,3 +21,6 @@ Route::group(['middleware' => ['administrador'], 'prefix' => 'minedu'], function
     Route::resource('matriculados', 'Web\Misc\MineduMatriculadosController@matriculados');
 });
 
+
+
+

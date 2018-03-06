@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Escuela;
 use App\Silabo;
+use App\Traits\AsignaVariables;
 use PDF;
 use App\Http\Requests\EscuelaRequest as Request;
 
@@ -11,6 +12,8 @@ use App\Http\Requests;
 
 class EscuelaController extends Controller
 {
+    use AsignaVariables;
+
     /**
      * Display a listing of the resource.
      *
@@ -19,8 +22,9 @@ class EscuelaController extends Controller
     public function index()
     {
         $escuelas = Escuela::where('activo', '1')->get();
-        $semestre = request()->has('semestre') ? request()->get('semestre') : config('settings')->semestre;
-        return PDF::loadView('pages.escuela.index', compact('escuelas', 'semestre'))->stream('Lista de alumnos por escuela.pdf');
+        $semestre = $this->inicializarSemestre(request());
+
+        return PDF::loadView('pages.escuela.index', compact('escuelas', 'semestre', 'egresados'))->stream('Lista de alumnos por escuela.pdf');
 
     }
 
@@ -61,7 +65,7 @@ class EscuelaController extends Controller
         $escuela->matriculas = $escuela->rendimientos()->where('semestre', $semestre)->count();
         $escuela->encuestas = $escuela->rendimientos()->where('semestre', $semestre)->where('encuesta', true)->count();
         $escuela->pocentaje_encuestas = $escuela->matriculas ? round($escuela->encuestas * 100 / $escuela->matriculas, 2) : 0;
-        $cursos= $escuela->cursos()->programados($semestre)->count();
+        $cursos = $escuela->cursos()->programados($semestre)->count();
         $escuela->numero_silabos = $escuela->silabos()->where('semestre', $semestre)->count();
         $escuela->cursos = $cursos;
         $escuela->porcentaje_silabos = $cursos ? round($escuela->numero_silabos * 100 / $cursos, 2) : 0;

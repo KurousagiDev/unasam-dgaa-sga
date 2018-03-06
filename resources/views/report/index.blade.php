@@ -13,11 +13,15 @@
                 <hr>
 
                 <div class="list-group">
-                    <a target="_blank" :href="'/escuela?semestre='+semestre" class="list-group-item list-item-sm">Alumnos
+                    <a target="_blank" :href="'/escuela?semestre='+semestre" class="list-group-item list-item-sm">Estudiantes matriculados
                         por programa de estudio</a>
-
-                    <a target="_blank" class="list-group-item list-item-sm" :href="'/facultad?semestre='+semestre">Alumnos
+                    <a target="_blank" class="list-group-item list-item-sm" :href="'/facultad?semestre='+semestre">Estudiantes matriculados
                         por facultad</a>
+                    <a target="_blank" :href="'/escuela?semestre='+semestre+'&egresados=1'" class="list-group-item list-item-sm">Estudiantes egresados
+                        por programa de estudio</a>
+                    <a target="_blank" class="list-group-item list-item-sm" :href="'/facultad?semestre='+semestre+'&egresados=1'">Estudiantes egresados
+                        por facultad</a>
+
                     <a class="list-group-item list-item-sm" href="#" v-on:click="mostrarMision()"
                        :class="{'active' : mostrar_mision}">Misión OGE</a>
                     <a class="list-group-item list-item-sm" v-on:click="mostrarEscuelas()"

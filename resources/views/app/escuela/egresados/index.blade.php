@@ -1,0 +1,62 @@
+@extends('print.layout')
+
+@section('title', 'Lista de alumnos egresados por programa de estudio - ' . $semestre)
+
+@section('content')
+    <div class="container">
+        <div class="row">
+            <div class="col-xs-12">
+                <img src="{{ public_path() .'/images/logo_frase_md.png'}}"
+                     style="float: left;"
+                     width="350px" height="90px" alt="Unasam">
+                <h4 class="text-center pull-right">Vicerrectorado académico <br>
+                    <small> Oficina General de Estudios</small>
+                </h4>
+            </div>
+        </div>
+        <hr>
+        <div class="row">
+            <div class="col-xs-10">
+                <h2>Lista de alumnos egresados por programa de estudio</h2>
+            </div>
+            <div class="col-xs-2 pull-right">
+                <div class="text-right">
+                    {{Carbon::now()}}
+                    <br>
+                    {{user()?user()->getId():'Invitado'}}
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-xs-8">
+                <h3>Semestre
+                    <small>{{$semestre}}</small>
+                </h3>
+            </div>
+        </div>
+        <hr>
+        <div class="row">
+            <div class="table-responsive">
+                <table class="table table-bordered table-hover table-condensed" id="table_data"
+                       style="font-size: 12px">
+                    <thead>
+                    <tr>
+                        <th>Programa de estudio</th>
+                        <th>Grado académico</th>
+                        <th>N° matriculados</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    @foreach($escuelas as $escuela)
+                        <tr>
+                            <td>{{$escuela->escuela}}</td>
+                            <td>Bachiller</td>
+                            <td>{{$escuela->egresados}}</td>
+                        </tr>
+                    @endforeach
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+@endsection
