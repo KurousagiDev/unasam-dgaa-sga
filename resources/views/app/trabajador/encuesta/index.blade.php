@@ -48,7 +48,7 @@
                                     <td class="text-center">{{$curso->numerocreditos}}</td>
                                     <td class="text-center">{{$curso->totalmatriculados}}</td>
                                     <td class="text-center">{{$curso->totalalumnosencuesta}}</td>
-                                    <td class="text-center">{{$curso->promedio}}</td>
+                                    <td class="text-center">{{round($curso->promedio,2)}}</td>
                                     <td class="text-center">{{$curso->descripcion}}</td>
                                     <td class="text-center">
                                         <form action="" method="POST" style="display: inline">
@@ -83,7 +83,7 @@
                                 El docente {{utf8_encode($trabajador->NombreCompleto)}} obtuvo en el
                                 semestre {{$semestre->Semestre}} el calificativo promedio
                                 de <b>{{round($cursos->sum('ponderacion')/$cursos->sum('totalalumnosencuesta'),2)}}</b>,
-                                o cual
+                                lo cual
                                 indica un
                                 resultado de <b>{{$calificacion}}</b> según especificado a continuación.
                             </h4>
