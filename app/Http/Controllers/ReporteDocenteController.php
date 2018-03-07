@@ -35,13 +35,42 @@ class ReporteDocenteController extends Controller
 
     public function encuestaIndex(Trabajador $trabajador, Semestre $semestre)
     {
-            $cursos = DB::connection('sqlsrv')->select('spIT_CAEncuestaReporte ?,?,?,?,?,?,?,?,?,?,?,?,?', [
-                $semestre->Semestre, '01', '20', '', '', '', $trabajador->Trabajador, '', '', '', '', 'A', 'Y'
+        $cursos = DB::connection('sqlsrv')->select('spIT_CAEncuestaReporte ?,?,?,?,?,?,?,?,?,?,?,?,?', [
+            $semestre->Semestre, '01', '20', '', '', '', $trabajador->Trabajador, '', '', '', '', 'A', 'Y'
         ]);
-        array_map(function($curso){
-            return $curso->nombrecurso = utf8_encode($curso->nombrecurso);
+        array_map(function ($curso) {
+            $curso->nombrecurso = utf8_encode($curso->nombrecurso);
+            $curso->ponderacion = $curso->totalalumnosencuesta * $curso->promedio;
+            return $curso;
         }, $cursos);
-        return view('pages.trabajador.encuesta.index', compact('cursos', 'semestre', 'trabajador'));
+        $cursos = collect($cursos);
+
+        $resultado = round($cursos->sum('ponderacion') / $cursos->sum('totalalumnosencuesta'), 2);
+
+        switch ($resultado) {
+            case $resultado >= 0 && $resultado < 25:
+                $calificacion = 'Muy malo';
+                break;
+            case $resultado >= 25 && $resultado < 50:
+                $calificacion = 'Malo';
+                break;
+            case $resultado >= 50 && $resultado < 65:
+                $calificacion = 'Regular';
+                break;
+            case $resultado >= 65 && $resultado < 80:
+                $calificacion = 'Bueno';
+                break;
+            case $resultado >= 80 && $resultado < 90:
+                $calificacion = 'Muy bueno';
+                break;
+            case $resultado >= 90 && $resultado < 101:
+                $calificacion = 'Sobresaliente';
+                break;
+            default:
+                $calificacion = 'No calculado';
+                break;
+        }
+        return view('app.trabajador.encuesta.index', compact('cursos', 'semestre', 'trabajador', 'calificacion'));
     }
 
     public function encuestaShow(Trabajador $trabajador, Request $request)
@@ -56,9 +85,51 @@ class ReporteDocenteController extends Controller
         $datos_curso = Curso::where('Curso', $curso->curso)->where('Curricula', $curso->curricula)->where('Escuela', $curso->escuela)->firstOrFail();
 
         if ($request->has('pdf')) {
-            return PDF::loadView('pages.trabajador.encuesta.print', compact('resultados', 'curso', 'trabajador', 'datos_curso'))
+            return PDF::loadView('app.trabajador.encuesta.print', compact('resultados', 'curso', 'trabajador', 'datos_curso'))
                 ->stream('Resultados encuesta - ' . $curso->semestre . ' - ' . $datos_curso->Nombre . '.pdf');
         }
-        return view('pages.trabajador.encuesta.show', compact('resultados', 'curso', 'trabajador', 'datos_curso'));
+        return view('app.trabajador.encuesta.show', compact('resultados', 'curso', 'trabajador', 'datos_curso'));
+    }
+
+    public function encuestaPrint(Trabajador $trabajador, Semestre $semestre)
+    {
+        $cursos = DB::connection('sqlsrv')->select('spIT_CAEncuestaReporte ?,?,?,?,?,?,?,?,?,?,?,?,?', [
+            $semestre->Semestre, '01', '20', '', '', '', $trabajador->Trabajador, '', '', '', '', 'A', 'Y'
+        ]);
+        array_map(function ($curso) {
+            $curso->nombrecurso = utf8_encode($curso->nombrecurso);
+            $curso->ponderacion = $curso->totalalumnosencuesta * $curso->promedio;
+            return $curso;
+        }, $cursos);
+        $cursos = collect($cursos);
+
+        $resultado = round($cursos->sum('ponderacion') / $cursos->sum('totalalumnosencuesta'), 2);
+
+        switch ($resultado) {
+            case $resultado >= 0 && $resultado < 25:
+                $calificacion = 'Muy malo';
+                break;
+            case $resultado >= 25 && $resultado < 50:
+                $calificacion = 'Malo';
+                break;
+            case $resultado >= 50 && $resultado < 65:
+                $calificacion = 'Regular';
+                break;
+            case $resultado >= 65 && $resultado < 80:
+                $calificacion = 'Bueno';
+                break;
+            case $resultado >= 80 && $resultado < 90:
+                $calificacion = 'Muy bueno';
+                break;
+            case $resultado >= 90 && $resultado < 101:
+                $calificacion = 'Sobresaliente';
+                break;
+            default:
+                $calificacion = 'No calculado';
+                break;
+        }
+
+        return PDF::loadView('app.trabajador.encuesta.index_print', compact('cursos', 'semestre', 'trabajador', 'calificacion'))
+            ->stream('Resultados encuesta - ' . $semestre->Semestre . ' - ' . $trabajador->NombreCompleto . '.pdf');
     }
 }
