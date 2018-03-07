@@ -13,7 +13,8 @@
             <div class="panel-body">
                 <div class="row">
                     <div class="col-md-3">
-                        <a href="" class="btn btn-rounded btn-bordered-primary btn-hover-primary">
+                        <a href="{{route('trabajador.encuesta.print', [$trabajador->Trabajador, $semestre->Semestre])}}"
+                           class="btn btn-rounded btn-bordered-primary btn-hover-primary">
                             <i class="fa fa-print"></i> Imprimir
                         </a>
                     </div>
@@ -75,17 +76,20 @@
 
                 </div>
                 <hr>
-                <div class="row">
-                    <div class="col-md-12">
-                        <h4 class="text-justify">
-                            El docente {{utf8_encode($trabajador->NombreCompleto)}} obtuvo en el
-                            semestre {{$semestre->Semestre}} el calificativo promedio
-                            de <b>{{round($cursos->sum('ponderacion')/$cursos->sum('totalalumnosencuesta'),2)}}</b>, o cual
-                            indica un
-                            resultado de <b>{{$calificacion}}</b> según especificado a continuación.
-                        </h4>
+                @if($cursos->sum('totalalumnosencuesta')>0)
+                    <div class="row">
+                        <div class="col-md-12">
+                            <h4 class="text-justify">
+                                El docente {{utf8_encode($trabajador->NombreCompleto)}} obtuvo en el
+                                semestre {{$semestre->Semestre}} el calificativo promedio
+                                de <b>{{round($cursos->sum('ponderacion')/$cursos->sum('totalalumnosencuesta'),2)}}</b>,
+                                o cual
+                                indica un
+                                resultado de <b>{{$calificacion}}</b> según especificado a continuación.
+                            </h4>
+                        </div>
                     </div>
-                </div>
+                @endif
             </div>
         </div>
     </div>
