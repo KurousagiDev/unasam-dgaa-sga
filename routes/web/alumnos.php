@@ -61,7 +61,7 @@ Route::group(['middleware' => ['web', 'auth:admin,alumno', 'encuesta']], functio
     Route::resource('alumno.prematricula', 'PreMatriculaController');
 
 
-    Route::resource('sondeo', 'Web\Misc\SondeoController');
+    //Route::resource('sondeo', 'Web\Misc\SondeoController');
     Route::resource('pregunta', 'Web\Misc\PreguntaController');
     Route::resource('respuesta', 'Web\Alumno\RespuestaController');
     /**
