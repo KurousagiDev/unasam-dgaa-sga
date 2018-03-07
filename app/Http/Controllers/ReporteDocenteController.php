@@ -45,8 +45,10 @@ class ReporteDocenteController extends Controller
         }, $cursos);
         $cursos = collect($cursos);
 
-        $resultado = round($cursos->sum('ponderacion') / $cursos->sum('totalalumnosencuesta'), 2);
-
+        $resultado = 0;
+        if ($cursos->sum('totalalumnosencuesta') > 0) {
+            $resultado = round($cursos->sum('ponderacion') / $cursos->sum('totalalumnosencuesta'), 2);
+        }
         switch ($resultado) {
             case $resultado >= 0 && $resultado < 25:
                 $calificacion = 'Muy malo';

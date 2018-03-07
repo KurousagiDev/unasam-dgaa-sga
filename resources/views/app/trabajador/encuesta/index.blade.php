@@ -14,7 +14,7 @@
                 <div class="row">
                     <div class="col-md-3">
                         <a href="{{route('trabajador.encuesta.print', [$trabajador->Trabajador, $semestre->Semestre])}}"
-                           class="btn btn-rounded btn-bordered-primary btn-hover-primary">
+                           class="btn btn-rounded btn-bordered-primary btn-hover-primary" target="_blank">
                             <i class="fa fa-print"></i> Imprimir
                         </a>
                     </div>
