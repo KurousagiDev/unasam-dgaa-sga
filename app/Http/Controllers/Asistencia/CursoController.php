@@ -62,14 +62,13 @@ class CursoController extends Controller
     public function edit($trabajador, Request $request)
     {
         $tipo_hora = $request->get('tipohora');
-        DB::connection('sqlsrv')->insert("exec asistencia.registro_asistencia ?,?", [$trabajador, $tipo_hora]);
-        $a = DB::connection('sqlsrv')->select("SELECT aa.id, aa.Alumno cod, a.NombreCompleto est, aa.estado status, cp.Trabajador
-FROM CursoProgramadoGrupo cp
-INNER JOIN asistencia.cronogramas c ON cp.CursoProgramadoGrupo=c.CursoProgramadoGrupo
-INNER JOIN asistencia.clases cl ON c.id=cl.cronograma_id
-INNER JOIN asistencia.asistencias aa ON aa.clase_id=cl.id
-INNER JOIN Alumno a ON aa.alumno=a.Alumno
-WHERE (GETDATE() BETWEEN cl.fechaini AND cl.fechafin) and cp.Trabajador='$trabajador'");
+        DB::connection('sqlsrv')->insert("exec asistencia.registro_asistencia ?,?,?", [$trabajador, $tipo_hora, '54981']);
+
+        if($tipo_hora==='P'){
+            $a = DB::connection('sqlsrv')->select("select aa.id, aa.Alumno cod, a.NombreCompleto est, aa.estado status, cp.Trabajador from CursoProgramadoGrupo cp inner join asistencia.cronogramas c on cp.CursoProgramadoGrupo=c.CursoProgramadoGrupo inner join asistencia.clases cl on c.id=cl.cronograma_id inner join asistencia.asistencias aa on aa.clase_id=cl.id inner join Alumno a on aa.alumno=a.Alumno where cl.id=54981");
+        }else{
+            $a = DB::connection('sqlsrv')->select("select aa.id, aa.Alumno cod, a.NombreCompleto est, aa.estado status, cp.Trabajador from CursoProgramado cp inner join asistencia.cronogramas c on cp.CursoProgramado=c.CursoProgramado inner join asistencia.clases cl on c.id=cl.cronograma_id inner join asistencia.asistencias aa on aa.clase_id=cl.id inner join Alumno a on aa.alumno=a.Alumno where cl.id=54981");
+        }
 
         return $a;
     }
