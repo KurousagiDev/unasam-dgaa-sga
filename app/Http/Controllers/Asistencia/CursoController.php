@@ -62,15 +62,22 @@ class CursoController extends Controller
     public function edit($trabajador, Request $request)
     {
         $tipo_hora = $request->get('tipohora');
-        DB::connection('sqlsrv')->insert("exec asistencia.registro_asistencia ?,?,?", [$trabajador, $tipo_hora, '54981']);
+        $curso_programado = $request->get('curso_programado');
 
-        if($tipo_hora==='P'){
-            $a = DB::connection('sqlsrv')->select("select aa.id, aa.Alumno cod, a.NombreCompleto est, aa.estado status, cp.Trabajador from CursoProgramadoGrupo cp inner join asistencia.cronogramas c on cp.CursoProgramadoGrupo=c.CursoProgramadoGrupo inner join asistencia.clases cl on c.id=cl.cronograma_id inner join asistencia.asistencias aa on aa.clase_id=cl.id inner join Alumno a on aa.alumno=a.Alumno where cl.id=54981");
-        }else{
-            $a = DB::connection('sqlsrv')->select("select aa.id, aa.Alumno cod, a.NombreCompleto est, aa.estado status, cp.Trabajador from CursoProgramado cp inner join asistencia.cronogramas c on cp.CursoProgramado=c.CursoProgramado inner join asistencia.clases cl on c.id=cl.cronograma_id inner join asistencia.asistencias aa on aa.clase_id=cl.id inner join Alumno a on aa.alumno=a.Alumno where cl.id=54981");
+        DB::connection('sqlsrv')->insert("exec asistencia.registro_asistencia ?,?,?", [$trabajador, $tipo_hora, $curso_programado]);
+
+
+        if ($tipo_hora === 'P') {
+            $a = DB::connection('sqlsrv')->select("select aa.id, aa.Alumno cod, a.NombreCompleto est, aa.estado, cp.Trabajador from CursoProgramadoGrupo cp inner join asistencia.cronogramas c on cp.CursoProgramadoGrupo=c.CursoProgramadoGrupo inner join asistencia.clases cl on c.id=cl.cronograma_id inner join asistencia.asistencias aa on aa.clase_id=cl.id inner join Alumno a on aa.alumno=a.Alumno where cl.id = ?", [$curso_programado]);
+        } else {
+            $a = DB::connection('sqlsrv')->select("select aa.id, aa.Alumno cod, a.NombreCompleto est, aa.estado, cp.Trabajador from CursoProgramado cp inner join asistencia.cronogramas c on cp.CursoProgramado=c.CursoProgramado inner join asistencia.clases cl on c.id=cl.cronograma_id inner join asistencia.asistencias aa on aa.clase_id=cl.id inner join Alumno a on aa.alumno=a.Alumno where cl.id = ?", [$curso_programado]);
         }
 
-        return $a;
+        $a = collect($a);
+        $a->map(function($alumno){
+            return $alumno->estado = $alumno->estado == 1?true:false;
+        });
+        return ['alumnos' => $a];
     }
 
     /**

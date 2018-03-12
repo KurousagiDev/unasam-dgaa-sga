@@ -23,6 +23,7 @@
                             <form method="GET" role="form"
                                   action="{{route('asistencia.trabajador.edit', [$docente->Trabajador])}}">
                                 <input type="hidden" name="hora" value="@{{c.TipoHora}}">
+                                <input type="hidden" name="clase_id" value="@{{c.clase_id}}">
                                 <button class="btn  btn-lg btn-default btn-hover-warning">Asistencia</button>
                             </form>
                         </div>

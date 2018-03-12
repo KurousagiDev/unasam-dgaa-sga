@@ -61,7 +61,8 @@ class TrabajadorController extends Controller
     public function edit(Trabajador $trabajador, Request $request)
     {
         $tipo_hora = $request->get('hora');
-        return view('asistencia.docente.curso.edit', compact('trabajador', 'tipo_hora'));
+        $clase_id = $request->get('clase_id');
+        return view('asistencia.docente.curso.edit', compact('trabajador', 'tipo_hora', 'clase_id'));
     }
 
     /**

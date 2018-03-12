@@ -82,5 +82,6 @@ Route::group(['middleware' => ['auth:admin,docente']], function () {
 Route::group(['prefix' => 'asistencia', 'middleware' => ['auth:admin,docente']], function () {
     Route::resource('trabajador', 'Asistencia\TrabajadorController');
     Route::resource('curso', 'Asistencia\CursoController');
+    Route::resource('asistencia', 'Asistencia\AsistenciaController');
 });
 
