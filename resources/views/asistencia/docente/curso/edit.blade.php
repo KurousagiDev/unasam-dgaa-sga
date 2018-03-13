@@ -2,7 +2,7 @@
 
 @section('content')
     <div class="row" id="app">
-        <div class="col-md-6">
+        <div class="col-md-6" v-if="alumnos.length <= 0">
             <div class="panel">
                 <div class="panel-heading">
                     <h3 class="panel-title">Registrar Tema de Sesión de Clases</h3>
@@ -31,33 +31,35 @@
         </div>
         <!--Sort & Format Column-->
         <!--===================================================-->
-        <div ng-show="list" class="col-md-6">
+        <div v-if="alumnos.length > 0" class="col-md-6">
             <div class="panel">
                 <div class="panel-heading">
                     <h3 class="panel-title">ASISTENCIA</h3>
                 </div>
-                <div class="panel-body">Buscar: <input type="text" ng-model="filtro"></div>
+                <div class="panel-body">Buscar: <input type="text"></div>
                 <div class="panel-body table-responsive">
-                    <table class="table table-condensed table-striped">
+                    <table class="table table-condensed table-striped" style="font-size: 11px">
                         <thead>
                         <tr>
+                            <th></th>
                             <th>CODIGO</th>
                             <th>ESTUDIANTE</th>
-                            <th>ASISTIO</th>
+                            <th>ASISTIÓ</th>
                         </tr>
                         </thead>
                         <tbody>
-                        <tr v-for='a in alumnos'>
+                        <tr v-for='(index, a) in alumnos'>
+                            <td>@{{ index + 1 }}</td>
                             <td>@{{a.cod}}</td>
                             <td>@{{a.est}}</td>
                             <td>
                                 <button data-original-title="Asistió" data-toggle="tooltip"
-                                        class="add-tooltip btn btn-info btn-icon btn-circle btn-sm"
+                                        class="add-tooltip btn btn-info btn-icon btn-circle btn-xs"
                                         v-on:click="cambiarAsistencia(a)"
                                         v-if="a.estado">
                                     <i class="pli-checked-user icon-lg"></i></button>
                                 <button data-original-title="No Asistió" data-toggle="tooltip"
-                                        class="add-tooltip btn btn-danger btn-icon btn-circle btn-sm"
+                                        class="add-tooltip btn btn-danger btn-icon btn-circle btn-xs"
                                         v-on:click="cambiarAsistencia(a)"
                                         v-else>
                                     <i class="pli-remove-user icon-lg"></i></button>
