@@ -55,12 +55,12 @@
                                         class="add-tooltip btn btn-info btn-icon btn-circle btn-sm"
                                         v-on:click="cambiarAsistencia(a)"
                                         v-if="a.estado">
-                                    <i class="ti-check icon-lg"></i></button>
+                                    <i class="pli-checked-user icon-lg"></i></button>
                                 <button data-original-title="No Asistió" data-toggle="tooltip"
                                         class="add-tooltip btn btn-danger btn-icon btn-circle btn-sm"
                                         v-on:click="cambiarAsistencia(a)"
                                         v-else>
-                                    <i class="ti-close icon-lg"></i></button>
+                                    <i class="pli-remove-user icon-lg"></i></button>
                             </td>
                         </tr>
                         </tbody>
