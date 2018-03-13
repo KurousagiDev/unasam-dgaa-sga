@@ -45,10 +45,10 @@ class HomeController extends Controller
                 return redirect(route('evaluaciones.progreso.create', ['evaluacion' => '1']));
             }
             */
-            if (Encuesta::where('user', user()->getId())->get()->isEmpty()) {
+          //  if (Encuesta::where('user', user()->getId())->get()->isEmpty()) {
 
                 return redirect(route('trabajador.show', user()));
-            }
+          //  }
         }
 
         if (guard() == 'admin') {
