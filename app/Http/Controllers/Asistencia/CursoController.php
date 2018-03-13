@@ -51,7 +51,7 @@ class CursoController extends Controller
     public function show($trabajador)
     {
         $cursos = Curso::where('Trabajador', $trabajador)->get();
-        $cursos->map(function($curso){
+        $cursos->map(function ($curso) {
             $curso->Escuela = utf8_encode($curso->Escuela);
             $curso->Nombre = utf8_encode($curso->Nombre);
 
@@ -81,8 +81,10 @@ class CursoController extends Controller
         }
 
         $a = collect($a);
-        $a->map(function($alumno){
-            return $alumno->estado = $alumno->estado == 1?true:false;
+        $a->map(function ($alumno) {
+            $alumno->est = utf8_encode($alumno->est);
+            $alumno->estado = $alumno->estado == 1 ? true : false;
+            return $alumno;
         });
         return ['alumnos' => $a];
     }
