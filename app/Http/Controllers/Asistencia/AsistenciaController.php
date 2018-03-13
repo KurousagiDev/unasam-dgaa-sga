@@ -71,8 +71,6 @@ class AsistenciaController extends Controller
     public function update(Request $request, Asistencia $asistencia)
     {
         $asistencia->update($request->all());
-
-
     }
 
     /**

@@ -50,7 +50,14 @@ class CursoController extends Controller
      */
     public function show($trabajador)
     {
-        return Curso::where('Trabajador', $trabajador)->get();
+        $cursos = Curso::where('Trabajador', $trabajador)->get();
+        $cursos->map(function($curso){
+            $curso->Escuela = utf8_encode($curso->Escuela);
+            $curso->Nombre = utf8_encode($curso->Nombre);
+
+            return $curso;
+        });
+        return $cursos;
     }
 
     /**
