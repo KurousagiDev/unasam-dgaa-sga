@@ -106,6 +106,11 @@
     </a>
 </li>
 <li class="list-divider"></li>
+<li class="list-header">Asistencia</li>
+@include('layout.sidebar._sidebar_item', ['id' => 'docente_asistencia', 'url' => route('asistencia.trabajador.show', user()->Trabajador),
+'icon' => 'ti-checkbox-alt', 'text' => 'Control de asistencia', 'is_title' => true])
+
+<li class="list-divider"></li>
 <li class="list-header">Evaluaciones</li>
 
 <li>
