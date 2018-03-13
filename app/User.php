@@ -153,7 +153,7 @@ class User extends Authenticatable
      */
     public function esConsultas()
     {
-        return $this->username == 'URCA' ? false : $this->roles->contains('codigo', 'consultas');
+        return $this->username == 'URCA' || $this->username == 'JOGE' ? false : $this->roles->contains('codigo', 'consultas');
     }
 
     /**
