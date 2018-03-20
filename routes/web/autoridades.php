@@ -68,6 +68,7 @@ Route::group(['prefix' => 'supervision', 'middleware' => ['web', 'director_escue
 
 Route::group(['middleware' => ['web', 'auth:admin,alumno']], function () {
     Route::resource('escuela.horario', 'Web\Escuela\HorarioController');
+    Route::resource('escuela.validacion_horario', 'Web\Escuela\ValidacionHorarioController');
 });
 
 

@@ -57,15 +57,14 @@ class HorarioController extends Controller
                 'ciclo' => $ciclo,
             ]);
         }
-        //dd($ciclos);
-        //  return view('pages.horario.show', compact('semestre', 'secciones', 'horarios', 'escuela', 'ciclo'));
+       // return view('app.horario.show', compact('semestre', 'secciones', 'escuela', 'ciclos', 'curricula'));
         return PDF::loadView('app.horario.show', compact('semestre', 'secciones', 'escuela', 'ciclos', 'curricula'))
             ->setOption('footer-center', 'P-[page]')->stream('Horario - ' . $escuela->abreviatura . ' - ' . $ciclo . '.pdf');
     }
 
     public function index(Escuela $escuela)
     {
-        if(!user()->esDirectorEscuela() && !user()->administrador() && !user()->esCoordinadorNivelacion()){
+        if (!user()->esDirectorEscuela() && !user()->administrador() && !user()->esCoordinadorNivelacion()) {
             abort(403);
         }
         $ciclos = Ciclo::whereBetween('Valor', [1, 12])->orderBy('Valor')->get();
@@ -104,7 +103,7 @@ class HorarioController extends Controller
 
     public function store(Escuela $escuela, Request $request)
     {
-        if(!user()->esDirectorEscuela() && !user()->administrador() && !user()->esCoordinadorNivelacion()){
+        if (!user()->esDirectorEscuela() && !user()->administrador() && !user()->esCoordinadorNivelacion()) {
             abort(403);
         }
 

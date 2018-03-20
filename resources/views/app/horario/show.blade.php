@@ -48,6 +48,7 @@
                     </div>
                 </div>
                 <div class="row" style="page-break-after: always">
+
                     <table class="table table-bordered table-condensed" style="border-color: #7f7f7f">
                         <thead>
                         <tr>
@@ -77,7 +78,12 @@
                         </tbody>
                     </table>
                     <br>
-                    <table class="table table-bordered table-condensed" style="border-color: #7f7f7f">
+                    @if(!$escuela->horario->validado)
+                        <div style="position: absolute; padding-left: 20px" class="rotate">
+                            <h1 class="text-danger" style="font-size: 150px; opacity: 0.5">Horario <br>no validado</h1>
+                        </div>
+                    @endif
+                    <table class="table table-bordered table-condensed" style="border-color: #7f7f7f; page-break-inside: avoid">
                         <thead>
                         <tr>
                             <th class="text-center" style="border-color: #7f7f7f">Hora</th>
@@ -124,5 +130,25 @@
         td {
             border-color: #7f7f7f !important;
         }
+
+        .rotate {
+
+            /* Safari */
+            -webkit-transform: rotate(-30deg);
+
+            /* Firefox */
+            -moz-transform: rotate(-30deg);
+
+            /* IE */
+            -ms-transform: rotate(-30deg);
+
+            /* Opera */
+            -o-transform: rotate(-30deg);
+
+            /* Internet Explorer */
+            filter: progid:DXImageTransform.Microsoft.BasicImage(rotation=3);
+
+        }
+
     </style>
 @endsection

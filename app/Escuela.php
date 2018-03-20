@@ -3,8 +3,10 @@
 namespace App;
 
 use App\Models\Alumno\Dni;
+use App\Models\Sga\Horario;
 use DB;
 use Illuminate\Database\Eloquent\Model;
+
 
 class Escuela extends Model
 {
@@ -38,7 +40,7 @@ class Escuela extends Model
         return $this->hasMany(Rendimiento::class, 'Escuela', 'escuela_id');
     }
 
-    public function silabos ()
+    public function silabos()
     {
         return $this->hasMany(Silabo::class);
     }
@@ -56,6 +58,27 @@ class Escuela extends Model
     public function dnis()
     {
         return $this->hasMany(Dni::class);
+    }
+
+    public function horarios()
+    {
+        return $this->hasMany(Horario::class);
+    }
+
+    public function horario($semestre = null)
+    {
+        $semestre = $semestre ? $semestre : config('settings.semestre');
+        $horario = $this->horarios()->where('semestre', $semestre)->first();
+
+        if (!$horario) {
+            $this->horarios()->create([
+                'semestre' => $semestre,
+                'validado' => false
+            ]);
+        }
+
+        return $this->horario = $horario;
+
     }
 
     /**

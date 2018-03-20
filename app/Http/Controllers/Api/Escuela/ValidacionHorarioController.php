@@ -1,0 +1,103 @@
+<?php
+
+namespace App\Http\Controllers\Api\Escuela;
+
+use App\Escuela;
+use App\Models\Sga\Horario;
+use DB;
+use Illuminate\Http\Request;
+
+use App\Http\Requests;
+use App\Http\Controllers\Controller;
+
+class ValidacionHorarioController extends Controller
+{
+    /**
+     * Display a listing of the resource.
+     *
+     * @return \Illuminate\Http\Response
+     */
+    public function index()
+    {
+        //
+    }
+
+    /**
+     * Show the form for creating a new resource.
+     *
+     * @return \Illuminate\Http\Response
+     */
+    public function create()
+    {
+        //
+    }
+
+    /**
+     * Store a newly created resource in storage.
+     *
+     * @param  \Illuminate\Http\Request $request
+     * @return \Illuminate\Http\Response
+     */
+    public function store(Request $request)
+    {
+        //
+    }
+
+    /**
+     * Display the specified resource.
+     *
+     * @param  int $id
+     * @return \Illuminate\Http\Response
+     */
+    public function show($id)
+    {
+        //
+    }
+
+    /**
+     * Show the form for editing the specified resource.
+     *
+     * @param Escuela $escuela
+     * @param $horario
+     * @return \Illuminate\Http\Response
+     * @internal param int $id
+     */
+    public function edit(Escuela $escuela, $horario)
+    {
+        $horario = Horario::findOrFail($horario);
+
+        $cruces_por_curso = collect(DB::connection('sqlsrv')->select('EXEC sga.kw_escuela_cruces_horario_curso ?,?', [$escuela->escuela_id, $horario->semestre]));
+        $cruces_por_curso->map(function ($cruce) {
+            $cruce->curso = utf8_encode($cruce->curso);
+            $cruce->porcentaje_cruces = round(($cruce->cruces * 100 / $cruce->alumnos), 2);
+            $cruce->cruces = (int)$cruce->cruces;
+            return $cruce;
+        });
+
+        return $cruces_por_curso;
+
+    }
+
+    /**
+     * Update the specified resource in storage.
+     *
+     * @param  \Illuminate\Http\Request $request
+     * @param  int $id
+     * @return \Illuminate\Http\Response
+     */
+    public function update(Request $request, $id)
+    {
+        //
+    }
+
+    /**
+     * Remove the specified resource from storage.
+     *
+     * @param  int $id
+     * @return \Illuminate\Http\Response
+     */
+    public function destroy($id)
+    {
+        //
+    }
+}
