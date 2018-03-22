@@ -16,7 +16,7 @@
     <div class="session-wrapper">
         <div class="session-carousel slide" data-ride="carousel" data-interval="3000">
             <div class="carousel-inner" role="listbox">
-                <div class="item active" style="background-image:url(/images/bg/bg-comunicado-matricula-2018-0.png);
+                <div class="item active" style="background-image:url(/images/bg/bg-comunicado-notas-2018-0.jpg);
                 background-size:cover;background-repeat: no-repeat;background-position: 50% 50%;">
                 </div>
                <div class="item" style="background-image:url(/images/bg/bg-seminario.png);background-size:cover;background-repeat: no-repeat;background-position: 50% 50%;">
