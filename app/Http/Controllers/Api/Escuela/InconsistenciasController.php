@@ -5,7 +5,8 @@ namespace App\Http\Controllers\Api\Escuela;
 use App\Escuela;
 use App\Traits\AsignaVariables;
 use DB;
-use Illuminate\Http\Request;
+use App\Http\Controllers\Api\Escuela\Inconsistencias\ObtenerInconsistencias;
+use App\Http\Requests\EscuelaRequest as Request;
 
 use App\Http\Requests;
 use App\Http\Controllers\Controller;
@@ -13,6 +14,12 @@ use App\Http\Controllers\Controller;
 class InconsistenciasController extends Controller
 {
     use AsignaVariables;
+
+
+    public function __construct()
+    {
+        $this->inconsistencias = new ObtenerInconsistencias();
+    }
 
     /**
      * Display a listing of the resource.
@@ -50,39 +57,29 @@ class InconsistenciasController extends Controller
      *
      * @param Escuela $escuela
      * @param $semestre
+     * @param Request $request
      * @return \Illuminate\Http\Response
      * @internal param int $id
      */
     public function show(Escuela $escuela, $semestre, Request $request)
     {
         $seccion = $this->asignarVariable('seccion', '1', $request);
+        $sede = $this->inicializarSede($request);
+        $cantidad_minima_estudiantes = 30;
 
+        list ($horarios_ciclos_pares, $horarios_ciclos_impares) = $this->inconsistencias->horariosPorTurno($escuela->escuela_id, $semestre, $seccion);
 
-        $this->obtenerInconsistenciasTurno();
-
-        $horarios_par_impar = collect(DB::connection('sqlsrv')
-            ->select('EXEC sga.kw_inconsistencias_escuela_turno_par_impar ?,?,?', [$semestre, $escuela->escuela_id, $seccion]));
-
-        $horarios_par_impar->map(function ($horario) {
-            $horario->curso = utf8_encode($horario->curso);
-            $horario->docente = utf8_encode($horario->docente);
-            $horario->tipos = collect(explode(',', $horario->tipo_hora));
-            $horario->tipos->transform(function ($hora) {
-                return $hora = trim($hora) == 'T' ? 'Teoría' : 'Práctica';
-            });
-            $horario->tipos = implode(' y ', $horario->tipos->toArray());
-            return $horario;
+        $cursos_sobrepasan_cupos = collect(DB::connection('sqlsrv')
+            ->select('EXEC sga.kw_inconsistencias_escuela_limite_matriculados ?,?,?,?', [$sede, $semestre, $escuela->escuela_id, $cantidad_minima_estudiantes]));
+        $cursos_sobrepasan_cupos->map(function ($curso) {
+            $curso->departamento = utf8_encode($curso->departamento);
+            $curso->escuela = utf8_encode($curso->escuela);
+            $curso->curso = utf8_encode($curso->curso);
+            $curso->docente = utf8_encode($curso->docente);
+            return $curso;
         });
 
-        $horarios_ciclos_pares = $horarios_par_impar->filter(function ($horario) {
-            return $horario->valor % 2 == 0;
-        })->groupBy('valor');
-        $horarios_ciclos_impares = $horarios_par_impar->filter(function ($horario) {
-            return $horario->valor % 2 != 0;
-        })->groupBy('valor');
-
-
-        return compact('horarios_ciclos_pares', 'horarios_ciclos_impares');
+        return compact('horarios_ciclos_pares', 'horarios_ciclos_impares', 'cursos_sobrepasan_cupos');
     }
 
     /**

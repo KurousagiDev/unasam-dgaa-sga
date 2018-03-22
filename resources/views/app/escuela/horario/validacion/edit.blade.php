@@ -37,9 +37,9 @@
                                            value="{{route('api.escuela.inconsistencias.show',[$escuela, $horario->semestre])}}">
 
                                     <div class="row">
-                                    <div class="col-md-12">
-                                        @include('app.escuela.horario.validacion.edit.horarios_partes_impares')
-                                    </div>
+                                        <div class="col-md-12">
+                                            @include('app.escuela.horario.validacion.edit.horarios_partes_impares')
+                                        </div>
                                     </div>
                                     <hr>
                                     <div class="col-md-6">
@@ -48,7 +48,8 @@
 
                                             <h5>Directiva de implementación del semestre 2018-1, Art. 5.1 <b>C.</b></h5>
 
-                                            <p>Tener <b>cincuenta (50)</b> estudiantes matriculados como máximo en cada materia
+                                            <p>Tener <b>cincuenta (50)</b> estudiantes matriculados como máximo en cada
+                                                materia
                                                 para los ciclos que se ofertan durante el semestre 2018-1.
 
                                                 <span data-original-title="En caso de exceder esta
@@ -62,7 +63,7 @@
                                         </div>
                                         <div class="row">
                                             <table class="table table-condensed">
-
+                                                <thead></thead>
                                             </table>
                                         </div>
                                     </div>
@@ -72,7 +73,8 @@
 
                                             <h5>Directiva de implementación del semestre 2018-1, Art. 5.1 <b>C.</b></h5>
 
-                                            <p>Tener <b>cincuenta (50)</b> estudiantes matriculados como máximo en cada materia
+                                            <p>Tener <b>cincuenta (50)</b> estudiantes matriculados como máximo en cada
+                                                materia
                                                 para los ciclos que se ofertan durante el semestre 2018-1.
 
                                                 <span data-original-title="En caso de exceder esta
@@ -174,7 +176,8 @@
                 cruces_por_curso: [],
                 inconsistencias: {
                     horarios_ciclos_pares: [],
-                    horarios_ciclos_impares: []
+                    horarios_ciclos_impares: [],
+                    cursos_sobrepasan_cupos: []
                 },
                 ordenar_cruces_por: 'cruces'
             },
@@ -200,6 +203,7 @@
                     this.$http.get(ruta_inconsistencias).then(function (response) {
                         this.inconsistencias.horarios_ciclos_pares = response.data.horarios_ciclos_pares;
                         this.inconsistencias.horarios_ciclos_impares = response.data.horarios_ciclos_impares;
+                        this.inconsistencias.cursos_sobrepasan_cupos = response.data.cursos_sobrepasan_cupos;
                         Vue.nextTick(function () {
                             $('[data-toggle="tooltip"]').tooltip();
                         });
