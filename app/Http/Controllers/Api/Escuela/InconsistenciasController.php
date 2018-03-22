@@ -65,21 +65,15 @@ class InconsistenciasController extends Controller
     {
         $seccion = $this->asignarVariable('seccion', '1', $request);
         $sede = $this->inicializarSede($request);
-        $cantidad_minima_estudiantes = 30;
+        $cantidad_maxima_estudiantes = 43;
 
         list ($horarios_ciclos_pares, $horarios_ciclos_impares) = $this->inconsistencias->horariosPorTurno($escuela->escuela_id, $semestre, $seccion);
 
-        $cursos_sobrepasan_cupos = collect(DB::connection('sqlsrv')
-            ->select('EXEC sga.kw_inconsistencias_escuela_limite_matriculados ?,?,?,?', [$sede, $semestre, $escuela->escuela_id, $cantidad_minima_estudiantes]));
-        $cursos_sobrepasan_cupos->map(function ($curso) {
-            $curso->departamento = utf8_encode($curso->departamento);
-            $curso->escuela = utf8_encode($curso->escuela);
-            $curso->curso = utf8_encode($curso->curso);
-            $curso->docente = utf8_encode($curso->docente);
-            return $curso;
-        });
+        $cursos_sobrepasan_cupos = $this->inconsistencias->cursosPasanLimite($sede, $escuela->escuela_id, $semestre, $cantidad_maxima_estudiantes);
 
-        return compact('horarios_ciclos_pares', 'horarios_ciclos_impares', 'cursos_sobrepasan_cupos');
+        $cursos_sin_numero_minimo = $this->inconsistencias->cursosSinSuficientesAlumnos($sede, $escuela->escuela_id, $semestre);
+
+        return compact('horarios_ciclos_pares', 'horarios_ciclos_impares', 'cursos_sobrepasan_cupos', 'cursos_sin_numero_minimo');
     }
 
     /**

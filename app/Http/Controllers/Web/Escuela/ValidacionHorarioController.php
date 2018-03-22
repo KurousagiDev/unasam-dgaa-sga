@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Web\Escuela;
 
 use App\Escuela;
 use App\Models\Sga\Horario;
+use App\Traits\Utils;
 use Illuminate\Http\Request;
 use DB;
 
@@ -12,6 +13,8 @@ use App\Http\Controllers\Controller;
 
 class ValidacionHorarioController extends Controller
 {
+    use Utils;
+
     /**
      * Display a listing of the resource.
      *
@@ -68,9 +71,33 @@ class ValidacionHorarioController extends Controller
     public function edit(Escuela $escuela, $horario)
     {
         $horario = Horario::findOrFail($horario);
+        $minimos_por_ciclo = $escuela->minimo_alumnos_por_ciclo()->where('semestre', $horario->semestre)->orderBy('ciclo_minimo', 'asc')->get();
 
+        $minimos_por_ciclo->transform(function ($minimo) {
+            $minimo->ciclo_minimo_romano = $this->numberToRomanRepresentation($minimo->ciclo_minimo);
+            $minimo->ciclo_maximo_romano = $this->numberToRomanRepresentation($minimo->ciclo_maximo);
+            return $minimo;
+        });
 
-        return view('app.escuela.horario.validacion.edit', compact('escuela', 'horario'));
+        $texto_minimos = '';
+        foreach ($minimos_por_ciclo as $minimo) {
+            $rango = 'Desde ' . $minimo->ciclo_minimo_romano . ' ciclo hasta ' .
+                $minimo->ciclo_maximo_romano . ' ciclo: <br>';
+
+            if ($minimo->ciclo_minimo == $minimo->ciclo_maximo) {
+                $rango = 'En ' . $minimo->ciclo_maximo_romano . ' ciclo: <br>';
+            }
+
+            $numero_minimo = $minimo->alumnos_requeridos . ' (' . $minimo->alumnos_requeridos_minimos . ') alumnos.';
+            if ($minimo->alumnos_requeridos == $minimo->alumnos_requeridos_minimos) {
+                $numero_minimo = $minimo->alumnos_requeridos . ' alumnos.';
+            }
+
+            $bloque = '<span style=\'white-space: nowrap\'>' . $rango . $numero_minimo . '</span><br>';
+            $texto_minimos = $texto_minimos . $bloque;
+        }
+
+        return view('app.escuela.horario.validacion.edit', compact('escuela', 'horario', 'texto_minimos'));
 
     }
 

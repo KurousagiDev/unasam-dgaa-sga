@@ -77,7 +77,7 @@
                     Sección: <b>@{{cruce.seccion}}</b>
                     <span style="float: right !important;">
                         Se eliminarán <b>@{{ cruce.cruces }}
-                            matrícula(s), </b> quedan <b>@{{ cruce.alumnos - cruce.cruces }}alumno(s).</b>
+                            matrícula(s), </b> quedan <b>@{{ cruce.alumnos - cruce.cruces }} alumno(s).</b>
                     </span>
                 </p>
 

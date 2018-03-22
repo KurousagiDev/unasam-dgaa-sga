@@ -74,7 +74,7 @@ class ValidacionHorarioController extends Controller
             return $cruce;
         });
 
-        return $cruces_por_curso;
+        return ['cruces' => $cruces_por_curso];
 
     }
 

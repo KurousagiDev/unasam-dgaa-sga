@@ -19,7 +19,7 @@
 </div>
 <div class="row">
     <div class="col-md-6">
-        <div class="panel-group accordion" id="accordion">
+        <div class="panel-group accordion" id="accordion" v-show="inconsistencias.horarios_ciclos_pares">
             <div class="panel panel-bordered-primary"
                  v-for="(key, horario) in inconsistencias.horarios_ciclos_pares">
 
@@ -69,9 +69,26 @@
                 </div>
             </div>
         </div>
+        <div v-else class="alert alert-success">
+            <div class="media">
+                <div class="media-left">
+                                                        <span class="icon-wrap icon-wrap-xs icon-circle alert-icon">
+                                                            <i class="fa fa-check icon-2x"></i></span>
+                </div>
+                <div class="media-body">
+                    <h4 class="alert-title">
+                        No presenta inconsistencias
+                    </h4>
+
+                    <p class="alert-message">
+                        No se han encontrado inconsistencias
+                        para este artículo de la directiva</p></div>
+            </div>
+        </div>
+
     </div>
     <div class="col-md-6">
-        <div class="panel-group accordion" id="accordion2">
+        <div class="panel-group accordion" id="accordion2" v-show="inconsistencias.horarios_ciclos_impares">
             <div class="panel panel-bordered-mint"
                  v-for="(key, horario) in inconsistencias.horarios_ciclos_impares">
 
@@ -118,6 +135,22 @@
                         </ul>
                     </div>
                 </div>
+            </div>
+        </div>
+        <div v-else class="alert alert-success">
+            <div class="media">
+                <div class="media-left">
+                                                        <span class="icon-wrap icon-wrap-xs icon-circle alert-icon">
+                                                            <i class="fa fa-check icon-2x"></i></span>
+                </div>
+                <div class="media-body">
+                    <h4 class="alert-title">
+                        No presenta inconsistencias
+                    </h4>
+
+                    <p class="alert-message">
+                        No se han encontrado inconsistencias
+                        para este artículo de la directiva</p></div>
             </div>
         </div>
     </div>

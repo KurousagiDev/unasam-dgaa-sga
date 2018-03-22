@@ -4,6 +4,7 @@ namespace App;
 
 use App\Models\Alumno\Dni;
 use App\Models\Sga\Horario;
+use App\Models\Sga\MinimoCicloAlumno;
 use DB;
 use Illuminate\Database\Eloquent\Model;
 
@@ -78,7 +79,11 @@ class Escuela extends Model
         }
 
         return $this->horario = $horario;
+    }
 
+    public function minimo_alumnos_por_ciclo()
+    {
+        return $this->hasMany(MinimoCicloAlumno::class);
     }
 
     /**

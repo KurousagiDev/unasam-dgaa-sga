@@ -6,6 +6,15 @@ use DB;
 
 class ObtenerInconsistencias
 {
+    /**
+     *
+     * Distribución de horarios por turno
+     *
+     * @param $escuela
+     * @param $semestre
+     * @param $seccion
+     * @return array
+     */
     public function horariosPorTurno($escuela, $semestre, $seccion)
     {
         $horarios_par_impar = collect(DB::connection('sqlsrv')
@@ -31,5 +40,46 @@ class ObtenerInconsistencias
 
 
         return [$horarios_ciclos_pares, $horarios_ciclos_impares];
+    }
+
+    /**
+     * Cursos que pasan del límite de alumnos
+     */
+    public function cursosPasanLimite($sede, $escuela, $semestre, $cantidad_maxima_estudiantes)
+    {
+        $cursos_sobrepasan_cupos = collect(DB::connection('sqlsrv')
+            ->select('EXEC sga.kw_inconsistencias_escuela_limite_matriculados ?,?,?,?', [$sede, $semestre, $escuela, $cantidad_maxima_estudiantes]));
+        $cursos_sobrepasan_cupos->map(function ($curso) {
+            $curso->departamento = utf8_encode($curso->departamento);
+            $curso->escuela = utf8_encode($curso->escuela);
+            $curso->curso = utf8_encode($curso->curso);
+            $curso->docente = utf8_encode($curso->docente);
+            $curso->detalles_visible = false;
+            return $curso;
+        });
+
+        return $cursos_sobrepasan_cupos;
+    }
+
+    /**
+     * Cursos que no llegan al mínimo de alumnos
+     */
+    public function cursosSinSuficientesAlumnos($sede, $escuela, $semestre)
+    {
+
+        $cursos_sin_numero_minimo = collect(DB::connection('sqlsrv')
+            ->select('EXEC sga.kw_inconsistencias_escuela_minimo_matriculados ?,?,?', [$sede, $semestre, $escuela]));
+        $cursos_sin_numero_minimo->map(function ($curso) {
+            $curso->departamento = utf8_encode($curso->departamento);
+            $curso->escuela = utf8_encode($curso->escuela);
+            $curso->curso = utf8_encode($curso->curso);
+            $curso->docente = utf8_encode($curso->docente);
+            $curso->detalles_visible = false;
+            $curso->alumnos_requeridos_minimos = (int)$curso->alumnos_requeridos_minimos;
+            $curso->alumnos_requeridos = (int)$curso->alumnos_requeridos;
+            return $curso;
+        });
+
+        return $cursos_sin_numero_minimo;
     }
 }
