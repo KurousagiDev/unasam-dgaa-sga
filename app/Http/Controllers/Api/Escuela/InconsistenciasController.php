@@ -56,6 +56,10 @@ class InconsistenciasController extends Controller
     public function show(Escuela $escuela, $semestre, Request $request)
     {
         $seccion = $this->asignarVariable('seccion', '1', $request);
+
+
+        $this->obtenerInconsistenciasTurno();
+
         $horarios_par_impar = collect(DB::connection('sqlsrv')
             ->select('EXEC sga.kw_inconsistencias_escuela_turno_par_impar ?,?,?', [$semestre, $escuela->escuela_id, $seccion]));
 
