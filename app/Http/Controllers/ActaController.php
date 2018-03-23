@@ -117,7 +117,7 @@ class ActaController extends Controller
     {
         $curso_programado = CursoProgramado::find($curso);
         if (guard() == 'docente') {
-              return;
+             // return;
             if ($curso_programado->TrabajadorTeoria != user()->getId()) {
                 return response('No puede acceder', 403);
             }
@@ -163,7 +163,7 @@ class ActaController extends Controller
         $curso_programado = CursoProgramado::findOrFail($curso);
         if (guard() == 'docente') {
 
-            return response(['message' => 'Validación finalizada'], 401);
+            //return response(['message' => 'Validación finalizada'], 401);
             if ($curso_programado->TrabajadorTeoria != user()->getId()) {
                 return response('No puede acceder', 403);
             }
