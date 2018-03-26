@@ -18,8 +18,7 @@ class CreateS04sTable extends Migration
             $table->integer('semana');
             $table->string('semestre');
             $table->integer('numero_supervision');
-            $table->integer('curso_programado_id');
-            $table->string('curso_programado_type');
+            $table->string('modalidad')->deafult('N');
             $table->string('ambiente_id');
             $table->integer('escuela_id');
             $table->string('trabajador_id');
