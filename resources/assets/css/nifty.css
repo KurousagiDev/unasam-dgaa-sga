@@ -5135,6 +5135,7 @@ a.list-group-item-dark:focus {
 .label-bordered-primary {
     color: #0a0b0e;
     border: 1px solid #42a5f5;
+    border-radius: 5px;
 }
 
 .label-bordered-info {

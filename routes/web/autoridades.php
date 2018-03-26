@@ -64,6 +64,7 @@ Route::group(['middleware' => ['web', 'director_escuela']], function () {
  */
 Route::group(['prefix' => 'supervision', 'middleware' => ['web', 'director_escuela']], function () {
     Route::resource('s07', 'Web\Supervision\S07Controller');
+    Route::resource('escuela.s04', 'Web\Supervision\S04Controller');
 });
 
 Route::group(['middleware' => ['web', 'auth:admin,alumno']], function () {

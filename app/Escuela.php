@@ -121,7 +121,30 @@ class Escuela extends Model
     public function curriculas()
     {
         return $this->hasMany(Curricula::class, 'Escuela', 'escuela_id');
+    }
 
+    /*
+     * Retorna los cursos programados (Teoria) en la secuela
+     */
+    public function cursos_programados()
+    {
+        return $this->hasMany(CursoProgramado::class, 'Escuela', 'escuela_id');
+    }
+    /*
+     * Retorna los cursos programados (Practica) en la secuela
+     */
+    public function cursos_programados_grupo()
+    {
+        return $this->hasMany(CursoProgramadoGrupo::class, 'Escuela', 'escuela_id');
+    }
+
+
+    /**
+     * Retorna las supervisiones S04 realizadas a en la escuela
+     */
+    public function supervisiones_s04()
+    {
+        return $this->hasMany(Models\Supervision\S04::class);
     }
 
 

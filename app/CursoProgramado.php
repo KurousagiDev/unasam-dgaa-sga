@@ -164,4 +164,20 @@ class CursoProgramado extends Model
             $join->on('CursoProgramado.Curso', '=', 'Curso.Curso');
         });
     }
+
+    /**
+     * Left Join a CursoProgramadoGrupo
+     */
+    public function scopeLeftJoinGrupo($query)
+    {
+        return $query->leftJoin('CursoProgramadoGrupo', function ($join) {
+            $join->on('CursoProgramado.Sede', '=', 'CursoProgramadoGrupo.Sede');
+            $join->on('CursoProgramado.Escuela', '=', 'CursoProgramadoGrupo.Escuela');
+            $join->on('CursoProgramado.Curricula', '=', 'CursoProgramadoGrupo.Curricula');
+            $join->on('CursoProgramado.Curso', '=', 'CursoProgramadoGrupo.Curso');
+            $join->on('CursoProgramado.Semestre', '=', 'CursoProgramadoGrupo.Semestre');
+            $join->on('CursoProgramado.Seccion', '=', "CursoProgramadoGrupo.Seccion");
+            $join->on('CursoProgramado.TrabajadorTeoria', '=', "CursoProgramadoGrupo.Trabajador");
+        });
+    }
 }

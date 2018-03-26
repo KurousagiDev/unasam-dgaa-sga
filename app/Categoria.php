@@ -9,4 +9,8 @@ class Categoria extends Model
     protected $connection = 'sqlsrv';
     protected $table = 'Categoria';
     protected $primaryKey = 'Categoria';
+
+    protected $casts = [
+        'Categoria' => 'string'
+    ];
 }
