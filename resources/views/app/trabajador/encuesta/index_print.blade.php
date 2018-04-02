@@ -50,9 +50,9 @@
                 <div class="col-xs-8 col-xs-offset-2">
                     <h4 class="text-justify">
                         El docente {{utf8_encode($trabajador->NombreCompleto)}}, adscrito en el departamento
-                        académico {{$trabajador->departamento->nombre}}, en el
-                        semestre {{$semestre->Semestre}} obtuvo el calificativo
-                        de <b>{{round($cursos->sum('ponderacion')/$cursos->sum('totalalumnosencuesta'),2)}}</b> en la encuesta estudiantil, lo cual
+                        académico {{$trabajador->departamento->nombre}}, obtuvo el calificativo
+                        de <b>{{round($cursos->sum('ponderacion')/$cursos->sum('totalalumnosencuesta'),2)}}</b> en la
+                        encuesta estudiantil del semestre {{$semestre->Semestre}}, lo cual
                         indica un
                         resultado de <b>{{$calificacion}}</b> según especificado a continuación.
                     </h4>
