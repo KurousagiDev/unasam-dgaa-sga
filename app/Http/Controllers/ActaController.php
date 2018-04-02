@@ -169,12 +169,13 @@ class ActaController extends Controller
             }
         }
         if (!user()->administrador()) {
+            if ($curso_programado->acta){
             if ($curso_programado->acta->aprobado) {
                 return response(['No puede modificar esta acta'], 403);
             }
             if ($curso_programado->acta->imprimir) {
                 return response(['Acta impresa'], 403);
-            }
+            }}
         }
         if (guard() == 'admin') {
             if (!user()->administrador()) {
