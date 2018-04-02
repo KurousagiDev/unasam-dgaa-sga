@@ -221,6 +221,11 @@
                                 Validar preacta
                             </button>
                         @endif
+                        @if(!$curso_programado->acta)
+                            <button class="btn btn-mint btn-labeled fa fa-check" @click.prevent="validarPreActa()">
+                                Validar preacta
+                            </button>
+                        @endif
                     </div>
                     <hr>
                     <div class="row">
