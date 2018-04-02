@@ -66,11 +66,17 @@
                                     <div class="row">
                                         <div class="col-md-4">
                                             <p>Debe intentar tener un porcentaje de uso diario con poca variación.</p>
-                                            <p><b>Lunes: </b> 20%</p>
-                                            <p><b>Martes: </b> 20%</p>
-                                            <p><b>Miercoles: </b> 20%</p>
-                                            <p><b>Jueves: </b> 20%</p>
-                                            <p><b>Viernes: </b> 20%</p>
+
+                                            <p><b>Lunes: </b> 88%</p>
+
+                                            <p><b>Martes: </b> 84%</p>
+
+                                            <p><b>Miercoles: </b> 91%</p>
+
+                                            <p><b>Jueves: </b> 81%</p>
+
+                                            <p><b>Viernes: </b> 69%</p>
+
                                             <p><b>Sábado: </b> 20%</p>
                                         </div>
                                         <div class="col-md-8 table-responsive">
@@ -150,23 +156,50 @@
                             <!--Fourth tab-->
                             <div id="inconsistencias-tab4" class="tab-pane mar-btm">
                                 <h3>Finalizar validación</h3>
-                                <p>A continuación se le muestra un resumen del horario a validar:</p>
 
-                                <h4>Cruces de horarios</h4>
-                                <p><b>Número de cursos que tienen cruces de horarios: </b>@{{ cruces_por_curso.length }}</p>
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <p>A continuación se le muestra un resumen del horario a validar:</p>
 
-                                <h4>Inconsistencias</h4>
-                                <p><b>Horarios programados en un turno que no les corresponde: </b>@{{ calculaObjectoLength(inconsistencias.horarios_ciclos_pares) + calculaObjectoLength(inconsistencias.horarios_ciclos_impares)}}</p>
-                                <p><b>Cursos que sobrepasan el límite de alumnos por grupo: </b>@{{ inconsistencias.cursos_sobrepasan_cupos.length}}</p>
-                                <p><b>Cursos que no llegan al mínimo número de alumnos: </b>@{{ inconsistencias.cursos_sin_numero_minimo.length}}</p>
+                                        <h4>Cruces de horarios</h4>
 
-                                <h4>Distribución de horas</h4>
-                                <p><b>Lunes: </b> 20%</p>
-                                <p><b>Martes: </b> 20%</p>
-                                <p><b>Miercoles: </b> 20%</p>
-                                <p><b>Jueves: </b> 20%</p>
-                                <p><b>Viernes: </b> 20%</p>
-                                <p><b>Sábado: </b> 20%</p>
+                                        <p><b>Número de cursos que tienen cruces de
+                                                horarios: </b>@{{ cruces_por_curso.length }}</p>
+
+                                        <h4>Inconsistencias</h4>
+
+                                        <p><b>Horarios programados en un turno que no les
+                                                corresponde: </b>@{{ calculaObjectoLength(inconsistencias.horarios_ciclos_pares) + calculaObjectoLength(inconsistencias.horarios_ciclos_impares)}}
+                                        </p>
+
+                                        <p><b>Cursos que sobrepasan el límite de alumnos por
+                                                grupo: </b>@{{ inconsistencias.cursos_sobrepasan_cupos.length}}</p>
+
+                                        <p><b>Cursos que no llegan al mínimo número de
+                                                alumnos: </b>@{{ inconsistencias.cursos_sin_numero_minimo.length}}</p>
+
+                                        <h4>Distribución de horas</h4>
+
+                                        <p><b>Lunes: </b> 88%</p>
+
+                                        <p><b>Martes: </b> 84%</p>
+
+                                        <p><b>Miercoles: </b> 91%</p>
+
+                                        <p><b>Jueves: </b> 81%</p>
+
+                                        <p><b>Viernes: </b> 69%</p>
+
+                                        <p><b>Sábado: </b> 20%</p>
+                                    </div>
+                                    <div class="col-md-6 text-center" style="vertical-align: middle">
+                                        <button class="btn btn-bordered-mint btn-hover-mint btn-lg btn-rounded">
+                                            <i class="ti-check"></i>
+                                            Terminar validación
+                                        </button>
+                                    </div>
+                                </div>
+
                             </div>
                         </div>
                     </div>
@@ -256,8 +289,8 @@
                         });
                     });
                 },
-                calculaObjectoLength: function($obj){
-                   return  Object.keys($obj).length;
+                calculaObjectoLength: function ($obj) {
+                    return Object.keys($obj).length;
                 }
             },
             computed: {
