@@ -65,7 +65,7 @@ class InconsistenciasController extends Controller
     {
         $seccion = $this->asignarVariable('seccion', '1', $request);
         $sede = $this->inicializarSede($request);
-        $cantidad_maxima_estudiantes = 43;
+        $cantidad_maxima_estudiantes = 39;
 
         list ($horarios_ciclos_pares, $horarios_ciclos_impares) = $this->inconsistencias->horariosPorTurno($escuela->escuela_id, $semestre, $seccion);
 
