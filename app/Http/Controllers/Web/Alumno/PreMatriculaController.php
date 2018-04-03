@@ -139,9 +139,12 @@ class PreMatriculaController extends Controller
         if (!user()->administrador()) {
           //  return back();
         }
-        if (!$alumno->Activo) {
-            return response(['message' => 'Alumno Desactivado'], 403);
+        if (!user()->administrador()) {
+            if (!$alumno->Activo) {
+                return response(['message' => 'Alumno Desactivado'], 403);
+            }
         }
+
         if ($alumno->pago) {
             return response(['message' => 'No se pueden hacer cambios, la matrícula ya esta verificada'], 403);
         }
