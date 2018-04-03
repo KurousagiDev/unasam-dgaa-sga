@@ -57,7 +57,7 @@ class HorarioController extends Controller
                 'ciclo' => $ciclo,
             ]);
         }
-       // return view('app.horario.show', compact('semestre', 'secciones', 'escuela', 'ciclos', 'curricula'));
+        // return view('app.horario.show', compact('semestre', 'secciones', 'escuela', 'ciclos', 'curricula'));
         return PDF::loadView('app.horario.show', compact('semestre', 'secciones', 'escuela', 'ciclos', 'curricula'))
             ->setOption('footer-center', 'P-[page]')->stream('Horario - ' . $escuela->abreviatura . ' - ' . $ciclo . '.pdf');
     }
@@ -127,5 +127,17 @@ class HorarioController extends Controller
         $dato = DB::connection('sqlsrv')->insert("exec spIT_CACargaLectivaNuevo ?,?,?,?,?,?,?,?,?,?,?", $datos);
 
         dd($datos);
+    }
+
+
+    public function generarHorario(Escuela $escuela, $semestre)
+    {
+        return view('app.horario.generar', compact('escuela', 'semsetre'));
+    }
+
+    public function guardarHorarioGenerado(Escuela $escuela, $semestre, Request $request)
+    {
+        DB::connection('sqlsrv')->insert('EXEC sga.kw_generar_horarios ?' , [$escuela->escuela_id]);
+        return redirect(route('escuela.horario.show', [$escuela, $semestre]));
     }
 }

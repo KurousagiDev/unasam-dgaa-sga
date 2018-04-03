@@ -148,4 +148,5 @@ class HorarioController extends Controller
 
         dd($datos);
     }
+
 }

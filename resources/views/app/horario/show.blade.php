@@ -78,7 +78,7 @@
                         </tbody>
                     </table>
                     <br>
-                    @if(!$escuela->horario->validado)
+                    @if(!$escuela->horario()->validado)
                         <div style="position: absolute; padding-left: 20px" class="rotate">
                             <h1 class="text-danger" style="font-size: 150px; opacity: 0.5">Horario <br>no validado</h1>
                         </div>

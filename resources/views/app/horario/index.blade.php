@@ -114,6 +114,12 @@
                                                 PROGRAMAR HORARIOS
                                             </a>
                                         </li>
+                                        <li>
+                                            <a :href="'/escuela/{{$escuela->id}}/horario/'+semestre +'/generar'"
+                                               target="_blank">
+                                                GENERAR HORARIOS AUTOMÁTICAMENTE
+                                            </a>
+                                        </li>
                                     </ul>
                                 @endunless
                             </div>
