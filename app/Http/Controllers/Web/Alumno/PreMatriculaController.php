@@ -278,9 +278,10 @@ class PreMatriculaController extends Controller
     public function destroy(Alumno $alumno, $id)
     {
         if (!user()->administrador()) {
-            return response([
+        /*    return response([
                 'msg' => 'No se puede modificar'
             ], 401);
+        */
         }
         if (user()->esConsultas()) {
             return response([
