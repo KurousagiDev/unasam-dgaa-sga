@@ -24,8 +24,10 @@
                         <label for="semestres" class="control-label">Semestre: </label>
                         <select class="form-control" id="semestres" v-model="semestre"
                                 v-on:change="showCursos(semestre)">
+                            <option value="0" selected>Seleccione el semestre...</option>
+
                             @foreach($semestres as $key => $semestre)
-                                <option value="{{$semestre}}" {{$key == 0?'selected':''}}>{{$semestre}}</option>
+                                <option value="{{$semestre}}">{{$semestre}}</option>
                             @endforeach
                         </select>
                     </div>
@@ -346,8 +348,8 @@
                                     detalles: [], visible: false
                                 }
                             ];
-                            if(this.cursos[curso])
-                            this.cursos[curso].nuevo = true;
+                            if (this.cursos[curso])
+                                this.cursos[curso].nuevo = true;
                         }
                     }
                 },
@@ -395,7 +397,7 @@
                 setFecha: function (curso, callback) {
                     this.curso = curso;
 
-                    if(this.curso)
+                    if (this.curso)
                         this.variables = curso.variables;
                     callback();
                 },
@@ -434,8 +436,8 @@
                                 curso_programado_id: self.curso.curso_programado_id,
                                 variables: self.curso.variables
                             }).then(function () {
-                                if(self.curso)
-                                self.curso.nuevo = false;
+                                if (self.curso)
+                                    self.curso.nuevo = false;
                                 self.notify('success', 'Completado', 'Formula guardada');
                             });
                         }

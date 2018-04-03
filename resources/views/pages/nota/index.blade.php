@@ -24,8 +24,9 @@
                             <label for="semestres" class="control-label">Semestre: </label>
                             <select class="form-control" id="semestres" v-model="semestre"
                                     v-on:change="showCursos(semestre)">
-                                @foreach($semestres as $key => $semestre)
-                                    <option value="{{$semestre}}" {{$key == 0?'selected':''}}>{{$semestre}}</option>
+                                <option value="0" selected>Seleccione el semestre...</option>
+                            @foreach($semestres as $key => $semestre)
+                                    <option value="{{$semestre}}">{{$semestre}}</option>
                                 @endforeach
                             </select>
                         </div>
