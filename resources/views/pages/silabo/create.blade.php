@@ -104,7 +104,7 @@
             },
             methods: {
                 showCursos: function (semestre) {
-                    this.$http.get('./silabo', {
+                    this.$http.get('/silabo', {
                         semestre: semestre
                     }).then(function (response) {
                         console.log(response.data);
