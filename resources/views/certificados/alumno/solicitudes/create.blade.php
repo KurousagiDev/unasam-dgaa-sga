@@ -89,7 +89,7 @@
                                                     </div>
                                                     <div class="col-md-6">
                                                         <p><b>Total: </b>
-                                                            @{{ (11*certificadocantidad)*(certificado.descuento/100) }}
+                                                            @{{ (11*certificado.cantidad)*(certificado.descuento/100) }}
                                                         </p>
                                                     </div>
 
