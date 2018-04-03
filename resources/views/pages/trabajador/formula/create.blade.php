@@ -297,7 +297,7 @@
             data: {
                 cursos: [],
                 semestre: '',
-                curso: '',
+                curso: {},
                 variables: [
                     {
                         variable: 'PP', descripcion: 'Promedio de prácticas', peso: 1,

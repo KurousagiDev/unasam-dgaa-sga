@@ -297,7 +297,7 @@
             data: {
                 cursos: [],
                 semestre: '',
-                curso: '',
+                curso: {},
                 variables: [
                     {
                         variable: 'PP', descripcion: 'Promedio de prácticas', peso: 1,
@@ -393,7 +393,9 @@
                 },
                 setFecha: function (curso, callback) {
                     this.curso = curso;
-                    this.variables = curso.variables;
+
+                    if(this.curso)
+                        this.variables = curso.variables;
                     callback();
                 },
                 destroy: function (variable) {
