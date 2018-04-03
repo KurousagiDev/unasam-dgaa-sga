@@ -47,7 +47,7 @@
                         </a>
                     </div>
                     <div class="row">
-                        <div class="col-md-8" v-if="curso.nuevo">
+                        <div class="col-md-8" v-if="curso && curso.nuevo">
                             <div class="row">
                                 <p class="text-center text-bold">
                                     <ins> @{{ getFormulaText(curso.variables) }}</ins>
@@ -67,7 +67,7 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="col-md-7" v-if="!curso.nuevo">
+                        <div class="col-md-7" v-if="curso && !curso.nuevo">
                             <button
                                     class="btn btn-default btn-hover-danger btn-labeled fa fa-save"
                                     v-on:click="guardarFormulas()">
