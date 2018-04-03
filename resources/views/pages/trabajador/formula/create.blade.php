@@ -45,7 +45,7 @@
                             @{{ curso.nombre_escuela }}
                         </a>
                     </div>
-                    <div class="row">
+                    <div v-if="curso" class="row">
                         <div class="col-md-8" v-if="curso && curso.nuevo">
                             <div class="row">
                                 <p class="text-center text-bold">

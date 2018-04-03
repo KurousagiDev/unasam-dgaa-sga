@@ -31,7 +31,7 @@
                     </div>
                 </div>
             </div>
-            <div class="row">
+            <div class="row" v-if="curso">
                 <div class="col-md-4">
                     <input type="hidden" id="cursos" value="{{$cursos}}">
 
