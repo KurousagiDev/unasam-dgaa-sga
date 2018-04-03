@@ -26,7 +26,7 @@
                         <hr>
                         <div class="row">
                             <div class="col-md-3">
-                                <form action="/escuela/25/horario/2018-1/generar" method="post">
+                                <form action="/escuela/{{$escuela->id}}/horario/2018-1/generar" method="post">
                                     {{csrf_field()}}
                                     <button class="btn btn-bordered-primary btn-rounded btn-hover-primary">
                                         Generar Horario
