@@ -372,7 +372,9 @@
                 },
                 setFecha: function (curso, callback) {
                     this.curso = curso;
+                    if(this.curso)
                     this.variables = curso.variables;
+
                     callback();
                 },
                 destroy: function (variable) {
