@@ -17,7 +17,7 @@
         <hr>
         <div class="row">
             <div class="col-xs-8">
-                <h2>Ficha de pre matrícula
+                <h2>Constancia de pre matrícula
                     <small>{{$semestre->Semestre}}</small>
                 </h2>
             </div>

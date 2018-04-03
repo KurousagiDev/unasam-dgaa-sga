@@ -1,4 +1,4 @@
-    <div class="panel">
+<div class="panel">
     <div class="panel-heading">
         <h3 class="panel-title">Mis documentos</h3>
     </div>
@@ -123,60 +123,78 @@
             @endunless
         @else
             {{--Ficha de Matricula--}}
-            <a target="_blank"
-               href="{{route('alumno.matricula.show', [$alumno, config('settings')->semestre])}}"
-               class="list-group-item">
-                <div class="media-left pos-rel">
-                    <div class="icon-wrap icon-wrap-sm icon-circle bg-primary">
-                        <i class="ti-id-badge"></i>
+            @if(isset($prematricula) && $prematricula)
+                <a target="_blank"
+                   href="{{route('alumno.prematricula.show', [$alumno, config('settings')->semestre])}}"
+                   class="list-group-item">
+                    <div class="media-left pos-rel">
+                        <div class="icon-wrap icon-wrap-sm icon-circle bg-info">
+                            <i class="ti-id-badge"></i>
+                        </div>
                     </div>
-                </div>
-                <div class="media-body">
-                    <p class="mar-no">Ficha de Matrícula</p>
-                    <small class="text-muted">{{config('settings')->semestre}}</small>
-                </div>
-            </a>
+                    <div class="media-body">
+                        <p class="mar-no">Constancia de prematrícula</p>
+                        <small class="text-muted">{{config('settings')->semestre}}</small>
+                    </div>
+                </a>
+            @else
+                <a target="_blank"
+                   href="{{route('alumno.matricula.show', [$alumno, config('settings')->semestre])}}"
+                   class="list-group-item">
+                    <div class="media-left pos-rel">
+                        <div class="icon-wrap icon-wrap-sm icon-circle bg-primary">
+                            <i class="ti-id-badge"></i>
+                        </div>
+                    </div>
+                    <div class="media-body">
+                        <p class="mar-no">Ficha de Matrícula</p>
+                        <small class="text-muted">{{config('settings')->semestre}}</small>
+                    </div>
+                </a>
+            @endif
             @unless(user()->esConsultas())
-            {{--Boleta de notas--}}
-            <a target="_blank"
-               href="{{route('alumno.boleta_notas.show', [$alumno, config('settings')->semestre])}}"
-               class="list-group-item">
-                <div class="media-left pos-rel">
-                    <div class="icon-wrap icon-wrap-sm icon-circle bg-purple">
-                        <i class="ti-bar-chart"></i>
+                @unless(isset($prematricula) && $prematricula)
+                {{--Boleta de notas--}}
+                <a target="_blank"
+                   href="{{route('alumno.boleta_notas.show', [$alumno, config('settings')->semestre])}}"
+                   class="list-group-item">
+                    <div class="media-left pos-rel">
+                        <div class="icon-wrap icon-wrap-sm icon-circle bg-purple">
+                            <i class="ti-bar-chart"></i>
+                        </div>
                     </div>
-                </div>
-                <div class="media-body">
-                    <p class="mar-no">Boleta de notas</p>
-                    <small class="text-muted">Avance de notas ingresadas</small>
-                </div>
-            </a>
-            {{--Consolidado Histórico--}}
-            <a href="{{route('alumno.consolidado_notas.show', [$alumno, config('settings')->semestre, 'tipo' => 'historico'])}}"
-               class="list-group-item" target="_blank">
-                <div class="media-left pos-rel">
-                    <div class="icon-wrap icon-wrap-sm icon-circle bg-danger">
-                        <i class="ti-agenda"></i>
+                    <div class="media-body">
+                        <p class="mar-no">Boleta de notas</p>
+                        <small class="text-muted">Avance de notas ingresadas</small>
                     </div>
-                </div>
-                <div class="media-body">
-                    <p class="mar-no">Consolidado Histórico</p>
-                    <small class="text-muted">Consolidado de notas histórico</small>
-                </div>
-            </a>
-            {{--Consolidado Aprobados--}}
-            <a href="{{route('alumno.consolidado_notas.show', [$alumno, config('settings')->semestre, 'tipo' => 'aprobados'])}}"
-               class="list-group-item" target="_blank">
-                <div class="media-left pos-rel">
-                    <div class="icon-wrap icon-wrap-sm icon-circle bg-warning">
-                        <i class="ti-check-box"></i>
+                </a>
+                @endunless
+                {{--Consolidado Histórico--}}
+                <a href="{{route('alumno.consolidado_notas.show', [$alumno, config('settings')->semestre, 'tipo' => 'historico'])}}"
+                   class="list-group-item" target="_blank">
+                    <div class="media-left pos-rel">
+                        <div class="icon-wrap icon-wrap-sm icon-circle bg-danger">
+                            <i class="ti-agenda"></i>
+                        </div>
                     </div>
-                </div>
-                <div class="media-body">
-                    <p class="mar-no">Consolidado de notas</p>
-                    <small class="text-muted">Solo notas aprobatorias</small>
-                </div>
-            </a>
+                    <div class="media-body">
+                        <p class="mar-no">Consolidado Histórico</p>
+                        <small class="text-muted">Consolidado de notas histórico</small>
+                    </div>
+                </a>
+                {{--Consolidado Aprobados--}}
+                <a href="{{route('alumno.consolidado_notas.show', [$alumno, config('settings')->semestre, 'tipo' => 'aprobados'])}}"
+                   class="list-group-item" target="_blank">
+                    <div class="media-left pos-rel">
+                        <div class="icon-wrap icon-wrap-sm icon-circle bg-warning">
+                            <i class="ti-check-box"></i>
+                        </div>
+                    </div>
+                    <div class="media-body">
+                        <p class="mar-no">Consolidado de notas</p>
+                        <small class="text-muted">Solo notas aprobatorias</small>
+                    </div>
+                </a>
             @endunless
         @endif
     </div>

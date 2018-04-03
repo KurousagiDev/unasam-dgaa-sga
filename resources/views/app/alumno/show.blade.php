@@ -31,12 +31,12 @@
                         <div class="panel-body">
 
                             <h4 style="text-space: 10px">
-                                La inscripción al ciclo de nivelación 2018-0 se encuentra habilitada
+                                La prematrícula al ciclo de nivelación 2018-1 se encuentra habilitada
                             </h4>
                             <hr>
 
-                            <a href="{{route('nivelacion.alumno.matricula.create',$alumno)}}"
-                               class="btn btn-primary btn-block">Ir a la matrícula</a>
+                            <a href="{{route('alumno.prematricula.create',$alumno)}}"
+                               class="btn btn-primary btn-block">Ir a la pre matrícula</a>
                         </div>
                     </div>
                     @include('app.alumno._show.cursos', ['alumno' => $alumno])

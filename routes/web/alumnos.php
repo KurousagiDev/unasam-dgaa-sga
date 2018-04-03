@@ -53,12 +53,12 @@ Route::group(['middleware' => ['web', 'auth:admin,alumno', 'encuesta']], functio
     Route::post('alumno/{alumno}/photo', 'AlumnoController@savePhoto')->name('alumno.photo.store');
     Route::resource('alumno.encuesta', 'EncuestaController');
     Route::resource('alumno.horario', 'Alumno\HorarioController');
+
     /**
-     * Esta matrícula es la antigua NIvelacion/Alumnos/AMtricula Usada el 2017-2
+     * Matrícula y Prematrícula
      */
     Route::resource('alumno.matricula', 'Web\Alumno\MatriculaController');
-    //Route::resource('alumno.matricula', 'MatriculaController');
-    Route::resource('alumno.prematricula', 'PreMatriculaController');
+    Route::resource('alumno.prematricula', 'Web\Alumno\PreMatriculaController');
 
 
     Route::resource('sondeo', 'Web\Misc\SondeoController');

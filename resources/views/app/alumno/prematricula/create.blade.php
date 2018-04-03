@@ -4,7 +4,9 @@
 @section('pagetitle','Pre matrícula')
 
 @section('title')
-    <h1 class="page-header text-overflow">Pre matrícula</h1>
+    <h1 class="page-header text-overflow">Prematrícula
+        <small>{{$semestre}}</small>
+    </h1>
 @endsection
 
 {{--Contenido--}}
@@ -12,39 +14,20 @@
     <div class="row" id="app">
 
         <div class="col-md-8">
-            <div class="panel panel-{{$alumno->Activo?'bordered-primary':'danger panel-overlay-wrap'}} ">
-                @unless ($alumno->Activo)
-                    <div class="panel-overlay">
-                        <div class="panel-overlay-content pad-all unselectable">
-                            <span class="panel-overlay-icon text-dark">
-                                <i class="fa fa-remove fa-2x"></i>
-                            </span>
-                            <h4 class="panel-overlay-title">{{$alumno->razon_desactivado}}</h4>
-
-                            <p>Pre matrícula Desactivada
-                            </p>
-                        </div>
-                    </div>
-                @endunless
-
+            <div class="panel panel-bordered-primary">
                 <div class="panel-heading">
-                    <h3 class="panel-title">{{$alumno->Activo?'Pre matrícula - '.$alumno->NombreCompleto:'Pre matricula Deshabilitada'}}
-                        <small>{{$alumno->Activo?'':'El alumno se encuentra inactivo'}}</small>
-                    </h3>
+                    <h3 class="panel-title">{{$alumno->NombreCompleto}}</h3>
                 </div>
                 <div class="collapse-in panel-overlay-wrap">
                     <div class="panel-body">
                         <div class="row">
                             @if($alumno->Activo)
                                 <input type="hidden" value="{{$cursos}}" id="cursos">
-                                <input type="hidden" value="{{$alumno->pago}}" id="validado">
-                                <input type="hidden" value="{{$boleta_matricula}}" id="boleta_matricula">
-                                <input type="hidden" value="{{$boletas_creditos}}" id="boletas_creditos">
                             @endif
                             <h4>{{$promedios->creditosaprobados>=12?'Estudiante Regular':'Estudiante Irregular'}}
                                 <small>Puede llevar hasta {{$creditos_posibles}} créditos</small>
                             </h4>
-                                <br>
+                            <br>
                             <h4>
                                 Aviso: Cualquier matrícula con CRUCE DE HORARIOS será eliminada automaticamente.
                             </h4>
@@ -72,7 +55,6 @@
                                             <th class="hidden-xs">Créditos</th>
                                             <th class="hidden-xs">Tipo</th>
                                             <th class="hidden-xs">Vez</th>
-                                            <th class="hidden-xs">Grupos</th>
                                             <th>Control</th>
                                         </tr>
                                         </thead>
@@ -88,17 +70,6 @@
                                             <td>@{{ curso.numerocreditos }}</td>
                                             <td>@{{ curso.tipocurso }}</td>
                                             <td>@{{ curso.veces }}</td>
-                                            <td>
-                                                <select title="Seccion - Grupo" v-model="curso.seccion"
-                                                        class="form-control pad-no"
-                                                        v-if="curso.grupos.length > 0">
-                                                    <option v-for="grupo in curso.grupos"
-                                                            :value="grupo.seccion + '-' + grupo.grupo">@{{ grupo.seccion + '-' + grupo.grupo }}
-                                                        (@{{ grupo.matriculados }})
-                                                    </option>
-                                                </select>
-                                                <span v-else class="label label-danger">NO PROGRAMADO</span>
-                                            </td>
                                             <td>
                                                 <button v-if="curso.estoyMatriculado == 1"
                                                         @click.prevent="quitarMatricula(curso)"
@@ -125,99 +96,12 @@
         </div>
 
         <div class="col-md-4">
+            @include('app.alumno._show.reportes', ['alumno'=>$alumno, 'semestre' => null, 'prematricula' => true])
             <div class="panel panel-bordered-primary">
                 <div class="panel-heading">
-                    <h3 class="panel-title">Controles</h3>
+                    <h3 class="panel-title">Reportes</h3>
                 </div>
                 <div class="panel-body">
-                    @if (guard()=='admin')
-                        <button class="btn btn-mint btn-labeled fa fa-check-square hidden-print" v-if="!validado"
-                                v-on:click="verificar()">
-                            Verificar Matrícula
-                        </button>
-                        <button class="btn btn-danger btn-labeled fa fa-remove hidden-print" v-else
-                                v-on:click="verificar()">
-                            Quitar verificación
-                        </button>
-                        <hr>
-                        <div class="form-group">
-                            <label for="boleta_matricula" class="control-label">Boleta de matrícula:</label>
-                            <table class="table table-condensed table-bordered">
-                                <thead>
-                                <tr>
-                                    <th>Número</th>
-                                    <th>Monto</th>
-                                </tr>
-                                </thead>
-                                <tbody>
-                                <tr>
-                                    <td class="mar-no">
-                                        <input type="text" class="form-control" id="boleta_matricula1"
-                                               name="boleta_matricula"
-                                               v-model="boleta_matricula.numero">
-                                    </td>
-                                    <td class="mar-no">
-                                        <input type="number" class="form-control" id="boleta_matricula2"
-                                               name="boleta_matricula" step="any"
-                                               v-model="boleta_matricula.monto">
-                                    </td>
-                                </tr>
-                                </tbody>
-                            </table>
-
-                        </div>
-                        <div class="form-group">
-                            <label for="boleta_matricula" class="control-label">Boletas de créditos:</label>
-
-                            <button class="btn btn-xs btn-primary btn-icon fa fa-plus"
-                                    @click.prevent="agregarBoleta()"></button>
-                            <table class="table table-condensed table-bordered">
-                                <thead>
-                                <tr>
-                                    <th>Número</th>
-                                    <th>Monto</th>
-                                    <th></th>
-                                </tr>
-                                </thead>
-                                <tbody>
-                                <tr v-for="boleta in boletas_creditos">
-                                    <td class="mar-no">
-                                        <input type="text" class="form-control" id="boleta_matricula"
-                                               name="boleta_matricula"
-                                               v-model="boleta.numero">
-                                    </td>
-                                    <td class="mar-no">
-                                        <input type="number" class="form-control" id="boleta_matricula"
-                                               name="boleta_matricula" step="any"
-                                               v-model="boleta.monto">
-                                    </td>
-                                    <td>
-                                        <button class="btn btn-danger btn-xs btn-icon fa fa-remove" type="button"
-                                                @click.prevent="boletas_creditos.$remove(boleta)">
-                                        </button>
-                                    </td>
-                                </tr>
-                                </tbody>
-                            </table>
-                        </div>
-                        <button class="btn btn-primary btn-labeled fa fa-save hidden-print"
-                                v-on:click="guardarBoleta()">
-                            Guardar
-                        </button>
-                        <button class="btn btn-primary btn-labeled fa fa-trash hidden-print"
-                                v-on:click="eliminarBoleta()">
-                            Eliminar boletas
-                        </button>
-                        <hr>
-                    @endif
-                    <a target="_blank" class="btn btn-mint btn-labeled fa fa-rebel hidden-print mar-all"
-                       href="{{route('alumno.rci.show',$alumno)}}">RCI</a>
-                    <a target="_blank" class="btn btn-mint btn-labeled fa fa-angellist hidden-print"
-                       href="{{route('alumno.matricula.show',[$alumno, '2017-2'])}}">Ficha de
-                        pre matrícula</a>
-                    <a target="_blank" class="btn btn-mint btn-labeled fa fa-table hidden-print"
-                       href="{{route('alumno.horario.show',[$alumno, '2017-2'])}}">Horario</a>
-                    <hr>
                     <ul class="list-group">
                         <li class="list-group-item list-item-sm">
                             <h4 class="list-group-item-heading ">Última matrícula</h4>
@@ -266,27 +150,9 @@
             ready: function () {
                 var cursos = $("#cursos");
                 this.cursos = JSON.parse(cursos.val());
-
-                this.validado = $("#validado").val() == 1;
-
-                try {
-                    this.boleta_matricula = JSON.parse($("#boleta_matricula").val());
-                    this.boletas_creditos = JSON.parse($("#boletas_creditos").val());
-                }
-                catch (e) {
-                    console.log(e);
-                }
-
                 cursos.remove();
             },
             methods: {
-                agregarBoleta: function () {
-                    this.boletas_creditos.push({
-                        numero: '',
-                        monto: '',
-                        tipo: 'C'
-                    });
-                },
                 agregaMatricula: function (curso) {
                     if (this.creditosMatriculados + parseInt(curso.numerocreditos) > this.creditos_maximos) {
                         swal('Error', 'No puede matricularse a mas de ' + this.creditos_maximos + ' créditos', 'error');
@@ -306,75 +172,6 @@
                         swal('Error', response.data.message, 'error');
                     });
                 },
-                verificar: function () {
-                    this.$http.patch('/alumno/{{$alumno->getId()}}', {
-                        pago: this.validado ? 0 : 1
-                    }).then(function (response) {
-                        swal('Completado', 'Verificado', 'success');
-                        this.validado = !this.validado;
-                    }).catch(function () {
-                        swal('Error', '', 'error');
-                    });
-                },
-                guardarBoleta: function () {
-                    var self = this;
-                    swal({
-                                title: "Guardar boletas",
-                                text: "¿Está seguro de que desea guardar estas boletas?",
-                                type: "warning",
-                                showCancelButton: true,
-                                closeOnConfirm: false,
-                                cancelButtonText: 'Cancelar',
-                                confirmButtonText: 'Guardar',
-                                showLoaderOnConfirm: true
-                            }, function () {
-                                self.$http.post('/nivelacion/boletas', {
-                                    alumno: '{{$alumno->getId()}}',
-                                    boleta_matricula: self.boleta_matricula,
-                                    boletas_creditos: self.boletas_creditos
-                                }).then(function () {
-                                    swal({
-                                        title: "Completado",
-                                        text: "Boletas guardadas",
-                                        type: "success"
-                                    }, function () {
-                                    });
-                                }).catch(function (response) {
-                                    swal('Error', 'Revise los datos seleccionados e intente nuevamente', 'error');
-                                });
-                            }
-                    );
-                },
-                eliminarBoleta: function () {
-                    var self = this;
-                    swal({
-                                title: "Eliminar boletas",
-                                text: "¿Está seguro de que desea eliminar estas boletas?",
-                                type: "warning",
-                                showCancelButton: true,
-                                closeOnConfirm: false,
-                                cancelButtonText: 'Cancelar',
-                                confirmButtonText: 'Eliminar',
-                                showLoaderOnConfirm: true
-                            }, function () {
-                                self.$http.post('/nivelacion/boletas', {
-                                    alumno: '{{$alumno->getId()}}',
-                                    delete: true
-                                }).then(function () {
-                                    swal({
-                                        title: "Completado",
-                                        text: "Boletas eliminadas",
-                                        type: "success"
-                                    }, function () {
-                                    });
-                                    self.boleta_matricula = {};
-                                    self.boletas_creditos = [{}];
-                                }).catch(function (response) {
-                                    swal('Error', 'Revise los datos seleccionados e intente nuevamente', 'error');
-                                });
-                            }
-                    );
-                },
                 quitarMatricula: function (curso) {
                     this.$http.delete('./' + curso.rendimiento).then(function () {
                         // swal('Completado', 'Eliminado', 'success');
@@ -385,11 +182,6 @@
                 }
             },
             computed: {
-                cursosMatriculados: function () {
-                    return _.countBy(this.cursos, function (curso) {
-                                return curso.estoyMatriculado == 1;
-                            }).true == 2;
-                },
                 creditosMatriculados: function () {
                     return _.sumBy(this.cursos, function (curso) {
                         if (curso.estoyMatriculado == 1) {
