@@ -45,6 +45,12 @@
             border-color: #1f897f !important;
             color: #1d8177;
         }
+
+        .btn-bordered-success {
+            background-color: #fff;
+            border-color: #86c042 !important;
+            color: #80c01f;
+        }
     </style>
 </head>
 <body class="nifty-ready">
