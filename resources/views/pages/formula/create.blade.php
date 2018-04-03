@@ -379,10 +379,13 @@
                                         variable: 'EF', descripcion: 'Examen final', peso: 2,
                                         detalles: [], visible: false
                                     }
-                                ]
+                                ];
+                                if (this.cursos[curso])
+                                    this.cursos[curso].nuevo = true;
                             }
                         }
                         this.showFormula(this.cursos[0]);
+
                     });
                 },
                 showFormula: function (curso) {
