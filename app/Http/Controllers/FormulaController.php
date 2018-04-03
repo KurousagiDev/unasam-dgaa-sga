@@ -92,7 +92,7 @@ class FormulaController extends Controller
     {
         $curso = CursoProgramado::findOrFail($request->get('curso_programado_id'));
         if ($curso->Semestre != config('settings')->semestre) {
-            return response(['message' => 'No puede modificar esta formula'], 403);
+      //      return response(['message' => 'No puede modificar esta formula'], 403);
         }
         $this->validate($request, [
             'variables.*.peso' => 'required',
@@ -182,7 +182,7 @@ class FormulaController extends Controller
             }
         }
         if ($curso->Semestre != config('settings')->semestre) {
-            return back();
+      //      return back();
         }
         $curso->escuela_id = $curso->Escuela;
         $curso->nombre_docente = utf8_encode($curso->Nombredocente);
