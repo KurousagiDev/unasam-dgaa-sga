@@ -78,12 +78,16 @@
                         </tbody>
                     </table>
                     <br>
-                    @if(!$escuela->horario()->validado)
-                        <div style="position: absolute; padding-left: 20px" class="rotate">
-                            <h1 class="text-danger" style="font-size: 150px; opacity: 0.5">Horario <br>no validado</h1>
-                        </div>
+                    @if($escuela->horario())
+                        @if(!$escuela->horario()->validado)
+                            <div style="position: absolute; padding-left: 20px" class="rotate">
+                                <h1 class="text-danger" style="font-size: 150px; opacity: 0.5">Horario <br>no validado
+                                </h1>
+                            </div>
+                        @endif
                     @endif
-                    <table class="table table-bordered table-condensed" style="border-color: #7f7f7f; page-break-inside: avoid">
+                    <table class="table table-bordered table-condensed"
+                           style="border-color: #7f7f7f; page-break-inside: avoid">
                         <thead>
                         <tr>
                             <th class="text-center" style="border-color: #7f7f7f">Hora</th>

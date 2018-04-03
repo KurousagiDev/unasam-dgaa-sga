@@ -137,7 +137,7 @@ class HorarioController extends Controller
 
     public function guardarHorarioGenerado(Escuela $escuela, $semestre, Request $request)
     {
-        DB::connection('sqlsrv')->insert('EXEC sga.kw_generar_horarios ?' , [$escuela->escuela_id]);
-        return redirect(route('escuela.horario.show', [$escuela, $semestre]));
+        DB::connection('sqlsrv')->insert('EXEC sga.kw_generar_horarios ?', [$escuela->escuela_id]);
+        return redirect(route('escuela.horario.show', [$escuela, $semestre, 'ciclo' => 'All']));
     }
 }
