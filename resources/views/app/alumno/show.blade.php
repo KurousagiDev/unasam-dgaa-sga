@@ -31,7 +31,7 @@
                         <div class="panel-body">
 
                             <h4 style="text-space: 10px">
-                                La prematrícula al ciclo de nivelación 2018-1 se encuentra habilitada
+                                La prematrícula al ciclo regular 2018-1 se encuentra habilitada
                             </h4>
                             <hr>
 
