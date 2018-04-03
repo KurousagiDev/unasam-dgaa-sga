@@ -139,10 +139,13 @@ class PreMatriculaController extends Controller
         if (!user()->administrador()) {
           //  return back();
         }
-        if (!user()->administrador()) {
-            if (!$alumno->Activo) {
-                return response(['message' => 'Alumno Desactivado'], 403);
-            }
+
+        $semestre = $this->inicializarSemestre($request);
+
+        $estado_alumno = $alumno->estado()->where('semestre', $semestre)->first();
+
+        if (!$estado_alumno->puede_matricularse) {
+            return response(['message' => 'Alumno Desactivado'], 403);
         }
 
         if ($alumno->pago) {
@@ -157,7 +160,6 @@ class PreMatriculaController extends Controller
             }
         }
 
-        $semestre = $this->inicializarSemestre($request);
         $rendimiento = Rendimiento::create([
             'Alumno' => $alumno->getId(),
             'Curso' => $request->get('curso'),
