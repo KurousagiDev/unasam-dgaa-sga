@@ -21,9 +21,8 @@
                 <div class="collapse-in panel-overlay-wrap">
                     <div class="panel-body">
                         <div class="row">
-                            @if($alumno->Activo)
-                                <input type="hidden" value="{{$cursos}}" id="cursos">
-                            @endif
+
+                            <input type="hidden" value="{{$cursos}}" id="cursos">
                             <h4>{{$promedios->creditosaprobados>=12?'Estudiante Regular':'Estudiante Irregular'}}
                                 <small>Puede llevar hasta {{$creditos_posibles}} créditos</small>
                             </h4>
