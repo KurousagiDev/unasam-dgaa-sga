@@ -137,7 +137,7 @@ class PreMatriculaController extends Controller
             return back();
         }
         if (!user()->administrador()) {
-            return back();
+          //  return back();
         }
         if (!$alumno->Activo) {
             return response(['message' => 'Alumno Desactivado'], 403);
