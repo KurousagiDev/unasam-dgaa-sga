@@ -412,7 +412,9 @@
                                 curso_programado_id: self.curso.curso_programado_id,
                                 variables: self.curso.variables
                             }).then(function () {
-                                self.curso.nuevo = false;
+                                if(self.curso)
+                                    self.curso.nuevo = false;
+
                                 self.notify('success', 'Completado', 'Formula guardada');
                             });
                         }
