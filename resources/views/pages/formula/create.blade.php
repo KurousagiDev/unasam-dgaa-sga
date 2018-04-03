@@ -346,6 +346,7 @@
                                     detalles: [], visible: false
                                 }
                             ];
+                            if(this.cursos[curso])
                             this.cursos[curso].nuevo = true;
                         }
                     }
