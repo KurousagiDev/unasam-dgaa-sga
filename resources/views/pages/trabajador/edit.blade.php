@@ -124,7 +124,7 @@
                              :class="{'has-success': validPassword }">
                             <label for="password" class="control-label">Nuevo password</label>
                             <input type="password" class="form-control" id="password" v-model="password"
-                                   placeholder="Password">
+                                   placeholder="Password" maxlength="15">
                             <span class="fa fa-lg form-control-feedback"
                                   :class="validPassword?'fa-check':'fa-lock'"></span>
                             <small class="help-block" v-if="password.length < 4">El password es muy corto</small>
@@ -132,7 +132,7 @@
                         <div class="form-group has-feedback"
                              :class="{'has-success': validPassword }">
                             <label for="password_confirmation" class="control-label">Confirmar password:</label>
-                            <input type="password" class="form-control" id="password_confirmation"
+                            <input type="password" maxlength="15" class="form-control" id="password_confirmation"
                                    v-model="password_confirmation" placeholder="Confirmacion de password">
                         <span class="fa  fa-lg form-control-feedback"
                               :class="validPassword?'fa-check':'fa-archive'"></span>
