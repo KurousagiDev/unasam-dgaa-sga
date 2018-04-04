@@ -113,7 +113,9 @@ class AlumnoController extends Controller
 
         $cursos->map(function ($curso) use ($alumno) {
             $curso->veces = $alumno->rendimientosSinCurricula()->where('Promedio', '<', '11')
-                ->where('Curso', $curso->Curso)->where('Semestre', '>=', '2015-1')->where('Semestre', '!=', '2017-0')
+                ->where('Curso', $curso->Curso)->where('Semestre', '>=', '2015-1')
+                ->where('Semestre', '!=', '2017-0')
+                ->where('Semestre', '!=', '2018-0')
                 ->count();
         });
         $estado_alumno = [
