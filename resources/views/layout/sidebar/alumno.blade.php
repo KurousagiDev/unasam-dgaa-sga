@@ -13,6 +13,13 @@
         <span class="menu-title">Editar Perfil</span>
     </a>
 </li>
+{{--Modificar el password del alumno--}}
+<li id="alumno_edit">
+    <a href="{{route('alumno.password.index',[user()])}}">
+        <i class="fa fa-lock"></i>
+        <span class="menu-title">Cambio de contraseña</span>
+    </a>
+</li>
 
 {{--Reportes del Alumno--}}
 <li class="list-divider"></li>
