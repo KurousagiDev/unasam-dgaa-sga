@@ -121,3 +121,5 @@ Route::resource('egresados', 'Web\Escuela\EgresadosController');
 /**
  * Econometria 2 - Economia - Desde 2014.
  */
+
+Route::get('chorario', 'CrearHorariosController@index');
