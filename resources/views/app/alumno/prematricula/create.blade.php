@@ -154,11 +154,14 @@
             methods: {
                 agregaMatricula: function (curso) {
                     @if(in_array($alumno->escuela->escuela_id, ['10','11']))
-                        if (curso.cursito != '1006EO-F19' || curso.cursito != '1106EE-F15') {
-                            if (this.creditosMatriculados + parseInt(curso.numerocreditos) > this.creditos_maximos) {
-                                swal('Error', 'No puede matricularse a mas de ' + this.creditos_maximos + ' créditos', 'error');
-                                return;
-                            }
+                        if (curso.cursito == '1006EO-F19' || curso.cursito == '1106EE-F15') {
+
+                    }
+                    else {
+                        if (this.creditosMatriculados + parseInt(curso.numerocreditos) > this.creditos_maximos) {
+                            swal('Error', 'No puede matricularse a mas de ' + this.creditos_maximos + ' créditos', 'error');
+                            return;
+                        }
                     }
                     @else
                          if (this.creditosMatriculados + parseInt(curso.numerocreditos) > this.creditos_maximos) {
