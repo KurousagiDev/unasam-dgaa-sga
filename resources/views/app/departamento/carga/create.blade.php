@@ -119,11 +119,11 @@
                                                  <span class="label label-success"
                                                        data-original-title="Suficientes secciones programadas"
                                                        data-toggle="tooltip"
-                                                       v-if="curso.pre_matriculados + curso.ingresantes<= curso.secciones.length * 40">@{{ curso.pre_matriculados+ curso.ingresantes}}</span>
+                                                       v-if="curso.pre_matriculados + curso.ingresantes<= curso.secciones.length * 50">@{{ curso.pre_matriculados+ curso.ingresantes}}</span>
                                                    <span class="label label-warning"
                                                          data-original-title="No hay suficientes secciones programadas"
                                                          data-toggle="tooltip"
-                                                         v-if="curso.pre_matriculados + curso.ingresantes> curso.secciones.length * 40">@{{ curso.pre_matriculados+ curso.ingresantes}}</span>
+                                                         v-if="curso.pre_matriculados + curso.ingresantes> curso.secciones.length * 50">@{{ curso.pre_matriculados+ curso.ingresantes}}</span>
                                                 {{--}}
                                                                                                <span class="label label-primary" style="font-size:11px" data-toggle="tooltip"
                                                                                                      data-original-title="Matriculados / Prematriculados">
@@ -189,11 +189,11 @@
                                                 <div class="label label-success"
                                                      data-original-title="Suficientes secciones programadas"
                                                      data-toggle="tooltip"
-                                                     v-if="curso.pre_matriculados + curso.ingresantes<= curso.secciones.length * 40">@{{ curso.pre_matriculados+ curso.ingresantes}}</div>
+                                                     v-if="curso.pre_matriculados + curso.ingresantes<= curso.secciones.length * 50">@{{ curso.pre_matriculados+ curso.ingresantes}}</div>
                                                 <div class="label label-warning"
                                                      data-original-title="No hay suficientes secciones programadas"
                                                      data-toggle="tooltip"
-                                                     v-if="curso.pre_matriculados + curso.ingresantes> curso.secciones.length * 40">@{{ curso.pre_matriculados+ curso.ingresantes}}</div>
+                                                     v-if="curso.pre_matriculados + curso.ingresantes> curso.secciones.length * 50">@{{ curso.pre_matriculados+ curso.ingresantes}}</div>
                                                 {{--}}        <span class="label label-primary" style="font-size:11px"
                                                               data-toggle="tooltip"
                                                               data-original-title="Matriculados / Prematriculados">
@@ -344,7 +344,7 @@
                 escuela: '',
                 curso: {},
                 cursos_con_carga: false,
-                capacidad: 40,
+                capacidad: 50,
                 modalSeccion: false,
                 secciones: [1, 2, 3, 4, 5, 6, 7, 8, 9],
                 grupos: [1, 2, 3, 4, 5, 6, 7, 8, 9],
@@ -352,12 +352,12 @@
                     Trabajador: '',
                     TrabajadorTeoria: '',
                     Seccion: 1,
-                    Capacidad: 40
+                    Capacidad: 50
                 },
                 grupo: {
                     Trabajador: '',
                     Grupo: 1,
-                    Capacidad: 40
+                    Capacidad: 50
                 },
                 semestre: '{{$semestre}}',
                 escuela_integrar: 25,
@@ -403,7 +403,7 @@
                     });
                     this.secciones = _.difference(secciones, diferencia);
                     this.seccion.Seccion = this.secciones[0];
-                    this.seccion.Capacidad = 40;
+                    this.seccion.Capacidad = 50;
                     this.docentes_agregar = secciones_agregar;
                     this.curso = curso;
                 },
@@ -495,7 +495,7 @@
                     this.grupos = _.difference(grupos, diferencia);
                     this.grupo.Grupo = this.grupos[0];
                     this.grupo.Seccion = seccion.Seccion;
-                    this.grupo.Capacidad = 40;
+                    this.grupo.Capacidad = 50;
 
                     this.curso = curso;
                 },
