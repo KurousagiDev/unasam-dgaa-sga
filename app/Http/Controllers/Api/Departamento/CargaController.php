@@ -297,6 +297,9 @@ class CargaController extends Controller
             $curso->Nombre = utf8_encode($curso->Nombre);
             $curso->nombre_escuela = utf8_encode($curso->nombre_escuela);
             $curso->abreviatura_escuela = utf8_encode($curso->abreviatura_escuela);
+            $curso->pre_matriculados = (int)$curso->pre_matriculados;
+            $curso->ingresantes = (int)$curso->ingresantes;
+            $curso->pre_matriculados_con_pago = (int)$curso->pre_matriculados_con_pago;
             $curso->secciones = CursoProgramado::where('Semestre', $semestre)->where('Curso', $curso->Curso)
                 ->where('Escuela', $curso->Escuela)->where('Curricula', $curso->Curricula)
                 ->get();
