@@ -24,6 +24,8 @@
                                 <div style="min-height: 200px" class="row">
                                     <input type="hidden" id="route_api_validacion_horarios_edit"
                                            value="{{route('api.escuela.validacion_horario.edit',[$escuela, $horario])}}">
+                                    <input type="hidden" id="route_api_validacion_horarios_show"
+                                           value="{{route('api.escuela.validacion_horario.show',[$escuela, $horario])}}">
                                     @include('app.escuela.horario.validacion.edit.cruces')
                                 </div>
                             </div>
@@ -291,6 +293,21 @@
                 },
                 calculaObjectoLength: function ($obj) {
                     return Object.keys($obj).length;
+                },
+                muestraAlumnos: function (cruce) {
+                    $("#inconsistencias-tab1").niftyOverlay('show');
+                    var ruta_cruces_curso = $("#route_api_validacion_horarios_show").val();
+                    this.$http.get(ruta_cruces_curso, {
+                        curso: cruce.curso_id,
+                        seccion: cruce.seccion
+                    }).then(function (response) {
+                        /*this.cruces_por_curso = response.data.cruces;
+                         $("#inconsistencias-tab1").niftyOverlay('hide');
+                         Vue.nextTick(function () {
+                         $('[data-toggle="tooltip"]').tooltip();
+                         });
+                         */
+                    });
                 }
             },
             computed: {

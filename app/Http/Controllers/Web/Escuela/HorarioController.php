@@ -68,6 +68,14 @@ class HorarioController extends Controller
             abort(403);
         }
         $ciclos = Ciclo::whereBetween('Valor', [1, 12])->orderBy('Valor')->get();
+        $ciclos->map(function ($ciclo) {
+            $ciclo->Tipo = 'O';
+            if (in_array(trim($ciclo->Ciclo), ['E', 'ES', 'EC'])) {
+                $ciclo->Tipo = 'E';
+            }
+            return $ciclo;
+        });
+
         $semestres = Semestre::orderBy('Semestre', 'Desc')->get();
         $semestre = config('settings')->semestre;
         $escuelas = user()->escuelas;

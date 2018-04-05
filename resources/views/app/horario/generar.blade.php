@@ -6,7 +6,7 @@
 {{--Contenido--}}
 @section('content')
     <div class="row">
-        <div class="col-md-12">
+        <div class="col-md-8 col-md-offset-2">
             <div class="panel panel-bordered-primary" id="app">
                 <div class="panel-heading">
                     <h3 class="panel-title">Generación automática de horarios
@@ -29,14 +29,18 @@
                         </div>
                         <hr>
                         <div class="row">
-                            <div class="col-md-3">
+                            <div class="col-md-4 col-md-offset-4">
                                 <form action="/escuela/{{$escuela->id}}/horario/2018-1/generar" method="post">
                                     {{csrf_field()}}
-                                    <button class="btn btn-bordered-primary btn-rounded btn-hover-primary">
+                                    <button class="btn btn-bordered-primary btn-rounded btn-hover-primary btn-lg btn-block">
                                         Generar Horario
                                     </button>
                                 </form>
                             </div>
+                        </div>
+                        <div class="row">
+                            <p class="text-muted">*Al hacer click en el botón "Generar Horario", usted acepta haber leído y tener
+                                conocimiento de las condiciones mostradas en esta página.</p>
                         </div>
                     </div>
                 </div>

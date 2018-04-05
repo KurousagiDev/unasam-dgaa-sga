@@ -43,18 +43,24 @@
     </table>
     --}}
     <div class="row">
-        <h4>Horarios programados en un turno que no corresponde</h4>
+        <h4>Número de alumnos para aperturar un curso según el ciclo</h4>
 
-        <h5>Directiva de implementación del semestre 2018-1, Art. 6.5 <b>F.</b></h5>
+        <h5>Directiva de implementación del semestre 2018-1, Art. 5.1 <b>C. 2, 3 y
+                4.</b></h5>
 
-        <p>Con la finalidad de evitar el cruce de las horas de clases de
-            los
-            estudiantes, se programarán los horarios de los <b>ciclos impares en el
-                turno de mañana</b> y de los <b>ciclos pares en el turno de
-                tarde.</b></p>
+        <p>Existe un número mínimo de alumnos que deben estar matriculados en una
+            materia para que se aperture durante el semestre 2018-1
+
+                                                <span data-original-title="{!! $texto_minimos  !!} "
+                                                      data-toggle="tooltip" class="add-tooltip"
+                                                      data-html="true"
+                                                      data-placement="left">
+                                                    <i class="ti-info-alt"></i>
+                                                </span>
     </div>
     <div class="list-group">
         <a href="#" class="list-group-item  list-item-sm"
+           v-on:click="muestraAlumnos(cruce)"
            v-for="(index, cruce) in cruces_por_curso_ordenado">
 
             <div class="media-left pos-rel" style="vertical-align: middle;">

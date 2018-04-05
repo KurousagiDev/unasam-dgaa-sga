@@ -49,9 +49,13 @@ class ValidacionHorarioController extends Controller
      * @param  int $id
      * @return \Illuminate\Http\Response
      */
-    public function show($id)
+    public function show(Escuela $escuela, $horario, Request $request)
     {
-        //
+        $horario = Horario::findOrFail($horario);
+
+        dd($request->all());
+        $cruces = collect(DB::connection('sqlsrv')->select('EXEC sga.kw_escuela_cruces_horario_curso ?,?', [$escuela->escuela_id, $horario->semestre]));
+
     }
 
     /**
