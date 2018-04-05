@@ -33,7 +33,7 @@
                         <div class="col-md-4">
                             <label class="control-label text-bold">&nbsp;</label><br>
 
-                            <a type="submit" :href="'/departamento/'+departamento+'/carga/create?semestre=2018-0'" class="btn btn-bordered-primary btn-hover-primary btn-rounded">
+                            <a type="submit" :href="'/departamento/'+departamento+'/carga/create?semestre={{$semestre}}'" class="btn btn-bordered-primary btn-hover-primary btn-rounded">
                                 <i class="ti-check"> </i> Seleccionar
                             </a>
                         </div>
