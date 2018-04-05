@@ -112,57 +112,61 @@
                                     </tr>
                                 @endforeach
                                 @if(count($seccion->grupos)==0)
-                                    <tr>
-                                        <td style="white-space: nowrap;" v-if="index2 == 0 "
-                                            rowspan="{{$curso->longitud}}">{{ $index + 1}}</td>
-                                        <td style="white-space: nowrap;" v-if="index2 == 0 "
-                                            rowspan="{{$curso->longitud}}">{{$curso->abreviatura_escuela}}</td>
-                                        <td style="" v-if="index2 == 0 "
-                                            rowspan="{{$curso->longitud}}">{{$curso->Curso}}</td>
-                                        <td v-if="index2 == 0 "
-                                            rowspan="{{$curso->longitud}}">{{$curso->Curricula}}</td>
-                                        <td v-if="index2 == 0 "
-                                            rowspan="{{$curso->longitud}}">
-                                            <b>{{$curso->Nombre}}</b></td>
-                                        <td v-if="index2 == 0 "
-                                            rowspan="{{$curso->longitud}}">{{$curso->Ciclo}}</td>
-                                        <td v-if="index2 == 0 " rowspan="{{$curso->longitud}}"
-                                            class="text-right">{{$curso->HorasTeoria}}</td>
-                                        <td v-if="index2 == 0 " rowspan="{{$curso->longitud}}"
-                                            class="text-right">{{$curso->HorasPractica}}</td>
-                                        <td v-if="index2 == 0 " rowspan="{{$curso->longitud}}"
-                                            class="text-right">
-                                            {{$curso->pre_matriculados}}
-                                        </td>
-                                        <td>
-                                           ({{ $seccion->Seccion }})
+                                    @if(!($con_alumnos && ($curso->pre_matriculados + $curso->ingresantes) <= 0))
+                                        <tr>
+                                            <td style="white-space: nowrap;" v-if="index2 == 0 "
+                                                rowspan="{{$curso->longitud}}">{{ $index + 1}}</td>
+                                            <td style="white-space: nowrap;" v-if="index2 == 0 "
+                                                rowspan="{{$curso->longitud}}">{{$curso->abreviatura_escuela}}</td>
+                                            <td style="" v-if="index2 == 0 "
+                                                rowspan="{{$curso->longitud}}">{{$curso->Curso}}</td>
+                                            <td v-if="index2 == 0 "
+                                                rowspan="{{$curso->longitud}}">{{$curso->Curricula}}</td>
+                                            <td v-if="index2 == 0 "
+                                                rowspan="{{$curso->longitud}}">
+                                                <b>{{$curso->Nombre}}</b></td>
+                                            <td v-if="index2 == 0 "
+                                                rowspan="{{$curso->longitud}}">{{$curso->Ciclo}}</td>
+                                            <td v-if="index2 == 0 " rowspan="{{$curso->longitud}}"
+                                                class="text-right">{{$curso->HorasTeoria}}</td>
+                                            <td v-if="index2 == 0 " rowspan="{{$curso->longitud}}"
+                                                class="text-right">{{$curso->HorasPractica}}</td>
+                                            <td v-if="index2 == 0 " rowspan="{{$curso->longitud}}"
+                                                class="text-right">
+                                                {{$curso->pre_matriculados}}
+                                            </td>
+                                            <td>
+                                                ({{ $seccion->Seccion }})
                                                 - {{ $seccion->nombre_docente }} -
                                                 ({{ $seccion->Matriculado }}) -
                                                 [{{ $seccion->tipo }}]
-                                        </td>
-                                        <td>
+                                            </td>
+                                            <td>
                                                 No hay grupos en esta sección
-                                        </td>
-                                    </tr>
+                                            </td>
+                                        </tr>
+                                    @endif
                                 @endif
                             @endforeach
                         @else
-                            <tr>
-                                <td style="white-space: nowrap;">{{ $index + 1}}</td>
-                                <td style="white-space: nowrap;">{{$curso->abreviatura_escuela}}</td>
-                                <td style="white-space: nowrap;">{{$curso->Curso}}</td>
-                                <td>{{$curso->Curricula}}</td>
-                                <td>
-                                    <b>{{$curso->Nombre}}</b></td>
-                                <td>{{$curso->Ciclo}}</td>
-                                <td class="text-right">{{$curso->HorasTeoria}}</td>
-                                <td class="text-right">{{$curso->HorasPractica}}</td>
-                                <td class="text-right">
-                                    {{$curso->pre_matriculados}}
-                                </td>
-                                <td></td>
-                                <td></td>
-                            </tr>
+                            @if(!($con_alumnos && ($curso->pre_matriculados + $curso->ingresantes) <= 0))
+                                <tr>
+                                    <td style="white-space: nowrap;">{{ $index + 1}}</td>
+                                    <td style="white-space: nowrap;">{{$curso->abreviatura_escuela}}</td>
+                                    <td style="white-space: nowrap;">{{$curso->Curso}}</td>
+                                    <td>{{$curso->Curricula}}</td>
+                                    <td>
+                                        <b>{{$curso->Nombre}}</b></td>
+                                    <td>{{$curso->Ciclo}}</td>
+                                    <td class="text-right">{{$curso->HorasTeoria}}</td>
+                                    <td class="text-right">{{$curso->HorasPractica}}</td>
+                                    <td class="text-right">
+                                        {{$curso->pre_matriculados}}
+                                    </td>
+                                    <td></td>
+                                    <td></td>
+                                </tr>
+                            @endif
                         @endif
                     @endforeach
                     </tbody>

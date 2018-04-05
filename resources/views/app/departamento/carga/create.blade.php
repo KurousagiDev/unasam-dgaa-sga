@@ -10,7 +10,10 @@
             <div class="panel panel-bordered-primary">
                 <div class="panel-heading">
                     <div class="panel-control">
-                        <a href="{{route('departamento.carga.imprimir', [$departamento, 'semestre' => $semestre])}}"
+                        <input type="hidden"
+                               value="{{route('departamento.carga.imprimir', [$departamento, 'semestre' => $semestre])}}"
+                               id="route-imprimir">
+                        <a :href="ruta_imprimir"
                            target="_blank"
                            class="btn btn-default btn-labeled fa fa-print">
                             Imprimir
@@ -98,7 +101,9 @@
                                               v-if="curso.secciones.length != 0">
                                         <tr v-for="(index3, grupo) in seccion.grupos">
                                             <td style="white-space: nowrap;" v-if="index2 == 0 && index3 == 0"
-                                                :rowspan="obtenerLongitud(curso)">@{{ index + 1}}</td>
+                                                :rowspan="obtenerLongitud(curso)">
+                                                @{{ index + 1}}
+                                            </td>
                                             <td style="white-space: nowrap;" v-if="index2 == 0 && index3 == 0"
                                                 :rowspan="obtenerLongitud(curso)">@{{ curso.abreviatura_escuela}}</td>
                                             <td style="" v-if="index2 == 0 && index3 == 0"
@@ -166,9 +171,10 @@
                                                 </button>
                                             </td>
                                         </tr>
-                                        <tr v-if="seccion.grupos.length == 0">
-                                            <td style="white-space: nowrap;" v-if="index2 == 0 "
-                                                :rowspan="obtenerLongitud(curso)">@{{ index + 1}}</td>
+                                        <tr v-if="seccion.grupos.length == 0  && !(cursos_con_carga && (curso.pre_matriculados + curso.ingresantes) <= 0)">
+                                            <td style="white-space: nowrap;" v-if="index2 == 0"
+                                                :rowspan="obtenerLongitud(curso)">@{{ index + 1}}
+                                            </td>
                                             <td style="white-space: nowrap;" v-if="index2 == 0 "
                                                 :rowspan="obtenerLongitud(curso)">@{{ curso.abreviatura_escuela}}</td>
                                             <td style="" v-if="index2 == 0 "
@@ -235,9 +241,11 @@
                                             </td>
                                         </tr>
                                     </template>
-                                    <template v-if="curso.secciones.length == 0">
+                                    <template
+                                            v-if="curso.secciones.length == 0 && !(cursos_con_carga && (curso.pre_matriculados + curso.ingresantes) <= 0)">
                                         <tr>
-                                            <td style="white-space: nowrap;">@{{ index + 1}}</td>
+                                            <td style="white-space: nowrap;">@{{ index + 1}}
+                                            </td>
                                             <td style="white-space: nowrap;">@{{ curso.abreviatura_escuela}}</td>
                                             <td style="white-space: nowrap;">@{{ curso.Curso}}</td>
                                             <td>@{{ curso.Curricula}}</td>
@@ -248,13 +256,13 @@
                                             <td class="text-right">@{{ curso.HorasPractica}}</td>
                                             <td class="text-center">
                                                     <span class="label label-danger"
-                                                           data-original-title="No hay secciones programadas"
-                                                           data-toggle="tooltip">@{{ curso.pre_matriculados + curso.ingresantes}}</span>
-                                             {{--}}    <span class="label label-primary" style="font-size:11px"
-                                                      data-toggle="tooltip"
-                                                      data-original-title="Matriculados / Prematriculados">
-                                                    @{{ curso.pre_matriculados_con_pago}}/
-                                                    @{{ curso.pre_matriculados + curso.ingresantes}}</span>--}}
+                                                          data-original-title="No hay secciones programadas"
+                                                          data-toggle="tooltip">@{{ curso.pre_matriculados + curso.ingresantes}}</span>
+                                                {{--}}    <span class="label label-primary" style="font-size:11px"
+                                                         data-toggle="tooltip"
+                                                         data-original-title="Matriculados / Prematriculados">
+                                                       @{{ curso.pre_matriculados_con_pago}}/
+                                                       @{{ curso.pre_matriculados + curso.ingresantes}}</span>--}}
                                             </td>
                                             <td>
                                                 <button class="btn btn-xs btn-default btn-hover-primary btn-icon fa fa-plus mar-no"
@@ -319,6 +327,7 @@
         td {
             vertical-align: middle !important;
         }
+
         .label {
             font-size: 12px !important;
         }
@@ -638,6 +647,13 @@
                      c = c + parseInt(this.integrados.cursos[i].totalhijo?this.integrados.cursos[i].totalhijo:0);
                      }
                      return c;*/
+                },
+                ruta_imprimir: function () {
+                    var ruta = $("#route-imprimir").val();
+                    if (this.cursos_con_carga) {
+                        ruta = ruta + "&con_alumnos=1";
+                    }
+                    return ruta;
                 }
             },
             watch: {

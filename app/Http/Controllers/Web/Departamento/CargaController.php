@@ -42,7 +42,7 @@ class CargaController extends Controller
     {
 
         if (!user()->administrador()) {
-         //   abort(403, 'Pre matricula procesandose, la programación de carga comenzará en breve...');
+            //   abort(403, 'Pre matricula procesandose, la programación de carga comenzará en breve...');
         }
         $departamento = DepartamentoAcademico::findOrFail($departamento);
         $semestre = $this->inicializarSemestre($request);
@@ -65,11 +65,15 @@ class CargaController extends Controller
             return abort(403);
         }
 
+        $con_alumnos = $this->asignarVariable('con_alumnos', 0, $request);
+        $con_alumnos = $con_alumnos == 1 ? true : false;
+
         $cursos = collect(DB::connection('sqlsrv')->select('EXEC kw_departamento_obtener_carga ?,?', [$departamento->id, $semestre]));
         $cursos->map(function ($curso) use ($semestre) {
             $curso->Nombre = utf8_encode($curso->Nombre);
             $curso->nombre_escuela = utf8_encode($curso->nombre_escuela);
             $curso->abreviatura_escuela = utf8_encode($curso->abreviatura_escuela);
+            $curso->ingresantes = (int)$curso->ingresantes;
 
             $curso->secciones = CursoProgramado::where('Semestre', $semestre)->where('Curso', $curso->Curso)
                 ->where('Escuela', $curso->Escuela)->where('Curricula', $curso->Curricula)
@@ -95,7 +99,7 @@ class CargaController extends Controller
         });
         $escuelas = Escuela::select('nombre', 'abreviatura', 'escuela_id')->where('activo', 1)->get();
 
-        return PDF::loadView('app.departamento.carga.create_print', compact('escuelas', 'departamento', 'semestre', 'cursos'))
+        return PDF::loadView('app.departamento.carga.create_print', compact('escuelas', 'departamento', 'semestre', 'cursos','con_alumnos'))
             ->setOrientation('landscape')->stream('Carga académica por curso - ' . $departamento->nombre . ' - ' . $semestre . '.pdf');
     }
 
@@ -123,6 +127,7 @@ class CargaController extends Controller
         $semestre = $request->has('semestre') ? $request->get('semestre') : config('settings')->semestre;
         $docentes = collect(DB::connection('sqlsrv')->select('kw_docente_carga ?,?,?,?,?,?', ['01', $departamento->id,
             $semestre, 'A', '', 'N']))->groupBy('trabajador');
+
 
         $docentes->transform(function ($docente) {
             return $docente->groupBy('codigo');
