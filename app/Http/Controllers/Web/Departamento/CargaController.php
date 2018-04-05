@@ -41,7 +41,9 @@ class CargaController extends Controller
     public function create($departamento, Request $request)
     {
 
-
+        if (!user()->administrador()) {
+            abort(403, 'Pre matricula procesandose, la programación de carga comenzará en breve...');
+        }
         $departamento = DepartamentoAcademico::findOrFail($departamento);
         $semestre = $this->inicializarSemestre($request);
 
