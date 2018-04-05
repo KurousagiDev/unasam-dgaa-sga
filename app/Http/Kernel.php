@@ -69,5 +69,6 @@ class Kernel extends HttpKernel
         'personal_oge' => Middleware\CheckIfPersonalOge::class,
         'permisos' => Middleware\CheckPermissions::class,
         'subir_dni' => Middleware\CheckIfDniSubido::class,
+        'prematricula' => Middleware\RevisaPreMatriculaHabilitada::class,
     ];
 }

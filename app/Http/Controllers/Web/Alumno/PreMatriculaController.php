@@ -24,6 +24,11 @@ class PreMatriculaController extends Controller
 {
     use AsignaVariables;
 
+    public function __construct()
+    {
+        $this->middleware('prematricula');
+    }
+
     /**
      * Display a listing of the resource.
      *
@@ -137,7 +142,7 @@ class PreMatriculaController extends Controller
             return back();
         }
         if (!user()->administrador()) {
-          //  return back();
+            //  return back();
         }
 
         $semestre = $this->inicializarSemestre($request);
@@ -283,10 +288,10 @@ class PreMatriculaController extends Controller
     public function destroy(Alumno $alumno, $id)
     {
         if (!user()->administrador()) {
-        /*    return response([
-                'msg' => 'No se puede modificar'
-            ], 401);
-        */
+            /*    return response([
+                    'msg' => 'No se puede modificar'
+                ], 401);
+            */
         }
         if (user()->esConsultas()) {
             return response([

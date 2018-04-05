@@ -62,12 +62,10 @@ class AuthController extends Controller
         } else {
             $auth = auth()->guard('admin');
             Session::put('guard', 'admin');
-            $usuario = User::where('username', $request->get('usuario'))->where('password', $request->get('password'))->first();
+            $usuario = User::where('activo', 1)->where('username', $request->get('usuario'))->where('password', $request->get('password'))->first();
         }
         if (!is_null($usuario)) {
             $auth->login($usuario, $request->get('remember') == 1);
-
-
             return redirect('/');
         }
         Session::flash('message', 'Credenciales incorrectas');
