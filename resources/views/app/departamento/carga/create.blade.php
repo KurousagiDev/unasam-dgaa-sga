@@ -121,8 +121,8 @@
 
                                                 <span class="label label-primary" style="font-size:11px" data-toggle="tooltip"
                                                       data-original-title="Matriculados / Prematriculados">
-                                                    @{{ curso.pre_matriculados_con_pago + curso.ingresantes}}/
-                                                    @{{ curso.pre_matriculados}}</span>
+                                                    @{{ curso.pre_matriculados_con_pago}}/
+                                                    @{{ curso.pre_matriculados + curso.ingresantes}}</span>
 
                                             </td>
                                             <td v-if="index2 == 0 && index3 == 0" :rowspan="obtenerLongitud(curso)">
