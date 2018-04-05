@@ -105,7 +105,7 @@
                                                 :rowspan="obtenerLongitud(curso)">@{{ curso.Curso}}</td>
                                             <td v-if="index2 == 0 && index3 == 0"
                                                 :rowspan="obtenerLongitud(curso)">@{{ curso.Curricula}}</td>
-                                            <td width="40%" v-if="index2 == 0 && index3 == 0"
+                                            <td width="30%" v-if="index2 == 0 && index3 == 0"
                                                 :rowspan="obtenerLongitud(curso)">
                                                 <b>@{{ curso.Nombre}}</b></td>
                                             <td v-if="index2 == 0 && index3 == 0"
