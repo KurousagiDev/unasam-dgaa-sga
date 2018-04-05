@@ -42,7 +42,7 @@ class CargaController extends Controller
     {
 
         if (!user()->administrador()) {
-            abort(403, 'Pre matricula procesandose, la programación de carga comenzará en breve...');
+         //   abort(403, 'Pre matricula procesandose, la programación de carga comenzará en breve...');
         }
         $departamento = DepartamentoAcademico::findOrFail($departamento);
         $semestre = $this->inicializarSemestre($request);
