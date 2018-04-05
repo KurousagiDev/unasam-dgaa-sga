@@ -294,10 +294,10 @@
                             <hr>
 
                             <h4>
-                                {{Carbon::setLocale('es')}} - El registro de carga cerrará el día 13 de setiembre,
+                                {{Carbon::setLocale('es')}} - El registro de carga cerrará el día 7 de abril,
                                 23:59:59
                                 <b>
-                                    ({{Carbon::parse('2017-09-13 23:59:59')->diffForHumans()}})
+                                    ({{Carbon::parse('2018-04-07 23:59:59')->diffForHumans()}})
                                 </b>
                             </h4>
                         </div>
