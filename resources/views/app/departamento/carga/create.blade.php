@@ -249,7 +249,7 @@
                                             <td class="text-center">
                                                     <span class="label label-danger"
                                                            data-original-title="No hay secciones programadas"
-                                                           data-toggle="tooltip">@{{ curso.pre_matriculados+ curso.ingresantes}}</span>
+                                                           data-toggle="tooltip">@{{ curso.pre_matriculados + curso.ingresantes}}</span>
                                              {{--}}    <span class="label label-primary" style="font-size:11px"
                                                       data-toggle="tooltip"
                                                       data-original-title="Matriculados / Prematriculados">
@@ -318,6 +318,9 @@
     <style>
         td {
             vertical-align: middle !important;
+        }
+        .label {
+            font-size: 12px !important;
         }
     </style>
     <link rel="stylesheet" href="{{asset('css/plugins/select2.css')}}">
