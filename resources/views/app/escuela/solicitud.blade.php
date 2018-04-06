@@ -20,7 +20,7 @@
                             <div class="form-group">
                                 <label for="solicitud" class="control-label">Solicitud</label>
                                 <textarea class="form-control" id="solicitud" name="solicitud"
-                                       v-model="solicitud" rows="50"></textarea>
+                                       v-model="solicitud" rows="7"></textarea>
                             </div>
                         </div>
                     </div>
@@ -29,7 +29,7 @@
                             <div class="form-group">
                                 <label for="justificacion" class="control-label">Justificacion</label>
                             <textarea class="form-control" id="justificacion" name="justificacion"
-                                      v-model="justificacion" rows="50"></textarea>
+                                      v-model="justificacion" rows="7"></textarea>
                             </div>
                         </div>
                     </div>
