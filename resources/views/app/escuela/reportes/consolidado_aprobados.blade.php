@@ -56,37 +56,46 @@
                         {{$escuela->nombre}}
                     </h3>
                 </div>
-                <div class="body">
-                    <table class="table table-condensed table-bordered" id="tabla">
-                        <thead>
-                        <tr>
-                            <th>N°</th>
-                            <th>Código</th>
-                            <th>Currícula</th>
-                            <th>Nombre</th>
-                            <th>Ciclo</th>
-                            <th>Créd.</th>
-                            <th>Aprobados</th>
-                            <th>Desaprobados</th>
-                            <th>Total</th>
-                        </tr>
-                        </thead>
-                        <tbody>
-                        @foreach($cursos as $key=>$curso)
-                            <tr>
-                                <td>{{$key+1}}</td>
-                                <td>{{$curso->curso_id}}</td>
-                                <td>{{$curso->curricula}}</td>
-                                <td>{{$curso->curso}}</td>
-                                <td>{{$curso->ciclo}}</td>
-                                <td>{{$curso->numero_creditos}}</td>
-                                <td>{{$curso->aprobado}}</td>
-                                <td>{{$curso->desaprobado}}</td>
-                                <td>{{$curso->total}}</td>
-                            </tr>
-                        @endforeach
-                        </tbody>
-                    </table>
+                <div class="panel-body">
+                    <div class="row">
+                        Consolidado de aprobados y desaprobados
+                    </div>
+                    <hr>
+                    <div class="row">
+                        <div class="col-md-12">
+                            <table class="table table-condensed table-bordered" id="tabla">
+                                <thead>
+                                <tr>
+                                    <th>N°</th>
+                                    <th>Código</th>
+                                    <th>Currícula</th>
+                                    <th>Nombre</th>
+                                    <th>Ciclo</th>
+                                    <th>Créd.</th>
+                                    <th>Aprobados</th>
+                                    <th>Desaprobados</th>
+                                    <th>Total</th>
+                                </tr>
+                                </thead>
+                                <tbody>
+                                @foreach($cursos as $key=>$curso)
+                                    <tr>
+                                        <td>{{$key+1}}</td>
+                                        <td>{{$curso->curso_id}}</td>
+                                        <td>{{$curso->curricula}}</td>
+                                        <td>{{$curso->curso}}</td>
+                                        <td>{{$curso->ciclo}}</td>
+                                        <td>{{$curso->numero_creditos}}</td>
+                                        <td>{{$curso->aprobado}}</td>
+                                        <td>{{$curso->desaprobado}}</td>
+                                        <td>{{$curso->total}}</td>
+                                    </tr>
+                                @endforeach
+                                </tbody>
+                            </table>
+
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
@@ -96,7 +105,7 @@
 @section('js')
     <script>
         $(document).ready(function(){
-            $("#tabla").DataTables();
+            $("#tabla").DataTable();
         });
     </script>
 @endsection
