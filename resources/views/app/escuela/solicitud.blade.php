@@ -41,6 +41,12 @@
                             </button>
                         </div>
                     </div>
+                    <hr>
+                    <div class="row">
+                        <p>En este módulo, usted puede registrar una nueva solicitud de cambio de horarios, modificacion
+                            de grupos, etc.
+                            a la Oficina general de estudios, para que sea evaluada y posteriormente ejecutada.</p>
+                    </div>
                 </div>
             </div>
         </div>
