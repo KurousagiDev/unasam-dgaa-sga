@@ -37,13 +37,18 @@ class CrearHorariosController extends Controller
         /*
          * CURSOS GENERAL POR ESCUELA
          */
-
+        $handle = DB::connection('sqlsrv')->getPdo();
+        $handle->exec('SET QUOTED_IDENTIFIER ON');
+        $handle->exec('SET ANSI_WARNINGS ON');
+        $handle->exec('SET ANSI_PADDING ON');
+        $handle->exec('SET ANSI_NULLS ON');
+        $handle->exec('SET CONCAT_NULL_YIELDS_NULL ON');
         foreach ($escuelas as $escuela) {
             //$Escuela=$escuela->Escuela;
             $Escuela = $escuela;
 
             //$cursos = collect(DB::connection('sqlsrv')->select('Exec Hr_Docentes_Curso ?,?,?', [$semestre,$escuela->Escuela,'0']));
-            $cursos = collect(DB::connection('sqlsrv')->select('EXEC Hr_Docentes_Curso ?,?,?', [$semestre, '01', '0']));
+            $cursos = collect(DB::connection('sqlsrv')->select('EXEC Hr_Docentes_Curso ?,?,?', [$semestre, $escuela, '0']));
 
             dd($cursos);
             $this->programarCurso($cursos, $semestre);
