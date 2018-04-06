@@ -16,8 +16,8 @@
                                 <div class="form-group">
                                     <label for="semestre" class="control-label">Semestre: </label>
                                     <select name="semestre" id="semestre" v-model="semestre" class="form-control">
-                                        @foreach($semestres as $semestre)
-                                            <option value="{{$semestre->Semestre}}">{{$semestre->Semestre}}</option>
+                                        @foreach($semestres as $sem)
+                                            <option value="{{$sem->Semestre}}">{{$sem->Semestre}}</option>
                                         @endforeach
                                     </select>
                                 </div>
@@ -58,7 +58,7 @@
                 </div>
                 <div class="panel-body">
                     <div class="row">
-                        Consolidado de aprobados y desaprobados
+                        <h5>Consolidado de aprobados y desaprobados</h5>
                     </div>
                     <hr>
                     <div class="row">
@@ -104,7 +104,7 @@
 @endsection
 @section('js')
     <script>
-        $(document).ready(function(){
+        $(document).ready(function () {
             $("#tabla").DataTable();
         });
 
