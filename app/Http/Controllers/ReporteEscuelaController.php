@@ -120,9 +120,9 @@ class ReporteEscuelaController extends Controller
     public function reporteConsolidado(Escuela $escuela, $semestre)
     {
         $sede = '01';
-        $cursos = DB::connection('sqlsrv')->select('EXEC sga.kw_escuela_consolidado_aarobados ?,?,?', [
+        $cursos = collect(DB::connection('sqlsrv')->select('EXEC sga.kw_escuela_consolidado_aarobados ?,?,?', [
             $sede, $semestre, $escuela->escuela_id
-        ]);
+        ]));
 
         $cursos->map(function ($curso) {
             $curso->curso = utf8_encode($curso->curso);
