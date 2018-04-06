@@ -163,7 +163,7 @@ class CrearHorariosController extends Controller
                     }
                     if ($seProgramo) break;
                 }
-                if (!$seProgramo) dd('error no se encontro horario');
+               // if (!$seProgramo) dd('error no se encontro horario');
             }
         }
     }
