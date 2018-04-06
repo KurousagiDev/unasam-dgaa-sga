@@ -75,12 +75,12 @@
                         @foreach($cursos as $key=>$curso)
                             <tr>
                                 <td>{{$key+1}}</td>
-                                <td>{{$curso->curso}}</td>
+                                <td>{{$curso->curso_id}}</td>
                                 <td>{{$curso->curricula}}</td>
-                                <td>{{$curso->nombre}}</td>
+                                <td>{{$curso->curso}}</td>
                                 <td>{{$curso->ciclo}}</td>
                                 <td>{{$curso->numero_creditos}}</td>
-                                <td>{{$curso->aproabado}}</td>
+                                <td>{{$curso->aprobado}}</td>
                                 <td>{{$curso->desaprobado}}</td>
                                 <td>{{$curso->total}}</td>
                             </tr>
