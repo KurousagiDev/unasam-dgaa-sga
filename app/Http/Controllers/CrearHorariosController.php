@@ -69,7 +69,7 @@ class CrearHorariosController extends Controller
                 ['01', $curso->Escuela, $curso->Curricula, $curso->Curso, $semestre, $curso->TrabajadorTeoria]));
 
             if ($curso->TipoHora == 'P') {
-                $horasProg = $curso->HorasReales - $curso->HorasPractica;
+                $horasProg = $curso->HorasReales - $curso->HorasTeoria;
             } else {
                 $horasProg = $curso->HorasTeoria;
             }
