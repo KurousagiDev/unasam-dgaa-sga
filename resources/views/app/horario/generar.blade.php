@@ -6,7 +6,7 @@
 {{--Contenido--}}
 @section('content')
     <div class="row">
-        <div class="col-md-12">
+        <div class="col-md-6">
             <div class="panel panel-bordered-primary" id="app">
                 <div class="panel-heading">
                     <h3 class="panel-title">Generación automática de horarios
