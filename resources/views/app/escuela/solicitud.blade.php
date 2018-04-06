@@ -19,8 +19,8 @@
                         <div class="col-md-12">
                             <div class="form-group">
                                 <label for="solicitud" class="control-label">Solicitud</label>
-                                <input type="text" class="form-control" id="solicitud" name="solicitud"
-                                       v-model="solicitud">
+                                <textarea class="form-control" id="solicitud" name="solicitud"
+                                       v-model="solicitud" rows="50"></textarea>
                             </div>
                         </div>
                     </div>
@@ -29,7 +29,7 @@
                             <div class="form-group">
                                 <label for="justificacion" class="control-label">Justificacion</label>
                             <textarea class="form-control" id="justificacion" name="justificacion"
-                                      v-model="justificacion"></textarea>
+                                      v-model="justificacion" rows="50"></textarea>
                             </div>
                         </div>
                     </div>
@@ -45,7 +45,7 @@
                     <div class="row">
                         <p>En este módulo, usted puede registrar una nueva solicitud de cambio de horarios, modificacion
                             de grupos, etc.
-                            a la Oficina general de estudios, para que sea evaluada y posteriormente ejecutada.</p>
+                            a la Oficina General de Estudios, para que sea evaluada y posteriormente ejecutada.</p>
                     </div>
                 </div>
             </div>
