@@ -20,10 +20,10 @@
                         </div>
                         <div class="row">
                             <p>
-                                Este horario autogenerado solo sera válido si usted termina con el proceso de
-                                validación, siendo una propuesta
-                                opcional que los directores de escuela pueden optar para evitar la mayor cantidad de
-                                inconvenientes a la hora de generar horarios.
+                                Este horario autogenerado solo será valido y apto para su publicación, si usted
+                                concluye satisfactoriamente con el proceso de la validación de horarios. Siendo esta una
+                                propuesta opcional que los directores de escuela pueden optar para evitar
+                                inconvenientes a la hora de programar los horarios.
 
                             </p>
                         </div>

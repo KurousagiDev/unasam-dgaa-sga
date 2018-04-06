@@ -17,6 +17,13 @@ class ObtenerInconsistencias
      */
     public function horariosPorTurno($escuela, $semestre, $seccion)
     {
+        $handle = DB::connection('sqlsrv')->getPdo();
+        $handle->exec('SET QUOTED_IDENTIFIER ON');
+        $handle->exec('SET ANSI_WARNINGS ON');
+        $handle->exec('SET ANSI_PADDING ON');
+        $handle->exec('SET ANSI_NULLS ON');
+        $handle->exec('SET CONCAT_NULL_YIELDS_NULL ON');
+
         $horarios_par_impar = collect(DB::connection('sqlsrv')
             ->select('EXEC sga.kw_inconsistencias_escuela_turno_par_impar ?,?,?', [$semestre, $escuela, $seccion]));
 
