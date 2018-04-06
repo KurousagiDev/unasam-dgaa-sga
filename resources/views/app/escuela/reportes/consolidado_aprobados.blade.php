@@ -1,5 +1,5 @@
 @extends('layout.principal')
-@section('pagetitle','Reporte consolidado de aprobados y  desaprobados - ' . $escuela->nombre . ' - ' . $semestre)
+@section('pagetitle','Reporte consolidado de aprobados y  desaprobados - ' . $escuela->nombre . ' - ' . $semestre->Semestre)
 @section('content')
     <div class="row" id="app">
         <div class="col-md-3">
@@ -111,7 +111,7 @@
         new Vue({
             el: '#app',
             data: {
-                semestre: '{{$semestre}}',
+                semestre: '{{$semestre->Semestre}}',
                 escuela: '{{$escuelas->first()->id}}'
             }
         });
