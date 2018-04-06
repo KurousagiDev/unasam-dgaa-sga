@@ -43,9 +43,9 @@ class CrearHorariosController extends Controller
             $Escuela = $escuela;
 
             //$cursos = collect(DB::connection('sqlsrv')->select('Exec Hr_Docentes_Curso ?,?,?', [$semestre,$escuela->Escuela,'0']));
-            $cursos = collect(DB::connection('sqlsrv')->select('Exec Hr_Docentes_Curso ?,?,?', [$semestre, $Escuela, '0']));
+            $cursos = collect(DB::connection('sqlsrv')->select('Exec Hr_Docentes_Curso ?,?,?', [$semestre, $escuela, '0']));
 
-            dd($semestre);
+            dd($cursos);
             $this->programarCurso($cursos, $semestre);
         }
 
