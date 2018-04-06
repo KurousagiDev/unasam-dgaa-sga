@@ -17,6 +17,13 @@ class ObtenerInconsistencias
      */
     public function horariosPorTurno($escuela, $semestre, $seccion)
     {
+        $handle = DB::connection('sqlsrv')->getPdo();
+        $handle->exec('SET QUOTED_IDENTIFIER ON');
+        $handle->exec('SET ANSI_WARNINGS ON');
+        $handle->exec('SET ANSI_PADDING ON');
+        $handle->exec('SET ANSI_NULLS ON');
+        $handle->exec('SET CONCAT_NULL_YIELDS_NULL ON');
+
         $horarios_par_impar = collect(DB::connection('sqlsrv')
             ->select('EXEC sga.kw_inconsistencias_escuela_turno_par_impar ?,?,?', [$semestre, $escuela, $seccion]));
 
@@ -28,6 +35,7 @@ class ObtenerInconsistencias
                 return $hora = trim($hora) == 'T' ? 'Teoría' : 'Práctica';
             });
             $horario->tipos = implode(' y ', $horario->tipos->toArray());
+            $horario->justificacion = '';
             return $horario;
         });
 
@@ -55,6 +63,7 @@ class ObtenerInconsistencias
             $curso->curso = utf8_encode($curso->curso);
             $curso->docente = utf8_encode($curso->docente);
             $curso->detalles_visible = false;
+            $curso->justificacion = '';
             return $curso;
         });
 
@@ -77,6 +86,7 @@ class ObtenerInconsistencias
             $curso->detalles_visible = false;
             $curso->alumnos_requeridos_minimos = (int)$curso->alumnos_requeridos_minimos;
             $curso->alumnos_requeridos = (int)$curso->alumnos_requeridos;
+            $curso->justificacion = '';
             return $curso;
         });
 

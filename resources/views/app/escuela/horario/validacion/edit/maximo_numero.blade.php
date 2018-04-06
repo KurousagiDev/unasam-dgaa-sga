@@ -48,7 +48,11 @@
                     <td class="text-center">@{{ curso.ciclo }}</td>
                     <td class="text-center">@{{ curso.seccion }}</td>
                     <td class="text-center">@{{ curso.tipito == 'I'?'Sí':'No' }}</td>
-                    <td class="text-center">@{{ curso.alumnos }}</td>
+                    <td class="text-center">@{{ curso.alumnos }}
+                        <i class="fa fa-check text-success add-tooltip" data-toggle="tooltip"
+                           data-original-title="Justificado"
+                           v-show="curso.justificacion.length > 1"></i>
+                    </td>
                 </tr>
                 <tr v-if="curso.detalles_visible">
                     <td colspan="6">
@@ -90,6 +94,19 @@
                             </div>
                             <div class="col-xs-4" v-if="curso.tipito == 'I'">
                                 <p><b>Total: </b> @{{ curso.alumnos }}</p>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <h5>Justificación</h5>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <div class="form-group">
+                                    <textarea class="form-control" id="justificacion" name="justificacion"
+                                              v-model="curso.justificacion"></textarea>
+                                </div>
                             </div>
                         </div>
                     </td>

@@ -22,7 +22,8 @@ class CrearHorariosController extends Controller
     {
         $semestre = $this->inicializarSemestre(request());
         //$escuelas=Escuela::get();
-        $escuelas = collect(['08']);
+        $esc = $this->asignarVariable('escuela', '01', request());
+        $escuelas = collect([$esc]);
 
         /*
          * Horarios Laboratorios
@@ -39,38 +40,40 @@ class CrearHorariosController extends Controller
 
         foreach ($escuelas as $escuela) {
             //$Escuela=$escuela->Escuela;
-            $Escuela=$escuela;
+            $Escuela = $escuela;
 
             //$cursos = collect(DB::connection('sqlsrv')->select('Exec Hr_Docentes_Curso ?,?,?', [$semestre,$escuela->Escuela,'0']));
-            $cursos = collect(DB::connection('sqlsrv')->select('Exec Hr_Docentes_Curso ?,?,?', [$semestre, $Escuela, '0']));
+            $cursos = collect(DB::connection('sqlsrv')->select('EXEC Hr_Docentes_Curso ?,?,?', [$semestre, $escuela, '0']));
 
-
-            $this->programarCurso($cursos,$semestre);
+            $this->programarCurso($cursos, $semestre);
         }
+
+        return $escuelas;
 
     }
 
-    private function programarCurso($cursos,$semestre){
+    private function programarCurso($cursos, $semestre)
+    {
         foreach ($cursos as $curso) {
 
             $seProgramo = false;
 
             $ambientes = collect(DB::connection('sqlsrv')->select('Exec Hr_Ambientes_Curso ?,?,?,?,?,?',
-                [$curso->Curso, $curso->Curricula, $curso->Escuela,$curso->TipoHora, $semestre,$curso->CantAlumnos]));
+                [$curso->Curso, $curso->Curricula, $curso->Escuela, $curso->TipoHora, $semestre, $curso->CantAlumnos]));
 
             /*
              * $distribucionDias es para obtener los dias consecutivos para los docentes tomando en cuenta sus cursos
              */
 
             $distribucionDias = collect(DB::connection('sqlsrv')->select('Exec kw_genera_horarios_dias_obten_distribucion ?,?,?,?,?,?',
-                ['01',$curso->Escuela, $curso->Curricula, $curso->Curso,$semestre, $curso->TrabajadorTeoria]));
+                ['01', $curso->Escuela, $curso->Curricula, $curso->Curso, $semestre, $curso->TrabajadorTeoria]));
 
             if ($curso->TipoHora == 'P') {
-                $horasProg = $curso->HorasReales - $curso->HorasPractica;
+                $horasProg = $curso->HorasReales - $curso->HorasTeoria;
             } else {
                 $horasProg = $curso->HorasTeoria;
             }
-            
+
             /*
              * Ciclo del curso
 
@@ -153,14 +156,14 @@ class CrearHorariosController extends Controller
                                     $seProgramo = true;
                                     $cargaSimulacion->save();
                                 }
-                                if($seProgramo) break;
+                                if ($seProgramo) break;
                             }
                         }
-                        if($seProgramo) break;
+                        if ($seProgramo) break;
                     }
-                    if($seProgramo) break;
+                    if ($seProgramo) break;
                 }
-                if(!$seProgramo) dd('error no se encontro horario');
+               // if (!$seProgramo) dd('error no se encontro horario');
             }
         }
     }

@@ -39,7 +39,7 @@
                                         <span class="label label-danger">No validado</span>
                                     @endif
                                 </td>
-                                <td> {{$horario->fecha_validacion?$horario->fecha_validacion->format('d/m/Y H:i:s'):'--'}} </td>
+                                <td> {{$horario->fecha_validacion?$horario->fecha_validacion:'--'}} </td>
                                 @if(user()->administrador())
                                     <td> {{$horario->validador?$horario->validador->getName():'--'}}</td>
                                 @endif

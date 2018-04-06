@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Api\Escuela;
 
 use App\Escuela;
 use App\Models\Sga\Horario;
+use Carbon\Carbon;
 use DB;
 use Illuminate\Http\Request;
 
@@ -86,12 +87,20 @@ class ValidacionHorarioController extends Controller
      * Update the specified resource in storage.
      *
      * @param  \Illuminate\Http\Request $request
-     * @param  int $id
+     * @param Escuela $escuela
+     * @param $horario
      * @return \Illuminate\Http\Response
+     * @internal param int $id
      */
-    public function update(Request $request, $id)
+    public function update(Request $request, Escuela $escuela, $horario)
     {
-        //
+        $horario = Horario::findOrFail($horario);
+        $horario->update([
+            'validado' => true,
+            'validador_id' => user()->getId(),
+            'validador_type' => get_class(user()),
+            'fecha_validacion' => Carbon::now()
+        ]);
     }
 
     /**

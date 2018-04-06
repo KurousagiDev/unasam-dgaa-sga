@@ -9,7 +9,7 @@
         <div class="col-md-12">
             <div class="panel panel-bordered-primary" id="app">
                 <div class="panel-heading">
-                    <h3 class="panel-title">Programación de horarios
+                    <h3 class="panel-title">Proceso de elaboración de los horarios
                         <small>{{$escuela->nombre}}</small>
                         <input type="hidden" id="semestres" value="{{$semestres}}">
                         <input type="hidden" id="semestre" value="{{$semestre}}">
@@ -18,157 +18,161 @@
                 <div class="collapse-in panel-overlay-wrap">
                     <div class="panel-body">
                         <div class="row">
-                            <h3>Reportes de horario</h3>
-                        </div>
-                        <div class="row">
-                            <div class="col-md-2">
-                                <label for="semestre">Semestre:</label>
+                            <div class="col-md-4">
+                                <h4>Semestre</h4>
                                 <select v-model="semestre" id="semestre" class="form-control">
                                     <option :value="semestre.Semestre"
                                             v-for="semestre in semestres">@{{ semestre.Semestre }}</option>
                                 </select>
                             </div>
-                            <div class="col-md-2">
-                                <div class="form-group">
-                                    <label for="curricula">Currícula</label>
-                                    <select name="ambiente" id="curricula" v-model="curricula"
-                                            class="form-control">
-                                        @foreach($curriculas as $curricula)
-                                            <option value="{{$curricula}}" selected>{{$curricula}}</option>
-                                        @endforeach
-                                    </select>
-                                </div>
-                            </div>
-                            <div class="col-md-8">
-                                <label>&nbsp;</label><br>
-                                <ul class="pagination mar-no">
-                                    @foreach ($ciclos->whereLoose('Tipo','O') as $ciclo)
-                                        <li>
-                                            <a :href="'/escuela/{{$escuela->id}}/horario/'+ semestre +'?curricula='+curricula+'&ciclo={{trim($ciclo->Ciclo)}}'"
-                                               target="_blank">
-                                                {{trim($ciclo->Ciclo)}}
-                                            </a>
-                                        </li>
-                                    @endforeach
-                                </ul>
-                                <ul class="pagination mar-no">
-                                    @foreach ($ciclos->whereLoose('Tipo','E') as $ciclo)
-                                        <li>
-                                            <a :href="'/escuela/{{$escuela->id}}/horario/'+ semestre +'?curricula='+curricula+'&ciclo={{trim($ciclo->Ciclo)}}'"
-                                               target="_blank">
-                                                {{trim($ciclo->Ciclo)}}
-                                            </a>
-                                        </li>
-                                    @endforeach
-                                </ul>
-                                <ul class="pagination mar-no">
-                                    <li>
-                                        <a :href="'/escuela/{{$escuela->id}}/horario/'+ semestre +'?curricula='+curricula+'&ciclo=All'"
-                                           target="_blank">
-                                            Todos
-                                        </a>
-                                    </li>
-                                </ul>
-                            </div>
                         </div>
-                        <div class="row" data-target="#seccion_semestres" id="seccion_semestres">
-                            <div class="col-md-6">
-                                <h4>Por ambiente</h4>
-
-                                <div class="col-md-8">
-                                    <select name="ambiente" id="ambiente" v-model="ambiente"
-                                            class="form-control">
-                                        <option :value="ambiente.codigo"
-                                                v-for="ambiente in ambientes">@{{ ambiente.codigo }}
-                                            , @{{ ambiente.nombre }}</option>
-                                    </select>
-                                </div>
-                                <div class="col-md-4">
-                                    <a :href="'/ambiente/'+ambiente+'/horario/'+semestre" target="_blank"
-                                       class="btn btn-hover-primary btn-bordered-primary">Consultar</a>
-                                </div>
-
-                            </div>
-                            <div class="col-md-6">
-                                <h4>Por docente</h4>
-
-                                <div class="col-md-8">
-                                    <select name="docente" id="docente" v-model="docente" class="form-control">
-                                        <option value="0" disabled>Seleccione un docente...</option>
-                                        @foreach($docentes as $docente)
-                                            <option value="{{ $docente->Trabajador }}">
-                                                {{ utf8_encode($docente->NombreCompleto) }}
-                                            </option>
-                                        @endforeach
-                                    </select>
-                                </div>
-                                <div class="col-md-4">
-                                    <a target="_blank" :href="'/trabajador/'+docente+'/horario/'+semestre"
-                                       class="btn btn-hover-primary btn-bordered-primary">Consultar</a>
-                                </div>
-                            </div>
-                        </div>
-
-                        <hr>
-                        <div class="row">
-                            <h3>
-                                Programación de horarios
-                            </h3>
-                        </div> @unless(user()->esConsultas())
-
+                        @unless(user()->esConsultas())
                             <div class="row">
-                                <h5>Programación manual</h5>
+                                <h4>Programación de horarios</h4>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <h5>Programar los horarios manualmente</h5>
 
-                                <div class="col-md-6 pad-no mar-no">
-                                    <p>Para la programación de horarios cuenta con 2 opciones.
-                                        Puede realizarlos manualmente haciendo click en el botón "PROGRAMAR HORARIOS" en
-                                        el costado derecho y comenzar con el proceso.</p>
+                                    <p>
+                                        Para comenzar con el proceso de programación de horarios, haga click en el
+                                        siguiente
+                                        botón. En este módulo podrá comenzar a seleccionar sus cursos y ambientes, y
+                                        realizar
+                                        su programación de horarios.</p>
+
                                 </div>
-                                <div class="col-md-3">
+                                <div class="col-md-6">
+                                    <h5>Generar digitalmente los horarios</h5>
+
+                                    <p>O puede generar digitalmente sus horarios, el sistema buscará la mejor
+                                        distribución
+                                        respetando las reglas de la directiva de implementación del semestre. Este
+                                        horario
+                                        opcional <b>es una propuesta</b> que usted podrá modificar o aceptar según sea
+                                        su
+                                        preferencia.</p>
+
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6 text-center">
                                     <a :href="'/escuela/{{$escuela->id}}/horario/'+semestre +'/edit'"
-                                       class="btn btn-bordered-primary btn-hover-primary btn-lg"
-                                       target="_blank">
+                                       target="_blank"
+                                       class="btn btn-hover-primary btn-bordered-primary btn-rounded">
                                         PROGRAMAR HORARIOS
                                     </a>
                                 </div>
-                            </div>
-                            <div class="row">
-                                <h5>Generación automática</h5>
-
-                                <div class="col-md-6 pad-no mar-no">
-                                    <p>También cuenta con la opción de que los horarios de su escuela sean digitalmente
-                                        generados buscando la mayor optimización posible, usted es libre de usar esta
-                                        opción así como de modificar los datos generados por este módulo como lo vea
-                                        conveniente.</p>
-                                </div>
-                                <div class="col-md-3">
+                                <div class="col-md-6 text-center">
                                     <a :href="'/escuela/{{$escuela->id}}/horario/'+semestre +'/generar'"
-                                       class="btn btn-bordered-primary btn-hover-primary btn-lg"
-                                       target="_blank">
-                                        GENERAR HORARIOS AUTOMÁTICAMENTE
+                                       target="_blank"
+                                       class="btn btn-hover-primary btn-bordered-primary btn-rounded">
+                                        GENERAR HORARIOS DIGITALMENTE
                                     </a>
                                 </div>
                             </div>
                             <hr>
                             <div class="row">
-                                <h5>Validación de horarios</h5>
+                                <div class="col-md-12">
+                                    <h4>Validación de horarios</h4>
 
-                                <div class="col-md-6 pad-no mar-no">
-                                    <p>Una vez que haya terminado con la programación de horarios, es necesario realizar
-                                        la validación de estos en el módulo siguiente, para que estos sean publicados.
-                                        <br>
-                                        <b>Una vez validados y publicados los horarios no se pueden modificar.</b></p>
+                                    <p>Una vez haya completado con la programación de horarios, debe validar las
+                                        inconsistencias, cruces de horarios y distribución semanal de los horarios de su
+                                        escuela. Para realizar este proceso, haga click en el botón Validar Horarios a
+                                        continuación.</p>
                                 </div>
-                                <div class="col-md-3">
+                            </div>
+                            <div class="row">
+                                <div class="col-md-4 col-md-offset-1 text-center">
                                     <a :href="'/escuela/{{$escuela->id}}/validacion_horario'"
-                                       class="btn btn-bordered-primary btn-hover-primary btn-lg"
-                                       target="_blank">
+                                       target="_blank"
+                                       class="btn btn-hover-primary btn-bordered-primary btn-block btn-rounded">
                                         VALIDAR HORARIOS
                                     </a>
                                 </div>
                             </div>
+                            <hr>
                         @endunless
 
+                        <div class="row">
+                            <div class="col-md-12">
+                                <h3>Reportes de horarios</h3>
+                                <h4>Por ciclo</h4>
+
+                                <div class="row">
+                                    <div class="col-md-4">
+                                        <div class="form-group">
+                                            <select name="ambiente" id="ambiente" v-model="curricula"
+                                                    class="form-control">
+                                                @foreach($curriculas as $curricula)
+                                                    <option value="{{$curricula}}" selected>{{$curricula}}</option>
+                                                @endforeach
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-12">
+                                        <ul class="pagination mar-no">
+                                            @foreach ($ciclos as $ciclo)
+                                                <li>
+                                                    <a :href="'/escuela/{{$escuela->id}}/horario/'+ semestre +'?curricula='+curricula+'&ciclo={{trim($ciclo->Ciclo)}}'"
+                                                       target="_blank">
+                                                        {{trim($ciclo->Ciclo)}}
+                                                    </a>
+                                                </li>
+                                            @endforeach
+                                            <li>
+                                                <a :href="'/escuela/{{$escuela->id}}/horario/'+ semestre +'?curricula='+curricula+'&ciclo=All'"
+                                                   target="_blank">
+                                                    Todos
+                                                </a>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </div>
+
+                                <div data-target="#seccion_semestres" id="seccion_semestres">
+                                    <h4>Por ambiente</h4>
+
+                                    {{--  <div class="row">
+                                          <input type="radio" data-labelauty="" class="labelauty">
+                                      </div>--}}
+                                    <div class="row">
+                                        <div class="col-md-4">
+                                            <select name="ambiente" id="ambiente" v-model="ambiente"
+                                                    class="form-control">
+                                                <option :value="ambiente.codigo"
+                                                        v-for="ambiente in ambientes">@{{ ambiente.codigo }}
+                                                    , @{{ ambiente.nombre }}</option>
+                                            </select>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <a :href="'/ambiente/'+ambiente+'/horario/'+semestre" target="_blank"
+                                               class="btn btn-hover-primary btn-bordered-primary">Consultar</a>
+                                        </div>
+                                    </div>
+                                    <h4>Por docente</h4>
+
+                                    <div class="row">
+                                        <div class="col-md-4">
+                                            <select name="docente" id="docente" v-model="docente" class="form-control">
+                                                <option value="0" disabled>Seleccione un docente...</option>
+                                                @foreach($docentes as $docente)
+                                                    <option value="{{ $docente->Trabajador }}">
+                                                        {{ utf8_encode($docente->NombreCompleto) }}
+                                                    </option>
+                                                @endforeach
+                                            </select>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <a target="_blank" :href="'/trabajador/'+docente+'/horario/'+semestre"
+                                               class="btn btn-hover-primary btn-bordered-primary">Consultar</a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>

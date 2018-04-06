@@ -49,14 +49,17 @@
                     <td class="text-center">@{{ curso.tipito == 'I'?'Sí':'No' }}</td>
                     <td class="text-center">@{{ curso.alumnos }}</td>
                     <td class="text-center">
-                                                                <span class="label label-bordered-danger"
-                                                                      style="font-size: 100%"
-                                                                      v-if="curso.alumnos_requeridos_minimos > curso.alumnos">@{{ curso.alumnos_requeridos_minimos }}</span>
-                                                                <span class="label label-bordered-warning"
-                                                                      style="font-size: 100%" v-else
-                                                                      v-if="curso.alumnos_requeridos > curso.alumnos">
-                                                                    @{{ curso.alumnos_requeridos }}
-                                                                </span>
+                        <span class="label label-bordered-danger"
+                              style="font-size: 100%"
+                              v-if="curso.alumnos_requeridos_minimos > curso.alumnos">@{{ curso.alumnos_requeridos_minimos }}</span>
+                        <span class="label label-bordered-warning"
+                              style="font-size: 100%" v-else
+                              v-if="curso.alumnos_requeridos > curso.alumnos">
+                            @{{ curso.alumnos_requeridos }}
+                        </span>
+                        <i class="fa fa-check text-success add-tooltip" data-toggle="tooltip"
+                           data-original-title="Justificado"
+                           v-show="curso.justificacion.length > 1"></i>
                     </td>
                 </tr>
                 <tr v-if="curso.detalles_visible">
@@ -117,6 +120,19 @@
                                     estar inmerso en la VlGÉSIMA DISPOSICIÖN
                                     COMPLEMENTARIA de la Directiva de
                                     implementación de este semestre..</p>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <h5>Justificación</h5>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <div class="form-group">
+                                    <textarea class="form-control" id="justificacion" name="justificacion"
+                                              v-model="curso.justificacion"></textarea>
+                                </div>
                             </div>
                         </div>
                     </td>

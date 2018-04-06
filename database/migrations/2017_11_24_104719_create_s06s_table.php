@@ -35,6 +35,6 @@ class CreateS06sTable extends Migration
      */
     public function down()
     {
-        Schema::connection('sqlsrv')->drop('s06s');
+        Schema::connection('sqlsrv')->drop('supervisiones.s06s');
     }
 }

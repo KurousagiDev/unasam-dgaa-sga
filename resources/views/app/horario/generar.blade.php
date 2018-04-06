@@ -6,7 +6,7 @@
 {{--Contenido--}}
 @section('content')
     <div class="row">
-        <div class="col-md-8 col-md-offset-2">
+        <div class="col-md-6">
             <div class="panel panel-bordered-primary" id="app">
                 <div class="panel-heading">
                     <h3 class="panel-title">Generación automática de horarios
@@ -20,27 +20,23 @@
                         </div>
                         <div class="row">
                             <p>
-                                Este horario autogenerado solo sera válido si usted termina con el proceso de
-                                validación, siendo una propuesta
-                                opcional que los directores de escuela pueden optar para evitar la mayor cantidad de
-                                inconvenientes a la hora de generar horarios.
+                                Este horario autogenerado solo será valido y apto para su publicación, si usted
+                                concluye satisfactoriamente con el proceso de la validación de horarios. Siendo esta una
+                                propuesta opcional que los directores de escuela pueden optar para evitar
+                                inconvenientes a la hora de programar los horarios.
 
                             </p>
                         </div>
                         <hr>
                         <div class="row">
-                            <div class="col-md-4 col-md-offset-4">
+                            <div class="col-md-3">
                                 <form action="/escuela/{{$escuela->id}}/horario/2018-1/generar" method="post">
                                     {{csrf_field()}}
-                                    <button class="btn btn-bordered-primary btn-rounded btn-hover-primary btn-lg btn-block">
+                                    <button class="btn btn-bordered-primary btn-rounded btn-hover-primary">
                                         Generar Horario
                                     </button>
                                 </form>
                             </div>
-                        </div>
-                        <div class="row">
-                            <p class="text-muted">*Al hacer click en el botón "Generar Horario", usted acepta haber leído y tener
-                                conocimiento de las condiciones mostradas en esta página.</p>
                         </div>
                     </div>
                 </div>
