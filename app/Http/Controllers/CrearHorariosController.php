@@ -45,7 +45,7 @@ class CrearHorariosController extends Controller
             //$cursos = collect(DB::connection('sqlsrv')->select('Exec Hr_Docentes_Curso ?,?,?', [$semestre,$escuela->Escuela,'0']));
             $cursos = collect(DB::connection('sqlsrv')->select('Exec Hr_Docentes_Curso ?,?,?', [$semestre, $Escuela, '0']));
 
-
+            dd($cursos);
             $this->programarCurso($cursos, $semestre);
         }
 
@@ -70,7 +70,7 @@ class CrearHorariosController extends Controller
                 ['01', $curso->Escuela, $curso->Curricula, $curso->Curso, $semestre, $curso->TrabajadorTeoria]));
 
             if ($curso->TipoHora == 'P') {
-                $horasProg = $curso->HorasReales - $curso->HorasPractica;
+                $horasProg = $curso->HorasReales - $curso->HorasTeoria;
             } else {
                 $horasProg = $curso->HorasTeoria;
             }
