@@ -364,9 +364,7 @@ class CargaController extends Controller
      */
     private function guardarSeccion($seccion, $sede, $curso, $semestre)
     {
-        if (CursoProgramado::where('semestre', $semestre)->where('TrabajadorTeoria', $seccion->TrabajadorTeoria)->count() >= 2) {
-            abort(403);
-        }
+
         $curso_a_crear = Curso::where('Escuela', $curso->Escuela)->where('Curricula', $curso->Curricula)
             ->where('Curso', $curso->Curso)->first();
         if ($curso_a_crear->DepartamentoAcademico == '57' && !user()->departamentos->contains('id', '57')) {
