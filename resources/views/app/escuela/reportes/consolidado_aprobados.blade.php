@@ -107,5 +107,13 @@
         $(document).ready(function(){
             $("#tabla").DataTable();
         });
+
+        new Vue({
+            el: '#app',
+            data: {
+                semestre: '{{$semestre}}',
+                escuela: '{{$escuelas->first()->id}}'
+            }
+        });
     </script>
 @endsection
