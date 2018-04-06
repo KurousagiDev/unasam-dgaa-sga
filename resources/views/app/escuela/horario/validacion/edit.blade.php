@@ -462,7 +462,7 @@
                     return Object.keys($obj).length;
                 },
                 muestraAlumnos: function (cruce) {
-                    $("#modal_mostrar_cruces").modal('show');
+                    $("#inconsistencias-tab1").niftyOverlay('show');
                     var ruta_cruces_curso = $("#route_api_validacion_horarios_show").val();
                     this.$http.get(ruta_cruces_curso, {
                         curso: cruce.curso_id,
@@ -472,7 +472,7 @@
                         this.curso.datos = cruce;
                         this.curso.cruces = response.data.cruces;
                         $("#inconsistencias-tab1").niftyOverlay('hide');
-                        $("#modal_mostrar_cruces").modal('hide');
+                        $("#modal_mostrar_cruces").modal('show');
                     });
                 },
                 publicarHorarios: function () {
