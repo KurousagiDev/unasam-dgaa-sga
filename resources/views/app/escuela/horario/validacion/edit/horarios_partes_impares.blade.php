@@ -19,7 +19,7 @@
 </div>
 <div class="row">
     <div class="col-md-6">
-        <div class="panel-group accordion" id="accordion" v-show="inconsistencias.horarios_ciclos_pares">
+        <div class="panel-group accordion" id="accordion" v-show="inconsistencias.horarios_ciclos_pares.length > 0">
             <div class="panel panel-bordered-primary"
                  v-for="(key, horario) in inconsistencias.horarios_ciclos_pares">
 
