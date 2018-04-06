@@ -28,8 +28,8 @@
                                 <div class="form-group">
                                     <label for="escuela" class="control-label">Escuela: </label>
                                     <select name="semestre" id="semestre" v-model="escuela" class="form-control">
-                                        @foreach($escuelas as $escuela)
-                                            <option value="{{$escuela->id}}">{{$escuela->nombre}}</option>
+                                        @foreach($escuelas as $esc)
+                                            <option value="{{$esc->id}}">{{$esc->nombre}}</option>
                                         @endforeach
                                     </select>
                                 </div>
@@ -112,7 +112,7 @@
             el: '#app',
             data: {
                 semestre: '{{$semestre}}',
-                escuela: '{{$escuelas->first()->id}}'
+                escuela: '{{$escuela->id}}'
             }
         });
     </script>
