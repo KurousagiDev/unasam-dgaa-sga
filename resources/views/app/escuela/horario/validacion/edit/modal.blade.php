@@ -6,7 +6,10 @@
                             aria-hidden="true">&times;</span></button>
                 <h4 class="modal-title">Distribución diaria</h4>
             </div>
-            <div class="modal-body" >
+            <div class="modal-body">
+                <div class="row">
+                    <h5>Ocupación por ciclo</h5>
+                </div>
                 <div class="row">
                     Ciclo I:
                 </div>
@@ -16,7 +19,7 @@
                         </div>
                     </div>
                 </div>
-                 <div class="row">
+                <div class="row">
                     Ciclo III:
                 </div>
                 <div class="row">
@@ -25,9 +28,20 @@
                         </div>
                     </div>
                 </div>
+                <div class="row">
+                    Ciclo V:
+                </div>
+                <div class="row">
+                    <div class="progress">
+                        <div class="progress-bar progress-bar-success" style="width: {{rand(25,50)}}%">
+                        </div>
+                    </div>
+                </div>
+
                 <hr>
                 <div class="row">
                     <h5>Aulas Libres</h5>
+
                     <p>
                         B200, B201
                     </p>

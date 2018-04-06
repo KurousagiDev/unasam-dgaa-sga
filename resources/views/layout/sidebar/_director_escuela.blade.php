@@ -24,6 +24,10 @@
     </ul>
 </li>
 <li class="list-divider"></li>
+<li class="list-header">Solicitudes</li>
+@include('layout.sidebar._sidebar_item', ['id' => 'alumno_index', 'url' => route('carta.index'), 'icon' => 'ti-mail','text' => 'Enviar solicitud', 'is_title' => true])
+
+<li class="list-divider"></li>
 
 <li class="list-header">Escuela</li>
 @include('layout.sidebar._sidebar_item', ['id' => 'escuela_horario_index', 'url' => route('escuela.horario.index', user()->escuelas->first()), 'icon' => 'ti-calendar','text' => 'Programación de horarios', 'is_title' => true])
