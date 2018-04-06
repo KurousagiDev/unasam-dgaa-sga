@@ -222,7 +222,7 @@
                                                         v-on:mouseenter="distribucion.visible_lunes = true"
                                                         v-on:mouseleave="distribucion.visible_lunes = false"
                                                         v-bind:style="'background-color: rgb(239,83,80, '+distribucion.lunes_porcentaje/100+' )'">
-                                                        <div class="label label-default"
+                                                        <div class="label label-default" data-toggle="modal" data-target="#modal_mostrar"
                                                              v-show="distribucion.visible_lunes">
                                                             <b>@{{ distribucion.lunes_porcentaje }}%</b></div>
                                                     </td>
@@ -230,7 +230,7 @@
                                                         v-on:mouseenter="distribucion.visible_martes = true"
                                                         v-on:mouseleave="distribucion.visible_martes = false"
                                                         v-bind:style="'background-color: rgb(239,83,80, '+ distribucion.martes_porcentaje/100+')'">
-                                                        <div class="label label-default"
+                                                        <div class="label label-default" data-toggle="modal" data-target="#modal_mostrar"
                                                              v-show="distribucion.visible_martes">
                                                             <b>@{{ distribucion.martes_porcentaje }}%</b></div>
                                                     </td>
@@ -238,7 +238,7 @@
                                                         v-on:mouseenter="distribucion.visible_miercoles = true"
                                                         v-on:mouseleave="distribucion.visible_miercoles = false"
                                                         v-bind:style="'background-color: rgb(239,83,80, '+ distribucion.miercoles_porcentaje/100+')'">
-                                                        <div class="label label-default"
+                                                        <div class="label label-default" data-toggle="modal" data-target="#modal_mostrar"
                                                              v-show="distribucion.visible_miercoles">
                                                             <b>@{{ distribucion.miercoles_porcentaje }}%</b></div>
                                                     </td>
@@ -246,7 +246,7 @@
                                                         v-on:mouseenter="distribucion.visible_jueves = true"
                                                         v-on:mouseleave="distribucion.visible_jueves = false"
                                                         v-bind:style="'background-color: rgb(239,83,80, '+ distribucion.jueves_porcentaje/100+')'">
-                                                        <div class="label label-default"
+                                                        <div class="label label-default" data-toggle="modal" data-target="#modal_mostrar"
                                                              v-show="distribucion.visible_jueves">
                                                             <b>@{{ distribucion.jueves_porcentaje }}%</b></div>
                                                     </td>
@@ -254,7 +254,7 @@
                                                         v-on:mouseenter="distribucion.visible_viernes = true"
                                                         v-on:mouseleave="distribucion.visible_viernes = false"
                                                         v-bind:style="'background-color: rgb(239,83,80, '+ distribucion.viernes_porcentaje/100+')'">
-                                                        <div class="label label-default"
+                                                        <div class="label label-default" data-toggle="modal" data-target="#modal_mostrar"
                                                              v-show="distribucion.visible_viernes">
                                                             <b>@{{ distribucion.viernes_porcentaje }}%</b></div>
                                                     </td>
@@ -262,7 +262,7 @@
                                                         v-on:mouseenter="distribucion.visible_sabado = true"
                                                         v-on:mouseleave="distribucion.visible_sabado = false"
                                                         v-bind:style="'background-color: rgb(239,83,80, '+ distribucion.sabado_porcentaje/100+')'">
-                                                        <div class="label label-default"
+                                                        <div class="label label-default" data-toggle="modal" data-target="#modal_mostrar"
                                                              v-show="distribucion.visible_sabado">
                                                             <b>@{{ distribucion.sabado_porcentaje }}%</b></div>
                                                     </td>
@@ -334,7 +334,7 @@
                                         <div class="row">
                                             <div class="col-md-4">
                                                 <p><b>Objetivo: </b> 80%</p>
-<span class="label label-success">Variación del  2,6%<i
+<span class="label label-success" >Variación del  2,6%<i
             class="fa fa-check"></i></span>
                                             </div>
                                         </div>
@@ -378,6 +378,8 @@
                 </div>
             </div>
         </div>
+        @include('app.escuela.horario.validacion.edit.modal')
+
     </div>
 @endsection
 @section('css')
