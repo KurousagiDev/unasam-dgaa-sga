@@ -385,6 +385,7 @@
             </div>
         </div>
         @include('app.escuela.horario.validacion.edit.modal')
+        @include('app.escuela.horario.validacion.edit.modal_mostrar_cruces_alumnos')
 
     </div>
 @endsection
@@ -461,7 +462,7 @@
                     return Object.keys($obj).length;
                 },
                 muestraAlumnos: function (cruce) {
-                    $("#modal_mostrar_cruces").niftyOverlay('show');
+                    $("#modal_mostrar_cruces").modal('show');
                     var ruta_cruces_curso = $("#route_api_validacion_horarios_show").val();
                     this.$http.get(ruta_cruces_curso, {
                         curso: cruce.curso_id,
