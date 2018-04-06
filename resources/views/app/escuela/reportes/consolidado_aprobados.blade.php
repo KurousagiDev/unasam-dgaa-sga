@@ -2,7 +2,7 @@
 @section('pagetitle','Reporte consolidado de aprobados y  desaprobados - ' . $escuela->nombre . ' - ' . $semestre)
 @section('content')
     <div class="row" id="app">
-        <div class="col-md-4">
+        <div class="col-md-3">
             <div class="panel panel-bordered-primary">
                 <div class="panel-heading">
                     <h3 class="panel-title">
@@ -49,7 +49,7 @@
                 </div>
             </div>
         </div>
-        <div class="col-md-8">
+        <div class="col-md-9">
             <div class="panel panel-bordered-primary">
                 <div class="panel-heading">
                     <h3 class="panel-title">
@@ -63,12 +63,12 @@
                     <hr>
                     <div class="row">
                         <div class="col-md-12">
-                            <table class="table table-condensed table-bordered" id="tabla">
+                            <table style="font-size: 11px" class="table table-condensed table-bordered" id="tabla">
                                 <thead>
                                 <tr>
                                     <th>N°</th>
                                     <th>Código</th>
-                                    <th>Currícula</th>
+                                    <th>Curr.</th>
                                     <th>Nombre</th>
                                     <th>Ciclo</th>
                                     <th>Créd.</th>
