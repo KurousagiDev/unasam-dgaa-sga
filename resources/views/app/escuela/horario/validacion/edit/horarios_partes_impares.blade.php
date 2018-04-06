@@ -104,7 +104,7 @@
 
     </div>
     <div class="col-md-6">
-        <div class="panel-group accordion" id="accordion2" v-show="inconsistencias.horarios_ciclos_impares">
+        <div class="panel-group accordion" id="accordion2" v-show="inconsistencias.horarios_ciclos_impares.length > 0">
             <div class="panel panel-bordered-mint"
                  v-for="(key, horario) in inconsistencias.horarios_ciclos_impares">
 
