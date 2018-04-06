@@ -49,6 +49,8 @@ class CrearHorariosController extends Controller
             $this->programarCurso($cursos, $semestre);
         }
 
+        return $escuelas;
+
     }
 
     private function programarCurso($cursos, $semestre)
