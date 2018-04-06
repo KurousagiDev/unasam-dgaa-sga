@@ -1,6 +1,6 @@
 @extends('layout.principal')
 @section('content')
-    <div class="row">
+    <div class="row" id="app">
         <div class="col-md-8 col-md-offset-2">
             <div class="panel panel-bordered-primary">
                 <div class="panel-heading">
@@ -37,7 +37,8 @@
                     <div class="row">
                         <div class="col-md-4 col-md-offset-4">
                             <button class="btn btn-block btn-primary btn-rounded"
-                            @click="enviarSolicitud">Enviar solicitud</button>
+                                    v-on:click="enviarSolicitud">Enviar solicitud
+                            </button>
                         </div>
                     </div>
                 </div>
@@ -56,7 +57,7 @@
                 justificacion: ''
             },
             methods: {
-                enviarSolicitud: function(){
+                enviarSolicitud: function () {
                     swal({
                         title: "Enviar solicitud",
                         text: "¿Enviar solicitud para que sea evaluada?",
@@ -67,9 +68,9 @@
                         confirmButtonText: 'Sí, envíar',
                         showLoaderOnConfirm: true
                     }, function () {
-                       setTimeout(function(){
-                           swal('Correcto', 'Solicitud enviada', 'success');
-                       },1000);
+                        setTimeout(function () {
+                            swal('Correcto', 'Solicitud enviada', 'success');
+                        }, 1000);
                     });
                 }
             }
