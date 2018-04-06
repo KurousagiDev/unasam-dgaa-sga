@@ -12,7 +12,7 @@
                 </div>
                 <div class="row">
                     <div class="progress">
-                        <div class="progress-bar progress-bar-danger" style="width: 50%">
+                        <div class="progress-bar progress-bar-danger" style="width: {{rand(26,76)}}%">
                         </div>
                     </div>
                 </div>
@@ -21,7 +21,7 @@
                 </div>
                 <div class="row">
                     <div class="progress">
-                        <div class="progress-bar progress-bar-info" style="width: 20%">
+                        <div class="progress-bar progress-bar-info" style="width: {{rand(50,100)}}%">
                         </div>
                     </div>
                 </div>
