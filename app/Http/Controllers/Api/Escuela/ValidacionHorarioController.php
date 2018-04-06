@@ -54,9 +54,23 @@ class ValidacionHorarioController extends Controller
     {
         $horario = Horario::findOrFail($horario);
 
-        dd($request->all());
-        $cruces = collect(DB::connection('sqlsrv')->select('EXEC sga.kw_escuela_cruces_horario_curso ?,?', [$escuela->escuela_id, $horario->semestre]));
 
+        $cruces = collect(DB::connection('sqlsrv')->select('EXEC sga.kw_escuela_cruces_alumno_curso ?,?,?,?,?',
+            [$escuela->escuela_id, $request->get('curso'), $request->get('seccion'), $request->get('curricula'), $horario->semestre]));
+
+        $cruces->map(function ($cruce) {
+            $cruce->curso = utf8_encode($cruce->curso);
+            $cruce->alumno = utf8_encode($cruce->alumno);
+            $hora_inicio = Carbon::parse($cruce->hora_inicio);
+            $cruce->hora_inicio = $hora_inicio?$hora_inicio->format('h:i A'):'--';
+            $hora_fin = Carbon::parse($cruce->hora_fin);
+            $cruce->hora_fin = $hora_fin?$hora_fin->format('h:i A'):'--';
+            return $cruce;
+        });
+
+        $cruces = $cruces->groupBy('alumno_id');
+
+        return compact('cruces');
     }
 
     /**
