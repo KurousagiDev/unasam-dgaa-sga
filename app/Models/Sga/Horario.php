@@ -22,10 +22,11 @@ class Horario extends Model
         'validado' => 'boolean'
     ];
 
+    /*
     protected $dates = [
         'fecha_validacion'
     ];
-
+*/
     /**
      * Relaciones
      */
