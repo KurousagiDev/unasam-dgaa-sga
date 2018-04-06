@@ -405,6 +405,10 @@
             el: '#app',
             data: {
                 cruces_por_curso: [],
+                curso: {
+                    datos: {},
+                    cruces: []
+                },
                 inconsistencias: {
                     horarios_ciclos_pares: [],
                     horarios_ciclos_impares: [],
