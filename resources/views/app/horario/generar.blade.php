@@ -37,6 +37,11 @@
                                     </button>
                                 </form>
                             </div>
+                            <div class="col-md-3">
+                                <a href="#" class="btn btn-bordered-danger btn-rounded btn-hover-danger">
+                                    Eliminar Horario Generado
+                                </a>
+                            </div>
                         </div>
                     </div>
                 </div>
