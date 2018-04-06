@@ -60,9 +60,25 @@
                                                                                '<br>' + hora.docente"
                                        class="ti-help text-light icon-circle bg-dark">
                                     </i>
+                                    <i class="fa fa-check text-success add-tooltip" data-toggle="tooltip"
+                                       data-original-title="Justificado"
+                                       v-show="hora.justificacion.length > 1"></i>
                                 </h5>
                                 <p>@{{ hora.horas }} hora(s) programadas en el
                                     turno incorrecto</p>
+                                <div class="row">
+                                    <div class="col-md-12">
+                                        <h5>Justificación</h5>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-12">
+                                        <div class="form-group">
+                                    <textarea class="form-control" id="justificacion" name="justificacion"
+                                              v-model="hora.justificacion"></textarea>
+                                        </div>
+                                    </div>
+                                </div>
                             </li>
                         </ul>
                     </div>
@@ -127,10 +143,26 @@
                                                                                + hora.grupo + '</span><br> ' + hora.tipos +
                                                                                '<br>' + hora.docente"
                                        class="ti-help text-light icon-circle bg-dark">
+                                        <i class="fa fa-check text-success add-tooltip" data-toggle="tooltip"
+                                           data-original-title="Justificado"
+                                           v-show="hora.justificacion.length > 1"></i>
                                     </i>
                                 </h5>
                                 <p>@{{ hora.horas }} hora(s) programadas en el
                                     turno incorrecto</p>
+                                <div class="row">
+                                    <div class="col-md-12">
+                                        <h5>Justificación</h5>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-12">
+                                        <div class="form-group">
+                                    <textarea class="form-control" id="justificacion" name="justificacion"
+                                              v-model="hora.justificacion"></textarea>
+                                        </div>
+                                    </div>
+                                </div>
                             </li>
                         </ul>
                     </div>

@@ -28,6 +28,7 @@ class ObtenerInconsistencias
                 return $hora = trim($hora) == 'T' ? 'Teoría' : 'Práctica';
             });
             $horario->tipos = implode(' y ', $horario->tipos->toArray());
+            $horario->justificacion = '';
             return $horario;
         });
 
@@ -55,6 +56,7 @@ class ObtenerInconsistencias
             $curso->curso = utf8_encode($curso->curso);
             $curso->docente = utf8_encode($curso->docente);
             $curso->detalles_visible = false;
+            $curso->justificacion = '';
             return $curso;
         });
 
@@ -77,6 +79,7 @@ class ObtenerInconsistencias
             $curso->detalles_visible = false;
             $curso->alumnos_requeridos_minimos = (int)$curso->alumnos_requeridos_minimos;
             $curso->alumnos_requeridos = (int)$curso->alumnos_requeridos;
+            $curso->justificacion = '';
             return $curso;
         });
 

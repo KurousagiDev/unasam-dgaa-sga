@@ -151,7 +151,7 @@
             </div>
             <div class="list-group-item">
                 <div class="media-left pos-rel" style="vertical-align: middle">
-                    <div class="ico n-wrap icon-wrap-sm icon-circle bg-success">
+                    <div class="icon-wrap icon-wrap-sm icon-circle bg-success">
                         <i class="fa fa-check"></i>
                     </div>
                 </div>
