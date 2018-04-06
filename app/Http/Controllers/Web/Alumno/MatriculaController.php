@@ -226,7 +226,10 @@ class MatriculaController extends Controller
      */
     public function show(Alumno $alumno, $semestre, MatriculaRequest $request)
     {
-        return abort(403, 'La matrícula aún no ha comenzado');
+        if(guard()!='admin'){
+            return abort(403, 'La matrícula aún no ha comenzado');
+
+        }
         /*
          * TODO
          * Generalizar para todos los ciclos de nivelación
