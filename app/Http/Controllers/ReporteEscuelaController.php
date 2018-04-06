@@ -129,7 +129,7 @@ class ReporteEscuelaController extends Controller
             return $curso;
         });
 
-        $escuela = user()->escuelas;
+        $escuelas = user()->escuelas;
         $semestres = Semestre::select('Semestre')->orderBy('Semestre', 'Desc')->get();
 
         return view('app.escuela.reportes.consolidado_aprobados', compact('cursos', 'escuelas', 'semestres', 'escuela', 'semestre'));
