@@ -2,6 +2,7 @@
 
 namespace App;
 
+use App\Models\Maestros\Ambiente;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 
 class User extends Authenticatable
@@ -53,6 +54,17 @@ class User extends Authenticatable
     {
         return $this->belongsToMany(Escuela::class);
     }
+
+    /**
+     * Retorna los laboratorios
+     *
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsToMany
+     */
+    public function laboratorios()
+    {
+        return $this->belongsToMany(Models\Sga\Laboratorio::class, 'sga.laboratorio_user');
+    }
+
 
     /**
      * Retorna los departamentos académicos del usuario
@@ -144,6 +156,17 @@ class User extends Authenticatable
     public function esDecano()
     {
         return $this->roles->contains('codigo', 'DECANO');
+    }
+
+
+    /**
+     * Comprueba si el usuario es jefe de laboratorio
+     *
+     * @return mixed
+     */
+    public function esJefeLaboratorio()
+    {
+        return $this->roles->contains('codigo', 'laboratorios');
     }
 
     /**

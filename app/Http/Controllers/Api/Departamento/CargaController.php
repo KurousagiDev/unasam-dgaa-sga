@@ -255,12 +255,12 @@ class CargaController extends Controller
 
         if ($request->get('tipo') == 'T') {
             $curso = CursoProgramado::findOrFail($id);
-       /*     Rendimiento::where('Curso', $curso->Curso)->where('Escuela', $curso->Escuela)->where('Curricula', $curso->Curricula)
-                ->where('Seccion', $curso->Seccion)->where('Semestre', $curso->Semestre)->where('Sede', '01')->delete();
+            /*     Rendimiento::where('Curso', $curso->Curso)->where('Escuela', $curso->Escuela)->where('Curricula', $curso->Curricula)
+                     ->where('Seccion', $curso->Seccion)->where('Semestre', $curso->Semestre)->where('Sede', '01')->delete();
 
-            CargaLectiva::where('Curso', $curso->Curso)->where('Escuela', $curso->Escuela)->where('Curricula', $curso->Curricula)
-                ->where('Seccion', $curso->Seccion)->where('Semestre', $curso->Semestre)->delete();
-        */
+                 CargaLectiva::where('Curso', $curso->Curso)->where('Escuela', $curso->Escuela)->where('Curricula', $curso->Curricula)
+                     ->where('Seccion', $curso->Seccion)->where('Semestre', $curso->Semestre)->delete();
+             */
             $grupos = CursoProgramadoGrupo::where('Semestre', $curso->Semestre)->where('Curso', $curso->Curso)
                 ->where('Escuela', $curso->Escuela)->where('Curricula', $curso->Curricula)
                 ->where('Seccion', $curso->Seccion)
@@ -278,21 +278,29 @@ class CargaController extends Controller
               CargaLectiva::where('Curso', $curso->Curso)->where('Escuela', $curso->Escuela)->where('Curricula', $curso->Curricula)
                   ->where('Seccion', $curso->Seccion)->where('Grupo', $curso->Grupo)->where('Semestre', $curso->Semestre)->delete();
             */
-              $curso->delete();
-              return response([
-                  'msg' => 'El grupo fue eliminado'
-              ], 200);
-          }
-      }
+            $curso->delete();
+            return response([
+                'msg' => 'El grupo fue eliminado'
+            ], 200);
+        }
+    }
 
-      /**
-       * @param $departamento
-       * @param $semestre
-       * @return mixed
-       */
+    /**
+     * @param $departamento
+     * @param $semestre
+     * @return mixed
+     */
     private function fetchCursos($departamento, $semestre)
     {
         $cursos = collect(DB::connection('sqlsrv')->select('EXEC kw_departamento_obtener_carga ?,?', [$departamento->id, $semestre]));
+
+        if (user()->esJefeLaboratorio()) {
+            $laboratorio = $this->asignarVariable('laboratorio', user()->laboratorios()->first() ? user()->laboratorios()->first()->id : 0, request());
+            $cursos = collect(DB::connection('sqlsrv')->select('EXEC sga.kw_departamento_obtener_carga_laboratorio ?,?,?', [
+                $departamento->id, $semestre, $laboratorio
+            ]));
+        }
+
         $cursos->map(function ($curso) use ($semestre) {
             $curso->Nombre = utf8_encode($curso->Nombre);
             $curso->nombre_escuela = utf8_encode($curso->nombre_escuela);

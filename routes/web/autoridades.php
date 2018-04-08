@@ -83,7 +83,7 @@ Route::group(['middleware' => ['web', 'auth:admin']], function () {
 
     Route::resource('departamento.ajuste', 'Programacion\Departamentos\AjusteCargaController');
     Route::resource('departamento.cumplimiento', 'Web\Departamento\Supervision\CumplimientoController');
-    Route::resource('departamento.actas','Web\Departamento\Supervision\ActasController');
+    Route::resource('departamento.actas', 'Web\Departamento\Supervision\ActasController');
     Route::resource('departamento.encuesta_academica', 'Web\Departamento\EncuestaController');
     Route::resource('encuesta_academica', 'Web\Departamento\EncuestaController');
     Route::resource('departamento', 'Web\Departamento\DepartamentoController');
@@ -121,6 +121,16 @@ Route::group(['middleware' => ['web', 'permisos']], function () {
 
 });
 
+/**
+ * Jefes de laboratorio
+ */
+
+require 'autoridades/jefes_laboratorio.php';
+
+/**
+ * TODO
+ * Clasificar
+ */
 Route::group(['middleware' => ['web', 'auth:admin']], function () {
 
     Route::resource('cursos', 'Maestros\CursoController');

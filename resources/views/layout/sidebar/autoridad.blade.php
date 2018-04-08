@@ -13,6 +13,9 @@
 @if(user()->roles->contains('codigo', 'consultas'))
     @include('layout.sidebar._consultas')
 @endif
+@if(user()->esJefeLaboratorio())
+    @include('layout.sidebar._jefes_laboratorio')
+@endif
 @if (user()->esPersonalBienestar())
     <li id="ficha_index">
         <a href="{{route('ficha.index')}}">

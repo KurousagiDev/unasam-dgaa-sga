@@ -26,8 +26,15 @@ class AmbienteController extends Controller
 
         $ambientes = AmbienteSemestre::select('AmbienteSemestre.Ambiente as codigo', 'Ambiente.Descripcion as nombre', 'Ambiente.Capacidad as capacidad')
             ->join('Ambiente', 'AmbienteSemestre.Ambiente', '=', 'Ambiente.Ambiente')
-            ->where('AmbienteSemestre.Escuela', $escuela->escuela_id)->where('AmbienteSemestre.Semestre', $semestre)->get();
+            ->where('AmbienteSemestre.Escuela', $escuela->escuela_id)->where('AmbienteSemestre.Semestre', $semestre);
 
+        if (user()->esJefeLaboratorio()) {
+            $ambientes_laboratorio = user()->laboratorios()->with('ambientes')->get();
+            $ambientes_laboratorio = $ambientes_laboratorio->pluck('ambientes')->flatten()->pluck('Ambiente');
+            $ambientes = $ambientes->whereIn('Ambiente.Ambiente', $ambientes_laboratorio);
+        }
+
+        $ambientes = $ambientes->get();
 
         $ambientes->map(function ($ambiente) {
             $ambiente->seleccionado = false;
