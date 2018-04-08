@@ -28,6 +28,13 @@ class HorarioController extends Controller
         $laboratorios = user()->laboratorios;
         $ambientes = user()->laboratorios()->with('ambientes')->get();
         $ambientes = $ambientes->pluck('ambientes')->flatten()->pluck('Ambiente');
+
+
+        $trabajadores = CargaLectiva::where('Semestre', $semestre)
+            ->whereIn('Ambiente', $ambientes)->select('Trabajador')->pluck('Trabajador');
+        $docentes = Trabajador::whereIn('Trabajador', $trabajadores)->select('Trabajador', 'NombreCompleto')->get();
+
+
         $ambientes = Ambiente::select('Ambiente as codigo', 'Descripcion as nombre')
             ->whereIn('Ambiente', $ambientes)->get();
 
@@ -38,9 +45,6 @@ class HorarioController extends Controller
         });
 
 
-        $trabajadores = CargaLectiva::where('Semestre', $semestre)
-            ->whereIn('Ambiente', $ambientes)->select('Trabajador')->pluck('Trabajador');
-        $docentes = Trabajador::whereIn('Trabajador', $trabajadores)->select('Trabajador', 'NombreCompleto')->get();
 
         $escuelas = user()->escuelas;
         return view('app.laboratorio.horario.index', compact('laboratorio', 'semestres', 'laboratorios', 'semestre', 'ambientes', 'docentes', 'escuelas'));
