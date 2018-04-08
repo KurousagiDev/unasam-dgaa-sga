@@ -58,6 +58,12 @@ class HomeController extends Controller
                 }
                 return redirect(route('departamento.show', user()->departamentos->first()));
             }
+            if (user()->esJefeLaboratorio()) {
+                if (!user()->password_cambiado) {
+                    return redirect(route('auth.password.reset'));
+                }
+                return redirect(route('user.show', user()));
+            }
             if (user()->esSecretarioFacultad()) {
                 if (!user()->password_cambiado) {
                     return redirect(route('auth.password.reset'));
