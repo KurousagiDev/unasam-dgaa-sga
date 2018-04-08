@@ -95,7 +95,7 @@ class HorarioController extends Controller
     {
 
         if (!user()->administrador()) {
-
+            abort(403);
         }
 
         $sede = $this->inicializarSede($request);
