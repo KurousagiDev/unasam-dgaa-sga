@@ -167,14 +167,7 @@ class CargaController extends Controller
         if ($request->get('tipo') == 'T') {
 
             $curso = CursoProgramado::findOrFail($id);
-            if ($curso->datoscurso->DepartamentoAcademico == '57' && !user()->departamentos->contains('id', '57')) {
-                return abort(403);
-            }
-            if (!user()->administrador()) {
-                if (CursoProgramado::where('semestre', $curso->Semestre)->where('TrabajadorTeoria', $request->get('seccion')['TrabajadorTeoria'])->count() >= 2) {
-                    abort(403);
-                }
-            }
+
             $datos = $request->get('seccion');
 
             $cruzeHorario = DB::connection('sqlsrv')->selectOne("SELECT COUNT(c.Semestre) AS cantidad FROM cargalectivazet c WHERE c.sede=? AND c.escuela=? AND c.curricula=?
@@ -371,9 +364,7 @@ class CargaController extends Controller
      */
     private function guardarSeccion($seccion, $sede, $curso, $semestre)
     {
-        if (CursoProgramado::where('semestre', $semestre)->where('TrabajadorTeoria', $seccion->TrabajadorTeoria)->count() >= 2) {
-            abort(403);
-        }
+
         $curso_a_crear = Curso::where('Escuela', $curso->Escuela)->where('Curricula', $curso->Curricula)
             ->where('Curso', $curso->Curso)->first();
         if ($curso_a_crear->DepartamentoAcademico == '57' && !user()->departamentos->contains('id', '57')) {

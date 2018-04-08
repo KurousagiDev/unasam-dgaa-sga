@@ -6,6 +6,7 @@ use App\Escuela;
 use App\Formula;
 use App\Foto;
 use App\Rendimiento;
+use App\Semestre;
 use App\Silabo;
 use App\Alumno;
 use DB;
@@ -113,6 +114,26 @@ class ReporteEscuelaController extends Controller
         $formulas = Formula::where('semestre', config('settings')->semestre)->where('escuela_id', $escuela->id)->get();
 
         return view('pages.reportes.formula', compact('formulas'));
+    }
+
+
+    public function reporteConsolidado(Escuela $escuela, $semestre)
+    {
+        $sede = '01';
+        $cursos = collect(DB::connection('sqlsrv')->select('EXEC sga.kw_escuela_consolidado_aarobados ?,?,?', [
+            $sede, $semestre, $escuela->escuela_id
+        ]));
+
+        $cursos->map(function ($curso) {
+            $curso->curso = utf8_encode($curso->curso);
+            return $curso;
+        });
+
+        $escuelas = user()->escuelas;
+        $semestres = Semestre::select('Semestre')->orderBy('Semestre', 'Desc')->get();
+
+        return view('app.escuela.reportes.consolidado_aprobados', compact('cursos', 'escuelas', 'semestres', 'escuela', 'semestre'));
+
     }
 
     /**

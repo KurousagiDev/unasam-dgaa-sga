@@ -1,4 +1,5 @@
 <li class="list-divider"></li>
+<li class="list-divider"></li>
 <li class="list-header">Alumnos</li>
 @include('layout.sidebar._sidebar_item', ['id' => 'alumno_index', 'url' => route('alumno.index'), 'icon' => 'ti-search','text' => 'Búsqueda', 'is_title' => true])
 <li>
