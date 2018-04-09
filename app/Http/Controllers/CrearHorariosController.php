@@ -2,10 +2,11 @@
 
 namespace App\Http\Controllers;
 
-use App\CargaLectivaSimulacion;
+use App\CargaLectiva;
 use App\Escuela;
 use App\Horario;
 use App\Models\Maestros\AmbienteSemestre;
+use App\Retroalimentacion;
 use App\Traits\AsignaVariables;
 use Illuminate\Http\Request;
 
@@ -22,18 +23,17 @@ class CrearHorariosController extends Controller
     {
         $semestre = $this->inicializarSemestre(request());
         //$escuelas=Escuela::get();
-        $esc = $this->asignarVariable('escuela', '01', request());
-        $escuelas = collect([$esc]);
+        $escuelas = collect(['08']);
 
         /*
          * Horarios Laboratorios
          */
+        /*
+                $cursos = collect(DB::connection('sqlsrv')->select('Exec Hr_Docentes_Curso ?,?,?', [$semestre, '01', '1']));
 
-        /*$cursos = collect(DB::connection('sqlsrv')->select('Exec Hr_Docentes_Curso ?,?,?', [$semestre, '01', '1']));
 
-
-        $this->programarCurso($cursos,$semestre);
-*/
+                this->programarCurso($cursos,$semestre);
+        */
         /*
          * CURSOS GENERAL POR ESCUELA
          */
@@ -43,12 +43,10 @@ class CrearHorariosController extends Controller
             $Escuela = $escuela;
 
             //$cursos = collect(DB::connection('sqlsrv')->select('Exec Hr_Docentes_Curso ?,?,?', [$semestre,$escuela->Escuela,'0']));
-            $cursos = collect(DB::connection('sqlsrv')->select('EXEC Hr_Docentes_Curso ?,?,?', [$semestre, $escuela, '0']));
+            $cursos = collect(DB::connection('sqlsrv')->select('Exec Hr_Docentes_Curso ?,?,?', [$semestre, $Escuela, '0']));
 
             $this->programarCurso($cursos, $semestre);
         }
-
-        return $escuelas;
 
     }
 
@@ -60,6 +58,10 @@ class CrearHorariosController extends Controller
 
             $ambientes = collect(DB::connection('sqlsrv')->select('Exec Hr_Ambientes_Curso ?,?,?,?,?,?',
                 [$curso->Curso, $curso->Curricula, $curso->Escuela, $curso->TipoHora, $semestre, $curso->CantAlumnos]));
+
+            $cantidadHorasProg = CargaLectiva::where('Escuela', $curso->Escuela)->where('Curricula', $curso->Curricula)
+                ->where('Curso', $curso->Curso)->where('Semestre', $semestre)->where('Seccion', $curso->Seccion)
+                ->where('Grupo', $curso->Grupo)->where('TipoHora', $curso->TipoHora)->count();
 
             /*
              * $distribucionDias es para obtener los dias consecutivos para los docentes tomando en cuenta sus cursos
@@ -73,6 +75,8 @@ class CrearHorariosController extends Controller
             } else {
                 $horasProg = $curso->HorasTeoria;
             }
+
+            $horasProg = $horasProg - $cantidadHorasProg;
 
             /*
              * Ciclo del curso
@@ -106,64 +110,106 @@ class CrearHorariosController extends Controller
 
                     foreach ($ambientes as $ambiente) {
 
-                        $horario2 = collect(DB::connection('sqlsrv')->select('Exec kw_horarios_obtener_disponibilidad ?,?,?,?,?,?,?,?,?,?',
-                            ['01', $curso->Escuela, $curso->Curricula, $curso->Curso, $semestre, $ambiente->Ambiente, $curso->TrabajadorTeoria, $curso->Seccion, $distribucion->turno, $distribucion->dia]));
+                        $horario2 = collect(DB::connection('sqlsrv')->select('Exec kw_horarios_obtener_disponibilidad ?,?,?,?,?,?,?,?,?,?,?,?',
+                            ['01', $curso->Escuela, $curso->Curricula, $curso->Curso, $semestre, $ambiente->Ambiente, $curso->TrabajadorTeoria,
+                                $curso->Seccion, $distribucion->turno, $distribucion->dia, $curso->TipoHora, $horasProgramar]));
+                        $horarioProbar = $horario2->first();
+                        if (isset($horarioProbar)) {
 
-                        $interseccion = $horario2->pluck('hora')->intersect($horario1);
+                            $interseccion = $horario2->pluck('hora')->intersect($horario1);
 
-                        $horario2 = $horario2->whereInLoose('hora', $interseccion->toArray());
+                            $horario2 = $horario2->whereInLoose('hora', $interseccion->toArray());
 
-                        $grupos = $horario2->pluck('grupo')->unique();
+                            $keys = $horario2->keys();
+                            $grupo = 0;
 
-                        foreach ($grupos as $grupo) {
-                            $min = $horario2->where('grupo', $grupo)->pluck('conteo')->min();
+                            foreach ($keys as $key) {
+                                $ExisteHorario = $horario2->get($key + 1);
+                                $horario2->get($key)->grupo = $grupo;
+                                if (!isset($ExisteHorario)) {
+                                    $grupo++;
+                                }
+                            }
 
-                            $horario2->where('grupo', $grupo)->each(function ($item, $key) use ($min, $horario2, $horasProgramar) {
-                                $item->conteo = $item->conteo - $min + 1;
-                                if ((int)$item->conteo >= $horasProgramar) {
-                                    $conteo = 0;
-                                    for ($x = 0; $x < $horasProgramar; $x++) {
-                                        $conteo = $item->alumnosCruce + $horario2->get($key + $x)->alumnosCruce;
+                            $grupos = $horario2->pluck('grupo')->unique();
+
+                            foreach ($grupos as $grupo) {
+                                $min = $horario2->where('grupo', $grupo)->pluck('conteo')->min();
+
+                                $horario2->where('grupo', $grupo)->each(function ($item, $key) use ($min) {
+                                    $item->conteo = $item->conteo - $min + 1;
+                                });
+
+                            }
+
+                            $horario2 = $horario2->sortBy('alumnosCruce');
+
+                            /*de mañana empiece a horas impares empiece horas pares*/
+                            if ($distribucion->turno = 'M') {
+                                $horario2->each(function ($item, $key) use ($horario2){
+                                    $HoraPar = $item->hora - $item->dia_numero;
+                                    if ($HoraPar % 2) {
+                                        $horario2->forget($key);
                                     }
-                                    $item->alumnosCruce = $conteo;
+                                });
+                            } else {
+                                $horario2->each(function ($item, $key) use ($horario2){
+                                    $HoraPar = $item->Horario - $item->dia_numero;
+                                    if (!$HoraPar % 2) {
+                                        $horario2->forget($key);
+                                    }
+                                });
+                            }
+
+                            /*
+                             * Localidad del ambiente
+                             */
+
+
+
+                            foreach ($horario2 as $programar) {
+                                if ($programar->conteo >= $horasProgramar) {
+                                    for ($x = 0; $x < $horasProgramar; $x++) {
+                                        $cargaSimulacion = new CargaLectiva;
+                                        $cargaSimulacion->Sede = '01';
+                                        $cargaSimulacion->Escuela = $curso->Escuela;
+                                        $cargaSimulacion->Curricula = $curso->Curricula;
+                                        $cargaSimulacion->Curso = $curso->Curso;
+                                        $cargaSimulacion->Semestre = $semestre;
+                                        $cargaSimulacion->Seccion = $curso->Seccion;
+                                        $cargaSimulacion->Grupo = $curso->Grupo;            // == 0 ? '1' : $curso->Grupo
+                                        $cargaSimulacion->TipoHora = $curso->TipoHora;
+                                        $cargaSimulacion->Ambiente = $ambiente->Ambiente;
+                                        $cargaSimulacion->Horario = $programar->hora + $x;
+                                        $cargaSimulacion->Tipito = 'N';
+                                        $cargaSimulacion->Ingreso = '';
+                                        $cargaSimulacion->Trabajador = $curso->TrabajadorTeoria;
+                                        $cargaSimulacion->modificable = '1';
+                                        $cargaSimulacion->autogenerado = '1';
+dd($cargaSimulacion);
+                                        $seProgramo = true;
+                                        $cargaSimulacion->save();
+                                    }
+                                    if ($seProgramo) break;
                                 }
-                            });
-
-                        }
-
-                        $horario2 = $horario2->sortBy('alumnosCruce');
-
-                        foreach ($horario2 as $programar) {
-                            if ($programar->conteo >= $horasProgramar) {
-                                for ($x = 0; $x < $horasProgramar; $x++) {
-                                    $cargaSimulacion = new CargaLectivaSimulacion;
-                                    $cargaSimulacion->Sede = '01';
-                                    $cargaSimulacion->Escuela = $curso->Escuela;
-                                    $cargaSimulacion->Curricula = $curso->Curricula;
-                                    $cargaSimulacion->Curso = $curso->Curso;
-                                    $cargaSimulacion->Semestre = $semestre;
-                                    $cargaSimulacion->Seccion = $curso->Seccion;
-                                    $cargaSimulacion->Grupo = $curso->Grupo == 0 ? '1' : $curso->Grupo;
-                                    $cargaSimulacion->TipoHora = $curso->TipoHora;
-                                    $cargaSimulacion->Ambiente = $ambiente->Ambiente;
-                                    $cargaSimulacion->Horario = $programar->hora + $x;
-                                    $cargaSimulacion->Tipito = 'N';
-                                    $cargaSimulacion->Ingreso = '';
-                                    $cargaSimulacion->Trabajador = $curso->TrabajadorTeoria;
-                                    $cargaSimulacion->modificable = '1';
-                                    $cargaSimulacion->autogenerado = '1';
-
-                                    $seProgramo = true;
-                                    $cargaSimulacion->save();
-                                }
-                                if ($seProgramo) break;
                             }
                         }
                         if ($seProgramo) break;
                     }
                     if ($seProgramo) break;
                 }
-               // if (!$seProgramo) dd('error no se encontro horario');
+                if (!$seProgramo) {
+                    $retroalimentacion = new Retroalimentacion;
+                    $retroalimentacion->Curso = $curso->Curso;
+                    $retroalimentacion->Escuela = $curso->Escuela;
+                    $retroalimentacion->Curricula = $curso->Curricula;
+                    $retroalimentacion->TipoHora = $curso->TipoHora;
+                    $retroalimentacion->HorasSinProgramar = $horasProgramar;
+                    $retroalimentacion->Seccion = $curso->Seccion;
+                    $retroalimentacion->Grupo = $curso->Grupo;
+                    $retroalimentacion->Semestre = $semestre;
+                    $retroalimentacion->save();
+                }
             }
         }
     }
@@ -171,7 +217,8 @@ class CrearHorariosController extends Controller
     private function obtenerDisponibilidadHorarios($curso)
     {
         $horario = Horario::get();
-        $administrativo = ['05', '06', '07', '08', '09', '10'];
+        $administrativo = ['05', '07', '08', '09', '10'];
+        $posgrado = ['06'];
 
         /*
          * Es administrativo
@@ -180,14 +227,17 @@ class CrearHorariosController extends Controller
         if (in_array($curso->CargoAdministrativo, $administrativo)) {
             $horario = Horario::whereNotBetween('HoraIni', ['1900-01-01 10:00:00.000', '1900-01-01 15:00:00.000'])->get();
         }
+        if (in_array($curso->CargoAdministrativo, $posgrado)){
+            $horario = Horario::whereIn('HoraIni',['1900-01-01 07:00:00.000','1900-01-01 08:00:00.000','1900-01-01 09:00:00.000','1900-01-01 14:00:00.000','1900-01-01 15:00:00.000'])->get();
+        }
 
         /*
          * Filtrar dias ocupados por el curso con un grupo de teoria del mismo curso
          */
 
-        $CargaCursoTeoria = CargaLectivaSimulacion::where('Hr_CargaLectivaSimulacion.Curso', $curso->Curso)->where('Hr_CargaLectivaSimulacion.Curricula', $curso->Curricula)->where('Hr_CargaLectivaSimulacion.Escuela', $curso->Escuela)->
-        where('Hr_CargaLectivaSimulacion.Seccion', $curso->Seccion)->where('Hr_CargaLectivaSimulacion.TipoHora', 'T')->where('Hr_CargaLectivaSimulacion.Semestre', $curso->Semestre)
-            ->join('Horario', 'Horario.Horario', '=', 'Hr_CargaLectivaSimulacion.Horario')->pluck('Horario.Dia');
+        $CargaCursoTeoria = CargaLectiva::where('CargaLectivaZet.Curso', $curso->Curso)->where('CargaLectivaZet.Curricula', $curso->Curricula)->where('CargaLectivaZet.Escuela', $curso->Escuela)->
+        where('CargaLectivaZet.Seccion', $curso->Seccion)->where('CargaLectivaZet.TipoHora', 'T')->where('CargaLectivaZet.Semestre', $curso->Semestre)
+            ->join('Horario', 'Horario.Horario', '=', 'CargaLectivaZet.Horario')->pluck('Horario.Dia');
 
         $horario = $horario->filter(function ($value, $key) use ($CargaCursoTeoria) {
             return !in_array($value->Dia, $CargaCursoTeoria->toArray());
@@ -196,14 +246,15 @@ class CrearHorariosController extends Controller
         /*
          * Bloqueo por el mismo curso (practica)
          */
-        if ($curso->Grupo == 0) {
-            $CargaCursoPractica = CargaLectivaSimulacion::where('Hr_CargaLectivaSimulacion.Curso', $curso->Curso)->where('Hr_CargaLectivaSimulacion.Curricula', $curso->Curricula)->where('Hr_CargaLectivaSimulacion.Escuela', $curso->Escuela)->
-            where('Hr_CargaLectivaSimulacion.Seccion', $curso->Seccion)->where('Hr_CargaLectivaSimulacion.TipoHora', 'P')->where('Hr_CargaLectivaSimulacion.Semestre', $curso->Semestre)
-                ->join('Horario', 'Horario.Horario', '=', 'Hr_CargaLectivaSimulacion.Horario')->pluck('Horario.Dia');
+
+        if ($curso->TipoHora == 'T') {
+            $CargaCursoPractica = CargaLectiva::where('CargaLectivaZet.Curso', $curso->Curso)->where('CargaLectivaZet.Curricula', $curso->Curricula)->where('CargaLectivaZet.Escuela', $curso->Escuela)->
+            where('CargaLectivaZet.Seccion', $curso->Seccion)->where('CargaLectivaZet.TipoHora', 'P')->where('CargaLectivaZet.Semestre', $curso->Semestre)
+                ->join('Horario', 'Horario.Horario', '=', 'CargaLectivaZet.Horario')->pluck('Horario.Dia');
         } else {
-            $CargaCursoPractica = CargaLectivaSimulacion::where('Hr_CargaLectivaSimulacion.Curso', $curso->Curso)->where('Hr_CargaLectivaSimulacion.Curricula', $curso->Curricula)->where('Hr_CargaLectivaSimulacion.Escuela', $curso->Escuela)->
-            where('Hr_CargaLectivaSimulacion.Seccion', $curso->Seccion)->where('Hr_CargaLectivaSimulacion.TipoHora', 'P')->where('Hr_CargaLectivaSimulacion.Semestre', $curso->Semestre)->where('Hr_CargaLectivaSimulacion.Grupo', $curso->Grupo)
-                ->join('Horario', 'Horario.Horario', '=', 'Hr_CargaLectivaSimulacion.Horario')->pluck('Horario.Dia');
+            $CargaCursoPractica = CargaLectiva::where('CargaLectivaZet.Curso', $curso->Curso)->where('CargaLectivaZet.Curricula', $curso->Curricula)->where('CargaLectivaZet.Escuela', $curso->Escuela)->
+            where('CargaLectivaZet.Seccion', $curso->Seccion)->where('CargaLectivaZet.TipoHora', 'P')->where('CargaLectivaZet.Semestre', $curso->Semestre)->where('CargaLectivaZet.Grupo', $curso->Grupo)
+                ->join('Horario', 'Horario.Horario', '=', 'CargaLectivaZet.Horario')->pluck('Horario.Dia');
         }
 
         $horario = $horario->filter(function ($value, $key) use ($CargaCursoPractica) {
@@ -238,8 +289,8 @@ class CrearHorariosController extends Controller
             $maxHorasDia = 6;
         }
 
-        $horasDocenteDia = CargaLectivaSimulacion::select('Dia', DB::raw('COUNT(Horario.Dia) as conteo'))->where('Hr_CargaLectivaSimulacion.Trabajador', $curso->TrabajadorTeoria)->where('Hr_CargaLectivaSimulacion.Semestre', $curso->Semestre)
-            ->join('Horario', 'Horario.Horario', '=', 'Hr_CargaLectivaSimulacion.Horario')->groupBy('Dia')->get();
+        $horasDocenteDia = CargaLectiva::select('Dia', DB::raw('COUNT(Horario.Dia) as conteo'))->where('CargaLectivaZet.Trabajador', $curso->TrabajadorTeoria)->where('CargaLectivaZet.Semestre', $curso->Semestre)
+            ->join('Horario', 'Horario.Horario', '=', 'CargaLectivaZet.Horario')->groupBy('Dia')->get();
 
         foreach ($horasDocenteDia as $horaDia) {
             $horasPorDia = $horasProgramar + $horaDia->conteo;
