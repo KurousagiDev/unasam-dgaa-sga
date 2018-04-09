@@ -128,9 +128,9 @@ class GeneradorHorariosController extends Controller
             foreach ($distribuciones as $distribucion) {
                 if ($curso->tipo_hora == 'T') {
                     $trabajador = $seccion->TrabajadorTeoria;
-                    $horario = collect(DB::connection('sqlsrv')->select('EXEC horarios.kw_genera_horarios_dias_obten_distribucion ?,?,?,?,?,?,?,?,?', [
+                    $horario = collect(DB::connection('sqlsrv')->select('EXEC horarios.kw_genera_horarios_dias_obten_distribucion ?,?,?,?,?,?,?,?,?,?', [
                         '01', $distribucion->Escuela, $distribucion->Curricula, $distribucion->Curso, $semestre,
-                        $trabajador, $ambiente, $distribucion->Seccion, $distribucion->Horas
+                        $trabajador, $ambiente, $distribucion->Seccion, $distribucion->Horas, 'T'
                     ]))->first();
                     try {
                         for ($i = $horario->hora_minima; $i <= $horario->hora_maxima; $i++) {

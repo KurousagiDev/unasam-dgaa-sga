@@ -22,6 +22,9 @@ class HorarioController extends Controller
 
     public function show(Escuela $escuela, $semestre, Request $request)
     {
+        if(guard()=='alumno'){
+            abort(403,'No puede ver horarios no validados');
+        }
         $ciclos = [];
         $semestre = Semestre::findOrFail($semestre);
 
