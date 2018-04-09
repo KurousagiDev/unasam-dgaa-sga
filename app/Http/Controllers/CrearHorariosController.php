@@ -42,7 +42,7 @@ class CrearHorariosController extends Controller
         $semestre = $request->get('semestre');
         $programado = $this->programarCurso($curso, $semestre);
 
-        return $programado;
+        return $programado?1:0;
     }
 
     private function programarCurso($curso, $semestre)
