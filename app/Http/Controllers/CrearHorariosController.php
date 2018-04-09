@@ -36,6 +36,7 @@ class CrearHorariosController extends Controller
 
     public function store(Request $request)
     {
+
         set_time_limit(0);
 
         $curso = (object)$request->get('curso');
