@@ -203,7 +203,7 @@ class GeneradorHorariosController extends Controller
     public function edit(Escuela $escuela, $curso, Request $request)
     {
         $ambientes = Curso::findOrFail($curso);
-        $ambientes = $ambientes->ambientes;
+        $ambientes = $ambientes->ambientes()->select('Ambiente')->get();
 
 
         return $ambientes;
