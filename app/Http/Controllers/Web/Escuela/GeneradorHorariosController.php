@@ -47,7 +47,7 @@ class GeneradorHorariosController extends Controller
         $ciclos = $cursos->groupBy('valor');
 
 
-        return view('app.escuela.horario.generador.index', compact('ciclos'));
+        return view('app.escuela.horario.generador.index', compact('ciclos', 'escuela'));
     }
 
     /**
@@ -122,8 +122,7 @@ class GeneradorHorariosController extends Controller
                 exit();
                 $mensaje = "Error al procesar la petición a la base de datos";
             }
-        }
-        else {
+        } else {
             foreach ($distribuciones as $distribucion) {
                 if ($curso->tipo_hora == 'T') {
                     $trabajador = $seccion->TrabajadorTeoria;
