@@ -6,6 +6,7 @@ use App\CursoProgramado;
 use App\CursoProgramadoGrupo;
 use App\Escuela;
 use App\Models\Horario\Curso;
+use App\Models\Maestros\AmbienteSemestre;
 use App\Traits\AsignaVariables;
 use Illuminate\Http\Request;
 use DB;
