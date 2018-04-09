@@ -21,7 +21,11 @@ class Trabajador extends Authenticatable
         'ApellidoPaterno', 'ApellidoMaterno'
     ];
     protected $casts = [
-        'Trabajador' => 'string'
+        'Trabajador' => 'string',
+        'Dedicacion' => 'string',
+        'CargoAdministrativo' => 'string',
+        'Condicion' => 'string',
+        'Categoria' => 'string'
     ];
 
 

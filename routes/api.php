@@ -43,7 +43,19 @@ Route::group(['middleware' => ['auth:admin']], function () {
 
 
     Route::resource('escuela.horario', 'Api\Escuela\HorarioController');
+    Route::resource('escuela.validacion_horario', 'Api\Escuela\ValidacionHorarioController');
+    Route::resource('escuela.inconsistencias', 'Api\Escuela\InconsistenciasController');
+    Route::resource('escuela.distribucion', 'Api\Escuela\DistribucionHorarioController');
+
     Route::get('horario/curso/{curso}', 'Api\Escuela\HorarioController@secciones');
+
+    /**
+     * Supervisiones
+     */
+
+    Route::group(['prefix' => 'supervision', 'middleware' => ['director_escuela']], function () {
+        Route::resource('escuela.s04', 'Api\Supervision\S04Controller');
+    });
 });
 
 

@@ -345,7 +345,8 @@ class MatriculaController extends Controller
     private function getPromedioAnterior(Alumno $alumno, $semestre)
     {
         $promedios = DB::connection('sqlsrv')->select("exec spIT_CAPromedioAnteriorNuevisimo ?,?,?,?", [$alumno->alumno, $alumno->Escuela, $alumno->Curricula, $semestre])[0];
-        //dd($creditos_aprobados);
+
+
 
 
         $creditos_posibles = $promedios->creditosaprobados > 11 ? ($promedios->promediosemestreanterior >= 13 ? 25 : 24) : 11;

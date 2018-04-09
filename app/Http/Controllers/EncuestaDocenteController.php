@@ -17,6 +17,9 @@ class EncuestaDocenteController extends Controller
     public function index()
     {
         if(guard() == 'alumno'){
+            /**
+             * Arqueo, Medicas y Derecho
+             */
             return view('pages.encuesta_alumno');
         }
         if(guard() == 'admin'){

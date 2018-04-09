@@ -9,7 +9,7 @@
         <div class="col-md-12">
             <div class="panel panel-bordered-primary" id="app">
                 <div class="panel-heading">
-                    <h3 class="panel-title">Programación de horarios
+                    <h3 class="panel-title">Proceso de elaboración de los horarios
                         <small>{{$escuela->nombre}}</small>
                         <input type="hidden" id="semestres" value="{{$semestres}}">
                         <input type="hidden" id="semestre" value="{{$semestre}}">
@@ -19,17 +19,84 @@
                     <div class="panel-body">
                         <div class="row">
                             <div class="col-md-4">
-                                <h3>Semestre</h3>
+                                <h4>Semestre</h4>
                                 <select v-model="semestre" id="semestre" class="form-control">
                                     <option :value="semestre.Semestre"
                                             v-for="semestre in semestres">@{{ semestre.Semestre }}</option>
                                 </select>
                             </div>
                         </div>
-                        <hr>
+                        @unless(user()->esConsultas())
+                            <div class="row">
+                                <h4>Programación de horarios</h4>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <h5>Programar los horarios manualmente</h5>
+
+                                    <p>
+                                        Para comenzar con el proceso de programación de horarios, haga click en el
+                                        siguiente
+                                        botón. En este módulo podrá comenzar a seleccionar sus cursos y ambientes, y
+                                        realizar
+                                        su programación de horarios.</p>
+
+                                </div>
+                                <div class="col-md-6">
+                                    <h5>Generar digitalmente los horarios</h5>
+
+                                    <p>O puede generar digitalmente sus horarios, el sistema buscará la mejor
+                                        distribución
+                                        respetando las reglas de la directiva de implementación del semestre. Este
+                                        horario
+                                        opcional <b>es una propuesta</b> que usted podrá modificar o aceptar según sea
+                                        su
+                                        preferencia.</p>
+
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6 text-center">
+                                    <a :href="'/escuela/{{$escuela->id}}/horario/'+semestre +'/edit'"
+                                       target="_blank"
+                                       class="btn btn-hover-primary btn-bordered-primary btn-rounded">
+                                        PROGRAMAR HORARIOS
+                                    </a>
+                                </div>
+                                <div class="col-md-6 text-center">
+                                    <a :href="'/escuela/{{$escuela->id}}/horario/'+semestre +'/generar'"
+                                       target="_blank"
+                                       class="btn btn-hover-primary btn-bordered-primary btn-rounded">
+                                        GENERAR HORARIOS DIGITALMENTE
+                                    </a>
+                                </div>
+                            </div>
+                            <hr>
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <h4>Validación de horarios</h4>
+
+                                    <p>Una vez haya completado con la programación de horarios, debe validar las
+                                        inconsistencias, cruces de horarios y distribución semanal de los horarios de su
+                                        escuela. Para realizar este proceso, haga click en el botón Validar Horarios a
+                                        continuación.</p>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-4 col-md-offset-1 text-center">
+                                    <a :href="'/escuela/{{$escuela->id}}/validacion_horario'"
+                                       target="_blank"
+                                       class="btn btn-hover-primary btn-bordered-primary btn-block btn-rounded">
+                                        VALIDAR HORARIOS
+                                    </a>
+                                </div>
+                            </div>
+                            <hr>
+                        @endunless
+
                         <div class="row">
                             <div class="col-md-12">
-                                <h3>Horarios</h3>
+                                <h3>Reportes de horarios</h3>
                                 <h4>Por ciclo</h4>
 
                                 <div class="row">
@@ -104,18 +171,6 @@
                                         </div>
                                     </div>
                                 </div>
-                                <hr>
-                                @unless(user()->esConsultas())
-                                    <h4>Modificar</h4>
-                                    <ul class="pagination mar-no">
-                                        <li>
-                                            <a :href="'/escuela/{{$escuela->id}}/horario/'+semestre +'/edit'"
-                                               target="_blank">
-                                                PROGRAMAR HORARIOS
-                                            </a>
-                                        </li>
-                                    </ul>
-                                @endunless
                             </div>
                         </div>
                     </div>

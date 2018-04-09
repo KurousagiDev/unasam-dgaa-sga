@@ -5130,6 +5130,62 @@ a.list-group-item-dark:focus {
     background-color: #263238;
 }
 
+
+
+.label-bordered-primary {
+    color: #0a0b0e;
+    border: 1px solid #42a5f5;
+    border-radius: 5px;
+}
+
+.label-bordered-info {
+    color: #0a0b0e;
+    border: 1px solid #00bcd4;
+    border-radius: 5px;
+}
+
+.label-bordered-success {
+    color: #0a0b0e;
+    border: 1px solid #8bc34a;
+    border-radius: 5px;
+}
+
+.label-bordered-warning {
+    color: #0a0b0e;
+    border: 1px solid #ffa726;
+    border-radius: 5px;
+}
+
+.label-bordered-danger {
+    color: #0a0b0e;
+    border: 1px solid #ef5350;
+    border-radius: 5px;
+}
+
+.label-bordered-mint {
+    color: #0a0b0e;
+    border: 1px solid #26a69a;
+    border-radius: 5px;
+}
+
+.label-bordered-purple {
+    color: #0a0b0e;
+    border: 1px solid #ba68c8;
+    border-radius: 5px;
+}
+
+.label-bordered-pink {
+    color: #0a0b0e;
+    border: 1px solid #ec407a;
+    border-radius: 5px;
+}
+
+.label-bordered-dark {
+    color: #0a0b0e;
+    border: 1px solid #263238;
+    border-radius: 5px;
+}
+
 /* BREADCRUMB */
 /*======================================*/
 .breadcrumb {

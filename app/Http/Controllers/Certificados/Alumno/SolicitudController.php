@@ -3,7 +3,9 @@
 namespace App\Http\Controllers\Certificados\Alumno;
 
 use App\Alumno;
+use App\Models\Certificados\Excepcionalidad;
 use App\Models\Certificados\Solicitud;
+use App\Models\Certificados\Tipo;
 use DB;
 use Illuminate\Http\Request;
 
@@ -20,7 +22,7 @@ class SolicitudController extends Controller
      */
     public function index(Alumno $alumno)
     {
-        return view('app.alumno.certificados.solicitudes.index', compact('alumno'));
+        return view('certificados.alumno.solicitudes.index', compact('alumno'));
     }
 
     /**
@@ -31,14 +33,16 @@ class SolicitudController extends Controller
      */
     public function create(Alumno $alumno)
     {
-        // $datos = DB::select('CALL mostrar_alum_soli(?)', [user()]);
-        $datos = collect();
-        $datos->Dni = '74428005';
-        $datos->Direccion = 'Prol. Auguto B. Leguia 192';
-        $datos->Celular = '987771420';
-        $datos->Email = 'usako@nekotoday.com';
-        //  dd($datos);
-        return view('app.alumno.certificados.solicitudes.create', compact('datos', 'alumno'));
+        $tipos = Tipo::get();
+
+        $excepcionalidades = Excepcionalidad::activos()->get();
+        $excepcionalidades->map(function ($excepcionalidad) {
+            return $excepcionalidad->descripcion = utf8_encode($excepcionalidad->descripcion);
+        });
+
+        $alumno->semestre_estudiados = $alumno->rendimientos()->distinct('Semestre')->pluck('Semestre')->count();
+
+        return view('certificados.alumno.solicitudes.create', compact('tipos', 'alumno', 'excepcionalidades'));
 
     }
 

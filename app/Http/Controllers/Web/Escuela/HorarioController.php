@@ -57,18 +57,25 @@ class HorarioController extends Controller
                 'ciclo' => $ciclo,
             ]);
         }
-        //dd($ciclos);
-        //  return view('pages.horario.show', compact('semestre', 'secciones', 'horarios', 'escuela', 'ciclo'));
+        // return view('app.horario.show', compact('semestre', 'secciones', 'escuela', 'ciclos', 'curricula'));
         return PDF::loadView('app.horario.show', compact('semestre', 'secciones', 'escuela', 'ciclos', 'curricula'))
             ->setOption('footer-center', 'P-[page]')->stream('Horario - ' . $escuela->abreviatura . ' - ' . $ciclo . '.pdf');
     }
 
     public function index(Escuela $escuela)
     {
-        if(!user()->esDirectorEscuela() && !user()->administrador() && !user()->esCoordinadorNivelacion()){
+        if (!user()->esDirectorEscuela() && !user()->administrador() && !user()->esCoordinadorNivelacion()) {
             abort(403);
         }
         $ciclos = Ciclo::whereBetween('Valor', [1, 12])->orderBy('Valor')->get();
+        $ciclos->map(function ($ciclo) {
+            $ciclo->Tipo = 'O';
+            if (in_array(trim($ciclo->Ciclo), ['E', 'ES', 'EC'])) {
+                $ciclo->Tipo = 'E';
+            }
+            return $ciclo;
+        });
+
         $semestres = Semestre::orderBy('Semestre', 'Desc')->get();
         $semestre = config('settings')->semestre;
         $escuelas = user()->escuelas;
@@ -108,7 +115,7 @@ class HorarioController extends Controller
 
     public function store(Escuela $escuela, Request $request)
     {
-        if(!user()->esDirectorEscuela() && !user()->administrador() && !user()->esCoordinadorNivelacion()){
+        if (!user()->esDirectorEscuela() && !user()->administrador() && !user()->esCoordinadorNivelacion()) {
             abort(403);
         }
 
@@ -132,5 +139,17 @@ class HorarioController extends Controller
         $dato = DB::connection('sqlsrv')->insert("exec spIT_CACargaLectivaNuevo ?,?,?,?,?,?,?,?,?,?,?", $datos);
 
         dd($datos);
+    }
+
+
+    public function generarHorario(Escuela $escuela, $semestre)
+    {
+        return view('app.horario.generar', compact('escuela', 'semsetre'));
+    }
+
+    public function guardarHorarioGenerado(Escuela $escuela, $semestre, Request $request)
+    {
+        DB::connection('sqlsrv')->insert('EXEC sga.kw_generar_horarios ?', [$escuela->escuela_id]);
+        return redirect(route('escuela.horario.show', [$escuela, $semestre, 'ciclo' => 'All']));
     }
 }

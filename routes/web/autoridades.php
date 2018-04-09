@@ -65,10 +65,14 @@ Route::group(['middleware' => ['web', 'director_escuela']], function () {
  */
 Route::group(['prefix' => 'supervision', 'middleware' => ['web', 'director_escuela']], function () {
     Route::resource('s07', 'Web\Supervision\S07Controller');
+    Route::resource('escuela.s04', 'Web\Supervision\S04Controller');
 });
 
 Route::group(['middleware' => ['web', 'auth:admin,alumno']], function () {
     Route::resource('escuela.horario', 'Web\Escuela\HorarioController');
+    Route::get('escuela/{escuela}/horario/{semestre}/generar', 'Web\Escuela\HorarioController@generarHorario');
+    Route::post('escuela/{escuela}/horario/{semestre}/generar', 'Web\Escuela\HorarioController@guardarHorarioGenerado');
+    Route::resource('escuela.validacion_horario', 'Web\Escuela\ValidacionHorarioController');
 });
 
 

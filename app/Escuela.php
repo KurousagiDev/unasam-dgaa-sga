@@ -3,8 +3,11 @@
 namespace App;
 
 use App\Models\Alumno\Dni;
+use App\Models\Sga\Horario;
+use App\Models\Sga\MinimoCicloAlumno;
 use DB;
 use Illuminate\Database\Eloquent\Model;
+
 
 class Escuela extends Model
 {
@@ -38,7 +41,7 @@ class Escuela extends Model
         return $this->hasMany(Rendimiento::class, 'Escuela', 'escuela_id');
     }
 
-    public function silabos ()
+    public function silabos()
     {
         return $this->hasMany(Silabo::class);
     }
@@ -56,6 +59,31 @@ class Escuela extends Model
     public function dnis()
     {
         return $this->hasMany(Dni::class);
+    }
+
+    public function horarios()
+    {
+        return $this->hasMany(Horario::class);
+    }
+
+    public function horario($semestre = null)
+    {
+        $semestre = $semestre ? $semestre : config('settings.semestre');
+        $horario = $this->horarios()->where('semestre', $semestre)->first();
+
+        if (!$horario) {
+            $this->horarios()->create([
+                'semestre' => $semestre,
+                'validado' => false
+            ]);
+        }
+
+        return $this->horario = $horario;
+    }
+
+    public function minimo_alumnos_por_ciclo()
+    {
+        return $this->hasMany(MinimoCicloAlumno::class);
     }
 
     /**
@@ -93,7 +121,30 @@ class Escuela extends Model
     public function curriculas()
     {
         return $this->hasMany(Curricula::class, 'Escuela', 'escuela_id');
+    }
 
+    /*
+     * Retorna los cursos programados (Teoria) en la secuela
+     */
+    public function cursos_programados()
+    {
+        return $this->hasMany(CursoProgramado::class, 'Escuela', 'escuela_id');
+    }
+    /*
+     * Retorna los cursos programados (Practica) en la secuela
+     */
+    public function cursos_programados_grupo()
+    {
+        return $this->hasMany(CursoProgramadoGrupo::class, 'Escuela', 'escuela_id');
+    }
+
+
+    /**
+     * Retorna las supervisiones S04 realizadas a en la escuela
+     */
+    public function supervisiones_s04()
+    {
+        return $this->hasMany(Models\Supervision\S04::class);
     }
 
 
