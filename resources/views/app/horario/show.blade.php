@@ -85,6 +85,11 @@
                                 </h1>
                             </div>
                         @endif
+                    @else
+                        <div style="position: absolute; padding-left: 20px" class="rotate">
+                            <h1 class="text-danger" style="font-size: 150px; opacity: 0.5">Horario <br>no validado
+                            </h1>
+                        </div>
                     @endif
                     <table class="table table-bordered table-condensed"
                            style="border-color: #7f7f7f; page-break-inside: avoid">
