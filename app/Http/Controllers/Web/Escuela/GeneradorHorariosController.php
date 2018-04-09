@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Web\Escuela;
 use App\CursoProgramado;
 use App\CursoProgramadoGrupo;
 use App\Escuela;
+use App\Models\Horario\Curso;
 use App\Traits\AsignaVariables;
 use Illuminate\Http\Request;
 use DB;
@@ -193,12 +194,19 @@ class GeneradorHorariosController extends Controller
     /**
      * Show the form for editing the specified resource.
      *
-     * @param  int $id
+     * @param Escuela $escuela
+     * @param $semestre
+     * @param Request $request
      * @return \Illuminate\Http\Response
+     * @internal param int $id
      */
-    public function edit($id)
+    public function edit(Escuela $escuela, $curso, Request $request)
     {
-        //
+        $ambientes = Curso::findOrFail($curso);
+        $ambientes = $ambientes->ambientes;
+
+
+        return $ambientes;
     }
 
     /**

@@ -67,9 +67,9 @@
 
                                         <td>@{{curso.tipo_hora}}</td>
                                         <td>
-                                        <span class="label label-danger"
+                                        <span class="label label-danger" v-on:click="verAmbientes(curso)"
                                               v-if="curso.ambientes&& curso.enforzar_ambiente">@{{curso.ambientes}}</span>
-                                        <span class="label label-mint"
+                                        <span class="label label-mint" v-on:click="verAmbientes(curso)"
                                               v-if="curso.ambientes && !curso.enforzar_ambiente">@{{curso.ambientes}}</span>
                                             <span class="label label-info"
                                                   v-if="!curso.ambientes">Sin restricción</span>
@@ -108,6 +108,11 @@
                                     inconvenientes a la hora de programar los horarios.
 
                                 </p>
+                                ATENCIÓN
+                                <h4>
+                                    La función de generación de horarios es experimental y OPCIONAL, al aceptar la
+                                    generación de horarios usted acepta tener conocimiento de estas restriciones.
+                                </h4>
                             </div>
                             <hr>
                         </div>
@@ -120,12 +125,12 @@
             <div class="col-md-8 col-md-offset-2">
                 <div class="panel panel-bordered-primary">
                     <div class="panel-body">
-                    <div class="col-md-12">
-                        <h4><i class="fa fa-warning fa-2x"></i>
-                            En estos momentos se está procesando la lista de INGRESANTES 2018-1. LA GENERACIÓN DE
-                            HORARIOS SE HABILITARÁ EN BREVE...
-                        </h4>
-                    </div>
+                        <div class="col-md-12">
+                            <h4><i class="fa fa-warning fa-2x"></i>
+                                En estos momentos se está procesando la lista de INGRESANTES 2018-1. LA GENERACIÓN DE
+                                HORARIOS SE HABILITARÁ EN BREVE...
+                            </h4>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -141,7 +146,9 @@
             data: {
                 ciclos: [],
                 programando: '',
-                progreso: 0
+                progreso: 0,
+                ambientes: [],
+                ambientes_programados: []
             },
             ready: function () {
                 var ciclos = $("#ciclos")
@@ -188,6 +195,13 @@
                         total = total + valor > 0 ? valor : 0;
                     }
                     return total;
+                },
+                verAmbientes: function (curso) {
+                    this.$http.get('/escuela/{{$escuela->id}}/generador/' + curso.id + '/edit', {
+                        curso: curso
+                    }).then(function () {
+                        $("#modal_mostrar_cruces").modal('show');
+                    });
                 }
             },
             computed: {
