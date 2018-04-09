@@ -11,12 +11,16 @@
                     <h4>Asignados</h4>
                 </div>
                 <div class="row">
-                    <select v-selectmultiple="ambientes_programados" v-model="ambientes_programados"
-                            id="ambientes_programados" class="form-control"
-                            multiple name="ambientes_programados">
-                        <option v-for="ambiente in ambientes"
-                                :value="ambiente.codigo">@{{ ambiente.codigo  }} | @{{ ambiente.nombre }}</option>
-                    </select>
+                    <div class="col-md-12">
+                        <select v-selectmultiple="ambientes_programados" v-model="ambientes_programados"
+                                id="ambientes_programados" class="form-control"
+                                style="width: 100%; z-index: 1021"
+                                multiple name="ambientes_programados">
+                            <option v-for="ambiente in ambientes"
+                                    :value="ambiente.codigo">@{{ ambiente.codigo  }} | @{{ ambiente.nombre }}</option>
+                        </select>
+
+                    </div>
 
                 </div>
                 <hr>
