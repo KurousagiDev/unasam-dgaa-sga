@@ -212,6 +212,7 @@ class CrearHorariosController extends Controller
                 }
             }
         }
+        dd('A');
         return $seProgramo;
     }
 
