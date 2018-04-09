@@ -123,3 +123,4 @@ Route::resource('egresados', 'Web\Escuela\EgresadosController');
  */
 
 Route::get('chorario', 'CrearHorariosController@index');
+Route::post('chorario', 'CrearHorariosController@store');

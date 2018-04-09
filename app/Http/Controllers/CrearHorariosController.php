@@ -24,17 +24,25 @@ class CrearHorariosController extends Controller
         $semestre = $this->inicializarSemestre(request());
         $escuela = $this->asignarVariable('escuela', '08', request());
         $cursos = collect(DB::connection('sqlsrv')->select('Exec Hr_Docentes_Curso ?,?,?', [$semestre, $escuela, '0']));
-        $cursos->map(function($curso){
+        $cursos->map(function ($curso) {
             $curso->Nombre = utf8_encode($curso->Nombre);
             $curso->NombreCompleto = utf8_encode($curso->NombreCompleto);
+            $curso->estado = false;
             return $curso;
         });
-        return view('app.chorario.index', compact('cursos'));
+        $ciclos = $cursos->groupBy('Valor');
+        return view('app.chorario.index', compact('ciclos','semestre'));
     }
 
-    public function create()
+    public function store(Request $request)
     {
-        $this->programarCurso($cursos, $semestre);
+        set_time_limit(0);
+
+        $curso = (object)$request->get('curso');
+        $semestre = $request->get('semestre');
+        $programado = $this->programarCurso($curso, $semestre);
+
+        return $programado;
     }
 
     private function programarCurso($curso, $semestre)
@@ -86,7 +94,6 @@ class CrearHorariosController extends Controller
         } while ($horasProg != 0);
 
         $horario1 = $this->obtenerDisponibilidadHorarios($curso);
-
         foreach ($distHoras as $horasProgramar) {
 
             $horario1 = $this->docenteHorarioMaxDia($curso, $horario1, $horasProgramar)->pluck('Horario');
@@ -195,6 +202,8 @@ class CrearHorariosController extends Controller
                 $retroalimentacion->save();
             }
         }
+
+        return $seProgramo;
     }
 
     private function obtenerDisponibilidadHorarios($curso)
