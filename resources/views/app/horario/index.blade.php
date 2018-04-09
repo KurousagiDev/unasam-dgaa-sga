@@ -63,15 +63,13 @@
                                         PROGRAMAR HORARIOS
                                     </a>
                                 </div>
-                                @if(user()->administrador())
-                                    <div class="col-md-6 text-center">
-                                        <a :href="'/escuela/{{$escuela->id}}/horario/'+semestre +'/generar'"
-                                           target="_blank"
-                                           class="btn btn-hover-primary btn-bordered-primary btn-rounded">
-                                            GENERAR HORARIOS DIGITALMENTE
-                                        </a>
-                                    </div>
-                                @endif
+                                <div class="col-md-6 text-center">
+                                    <a :href="'/escuela/{{$escuela->id}}/generador'"
+                                       target="_blank"
+                                       class="btn btn-hover-primary btn-bordered-primary btn-rounded">
+                                        GENERAR HORARIOS DIGITALMENTE
+                                    </a>
+                                </div>
                             </div>
                             <hr>
                             <div class="row">
