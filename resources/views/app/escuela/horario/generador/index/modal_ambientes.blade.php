@@ -8,7 +8,17 @@
             </div>
             <div class="modal-body" >
                 <div class="row">
-
+                    <h4>Asignados</h4>
+                </div>
+                <div class="row">
+                    <pre>@{{ ambientes_programados | json }}</pre>
+                </div>
+                <hr>
+                <div class="row">
+                    <h4>Disponibles</h4>
+                </div>
+                <div class="row">
+                    <pre>@{{ ambientes | json }}</pre>
                 </div>
             </div>
             <div class="modal-footer">

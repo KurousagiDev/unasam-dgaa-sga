@@ -197,8 +197,10 @@
                     return total;
                 },
                 verAmbientes: function (curso) {
-                    this.$http.get('/escuela/{{$escuela->id}}/generador/' + curso.id + '/edit').then(function () {
+                    this.$http.get('/escuela/{{$escuela->id}}/generador/' + curso.id + '/edit').then(function (response) {
                         $("#agregar_ambiente_modal").modal('show');
+                        this.ambientes = response.data.ambientes;
+                        this.ambientes_programados = response.data.ambientes_programados;
                     });
                 }
             },
