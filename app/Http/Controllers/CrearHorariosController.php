@@ -118,82 +118,82 @@ class CrearHorariosController extends Controller
 
                             $interseccion = $horario2->pluck('hora')->intersect($horario1);
 
-                                $horario2 = $horario2->whereInLoose('hora', $interseccion->toArray());
+                            $horario2 = $horario2->whereInLoose('hora', $interseccion->toArray());
 
-                                $keys = $horario2->keys();
-                                $grupo = 0;
+                            $keys = $horario2->keys();
+                            $grupo = 0;
 
-                                foreach ($keys as $key) {
-                                    $ExisteHorario = $horario2->get($key + 1);
-                                    $horario2->get($key)->grupo = $grupo;
-                                    if (!isset($ExisteHorario)) {
-                                        $grupo++;
-                                    }
-                                }
-
-                                $grupos = $horario2->pluck('grupo')->unique();
-
-                                foreach ($grupos as $grupo) {
-                                    $min = $horario2->where('grupo', $grupo)->pluck('conteo')->min();
-
-                                    $horario2->where('grupo', $grupo)->each(function ($item, $key) use ($min) {
-                                        $item->conteo = $item->conteo - $min + 1;
-                                    });
-
-                                }
-
-                                $horario2 = $horario2->sortBy('alumnosCruce');
-
-                                /*de mañana empiece a horas impares empiece horas pares*/
-                                //$distribucion->turno = 'M';
-                                if ($distribucion->turno == 'T') {
-                                    $horario2->each(function ($item, $key) use ($horario2) {
-                                        $HoraPar = $item->hora - $item->dia_numero;
-                                        if (!($HoraPar % 2 == 0)) {
-                                            $horario2->forget($key);
-                                        }
-                                    });
-                                } else {
-                                    $horario2->each(function ($item, $key) use ($horario2) {
-                                        $HoraPar = $item->hora - $item->dia_numero;
-                                        if (($HoraPar % 2 == 0)) {
-                                            $horario2->forget($key);
-                                        }
-                                    });
-                                }
-
-                                /*
-                                 * Localidad del ambiente
-                                 */
-
-
-                                foreach ($horario2 as $programar) {
-                                    if ($programar->conteo >= $horasProgramar) {
-                                        for ($x = 0; $x < $horasProgramar; $x++) {
-                                            $cargaSimulacion = new CargaLectiva;
-                                            $cargaSimulacion->Sede = '01';
-                                            $cargaSimulacion->Escuela = $curso->Escuela;
-                                            $cargaSimulacion->Curricula = $curso->Curricula;
-                                            $cargaSimulacion->Curso = $curso->Curso;
-                                            $cargaSimulacion->Semestre = $semestre;
-                                            $cargaSimulacion->Seccion = $curso->Seccion;
-                                            $cargaSimulacion->Grupo = $curso->Grupo;            // == 0 ? '1' : $curso->Grupo
-                                            $cargaSimulacion->TipoHora = $curso->TipoHora;
-                                            $cargaSimulacion->Ambiente = $ambiente->Ambiente;
-                                            $cargaSimulacion->Horario = $programar->hora + $x;
-                                            $cargaSimulacion->Tipito = 'N';
-                                            $cargaSimulacion->Ingreso = '';
-                                            $cargaSimulacion->Trabajador = $curso->TrabajadorTeoria;
-                                            $cargaSimulacion->modificable = '1';
-                                            $cargaSimulacion->autogenerado = '1';
-
-                                            $seProgramo = true;
-                                            $cargaSimulacion->save();
-                                        }
-                                        if ($seProgramo) break;
-                                    }
+                            foreach ($keys as $key) {
+                                $ExisteHorario = $horario2->get($key + 1);
+                                $horario2->get($key)->grupo = $grupo;
+                                if (!isset($ExisteHorario)) {
+                                    $grupo++;
                                 }
                             }
+
+                            $grupos = $horario2->pluck('grupo')->unique();
+
+                            foreach ($grupos as $grupo) {
+                                $min = $horario2->where('grupo', $grupo)->pluck('conteo')->min();
+
+                                $horario2->where('grupo', $grupo)->each(function ($item, $key) use ($min) {
+                                    $item->conteo = $item->conteo - $min + 1;
+                                });
+
+                            }
+
+                            $horario2 = $horario2->sortBy('alumnosCruce');
+
+                            /*de mañana empiece a horas impares empiece horas pares*/
+                            //$distribucion->turno = 'M';
+                            if ($distribucion->turno == 'T') {
+                                $horario2->each(function ($item, $key) use ($horario2) {
+                                    $HoraPar = $item->hora - $item->dia_numero;
+                                    if (!($HoraPar % 2 == 0)) {
+                                        $horario2->forget($key);
+                                    }
+                                });
+                            } else {
+                                $horario2->each(function ($item, $key) use ($horario2) {
+                                    $HoraPar = $item->hora - $item->dia_numero;
+                                    if (($HoraPar % 2 == 0)) {
+                                        $horario2->forget($key);
+                                    }
+                                });
+                            }
+
+                            /*
+                             * Localidad del ambiente
+                             */
+
+
+                            foreach ($horario2 as $programar) {
+                                if ($programar->conteo >= $horasProgramar) {
+                                    for ($x = 0; $x < $horasProgramar; $x++) {
+                                        $cargaSimulacion = new CargaLectiva;
+                                        $cargaSimulacion->Sede = '01';
+                                        $cargaSimulacion->Escuela = $curso->Escuela;
+                                        $cargaSimulacion->Curricula = $curso->Curricula;
+                                        $cargaSimulacion->Curso = $curso->Curso;
+                                        $cargaSimulacion->Semestre = $semestre;
+                                        $cargaSimulacion->Seccion = $curso->Seccion;
+                                        $cargaSimulacion->Grupo = $curso->Grupo;            // == 0 ? '1' : $curso->Grupo
+                                        $cargaSimulacion->TipoHora = $curso->TipoHora;
+                                        $cargaSimulacion->Ambiente = $ambiente->Ambiente;
+                                        $cargaSimulacion->Horario = $programar->hora + $x;
+                                        $cargaSimulacion->Tipito = 'N';
+                                        $cargaSimulacion->Ingreso = '';
+                                        $cargaSimulacion->Trabajador = $curso->TrabajadorTeoria;
+                                        $cargaSimulacion->modificable = '1';
+                                        $cargaSimulacion->autogenerado = '1';
+
+                                        $seProgramo = true;
+                                        $cargaSimulacion->save();
+                                    }
+                                    if ($seProgramo) break;
+                                }
+                            }
+                        }
                         if ($seProgramo) break;
                     }
                     if ($seProgramo) break;
@@ -212,6 +212,7 @@ class CrearHorariosController extends Controller
                 }
             }
         }
+        return $seProgramo;
     }
 
     private function obtenerDisponibilidadHorarios($curso)
