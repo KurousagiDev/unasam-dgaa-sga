@@ -133,9 +133,8 @@
                                 self.programando = 'Ciclo: ' + (ciclo + 1) + ', Curso: ' + (1);
                             }
                             else {
-                                self.programa(ciclo, curso);
-                                self.programando = 'Ciclo: ' + (ciclo) + ', Curso: ' + (curso);
-                                curso = curso+1;
+                                self.programa(ciclo, curso+1);
+                                self.programando = 'Ciclo: ' + (ciclo) + ', Curso: ' + (curso+1);
                             }
                             self.ciclos[ciclo][curso].estado = true;
                         });
