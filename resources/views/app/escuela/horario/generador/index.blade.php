@@ -119,6 +119,7 @@
                     </div>
                 </div>
             </div>
+            @include('app.escuela.horario.generador.index.modal_ambientes')
         </div>
     @else
         <div class="row">
