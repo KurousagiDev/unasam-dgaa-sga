@@ -115,6 +115,13 @@
                                 </h4>
                             </div>
                             <hr>
+                            @if(user()->administrador())
+                                <div class="form-group">
+                                   <label for="ciclo" class="control-label">Ciclo: </label>
+                                   <input type="text" class="form-control" id="ciclo" v-model="ciclo"
+                                    placeholder="Ciclo">
+                                </div>
+                            @endif
                         </div>
                     </div>
                 </div>
@@ -151,6 +158,7 @@
             data: {
                 ciclos: [],
                 curso: {},
+                ciclo: 1,
                 programando: '',
                 progreso: 0,
                 ambientes: [],
@@ -163,7 +171,7 @@
             },
             methods: {
                 iniciarProgramacion: function () {
-                    var ciclo = 8;
+                    var ciclo = this.ciclo;
                     var curso = 0;
 
                     this.programa(ciclo, curso);
