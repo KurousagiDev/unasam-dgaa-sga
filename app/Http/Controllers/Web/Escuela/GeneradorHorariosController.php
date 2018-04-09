@@ -23,6 +23,14 @@ class GeneradorHorariosController extends Controller
      */
     public function index(Escuela $escuela, Request $request)
     {
+        $handle = DB::connection('sqlsrv')->getPdo();
+        $handle->exec('SET QUOTED_IDENTIFIER ON');
+        $handle->exec('SET ANSI_WARNINGS ON');
+        $handle->exec('SET ANSI_PADDING ON');
+        $handle->exec('SET ANSI_NULLS ON');
+        $handle->exec('SET CONCAT_NULL_YIELDS_NULL ON');
+
+
         $semestre = $this->inicializarSemestre($request);
         $cursos = collect(DB::connection('sqlsrv')->select('EXEC horarios.kw_escuela_obtener_cursos_programados_con_restricciones ?,?', [
             $escuela->escuela_id, $semestre
