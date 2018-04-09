@@ -7,7 +7,7 @@
             <h1 class="page-header text-overflow">Horarios - {{$escuela->nombre}}</h1>
         </div>
         <div class="col-md-6">
-            <h4>Nota: Los ambientes del pabellón <b>N</b> están habilitados.</h4>
+            <h4>Nota: Los ambientes del pabellón <b>N</b> están habilitados (I Ciclo).</h4>
         </div>
     </div>
 @endsection
