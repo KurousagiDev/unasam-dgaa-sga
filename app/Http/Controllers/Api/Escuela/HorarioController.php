@@ -95,7 +95,7 @@ class HorarioController extends Controller
     {
 
         if (!user()->administrador()) {
-            if (!user()->esJefeLaboratorio()) {
+            if (!user()->esJefeLaboratorio() && !user()->escuelas->contains('id', '25')) {
             abort(403);}
         }
 
@@ -113,8 +113,8 @@ class HorarioController extends Controller
         $grupo = $curso->grupo == 0 ? 1 : $curso->grupo;
 
 
-        if (!user()->administrador()) {
-            /*  if ($ciclo <= 10) {
+        if (!user()->administrador()  && !user()->esJefeLaboratorio()) {
+              if ($ciclo <= 10) {
              //     abort(403, 'Periodo finalizado');
                   if ($ciclo % 2 == 0 && $turno->Turno == 'M' && $seccion == '1' & $grupo == '1') {
                       $sin_errores = false;
@@ -129,11 +129,13 @@ class HorarioController extends Controller
                   ->where('CargaLectivaZet.Semestre', $curso->semestre)->where('CargaLectivaZet.Trabajador', $curso->docente_id)
                   ->where('Horario.Dia', $turno->Dia)
                   ->select('CargaLectivaZet.Horario')
-                  ->distinct('CargaLectivaZet.Horario')->get()->count();
+                  ->distinct('CargaLectivaZet.Horario')
+                  ->get()
+                  ->count();
               if ($horas_por_dia + 1 > 6) {
                   $sin_errores = false;
                   $mensaje = 'No se pueden asignar más de 6 horas a un docente por día. Directiva 005 - 2017, 6.5 m)';
-              }*/
+              }
         }
 
         if ($sin_errores) {
@@ -272,7 +274,7 @@ class HorarioController extends Controller
                 }
         */
         CargaLectiva::whereIn('CargaLectiva', collect($cargas)->flatten()->toArray())->whereIn('Escuela', $escuelas_usuario)
-            //->where('modificable', 1)
+            ->where('modificable', 1)
             ->delete();
 
 
