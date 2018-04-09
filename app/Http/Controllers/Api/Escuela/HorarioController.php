@@ -95,7 +95,7 @@ class HorarioController extends Controller
     {
 
         if (!user()->administrador()) {
-            if (!user()->esJefeLaboratorio() && !user()->escuelas->contains('id', '25')) {
+            if (!user()->esJefeLaboratorio() /*&& !user()->escuelas->contains('id', '25')*/) {
             abort(403);}
         }
 
