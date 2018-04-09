@@ -83,7 +83,7 @@ class GeneradorHorariosController extends Controller
         $ambiente = collect(DB::connection('sqlsrv')->select('EXEC horarios.kw_escuela_curso_obtener_prioridad_ambientes ?,?', [
             $curso->id, $semestre
         ]))->first();
-        if (!$ambiente) {
+        if (!$ambiente || !$seccion || $grupos->count()==0) {
             return;
         }
         $ambiente = $ambiente->ambiente_id;
