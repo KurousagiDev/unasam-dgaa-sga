@@ -39,7 +39,7 @@ class CrearHorariosController extends Controller
         set_time_limit(0);
 
         $curso = (object)$request->get('curso');
-        $semestre = $request->get('semestre');
+        $semestre = $this->inicializarSemestre($request);
         $programado = $this->programarCurso($curso, $semestre);
 
         return $programado ? 1 : 0;
