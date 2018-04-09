@@ -186,6 +186,7 @@ class CrearHorariosController extends Controller
                                         $cargaSimulacion->Trabajador = $curso->TrabajadorTeoria;
                                         $cargaSimulacion->modificable = '1';
                                         $cargaSimulacion->autogenerado = '1';
+                                        dd('A');
 
                                         $seProgramo = true;
                                         $cargaSimulacion->save();
@@ -212,7 +213,6 @@ class CrearHorariosController extends Controller
                 }
             }
         }
-        dd('A');
         return $seProgramo;
     }
 
