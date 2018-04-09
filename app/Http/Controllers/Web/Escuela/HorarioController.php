@@ -93,11 +93,12 @@ class HorarioController extends Controller
     public function edit(Escuela $escuela, $semestre, Request $request)
     {
         if (!user()->administrador()) {
-            if (!user()->esJefeLaboratorio()/* && !user()->escuelas->contains('id', '25')*/) {
+           /* if (!user()->esJefeLaboratorio() && !user()->escuelas->contains('id', '25')) {
                 return view('aviso', [
                     'mensaje' => 'En estos momentos se están realizando los horarios de los laboratorios de ciencias básicas. <br> La programación de horarios estará habilitada a partir del día <strong>09 de abril 10:00:00 AM</strong>'
                 ]);
             }
+           */
         }
         /* if (!user()->administrador()) {
              if (!user()->escuelas->contains('id', '25')) {
