@@ -163,7 +163,7 @@
             },
             methods: {
                 iniciarProgramacion: function () {
-                    var ciclo = 7;
+                    var ciclo = 8;
                     var curso = 0;
 
                     this.programa(ciclo, curso);
