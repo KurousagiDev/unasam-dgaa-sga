@@ -150,6 +150,7 @@
             el: '#app',
             data: {
                 ciclos: [],
+                curso: {},
                 programando: '',
                 progreso: 0,
                 ambientes: [],
@@ -206,6 +207,7 @@
                         $("#agregar_ambiente_modal").modal('show');
                         this.ambientes = response.data.ambientes;
                         this.ambientes_programados = response.data.ambientes_programados;
+                        this.curso = curso;
                     });
                 },
                 guardarAmbientes: function (curso) {
