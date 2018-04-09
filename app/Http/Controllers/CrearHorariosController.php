@@ -57,7 +57,7 @@ class CrearHorariosController extends Controller
 
         $cantidadHorasProg = CargaLectiva::where('Escuela', $curso->Escuela)->where('Curricula', $curso->Curricula)
             ->where('Curso', $curso->Curso)->where('Semestre', $semestre)->where('Seccion', $curso->Seccion)
-            ->where('Grupo', $curso->Grupo)->where('TipoHora', $curso->TipoHora)->count();
+            ->where('Grupo', $curso->Grupo)->where('TipoHora', $curso->TipoHora)->get()->count();
 
         /*
          * $distribucionDias es para obtener los dias consecutivos para los docentes tomando en cuenta sus cursos
