@@ -1,0 +1,219 @@
+<?php
+
+namespace App\Http\Controllers\Web\Escuela;
+
+use App\CursoProgramado;
+use App\CursoProgramadoGrupo;
+use App\Escuela;
+use App\Traits\AsignaVariables;
+use Illuminate\Http\Request;
+use DB;
+
+use App\Http\Requests;
+use App\Http\Controllers\Controller;
+
+class GeneradorHorariosController extends Controller
+{
+    use AsignaVariables;
+
+    /**
+     * Display a listing of the resource.
+     *
+     * @return \Illuminate\Http\Response
+     */
+    public function index(Escuela $escuela, Request $request)
+    {
+        $semestre = $this->inicializarSemestre($request);
+        $cursos = collect(DB::connection('sqlsrv')->select('EXEC horarios.kw_escuela_obtener_cursos_programados_con_restricciones ?,?', [
+            $escuela->escuela_id, $semestre
+        ]));
+
+        $cursos->map(function ($curso) {
+            $curso->nombre_curso = utf8_encode($curso->nombre_curso);
+            $curso->departamento = utf8_encode($curso->departamento);
+            $curso->enforzar_ambiente = $curso->enforzar_ambiente == 1 ? true : false;
+            $curso->enforzar_horario = $curso->enforzar_horario == 1 ? true : false;
+            $curso->estado = false;
+            return $curso;
+        });
+        $ciclos = $cursos->groupBy('valor');
+
+
+        return view('app.escuela.horario.generador.index', compact('ciclos'));
+    }
+
+    /**
+     * Show the form for creating a new resource.
+     *
+     * @return \Illuminate\Http\Response
+     */
+    public function create(Escuela $escuela, Request $request)
+    {
+
+    }
+
+    /**
+     * Store a newly created resource in storage.
+     *
+     * @param  \Illuminate\Http\Request $request
+     * @return \Illuminate\Http\Response
+     */
+    public function store(Escuela $escuela, Request $request)
+    {
+        $semestre = $this->inicializarSemestre($request);
+        $numero_seccion = $this->asignarVariable('seccion', 1, $request);
+        $curso = (object)$request->get('curso');
+
+        $seccion = CursoProgramado::where('Escuela', $curso->escuela_id)->where('Curso', $curso->codigo_curso)
+            ->where('Curricula', $curso->curricula)->where('tipo', '!=', 'H')->where('Semestre', $semestre)
+            ->where('Seccion', 1)->first();
+        $grupos = CursoProgramadoGrupo::where('Escuela', $curso->escuela_id)->where('Curso', $curso->codigo_curso)
+            ->where('Curricula', $curso->curricula)->where('Semestre', $semestre)
+            ->where('Seccion', 1)->get();
+        $ambiente = collect(DB::connection('sqlsrv')->select('EXEC horarios.kw_escuela_curso_obtener_prioridad_ambientes ?,?', [
+            $curso->id, $semestre
+        ]))->first();
+        if (!$ambiente) {
+            return;
+        }
+        $ambiente = $ambiente->ambiente_id;
+
+        $distribuciones = collect(DB::connection('sqlsrv')->select('EXEC horarios.kw_horarios_curso_obtener_separacion ?,?,?,?,?,?', [
+            '01', $curso->escuela_id, $curso->curricula, $curso->codigo_curso, $semestre, $numero_seccion
+        ]));
+        if ($distribuciones->whereLoose('TipoHora', 'T-P')->count() > 0) {
+            //abort(403);
+            $trabajador = $seccion->TrabajadorTeoria;
+            $distribucion = $distribuciones->whereLoose('TipoHora', 'T-P')->first();
+            $horario = collect(DB::connection('sqlsrv')->select('EXEC horarios.kw_genera_horarios_dias_obten_distribucion ?,?,?,?,?,?,?,?,?', [
+                '01', $distribucion->Escuela, $distribucion->Curricula, $distribucion->Curso, $semestre,
+                $trabajador, $ambiente, $distribucion->Seccion, 3
+            ]))->first();
+            try {
+                DB::connection('sqlsrv')
+                    ->select("spIT_CACargaLectivaNuevo ?,?,?,?,?,?,?,?,?,?,?", array('01', $distribucion->Escuela,
+                        $distribucion->Curricula, $distribucion->Curso, $semestre, $distribucion->Seccion
+                    , 1, $horario->hora_minima, $ambiente, 'T', $trabajador));
+                $trabajador_practica = $grupos->whereLoose('Grupo', $distribucion->Grupo)->first();
+                DB::connection('sqlsrv')
+                    ->select("spIT_CACargaLectivaNuevo ?,?,?,?,?,?,?,?,?,?,?", array('01', $distribucion->Escuela,
+                        $distribucion->Curricula, $distribucion->Curso, $semestre, $distribucion->Seccion
+                    , $distribucion->Grupo, $horario->hora_minima + 1, $ambiente, 'P', $trabajador_practica ? $trabajador_practica->Trabajador : null));
+                $resultado = DB::connection('sqlsrv')
+                    ->select("spIT_CACargaLectivaNuevo ?,?,?,?,?,?,?,?,?,?,?", array('01', $distribucion->Escuela,
+                        $distribucion->Curricula, $distribucion->Curso, $semestre, $distribucion->Seccion
+                    , $distribucion->Grupo, $horario->hora_minima + 2, $ambiente, 'P', $trabajador_practica ? $trabajador_practica->Trabajador : null));
+
+                if ($resultado != Null) {
+                    $mensaje = utf8_encode($resultado[0]->mensaje);
+                } else {
+                    $mensaje = "Error...";
+                }
+            } catch (Exception $e) {
+                echo $e;
+                exit();
+                $mensaje = "Error al procesar la petición a la base de datos";
+            }
+        }
+        else {
+            foreach ($distribuciones as $distribucion) {
+                if ($curso->tipo_hora == 'T') {
+                    $trabajador = $seccion->TrabajadorTeoria;
+                    $horario = collect(DB::connection('sqlsrv')->select('EXEC horarios.kw_genera_horarios_dias_obten_distribucion ?,?,?,?,?,?,?,?,?', [
+                        '01', $distribucion->Escuela, $distribucion->Curricula, $distribucion->Curso, $semestre,
+                        $trabajador, $ambiente, $distribucion->Seccion, $distribucion->Horas
+                    ]))->first();
+                    try {
+                        for ($i = $horario->hora_minima; $i <= $horario->hora_maxima; $i++) {
+                            $resultado = DB::connection('sqlsrv')
+                                ->select("spIT_CACargaLectivaNuevo ?,?,?,?,?,?,?,?,?,?,?", array('01', $distribucion->Escuela,
+                                    $distribucion->Curricula, $distribucion->Curso, $semestre, $distribucion->Seccion
+                                , 1, $i, $ambiente, 'T', $trabajador));
+                        }
+                        if ($resultado != Null) {
+                            $mensaje = utf8_encode($resultado[0]->mensaje);
+                        } else {
+                            $mensaje = "Error...";
+                        }
+                    } catch (Exception $e) {
+                        echo $e;
+                        exit();
+                        $mensaje = "Error al procesar la petición a la base de datos";
+                    }
+                }
+                if ($curso->tipo_hora == 'P') {
+                    $trabajador_practica = $grupos->whereLoose('Grupo', $distribucion->Grupo)->first();
+                    $horario = collect(DB::connection('sqlsrv')->select('EXEC horarios.kw_genera_horarios_dias_obten_distribucion ?,?,?,?,?,?,?,?,?', [
+                        '01', $distribucion->Escuela, $distribucion->Curricula, $distribucion->Curso, $semestre,
+                        $trabajador_practica, $ambiente, $distribucion->Seccion, $distribucion->Horas
+                    ]))->first();
+                    try {
+                        for ($i = $horario->hora_minima; $i <= $horario->hora_maxima; $i++) {
+                            $resultado = DB::connection('sqlsrv')
+                                ->select("spIT_CACargaLectivaNuevo ?,?,?,?,?,?,?,?,?,?,?", array('01', $distribucion->Escuela,
+                                    $distribucion->Curricula, $distribucion->Curso, $semestre, $distribucion->Seccion
+                                , $distribucion->Grupo, $i, $ambiente, 'P', $trabajador_practica));
+                        }
+                        if ($resultado != Null) {
+                            $mensaje = utf8_encode($resultado[0]->mensaje);
+                        } else {
+                            $mensaje = "Error...";
+                        }
+                    } catch (Exception $e) {
+                        echo $e;
+                        exit();
+                        $mensaje = "Error al procesar la petición a la base de datos";
+                    }
+                }
+
+            }
+        }
+
+
+    }
+
+    /**
+     * Display the specified resource.
+     *
+     * @param  int $id
+     * @return \Illuminate\Http\Response
+     */
+    public function show($id)
+    {
+        //
+    }
+
+    /**
+     * Show the form for editing the specified resource.
+     *
+     * @param  int $id
+     * @return \Illuminate\Http\Response
+     */
+    public function edit($id)
+    {
+        //
+    }
+
+    /**
+     * Update the specified resource in storage.
+     *
+     * @param  \Illuminate\Http\Request $request
+     * @param  int $id
+     * @return \Illuminate\Http\Response
+     */
+    public function update(Request $request, $id)
+    {
+        //
+    }
+
+    /**
+     * Remove the specified resource from storage.
+     *
+     * @param  int $id
+     * @return \Illuminate\Http\Response
+     */
+    public function destroy($id)
+    {
+        //
+    }
+}
