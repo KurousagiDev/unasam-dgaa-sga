@@ -210,7 +210,13 @@ class GeneradorHorariosController extends Controller
         $ambientes = AmbienteSemestre::select('AmbienteSemestre.Ambiente as codigo', 'Ambiente.Descripcion as nombre', 'Ambiente.Capacidad as capacidad')
             ->join('Ambiente', 'AmbienteSemestre.Ambiente', '=', 'Ambiente.Ambiente')
             ->where('AmbienteSemestre.Escuela', $escuela->escuela_id)->where('AmbienteSemestre.Semestre', $semestre)
-            ->pluck('Ambiente');
+            ->get();
+
+        $ambientes->map(function ($ambiente) {
+            $ambiente->seleccionado = false;
+            $ambiente->nombre = utf8_encode($ambiente->nombre);
+            return $ambiente;
+        });
 
         return compact('ambientes', 'ambientes_programados');
     }

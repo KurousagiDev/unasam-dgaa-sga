@@ -139,8 +139,12 @@
         </div>
     @endif
 @endsection
+@section('css')
+    <link rel="stylesheet" href="{{asset('css/select2.min.css')}}">
+@endsection
 @section('js')
     <script src='{{asset('js/plugins/lodash.js')}}'></script>
+    <script src="{{asset('js/select2.min.js')}}"></script>
     <script>
         new Vue({
             el: '#app',

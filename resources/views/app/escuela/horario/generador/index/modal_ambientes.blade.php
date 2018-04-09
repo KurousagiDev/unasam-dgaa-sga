@@ -6,12 +6,18 @@
                             aria-hidden="true">&times;</span></button>
                 <h4 class="modal-title">Programar ambientes</h4>
             </div>
-            <div class="modal-body" >
+            <div class="modal-body">
                 <div class="row">
                     <h4>Asignados</h4>
                 </div>
                 <div class="row">
-                    <pre>@{{ ambientes_programados | json }}</pre>
+                    <select v-selectmultiple="ambientes_programados" v-model="ambientes_programados"
+                            id="ambientes_programados" class="form-control"
+                            multiple name="ambientes_programados">
+                        <option v-for="ambiente in ambientes"
+                                :value="ambiente.codigo">@{{ ambiente.codigo  }} | @{{ ambiente.nombre }}</option>
+                    </select>
+
                 </div>
                 <hr>
                 <div class="row">
