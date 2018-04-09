@@ -146,7 +146,8 @@ class CrearHorariosController extends Controller
 
                             /*de mañana empiece a horas impares empiece horas pares*/
                             //$distribucion->turno = 'M';
-                            if ($distribucion->turno == 'T') {
+
+                          /*  if ($distribucion->turno == 'T') {
                                 $horario2->each(function ($item, $key) use ($horario2) {
                                     $HoraPar = $item->hora - $item->dia_numero;
                                     if (!($HoraPar % 2 == 0)) {
@@ -161,7 +162,7 @@ class CrearHorariosController extends Controller
                                     }
                                 });
                             }
-
+*/
                             /*
                              * Localidad del ambiente
                              */
