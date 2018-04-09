@@ -8,6 +8,7 @@ use Illuminate\Database\Eloquent\Model;
 class Curso extends Model
 {
     protected $table = 'horarios.cursos';
+    protected $connection = 'sqlsrv';
 
     public function ambientes()
     {
