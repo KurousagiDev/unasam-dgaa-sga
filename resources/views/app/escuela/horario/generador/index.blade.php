@@ -215,6 +215,7 @@
                         ambientes: this.ambientes_programados
                     }).then(function (response) {
                         $("#agregar_ambiente_modal").modal('hide');
+                        curso.ambientes = ambientes_programados;
                     });
                 }
             },
