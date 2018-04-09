@@ -63,13 +63,15 @@
                                         PROGRAMAR HORARIOS
                                     </a>
                                 </div>
-                                <div class="col-md-6 text-center">
-                                    <a :href="'/escuela/{{$escuela->id}}/horario/'+semestre +'/generar'"
-                                       target="_blank"
-                                       class="btn btn-hover-primary btn-bordered-primary btn-rounded">
-                                        GENERAR HORARIOS DIGITALMENTE
-                                    </a>
-                                </div>
+                                @if(user()->administrador())
+                                    <div class="col-md-6 text-center">
+                                        <a :href="'/escuela/{{$escuela->id}}/horario/'+semestre +'/generar'"
+                                           target="_blank"
+                                           class="btn btn-hover-primary btn-bordered-primary btn-rounded">
+                                            GENERAR HORARIOS DIGITALMENTE
+                                        </a>
+                                    </div>
+                                @endif
                             </div>
                             <hr>
                             <div class="row">
@@ -84,11 +86,15 @@
                             </div>
                             <div class="row">
                                 <div class="col-md-4 col-md-offset-1 text-center">
-                                    <a :href="'/escuela/{{$escuela->id}}/validacion_horario'"
-                                       target="_blank"
-                                       class="btn btn-hover-primary btn-bordered-primary btn-block btn-rounded">
-                                        VALIDAR HORARIOS
-                                    </a>
+                                    @if(user()->administrador())
+                                        <a :href="'/escuela/{{$escuela->id}}/validacion_horario'"
+                                           target="_blank"
+                                           class="btn btn-hover-primary btn-bordered-primary btn-block btn-rounded">
+                                            VALIDAR HORARIOS
+                                        </a>
+                                    @else
+                                        <h4>La validación de horarios se aperturará en breve...</h4>
+                                    @endif
                                 </div>
                             </div>
                             <hr>
