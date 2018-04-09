@@ -204,8 +204,8 @@ class GeneradorHorariosController extends Controller
     public function edit(Escuela $escuela, $curso, Request $request)
     {
         $semestre = $this->inicializarSemestre($request);
-        $ambientes_programados = Curso::findOrFail($curso);
-        $ambientes_programados = $ambientes_programados->ambientes()->select('Ambiente')->pluck('Ambiente');
+        $curso = Curso::findOrFail($curso);
+        $ambientes_programados = $curso->ambientes()->select('Ambiente')->pluck('Ambiente');
 
         $ambientes = AmbienteSemestre::select('AmbienteSemestre.Ambiente as codigo', 'Ambiente.Descripcion as nombre', 'Ambiente.Capacidad as capacidad')
             ->join('Ambiente', 'AmbienteSemestre.Ambiente', '=', 'Ambiente.Ambiente')
@@ -228,9 +228,12 @@ class GeneradorHorariosController extends Controller
      * @param  int $id
      * @return \Illuminate\Http\Response
      */
-    public function update(Request $request, $id)
+    public function update(Escuela $escuela, $curso, Request $request)
     {
-        //
+        $curso = Curso::findOrFail($curso);
+        $datos = $request->get('ambientes');
+
+        $curso->ambientes()->sync($datos);
     }
 
     /**

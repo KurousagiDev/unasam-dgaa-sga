@@ -24,18 +24,12 @@
 
                 </div>
                 <hr>
-                <div class="row">
-                    <h4>Disponibles</h4>
-                </div>
-                <div class="row">
-                    <pre>@{{ ambientes | json }}</pre>
-                </div>
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-default btn-hover-danger" data-dismiss="modal">Cancelar
                 </button>
                 <button type="button" class="btn btn-primary btn-labeled fa fa-save"
-                        v-on:click="guardarGrupo()">Guardar grupo
+                        v-on:click="guardarAmbientes(curso)">Guardar
                 </button>
             </div>
         </div>

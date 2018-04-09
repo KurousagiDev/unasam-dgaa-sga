@@ -207,6 +207,13 @@
                         this.ambientes = response.data.ambientes;
                         this.ambientes_programados = response.data.ambientes_programados;
                     });
+                },
+                guardarAmbientes: function (curso) {
+                    this.$http.put('/escuela/{{$escuela->id}}/generador/' + curso.id, {
+                        ambientes: this.ambientes_programados
+                    }).then(function (response) {
+                        $("#agregar_ambiente_modal").modal('hide');
+                    });
                 }
             },
             computed: {
