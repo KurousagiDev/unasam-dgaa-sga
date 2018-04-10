@@ -39,17 +39,14 @@ class GeneradorHorariosController extends Controller
         ]));
 
         $cursos->map(function ($curso) {
-            $curso->nombre_curso = utf8_encode($curso->nombre_curso);
-            $curso->departamento = utf8_encode($curso->departamento);
+            $curso->curso = utf8_encode($curso->curso);
+            $curso->estado = $curso->programar == 0 ? false : true;
             $curso->enforzar_ambiente = $curso->enforzar_ambiente == 1 ? true : false;
             $curso->enforzar_horario = $curso->enforzar_horario == 1 ? true : false;
-            $curso->estado = false;
             return $curso;
         });
-        $ciclos = $cursos->groupBy('valor');
 
-
-        return view('app.escuela.horario.generador.index', compact('ciclos', 'escuela'));
+        return view('app.escuela.horario.generador.index', compact('cursos', 'escuela'));
     }
 
     /**
@@ -74,22 +71,22 @@ class GeneradorHorariosController extends Controller
         $numero_seccion = $this->asignarVariable('seccion', 1, $request);
         $curso = (object)$request->get('curso');
 
-        $seccion = CursoProgramado::where('Escuela', $curso->escuela_id)->where('Curso', $curso->codigo_curso)
+        $seccion = CursoProgramado::where('Escuela', $curso->escuela_id)->where('Curso', $curso->curso_id)
             ->where('Curricula', $curso->curricula)->where('tipo', '!=', 'H')->where('Semestre', $semestre)
             ->where('Seccion', 1)->first();
-        $grupos = CursoProgramadoGrupo::where('Escuela', $curso->escuela_id)->where('Curso', $curso->codigo_curso)
+        $grupos = CursoProgramadoGrupo::where('Escuela', $curso->escuela_id)->where('Curso', $curso->curso_id)
             ->where('Curricula', $curso->curricula)->where('Semestre', $semestre)
             ->where('Seccion', 1)->get();
         $ambiente = collect(DB::connection('sqlsrv')->select('EXEC horarios.kw_escuela_curso_obtener_prioridad_ambientes ?,?', [
             $curso->id, $semestre
         ]))->first();
-        if (!$ambiente || !$seccion || $grupos->count()==0) {
+        if (!$ambiente || !$seccion || $grupos->count() == 0) {
             return;
         }
         $ambiente = $ambiente->ambiente_id;
 
         $distribuciones = collect(DB::connection('sqlsrv')->select('EXEC horarios.kw_horarios_curso_obtener_separacion ?,?,?,?,?,?', [
-            '01', $curso->escuela_id, $curso->curricula, $curso->codigo_curso, $semestre, $numero_seccion
+            '01', $curso->escuela_id, $curso->curricula, $curso->curso_id, $semestre, $numero_seccion
         ]));
         if ($distribuciones->whereLoose('TipoHora', 'T-P')->count() > 0) {
             //abort(403);

@@ -20,7 +20,7 @@
                                         v-on:click="iniciarProgramacion()">Iniciar Programación
                                 </button>
                             </div>
-                            <input type="hidden" id="ciclos" value="{{$ciclos}}">
+                            <input type="hidden" id="cursos" value="{{$cursos}}">
                         </div>
                         <div class="row">
 
@@ -28,61 +28,48 @@
 
 
                         <hr>
-
-                        <div v-for="(valor, cursos) in ciclos">
-                            <div class="row">
-                                <h4>Ciclo @{{ ciclos[valor][0]?ciclos[valor][0].ciclo:'-' }}</h4>
-                            </div>
-                            <div class="row">
-                                <table class="table table-condensed table-bordered" style="font-size: 11px">
-                                    <thead>
-                                    <tr>
-                                        <th>Código</th>
-                                        <th>Curso</th>
-                                        <th>Ciclo</th>
-                                        <th>Secc.</th>
-                                        <th>Tipo Hora</th>
-                                        <th>Ambientes</th>
-                                        <th>Estado</th>
-                                    </tr>
-                                    </thead>
-                                    <tbody class="table">
-                                    <tr v-for="(key, curso) in cursos">
-                                        <template v-if="cursos[key-1] && key != 0">
-                                            <template v-if="curso.codigo_curso != cursos[key-1].codigo_curso">
-                                                <td>   @{{curso.codigo_curso}} </td>
-                                                <td>   @{{curso.nombre_curso}} </td>
-                                                <td>   @{{curso.ciclo}} </td>
-                                                <td>   @{{curso.secciones}} </td>
-                                            </template>
-                                            <td v-else colspan="4">
-                                            </td>
-                                        </template>
-                                        <template v-else>
-                                            <td>   @{{curso.codigo_curso}} </td>
-                                            <td>   @{{curso.nombre_curso}} </td>
-                                            <td>   @{{curso.ciclo}} </td>
-                                            <td>   @{{curso.secciones}} </td>
-                                        </template>
-
-                                        <td>@{{curso.tipo_hora}}</td>
-                                        <td>
+                        <div class="row">
+                            <h4>Cursos</h4>
+                        </div>
+                        <div class="row">
+                            <table class="table table-condensed table-bordered" style="font-size: 11px">
+                                <thead>
+                                <tr>
+                                    <th>Código</th>
+                                    <th>Curso</th>
+                                    <th>Ciclo</th>
+                                    <th>Sec.</th>
+                                    <th>Gru.</th>
+                                    <th>Tipo Hora</th>
+                                    <th>Ambientes</th>
+                                    <th>Estado</th>
+                                </tr>
+                                </thead>
+                                <tbody class="table">
+                                <tr v-for="(key, curso) in cursos">
+                                    <td>   @{{curso.curso_id}} </td>
+                                    <td>   @{{curso.curso}} </td>
+                                    <td>   @{{curso.ciclo}} </td>
+                                    <td>   @{{curso.seccion}} </td>
+                                    <td>   @{{curso.grupo}} </td>
+                                    <td>@{{curso.tipo_hora}}</td>
+                                    <td>
                                         <span class="label label-danger" v-on:click="verAmbientes(curso)"
                                               v-if="curso.ambientes&& curso.enforzar_ambiente">@{{curso.ambientes}}</span>
                                         <span class="label label-mint" v-on:click="verAmbientes(curso)"
                                               v-if="curso.ambientes && !curso.enforzar_ambiente">@{{curso.ambientes}}</span>
                                             <span class="label label-info"
                                                   v-if="!curso.ambientes">Sin restricción</span>
-                                        </td>
-                                        <td>
+                                    </td>
+                                    <td>
                                             <span v-if="curso.estado"
                                                   class="label label-bordered-success">Programado</span>
-                                            <span v-else class="label label-bordered-danger">No programado</span>
-                                        </td>
-                                    </tr>
-                                    </tbody>
-                                </table>
-                            </div>
+                                        <span v-else class="label label-bordered-danger">No programado</span>
+                                        @{{ curso.programar }}
+                                    </td>
+                                </tr>
+                                </tbody>
+                            </table>
                         </div>
                     </div>
                 </div>
@@ -117,9 +104,9 @@
                             <hr>
                             @if(user()->administrador())
                                 <div class="form-group">
-                                   <label for="ciclo" class="control-label">Ciclo: </label>
-                                   <input type="text" class="form-control" id="ciclo" v-model="ciclo"
-                                    placeholder="Ciclo">
+                                    <label for="ciclo" class="control-label">Ciclo: </label>
+                                    <input type="text" class="form-control" id="ciclo" v-model="ciclo"
+                                           placeholder="Ciclo">
                                 </div>
                             @endif
                         </div>
@@ -156,44 +143,33 @@
         new Vue({
             el: '#app',
             data: {
-                ciclos: [],
+                cursos: [],
                 curso: {},
-                ciclo: 1,
+                ciclo: 0,
                 programando: '',
                 progreso: 0,
                 ambientes: [],
                 ambientes_programados: []
             },
             ready: function () {
-                var ciclos = $("#ciclos")
-                this.ciclos = JSON.parse(ciclos.val());
-                ciclos.remove();
+                var cursos = $("#cursos");
+                this.cursos = JSON.parse(cursos.val());
+                cursos.remove();
             },
             methods: {
                 iniciarProgramacion: function () {
-                    var ciclo = this.ciclo;
-                    var curso = 0;
-
-                    this.programa(ciclo, curso);
-                    this.programando = 'Ciclo: ' + (ciclo) + ', Curso: ' + (curso);
-
+                    var curso = this.ciclo;
+                    this.programa(curso);
                 },
-                programa: function (ciclo, curso) {
+                programa: function (curso) {
                     //if (ciclo < 2) {
                     var self = this;
                     this.$http.post('/escuela/{{$escuela->id}}/generador', {
-                        curso: this.ciclos[ciclo][curso]
+                        curso: this.cursos[curso]
                     }).then(function (response) {
                         Vue.nextTick(function () {
-                            if (self.ciclos[ciclo].length == curso + 1) {
-                                self.programa(ciclo + 1, 0);
-                                self.programando = 'Ciclo: ' + (ciclo + 1) + ', Curso: ' + (1);
-                            }
-                            else {
-                                self.programa(ciclo, curso + 1);
-                                self.programando = 'Ciclo: ' + (ciclo) + ', Curso: ' + (curso + 1);
-                            }
-                            self.ciclos[ciclo][curso].estado = true;
+                            self.programa(curso + 1);
+                            self.cursos[curso].estado = true;
                         });
                     }).catch(function () {
                         alert('Falló');
@@ -202,12 +178,10 @@
                 },
                 getProgreso: function () {
                     var total = 0;
-                    for (ciclo in this.ciclos) {
-                        var valor = parseInt(_.countBy(this.ciclos[ciclo], function (curso) {
-                            return curso.estado ? true : false;
-                        }).true);
-                        total = total + valor > 0 ? valor : 0;
-                    }
+                    var valor = parseInt(_.countBy(this.cursos, function (curso) {
+                        return curso.estado ? true : false;
+                    }).true);
+                    total = total + valor > 0 ? valor : 0;
                     return total;
                 },
                 verAmbientes: function (curso) {
@@ -225,25 +199,6 @@
                         $("#agregar_ambiente_modal").modal('hide');
                         curso.ambientes = this.ambientes_programados;
                     });
-                }
-            },
-            computed: {
-                total: function () {
-                    var total = 0;
-                    for (ciclo in this.ciclos) {
-                        total = total + parseInt(_.countBy(this.ciclos[ciclo], function (ciclo) {
-                                    return true;
-                                }).true);
-                    }
-                    return total;
-                }
-            },
-            watch: {
-                'ciclos': {
-                    handler: function () {
-                        this.progreso = this.getProgreso();
-                    },
-                    deep: true
                 }
             }
         });
