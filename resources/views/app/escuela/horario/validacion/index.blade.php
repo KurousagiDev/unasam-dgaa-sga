@@ -44,11 +44,13 @@
                                     <td> {{$horario->validador?$horario->validador->getName():'--'}}</td>
                                 @endif
                                 <td>
-                                    <a href="{{route('escuela.validacion_horario.edit', [$escuela, $horario])}}"
-                                       class="btn btn-hover-primary btn-bordered-primary">
-                                        <i class="ti-check-box"></i>&nbsp;
-                                        Ir a validación
-                                    </a>
+                                    @if(!$horario->validado)
+                                        <a href="{{route('escuela.validacion_horario.edit', [$escuela, $horario])}}"
+                                           class="btn btn-hover-primary btn-bordered-primary">
+                                            <i class="ti-check-box"></i>&nbsp;
+                                            Ir a validación
+                                        </a>
+                                    @endif
                                 </td>
                             </tr>
                         @endforeach
