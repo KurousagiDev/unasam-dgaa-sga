@@ -71,5 +71,10 @@
         </div>
     </div>
     @if(user()->administrador())
+        <button class="btn btn-bordered-mint btn-hover-mint  btn-rounded"
+                v-on:clicK="publicarHorarios">
+            <i class="ti-check"></i>
+            Terminar validación y publicar horarios
+        </button>
     @endif
 </div>
