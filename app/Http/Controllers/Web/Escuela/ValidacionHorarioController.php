@@ -20,7 +20,7 @@ class ValidacionHorarioController extends Controller
      *
      * @return \Illuminate\Http\Response
      */
-    public function index(Escuela $escuela)
+    public function index(Escuela $escuela, Request $request)
     {
         // $escuela->horario();
         $escuela->horario();
