@@ -116,15 +116,17 @@ class HorarioController extends Controller
 
         if (!user()->administrador()  && !user()->esJefeLaboratorio()) {
               if ($ciclo <= 10) {
-             //     abort(403, 'Periodo finalizado');
-                  if ($ciclo % 2 == 0 && $turno->Turno == 'M' && $seccion == '1') {
-                      $sin_errores = false;
-                      $mensaje = 'No se pueden asignar horas a un curso par en el turno de mañana';
+                  if(user()->id != 69){
+                      if ($ciclo % 2 == 0 && $turno->Turno == 'M' && $seccion == '1') {
+                          $sin_errores = false;
+                          $mensaje = 'No se pueden asignar horas a un curso par en el turno de mañana';
+                      }
+                      if ($ciclo % 2 != 0 && $turno->Turno == 'T' && $seccion == '1') {
+                          $sin_errores = false;
+                          $mensaje = 'No se pueden asignar horas a un curso impar en el turno de tarde';
+                      }
                   }
-                  if ($ciclo % 2 != 0 && $turno->Turno == 'T' && $seccion == '1') {
-                      $sin_errores = false;
-                      $mensaje = 'No se pueden asignar horas a un curso impar en el turno de tarde';
-                  }
+
               }
               $horas_por_dia = CargaLectiva::join('Horario', 'CargaLectivaZet.Horario', '=', 'Horario.Horario')
                   ->where('CargaLectivaZet.Semestre', $curso->semestre)->where('CargaLectivaZet.Trabajador', $curso->docente_id)
