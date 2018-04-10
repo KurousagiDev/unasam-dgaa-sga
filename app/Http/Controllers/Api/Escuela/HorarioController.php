@@ -115,7 +115,7 @@ class HorarioController extends Controller
 
 
         if (!user()->administrador()  && !user()->esJefeLaboratorio()) {
-              if ($ciclo <= 10) {
+              if ($ciclo < 10) {
                   if(user()->id != 69){
                       if ($ciclo % 2 == 0 && $turno->Turno == 'M' && $seccion == '1') {
                           $sin_errores = false;
