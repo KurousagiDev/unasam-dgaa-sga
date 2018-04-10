@@ -247,8 +247,11 @@
                         self.$http.patch(ruta_cruces_curso, {
                             datos: self.$data
                         }).then(function (response) {
+                            swal('Correcto', 'Solicitud enviada', 'success');
                             window.location = ruta_horario;
-                        });
+                        }).catch(function () {
+                            swal('Error', 'No se envió, revise su conexión a internet.', 'error');
+                        });;
                     });
 
                 },
