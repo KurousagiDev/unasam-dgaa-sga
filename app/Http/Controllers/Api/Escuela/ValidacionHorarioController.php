@@ -108,12 +108,14 @@ class ValidacionHorarioController extends Controller
      */
     public function update(Request $request, Escuela $escuela, $horario)
     {
+        $snapshot = $request->get('datos');
         $horario = Horario::findOrFail($horario);
         $horario->update([
             'validado' => true,
             'validador_id' => user()->getId(),
             'validador_type' => get_class(user()),
-            'fecha_validacion' => Carbon::now()
+            'fecha_validacion' => Carbon::now(),
+            'snapshot' => utf8_decode(json_encode($snapshot))
         ]);
     }
 

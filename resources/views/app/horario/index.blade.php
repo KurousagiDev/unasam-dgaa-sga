@@ -84,15 +84,11 @@
                             </div>
                             <div class="row">
                                 <div class="col-md-4 col-md-offset-1 text-center">
-                                    @if(user()->administrador())
-                                        <a :href="'/escuela/{{$escuela->id}}/validacion_horario'"
-                                           target="_blank"
-                                           class="btn btn-hover-primary btn-bordered-primary btn-block btn-rounded">
-                                            VALIDAR HORARIOS
-                                        </a>
-                                    @else
-                                        <h4>La validación de horarios se aperturará en breve...</h4>
-                                    @endif
+                                    <a :href="'/escuela/{{$escuela->id}}/validacion_horario'"
+                                       target="_blank"
+                                       class="btn btn-hover-primary btn-bordered-primary btn-block btn-rounded">
+                                        VALIDAR HORARIOS
+                                    </a>
                                 </div>
                             </div>
                             <hr>

@@ -48,7 +48,7 @@ Route::group(['middleware' => ['web', 'director_escuela', 'encuesta']], function
 
     Route::resource('user.escuela', 'Web\User\EscuelaController');
 
-
+    Route::resource('solicitud','Web\Escuela\SolicitudController');
     Route::get('escuela/{escuela}/mismodocente', 'ReporteDirectorEscuelaController@alternativasMismoDocenteShow')->name('escuela.report.alternativas_mismodocente.show');
     Route::get('escuela/{escuela}/reporte/{semestre}/consolidado', 'ReporteEscuelaController@reporteConsolidado')->name('escuela.reporte.consolidado.index');
 

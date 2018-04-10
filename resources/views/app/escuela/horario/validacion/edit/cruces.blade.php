@@ -58,50 +58,55 @@
                                                     <i class="ti-info-alt"></i>
                                                 </span>
     </div>
-    <div class="list-group">
-        <a href="#" class="list-group-item  list-item-sm"
-           v-on:click="muestraAlumnos(cruce)"
-           v-for="(index, cruce) in cruces_por_curso_ordenado">
+    <div class="nano" style="height: 500px">
+        <div class="nano-content">
+            <div class="list-group">
+                <a href="#" class="list-group-item  list-item-sm"
+                   v-on:click="muestraAlumnos(cruce)"
+                   v-for="(index, cruce) in cruces_por_curso_ordenado">
 
-            <div class="media-left pos-rel" style="vertical-align: middle;">
-                <div class="icon-wrap icon-wrap-sm icon-circle bg-danger"
-                     v-if="cruce.alumnos-cruce.cruces < cruce.alumnos_requeridos_minimos">
-                    <i class="fa fa-remove"></i>
-                </div>
-                <div class="icon-wrap icon-wrap-sm icon-circle bg-warning"
-                     v-else
-                     v-if="cruce.alumnos-cruce.cruces < cruce.alumnos_requeridos">
-                    <i class="fa fa-warning"></i>
-                </div>
-                <div class="icon-wrap icon-wrap-sm icon-circle bg-success"
-                     v-if="cruce.alumnos-cruce.cruces >= cruce.alumnos_requeridos">
-                    <i class="fa fa-check"></i>
-                </div>
-            </div>
-            <div class="media-body">
-                <div class="add-tooltip" data-toggle="tooltip"
-                     style="float: right"
-                     data-original-title="@{{cruce.cruces}} de @{{cruce.alumnos}} (@{{cruce.porcentaje_cruces}}%) alumnos tienen cruces de horario en este curso, por lo que su matrícula sería eliminada">
-                    <span class="badge badge-primary">@{{cruce.porcentaje_cruces}}% de cruces</span>
-                </div>
-                <h5>@{{cruce.curso}}
-                    <small>@{{cruce.curso_id}}</small>
-                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-                </h5>
-                <p>
-                    Ciclo: <b>@{{cruce.ciclo}}</b>,
-                    Curso: <b>@{{cruce.tipo=='O'?'Obligatorio':'Electivo'}}</b>,
-                    Sección: <b>@{{cruce.seccion}}</b>
+                    <div class="media-left pos-rel" style="vertical-align: middle;">
+                        <div class="icon-wrap icon-wrap-sm icon-circle bg-danger"
+                             v-if="cruce.alumnos-cruce.cruces < cruce.alumnos_requeridos_minimos">
+                            <i class="fa fa-remove"></i>
+                        </div>
+                        <div class="icon-wrap icon-wrap-sm icon-circle bg-warning"
+                             v-else
+                             v-if="cruce.alumnos-cruce.cruces < cruce.alumnos_requeridos">
+                            <i class="fa fa-warning"></i>
+                        </div>
+                        <div class="icon-wrap icon-wrap-sm icon-circle bg-success"
+                             v-if="cruce.alumnos-cruce.cruces >= cruce.alumnos_requeridos">
+                            <i class="fa fa-check"></i>
+                        </div>
+                    </div>
+                    <div class="media-body">
+                        <div class="add-tooltip" data-toggle="tooltip"
+                             style="float: right"
+                             data-original-title="@{{cruce.cruces}} de @{{cruce.alumnos}} (@{{cruce.porcentaje_cruces}}%) alumnos tienen cruces de horario en este curso, por lo que su matrícula sería eliminada">
+                            <span class="badge badge-primary">@{{cruce.porcentaje_cruces}}% de cruces</span>
+                        </div>
+                        <h5>@{{cruce.curso}}
+                            <small>@{{cruce.curso_id}}</small>
+                            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                        </h5>
+                        <p>
+                            Ciclo: <b>@{{cruce.ciclo}}</b>,
+                            Curso: <b>@{{cruce.tipo=='O'?'Obligatorio':'Electivo'}}</b>,
+                            Sección: <b>@{{cruce.seccion}}</b>
                     <span style="float: right !important;">
                         Se eliminarán <b>@{{ cruce.cruces }}
                             matrícula(s), </b> quedan <b>@{{ cruce.alumnos - cruce.cruces }} alumno(s).</b>
                     </span>
-                </p>
+                        </p>
 
 
+                    </div>
+                </a>
             </div>
-        </a>
+        </div>
     </div>
+
 </div>
 <div class="col-md-4">
     <div class="row">
@@ -171,4 +176,10 @@
             </div>
         </div>
     </div>
+    <div class="row">
+        <h4>Cursos que se cerrarían: @{{ inconsistencias_cruces }}</h4>
+    </div>
+    <span class="label label-danger" v-if="inconsistencias_cruces>0">Debe corregir sus horarios</span>
+    <span class="label label-success" v-else>Todo correcto</span>
+
 </div>

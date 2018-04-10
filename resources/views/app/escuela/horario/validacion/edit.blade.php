@@ -31,6 +31,13 @@
                                            value="{{route('escuela.horario.show', [$escuela, $horario->semestre, 'ciclo' => 'All'])}}">
                                     @include('app.escuela.horario.validacion.edit.cruces')
                                 </div>
+                                <hr>
+                                <div class="row">
+                                    <button type="button" class="next btn btn-primary btn-lg pull-right"
+                                            :disabled="inconsistencias_cruces > 0">
+                                        Siguiente paso <i class="ti-arrow-right"></i>
+                                    </button>
+                                </div>
                             </div>
 
                             {{-- Inconsistencias --}}
@@ -45,11 +52,55 @@
                                         </div>
                                     </div>
                                     <hr>
-                                    <div class="col-md-6">
-                                        @include('app.escuela.horario.validacion.edit.maximo_numero')
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            @include('app.escuela.horario.validacion.edit.maximo_numero')
+                                        </div>
+                                        <div class="col-md-6">
+                                            @include('app.escuela.horario.validacion.edit.minimo_numero')
+                                        </div>
                                     </div>
-                                    <div class="col-md-6">
-                                        @include('app.escuela.horario.validacion.edit.minimo_numero')
+                                    <hr>
+
+                                    <div class="row">
+                                        <div class="col-md-9">
+                                            <h5>Horarios programados en un turno que no les
+                                                corresponde: @{{ inconsistencias_criterio('horarios_ciclos_pares') + inconsistencias_criterio('horarios_ciclos_impares')}}
+                                                justificados
+                                                de @{{ calculaObjectoLength(inconsistencias.horarios_ciclos_pares) + calculaObjectoLength(inconsistencias.horarios_ciclos_impares)}}
+                                                <span class="label label-success"
+                                                      v-if="par_impar_justificado"><i
+                                                            class="fa fa-check"></i> Todo justificado</span>
+                                            </h5>
+                                            <h5>Cursos que sobrepasan el límite de alumnos por
+                                                sección: @{{ inconsistencias_criterio('cursos_sobrepasan_cupos') }}
+                                                justificados de @{{ inconsistencias.cursos_sobrepasan_cupos.length}}
+                                                <span class="label label-success"
+                                                      v-if="maximo_justificado"><i
+                                                            class="fa fa-check"></i> Todo justificado</span>
+                                            </h5>
+                                            <h5>Cursos que no llegan al mínimo número de
+                                                alumnos: @{{ inconsistencias_criterio('cursos_sin_numero_minimo') }}
+                                                justificados de @{{ inconsistencias.cursos_sin_numero_minimo.length}}
+                                                <span class="label label-success"
+                                                      v-if="minimo_justificado"><i
+                                                            class="fa fa-check"></i> Todo justificado</span>
+                                            </h5>
+
+                                        </div>
+                                        <div class="col-md-3">
+                                            <div class="row">
+                                                <button type="button" class="next btn btn-primary btn-lg pull-right"
+                                                        :disabled="!maximo_justificado || !minimo_justificado || !par_impar_justificado">
+                                                    Siguiente paso <i class="ti-arrow-right"></i>
+                                                </button>
+                                            </div>
+                                            <div class="row">
+                                                <h5 class="text-danger"
+                                                    v-if="!maximo_justificado || !minimo_justificado || !par_impar_justificado">
+                                                    Debe justificar todas las inconsistencias</h5>
+                                            </div>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
@@ -59,309 +110,19 @@
                                     <input type="hidden" id="route_api_distribucion_horarios_edit"
                                            value="{{route('api.escuela.distribucion.show',[$escuela, $horario->semestre])}}">
 
+                                    @include('app.escuela.horario.validacion.edit.distribucion_horas')
+                                    <hr>
                                     <div class="row">
-                                        <div class="col-md-4">
-                                            <h4>Ocupación diaria de horarios</h4>
-                                        </div>
-                                        <div class="col-md-8">
-                                            <h4>Distribución diaria</h4>
-                                        </div>
-                                    </div>
-                                    <div class="row">
-
-                                        <div class="col-md-4">
-                                            <p>Debe intentar tener un porcentaje de uso diario con poca variación.</p>
-
-                                            <p><b>Lunes: </b> 88%</p>
-
-                                            <div class="row">
-                                                <div class="col-xs-12">
-                                                    <table class="table">
-                                                        <tr>
-                                                            <td class="danger"></td>
-                                                            <td class="danger"></td>
-                                                            <td class="danger"></td>
-                                                            <td class="danger"></td>
-                                                            <td class="danger"></td>
-                                                            <td class="danger"></td>
-                                                            <td class="danger"></td>
-                                                            <td class="danger"></td>
-                                                            <td class="danger"></td>
-                                                            <td></td>
-                                                        </tr>
-                                                    </table>
-                                                </div>
-                                            </div>
-
-                                            <p><b>Martes: </b> 84%</p>
-
-                                            <div class="row">
-                                                <div class="col-xs-12">
-                                                    <table class="table">
-                                                        <tr>
-                                                            <td class="danger"></td>
-                                                            <td class="danger"></td>
-                                                            <td class="danger"></td>
-                                                            <td class="danger"></td>
-                                                            <td class="danger"></td>
-                                                            <td class="danger"></td>
-                                                            <td class="danger"></td>
-                                                            <td class="danger"></td>
-                                                            <td></td>
-                                                            <td></td>
-                                                        </tr>
-                                                    </table>
-                                                </div>
-                                            </div>
-
-                                            <p><b>Miercoles: </b> 91%</p>
-
-                                            <div class="row">
-                                                <div class="col-xs-12">
-                                                    <table class="table">
-                                                        <tr>
-                                                            <td class="danger"></td>
-                                                            <td class="danger"></td>
-                                                            <td class="danger"></td>
-                                                            <td class="danger"></td>
-                                                            <td class="danger"></td>
-                                                            <td class="danger"></td>
-                                                            <td class="danger"></td>
-                                                            <td class="danger"></td>
-                                                            <td class="danger"></td>
-                                                            <td></td>
-                                                        </tr>
-                                                    </table>
-                                                </div>
-                                            </div>
-
-                                            <p><b>Jueves: </b> 81%</p>
-
-                                            <div class="row">
-                                                <div class="col-xs-12">
-                                                    <table class="table">
-                                                        <tr>
-                                                            <td class="success"></td>
-                                                            <td class="success"></td>
-                                                            <td class="success"></td>
-                                                            <td class="success"></td>
-                                                            <td class="success"></td>
-                                                            <td class="success"></td>
-                                                            <td class="success"></td>
-                                                            <td class="success"></td>
-                                                            <td></td>
-                                                            <td></td>
-                                                        </tr>
-                                                    </table>
-                                                </div>
-                                            </div>
-                                            <p><b>Viernes: </b> 69%</p>
-
-                                            <div class="row">
-                                                <div class="col-xs-12">
-                                                    <table class="table">
-                                                        <tr>
-                                                            <td class="success"></td>
-                                                            <td class="success"></td>
-                                                            <td class="success"></td>
-                                                            <td class="success"></td>
-                                                            <td class="success"></td>
-                                                            <td class="success"></td>
-                                                            <td class="success"></td>
-                                                            <td></td>
-                                                            <td></td>
-                                                            <td></td>
-                                                        </tr>
-                                                    </table>
-                                                </div>
-                                            </div>
-                                            <p><b>Sábado: </b> 0%</p>
-
-                                            <hr>
-                                            <p><b>Objetivo: </b> 80%</p>
-
-                                            <div class="row">
-                                                <div class="col-xs-12">
-                                                    <table class="table">
-                                                        <tr>
-                                                            <td class="bg-primary"></td>
-                                                            <td class="bg-primary"></td>
-                                                            <td class="bg-primary"></td>
-                                                            <td class="bg-primary"></td>
-                                                            <td class="bg-primary"></td>
-                                                            <td class="bg-primary"></td>
-                                                            <td class="bg-primary"></td>
-                                                            <td class="bg-primary"></td>
-                                                            <td></td>
-                                                            <td></td>
-                                                        </tr>
-                                                    </table>
-                                                </div>
-                                            </div>
-
-                                        </div>
-                                        <div class="col-md-8 table-responsive">
-                                            <table class="table table-bordered table-condensed" style="font-size: 12px">
-                                                <thead>
-                                                <tr>
-                                                    <th>H. Inicio</th>
-                                                    <th>H. Fin</th>
-                                                    <th>Lunes</th>
-                                                    <th>Martes</th>
-                                                    <th>Miércoles</th>
-                                                    <th>Jueves</th>
-                                                    <th>Viernes</th>
-                                                    <th>Sábado</th>
-                                                </tr>
-                                                </thead>
-                                                <tbody>
-                                                <tr v-for="distribucion in distribuciones">
-                                                    <td class="text-center" width="11%">@{{ distribucion.inicio }}</td>
-                                                    <td class="text-center" width="11%">@{{ distribucion.fin }}</td>
-                                                    <td width="10%" class="text-center"
-                                                        v-on:mouseenter="distribucion.visible_lunes = true"
-                                                        v-on:mouseleave="distribucion.visible_lunes = false"
-                                                        v-bind:style="'background-color: rgb(239,83,80, '+distribucion.lunes_porcentaje/100+' )'">
-                                                        <div class="label label-default" data-toggle="modal"
-                                                             data-target="#modal_mostrar"
-                                                             v-show="distribucion.visible_lunes">
-                                                            <b>@{{ distribucion.lunes_porcentaje }}%</b></div>
-                                                    </td>
-                                                    <td width="10%" class="text-center"
-                                                        v-on:mouseenter="distribucion.visible_martes = true"
-                                                        v-on:mouseleave="distribucion.visible_martes = false"
-                                                        v-bind:style="'background-color: rgb(239,83,80, '+ distribucion.martes_porcentaje/100+')'">
-                                                        <div class="label label-default" data-toggle="modal"
-                                                             data-target="#modal_mostrar"
-                                                             v-show="distribucion.visible_martes">
-                                                            <b>@{{ distribucion.martes_porcentaje }}%</b></div>
-                                                    </td>
-                                                    <td width="10%" class="text-center"
-                                                        v-on:mouseenter="distribucion.visible_miercoles = true"
-                                                        v-on:mouseleave="distribucion.visible_miercoles = false"
-                                                        v-bind:style="'background-color: rgb(239,83,80, '+ distribucion.miercoles_porcentaje/100+')'">
-                                                        <div class="label label-default" data-toggle="modal"
-                                                             data-target="#modal_mostrar"
-                                                             v-show="distribucion.visible_miercoles">
-                                                            <b>@{{ distribucion.miercoles_porcentaje }}%</b></div>
-                                                    </td>
-                                                    <td width="10%" class="text-center"
-                                                        v-on:mouseenter="distribucion.visible_jueves = true"
-                                                        v-on:mouseleave="distribucion.visible_jueves = false"
-                                                        v-bind:style="'background-color: rgb(239,83,80, '+ distribucion.jueves_porcentaje/100+')'">
-                                                        <div class="label label-default" data-toggle="modal"
-                                                             data-target="#modal_mostrar"
-                                                             v-show="distribucion.visible_jueves">
-                                                            <b>@{{ distribucion.jueves_porcentaje }}%</b></div>
-                                                    </td>
-                                                    <td width="10%" class="text-center"
-                                                        v-on:mouseenter="distribucion.visible_viernes = true"
-                                                        v-on:mouseleave="distribucion.visible_viernes = false"
-                                                        v-bind:style="'background-color: rgb(239,83,80, '+ distribucion.viernes_porcentaje/100+')'">
-                                                        <div class="label label-default" data-toggle="modal"
-                                                             data-target="#modal_mostrar"
-                                                             v-show="distribucion.visible_viernes">
-                                                            <b>@{{ distribucion.viernes_porcentaje }}%</b></div>
-                                                    </td>
-                                                    <td width="10%" class="text-center"
-                                                        v-on:mouseenter="distribucion.visible_sabado = true"
-                                                        v-on:mouseleave="distribucion.visible_sabado = false"
-                                                        v-bind:style="'background-color: rgb(239,83,80, '+ distribucion.sabado_porcentaje/100+')'">
-                                                        <div class="label label-default" data-toggle="modal"
-                                                             data-target="#modal_mostrar"
-                                                             v-show="distribucion.visible_sabado">
-                                                            <b>@{{ distribucion.sabado_porcentaje }}%</b></div>
-                                                    </td>
-                                                </tr>
-                                                </tbody>
-                                            </table>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <!--Fourth tab-->
-                            <div id="inconsistencias-tab4" class="tab-pane mar-btm">
-                                <h3>Finalizar validación</h3>
-
-                                <div class="row">
-                                    <div class="col-md-6">
-                                        <p>A continuación se le muestra un resumen del horario a validar:</p>
-
-                                        <h4>Cruces de horarios</h4>
-
-                                        <p><b>Número de cursos que tienen cruces de
-                                                horarios: </b>@{{ cruces_por_curso.length }}</p>
-                                        <span class="label label-success">Correcto</span>
-                                        <hr>
-
-                                        <h4>Inconsistencias</h4>
-
-                                        <p><b>Horarios programados en un turno que no les
-                                                corresponde: </b>@{{ calculaObjectoLength(inconsistencias.horarios_ciclos_pares) + calculaObjectoLength(inconsistencias.horarios_ciclos_impares)}}
-                                        </p>
-                                        <span class="label label-success">Todo justificado <i
-                                                    class="fa fa-check"></i></span>
-
-                                        <p><b>Cursos que sobrepasan el límite de alumnos por
-                                                grupo: </b>@{{ inconsistencias.cursos_sobrepasan_cupos.length}}</p>
-                                        <span class="label label-success">Todo justificado <i
-                                                    class="fa fa-check"></i></span>
-
-                                        <p><b>Cursos que no llegan al mínimo número de
-                                                alumnos: </b>@{{ inconsistencias.cursos_sin_numero_minimo.length}}</p>
-                                        <span class="label label-success">Todo justificado <i
-                                                    class="fa fa-check"></i></span>
-                                        <hr>
-                                        <h4>Distribución de horas</h4>
-
-                                        <div class="row">
-                                            <div class="col-md-4">
-                                                <p><b>Lunes: </b> 88%</p>
-                                            </div>
-                                            <div class="col-md-4">
-                                                <p><b>Martes: </b> 84%</p>
-                                            </div>
-                                            <div class="col-md-4">
-                                                <p><b>Miercoles: </b> 91%</p>
-                                            </div>
-                                        </div>
-                                        <div class="row">
-                                            <div class="col-md-4">
-                                                <p><b>Jueves: </b> 81%</p>
-                                            </div>
-                                            <div class="col-md-4">
-                                                <p><b>Viernes: </b> 69%</p>
-                                            </div>
-                                            <div class="col-md-4">
-                                                <p><b>Sábado: </b> 0%</p>
-                                            </div>
-                                        </div>
-                                        <div class="row">
-                                            <div class="col-md-4">
-                                                <p><b>Objetivo: </b> 80%</p>
-<span class="label label-success">Variación del  2,6%<i
-            class="fa fa-check"></i></span>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="col-md-6 text-center" style="vertical-align: middle">
-                                        <h4>Todo está listo para terminar la validación</h4>
-
-                                        <p>Presione el siguiente botón para terminar la validación y publicar los
-                                            horarios finales.
-                                            Recuerde que no podrá hacer más cambios a los horarios después de completar
-                                            este proceso.</p>
-
-                                        <hr>
-                                        <button class="btn btn-bordered-mint btn-hover-mint  btn-rounded"
-                                                v-on:clicK="publicarHorarios">
-                                            <i class="ti-check"></i>
-                                            Terminar validación y publicar horarios
+                                        <button type="button" class="next btn btn-primary btn-lg pull-right">
+                                            Siguiente paso <i class="ti-arrow-right"></i>
                                         </button>
                                     </div>
                                 </div>
-
+                            </div>
+                            {{--Finalización--}}
+                            <div id="inconsistencias-tab4" class="tab-pane mar-btm">
+                                <h3>Finalizar validación</h3>
+                                @include('app.escuela.horario.validacion.edit.finalizar')
                             </div>
                         </div>
                     </div>
@@ -371,13 +132,6 @@
                         <div class="">
                             <button type="button" class="previous btn btn-primary disabled">
                                 <i class="ti-arrow-left"></i> Anterior
-                            </button>
-                            <button type="button" class="next btn btn-primary pull-right">
-                                Siguiente paso <i class="ti-arrow-right"></i>
-                            </button>
-                            <button type="button" class="finish btn btn-warning pull-right" disabled=""
-                                    style="display: none;">
-                                Finalizar validación
                             </button>
                         </div>
                     </div>
@@ -434,6 +188,7 @@
                         $("#inconsistencias-tab1").niftyOverlay('hide');
                         Vue.nextTick(function () {
                             $('[data-toggle="tooltip"]').tooltip();
+                            $(".nano").nanoScroller();
                         });
                     });
                 },
@@ -489,20 +244,20 @@
                     }, function () {
                         var ruta_cruces_curso = $("#route_api_validacion_horarios_show").val();
                         var ruta_horario = $("#route_horario").val();
-                        self.$http.patch(ruta_cruces_curso).then(function (response) {
+                        self.$http.patch(ruta_cruces_curso, {
+                            datos: self.$data
+                        }).then(function (response) {
                             window.location = ruta_horario;
                         });
                     });
 
-                    var ruta_cruces_curso = $("#route_api_validacion_horarios_edit").val();
-                    this.$http.get(ruta_cruces_curso).then(function (response) {
-                        this.cruces_por_curso = response.data.cruces;
-                        $("#inconsistencias-tab1").niftyOverlay('hide');
-                        Vue.nextTick(function () {
-                            $('[data-toggle="tooltip"]').tooltip();
-                        });
-                    });
-                }
+                },
+                inconsistencias_criterio: function (criterio) {
+                    var total = _.countBy(this.inconsistencias[criterio], function (cruce) {
+                        return cruce.justificacion.length > 0;
+                    }).true;
+                    return total ? total : 0;
+                },
             },
             computed: {
                 cruces_por_curso_ordenado: function () {
@@ -510,6 +265,24 @@
                     return _.sortBy(self.cruces_por_curso, function (cruce) {
                         return cruce[self.ordenar_cruces_por];
                     });
+                },
+                inconsistencias_cruces: function () {
+                    var total = _.countBy(this.cruces_por_curso, function (cruce) {
+                        return (cruce.alumnos - cruce.cruces) < cruce.alumnos_requeridos_minimos;
+                    }).true;
+
+                    return total ? total : 0;
+                },
+                par_impar_justificado: function () {
+                    var justificadas = this.inconsistencias_criterio('horarios_ciclos_pares') + this.inconsistencias_criterio('horarios_ciclos_impares');
+                    var totales = this.calculaObjectoLength(this.inconsistencias.horarios_ciclos_pares) + this.calculaObjectoLength(this.inconsistencias.horarios_ciclos_impares);
+                    return justificadas == totales;
+                },
+                maximo_justificado: function () {
+                    return this.inconsistencias_criterio('cursos_sobrepasan_cupos') == this.inconsistencias.cursos_sobrepasan_cupos.length;
+                },
+                minimo_justificado: function () {
+                    return this.inconsistencias_criterio('cursos_sin_numero_minimo') == this.inconsistencias.cursos_sin_numero_minimo.length;
                 }
             }
         })

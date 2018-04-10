@@ -15,7 +15,7 @@ class Horario extends Model
     //protected $dateFormat = 'Y-d-m H:i:s';
 
     protected $fillable = [
-        'semestre', 'validado', 'validador_id', 'validador_type', 'fecha_validacion'
+        'semestre', 'validado', 'validador_id', 'validador_type', 'fecha_validacion', 'snapshot'
     ];
 
     protected $casts = [
