@@ -97,22 +97,22 @@ class GeneradorHorariosController extends Controller
             $distribucion = $distribuciones->whereLoose('TipoHora', 'T-P')->first();
             $horario = collect(DB::connection('sqlsrv')->select('EXEC horarios.kw_genera_horarios_dias_obten_distribucion ?,?,?,?,?,?,?,?,?', [
                 '01', $distribucion->Escuela, $distribucion->Curricula, $distribucion->Curso, $semestre,
-                $trabajador, $ambiente, $distribucion->Seccion, 3
+                $trabajador, $distribucion->Seccion, 3, 'T'
             ]))->first();
             try {
                 DB::connection('sqlsrv')
                     ->select("spIT_CACargaLectivaNuevo ?,?,?,?,?,?,?,?,?,?,?", array('01', $distribucion->Escuela,
                         $distribucion->Curricula, $distribucion->Curso, $semestre, $distribucion->Seccion
-                    , 1, $horario->hora_minima, $ambiente, 'T', $trabajador));
+                    , 1, $horario->hora_minima, $distribucion->ambiente_id, 'T', $trabajador));
                 $trabajador_practica = $grupos->whereLoose('Grupo', $distribucion->Grupo)->first();
                 DB::connection('sqlsrv')
                     ->select("spIT_CACargaLectivaNuevo ?,?,?,?,?,?,?,?,?,?,?", array('01', $distribucion->Escuela,
                         $distribucion->Curricula, $distribucion->Curso, $semestre, $distribucion->Seccion
-                    , $distribucion->Grupo, $horario->hora_minima + 1, $ambiente, 'P', $trabajador_practica ? $trabajador_practica->Trabajador : null));
+                    , $distribucion->Grupo, $horario->hora_minima + 1, $distribucion->ambiente_id, 'P', $trabajador_practica ? $trabajador_practica->Trabajador : null));
                 $resultado = DB::connection('sqlsrv')
                     ->select("spIT_CACargaLectivaNuevo ?,?,?,?,?,?,?,?,?,?,?", array('01', $distribucion->Escuela,
                         $distribucion->Curricula, $distribucion->Curso, $semestre, $distribucion->Seccion
-                    , $distribucion->Grupo, $horario->hora_minima + 2, $ambiente, 'P', $trabajador_practica ? $trabajador_practica->Trabajador : null));
+                    , $distribucion->Grupo, $horario->hora_minima + 2, $distribucion->ambiente_id, 'P', $trabajador_practica ? $trabajador_practica->Trabajador : null));
 
                 if ($resultado != Null) {
                     $mensaje = utf8_encode($resultado[0]->mensaje);
@@ -130,14 +130,14 @@ class GeneradorHorariosController extends Controller
                     $trabajador = $seccion->TrabajadorTeoria;
                     $horario = collect(DB::connection('sqlsrv')->select('EXEC horarios.kw_genera_horarios_dias_obten_distribucion ?,?,?,?,?,?,?,?,?,?', [
                         '01', $distribucion->Escuela, $distribucion->Curricula, $distribucion->Curso, $semestre,
-                        $trabajador, $ambiente, $distribucion->Seccion, $distribucion->Horas, 'T'
+                        $trabajador, $distribucion->Seccion, $distribucion->Horas, 'T'
                     ]))->first();
                     try {
                         for ($i = $horario->hora_minima; $i <= $horario->hora_maxima; $i++) {
                             $resultado = DB::connection('sqlsrv')
                                 ->select("spIT_CACargaLectivaNuevo ?,?,?,?,?,?,?,?,?,?,?", array('01', $distribucion->Escuela,
                                     $distribucion->Curricula, $distribucion->Curso, $semestre, $distribucion->Seccion
-                                , 1, $i, $ambiente, 'T', $trabajador));
+                                , 1, $i, $distribucion->ambiente_id, 'T', $trabajador));
                         }
                         if ($resultado != Null) {
                             $mensaje = utf8_encode($resultado[0]->mensaje);
@@ -154,14 +154,14 @@ class GeneradorHorariosController extends Controller
                     $trabajador_practica = $grupos->whereLoose('Grupo', $distribucion->Grupo)->first();
                     $horario = collect(DB::connection('sqlsrv')->select('EXEC horarios.kw_genera_horarios_dias_obten_distribucion ?,?,?,?,?,?,?,?,?', [
                         '01', $distribucion->Escuela, $distribucion->Curricula, $distribucion->Curso, $semestre,
-                        $trabajador_practica, $ambiente, $distribucion->Seccion, $distribucion->Horas
+                        $trabajador_practica, $distribucion->Seccion, $distribucion->Horas, 'P'
                     ]))->first();
                     try {
                         for ($i = $horario->hora_minima; $i <= $horario->hora_maxima; $i++) {
                             $resultado = DB::connection('sqlsrv')
                                 ->select("spIT_CACargaLectivaNuevo ?,?,?,?,?,?,?,?,?,?,?", array('01', $distribucion->Escuela,
                                     $distribucion->Curricula, $distribucion->Curso, $semestre, $distribucion->Seccion
-                                , $distribucion->Grupo, $i, $ambiente, 'P', $trabajador_practica));
+                                , $distribucion->Grupo, $i, $distribucion->ambiente_id, 'P', $trabajador_practica));
                         }
                         if ($resultado != Null) {
                             $mensaje = utf8_encode($resultado[0]->mensaje);
