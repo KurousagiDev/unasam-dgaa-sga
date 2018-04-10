@@ -89,6 +89,7 @@
 
                                         </div>
                                         <div class="col-md-3">
+
                                             <div class="row">
                                                 <button type="button" class="next btn btn-primary btn-lg pull-right"
                                                         :disabled="!maximo_justificado || !minimo_justificado || !par_impar_justificado">
@@ -133,6 +134,13 @@
                             <button type="button" class="previous btn btn-primary disabled">
                                 <i class="ti-arrow-left"></i> Anterior
                             </button>
+                            @if(user()->administrador())
+                                <div class="row">
+                                    <button type="button" class="next btn btn-primary btn-lg pull-right">
+                                        Siguiente paso <i class="ti-arrow-right"></i>
+                                    </button>
+                                </div>
+                            @endif
                         </div>
                     </div>
                 </div>
