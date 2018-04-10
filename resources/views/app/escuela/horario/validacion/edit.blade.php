@@ -33,8 +33,7 @@
                                 </div>
                                 <hr>
                                 <div class="row">
-                                    <button type="button" class="next btn btn-primary btn-lg pull-right"
-                                            :disabled="inconsistencias_cruces > 0">
+                                    <button type="button" class="next btn btn-primary btn-lg pull-right">
                                         Siguiente paso <i class="ti-arrow-right"></i>
                                     </button>
                                 </div>
