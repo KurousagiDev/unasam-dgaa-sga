@@ -68,7 +68,7 @@ class ValidacionHorarioController extends Controller
      * @return \Illuminate\Http\Response
      * @internal param int $id
      */
-    public function edit(Escuela $escuela, $horario)
+    public function edit(Escuela $escuela, $horario, Request $request)
     {
         $horario = Horario::findOrFail($horario);
 
