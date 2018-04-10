@@ -95,9 +95,9 @@ class HorarioController extends Controller
     {
 
         if (!user()->administrador()) {
-           /* if (!user()->esJefeLaboratorio() && !user()->escuelas->contains('id', '25')) {
-            abort(403);}
-           */
+            /* if (!user()->esJefeLaboratorio() && !user()->escuelas->contains('id', '25')) {
+             abort(403);}
+            */
         }
 
         $sede = $this->inicializarSede($request);
@@ -114,31 +114,31 @@ class HorarioController extends Controller
         $grupo = $curso->grupo == 0 ? 1 : $curso->grupo;
 
 
-        if (!user()->administrador()  && !user()->esJefeLaboratorio()) {
-              if ($ciclo < 10) {
-                  if(user()->id != 69){
-                      if ($ciclo % 2 == 0 && $turno->Turno == 'M' && $seccion == '1') {
-                          $sin_errores = false;
-                          $mensaje = 'No se pueden asignar horas a un curso par en el turno de mañana';
-                      }
-                      if ($ciclo % 2 != 0 && $turno->Turno == 'T' && $seccion == '1') {
-                          $sin_errores = false;
-                          $mensaje = 'No se pueden asignar horas a un curso impar en el turno de tarde';
-                      }
-                  }
+        if (!user()->administrador() && !user()->esJefeLaboratorio()) {
+            if ($ciclo < 10) {
+                if (user()->id != 69) {
+                    if ($ciclo % 2 == 0 && $turno->Turno == 'M' && $seccion == '1') {
+                        $sin_errores = false;
+                        $mensaje = 'No se pueden asignar horas a un curso par en el turno de mañana';
+                    }
+                    if ($ciclo % 2 != 0 && $turno->Turno == 'T' && $seccion == '1') {
+                        $sin_errores = false;
+                        $mensaje = 'No se pueden asignar horas a un curso impar en el turno de tarde';
+                    }
+                }
 
-              }
-              $horas_por_dia = CargaLectiva::join('Horario', 'CargaLectivaZet.Horario', '=', 'Horario.Horario')
-                  ->where('CargaLectivaZet.Semestre', $curso->semestre)->where('CargaLectivaZet.Trabajador', $curso->docente_id)
-                  ->where('Horario.Dia', $turno->Dia)
-                  ->select('CargaLectivaZet.Horario')
-                  ->distinct('CargaLectivaZet.Horario')
-                  ->get()
-                  ->count();
-              if ($horas_por_dia + 1 > 6) {
-                  $sin_errores = false;
-                  $mensaje = 'No se pueden asignar más de 6 horas a un docente por día. Directiva 005 - 2017, 6.5 m)';
-              }
+            }
+            $horas_por_dia = CargaLectiva::join('Horario', 'CargaLectivaZet.Horario', '=', 'Horario.Horario')
+                ->where('CargaLectivaZet.Semestre', $curso->semestre)->where('CargaLectivaZet.Trabajador', $curso->docente_id)
+                ->where('Horario.Dia', $turno->Dia)
+                ->select('CargaLectivaZet.Horario')
+                ->distinct('CargaLectivaZet.Horario')
+                ->get()
+                ->count();
+            if ($horas_por_dia + 1 > 6) {
+                $sin_errores = false;
+                $mensaje = 'No se pueden asignar más de 6 horas a un docente por día. Directiva 005 - 2017, 6.5 m)';
+            }
         }
 
         if ($sin_errores) {
@@ -316,4 +316,7 @@ class HorarioController extends Controller
         }
         return $horarios_finales;
     }
+    /**
+     * Señores directores de escuela, se les recuerda que la programación de horarios del semestre 2018-1 culmina a las 11:59 del 10/04/2018. Es imprescindible que antes de este límite se deba llevar a cabo el proceso de Validar Horarios en el SGA. Decisión que aprueba la elaboración de horarios y permite su publicacición en el SGA. Caso contrario no se llevará a cabo la publicación.
+     */
 }

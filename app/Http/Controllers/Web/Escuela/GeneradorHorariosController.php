@@ -243,4 +243,6 @@ class GeneradorHorariosController extends Controller
     {
         //
     }
+
+    //Ricardo sanchez borrar 5 a 6  ponr 7 a 8
 }
