@@ -257,7 +257,7 @@ class HorarioController extends Controller
         //  dd(collect($cargas)->flatten());
         //  DB::connection('sqlsrv')->statement("EXEC spIT_CACargaLectivaEliminar ?,?,?,?", array($sede, $curso->semestre, $horario->hora, $ambiente));
         $escuelas_usuario = user()->escuelas()->pluck('escuelas.escuela_id');
-/*
+
         $cargas_a_eliminar = json_encode(CargaLectiva::whereIn('CargaLectiva', collect($cargas)->flatten()->toArray())->get());
         DB::table('auditoria_carga')->insert([
             'accion' => 'Eliminar',
@@ -265,7 +265,6 @@ class HorarioController extends Controller
             'usuario' => user()->getName(),
             'created_at' => Carbon::now()->toDateTimeString()
         ]);
-*/
         /*
                 foreach(collect($cargas)->flatten()->toArray() as $carga){
                     $carga_lectiva = CargaLectiva::find($carga);
