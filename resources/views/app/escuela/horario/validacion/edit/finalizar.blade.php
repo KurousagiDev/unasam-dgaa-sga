@@ -13,7 +13,7 @@
         <h4>Inconsistencias</h4>
 
         <div class="col-md-12">
-            <h5>Horarios programados en un turno que no les
+        {{--    <h5>Horarios programados en un turno que no les
                 corresponde: @{{ inconsistencias_criterio('horarios_ciclos_pares') + inconsistencias_criterio('horarios_ciclos_impares')}}
                 justificados
                 de @{{ calculaObjectoLength(inconsistencias.horarios_ciclos_pares) + calculaObjectoLength(inconsistencias.horarios_ciclos_impares)}}
@@ -21,6 +21,7 @@
                       v-if="par_impar_justificado"><i
                             class="fa fa-check"></i> Todo justificado</span>
             </h5>
+            --}}
             <h5>Cursos que sobrepasan el límite de alumnos por
                 sección: @{{ inconsistencias_criterio('cursos_sobrepasan_cupos') }}
                 justificados de @{{ inconsistencias.cursos_sobrepasan_cupos.length}}

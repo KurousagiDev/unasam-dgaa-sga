@@ -64,14 +64,14 @@
 
                                     <div class="row">
                                         <div class="col-md-9">
-                                            <h5>Horarios programados en un turno que no les
+                                          {{--}} <h5>Horarios programados en un turno que no les
                                                 corresponde: @{{ inconsistencias_criterio('horarios_ciclos_pares') + inconsistencias_criterio('horarios_ciclos_impares')}}
                                                 justificados
                                                 de @{{ calculaObjectoLength(inconsistencias.horarios_ciclos_pares) + calculaObjectoLength(inconsistencias.horarios_ciclos_impares)}}
                                                 <span class="label label-success"
                                                       v-if="par_impar_justificado"><i
                                                             class="fa fa-check"></i> Todo justificado</span>
-                                            </h5>
+                                            </h5>--}}
                                             <h5>Cursos que sobrepasan el límite de alumnos por
                                                 sección: @{{ inconsistencias_criterio('cursos_sobrepasan_cupos') }}
                                                 justificados de @{{ inconsistencias.cursos_sobrepasan_cupos.length}}
@@ -277,9 +277,11 @@
                     return total ? total : 0;
                 },
                 par_impar_justificado: function () {
-                    var justificadas = this.inconsistencias_criterio('horarios_ciclos_pares') + this.inconsistencias_criterio('horarios_ciclos_impares');
+                    return true;
+                /*    var justificadas = this.inconsistencias_criterio('horarios_ciclos_pares') + this.inconsistencias_criterio('horarios_ciclos_impares');
                     var totales = this.calculaObjectoLength(this.inconsistencias.horarios_ciclos_pares) + this.calculaObjectoLength(this.inconsistencias.horarios_ciclos_impares);
                     return justificadas == totales;
+                    */
                 },
                 maximo_justificado: function () {
                     return this.inconsistencias_criterio('cursos_sobrepasan_cupos') == this.inconsistencias.cursos_sobrepasan_cupos.length;
