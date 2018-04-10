@@ -5,7 +5,7 @@ namespace App\Http\Controllers\Web\Escuela;
 use App\Escuela;
 use App\Models\Sga\Horario;
 use App\Traits\Utils;
-use Illuminate\Http\Request;
+use App\Http\Requests\EscuelaRequest as Request;
 use DB;
 
 use App\Http\Requests;
@@ -71,6 +71,11 @@ class ValidacionHorarioController extends Controller
     public function edit(Escuela $escuela, $horario)
     {
         $horario = Horario::findOrFail($horario);
+
+        if ($horario->escuela_id != $escuela->id) {
+            abort(403, 'No puede modificar otro horario');
+        }
+
         $minimos_por_ciclo = $escuela->minimo_alumnos_por_ciclo()->where('semestre', $horario->semestre)->orderBy('ciclo_minimo', 'asc')->get();
 
         $minimos_por_ciclo->transform(function ($minimo) {

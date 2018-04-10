@@ -2,11 +2,12 @@
 
 namespace App\Http\Controllers\Api\Escuela;
 
+use App\CargaLectiva;
 use App\Escuela;
 use App\Models\Sga\Horario;
 use Carbon\Carbon;
 use DB;
-use Illuminate\Http\Request;
+use App\Http\Requests\EscuelaRequest as Request;
 
 use App\Http\Requests;
 use App\Http\Controllers\Controller;
@@ -62,9 +63,9 @@ class ValidacionHorarioController extends Controller
             $cruce->curso = utf8_encode($cruce->curso);
             $cruce->alumno = utf8_encode($cruce->alumno);
             $hora_inicio = Carbon::parse($cruce->hora_inicio);
-            $cruce->hora_inicio = $hora_inicio?$hora_inicio->format('h:i A'):'--';
+            $cruce->hora_inicio = $hora_inicio ? $hora_inicio->format('h:i A') : '--';
             $hora_fin = Carbon::parse($cruce->hora_fin);
-            $cruce->hora_fin = $hora_fin?$hora_fin->format('h:i A'):'--';
+            $cruce->hora_fin = $hora_fin ? $hora_fin->format('h:i A') : '--';
             return $cruce;
         });
 
@@ -83,8 +84,11 @@ class ValidacionHorarioController extends Controller
      */
     public function edit(Escuela $escuela, $horario)
     {
-        $horario = Horario::findOrFail($horario);
 
+        $horario = Horario::findOrFail($horario);
+        if ($horario->escuela_id != $escuela->id) {
+            abort(403, 'No puede modificar otro horario');
+        }
         $cruces_por_curso = collect(DB::connection('sqlsrv')->select('EXEC sga.kw_escuela_cruces_horario_curso ?,?', [$escuela->escuela_id, $horario->semestre]));
         $cruces_por_curso->map(function ($cruce) {
             $cruce->curso = utf8_encode($cruce->curso);
@@ -116,6 +120,10 @@ class ValidacionHorarioController extends Controller
             'validador_type' => get_class(user()),
             'fecha_validacion' => Carbon::now(),
             'snapshot' => utf8_decode(json_encode($snapshot))
+        ]);
+
+        CargaLectiva::where('Semestre', $horario->semestre)->where('Escuela', $escuela->escuela_id)->update([
+            'modificable' => 0
         ]);
     }
 
