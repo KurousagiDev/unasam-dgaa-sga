@@ -65,7 +65,6 @@
                                             <span v-if="curso.estado"
                                                   class="label label-bordered-success">Programado</span>
                                         <span v-else class="label label-bordered-danger">No programado</span>
-                                        @{{ curso.programar }}
                                     </td>
                                 </tr>
                                 </tbody>
