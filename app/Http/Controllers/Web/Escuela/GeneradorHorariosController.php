@@ -103,16 +103,16 @@ class GeneradorHorariosController extends Controller
                 DB::connection('sqlsrv')
                     ->select("spIT_CACargaLectivaNuevo ?,?,?,?,?,?,?,?,?,?,?", array('01', $distribucion->Escuela,
                         $distribucion->Curricula, $distribucion->Curso, $semestre, $distribucion->Seccion
-                    , 1, $horario->hora_minima, $distribucion->ambiente_id, 'T', $trabajador));
+                    , 1, $horario->hora_minima, $horario->ambiente_id, 'T', $trabajador));
                 $trabajador_practica = $grupos->whereLoose('Grupo', $distribucion->Grupo)->first();
                 DB::connection('sqlsrv')
                     ->select("spIT_CACargaLectivaNuevo ?,?,?,?,?,?,?,?,?,?,?", array('01', $distribucion->Escuela,
                         $distribucion->Curricula, $distribucion->Curso, $semestre, $distribucion->Seccion
-                    , $distribucion->Grupo, $horario->hora_minima + 1, $distribucion->ambiente_id, 'P', $trabajador_practica ? $trabajador_practica->Trabajador : null));
+                    , $distribucion->Grupo, $horario->hora_minima + 1, $horario->ambiente_id, 'P', $trabajador_practica ? $trabajador_practica->Trabajador : null));
                 $resultado = DB::connection('sqlsrv')
                     ->select("spIT_CACargaLectivaNuevo ?,?,?,?,?,?,?,?,?,?,?", array('01', $distribucion->Escuela,
                         $distribucion->Curricula, $distribucion->Curso, $semestre, $distribucion->Seccion
-                    , $distribucion->Grupo, $horario->hora_minima + 2, $distribucion->ambiente_id, 'P', $trabajador_practica ? $trabajador_practica->Trabajador : null));
+                    , $distribucion->Grupo, $horario->hora_minima + 2, $horario->ambiente_id, 'P', $trabajador_practica ? $trabajador_practica->Trabajador : null));
 
                 if ($resultado != Null) {
                     $mensaje = utf8_encode($resultado[0]->mensaje);
@@ -137,7 +137,7 @@ class GeneradorHorariosController extends Controller
                             $resultado = DB::connection('sqlsrv')
                                 ->select("spIT_CACargaLectivaNuevo ?,?,?,?,?,?,?,?,?,?,?", array('01', $distribucion->Escuela,
                                     $distribucion->Curricula, $distribucion->Curso, $semestre, $distribucion->Seccion
-                                , 1, $i, $distribucion->ambiente_id, 'T', $trabajador));
+                                , 1, $i, $horario->ambiente_id, 'T', $trabajador));
                         }
                         if ($resultado != Null) {
                             $mensaje = utf8_encode($resultado[0]->mensaje);
@@ -161,7 +161,7 @@ class GeneradorHorariosController extends Controller
                             $resultado = DB::connection('sqlsrv')
                                 ->select("spIT_CACargaLectivaNuevo ?,?,?,?,?,?,?,?,?,?,?", array('01', $distribucion->Escuela,
                                     $distribucion->Curricula, $distribucion->Curso, $semestre, $distribucion->Seccion
-                                , $distribucion->Grupo, $i, $distribucion->ambiente_id, 'P', $trabajador_practica));
+                                , $distribucion->Grupo, $i, $horario->ambiente_id, 'P', $trabajador_practica));
                         }
                         if ($resultado != Null) {
                             $mensaje = utf8_encode($resultado[0]->mensaje);
