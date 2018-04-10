@@ -68,15 +68,15 @@ class GeneradorHorariosController extends Controller
     public function store(Escuela $escuela, Request $request)
     {
         $semestre = $this->inicializarSemestre($request);
-        $numero_seccion = $this->asignarVariable('seccion', 1, $request);
-        $curso = (object)$request->get('curso');
 
+        $curso = (object)$request->get('curso');
+        $numero_seccion = $curso->seccion;
         $seccion = CursoProgramado::where('Escuela', $curso->escuela_id)->where('Curso', $curso->curso_id)
             ->where('Curricula', $curso->curricula)->where('tipo', '!=', 'H')->where('Semestre', $semestre)
-            ->where('Seccion', 1)->first();
+            ->where('Seccion', $curso->seccion)->first();
         $grupos = CursoProgramadoGrupo::where('Escuela', $curso->escuela_id)->where('Curso', $curso->curso_id)
             ->where('Curricula', $curso->curricula)->where('Semestre', $semestre)
-            ->where('Seccion', 1)->get();
+            ->where('Seccion', $curso->seccion)->get();
         $ambiente = collect(DB::connection('sqlsrv')->select('EXEC horarios.kw_escuela_curso_obtener_prioridad_ambientes ?,?', [
             $curso->id, $semestre
         ]))->first();
