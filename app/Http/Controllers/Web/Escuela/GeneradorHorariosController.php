@@ -98,18 +98,18 @@ class GeneradorHorariosController extends Controller
             ]))->first();
             try {
                 DB::connection('sqlsrv')
-                    ->select("spIT_CACargaLectivaNuevo ?,?,?,?,?,?,?,?,?,?,?", array('01', $distribucion->Escuela,
+                    ->select("spIT_CACargaLectivaNuevo ?,?,?,?,?,?,?,?,?,?,?,?", array('01', $distribucion->Escuela,
                         $distribucion->Curricula, $distribucion->Curso, $semestre, $distribucion->Seccion
-                    , 1, $horario->hora_minima, $horario->ambiente_id, 'T', $trabajador));
+                    , 1, $horario->hora_minima, $horario->ambiente_id, 'T', $trabajador, 2));
                 $trabajador_practica = $grupos->whereLoose('Grupo', $distribucion->Grupo)->first();
                 DB::connection('sqlsrv')
-                    ->select("spIT_CACargaLectivaNuevo ?,?,?,?,?,?,?,?,?,?,?", array('01', $distribucion->Escuela,
+                    ->select("spIT_CACargaLectivaNuevo ?,?,?,?,?,?,?,?,?,?,?,?", array('01', $distribucion->Escuela,
                         $distribucion->Curricula, $distribucion->Curso, $semestre, $distribucion->Seccion
-                    , $distribucion->Grupo, $horario->hora_minima + 1, $horario->ambiente_id, 'P', $trabajador_practica ? $trabajador_practica->Trabajador : null));
+                    , $distribucion->Grupo, $horario->hora_minima + 1, $horario->ambiente_id, 'P', $trabajador_practica ? $trabajador_practica->Trabajador : null, 2));
                 $resultado = DB::connection('sqlsrv')
-                    ->select("spIT_CACargaLectivaNuevo ?,?,?,?,?,?,?,?,?,?,?", array('01', $distribucion->Escuela,
+                    ->select("spIT_CACargaLectivaNuevo ?,?,?,?,?,?,?,?,?,?,?,?", array('01', $distribucion->Escuela,
                         $distribucion->Curricula, $distribucion->Curso, $semestre, $distribucion->Seccion
-                    , $distribucion->Grupo, $horario->hora_minima + 2, $horario->ambiente_id, 'P', $trabajador_practica ? $trabajador_practica->Trabajador : null));
+                    , $distribucion->Grupo, $horario->hora_minima + 2, $horario->ambiente_id, 'P', $trabajador_practica ? $trabajador_practica->Trabajador : null, 2));
 
                 if ($resultado != Null) {
                     $mensaje = utf8_encode($resultado[0]->mensaje);
@@ -132,9 +132,9 @@ class GeneradorHorariosController extends Controller
                     try {
                         for ($i = $horario->hora_minima; $i <= $horario->hora_maxima; $i++) {
                             $resultado = DB::connection('sqlsrv')
-                                ->select("spIT_CACargaLectivaNuevo ?,?,?,?,?,?,?,?,?,?,?", array('01', $distribucion->Escuela,
+                                ->select("spIT_CACargaLectivaNuevo ?,?,?,?,?,?,?,?,?,?,?,?", array('01', $distribucion->Escuela,
                                     $distribucion->Curricula, $distribucion->Curso, $semestre, $distribucion->Seccion
-                                , 1, $i, $horario->ambiente_id, 'T', $trabajador));
+                                , 1, $i, $horario->ambiente_id, 'T', $trabajador, 2));
                         }
                         if ($resultado != Null) {
                             $mensaje = utf8_encode($resultado[0]->mensaje);
@@ -156,9 +156,9 @@ class GeneradorHorariosController extends Controller
                     try {
                         for ($i = $horario->hora_minima; $i <= $horario->hora_maxima; $i++) {
                             $resultado = DB::connection('sqlsrv')
-                                ->select("spIT_CACargaLectivaNuevo ?,?,?,?,?,?,?,?,?,?,?", array('01', $distribucion->Escuela,
+                                ->select("spIT_CACargaLectivaNuevo ?,?,?,?,?,?,?,?,?,?,?,?", array('01', $distribucion->Escuela,
                                     $distribucion->Curricula, $distribucion->Curso, $semestre, $distribucion->Seccion
-                                , $distribucion->Grupo, $i, $horario->ambiente_id, 'P', $trabajador_practica));
+                                , $distribucion->Grupo, $i, $horario->ambiente_id, 'P', $trabajador_practica, 2));
                         }
                         if ($resultado != Null) {
                             $mensaje = utf8_encode($resultado[0]->mensaje);
