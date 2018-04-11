@@ -154,20 +154,20 @@
             @endif
             @unless(user()->esConsultas())
                 @unless(isset($prematricula) && $prematricula)
-                {{--Boleta de notas--}}
-                <a target="_blank"
-                   href="{{route('alumno.boleta_notas.show', [$alumno, config('settings')->semestre])}}"
-                   class="list-group-item">
-                    <div class="media-left pos-rel">
-                        <div class="icon-wrap icon-wrap-sm icon-circle bg-purple">
-                            <i class="ti-bar-chart"></i>
+                    {{--Boleta de notas--}}
+                    <a target="_blank"
+                       href="{{route('alumno.horario.show', [$alumno, config('settings')->semestre])}}"
+                       class="list-group-item">
+                        <div class="media-left pos-rel">
+                            <div class="icon-wrap icon-wrap-sm icon-circle bg-purple">
+                                <i class="ti-bar-chart"></i>
+                            </div>
                         </div>
-                    </div>
-                    <div class="media-body">
-                        <p class="mar-no">Boleta de notas</p>
-                        <small class="text-muted">Avance de notas ingresadas</small>
-                    </div>
-                </a>
+                        <div class="media-body">
+                            <p class="mar-no">Horario</p>
+                            <small class="text-muted">Mi horario personalizado</small>
+                        </div>
+                    </a>
                 @endunless
                 {{--Consolidado Histórico--}}
                 <a href="{{route('alumno.consolidado_notas.show', [$alumno, config('settings')->semestre, 'tipo' => 'historico'])}}"

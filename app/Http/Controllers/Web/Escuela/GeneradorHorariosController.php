@@ -25,6 +25,13 @@ class GeneradorHorariosController extends Controller
      */
     public function index(Escuela $escuela, Request $request)
     {
+        if (!user()->administrador()) {
+            if($escuela->horario()){
+                if($escuela->horario()->validado){
+                    abort(403, 'Usted ya validó sus horarios');
+                }
+            }
+        }
         $handle = DB::connection('sqlsrv')->getPdo();
         $handle->exec('SET QUOTED_IDENTIFIER ON');
         $handle->exec('SET ANSI_WARNINGS ON');

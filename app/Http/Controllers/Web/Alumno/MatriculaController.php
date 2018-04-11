@@ -8,9 +8,11 @@ use App\Ciclo;
 use App\Fundado;
 use App\Http\Requests\MatriculaRequest;
 use App\Matricula;
+use App\Models\Sga\MinimoCicloAlumno;
 use App\Rendimiento;
 use App\RendimientoEliminado;
 use App\Semestre;
+use App\Traits\AsignaVariables;
 use Carbon\Carbon;
 use DB;
 use PDF;
@@ -21,6 +23,8 @@ use App\Http\Controllers\Controller;
 
 class MatriculaController extends Controller
 {
+    use AsignaVariables;
+
     /**
      * Display a listing of the resource.
      *
@@ -44,86 +48,50 @@ class MatriculaController extends Controller
     public function create(Alumno $alumno, MatriculaRequest $request)
     {
 
+        if (!user()->administrador()) {
+            if (!in_array($alumno->Escuela, ['09', '36', '12', '13', '14', '15', '06', '07', '01', '03', '02', '35'])) {
+                abort(403, 'Matrícula fuera de fecha');
+            }
+        }
         if (guard() == 'alumno') {
-            return redirect(route('alumno.matricula.index', $alumno));
+            if ($alumno->escuela->horario()) {
+                if (!$alumno->escuela->horario()->validado) {
+                    abort(403, 'La matrícula no se encuentra habilitada. Los horarios no fueron validados por su DIRECCIÓN DE ESCUELA.');
+                }
+            } else {
+                abort(403, 'La matrícula no se encuentra habilitada. Los horarios no fueron validados por su DIRECCIÓN DE ESCUELA.');
+            }
         }
 
         if (user()->esConsultas()) {
             abort(403);
         }
 
-        $semestre = '2017-2';
-        $cursos = collect(DB::connection('sqlsrv')->select('EXEC kw_cursos_faltantes ?,?,?,?,?,?,?', [
-            $alumno->getId(), $alumno->Escuela, $alumno->Curricula, $semestre, 'E', 'A', 'Z'
-        ]));
-        $cursos->map(function ($curso) use ($semestre, $alumno) {
-            $curso->nombre = utf8_encode($curso->nombre);
-            $curso->nombrecompleto = utf8_encode($curso->nombrecompleto);
-            $curso->nombreescuela = utf8_encode($curso->nombreescuela);
-            $curso->correlativo = utf8_encode($curso->correlativo);
-            $rendimiento = Rendimiento::where('Alumno', $curso->alumno)->where('Semestre', $semestre)
-                ->where('Curso', $curso->curso)->first();
-            $curso->rendimiento = $rendimiento ? $rendimiento->Rendimiento : 0;
-            $curso->modificable = $rendimiento ? $rendimiento->modificable : true;
-            $curso->seccion = $rendimiento ? $rendimiento->Seccion . '-' . $rendimiento->Grupo : '1-1';
-            $curso->veces = $alumno->rendimientosSinCurricula()->where('Promedio', '<', '11')
-                ->where('Curso', $curso->curso)->where('Semestre', '>=', '2015-1')
-                ->where('Semestre', '!=', '2017-0')
-                ->where('Semestre', '!=', '2017-2')
-                ->count();
-
-            if ($curso->veces >= 3) {
-                if ($alumno->getId() != '072.0608.296' && $alumno->getId() != '082.1203.146' && $alumno->getId() != '98.0638.5.AM' && $alumno->getId() != '00.0059.5.AM') {
-                    if (!$alumno->reconsiderado) {
-                        $alumno->update([
-                            'Activo' => 0,
-                            'razon_desactivado' => '2017-2. Situación académica en proceso de normalización. (' . $curso->veces . ')',
-                            'matricula_especial' => 1
-                        ]);
-                    }
-                }
-            }
-            $curso->grupos = collect(DB::connection('sqlsrv')->select('EXEC kw_secciones_programadas ?,?,?,?,?,?',
-                [$alumno->Sede, $alumno->Escuela, $alumno->Curricula, $curso->curso, $semestre, 'B']));
-
-
-            return $curso;
-        });
-        $cursos = json_encode($cursos);
-
-        $semestreoriginalEstudiante = $alumno->rendimientosSinCurriculaSinSemestre()->select('Semestre', 'Alumno')->where('TipoAprobado', 'M')
-            ->distinct()->orderBy('Semestre', 'ASC')->first();
-
-        $semestreoriginalEstudiante = $semestreoriginalEstudiante ? $semestreoriginalEstudiante->Semestre : '2017-1';
-        $semestreoriginalEstudiante = $alumno->SemestreIngreso ? $alumno->SemestreIngreso : $semestreoriginalEstudiante;
-
-        $ciclo_maximo = Semestre::select('Semestre')->where('Semestre', '>=', $semestreoriginalEstudiante)
-            ->where('Semestre', 'NOT LIKE', '%-0')->where('Semestre', '<', '2017-2')->where('Activo', 1)->distinct()->count();
-
-        $boleta_matricula = Boleta::where('alumno', $alumno->getId())->where('semestre', '2017-2')->where('tipo', 'M')->first();
-        $boletas_creditos = Boleta::where('alumno', $alumno->getId())->where('semestre', '2017-2')->where('tipo', 'C')->get();
-
-        list($promedios, $creditos_posibles) = $this->getPromedioAnterior($alumno, $semestre);
+        $semestre = $this->inicializarSemestre($request);
+        $estado_alumno = $alumno->estado()->where('semestre', $semestre)->first();
+        if (!$estado_alumno->puede_matricularse) {
+            $razon = DB::connection('sqlsrv')->table('sga.estados')->where('id', $estado_alumno->estado_id)->first();
+            $razon = $razon ? $razon->descripcion : '';
+            abort(403, 'Matricula Inhabilitada' . (guard() == 'admin' ? ' - ' . $razon : ''));
+        }
 
         $rendimientos_eliminados = (object)DB::connection('sqlsrv')->select('EXEC kw_alumno_rendimientos_eliminados ?,?', [
             $alumno->getId(), $semestre
         ]);
 
-        if ($alumno->getId() != '072.0608.296' && $alumno->getId() != '082.1203.146' && $alumno->getId() != '98.0638.5.AM' && $alumno->getId() != '00.0059.5.AM') {
-            if ($alumno->reconsiderado) {
-                $fecha_compromiso = Fundado::where('alumno_id', $alumno->getid())->first();
-                return view('app.alumno.matricula.create_reconsideracion',
-                    compact('cursos', 'semestre', 'alumno', 'ciclo_maximo', 'fecha_compromiso', 'boleta_matricula', 'boletas_creditos', 'promedios', 'creditos_posibles', 'rendimientos_eliminados'));
-            }
-            if ($alumno->matricula_especial) {
-                return abort(403, 'Situación académica en proceso de normalización, ley 30220.');
-                return view('app.nivelacion.alumnos.matricula.create_alt',
-                    compact('cursos', 'alumno', 'ciclo_maximo', 'boleta_matricula', 'boletas_creditos'));
-            }
+        if ($estado_alumno->tipo_matricula == 'condicionada') {
+            $fecha_compromiso = Fundado::where('alumno_id', $alumno->getid())->first();
+            return view('app.alumno.matricula.create_reconsideracion',
+                compact('cursos', 'semestre', 'alumno', 'ciclo_maximo', 'fecha_compromiso', 'boleta_matricula', 'boletas_creditos', 'promedios', 'creditos_posibles', 'rendimientos_eliminados'));
+        }
+        if ($alumno->matricula_especial) {
+            return abort(403, 'Situación académica en proceso de normalización, ley 30220.');
+            return view('app.nivelacion.alumnos.matricula.create_alt',
+                compact('cursos', 'alumno', 'ciclo_maximo', 'boleta_matricula', 'boletas_creditos'));
         }
 
         return view('app.alumno.matricula.create',
-            compact('cursos', 'semestre', 'alumno', 'ciclo_maximo', 'boleta_matricula', 'boletas_creditos', 'promedios', 'creditos_posibles', 'rendimientos_eliminados'));
+            compact('semestre', 'alumno', 'rendimientos_eliminados'));
     }
 
     /**
@@ -139,9 +107,13 @@ class MatriculaController extends Controller
             return back();
         }
         if (!user()->administrador()) {
-            return back();
+            // return back();
         }
-        if (!$alumno->Activo) {
+
+        $semestre = $this->inicializarSemestre($request);
+        $estado_alumno = $alumno->estado()->where('semestre', $semestre)->first();
+
+        if (!$estado_alumno->puede_matricularse) {
             return response(['message' => 'Alumno Desactivado'], 403);
         }
         if ($alumno->pago) {
@@ -162,7 +134,7 @@ class MatriculaController extends Controller
         $cruces = DB::connection('sqlsrv')->select("exec kw_cruce_horario ?,?,?,?,?,?,?", [
             $alumno->getId(), $alumno->Escuela, $alumno->Curricula, $request->get('curso'),
             explode('-', $request->get('seccion'))[0] ?: '1', explode('-', $request->get('seccion'))[1] ?: '1',
-            '2017-2'
+            $semestre
         ]);
 
         array_map(function ($cruce) {
@@ -183,7 +155,7 @@ class MatriculaController extends Controller
          */
 
         $carga_completa = DB::connection('sqlsrv')->selectOne("exec kw_revisar_capacidad_maxima ?,?,?,?,?,?,?", [
-            '01', $alumno->Escuela, $alumno->Curricula, $request->get('curso'), '2017-2',
+            '01', $alumno->Escuela, $alumno->Curricula, $request->get('curso'), $semestre,
             explode('-', $request->get('seccion'))[0] ?: '1', explode('-', $request->get('seccion'))[1] ?: '1'
         ]);
 
@@ -202,7 +174,8 @@ class MatriculaController extends Controller
             'Curricula' => $request->get('curricula'),
             'Seccion' => explode('-', $request->get('seccion'))[0] ?: '1',
             'Grupo' => explode('-', $request->get('seccion'))[1] ?: '1',
-            'Semestre' => '2017-2',
+            'Semestre' => $semestre,
+            'TipoAprobado' => 'M',
             'TipoAprobado' => 'M',
             'Vez' => $request->get('veces') + 1,
             'Promedio' => 0,
@@ -210,7 +183,7 @@ class MatriculaController extends Controller
             'UsuarioRegistro' => user()->getId(),
             'Aplazado' => 'NP',
             'EsAplazado' => 0,
-            'Observaciones' => 'Matricula 2017-2'
+            'Observaciones' => 'Matricula 2018-1'
         ]);
 
         return response([
@@ -226,9 +199,12 @@ class MatriculaController extends Controller
      */
     public function show(Alumno $alumno, $semestre, MatriculaRequest $request)
     {
-        if(guard()!='admin'){
-            return abort(403, 'La matrícula aún no ha comenzado');
-
+        if (!user()->administrador()) {
+            if (!in_array($alumno->Escuela, ['09', '36', '12', '13', '14', '15', '06', '07', '01', '03', '02', '35'])) {
+                return response([
+                    'msg' => 'No se puede modificar'
+                ], 401);
+            }
         }
         /*
          * TODO
@@ -242,7 +218,9 @@ class MatriculaController extends Controller
 
         $cursos->map(function ($curso) use ($alumno, $semestre) {
             $curso->veces = $alumno->rendimientosSinCurricula()->where('Promedio', '<', '11')
-                ->where('Curso', $curso->Curso)->where('Semestre', '>=', '2015-1')->where('Semestre', '!=', '2017-0')
+                ->where('Curso', $curso->Curso)->where('Semestre', '>=', '2015-1')
+                ->where('Semestre', '!=', '2017-0')
+                ->where('Semestre', '!=', '2018-0')
                 ->count();
         });
 
@@ -257,8 +235,8 @@ class MatriculaController extends Controller
 
         if ($alumno->reconsiderado) {
             return PDF::loadView('app.alumno.matricula.show_reconsideracion', compact('cursos', 'alumno', 'semestre', 'matricula'))->stream('Ficha de matricula - ' . $alumno->getId() . '.pdf');
-
         }
+
         return PDF::loadView('app.alumno.matricula.show', compact('cursos', 'alumno', 'semestre', 'matricula'))->stream('Ficha de matricula - ' . $alumno->getId() . '.pdf');
         // return view('pages.alumno.matricula.show', compact('cursos', 'alumno', 'semestre','matricula'));
     }
@@ -312,9 +290,11 @@ class MatriculaController extends Controller
     public function destroy(Alumno $alumno, $id)
     {
         if (!user()->administrador()) {
-            return response([
-                'msg' => 'No se puede modificar'
-            ], 401);
+            if (!in_array($alumno->Escuela, ['09', '36', '12', '13', '14', '15', '06', '07', '01', '03', '02', '35'])) {
+                return response([
+                    'msg' => 'No se puede modificar'
+                ], 401);
+            }
         }
         if (user()->esConsultas()) {
             return response([
@@ -329,7 +309,25 @@ class MatriculaController extends Controller
         $rendimiento_audit['fecha_eliminacion'] = Carbon::now()->toDateTimeString();
 
         RendimientoEliminado::create($rendimiento_audit);
+        $curso = $rendimiento->curso;
+        $ciclo = $curso->ciclo ? $curso->ciclo->Valor : 1;
+        $minimo = MinimoCicloAlumno::select('alumnos_requeridos')->where('escuela_id', (int)$rendimiento->Escuela)->where('semestre', $rendimiento->Semestre)
+            ->where('ciclo_minimo', '<=', $ciclo)->where('ciclo_maximo', '>=', $ciclo)
+            ->first();
 
+        $minimo = $minimo ? $minimo->alumnos_requeridos : 10;
+
+        $matriculados = Rendimiento::select('Alumno')->where('Curso', $rendimiento->Curso)->where('Escuela', $rendimiento->Escuela)
+            ->where('Curricula', $rendimiento->Curricula)->where('Seccion', $rendimiento->Seccion)->where('Semestre', $rendimiento->Semestre)
+            ->where('TipoAprobado', 'M')->distinct('Alumno')->pluck('Alumno')->count();
+
+        if ($matriculados - 1 < (int)$minimo) {
+            return response([
+                'msg' => 'No se puede modificar, quedarían muy pocos alumnos',
+                'minimo' => $minimo,
+                'matriculados' => $matriculados
+            ], 401);
+        }
         $rendimiento->delete();
     }
 
@@ -345,8 +343,6 @@ class MatriculaController extends Controller
     private function getPromedioAnterior(Alumno $alumno, $semestre)
     {
         $promedios = DB::connection('sqlsrv')->select("exec spIT_CAPromedioAnteriorNuevisimo ?,?,?,?", [$alumno->alumno, $alumno->Escuela, $alumno->Curricula, $semestre])[0];
-
-
 
 
         $creditos_posibles = $promedios->creditosaprobados > 11 ? ($promedios->promediosemestreanterior >= 13 ? 25 : 24) : 11;

@@ -17,9 +17,15 @@
         <hr>
         <div class="row">
             <div class="col-xs-8">
-                <h2>Ficha de Matricula
-                    <small>{{$semestre->Semestre}}</small>
-                </h2>
+                @if($alumno->pago)
+                    <h2>Ficha de Matricula
+                        <small>{{$semestre->Semestre}}</small>
+                    </h2>
+                @else
+                    <h2>Vista previa de matrícula
+                        <small>{{$semestre->Semestre}}</small>
+                    </h2>
+                @endif
             </div>
             <div class="col-xs-4 pull-right">
                 <div class="text-right">
@@ -46,7 +52,8 @@
                 <p><strong>Currícula: </strong>{{$alumno->Curricula}}</p>
             </div>
             <div class="col-xs-4 text-right">
-                <p><strong>Fecha de matrícula: </strong>{{$matricula->fecha_creacion}} <br> {{$matricula->usuario_creacion}}</p>
+                <p><strong>Fecha de matrícula: </strong>{{$matricula->fecha_creacion}}
+                    <br> {{$matricula->usuario_creacion}}</p>
             </div>
         </div>
         <div class="row">
@@ -65,7 +72,7 @@
                     <th>Ciclo</th>
                     <th>Créditos</th>
                     <th>Vez</th>
-                    <th>Costo</th>
+                    <th>Costo{{ !$alumno->pago?'.':'' }}</th>
                 </tr>
                 </thead>
                 <tbody>
@@ -78,7 +85,9 @@
                         <td>{{$curso?$curso->curso->Ciclo:''}}</td>
                         <td>{{$curso?$curso->curso->NumeroCreditos:''}}</td>
                         <td>{{$curso->veces}}</td>
-                        <td class="text-right">{{$curso?$curso->costo=$curso->curso->NumeroCreditos*(($curso->veces<=4?$curso->veces:4)-($curso->veces>0?1:0)):''}}.00</td>
+                        <td class="text-right">{{$curso?$curso->costo=$curso->curso->NumeroCreditos*(($curso->veces<=4?$curso->veces:4)-($curso->veces>0?1:0)):''}}
+                            .00
+                        </td>
                     </tr>
                 @endforeach
                 </tbody>
@@ -92,29 +101,11 @@
                 </tr>
                 @if(!in_array($alumno->Escuela, [
 '10','11'          ]))
-                <tr>
-                    <td colspan="5"></td>
-                    <td colspan="2" class="text-bold">Costo por matrícula:</td>
-                    <td class="text-bold text-right">S/. {{$matricula->fecha_creacion >= Carbon\Carbon::parse('2017-09-21 23:59:59')?'30':'30'}}
-                        @if(user()->administrador())
-                            -- {{$matricula->fecha_creacion >= Carbon\Carbon::parse('2017-09-21 23:59:59')?'30':'30'}}
-                        @endif</td>
-                </tr>
-                <tr>
-                    <td colspan="5"></td>
-                    <td colspan="2" class="text-bold">Costo total:</td>
-                    <td class="text-bold text-right">
-                        S/. {{$cursos->sum('costo') + ($matricula->fecha_creacion >= Carbon\Carbon::parse('2017-09-21 23:59:59')?30:30)}}.00
-                        @if(user()->administrador())
-                            -- {{$cursos->sum('costo') + ($matricula->fecha_creacion >= Carbon\Carbon::parse('2017-09-21 23:59:59')?30:30)}}
-                        @endif
-                    </td>
-                </tr>
-                    @else
                     <tr>
                         <td colspan="5"></td>
                         <td colspan="2" class="text-bold">Costo por matrícula:</td>
-                        <td class="text-bold text-right">S/. {{$matricula->fecha_creacion >= Carbon\Carbon::parse('2017-09-21 23:59:59')?'30':'30'}}
+                        <td class="text-bold text-right">
+                            S/. {{$matricula->fecha_creacion >= Carbon\Carbon::parse('2017-09-21 23:59:59')?'30':'30'}}
                             @if(user()->administrador())
                                 -- {{$matricula->fecha_creacion >= Carbon\Carbon::parse('2017-09-21 23:59:59')?'30':'30'}}
                             @endif</td>
@@ -123,21 +114,51 @@
                         <td colspan="5"></td>
                         <td colspan="2" class="text-bold">Costo total:</td>
                         <td class="text-bold text-right">
-                            S/. {{$cursos->sum('costo') + ($matricula->fecha_creacion >= Carbon\Carbon::parse('2017-09-21 23:59:59')?30:30)}}.00
+                            S/. {{$cursos->sum('costo') + ($matricula->fecha_creacion >= Carbon\Carbon::parse('2017-09-21 23:59:59')?30:30)}}
+                            .00
                             @if(user()->administrador())
                                 -- {{$cursos->sum('costo') + ($matricula->fecha_creacion >= Carbon\Carbon::parse('2017-09-21 23:59:59')?30:30)}}
                             @endif
                         </td>
                     </tr>
-                    @endif
+                @else
+                    <tr>
+                        <td colspan="5"></td>
+                        <td colspan="2" class="text-bold">Costo por matrícula:</td>
+                        <td class="text-bold text-right">
+                            S/. {{$matricula->fecha_creacion >= Carbon\Carbon::parse('2017-09-21 23:59:59')?'30':'30'}}
+                            @if(user()->administrador())
+                                -- {{$matricula->fecha_creacion >= Carbon\Carbon::parse('2017-09-21 23:59:59')?'30':'30'}}
+                            @endif</td>
+                    </tr>
+                    <tr>
+                        <td colspan="5"></td>
+                        <td colspan="2" class="text-bold">Costo total:</td>
+                        <td class="text-bold text-right">
+                            S/. {{$cursos->sum('costo') + ($matricula->fecha_creacion >= Carbon\Carbon::parse('2017-09-21 23:59:59')?30:30)}}
+                            .00
+                            @if(user()->administrador())
+                                -- {{$cursos->sum('costo') + ($matricula->fecha_creacion >= Carbon\Carbon::parse('2017-09-21 23:59:59')?30:30)}}
+                            @endif
+                        </td>
+                    </tr>
+                @endif
                 </tfoot>
             </table>
         </div>
         <div class="row">
             <h5>
-                Mediante la impresión de esta ficha de matrícula, reconozco no tener cruces de horarios ni inconsistencias en mi matrícula.
-                En caso contrario, tengo conocimiento de que tales inconsistencias serán corregidas automáticamente por el SGA.
+                Mediante la impresión de esta ficha de matrícula, reconozco no tener cruces de horarios ni
+                inconsistencias en mi matrícula.
+                En caso contrario, tengo conocimiento de que tales inconsistencias serán corregidas automáticamente por
+                el SGA.
             </h5>
         </div>
+        @if(!$alumno->pago)
+            <div class="row">
+                <h3 class="text-bold">Documento de caracter informativo. La información contenidad en este documento es
+                    solamente de índole informativo y no tiene validez para trámites oficiales.</h3>
+            </div>
+        @endif
     </div>
 @endsection

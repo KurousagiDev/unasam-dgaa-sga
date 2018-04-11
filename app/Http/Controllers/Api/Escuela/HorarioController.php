@@ -95,9 +95,11 @@ class HorarioController extends Controller
     {
 
         if (!user()->administrador()) {
-            /* if (!user()->esJefeLaboratorio() && !user()->escuelas->contains('id', '25')) {
-             abort(403);}
-            */
+            if($escuela->horario()){
+                if($escuela->horario()->validado){
+                    abort(403, 'Usted ya validó sus horarios');
+                }
+            }
         }
 
         $sede = $this->inicializarSede($request);
