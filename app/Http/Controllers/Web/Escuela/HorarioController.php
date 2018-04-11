@@ -22,8 +22,15 @@ class HorarioController extends Controller
 
     public function show(Escuela $escuela, $semestre, Request $request)
     {
-        if(guard()=='alumno'){
-            abort(403,'No puede ver horarios no validados');
+        if (guard() == 'alumno') {
+            if ($escuela->horario()) {
+                if (!$escuela->horario()->validado) {
+                    abort(403, 'La matrícula no se encuentra habilitada. Los horarios no fueron validados por su DIRECCIÓN DE ESCUELA.');
+                }
+            }
+            else {
+                abort(403, 'La matrícula no se encuentra habilitada. Los horarios no fueron validados por su DIRECCIÓN DE ESCUELA.');
+            }
         }
         $ciclos = [];
         $semestre = Semestre::findOrFail($semestre);
@@ -96,12 +103,12 @@ class HorarioController extends Controller
     public function edit(Escuela $escuela, $semestre, Request $request)
     {
         if (!user()->administrador()) {
-           /* if (!user()->esJefeLaboratorio() && !user()->escuelas->contains('id', '25')) {
-                return view('aviso', [
-                    'mensaje' => 'En estos momentos se están realizando los horarios de los laboratorios de ciencias básicas. <br> La programación de horarios estará habilitada a partir del día <strong>09 de abril 10:00:00 AM</strong>'
-                ]);
-            }
-           */
+            /* if (!user()->esJefeLaboratorio() && !user()->escuelas->contains('id', '25')) {
+                 return view('aviso', [
+                     'mensaje' => 'En estos momentos se están realizando los horarios de los laboratorios de ciencias básicas. <br> La programación de horarios estará habilitada a partir del día <strong>09 de abril 10:00:00 AM</strong>'
+                 ]);
+             }
+            */
         }
         /* if (!user()->administrador()) {
              if (!user()->escuelas->contains('id', '25')) {
@@ -112,8 +119,8 @@ class HorarioController extends Controller
          }
         */
         if (!user()->administrador()) {
-            if($escuela->horario()){
-                if($escuela->horario()->validado){
+            if ($escuela->horario()) {
+                if ($escuela->horario()->validado) {
                     abort(403, 'Usted ya validó sus horarios');
                 }
             }

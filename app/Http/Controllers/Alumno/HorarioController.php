@@ -52,9 +52,17 @@ class HorarioController extends Controller
      */
     public function show(Alumno $alumno, $id, Request $request)
     {
-        if(guard()=='alumno'){
-            abort(403,'No puede ver horarios no validados');
+        if (guard() == 'alumno') {
+            if ($alumno->escuela->horario()) {
+                if (!$alumno->escuela->horario()->validado) {
+                    abort(403, 'La matrícula no se encuentra habilitada. Los horarios no fueron validados por su DIRECCIÓN DE ESCUELA.');
+                }
+            }
+            else {
+                abort(403, 'La matrícula no se encuentra habilitada. Los horarios no fueron validados por su DIRECCIÓN DE ESCUELA.');
+            }
         }
+
         $semestre = Semestre::findOrFail($id);
         $horario = DB::connection('sqlsrv')->selectOne("exec spIT_CAReporteHorarioAlumnoZet ?,?,?",
             ['01', $semestre->Semestre, $alumno->getId()]);

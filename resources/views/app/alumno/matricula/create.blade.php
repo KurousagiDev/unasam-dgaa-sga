@@ -8,133 +8,126 @@
     <div class="row" id="app">
         <div class="col-md-8">
             <div class="row">
-                <div class="panel panel-{{$alumno->Activo?'bordered-primary':'danger panel-overlay-wrap'}} ">
-                    @unless ($alumno->Activo)
-                        <div class="panel-overlay">
-                            <div class="panel-overlay-content pad-all unselectable">
-                            <span class="panel-overlay-icon text-dark">
-                                <i class="fa fa-remove fa-2x"></i>
-                            </span>
-                                <h4 class="panel-overlay-title">{{$alumno->razon_desactivado}}</h4>
-
-                                <p>Matrícula Desactivada
+                <div class="panel panel-bordered-primary">
+                    <div class="panel-heading">
+                        <h3 class="panel-title">Matrícula - {{$alumno->NombreCompleto}} - {{$semestre}}</h3>
+                        <input type="hidden" id="ruta_obten_cursos"
+                               value="{{route('api.alumno.matricula.create', [$alumno, 'semestre' => $semestre])}}">
+                    </div>
+                    <div class="panel-body" id="panel_matricula" data-target="#panel_matricula">
+                        <div class="row">
+                            <div class="col-md-8">
+                                <h4>Estudiante @{{ promedios.condicion }}
+                                    <small>Puede llevar hasta <b>@{{ promedios.creditos_posibles }}</b> créditos
+                                    </small>
+                                </h4>
+                                <p class="text-muted">Puede llevar hasta @{{ ciclo_maximo }} ciclo</p>
+                            </div>
+                            @if(guard()=='admin')
+                                <div class="col-md-4">
+                                    <a href="{{route('alumno.matricula.edit', [$alumno->getId(), $semestre])}}"
+                                       class="btn btn-info">Modificar matrícula</a>
+                                </div>
+                            @endif
+                        </div>
+                        <hr>
+                        <div class="row">
+                            <h4>
+                                Aviso: Cualquier matrícula con <b>CRUCE DE HORARIOS u OTRA INCONSISTENCIA</b> será
+                                eliminada automaticamente.
+                            </h4>
+                        </div>
+                        <hr>
+                        <div class="row">
+                            <div class="col-md-4 col-sm-6 col-xs-8">
+                                <p>
+                                    <span class="text-bold"> Total de créditos matriculados:</span> @{{creditosMatriculados}}
                                 </p>
                             </div>
+                            @if(user()->administrador())
+                                <div class="col-md-4 col-sm-6 col-xs-8 pull-right">
+                                    <input type="checkbox" v-model="mostrar_especiales" class="labelauty"
+                                           data-labelauty="Mostrar todo">
+                                </div>
+                            @endif
                         </div>
-                    @endunless
-
-                    <div class="panel-heading">
-                        <h3 class="panel-title">{{$alumno->Activo?'Matrícula - '.$alumno->NombreCompleto:'Matricula Deshabilitada'}}
-                            <small>{{$alumno->Activo?'':'El alumno se encuentra inactivo'}}</small>
-                        </h3>
-                    </div>
-                    <div class="collapse-in panel-overlay-wrap">
-                        <div class="panel-body">
-                            <div class="row">
-                                <div class="col-md-8">
-                                    <h4>{{$promedios->creditosaprobados>=12?'Estudiante Regular':'Estudiante Irregular'}}
-                                        <small>Puede llevar hasta {{$creditos_posibles}} créditos</small>
-                                    </h4>
-                                </div>
-                                @if(guard()=='admin')
-                                    <div class="col-md-4">
-                                        <a href="{{route('alumno.matricula.edit', [$alumno->getId(), $semestre])}}"
-                                           class="btn btn-info">Modificar matrícula</a>
-                                    </div>
-                                @endif
-                            </div>
-                            <hr>
-                            <div class="row">
-                                @if($alumno->Activo)
-                                    <input type="hidden" value="{{$cursos}}" id="cursos">
-                                    <input type="hidden" value="{{$alumno->pago}}" id="validado">
-                                    <input type="hidden" value="{{$boleta_matricula}}" id="boleta_matricula">
-                                    <input type="hidden" value="{{$boletas_creditos}}" id="boletas_creditos">
-                                @endif
-                                <h4>
-                                    Aviso: Cualquier matrícula con CRUCE DE HORARIOS será eliminada automaticamente.
-                                </h4>
-                            </div>
-                            <hr>
-                            <div class="row">
-                                <div class="col-md-4 col-sm-6 col-xs-8">
-                                    <p>
-                                        <span class="text-bold"> Total de créditos matriculados:</span> @{{creditosMatriculados}}
-                                    </p>
-                                </div>
-                            </div>
-                            <div v-if="!validado" class="table-responsive">
-                                <div class="col-md-12">
-                                    <div id="cursos-general" class="tab-pane fade active in">
-                                        <h4 class="text-thin">Cursos</h4>
-                                        <table id="matricula"
-                                               class="table table-bordered table-condensed table-hover"
-                                               style="width: 100%; font-size: 12px">
-                                            <thead>
-                                            <tr>
-                                                <th>Estado</th>
-                                                <th>Curso</th>
-                                                <th>Ciclo</th>
-                                                <th class="hidden-xs">Créditos</th>
-                                                <th class="hidden-xs">Tipo</th>
-                                                <th class="hidden-xs">Vez</th>
-                                                <th class="hidden-xs">Grupos</th>
-                                                <th>Control</th>
-                                            </tr>
-                                            </thead>
-                                            <tbody>
-                                            <tr v-for="curso in cursos | orderBy ciclo"
-                                                v-if="curso.ciclo <= {{$ciclo_maximo}}">
-                                                <td>
+                        <div v-if="!validado" class="table-responsive">
+                            <div class="col-md-12">
+                                <div id="cursos-general" class="tab-pane fade active in">
+                                    <h4 class="text-thin">Cursos</h4>
+                                    <table id="matricula"
+                                           class="table table-bordered table-condensed table-hover"
+                                           style="width: 100%; font-size: 12px">
+                                        <thead>
+                                        <tr>
+                                            <th>Estado</th>
+                                            <th>Curso</th>
+                                            <th>Ciclo</th>
+                                            <th class="hidden-xs">Créditos</th>
+                                            <th class="hidden-xs">Tipo</th>
+                                            <th class="hidden-xs">Vez</th>
+                                            <th class="hidden-xs">Grupos</th>
+                                            <th>Control</th>
+                                        </tr>
+                                        </thead>
+                                        <tbody>
+                                        <tr v-for="curso in cursos | orderBy ciclo"
+                                            v-if="curso.mostrar == 1 || (curso.mostrar==0 && mostrar_especiales)">
+                                            <td>
                                                     <span v-if="curso.estoyMatriculado == 1"
                                                           class="label label-success">Matriculado</span>
-                                                </td>
-                                                <td>@{{ curso.nombre }}</td>
-                                                <td>@{{ curso.ciclito }}</td>
-                                                <td>@{{ curso.numerocreditos }}</td>
-                                                <td>@{{ curso.tipocurso }}</td>
-                                                <td>@{{ curso.veces }}</td>
-                                                <td>
-                                                    <select title="Seccion - Grupo" v-model="curso.seccion"
-                                                            class="form-control pad-no"
-                                                            v-if="curso.grupos.length > 0">
-                                                        <option v-for="grupo in curso.grupos"
-                                                                :value="grupo.seccion + '-' + grupo.grupo">@{{ grupo.seccion + '-' + grupo.grupo }}
-                                                            (@{{ grupo.matriculados }})
-                                                        </option>
-                                                    </select>
-                                                    <span v-else class="label label-danger">NO PROGRAMADO</span>
-                                                </td>
-                                                <td>
-                                                    <button v-if="curso.estoyMatriculado == 1"
-                                                            @click.prevent="quitarMatricula(curso)"
-                                                            @if(guard()=='alumno')
-                                                            :disabled="!curso.modificable"
-                                                            @endif
-                                                            class="btn btn-danger btn-xs">
-                                                        Quitar
-                                                    </button>
-                                                    <button @click.prevent="agregaMatricula(curso)"
-                                                            v-if="curso.estoyMatriculado == 0 && curso.grupos.length > 0"
-                                                            class="btn btn-success btn-xs">
-                                                        Inscribirse
-                                                    </button>
-                                                </td>
-                                            </tr>
-                                            </tbody>
-                                        </table>
-                                    </div>
+                                            </td>
+                                            <td>@{{ curso.nombre }}</td>
+                                            <td>@{{ curso.ciclito }}</td>
+                                            <td>@{{ curso.numerocreditos }}</td>
+                                            <td>@{{ curso.tipocurso }}</td>
+                                            <td>@{{ curso.veces }}</td>
+                                            <td v-if="curso.ciclo <= ciclo_maximo && curso.mostrar == 1">
+                                                <select title="Seccion - Grupo" v-model="curso.seccion"
+                                                        class="form-control pad-no"
+                                                        v-if="curso.grupos.length > 0">
+                                                    <option v-for="grupo in curso.grupos"
+                                                            :value="grupo.seccion + '-' + grupo.grupo">@{{ grupo.seccion + '-' + grupo.grupo }}
+                                                        (@{{ grupo.matriculados }})
+                                                    </option>
+                                                </select>
+                                                <span v-else class="label label-danger">Sin grupos</span>
+                                            </td>
+                                            <td v-if="curso.ciclo <= ciclo_maximo && curso.mostrar == 1">
+                                                <button v-if="curso.estoyMatriculado == 1"
+                                                        @click.prevent="quitarMatricula(curso)"
+                                                        @if(guard()=='alumno')
+                                                        :disabled="!curso.modificable"
+                                                        @endif
+                                                        class="btn btn-danger btn-xs">
+                                                    Quitar
+                                                </button>
+                                                <button @click.prevent="agregaMatricula(curso)"
+                                                        v-if="curso.estoyMatriculado == 0 && curso.grupos.length > 0"
+                                                        class="btn btn-success btn-xs">
+                                                    Inscribirse
+                                                </button>
+                                            </td>
+                                            <td v-else colspan="2">
+                                                <span v-if="curso.mostrar == 0" class="label label-info">Sin prerequisitos</span>
+                                                <span v-else class="label label-info">No disponible</span>
+                                            </td>
+                                        </tr>
+                                        </tbody>
+                                    </table>
                                 </div>
                             </div>
-
-                            <div class="alert alert-info" v-else>La matrícula ha sido validada, no puede hacer cambios.
-                            </div>
+                        </div>
+                        <div class="alert alert-info" v-else>La matrícula ha sido validada, no puede hacer cambios.
+                        </div>
+                        <div class="row">
+                            <pre>@{{ mostrar_especiales }}</pre>
                         </div>
                     </div>
                 </div>
             </div>
             <div class="row">
-                <div class="panel panel-bordere  d-primary">
+                <div class="panel panel-bordered-primary">
                     <div class="panel-heading">
                         <h3 class="panel-title">Matrículas eliminadas</h3>
                     </div>
@@ -176,14 +169,20 @@
                 </div>
                 <div class="panel-body">
                     @if (guard()=='admin')
-                        <button class="btn btn-mint btn-labeled fa fa-check-square hidden-print" v-if="!validado"
-                                v-on:click="verificar()">
-                            Verificar Matrícula
-                        </button>
-                        <button class="btn btn-danger btn-labeled fa fa-remove hidden-print" v-else
-                                v-on:click="verificar()">
-                            Quitar verificación
-                        </button>
+                        <div class="row text-center">
+                            <button class="btn btn-rounded btn-bordered-mint btn-hover-mint hidden-print"
+                                    v-if="!validado"
+                                    v-on:click="verificar()">
+                                <i class="fa fa-check-square "></i>
+                                Validar Matrícula
+                            </button>
+                            <button class="btn btn-rounded btn-bordered-danger btn-hover-danger hidden-print"
+                                    v-else
+                                    v-on:click="verificar()">
+                                <i class="fa fa-remove"></i>
+                                Quitar validación
+                            </button>
+                        </div>
                         <hr>
                         <div class="form-group">
                             <label for="boleta_matricula" class="control-label">Boleta de matrícula:</label>
@@ -195,7 +194,7 @@
                                 </tr>
                                 </thead>
                                 <tbody>
-                                <tr>
+                                <tr v-if="boleta_matricula">
                                     <td class="mar-no">
                                         <input type="text" class="form-control" id="boleta_matricula1"
                                                name="boleta_matricula"
@@ -255,34 +254,29 @@
                         </button>
                         <hr>
                     @endif
-                    <a target="_blank" class="btn btn-mint btn-labeled fa fa-rebel hidden-print mar-all"
-                       href="{{route('alumno.rci.show',$alumno)}}">RCI</a>
-                    <a target="_blank" class="btn btn-mint btn-labeled fa fa-angellist hidden-print"
-                       href="{{route('alumno.matricula.show',[$alumno, '2017-2'])}}">Ficha de
-                        matrícula</a>
-                    <a target="_blank" class="btn btn-mint btn-labeled fa fa-table hidden-print"
-                       href="{{route('alumno.horario.show',[$alumno, '2017-2'])}}">Horario</a>
+                    @include('app.alumno._show.reportes', ['alumno'=>$alumno, 'semestre' => null])
                     <hr>
                     <ul class="list-group">
                         <li class="list-group-item list-item-sm">
-                            <h4 class="list-group-item-heading ">Última matrícula</h4>
+                            <h5 class="list-group-item-heading ">Última matrícula</h5>
 
-                            <p class="list-group-item-text">{{$promedios->periodo}}</p>
+                            <p class="list-group-item-text">@{{promedios.periodo}}</p>
                         </li>
                         <li class="list-group-item list-item-sm">
-                            <h4 class="list-group-item-heading">Promedio ponderado en el semestre anterior:</h4>
+                            <h5 class="list-group-item-heading">Promedio ponderado en el semestre anterior:</h5>
 
-                            <p class="list-group-item-text">{{$promedios->promediosemestreanterior}}</p>
+                            <p class="list-group-item-text">@{{promedios.promediosemestreanterior}}</p>
                         </li>
                         <li class="list-group-item list-item-sm">
-                            <h4 class="list-group-item-heading">Promedio ponderado:</h4>
+                            <h5 class="list-group-item-heading">Promedio ponderado:</h5>
 
-                            <p class="list-group-item-text">{{$promedios->promediogeneral}}</p>
+                            <p class="list-group-item-text">@{{promedios.promediogeneral}}</p>
                         </li>
                         <li class="list-group-item list-item-sm">
-                            <h4 class="list-group-item-heading">Créditos aprobados:</h4>
+                            <h5 class="list-group-item-heading">Créditos aprobados:</h5>
 
-                            <p class="list-group-item-text">{{$promedios->creditosaprobados}}</p>
+                            <p class="list-group-item-text">@{{promedios.creditosaprobados}}
+                                de @{{promedios.creditosmatriculados}}</p>
                         </li>
                     </ul>
                 </div>
@@ -294,7 +288,6 @@
 
 {{--Custom Imports--}}
 @section('css')
-    <link href='{{elixir('css/plugins/datatables.css')}}' rel="stylesheet">
 @endsection
 @section('js')
     <script src='{{asset('js/plugins/lodash.js')}}'></script>
@@ -306,25 +299,40 @@
                 validado: false,
                 boleta_matricula: {},
                 boletas_creditos: [],
-                creditos_maximos: '{{$creditos_posibles}}'
+                creditos_maximos: 11,
+                mostrar_especiales: false,
+                ciclo_maximo: 1,
+                promedios: {
+                    promediogeneral: 0,
+                    creditosaprobados: 0,
+                    creditosmatriculados: 0,
+                    pago: 0,
+                    promediosemestreanterior: 0,
+                    periodo: 0,
+                    condicion: 'Irregular',
+                    creditos_posibles: 0
+                }
             },
             ready: function () {
-                var cursos = $("#cursos");
-                this.cursos = JSON.parse(cursos.val());
-
-                this.validado = $("#validado").val() == 1;
-
-                try {
-                    this.boleta_matricula = JSON.parse($("#boleta_matricula").val());
-                    this.boletas_creditos = JSON.parse($("#boletas_creditos").val());
-                }
-                catch (e) {
-                    console.log(e);
-                }
-
-                cursos.remove();
+                $("#panel_matricula").niftyOverlay();
+                this.inicializaCursos();
             },
             methods: {
+                inicializaCursos: function () {
+                    $("#panel_matricula").niftyOverlay('show');
+
+                    var ruta = $("#ruta_obten_cursos");
+                    this.$http.get(ruta.val()).then(function (response) {
+                        this.cursos = response.data.cursos;
+                        this.promedios = response.data.promedios;
+                        this.boleta_matricula = response.data.boleta_matricula;
+                        this.boletas_creditos = response.data.boletas_creditos;
+                        this.validado = response.data.validado;
+                        this.ciclo_maximo = response.data.ciclo_maximo;
+
+                        $("#panel_matricula").niftyOverlay('hide');
+                    });
+                },
                 agregarBoleta: function () {
                     this.boletas_creditos.push({
                         numero: '',
@@ -344,7 +352,8 @@
                         escuela: curso.escuela,
                         seccion: curso.seccion,
                         curricula: curso.curricula,
-                        veces: curso.veces
+                        veces: curso.veces,
+                        mostrar: curso.mostrar
                     }).then(function (response) {
                         swal('Completado', 'Agregado', 'success');
                         curso.estoyMatriculado = 1;
