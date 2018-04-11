@@ -120,9 +120,6 @@
                         </div>
                         <div class="alert alert-info" v-else>La matrícula ha sido validada, no puede hacer cambios.
                         </div>
-                        <div class="row">
-                            <pre>@{{ mostrar_especiales }}</pre>
-                        </div>
                     </div>
                 </div>
             </div>
