@@ -50,7 +50,7 @@
         </div>
     </div>
     <div class="col-md-6 text-center" style="vertical-align: middle"
-         v-if="inconsistencias_cruces==0 && minimo_justificado && maximo_justificado && par_impar_justificado">
+         v-if="minimo_justificado && maximo_justificado && par_impar_justificado">
         <h4>Todo está listo para terminar la validación</h4>
 
         <p>Presione el siguiente botón para terminar la validación y publicar los
