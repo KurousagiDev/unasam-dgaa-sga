@@ -24,18 +24,18 @@
                     <div class="panel panel-colorful-info">
                         <div class="panel-heading">
                             <h3 class="panel-title text-main">
-                                Inscripción 2018-0
+                               Matrícula 2018-1
 
                             </h3>
                         </div>
                         <div class="panel-body">
 
                             <h4 style="text-space: 10px">
-                                La prematrícula al ciclo regular 2018-1 se encuentra habilitada
+                                La matrícula al ciclo regular 2018-1 se encuentra habilitada
                             </h4>
                             <hr>
 
-                            <a href="{{route('alumno.prematricula.create',$alumno)}}"
+                            <a href="{{route('alumno.matricula.create',$alumno)}}"
                                class="btn btn-primary btn-block">Ir a la pre matrícula</a>
                         </div>
                     </div>
