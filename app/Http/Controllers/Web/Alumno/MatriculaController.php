@@ -317,11 +317,20 @@ class MatriculaController extends Controller
 
         $minimo = $minimo ? $minimo->alumnos_requeridos : 10;
 
-        $matriculados = Rendimiento::select('Alumno')->where('Curso', $rendimiento->Curso)->where('Escuela', $rendimiento->Escuela)
-            ->where('Curricula', $rendimiento->Curricula)->where('Seccion', $rendimiento->Seccion)->where('Semestre', $rendimiento->Semestre)
-            ->where('TipoAprobado', 'M')->distinct('Alumno')->pluck('Alumno')->count();
+        $matriculados = Rendimiento::join('CursoProgramado', function ($join) {
+            $join->on('CursoProgramado.Escuela', '=', 'Rendimiento.Escuela');
+            $join->on('CursoProgramado.Curricula', '=', 'Rendimiento.Curricula');
+            $join->on('CursoProgramado.Curso', '=', 'Rendimiento.Curso');
+            $join->on('CursoProgramado.Semestre', '=', 'Rendimiento.Semestre');
+            $join->on('CursoProgramado.Seccion', '=', "Rendimiento.Seccion");
+        })->where('Rendimiento.Alumno', $alumno->id)->where('Rendimiento.Semestre', $rendimiento->Semestre)
+            ->where('Rendimiento.Escuela', $alumno->Escuela)
+            ->where('Rendimiento.TipoAprobado', 'M')
+            ->where('Rendimiento.Curso', $rendimiento->Curso)
+            ->where('Rendimiento.Curricula', $rendimiento->Curricula)->where('Seccion', $rendimiento->Seccion)->where('Semestre', $rendimiento->Semestre)
+            ->where('CursoProgramado.tipo', '!=', 'H')->select('Alumno')->distinct('Alumno')->pluck('Alumno')->count();
 
-        if(!user()->administrador()){
+        if (!user()->administrador()) {
             if ($matriculados - 1 < (int)$minimo) {
                 return response([
                     'msg' => 'No se puede modificar, quedarían muy pocos alumnos',
