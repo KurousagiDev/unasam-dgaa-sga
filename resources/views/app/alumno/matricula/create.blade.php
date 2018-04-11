@@ -339,8 +339,8 @@
                 },
                 agregaMatricula: function (curso) {
                     @if(!user()->administrador())
-                    if (this.creditosMatriculados + parseInt(curso.numerocreditos) > this.creditos_maximos) {
-                        swal('Error', 'No puede matricularse a mas de ' + this.creditos_maximos + ' créditos', 'error');
+                    if (this.creditosMatriculados + parseInt(curso.numerocreditos) > this.promedios.creditos_posibles) {
+                        swal('Error', 'No puede matricularse a mas de ' + this.promedios.creditos_posibles + ' créditos', 'error');
                         return;
                     }
                     @endif
