@@ -199,8 +199,12 @@ class MatriculaController extends Controller
      */
     public function show(Alumno $alumno, $semestre, MatriculaRequest $request)
     {
-        if (guard() != 'admin') {
-            return abort(403, 'La matrícula aún no ha comenzado');
+        if (!user()->administrador()) {
+            if (!in_array($alumno->Escuela, ['09', '36', '12', '13', '14', '15', '06', '07', '01', '03', '02', '35'])) {
+                return response([
+                    'msg' => 'No se puede modificar'
+                ], 401);
+            }
         }
         /*
          * TODO
