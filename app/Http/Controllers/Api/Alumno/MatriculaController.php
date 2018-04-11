@@ -53,6 +53,10 @@ class MatriculaController extends Controller
         $boleta_matricula = Boleta::where('alumno', $alumno->getId())->where('semestre', $semestre)->where('tipo', 'M')->first();
         $boletas_creditos = Boleta::where('alumno', $alumno->getId())->where('semestre', $semestre)->where('tipo', 'C')->get();
 
+        if (!$boleta_matricula) {
+            $boleta_matricula = (object)[];
+        }
+
         $validado = $alumno->pago;
 
         $ciclo_estudiante = $cursos->first() ? $cursos->first()->cicloreal : 1;
