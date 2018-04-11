@@ -55,7 +55,8 @@ class MatriculaController extends Controller
 
         if (!$boleta_matricula) {
             $boleta_matricula = (object)[
-
+                'numero' => '',
+                'monto' => ''
             ];
         }
 
