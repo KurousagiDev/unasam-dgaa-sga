@@ -217,6 +217,11 @@ class MatriculaController extends Controller
             $condicion = 'Regular';
             $creditos_posibles = 29;
         }
+        if ($alumno->forzar_regular == 4) {
+            $condicion = 'Regular';
+            $creditos_posibles = 24;
+        }
+
         $promedios->condicion = $condicion;
         $promedios->creditos_posibles = $creditos_posibles;
         return $promedios;
