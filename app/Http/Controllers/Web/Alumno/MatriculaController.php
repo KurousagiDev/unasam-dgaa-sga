@@ -321,13 +321,16 @@ class MatriculaController extends Controller
             ->where('Curricula', $rendimiento->Curricula)->where('Seccion', $rendimiento->Seccion)->where('Semestre', $rendimiento->Semestre)
             ->where('TipoAprobado', 'M')->distinct('Alumno')->pluck('Alumno')->count();
 
-        if ($matriculados - 1 < (int)$minimo) {
-            return response([
-                'msg' => 'No se puede modificar, quedarían muy pocos alumnos',
-                'minimo' => $minimo,
-                'matriculados' => $matriculados
-            ], 401);
+        if(!user()->administrador()){
+            if ($matriculados - 1 < (int)$minimo) {
+                return response([
+                    'msg' => 'No se puede modificar, quedarían muy pocos alumnos',
+                    'minimo' => $minimo,
+                    'matriculados' => $matriculados
+                ], 401);
+            }
         }
+
         $rendimiento->delete();
     }
 
