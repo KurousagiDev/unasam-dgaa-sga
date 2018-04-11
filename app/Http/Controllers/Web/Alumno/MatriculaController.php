@@ -333,7 +333,7 @@ class MatriculaController extends Controller
         if (!user()->administrador()) {
             if ($matriculados - 1 < (int)$minimo) {
                 return response([
-                    'msg' => 'No se puede modificar, quedarían muy pocos alumnos',
+                    'message' => 'No se puede eliminar, el curso bajaróa del número mínimo de alumnos.',
                     'minimo' => $minimo,
                     'matriculados' => $matriculados
                 ], 401);
