@@ -40,7 +40,9 @@ class CargaController extends Controller
      */
     public function create($escuela, Request $request)
     {
-
+        if (!user()->administrador()) {
+            abort(403);
+        }
         $escuela = Escuela::findOrFail($escuela);
         $semestre = $this->asignarVariable('semestre', config('settings.semestre'), $request);
 
