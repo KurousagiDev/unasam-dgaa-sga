@@ -286,9 +286,11 @@ class MatriculaController extends Controller
     public function destroy(Alumno $alumno, $id)
     {
         if (!user()->administrador()) {
-            return response([
-                'msg' => 'No se puede modificar'
-            ], 401);
+            if (!in_array($alumno->Escuela, ['09', '36', '12', '13', '14', '15', '06', '07', '01', '03', '02', '35'])) {
+                return response([
+                    'msg' => 'No se puede modificar'
+                ], 401);
+            }
         }
         if (user()->esConsultas()) {
             return response([
