@@ -36,7 +36,7 @@
                             <hr>
 
                             <a href="{{route('alumno.matricula.create',$alumno)}}"
-                               class="btn btn-primary btn-block">Ir a la pre matrícula</a>
+                               class="btn btn-primary btn-block">Ir a la matrícula</a>
                         </div>
                     </div>
                     @include('app.alumno._show.cursos', ['alumno' => $alumno])
