@@ -265,7 +265,7 @@ class MatriculaController extends Controller
                 ->where('Semestre', '!=', $semestre)
                 ->count();
 
-            if ($curso->veces >= 3) {
+            if ($curso->veces > 3) {
                 if (!$alumno->reconsiderado) {
                     $alumno->update([
                         'Activo' => 0,
