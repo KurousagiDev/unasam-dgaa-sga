@@ -13,6 +13,8 @@
                         <h3 class="panel-title">Matrícula - {{$alumno->NombreCompleto}} - {{$semestre}}</h3>
                         <input type="hidden" id="ruta_obten_cursos"
                                value="{{route('api.alumno.matricula.create', [$alumno, 'semestre' => $semestre])}}">
+                        <input type="hidden" id="ruta_api_matricula_store"
+                               value="{{route('api.alumno.matricula.store', [$alumno, 'semestre' => $semestre])}}">
                     </div>
                     <div class="panel-body" id="panel_matricula" data-target="#panel_matricula">
                         <div class="row">
