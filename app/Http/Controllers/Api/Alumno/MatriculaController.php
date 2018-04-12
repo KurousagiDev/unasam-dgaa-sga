@@ -80,7 +80,105 @@ class MatriculaController extends Controller
      */
     public function store(Alumno $alumno, MatriculaRequest $request)
     {
+        if (user()->esConsultas()) {
+            return back();
+        }
+        if (!user()->administrador()) {
+            // return back();
+        }
 
+        $semestre = $this->inicializarSemestre($request);
+        $estado_alumno = $alumno->estado()->where('semestre', $semestre)->first();
+        if (!$estado_alumno->puede_matricularse) {
+            return response(['message' => 'Alumno Desactivado'], 403);
+        }
+        if ($alumno->pago) {
+            return response(['message' => 'No se pueden hacer cambios, la matrícula ya esta verificada'], 403);
+        }
+
+        $promedios = $this->obtenPromediosAnteriores($alumno, $semestre);
+
+        if ($alumno->matricula_especial) {
+            if ($request->get('veces') < 3) {
+                return response([
+                    'msg' => 'Error'
+                ], 403);
+            }
+        }
+
+        $valida_matricula = collect(DB::connection('sqlsrv')->select("EXEC sga.kw_valida_matricula ?,?,?,?,?,?", [
+            $alumno->Escuela, $alumno->Curricula, $request->get('curso'), $semestre, $alumno->getId(),
+            $promedios->creditos_posibles
+        ]))->first();
+
+        $valida_matricula->mensaje = utf8_encode($valida_matricula->mensaje);
+        $valida_matricula->estado = $valida_matricula->estado == 1 ? true : false;
+        if (!$valida_matricula->estado) {
+            return response([
+                'message' => $valida_matricula->mensaje
+            ], 403);
+        }
+        /*
+         *Revisa si el alumno tiene cruces de horario
+    */
+        $cruces = DB::connection('sqlsrv')->select("exec kw_cruce_horario ?,?,?,?,?,?,?", [
+            $alumno->getId(), $alumno->Escuela, $alumno->Curricula, $request->get('curso'),
+            explode('-', $request->get('seccion'))[0] ?: '1', explode('-', $request->get('seccion'))[1] ?: '1',
+            $semestre
+        ]);
+
+        array_map(function ($cruce) {
+            return $cruce->Nombre = utf8_encode($cruce->Nombre);
+        }, $cruces);
+        $cruces = json_decode(json_encode($cruces), true);
+
+
+        if ($cruces) {
+            return response([
+                'message' => 'Tiene un cruce de horarios con: ' . implode(', ', array_column($cruces, 'Nombre')) . ' - ' . implode(', ', array_column($cruces, 'horas')),
+                'cantidad' => count($cruces)
+            ], 403);
+        }
+
+        /**
+         * Revisa si la capacidad esta cumplida
+         */
+
+        $carga_completa = DB::connection('sqlsrv')->selectOne("exec kw_revisar_capacidad_maxima ?,?,?,?,?,?,?", [
+            '01', $alumno->Escuela, $alumno->Curricula, $request->get('curso'), $semestre,
+            explode('-', $request->get('seccion'))[0] ?: '1', explode('-', $request->get('seccion'))[1] ?: '1'
+        ]);
+
+        $carga_completa = $carga_completa ? $carga_completa->permitido : 0;
+        //dd
+        if ($carga_completa == 0) {
+            return response([
+                'message' => 'No se puede matricular a este curso, su capacidad esta completa'
+            ], 403);
+        }
+
+        $rendimiento = Rendimiento::create([
+            'Alumno' => $alumno->getId(),
+            'Curso' => $request->get('curso'),
+            'Escuela' => $request->get('escuela'),
+            'Curricula' => $request->get('curricula'),
+            'Seccion' => explode('-', $request->get('seccion'))[0] ?: '1',
+            'Grupo' => explode('-', $request->get('seccion'))[1] ?: '1',
+            'Semestre' => $semestre,
+            'TipoAprobado' => 'M',
+            'TipoAprobado' => 'M',
+            'Vez' => $request->get('veces') + 1,
+            'Promedio' => 0,
+            'PromedioAntes' => 0,
+            'UsuarioRegistro' => user()->getId(),
+            'Aplazado' => 'NP',
+            'EsAplazado' => 0,
+            'Observaciones' => 'Matricula 2018-1'
+        ]);
+
+        return response([
+            'rendimiento' => $rendimiento->Rendimiento
+        ], 200);
     }
 
     /**
