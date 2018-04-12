@@ -349,7 +349,7 @@
 
                     var ruta = $("#ruta_api_matricula_store");
 
-                    this.$http.post('/api/alumno/{{$alumno->getId()}}/matricula', {
+                    this.$http.post(ruta.val(), {
                         curso: curso.curso,
                         escuela: curso.escuela,
                         seccion: curso.seccion,
