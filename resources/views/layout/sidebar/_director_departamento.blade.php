@@ -22,7 +22,7 @@
 'icon' => 'ti-exchange-vertical', 'text' => 'Alternativas docentes', 'is_title' => true])
 @include('layout.sidebar._sidebar_item', ['id' => 'docente_index', 'url' => route('docente.index'),
 'icon' => 'ti ti-user', 'text' => 'Legajos docentes', 'is_title' => true])
-@include('layout.sidebar._sidebar_item', ['id' => 'docente_index', 'target' => '_blank','url' => route('silabo.export', config('settings')->semestre),
+@include('layout.sidebar._sidebar_item', ['id' => 'docente_index', 'target' => '_blank','url' => route('silabo.export.index', config('settings')->semestre),
 'icon' => 'ti ti-file', 'text' => 'Sílabos docentes', 'is_title' => true])
 @include('layout.sidebar._sidebar_item', ['id' => 'trabajador_index', 'url' => route('departamento.carga.index', user()->departamentos()->first()),
 'icon' => 'fa fa-table', 'text' => 'Carga y horarios docentes', 'is_title' => true])
