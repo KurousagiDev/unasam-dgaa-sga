@@ -80,7 +80,7 @@
                                                           class="label label-success">Matriculado</span>
 
                                             </td>
-                                            <td><h5>@{{ curso.nombre }} <small>@{{ curso.curso }}</small></h5></td>
+                                            <td><h5 class="mar-no">@{{ curso.nombre }} <small>@{{ curso.curso }}</small></h5></td>
                                             <td>@{{ curso.ciclito }}</td>
                                             <td>@{{ curso.numerocreditos }}</td>
                                             <td>@{{ curso.tipocurso }}</td>
