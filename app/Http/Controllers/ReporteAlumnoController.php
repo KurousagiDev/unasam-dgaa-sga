@@ -236,7 +236,7 @@ class ReporteAlumnoController extends Controller
                     $table .= "<td colspan='6'>
                                         <b>Total Cred: $totalCreditosSemestre</b>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
                                         <b>Total Cred. Aprob: $totalCreditosSemestreAprobados</b>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-                                        <b>Pomedio Aprob: " . ($totalCreditosSemestre == 0 ? 0 : round($totalSemestre / $totalCreditosSemestre, 2)) . "</b>
+                                        <b>Promedio Aprob: " . ($totalCreditosSemestre == 0 ? 0 : round($totalSemestre / $totalCreditosSemestre, 2)) . "</b>
                                     </td>";
                     $table .= "</tr>";
                     $table .= "<tr style='page-break-inside: avoid'><td colspan='6'>" . $curso->semestre . ", Escuela: " . utf8_encode($curso->nombreescuela) . "</td></tr>";
@@ -269,7 +269,7 @@ class ReporteAlumnoController extends Controller
         $table .= "<td colspan='6'>
                             <b>Total Cred: $totalCreditosSemestre</b>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
                             <b>Total Cred. Aprob: $totalCreditosSemestreAprobados</b>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-                            <b>Pomedio Aprob: " . ($totalCreditosSemestre == 0 ? 0 : round($totalSemestre / $totalCreditosSemestre, 2)) . "</b>
+                            <b>Promedio Aprob: " . ($totalCreditosSemestre == 0 ? 0 : round($totalSemestre / $totalCreditosSemestre, 2)) . "</b>
                         </td>";
         $table .= "</tr>";
         //los totales
