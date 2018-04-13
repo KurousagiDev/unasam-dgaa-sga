@@ -268,7 +268,7 @@ class MatriculaController extends Controller
             if ($curso->veces > 3) {
                 if (!$alumno->reconsiderado) {
                     $alumno->update([
-                        'Activo' => 0,
+                  //      'Activo' => 0,
                         'razon_desactivado' => '2017-2. Situación académica en proceso de normalización. (' . $curso->veces . ')',
                         'matricula_especial' => 1
                     ]);
