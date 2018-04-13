@@ -170,6 +170,39 @@ class MatriculaController extends Controller
             ], 403);
         }
 
+        $promedios = collect(DB::connection('sqlsrv')->select("exec sga.kw_alumno_promedio_semestre_anterior ?,?,?,?", [
+            $alumno->alumno, $alumno->Escuela, $alumno->Curricula, $semestre
+        ]))->first();
+
+        $creditos_posibles = 11;
+        $condicion = 'Irregular';
+        if ($promedios->creditosmatriculados == $promedios->creditosaprobados) {
+            $condicion = 'Regular';
+            $creditos_posibles = 24;
+        }
+        if ($promedios->creditosaprobados >= 12) {
+            $condicion = 'Regular';
+            $creditos_posibles = 24;
+            if ($promedios->promediosemestreanterior >= 13) {
+                $creditos_posibles = 25;
+            }
+        }
+        if ($alumno->forzar_regular == 3) {
+            $condicion = 'Regular';
+            $creditos_posibles = 29;
+        }
+        if ($alumno->forzar_regular == 4) {
+            $condicion = 'Regular';
+            $creditos_posibles = 24;
+        }
+
+        $creditos_matriculados = Rendimiento::select(DB::raw('COUNT(CursoNumeroCreditos) as creditos'))->join('Curso', function ($join) {
+            $join->on('Curso.Escuela', '=', 'Rendimiento.Escuela');
+            $join->on('Curso.Curricula', '=', 'Rendimiento.Curricula');
+            $join->on('Curso.Curso', '=', 'Rendimiento.Curso');
+        })->where('Rendimiento.Semestre', $semestre)
+            ->get();
+        dd($creditos_matriculados);
         $rendimiento = Rendimiento::create([
             'Alumno' => $alumno->getId(),
             'Curso' => $request->get('curso'),
@@ -178,7 +211,6 @@ class MatriculaController extends Controller
             'Seccion' => explode('-', $request->get('seccion'))[0] ?: '1',
             'Grupo' => explode('-', $request->get('seccion'))[1] ?: '1',
             'Semestre' => $semestre,
-            'TipoAprobado' => 'M',
             'TipoAprobado' => 'M',
             'Vez' => $request->get('veces') + 1,
             'Promedio' => 0,
@@ -236,6 +268,15 @@ class MatriculaController extends Controller
             $matricula->usuario_creacion = $cursos->first() ? $cursos->sortBy('FechaRegistro')->first()->UsuarioRegistro : 'No encontrado';
             $matricula->usuario_modificacion = '';
             $matricula->codigo = '-----';
+        }
+
+        $alumno->costo_matricula = 30;
+
+        if ($alumno->tipo_matricula == 'extemporanea') {
+            $alumno->costo_matricula = 45;
+        }
+        if ($alumno->tipo_matricula == 'ingresante') {
+            $alumno->costo_matricula = 10;
         }
 
         if ($alumno->reconsiderado) {
@@ -339,13 +380,15 @@ class MatriculaController extends Controller
             ->where('Rendimiento.Escuela', $alumno->Escuela)
             ->where('Rendimiento.TipoAprobado', 'M')
             ->where('Rendimiento.Curso', $rendimiento->Curso)
-            ->where('Rendimiento.Curricula', $rendimiento->Curricula)->where('Rendimiento.Seccion', $rendimiento->Seccion)->where('Rendimiento.Semestre', $rendimiento->Semestre)
+            ->where('Rendimiento.Curricula', $rendimiento->Curricula)
+            ->where('Rendimiento.Seccion', $rendimiento->Seccion)
+            ->where('Rendimiento.Semestre', $rendimiento->Semestre)
             ->where('CursoProgramado.tipo', '!=', 'H')->select('Rendimiento.Alumno')->distinct('Rendimiento.Alumno')->pluck('Alumno')->count();
 
         if (!user()->administrador()) {
             if ($matriculados - 1 < (int)$minimo) {
                 return response([
-                    'message' => 'No se puede eliminar, el curso bajaróa del número mínimo de alumnos.',
+                    'message' => 'No se puede eliminar, el curso bajaria del número mínimo de alumnos.',
                     'minimo' => $minimo,
                     'matriculados' => $matriculados
                 ], 401);

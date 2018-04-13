@@ -105,19 +105,19 @@
                         <td colspan="5"></td>
                         <td colspan="2" class="text-bold">Costo por matrícula:</td>
                         <td class="text-bold text-right">
-                            S/. {{$alumno->tipo_matricula=='normal'?30:45}}
+                            S/. {{$alumno->costo_matricula}}
                             @if(user()->administrador())
-                                -- {{$alumno->tipo_matricula=='normal'?30:45}}
+                                -- {{$alumno->costo_matricula}}
                             @endif</td>
                     </tr>
                     <tr>
                         <td colspan="5"></td>
                         <td colspan="2" class="text-bold">Costo total:</td>
                         <td class="text-bold text-right">
-                            S/. {{$cursos->sum('costo') +  ($alumno->tipo_matricula=='normal'?30:45)}}
+                            S/. {{$cursos->sum('costo') +  $alumno->costo_matricula}}
                             .00
                             @if(user()->administrador())
-                                -- {{$cursos->sum('costo') +  ($alumno->tipo_matricula=='normal'?30:45)}}
+                                -- {{$cursos->sum('costo') +  $alumno->costo_matricula}}
                             @endif
                         </td>
                     </tr>
@@ -126,19 +126,19 @@
                         <td colspan="5"></td>
                         <td colspan="2" class="text-bold">Costo por matrícula:</td>
                         <td class="text-bold text-right">
-                            S/. {{ $alumno->tipo_matricula=='normal'?30:45}}
+                            S/. {{ $alumno->costo_matricula}}
                             @if(user()->administrador())
-                                -- {{ $alumno->tipo_matricula=='normal'?30:45}}
+                                -- {{ $alumno->costo_matricula}}
                             @endif</td>
                     </tr>
                     <tr>
                         <td colspan="5"></td>
                         <td colspan="2" class="text-bold">Costo total:</td>
                         <td class="text-bold text-right">
-                            S/. {{$cursos->sum('costo') + ($alumno->tipo_matricula=='normal'?30:45)}}
+                            S/. {{$cursos->sum('costo') + $alumno->costo_matricula}}
                             .00
                             @if(user()->administrador())
-                                -- {{$cursos->sum('costo') + ($alumno->tipo_matricula=='normal'?30:45)}}
+                                -- {{$cursos->sum('costo') + $alumno->costo_matricula}}
                             @endif
                         </td>
                     </tr>
