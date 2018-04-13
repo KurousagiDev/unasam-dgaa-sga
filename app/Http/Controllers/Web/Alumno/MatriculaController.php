@@ -276,7 +276,7 @@ class MatriculaController extends Controller
             $alumno->costo_matricula = 45;
         }
         if ($alumno->tipo_matricula == 'ingresante') {
-            $alumno->costo_matricula = 10;
+            $alumno->costo_matricula = 40;
         }
 
         if ($alumno->reconsiderado) {
