@@ -62,7 +62,7 @@
                                            style="width: 100%; font-size: 12px">
                                         <thead>
                                         <tr>
-                                            <th>Estado</th>
+                                            <th>Código</th>
                                             <th>Curso</th>
                                             <th>Ciclo</th>
                                             <th class="hidden-xs">Créditos</th>
@@ -77,7 +77,8 @@
                                             v-if="curso.mostrar == 1 || (curso.mostrar==0 && mostrar_especiales)">
                                             <td>
                                                     <span v-if="curso.estoyMatriculado == 1"
-                                                          class="label label-success">Matriculado</span>
+                                                          class="label label-success">@{{ curso.curso }}</span>
+                                                    @{{ curso.curso }}
                                             </td>
                                             <td>@{{ curso.nombre }}</td>
                                             <td>@{{ curso.ciclito }}</td>
