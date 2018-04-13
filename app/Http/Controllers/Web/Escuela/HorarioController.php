@@ -31,7 +31,13 @@ class HorarioController extends Controller
             else {
                 abort(403, 'La matrícula no se encuentra habilitada. Los horarios no fueron validados por su DIRECCIÓN DE ESCUELA.');
             }
+
+            if($escuela->escuela_id != user()->Escuela){
+                abort(403, 'No puede realizar esta acción, los datos de su sesión quedaron rgistrados con fines de auditoría');
+            }
         }
+
+
         $ciclos = [];
         $semestre = Semestre::findOrFail($semestre);
 
