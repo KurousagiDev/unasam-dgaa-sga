@@ -29,7 +29,8 @@ class HorarioController extends Controller
         $escuelas = Escuela::all();
         $semestres = Semestre::orderBy('Semestre', 'Desc')->get();
         $ambientes = Ambiente::all();
-        return view('app.departamento.horario.index', compact('escuelas', 'departamento', 'semestres', 'ambientes'));
+        $docentes = $departamento->trabajadores;
+        return view('app.departamento.horario.index', compact('escuelas', 'departamento', 'semestres', 'ambientes', 'docentes'));
     }
 
     /**
