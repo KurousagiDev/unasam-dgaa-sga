@@ -77,10 +77,10 @@
                                             v-if="curso.mostrar == 1 || (curso.mostrar==0 && mostrar_especiales)">
                                             <td>
                                                     <span v-if="curso.estoyMatriculado == 1"
-                                                          class="label label-success">@{{ curso.curso }}</span>
-                                                    @{{ curso.curso }}
+                                                          class="label label-success">Matriculado</span>
+
                                             </td>
-                                            <td>@{{ curso.nombre }}</td>
+                                            <td><h5>@{{ curso.nombre }} <small>@{{ curso.curso }}</small></h5></td>
                                             <td>@{{ curso.ciclito }}</td>
                                             <td>@{{ curso.numerocreditos }}</td>
                                             <td>@{{ curso.tipocurso }}</td>
