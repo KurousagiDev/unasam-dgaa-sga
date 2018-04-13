@@ -42,7 +42,7 @@ class HorarioController extends Controller
         $semestre = Semestre::findOrFail($semestre);
 
         $curricula = $this->asignarVariable('curricula', $escuela->curricula(true)->firstOrFail()->Curricula, $request);
-        $ciclo = $request->get('ciclo');
+        $ciclo = $request->has('ciclo')?$request->get('ciclo'):'All';
         $ciclos_nombres = [$ciclo];
         if ($ciclo == 'All') {
             $ciclos_nombres = Ciclo::where('Ciclo', 'not like', 'E%')->pluck('Ciclo');
