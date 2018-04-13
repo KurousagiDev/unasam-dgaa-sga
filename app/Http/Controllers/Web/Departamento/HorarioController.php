@@ -3,6 +3,8 @@
 namespace App\Http\Controllers\Web\Departamento;
 
 use App\DepartamentoAcademico;
+use App\Escuela;
+use App\Models\Maestros\Ambiente;
 use App\Models\Maestros\Semestre;
 use App\Trabajador;
 use DB;
@@ -21,8 +23,13 @@ class HorarioController extends Controller
      *
      * @return \Illuminate\Http\Response
      */
-    public function index()
+    public function index($departamento)
     {
+        $departamento = DepartamentoAcademico::findOrFail($departamento);
+        $escuelas = Escuela::all();
+        $semestres = Semestre::orderBy('Semestre', 'Desc')->get();
+        $ambientes = Ambiente::all();
+        return view('app.departamento.horario.index', compact('escuelas', 'departamento', 'semestres'));
     }
 
     /**
@@ -55,7 +62,7 @@ class HorarioController extends Controller
      */
     public function show($departamento, $semestre, Request $request)
     {
-        if($request->has('con_carga')){
+        if ($request->has('con_carga')) {
             $departamento = DepartamentoAcademico::findOrFail($departamento);
             $sede = '01';
             $docentes = collect(DB::connection('sqlsrv')
@@ -98,8 +105,8 @@ class HorarioController extends Controller
         $docentes->map(function ($docente) use ($semestre) {
             $cabecera = DB::connection('sqlsrv')->select("spIT_CAReporteHorarioDocenteZetCabecera ?,?", array($docente->codigo, $semestre));
             $cuerpo = DB::connection('sqlsrv')->select("spIT_CAReporteHorarioDocenteZetNuevo ?,?", array($docente->codigo, $semestre));
-            $docente->cabecera =  $cabecera;
-            $docente->horarios =  $cuerpo;
+            $docente->cabecera = $cabecera;
+            $docente->horarios = $cuerpo;
             return $docente;
         });
 
