@@ -291,6 +291,9 @@ class MatriculaController extends Controller
         $ciclo_maximo = Semestre::select('Semestre')->where('Semestre', '>=', $semestreoriginalEstudiante)
             ->where('Semestre', 'NOT LIKE', '%-0')->where('Semestre', '<=', $semestre)->where('Activo', 1)->distinct()->count();
 
+        if ($ciclo_estudiante = 1) {
+            $ciclo_maximo_consecutivo = $ciclo_estudiante + 4;
+        } else
         if ($ciclo_estudiante <= 4) {
             $ciclo_maximo_consecutivo = $ciclo_estudiante + 3;
         } else {
