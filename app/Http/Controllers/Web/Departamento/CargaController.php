@@ -41,9 +41,7 @@ class CargaController extends Controller
     public function create($departamento, Request $request)
     {
 
-        if (!user()->administrador()) {
-               abort(403);
-        }
+
         $departamento = DepartamentoAcademico::findOrFail($departamento);
         $semestre = $this->inicializarSemestre($request);
 
