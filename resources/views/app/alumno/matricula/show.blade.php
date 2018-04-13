@@ -107,7 +107,7 @@
                         <td class="text-bold text-right">
                             S/. {{$alumno->tipo_matricula=='normal'?30:45}}
                             @if(user()->administrador())
-                                -- {{$alumno->tipo_matricula=='normal'?30:45)}}
+                                -- {{$alumno->tipo_matricula=='normal'?30:45}}
                             @endif</td>
                     </tr>
                     <tr>
@@ -117,7 +117,7 @@
                             S/. {{$cursos->sum('costo') +  ($alumno->tipo_matricula=='normal'?30:45)}}
                             .00
                             @if(user()->administrador())
-                                -- {{$cursos->sum('costo') +  ($alumno->tipo_matricula=='normal'?30:45))}}
+                                -- {{$cursos->sum('costo') +  ($alumno->tipo_matricula=='normal'?30:45)}}
                             @endif
                         </td>
                     </tr>
