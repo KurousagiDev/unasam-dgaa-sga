@@ -49,11 +49,7 @@ class MatriculaController extends Controller
     {
 
         if (guard() == 'alumno') {
-            if (!in_array($alumno->Escuela, ['10', '11', '05', '04', '25', '08', '16', '18', '19', '21', '24', '26', '27', '28', '29', '34'
-            ])
-            ) {
-                abort(403, 'Matrícula fuera de fecha');
-            }
+            abort(403, 'Matrícula fuera de fecha');
             if ($alumno->escuela->horario()) {
                 if (!$alumno->escuela->horario()->validado) {
                     abort(403, 'La matrícula no se encuentra habilitada. Los horarios no fueron validados por su DIRECCIÓN DE ESCUELA.');
