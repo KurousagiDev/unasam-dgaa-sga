@@ -83,8 +83,8 @@ class MatriculaController extends Controller
         if (user()->esConsultas()) {
             return back();
         }
-        if (!user()->administrador()) {
-            // return back();
+        if (guard()=='alumno') {
+             return back();
         }
 
         $semestre = $this->inicializarSemestre($request);
