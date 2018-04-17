@@ -120,6 +120,7 @@ class HorarioController extends Controller
 
 
         if (!user()->administrador() && !user()->esJefeLaboratorio()) {
+            if (!user()->escuelas->contains('id', '25')) {
             if ($ciclo < 10) {
                 if (user()->id != 69) {
                     if ($ciclo % 2 == 0 && $turno->Turno == 'M' && $seccion == '1') {
@@ -143,6 +144,7 @@ class HorarioController extends Controller
             if ($horas_por_dia + 1 > 6) {
                 $sin_errores = false;
                 $mensaje = 'No se pueden asignar más de 6 horas a un docente por día. Directiva 005 - 2017, 6.5 m)';
+            }
             }
         }
 
