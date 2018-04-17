@@ -27,12 +27,11 @@ class HorarioController extends Controller
                 if (!$escuela->horario()->validado) {
                     abort(403, 'La matrícula no se encuentra habilitada. Los horarios no fueron validados por su DIRECCIÓN DE ESCUELA.');
                 }
-            }
-            else {
+            } else {
                 abort(403, 'La matrícula no se encuentra habilitada. Los horarios no fueron validados por su DIRECCIÓN DE ESCUELA.');
             }
 
-            if($escuela->escuela_id != user()->Escuela){
+            if ($escuela->escuela_id != user()->Escuela) {
                 abort(403, 'No puede realizar esta acción, los datos de su sesión quedaron rgistrados con fines de auditoría');
             }
         }
@@ -42,7 +41,7 @@ class HorarioController extends Controller
         $semestre = Semestre::findOrFail($semestre);
 
         $curricula = $this->asignarVariable('curricula', $escuela->curricula(true)->firstOrFail()->Curricula, $request);
-        $ciclo = $request->has('ciclo')?$request->get('ciclo'):'All';
+        $ciclo = $request->has('ciclo') ? $request->get('ciclo') : 'All';
         $ciclos_nombres = [$ciclo];
         if ($ciclo == 'All') {
             $ciclos_nombres = Ciclo::where('Ciclo', 'not like', 'E%')->pluck('Ciclo');
@@ -118,19 +117,16 @@ class HorarioController extends Controller
         }
 
         if (!user()->administrador()) {
-            if ($escuela->horario()) {
-                if ($escuela->horario()->validado) {
-                    abort(403, 'Usted ya validó sus horarios');
+            if (!user()->escuelas->contains('id', '25')) {
+
+                if ($escuela->horario()) {
+                    if ($escuela->horario()->validado) {
+                        abort(403, 'Usted ya validó sus horarios');
+                    }
                 }
             }
         }
-        if (!user()->administrador()) {
-            if (!user()->escuelas->contains('id', '25')) {
-                return view('aviso', [
-                    'mensaje' => 'La programación de horarios estará habilitada a partir del día <strong>14 de setiembre</strong>'
-                ]);
-            }
-        }
+
 
         $sede = $this->inicializarSede($request);
         $semestre = Semestre::findOrFail($semestre);
