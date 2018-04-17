@@ -379,7 +379,7 @@ class MatriculaController extends Controller
             ->where('Rendimiento.Curricula', $rendimiento->Curricula)
             ->where('Rendimiento.Seccion', $rendimiento->Seccion)
             ->where('Rendimiento.Semestre', $rendimiento->Semestre)
-            ->where('CursoProgramado.tipo', '!=', 'H')->select('Rendimiento.Alumno')->distinct('Rendimiento.Alumno')->pluck('Alumno')->count();
+            ->select('Rendimiento.Alumno')->distinct('Rendimiento.Alumno')->pluck('Alumno')->count();
 
         if (!user()->administrador()) {
             if ($matriculados - 1 < (int)$minimo) {
