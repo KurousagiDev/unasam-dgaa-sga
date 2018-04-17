@@ -116,14 +116,7 @@ class HorarioController extends Controller
              }
             */
         }
-        /* if (!user()->administrador()) {
-             if (!user()->escuelas->contains('id', '25')) {
-                 return view('aviso', [
-                     'mensaje' => 'La programación de horarios estará habilitada a partir del día <strong>14 de setiembre</strong>'
-                 ]);
-             }
-         }
-        */
+
         if (!user()->administrador()) {
             if ($escuela->horario()) {
                 if ($escuela->horario()->validado) {
@@ -131,6 +124,14 @@ class HorarioController extends Controller
                 }
             }
         }
+        if (!user()->administrador()) {
+            if (!user()->escuelas->contains('id', '25')) {
+                return view('aviso', [
+                    'mensaje' => 'La programación de horarios estará habilitada a partir del día <strong>14 de setiembre</strong>'
+                ]);
+            }
+        }
+
         $sede = $this->inicializarSede($request);
         $semestre = Semestre::findOrFail($semestre);
 
