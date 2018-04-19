@@ -282,7 +282,7 @@
         <div class="row">
             <div class="col-md-4 pull-right">
 
-                Huaraz, 29 de Setiembre de 2017
+                Huaraz, 19 de abril de 2018
             </div>
         </div>
         <hr>
