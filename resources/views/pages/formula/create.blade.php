@@ -298,7 +298,7 @@
             el: '#app',
             data: {
                 cursos: [],
-                semestre: '',
+                semestre: '{{config('settings.semestre')}}',
                 curso: {},
                 variables: [
                     {
