@@ -123,12 +123,11 @@ class SilaboController extends Controller
         if (isset($curso->silabo->id)) {
             Silabo::find($curso->silabo->id)->delete();
         }
-        dd($curso);
         $silabo = [
             'semestre' => $semestre,
             'curso' => $curso->curso,
-            'seccion' => $curso->seccion,
-            'curricula' => $curso->curricula,
+            'seccion' => $curso->Seccion,
+            'curricula' => $curso->Curricula,
             'escuela_id' => $curso->escuela_id,
             'docente' => $curso->docente,
             'slug' => $nombre
