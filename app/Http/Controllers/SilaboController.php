@@ -50,6 +50,7 @@ class SilaboController extends Controller
 
                     $curso->datoscurso->Mascara = utf8_encode($curso->datoscurso->Mascara),
                     $curso->docente = $curso->Trabajador,
+                    $curso->seccion = $curso->Seccion,
                     $curso->silabo = Silabo::where([
                         'escuela_id' => $curso->Escuela,
                         'curricula' => $curso->Curricula,
