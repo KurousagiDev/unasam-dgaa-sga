@@ -61,7 +61,7 @@ class MatriculaController extends Controller
         ]);
 
         $criterio = $request->get('criterio');
-        $alumnos = $escuela->lista_alumnos()->select('id', 'Escuela', 'Curricula', 'alumno' )->where('id', 'like', $criterio)->get();
+        $alumnos = $escuela->lista_alumnos()->where('id', 'like', $criterio)->get();
 
         foreach ($alumnos as $alumno) {
             $alumno->cursos = $alumno->rendimientosSinCurricula($semestre)->get();
