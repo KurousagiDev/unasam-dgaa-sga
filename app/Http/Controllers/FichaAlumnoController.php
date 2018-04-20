@@ -85,8 +85,8 @@ class FichaAlumnoController extends Controller
 
 
         $semestreAnterior = DB::connection('sqlsrv')->select("SELECT DISTINCT TOP 1 Semestre
-FROM Rendimiento WHERE Semestre < ? AND Alumno = ? AND Curricula = ? AND Escuela = ? ORDER BY Semestre DESC",
-            [config('settings')->semestre, $alumno->id, $alumno->Curricula, $alumno->Escuela]);
+FROM Rendimiento WHERE Semestre < ?  AND Semestre NOT LIKE ? AND Alumno = ? AND Curricula = ? AND Escuela = ? ORDER BY Semestre DESC",
+            [config('settings')->semestre, '%-0', $alumno->id, $alumno->Curricula, $alumno->Escuela]);
 
         $semestreAnterior = isset($semestreAnterior[0]->Semestre) ? $semestreAnterior[0]->Semestre : config('settings')->semestre;
 
