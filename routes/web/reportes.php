@@ -20,5 +20,5 @@ Route::group(['middleware' => ['auth:admin']], function () {
 
 Route::group(['middleware' => ['auth:admin', 'permisos']], function () {
     Route::get('escuela/{escuela}/alumno', 'EscuelaAlumnoController@passwordIndex')->name('escuela.alumno.password.index');
-    Route::get('escuela/{escuela}/matricula/sinpago', 'EscuelaAlumnoController@matriculadosSinPago')->name('escuela.matricula.sinpago.index');
+    Route::get('escuela/{escuela}/matriculados/sinpago', 'EscuelaAlumnoController@matriculadosSinPago')->name('escuela.matricula.sinpago.index');
 });

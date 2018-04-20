@@ -44,8 +44,8 @@ Route::group(['middleware' => ['web', 'director_escuela', 'encuesta']], function
 
 
     Route::resource('escuela.generador', 'Web\Escuela\GeneradorHorariosController');
-    Route::resource('escuela.matriculados_general', 'Web\Escuela\MatriculadosGeneralController');
     Route::resource('escuela.matricula', 'Web\Escuela\MatriculaController');
+    //Route::resource('escuela.matriculados_general', 'Web\Escuela\MatriculadosGeneralController');
 
     Route::resource('user.escuela', 'Web\User\EscuelaController');
 
