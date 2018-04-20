@@ -59,7 +59,7 @@
         new Vue({
             el: '#app',
             data: {
-                criterio: '181-%',
+                criterio: '181.%',
                 semestre: '{{config('settings.semestre')}}'
             }
         });
