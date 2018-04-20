@@ -4,6 +4,7 @@
 
 <li class="list-header">Alumnos</li>
 @include('layout.sidebar._sidebar_item', ['id' => 'alumno_index', 'url' => route('alumno.index'), 'icon' => 'ti-search','text' => 'Búsqueda', 'is_title' => true])
+@include('layout.sidebar._sidebar_item', ['id' => 'matricula_index', 'url' => route('escuela.matricula.index', user()->escuelas()->first()), 'icon' => 'ti-search','text' => 'Ficha de matrícula en bloque', 'is_title' => true])
 <li>
     <a href="#">
         <i class="fa fa-file-pdf-o"></i>

@@ -83,8 +83,8 @@ class MatriculaController extends Controller
         if (user()->esConsultas()) {
             return back();
         }
-        if (guard()=='alumno') {
-             return back();
+        if (guard() == 'alumno') {
+            return back();
         }
 
         $semestre = $this->inicializarSemestre($request);
@@ -113,15 +113,19 @@ class MatriculaController extends Controller
 
         $valida_matricula->mensaje = utf8_encode($valida_matricula->mensaje);
         $valida_matricula->estado = $valida_matricula->estado == 1 ? true : false;
-        if (!$valida_matricula->estado) {
-            return response([
-                'message' => $valida_matricula->mensaje
-            ], 403);
+
+        if (!user()->administrador()) {
+            if (!$valida_matricula->estado) {
+                return response([
+                    'message' => $valida_matricula->mensaje
+                ], 403);
+            }
         }
+
         /*
          *Revisa si el alumno tiene cruces de horario
     */
-        $cruces = DB::connection('sqlsrv')->select("exec kw_cruce_horario ?,?,?,?,?,?,?", [
+            $cruces = DB::connection('sqlsrv')->select("exec kw_cruce_horario ?,?,?,?,?,?,?", [
             $alumno->getId(), $alumno->Escuela, $alumno->Curricula, $request->get('curso'),
             explode('-', $request->get('seccion'))[0] ?: '1', explode('-', $request->get('seccion'))[1] ?: '1',
             $semestre
@@ -177,7 +181,8 @@ class MatriculaController extends Controller
         ]);
 
         return response([
-            'rendimiento' => $rendimiento->Rendimiento
+            'rendimiento' => $rendimiento->Rendimiento,
+            'message' => $valida_matricula->mensaje
         ], 200);
     }
 
@@ -268,7 +273,7 @@ class MatriculaController extends Controller
             if ($curso->veces > 3) {
                 if (!$alumno->reconsiderado) {
                     $alumno->update([
-                  //      'Activo' => 0,
+                        //      'Activo' => 0,
                         'razon_desactivado' => '2017-2. Situación académica en proceso de normalización. (' . $curso->veces . ')',
                         'matricula_especial' => 1
                     ]);
@@ -294,11 +299,11 @@ class MatriculaController extends Controller
         if ($ciclo_estudiante == 1) {
             $ciclo_maximo_consecutivo = $ciclo_estudiante + 4;
         } else
-        if ($ciclo_estudiante <= 4) {
-            $ciclo_maximo_consecutivo = $ciclo_estudiante + 3;
-        } else {
-            $ciclo_maximo_consecutivo = $ciclo_estudiante + 2;
-        }
+            if ($ciclo_estudiante <= 4) {
+                $ciclo_maximo_consecutivo = $ciclo_estudiante + 3;
+            } else {
+                $ciclo_maximo_consecutivo = $ciclo_estudiante + 2;
+            }
         return $ciclo_maximo < $ciclo_maximo_consecutivo ? $ciclo_maximo : $ciclo_maximo_consecutivo;
     }
 
@@ -308,7 +313,7 @@ class MatriculaController extends Controller
             $alumno->alumno, $alumno->Escuela, $alumno->Curricula, $semestre
         ]))->first();
 
-        $creditos_posibles = 11;
+        $creditos_posibles = 16;
         $condicion = 'Irregular';
         if ($promedios->creditosmatriculados == $promedios->creditosaprobados) {
             $condicion = 'Regular';

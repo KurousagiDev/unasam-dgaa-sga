@@ -6,7 +6,7 @@
 {{--Contenido--}}
 @section('content')
     <div class="row" id="app">
-        <div class="col-md-8">
+        <div class="col-md-8"  v-show="justificacion.length > 10">
             <div class="row">
                 <div class="panel panel-bordered-primary">
                     <div class="panel-heading">
@@ -80,7 +80,11 @@
                                                           class="label label-success">Matriculado</span>
 
                                             </td>
-                                            <td><h5 class="mar-no">@{{ curso.nombre }} <small>@{{ curso.curso }}</small></h5></td>
+                                            <td>
+                                                <h5 class="mar-no">@{{ curso.nombre }}
+                                                    <small>@{{ curso.curso }}</small>
+                                                </h5>
+                                            </td>
                                             <td>@{{ curso.ciclito }}</td>
                                             <td>@{{ curso.numerocreditos }}</td>
                                             <td>@{{ curso.tipocurso }}</td>
@@ -162,12 +166,33 @@
                 </div>
             </div>
         </div>
+        <div class="col-md-8" v-else>
+
+        </div>
         <div class="col-md-4">
             <div class="panel panel-bordered-primary">
                 <div class="panel-heading">
                     <h3 class="panel-title">Controles</h3>
                 </div>
                 <div class="panel-body">
+                    <div class="row">
+                        <div class="form-group">
+                            <label class="control-label">Justificación para matrícula a 16 créditos: </label>
+                        <textarea name="justificacion" v-model="justificacion" class="form-control" id="" cols="30"
+                                  rows="10"></textarea>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-12 text-center">
+                            <div class="form-group">
+                                <button class="btn btn-bordered-primary btn-hover-primary btn-rounded">
+                                    <i class="fa fa-save"></i> Guardar
+                                </button>
+                            </div>
+                        </div>
+
+                    </div>
+                    <hr>
                     @if (guard()=='admin')
                         <div class="row text-center">
                             <button class="btn btn-rounded btn-bordered-mint btn-hover-mint hidden-print"
@@ -302,6 +327,7 @@
                 creditos_maximos: 11,
                 mostrar_especiales: false,
                 ciclo_maximo: 1,
+                justificacion: '',
                 promedios: {
                     promediogeneral: 0,
                     creditosaprobados: 0,
@@ -346,9 +372,9 @@
                         swal('Error', 'No puede matricularse a mas de ' + this.promedios.creditos_posibles + ' créditos', 'error');
                         return;
                     }
-                    @endif
+                            @endif
 
-                    var ruta = $("#ruta_api_matricula_store");
+                            var ruta = $("#ruta_api_matricula_store");
 
                     this.$http.post(ruta.val(), {
                         curso: curso.curso,
