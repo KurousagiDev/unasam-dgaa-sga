@@ -343,16 +343,23 @@ class CargaController extends Controller
             $curso->pre_matriculados = (int)$curso->pre_matriculados;
             $curso->ingresantes = (int)$curso->ingresantes;
             $curso->pre_matriculados_con_pago = (int)$curso->pre_matriculados_con_pago;
+
             $curso->secciones = CursoProgramado::where('Semestre', $semestre)->where('Curso', $curso->Curso)
                 ->where('Escuela', $curso->Escuela)->where('Curricula', $curso->Curricula)
                 ->get();
             $curso->secciones->transform(function ($seccion) use ($curso, $semestre) {
+                if(user()->administrador()){
+                    $seccion->modificable = true;
+                }
                 $grupos = CursoProgramadoGrupo::where('Semestre', $semestre)->where('Curso', $curso->Curso)
                     ->where('Escuela', $curso->Escuela)->where('Curricula', $curso->Curricula)
                     ->where('Seccion', $seccion->Seccion)
                     ->get();
                 $grupos->transform(function ($grupo) {
                     $trabajador = Trabajador::find($grupo->Trabajador);
+                    if(user()->administrador()){
+                        $grupo->modificable = true;
+                    }
                     $grupo->Nombredocente = $trabajador ? utf8_encode($trabajador->NombreCompleto) : '---';
                     return $grupo;
                 });
