@@ -22,7 +22,7 @@ class EncuestaDocenteController extends Controller
              * Arqueo, Medicas y Derecho
              */
             $colegios = Colegio::where('activo', 1)->orderBy('ColegioProcedencia', 'Desc')->get();
-            return view('pages.encuesta_alumno', compact($colegios));
+            return view('pages.encuesta_alumno', compact('colegios'));
         }
         if (guard() == 'admin') {
             return view('pages.encuesta_admin');
