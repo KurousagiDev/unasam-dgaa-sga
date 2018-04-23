@@ -479,7 +479,7 @@
                         swal('Completado', response.data.msg, 'success');
                     }).catch(function (response) {
                         $("#modal_modificar_seccion").niftyOverlay('hide');
-                        swal('Error', 'No se pudo eliminar, el curso tiene horarios asignados', 'error');
+                        swal('Error', response.data.mensaje, 'error');
                     });
                 }, eliminarGrupo: function (grupo) {
 
@@ -493,7 +493,7 @@
                         swal('Completado', response.data.msg, 'success');
                     }).catch(function (response) {
                         $("#modal_modificar_grupo").niftyOverlay('hide');
-                        swal('Error', 'No se pudo eliminar, el curso tiene horarios asignados', 'error');
+                        swal('Error', response.data.mensaje, 'error');
                     });
                 },
                 agregarGrupo: function (seccion, curso) {
