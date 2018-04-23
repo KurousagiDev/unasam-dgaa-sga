@@ -33,14 +33,16 @@
                     <form action="{{route('encuesta.store')}}" method="POST">
                         {{csrf_field()}}
                         <div class="row">
-                            <div class="form-group">
-                                <label for="ColegioProcedencia" class="control-label">Colegio de procedencia: </label>
-                                <select name="ColegioProcedencia" id="ColegioProcedencia" class="form-control">
-                                    @foreach($colegios as $colegio)
-                                        <option value="{{$colegio->ColegioProcedencia}}"
-                                                {{$colegio->ColegioProcedencia == user()->ColegioProcedencia?'selected':''}}>{{utf8_encode($colegio->Descripcion)}}</option>
-                                    @endforeach
-                                </select>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="ColegioProcedencia" class="control-label">Colegio de procedencia: </label>
+                                    <select name="ColegioProcedencia" id="ColegioProcedencia" class="form-control">
+                                        @foreach($colegios as $colegio)
+                                            <option value="{{$colegio->ColegioProcedencia}}"
+                                                    {{$colegio->ColegioProcedencia == user()->ColegioProcedencia?'selected':''}}>{{utf8_encode($colegio->Descripcion)}}</option>
+                                        @endforeach
+                                    </select>
+                                </div>
                             </div>
                         </div>
                         <hr>
