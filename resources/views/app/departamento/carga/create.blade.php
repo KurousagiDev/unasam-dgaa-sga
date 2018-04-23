@@ -144,11 +144,13 @@
                                             </td>
                                             <td v-if="index3 == 0"
                                                 :rowspan="seccion.grupos?seccion.grupos.length:1">
-                                                <a href="#"
+                                                <a href="#" v-if="seccion.modificable"
                                                    @click.prevent="modificarSeccion(seccion, curso.secciones, curso)">(@{{ seccion.Seccion }}
                                                     )
                                                     - @{{ seccion.nombre_docente }} - (@{{ seccion.Matriculado }}) -
                                                     [@{{ seccion.tipo }}]</a>
+                                                <span  v-if="!seccion.modificable">(@{{ seccion.Seccion }} ) - @{{ seccion.nombre_docente }} - (@{{ seccion.Matriculado }}
+                                                    ) - [@{{ seccion.tipo }} ]</span>
                                             </td>
                                             <td>
                                                 <button class="btn btn-info btn-block btn-xs"
@@ -158,10 +160,11 @@
                                                 </button>
                                             </td>
                                             <td>
-                                                <a href="#"
+                                                <a href="#" v-if="grupo.modificable"
                                                    @click.prevent="modificarGrupo(grupo, seccion.grupos)">
                                                     (@{{ grupo.Grupo }}) - @{{ grupo.Nombredocente }}
                                                 </a>
+                                                <span  v-if="!grupo.modificable">(@{{ grupo.Grupo }}) - @{{ grupo.Nombredocente }}</span>
                                             </td>
                                             <td v-if="index3 == 0"
                                                 :rowspan="seccion.grupos?seccion.grupos.length:1">
@@ -214,11 +217,15 @@
                                                 </button>
                                             </td>
                                             <td>
-                                                <a href="#"
+                                                <a href="#" v-if="seccion.modificable"
                                                    @click.prevent="modificarSeccion(seccion, curso.secciones, curso)">(@{{ seccion.Seccion }}
                                                     )
                                                     - @{{ seccion.nombre_docente }} - (@{{ seccion.Matriculado }}) -
                                                     [@{{ seccion.tipo }}]</a>
+                                                <span v-if="!seccion.modificable">(@{{ seccion.Seccion }}
+                                                    )
+                                                    - @{{ seccion.nombre_docente }} - (@{{ seccion.Matriculado }}) -
+                                                    [@{{ seccion.tipo }}]</span>
                                             </td>
                                             <td>
                                                 <button class="btn btn-info btn-block btn-xs"
