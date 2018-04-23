@@ -34,8 +34,11 @@ class HomeController extends Controller
     public function index()
     {
         if (guard() == 'alumno') {
-            if (Matricula::where('alumno_id', user()->id)->get()->isEmpty()) {
+            //  if (Matricula::where('alumno_id', user()->id)->get()->isEmpty()) {
             //    return redirect(route('alumno.verificacion.create', user()->id));
+            //   }
+            if (Encuesta::where('user', user()->getId())->get()->isEmpty()) {
+                return redirect(route('encuesta.index'));
             }
             return redirect(route('alumno.show', user()));
         }
@@ -45,10 +48,10 @@ class HomeController extends Controller
                 return redirect(route('evaluaciones.progreso.create', ['evaluacion' => '1']));
             }
             */
-          //  if (Encuesta::where('user', user()->getId())->get()->isEmpty()) {
+            //  if (Encuesta::where('user', user()->getId())->get()->isEmpty()) {
 
-                return redirect(route('trabajador.show', user()));
-          //  }
+            return redirect(route('trabajador.show', user()));
+            //  }
         }
 
         if (guard() == 'admin') {

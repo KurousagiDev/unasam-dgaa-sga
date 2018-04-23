@@ -15,7 +15,8 @@ class CursoProgramado extends Model
     protected $casts = [
         'escuela' => 'integer',
         'revisado' => 'boolean',
-        'completado' => 'boolean'
+        'completado' => 'boolean',
+        'modificable' => 'boolean'
     ];
     /*
         protected $visible = [

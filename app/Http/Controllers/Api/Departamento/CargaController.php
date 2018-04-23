@@ -80,7 +80,7 @@ class CargaController extends Controller
     public function store(Request $request)
     {
         if (!user()->administrador()) {
-            abort(403);
+            //     abort(403);
         }
 
         $this->validate($request, [
@@ -155,12 +155,21 @@ class CargaController extends Controller
     public function update($departamento, $id, Request $request)
     {
         if (!user()->administrador()) {
-            abort(403);
+            //   abort(403);
         }
 
         if ($request->get('tipo') == 'T') {
 
             $curso = CursoProgramado::findOrFail($id);
+
+            if (!user()->administrador()) {
+                if (!$curso->modificable) {
+                    return response([
+                        'mensaje' => 'No puede eliminar o modificar la carga ya programada'
+                    ], 403);
+                }
+            }
+
             $datos = $request->get('seccion');
 
             $cruzeHorario = DB::connection('sqlsrv')->selectOne("SELECT COUNT(c.Semestre) AS cantidad FROM cargalectivazet c WHERE c.sede=? AND c.escuela=? AND c.curricula=?
@@ -206,6 +215,15 @@ class CargaController extends Controller
         }
         if ($request->get('tipo') == 'P') {
             $curso = CursoProgramadoGrupo::findOrFail($id);
+
+            if (!user()->administrador()) {
+                if (!$curso->modificable) {
+                    return response([
+                        'mensaje' => 'No puede eliminar o modificar la carga ya programada'
+                    ], 403);
+                }
+            }
+
             $datos = $request->get('grupo');
 
             $cruzeHorario = DB::connection('sqlsrv')->selectOne("SELECT COUNT(c.Semestre) AS cantidad FROM cargalectivazet c WHERE c.sede=? AND c.escuela=? AND c.curricula=?
@@ -249,18 +267,26 @@ class CargaController extends Controller
      */
     public function destroy($departamento, $id, Request $request)
     {
-        if (!user()->administrador()) {
-            abort(403);
-        }
+
 
         if ($request->get('tipo') == 'T') {
+
             $curso = CursoProgramado::findOrFail($id);
-                 Rendimiento::where('Curso', $curso->Curso)->where('Escuela', $curso->Escuela)->where('Curricula', $curso->Curricula)
-                     ->where('Seccion', $curso->Seccion)->where('Semestre', $curso->Semestre)->where('Sede', '01')->delete();
 
-                 CargaLectiva::where('Curso', $curso->Curso)->where('Escuela', $curso->Escuela)->where('Curricula', $curso->Curricula)
-                     ->where('Seccion', $curso->Seccion)->where('Semestre', $curso->Semestre)->delete();
+            if (!user()->administrador()) {
+                if (!$curso->modificable) {
+                    return response([
+                        'mensaje' => 'No puede eliminar o modificar la carga ya programada'
+                    ], 403);
+                }
+            }
 
+        /*    Rendimiento::where('Curso', $curso->Curso)->where('Escuela', $curso->Escuela)->where('Curricula', $curso->Curricula)
+                ->where('Seccion', $curso->Seccion)->where('Semestre', $curso->Semestre)->where('Sede', '01')->delete();
+
+            CargaLectiva::where('Curso', $curso->Curso)->where('Escuela', $curso->Escuela)->where('Curricula', $curso->Curricula)
+                ->where('Seccion', $curso->Seccion)->where('Semestre', $curso->Semestre)->delete();
+            */
             $grupos = CursoProgramadoGrupo::where('Semestre', $curso->Semestre)->where('Curso', $curso->Curso)
                 ->where('Escuela', $curso->Escuela)->where('Curricula', $curso->Curricula)
                 ->where('Seccion', $curso->Seccion)
@@ -272,6 +298,15 @@ class CargaController extends Controller
         }
         if ($request->get('tipo') == 'P') {
             $curso = CursoProgramadoGrupo::findOrFail($id);
+
+            if (!user()->administrador()) {
+                if (!$curso->modificable) {
+                    return response([
+                        'mensaje' => 'No puede eliminar o modificar la carga ya programada'
+                    ], 403);
+                }
+            }
+
             /*    Rendimiento::where('Curso', $curso->Curso)->where('Escuela', $curso->Escuela)->where('Curricula', $curso->Curricula)
                   ->where('Seccion', $curso->Seccion)->where('Grupo', $curso->Grupo)->where('Semestre', $curso->Semestre)->where('Sede', '01')->delete();
 

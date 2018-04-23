@@ -171,8 +171,6 @@ class AlumnoController extends Controller
                 'Email' => 'required|email',
                 'Telefono' => 'required|digits:9'
             ]);
-
-
             $datos['Direccion'] = utf8_decode($datos['Direccion']);
         }
 
