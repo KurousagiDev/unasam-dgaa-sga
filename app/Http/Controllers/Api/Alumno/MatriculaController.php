@@ -313,7 +313,7 @@ class MatriculaController extends Controller
             $alumno->alumno, $alumno->Escuela, $alumno->Curricula, $semestre
         ]))->first();
 
-        $creditos_posibles = 16;
+        $creditos_posibles = 11;
         $condicion = 'Irregular';
         if ($promedios->creditosmatriculados == $promedios->creditosaprobados) {
             $condicion = 'Regular';

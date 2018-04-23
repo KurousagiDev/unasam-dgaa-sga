@@ -166,9 +166,6 @@
                 </div>
             </div>
         </div>
-        <div class="col-md-8" v-else>
-
-        </div>
         <div class="col-md-4">
             <div class="panel panel-bordered-primary">
                 <div class="panel-heading">
