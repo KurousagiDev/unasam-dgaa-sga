@@ -399,14 +399,14 @@ class CargaController extends Controller
         $datos_seccion = [
             'Sede' => $sede, 'Escuela' => $curso->Escuela, 'Curricula' => $curso->Curricula, 'Seccion' => $seccion->Seccion,
             'Semestre' => $semestre, 'Trabajador' => $seccion->Trabajador ? $seccion->Trabajador : null, 'TrabajadorTeoria' => $seccion->TrabajadorTeoria ? $seccion->TrabajadorTeoria : null,
-            'Nombredocente' => $docente, 'tipo' => 'N', 'Capacidad' => $seccion->Capacidad, 'Curso' => $curso->Curso
+            'Nombredocente' => $docente, 'tipo' => 'N', 'Capacidad' => $seccion->Capacidad, 'Curso' => $curso->Curso, 'modificable' => 1
         ];
 
         $seccion_creada = CursoProgramado::create($datos_seccion);
         $datos_grupo = [
             'Sede' => $seccion_creada->Sede, 'Escuela' => $seccion_creada->Escuela, 'Curricula' => $seccion_creada->Curricula,
             'Seccion' => $seccion_creada->Seccion, 'Semestre' => $seccion_creada->Semestre, 'Trabajador' => $seccion_creada->TrabajadorTeoria,
-            'Capacidad' => $seccion->Capacidad, 'Curso' => $seccion_creada->Curso, 'Grupo' => '1'
+            'Capacidad' => $seccion->Capacidad, 'Curso' => $seccion_creada->Curso, 'Grupo' => '1', 'modificable' => 1
         ];
 
         $grupo = CursoProgramadoGrupo::create($datos_grupo);
@@ -426,7 +426,7 @@ class CargaController extends Controller
         $datos_grupo = [
             'Sede' => $sede, 'Escuela' => $curso->Escuela, 'Curricula' => $curso->Curricula, 'Seccion' => $seccion->Seccion,
             'Semestre' => $semestre, 'Trabajador' => $seccion->Trabajador ? $seccion->Trabajador : null, 'Grupo' => $seccion->Grupo,
-            'Capacidad' => $seccion->Capacidad, 'Curso' => $curso->Curso
+            'Capacidad' => $seccion->Capacidad, 'Curso' => $curso->Curso, 'modificable' => 1
         ];
 
         $grupo = CursoProgramadoGrupo::create($datos_grupo);
