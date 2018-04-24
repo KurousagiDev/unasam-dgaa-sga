@@ -381,7 +381,7 @@
                             <ul class="list-group">
                                 <li class="list-group-item" track-by="$index"
                                     v-for="autoridad in actividad.autoridades">
-                                    <span @click.prevent="removeItem(actividad.autoridad, actividad.autoridades)"
+                                    <span @click.prevent="removeItem(autoridad, actividad.autoridades)"
                                           class="badge badge-danger">X</span>
                                     @{{ autoridad }}
                                 </li>
@@ -469,7 +469,7 @@
                             <ul class="list-group">
                                 <li class="list-group-item" track-by="$index"
                                     v-for="comision in actividad.comisiones_transitorias">
-                                    <span @click.prevent="removeItem(actividad.comision, actividad.comisiones_transitorias)"
+                                    <span @click.prevent="removeItem(comision, actividad.comisiones_transitorias)"
                                           class="badge badge-danger">X</span>
                                     @{{ comision }}
                                 </li>
@@ -514,7 +514,7 @@
                             <ul class="list-group">
                                 <li class="list-group-item" track-by="$index"
                                     v-for="produccion in actividad.producciones">
-                                    <span @click.prevent="removeItem(actividad.produccion, actividad.producciones)"
+                                    <span @click.prevent="removeItem(produccion, actividad.producciones)"
                                           class="badge badge-danger">X</span>
                                     @{{ produccion }}
                                 </li>
