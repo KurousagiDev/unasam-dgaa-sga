@@ -96,9 +96,9 @@ class HorarioController extends Controller
 
         if (!user()->administrador()) {
             if (!user()->escuelas->contains('id', '25')) {
-                if($escuela->horario()){
-                    if($escuela->horario()->validado){
-                        abort(403, 'Usted ya validó sus horarios');
+                if ($escuela->horario()) {
+                    if ($escuela->horario()->validado) {
+                       // abort(403, 'Usted ya validó sus horarios');
                     }
                 }
             }
@@ -121,30 +121,30 @@ class HorarioController extends Controller
 
         if (!user()->administrador() && !user()->esJefeLaboratorio()) {
             if (!user()->escuelas->contains('id', '25')) {
-            if ($ciclo < 10) {
-                if (user()->id != 69) {
-                    if ($ciclo % 2 == 0 && $turno->Turno == 'M' && $seccion == '1') {
-                        $sin_errores = false;
-                        $mensaje = 'No se pueden asignar horas a un curso par en el turno de mañana';
+                if ($ciclo < 10) {
+                    if (user()->id != 69) {
+                        if ($ciclo % 2 == 0 && $turno->Turno == 'M' && $seccion == '1') {
+                            $sin_errores = false;
+                            $mensaje = 'No se pueden asignar horas a un curso par en el turno de mañana';
+                        }
+                        if ($ciclo % 2 != 0 && $turno->Turno == 'T' && $seccion == '1') {
+                            $sin_errores = false;
+                            $mensaje = 'No se pueden asignar horas a un curso impar en el turno de tarde';
+                        }
                     }
-                    if ($ciclo % 2 != 0 && $turno->Turno == 'T' && $seccion == '1') {
-                        $sin_errores = false;
-                        $mensaje = 'No se pueden asignar horas a un curso impar en el turno de tarde';
-                    }
-                }
 
-            }
-            $horas_por_dia = CargaLectiva::join('Horario', 'CargaLectivaZet.Horario', '=', 'Horario.Horario')
-                ->where('CargaLectivaZet.Semestre', $curso->semestre)->where('CargaLectivaZet.Trabajador', $curso->docente_id)
-                ->where('Horario.Dia', $turno->Dia)
-                ->select('CargaLectivaZet.Horario')
-                ->distinct('CargaLectivaZet.Horario')
-                ->get()
-                ->count();
-            if ($horas_por_dia + 1 > 6) {
-                $sin_errores = false;
-                $mensaje = 'No se pueden asignar más de 6 horas a un docente por día. Directiva 005 - 2017, 6.5 m)';
-            }
+                }
+                $horas_por_dia = CargaLectiva::join('Horario', 'CargaLectivaZet.Horario', '=', 'Horario.Horario')
+                    ->where('CargaLectivaZet.Semestre', $curso->semestre)->where('CargaLectivaZet.Trabajador', $curso->docente_id)
+                    ->where('Horario.Dia', $turno->Dia)
+                    ->select('CargaLectivaZet.Horario')
+                    ->distinct('CargaLectivaZet.Horario')
+                    ->get()
+                    ->count();
+                if ($horas_por_dia + 1 > 6) {
+                    $sin_errores = false;
+                    $mensaje = 'No se pueden asignar más de 6 horas a un docente por día. Directiva 005 - 2017, 6.5 m)';
+                }
             }
         }
 
@@ -257,7 +257,6 @@ class HorarioController extends Controller
         if (!user()->administrador()) {
 
         }
-
         $sede = $this->inicializarSede($request);
         $curso = (object)$request->get('seccion');
         $ambiente = $request->get('ambiente');

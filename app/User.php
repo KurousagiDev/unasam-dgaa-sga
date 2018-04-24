@@ -2,7 +2,7 @@
 
 namespace App;
 
-use App\Models\Maestros\Ambiente;
+use App\Models\Audit\Horario;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 
 class User extends Authenticatable
@@ -260,6 +260,16 @@ class User extends Authenticatable
     public function getFacultad()
     {
         return '--';
+    }
+
+    /**
+     * Auditorías
+     *
+     * @return \Illuminate\Database\Eloquent\Relations\MorphMany
+     */
+    public function auditoria_horarios()
+    {
+        return $this->morphMany(Horario::class, 'usuario');
     }
 
 }

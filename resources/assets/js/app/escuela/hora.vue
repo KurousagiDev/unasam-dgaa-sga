@@ -1,7 +1,9 @@
 <template>
     <div v-if="indice == 0" class="btn-group">
-        <button class="btn btn-primary btn-xs btn-icon mar-5-all btn-icon fa fa-plus"
+        <button class="btn btn-primary btn-xs btn-icon mar-5-all btn-icon fa fa-plus" data-trigger="hover"
+                data-toggle="popover" :data-content="texto_cruces" data-html="true"
                 v-if="!estaOcupado() && !cargando" @click="agregarHorario()">
+            {{horario.alumnos}}
         </button>
 
         <button class="add-tooltip btn btn-danger btn-xs btn-labeled fa fa-remove alineado-medio btn-hover-danger"
@@ -41,6 +43,9 @@
 <script>
     export default{
         ready: function () {
+            Vue.nextTick(function () {
+                $('[data-toggle="popover"]').popover();
+            });
         },
         data: function () {
             return {
@@ -123,6 +128,12 @@
                     this.cargando = false;
                     this.notify('danger', response.data.mensaje);
                 });
+            }
+        },
+        computed: {
+            texto_cruces: function () {
+                var texto = this.horario.alumnos ? (this.horario.alumnos + ' alumnos tiene(n) cruces de horario en esta hora') : 'Sin cruces de horarios con los alumnos';
+                return '<span class="label label-info">' + texto + '</span>';
             }
         }
     }
