@@ -425,7 +425,7 @@
                             <ul class="list-group">
                                 <li class="list-group-item" track-by="$index"
                                     v-for="comision in actividad.comisiones_permanentes">
-                                    <span @click.prevent="removeItem(actividad.comision, actividad.comisiones_permanentes)"
+                                    <span @click.prevent="removeItem(comision, actividad.comisiones_permanentes)"
                                           class="badge badge-danger">X</span>
                                     @{{ comision }}
                                 </li>
