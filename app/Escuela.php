@@ -130,6 +130,7 @@ class Escuela extends Model
     {
         return $this->hasMany(CursoProgramado::class, 'Escuela', 'escuela_id');
     }
+
     /*
      * Retorna los cursos programados (Practica) en la secuela
      */
@@ -160,6 +161,7 @@ class Escuela extends Model
         }
         $rendimientos = Rendimiento::where('Escuela', $this->escuela_id)
             ->where('Semestre', $semestre)
+            ->where('TipoAprobado', 'M')
             ->select(DB::raw('COUNT(DISTINCT Alumno) as numero'))->distinct()->first()->numero;
         // $alumnos = Alumno::whereIn('Alumno', $rendimientos->pluck('Alumno')->toArray())->get();
 
