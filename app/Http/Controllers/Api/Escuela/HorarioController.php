@@ -287,17 +287,12 @@ class HorarioController extends Controller
         $cargas_no_modificables = CargaLectiva::whereIn('CargaLectiva', collect($cargas)->flatten()->toArray())->whereIn('Escuela', $escuelas_usuario)
             ->where('modificable', 0)->count();
 
-        $cargas = CargaLectiva::whereIn('CargaLectiva', collect($cargas)->flatten()->toArray())->whereIn('Escuela', $escuelas_usuario)
-            ->where('modificable', 1)
-            ->count();
 
-
-        if (user()->administrador()){
-            CargaLectiva::whereIn('CargaLectiva', collect($cargas)->flatten()->toArray())->whereIn('Escuela', $escuelas_usuario)
+        if (user()->administrador()) {
+            $cargas = CargaLectiva::whereIn('CargaLectiva', collect($cargas)->flatten()->toArray())->whereIn('Escuela', $escuelas_usuario)
                 ->delete();
-        }
-        else {
-            CargaLectiva::whereIn('CargaLectiva', collect($cargas)->flatten()->toArray())->whereIn('Escuela', $escuelas_usuario)
+        } else {
+            $cargas = CargaLectiva::whereIn('CargaLectiva', collect($cargas)->flatten()->toArray())->whereIn('Escuela', $escuelas_usuario)
                 ->where('modificable', 1)
                 ->delete();
         }
