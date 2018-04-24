@@ -98,6 +98,7 @@
                     this.horario = response.data.horario;
                     this.$dispatch('updateHoras');
                     this.notify('info', '', response.data.mensaje);
+                    $(".popover").remove();
                     Vue.nextTick(function () {
                         $('[data-toggle="popover"]').popover();
                     });
