@@ -98,7 +98,7 @@ class HorarioController extends Controller
             if (!user()->escuelas->contains('id', '25')) {
                 if ($escuela->horario()) {
                     if ($escuela->horario()->validado) {
-                       // abort(403, 'Usted ya validó sus horarios');
+                        // abort(403, 'Usted ya validó sus horarios');
                     }
                 }
             }
@@ -282,21 +282,30 @@ class HorarioController extends Controller
                     $carga_lectiva->delete();}
                 }
         */
+
+
+        $cargas_no_modificables = CargaLectiva::whereIn('CargaLectiva', collect($cargas)->flatten()->toArray())->whereIn('Escuela', $escuelas_usuario)
+            ->where('modificable', 0)->count();
+
         $cargas = CargaLectiva::whereIn('CargaLectiva', collect($cargas)->flatten()->toArray())->whereIn('Escuela', $escuelas_usuario)
             ->where('modificable', 1)
             ->count();
 
 
+        if (user()->administrador()){
+            CargaLectiva::whereIn('CargaLectiva', collect($cargas)->flatten()->toArray())->whereIn('Escuela', $escuelas_usuario)
+                ->delete();
+        }
+        else {
+            CargaLectiva::whereIn('CargaLectiva', collect($cargas)->flatten()->toArray())->whereIn('Escuela', $escuelas_usuario)
+                ->where('modificable', 1)
+                ->delete();
+        }
 
-        CargaLectiva::whereIn('CargaLectiva', collect($cargas)->flatten()->toArray())->whereIn('Escuela', $escuelas_usuario)
-            ->where('modificable', 1)
-            ->delete();
-        $mensaje = 'Eliminado correctamente';
+        $mensaje = 'Se eliminaron ' . $cargas . ' horarios. ' . $cargas_no_modificables . ' eran no modificables';
         $horarios_finales = $this->prepararHorarios($sede, $curso, $ambiente);
         $horario = $horarios_finales->where('hora', $horario->hora)->first();
-        if($cargas==0){
-            $mensaje = 'Los horarios que intentó modificar NO SON MODIFICABLES';
-        }
+
         return response(compact('mensaje', 'resultado', 'horario'), 200);
     }
 
