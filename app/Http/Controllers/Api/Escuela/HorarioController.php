@@ -282,14 +282,21 @@ class HorarioController extends Controller
                     $carga_lectiva->delete();}
                 }
         */
+        $cargas = CargaLectiva::whereIn('CargaLectiva', collect($cargas)->flatten()->toArray())->whereIn('Escuela', $escuelas_usuario)
+            ->where('modificable', 1)
+            ->count();
+
+
+
         CargaLectiva::whereIn('CargaLectiva', collect($cargas)->flatten()->toArray())->whereIn('Escuela', $escuelas_usuario)
             ->where('modificable', 1)
             ->delete();
-
-
+        $mensaje = 'Eliminado correctamente';
         $horarios_finales = $this->prepararHorarios($sede, $curso, $ambiente);
         $horario = $horarios_finales->where('hora', $horario->hora)->first();
-        $mensaje = 'Eliminado correctamente';
+        if($cargas==0){
+            $mensaje = 'Los horarios que intentó modificar NO SON MODIFICABLES';
+        }
         return response(compact('mensaje', 'resultado', 'horario'), 200);
     }
 
