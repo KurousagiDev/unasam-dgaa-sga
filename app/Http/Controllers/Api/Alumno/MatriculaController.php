@@ -69,7 +69,9 @@ class MatriculaController extends Controller
 
         if ($promedios->condicion == 'Regular') {
             $cursos->map(function ($curso) {
-                $curso->mostrar = $curso->ciclo == 4 ? '1' : '0';
+                if ($curso->mostrar == 1) {
+                    $curso->mostrar = $curso->ciclo == 4 ? '1' : '0';
+                }
                 return $curso;
             });
         }
