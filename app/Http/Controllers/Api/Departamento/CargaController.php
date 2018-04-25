@@ -306,13 +306,12 @@ class CargaController extends Controller
                     ], 403);
                 }
             }
-
-            /*    Rendimiento::where('Curso', $curso->Curso)->where('Escuela', $curso->Escuela)->where('Curricula', $curso->Curricula)
+                Rendimiento::where('Curso', $curso->Curso)->where('Escuela', $curso->Escuela)->where('Curricula', $curso->Curricula)
                   ->where('Seccion', $curso->Seccion)->where('Grupo', $curso->Grupo)->where('Semestre', $curso->Semestre)->where('Sede', '01')->delete();
 
               CargaLectiva::where('Curso', $curso->Curso)->where('Escuela', $curso->Escuela)->where('Curricula', $curso->Curricula)
                   ->where('Seccion', $curso->Seccion)->where('Grupo', $curso->Grupo)->where('Semestre', $curso->Semestre)->delete();
-            */
+
             $curso->delete();
             return response([
                 'msg' => 'El grupo fue eliminado'
