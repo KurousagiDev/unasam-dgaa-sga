@@ -36,7 +36,7 @@
                         <div class="row">
                             <h4>
                                 Aviso: Cualquier matrícula con <b>CRUCE DE HORARIOS u OTRA INCONSISTENCIA</b> será
-                                eliminada automaticamente.
+                                eliminada automáticamente.
                             </h4>
                         </div>
                         <hr>

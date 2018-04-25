@@ -210,26 +210,18 @@ class MatriculaController extends Controller
      */
     public function destroy(Alumno $alumno, $id)
     {
-        if (guard() == 'alumno') {
-            if (!in_array($alumno->Escuela, ['10', '11', '05', '04', '25', '08', '16', '18', '19', '21', '24', '26', '27', '28', '29', '34'
-            ])
-            ) {
-                abort(403, 'Matrícula fuera de fecha');
-            }
-            if ($alumno->escuela->horario()) {
-                if (!$alumno->escuela->horario()->validado) {
-                    abort(403, 'La matrícula no se encuentra habilitada. Los horarios no fueron validados por su DIRECCIÓN DE ESCUELA.');
-                }
-            } else {
-                abort(403, 'La matrícula no se encuentra habilitada. Los horarios no fueron validados por su DIRECCIÓN DE ESCUELA.');
-            }
-        }
         if (user()->esConsultas()) {
             return response([
                 'msg' => 'No se puede modificar'
             ], 401);
         }
         $rendimiento = Rendimiento::findOrFail($id);
+
+        if (!$rendimiento->modificable) {
+            return response([
+                'msg' => 'No se puede modificar'
+            ], 401);
+        }
         $rendimiento_audit = $rendimiento->toArray();
         unset($rendimiento_audit['Rendimiento']);
         $rendimiento_audit['razon_eliminacion'] = utf8_decode('Eliminado normalmente');
