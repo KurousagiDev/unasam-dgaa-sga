@@ -349,13 +349,17 @@ class MatriculaController extends Controller
         /**
          * 6: Alumnos en riesgo que aprobaron sus cursos
          */
-        if ($alumno->forzar_regular == 4 || $alumno->forzar_regular == 6) {
+        if ($alumno->forzar_regular == 4) {
             $condicion = 'Regular';
             $creditos_posibles = 24;
         }
         if ($alumno->forzar_regular == 5) {
             $condicion = 'Irregular';
             $creditos_posibles = 16;
+        }
+        if ($alumno->forzar_regular == 6) {
+            $condicion = 'Irregular';
+            $creditos_posibles = 24;
         }
 
         $promedios->condicion = $condicion;
