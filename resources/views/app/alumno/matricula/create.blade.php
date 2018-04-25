@@ -38,6 +38,7 @@
                                 Aviso: Cualquier matrícula con <b>CRUCE DE HORARIOS u OTRA INCONSISTENCIA</b> será
                                 eliminada automáticamente.
                             </h4>
+                            <h4 class="text-danger" v-if="!estado_alumno.empadronado && promedios.condicion == 'Irregular'">Alumno no empadronado</h4>
                         </div>
                         <hr>
                         <div class="row">
@@ -310,7 +311,9 @@
                 creditos_maximos: 11,
                 mostrar_especiales: false,
                 ciclo_maximo: 1,
-                estado_alumno: {},
+                estado_alumno: {
+                    empadronado: false
+                },
                 promedios: {
                     promediogeneral: 0,
                     creditosaprobados: 0,
