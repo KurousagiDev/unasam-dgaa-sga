@@ -76,7 +76,7 @@ class MatriculaController extends Controller
         if ($promedios->condicion == 'Irregular') {
             $estado_alumno = $alumno->estado()->where('semestre', $semestre)->first();
             if (!$estado_alumno->empadronado) {
-                response(['mensaje'=>'La matrícula para los alumnos no empadronados se realizará el día VIERNES 27/04/2018'], 403);
+                return response(['mensaje'=>'La matrícula para los alumnos no empadronados se realizará el día VIERNES 27/04/2018'], 403);
             }
         }
 
