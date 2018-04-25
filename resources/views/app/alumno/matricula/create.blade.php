@@ -335,6 +335,8 @@
                         this.ciclo_maximo = response.data.ciclo_maximo;
 
                         $("#panel_matricula").niftyOverlay('hide');
+                    }).catch(function (response) {
+                        swal('No permitido', response.data.mensaje, 'error');
                     });
                 },
                 agregarBoleta: function () {
@@ -352,7 +354,7 @@
                     }
                             @endif
 
-                            var ruta = $("#ruta_api_matricula_store");
+                    var ruta = $("#ruta_api_matricula_store");
 
                     this.$http.post(ruta.val(), {
                         curso: curso.curso,
@@ -382,60 +384,60 @@
                 guardarBoleta: function () {
                     var self = this;
                     swal({
-                                title: "Guardar boletas",
-                                text: "¿Está seguro de que desea guardar estas boletas?",
-                                type: "warning",
-                                showCancelButton: true,
-                                closeOnConfirm: false,
-                                cancelButtonText: 'Cancelar',
-                                confirmButtonText: 'Guardar',
-                                showLoaderOnConfirm: true
-                            }, function () {
-                                self.$http.post('/nivelacion/boletas', {
-                                    alumno: '{{$alumno->getId()}}',
-                                    boleta_matricula: self.boleta_matricula,
-                                    boletas_creditos: self.boletas_creditos
-                                }).then(function () {
-                                    swal({
-                                        title: "Completado",
-                                        text: "Boletas guardadas",
-                                        type: "success"
-                                    }, function () {
-                                    });
-                                }).catch(function (response) {
-                                    swal('Error', 'Revise los datos seleccionados e intente nuevamente', 'error');
+                            title: "Guardar boletas",
+                            text: "¿Está seguro de que desea guardar estas boletas?",
+                            type: "warning",
+                            showCancelButton: true,
+                            closeOnConfirm: false,
+                            cancelButtonText: 'Cancelar',
+                            confirmButtonText: 'Guardar',
+                            showLoaderOnConfirm: true
+                        }, function () {
+                            self.$http.post('/nivelacion/boletas', {
+                                alumno: '{{$alumno->getId()}}',
+                                boleta_matricula: self.boleta_matricula,
+                                boletas_creditos: self.boletas_creditos
+                            }).then(function () {
+                                swal({
+                                    title: "Completado",
+                                    text: "Boletas guardadas",
+                                    type: "success"
+                                }, function () {
                                 });
-                            }
+                            }).catch(function (response) {
+                                swal('Error', 'Revise los datos seleccionados e intente nuevamente', 'error');
+                            });
+                        }
                     );
                 },
                 eliminarBoleta: function () {
                     var self = this;
                     swal({
-                                title: "Eliminar boletas",
-                                text: "¿Está seguro de que desea eliminar estas boletas?",
-                                type: "warning",
-                                showCancelButton: true,
-                                closeOnConfirm: false,
-                                cancelButtonText: 'Cancelar',
-                                confirmButtonText: 'Eliminar',
-                                showLoaderOnConfirm: true
-                            }, function () {
-                                self.$http.post('/nivelacion/boletas', {
-                                    alumno: '{{$alumno->getId()}}',
-                                    delete: true
-                                }).then(function () {
-                                    swal({
-                                        title: "Completado",
-                                        text: "Boletas eliminadas",
-                                        type: "success"
-                                    }, function () {
-                                    });
-                                    self.boleta_matricula = {};
-                                    self.boletas_creditos = [];
-                                }).catch(function (response) {
-                                    swal('Error', 'Revise los datos seleccionados e intente nuevamente', 'error');
+                            title: "Eliminar boletas",
+                            text: "¿Está seguro de que desea eliminar estas boletas?",
+                            type: "warning",
+                            showCancelButton: true,
+                            closeOnConfirm: false,
+                            cancelButtonText: 'Cancelar',
+                            confirmButtonText: 'Eliminar',
+                            showLoaderOnConfirm: true
+                        }, function () {
+                            self.$http.post('/nivelacion/boletas', {
+                                alumno: '{{$alumno->getId()}}',
+                                delete: true
+                            }).then(function () {
+                                swal({
+                                    title: "Completado",
+                                    text: "Boletas eliminadas",
+                                    type: "success"
+                                }, function () {
                                 });
-                            }
+                                self.boleta_matricula = {};
+                                self.boletas_creditos = [];
+                            }).catch(function (response) {
+                                swal('Error', 'Revise los datos seleccionados e intente nuevamente', 'error');
+                            });
+                        }
                     );
                 },
                 quitarMatricula: function (curso) {
@@ -450,8 +452,8 @@
             computed: {
                 cursosMatriculados: function () {
                     return _.countBy(this.cursos, function (curso) {
-                                return curso.estoyMatriculado == 1;
-                            }).true == 2;
+                            return curso.estoyMatriculado == 1;
+                        }).true == 2;
                 },
                 creditosMatriculados: function () {
                     return _.sumBy(this.cursos, function (curso) {
