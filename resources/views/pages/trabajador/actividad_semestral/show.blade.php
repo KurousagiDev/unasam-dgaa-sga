@@ -242,7 +242,7 @@
                 <tr>
                     <td colspan="4"><b>11. Capacitación</b><br>(Mínimo 01 hora semanal)
                     </td>
-                    <td colspan="4"></td>
+                    <td colspan="4">{{isset($actividad_semestre->capacitacion)?$actividad_semestre->capacitacion:''}}</td>
                     <td class="text-center mar-no pad-no">
                         {{$actividad_semestre->horas->horas_capacitacion}}
                     </td>
