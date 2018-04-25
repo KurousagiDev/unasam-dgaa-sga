@@ -10,6 +10,7 @@ class Estado extends Model
     protected $connection = 'sqlsrv';
     protected $casts = [
         'puede_matricularse' => 'boolean',
+        'empadronado' => 'boolean',
         'esta_matriculado' => 'boolean'
     ];
 

@@ -74,6 +74,7 @@ class MatriculaController extends Controller
             abort(403, 'Usted no se encuentra matriculado el semestre 2018-1.');
         }
 
+
         $rendimientos_eliminados = (object)DB::connection('sqlsrv')->select('EXEC kw_alumno_rendimientos_eliminados ?,?', [
             $alumno->getId(), $semestre
         ]);
