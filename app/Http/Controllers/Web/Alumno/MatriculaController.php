@@ -3,7 +3,6 @@
 namespace App\Http\Controllers\Web\Alumno;
 
 use App\Alumno;
-use App\Boleta;
 use App\Ciclo;
 use App\Fundado;
 use App\Http\Requests\MatriculaRequest;
@@ -47,15 +46,9 @@ class MatriculaController extends Controller
      */
     public function create(Alumno $alumno, MatriculaRequest $request)
     {
-
         if (guard() == 'alumno') {
-          //  abort(403, 'Matrícula fuera de fecha, la matrícula adicional se aperturará el día 25/04/2018 01:30 AM');
-            if ($alumno->escuela->horario()) {
-                if (!$alumno->escuela->horario()->validado) {
-                    abort(403, 'La matrícula no se encuentra habilitada. Los horarios no fueron validados por su DIRECCIÓN DE ESCUELA.');
-                }
-            } else {
-                abort(403, 'La matrícula no se encuentra habilitada. Los horarios no fueron validados por su DIRECCIÓN DE ESCUELA.');
+            if ($alumno->compromisos()->where('compromiso_id', 1)->get()->isEmpty()) {
+                return redirect(route('alumno.compromiso.index', $alumno));
             }
         }
         if (user()->esConsultas()) {
@@ -78,6 +71,7 @@ class MatriculaController extends Controller
         $rendimientos_eliminados = (object)DB::connection('sqlsrv')->select('EXEC kw_alumno_rendimientos_eliminados ?,?', [
             $alumno->getId(), $semestre
         ]);
+
 
         if ($estado_alumno->tipo_matricula == 'condicionada') {
             $fecha_compromiso = Fundado::where('alumno_id', $alumno->getid())->first();

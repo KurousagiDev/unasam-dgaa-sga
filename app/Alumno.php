@@ -6,6 +6,7 @@ use App\Models\Alumno\Estado;
 use App\Models\Alumno\Matricula;
 use App\Models\Alumno\Suspension;
 use App\Models\Certificados\Solicitud;
+use App\Models\Sga\CompromisoAlumno;
 use Carbon\Carbon;
 use Fenos\Notifynder\Notifable;
 use Illuminate\Foundation\Auth\User as Authenticatable;
@@ -320,6 +321,11 @@ class Alumno extends Authenticatable
         return $this->hasMany(Matricula::class);
     }
 
+    public function compromisos ()
+    {
+        return $this->morphMany(CompromisoAlumno::class, 'aceptante');
+    }
+
     public function getTieneDniValidoAttribute()
     {
         if ($this->dnis()->count() < 1)
@@ -357,4 +363,6 @@ class Alumno extends Authenticatable
     {
         return false;
     }
+
+
 }

@@ -55,6 +55,7 @@ Route::group(['middleware' => ['web', 'auth:admin,alumno', 'encuesta']], functio
     Route::resource('alumno.horario', 'Alumno\HorarioController');
 
     Route::resource('alumno.password', 'Web\Alumno\CambioPasswordController');
+    Route::resource('alumno.compromiso', 'Web\Alumno\CompromisoController');
 
     /**
      * Matrícula y Prematrícula
