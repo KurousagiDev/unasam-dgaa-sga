@@ -98,7 +98,7 @@
                                             <td v-if="curso.ciclo <= ciclo_maximo && curso.mostrar == 1">
                                                 <button v-if="curso.estoyMatriculado == 1"
                                                         @click.prevent="quitarMatricula(curso)"
-                                                        @if(guard()=='alumno')
+                                                        @if(!user()->administrador())
                                                         :disabled="!curso.modificable"
                                                         @endif
                                                         class="btn btn-danger btn-xs">
