@@ -283,6 +283,10 @@
                                 de @{{promedios.creditosmatriculados}}</p>
                         </li>
                     </ul>
+                    @if(user()->administrador())
+                            <hr>
+                        <pre>@{{estado_alumno | json}}</pre>
+                    @endif
                 </div>
             </div>
         </div>
@@ -306,6 +310,7 @@
                 creditos_maximos: 11,
                 mostrar_especiales: false,
                 ciclo_maximo: 1,
+                estado_alumno: {},
                 promedios: {
                     promediogeneral: 0,
                     creditosaprobados: 0,
@@ -333,7 +338,7 @@
                         this.boletas_creditos = response.data.boletas_creditos;
                         this.validado = response.data.validado;
                         this.ciclo_maximo = response.data.ciclo_maximo;
-
+                        this.estado_alumno = response.data.estado_alumno;
                         $("#panel_matricula").niftyOverlay('hide');
                     }).catch(function (response) {
                         swal('No permitido', response.data.mensaje, 'error');
