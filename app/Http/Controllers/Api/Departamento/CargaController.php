@@ -155,7 +155,7 @@ class CargaController extends Controller
     public function update($departamento, $id, Request $request)
     {
         if (!user()->administrador()) {
-            //   abort(403);
+            abort(403);
         }
 
         if ($request->get('tipo') == 'T') {
@@ -274,11 +274,11 @@ class CargaController extends Controller
             $curso = CursoProgramado::findOrFail($id);
 
             if (!user()->administrador()) {
-                if (!$curso->modificable) {
+               // if (!$curso->modificable) {
                     return response([
                         'mensaje' => 'No puede eliminar o modificar la carga ya programada'
                     ], 403);
-                }
+               // }
             }
 
         /*    Rendimiento::where('Curso', $curso->Curso)->where('Escuela', $curso->Escuela)->where('Curricula', $curso->Curricula)

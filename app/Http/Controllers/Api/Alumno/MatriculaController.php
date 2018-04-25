@@ -67,6 +67,13 @@ class MatriculaController extends Controller
 
         $promedios = $this->obtenPromediosAnteriores($alumno, $semestre);
 
+        if ($promedios->condicion == 'Regular') {
+            $cursos->map(function ($curso) {
+                $curso->mostrar = $curso->ciclo == 4 ? '1' : '0';
+                return $curso;
+            });
+        }
+
 
         return compact('cursos', 'boleta_matricula', 'boletas_creditos', 'validado', 'ciclo_maximo', 'promedios');
     }
@@ -125,7 +132,7 @@ class MatriculaController extends Controller
         /*
          *Revisa si el alumno tiene cruces de horario
     */
-            $cruces = DB::connection('sqlsrv')->select("exec kw_cruce_horario ?,?,?,?,?,?,?", [
+        $cruces = DB::connection('sqlsrv')->select("exec kw_cruce_horario ?,?,?,?,?,?,?", [
             $alumno->getId(), $alumno->Escuela, $alumno->Curricula, $request->get('curso'),
             explode('-', $request->get('seccion'))[0] ?: '1', explode('-', $request->get('seccion'))[1] ?: '1',
             $semestre
@@ -257,6 +264,7 @@ class MatriculaController extends Controller
             $curso->nombre = utf8_encode($curso->nombre);
             $curso->nombrecompleto = utf8_encode($curso->nombrecompleto);
             $curso->nombreescuela = utf8_encode($curso->nombreescuela);
+            $curso->ciclo = (int)$curso->ciclo;
             $curso->correlativo = utf8_encode($curso->correlativo);
             $rendimiento = Rendimiento::where('Alumno', $curso->alumno)->where('Semestre', $semestre)
                 ->where('Curso', $curso->curso)->first();
@@ -330,7 +338,11 @@ class MatriculaController extends Controller
             $condicion = 'Regular';
             $creditos_posibles = 29;
         }
-        if ($alumno->forzar_regular == 4) {
+
+        /**
+         * 6: Alumnos en riesgo que aprobaron sus cursos
+         */
+        if ($alumno->forzar_regular == 4 || $alumno->forzar_regular == 6) {
             $condicion = 'Regular';
             $creditos_posibles = 24;
         }

@@ -51,10 +51,10 @@
             <li class="tag tag-sm">{{count($cursos)>0?'Matriculado':'No Matriculado'}}</li>
 
             @if(isset($estado_alumno) && count($cursos)>0)
-                <li class="tag tag-sm">{{$estado_alumno['estado']}}</li>
+                <!--li class="tag tag-sm">{{$estado_alumno['estado']}}</li-->
             @endif
             @if(isset($estado_alumno) && count($cursos)>0)
-                <li class="tag tag-sm">Hasta {{$estado_alumno['creditos']}} créditos</li>
+                <!--li class="tag tag-sm">Hasta {{$estado_alumno['creditos']}} créditos</li-->
             @endif
         @endif
     </ul>

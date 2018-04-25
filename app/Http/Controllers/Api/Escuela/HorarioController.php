@@ -95,6 +95,7 @@ class HorarioController extends Controller
     {
 
         if (!user()->administrador()) {
+            abort(403);
             if (!user()->escuelas->contains('id', '25')) {
                 if ($escuela->horario()) {
                     if ($escuela->horario()->validado) {
@@ -255,7 +256,7 @@ class HorarioController extends Controller
     public function destroy($id, Request $request)
     {
         if (!user()->administrador()) {
-
+            abort(403);
         }
         $sede = $this->inicializarSede($request);
         $curso = (object)$request->get('seccion');
