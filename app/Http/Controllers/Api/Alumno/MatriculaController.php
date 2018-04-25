@@ -73,14 +73,16 @@ class MatriculaController extends Controller
                 return $curso;
             });
         }
-        if ($promedios->condicion == 'Irregular') {
-            $estado_alumno = $alumno->estado()->where('semestre', $semestre)->first();
-            if (!$estado_alumno->empadronado) {
-                return response(['mensaje'=>'La matrícula para los alumnos no empadronados se realizará el día VIERNES 27/04/2018'], 403);
+        $estado_alumno = $alumno->estado()->where('semestre', $semestre)->first();
+        if (!user()->administrador()) {
+            if ($promedios->condicion == 'Irregular') {
+                if (!$estado_alumno->empadronado) {
+                    return response(['mensaje' => 'La matrícula para los alumnos no empadronados se realizará el día VIERNES 27/04/2018'], 403);
+                }
             }
         }
 
-        return compact('cursos', 'boleta_matricula', 'boletas_creditos', 'validado', 'ciclo_maximo', 'promedios');
+        return compact('cursos', 'boleta_matricula', 'boletas_creditos', 'validado', 'ciclo_maximo', 'promedios', 'estado_alumno');
     }
 
     /**
@@ -95,9 +97,7 @@ class MatriculaController extends Controller
         if (user()->esConsultas()) {
             return back();
         }
-        if (guard() == 'alumno') {
-            return back();
-        }
+
 
         $semestre = $this->inicializarSemestre($request);
         $estado_alumno = $alumno->estado()->where('semestre', $semestre)->first();
