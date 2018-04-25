@@ -49,7 +49,7 @@ class MatriculaController extends Controller
     {
 
         if (guard() == 'alumno') {
-            abort(403, 'Matrícula fuera de fecha, la matrícula adicional se aperturará el día 25/04/2018 01:30 AM');
+          //  abort(403, 'Matrícula fuera de fecha, la matrícula adicional se aperturará el día 25/04/2018 01:30 AM');
             if ($alumno->escuela->horario()) {
                 if (!$alumno->escuela->horario()->validado) {
                     abort(403, 'La matrícula no se encuentra habilitada. Los horarios no fueron validados por su DIRECCIÓN DE ESCUELA.');

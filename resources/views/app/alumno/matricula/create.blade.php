@@ -38,7 +38,9 @@
                                 Aviso: Cualquier matrícula con <b>CRUCE DE HORARIOS u OTRA INCONSISTENCIA</b> será
                                 eliminada automáticamente.
                             </h4>
-                            <h4 class="text-danger" v-if="!estado_alumno.empadronado && promedios.condicion == 'Irregular'">Alumno no empadronado</h4>
+                            <h4 class="text-danger"
+                                v-if="!estado_alumno.empadronado && promedios.condicion == 'Irregular'">Alumno irregular
+                                no empadronado, matricular el 27/04/2018</h4>
                         </div>
                         <hr>
                         <div class="row">
@@ -285,7 +287,7 @@
                         </li>
                     </ul>
                     @if(user()->administrador())
-                            <hr>
+                        <hr>
                         <pre>@{{estado_alumno | json}}</pre>
                     @endif
                 </div>
