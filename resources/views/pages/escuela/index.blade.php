@@ -38,7 +38,7 @@
         <div class="row">
             <div class="table-responsive">
                 <table class="table table-bordered table-hover table-condensed" id="table_data"
-                       style="font-size: 12px">
+                       style="font-size: 11px">
                     <thead>
                     <tr>
                         <th>Facultad</th>
