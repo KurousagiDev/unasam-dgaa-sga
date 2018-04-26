@@ -41,6 +41,7 @@
                        style="font-size: 12px">
                     <thead>
                     <tr>
+                        <th>Facultad</th>
                         <th>Programa de estudio</th>
                         <th>Grado académico</th>
                         <th>N° matriculados</th>
@@ -49,6 +50,7 @@
                     <tbody>
                     @foreach($escuelas as $escuela)
                         <tr>
+                            <td>{{$escuela->facultad->nombre}}</td>
                             <td>{{$escuela->nombre}}</td>
                             <td>Bachiller</td>
                             <td>{{$escuela->numero_alumnos($semestre)}}</td>
