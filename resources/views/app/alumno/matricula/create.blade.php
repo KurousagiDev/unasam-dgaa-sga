@@ -119,6 +119,12 @@
                                                 </button>
                                             </td>
                                             <td v-else colspan="2">
+                                                @if(user()->administrador())
+                                                    <button @click.prevent="agregaMatricula(curso)"
+                                                            v-if="curso.estoyMatriculado == 0 && curso.grupos.length > 0"
+                                                            class="btn btn-success btn-xs btn-icon fa fa-plus">
+                                                    </button>
+                                                @endif
                                                 <span v-if="curso.mostrar == 0" class="label label-info">Sin prerequisitos</span>
                                                 <span v-else class="label label-info">No disponible</span>
                                             </td>
@@ -133,41 +139,43 @@
                     </div>
                 </div>
             </div>
-            <div class="row">
-                <div class="panel panel-bordered-primary">
-                    <div class="panel-heading">
-                        <h3 class="panel-title">Matrículas eliminadas</h3>
-                    </div>
-                    <div class="panel-body">
-                        <table class="table table-codensed" style="font-size: 11px">
-                            <thead>
-                            <tr>
-                                <th>Código</th>
-                                <th>Currícula</th>
-                                <th>Curso</th>
-                                <th>Tipo</th>
-                                <th>Ciclo</th>
-                                <th>Créditos</th>
-                                <th>Razón de la eliminación</th>
-                            </tr>
-                            </thead>
-                            <tbody>
-                            @foreach($rendimientos_eliminados as $rendimiento)
+            @if(user()->administrador())
+                <div class="row">
+                    <div class="panel panel-bordered-primary">
+                        <div class="panel-heading">
+                            <h3 class="panel-title">Matrículas eliminadas</h3>
+                        </div>
+                        <div class="panel-body">
+                            <table class="table table-codensed" style="font-size: 11px">
+                                <thead>
                                 <tr>
-                                    <td>{{$rendimiento->Curso}}</td>
-                                    <td>{{$rendimiento->Curricula}}</td>
-                                    <td>{{utf8_encode($rendimiento->Nombre)}}</td>
-                                    <td>{{$rendimiento->TipoCurso}}</td>
-                                    <td>{{$rendimiento->Ciclo}}</td>
-                                    <td>{{$rendimiento->NumeroCreditos}}</td>
-                                    <td>{{utf8_encode($rendimiento->razon_eliminacion)}}</td>
+                                    <th>Código</th>
+                                    <th>Currícula</th>
+                                    <th>Curso</th>
+                                    <th>Tipo</th>
+                                    <th>Ciclo</th>
+                                    <th>Créditos</th>
+                                    <th>Razón de la eliminación</th>
                                 </tr>
-                            @endforeach
-                            </tbody>
-                        </table>
+                                </thead>
+                                <tbody>
+                                @foreach($rendimientos_eliminados as $rendimiento)
+                                    <tr>
+                                        <td>{{$rendimiento->Curso}}</td>
+                                        <td>{{$rendimiento->Curricula}}</td>
+                                        <td>{{utf8_encode($rendimiento->Nombre)}}</td>
+                                        <td>{{$rendimiento->TipoCurso}}</td>
+                                        <td>{{$rendimiento->Ciclo}}</td>
+                                        <td>{{$rendimiento->NumeroCreditos}}</td>
+                                        <td>{{utf8_encode($rendimiento->razon_eliminacion)}}</td>
+                                    </tr>
+                                @endforeach
+                                </tbody>
+                            </table>
+                        </div>
                     </div>
                 </div>
-            </div>
+            @endif
         </div>
         <div class="col-md-4">
             <div class="panel panel-bordered-primary">
