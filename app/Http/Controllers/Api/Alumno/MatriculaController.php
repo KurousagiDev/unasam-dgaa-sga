@@ -137,7 +137,7 @@ class MatriculaController extends Controller
     */
         $cruces = $this->revisaCrucesHorario($alumno, $request, $semestre);
 
-        if ($cruces || $sin_restricciones) {
+        if ($cruces && !$sin_restricciones) {
             return response([
                 'message' => 'Tiene un cruce de horarios con: ' . implode(', ', array_column($cruces, 'Nombre')) . ' - ' . implode(', ', array_column($cruces, 'horas')),
                 'cantidad' => count($cruces)
@@ -150,7 +150,7 @@ class MatriculaController extends Controller
 
         $carga_completa = $this->revisaCapacidadGrupo($alumno, $request, $semestre);
 
-        if ($carga_completa == 0 || $sin_restricciones) {
+        if ($carga_completa == 0 && !$sin_restricciones) {
             return response([
                 'message' => 'No se puede matricular a este curso, su capacidad esta completa'
             ], 403);
