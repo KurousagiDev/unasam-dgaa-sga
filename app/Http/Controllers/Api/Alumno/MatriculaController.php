@@ -103,9 +103,11 @@ class MatriculaController extends Controller
             ], 403);
         }
 
-        $sin_restricciones = false;
+        $sin_restricciones_horario = false;
+        $sin_restricciones_capacidad = false;
         if (user()->administrador()) {
-            $sin_restricciones = $request->has('sin_restricciones') ? $request->get('sin_restricciones') : false;
+            $sin_restricciones_horario = $request->has('sin_restricciones_horario') ? $request->get('sin_restricciones_horario') : false;
+            $sin_restricciones_capacidad = $request->has('sin_restricciones_capacidad') ? $request->get('sin_restricciones_capacidad') : false;
         }
 
         $semestre = $this->inicializarSemestre($request);
@@ -142,7 +144,7 @@ class MatriculaController extends Controller
     */
         $cruces = $this->revisaCrucesHorario($alumno, $request, $semestre);
 
-        if ($cruces && !$sin_restricciones) {
+        if ($cruces && !$sin_restricciones_horario) {
             return response([
                 'message' => 'Tiene un cruce de horarios con: ' . implode(', ', array_column($cruces, 'Nombre')) . ' - ' . implode(', ', array_column($cruces, 'horas')),
                 'cantidad' => count($cruces)
@@ -155,7 +157,7 @@ class MatriculaController extends Controller
 
         $carga_completa = $this->revisaCapacidadGrupo($alumno, $request, $semestre);
 
-        if ($carga_completa == 0 && !$sin_restricciones) {
+        if ($carga_completa == 0 && !$sin_restricciones_capacidad) {
             return response([
                 'message' => 'No se puede matricular a este curso, su capacidad esta completa'
             ], 403);

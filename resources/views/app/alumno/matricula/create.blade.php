@@ -50,11 +50,15 @@
                                 </p>
                             </div>
                             @if(user()->administrador())
-                                <div class="col-md-4">
-                                    <input type="checkbox" v-model="sin_restricciones" class="labelauty"
+                                <div class="col-md-3">
+                                    <input type="checkbox" v-model="sin_restricciones_horario" class="labelauty"
                                            data-labelauty="Ignorar restricciones">
                                 </div>
-                                <div class="col-md-4 col-sm-6 col-xs-8 pull-right">
+                                <div class="col-md-3">
+                                    <input type="checkbox" v-model="sin_restricciones_capacidad" class="labelauty"
+                                           data-labelauty="Ignorar restricciones">
+                                </div>
+                                <div class="col-md-3 col-sm-6 col-xs-8 pull-right">
                                     <input type="checkbox" v-model="mostrar_especiales" class="labelauty"
                                            data-labelauty="Mostrar todo">
                                 </div>
@@ -325,7 +329,8 @@
                 boletas_creditos: [],
                 creditos_maximos: 11,
                 mostrar_especiales: false,
-                sin_restricciones: false,
+                sin_restricciones_horario: false,
+                sin_restricciones_capacidad: false,
                 ciclo_maximo: 1,
                 estado_alumno: {
                     empadronado: false
@@ -387,7 +392,8 @@
                         curricula: curso.curricula,
                         veces: curso.veces,
                         mostrar: curso.mostrar,
-                        sin_restricciones: this.sin_restricciones
+                        sin_restricciones_horario: this.sin_restricciones_horario,
+                        sin_restricciones_capacidad: this.sin_restricciones_capacidad
                     }).then(function (response) {
                         swal('Completado', 'Agregado', 'success');
                         curso.estoyMatriculado = 1;
