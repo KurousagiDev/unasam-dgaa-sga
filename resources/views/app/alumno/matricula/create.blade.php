@@ -149,7 +149,7 @@
                         <div class="panel-heading">
                             <h3 class="panel-title">Matrículas eliminadas</h3>
                         </div>
-                        <div class="panel-body">
+                        <div class="panel-body table-responsive">
                             <table class="table table-codensed" style="font-size: 11px">
                                 <thead>
                                 <tr>
@@ -172,6 +172,7 @@
                                         <td>{{$rendimiento->Ciclo}}</td>
                                         <td>{{$rendimiento->NumeroCreditos}}</td>
                                         <td>{{utf8_encode($rendimiento->razon_eliminacion)}}</td>
+                                        <td>{{utf8_encode($rendimiento->usuario)}}</td>
                                     </tr>
                                 @endforeach
                                 </tbody>
