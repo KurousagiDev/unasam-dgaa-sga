@@ -49,21 +49,23 @@
                                     <span class="text-bold"> Total de créditos matriculados:</span> @{{creditosMatriculados}}
                                 </p>
                             </div>
-                            @if(user()->administrador())
-                                <div class="col-md-3">
+                        </div>
+                        @if(user()->administrador())
+                            <div class="row">
+                                <div class="col-md-4">
                                     <input type="checkbox" v-model="sin_restricciones_horario" class="labelauty"
-                                           data-labelauty="Ignorar restricciones">
+                                           data-labelauty="No revisar horarios">
                                 </div>
-                                <div class="col-md-3">
+                                <div class="col-md-4">
                                     <input type="checkbox" v-model="sin_restricciones_capacidad" class="labelauty"
-                                           data-labelauty="Ignorar restricciones">
+                                           data-labelauty="No revisar capacidad">
                                 </div>
-                                <div class="col-md-3 col-sm-6 col-xs-8 pull-right">
+                                <div class="col-md-4 col-sm-6 col-xs-8 pull-right">
                                     <input type="checkbox" v-model="mostrar_especiales" class="labelauty"
                                            data-labelauty="Mostrar todo">
                                 </div>
-                            @endif
-                        </div>
+                            </div>
+                        @endif
                         <div v-if="!validado" class="table-responsive">
                             <div class="col-md-12">
                                 <div id="cursos-general" class="tab-pane fade active in">
