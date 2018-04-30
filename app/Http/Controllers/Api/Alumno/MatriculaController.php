@@ -70,7 +70,7 @@ class MatriculaController extends Controller
 
         $estado_alumno = $alumno->estado()->where('semestre', $semestre)->first();
 
-        if(guard()=='alumno'){
+        if (guard() == 'alumno') {
             return response(['mensaje' => 'Matrícula terminada'], 403);
         }
 
@@ -94,7 +94,7 @@ class MatriculaController extends Controller
             abort(403);
         }
 
-        if(!user()->administrador()){
+        if (!user()->administrador()) {
             return response([
                 'message' => 'El periodo de matrícula ha terminado'
             ], 403);
