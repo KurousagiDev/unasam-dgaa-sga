@@ -47,6 +47,7 @@ class MatriculaController extends Controller
     public function create(Alumno $alumno, MatriculaRequest $request)
     {
         if (guard() == 'alumno') {
+            abort(403);
             if ($alumno->compromisos()->where('compromiso_id', 1)->get()->isEmpty()) {
                 return redirect(route('alumno.compromiso.index', $alumno));
             }
@@ -210,6 +211,11 @@ class MatriculaController extends Controller
                 'msg' => 'No se puede modificar'
             ], 401);
         }
+        if (guard() == 'alumno') {
+            abort(403);
+        }
+
+
         $rendimiento = Rendimiento::findOrFail($id);
 
         if (!$rendimiento->modificable) {
@@ -239,12 +245,9 @@ class MatriculaController extends Controller
             $join->on('CursoProgramado.Semestre', '=', 'Rendimiento.Semestre');
             $join->on('CursoProgramado.Seccion', '=', "Rendimiento.Seccion");
         })->where('Rendimiento.Semestre', $rendimiento->Semestre)
-            ->where('Rendimiento.Escuela', $alumno->Escuela)
-            ->where('Rendimiento.TipoAprobado', 'M')
-            ->where('Rendimiento.Curso', $rendimiento->Curso)
-            ->where('Rendimiento.Curricula', $rendimiento->Curricula)
-            ->where('Rendimiento.Seccion', $rendimiento->Seccion)
-            ->where('Rendimiento.Semestre', $rendimiento->Semestre)
+            ->where('Rendimiento.Escuela', $alumno->Escuela)->where('Rendimiento.TipoAprobado', 'M')
+            ->where('Rendimiento.Curso', $rendimiento->Curso)->where('Rendimiento.Curricula', $rendimiento->Curricula)
+            ->where('Rendimiento.Seccion', $rendimiento->Seccion)->where('Rendimiento.Semestre', $rendimiento->Semestre)
             ->select('Rendimiento.Alumno')->distinct('Rendimiento.Alumno')->pluck('Alumno')->count();
 
         if (!user()->administrador()) {

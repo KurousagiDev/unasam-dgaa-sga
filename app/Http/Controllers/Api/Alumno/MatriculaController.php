@@ -67,14 +67,8 @@ class MatriculaController extends Controller
 
         $promedios = $this->obtenPromediosAnteriores($alumno, $semestre);
 
-        if ($promedios->condicion == 'Regular') {
-            $cursos->map(function ($curso) {
-                if ($curso->mostrar == 1) {
-                    $curso->mostrar = $curso->ciclo == 4 ? '1' : '0';
-                }
-                return $curso;
-            });
-        }
+
+
         $estado_alumno = $alumno->estado()->where('semestre', $semestre)->first();
         if (!user()->administrador()) {
             if ($promedios->condicion == 'Irregular') {
@@ -100,6 +94,9 @@ class MatriculaController extends Controller
             return back();
         }
 
+        if (guard() == 'alumno') {
+            abort(403);
+        }
 
         $semestre = $this->inicializarSemestre($request);
         $estado_alumno = $alumno->estado()->where('semestre', $semestre)->first();
