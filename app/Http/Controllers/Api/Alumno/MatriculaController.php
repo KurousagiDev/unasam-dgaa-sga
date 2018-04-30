@@ -69,12 +69,9 @@ class MatriculaController extends Controller
 
 
         $estado_alumno = $alumno->estado()->where('semestre', $semestre)->first();
-        if (!user()->administrador()) {
-            if ($promedios->condicion == 'Irregular') {
-                if (!$estado_alumno->empadronado) {
-                    return response(['mensaje' => 'La matrícula para los alumnos no empadronados se realizará el día VIERNES 27/04/2018'], 403);
-                }
-            }
+
+        if(guard()=='alumno'){
+            return response(['mensaje' => 'Matrícula terminada'], 403);
         }
 
         return compact('cursos', 'boleta_matricula', 'boletas_creditos', 'validado', 'ciclo_maximo', 'promedios', 'estado_alumno');
