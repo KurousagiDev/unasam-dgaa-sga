@@ -18,4 +18,6 @@ class Estado extends Model
         'puede_matricularse', 'tipo_matricula', 'estado_id', 'alumno_id'
     ];
 
+    protected $hidden = ['created_at', 'updated_at'];
+
 }
