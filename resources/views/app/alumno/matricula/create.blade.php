@@ -166,6 +166,7 @@
                                     <th>Ciclo</th>
                                     <th>Créditos</th>
                                     <th>Razón de la eliminación</th>
+                                    <th>Usuario</th>
                                 </tr>
                                 </thead>
                                 <tbody>
@@ -178,6 +179,7 @@
                                         <td>{{$rendimiento->Ciclo}}</td>
                                         <td>{{$rendimiento->NumeroCreditos}}</td>
                                         <td>{{utf8_encode($rendimiento->razon_eliminacion)}}</td>
+                                        <td>{{utf8_encode($rendimiento->usuario)}}</td>
 
                                     </tr>
                                 @endforeach
