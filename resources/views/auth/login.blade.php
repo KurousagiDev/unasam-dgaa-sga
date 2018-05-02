@@ -29,8 +29,9 @@
         </div>
         <div class="list-group">
             <a class="list-group-item list-item-sm" href="/reportes">Reportes de licenciamiento</a>
-            <a class="list-group-item list-item-sm" href="http://35.196.159.108">SIGA UNASAM 2016 - Solo para reportes
-                históricos</a>
+            <a class="list-group-item list-item-sm" href="http://35.196.233.20">
+                SIGA UNASAM 2016 - Solo para reportes históricos
+            </a>
         </div>
         <p class="text-center">
             <small><em><a href="#">Oficina General de Estudios - Vicerrectorado Académico</a></em></small>
