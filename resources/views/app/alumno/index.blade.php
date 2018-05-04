@@ -52,6 +52,7 @@
                                 <th>Código</th>
                                 <th>Alumno</th>
                                 <th>Escuela</th>
+                                <th>Dni</th>
                                 <th>Activo</th>
                                 <th>Acción</th>
                             </tr>
@@ -63,6 +64,7 @@
                                     <td>{{$resultado->alumno}}</td>
                                     <td>{{$resultado->NombreCompleto}}</td>
                                     <td>{{$resultado->escuela->nombre}}</td>
+                                    <td>{{$resultado->Dni}}</td>
                                     <td>{{$resultado->Activo?'Sí':'No'}}</td>
                                     <td class="text-center">
                                         <div class="btn-group">

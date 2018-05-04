@@ -31,7 +31,7 @@ class AlumnoController extends Controller
             $this->middleware('auth:admin');
         } else {
             $this->middleware('auth:admin', ['only' => ['index', 'create', 'store', 'destroy']]);
-            $this->middleware('auth:alumno', ['only' => ['edit', 'update', 'rci', 'uploadPhoto', 'reportesIndex','cursosFaltantes','vecesLlevadas']]);
+            $this->middleware('auth:alumno', ['only' => ['edit', 'update', 'rci', 'uploadPhoto', 'reportesIndex', 'cursosFaltantes', 'vecesLlevadas']]);
         }
     }
 
@@ -53,7 +53,7 @@ class AlumnoController extends Controller
 
         if ($request->has('q')) {
             DB::enableQueryLog();
-            $resultados = Alumno::select('alumno', 'NombreCompleto', 'Activo', 'Escuela')
+            $resultados = Alumno::select('alumno', 'NombreCompleto', 'Activo', 'Escuela', 'Dni')
                 ->where('alumno', 'LIKE', '%' . $criterio . '%')
                 ->orWhere('NombreCompleto', 'LIKE', '%' . utf8_decode($criterio) . '%')
                 ->orWhere('Dni', 'LIKE', '%' . utf8_decode($criterio) . '%')
@@ -122,7 +122,6 @@ class AlumnoController extends Controller
         $estado_alumno = [
             'estado' => $promedios->creditosaprobados >= 12 ? ($promedios->promediosemestreanterior >= 13 ? 'Regular destacado' : 'Regular') : 'Irregular',
             'creditos' => $promedios->creditosaprobados >= 12 ? ($promedios->promediosemestreanterior >= 13 ? 25 : 24) : 11];
-
 
 
         return view('app.alumno.show', compact('alumno', 'promedios', 'cursos', 'estado_alumno'));
