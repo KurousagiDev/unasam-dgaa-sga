@@ -211,7 +211,7 @@ class MatriculaController extends Controller
                 'msg' => 'No se puede modificar'
             ], 401);
         }
-        if (guard() == 'alumno') {
+        if (!user()->administradoor()) {
             abort(403);
         }
 
