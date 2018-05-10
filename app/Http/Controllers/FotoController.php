@@ -124,6 +124,8 @@ class FotoController extends Controller
             $nombre =  $foto->alumno_id;
 
             $nombre = $nombre . $foto->alumno->Dni;
+            $nombre =  $foto->alumno_id;
+
             //$nombre = $codigo . ' - ' . $foto->alumno->Dni;
             //  dd($nombre);
             $escuela = $foto->alumno ? ($foto->alumno->escuela ? $foto->alumno->escuela->nombre : 'Sin escuela') : 'Sin Alumno';
