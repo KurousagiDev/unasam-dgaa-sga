@@ -107,6 +107,7 @@ class Rendimiento extends Model
             ->where('Rendimiento.Sede', $curso_programado->Sede)
             ->where('Rendimiento.Escuela', $curso_programado->Escuela)
             ->where('Rendimiento.Seccion', $curso_programado->Seccion)
+            ->where('Rendimiento.TipoAprobado','M')
             ->orderBy('Alumno.NombreCompleto');
 
     }
