@@ -37,17 +37,24 @@
                             </div>
                         </div>
                         <div class="row">
-                            <div class="col-md-6">
+                            <div class="col-md-4">
                                 <label for="Telefono" class="control-label">Teléfono <span
                                             class="text-danger">*</span></label>
                                 <input type="number" class="form-control" id="Telefono" v-model="Telefono"
                                        placeholder="Teléfono" value="{{$alumno->Telefono}}">
                             </div>
-                            <div class="col-md-6">
+                            <div class="col-md-4">
                                 <label for="Celular" class="control-label">Celular</label>
                                 <input type="number" class="form-control" id="Celular" v-model="Celular"
                                        placeholder="Celular"
                                        value="{{$alumno->Celular}}">
+                            </div>
+                            <div class="col-md-4">
+                                <label for="sexo" class="control-label">Sexo</label>
+                                <select class="form-control" id="Varon" name="Varon" v-model="Varon">
+                                    <option value="M" {{$alumno->Varon=='1'?'selected':''}}>Masculino</option>
+                                    <option value="F" {{$alumno->Varon=='0'?'selected':''}}>Femenino</option>
+                                </select>
                             </div>
                         </div>
                         <div class="row">

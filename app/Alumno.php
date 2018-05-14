@@ -36,7 +36,7 @@ class Alumno extends Authenticatable
     protected $fillable = [
         'Dni', 'Direccion', 'Telefono', 'Celular', 'Email', 'PaginaWeb', 'pago', 'FechaNacimiento',
         'Curricula', 'Varon', 'Activo', 'razon_desactivado', 'matricula_especial', 'reconsiderado',
-        'password', 'ColegioProcedencia'
+        'password', 'ColegioProcedencia', 'Varon'
     ];
 
     protected $dates = [
@@ -260,7 +260,7 @@ class Alumno extends Authenticatable
             if ($this->suspension->separado) {
                 return false;
             }
-            if ($this->suspension->semestre_reincorporacion <= config('settings.semestre') && $this->suspension->reconsiderado ==0) {
+            if ($this->suspension->semestre_reincorporacion <= config('settings.semestre') && $this->suspension->reconsiderado == 0) {
                 return true;
             }
             return false;
@@ -321,7 +321,7 @@ class Alumno extends Authenticatable
         return $this->hasMany(Matricula::class);
     }
 
-    public function compromisos ()
+    public function compromisos()
     {
         return $this->morphMany(CompromisoAlumno::class, 'aceptante');
     }
