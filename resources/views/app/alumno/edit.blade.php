@@ -52,8 +52,8 @@
                             <div class="col-md-4">
                                 <label for="sexo" class="control-label">Sexo</label>
                                 <select class="form-control" id="Varon" name="Varon" v-model="Varon">
-                                    <option value="M" {{$alumno->Varon=='1'?'selected':''}}>Masculino</option>
-                                    <option value="F" {{$alumno->Varon=='0'?'selected':''}}>Femenino</option>
+                                    <option value="1" {{$alumno->Varon=='1'?'selected':''}}>Masculino</option>
+                                    <option value="0" {{$alumno->Varon=='0'?'selected':''}}>Femenino</option>
                                 </select>
                             </div>
                         </div>
