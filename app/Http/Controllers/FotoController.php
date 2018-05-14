@@ -109,8 +109,8 @@ class FotoController extends Controller
     public function download(Semestre $semestre)
     {
         $storage = Storage::disk('fotos');
-        //   $fotos = Foto::where('revisado', 0)->get();
-        $fotos = Foto::where('foto_correcta', '9')->get();
+      //  $fotos = Foto::where('revisado', 0)->get();
+        $fotos = Foto::where('foto_correcta', '10')->get();
         $archivos = $storage->allFiles('new');
         $storage->delete($archivos);
 
