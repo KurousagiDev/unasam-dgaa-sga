@@ -120,11 +120,11 @@ class FotoController extends Controller
 
             $codigo = sprintf("%010d", $codigo);
 
-            //$nombre = '033_' . str_replace(".", "", $codigo);
-            $nombre =  $foto->alumno_id;
+            $nombre = '033_' . str_replace(".", "", $codigo);
+        //    $nombre =  $foto->alumno_id;
 
             $nombre = $nombre . $foto->alumno->Dni;
-            $nombre =  $foto->alumno_id;
+          //  $nombre =  $foto->alumno_id;
 
             //$nombre = $codigo . ' - ' . $foto->alumno->Dni;
             //  dd($nombre);
