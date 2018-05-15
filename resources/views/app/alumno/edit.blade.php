@@ -73,7 +73,7 @@
                             <div class="col-md-3">
                                 <div class="form-group">
                                     <label for="ubigeo" class="control-label">Ubigeo</label>
-                                    <input type="text" class="form-control" id="ubigeo" name="Ubigeo"
+                                    <input type="text" class="form-control" id="ubigeo" name="Ubigeo" v-model="Ubigeo"
                                            value="{{$alumno->Ubigeo}}"
                                            placeholder="Ubigeo">
                                 </div>
