@@ -2,7 +2,9 @@
 
 namespace App\Http\Controllers\Asistencia;
 
+use App\Models\Asistencia\Curso;
 use Illuminate\Http\Request;
+use DB;
 
 use App\Http\Requests;
 use App\Http\Controllers\Controller;
@@ -46,9 +48,16 @@ class CursoController extends Controller
      * @param  int $id
      * @return \Illuminate\Http\Response
      */
-    public function show($id)
+    public function show($trabajador)
     {
-        //
+        $cursos = Curso::where('Trabajador', $trabajador)->get();
+        $cursos->map(function ($curso) {
+            $curso->Escuela = utf8_encode($curso->Escuela);
+            $curso->Nombre = utf8_encode($curso->Nombre);
+
+            return $curso;
+        });
+        return $cursos;
     }
 
     /**
@@ -57,9 +66,27 @@ class CursoController extends Controller
      * @param  int $id
      * @return \Illuminate\Http\Response
      */
-    public function edit($id)
+    public function edit($trabajador, Request $request)
     {
-        //
+        $tipo_hora = $request->get('tipohora');
+        $curso_programado = $request->get('curso_programado');
+
+        DB::connection('sqlsrv')->insert("exec asistencia.registro_asistencia ?,?,?", [$trabajador, $tipo_hora, $curso_programado]);
+
+
+        if ($tipo_hora === 'P') {
+            $a = DB::connection('sqlsrv')->select("select aa.id, aa.Alumno cod, a.NombreCompleto est, aa.estado, cp.Trabajador from CursoProgramadoGrupo cp inner join asistencia.cronogramas c on cp.CursoProgramadoGrupo=c.CursoProgramadoGrupo inner join asistencia.clases cl on c.id=cl.cronograma_id inner join asistencia.asistencias aa on aa.clase_id=cl.id inner join Alumno a on aa.alumno=a.Alumno where cl.id = ?", [$curso_programado]);
+        } else {
+            $a = DB::connection('sqlsrv')->select("select aa.id, aa.Alumno cod, a.NombreCompleto est, aa.estado, cp.Trabajador from CursoProgramado cp inner join asistencia.cronogramas c on cp.CursoProgramado=c.CursoProgramado inner join asistencia.clases cl on c.id=cl.cronograma_id inner join asistencia.asistencias aa on aa.clase_id=cl.id inner join Alumno a on aa.alumno=a.Alumno where cl.id = ?", [$curso_programado]);
+        }
+
+        $a = collect($a);
+        $a->map(function ($alumno) {
+            $alumno->est = utf8_encode($alumno->est);
+            $alumno->estado = $alumno->estado == 1 ? true : false;
+            return $alumno;
+        });
+        return ['alumnos' => $a];
     }
 
     /**
