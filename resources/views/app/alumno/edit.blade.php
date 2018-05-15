@@ -65,10 +65,18 @@
                                        placeholder="Fecha de nacimiento"
                                        value="{{$alumno->FechaNacimiento}}">
                             </div>
-                            <div class="col-md-6">
+                            <div class="col-md-3">
                                 <label for="PaginaWeb" class="control-label">Pagina Web</label>
                                 <input type="text" class="form-control" id="PaginaWeb" v-model="PaginaWeb"
                                        placeholder="Pagina Web" value="{{$alumno->PaginaWeb}}">
+                            </div>
+                            <div class="col-md-3">
+                                <div class="form-group">
+                                    <label for="ubigeo" class="control-label">Ubigeo</label>
+                                    <input type="text" class="form-control" id="ubigeo" name="Ubigeo"
+                                           value="{{$alumno->Ubigeo}}"
+                                           placeholder="Ubigeo">
+                                </div>
                             </div>
                         </div>
                         <div class="row">
@@ -170,7 +178,7 @@
                     init: function () {
                         var myDropzone = this;
                                 @foreach($alumno->dnis as $dni)
-                                    var mockFile{{$dni->id}}  = {name: "{{$dni->slug}}", size: 12345};
+                        var mockFile{{$dni->id}}  = {name: "{{$dni->slug}}", size: 12345};
                         myDropzone.emit("addedfile", mockFile{{$dni->id}});
                         myDropzone.emit("thumbnail", mockFile{{$dni->id}}, '/res/dnis/{{$dni->slug}}');
                         myDropzone.createThumbnailFromUrl(mockFile{{$dni->id}}, '/res/dnis/{{$dni->slug}}');
@@ -194,7 +202,7 @@
 
         @if (Session::has('error'))
 
-       /* $(document).ready(function () {
+        /* $(document).ready(function () {
          swal('Atención', '{{Session::get('error')}}', 'warning');
          });*/
         @endif
@@ -216,22 +224,22 @@
             e.preventDefault();
 
             swal({
-                        title: "Eliminar imágenes",
-                        text: "Esto eliminará las imágenes que subiste. Esta operación no es reversible",
-                        type: "warning",
-                        showCancelButton: true,
-                        confirmButtonText: "Sí, eliminar",
-                        cancelButtonText: "No",
-                        closeOnConfirm: true,
-                        closeOnCancel: false
-                    },
-                    function (isConfirm) {
-                        if (isConfirm) {
-                            $("#delete_fotos").submit();
-                        } else {
-                            swal("Cancelado", "Tus fotos están a salvo!", "error");
-                        }
-                    });
+                    title: "Eliminar imágenes",
+                    text: "Esto eliminará las imágenes que subiste. Esta operación no es reversible",
+                    type: "warning",
+                    showCancelButton: true,
+                    confirmButtonText: "Sí, eliminar",
+                    cancelButtonText: "No",
+                    closeOnConfirm: true,
+                    closeOnCancel: false
+                },
+                function (isConfirm) {
+                    if (isConfirm) {
+                        $("#delete_fotos").submit();
+                    } else {
+                        swal("Cancelado", "Tus fotos están a salvo!", "error");
+                    }
+                });
 
             return false;
         });
