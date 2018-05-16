@@ -56,6 +56,7 @@ class ConsolidadoController extends Controller
         }else{
             $datos = DB::connection('sqlsrv')->select("select top 1 cz.Ambiente,t.NombreCompleto Docente,cp.Semestre,e.Descripcion Escuela,F.Descripcion Facultad,da.Descripcion Depacad,cl.TipoHora,cr.Nombre curso,cr.NumeroCreditos,max(c.numero_sesion) sesiones from CargaLectivaZet cz inner join CursoProgramado cp on cz.semestre=cp.semestre and cz.curso=cp.curso and cz.curricula=cp.curricula and cz.seccion=cp.seccion and cz.escuela=cp.escuela inner join asistencia.cronogramas c on cp.CursoProgramado=c.CursoProgramado inner join asistencia.clases cl on c.id=cl.cronograma_id inner join Trabajador t on cz.Trabajador=t.Trabajador inner join Escuela e on cz.Escuela=e.Escuela inner join Facultad f on e.Facultad=f.Facultad inner join DepartamentoAcademico da on f.Facultad=da.Facultad inner join Curso cr on cz.Curso=cr.Curso where cp.CursoProgramado='$idcursoprogramado' and cp.trabajador='$trab_id' group by cz.Ambiente,t.NombreCompleto,cp.Semestre,e.Descripcion,F.Descripcion,da.Descripcion,cl.TipoHora,cr.Nombre,cr.NumeroCreditos");
         }
+        $datos = collect($datos);
         $datos->map(function($dato){
             $dato->Docente = utf8_encode($dato->Docente);
             $dato->Escuela = utf8_encode($dato->Escuela);
