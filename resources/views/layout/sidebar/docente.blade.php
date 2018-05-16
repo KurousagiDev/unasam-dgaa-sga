@@ -109,6 +109,10 @@
 <li class="list-header">Asistencia</li>
 @include('layout.sidebar._sidebar_item', ['id' => 'docente_asistencia', 'url' => route('asistencia.trabajador.show', user()->Trabajador),
 'icon' => 'ti-check-box', 'text' => 'Control de asistencia', 'is_title' => true])
+@include('layout.sidebar._sidebar_item', ['id' => 'docente_asistencia', 'url' => route('asistencia.asistencia.show', user()->Trabajador),
+'icon' => 'ti-check-box', 'text' => 'Reporte semanal', 'is_title' => true])
+@include('layout.sidebar._sidebar_item', ['id' => 'docente_asistencia', 'url' => route('asistencia.asistencia.show', [user()->Trabajador, 'consolidado' => true]),
+'icon' => 'ti-check-box', 'text' => 'Reporte consolidado', 'is_title' => true])
 
 <li class="list-divider"></li>
 <li class="list-header">Evaluaciones</li>

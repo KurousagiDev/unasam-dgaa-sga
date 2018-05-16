@@ -85,6 +85,7 @@ Route::group(['prefix' => 'asistencia', 'middleware' => ['auth:admin,docente']],
     Route::resource('curso', 'Asistencia\CursoController');
     Route::resource('clase', 'Asistencia\ClaseController');
     Route::resource('reporte', 'Asistencia\ReporteController');
+    Route::resource('consolidado', 'Asistencia\ConsolidadoController');
     Route::resource('asistencia', 'Asistencia\AsistenciaController');
 });
 

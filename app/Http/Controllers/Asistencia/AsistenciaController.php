@@ -47,8 +47,17 @@ class AsistenciaController extends Controller
      * @param  int $id
      * @return \Illuminate\Http\Response
      */
-    public function show($trabajador)
+    public function show($trabajador, Request $request)
     {
+        if (guard() == 'docente') {
+            if ($trabajador != user()->Trabajador) {
+                abort(403);
+            }
+        }
+        if ($request->has('consolidado'))
+            return view('asistencia.docente.curso.print', ["user" => $trabajador]);
+
+
         return view('asistencia.docente.curso.show', ["user" => $trabajador]);
     }
 
