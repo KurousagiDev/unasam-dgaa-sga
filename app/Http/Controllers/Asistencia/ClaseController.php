@@ -73,6 +73,14 @@ class ClaseController extends Controller
      */
     public function update(Request $request, Clase $clase)
     {
+        $this->validate($request, [
+            'tema' => 'required'
+        ]);
+
+        if($request->get('tema')==$clase->tema){
+            return $clase;
+        }
+
         $clase->update($request->only('tema'));
 
         return $clase;
