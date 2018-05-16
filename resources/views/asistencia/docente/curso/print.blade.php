@@ -45,7 +45,8 @@
                                             <th colspan="15">@{{d.Depacad}}</th>
                                         </tr>
                                         <tr>
-                                            <th style="background: rgba(0,0,0,0.25); color: #ffffff;" colspan="2">SEMESTRE @{{d.Semestre}}</td>
+                                            <th style="background: rgba(0,0,0,0.25); color: #ffffff;" colspan="2">SEMESTRE @{{d.Semestre}}</th>
+                                            <th colspan="30"></th>
                                         </tr>
                                         <tr>
                                             <th colspan="2">DOCENTE:</th>
@@ -64,7 +65,7 @@
                                             <th colspan="3">TEORIA</th>
                                             <td><i ng-if="tipohora=='T'" class="fa fa-check"></i></td>
                                             <th colspan="3">PRACTICA</th>
-                                            <td><i ng-if="tipohora=='P'" class="fa fa-check"></td>
+                                            <td><i ng-if="tipohora=='P'" class="fa fa-check"></i></td>
                                             <th colspan="4">MATRICULADOS</th>
                                             <td>@{{matriculados}}</td>
                                             <th colspan="8">SESIONES PROGRAMADAS</th>
