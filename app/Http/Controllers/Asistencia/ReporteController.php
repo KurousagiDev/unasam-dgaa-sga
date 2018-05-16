@@ -47,6 +47,17 @@ class ReporteController extends Controller
         $clase_id = $request->get('claseid');
         $trab_id = $request->get('trab_id');
         $datos = DB::connection('sqlsrv')->select("select top 1 cz.Ambiente,t.NombreCompleto Docente,cp.Semestre,convert(varchar, cl.fechaini, 103) fecha,right(convert(varchar, cl.fechaini, 22),11)hora,right(convert(varchar, cl.fechafin, 22),11) horafin,cl.numero_semana,c.numero_sesion,c.numero_horas,e.Descripcion Escuela,cl.tema,F.Descripcion Facultad,da.Descripcion Depacad,cl.TipoHora,cr.Nombre curso from CargaLectivaZet cz inner join CursoProgramadoGrupo cp on cz.semestre=cp.semestre and cz.curso=cp.curso and cz.curricula=cp.curricula and cz.seccion=cp.seccion and cz.grupo=cp.grupo and cz.escuela=cp.escuela inner join asistencia.cronogramas c on cp.CursoProgramadoGrupo=c.CursoProgramadoGrupo inner join asistencia.clases cl on c.id=cl.cronograma_id inner join Trabajador t on cz.Trabajador=t.Trabajador inner join Escuela e on cz.Escuela=e.Escuela inner join Facultad f on e.Facultad=f.Facultad inner join DepartamentoAcademico da on f.Facultad=da.Facultad inner join Curso cr on cz.Curso=cr.Curso where cl.id='$clase_id' /*and cp.trabajador='$trab_id'*/");
+
+        $datos=collect($datos);
+        $datos->map(function($dato){
+            $dato->Docente = utf8_encode($dato->Docente);
+            $dato->Escuela = utf8_encode($dato->Escuela);
+            $dato->tema = utf8_encode($dato->tema);
+            $dato->Facultad = utf8_encode($dato->Facultad);
+            $dato->Depacad = utf8_encode($dato->Depacad);
+            $dato->curso = utf8_encode($dato->curso);
+            return $dato;
+        });
         return response()->json($datos);
     }
 
