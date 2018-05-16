@@ -140,7 +140,8 @@
     </script>
     <script src='{{elixir('js/plugins/datatables.js')}}'></script>
     <script src="{{asset('js/plugins/bootbox.js')}}"></script>
-    <script src="{{asset('MathJax.js')}}"></script>
+    <script src="/Mathjax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+
     <script>
         $(document).ready(function () {
             $.niftyNav('collapse');
