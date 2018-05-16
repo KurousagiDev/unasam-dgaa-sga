@@ -46,7 +46,7 @@
                                         </tr>
                                         <tr>
                                             <th style="background: rgba(0,0,0,0.25); color: #ffffff;" colspan="2">SEMESTRE @{{d.Semestre}}</th>
-                                            <th colspan="30"></th>
+                                            <th colspan="29"></th>
                                         </tr>
                                         <tr>
                                             <th colspan="2">DOCENTE:</th>
@@ -108,11 +108,11 @@
                                         </tr>
                                         <tr>
                                             <td>ESTUDIANTES PRESENTES = P</td>
-                                            <td ng-repeat="t in totales" ng-if="t.estado=='1'">@{{t.total}}</td>
+                                            <td ng-repeat="t in totales" ng-if="t.estado=='1'">@{{t.total?t.total:0}}</td>
                                         </tr>
                                         <tr>
                                             <td>ESTUDIANTES AUSENTES = A</td>
-                                            <td ng-repeat="t in totales" ng-if="t.estado=='0'">@{{t.total}}</td>
+                                            <td ng-repeat="t in totales" ng-if="t.estado=='0'">@{{t.total?t.total:0}}</td>
                                         </tr>
                                         </tfoot>
                                     </table>
