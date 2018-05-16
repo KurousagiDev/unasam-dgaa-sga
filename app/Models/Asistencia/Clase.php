@@ -8,8 +8,10 @@ class Clase extends Model
 {
     protected $table = 'asistencia.clases';
     protected $connection = 'sqlsrv';
+    public $timestamps = false;
 
     protected $fillable = [
         'tema'
     ];
+
 }
