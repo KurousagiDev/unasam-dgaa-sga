@@ -41,6 +41,7 @@ class ConsolidadoController extends Controller
         }else{
             $student = DB::connection('sqlsrv')->select("select ROW_NUMBER() OVER( ORDER BY a.NombreCompleto) AS 'Numero', aa.Alumno cod, a.NombreCompleto est from CursoProgramado cp inner join asistencia.cronogramas c on cp.CursoProgramado=c.CursoProgramado inner join asistencia.clases cl on c.id=cl.cronograma_id inner join asistencia.asistencias aa on aa.clase_id=cl.id inner join Alumno a on aa.alumno=a.Alumno where cp.CursoProgramado='$idcursoprogramado' group by a.NombreCompleto,aa.alumno,a.NombreCompleto;");
         }
+        $student = collect($student);
         $student->map(function ($b) {
             return $b->est = utf8_encode($b->est);
         });
