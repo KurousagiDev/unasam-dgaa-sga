@@ -92,7 +92,7 @@
                                         <tr ng-repeat="a in alumnos">
                                             <td class="text-center">@{{a.Numero}}</td>
                                             <td class="text-center">@{{a.cod}}</td>
-                                            <td class="text-center">@{{a.est}}</td>
+                                            <td class="text-center" style="white-space: nowrap">@{{a.est}}</td>
                                             <td ng-repeat="as in asistencia" ng-if="as.alumno==a.cod">
                                                 <label ng-if="as.estado=='1'">P</label><label ng-if="as.estado=='0'">A</label></td>
                                             <td ng-repeat="st in subtotales" ng-if="st.alumno==a.cod"><label>@{{st.P}}</label></td>

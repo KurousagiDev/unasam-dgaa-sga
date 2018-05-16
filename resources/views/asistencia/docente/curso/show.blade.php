@@ -115,7 +115,7 @@
                                             <tbody>
                                             <tr ng-repeat="a in alumnos">
                                                 <td class="text-center">@{{a.Numero}}</td>
-                                                <td colspan="5" class="text-center">@{{a.est}}</td>
+                                                <td colspan="5" class="text-center" style="white-space: nowrap">@{{a.est}}</td>
                                                 <td class="text-center">@{{a.cod}}</td>
                                                 <td class="text-center" ng-if="a.status=='1'">PRESENTE</td>
                                             </tr>
