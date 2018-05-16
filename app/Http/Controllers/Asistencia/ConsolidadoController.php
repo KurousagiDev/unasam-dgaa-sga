@@ -73,9 +73,10 @@ class ConsolidadoController extends Controller
     public function update(Request $request, $tipo_hora){
         $idcursoprogramado=$request->get('cursop');
         if ($tipo_hora==='P') {
-            $a = DB::connection('sqlsrv')->select("select a.alumno,a.estado from asistencia.cronogramas c inner join asistencia.clases cl on c.id=cl.cronograma_id inner join asistencia.asistencias a on cl.id=a.clase_id and c.CursoProgramadoGrupo='$idcursoprogramado' order by a.clase_id");
-        }else{
-            $a = DB::connection('sqlsrv')->select("select a.alumno,a.estado from asistencia.cronogramas c inner join asistencia.clases cl on c.id=cl.cronograma_id inner join asistencia.asistencias a on cl.id=a.clase_id and c.CursoProgramado='$idcursoprogramado' order by a.clase_id");
+            $a = DB::connection('sqlsrv')->select("select a.alumno,a.estado from asistencia.cronogramas c inner join asistencia.clases cl on c.id=cl.cronograma_id inner join asistencia.asistencias a on cl.id=a.clase_id and c.CursoProgramadoGrupo='$idcursoprogramado' order by a.fecha_ini");
+        }
+        else{
+            $a = DB::connection('sqlsrv')->select("select a.alumno,a.estado from asistencia.cronogramas c inner join asistencia.clases cl on c.id=cl.cronograma_id inner join asistencia.asistencias a on cl.id=a.clase_id and c.CursoProgramado='$idcursoprogramado' order by a.fecha_ini");
         }
         return response()->json($a);
     }
