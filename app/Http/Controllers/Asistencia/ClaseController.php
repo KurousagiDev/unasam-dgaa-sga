@@ -73,7 +73,7 @@ class ClaseController extends Controller
      */
     public function update(Request $request, Clase $clase)
     {
-        $clase->update($request->all());
+        $clase->update($request->only('tema'));
 
         return $clase;
     }
