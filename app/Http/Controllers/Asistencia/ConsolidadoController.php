@@ -61,7 +61,6 @@ class ConsolidadoController extends Controller
         $datos->map(function($dato){
             $dato->Docente = utf8_encode($dato->Docente);
             $dato->Escuela = utf8_encode($dato->Escuela);
-            $dato->tema = utf8_encode($dato->tema);
             $dato->Facultad = utf8_encode($dato->Facultad);
             $dato->Depacad = utf8_encode($dato->Depacad);
             $dato->curso = utf8_encode($dato->curso);
