@@ -94,8 +94,10 @@
                                             <td class="text-center">@{{a.Numero}}</td>
                                             <td class="text-left">@{{a.cod}}</td>
                                             <td class="text-left" style="white-space: nowrap">@{{a.est}}</td>
-                                            <td ng-repeat="as in asistencia" ng-if="as.alumno==a.cod">
-                                                <label ng-if="as.estado=='1'">P</label><label ng-if="as.estado=='0'">A</label></td>
+                                            <td ng-repeat="as in counter(cantsesion) track by $index">
+                                                <label ng-if="asistencia[$index].estado=='1'">P</label><label ng-if="asistencia[$index].estado=='0'">A</label>
+                                                @{{ asistencia[$index]}} - @{{ asistencia[$index].alumno }}
+                                            </td>
                                             <td ng-repeat="st in subtotales" ng-if="st.alumno==a.cod"><label>@{{st.P}}</label></td>
                                             <td ng-repeat="st in subtotales" ng-if="st.alumno==a.cod"><label>@{{st.P/(cantsesion-2)*100}}</label></td>
                                             <td ng-repeat="st in subtotales" ng-if="st.alumno==a.cod"><label>@{{st.A}}</label></td>
