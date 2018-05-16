@@ -47,8 +47,9 @@ class AsistenciaController extends Controller
      * @param  int $id
      * @return \Illuminate\Http\Response
      */
-    public function show()
+    public function show($trabajador)
     {
+        return view('asistencia.docente.curso.show', ["user" => $trabajador]);
     }
 
     /**

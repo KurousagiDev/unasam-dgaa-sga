@@ -8,19 +8,19 @@
                     <h3 class="panel-title">Registrar Tema de Sesión de Clases</h3>
                 </div>
                 <div class="panel-body">
-                    <div class="form-inline">
+                    <div class="row">
                         <div class="form-group" :class="{'has-error' : tema.length <= 0 && tema_modificado}">
                             <label for="demo-inline-inputmail" class="sr-only">Ingrese tema lectiva</label>
                             <input type="text" v-model='tema' placeholder="Ingresa tema lectiva"
-                                   class="form-control col-sm-9" required="">
+                                   class="form-control" required="">
                         </div>
                         <button class="btn btn-primary" type="submit"
-                                v-on:click="registrarTema('{{$trabajador->Trabajador}}','{{$tipo_hora}}', {{$clase_id}})">
+                                v-on:click="registrarTema('{{$trabajador->Trabajador}}','{{$tipo_hora}}', {{$clase->id}})">
                             Registrar
                         </button>
                         <br>
 
-                        <span v-show="tema.length <= 0 && tema_modificado" class="text-danger">Debes ingresar el
+                        <span v-show="tema.length <= 5 && tema_modificado" class="text-danger">Debes ingresar el
                                 tema</span>
                     </div>
                     <!--===================================================-->
@@ -31,12 +31,12 @@
         </div>
         <!--Sort & Format Column-->
         <!--===================================================-->
-        <div v-if="alumnos.length > 0" class="col-md-6">
+        <div v-if="alumnos.length > 0" class="col-md-8">
             <div class="panel">
                 <div class="panel-heading">
                     <h3 class="panel-title">ASISTENCIA</h3>
                 </div>
-                <div class="panel-body">Buscar: <input type="text"></div>
+                <div class="panel-body">Buscar: <input type="text" v-model="busqueda" class="form-control"></div>
                 <div class="panel-body table-responsive">
                     <table class="table table-condensed table-striped" style="font-size: 11px">
                         <thead>
@@ -48,7 +48,7 @@
                         </tr>
                         </thead>
                         <tbody>
-                        <tr v-for='(index, a) in alumnos'>
+                        <tr v-for="(index, a) in alumnos | filterBy busqueda in 'cod' 'est'">
                             <td>@{{ index + 1 }}</td>
                             <td>@{{a.cod}}</td>
                             <td>@{{a.est}}</td>
@@ -87,12 +87,17 @@
         new Vue({
             el: "#app",
             data: {
-                tema: '',
+                tema: '{{$clase->tema}}',
                 alumnos: [],
                 cursos: [],
                 list: false,
                 theme: true,
-                tema_modificado: false
+                tema_modificado: false,
+                busqueda: '',
+                clase_id: '{{$clase->id}}',
+                clase: {
+                    tema: '{{$clase->tema}}'
+                }
             },
             ready: function () {
             },
@@ -103,22 +108,14 @@
                         this.mensaje = true;
                         return;
                     }
-                    this.listarAlumnos(trab_id, tipohora, curso_programado);
-                    /*
-                     this.$http.post({
-                     method: 'POST',
-                     url: 'topic',
-                     data: {
-                     'trab_id': trab_id,
-                     'tema': $scope.name
-                     }
-                     }).then(function (data, status, headers, config) {
-                     $scope.listar(trab_id, tipohora);
-                     $scope.list = true;
-                     $scope.theme = false;
-                     $scope.mensaje = false;
-                     });
-                     */
+                    this.$http.patch('/asistencia/clase/' + this.clase_id, {
+                        tema: this.tema
+                    }).then(function (response) {
+                        this.clase = response.data;
+                        this.listarAlumnos(trab_id, tipohora, curso_programado);
+                    }).catch(function (response) {
+                        swal('Error', 'No se pudo cargar', 'error');
+                    });
                 },
                 listarAlumnos: function (trabajador, tipohora, curso_programado) {
                     this.$http.get('/asistencia/curso/' + trabajador + '/edit', {

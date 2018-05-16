@@ -2,35 +2,31 @@
 
 @section('content')
     <div class="row" id="app">
-        <div class="col-sm-6">
-            <div class="row">
-                <div class="col-md-6">
-                    <!--Tile-->
-                    <input type="hidden" id="trabajador_id" value="{{$docente->Trabajador}}">
+        <div class="col-md-6">
+            <!--Tile-->
+            <input type="hidden" id="trabajador_id" value="{{$docente->Trabajador}}">
 
-                    <!--===================================================-->
-                    <div class="panel media middle" v-for='c in cursos'>
-                        <div class="media-body pad-all">
-                            <p class="text-1x mar-no text-semibold" style="color: #000000;">@{{c.Nombre}}</p>
+            <!--===================================================-->
+            <div class="panel media middle" v-for='c in cursos'>
+                <div class="media-body pad-all">
+                    <p class="text-1x mar-no text-semibold" style="color: #000000;">@{{c.Nombre}}</p>
 
-                            <p class="text-1x mar-no"><b>@{{c.Escuela}}</b></p>
+                    <p class="text-1x mar-no"><b>@{{c.Escuela}}</b></p>
 
-                            <p class="text-1x mar-no" v-if="c.TipoHora=='T'"><b>Teoría</b></p>
+                    <p class="text-1x mar-no" v-if="c.TipoHora=='T'"><b>Teoría</b></p>
 
-                            <p class="text-1x mar-no" v-if="c.TipoHora=='P'"><b>Práctica</b></p>
-                        </div>
-                        <div class="media-left bg-default pad-all">
-                            <form method="GET" role="form"
-                                  action="{{route('asistencia.trabajador.edit', [$docente->Trabajador])}}">
-                                <input type="hidden" name="hora" value="@{{c.TipoHora}}">
-                                <input type="hidden" name="clase_id" value="@{{c.clase_id}}">
-                                <button class="btn  btn-lg btn-default btn-hover-warning">Asistencia</button>
-                            </form>
-                        </div>
-                    </div>
-                    <!--===================================================-->
+                    <p class="text-1x mar-no" v-if="c.TipoHora=='P'"><b>Práctica</b></p>
+                </div>
+                <div class="media-left bg-default pad-all">
+                    <form method="GET" role="form"
+                          action="{{route('asistencia.trabajador.edit', [$docente->Trabajador])}}">
+                        <input type="hidden" name="hora" value="@{{c.TipoHora}}">
+                        <input type="hidden" name="clase_id" value="@{{c.clase_id}}">
+                        <button class="btn  btn-lg btn-default btn-ho   ver-warning">Registrar asistencia</button>
+                    </form>
                 </div>
             </div>
+            <!--===================================================-->
         </div>
     </div>
 @endsection

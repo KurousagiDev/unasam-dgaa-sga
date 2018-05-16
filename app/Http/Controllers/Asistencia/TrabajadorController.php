@@ -2,8 +2,9 @@
 
 namespace App\Http\Controllers\Asistencia;
 
+use App\Models\Asistencia\Clase;
 use App\Trabajador;
-use Illuminate\Http\Request;
+use App\Http\Requests\TrabajadorRequest as Request;
 
 use App\Http\Requests;
 use App\Http\Controllers\Controller;
@@ -47,7 +48,7 @@ class TrabajadorController extends Controller
      * @param  int $id
      * @return \Illuminate\Http\Response
      */
-    public function show(Trabajador $trabajador)
+    public function show(Trabajador $trabajador, Request $request)
     {
         return view('asistencia.docente.curso.index', ['docente' => $trabajador]);
     }
@@ -62,7 +63,8 @@ class TrabajadorController extends Controller
     {
         $tipo_hora = $request->get('hora');
         $clase_id = $request->get('clase_id');
-        return view('asistencia.docente.curso.edit', compact('trabajador', 'tipo_hora', 'clase_id'));
+        $clase = Clase::findOrFail($clase_id);
+        return view('asistencia.docente.curso.edit', compact('trabajador', 'tipo_hora', 'clase'));
     }
 
     /**

@@ -3,7 +3,7 @@
 namespace App\Http\Controllers\Asistencia;
 
 use App\Models\Asistencia\Curso;
-use Illuminate\Http\Request;
+use App\Http\Requests\TrabajadorRequest as Request;
 use DB;
 
 use App\Http\Requests;
@@ -16,7 +16,7 @@ class CursoController extends Controller
      *
      * @return \Illuminate\Http\Response
      */
-    public function index(Trabajador $trabajador)
+    public function index(Trabajador $trabajador, Request $request)
     {
         return view('asistencia.docente.curso.index', ['docente' => $trabajador]);
     }
@@ -48,7 +48,7 @@ class CursoController extends Controller
      * @param  int $id
      * @return \Illuminate\Http\Response
      */
-    public function show($trabajador)
+    public function show($trabajador, Request $request)
     {
         $cursos = Curso::where('Trabajador', $trabajador)->get();
         $cursos->map(function ($curso) {

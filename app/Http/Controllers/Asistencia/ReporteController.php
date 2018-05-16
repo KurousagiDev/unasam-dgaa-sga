@@ -1,0 +1,68 @@
+<?php
+
+namespace App\Http\Controllers\Asistencia;
+
+use Illuminate\Http\Request;
+use DB;
+use App\Http\Controllers\Controller;
+
+
+class ReporteController extends Controller
+{
+    public function index(Request $request)
+    {
+        $trab_id = $request->get('trab_id');
+        $cursos = DB::connection('sqlsrv')->select("exec asistencia.trabajador_curso '$trab_id'");
+        $cursos = collect($cursos);
+        $cursos->map(function($curso){
+            $curso->Escuela = utf8_encode($curso->Escuela);
+            $curso->Nombre = utf8_encode($curso->Nombre);
+            return $curso;
+        });
+        return $cursos;
+    }
+
+    public function create(Request $request)
+    {
+        $idcursoprogramado = $request->get('cursop');
+        $tipo_hora = $request->get('tipohora');
+        $a = DB::connection('sqlsrv')->select("exec asistencia.consolidado '$idcursoprogramado','$tipo_hora'");
+        return response()->json($a);
+    }
+
+    public function show($trab_id, Request $request)
+    {
+        $tipo_hora = $request->get('tipohora');
+        $idcursoprogramado = $request->get('cursop');
+        if ($tipo_hora === 'P') {
+            $clases = DB::connection('sqlsrv')->select("select cronograma_id,cl.id claseid,cl.numero_semana,c.numero_sesion,c.numero_horas,cl.TipoHora from CursoProgramadoGrupo cp inner join asistencia.cronogramas c on cp.CursoProgramadoGrupo=c.CursoProgramadoGrupo inner join asistencia.clases cl on c.id=cl.cronograma_id inner join asistencia.asistencias aa on cl.id=aa.clase_id where cl.estado!='RECUPERADO' and cp.trabajador='$trab_id' and cp.CursoProgramadoGrupo='$idcursoprogramado' group by cronograma_id,cl.id,cl.numero_semana,c.numero_sesion,c.numero_horas,cl.TipoHora order by cl.numero_semana");
+        } else {
+            $clases = DB::connection('sqlsrv')->select("select cronograma_id,cl.id claseid,cl.numero_semana,c.numero_sesion,c.numero_horas,cl.TipoHora from CursoProgramado cp inner join asistencia.cronogramas c on cp.CursoProgramado=c.CursoProgramado inner join asistencia.clases cl on c.id=cl.cronograma_id inner join asistencia.asistencias aa on cl.id=aa.clase_id where cl.estado!='RECUPERADO' and cp.trabajador='$trab_id' and cp.CursoProgramado='$idcursoprogramado' group by cronograma_id,cl.id,cl.numero_semana,c.numero_sesion,c.numero_horas,cl.TipoHora order by cl.numero_semana");
+        }
+        return response()->json($clases);
+    }
+
+    public function store(Request $request)
+    {
+        $clase_id = $request->get('claseid');
+        $trab_id = $request->get('trab_id');
+        $datos = DB::connection('sqlsrv')->select("select top 1 cz.Ambiente,t.NombreCompleto Docente,cp.Semestre,convert(varchar, cl.fechaini, 103) fecha,right(convert(varchar, cl.fechaini, 22),11)hora,right(convert(varchar, cl.fechafin, 22),11) horafin,cl.numero_semana,c.numero_sesion,c.numero_horas,e.Descripcion Escuela,cl.tema,F.Descripcion Facultad,da.Descripcion Depacad,cl.TipoHora,cr.Nombre curso from CargaLectivaZet cz inner join CursoProgramadoGrupo cp on cz.semestre=cp.semestre and cz.curso=cp.curso and cz.curricula=cp.curricula and cz.seccion=cp.seccion and cz.grupo=cp.grupo and cz.escuela=cp.escuela inner join asistencia.cronogramas c on cp.CursoProgramadoGrupo=c.CursoProgramadoGrupo inner join asistencia.clases cl on c.id=cl.cronograma_id inner join Trabajador t on cz.Trabajador=t.Trabajador inner join Escuela e on cz.Escuela=e.Escuela inner join Facultad f on e.Facultad=f.Facultad inner join DepartamentoAcademico da on f.Facultad=da.Facultad inner join Curso cr on cz.Curso=cr.Curso where cl.id='$clase_id' /*and cp.trabajador='$trab_id'*/");
+        return response()->json($datos);
+    }
+
+    public function update(Request $request, $clase_id)
+    {
+        $tipo_hora = $request->get('tipohora');
+        if ($tipo_hora === 'P') {
+            $a = DB::connection('sqlsrv')->select("select ROW_NUMBER() OVER( ORDER BY a.NombreCompleto) AS 'Numero', aa.Alumno cod, a.NombreCompleto est, aa.estado status from CursoProgramadoGrupo cp inner join asistencia.cronogramas c on cp.CursoProgramadoGrupo=c.CursoProgramadoGrupo inner join asistencia.clases cl on c.id=cl.cronograma_id inner join asistencia.asistencias aa on aa.clase_id=cl.id inner join Alumno a on aa.alumno=a.Alumno where cl.id='$clase_id' and aa.estado!='0' order by a.NombreCompleto");
+        } else {
+            $a = DB::connection('sqlsrv')->select("select ROW_NUMBER() OVER( ORDER BY a.NombreCompleto) AS 'Numero', aa.Alumno cod, a.NombreCompleto est, aa.estado status from CursoProgramado cp inner join asistencia.cronogramas c on cp.CursoProgramado=c.CursoProgramado inner join asistencia.clases cl on c.id=cl.cronograma_id inner join asistencia.asistencias aa on aa.clase_id=cl.id inner join Alumno a on aa.alumno=a.Alumno where cl.id='$clase_id' and aa.estado!='0' order by a.NombreCompleto");
+        }
+
+        $a = collect($a);
+        $a->map(function ($b) {
+            return $b->est = utf8_encode($b->est);
+        });
+        return response()->json($a);
+    }
+}
