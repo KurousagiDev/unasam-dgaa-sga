@@ -45,7 +45,7 @@
                                             <th colspan="15">@{{d.Depacad}}</th>
                                         </tr>
                                         <tr>
-                                            <th style="background: rgba(0,0,0,0.25); color: #ffffff;" colspan="2">SEMESTRE @{{d.Semestre}}</th>
+                                            <th class="bg-gray-dark" colspan="2">SEMESTRE @{{d.Semestre}}</th>
                                             <th colspan="29"></th>
                                         </tr>
                                         <tr>
@@ -58,7 +58,7 @@
                                             <td colspan="12">@{{d.Escuela}}</td>
                                         </tr>
                                         <tr>
-                                            <th style="background: rgba(0,0,0,0.25); color: #ffffff;" colspan="2">DPTO. ACADEMICO</th>
+                                            <th class="bg-gray-dark" colspan="2">DPTO. ACADEMICO</th>
                                             <td>@{{d.Depacad}}</td>
                                             <th colspan="4">CREDITOS</th>
                                             <td>@{{d.NumeroCreditos}}</td>
@@ -92,8 +92,8 @@
                                         <tbody>
                                         <tr ng-repeat="a in alumnos">
                                             <td class="text-center">@{{a.Numero}}</td>
-                                            <td class="text-center">@{{a.cod}}</td>
-                                            <td class="text-center" style="white-space: nowrap">@{{a.est}}</td>
+                                            <td class="text-left">@{{a.cod}}</td>
+                                            <td class="text-left" style="white-space: nowrap">@{{a.est}}</td>
                                             <td ng-repeat="as in asistencia" ng-if="as.alumno==a.cod">
                                                 <label ng-if="as.estado=='1'">P</label><label ng-if="as.estado=='0'">A</label></td>
                                             <td ng-repeat="st in subtotales" ng-if="st.alumno==a.cod"><label>@{{st.P}}</label></td>

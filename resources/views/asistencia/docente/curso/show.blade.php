@@ -73,8 +73,8 @@
                                                 <th colspan="3">@{{d.Depacad}}</th>
                                             </tr>
                                             <tr>
-                                                <th style="background: rgba(0,0,0,0.25); color: #ffffff;">SEMESTRE</th>
-                                                <td style="background: rgba(0,0,0,0.25); color: #ffffff;">@{{d.Semestre}}</td>
+                                                <th class="bg-gray-dark">SEMESTRE</th>
+                                                <td class="bg-gray-dark">@{{d.Semestre}}</td>
                                                 <th></th>
                                                 <th>SEMANA LECTIVA N°</th>
                                                 <td colspan="2">@{{d.numero_semana}}</td>
@@ -105,7 +105,7 @@
                                                 <th>TEMA</th>
                                                 <td colspan="5">@{{d.tema}}</td>
                                             </tr>
-                                            <tr style="background: rgba(0,0,0,0.25); color: #ffffff;">
+                                            <tr class="bg-gray-dark">
                                                 <th class="text-center">N°</th>
                                                 <th colspan="5" class="text-center">Apellidos y Nombres</th>
                                                 <th class="text-center">Código</th>
@@ -115,7 +115,7 @@
                                             <tbody>
                                             <tr ng-repeat="a in alumnos">
                                                 <td class="text-center">@{{a.Numero}}</td>
-                                                <td colspan="5" class="text-center" style="white-space: nowrap">@{{a.est}}</td>
+                                                <td colspan="5" class="text-left" style="white-space: nowrap">@{{a.est}}</td>
                                                 <td class="text-center">@{{a.cod}}</td>
                                                 <td class="text-center" ng-if="a.status=='1'">PRESENTE</td>
                                             </tr>
@@ -123,7 +123,7 @@
                                             <tfoot ng-repeat="d in datos">
                                             <tr><td colspan="8"></td></tr>
                                             <tr>
-                                                <td rowspan="2">CLASE REGULAR</td>
+                                                <td rowspan="2" class="text-center" style="vertical-align: middle">CLASE REGULAR</td>
                                                 <td colspan="2" class="text-center">HORA INICIO</td>
                                                 <td colspan="3" class="text-center">@{{d.hora}}</td>
                                                 <td></td>
