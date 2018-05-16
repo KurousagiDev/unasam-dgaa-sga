@@ -96,6 +96,7 @@
                                             <td class="text-left" style="white-space: nowrap">@{{a.est}}</td>
                                             <td ng-repeat="as in counter(cantsesion) track by $index" ng-if="asistencia[as].alumno==a.cod">
                                                 <label ng-if="asistencia[as].estado=='1'">P</label><label ng-if="asistencia[as].estado=='0'">A</label>
+                                                @{{ asistencia }}
                                             </td>
                                             <td ng-repeat="st in subtotales" ng-if="st.alumno==a.cod"><label>@{{st.P}}</label></td>
                                             <td ng-repeat="st in subtotales" ng-if="st.alumno==a.cod"><label>@{{st.P/(cantsesion-2)*100}}</label></td>
