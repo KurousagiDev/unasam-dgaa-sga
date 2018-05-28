@@ -109,8 +109,8 @@ class FotoController extends Controller
     public function download(Semestre $semestre)
     {
         $storage = Storage::disk('fotos');
-        //   $fotos = Foto::where('revisado', 0)->get();
-        $fotos = Foto::where('Semestre', $semestre->Semestre)->where('created_at', '>=', '2017-06-18')->get();
+      //  $fotos = Foto::where('revisado', 0)->get();
+        $fotos = Foto::where('foto_correcta', '10')->get();
         $archivos = $storage->allFiles('new');
         $storage->delete($archivos);
 
@@ -121,8 +121,11 @@ class FotoController extends Controller
             $codigo = sprintf("%010d", $codigo);
 
             $nombre = '033_' . str_replace(".", "", $codigo);
+        //    $nombre =  $foto->alumno_id;
 
             $nombre = $nombre . $foto->alumno->Dni;
+          //  $nombre =  $foto->alumno_id;
+
             //$nombre = $codigo . ' - ' . $foto->alumno->Dni;
             //  dd($nombre);
             $escuela = $foto->alumno ? ($foto->alumno->escuela ? $foto->alumno->escuela->nombre : 'Sin escuela') : 'Sin Alumno';

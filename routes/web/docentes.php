@@ -18,6 +18,7 @@ Route::group(['middleware' => ['auth:admin,docente']], function () {
     Route::get('trabajador/{trabajador}/reportes', 'ReporteDocenteController@reportes')->name('trabajador.reportes');
     Route::get('trabajador/{trabajador}/horario/{semestre}', 'ReporteDocenteController@horario')->name('trabajador.horario.show');
     Route::get('trabajador/{trabajador}/carga/{semestre}', 'ReporteDocenteController@carga')->name('trabajador.carga.show');
+    Route::get('trabajador/{trabajador}/carga/all', 'ReporteDocenteController@cargaAll')->name('trabajador.carga.show_all');
 });
 
 /**

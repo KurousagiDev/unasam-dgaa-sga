@@ -24,6 +24,7 @@ class Facultad extends Model
         }
         $rendimientos = Rendimiento::whereIn('Escuela', $this->escuelas()->pluck('escuela_id')->toArray())
             ->where('Semestre', $semestre)
+            ->where('TipoAprobado','M')
             ->select('Alumno')->distinct()->get()->count();
         // $alumnos = Alumno::whereIn('Alumno', $rendimientos->pluck('Alumno')->toArray())->get();
 

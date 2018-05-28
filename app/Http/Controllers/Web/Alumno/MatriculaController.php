@@ -47,6 +47,7 @@ class MatriculaController extends Controller
     public function create(Alumno $alumno, MatriculaRequest $request)
     {
         if (guard() == 'alumno') {
+            abort(403);
             if ($alumno->compromisos()->where('compromiso_id', 1)->get()->isEmpty()) {
                 return redirect(route('alumno.compromiso.index', $alumno));
             }
@@ -61,7 +62,8 @@ class MatriculaController extends Controller
         if (!$estado_alumno->puede_matricularse) {
             $razon = DB::connection('sqlsrv')->table('sga.estados')->where('id', $estado_alumno->estado_id)->first();
             $razon = $razon ? $razon->descripcion : '';
-            abort(403, 'Matricula Inhabilitada' . (guard() == 'admin' ? ' - ' . $razon : ''));
+            return view('errors.401', compact('alumno','razon'));
+            abort(401, utf8_encode($razon));
         }
         if (!$estado_alumno->esta_matriculado) {
             abort(403, 'Usted no se encuentra matriculado el semestre 2018-1.');
@@ -210,6 +212,11 @@ class MatriculaController extends Controller
                 'msg' => 'No se puede modificar'
             ], 401);
         }
+        if (!user()->administrador()) {
+            abort(403);
+        }
+
+
         $rendimiento = Rendimiento::findOrFail($id);
 
         if (!$rendimiento->modificable) {
@@ -239,12 +246,9 @@ class MatriculaController extends Controller
             $join->on('CursoProgramado.Semestre', '=', 'Rendimiento.Semestre');
             $join->on('CursoProgramado.Seccion', '=', "Rendimiento.Seccion");
         })->where('Rendimiento.Semestre', $rendimiento->Semestre)
-            ->where('Rendimiento.Escuela', $alumno->Escuela)
-            ->where('Rendimiento.TipoAprobado', 'M')
-            ->where('Rendimiento.Curso', $rendimiento->Curso)
-            ->where('Rendimiento.Curricula', $rendimiento->Curricula)
-            ->where('Rendimiento.Seccion', $rendimiento->Seccion)
-            ->where('Rendimiento.Semestre', $rendimiento->Semestre)
+            ->where('Rendimiento.Escuela', $alumno->Escuela)->where('Rendimiento.TipoAprobado', 'M')
+            ->where('Rendimiento.Curso', $rendimiento->Curso)->where('Rendimiento.Curricula', $rendimiento->Curricula)
+            ->where('Rendimiento.Seccion', $rendimiento->Seccion)->where('Rendimiento.Semestre', $rendimiento->Semestre)
             ->select('Rendimiento.Alumno')->distinct('Rendimiento.Alumno')->pluck('Alumno')->count();
 
         if (!user()->administrador()) {

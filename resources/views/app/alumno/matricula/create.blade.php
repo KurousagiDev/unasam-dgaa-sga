@@ -49,13 +49,23 @@
                                     <span class="text-bold"> Total de créditos matriculados:</span> @{{creditosMatriculados}}
                                 </p>
                             </div>
-                            @if(user()->administrador())
+                        </div>
+                        @if(user()->administrador())
+                            <div class="row">
+                                <div class="col-md-4">
+                                    <input type="checkbox" v-model="sin_restricciones_horario" class="labelauty"
+                                           data-labelauty="No revisar horarios">
+                                </div>
+                                <div class="col-md-4">
+                                    <input type="checkbox" v-model="sin_restricciones_capacidad" class="labelauty"
+                                           data-labelauty="No revisar capacidad">
+                                </div>
                                 <div class="col-md-4 col-sm-6 col-xs-8 pull-right">
                                     <input type="checkbox" v-model="mostrar_especiales" class="labelauty"
                                            data-labelauty="Mostrar todo">
                                 </div>
-                            @endif
-                        </div>
+                            </div>
+                        @endif
                         <div v-if="!validado" class="table-responsive">
                             <div class="col-md-12">
                                 <div id="cursos-general" class="tab-pane fade active in">
@@ -119,6 +129,12 @@
                                                 </button>
                                             </td>
                                             <td v-else colspan="2">
+                                                @if(user()->administrador())
+                                                    <button @click.prevent="agregaMatricula(curso)"
+                                                            v-if="curso.estoyMatriculado == 0 && curso.grupos.length > 0"
+                                                            class="btn btn-success btn-xs btn-icon fa fa-plus">
+                                                    </button>
+                                                @endif
                                                 <span v-if="curso.mostrar == 0" class="label label-info">Sin prerequisitos</span>
                                                 <span v-else class="label label-info">No disponible</span>
                                             </td>
@@ -133,41 +149,46 @@
                     </div>
                 </div>
             </div>
-            <div class="row">
-                <div class="panel panel-bordered-primary">
-                    <div class="panel-heading">
-                        <h3 class="panel-title">Matrículas eliminadas</h3>
-                    </div>
-                    <div class="panel-body">
-                        <table class="table table-codensed" style="font-size: 11px">
-                            <thead>
-                            <tr>
-                                <th>Código</th>
-                                <th>Currícula</th>
-                                <th>Curso</th>
-                                <th>Tipo</th>
-                                <th>Ciclo</th>
-                                <th>Créditos</th>
-                                <th>Razón de la eliminación</th>
-                            </tr>
-                            </thead>
-                            <tbody>
-                            @foreach($rendimientos_eliminados as $rendimiento)
+            @if(user()->administrador())
+                <div class="row">
+                    <div class="panel panel-bordered-primary">
+                        <div class="panel-heading">
+                            <h3 class="panel-title">Matrículas eliminadas</h3>
+                        </div>
+                        <div class="panel-body table-responsive">
+                            <table class="table table-codensed" style="font-size: 11px">
+                                <thead>
                                 <tr>
-                                    <td>{{$rendimiento->Curso}}</td>
-                                    <td>{{$rendimiento->Curricula}}</td>
-                                    <td>{{utf8_encode($rendimiento->Nombre)}}</td>
-                                    <td>{{$rendimiento->TipoCurso}}</td>
-                                    <td>{{$rendimiento->Ciclo}}</td>
-                                    <td>{{$rendimiento->NumeroCreditos}}</td>
-                                    <td>{{utf8_encode($rendimiento->razon_eliminacion)}}</td>
+                                    <th>Código</th>
+                                    <th>Currícula</th>
+                                    <th>Curso</th>
+                                    <th>Tipo</th>
+                                    <th>Ciclo</th>
+                                    <th>Créditos</th>
+                                    <th>Razón de la eliminación</th>
+                                    <th>Usuario</th>
                                 </tr>
-                            @endforeach
-                            </tbody>
-                        </table>
+                                </thead>
+                                <tbody>
+                                @foreach($rendimientos_eliminados as $rendimiento)
+                                    <tr>
+                                        <td>{{$rendimiento->Curso}}</td>
+                                        <td>{{$rendimiento->Curricula}}</td>
+                                        <td>{{utf8_encode($rendimiento->Nombre)}}</td>
+                                        <td>{{$rendimiento->TipoCurso}}</td>
+                                        <td>{{$rendimiento->Ciclo}}</td>
+                                        <td>{{$rendimiento->NumeroCreditos}}</td>
+                                        <td>{{utf8_encode($rendimiento->razon_eliminacion)}}</td>
+                                        <td>{{utf8_encode($rendimiento->usuario)}}</td>
+
+                                    </tr>
+                                @endforeach
+                                </tbody>
+                            </table>
+                        </div>
                     </div>
                 </div>
-            </div>
+            @endif
         </div>
         <div class="col-md-4">
             <div class="panel panel-bordered-primary">
@@ -312,6 +333,8 @@
                 boletas_creditos: [],
                 creditos_maximos: 11,
                 mostrar_especiales: false,
+                sin_restricciones_horario: false,
+                sin_restricciones_capacidad: false,
                 ciclo_maximo: 1,
                 estado_alumno: {
                     empadronado: false
@@ -372,7 +395,9 @@
                         seccion: curso.seccion,
                         curricula: curso.curricula,
                         veces: curso.veces,
-                        mostrar: curso.mostrar
+                        mostrar: curso.mostrar,
+                        sin_restricciones_horario: this.sin_restricciones_horario,
+                        sin_restricciones_capacidad: this.sin_restricciones_capacidad
                     }).then(function (response) {
                         swal('Completado', 'Agregado', 'success');
                         curso.estoyMatriculado = 1;

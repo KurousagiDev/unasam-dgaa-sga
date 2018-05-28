@@ -50,6 +50,7 @@
                             <thead>
                             <tr>
                                 <th>Código</th>
+                                <th>Dni</th>
                                 <th>Alumno</th>
                                 <th>Escuela</th>
                                 <th>Activo</th>
@@ -61,6 +62,7 @@
                                 {{--@can ('manage', $resultado)--}}
                                 <tr>
                                     <td>{{$resultado->alumno}}</td>
+                                    <td>{{$resultado->Dni}}</td>
                                     <td>{{$resultado->NombreCompleto}}</td>
                                     <td>{{$resultado->escuela->nombre}}</td>
                                     <td>{{$resultado->Activo?'Sí':'No'}}</td>

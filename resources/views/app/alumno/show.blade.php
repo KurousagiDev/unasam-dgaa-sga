@@ -24,19 +24,33 @@
                     <div class="panel panel-colorful-info">
                         <div class="panel-heading">
                             <h3 class="panel-title text-main">
-                               Matrícula 2018-1
+                                CLASES DE REFORZAMIENTO ACADEMICO – 2018-1
 
                             </h3>
                         </div>
                         <div class="panel-body">
 
                             <h4 style="text-space: 10px">
-                                La matrícula al ciclo regular 2018-1 se encuentra habilitada
+                                SE COMUNICA A TODOS LOS ESTUDIANTES QUE SE ENCUENTRAN EN RIESGO ACADEMICO,
+                                CORRESPONDIENTE AL SEMESTRE 2018-1; APERSONARSE AL SERVICIO DE PSICOLOGIA (Bach.
+                                Lourdes Caamaño)
+                                DE LA DIRECCION DE BIENESTAR UNIVERSITARIO - CIUDAD UNIVERSITARIA -
+                                SHANCAYAN PARA REALIZAR SU INSCRIPCIÓN EN LOS CURSOS QUE SE DICTAN POR REFORZAMIENTO
+                                ACADÉMICO .
+
+                                A FIN DE REALIZAR SU INSCRIPCION, EN EL HORARIO DE OFICINA de 8:00 a.m. a 1:00 p.m.
+                                y de 2:00 p.m. a 4:00 p.m.
+
+                                <br>
                             </h4>
+
+                            <p class=text-right>
+                                DBU / USYP
+                            </p>
                             <hr>
 
-                            <a href="{{route('alumno.matricula.create',$alumno)}}"
-                               class="btn btn-primary btn-block">Ir a la matrícula</a>
+                            <a href="/reforzamiento/2018-1/horario/1?pdf=1"
+                               class="btn btn-primary btn-block">Ver horarios y fechas</a>
                         </div>
                     </div>
                     @include('app.alumno._show.cursos', ['alumno' => $alumno])

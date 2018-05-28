@@ -67,21 +67,11 @@ class MatriculaController extends Controller
 
         $promedios = $this->obtenPromediosAnteriores($alumno, $semestre);
 
-        if ($promedios->condicion == 'Regular') {
-            $cursos->map(function ($curso) {
-                if ($curso->mostrar == 1) {
-                    $curso->mostrar = $curso->ciclo == 4 ? '1' : '0';
-                }
-                return $curso;
-            });
-        }
+
         $estado_alumno = $alumno->estado()->where('semestre', $semestre)->first();
-        if (!user()->administrador()) {
-            if ($promedios->condicion == 'Irregular') {
-                if (!$estado_alumno->empadronado) {
-                    return response(['mensaje' => 'La matrícula para los alumnos no empadronados se realizará el día VIERNES 27/04/2018'], 403);
-                }
-            }
+
+        if (guard() == 'alumno') {
+            return response(['mensaje' => 'Matrícula terminada'], 403);
         }
 
         return compact('cursos', 'boleta_matricula', 'boletas_creditos', 'validado', 'ciclo_maximo', 'promedios', 'estado_alumno');
@@ -100,6 +90,22 @@ class MatriculaController extends Controller
             return back();
         }
 
+        if (guard() == 'alumno') {
+            abort(403);
+        }
+
+        if (!user()->administrador()) {
+            return response([
+                'message' => 'El periodo de matrícula ha terminado'
+            ], 403);
+        }
+
+        $sin_restricciones_horario = false;
+        $sin_restricciones_capacidad = false;
+        if (user()->administrador()) {
+            $sin_restricciones_horario = $request->has('sin_restricciones_horario') ? $request->get('sin_restricciones_horario') : false;
+            $sin_restricciones_capacidad = $request->has('sin_restricciones_capacidad') ? $request->get('sin_restricciones_capacidad') : false;
+        }
 
         $semestre = $this->inicializarSemestre($request);
         $estado_alumno = $alumno->estado()->where('semestre', $semestre)->first();
@@ -120,13 +126,7 @@ class MatriculaController extends Controller
             }
         }
 
-        $valida_matricula = collect(DB::connection('sqlsrv')->select("EXEC sga.kw_valida_matricula ?,?,?,?,?,?", [
-            $alumno->Escuela, $alumno->Curricula, $request->get('curso'), $semestre, $alumno->getId(),
-            $promedios->creditos_posibles
-        ]))->first();
-
-        $valida_matricula->mensaje = utf8_encode($valida_matricula->mensaje);
-        $valida_matricula->estado = $valida_matricula->estado == 1 ? true : false;
+        $valida_matricula = $this->revisaValidadMatricula($alumno, $request, $semestre, $promedios);
 
         if (!user()->administrador()) {
             if (!$valida_matricula->estado) {
@@ -139,19 +139,9 @@ class MatriculaController extends Controller
         /*
          *Revisa si el alumno tiene cruces de horario
     */
-        $cruces = DB::connection('sqlsrv')->select("exec kw_cruce_horario ?,?,?,?,?,?,?", [
-            $alumno->getId(), $alumno->Escuela, $alumno->Curricula, $request->get('curso'),
-            explode('-', $request->get('seccion'))[0] ?: '1', explode('-', $request->get('seccion'))[1] ?: '1',
-            $semestre
-        ]);
+        $cruces = $this->revisaCrucesHorario($alumno, $request, $semestre);
 
-        array_map(function ($cruce) {
-            return $cruce->Nombre = utf8_encode($cruce->Nombre);
-        }, $cruces);
-        $cruces = json_decode(json_encode($cruces), true);
-
-
-        if ($cruces) {
+        if ($cruces && !$sin_restricciones_horario) {
             return response([
                 'message' => 'Tiene un cruce de horarios con: ' . implode(', ', array_column($cruces, 'Nombre')) . ' - ' . implode(', ', array_column($cruces, 'horas')),
                 'cantidad' => count($cruces)
@@ -162,14 +152,9 @@ class MatriculaController extends Controller
          * Revisa si la capacidad esta cumplida
          */
 
-        $carga_completa = DB::connection('sqlsrv')->selectOne("exec kw_revisar_capacidad_maxima ?,?,?,?,?,?,?", [
-            '01', $alumno->Escuela, $alumno->Curricula, $request->get('curso'), $semestre,
-            explode('-', $request->get('seccion'))[0] ?: '1', explode('-', $request->get('seccion'))[1] ?: '1'
-        ]);
+        $carga_completa = $this->revisaCapacidadGrupo($alumno, $request, $semestre);
 
-        $carga_completa = $carga_completa ? $carga_completa->permitido : 0;
-        //dd
-        if ($carga_completa == 0) {
+        if ($carga_completa == 0 && !$sin_restricciones_capacidad) {
             return response([
                 'message' => 'No se puede matricular a este curso, su capacidad esta completa'
             ], 403);
@@ -365,5 +350,62 @@ class MatriculaController extends Controller
         $promedios->condicion = $condicion;
         $promedios->creditos_posibles = $creditos_posibles;
         return $promedios;
+    }
+
+    /**
+     * @param Alumno $alumno
+     * @param MatriculaRequest $request
+     * @param $semestre
+     * @return mixed
+     */
+    private function revisaCrucesHorario(Alumno $alumno, MatriculaRequest $request, $semestre)
+    {
+        $cruces = DB::connection('sqlsrv')->select("exec kw_cruce_horario ?,?,?,?,?,?,?", [
+            $alumno->getId(), $alumno->Escuela, $alumno->Curricula, $request->get('curso'),
+            explode('-', $request->get('seccion'))[0] ?: '1', explode('-', $request->get('seccion'))[1] ?: '1',
+            $semestre
+        ]);
+
+        array_map(function ($cruce) {
+            return $cruce->Nombre = utf8_encode($cruce->Nombre);
+        }, $cruces);
+        $cruces = json_decode(json_encode($cruces), true);
+        return $cruces;
+    }
+
+    /**
+     * @param Alumno $alumno
+     * @param MatriculaRequest $request
+     * @param $semestre
+     * @return int
+     */
+    private function revisaCapacidadGrupo(Alumno $alumno, MatriculaRequest $request, $semestre)
+    {
+        $carga_completa = DB::connection('sqlsrv')->selectOne("exec kw_revisar_capacidad_maxima ?,?,?,?,?,?,?", [
+            '01', $alumno->Escuela, $alumno->Curricula, $request->get('curso'), $semestre,
+            explode('-', $request->get('seccion'))[0] ?: '1', explode('-', $request->get('seccion'))[1] ?: '1'
+        ]);
+
+        $carga_completa = $carga_completa ? $carga_completa->permitido : 0;
+        return $carga_completa;
+    }
+
+    /**
+     * @param Alumno $alumno
+     * @param MatriculaRequest $request
+     * @param $semestre
+     * @param $promedios
+     * @return mixed
+     */
+    private function revisaValidadMatricula(Alumno $alumno, MatriculaRequest $request, $semestre, $promedios)
+    {
+        $valida_matricula = collect(DB::connection('sqlsrv')->select("EXEC sga.kw_valida_matricula ?,?,?,?,?,?", [
+            $alumno->Escuela, $alumno->Curricula, $request->get('curso'), $semestre, $alumno->getId(),
+            $promedios->creditos_posibles
+        ]))->first();
+
+        $valida_matricula->mensaje = utf8_encode($valida_matricula->mensaje);
+        $valida_matricula->estado = $valida_matricula->estado == 1 ? true : false;
+        return $valida_matricula;
     }
 }
