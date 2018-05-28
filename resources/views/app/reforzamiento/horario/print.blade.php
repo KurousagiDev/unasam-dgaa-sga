@@ -109,7 +109,7 @@
                         <td></td>
                         <td></td>
                         <td></td>
-                        <td></td>
+                        <td>BIOLOGÍA <br> LIÑAN HERRERA JOSÉ</td>
                         <td></td>
                     </tr>
                     <tr>
@@ -118,7 +118,7 @@
                         <td></td>
                         <td></td>
                         <td></td>
-                        <td></td>
+                        <td>BIOLOGÍA <br> LIÑAN HERRERA JOSÉ</td>
                         <td></td>
                     </tr>
                     <tr>
@@ -350,7 +350,7 @@
                     </tr>
                     <tr>
                         <td>16:00 - 17:00</td>
-                        <td></td>
+                        <td>QUÍMICA GENERAL <br>VICUÑA PEREZ FLORMILA VIOLETA</td>
                         <td>Matemática II <br>HERNANDEZ MEDINA EDGAR ELI</td>
                         <td>QUÍMICA GENERAL <br>VICUÑA PEREZ FLORMILA VIOLETA</td>
                         <td></td>
@@ -368,7 +368,7 @@
                     </tr>
                     <tr>
                         <td>18:00 - 19:00</td>
-                        <td>QUÍMICA GENERAL <br>VICUÑA PEREZ FLORMILA VIOLETA</td>
+                        <td></td>
                         <td></td>
                         <td></td>
                         <td></td>
