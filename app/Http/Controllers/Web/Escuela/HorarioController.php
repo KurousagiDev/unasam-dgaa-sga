@@ -181,7 +181,7 @@ class HorarioController extends Controller
         }
         $semestre =  $this->inicializarSemestre($request);
         $escuelas = Escuela::where('activo', 1)->get();
-
+        dd($semestre);
         foreach ($escuelas as $escuela) {
             $escuela->ciclos = [];
             $semestre = Semestre::findOrFail($semestre);
