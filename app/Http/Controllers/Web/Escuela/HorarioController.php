@@ -180,11 +180,11 @@ class HorarioController extends Controller
             abort(403);
         }
         $semestre =  $this->inicializarSemestre($request);
+        $semestre = Semestre::findOrFail($semestre);
         $escuelas = Escuela::where('activo', 1)->get();
-        dd($semestre);
         foreach ($escuelas as $escuela) {
             $escuela->ciclos = [];
-            $semestre = Semestre::findOrFail($semestre);
+
 
             $curricula = $this->asignarVariable('curricula', $escuela->curricula(true)->firstOrFail()->Curricula, $request);
             $ciclo = $request->has('ciclo') ? $request->get('ciclo') : 'All';
