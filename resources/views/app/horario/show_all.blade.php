@@ -1,10 +1,11 @@
 @extends('print.layout')
 
-@section('title', 'Horario - ' . $escuela->abreviatura)
+@section('title', 'Horario')
 
 @section('content')
-    <div class="container">
-        @foreach($ciclos as $ciclo)
+    @foreach($escuelas as $escuela)
+    <div class="container" style="page-break-after: always">
+        @foreach($escuela->ciclos as $ciclo)
             @foreach($ciclo['horarios'] as $horario)
                 <div class="row">
                     <div class="col-xs-12">
@@ -133,6 +134,7 @@
         @endforeach
 
     </div>
+    @endforeach
 @endsection
 @section('css')
     <style>
