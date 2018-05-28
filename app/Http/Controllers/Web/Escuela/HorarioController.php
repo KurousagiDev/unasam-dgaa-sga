@@ -179,11 +179,12 @@ class HorarioController extends Controller
         if (!user()->administrador()) {
             abort(403);
         }
+        $semestre =  $this->inicializarSemestre($request);
         $escuelas = Escuela::where('activo', 1)->get();
 
         foreach ($escuelas as $escuela) {
             $escuela->ciclos = [];
-            $semestre = Semestre::findOrFail(config('settings.semestre'));
+            $semestre = Semestre::findOrFail($semestre);
 
             $curricula = $this->asignarVariable('curricula', $escuela->curricula(true)->firstOrFail()->Curricula, $request);
             $ciclo = $request->has('ciclo') ? $request->get('ciclo') : 'All';
