@@ -115,7 +115,7 @@ class Escuela extends Model
         }
 
         return $this->hasOne(Curricula::class, 'Escuela', 'escuela_id')
-            ->where('Vigente', '1')->where('antiguo', '0');
+            ->where('Activo', '0')->where('antiguo', '1');
     }
 
     public function curriculas()
