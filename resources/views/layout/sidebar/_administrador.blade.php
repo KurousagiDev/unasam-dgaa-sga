@@ -14,7 +14,7 @@
         {{--Matriculados sin pago--}}
         @include('layout.sidebar._sidebar_item', ['id' => 'sinpago_index', 'url' => route('escuela.matricula.sinpago.index', user()->escuelas->first()), 'text' => 'Matriculados sin pago', 'is_title' => false])
         {{--Alumnos en riesgo acdémico--}}
-        @include('layout.sidebar._sidebar_item', ['id' => 'riesgoacademico_index', 'url' => route('report.terceravez'), 'text' => 'Riesgo académico', 'is_title' => false])
+        @include('layout.sidebar._sidebar_item', ['id' => 'riesgoacademico_index', 'url' => route('riesgo_academico.index'), 'text' => 'Riesgo académico', 'is_title' => false])
         {{--Tercera vez mismo docente--}}
         @include('layout.sidebar._sidebar_item', ['id' => 'docente_index', 'url' => route('report.terceravez_mismodocente'), 'text' => 'Tercera vez con el mismo docente', 'is_title' => false])
         {{--Matriculas Eliminadas--}}

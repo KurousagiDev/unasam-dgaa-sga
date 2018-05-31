@@ -175,7 +175,7 @@
                 alumnos: [],
                 escuelas: [],
                 veces: [3],
-                tipo: 'A',
+                tipo: 'B',
                 semestre: '2018.1'
             },
             ready: function () {
