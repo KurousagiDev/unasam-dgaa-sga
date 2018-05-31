@@ -174,9 +174,9 @@
             data: {
                 alumnos: [],
                 escuelas: [],
-                veces: [2, 3],
+                veces: [3],
                 tipo: 'A',
-                semestre: '2016-1'
+                semestre: '2018.1'
             },
             ready: function () {
                 $('#btn_seleccionar').niftyOverlay({

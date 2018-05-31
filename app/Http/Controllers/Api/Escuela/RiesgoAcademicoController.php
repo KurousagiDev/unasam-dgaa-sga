@@ -40,7 +40,7 @@ class RiesgoAcademicoController extends Controller
         }
         $escuelas = implode($escuelas, ',');
 
-        $veces = $request->has('veces') ? $request->get('veces') : [2,3,4];
+        $veces = $request->has('veces') ? $request->get('veces') : [2,3,4,5,6];
         $veces = implode($veces, ',');
 
 
