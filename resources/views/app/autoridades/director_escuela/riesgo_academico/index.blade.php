@@ -173,10 +173,10 @@
             el: "#app",
             data: {
                 alumnos: [],
-                escuelas: [],
+                escuelas: ['all'],
                 veces: [3],
                 tipo: 'B',
-                semestre: '2018.1'
+                semestre: '2018-1'
             },
             ready: function () {
                 $('#btn_seleccionar').niftyOverlay({
