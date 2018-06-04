@@ -24,9 +24,10 @@
                     <hr>
                     <div class="row">
                         <h4 class="text-thin">
-                            Srs. Estudiantes Santiaguinos: <br>
-                            Se les solicita completar la siguiente encuesta sobre su opinión sobre el sistema de encuestas de evaluación al desempeño docente.
-                            Gracias por su apoyo
+                            Estimado(a). Estudiante Santiaguino(a): <br>
+                            Se le solicita completar la siguiente encuesta sobre su opinión del sistema de
+                            encuestas de evaluación al desempeño docente.
+                            Gracias por su apoyo.
                         </h4>
                     </div>
                     <hr>
