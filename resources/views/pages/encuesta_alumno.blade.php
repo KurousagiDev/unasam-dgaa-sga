@@ -7,7 +7,7 @@
         <div class="col-md-12">
             <div class="panel panel-bordered-primary" id="app">
                 <div class="panel-heading">
-                    <h3 class="panel-title">Por favor actualize estos datos antes de continuar:</h3>
+                    <h3 class="panel-title">Encuesta de Satisfacción - MINEDU</h3>
                 </div>
                 <div class="panel-body">
                     <div class="row">
@@ -25,24 +25,19 @@
                     <div class="row">
                         <h4 class="text-thin">
                             Srs. Estudiantes Santiaguinos: <br>
-                            Se les solicita responder la siguiente pregunta con honestidad. Los datos recolectados serán
-                            utilizados para el proceso de licenciamiento universitario.
+                            Se les solicita completar la siguiente encuesta sobre su opinión sobre el sistema de encuestas de evaluación al desempeño docente.
+                            Gracias por su apoyo
                         </h4>
                     </div>
                     <hr>
                     <form action="{{route('encuesta.store')}}" method="POST">
                         {{csrf_field()}}
                         <div class="row">
-                            <div class="col-md-6">
-                                <div class="form-group">
-                                    <label for="ColegioProcedencia" class="control-label">Colegio de procedencia: </label>
-                                    <select name="ColegioProcedencia" id="ColegioProcedencia" class="form-control">
-                                        @foreach($colegios as $colegio)
-                                            <option value="{{$colegio->ColegioProcedencia}}"
-                                                    {{$colegio->ColegioProcedencia == user()->ColegioProcedencia?'selected':''}}>{{utf8_encode($colegio->Descripcion)}}</option>
-                                        @endforeach
-                                    </select>
-                                </div>
+                            <div class="col-md-12">
+                                <iframe src="https://docs.google.com/forms/d/e/1FAIpQLScwiNAtU7MtuyX9UM1u-ORm7ixaanE6bPu82MGC-f_BbNrr5Q/viewform?embedded=true"
+                                        width="100%" height="700" frameborder="0" marginheight="0" marginwidth="0">
+                                    Loading...
+                                </iframe>
                             </div>
                         </div>
                         <hr>
@@ -51,12 +46,13 @@
                                 <div class="form-group">
                                     <button type="submit"
                                             class="btn btn-block btn-rounded btn-hover-primary btn-bordered-primary btn-default btn-lg btn-labeled fa fa-save">
-                                        Guardar mi respuesta.
+                                        Declaro haber completado la encuesta.
                                     </button>
                                 </div>
                             </div>
                         </div>
                     </form>
+
                 </div>
             </div>
         </div>
