@@ -37,14 +37,14 @@ class CheckIfEncuestaLlena
         }//
 
         if (guard() == 'alumno') {
-                if (Encuesta::where('user', user()->getId())->get()->isEmpty() && user()->tipo_matricula != 'ingresante') {
-                    return redirect(route('encuesta.index'));
-                }
-       /*
-            if (Matricula::where('alumno_id', user()->id)->get()->isEmpty()) {
-           //     return redirect(route('alumno.verificacion.create', user()->id));
+            if (Encuesta::where('user', user()->getId())->get()->isEmpty() && user()->tipo_matricula != 'ingresante' && user()->Activo) {
+                return redirect(route('encuesta.index'));
             }
-*/
+            /*
+                 if (Matricula::where('alumno_id', user()->id)->get()->isEmpty()) {
+                //     return redirect(route('alumno.verificacion.create', user()->id));
+                 }
+     */
 
         }
         return $next($request);
