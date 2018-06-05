@@ -49,11 +49,11 @@ class EncuestaDocenteController extends Controller
     public function store(Request $request)
     {
 
-        if (guard() == 'alumno') {
+       /* if (guard() == 'alumno') {
             user()->update([
                 'ColegioProcedencia' => $request->get('ColegioProcedencia')
             ]);
-        }
+        }*/
         Encuesta::create([
             'user' => user()->getId(),
             'completado' => true
