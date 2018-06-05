@@ -37,9 +37,9 @@ class HomeController extends Controller
             //  if (Matricula::where('alumno_id', user()->id)->get()->isEmpty()) {
             //    return redirect(route('alumno.verificacion.create', user()->id));
             //   }
-            if (Encuesta::where('user', user()->getId())->get()->isEmpty()) {
+          /*  if (Encuesta::where('user', user()->getId())->get()->isEmpty()) {
                 return redirect(route('encuesta.index'));
-            }
+            }*/
             return redirect(route('alumno.show', user()));
         }
 
