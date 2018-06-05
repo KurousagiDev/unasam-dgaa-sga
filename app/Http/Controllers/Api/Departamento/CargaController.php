@@ -80,7 +80,7 @@ class CargaController extends Controller
     public function store(Request $request)
     {
         if (!user()->administrador()) {
-                abort(403);
+            abort(403);
         }
 
         $this->validate($request, [
@@ -185,7 +185,11 @@ class CargaController extends Controller
                 $curso->Semestre,
                 $request->get('seccion')['TrabajadorTeoria']));
 
-            $existeCruze = $cruzeHorario->cantidad > 0;
+
+            $existeCruze = false;
+            if ($request->get('seccion')['TrabajadorTeoria'] != $curso->TrabajadorTeoria) {
+                $existeCruze = $cruzeHorario->cantidad > 0;
+            }
 
             if ($existeCruze) {
 
@@ -240,8 +244,11 @@ class CargaController extends Controller
                 $curso->Semestre,
                 $request->get('grupo')['Trabajador']));
 
-            $existeCruze = $cruzeHorario->cantidad > 0;
 
+            $existeCruze = false;
+            if ($request->get('seccion')['Trabajador'] != $curso->Trabajador) {
+                $existeCruze = $cruzeHorario->cantidad > 0;
+            }
             if ($existeCruze) {
                 return response([
                     'mensaje' => 'El docente tiene cruces de horarios'
@@ -274,14 +281,14 @@ class CargaController extends Controller
             $curso = CursoProgramado::findOrFail($id);
 
             if (!user()->administrador()) {
-               // if (!$curso->modificable) {
-                    return response([
-                        'mensaje' => 'No puede eliminar o modificar la carga ya programada'
-                    ], 403);
-               // }
+                // if (!$curso->modificable) {
+                return response([
+                    'mensaje' => 'No puede eliminar o modificar la carga ya programada'
+                ], 403);
+                // }
             }
 
-           Rendimiento::where('Curso', $curso->Curso)->where('Escuela', $curso->Escuela)->where('Curricula', $curso->Curricula)
+            Rendimiento::where('Curso', $curso->Curso)->where('Escuela', $curso->Escuela)->where('Curricula', $curso->Curricula)
                 ->where('Seccion', $curso->Seccion)->where('Semestre', $curso->Semestre)->where('Sede', '01')->delete();
 
             CargaLectiva::where('Curso', $curso->Curso)->where('Escuela', $curso->Escuela)->where('Curricula', $curso->Curricula)
@@ -306,11 +313,11 @@ class CargaController extends Controller
                     ], 403);
                 }
             }
-                Rendimiento::where('Curso', $curso->Curso)->where('Escuela', $curso->Escuela)->where('Curricula', $curso->Curricula)
-                  ->where('Seccion', $curso->Seccion)->where('Grupo', $curso->Grupo)->where('Semestre', $curso->Semestre)->where('Sede', '01')->delete();
+            Rendimiento::where('Curso', $curso->Curso)->where('Escuela', $curso->Escuela)->where('Curricula', $curso->Curricula)
+                ->where('Seccion', $curso->Seccion)->where('Grupo', $curso->Grupo)->where('Semestre', $curso->Semestre)->where('Sede', '01')->delete();
 
-              CargaLectiva::where('Curso', $curso->Curso)->where('Escuela', $curso->Escuela)->where('Curricula', $curso->Curricula)
-                  ->where('Seccion', $curso->Seccion)->where('Grupo', $curso->Grupo)->where('Semestre', $curso->Semestre)->delete();
+            CargaLectiva::where('Curso', $curso->Curso)->where('Escuela', $curso->Escuela)->where('Curricula', $curso->Curricula)
+                ->where('Seccion', $curso->Seccion)->where('Grupo', $curso->Grupo)->where('Semestre', $curso->Semestre)->delete();
 
             $curso->delete();
             return response([
@@ -347,7 +354,7 @@ class CargaController extends Controller
                 ->where('Escuela', $curso->Escuela)->where('Curricula', $curso->Curricula)
                 ->get();
             $curso->secciones->transform(function ($seccion) use ($curso, $semestre) {
-                if(user()->administrador()){
+                if (user()->administrador()) {
                     $seccion->modificable = true;
                 }
                 $grupos = CursoProgramadoGrupo::where('Semestre', $semestre)->where('Curso', $curso->Curso)
@@ -356,7 +363,7 @@ class CargaController extends Controller
                     ->get();
                 $grupos->transform(function ($grupo) {
                     $trabajador = Trabajador::find($grupo->Trabajador);
-                    if(user()->administrador()){
+                    if (user()->administrador()) {
                         $grupo->modificable = true;
                     }
                     $grupo->Nombredocente = $trabajador ? utf8_encode($trabajador->NombreCompleto) : '---';
