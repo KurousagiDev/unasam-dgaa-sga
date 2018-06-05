@@ -77,7 +77,10 @@ class AlumnoNotaController extends Controller
                 $variable->valor = 22;
                 return $variable;
             });
-
+            $rendimiento = Rendimiento::where('Escuela', $curso->Escuela)->where('Curricula', $curso->Curricula)
+                ->where('Curso', $curso->Curso)->where('Seccion', $curso->Seccion)->where('TipoAprobado', 'M')->where('Semestre', $curso->Semestre)
+                ->first();
+            $curso->puede_ver_nota = $rendimiento?$rendimiento->Encuesta:false;
             $variables = $this->getNotas($alumno, $variables, $notas_bd)[0]['variables'];
             $peso = 0;
             $suma = 0;
