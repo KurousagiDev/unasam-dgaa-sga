@@ -34,10 +34,10 @@ class Formula extends Model
      * Boot.
      * Itera softDeletes en las tablas hijo.
      */
-    protected static function boot() {
+    protected static function boot()
+    {
         parent::boot();
-
-        static::deleting(function($formula) {
+        static::deleting(function ($formula) {
             foreach ($formula->notas()->get() as $nota) {
                 $nota->delete();
             }
@@ -54,16 +54,20 @@ class Formula extends Model
         return $this->hasMany(\App\Nota::class);
     }
 
-    public function notaAlumno($alumno)
+    public function notaAlumno()
     {
-        return $this->hasMany(\App\Nota::class)->where('alumno', $alumno);
+        return $this->hasOne(Nota::class);
     }
 
-    public function nota ($alumno)
+    public function nota($alumno)
     {
         return $this->hasOne(\App\Nota::class)->where('alumno', $alumno);
     }
 
+    public function detalles()
+    {
+        return $this->hasMany(Formula::class, 'variable_id');
+    }
 
     /**
      * Formatea fechas para su salida de la BD

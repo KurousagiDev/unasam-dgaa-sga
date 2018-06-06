@@ -36,7 +36,7 @@
                 </div>
                 <div class="row">
                     <div class="col-xs-8">
-                        <h3>{{$curso->datoscurso->Nombre}}
+                        <h3>{{$curso->curso->Nombre}}
                         </h3>
                     </div>
                 </div>
@@ -58,10 +58,10 @@
                     </div>
                 </div>
 
-                @if($curso->variables)
-                    @if($curso->puede_ver_notas)
+                @if($curso->formulas)
+                    @if($curso->Encuesta)
                         <div class="row pad-all">
-                            <table class="table table-bordered" style="font-size: 9px; width: 100%">
+                            <table class="table table-bordered table-condensed" style="font-size: 9px; width: 100%">
                                 <tr>
                                     <th width="5%">N°</th>
                                     <th width="10%">Criterio</th>
@@ -70,83 +70,45 @@
                                     <th width="20%">Nota</th>
                                 </tr>
                                 <tbody>
-                                @foreach($curso->variables as $key=>$variable)
-                                    <tr class="{{$variable->variable_id == 0?'bg-gray-dark text-bold':''}}">
-                                        <td style="padding-bottom: 0px;padding-top: 0px;">
-                                            <div style="color: #202020">{{$key+1}}</div>
-                                        </td>
-                                        <td style="padding-bottom: 0px;padding-top: 0px;">
-                                            <div style="color: #202020">{{$variable->variable}}</div>
-                                        </td>
-                                        <td style="padding-bottom: 0px;padding-top: 0px;">
-                                            <div style="color: #202020">{{$variable->descripcion}}</div>
-                                        </td>
-                                        <td style="padding-bottom: 0px;padding-top: 0px;" class="text-right">
-                                            <div style="color: #202020">
-                                                @if ($variable->variable_id == 0)
-                                                    {{$variable->peso}}
-                                                @else
-                                                    {{$variable->peso*100}}%
-                                                @endif
-                                            </div>
-                                        </td>
-                                        <td style="padding-bottom: 0px;padding-top: 0px;" class="text-right">
-                                            <div style="color: #202020">
-                                                {{$variable->valor>20?'No ingresado':$variable->valor}}
-                                            </div>
-                                        </td>
+                                @foreach($curso->formulas as $key=>$variable)
+                                    <tr>
+                                        <td class="text-bold">{{$key+1}}</td>
+                                        <td class="text-bold">{{$variable->variable}}</td>
+                                        <td class="text-bold">{{$variable->descripcion}}</td>
+                                        <td class="text-bold text-right">{{$variable->peso}}</td>
+                                        <td class="text-bold text-right">{{round($variable->valor_total/$variable->peso,2)}}</td>
                                     </tr>
-                                    @if($variable->tipo == 0)
-                                        @foreach($variable->detalles as $key2=>$detalle)
-                                            <tr>
-                                                <td class="pad-no text-center">{{$key + 1}} - {{$key2 + 1}}</td>
-                                                <td class="pad-no">{{$detalle->variable}}</td>
-                                                <td class="pad-no">{{$detalle->descripcion}}</td>
-                                                <td class="pad-no text-right">{{$detalle->peso}}</td>
-                                                <td class="pad-no text-right">{{$detalle->valor<=20?$detalle->valor:'--'}}</td>
-                                            </tr>
-                                        @endforeach
-                                    @endif
+                                    @foreach($variable->detalles as $key2=>$detalle)
+                                        <tr>
+                                            <td class="pad-lft">{{$key+1}} - {{$key2+1}}</td>
+                                            <td class="pad-lft">{{$detalle->variable}}</td>
+                                            <td class="pad-lft">{{$detalle->descripcion}}</td>
+                                            <td class="pad-rgt text-right">{{$detalle->peso}}</td>
+                                            <td class="pad-rgt text-right">{{round($detalle->valor_total/$detalle->peso,2)}}</td>
+                                        </tr>
+                                    @endforeach
                                 @endforeach
                                 </tbody>
                                 <tfoot>
                                 <tr>
-                                    <td class="pad-no"></td>
-                                    <td class="pad-no"></td>
-                                    <td class="pad-no"></td>
-                                    <td class="text-bold pad-no">Promedio</td>
-                                    <td class="text-bold pad-no text-right">
-                                        {{--round($curso->promedio,0)--}}
+                                    <td class=""></td>
+                                    <td class=""></td>
+                                    <td class=""></td>
+                                    <td class="text-bold">Promedio</td>
+                                    <td class="text-bold text-right">
+                                        {{round($curso->valor_total,2)}}
                                     </td>
                                 </tr>
-                                @if($curso->sustitutorio)
-                                    <tr>
-                                        <td class="pad-no"></td>
-                                        <td class="pad-no"></td>
-                                        <td class="pad-no"></td>
-                                        <td class="text-bold pad-no">Sustitutorio</td>
-                                        <td class="text-bold pad-no text-right">
-                                            {{$curso->sustitutorio->sustitutorio<=20?$curso->sustitutorio->sustitutorio:'--'}}
-                                            ({{$curso->sustitutorio->sustitutorio<=20?$curso->sustitutorio->variable:'--'}}
-                                            )
-                                        </td>
-                                    </tr>
-                                    <tr>
-                                        <td class="pad-no"></td>
-                                        <td class="pad-no"></td>
-                                        <td class="pad-no"></td>
-                                        <td class="text-bold pad-no">Aplazado</td>
-                                        <td class="text-bold pad-no text-right">
-                                            {{$curso->sustitutorio->aplazado<=20?$curso->sustitutorio->aplazado:'--'}}
-                                        </td>
-                                    </tr>
-                                @endif
                                 </tfoot>
                             </table>
                         </div>
                     @else
                         <div class="alert alert-info">
-                            El alumno no realizó el proceso de encuesta al desempeño docente
+                            Srs. Estudiantes: Se les recuerda y exorta a cumplir puntualmente las normas de índole
+                            académico, por lo que se les pide completar de manera extraordinaria la encuesta al
+                            desempeño docente.
+                            Recordemos que en la semana 14 del semestre {{$semestre}} se lleva a cabo
+                            la segunda parte de la encuesta al desempeño docente RR 454, 2007.
                         </div>
                     @endif
                 @endif
@@ -178,6 +140,14 @@
             tfoot {
                 display: table-footer-group
             }
+        }
+
+        .pad-lft {
+            padding-left: 15px !important;
+        }
+
+        .pad-rgt {
+            padding-right: 15px !important;
         }
     </style>
 @endsection

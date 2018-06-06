@@ -70,7 +70,7 @@
                     </div>
                 </a>
                 {{--Avance de notas--}}
-                <a :href="'/alumno/{{$alumno->getId()}}/notas/'+semestre"
+                <a :href="'/alumno/{{$alumno->getId()}}/nota/'+semestre"
                    target="_blank" class="list-group-item">
                     <div class="media-left pos-rel">
                         <div class="icon-wrap icon-wrap-sm icon-circle bg-info">
