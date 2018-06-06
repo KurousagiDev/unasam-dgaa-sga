@@ -143,11 +143,11 @@
         }
 
         .pad-lft {
-            padding-left: 15px !important;
+            padding-left: 10px !important;
         }
 
         .pad-rgt {
-            padding-right: 15px !important;
+            padding-right: 10px !important;
         }
     </style>
 @endsection
