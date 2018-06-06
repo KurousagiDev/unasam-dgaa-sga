@@ -96,7 +96,7 @@
                                     <td class=""></td>
                                     <td class="text-bold">Promedio</td>
                                     <td class="text-bold text-right">
-                                        {{round($curso->valor_total,2)}}
+                                        {{round($curso->valor_total,2)>20?'--':round($curso->valor_total,2)}}
                                     </td>
                                 </tr>
                                 </tfoot>
