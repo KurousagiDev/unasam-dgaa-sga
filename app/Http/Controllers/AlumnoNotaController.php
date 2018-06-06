@@ -119,24 +119,26 @@ class AlumnoNotaController extends Controller
                 }, 'notaAlumno' => function ($query) use ($curso) {
                     return $query->where('alumno', $curso->Alumno);
                 }])->get();
-            foreach ($curso->formulas as $formula) {
-                if (!$formula->detalles->isEmpty()) {
-                    foreach ($formula->detalles as $detalle) {
-                        $nota = $detalle->notaAlumno ? $detalle->notaAlumno->valor : 0;
-                        if ($nota > 20 || $nota < 0) {
-                            $detalle->valor_total = 0;
+            if (!$curso->formulas->isEmpty()) {
+                foreach ($curso->formulas as $formula) {
+                    if (!$formula->detalles->isEmpty()) {
+                        foreach ($formula->detalles as $detalle) {
+                            $nota = $detalle->notaAlumno ? $detalle->notaAlumno->valor : 0;
+                            if ($nota > 20 || $nota < 0) {
+                                $detalle->valor_total = 0;
+                            }
+                            $detalle->valor_total = $nota * $detalle->peso;
                         }
-                        $detalle->valor_total = $nota * $detalle->peso;
+                        $formula->valor_total = $formula->peso * $formula->detalles->sum('valor_total') / $formula->detalles->sum('peso');
+                    } else {
+                        $formula->valor_total = $formula->notaalumno->valor * $formula->peso;
                     }
-                    $formula->valor_total = $formula->peso * $formula->detalles->sum('valor_total') / $formula->detalles->sum('peso');
-                } else {
-                    $formula->valor_total = $formula->notaalumno->valor * $formula->peso;
                 }
+                $curso->valor_total = $curso->formulas->sum('valor_total') / $curso->formulas->sum('peso');
             }
-            $curso->valor_total = $curso->formulas->sum('valor_total') / $curso->formulas->sum('peso');
         }
 
-        return $cursos_matriculados;
-    }
+return $cursos_matriculados;
+}
 
 }
