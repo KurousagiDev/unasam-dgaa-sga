@@ -80,7 +80,7 @@
                                     </tr>
                                     @foreach($variable->detalles as $key2=>$detalle)
                                         <tr>
-                                            <td class="pad-lft">{{$key+1}} - {{$key2+1}}</td>
+                                            <td class="pad-lft">{{$key+1}}-{{$key2+1}}</td>
                                             <td class="pad-lft">{{$detalle->variable}}</td>
                                             <td class="pad-lft">{{$detalle->descripcion}}</td>
                                             <td class="pad-rgt text-right">{{$detalle->peso}}</td>
