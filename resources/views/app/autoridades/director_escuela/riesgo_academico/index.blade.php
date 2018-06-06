@@ -116,6 +116,8 @@
                                     <th>Código</th>
                                     <th>Nombres y Apellidos</th>
                                     <th>Curso</th>
+                                    <th>Sección</th>
+                                    <th>Docente</th>
                                     <th>Escuela</th>
                                     <th>Veces</th>
                                     <th>Promedio</th>
@@ -127,6 +129,8 @@
                                     <td>@{{ alumno.alumno_id }}</td>
                                     <td>@{{ alumno.alumno }}</td>
                                     <td>@{{ alumno.curso }}</td>
+                                    <td>@{{ alumno.seccion }}-@{{ alumno.grupo }}</td>
+                                    <td>@{{ alumno.docente }}</td>
                                     <td>@{{ alumno.escuela }}</td>
                                     <td>@{{ alumno.veces }}</td>
                                     <td>@{{ alumno.promedio }}</td>

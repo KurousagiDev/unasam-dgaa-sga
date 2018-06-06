@@ -49,6 +49,7 @@ class RiesgoAcademicoController extends Controller
             $alumno->escuela = utf8_encode($alumno->escuela);
             $alumno->alumno = utf8_encode($alumno->alumno);
             $alumno->curso = utf8_encode($alumno->curso);
+            $alumno->docente = utf8_encode($alumno->docente);
             return $alumno;
         });
 
