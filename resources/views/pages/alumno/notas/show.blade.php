@@ -107,7 +107,7 @@
                             Srs. Estudiantes: Se les recuerda y exorta a cumplir puntualmente las normas de índole
                             académico, por lo que se les pide completar de manera extraordinaria la encuesta al
                             desempeño docente.
-                            Recordemos que en la semana 14 del semestre {{$semestre}} se lleva a cabo
+                            Recordemos que en la semana 14 del semestre {{$semestre->Semestre}} se lleva a cabo
                             la segunda parte de la encuesta al desempeño docente RR 454, 2007.
                         </div>
                     @endif

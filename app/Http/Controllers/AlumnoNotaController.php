@@ -138,7 +138,7 @@ class AlumnoNotaController extends Controller
             }
         }
 
-return $cursos_matriculados;
-}
+        return $cursos_matriculados;
+    }
 
 }
