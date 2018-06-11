@@ -49,7 +49,7 @@ class S02Controller extends Controller
         $clases = $clases->sortBy('orden');
         $clases = $clases->groupBy('numero_semana');
         if ($request->has('pdf')) {
-            return PDF::loadView('asistencia.docente.reportes.s02_index_print', compact('cronogramas', 'curso', 'trabajador', 'clases'))
+            return PDF::loadView('asistencia.docente.reportes.s02_index_print', compact('cronogramas', 'curso', 'trabajador', 'clases', 'tipo', 'curso_programado'))
                 ->stream('Formato S02.pdf');
         }
         return view('asistencia.docente.reportes.s02', compact('cronogramas', 'curso', 'trabajador', 'clases', 'tipo', 'curso_programado'));
