@@ -18,7 +18,7 @@
                             </div>
                         </div>
                         <div class="col-md-3">
-                            <div class="form-group">
+                            <div class="form-group" v-if="clase.tema">
                                 <label class="control-label">&nbsp;</label><br>
                                 <button class="btn btn-primary" @click="registrarTema" v-if="clase.tema.length > 0">
                                     Guardar
