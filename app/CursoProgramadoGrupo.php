@@ -46,7 +46,7 @@ class CursoProgramadoGrupo extends Model
 
     public function cronogramas()
     {
-        return $this->hasMany(\App\Models\Asistencia\Cronograma::class, 'CursoProgramado');
+        return $this->hasMany(\App\Models\Asistencia\Cronograma::class, 'CursoProgramadoGrupo');
     }
 
 

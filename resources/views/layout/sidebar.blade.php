@@ -20,16 +20,16 @@
                         </div>
                         <div id="profile-nav" class="collapse list-group bg-trans">
                             <a href="#" class="list-group-item">
-                                <i class="demo-pli-male icon-lg icon-fw"></i> View Profile
+                                <i class="demo-pli-male icon-lg icon-fw"></i> Perfil
                             </a>
                             <a href="#" class="list-group-item">
-                                <i class="demo-pli-gear icon-lg icon-fw"></i> Settings
+                                <i class="demo-pli-gear icon-lg icon-fw"></i> Configuración
                             </a>
                             <a href="#" class="list-group-item">
-                                <i class="demo-pli-information icon-lg icon-fw"></i> Help
+                                <i class="demo-pli-information icon-lg icon-fw"></i> Ayuda
                             </a>
-                            <a href="#" class="list-group-item">
-                                <i class="demo-pli-unlock icon-lg icon-fw"></i> Logout
+                            <a href="/logout" class="list-group-item">
+                                <i class="demo-pli-unlock icon-lg icon-fw"></i> Salir
                             </a>
                         </div>
                     </div>
