@@ -269,7 +269,9 @@
                     $("#panel").niftyOverlay('show');
                     this.$http.get(ruta).then(function (response) {
                         this.alumnos = response.data.alumnos;
-                        this.clase = response.data.clase;
+                        this.clase.tema = response.data.clase.tema;
+                        this.clase.id = response.data.clase.id;
+                        this.clase.TipoHora = response.data.clase.TipoHora;
                         $("#panel").niftyOverlay('hide');
                         setTimeout(function () {
                             $('[data-toggle="tooltip"]').tooltip();
