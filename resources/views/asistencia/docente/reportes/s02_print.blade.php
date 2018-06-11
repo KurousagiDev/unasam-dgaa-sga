@@ -1,7 +1,7 @@
 @extends('print.layout')
 @section('content')
     <div>
-        <table class="table table-bordered table-condensed" style="font-size: 11px">
+        <table class="table table-bordered table-condensed" style="font-size: 10px">
             <thead>
             <tr>
                 <th colspan="2" rowspan="3" class="text-center">
@@ -68,7 +68,7 @@
                 </tr>
             @endforeach
             </tbody>
-            <tfoot ng-repeat="d in datos">
+            <tfoot>
             <tr>
                 <td colspan="8"></td>
             </tr>
