@@ -47,7 +47,7 @@
             </thead>
         </table>
         <div class="row">
-            <div class="col-sm-8">
+            <div class="col-xs-8">
                 <table class="table table-bordered table-condensed" style="font-size: 11px">
                     <thead>
                     <tr>
