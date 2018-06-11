@@ -47,7 +47,7 @@
             </thead>
         </table>
         <div class="row">
-            <div class="col-md-8">
+            <div class="col-sm-8">
                 <table class="table table-bordered table-condensed" style="font-size: 11px">
                     <thead>
                     <tr>
@@ -67,8 +67,9 @@
                                 <td class="text-center">
                                     @if($clase->asistencias->count()>0)
                                         <a href="{{route('asistencia.curso.s02.show', [$curso_programado, $clase->id])}}"
-                                           class="btn btn-primary" target="_blank">
-                                            <i class="psi-library-2"></i> Ver reporte
+                                           class="btn btn-primary btn-sm" target="_blank">
+                                            <i class="psi-library-2"></i> {{$clase->asistencias->whereLoose('estado','1')->count()}}
+                                            asistentes
                                         </a>
                                     @else
                                         No registrado
