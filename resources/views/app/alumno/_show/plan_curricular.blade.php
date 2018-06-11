@@ -1,6 +1,6 @@
 <div class="panel">
     <div class="panel-heading">
-        <h3 class="panel-title"><i class="demo-pli-file-jpg icon-fw"></i> Gallery</h3>
+        <h3 class="panel-title"><i class="pli-file-jpg icon-fw"></i> Gallery</h3>
     </div>
     <div class="panel-body">
         <ul class="list-unstyled list-inline text-justify">

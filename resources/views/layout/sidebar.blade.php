@@ -6,10 +6,9 @@
                 <div class="nano-content" tabindex="0" style="right: -17px;">
                     {{--Perfil--}}
                     <div id="mainnav-profile" class="mainnav-profile">
-                        <div class="profile-wrap">
+                        <div class="profile-wrap text-center">
                             <div class="pad-btm">
-                                <span class="label label-success pull-right">{{----}}</span>
-                                <img class="img-circle img-sm img-border" src="/res/fotos/{{user()->alumno}}.jpg"
+                                <img class="img-circle img-md" src="/res/fotos/{{user()->alumno}}.jpg"
                                      alt="Foto de perfil"
                                      onerror="{{'this.src="'.asset("images/av".(!user()->Varon?'6':'1').".png".'"')}}">
                             </div>
@@ -17,23 +16,22 @@
                                             <span class="pull-right dropdown-toggle">
                                                 <i class="dropdown-caret"></i>
                                             </span>
-
                                 <p class="mnp-name">{{utf8_encode(ucwords(strtolower(user()->NombreCompleto)))}}</p>
                                 <span class="mnp-desc">{{user()->Email}}</span>
                             </a>
                         </div>
                         <div id="profile-nav" class="collapse list-group bg-trans">
-                            <a href="{{route(user()->getResource().'.show', user())}}" class="list-group-item">
-                                <i class="fa fa-user icon-lg icon-fw"></i> Perfil
+                            <a href="#" class="list-group-item">
+                                <i class="pli-male icon-lg icon-fw"></i> View Profile
                             </a>
                             <a href="#" class="list-group-item">
-                                <i class="fa fa-gears icon-lg icon-fw"></i> Configuración
+                                <i class="pli-gear icon-lg icon-fw"></i> Settings
                             </a>
                             <a href="#" class="list-group-item">
-                                <i class="fa fa-life-bouy icon-lg icon-fw"></i> Ayuda
+                                <i class="pli-information icon-lg icon-fw"></i> Help
                             </a>
-                            <a href="/logout" class="list-group-item">
-                                <i class="fa fa-sign-out icon-lg icon-fw"></i> Salir
+                            <a href="#" class="list-group-item">
+                                <i class="pli-unlock icon-lg icon-fw"></i> Logout
                             </a>
                         </div>
                     </div>
