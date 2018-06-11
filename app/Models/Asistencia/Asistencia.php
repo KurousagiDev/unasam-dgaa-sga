@@ -12,4 +12,10 @@ class Asistencia extends Model
     protected $fillable = [
         'estado', 'clase_id', 'alumno'
     ];
+
+
+    public function datosalumno()
+    {
+        return $this->belongsTo(\App\Alumno::class, 'alumno');
+    }
 }

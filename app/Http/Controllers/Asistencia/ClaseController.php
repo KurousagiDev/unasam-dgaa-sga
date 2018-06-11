@@ -3,7 +3,9 @@
 namespace App\Http\Controllers\Asistencia;
 
 use App\Models\Asistencia\Clase;
-use Illuminate\Http\Request;
+use App\Trabajador;
+use App\Http\Requests\TrabajadorRequest as Request;
+use DB;
 
 use App\Http\Requests;
 use App\Http\Controllers\Controller;
@@ -44,23 +46,38 @@ class ClaseController extends Controller
     /**
      * Display the specified resource.
      *
-     * @param  int $id
+     * @param Trabajador $trabajador
+     * @param Clase $clase
      * @return \Illuminate\Http\Response
+     * @internal param int $id
      */
-    public function show($id)
+    public function show(Trabajador $trabajador, Clase $clase)
     {
-        //
+        DB::connection('sqlsrv')->insert("exec asistencia.registro_asistencia ?,?,?", [$trabajador->Trabajador, $clase->TipoHora, $clase->id]);
+
+        $alumnos = $clase->alumnos()->select('alumnos.id', 'alumnos.alumno', 'alumnos.NombreCompleto', 'alumnos.Escuela', 'asistencias.estado', 'asistencias.id as asistencia_id')->get();
+        $alumnos->map(function ($alumno) {
+            $alumno->NombreCompleto = utf8_encode($alumno->NombreCompleto);
+            $alumno->estado = $alumno->estado == 1;
+            $alumno->cargando = false;
+            return $alumno;
+        });
+
+        return compact('alumnos', 'clase');
     }
 
     /**
      * Show the form for editing the specified resource.
      *
-     * @param  int $id
+     * @param Trabajador $trabajador
+     * @param Clase $clase
+     * @param Request $request
      * @return \Illuminate\Http\Response
+     * @internal param int $id
      */
-    public function edit($id)
+    public function edit(Trabajador $trabajador, Clase $clase, Request $request)
     {
-        //
+        return view('asistencia.docente.curso.edit', compact('trabajador', 'clase'));
     }
 
     /**
@@ -71,19 +88,19 @@ class ClaseController extends Controller
      * @return \Illuminate\Http\Response
      * @internal param int $id
      */
-    public function update(Request $request, Clase $clase)
+    public function update(Request $request, Trabajador $trabajador, Clase $clase)
     {
         $this->validate($request, [
             'tema' => 'required'
         ]);
 
-        if($request->get('tema')==$clase->tema){
+        if ($request->get('tema') == $clase->tema) {
             return $clase;
         }
 
         $clase->update($request->only('tema'));
 
-        return $clase;
+        return $clase->tema;
     }
 
     /**

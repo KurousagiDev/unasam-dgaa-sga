@@ -1,59 +1,66 @@
 @extends('layout.principal')
-
+@section('title')
+    <h1 class="page-header text-overflow">Control de asistencia</small>
+    </h1>
+@endsection
 @section('content')
     <div class="row" id="app">
-        <div class="col-md-6">
-            <!--Tile-->
-            <input type="hidden" id="trabajador_id" value="{{$docente->Trabajador}}">
+        @foreach($cursos as $curso)
+            <div class="col-sm-4 col-md-3">
 
-            <!--===================================================-->
-            <div class="panel media middle" v-for='c in cursos'>
-                <div class="media-body pad-all">
-                    <p class="text-1x mar-no text-semibold" style="color: #000000;">@{{c.Nombre}}</p>
-
-                    <p class="text-1x mar-no"><b>@{{c.Escuela}}</b></p>
-
-                    <p class="text-1x mar-no" v-if="c.TipoHora=='T'"><b>Teoría</b></p>
-
-                    <p class="text-1x mar-no" v-if="c.TipoHora=='P'"><b>Práctica</b></p>
+                <div class="panel pos-rel">
+                    {{--}}
+                    <div class="widget-control text-right">
+                        <a href="#" class="add-tooltip btn btn-trans" data-original-title="Favorite"><span
+                                    class="favorite-color"><i class="psi-star icon-lg"></i></span></a>
+                        <div class="btn-group dropdown">
+                            <a href="#" class="dropdown-toggle btn btn-trans" data-toggle="dropdown"
+                               aria-expanded="false"><i class="psi-dot-vertical icon-lg"></i></a>
+                            <ul class="dropdown-menu dropdown-menu-right" style="">
+                                <li><a href="#"><i class="icon-lg icon-fw psi-pen-5"></i> Edit</a></li>
+                                <li><a href="#"><i class="icon-lg icon-fw pli-recycling"></i> Remove</a></li>
+                                <li class="divider"></li>
+                                <li><a href="#"><i class="icon-lg icon-fw pli-mail"></i> Send a Message</a></li>
+                                <li><a href="#"><i class="icon-lg icon-fw pli-calendar-4"></i> View Details</a>
+                                </li>
+                                <li><a href="#"><i class="icon-lg icon-fw pli-lock-user"></i> Lock</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                    --}}
+                    <div class="pad-all">
+                        <div class="media pad-ver">
+                            <div class="media-left">
+                                <a href="#" class="box-inline">
+                                    <div class="icon-wrap icon-wrap-xs icon-circle {{$curso->tipo_hora=='P'?'bg-success':'bg-danger'}}">
+                                        <span class="text-2x">&nbsp;{{$curso->tipo_hora}}&nbsp;</span>
+                                    </div>
+                                </a>
+                            </div>
+                            <div class="media-body pad-top">
+                                <a href="#" class="box-inline">
+                                    <span class="text-lg text-semibold text-main">{{$curso->nombre}}</span>
+                                    <p class="text-sm">{{$curso->escuela}}</p>
+                                </a>
+                            </div>
+                        </div>
+                        <p class="pad-btm bord-bt text-sm">Código: {{$curso->codigo}}<br> Seccion: {{$curso->seccion}}
+                        </p>
+                        <div class="text-center pad-to">
+                            <div class="btn-group">
+                                <a href="{{route('asistencia.trabajador.clase.edit', [$docente->Trabajador, $curso->clase_id])}}"
+                                   class="btn btn-sm btn-default">
+                                    <i class="pli-consulting icon-lg icon-fw"></i>Registrar asistencia</a>
+                                <!--a href="#" class="btn btn-sm btn-default"><i class="pli-pen-5 icon-lg icon-fw"></i>
+                                    Reprogramar</a-->
+                            </div>
+                        </div>
+                    </div>
                 </div>
-                <div class="media-left bg-default pad-all">
-                    <form method="GET" role="form"
-                          action="{{route('asistencia.trabajador.edit', [$docente->Trabajador])}}">
-                        <input type="hidden" name="hora" value="@{{c.TipoHora}}">
-                        <input type="hidden" name="clase_id" value="@{{c.clase_id}}">
-                        <button class="btn  btn-lg btn-default btn-ho   ver-warning">Registrar asistencia</button>
-                    </form>
-                </div>
+                <!---------------------------------->
+
+
             </div>
-            <!--===================================================-->
-        </div>
+        @endforeach
     </div>
-@endsection
-@section('js')
-    <script src="{{asset('js/asistencia/angular.min.js')}}"></script>
-    <script src="{{asset('js/asistencia/controladores/cursocontroller.js')}}"></script>
-    <script>
-        new Vue({
-            el: "#app",
-            data: {
-                alumnos: [],
-                cursos: [],
-                list: false,
-                theme: true,
-                mensaje: false
-            },
-            ready: function () {
-                this.listarCursos($("#trabajador_id").val());
-            },
-            methods: {
-                listarCursos: function (trabajador) {
-                    this.$http.get('/asistencia/curso/' + trabajador).success(function (data) {
-                        this.cursos = data;
-                    });
-
-                }
-            }
-        })
-    </script>
 @endsection

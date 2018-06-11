@@ -14,4 +14,21 @@ class Clase extends Model
         'tema'
     ];
 
+    public function alumnos()
+    {
+        return $this->belongsToMany(\App\Alumno::class, 'asistencia.asistencias', 'clase_id', 'alumno')
+            ->withPivot('estado', 'id');
+    }
+
+    public function asistencias()
+    {
+        return $this->hasMany(Asistencia::class);
+    }
+
+    public function cronograma()
+    {
+        return $this->belongsTo(Cronograma::class);
+    }
+
+
 }

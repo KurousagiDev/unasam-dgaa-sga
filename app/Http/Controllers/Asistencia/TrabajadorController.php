@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Asistencia;
 
 use App\Models\Asistencia\Clase;
+use App\Models\Asistencia\Curso;
 use App\Trabajador;
 use App\Http\Requests\TrabajadorRequest as Request;
 
@@ -50,7 +51,14 @@ class TrabajadorController extends Controller
      */
     public function show(Trabajador $trabajador, Request $request)
     {
-        return view('asistencia.docente.curso.index', ['docente' => $trabajador]);
+        $cursos = Curso::where('Trabajador', $trabajador->Trabajador)->get();
+        $cursos->map(function ($curso) {
+            $curso->escuela = utf8_encode($curso->escuela);
+            $curso->nombre = utf8_encode($curso->nombre);
+
+            return $curso;
+        });
+        return view('asistencia.docente.curso.index', ['docente' => $trabajador, 'cursos' => $cursos]);
     }
 
     /**

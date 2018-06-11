@@ -17,13 +17,14 @@
     <link rel="stylesheet" href="{{asset('css/plugins/sweetalert.css')}}">
     @yield('css')
     <link rel="stylesheet" href="{{asset('css/font/css/font-awesome.min.css')}}">
-    <link id="theme" href="{{asset('css/themes/type-e/theme-ocean.min.css')}}" rel="stylesheet">
+    <link id="theme" href="{{asset('css/themes/type-d/theme-ocean.min.css')}}" rel="stylesheet">
     {{--Pace--}}
     <link href="{{asset('css/pace.min.css')}}" rel="stylesheet">
     <script src="{{asset('js/pace.min.js')}}"></script>
     <style>
         #mainnav-menu a {
             padding: 8px 15px !important;
+            color: #3c3c3c;
         }
 
         .menu-popover .sub-menu ul li > a {

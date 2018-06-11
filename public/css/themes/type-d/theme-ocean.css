@@ -19,7 +19,7 @@ h6,
 /*======================================*/
 body,
 #content-container {
-  color: #7a878e;
+  color: #2D2F34;
 }
 /* BACKGROUND COLOR - STATE ACTIVE  */
 /*======================================*/
@@ -141,7 +141,7 @@ body,
   color: #4d627b;
 }
 .navbar-top-links .head-list li a:hover {
-  color: #7a878e;
+  color: #2D2F34;
 }
 /* NAVBAR RESPONSIVE */
 /*======================================*/
@@ -394,7 +394,7 @@ body,
 /* ===================================== */
 #container.aside-bright #aside {
   background-color: #fff;
-  color: #7a878e;
+  color: #2D2F34;
 }
 #container.aside-bright #aside .badge-stat {
   color: #fff;
@@ -403,7 +403,7 @@ body,
   color: #4d627b;
 }
 #container.aside-bright #aside .text-light {
-  color: #7a878e;
+  color: #2D2F34;
 }
 #container.aside-bright #aside .text-muted {
   color: #b1b9bd;
@@ -415,23 +415,23 @@ body,
   color: #88939a;
 }
 #container.aside-bright #aside .list-link li a:not(.btn):hover {
-  color: #7a878e;
+  color: #2D2F34;
 }
 #container.aside-bright #aside a:not(.btn) {
-  color: #7a878e;
+  color: #2D2F34;
 }
 #container.aside-bright #aside a:not(.btn):hover,
 #container.aside-bright #aside a:not(.btn):focus {
   color: #626d73;
 }
 #container.aside-bright #aside .btn-link {
-  color: #7a878e;
+  color: #2D2F34;
 }
 /* FOOTER */
 /*======================================*/
 #footer {
   background-color: #f6f8fa;
-  color: #7a878e;
+  color: #2D2F34;
 }
 /* BOOTSTRAP'S COMPONENTS */
 /*======================================*/
@@ -450,7 +450,7 @@ body,
 /*======================================*/
 .timeline {
   background-color: #ecf0f5;
-  color: #7a878e;
+  color: #2D2F34;
 }
 .timeline:before,
 .timeline:after {
@@ -462,7 +462,7 @@ body,
 }
 .timeline-time {
   background-color: #ecf0f5;
-  color: #7a878e;
+  color: #2D2F34;
 }
 .timeline-icon:not([class*="bg-"]) {
   background-color: #ecf0f5;
@@ -517,7 +517,7 @@ body,
 .mail-list a,
 .mail-list a:focus {
   display: inline-block;
-  color: #7a878e;
+  color: #2D2F34;
 }
 .mail-star > a,
 .mail-star > a:focus {
@@ -536,10 +536,10 @@ body,
 /* FORM WIZARD */
 /*======================================*/
 .wz-icon-bw li.active ~ li > a .icon-wrap {
-  color: #7a878e;
+  color: #2D2F34;
 }
 .wz-icon-bw li:not(.active) > a p {
-  color: #7a878e !important;
+  color: #2D2F34 !important;
 }
 /* NIFTY NOTIFICATIONS */
 /*======================================*/
@@ -580,7 +580,7 @@ body,
 }
 .pci-hor-dots:before,
 .pci-ver-dots:before {
-  background-color: #7a878e;
+  background-color: #2D2F34;
   box-shadow: 0 0.45em 0 #7a878e, 0 0.9em 0 #7a878e;
 }
 /* BREADCRUMB */
@@ -663,11 +663,11 @@ body,
 }
 .tab-base .tab-content .tab-footer {
   background-color: #f6f8fa;
-  color: #7a878e;
+  color: #2D2F34;
   border-color: #eff3f7;
 }
 .nav-tabs li a {
-  color: #7a878e;
+  color: #2D2F34;
 }
 .nav-tabs > li.active > a,
 .nav-tabs > li.active > a:hover,
@@ -720,7 +720,7 @@ body,
 }
 .panel-footer {
   background-color: #fdfdfe;
-  color: #7a878e;
+  color: #2D2F34;
 }
 /* MAGIC CHECK */
 /*======================================*/
@@ -903,7 +903,7 @@ body .note-editable.panel-body {
   border-color: #4d627b;
 }
 .select select {
-  color: #7a878e;
+  color: #2D2F34;
 }
 .panel .fixed-fluid [class*="fixed-"] {
   background-color: transparent;

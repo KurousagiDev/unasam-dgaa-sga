@@ -32,7 +32,7 @@
         <a href="{{route('silabo.create')}}">
             <i class="fa fa-book"></i>
            <span class="menu-title">
-              <strong>Subir sílabos</strong>
+              Subir sílabos
            </span>
         </a>
     </li>
@@ -40,7 +40,7 @@
         <a href="{{route('formula.create')}}">
             <i class="fa fa-subscript"></i>
            <span class="menu-title">
-              <strong>Registrar fórmulas</strong>
+              Registrar fórmulas
            </span>
         </a>
     </li>
@@ -48,7 +48,7 @@
         <a href="{{route('nota.index')}}">
             <i class="fa fa-sort-numeric-desc"></i>
            <span class="menu-title">
-              <strong>Ingresar notas</strong>
+              Ingresar notas
            </span>
         </a>
     </li>
@@ -69,7 +69,7 @@
     <a href="{{route('trabajador.edit', user())}}">
         <i class="fa fa-lock"></i>
            <span class="menu-title">
-              <strong>Cambiar mi contraseña</strong>
+              Cambiar mi contraseña
            </span>
     </a>
 </li>
@@ -77,7 +77,7 @@
     <a href="{{route('trabajador.horario.show', [user(), config('settings')->semestre])}}">
         <i class="fa fa-calendar"></i>
            <span class="menu-title">
-              <strong>Horarios</strong>
+              Horarios
            </span>
     </a>
 </li>
@@ -85,7 +85,7 @@
     <a href="{{route('trabajador.carga.show', [user(), config('settings')->semestre])}}">
         <i class="fa fa-list"></i>
            <span class="menu-title">
-              <strong>Carga académica</strong>
+              Carga académica
            </span>
     </a>
 </li>
@@ -93,7 +93,7 @@
     <a href="{{route('trabajador.alumnos.index', [user()])}}">
         <i class="fa fa-list"></i>
            <span class="menu-title">
-              <strong>Lista de alumnos</strong>
+              Lista de alumnos
            </span>
     </a>
 </li>
@@ -101,7 +101,7 @@
     <a href="{{route('manual.show')}}">
         <i class="fa fa-book"></i>
            <span class="menu-title">
-              <strong>Ver manual de usuario</strong>
+              Ver manual de usuario
            </span>
     </a>
 </li>
@@ -109,11 +109,8 @@
 <li class="list-header">Asistencia</li>
 @include('layout.sidebar._sidebar_item', ['id' => 'docente_asistencia', 'url' => route('asistencia.trabajador.show', user()->Trabajador),
 'icon' => 'ti-check-box', 'text' => 'Control de asistencia', 'is_title' => true])
-@include('layout.sidebar._sidebar_item', ['id' => 'docente_asistencia', 'url' => route('asistencia.asistencia.show', user()->Trabajador),
-'icon' => 'ti-check-box', 'text' => 'Reporte semanal', 'is_title' => true])
-@include('layout.sidebar._sidebar_item', ['id' => 'docente_asistencia', 'url' => route('asistencia.asistencia.show', [user()->Trabajador, 'consolidado' => true]),
-'icon' => 'ti-check-box', 'text' => 'Reporte consolidado', 'is_title' => true])
-
+@include('layout.sidebar._sidebar_item', ['id' => 'docente_asistencia', 'url' => route('asistencia.trabajador.reporte.index', user()->Trabajador),
+'icon' => 'ti-check-box', 'text' => 'Reportes de asistencias', 'is_title' => true])
 <li class="list-divider"></li>
 <li class="list-header">Evaluaciones</li>
 

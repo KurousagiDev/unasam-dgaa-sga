@@ -44,7 +44,10 @@ class CursoProgramadoGrupo extends Model
         return $this->belongsTo(Trabajador::class, 'Trabajador', 'Trabajador');
     }
 
-
+    public function cronogramas()
+    {
+        return $this->hasMany(\App\Models\Asistencia\Cronograma::class, 'CursoProgramado');
+    }
 
 
     public function scopeProgramados($query, $semestre = null)

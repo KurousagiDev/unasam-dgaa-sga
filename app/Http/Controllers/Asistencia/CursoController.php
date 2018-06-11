@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Asistencia;
 
 use App\Models\Asistencia\Curso;
 use App\Http\Requests\TrabajadorRequest as Request;
+use App\Trabajador;
 use DB;
 
 use App\Http\Requests;
@@ -14,10 +15,13 @@ class CursoController extends Controller
     /**
      * Display a listing of the resource.
      *
+     * @param Trabajador $trabajador
+     * @param Request $request
      * @return \Illuminate\Http\Response
      */
     public function index(Trabajador $trabajador, Request $request)
     {
+
         return view('asistencia.docente.curso.index', ['docente' => $trabajador]);
     }
 
@@ -66,7 +70,7 @@ class CursoController extends Controller
      * @param  int $id
      * @return \Illuminate\Http\Response
      */
-    public function edit($trabajador, Request $request)
+    public function edit(Trabajador $trabajador, Clase $clase, Request $request)
     {
         $tipo_hora = $request->get('tipohora');
         $curso_programado = $request->get('curso_programado');

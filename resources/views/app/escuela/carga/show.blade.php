@@ -1,4 +1,5 @@
-@extends('layout.principal')
+@extends('print.layout')
+@section('title', 'Formato de supervisión S01')
 {{--Titulo--}}
 {{--Contenido--}}
 @section('content')

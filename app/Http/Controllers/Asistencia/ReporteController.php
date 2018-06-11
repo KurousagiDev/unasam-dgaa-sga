@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Asistencia;
 
+use App\Trabajador;
 use Illuminate\Http\Request;
 use DB;
 use App\Http\Controllers\Controller;
@@ -9,17 +10,17 @@ use App\Http\Controllers\Controller;
 
 class ReporteController extends Controller
 {
-    public function index(Request $request)
+    public function index(Trabajador $trabajador, Request $request)
     {
-        $trab_id = $request->get('trab_id');
-        $cursos = DB::connection('sqlsrv')->select("exec asistencia.trabajador_curso '$trab_id'");
+
+        $cursos = DB::connection('sqlsrv')->select("exec asistencia.trabajador_curso ?", [$trabajador->Trabajador]);
         $cursos = collect($cursos);
-        $cursos->map(function($curso){
+        $cursos->map(function ($curso) {
             $curso->Escuela = utf8_encode($curso->Escuela);
             $curso->Nombre = utf8_encode($curso->Nombre);
             return $curso;
         });
-        return $cursos;
+        return view('asistencia.docente.reportes.index', ['docente' => $trabajador, 'cursos' => $cursos]);
     }
 
     public function create(Request $request)
@@ -48,8 +49,8 @@ class ReporteController extends Controller
         $trab_id = $request->get('trab_id');
         $datos = DB::connection('sqlsrv')->select("select top 1 cz.Ambiente,t.NombreCompleto Docente,cp.Semestre,convert(varchar, cl.fechaini, 103) fecha,right(convert(varchar, cl.fechaini, 22),11)hora,right(convert(varchar, cl.fechafin, 22),11) horafin,cl.numero_semana,c.numero_sesion,c.numero_horas,e.Descripcion Escuela,cl.tema,F.Descripcion Facultad,da.Descripcion Depacad,cl.TipoHora,cr.Nombre curso from CargaLectivaZet cz inner join CursoProgramadoGrupo cp on cz.semestre=cp.semestre and cz.curso=cp.curso and cz.curricula=cp.curricula and cz.seccion=cp.seccion and cz.grupo=cp.grupo and cz.escuela=cp.escuela inner join asistencia.cronogramas c on cp.CursoProgramadoGrupo=c.CursoProgramadoGrupo inner join asistencia.clases cl on c.id=cl.cronograma_id inner join Trabajador t on cz.Trabajador=t.Trabajador inner join Escuela e on cz.Escuela=e.Escuela inner join Facultad f on e.Facultad=f.Facultad inner join DepartamentoAcademico da on f.Facultad=da.Facultad inner join Curso cr on cz.Curso=cr.Curso where cl.id='$clase_id' /*and cp.trabajador='$trab_id'*/");
 
-        $datos=collect($datos);
-        $datos->map(function($dato){
+        $datos = collect($datos);
+        $datos->map(function ($dato) {
             $dato->Docente = utf8_encode($dato->Docente);
             $dato->Escuela = utf8_encode($dato->Escuela);
             $dato->tema = utf8_encode($dato->tema);

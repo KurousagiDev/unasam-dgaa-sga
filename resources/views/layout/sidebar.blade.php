@@ -1,10 +1,8 @@
-<nav id="mainnav-container" style="font-size: 12px">
+<nav id="mainnav-container">
     <div id="mainnav">
-        {{--Menú--}}
         <div id="mainnav-menu-wrap">
             <div class="nano has-scrollbar">
                 <div class="nano-content" tabindex="0" style="right: -17px;">
-                    {{--Perfil--}}
                     <div id="mainnav-profile" class="mainnav-profile">
                         <div class="profile-wrap text-center">
                             <div class="pad-btm">
@@ -22,19 +20,58 @@
                         </div>
                         <div id="profile-nav" class="collapse list-group bg-trans">
                             <a href="#" class="list-group-item">
-                                <i class="pli-male icon-lg icon-fw"></i> View Profile
+                                <i class="demo-pli-male icon-lg icon-fw"></i> View Profile
                             </a>
                             <a href="#" class="list-group-item">
-                                <i class="pli-gear icon-lg icon-fw"></i> Settings
+                                <i class="demo-pli-gear icon-lg icon-fw"></i> Settings
                             </a>
                             <a href="#" class="list-group-item">
-                                <i class="pli-information icon-lg icon-fw"></i> Help
+                                <i class="demo-pli-information icon-lg icon-fw"></i> Help
                             </a>
                             <a href="#" class="list-group-item">
-                                <i class="pli-unlock icon-lg icon-fw"></i> Logout
+                                <i class="demo-pli-unlock icon-lg icon-fw"></i> Logout
                             </a>
                         </div>
                     </div>
+
+
+                    <!--Shortcut buttons-->
+                    <!--================================-->
+                    <div id="mainnav-shortcut" class="hidden">
+                        <ul class="list-unstyled shortcut-wrap">
+                            <li class="col-xs-3" data-content="My Profile" data-original-title="" title="">
+                                <a class="shortcut-grid" href="#">
+                                    <div class="icon-wrap icon-wrap-sm icon-circle bg-mint">
+                                        <i class="demo-pli-male"></i>
+                                    </div>
+                                </a>
+                            </li>
+                            <li class="col-xs-3" data-content="Messages" data-original-title="" title="">
+                                <a class="shortcut-grid" href="#">
+                                    <div class="icon-wrap icon-wrap-sm icon-circle bg-warning">
+                                        <i class="demo-pli-speech-bubble-3"></i>
+                                    </div>
+                                </a>
+                            </li>
+                            <li class="col-xs-3" data-content="Activity" data-original-title="" title="">
+                                <a class="shortcut-grid" href="#">
+                                    <div class="icon-wrap icon-wrap-sm icon-circle bg-success">
+                                        <i class="demo-pli-thunder"></i>
+                                    </div>
+                                </a>
+                            </li>
+                            <li class="col-xs-3" data-content="Lock Screen" data-original-title="" title="">
+                                <a class="shortcut-grid" href="#">
+                                    <div class="icon-wrap icon-wrap-sm icon-circle bg-purple">
+                                        <i class="demo-pli-lock-2"></i>
+                                    </div>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                    <!--================================-->
+                    <!--End shortcut buttons-->
+
                     {{--Links--}}
                     <ul id="mainnav-menu" class="list-group">
                         @if (guard()=='alumno')
@@ -52,17 +89,18 @@
                         <li class="list-header">Directivas</li>
 
                         @include('layout.sidebar._sidebar_item', ['id' => 'plan_index2', 'url' => '/manual/directiva2018-0.pdf',
-                         'icon' => 'ti-file', 'text' => 'Directiva 2018-0', 'is_title' => false])
-                            @include('layout.sidebar._sidebar_item', ['id' => 'plan_index3', 'url' => '/manual/reglamento_programacion.pdf',
-                           'icon' => 'ti-file', 'text' => 'Reglamento de programación y control', 'is_title' => false])
+                         'icon' => 'ti-file', 'text' => 'Directiva 2018-0', 'is_title' => true])
+                        @include('layout.sidebar._sidebar_item', ['id' => 'plan_index3', 'url' => '/manual/reglamento_programacion.pdf',
+                       'icon' => 'ti-file', 'text' => 'Reglamento de programación y control', 'is_title' => true])
                     </ul>
+
                 </div>
-            </div>
-            <div class="nano-pane" style="display: none;">
-                <div class="nano-slider" style="height: 1477px; transform: translate(0px, 0px);"></div>
-            </div>
+                <div class="nano-pane"><div class="nano-slider" style="height: 677px; transform: translate(0px, 0px);"></div></div></div>
         </div>
+        <!--================================-->
+        <!--End menu-->
+
     </div>
-    <!--================================-->
-    <!--End menu-->
 </nav>
+
+
