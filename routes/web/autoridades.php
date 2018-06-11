@@ -70,6 +70,8 @@ Route::group(['prefix' => 'supervision', 'middleware' => ['web', 'director_escue
 });
 
 Route::group(['middleware' => ['web', 'auth:admin,alumno']], function () {
+    Route::get('escuela/{escuela}/horario/todos', 'Web\Escuela\HorarioController@showAll');
+
     Route::resource('escuela.horario', 'Web\Escuela\HorarioController');
     Route::get('escuela/{escuela}/horario/{semestre}/generar', 'Web\Escuela\HorarioController@generarHorario');
     Route::post('escuela/{escuela}/horario/{semestre}/generar', 'Web\Escuela\HorarioController@guardarHorarioGenerado');
