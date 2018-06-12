@@ -45,13 +45,13 @@
                         </tr>
                         <tr>
                             <th>FECHA</th>
-                            <td>{{$clase->fechaini}}</td>
+                            <td>{{Carbon::parse($clase->fechaini)->format('d/m/Y')}}</td>
                             <th>DOCENTE</th>
                             <td colspan="5">{{utf8_encode($trabajador->NombreCompleto)}}</td>
                         </tr>
                         <tr>
                             <th>HORA</th>
-                            <td>{{$clase->fechaini}}</td>
+                            <td>{{Carbon::parse($clase->fechaini)->format('h:i A')}}</td>
                             <th>ASIGNATURA</th>
                             <td colspan="5">{{utf8_encode($curso->datoscurso->Nombre)}}</td>
                         </tr>
@@ -92,13 +92,13 @@
                         <tr>
                             <td rowspan="2" class="text-center" style="vertical-align: middle">CLASE REGULAR</td>
                             <td colspan="2" class="text-center">HORA INICIO</td>
-                            <td colspan="3" class="text-center">{{$clase->fechaini}}</td>
+                            <td colspan="3" class="text-center">{{Carbon::parse($clase->fechaini)->format('d/m/Y h:i A')}}</td>
                             <td></td>
                             <td></td>
                         </tr>
                         <tr>
                             <td colspan="2" class="text-center">HORA CULMINACION</td>
-                            <td colspan="3" class="text-center">{{$clase->fechafin}}</td>
+                            <td colspan="3" class="text-center">{{Carbon::parse($clase->fechafin)->format('d/m/Y h:i A')}}</td>
                             <td class="text-center">FIRMA DELEGADO</td>
                             <td class="text-center">FIRMA DOCENTE</td>
                         </tr>

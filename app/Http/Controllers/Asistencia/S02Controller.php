@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Asistencia;
 
 use App\Models\Asistencia\Clase;
+use Carbon\Carbon;
 use Illuminate\Http\Request;
 use App\CursoProgramado;
 use App\CursoProgramadoGrupo;
@@ -25,7 +26,6 @@ class S02Controller extends Controller
         $this->validate($request, [
             'tipo' => 'required'
         ]);
-
         $tipo = $request->get('tipo');
         if ($tipo == 'T') {
             $curso = CursoProgramado::findOrFail($curso_programado);

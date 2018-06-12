@@ -34,9 +34,9 @@
                                 <a href="{{route('asistencia.curso.s02.index', [$curso->CursoProgramado?:$curso->CursoProgramadoGrupo, 'tipo' => $curso->CursoProgramado?'T':'P'])}}"
                                    class="btn btn-sm btn-default">
                                     <i class="pli-consulting icon-lg icon-fw"></i>Formato S02</a>
-                                <!--a href="{{route('asistencia.trabajador.clase.edit', [$docente->Trabajador, $curso->CursoProgramado?:$curso->CursoProgramadoGrupo, 'tipo' => $curso->CursoProgramado?'T':'P'])}}"
+                                <a href="{{route('asistencia.curso.reprogramacion.index', [$curso->CursoProgramado?:$curso->CursoProgramadoGrupo, 'tipo' => $curso->CursoProgramado?'T':'P'])}}"
                                    class="btn btn-sm btn-default">
-                                    <i class="pli-consulting icon-lg icon-fw"></i>Formato S03</a-->
+                                    <i class="pli-pen-4 icon-lg icon-fw"></i>Reprogramación</a>
                             </div>
                         </div>
                     </div>

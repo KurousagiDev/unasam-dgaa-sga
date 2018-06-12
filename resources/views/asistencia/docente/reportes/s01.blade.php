@@ -52,13 +52,13 @@
                         <th>Escuela</th>
                         <td colspan="4" width="60%">{{strtoupper($curso->escuela->nombre)}}</td>
                         <th>Grupo</th>
-                        <td>{{$curso->Seccion}}-{{$curso->Grupo}}</td>
+                        <td>{{$curso->Seccion}} {{$curso->Grupo}}</td>
                     </tr>
                     <tr>
                         <th>Facultad</th>
                         <td colspan="4" width="60%">{{$curso->escuela->facultad->nombre}}</td>
                         <th width="15%">Matriculados</th>
-                        <td width="15%"></td>
+                        <td width="15%">{{$curso->Matriculado}}</td>
                     </tr>
                     <tr>
                         <th class="bg-gray-dark text-center" rowspan="2">Programación de asignatura</th>
@@ -99,7 +99,7 @@
                             <td class="text-center">{{$clase->sesion}}</td>
                             <td class="text-center">{{$clase->horas}}</td>
                             <td>{{$clase->tema}}</td>
-                            <td width="15%">{{$clase->fechaini}}</td>
+                            <td class="text-center" width="10%">{{Carbon::parse($clase->fechaini)->toDateString()}}{{$clase->estado=='REPROGRAMADO'?'(R)':''}}</td>
                             <td></td>
                         </tr>
                     @endforeach

@@ -52,16 +52,21 @@
                         <th>Escuela</th>
                         <td colspan="4" width="60%">{{strtoupper($curso->escuela->nombre)}}</td>
                         <th>Grupo</th>
-                        <td>{{$curso->Seccion}}-{{$curso->Grupo}}</td>
+                        <td>{{$curso->Seccion}} {{$curso->Grupo}}</td>
                     </tr>
                     <tr>
                         <th>Facultad</th>
                         <td colspan="4" width="60%">{{$curso->escuela->facultad->nombre}}</td>
                         <th width="15%">Matriculados</th>
-                        <td width="15%"></td>
+                        <td width="15%">{{$curso->Matriculado}}</td>
                     </tr>
                     </thead>
                 </table>
+                <div class="row">
+                    <div class="col-md-12">
+                        <h4>Programación de clases</h4>
+                    </div>
+                </div>
                 <div class="row">
                     <div class="col-md-8">
                         <table class="table table-bordered table-condensed" style="font-size: 11px">
