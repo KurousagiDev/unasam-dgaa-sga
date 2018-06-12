@@ -124,11 +124,10 @@ class AlumnoNotaController extends Controller
                     if (!$formula->detalles->isEmpty()) {
                         foreach ($formula->detalles as $detalle) {
                             $nota = $detalle->notaAlumno ? $detalle->notaAlumno->valor : 0;
-
-                            $detalle->valor_total = $nota * $detalle->peso;
                             if ($nota > 20 || $nota < 0) {
-                                $detalle->valor_total = 0;
+                                $nota = 0;
                             }
+                            $detalle->valor_total = $nota * $detalle->peso;
                         }
                         $formula->valor_total = $formula->peso * $formula->detalles->sum('valor_total') / $formula->detalles->sum('peso');
                     } else {
