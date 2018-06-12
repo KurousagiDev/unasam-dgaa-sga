@@ -24,19 +24,27 @@
                                 </a>
                             </div>
                         </div>
-                        <p class="pad-btm bord-bt text-sm">Código: {{$curso->Curso}}, Tipo: {{$curso->CursoProgramado?'Teoría':'Práctica'}}<br> Seccion: {{$curso->Seccion}}
+                        <p class="pad-btm bord-bt text-sm">Código: {{$curso->Curso}},
+                            Tipo: {{$curso->CursoProgramado?'Teoría':'Práctica'}}<br> Seccion: {{$curso->Seccion}}
                         </p>
                         <div class="text-center pad-to">
-                            <div class="btn-group">
-                                <a href="{{route('asistencia.curso.s01.index', [$curso->CursoProgramado?:$curso->CursoProgramadoGrupo, 'tipo' => $curso->CursoProgramado?'T':'P'])}}"
-                                   class="btn btn-sm btn-default">
-                                    <i class="pli-consulting icon-lg icon-fw"></i>Formato S01</a>
-                                <a href="{{route('asistencia.curso.s02.index', [$curso->CursoProgramado?:$curso->CursoProgramadoGrupo, 'tipo' => $curso->CursoProgramado?'T':'P'])}}"
-                                   class="btn btn-sm btn-default">
-                                    <i class="pli-consulting icon-lg icon-fw"></i>Formato S02</a>
-                                <a href="{{route('asistencia.curso.reprogramacion.index', [$curso->CursoProgramado?:$curso->CursoProgramadoGrupo, 'tipo' => $curso->CursoProgramado?'T':'P'])}}"
-                                   class="btn btn-sm btn-default">
-                                    <i class="pli-pen-4 icon-lg icon-fw"></i>Reprogramación</a>
+                            <div class="row">
+                                <div class="btn-group">
+                                    <a href="{{route('asistencia.curso.s01.index', [$curso->CursoProgramado?:$curso->CursoProgramadoGrupo, 'tipo' => $curso->CursoProgramado?'T':'P'])}}"
+                                       class="btn btn-sm btn-default">
+                                        <i class="pli-consulting icon-lg icon-fw"></i>Formato S01</a>
+                                    <a href="{{route('asistencia.curso.s02.index', [$curso->CursoProgramado?:$curso->CursoProgramadoGrupo, 'tipo' => $curso->CursoProgramado?'T':'P'])}}"
+                                       class="btn btn-sm btn-default">
+                                        <i class="pli-consulting icon-lg icon-fw"></i>Formato S02</a>
+                                </div>
+                            </div>
+                            <br>
+                            <div class="row">
+                                <div class="btn-group">
+                                    <a href="{{route('asistencia.curso.reprogramacion.index', [$curso->CursoProgramado?:$curso->CursoProgramadoGrupo, 'tipo' => $curso->CursoProgramado?'T':'P'])}}"
+                                       class="btn btn-sm btn-default">
+                                        <i class="pli-pen-4 icon-lg icon-fw"></i>Reprogramación</a>
+                                </div>
                             </div>
                         </div>
                     </div>
