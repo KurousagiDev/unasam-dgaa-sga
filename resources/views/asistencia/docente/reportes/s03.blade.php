@@ -13,97 +13,116 @@
                     </div>
                 </div>
             </div>
-            <h3 class="panel-title">Formato de supervisión S01</h3>
+            <h3 class="panel-title">Formato de supervisión S03</h3>
         </div>
         <div class="panel-body">
             <div class="table-responsive">
                 <table class="table table-bordered table-condensed" style="font-size: 11px">
                     <thead>
                     <tr>
-                        <th colspan="1" rowspan="3" class="text-center" width="15%">
+                        <th colspan="2" rowspan="3" class="text-center">
                             <img src="/images/unasam-logo-bw.png" style="height: 90px">
                         </th>
-                        <th class="text-center" colspan="6">FORMATO DE CONTROL DE AVANCE ACADÉMICO</th>
+                        <th class="text-center" colspan="29">FORMATO CONSOLIDADO DE CONTROL DE ASISTENCIA A CLASES</th>
                     </tr>
                     <tr>
-                        <th style="text-align: right;" colspan="3">FACULTAD:</th>
-                        <th colspan="3">{{$curso->escuela->facultad->nombre}}</th>
+                        <th style="text-align: right;" colspan="14">FACULTAD:</th>
+                        <th colspan="15">{{$curso->escuela->facultad->nombre}}</th>
                     </tr>
                     <tr>
-                        <th style="text-align: right;" colspan="3" width="45%">DEPARTAMENTO ACADÉMICO:</th>
-                        <th colspan="3">{{$curso->datoscurso->departamento->nombre}}</th>
+                        <th style="text-align: right;" colspan="14">DEPARTAMENTO ACADÉMICO:</th>
+                        <th colspan="15">{{$curso->datoscurso->departamento->nombre}}</th>
                     </tr>
                     <tr>
-                        <th class="bg-gray-dark">SEMESTRE</th>
-                        <td class="bg-gray-dark" width="10%">{{$curso->Semestre}}</td>
-                        <td colspan="5"></td>
+                        <th class="bg-gray-dark" colspan="2">SEMESTRE {{$curso->Semestre}}</th>
+                        <th colspan="29"></th>
                     </tr>
                     <tr>
-                        <th>Docente</th>
-                        <td colspan="6">{{utf8_encode($trabajador->NombreCompleto)}}</td>
+                        <th colspan="2">DOCENTE:</th>
+                        <td>{{utf8_encode($trabajador->NombreCompleto)}}</td>
+                        <th rowspan="2"></th>
+                        <th colspan="4">ASIGNATURA</th>
+                        <td colspan="9">{{utf8_encode($curso->datoscurso->Nombre)}}</td>
+                        <th colspan="2">ESCUELA</th>
+                        <td colspan="12">{{strtoupper($curso->escuela->nombre)}}</td>
                     </tr>
                     <tr>
-                        <th>Asignatura</th>
-                        <td colspan="4" width="60%">{{utf8_encode($curso->datoscurso->Nombre)}}</td>
-                        <th>Créditos</th>
+                        <th class="bg-gray-dark" colspan="2">DPTO. ACADEMICO</th>
+                        <td>{{$curso->datoscurso->departamento->nombre}}</td>
+                        <th colspan="4">CREDITOS</th>
                         <td>{{utf8_encode($curso->datoscurso->NumeroCreditos)}}</td>
+                        <th colspan="3">TEORIA</th>
+                        <td></td>
+                        <th colspan="3">PRACTICA</th>
+                        <td></td>
+                        <th colspan="4">MATRICULADOS</th>
+                        <td>{{$curso->Matriculado}}</td>
+                        <th colspan="8">SESIONES PROGRAMADAS</th>
+                        <td>{{$clases->count()}}</td>
                     </tr>
-                    <tr>
-                        <th>Escuela</th>
-                        <td colspan="4" width="60%">{{strtoupper($curso->escuela->nombre)}}</td>
-                        <th>Grupo</th>
-                        <td>{{$curso->Seccion}}-{{$curso->Grupo}}</td>
-                    </tr>
-                    <tr>
-                        <th>Facultad</th>
-                        <td colspan="4" width="60%">{{$curso->escuela->facultad->nombre}}</td>
-                        <th width="15%">Matriculados</th>
-                        <td width="15%"></td>
-                    </tr>
-                    <tr>
-                        <th class="bg-gray-dark text-center" rowspan="2">Programación de asignatura</th>
-                        <th class="bg-gray-dark text-center" rowspan="2" colspan="2">Horas</th>
-                        <th class="bg-gray-dark text-center" rowspan="2" colspan="2">Ambiente académico</th>
-                        <th class="bg-gray-dark text-center" colspan="2">Horario</th>
-                    </tr>
-                    <tr>
-                        <th class="bg-gray-dark text-center">Día</th>
-                        <th class="bg-gray-dark text-center">Hora</th>
-                    </tr>
-                    @foreach($cronogramas as $cronograma)
-                        <tr>
-                            <td>{{$cronograma->carga_type=='App\CursoProgramado'?'Teoría':'Práctica'}}</td>
-                            <td colspan="2" width="25%">{{$cronograma->numero_horas}}</td>
-                            <td colspan="2" width="25%">{{$cronograma->carga?$cronograma->carga->Ambiente:'--'}}</td>
-                            <td>{{$cronograma->horario_inicio->Dia}}</td>
-                            <td>{{\Carbon\Carbon::parse($cronograma->horario_inicio->HoraIni)->format('H:i')}}</td>
-                        </tr>
-                    @endforeach
                     </thead>
                 </table>
                 <table class="table table-bordered table-condensed" style="font-size: 11px">
                     <thead>
                     <tr>
-                        <th class="text-center" width="7%">Semana</th>
-                        <th class="text-center" width="7%">Sesión</th>
-                        <th class="text-center" width="7%">Horas</th>
-                        <th class="text-center" width="40%">Tema a desarrollar</th>
-                        <th class="text-center">Fecha</th>
-                        <th class="text-center">Firma</th>
+                        <th class="text-center bg-gray-dark" rowspan="2">N°</th>
+                        <th class="text-center bg-gray-dark" rowspan="2">Código</th>
+                        <th class="text-center bg-gray-dark" rowspan="2">Apellidos y Nombres</th>
+                        @foreach($clases as $numero_semana=>$semana)
+                            <th class="text-center bg-gray-dark" colspan="2">{{$numero_semana}}</th>
+                        @endforeach
+                        <td class="text-center bg-gray-dark" colspan="4">TOTAL</td>
+                    </tr>
+                    <tr>
+                        @foreach($clases as $semana)
+                            @foreach($semana as $clase)
+                                <th class="text-center bg-gray-dark">{{$clase->sesion}}</th>
+                            @endforeach
+                        @endforeach
+                        <th class="text-center bg-gray-dark">P</th>
+                        <th class="text-center bg-gray-dark">%</th>
+                        <th class="text-center bg-gray-dark">A</th>
+                        <th class="text-center bg-gray-dark">%</th>
                     </tr>
                     </thead>
                     <tbody>
-                    @foreach($clases as $clase)
+                    @foreach($alumnos as $key=>$alumno)
                         <tr>
-                            <td class="text-center">{{$clase->numero_semana}}</td>
-                            <td class="text-center">{{$clase->sesion}}</td>
-                            <td class="text-center">{{$clase->horas}}</td>
-                            <td>{{$clase->tema}}</td>
-                            <td width="15%">{{$clase->fechaini}}</td>
-                            <td></td>
+                            <td>{{$key+1}}</td>
+                            <td>{{$alumno->alumno}}</td>
+                            <td>{{utf8_encode($alumno->NombreCompleto)}}</td>
+                            <?php
+                            $asistencias_por_alumno = 0;
+                            $inasistencias_por_alumno = 0;
+                            ?>
+                            @foreach($clases as $semana)
+                                @foreach($semana as $clase)
+                                    <?php
+                                    $asistencia = $clase->asistencias->whereLoose('alumno', $alumno->alumno)->first();
+                                    if ($asistencia && $asistencia->estado == 1) {
+                                        $asistencias_por_alumno++;
+                                    }
+                                    if ($asistencia && $asistencia->estado == 0) {
+                                        $inasistencias_por_alumno++;
+                                    }
+
+                                    ?>
+                                    <td class="text-center">
+                                        <span data-original-title="Semana: {{$clase->numero_semana}}, Sesión: {{$clase->sesion}}"
+                                              class="add-tooltip" data-toggle="tooltip">
+                                            {{$asistencia?($asistencia->estado==1?'P':'A'):'-'}}
+                                        </span>
+                                    </td>
+                                @endforeach
+                            @endforeach
+                            <td>{{$asistencias_por_alumno}}</td>
+                            <td>{{round($asistencias_por_alumno*100/$clases->flatten()->count(),2)}}%</td>
+                            <td>{{$inasistencias_por_alumno}}</td>
+                            <td>{{round($inasistencias_por_alumno*100/$clases->flatten()->count(),2)}}%</td>
                         </tr>
                     @endforeach
                     </tbody>
+
                 </table>
             </div>
         </div>

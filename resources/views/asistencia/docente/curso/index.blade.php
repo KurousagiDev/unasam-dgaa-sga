@@ -8,7 +8,7 @@
         @foreach($cursos as $curso)
             <div class="col-sm-4 col-md-3">
 
-                <div class="panel pos-rel">
+                <div class="panel pos-rel  panel-bordered-primary">
                     {{--}}
                     <div class="widget-control text-right">
                         <a href="#" class="add-tooltip btn btn-trans" data-original-title="Favorite"><span
@@ -49,7 +49,7 @@
                         <div class="text-center pad-to">
                             <div class="btn-group">
                                 <a href="{{route('asistencia.trabajador.clase.edit', [$docente->Trabajador, $curso->clase_id])}}"
-                                   class="btn btn-sm btn-default">
+                                   class="btn btn-sm btn-default btn-hover-primary">
                                     <i class="pli-consulting icon-lg icon-fw"></i>Registrar asistencia</a>
                             </div>
                         </div>

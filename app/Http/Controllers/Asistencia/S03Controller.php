@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Asistencia;
 
+use App\Alumno;
 use App\Models\Asistencia\Clase;
 use Illuminate\Http\Request;
 use App\CursoProgramado;
@@ -45,14 +46,16 @@ class S03Controller extends Controller
                 $clases->push($clase);
             }
         }
-
         $clases = $clases->sortBy('orden');
         $clases = $clases->groupBy('numero_semana');
+
+        $alumnos = Alumno::whereIn('alumno', $clases->flatten()->first()->asistencias->pluck('alumno'))->orderBy('NombreCompleto')->get();
+
         if ($request->has('pdf')) {
-            return PDF::loadView('asistencia.docente.reportes.s03_index_print', compact('cronogramas', 'curso', 'trabajador', 'clases', 'tipo', 'curso_programado'))
-                ->stream('Formato S02.pdf');
+            return PDF::loadView('asistencia.docente.reportes.s01_print', compact('cronogramas', 'curso', 'trabajador', 'clases'))
+                ->stream('Formato S01.pdf');
         }
-        return view('asistencia.docente.reportes.s03', compact('cronogramas', 'curso', 'trabajador', 'clases', 'tipo', 'curso_programado'));
+        return view('asistencia.docente.reportes.s03', compact('cronogramas', 'curso', 'trabajador', 'clases', 'tipo', 'curso_programado', 'alumnos'));
     }
 
     /**

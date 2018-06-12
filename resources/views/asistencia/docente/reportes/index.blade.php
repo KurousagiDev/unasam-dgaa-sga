@@ -7,7 +7,7 @@
     <div class="row" id="app">
         @foreach($cursos as $curso)
             <div class="col-sm-4 col-md-4">
-                <div class="panel pos-rel">
+                <div class="panel pos-rel panel-bordered-primary">
                     <div class="pad-all">
                         <div class="media pad-ver">
                             <div class="media-left">
@@ -31,13 +31,13 @@
                             <div class="row">
                                 <div class="btn-group">
                                     <a href="{{route('asistencia.curso.s01.index', [$curso->CursoProgramado?:$curso->CursoProgramadoGrupo, 'tipo' => $curso->CursoProgramado?'T':'P'])}}"
-                                       class="btn btn-sm btn-default">
+                                       class="btn btn-sm btn-default btn-hover-primary">
                                         <i class="pli-consulting icon-lg icon-fw"></i>Formato S01</a>
                                     <a href="{{route('asistencia.curso.s02.index', [$curso->CursoProgramado?:$curso->CursoProgramadoGrupo, 'tipo' => $curso->CursoProgramado?'T':'P'])}}"
-                                       class="btn btn-sm btn-default">
+                                       class="btn btn-sm btn-default btn-hover-primary">
                                         <i class="pli-consulting icon-lg icon-fw"></i>Formato S02</a>
-                                    <a href="{{route('asistencia.curso.s02.index', [$curso->CursoProgramado?:$curso->CursoProgramadoGrupo, 'tipo' => $curso->CursoProgramado?'T':'P'])}}"
-                                       class="btn btn-sm btn-default">
+                                    <a href="{{route('asistencia.curso.s03.index', [$curso->CursoProgramado?:$curso->CursoProgramadoGrupo, 'tipo' => $curso->CursoProgramado?'T':'P'])}}"
+                                       class="btn btn-sm btn-default btn-hover-primary">
                                         <i class="pli-consulting icon-lg icon-fw"></i>Formato S03</a>
                                 </div>
                             </div>
@@ -45,7 +45,7 @@
                             <div class="row">
                                 <div class="btn-group">
                                     <a href="{{route('asistencia.curso.reprogramacion.index', [$curso->CursoProgramado?:$curso->CursoProgramadoGrupo, 'tipo' => $curso->CursoProgramado?'T':'P'])}}"
-                                       class="btn btn-sm btn-default">
+                                       class="btn btn-sm btn-default btn-hover-info">
                                         <i class="pli-pen-4 icon-lg icon-fw"></i>Reprogramación</a>
                                 </div>
                             </div>
