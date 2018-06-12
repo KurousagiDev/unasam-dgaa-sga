@@ -99,7 +99,7 @@
                             <td class="text-center">{{$clase->sesion}}</td>
                             <td class="text-center">{{$clase->horas}}</td>
                             <td>{{$clase->tema}}</td>
-                            <td class="text-center" width="10%">{{Carbon::parse($clase->fechaini)->toDateString()}}{{$clase->estado=='REPROGRAMADO'?'(R)':''}}</td>
+                            <td class="text-center" width="10%">{{Carbon::parse($clase->fechaini)->format('d/m/Y')}}{{$clase->estado=='REPROGRAMADO'?' (R)':''}}</td>
                             <td></td>
                         </tr>
                     @endforeach
