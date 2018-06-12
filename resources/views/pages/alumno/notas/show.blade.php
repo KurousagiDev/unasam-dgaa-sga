@@ -76,10 +76,8 @@
                                         <td class="text-bold">{{$variable->variable}}</td>
                                         <td class="text-bold">{{$variable->descripcion}}</td>
                                         <td class="text-bold text-right">{{$variable->peso}}</td>
-                                        <td class="text-bold text-right">{{round($variable->valor_total/$variable->peso,2)>20?'--':round($variable->valor_total/$variable->peso,2)}}
-                                        @if(user()->administrador())
-                                            {{$variable}}
-                                        @endif
+                                        <td class="text-bold text-right">
+                                            {{round($variable->valor_total/$variable->peso,2)>20?'--':round($variable->valor_total/$variable->peso,2)}}
                                         </td>
                                     </tr>
                                     @foreach($variable->detalles as $key2=>$detalle)
@@ -100,7 +98,7 @@
                                     <td class=""></td>
                                     <td class="text-bold">Promedio</td>
                                     <td class="text-bold text-right">
-                                        {{round($curso->valor_total,2)>20?'--':round($curso->valor_total,2)}}
+                                        {{--round($curso->valor_total,2)>20?'--':round($curso->valor_total,2)--}}
                                     </td>
                                 </tr>
                                 </tfoot>
