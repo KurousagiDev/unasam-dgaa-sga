@@ -108,7 +108,7 @@
 <li class="list-divider"></li>
 <li class="list-header">Asistencia</li>
 @include('layout.sidebar._sidebar_item', ['id' => 'docente_asistencia', 'url' => route('asistencia.trabajador.show', user()->Trabajador),
-'icon' => 'ti-check-box', 'text' => 'Control de asistencia', 'is_title' => true])
+'icon' => 'ti-check-box', 'text' => 'Registro de asistencia de estudiantes', 'is_title' => true])
 @include('layout.sidebar._sidebar_item', ['id' => 'docente_asistencia2', 'url' => route('asistencia.trabajador.reporte.index', user()->Trabajador),
 'icon' => 'ti-check-box', 'text' => 'Reportes de asistencia', 'is_title' => true])
 

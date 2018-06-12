@@ -1,6 +1,6 @@
 @extends('layout.principal')
 @section('title')
-    <h1 class="page-header text-overflow">Control de asistencia</small>
+    <h1 class="page-header text-overflow">Registro de asistencia de estudiantes</small>
     </h1>
 @endsection
 @section('content')
