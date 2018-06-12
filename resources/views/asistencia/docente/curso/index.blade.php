@@ -51,8 +51,6 @@
                                 <a href="{{route('asistencia.trabajador.clase.edit', [$docente->Trabajador, $curso->clase_id])}}"
                                    class="btn btn-sm btn-default">
                                     <i class="pli-consulting icon-lg icon-fw"></i>Registrar asistencia</a>
-                                <a href="#" class="btn btn-sm btn-default"><i class="pli-pen-5 icon-lg icon-fw"></i>
-                                    Reprogramar</a>
                             </div>
                         </div>
                     </div>
