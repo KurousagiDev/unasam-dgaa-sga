@@ -347,7 +347,7 @@
                     });
                 },
                 validar(){
-                    $("#modal_1").modal('show');
+                    $("#modal_1").appendTo("body").modal('show');
                 }
             }
         })
