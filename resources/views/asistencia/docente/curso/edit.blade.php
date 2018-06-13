@@ -350,7 +350,7 @@
                     $("#modal_1").modal('show');
                 },
                 validado(){
-                    swal('success','Completado');
+                    swal('Completado','Este registro de asistencia de estudiantes fue validada','success');
                     $("#modal_1").modal('hide');
                 }
             }
