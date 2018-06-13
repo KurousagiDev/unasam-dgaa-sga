@@ -1,6 +1,5 @@
 @extends('print.layout')
 @section('content')
-    <div class="row">
         <table class="table table-bordered table-condensed" style="font-size: 11px">
             <thead>
             <tr>
@@ -46,14 +45,11 @@
             </tr>
             </thead>
         </table>
-    </div>
+
     <div class="row">
-        <div class="col-xs-12">
             <h4>Programación de clases</h4>
-        </div>
     </div>
     <div class="row">
-        <div class="col-xs-8">
             <table class="table table-bordered table-condensed" style="font-size: 11px">
                 <thead>
                 <tr>
@@ -85,7 +81,6 @@
                 @endforeach
                 </tbody>
             </table>
-        </div>
     </div>
 
 @endsection
