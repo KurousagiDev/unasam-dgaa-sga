@@ -105,37 +105,36 @@
                 </div>
             </div>
         </div>
-        <div class="modal fade" id="modal_1" role="dialog" data-backdrop="static">
-            <div class="modal-dialog modal-lg" role="document" id="modal_2"
-                 data-target="#modal_2">
-                <div class="modal-content">
-                    <div class="modal-header">
-                        Validación de registro de asistencia
-                    </div>
-                    <div class="modal-body">
-                        <div class="row">
-                            <div class="col-md-12">
-                                <div class="form-group">
-                                    <label for="password" class="control-label">Password</label>
-                                    <input type="password" class="form-control" id="password" name="password"
-                                           v-model="password">
-                                </div>
+    </div>
+    <div class="modal fade" id="modal_1" role="dialog" data-backdrop="static">
+        <div class="modal-dialog modal-lg" role="document" id="modal_2"
+             data-target="#modal_2">
+            <div class="modal-content">
+                <div class="modal-header">
+                    Validación de registro de asistencia
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="form-group">
+                                <label for="password" class="control-label">Password</label>
+                                <input type="password" class="form-control" id="password" name="password"
+                                       v-model="password">
                             </div>
                         </div>
                     </div>
-                    <div class="modal-footer">
-                        <div class="row">
-                            <div class="col-md-12 text-center">
-                                <button type="submit" class="btn btn-bordered-primary btn-rounded btn-hover-primary">
-                                    Validar
-                                </button>
-                            </div>
+                </div>
+                <div class="modal-footer">
+                    <div class="row">
+                        <div class="col-md-12 text-center">
+                            <button type="submit" class="btn btn-bordered-primary btn-rounded btn-hover-primary">
+                                Validar
+                            </button>
                         </div>
                     </div>
                 </div>
             </div>
         </div>
-
     </div>
 @endsection
 @section('css')
@@ -299,6 +298,7 @@
             ready: function () {
                 $("#panel").niftyOverlay();
                 $("#panel_tema").niftyOverlay();
+                $("#modal_1").modal();
                 this.listarAlumnos();
             },
             methods: {
