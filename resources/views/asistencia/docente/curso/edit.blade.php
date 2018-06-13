@@ -106,7 +106,7 @@
             </div>
         </div>
     </div>
-    <div class="modal fade" id="modal_1" role="dialog" data-backdrop="static">
+    <div class="modal fade" id="modal_1" role="dialog"
         <div class="modal-dialog modal-lg" role="document" id="modal_2"
              data-target="#modal_2">
             <div class="modal-content">
