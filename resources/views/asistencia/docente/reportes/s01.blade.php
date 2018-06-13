@@ -74,9 +74,9 @@
                         <tr>
                             <td>{{$cronograma->carga_type=='App\CursoProgramado'?'Teoría':'Práctica'}}</td>
                             <td colspan="2" width="25%">{{$cronograma->numero_horas}}</td>
-                            <td colspan="2" width="25%">{{$cronograma->carga?$cronograma->carga->Ambiente:'--'}}</td>
+                            <td colspan="2" width="25%">{{$cronograma->carga?$cronograma->carga->Ambiente:'E401'}}</td>
                             <td>{{$cronograma->horario_inicio->Dia}}</td>
-                            <td>{{\Carbon\Carbon::parse($cronograma->horario_inicio->HoraIni)->format('H:i')}}</td>
+                            <td>{{\Carbon\Carbon::parse($cronograma->horario_inicio->HoraIni)->format('h:i A')}}</td>
                         </tr>
                     @endforeach
                     </thead>

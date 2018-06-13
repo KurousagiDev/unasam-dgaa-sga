@@ -57,7 +57,7 @@
                         </tr>
                         <tr>
                             <th>AULA</th>
-                            <td></td>
+                            <td>E401</td>
                             <th>ESCUELA</th>
                             <td colspan="5">{{$curso->escuela->nombre}}</td>
                         </tr>

@@ -5,7 +5,7 @@
             <thead>
             <tr>
                 <th colspan="1" rowspan="3" class="text-center" width="15%">
-                    <img src="{{ public_path() .'/images/unasam-logo-bw.png'}}" style="height: 90px">
+                    <img src="/images/unasam-logo-bw.png" style="height: 90px">
                 </th>
                 <th class="text-center" colspan="6">FORMATO DE CONTROL DE ASISTENCIA A CLASES</th>
             </tr>
@@ -36,18 +36,23 @@
                 <th>Escuela</th>
                 <td colspan="4" width="60%">{{strtoupper($curso->escuela->nombre)}}</td>
                 <th>Grupo</th>
-                <td>{{$curso->Seccion}}-{{$curso->Grupo}}</td>
+                <td>{{$curso->Seccion}} {{$curso->Grupo}}</td>
             </tr>
             <tr>
                 <th>Facultad</th>
                 <td colspan="4" width="60%">{{$curso->escuela->facultad->nombre}}</td>
                 <th width="15%">Matriculados</th>
-                <td width="15%"></td>
+                <td width="15%">{{$curso->Matriculado}}</td>
             </tr>
             </thead>
         </table>
         <div class="row">
-            <div class="col-xs-12">
+            <div class="col-md-12">
+                <h4>Programación de clases</h4>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-xs-8">
                 <table class="table table-bordered table-condensed" style="font-size: 11px">
                     <thead>
                     <tr>
@@ -67,9 +72,8 @@
                                 <td class="text-center">
                                     @if($clase->asistencias->count()>0)
                                         <a href="{{route('asistencia.curso.s02.show', [$curso_programado, $clase->id])}}"
-                                           class="btn btn-primary btn-sm" target="_blank">
-                                            <i class="psi-library-2"></i> {{$clase->asistencias->whereLoose('estado','1')->count()}}
-                                            asistentes
+                                           class="btn btn-primary btn-xs" target="_blank">
+                                            {{$clase->asistencias->whereLoose('estado','1')->count()}} asistentes
                                         </a>
                                     @else
                                         No registrado

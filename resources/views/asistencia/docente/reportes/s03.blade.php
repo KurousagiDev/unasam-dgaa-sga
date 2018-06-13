@@ -69,7 +69,7 @@
                         <th class="text-center bg-gray-dark" rowspan="2">Código</th>
                         <th class="text-center bg-gray-dark" rowspan="2">Apellidos y Nombres</th>
                         @foreach($clases as $numero_semana=>$semana)
-                            <th class="text-center bg-gray-dark" colspan="2">{{$numero_semana}}</th>
+                            <th class="text-center bg-gray-dark" colspan="{{$semana->count()}}">{{$numero_semana}}</th>
                         @endforeach
                         <td class="text-center bg-gray-dark" colspan="4">TOTAL</td>
                     </tr>
