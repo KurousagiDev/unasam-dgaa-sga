@@ -83,6 +83,59 @@
                 </div>
             </div>
         </div>
+        <div class="col-md-4">
+            <div class="panel panel-bordered-primary">
+                <div class="panel-heading">
+                    <h3 class="panel-title">Validación</h3>
+                </div>
+                <div class="panel-body">
+                    <div class="row">
+                        <div class="form-group">
+                            <label for="delegado">Delegado</label>
+                            <select name="delegado" id="delegado" v-model="delegado" class="form-control">
+                                <option :value="alumno.alumno"
+                                        v-for="alumno in alumnos">@{{ alumno.NombreCompleto }}</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <button class="btn btn-primary" @click="validar">Validar</button>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+        <div class="modal fade" id="modal_1" role="dialog" data-backdrop="static">
+            <div class="modal-dialog modal-lg" role="document" id="modal_2"
+                 data-target="#modal_2">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        Validación de registro de asistencia
+                    </div>
+                    <div class="modal-body">
+                        <div class="row">
+                            <div class="col-md-12">
+                                <div class="form-group">
+                                    <label for="password" class="control-label">Password</label>
+                                    <input type="password" class="form-control" id="password" name="password"
+                                           v-model="password">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <div class="row">
+                            <div class="col-md-12 text-center">
+                                <button type="submit" class="btn btn-bordered-primary btn-rounded btn-hover-primary">
+                                    Validar
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
     </div>
 @endsection
 @section('css')
@@ -293,6 +346,9 @@
                     }).catch(function (data) {
                         a.cargando = false;
                     });
+                },
+                validar(){
+                    $("#modal_1").modal('show');
                 }
             }
         })
