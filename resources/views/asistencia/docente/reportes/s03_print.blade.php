@@ -73,7 +73,7 @@
             @foreach($alumnos as $key=>$alumno)
                 <tr>
                     <td>{{$key+1}}</td>
-                    <td>{{$alumno->alumno}}</td>
+                    <td style="white-space: nowrap !important">{{$alumno->alumno}}</td>
                     <td>{{utf8_encode($alumno->NombreCompleto)}}</td>
                     <?php
                     $asistencias_por_alumno = 0;
