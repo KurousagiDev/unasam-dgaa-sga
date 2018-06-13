@@ -107,7 +107,7 @@
         </div>
     </div>
     <div class="modal fade" id="modal_1" role="dialog" tabindex="-1">
-        <div class="modal-dialog">
+        <div class="modal-dialog" style="z-index: 1 !important;">
             <div class="modal-content">
                 <div class="modal-header">
                     Validación de registro de asistencia
@@ -347,7 +347,7 @@
                     });
                 },
                 validar(){
-                    $("#modal_1").appendTo("body").modal('show');
+                    $("#modal_1").modal('show');
                 }
             }
         })
