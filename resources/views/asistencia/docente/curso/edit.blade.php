@@ -105,36 +105,37 @@
                 </div>
             </div>
         </div>
-    </div>
-    <div class="modal fade" id="modal_1" role="dialog" tabindex="-1">
-        <div class="modal-dialog" style="z-index: 10000 !important;">
-            <div class="modal-content">
-                <div class="modal-header">
-                    Validación de registro de asistencia
-                </div>
-                <div class="modal-body">
-                    <div class="row">
-                        <div class="col-md-12">
-                            <div class="form-group">
-                                <label for="password" class="control-label">Password</label>
-                                <input type="password" class="form-control" id="password" name="password"
-                                       v-model="password">
+        <div class="modal fade" id="modal_1" role="dialog" tabindex="-1">
+            <div class="modal-dialog" style="z-index: 10000 !important;">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        Validación de registro de asistencia
+                    </div>
+                    <div class="modal-body">
+                        <div class="row">
+                            <div class="col-md-12">
+                                <div class="form-group">
+                                    <label for="password" class="control-label">Password</label>
+                                    <input type="password" class="form-control" id="password" name="password"
+                                           v-model="password">
+                                </div>
                             </div>
                         </div>
                     </div>
-                </div>
-                <div class="modal-footer">
-                    <div class="row">
-                        <div class="col-md-12 text-center">
-                            <button type="submit" class="btn btn-bordered-primary btn-rounded btn-hover-primary">
-                                Validar
-                            </button>
+                    <div class="modal-footer">
+                        <div class="row">
+                            <div class="col-md-12 text-center">
+                                <button type="submit" class="btn btn-bordered-primary btn-rounded btn-hover-primary" @click="validado">
+                                    Validar
+                                </button>
+                            </div>
                         </div>
                     </div>
                 </div>
             </div>
         </div>
     </div>
+
 @endsection
 @section('css')
     <style>
@@ -347,6 +348,10 @@
                 },
                 validar(){
                     $("#modal_1").modal('show');
+                },
+                validado(){
+                    swal('success','Completado');
+                    $("#modal_1").modal('hide');
                 }
             }
         })
