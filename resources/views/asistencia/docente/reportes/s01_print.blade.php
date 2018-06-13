@@ -5,7 +5,7 @@
             <thead>
             <tr>
                 <th colspan="1" rowspan="3" class="text-center" width="15%">
-                    <img src="/images/unasam-logo-bw.png" style="height: 90px">
+                    <img src="{{ public_path() .'/images/unasam-logo-bw.png'}}" style="height: 60px">
                 </th>
                 <th class="text-center" colspan="6">FORMATO DE CONTROL DE AVANCE ACADÉMICO</th>
             </tr>

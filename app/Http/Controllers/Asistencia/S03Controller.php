@@ -52,8 +52,8 @@ class S03Controller extends Controller
         $alumnos = Alumno::whereIn('alumno', $clases->flatten()->first()->asistencias->pluck('alumno'))->orderBy('NombreCompleto')->get();
 
         if ($request->has('pdf')) {
-            return PDF::loadView('asistencia.docente.reportes.s01_print', compact('cronogramas', 'curso', 'trabajador', 'clases'))
-                ->stream('Formato S01.pdf');
+            return PDF::loadView('asistencia.docente.reportes.s03_print', compact('cronogramas', 'curso', 'trabajador', 'clases', 'tipo', 'curso_programado', 'alumnos'))
+                ->setOrientation('landscape')->stream('Formato S01.pdf');
         }
         return view('asistencia.docente.reportes.s03', compact('cronogramas', 'curso', 'trabajador', 'clases', 'tipo', 'curso_programado', 'alumnos'));
     }

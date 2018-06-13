@@ -7,7 +7,7 @@
                     <div class="input-group text-right">
                         <span class="input-group-btn">
                             <a target="_blank"
-                               href="{{route('asistencia.curso.s01.index', [$curso_programado, 'tipo' => $tipo, 'pdf' => true])}}"
+                               href="{{route('asistencia.curso.s03.index', [$curso_programado, 'tipo' => $tipo, 'pdf' => true])}}"
                                class="btn btn-primary" type="button"><i class="fa fa-print"> </i> Imprimir</a>
                         </span>
                     </div>
