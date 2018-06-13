@@ -89,7 +89,7 @@
                                             @if($clase->asistencias->count()>0)
                                                 <a href="{{route('asistencia.curso.s02.show', [$curso_programado, $clase->id])}}"
                                                    class="btn btn-primary btn-xs" target="_blank">
-                                                    <i class="psi-adress-book-2"></i> Ver reporte
+                                                    <i class="psi-address-book-2"></i> Ver reporte
                                                 </a>
                                             @else
                                                 No registrado
