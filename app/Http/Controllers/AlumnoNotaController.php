@@ -131,7 +131,7 @@ class AlumnoNotaController extends Controller
                         }
                         $formula->valor_total = $formula->peso * $formula->detalles->sum('valor_total') / $formula->detalles->sum('peso');
                     } else {
-                    	  $formula = $detalle->notaAlumno ? $formula->notaAlumno->valor : 0;
+                    	  $nota = $detalle->notaAlumno ? $formula->notaAlumno->valor : 0;
                         $formula->valor_total = $nota * $formula->peso;
                     }
                 }
