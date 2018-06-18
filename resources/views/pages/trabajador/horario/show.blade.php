@@ -31,7 +31,7 @@
         </div>
         <div class="row">
             <div class="col-xs-8">
-                <h3>{{$trabajador->NombreCompleto}}
+                <h3>{{utf8_encode($trabajador->NombreCompleto)}}
                     <small>{{$trabajador->getId()}}</small>
                 </h3>
             </div>
