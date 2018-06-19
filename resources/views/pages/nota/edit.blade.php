@@ -123,7 +123,6 @@
 @endsection
 @section('js')
     <script>
-        $.niftyNav('collapse');
         new Vue({
             el: '#app',
             data: {
@@ -140,6 +139,8 @@
                 $('#variables').remove();
                 $('#notas').remove();
                 $('#submitButton').niftyOverlay();
+                $.niftyNav('collapse');
+
             },
             methods: {
                 promedioVariable: function (variable) {
