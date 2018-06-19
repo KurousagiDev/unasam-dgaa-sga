@@ -85,6 +85,7 @@ class CursoController extends Controller
         }
 
         $a = collect($a);
+        $a = $a->sortBy('NombreCompleto');
         $a->map(function ($alumno) {
             $alumno->est = utf8_encode($alumno->est);
             $alumno->estado = $alumno->estado == 1 ? true : false;
