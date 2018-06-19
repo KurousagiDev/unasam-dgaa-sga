@@ -66,7 +66,7 @@
                                         <a href="#" class="box-inline">
                                             <img alt="Foto de perfil" class="img-md img-circle"
                                                  src="/res/fotos/{{$resultado->alumno}}.jpg"
-                                                 onerror="{{'this.src="'.asset("images/av".(!$resultado->Varon?'6':'1').".png".'"')}}"></a>
+                                                 onerror="{{'this.src="'.asset("images/av".(!$resultado->Varon==1?'6':'1').".png".'"')}}"></a>
                                     </div>
                                     <div class="media-body pad-top">
                                         <a href="#" class="box-inline">
