@@ -79,9 +79,9 @@ class CursoController extends Controller
 
 
         if ($tipo_hora === 'P') {
-            $a = DB::connection('sqlsrv')->select("select aa.id, aa.Alumno cod, a.NombreCompleto est, aa.estado, cp.Trabajador from CursoProgramadoGrupo cp inner join asistencia.cronogramas c on cp.CursoProgramadoGrupo=c.CursoProgramadoGrupo inner join asistencia.clases cl on c.id=cl.cronograma_id inner join asistencia.asistencias aa on aa.clase_id=cl.id inner join Alumno a on aa.alumno=a.Alumno where cl.id = ?", [$curso_programado]);
+            $a = DB::connection('sqlsrv')->select("select aa.id, aa.Alumno cod, a.NombreCompleto est, aa.estado, cp.Trabajador from CursoProgramadoGrupo cp inner join asistencia.cronogramas c on cp.CursoProgramadoGrupo=c.CursoProgramadoGrupo inner join asistencia.clases cl on c.id=cl.cronograma_id inner join asistencia.asistencias aa on aa.clase_id=cl.id inner join Alumno a on aa.alumno=a.Alumno where cl.id = ? ORDER BY a.NombreCompleto", [$curso_programado]);
         } else {
-            $a = DB::connection('sqlsrv')->select("select aa.id, aa.Alumno cod, a.NombreCompleto est, aa.estado, cp.Trabajador from CursoProgramado cp inner join asistencia.cronogramas c on cp.CursoProgramado=c.CursoProgramado inner join asistencia.clases cl on c.id=cl.cronograma_id inner join asistencia.asistencias aa on aa.clase_id=cl.id inner join Alumno a on aa.alumno=a.Alumno where cl.id = ?", [$curso_programado]);
+            $a = DB::connection('sqlsrv')->select("select aa.id, aa.Alumno cod, a.NombreCompleto est, aa.estado, cp.Trabajador from CursoProgramado cp inner join asistencia.cronogramas c on cp.CursoProgramado=c.CursoProgramado inner join asistencia.clases cl on c.id=cl.cronograma_id inner join asistencia.asistencias aa on aa.clase_id=cl.id inner join Alumno a on aa.alumno=a.Alumno where cl.id = ? ORDER BY a.NombreCompleto", [$curso_programado]);
         }
 
         $a = collect($a);
