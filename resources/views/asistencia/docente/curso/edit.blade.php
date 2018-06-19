@@ -1,0 +1,359 @@
+@extends('layout.principal')
+
+@section('content')
+    <div class="row" id="app">
+        <input type="hidden" id="ruta_datos"
+               value="{{route('asistencia.trabajador.clase.show', [$trabajador->Trabajador, $clase->id])}}">
+        <div class="col-md-8">
+            <div class="panel panel-bordered-primary" id="panel" data-target="#panel">
+                <div class="panel-heading">
+                    <h3 class="panel-title">Registrar Tema de Sesión de Clases</h3>
+                </div>
+                <div class="panel-body" id="panel_tema" data-target="#panel_tema">
+                    <div class="row">
+                        <div class="col-md-9">
+                            <div class="form-group">
+                                <label for="tema" class="control-label">Tema</label>
+                                <input type="text" class="form-control" id="tema" name="tema" v-model="clase.tema">
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="form-group" v-if="clase.tema">
+                                <label class="control-label">&nbsp;</label><br>
+                                <button class="btn btn-primary" @click="registrarTema" v-if="clase.tema.length > 0">
+                                    Guardar
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="panel-heading">
+                    <div class="panel-control">
+                        <div class="input-group-wrap">
+                            <div class="input-group">
+                                <input type="text" v-model="busqueda" class="form-control" placeholder="Buscar">
+                            </div>
+                        </div>
+                    </div>
+                    <h3 class="panel-title">Alumnos</h3>
+                </div>
+                <div class="panel-body">
+                    <div class="row table-responsive" v-if="alumnos.length > 0">
+                        <div class="col-md-12">
+                            <table class="table table-condensed table-bordered" style="font-size: 11px">
+                                <thead>
+                                <tr>
+                                    <th>N°</th>
+                                    <th>CODIGO</th>
+                                    <th>ESTUDIANTE</th>
+                                    <th>ASISTIÓ</th>
+                                </tr>
+                                </thead>
+                                <tbody>
+                                <tr v-for="(index, a) in alumnos | filterBy busqueda in 'alumno' 'NombreCompleto'">
+                                    <td class="text-center">@{{ index + 1 }}</td>
+                                    <td class="text-bold">@{{a.alumno}}</td>
+                                    <td>@{{a.NombreCompleto}}</td>
+                                    <td class="text-center" v-if="!a.cargando">
+                                        <button data-original-title="Asistió" data-toggle="tooltip"
+                                                class="add-tooltip btn btn-info btn-icon btn-sm"
+                                                v-on:click="cambiarAsistencia(a)"
+                                                v-if="a.estado">
+                                            <i class="pli-checked-user icon-lg"></i></button>
+                                        <button data-original-title="No Asistió" data-toggle="tooltip"
+                                                class="add-tooltip btn btn-danger btn-icon btn-sm"
+                                                v-on:click="cambiarAsistencia(a)"
+                                                v-else>
+                                            <i class="pli-remove-user icon-lg"></i></button>
+                                    </td>
+                                    <td v-else style="height: 38px">
+                                        <div class="cssload-loader">Cargando</div>
+                                    </td>
+                                </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="col-md-12" v-else>
+                        <div class="alert alert-primary media fade in">
+                            <button class="close"><i class="pci-cross pci-circle"></i></button>
+                            <strong>No se encontraron alumnos</strong>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="panel panel-bordered-primary">
+                <div class="panel-heading">
+                    <h3 class="panel-title">Validación</h3>
+                </div>
+                <div class="panel-body">
+                    <div class="row">
+                        <div class="form-group">
+                            <label for="delegado">Delegado</label>
+                            <select name="delegado" id="delegado" v-model="delegado" class="form-control">
+                                <option :value="alumno.alumno"
+                                        v-for="alumno in alumnos">@{{ alumno.NombreCompleto }}</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <button class="btn btn-primary" @click="validar">Validar</button>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+        <div class="modal fade" id="modal_1" role="dialog" tabindex="-1">
+            <div class="modal-dialog" style="z-index: 10000 !important;">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        Validación de registro de asistencia
+                    </div>
+                    <div class="modal-body">
+                        <div class="row">
+                            <div class="col-md-12">
+                                <div class="form-group">
+                                    <label for="password" class="control-label">Password</label>
+                                    <input type="password" class="form-control" id="password" name="password"
+                                           v-model="password">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <div class="row">
+                            <div class="col-md-12 text-center">
+                                <button type="submit" class="btn btn-bordered-primary btn-rounded btn-hover-primary" @click="validado">
+                                    Validar
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+@endsection
+@section('css')
+    <style>
+        td {
+            vertical-align: middle !important;
+        }
+
+        .cssload-loader {
+            width: 150px;
+            height: 30px;
+            line-height: 30px;
+            text-align: center;
+            position: absolute;
+            left: 65%;
+            transform: translate(-50%, -50%);
+            -o-transform: translate(-50%, -50%);
+            -ms-transform: translate(-50%, -50%);
+            -webkit-transform: translate(-50%, -50%);
+            -moz-transform: translate(-50%, -50%);
+            font-family: helvetica, arial, sans-serif;
+            text-transform: uppercase;
+            font-weight: 900;
+            font-size: 11px;
+            color: rgba(0, 0, 0, 0.75);
+            letter-spacing: 0.2em;
+        }
+
+        .cssload-loader::before, .cssload-loader::after {
+            content: "";
+            display: block;
+            width: 9px;
+            height: 9px;
+            background: rgb(8, 165, 204);
+            position: absolute;
+            animation: cssload-load 0.81s infinite alternate ease-in-out;
+            -o-animation: cssload-load 0.81s infinite alternate ease-in-out;
+            -ms-animation: cssload-load 0.81s infinite alternate ease-in-out;
+            -webkit-animation: cssload-load 0.81s infinite alternate ease-in-out;
+            -moz-animation: cssload-load 0.81s infinite alternate ease-in-out;
+        }
+
+        .cssload-loader::before {
+            top: 0;
+        }
+
+        .cssload-loader::after {
+            bottom: 0;
+        }
+
+        @keyframes cssload-load {
+            0% {
+                left: 0;
+                height: 18px;
+                width: 9px;
+            }
+            50% {
+                height: 5px;
+                width: 24px;
+            }
+            100% {
+                left: 141px;
+                height: 18px;
+                width: 9px;
+            }
+        }
+
+        @-o-keyframes cssload-load {
+            0% {
+                left: 0;
+                height: 18px;
+                width: 9px;
+            }
+            50% {
+                height: 5px;
+                width: 24px;
+            }
+            100% {
+                left: 141px;
+                height: 18px;
+                width: 9px;
+            }
+        }
+
+        @-ms-keyframes cssload-load {
+
+        0
+        %
+        {
+            left: 0
+        ;
+            height: 18px
+        ;
+            width: 9px
+        ;
+        }
+        50
+        %
+        {
+            height: 5px
+        ;
+            width: 24px
+        ;
+        }
+        100
+        %
+        {
+            left: 141px
+        ;
+            height: 18px
+        ;
+            width: 9px
+        ;
+        }
+        }
+
+        @-webkit-keyframes cssload-load {
+            0% {
+                left: 0;
+                height: 18px;
+                width: 9px;
+            }
+            50% {
+                height: 5px;
+                width: 24px;
+            }
+            100% {
+                left: 141px;
+                height: 18px;
+                width: 9px;
+            }
+        }
+
+        @-moz-keyframes cssload-load {
+            0% {
+                left: 0;
+                height: 18px;
+                width: 9px;
+            }
+            50% {
+                height: 5px;
+                width: 24px;
+            }
+            100% {
+                left: 141px;
+                height: 18px;
+                width: 9px;
+            }
+        }
+    </style>
+@endsection
+@section('js')
+    <script>
+        new Vue({
+            el: "#app",
+            data: {
+                alumnos: [],
+                clase: {tema: '', id: 0},
+                busqueda: ''
+            },
+            ready: function () {
+                $("#panel").niftyOverlay();
+                $("#panel_tema").niftyOverlay();
+                this.listarAlumnos();
+            },
+            methods: {
+                registrarTema: function () {
+                    var ruta = $("#ruta_datos").val();
+                    $("#panel_tema").niftyOverlay('show');
+                    this.$http.patch(ruta, {
+                        tema: this.clase.tema
+                    }).then(function (response) {
+                        this.clase.tema = response.data;
+                        $("#panel_tema").niftyOverlay('hide');
+                        this.notify('success', 'Completado', '');
+                    }).catch(function (response) {
+                        this.notify('danger', 'No se guardó', '');
+
+                        $("#panel_tema").niftyOverlay('hide');
+                    });
+                },
+                listarAlumnos: function () {
+                    var ruta = $("#ruta_datos").val();
+                    $("#panel").niftyOverlay('show');
+                    this.$http.get(ruta).then(function (response) {
+                        this.alumnos = response.data.alumnos;
+                        this.clase.tema = response.data.clase.tema;
+                        this.clase.id = response.data.clase.id;
+                        this.clase.TipoHora = response.data.clase.TipoHora;
+                        $("#panel").niftyOverlay('hide');
+                        setTimeout(function () {
+                            $('[data-toggle="tooltip"]').tooltip();
+                        }, 10);
+                    }).catch(function (response) {
+                        $("#panel").niftyOverlay('hide');
+                        setTimeout(function () {
+                            $('[data-toggle="tooltip"]').tooltip();
+                        }, 10);
+                    })
+                },
+                cambiarAsistencia: function (a) {
+                    a.cargando = true;
+                    this.$http.put('/asistencia/asistencia/' + a.asistencia_id, {
+                        estado: !a.estado
+                    }).then(function (data) {
+                        a.estado = !a.estado;
+                        a.cargando = false;
+                    }).catch(function (data) {
+                        a.cargando = false;
+                    });
+                },
+                validar(){
+                    $("#modal_1").modal('show');
+                },
+                validado(){
+                    swal('Completado','Este registro de asistencia de estudiantes fue validada','success');
+                    $("#modal_1").modal('hide');
+                }
+            }
+        })
+    </script>
+@endsection

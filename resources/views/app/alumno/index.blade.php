@@ -3,9 +3,10 @@
 
 {{--Cabecera--}}
 @section('title')
-    <h1 class="page-header">Búsqueda de alumnos</h1>
+    <h1 class="page-header text-overflow">Búsqueda de alumnos</h1>
 @endsection
 @section('breadcrumb')
+
     <div class="row pad-ver mar-btm bg-trans-dark">
         <form action="{{route('alumno.index')}}" method="get">
             <div class='input-group mar-btm col-xs-12 col-sm-10 col-sm-offset-1 pad-hor'>
@@ -17,7 +18,7 @@
                 <input type="text" name="q" class="form-control input-lg" placeholder="Buscar..." minlength="4"
                        value="{{$criterio}}">
             <span class="input-group-btn">
-			<button type="submit" class="btn btn-primary btn-lg btn-labeled fa fa-search" type="button">Buscar</button>
+			<button type="submit" class="btn btn-default btn-lg btn-labeled fa fa-search" type="button">Buscar</button>
 			</span>
             </div>
         </form>
@@ -28,71 +29,79 @@
 @section('content')
     @include('errors.common')
     @if (!empty($criterio))
-        <div class="row">
-            <div class="pad-btm mar-btm text-center">
-                <h2 class="text-thin mar-no">
-                    {{$resultados->count()}} resultados encontrados para: <i class="text-primary">"{{$criterio}}"</i>
-                </h2>
+        @foreach($resultados->chunk(4) as $chunk)
+            <div class="row">
+                @foreach($chunk as $resultado)
+                    <div class="col-sm-4 col-md-3">
 
-                <p>Tiempo de respuesta ({{$time}} segundos)</p>
-            </div>
-        </div>
-        <div class="row">
-            <div class="col-md-12">
-                <div class="panel panel-bordered-primary">
-                    <div class="panel-heading">
-                        <h3 class="panel-title">Alumnos
-                        </h3>
+
+                        <!-- Contact Widget -->
+                        <!---------------------------------->
+                        <div class="panel pos-rel">
+                            <div class="widget-control text-right">
+                                <a href="#" class="add-tooltip btn btn-trans" data-original-title="Activo"><span
+                                            class="{{$resultado->Activo?'favorite-color':''}}"><i class="psi-star icon-lg"></i></span></a>
+
+                                <div class="btn-group dropdown">
+                                    <a href="#" class="dropdown-toggle btn btn-trans" data-toggle="dropdown"
+                                       aria-expanded="false"><i class="psi-dot-vertical icon-lg"></i></a>
+                                    <ul class="dropdown-menu dropdown-menu-right" style="">
+                                        <li><a href="#"><i class="icon-lg icon-fw psi-pen-5"></i> Editar</a></li>
+                                        <li><a href="#"><i class="icon-lg icon-fw pli-recycling"></i>
+                                                Desactivar/Activar</a>
+                                        </li>
+                                        <li class="divider"></li>
+                                        <li><a href="#"><i class="icon-lg icon-fw pli-mail"></i> Notificar</a>
+                                        </li>
+                                        <li><a href="#"><i class="icon-lg icon-fw pli-calendar-4"></i> Ver detalles</a>
+                                        </li>
+                                        <li><a href="#"><i class="icon-lg icon-fw pli-lock-user"></i> Situación</a>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="pad-all">
+                                <div class="media pad-ver">
+                                    <div class="media-left">
+                                        <a href="#" class="box-inline">
+                                            <img alt="Foto de perfil" class="img-md img-circle"
+                                                 src="/res/fotos/{{$resultado->alumno}}.jpg"
+                                                 onerror="{{'this.src="'.asset("images/av".(!$resultado->Varon?'6':'1').".png".'"')}}"></a>
+                                    </div>
+                                    <div class="media-body pad-top">
+                                        <a href="#" class="box-inline">
+                                            <span class="text-lg text-semibold text-main">{{$resultado->NombreCompleto}}</span>
+
+                                            <p class="text-sm">{{$resultado->alumno}}</p>
+                                        </a>
+                                    </div>
+                                </div>
+                                <p class="pad-btm bord-bt text-sm">{{$resultado->escuela->nombre}}</p>
+
+                                <div class="text-center pad-to">
+                                    <div class="btn-group">
+                                        <a href="#" class="btn btn-sm btn-default"><i
+                                                    class="pli-consulting icon-lg icon-fw"></i> Matrícula</a>
+                                        <a href="#" class="btn btn-sm btn-default"><i
+                                                    class="pli-mail icon-lg icon-fw"></i>
+                                            Reportes</a>
+                                        <a href="#" class="btn btn-sm btn-default"><i
+                                                    class="pli-pen-5 icon-lg icon-fw"></i>
+                                            Otros</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
                     </div>
-                    <div class="panel-body">
-                        <table id="busqueda" class="table table-bordered dataTable table-hover"
-                               width="100%">
-                            <thead>
-                            <tr>
-                                <th>Código</th>
-                                <th>Dni</th>
-                                <th>Alumno</th>
-                                <th>Escuela</th>
-                                <th>Activo</th>
-                                <th>Acción</th>
-                            </tr>
-                            </thead>
-                            <tbody>
-                            @foreach($resultados as $resultado)
-                                {{--@can ('manage', $resultado)--}}
-                                <tr>
-                                    <td>{{$resultado->alumno}}</td>
-                                    <td>{{$resultado->Dni}}</td>
-                                    <td>{{$resultado->NombreCompleto}}</td>
-                                    <td>{{$resultado->escuela->nombre}}</td>
-                                    <td>{{$resultado->Activo?'Sí':'No'}}</td>
-                                    <td class="text-center">
-                                        <div class="btn-group">
-                                            @unless(user()->esPersonalBienestar() || user()->esConsultas())
-                                                <a href="{{route('alumno.matricula.create', [$resultado->alumno])}}"
-                                                   class="btn btn-xs btn-success">Matrícula</a>
-                                            @endunless
-                                            <a href="{{route('alumno.reportes', [$resultado->alumno])}}"
-                                               class="btn btn-xs btn-mint">Reportes</a>
-                                        </div>
-                                    </td>
-                                </tr>
-                                {{--@endcan--}}
-                            @endforeach
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
+                @endforeach
             </div>
-        </div>
+        @endforeach
     @endif
 @endsection
 {{--Custom Imports--}}
 @section('css')
-    <link href='{{elixir('css/plugins/datatables.css')}}' rel="stylesheet">
 @endsection
 @section('js')
-    <script src='{{elixir('js/plugins/datatables.js')}}'></script>
     <script>
         @if(Session::has('message'))
             $.niftyNoty({

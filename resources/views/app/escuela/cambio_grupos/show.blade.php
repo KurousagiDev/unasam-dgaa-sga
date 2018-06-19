@@ -201,35 +201,20 @@
         }
 
         @-ms-keyframes cssload-load {
-
-        0
-        %
-        {
-            left: 0
-        ;
-            height: 18px
-        ;
-            width: 9px
-        ;
-        }
-        50
-        %
-        {
-            height: 5px
-        ;
-            width: 24px
-        ;
-        }
-        100
-        %
-        {
-            left: 141px
-        ;
-            height: 18px
-        ;
-            width: 9px
-        ;
-        }
+            0%  {
+                left: 0;
+                height: 18px;
+                width: 9px ;
+             }
+            50%  {
+                height: 5px  ;
+                width: 24px  ;
+            }
+            100%  {
+                left: 141px;
+                height: 18px;
+                width: 9px;
+            }
         }
 
         @-webkit-keyframes cssload-load {

@@ -147,10 +147,10 @@
 
                             <div class="btn-group btn-group">
                                 <button type="button" class="btn btn-default">
-                                    <i class="demo-psi-arrow-left"></i>
+                                    <i class="psi-arrow-left"></i>
                                 </button>
                                 <button type="button" class="btn btn-default">
-                                    <i class="demo-psi-arrow-right"></i>
+                                    <i class="psi-arrow-right"></i>
                                 </button>
                             </div>
                         </div>
