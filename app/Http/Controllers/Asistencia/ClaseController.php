@@ -57,7 +57,7 @@ class ClaseController extends Controller
 
         $alumnos = $clase->alumnos()->select('alumnos.id', 'alumnos.alumno', 'alumnos.NombreCompleto', 'alumnos.Escuela', 'asistencias.estado', 'asistencias.id as asistencia_id')->orderBy('alumnos.NombreCompleto')->get();
         $alumnos->map(function ($alumno) {
-            $alumno->NombreCompleto = utf8_encode($alumno->NombreCompleto);
+            //$alumno->NombreCompleto = utf8_encode($alumno->NombreCompleto);
             $alumno->estado = $alumno->estado == 1;
             $alumno->cargando = false;
             return $alumno;
