@@ -48,6 +48,15 @@
             border-color: #1f897f !important;
             color: #1d8177;
         }
+
+        .modal-dialog{
+            z-index: 10000 !important;
+            display: inline-block;
+            vertical-align: middle;
+            text-align: left;
+            margin-top: -1%;
+            min-width: 90%;
+        }
     </style>
 </head>
 <body class="nifty-ready">
