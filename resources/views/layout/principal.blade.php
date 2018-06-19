@@ -55,7 +55,6 @@
             vertical-align: middle;
             text-align: left;
             margin-top: -1%;
-            min-width: 90%;
         }
     </style>
 </head>
