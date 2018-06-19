@@ -100,7 +100,7 @@
     <script src="{{elixir('js/ficha_admin.js')}}"></script>
     <script>
         $(document).ready(function () {
-            $.niftyNav('collapse');
+
             $("#fichas_table").dataTable({});
         });
 

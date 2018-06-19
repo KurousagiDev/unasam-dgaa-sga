@@ -249,6 +249,6 @@
     <script>
         <?php include(public_path() . '/js/nota.js');?>
 
-$.niftyNav('collapse');
+
     </script>
 @endsection

@@ -264,7 +264,7 @@
                 criterio_orden: 'Nombre'
             },
             ready: function () {
-                $.niftyNav('collapse');
+
                 swal({
                     title: "Cargando",
                     text: "Por favor espere mientras los datos son cargados...",

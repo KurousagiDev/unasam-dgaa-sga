@@ -139,7 +139,7 @@
                 $('#variables').remove();
                 $('#notas').remove();
                 $('#submitButton').niftyOverlay();
-                $.niftyNav('collapse');
+
 
             },
             methods: {

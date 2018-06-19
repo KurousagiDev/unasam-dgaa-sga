@@ -43,7 +43,7 @@ new Vue({
     el: '#ficha',
     components: {familiares, saludfamiliar, ingresofamiliar},
     ready: function () {
-        $.niftyNav('collapse');
+
         this.datepicker('#fecha_ingreso_comedor');
         this.datepicker('#fecha_ingreso_universidad');
         this.datepicker('#fecha_nacimiento');

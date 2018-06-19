@@ -3,7 +3,7 @@ import fichas from '../components/ficha/ficha_row.vue';
 new Vue({
     el: '#ficha_index',
     ready: function () {
-        $.niftyNav('collapse');
+        
         var self = this;
         this.fetchSemestres(function () {
             self.fetchFichas(self.semestre_activo, function () {

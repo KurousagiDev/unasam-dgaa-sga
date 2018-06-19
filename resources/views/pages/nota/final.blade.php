@@ -83,7 +83,7 @@
 @endsection
 @section('js')
     <script>
-        $.niftyNav('collapse');
+
 
         new Vue({
             el: '#app',

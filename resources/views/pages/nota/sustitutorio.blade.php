@@ -174,7 +174,7 @@
     <script src="{{asset('js/plugins/bootbox.js')}}"></script>
     <script src="{{asset('js/plugins/lodash.js')}}"></script>
     <script>
-        $.niftyNav('collapse');
+
 
         new Vue({
             el: '#app',

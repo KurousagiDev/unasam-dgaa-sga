@@ -144,7 +144,7 @@
 
     <script>
         $(document).ready(function () {
-            $.niftyNav('collapse');
+
 
         });
     </script>

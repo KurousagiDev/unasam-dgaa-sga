@@ -165,7 +165,7 @@
 @section('js')
     <script src="{{asset('js/plugins/jquery.fancybox.js')}}"></script>
     <script>
-        $.niftyNav('collapse');
+
         new Vue({
             el: "#app",
             data: {

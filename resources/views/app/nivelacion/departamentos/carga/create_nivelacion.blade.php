@@ -381,7 +381,7 @@
                 seccion: {}
             },
             ready: function () {
-                $.niftyNav('collapse');
+
                 swal({
                     title: "Cargando",
                     text: "Por favor espere mientras los datos son cargados...",

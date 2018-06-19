@@ -296,7 +296,7 @@
                 }
             },
             ready: function () {
-                $.niftyNav('collapse');
+
                 $("#panel_carga").niftyOverlay();
                 $("#modal_agregar_seccion").niftyOverlay();
                 $("#modal_modificar_seccion").niftyOverlay();
