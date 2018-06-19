@@ -55,7 +55,7 @@ class ClaseController extends Controller
     {
         DB::connection('sqlsrv')->insert("exec asistencia.registro_asistencia ?,?,?", [$trabajador->Trabajador, $clase->TipoHora, $clase->id]);
 
-        $alumnos = $clase->alumnos()->select('alumnos.id', 'alumnos.alumno', 'alumnos.NombreCompleto', 'alumnos.Escuela', 'asistencias.estado', 'asistencias.id as asistencia_id')->get();
+        $alumnos = $clase->alumnos()->select('alumnos.id', 'alumnos.alumno', 'alumnos.NombreCompleto', 'alumnos.Escuela', 'asistencias.estado', 'asistencias.id as asistencia_id')->orderBy('alumnos.NombreCompleto')->get();
         $alumnos->map(function ($alumno) {
             $alumno->NombreCompleto = utf8_encode($alumno->NombreCompleto);
             $alumno->estado = $alumno->estado == 1;
