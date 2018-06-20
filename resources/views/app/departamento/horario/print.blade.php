@@ -100,7 +100,7 @@
                 @foreach ($docente->horarios as $cuerpo)
                     <tr style="height:20px">
                         <td width="12.5%" class="text-center"
-                            style="background: {{substr($cuerpo->horario,0,7)}}">{{$cuerpo->horario}}</td>
+                            style="font-size:11px; background: {{substr($cuerpo->horario,0,7)}}">{{$cuerpo->horario}}</td>
                         <td width="12.5%" class="text-center"
                             style="background: {{substr($cuerpo->lunes,0,7)}}">{{substr($cuerpo->lunes,7) }}</td>
                         <td width="12.5%" class="text-center"
