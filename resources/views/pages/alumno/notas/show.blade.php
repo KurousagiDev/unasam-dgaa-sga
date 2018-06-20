@@ -76,9 +76,15 @@
                                         <td class="text-bold">{{$variable->variable}}</td>
                                         <td class="text-bold">{{$variable->descripcion}}</td>
                                         <td class="text-bold text-right">{{$variable->peso}}</td>
-                                        <td class="text-bold text-right">
-                                            {{round($variable->valor_total/$variable->peso,2)>20?'--':round($variable->valor_total/$variable->peso,2)}}
-                                        </td>
+                                        @if($variable->peso!=0)
+                                            <td class="text-bold text-right">
+                                                {{round($variable->valor_total/$variable->peso,2)>20?'--':round($variable->valor_total/$variable->peso,2)}}
+                                            </td>
+                                        @else
+                                            <td>
+                                                El peso es 0
+                                            </td>
+                                        @endif
                                     </tr>
                                     @foreach($variable->detalles as $key2=>$detalle)
                                         <tr>
@@ -86,7 +92,11 @@
                                             <td class="pad-lft">{{$detalle->variable}}</td>
                                             <td class="pad-lft">{{$detalle->descripcion}}</td>
                                             <td class="pad-rgt text-right">{{$detalle->peso}}</td>
-                                            <td class="pad-rgt text-right">{{round($detalle->valor_total/$detalle->peso,2)>20?'--':round($detalle->valor_total/$detalle->peso,2)}}</td>
+                                            @if($detalle->peso!=0)
+                                                <td class="pad-rgt text-right">{{round($detalle->valor_total/$detalle->peso,2)>20?'--':round($detalle->valor_total/$detalle->peso,2)}}</td>
+                                            @else
+                                                <td>El peso es 0</td>
+                                            @endif
                                         </tr>
                                     @endforeach
                                 @endforeach
