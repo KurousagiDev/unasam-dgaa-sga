@@ -51,14 +51,14 @@
                                     <td class="text-center">{{round($curso->promedio,2)}}</td>
                                     <td class="text-center">{{$curso->descripcion}}</td>
                                     <td class="text-center">
-                                        <form action="" method="POST" style="display: inline">
+                                        <form action="{{route('trabajador.encuesta.show', $trabajador->Trabajador)}}" method="POST" style="display: inline">
                                             {{csrf_field()}}
 
                                             <button type="submit" class="btn btn-mint btn-xs"
                                                     value="{{json_encode($curso)}}" name="curso">Ver detalles
                                             </button>
                                         </form>
-                                        <form action="" method="POST" style="display: inline" target="_blank">
+                                        <form action="{{route('trabajador.encuesta.show', $trabajador->Trabajador)}}" method="POST" style="display: inline" target="_blank">
                                             {{csrf_field()}}
 
                                             <input type="hidden" name="pdf" value="true">
