@@ -70,6 +70,7 @@ class EncuestaController extends Controller
                 'message' => 'No se pueden hacer cambios'
             ], 403);
         }
+        /*
         $respuestas = array_map(function ($respuesta) use ($rendimiento, $alumno) {
             $respuesta['Sede'] = $rendimiento->Sede;
             $respuesta['Escuela'] = $rendimiento->Escuela;
@@ -87,7 +88,7 @@ class EncuestaController extends Controller
         }, $respuestas);
 
         DB::connection('sqlsrv')->table('Respuesta')->insert($respuestas);
-
+*/
         $rendimiento->Encuesta = true;
         $rendimiento->update();
 
