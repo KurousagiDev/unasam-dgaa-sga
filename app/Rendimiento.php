@@ -124,6 +124,7 @@ class Rendimiento extends Model
     public function scopeConAmnistia($query)
     {
         return $query->where('Semestre', '>=', '2015-1')
+            ->where('Semestre', '!=', '2018-0')
             ->where('Semestre', '!=', '2017-0');
     }
 }

@@ -8,36 +8,38 @@
 {{--Content--}}
 @section('content')
     <div class="row" id="app">
-        <div class="col-md-3">
-            <div class="panel">
-                <div class="panel-heading">
-                    <h3 class="panel-title">Filtros</h3>
-                </div>
-                <div class="panel-body">
-                    <div class="row">
-                        <div class="col-md-12">
-                            <h4>Grupos</h4>
+        @if($tipo == 0)
+            <div class="col-md-3">
+                <div class="panel">
+                    <div class="panel-heading">
+                        <h3 class="panel-title">Filtros</h3>
+                    </div>
+                    <div class="panel-body">
+                        <div class="row">
+                            <div class="col-md-12">
+                                <h4>Grupos</h4>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="form-group" v-for="grupo in secciones">
+                                <label class="form-radio form-icon btn btn-labeled form-text"
+                                       :class="{'btn-active-mint':seccion==0,'btn-active-danger':seccion>0,'active':seccion==grupo}"
+                                >
+                                    <input type="radio" v-model="seccion" name="seccion"
+                                           :value="grupo">
+                                    @{{ grupo==0?'Teoría':('Practica - ' + grupo) }}
+                                </label>
+                            </div>
+                        </div>
+                        <hr>
+                        <div class="row">
+                            <div class="form-group" id="table_buttons_container"></div>
                         </div>
                     </div>
-                    <div class="row">
-                        <div class="form-group" v-for="grupo in secciones">
-                            <label class="form-radio form-icon btn btn-labeled form-text"
-                                   :class="{'btn-active-mint':seccion==0,'btn-active-danger':seccion>0,'active':seccion==grupo}"
-                                   >
-                                <input type="radio" v-model="seccion" name="seccion"
-                                       :value="grupo">
-                                @{{ grupo==0?'Teoría':('Practica - ' + grupo) }}
-                            </label>
-                        </div>
-                    </div>
-                    <hr>
-                    <div class="row">
-                        <div class="form-group" id="table_buttons_container"></div>
-                    </div>
                 </div>
-            </div>
 
-        </div>
+            </div>
+        @endif
         <div class="col-md-9">
             <div class="panel panel-bordered-primary">
                 <div class="panel-heading">
@@ -48,10 +50,10 @@
                             <i class="fa fa-rotate-right fa-fw"></i> Recargar
                         </button>
                         <a class="btn btn-primary btn-labeled fa fa-print" target="_blank"
-                           :href="'/trabajador/{{$curso->Trabajador}}/alumnos/'+{{$curso->CursoProgramado}}+'?tipo=T&pdf=true'">Imprimir</a>
+                           :href="'/trabajador/{{$curso->Trabajador}}/alumnos/'+{{$curso->CursoProgramado}}+'?tipo={{$tipo==0?'T':'P'}}&pdf=true'">Imprimir</a>
                     </div>
                     <h3 class="panel-title">{{$curso->datoscurso->Nombre}}</h3>
-                </div>/
+                </div>
                 <div class="panel-body" id="panel_alumnos">
                     <div class="row">
                         <div class="col-md-6">
@@ -165,7 +167,8 @@
                 getSeleccionado: function (alumno) {
                     if (this.solo_seccion) {
                         return true;
-                    };
+                    }
+                    ;
                     return alumno.grupo == this.seccion;
                 }
             },
