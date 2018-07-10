@@ -12,4 +12,9 @@ class ActividadSemestral extends Model
     protected $fillable = [
         'trabajador_id', 'semestre', 'contenido'
     ];
+
+    public function trabajador()
+    {
+        return $this->belongsTo(Trabajador::class, 'trabajador_id', 'Trabajador');
+    }
 }

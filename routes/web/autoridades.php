@@ -128,7 +128,9 @@ Route::group(['middleware' => ['web', 'permisos']], function () {
     Route::post('download/silabo', 'SilaboController@export')->name('silabo.export');
     Route::get('download/{semestre}/foto', 'FotoController@download')->name('alumno.foto.export');
 
+
 });
+Route::get('actividad_semestral/{semestre}', 'ActividadSemestralController@showAll');
 
 /**
  * Jefes de laboratorio
