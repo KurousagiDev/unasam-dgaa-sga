@@ -138,13 +138,13 @@
                                 60% de la carga académica total
                             </td>
                             <td colspan="4"></td>
-                            <td class="text-center">{{$actividad_semestre->horas->horas_preparacion}}
+                            <td class="text-center">{{$actividad_semestre->horas?$actividad_semestre->horas->horas_preparacion:'--'}}
                             </td>
                         </tr>
                         <tr>
                             <td colspan="4"><b>3. Tutoría y consejería estudiantil</b><br>(02 horas/curso)</td>
                             <td colspan="4"></td>
-                            <td class="text-center">{{$actividad_semestre->horas->horas_tutoria}}
+                            <td class="text-center">{{$actividad_semestre->horas?$actividad_semestre->horas->horas_tutoria:'--'}}
                             </td>
                         </tr>
                         <tr>
