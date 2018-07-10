@@ -6,7 +6,7 @@
 {{--Content--}}
 @section('content')
     @foreach($actividades_semestre as $actividad_semestre)
-    <div class="col-xs-12" id="app">
+    <div class="col-xs-12" id="app" style="page-break-inside: avoid !important;">
         <div class="row">
             <div class="col-xs-12">
                 <img src="{{ public_path() .'/images/logo_frase_md.png'}}"
@@ -58,7 +58,7 @@
                     <td>{{utf8_encode($actividad_semestre->trabajador->condicion->Descripcion)}}</td>
                     <td>{{utf8_encode($actividad_semestre->trabajador->categoria->Descripcion)}}</td>
                     <td>{{utf8_encode($actividad_semestre->trabajador->dedicacion->Descripcion)}}</td>
-                    <td>{{utf8_encode($actividad_semestre->actividad_semestre->trabajador->departamento->nombre)}}</td>
+                    <td>{{utf8_encode($actividad_semestre->trabajador)}}</td>
                 </tr>
                 </tbody>
                 <tbody>
