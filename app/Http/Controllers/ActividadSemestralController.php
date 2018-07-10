@@ -145,7 +145,6 @@ GROUP BY trabajador_id LIMIT 2'));
             $actividad_semestre->cursos =  $cursos;
             $actividad_semestre->cargas =  $cargas;
 
-
             $actividad_semestre->horas_sum = 0;
             foreach ($actividad_semestre->horas as $hora) {
                 $actividad_semestre->horas_sum = $actividad_semestre->horas_sum + $hora;
