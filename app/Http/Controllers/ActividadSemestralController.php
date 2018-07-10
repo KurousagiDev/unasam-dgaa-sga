@@ -122,7 +122,7 @@ WHERE deleted_at IS NULL
 GROUP BY trabajador_id LIMIT 2'));
         $actividades_semestre = ActividadSemestral::whereIn('id', $actividades->pluck('id'))->get();
 
-        foreach($actividades_semestre as $actividad_semestre){
+        foreach($actividades_semestre as $key=>$actividad_semestre){
             $actividad_semestre->cursos = collect(DB::connection('sqlsrv')->select('kw_docente_carga ?,?,?,?,?,?', array('01', $actividad_semestre->trabajador->DepartamentoAcademico,
                 config('settings')->semestre, 'C', $actividad_semestre->trabajador->Trabajador, 'N')));
             //dd($cursos);
@@ -135,8 +135,8 @@ GROUP BY trabajador_id LIMIT 2'));
             });
 
             $actividad_semestre->cargas = $actividad_semestre->cargas->pluck('datoscurso');
-            $actividad_semestre = collect(json_decode($actividad_semestre->contenido));
-            $actividad_semestre = $actividad_semestre['actividad'];
+            $actividades_semestre[$key] = collect(json_decode($actividad_semestre->contenido));
+            $actividades_semestre[$key] = $actividad_semestre['actividad'];
 
 
             $actividad_semestre->horas_sum = 0;
