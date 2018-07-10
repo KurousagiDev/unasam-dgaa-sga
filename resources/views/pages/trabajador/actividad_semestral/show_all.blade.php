@@ -114,7 +114,7 @@
                         <td>{{$curso->horaspractica}}</td>
                         <td>{{$curso->horasteoria + $curso->horaspractica}}</td>
                         @if($key==0)
-                            <td rowspan="{{count($cursos)}}" class="text-center text-bold">
+                            <td rowspan="{{count($actividad_semestre->cursos)}}" class="text-center text-bold">
                                 TOTAL HORAS SEMANAL
                             </td>
                         @endif
@@ -140,7 +140,7 @@
                     <td colspan="4"></td>
                     <td class="text-center">{{$actividad_semestre->horas->horas_preparacion}}
                         <input type="hidden" v-model="actividad.horas.horas_preparacion"
-                               value="{{round(($cursos->sum('horasteoria') + $cursos->sum('horaspractica'))*0.6,0)}}">
+                               value="{{round(($actividad_semestre->cursos->sum('horasteoria') + $actividad_semestre->cursos->sum('horaspractica'))*0.6,0)}}">
                     </td>
 
                 </tr>
@@ -149,7 +149,7 @@
                     <td colspan="4"></td>
                     <td class="text-center">{{$actividad_semestre->horas->horas_tutoria}}
                         <input type="hidden" v-model="actividad.horas.horas_tutoria"
-                               value="{{count($cargas) * 2}}">
+                               value="{{count($actividad_semestre->cargas) * 2}}">
                     </td>
                 </tr>
                 <tr>
