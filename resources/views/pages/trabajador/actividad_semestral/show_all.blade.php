@@ -58,7 +58,7 @@
                     <td>{{utf8_encode($actividad_semestre->trabajador->condicion->Descripcion)}}</td>
                     <td>{{utf8_encode($actividad_semestre->trabajador->categoria->Descripcion)}}</td>
                     <td>{{utf8_encode($actividad_semestre->trabajador->dedicacion->Descripcion)}}</td>
-                    <td>{{utf8_encode($actividad_semestre->trabajador)}}</td>
+                    <td></td>
                 </tr>
                 </tbody>
                 <tbody>
@@ -66,7 +66,7 @@
                     <th>Dirección actual</th>
                     <th>Teléfono</th>
                     <th>Celular</th>
-                    <th>Fecha de nacimiento</th>
+                    <th>Fecha de nacimiento</th>°
                     <th>Fecha de ingreso a la UNASAM</th>
                 </tr>
                 </tbody>
