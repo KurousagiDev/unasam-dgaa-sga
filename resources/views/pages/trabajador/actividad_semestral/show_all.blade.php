@@ -125,7 +125,7 @@
                     <td colspan="7"></td>
                     <td>{{$actividad_semestre->horas->horas_carga}}
                         <input type="hidden" v-model="actividad.horas.horas_carga"
-                               value="{{$cursos->sum('horasteoria') + $cursos->sum('horaspractica')}}">
+                               value="{{$actividad_semestre->cursos->sum('horasteoria') + $actividad_semestre->cursos->sum('horaspractica')}}">
                     </td>
                     <td></td>
                 </tr>
