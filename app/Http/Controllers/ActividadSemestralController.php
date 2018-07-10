@@ -136,7 +136,7 @@ GROUP BY trabajador_id LIMIT 2'));
 
             $actividad_semestre->cargas = $actividad_semestre->cargas->pluck('datoscurso');
             $actividades_semestre[$key] = collect(json_decode($actividad_semestre->contenido));
-            $actividades_semestre[$key] = $actividad_semestre['actividad'];
+            $actividades_semestre[$key] =  $actividades_semestre[$key]['actividad'];
 
 
             $actividad_semestre->horas_sum = 0;
