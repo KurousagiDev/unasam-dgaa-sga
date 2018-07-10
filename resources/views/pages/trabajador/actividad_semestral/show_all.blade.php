@@ -58,7 +58,7 @@
                             <td>{{utf8_encode($actividad_semestre->trabajador->condicion->Descripcion)}}</td>
                             <td>{{utf8_encode($actividad_semestre->trabajador->categoria->Descripcion)}}</td>
                             <td>{{utf8_encode($actividad_semestre->trabajador->dedicacion->Descripcion)}}</td>
-                            <td></td>
+                            <td>{{utf8_encode($actividad_semestre->trabajador->departamento?$actividad_semestre->trabajador->departamento->nombre:'--')}}</td>
                         </tr>
                         </tbody>
                         <tbody>
