@@ -153,7 +153,7 @@
                                 {{isset($actividad_semestre->investigacion)?$actividad_semestre->investigacion:''}}
                             </td>
                             <td class="text-center mar-no pad-no">
-                                {{$actividad_semestre->horas->horas_investigacion}}
+                                {{$actividad_semestre->horas?$actividad_semestre->horas->horas_investigacion:'--'}}
                             </td>
                         </tr>
                         <tr>
@@ -163,7 +163,7 @@
                             </td>
                             <td colspan="4">{{isset($actividad_semestre->proyeccion)?$actividad_semestre->proyeccion:''}}</td>
                             <td class="text-center mar-no pad-no">
-                                {{$actividad_semestre->horas->horas_proyeccion}}
+                                {{$actividad_semestre->horas?$actividad_semestre->horas->horas_proyeccion:'--'}}
                             </td>
                         </tr>
                         <tr>
@@ -179,7 +179,7 @@
                             </td>
                             <td class="text-center mar-no pad-no">
 
-                                {{$actividad_semestre->horas->horas_cargos}}
+                                {{$actividad_semestre->horas?$actividad_semestre->horas->horas_cargos:'--'}}
 
                             </td>
                         </tr>
@@ -193,7 +193,7 @@
                                 @endforeach
                             </td>
                             <td class="text-center mar-no pad-no">
-                                {{$actividad_semestre->horas->horas_autoridades}}
+                                {{$actividad_semestre->horas?$actividad_semestre->horas->horas_autoridades:'--'}}
                             </td>
                         </tr>
                         <tr>
@@ -206,7 +206,7 @@
                                 @endforeach
                             </td>
                             <td class="text-center mar-no pad-no">
-                                {{$actividad_semestre->horas->horas_comision_permanente}}
+                                {{$actividad_semestre->horas?$actividad_semestre->horas->horas_comision_permanente:'--'}}
                             </td>
                         </tr>
                         <tr>
@@ -221,7 +221,7 @@
                                 @endforeach
                             </td>
                             <td class="text-center mar-no pad-no">
-                                {{$actividad_semestre->horas->horas_comision_transitorias}}
+                                {{$actividad_semestre->horas?$actividad_semestre->horas->horas_comision_transitorias:'--'}}
                             </td>
                         </tr>
                         <tr>
@@ -234,7 +234,7 @@
                                 @endforeach
                             </td>
                             <td class="text-center mar-no pad-no">
-                                {{$actividad_semestre->horas->horas_produccion}}
+                                {{$actividad_semestre->horas?$actividad_semestre->horas->horas_produccion:'--'}}
                             </td>
                         </tr>
                         <tr>
@@ -242,7 +242,7 @@
                             </td>
                             <td colspan="4">{{isset($actividad_semestre->capacitacion)?$actividad_semestre->capacitacion:''}}</td>
                             <td class="text-center mar-no pad-no">
-                                {{$actividad_semestre->horas->horas_capacitacion}}
+                                {{$actividad_semestre->horas?$actividad_semestre->horas->horas_capacitacion:'--'}}
                             </td>
                         </tr>
                         <tr>
@@ -251,7 +251,7 @@
                             </td>
                             <td colspan="4">{{isset($actividad_semestre->registro)?$actividad_semestre->registro:''}}</td>
                             <td class="text-center mar-no pad-no">
-                                {{$actividad_semestre->horas->horas_registro_digital}}
+                                {{$actividad_semestre->horas?$actividad_semestre->horas->horas_registro_digital:'--'}}
                             </td>
                         </tr>
                         <tr>
@@ -260,7 +260,7 @@
                             </td>
                             <td colspan="4">{{isset($actividad_semestre->elaboracion)?$actividad_semestre->elaboracion:''}}</td>
                             <td class="text-center mar-no pad-no">
-                                {{$actividad_semestre->horas->horas_elaboracion_digital}}
+                                {{$actividad_semestre->horas?$actividad_semestre->horas->horas_elaboracion_digital:'--'}}
                             </td>
                         </tr>
                         </tbody>
