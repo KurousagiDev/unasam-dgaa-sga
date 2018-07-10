@@ -6,7 +6,7 @@
 {{--Content--}}
 @section('content')
     @foreach($actividades_semestre as $actividad_semestre)
-        <div class="col-xs-12" id="app" style="page-break-inside: avoid !important;">
+        <div class="col-xs-12" id="app" style="page-break-inside: avoid !important; page-break-after: always !important;">
             <div class="row">
                 <div class="col-xs-12">
                     <img src="{{ public_path() .'/images/logo_frase_md.png'}}"
