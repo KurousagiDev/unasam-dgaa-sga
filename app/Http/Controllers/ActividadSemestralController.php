@@ -126,7 +126,7 @@ GROUP BY trabajador_id'));
             $actividad_semestre->cursos = collect(DB::connection('sqlsrv')->select('kw_docente_carga ?,?,?,?,?,?', array('01', $actividad_semestre->trabajador->DepartamentoAcademico,
                 config('settings')->semestre, 'C', $actividad_semestre->trabajador->Trabajador, 'N')));
             //dd($cursos);
-            $actividad_semestre->cargas = CursoProgramado::where('TrabajadorTeoria', $$actividad_semestre->trabajador->Trabajador)->where('Semestre', config('settings')->semestre)
+            $actividad_semestre->cargas = CursoProgramado::where('TrabajadorTeoria', $actividad_semestre->trabajador->Trabajador)->where('Semestre', config('settings')->semestre)
                 ->whereIn('tipo', ['N', 'P'])
                 ->get();
 
