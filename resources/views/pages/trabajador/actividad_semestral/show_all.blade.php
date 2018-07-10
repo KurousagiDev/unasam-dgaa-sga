@@ -125,7 +125,7 @@
                         </tbody>
                         <tr>
                             <td colspan="7"></td>
-                            <td>{{$actividad_semestre->horas->horas_carga}}
+                            <td>{{$actividad_semestre->horas?$actividad_semestre->horas->horas_carga:'--'}}
                             </td>
                             <td></td>
                         </tr>
@@ -139,17 +139,12 @@
                             </td>
                             <td colspan="4"></td>
                             <td class="text-center">{{$actividad_semestre->horas->horas_preparacion}}
-                                <input type="hidden" v-model="actividad.horas.horas_preparacion"
-                                       value="{{round(($actividad_semestre->cursos->sum('horasteoria') + $actividad_semestre->cursos->sum('horaspractica'))*0.6,0)}}">
                             </td>
-
                         </tr>
                         <tr>
                             <td colspan="4"><b>3. Tutoría y consejería estudiantil</b><br>(02 horas/curso)</td>
                             <td colspan="4"></td>
                             <td class="text-center">{{$actividad_semestre->horas->horas_tutoria}}
-                                <input type="hidden" v-model="actividad.horas.horas_tutoria"
-                                       value="{{count($actividad_semestre->cargas) * 2}}">
                             </td>
                         </tr>
                         <tr>
