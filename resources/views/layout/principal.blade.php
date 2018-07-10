@@ -14,49 +14,14 @@
     <link rel="stylesheet" href="{{asset('icons/themify/themify-icons.css')}}">
     <link rel="stylesheet" href="{{asset('icons/premium-line-icons.css')}}">
     <link rel="stylesheet" href="{{asset('icons/premium-solid-icons.css')}}">
+    <link rel="stylesheet" href="{{asset('css/font/css/font-awesome.min.css')}}">
     <link rel="stylesheet" href="{{asset('css/plugins/sweetalert.css')}}">
     @yield('css')
-    <link rel="stylesheet" href="{{asset('css/font/css/font-awesome.min.css')}}">
-    <link id="theme" href="{{asset('css/themes/type-d/theme-ocean.min.css')}}" rel="stylesheet">
+
+    <link id="theme" href="{{asset('css/themes/type-e/theme-navy.min.css')}}" rel="stylesheet">
     {{--Pace--}}
     <link href="{{asset('css/pace.min.css')}}" rel="stylesheet">
     <script src="{{asset('js/pace.min.js')}}"></script>
-    <style>
-        #mainnav-menu a {
-            padding: 8px 15px !important;
-            color: #3c3c3c;
-        }
-
-        .menu-popover .sub-menu ul li > a {
-            padding: 6px 17px;
-        }
-
-        .btn-hover-danger {
-            background-color: #fff;
-            border-color: #ef5350 !important;
-            color: #ee4a47;
-        }
-
-        .btn-bordered-primary {
-            background-color: #fff;
-            border-color: #42a5f5 !important;
-            color: #38a0f4;
-        }
-
-        .btn-bordered-mint {
-            background-color: #fff;
-            border-color: #1f897f !important;
-            color: #1d8177;
-        }
-
-        .modal-dialog{
-            z-index: 10000 !important;
-            display: inline-block;
-            vertical-align: middle;
-            text-align: left;
-            margin-top: -1%;
-        }
-    </style>
 </head>
 <body class="nifty-ready">
 <div id="container" class="effect @yield('containerclass','') mainnav-lg">

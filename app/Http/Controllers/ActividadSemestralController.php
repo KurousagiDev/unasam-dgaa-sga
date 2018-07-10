@@ -119,8 +119,8 @@ class ActividadSemestralController extends Controller
     {
         $actividades = collect(DB::select('SELECT trabajador_id, MAX(semestre) AS semestre, MAX(id) AS id FROM actividad_semestrals 
 WHERE deleted_at IS NULL
-GROUP BY trabajador_id LIMIT 20'));
-        $actividades_semestre = ActividadSemestral::whereIn('id', $actividades->pluck('id'))->get();
+GROUP BY trabajador_id'));
+        $actividades_semestre = ActividadSemestral::whereIn('id', $actividades->pluck('id'))->paginate(50);
 
         foreach($actividades_semestre as $key=>$actividad_semestre){
             $actividad_semestre->cursos = collect(DB::connection('sqlsrv')->select('kw_docente_carga ?,?,?,?,?,?', array('01', $actividad_semestre->trabajador->DepartamentoAcademico,
