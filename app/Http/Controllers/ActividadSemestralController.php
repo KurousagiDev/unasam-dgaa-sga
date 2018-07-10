@@ -134,10 +134,13 @@ GROUP BY trabajador_id LIMIT 2'));
                 return $curso->datoscurso;
             });
 
+            $docente = $actividad_semestre->trabajador;
             $actividad_semestre->cargas = $actividad_semestre->cargas->pluck('datoscurso');
             $actividades_semestre[$key] = collect(json_decode($actividad_semestre->contenido));
             $actividades_semestre[$key] =  $actividades_semestre[$key]['actividad'];
             $actividad_semestre =  $actividades_semestre[$key];
+            $actividad_semestre->trabajador =  $docente;
+
 
             $actividad_semestre->horas_sum = 0;
             foreach ($actividad_semestre->horas as $hora) {
