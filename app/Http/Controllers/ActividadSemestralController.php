@@ -138,6 +138,7 @@ GROUP BY trabajador_id LIMIT 2'));
             $actividades_semestre[$key] = collect(json_decode($actividad_semestre->contenido));
             $actividades_semestre[$key] =  $actividades_semestre[$key]['actividad'];
 
+            dd($actividades_semestre);
 
             $actividad_semestre->horas_sum = 0;
             foreach ($actividad_semestre->horas as $hora) {
@@ -145,7 +146,6 @@ GROUP BY trabajador_id LIMIT 2'));
             }
         }
 
-dd($actividades_semestre);
         //return view('pages.trabajador.actividad_semestral.show', compact('trabajador', 'cursos', 'actividades', 'cargas', 'horas', 'actividad_semestre'));
         return PDF::loadView('pages.trabajador.actividad_semestral.show_all', compact('actividades_semestre'))->setPaper('a3')->setOrientation('portrait')->stream();
     }
