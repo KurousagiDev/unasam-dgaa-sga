@@ -123,7 +123,7 @@ GROUP BY trabajador_id'));
         $actividades_semestre = ActividadSemestral::whereIn('id', $actividades->pluck('id'))->get();
 
         foreach($actividades_semestre as $actividad_semestre){
-            $actividad_semestre->cursos = collect(DB::connection('sqlsrv')->select('kw_docente_carga ?,?,?,?,?,?', array('01', $trabajador->DepartamentoAcademico,
+            $actividad_semestre->cursos = collect(DB::connection('sqlsrv')->select('kw_docente_carga ?,?,?,?,?,?', array('01', $actividad_semestre->trabajador->DepartamentoAcademico,
                 config('settings')->semestre, 'C', $trabajador->Trabajador, 'N')));
             //dd($cursos);
             $actividad_semestre->cargas = CursoProgramado::where('TrabajadorTeoria', $trabajador->Trabajador)->where('Semestre', config('settings')->semestre)
