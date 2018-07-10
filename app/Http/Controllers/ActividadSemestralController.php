@@ -135,11 +135,15 @@ GROUP BY trabajador_id LIMIT 2'));
             });
 
             $docente = $actividad_semestre->trabajador;
+            $cursos = $actividad_semestre->cursos;
+            $cargas = $actividad_semestre->cargas;
             $actividad_semestre->cargas = $actividad_semestre->cargas->pluck('datoscurso');
             $actividades_semestre[$key] = collect(json_decode($actividad_semestre->contenido));
             $actividades_semestre[$key] =  $actividades_semestre[$key]['actividad'];
             $actividad_semestre =  $actividades_semestre[$key];
             $actividad_semestre->trabajador =  $docente;
+            $actividad_semestre->cursos =  $cursos;
+            $actividad_semestre->cargas =  $cargas;
 
 
             $actividad_semestre->horas_sum = 0;
