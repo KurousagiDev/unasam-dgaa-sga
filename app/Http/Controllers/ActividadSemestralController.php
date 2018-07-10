@@ -145,7 +145,7 @@ GROUP BY trabajador_id LIMIT 2'));
             }
         }
 
-
+dd($actividades_semestre);
         //return view('pages.trabajador.actividad_semestral.show', compact('trabajador', 'cursos', 'actividades', 'cargas', 'horas', 'actividad_semestre'));
         return PDF::loadView('pages.trabajador.actividad_semestral.show_all', compact('actividades_semestre'))->setPaper('a3')->setOrientation('portrait')->stream();
     }
