@@ -37,7 +37,7 @@ class CheckIfEncuestaLlena
         }//
 
         if (guard() == 'alumno') {
-            if (Encuesta::where('user', user()->getId())->get()->isEmpty() && user()->tipo_matricula != 'ingresante' && user()->Activo) {
+            if (Encuesta::where('user', user()->getId())->get()->isEmpty()) {
                 return redirect(route('encuesta.index'));
             }
             /*

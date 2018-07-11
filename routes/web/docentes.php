@@ -34,7 +34,7 @@ Route::group(['middleware' => ['auth:admin,docente']], function () {
 /**
  * Silabos, fórmulas y Notas
  */
-Route::group(['middleware' => ['auth:admin,docente', 'fichadocente']], function () {
+Route::group(['middleware' => ['auth:admin,docente', 'fichadocente', 'encuesta']], function () {
     /**
      * Silabos
      */

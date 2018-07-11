@@ -7,7 +7,7 @@
         <div class="col-md-12">
             <div class="panel panel-bordered-primary" id="app">
                 <div class="panel-heading">
-                    <h3 class="panel-title">Encuesta de Satisfacción - MINEDU</h3>
+                    <h3 class="panel-title">Encuesta</h3>
                 </div>
                 <div class="panel-body">
                     <div class="row">
@@ -25,8 +25,7 @@
                     <div class="row">
                         <h4 class="text-thin">
                             Estimado(a). Estudiante Santiaguino(a): <br>
-                            Se le solicita completar la siguiente encuesta sobre su opinión del sistema de
-                            encuestas de evaluación al desempeño docente.
+                            Se le solicita completar la siguiente encuesta
                             Gracias por su apoyo.
                         </h4>
                     </div>
@@ -35,7 +34,7 @@
                         {{csrf_field()}}
                         <div class="row">
                             <div class="col-md-12">
-                                <iframe src="https://docs.google.com/forms/d/e/1FAIpQLScwiNAtU7MtuyX9UM1u-ORm7ixaanE6bPu82MGC-f_BbNrr5Q/viewform?embedded=true"
+                                <iframe src="https://docs.google.com/forms/d/e/1FAIpQLSdG0YNzuCdqtFRMnx22ichmXBsnPzObH5VX3wMxNbwn--XWnw/viewform?embedded=true"
                                         width="100%" height="700" frameborder="0" marginheight="0" marginwidth="0">
                                     Loading...
                                 </iframe>

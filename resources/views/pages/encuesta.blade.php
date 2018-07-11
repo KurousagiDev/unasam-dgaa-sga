@@ -24,7 +24,7 @@
                 <form action="{{route('encuesta.store')}}" method="POST">
                     {{csrf_field()}}
                     <div class="col-md-12">
-                        <iframe src="https://www.admisionunasam.com/cuestionario"
+                        <iframe src="https://docs.google.com/forms/d/e/1FAIpQLSdd-w2F5n8V0NVWEGIFsrX-WwtRln7usuk8e4qD6C6Lvv6oMw/viewform?embedded=true"
                                 width="100%" height="600" frameborder="0" marginheight="0" marginwidth="0">Loading...
                         </iframe>
                     </div>
