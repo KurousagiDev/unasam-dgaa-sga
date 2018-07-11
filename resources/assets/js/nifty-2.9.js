@@ -1159,7 +1159,7 @@
                 screenSize = currentScreen;
                 if(screenSize == 'sm' && niftyContainer.hasClass('mainnav-lg')){
                     niftyContainer.addClass('lg-mainnav-lg');
-                    $.niftyNav('collapse');
+
                 }else if(screenSize == "xs" && niftyContainer.hasClass('mainnav-lg')){
                     niftyContainer.removeClass('mainnav-sm mainnav-out mainnav-lg').addClass('mainnav-sm lg-mainnav-lg');
                 }
@@ -1504,7 +1504,7 @@
             var sw = niftyContainer.width();
             if(niftyContainer.hasClass('mainnav-in') && sw > 740){
                 if(sw > 740 && sw < 992){
-                    $.niftyNav('collapse');
+
                 }else{
                     niftyContainer.removeClass('mainnav-in mainnav-lg mainnav-sm').addClass('mainnav-out');
                 }

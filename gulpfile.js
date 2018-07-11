@@ -23,7 +23,7 @@ elixir(function (mix) {
      * Scripts y estilos generales
      */
     mix.scripts(['jquery.min.js', 'fastclick.min.js', 'bootstrap.min.js', 'nifty-2.9.js', 'vue.js', 'vue-resource.js', 'vue-validator.js', 'pages/general.js','plugins/labelauty.js'], 'public/js/main.js')
-        .styles(['fonts.css', 'bootstrap.min.css', 'nifty-2.9.css','plugins/labelauty.css'], 'public/css/main.css');
+        .styles(['fonts.css', 'bootstrap.min.css', 'nifty-2.9.css','plugins/labelauty.css', 'addons.css'], 'public/css/main.css');
 
     /**
      * Plugins
