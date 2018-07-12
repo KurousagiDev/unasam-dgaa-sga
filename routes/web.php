@@ -114,7 +114,6 @@ Route::get('desaprobados/general', 'ReporteController@desaprobadosGeneral');
 
 Route::get('test2', 'TestController@test2');
 
-
 Route::resource('facultad', 'FacultadController');
 Route::resource('escuela', 'EscuelaController');
 Route::resource('egresados', 'Web\Escuela\EgresadosController');

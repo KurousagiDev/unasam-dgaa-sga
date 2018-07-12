@@ -9,7 +9,7 @@
 /**
  * Rutas accesibles exclusivamente para alumnos y administradores, 'encuesta'
  */
-Route::group(['middleware' => ['web', 'auth:admin,alumno','encuesta']], function () {
+Route::group(['middleware' => ['web', 'auth:admin,alumno', 'encuesta']], function () {
     /**
      * Perfil alumno
      */
@@ -33,6 +33,7 @@ Route::group(['middleware' => ['web', 'auth:admin,alumno','encuesta']], function
     Route::get('alumno/{alumno}/veces_llevadas', 'AlumnoController@vecesLlevadas')->name('alumno.veces_llevadas.show');
     Route::get('alumno/{alumno}/boleta_notas/{semestre}', 'ReporteAlumnoController@boletaNotas')->name('alumno.boleta_notas.show');
     Route::get('alumno/{alumno}/consolidado_notas/{semestre}', 'ReporteAlumnoController@consolidado_notas')->name('alumno.consolidado_notas.show');
+    Route::resource('alumno.asistencias', 'Web\Alumno\AsistenciasController');
 
     Route::resource('alumno.nota', 'AlumnoNotaController');
     Route::resource('alumno.cuadro_meritos', 'Web\Alumno\CuadroMeritosController');

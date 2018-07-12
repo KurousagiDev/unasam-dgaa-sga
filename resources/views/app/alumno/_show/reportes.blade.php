@@ -11,7 +11,8 @@
             </div>
         </div>
     @endif
-    <div class="list-group bg-trans">
+    <div class="list-group bg-trans"
+    >
         {{--RCI--}}
         @unless(user()->esConsultas())
             <a target="_blank" href="{{route('alumno.rci.show', $alumno)}}" class="list-group-item">
@@ -108,6 +109,7 @@
                         <small class="text-muted">Solo notas aprobatorias</small>
                     </div>
                 </a>
+                {{--Cursos Faltantes--}}
                 <a :href="'/alumno/{{$alumno->getId()}}/cursos_faltantes?semestre='+semestre"
                    class="list-group-item" target="_blank">
                     <div class="media-left pos-rel">
@@ -118,6 +120,19 @@
                     <div class="media-body">
                         <p class="mar-no">Cursos Faltantes</p>
                         <small class="text-muted">Cursos pendientes de aprobar</small>
+                    </div>
+                </a>
+                {{--Asistencias--}}
+                <a :href="'/alumno/{{$alumno->getId()}}/asistencias/'+semestre"
+                   class="list-group-item" target="_blank">
+                    <div class="media-left pos-rel">
+                        <div class="icon-wrap icon-wrap-sm icon-circle bg-pink">
+                            <i class="ti-layout-list-thumb"></i>
+                        </div>
+                    </div>
+                    <div class="media-body">
+                        <p class="mar-no">Listado de asistencias</p>
+                        <small class="text-muted">Mis asistencias @{{ semestre }}</small>
                     </div>
                 </a>
             @endunless
