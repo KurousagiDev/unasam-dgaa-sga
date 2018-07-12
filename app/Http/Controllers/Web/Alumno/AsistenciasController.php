@@ -78,7 +78,14 @@ class AsistenciasController extends Controller
             }
             $curso->clases = $curso->clases->sortBy('orden');
             $curso->clases = $curso->clases->groupBy('numero_semana');
-            $curso->alumnos = Alumno::whereIn('alumno', $curso->clases->flatten()->first()->asistencias->pluck('alumno'))->orderBy('NombreCompleto')->get();
+            $clases_flat = $curso->clases->flatten();
+            $asistencias = [];
+            foreach ($clases_flat as $clase_flat){
+                if(!$clase_flat->asistencias->isEmpty()){
+                    $asistencias = $clase_flat->asistencias->pluck('alumno');
+                }
+            }
+            $curso->alumnos = Alumno::whereIn('alumno', $asistencias)->orderBy('NombreCompleto')->get();
 
         }
 

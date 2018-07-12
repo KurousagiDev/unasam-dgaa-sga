@@ -49,7 +49,16 @@ class S03Controller extends Controller
         $clases = $clases->sortBy('orden');
         $clases = $clases->groupBy('numero_semana');
 
-        $alumnos = Alumno::whereIn('alumno', $clases->flatten()->first()->asistencias->pluck('alumno'))->orderBy('NombreCompleto')->get();
+        $clases_flat = $clases->flatten();
+
+        $asistencias = [];
+        foreach ($clases_flat as $clase_flat){
+            if(!$clase_flat->asistencias->isEmpty()){
+                $asistencias = $clase_flat->asistencias->pluck('alumno');
+            }
+        }
+
+        $alumnos = Alumno::whereIn('alumno', $asistencias)->orderBy('NombreCompleto')->get();
 
         if ($request->has('pdf')) {
             return PDF::loadView('asistencia.docente.reportes.s03_print', compact('cronogramas', 'curso', 'trabajador', 'clases', 'tipo', 'curso_programado', 'alumnos'))
