@@ -52,6 +52,10 @@ class S02Controller extends Controller
             return PDF::loadView('asistencia.docente.reportes.s02_index_print', compact('cronogramas', 'curso', 'trabajador', 'clases', 'tipo', 'curso_programado'))
                 ->stream('Formato S02.pdf');
         }
+
+        if($request->has('asist')){
+            return view('asistencia.docente.reportes.s02_asis', compact('cronogramas', 'curso', 'trabajador', 'clases', 'tipo', 'curso_programado'));
+        }
         return view('asistencia.docente.reportes.s02', compact('cronogramas', 'curso', 'trabajador', 'clases', 'tipo', 'curso_programado'));
     }
 
