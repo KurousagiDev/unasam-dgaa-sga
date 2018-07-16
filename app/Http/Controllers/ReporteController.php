@@ -88,4 +88,22 @@ class ReporteController extends Controller
     {
         return view('app.escuela.indicadores.index');
     }
+
+    public function indicadores_api($semestre)
+    {
+
+        $alumnos_matriculados = Rendimiento::select(DB::raw('COUNT(DISTINCT Alumno) as alumnos,
+        COUNT(DISTINCT Escuela+Curricula+Curso) as cursos, COUNT(DISTINCT Escuela) as escuelas'))
+            ->where('TipoAprobado', 'M')
+            ->where('Semestre', $semestre)->first();
+        $docentes = DB::connection('sqlsrv')->selectOne('EXEC sga.kw_indicadores_docentes_condicion ?', [$semestre]);
+
+        return collect([
+            'alumnos_matriculados' => $alumnos_matriculados->alumnos,
+            'cursos' => $alumnos_matriculados->cursos,
+            'escuelas' => $alumnos_matriculados->escuelas,
+            'docentes_nombrados' => $docentes->nombrados,
+            'docentes_contratados' => $docentes->contratados
+        ]);
+    }
 }

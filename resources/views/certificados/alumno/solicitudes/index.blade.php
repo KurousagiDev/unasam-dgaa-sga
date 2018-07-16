@@ -16,7 +16,7 @@
                 </div>
                 <div class="panel-body">
                     <div class="col-md-12">
-                        <button class="btn btn-default btn-hover-primary btn-labeled fa fa-plus">Agregar</button>
+                        <a href="{{route('certificados.alumno.solicitudes.create', $alumno->getId())}}" class="btn btn-default btn-hover-primary btn-labeled fa fa-plus">Agregar</a>
                     </div>
                     <hr>
                     <div class="col-md-12">

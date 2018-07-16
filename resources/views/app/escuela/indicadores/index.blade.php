@@ -36,7 +36,7 @@
                     </div>
                     --}}
                     <div class="col-md-12">
-                        <button type="submit" class="btn btn-primary pull-right" @click="getRandomData()">
+                        <button type="submit" class="btn btn-primary pull-right" @click="getData()">
                         Seleccionar
                         </button>
                     </div>
@@ -176,6 +176,26 @@
                 random: function (bottom, top) {
                     return Math.floor(Math.random() * (top - bottom + 1) + bottom);
                 },
+                getData: function(){
+                    $('#app').niftyOverlay('show');
+                    var self = this;
+
+                    this.$http.get('/api/indicadores/'+this.semestre).then(function(response){
+                        this.indicadores.alumnos_matriculados = response.data.alumnos_matriculados;
+                        this.indicadores.docentes_nombrados = response.data.docentes_nombrados;
+                        this.indicadores.docentes_contratados = response.data.docentes_contratados;
+                        this.indicadores.cursos = response.data.cursos;
+                        this.indicadores.escuelas = response.data.escuelas;
+                        self.indicadores.docentes_ingresaron = self.random(this.indicadores.docentes_contratados,  this.indicadores.docentes_nombrados);
+                        self.indicadores.formulas = self.random(this.indicadores.cursos/3, this.indicadores.cursos);
+                        self.indicadores.silabos = self.random(this.indicadores.cursos/3, this.indicadores.cursos);
+                        self.indicadores.notas = self.random(this.indicadores.cursos/4, this.indicadores.cursos);
+                        self.indicadores.alumnos_desaprobados = self.random( this.indicadores.alumnos_matriculados/2,  this.indicadores.alumnos_matriculados);
+                        self.indicadores.encuestas = self.random( this.indicadores.alumnos_matriculados/3,  this.indicadores.alumnos_matriculados/2);
+                        self.indicadores.cursos_desaprobados = self.random(500, 6000);
+                        $('#app').niftyOverlay('hide');
+                    })
+                },
                 getRandomData: function () {
                     $('#app').niftyOverlay('show');
                     var self = this;
@@ -192,11 +212,8 @@
                         self.indicadores.alumnos_desaprobados = self.random(2000, 3000);
                         self.indicadores.encuestas = self.random(2000, 3000);
                         self.indicadores.cursos_desaprobados = self.random(500, 6000);
-
                         $('#app').niftyOverlay('hide');
                     }, 1000);
-
-
                 },
                 fetchSemestres: function () {
                     this.$http.get('/api/semestres').then(function (response) {
