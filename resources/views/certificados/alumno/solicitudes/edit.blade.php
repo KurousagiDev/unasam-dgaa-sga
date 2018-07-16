@@ -8,7 +8,7 @@
 
 {{--Content--}}
 @section('content')
-    <div class="col-md-12">
+    <div class="col-md-12" id="app">
         <div class="tab-base tab-stacked-left">
 
             <!--Nav tabs-->
@@ -353,6 +353,11 @@
     <script src="{{asset('js/jquery-ui.min.js')}}"></script>
     <script src="{{asset('js/plugins/wizard_components.js')}}"></script>
     <script src="{{asset('js/plugins/cropper.min.js')}}"></script>
+    <script>
+        new Vue({
+            el: "#app"
+        })
+    </script>
     <script>
         $('solicitud').DataTable({
             "responsive": true,
