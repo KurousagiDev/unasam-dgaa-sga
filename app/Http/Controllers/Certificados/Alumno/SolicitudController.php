@@ -36,7 +36,7 @@ class SolicitudController extends Controller
     {
         $tipos = Tipo::get();
 
-        $excepcionalidades = Excepcionalidad::activos()->get();
+        $excepcionalidades = Excepcionalidad::select('id','descripcion')->activos()->get();
         $excepcionalidades->map(function ($excepcionalidad) {
             return $excepcionalidad->descripcion = utf8_encode($excepcionalidad->descripcion);
         });
