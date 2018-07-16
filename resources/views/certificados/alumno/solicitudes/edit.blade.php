@@ -95,12 +95,12 @@
                                                 <tr v-for="boleta in boletas">
                                                     <td>
                                                         <div class="btn-group btn-group-xs">
-                                                            <a href="eliminar/bol/@{{boleta.numboleta }}"
+                                                            <button type="button" @click="boletas.$remove(boleta)"
                                                                class="btn bg-purple" data-toggle="tooltip"
                                                                title="Eliminar">
                                                                 <i
                                                                         class="fa fa-trash"></i>
-                                                            </a>
+                                                            </button>
                                                         </div>
                                                     </td>
                                                     <td>@{{ boleta.numboleta }} </td>
