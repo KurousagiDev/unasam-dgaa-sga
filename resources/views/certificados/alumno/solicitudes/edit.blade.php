@@ -54,9 +54,7 @@
                                                 Boleta:</label>
                                             <input type="text" id="demo-msk-resol" name="numBoleta"
                                                    class="form-control"
-                                                   placeholder="999999" v-model="boleta" required>
-
-                                            <p>@{{ neko }}</p>
+                                                   placeholder="999999" v-model="boleta.numero" required>
                                         </div>
                                     </div>
                                     <div class="col-md-4">
@@ -64,7 +62,7 @@
                                             <input type="number" name="monto" id="copias"
                                                    onchange="handleChange(this);"
                                                    min='1' maxlength="2" value="1" required="required"
-                                                   class="form-control" v-model="monto">
+                                                   class="form-control" v-model="boleta.monto">
                                         </div>
                                     </div>
                                     <div class="col-md-4">
@@ -72,12 +70,11 @@
 
                                             <div id="demo-dp-component">
                                                 <div class="input-group date">
-                                                    <input type="text" name="fecha" id="performDateView"
-                                                           class="form-control " v-model="fecha">
+                                                    <input type="date" name="fecha" id="performDateView"
+                                                           class="form-control " v-model="boleta.fecha">
                                                     <span class="input-group-addon"><i class="fa fa-calendar fa-lg"></i></span>
                                                 </div>
                                             </div>
-
 
                                         </div>
                                     </div>
@@ -119,13 +116,13 @@
                                     </div>
                                     <div class="row">
                                         <div class="col-md-12">
-                                           {{--}} <p>Le falta pagar S/. @foreach ($monto as $mon) {{$mon->Monto}} @endforeach
-                                                sol(es)</p>--}}
+                                            {{--}} <p>Le falta pagar S/. @foreach ($monto as $mon) {{$mon->Monto}} @endforeach
+                                                 sol(es)</p>--}}
                                         </div>
                                     </div>
                                 </div>
                                 <div class="panel-footer text-right">
-                                    <button class="btn btn-info" type="submit">Guardar</button>
+                                    <button class="btn btn-info" type="submit" v-on:click="addBoleta">Guardar</button>
                                     @if (user()->administrador())
                                         <a href="/certificados/public/registrarIngreso/1"
                                            class="btn btn-warning" data-toggle="tooltip"
@@ -164,7 +161,7 @@
                                     <div class="col-md-6">
                                         <input type="text" name="numBiblioteca" class="form-control"
                                                placeholder="xxx-201x">
-                                              {{--}} @foreach($constancias as $constancia)value="{{$constancia->nroconstbiblio}}"@endforeach>--}}
+                                        {{--}} @foreach($constancias as $constancia)value="{{$constancia->nroconstbiblio}}"@endforeach>--}}
                                     </div>
                                 </div>
 
@@ -304,32 +301,32 @@
                                             <th>Razon</th>
                                         </tr>
                                         </thead>
-                                    {{--}}    <tbody>
-                                        @foreach($resoluciones as $resolucion)
-                                            <tr>
-                                                <td>
-                                                    <div class="btn-group btn-group-xs">
-                                                        <form method='post'
-                                                              action="eliminar/res">
-                                                            {!! csrf_field() !!}
-                                                            <input type="hidden" name="numeroRes"
-                                                                   value="{{$resolucion->nroresolucion  }}">
-                                                            <button type="submit"
-                                                                    class="btn bg-purple" data-toggle="tooltip"
-                                                                    title="Eliminar">
-                                                                <i
-                                                                        class="fa fa-trash"></i>
-                                                            </button>
-                                                        </form>
-                                                    </div>
-                                                </td>
-                                                <td>{{ $resolucion->nroresolucion }} </td>
-                                                <td>{{ $resolucion->TipoResolucion}}</td>
-                                                <td>{{ $resolucion->fecharesol}}</td>
-                                                <td>{{ $resolucion->razonresol}}</td>
-                                            </tr>
-                                        @endforeach
-                                        </tbody>--}}
+                                        {{--}}    <tbody>
+                                            @foreach($resoluciones as $resolucion)
+                                                <tr>
+                                                    <td>
+                                                        <div class="btn-group btn-group-xs">
+                                                            <form method='post'
+                                                                  action="eliminar/res">
+                                                                {!! csrf_field() !!}
+                                                                <input type="hidden" name="numeroRes"
+                                                                       value="{{$resolucion->nroresolucion  }}">
+                                                                <button type="submit"
+                                                                        class="btn bg-purple" data-toggle="tooltip"
+                                                                        title="Eliminar">
+                                                                    <i
+                                                                            class="fa fa-trash"></i>
+                                                                </button>
+                                                            </form>
+                                                        </div>
+                                                    </td>
+                                                    <td>{{ $resolucion->nroresolucion }} </td>
+                                                    <td>{{ $resolucion->TipoResolucion}}</td>
+                                                    <td>{{ $resolucion->fecharesol}}</td>
+                                                    <td>{{ $resolucion->razonresol}}</td>
+                                                </tr>
+                                            @endforeach
+                                            </tbody>--}}
                                     </table>
                                 </div>
                             </div>
@@ -355,7 +352,16 @@
     <script src="{{asset('js/plugins/cropper.min.js')}}"></script>
     <script>
         new Vue({
-            el: "#app"
+            el: "#app",
+            data: {
+                boleta: {monto: '', fecha: '', numero: ''},
+                boletas: []
+            },
+            methods: {
+                addBoleta: function () {
+                    this.boletas.push(this.boleta);
+                }
+            }
         })
     </script>
     <script>
