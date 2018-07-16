@@ -6,6 +6,7 @@ use App\Alumno;
 use App\Models\Certificados\Excepcionalidad;
 use App\Models\Certificados\Solicitud;
 use App\Models\Certificados\Tipo;
+use Carbon\Carbon;
 use DB;
 use Illuminate\Http\Request;
 
@@ -52,9 +53,21 @@ class SolicitudController extends Controller
      * @param  \Illuminate\Http\Request $request
      * @return \Illuminate\Http\Response
      */
-    public function store(Request $request)
+    public function store(Alumno $alumno, Request $request)
     {
-        //
+        $alumno->update([
+            'Direccion' => $request->get('Direccion'),
+            'Email' => $request->get('Email'),
+            'Celular' => $request->get('Celular')
+        ]);
+        Solicitud::create([
+            'solicitante_type' => 'App\Alumno', 'solicitante_id' => $alumno->getId(),
+            'semestre' => config('settings.semestre'), 'monto' => '100', 'cantidad' => $request->get('cantidad'),
+            'fecha' => Carbon::now()->toDateTimeString(), 'estado' => 0, 'tipo_id' => $request->get('tipo_id'),
+            'excepcionalidad_id' => $request->get('excepcionalidad_id')
+        ]);
+
+        return redirect(route('certificados.alumno.solicitudes.index', $alumno->getId()));
     }
 
     /**
@@ -77,7 +90,7 @@ class SolicitudController extends Controller
     public function edit(Alumno $alumno, $solicitud)
     {
         $solicitud = Solicitud::findOrFail($solicitud);
-        return view('app.alumno.certificados.solicitudes.edit', compact('solicitud', 'alumno'));
+        return view('certificados.alumno.solicitudes.edit', compact('solicitud', 'alumno'));
     }
 
     /**

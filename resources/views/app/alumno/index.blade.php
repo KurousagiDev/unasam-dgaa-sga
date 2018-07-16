@@ -85,9 +85,9 @@
                                         <a href="{{route('alumno.reportes', [$resultado->alumno])}}" class="btn btn-sm btn-default"><i
                                                     class="pli-mail icon-lg icon-fw"></i>
                                             Reportes</a>
-                                        <a href="#" class="btn btn-sm btn-default"><i
+                                        <a href="{{route('certificados.alumno.solicitudes.index', [$resultado->alumno])}}" class="btn btn-sm btn-default"><i
                                                     class="pli-pen-5 icon-lg icon-fw"></i>
-                                            Otros</a>
+                                            Certificados</a>
                                     </div>
                                 </div>
                             </div>

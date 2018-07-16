@@ -12,6 +12,10 @@ class Solicitud extends Model
     protected $table = 'certificados.solicitudes';
     protected $connection = 'sqlsrv';
 
+    protected $fillable = [
+        'solicitante_id', 'solicitante_type', 'semestre', 'monto', 'cantidad', 'fecha', 'estado', 'tipo_id', 'excepcionalidad_id'
+    ];
+
     public function numeroSolicitud()
     {
         return sprintf('%09d', $this->id);

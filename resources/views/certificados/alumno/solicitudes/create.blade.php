@@ -41,7 +41,9 @@
                     <div class="col-md-8 eq-box-md eq-no-panel">
                         <div id="demo-main-wz">
                             @include('certificados.alumno.solicitudes.create._header')
-                            <form class="form-horizontal">
+                            <form class="form-horizontal" method="POST"
+                                  action="{{route('certificados.alumno.solicitudes.store', $alumno->getId())}}">
+                                {{csrf_field()}}
                                 <div class="panel-body">
                                     <div class="tab-content">
                                         <div id="tab_datos_personales" class="tab-pane active in">
@@ -98,10 +100,11 @@
                                         </div>
                                     </div>
                                 </div>
+                                <hr>
                                 <div class="pull-right pad-rgt mar-btm" style=" position: absolute; bottom: 0;">
                                     <button type="button" class="previous btn btn-primary disabled">Anterior</button>
                                     <button type="button" class="next btn btn-primary">Siguiente</button>
-                                    <button type="button" class="finish btn btn-success" disabled=""
+                                    <button type="submit" class="finish btn btn-success" disabled=""
                                             style="display: none;">Finalizar
                                     </button>
                                 </div>

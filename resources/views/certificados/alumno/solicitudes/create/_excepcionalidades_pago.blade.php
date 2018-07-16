@@ -4,8 +4,6 @@
     <div class="col-md-12">
         <div class="form-block">
             <p>De tener alguna <strong>Excepcionalidad del Pago </strong>, elegir el motivo</p>
-
-
             <input v-for="(index, excepcion) in excepcionalidades"
                    type="radio" name="excepcionalidadPago"
                    class="labelauty-async"
@@ -14,6 +12,8 @@
                    :data-labelauty="excepcion.descripcion"
                    :value="excepcion">
         </div>
+        <input type="hidden" name="excepcionalidad_id" :value="excepcionalidad.id">
+
     </div>
 </div>
 {{--}}
