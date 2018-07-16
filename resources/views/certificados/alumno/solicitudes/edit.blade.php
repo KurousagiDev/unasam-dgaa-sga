@@ -114,6 +114,13 @@
                                         </div>
 
                                     </div>
+                                    <hr>
+                                    <div class="row">
+                                        <div class="col-md-12">
+                                            <button class="btn btn-info" type="button" v-on:click="addBoleta">Agregar
+                                            </button>
+                                        </div>
+                                    </div>
                                     <div class="row">
                                         <div class="col-md-12">
                                             {{--}} <p>Le falta pagar S/. @foreach ($monto as $mon) {{$mon->Monto}} @endforeach
@@ -122,10 +129,10 @@
                                     </div>
                                 </div>
                                 <div class="panel-footer text-right">
-                                    <button class="btn btn-info" type="submit" v-on:click="addBoleta">Guardar</button>
+
                                     @if (user()->administrador())
                                         <a href="/certificados/public/registrarIngreso/1"
-                                           class="btn btn-warning" data-toggle="tooltip"
+                                           class="btn btn-info" data-toggle="tooltip"
                                            title="Aceptar Solicitud">
                                             Aceptar Solicitud
                                         </a>
@@ -168,7 +175,8 @@
 
                             </div>
                             <div class="panel-footer text-right">
-                                <button class="btn btn-info" type="submit">Guardar</button>
+                                <button class="btn btn-info" type="button" v-on:click="guardaBiblioteca">Guardar
+                                </button>
                                 @if (user()->administrador())
                                     <a href="/certificados/public/registrarIngreso/1"
                                        class="btn btn-warning" data-toggle="tooltip"
@@ -360,6 +368,9 @@
             methods: {
                 addBoleta: function () {
                     this.boletas.push(this.boleta);
+                },
+                guardaBiblioteca: function () {
+                    swal('Completado', '', 'success');
                 }
             }
         })
