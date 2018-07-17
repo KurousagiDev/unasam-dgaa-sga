@@ -8,7 +8,7 @@
                             <div class="pad-btm">
                                 <img class="img-circle img-md" src="/res/fotos/{{user()->alumno}}.jpg"
                                      alt="Foto de perfil"
-                                     onerror="{{'this.src="'.asset("images/av".(!user()->Varon?'6':'1').".png".'"')}}">
+                                     onerror="{{'this.src="'.asset("images/av".(!user()->Varon?'3':'1').".png".'"')}}">
                             </div>
                             <a href="#profile-nav" class="box-block" data-toggle="collapse" aria-expanded="false">
                                             <span class="pull-right dropdown-toggle">
