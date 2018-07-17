@@ -17,7 +17,7 @@ class ReporteController extends Controller
     public function index()
     {
         $semestres = Semestre::where('Semestre', '>=', '2005-1')->orderBy('Semestre', 'Desc')->get();
-        return view('report.index', compact('semestres'))->withEscuelas(Escuela::where('activo', '1')->get());
+        return view('report.index', compact('semestres'))->withEscuelas(Escuela::where('mostrar', '1')->get());
     }
 
     public function desaprobadosGeneral()
