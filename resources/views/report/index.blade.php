@@ -35,7 +35,7 @@
                 <hr v-if="mostrar_escuelas">
                 <h5 v-if="mostrar_escuelas">Programas de estudio - Planes curriculares</h5>
 
-                <div v-if="mostrar_escuelas" class="nano" style="height: 300px">
+                <div v-if="mostrar_escuelas" class="nano" style="height: 1000px">
                     <div class="nano-content">
                         <div class="list-group">
                             @foreach($escuelas->sortBy('nombre') as $escuela)
@@ -49,7 +49,7 @@
                 <hr v-if="mostrar_mallas">
                 <h5 v-if="mostrar_mallas">Programas de estudio - Mallas curriculares</h5>
 
-                <div v-if="mostrar_mallas" class="nano" style="height: 300px">
+                <div v-if="mostrar_mallas" class="nano" style="height: 1000px">
                     <div class="nano-content">
                         <div class="list-group">
                             @foreach($escuelas->sortBy('nombre') as $escuela)
