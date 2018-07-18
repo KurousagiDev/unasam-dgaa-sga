@@ -112,6 +112,11 @@ class Alumno extends Authenticatable
         return $this->hasMany(Estado::class);
     }
 
+    public function estado()
+    {
+        return $this->hasOne(Estado::class);
+    }
+
     /**
      * Casts
      *
