@@ -25,6 +25,20 @@
                 foto</a>
         @endunless
     </div>
+    <div class="pad-hor mar-btm" style="color: #222">
+        <small><b>Apellido paterno:</b><br>{{$alumno->ApellidoPaterno}}
+        </small>
+        <br>
+        <small><b>Apellido materno:</b><br>{{$alumno->ApellidoMaterno}}
+        </small>
+        <br>
+        <small><b>Nombres:</b><br>{{$alumno->Nombre}}
+        </small>
+        <br>
+        <small><b>DNI:</b><br>{{$alumno->Dni}}
+        </small>
+    </div>
+
     <p class="text-semibold text-main pad-all mar-no">Sobre mí</p>
     <ul class="list-group bg-trans text-sm">
 
@@ -42,6 +56,7 @@
         <small class="text-muted">{{user()->administrador()?$alumno->Observacion:''}}
         </small>
     </div>
+
 
     <p class="text-semibold text-main pad-all mar-no">Estado</p>
     <ul class="list-inline mar-hor">
