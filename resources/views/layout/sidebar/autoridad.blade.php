@@ -4,6 +4,9 @@
 @if(user()->esCoordinadorNivelacion())
     @include('layout.sidebar._coordinador_nivelacion')
 @endif
+@if(user()->esAsesorJuridico())
+    @include('layout.sidebar._asesor_juridico')
+@endif
 @if(user()->esSecretarioFacultad())
     @include('layout.sidebar._secretario_facultad')
 @endif

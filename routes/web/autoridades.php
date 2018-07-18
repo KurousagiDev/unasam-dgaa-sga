@@ -137,6 +137,7 @@ Route::get('actividad_semestral/{semestre}', 'ActividadSemestralController@showA
  */
 
 require 'autoridades/jefes_laboratorio.php';
+require 'autoridades/asesoria_juridica.php';
 
 /**
  * TODO

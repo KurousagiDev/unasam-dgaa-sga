@@ -20,4 +20,18 @@ class Estado extends Model
 
     protected $hidden = ['created_at', 'updated_at'];
 
+    protected $appends = ['vigente'];
+
+    public function detalle_estado()
+    {
+        return $this->belongsTo(DetalleEstado::class, 'estado_id');
+    }
+
+    public function getVigenteAttribute()
+    {
+        if ($this->semestre == config('settings.semestre')) {
+            return true;
+        }
+        return false;
+    }
 }

@@ -104,12 +104,12 @@ class Alumno extends Authenticatable
     }
 
     /**
-     * Retorna el estado de matrícula del alumno
+     * Retorna los estados de matrícula del alumno
      */
 
-    public function estado()
+    public function estados()
     {
-        return $this->hasOne(Estado::class);
+        return $this->hasMany(Estado::class);
     }
 
     /**

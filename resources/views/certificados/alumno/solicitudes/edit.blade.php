@@ -92,10 +92,10 @@
                                                 </thead>
                                                 <tbody>
 
-                                                <tr v-for="boleta in boletas">
+                                                <tr v-for="b in boletas">
                                                     <td>
                                                         <div class="btn-group btn-group-xs">
-                                                            <button type="button" @click="boletas.$remove(boleta)"
+                                                            <button type="button" @click="boletas.$remove(b)"
                                                                class="btn bg-purple" data-toggle="tooltip"
                                                                title="Eliminar">
                                                                 <i
@@ -103,9 +103,9 @@
                                                             </button>
                                                         </div>
                                                     </td>
-                                                    <td>@{{ boleta.numboleta }} </td>
-                                                    <td>@{{ boleta.fechaboleta}}</td>
-                                                    <td>@{{ boleta.monto}}</td>
+                                                    <td>@{{ b.numero }} </td>
+                                                    <td>@{{ b.fecha}}</td>
+                                                    <td>@{{ b.monto}}</td>
                                                 </tr>
 
                                                 </tbody>

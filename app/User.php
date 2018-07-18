@@ -169,6 +169,17 @@ class User extends Authenticatable
         return $this->roles->contains('codigo', 'laboratorios');
     }
 
+
+    /**
+     * Comprueba si el usuario es de asesoría jurídica
+     *
+     * @return mixed
+     */
+    public function esAsesorJuridico()
+    {
+        return $this->roles->contains('codigo', 'asesor_juridico');
+    }
+
     /**
      * Comprueba si el usuario es solo para consultas
      *

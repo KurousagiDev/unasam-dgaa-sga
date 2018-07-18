@@ -28,8 +28,9 @@ class AlumnosController extends Controller
             'Escuela as escuela_id')
             ->whereIn('Escuela', user()->escuelas()->select('escuelas.escuela_id')->pluck('escuela_id')->toArray())
             ->where(function ($query) use ($criterio) {
-                $query->where('alumno', 'LIKE', '%' . $criterio . '%')
-                    ->orWhere('NombreCompleto', 'LIKE', '%' . utf8_decode($criterio) . '%');
+                $query->where('alumno', 'LIKE', '%' . utf8_decode($criterio) . '%')
+                    ->orWhere('NombreCompleto', 'LIKE', '%' . utf8_decode($criterio) . '%')
+                    ->orWhere('Dni', 'LIKE', '%' . utf8_decode($criterio) . '%');
             })
             ->take(100)->get();
 
