@@ -34,7 +34,9 @@ class EncuestaController extends Controller
      */
     public function create(Alumno $alumno, EncuestaRequest $request)
     {
-       // abort(403, 'El proceso de encuesta docente ha terminado');
+        if (!user()->administrador()) {
+            abort(403, 'El proceso de encuesta docente ha terminado');
+        }
         $rendimiento = Rendimiento::findOrFail($request->get('curso'));
 
         $preguntas = DB::connection('sqlsrv')->select("spIT_CAPreguntas ?,?", array($rendimiento->Semestre, 'N'));
@@ -57,7 +59,11 @@ class EncuestaController extends Controller
      */
     public function store(Alumno $alumno, EncuestaRequest $request)
     {
-
+        if (!user()->administrador()) {
+            return response([
+                'message' => 'Fechas terminadas'
+            ], 403);
+        }
         $this->validate($request, [
             'preguntas.*.respuesta' => 'required|min:1|max:5|numeric'
         ]);
