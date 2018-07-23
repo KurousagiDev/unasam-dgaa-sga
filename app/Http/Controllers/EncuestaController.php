@@ -59,12 +59,12 @@ class EncuestaController extends Controller
      */
     public function store(Alumno $alumno, EncuestaRequest $request)
     {
-        if (!user()->administrador()) {
+       /* if (!user()->administrador()) {
             return response([
                 'message' => 'Fechas terminadas'
             ], 403);
         }
-        $this->validate($request, [
+*/        $this->validate($request, [
             'preguntas.*.respuesta' => 'required|min:1|max:5|numeric'
         ]);
 
@@ -76,7 +76,7 @@ class EncuestaController extends Controller
                 'message' => 'No se pueden hacer cambios'
             ], 403);
         }
-        /*
+
         $respuestas = array_map(function ($respuesta) use ($rendimiento, $alumno) {
             $respuesta['Sede'] = $rendimiento->Sede;
             $respuesta['Escuela'] = $rendimiento->Escuela;
@@ -94,7 +94,7 @@ class EncuestaController extends Controller
         }, $respuestas);
 
         DB::connection('sqlsrv')->table('Respuesta')->insert($respuestas);
-*/
+
         $rendimiento->Encuesta = true;
         $rendimiento->update();
 
