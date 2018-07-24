@@ -59,7 +59,7 @@
                 </div>
 
                 @if($curso->formulas)
-                    @if($curso->Encuesta)
+                    @if($curso->Encuesta || $semestre->Semestre != config('settings.semestre'))
                         <div class="row pad-all">
                             <table class="table table-bordered table-condensed" style="font-size: 9px; width: 100%">
                                 <tr>
