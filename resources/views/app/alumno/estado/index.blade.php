@@ -189,14 +189,14 @@
                     <div class="row" v-if="alumno.suspension">
                         <div class="col-md-4" v-if="alumno.suspension.documento_suspension">
                             <p><b>Resolución de sanción:</b><br>
-                                <a class="btn btn-primary"
+                                <a class="btn btn-primary" target="_blank"
                                    :href="'/res/resoluciones/'+alumno.suspension.documento_suspension+'.pdf'">Ver
                                     resolución</a>
                             </p>
                         </div>
                         <div class="col-md-4" v-if="alumno.suspension.documento_reincorporacion">
                             <p><b>Resolución de reincorporación:</b><br>
-                                <a class="btn btn-primary"
+                                <a class="btn btn-primary" target="_blank"
                                    :href="'/res/resoluciones/'+alumno.suspension.documento_reincorporacion+'.pdf'">Ver
                                     resolución</a>
                             </p>
