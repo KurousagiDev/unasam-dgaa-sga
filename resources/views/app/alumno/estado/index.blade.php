@@ -177,11 +177,23 @@
                             </p>
                         </div>
                         <div class="col-md-4">
-                            <p><b>Semestre de reconsideración:</b><br> @{{ alumno.suspension.semestre_reconsideracion?alumno.suspension.semestre_reconsideracion:'Ninguno' }}
+                            <p><b>Semestre de
+                                    reconsideración:</b><br> @{{ alumno.suspension.semestre_reconsideracion?alumno.suspension.semestre_reconsideracion:'Ninguno' }}
                             </p>
                         </div>
                         <div class="col-md-4">
                             <p><b>Semestre de reincorporación:</b><br> @{{ alumno.suspension.semestre_reincorporacion }}
+                            </p>
+                        </div>
+                    </div>
+                    <div class="row" v-if="alumno.suspension">
+                        <div class="col-md-4">
+                            <p><b>Resolución de sanción:</b><br>
+                                <a href="/res/resoluciones/@{{alumno.suspension.documento_suspension}}"></a>
+                            </p>
+                        </div>
+                        <div class="col-md-4">
+                            <p><b>Resolución de reincorporación:</b><br> @{{ alumno.suspension.documento_reincorporacion }}
                             </p>
                         </div>
                     </div>
