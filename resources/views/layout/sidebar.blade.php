@@ -88,8 +88,8 @@
                         <li class="list-divider"></li>
                         <li class="list-header">Directivas</li>
 
-                        @include('layout.sidebar._sidebar_item', ['id' => 'plan_index2', 'url' => '/manual/directiva2018-0.pdf',
-                         'icon' => 'ti-file', 'text' => 'Directiva 2018-0', 'is_title' => true])
+                            @include('layout.sidebar._sidebar_item', ['id' => 'plan_index2', 'url' => 'http://sisres.unasam.edu.pe/Resoluciones/RR/RR-261-2018-UNASAM.pdf',
+                           'icon' => 'ti-file', 'text' => 'Directiva 2018-1', 'is_title' => false])
                         @include('layout.sidebar._sidebar_item', ['id' => 'plan_index3', 'url' => '/manual/reglamento_programacion.pdf',
                        'icon' => 'ti-file', 'text' => 'Reglamento de programación y control', 'is_title' => true])
                     </ul>

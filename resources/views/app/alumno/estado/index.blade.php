@@ -187,13 +187,18 @@
                         </div>
                     </div>
                     <div class="row" v-if="alumno.suspension">
-                        <div class="col-md-4">
+                        <div class="col-md-4" v-if="alumno.suspension.documento_suspension">
                             <p><b>Resolución de sanción:</b><br>
-                                <a href="/res/resoluciones/@{{alumno.suspension.documento_suspension}}"></a>
+                                <a class="btn btn-primary"
+                                   :href="'/res/resoluciones/'+alumno.suspension.documento_suspension+'.pdf'">Ver
+                                    resolución</a>
                             </p>
                         </div>
-                        <div class="col-md-4">
-                            <p><b>Resolución de reincorporación:</b><br> @{{ alumno.suspension.documento_reincorporacion }}
+                        <div class="col-md-4" v-if="alumno.suspension.documento_reincorporacion">
+                            <p><b>Resolución de reincorporación:</b><br>
+                                <a class="btn btn-primary"
+                                   :href="'/res/resoluciones/'+alumno.suspension.documento_reincorporacion+'.pdf'">Ver
+                                    resolución</a>
                             </p>
                         </div>
                     </div>
