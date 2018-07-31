@@ -35,7 +35,7 @@ class EncuestaController extends Controller
     public function create(Alumno $alumno, EncuestaRequest $request)
     {
         if (!user()->administrador()) {
-            //abort(403, 'El proceso de encuesta docente ha terminado');
+            abort(403, 'El proceso de encuesta docente ha terminado');
         }
         $rendimiento = Rendimiento::findOrFail($request->get('curso'));
 
@@ -59,12 +59,12 @@ class EncuestaController extends Controller
      */
     public function store(Alumno $alumno, EncuestaRequest $request)
     {
-       /* if (!user()->administrador()) {
+        if (!user()->administrador()) {
             return response([
                 'message' => 'Fechas terminadas'
             ], 403);
         }
-*/        $this->validate($request, [
+        $this->validate($request, [
             'preguntas.*.respuesta' => 'required|min:1|max:5|numeric'
         ]);
 
