@@ -1,4 +1,4 @@
-<div class="bg-trans-light pad-all mar-btm clearfix">
+<div class="bg-light pad-all mar-btm clearfix">
     <hr class="new-section-xs bord-no">
     <div class="col-md-7">
         <div class="row text-center mar-btm">

@@ -37,6 +37,9 @@
         <br>
         <small><b>DNI:</b><br>{{$alumno->Dni}}
         </small>
+        <br>
+        <small><b>Escuela:</b><br>{{$alumno->escuela->nombre}}
+        </small>
     </div>
 
     <p class="text-semibold text-main pad-all mar-no">Sobre mí</p>
