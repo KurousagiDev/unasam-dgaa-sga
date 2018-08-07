@@ -16,7 +16,7 @@
             </div>
             <div class="col-xs-3">
                 <p class="h4 mar-no">{{$promedios->periodo?:'--'}}</p>
-                <small class="text-muted">Útima matrícula</small>
+                <small class="text-muted">Última matrícula</small>
             </div>
         </div>
     </div>
