@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests;
 
+use App\Alumno;
 use App\Http\Requests\Request;
 use App\Rendimiento;
 
@@ -15,7 +16,9 @@ class EncuestaRequest extends Request
     public function authorize()
     {
         $alumno = $this->route('alumno');
-
+        if (is_string($alumno)) {
+            $alumno = Alumno::findOrFail($alumno);
+        }
         if (user()->cannot('manage', [$alumno, guard()])) {
             return false;
         }
