@@ -8,7 +8,7 @@
 @section('pagetitle','Resultados de las encuestas - ' . $semestre . ' - ' . $departamento->nombre)
 {{--Contenido--}}
 @section('content')
-    <div class="row">
+    {{--}}<div class="row">
         <div class="col-md-6 col-md-offset-3">
             <div class="panel">
                 <div class="panel-body">
@@ -22,10 +22,10 @@
                 </div>
             </div>
         </div>
-    </div>
+    </div>--}}
     <div class="row">
 
-        <div class="col-md-4 col-xs-12">
+        <div class="col-md-3 col-xs-12">
             <div class="panel panel-bordered-primary">
                 <div class="panel-heading">
                     <h3 class="panel-title">Tipo de reporte</h3>
@@ -64,41 +64,52 @@
             </div>
         </div>
         @if($docentes->count() > 0)
-            <div class="col-md-8 col-xs-12">
+            <div class="col-md-9 col-xs-12">
                 <div class="panel">
                     <div class="panel-body">
-                        <table class="table table-compact" id="tabla_encuesta">
+                        <table class="table table-compact table-bordered" id="tabla_encuesta" style="font-size: 11px">
                             <thead>
                             <tr>
-                                <th>N°</th>
-                                <th>Código</th>
-                                <th class="nowrap">Apellidos y nombres</th>
-                                <th>Pun</th>
-                                <th>Enc</th>
-                                <th>Prom</th>
-                                <th>Calificación</th>
+                                <th rowspan="2">N°</th>
+                                <th rowspan="2">Código</th>
+                                <th class="nowrap" rowspan="2">Apellidos y nombres</th>
+                                @foreach($criterios as $key=>$criterio)
+                                    <th class="text-center" colspan="3">Encuesta {{$key+1}}</th>
+                                @endforeach
+                                <th rowspan="2">Prom</th>
+                                <th rowspan="2">Calificación</th>
+                            </tr>
+                            <tr>
+                                @foreach($criterios as $criterio)
+                                    <th>Enc</th>
+                                    <th>Pun</th>
+                                    <th>Val</th>
+                                @endforeach
                             </tr>
                             </thead>
                             <tbody>
                             @foreach($docentes as $key=>$docente)
                                 <tr>
                                     <td>{{$key+1}}</td>
-                                    <td>{{$docente->docente}}</td>
+                                    <td>{{$docente['datos']['codigo']}}</td>
                                     <td>
                                         @if(!user()->esConsultas())
-                                            <a href="/trabajador/{{$docente->docente}}/encuesta/{{$semestre}}">
-                                                {{utf8_encode($docente->nombredocente)}}
+                                            <a href="/trabajador/{{$docente['datos']['codigo']}}/encuesta/{{$semestre}}">
+                                                {{$docente['datos']['nombre']}}
                                             </a>
                                         @else
-                                            {{utf8_encode($docente->nombredocente)}}
+                                            {{$docente['datos']['nombre']}}
                                         @endif
                                     </td>
-                                    <td>{{$docente->puntaje}}</td>
-                                    <td>{{$docente->alumnos}}</td>
-                                    <td>{{number_format(round($docente->puntaje / $docente->alumnos, 2),2)}}</td>
+                                    @foreach($criterios as $criterio)
+                                        <td>{{$docente[$criterio]['alumnos']}}</td>
+                                        <td>{{$docente[$criterio]['suma']}}</td>
+                                        <td>{{$docente[$criterio]['promedio']}}</td>
+                                    @endforeach
+                                    <td>{{number_format(round($docente['datos']['promedio'],2),2)}}</td>
                                     <td>
-                                            <span class="label label-{{$docente->label}}">
-                                                {{$docente->calificacion}}
+                                         <span class="label label-{{$docente['datos']['label']}}">
+                                               {{$docente['datos']['calificacion']}}
                                             </span>
                                     </td>
                                 </tr>

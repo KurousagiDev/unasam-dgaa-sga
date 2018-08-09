@@ -29,31 +29,40 @@ class EncuestaController extends Controller
         $escuelas = Escuela::where('activo', true)->get();
         $semestre = $request->has('semestre') ? $request->get('semestre') : config('settings.semestre');
 
-        $docentes = DB::connection('sqlsrv')->table('encuestageneral')->select('docente', 'nombredocente', DB::raw('SUM(valoracion) AS puntaje, (COUNT(*) / 20) AS alumnos'))
-            ->where('semestre', $semestre);
+        // $docentes = DB::connection('sqlsrv')->table('encuestageneral')->select('docente', 'nombredocente', DB::raw('SUM(valoracion) AS puntaje, (COUNT(*) / 20) AS alumnos'))
+        //      ->where('semestre', $semestre);
+        $encuestas = DB::connection('sqlsrv')->select('EXEC sga.kw_departamento_encuesta ?,?', [$semestre, $departamento]);
 
-        if (isset($escuela)) {
-            $docentes = $docentes->where('escuela', $escuela)->groupBy('docente', 'nombredocente');
-            $docentes = $docentes->orderBy(DB::raw('SUM(CAST(valoracion AS FLOAT)) / (COUNT(*) / 20)'), 'DESC');
-        } elseif (isset($departamento)) {
-            $docentes = $docentes->where('departamentoacademico', $departamento)->groupBy('docente', 'nombredocente');
-            $docentes = $docentes->orderBy(DB::raw('SUM(CAST(valoracion AS FLOAT)) / (COUNT(*) / 20)'), 'DESC');
-        } else {
-            $docentes = $docentes->where('escuela', 'ASD')->groupBy('docente', 'nombredocente');
+
+        $docentes = collect([]);
+        foreach ($encuestas as $key => $campo) {
+            $array = [];
+            foreach ($campo as $key => $value) {
+                $valor = utf8_encode($value);
+                array_set($array, $key, $valor);
+            }
+            $docentes->push($array);
         }
 
-        $docentes = collect($docentes->get());
-        $docentes->map(
-            function ($docente) {
-                $docente->label = $this->calificacionEncuesta($docente->puntaje, $docente->alumnos)->label;
-                $docente->calificacion = $this->calificacionEncuesta($docente->puntaje, $docente->alumnos)->calificacion;
+        $criterios = collect([]);
+        foreach ($docentes->first() as $key => $item) {
+            if ($key != 'datos') {
+                $criterios->push($key);
+            }
+        }
+        $criterios = $criterios->sort();
 
-                return $docente;
-            });
+        $docentes->map(function ($docente) {
+            $docente['datos']['label'] = $this->calificacionEncuesta($docente['datos']['promedio'])->label;
+            $docente['datos']['calificacion'] = $this->calificacionEncuesta($docente['datos']['promedio'])->calificacion;
+
+            return $docente;
+        });
+
 
         $semestres = Semestre::orderBy('Semestre', 'Desc')->select('Semestre')->get()->take(35);
         $departamento = DepartamentoAcademico::findOrFail($departamento);
-        return view('app.departamento.encuesta.index', compact('departamentos', 'escuelas', 'semestre', 'docentes', 'semestres', 'departamento'));
+        return view('app.departamento.encuesta.index', compact('criterios', 'departamentos', 'escuelas', 'semestre', 'docentes', 'semestres', 'departamento'));
     }
 
     /**
@@ -131,9 +140,8 @@ class EncuestaController extends Controller
         //
     }
 
-    private function calificacionEncuesta($puntaje, $alumnos)
+    private function calificacionEncuesta($promedio)
     {
-        $promedio = $puntaje / $alumnos;
         switch ($promedio) {
             case $promedio >= 90:
                 $calificacion = ['label' => 'success', 'calificacion' => 'Sobresaliente'];
