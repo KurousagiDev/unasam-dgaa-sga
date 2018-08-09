@@ -20,10 +20,9 @@
             <div class="panel-body">
                 <div class="col-md-12">
                     <p class="text-bold">
-                        Se les hace de conocimiento a todos los estudiantes que la aplicación de Encuesta Académica del
-                        Desempeño Docente se realiza en la décimocuarta semana de desarrollo de clases.{{-- en forma
-                        OBLIGATORIA, según la directiva correspondiente aquellos estudiantes que no realicen dicha
-                        encuesta académica serán IMPEDIDOS DE RENDIR LOS EXÁMENES PARCIALES--}}
+                        Estimado(a). Estudiante Santiaguino(a): <br>
+                        Se le solicita completar la siguiente encuesta
+                        Gracias por su apoyo.
                     </p>
                 </div>
                 <div class="col-md-12 table-responsive">
@@ -48,18 +47,13 @@
                                 <td>{{$curso->curso->Nombre}}</td>
                                 <td>{{$curso->curso->Ciclo}}</td>
                                 <td>
-                                    @if ($curso->Encuesta)
-                                        <div class="label label-table label-success">Completada</div>
-                                    @else
-                                        <div class="label label-table label-danger">Pendiente</div>
-                                    @endif
+                                    <div class="label label-table label-danger">Pendiente</div>
                                 </td>
                                 <td>
-                                        <a class="btn btn-xs btn-mint btn-labeled fa fa-external-link"
-                                           href="{{route('alumno.mostrarencuesta.create', [$alumno, 'curso' => $curso])}}">
-                                            Ir a la encuesta
-                                        </a>
-                                    @endunless
+                                    <a class="btn btn-xs btn-mint btn-labeled fa fa-external-link"
+                                       href="{{route('alumno.mostrarencuesta.create', [$alumno, 'curso' => $curso])}}">
+                                        Ir a la encuesta
+                                    </a>
                                 </td>
                             </tr>
                         @endforeach

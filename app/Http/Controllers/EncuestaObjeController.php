@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Semestre;
 use App\verPregunta;
 use App\Preguntao;
 use App\Accion;
