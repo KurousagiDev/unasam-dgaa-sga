@@ -19,8 +19,11 @@ class EncuestaRequest extends Request
         if (is_string($alumno)) {
             $alumno = Alumno::findOrFail($alumno);
         }
-        if (user()->cannot('manage', [$alumno, guard()])) {
-            return false;
+        if (guard() == 'admin') {
+            return user()->escuelas->contains('id', intval($alumno->Escuela));
+        }
+        if (guard() == 'alumno') {
+            return user()->getId() == $alumno->getId();
         }
 
         if ($this->request->has('curso')) {
