@@ -8,6 +8,7 @@ use App\Efecto;
 use App\Models\Maestros\Semestre;
 use App\Preguntao;
 use App\Trabajador;
+use App\Traits\AsignaVariables;
 use PDF;
 use DB;
 use Illuminate\Http\Request;
@@ -16,6 +17,8 @@ use App\Http\Requests;
 
 class ReporteDocenteController extends Controller
 {
+    use AsignaVariables;
+
     public function horario(Trabajador $trabajador, Semestre $semestre)
     {
         $cabecera = DB::connection('sqlsrv')->select("spIT_CAReporteHorarioDocenteZetCabecera ?,?", array($trabajador->Trabajador, $semestre->Semestre));
