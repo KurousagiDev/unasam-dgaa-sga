@@ -40,7 +40,7 @@ class HomeController extends Controller
           /*  if (Encuesta::where('user', user()->getId())->get()->isEmpty()) {
                 return redirect(route('encuesta.index'));
             }*/
-            return redirect(route('alumno.mostrarencuesta.index', user()));
+        //    return redirect(route('alumno.mostrarencuesta.index', user()));
             return redirect(route('alumno.show', user()));
         }
 
