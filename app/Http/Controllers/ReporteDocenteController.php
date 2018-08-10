@@ -2,8 +2,11 @@
 
 namespace App\Http\Controllers;
 
+use App\Accion;
 use App\Curso;
+use App\Efecto;
 use App\Models\Maestros\Semestre;
+use App\Preguntao;
 use App\Trabajador;
 use PDF;
 use DB;
@@ -82,7 +85,12 @@ class ReporteDocenteController extends Controller
                 $calificacion = 'No calculado';
                 break;
         }
-        return view('app.trabajador.encuesta.index', compact('cursos', 'semestre', 'trabajador', 'calificacion'));
+
+        foreach ($cursos as $curso){
+            $curso->objetividad = $this->analisis($curso->escuela,$curso->curricula, $curso->curso, $curso->seccion);
+        }
+
+        return view('pages.trabajador.encuesta.index', compact('cursos', 'semestre', 'trabajador', 'calificacion'));
     }
 
     public function encuestaShow(Trabajador $trabajador, Request $request)
@@ -146,4 +154,128 @@ class ReporteDocenteController extends Controller
         return PDF::loadView('app.trabajador.encuesta.index_print', compact('cursos', 'semestre', 'trabajador', 'calificacion'))
             ->stream('Resultados encuesta - ' . $semestre->Semestre . ' - ' . $trabajador->NombreCompleto . '.pdf');
     }
+
+
+    private function analisis($esccuela1, $curricula1, $curso1,$seccion1){
+        $preguntas = Preguntao::get();
+        $escuela = $esccuela1;
+        $curricula = $curricula1;
+        $curso = $curso1;
+        $seccion = $seccion1;
+
+        //INCIDENCIA
+        foreach ($preguntas as $pregunta) {
+            //incidencia
+            if ($pregunta->estado == 1) {
+                $pregunta->incidencia = $this->incidencia($pregunta->id,$escuela,$curricula,$curso,$seccion);
+            }else{
+                $pregunta->incidencia = 1;
+            }
+
+            //LLENAR MATRICES 'M' 'A' 'B'
+            if($pregunta->tipo1 == 'A'){
+                if($pregunta->tipo2 == 'A'){
+                    $b[$pregunta->id1 - 1][$pregunta->id2 - 1] = $pregunta->incidencia;
+                }else{
+                    $m[$pregunta->id1 - 1][$pregunta->id2 - 1] = $pregunta->incidencia;
+                }
+            }else{
+                $a[$pregunta->id1 - 1][$pregunta->id2 - 1] = $pregunta->incidencia;
+            }
+        }
+
+        //EFECTOS OLVIDADOS
+        $z = $this->efectosOlvidados($m, $b);
+
+        $z = $this->transponer($z);
+        $a = $this->transponer($a);
+
+        $m1 = $this->efectosOlvidados($z, $a);
+
+        //$z = $this->transponer($z);
+        //$a = $this->transponer($a);
+        $m1 = $this->transponer($m1);
+
+        $max = 0;
+
+        for ($i=0; $i < count($m); $i++) {
+            for ($j=0; $j < count($m[$i]); $j++) {
+                $resta[$i][$j] = $m1[$i][$j] - $m[$i][$j];
+                if ($max < $resta[$i][$j]) {
+                    $max = $resta[$i][$j];
+                    $x = $i;
+                    $y = $j;
+                }
+            }
+        }
+
+        if ($a[1][0] <= 0){
+            $mensaje = 'No hay respuesta';
+        }else {
+            $mensaje = $this->interpretacion($a, $m, $x, $y);
+        }
+        return $mensaje;
+    }
+
+    private function incidencia($pregunta, $escuela, $curricula, $curso, $seccion){
+        $semestre = $this->inicializarSemestre(request());
+        $serieNormalizada = collect(DB::connection('sqlsrv')->select('Exec [objetividad].[obj_serie_normalizada] ?,?,?,?,?,?', [$pregunta, $semestre, $escuela, $curricula, $curso, $seccion]));
+        $totalFrecuencia = 1;
+        $sumaAcumulacion = 0;
+
+        foreach ($serieNormalizada as $item) {
+            //$item->acumulacion = $totalFrecuencia;
+            $sumaAcumulacion += $totalFrecuencia;
+            $totalFrecuencia -= $item->normalizacion;
+        }
+        $sumaAcumulacion /= 10;
+
+        return $sumaAcumulacion;
+    }
+
+    private function efectosOlvidados($primera, $segunda){
+        for ($i=0; $i < count($primera); $i++) {
+            for ($j=0; $j < count($primera[$i]); $j++) {
+                $mayor = 0;
+                for ($k=0; $k < count($primera); $k++) {
+
+                    //Encontrar el menor del par
+                    if($primera[$k][$j] > $segunda[$i][$k]){
+                        $menor = $segunda[$i][$k];
+                    }else{
+                        $menor = $primera[$k][$j];
+                    }
+
+                    //Encontrar el mayor de los menores
+                    if($mayor < $menor){
+                        $mayor = $menor;
+                    }
+
+                }
+
+                $respuesta[$i][$j] = $mayor;
+
+            }
+        }
+        return $respuesta;
+    }
+
+    private function transponer($array) {
+        return array_map(null, ...$array);
+    }
+
+    //$b = $acciones
+    private function interpretacion($a, $m, $x, $y){
+        $accion = Accion::where('id',$x+1)->first();
+        $efecto = Efecto::where('id',$y+1)->first();
+
+        $y1 = array_search(max($m[$x]), $m[$x]);
+
+        $efecto2 = Efecto::where('id',$y1+1)->first();
+
+        $mensaje = $accion->accion." incide sobre ".$efecto2->efecto." a través de ".$efecto->efecto;
+
+        return $mensaje;
+    }
+
 }
