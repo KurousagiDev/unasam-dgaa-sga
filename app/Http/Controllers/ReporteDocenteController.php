@@ -218,6 +218,7 @@ class ReporteDocenteController extends Controller
             $mensaje = $this->interpretacion($a, $m, $x, $y);
         }
         return $mensaje;
+
     }
 
     private function incidencia($pregunta, $escuela, $curricula, $curso, $seccion){

@@ -51,7 +51,7 @@
                                     <td class="text-center">{{$curso->totalalumnosencuesta}}</td>
                                     <td class="text-center">{{round($curso->promedio,2)}}</td>
                                     <td class="text-center">{{$curso->descripcion}}</td>
-                                    <td class="text-center">{{$curso->objetividad}}</td>
+                                    <td class="text-center">{{utf8_encode($curso->objetividad)}}</td>
                                     <td class="text-center">
                                         <form action="{{route('trabajador.encuesta.show', $trabajador->Trabajador)}}" method="POST" style="display: inline">
                                             {{csrf_field()}}
