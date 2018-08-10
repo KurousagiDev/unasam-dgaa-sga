@@ -45,20 +45,23 @@ class EncuestaController extends Controller
         }
 
         $criterios = collect([]);
-        foreach ($docentes->first() as $key => $item) {
-            if ($key != 'datos') {
-                $criterios->push($key);
+        if ($docentes->count() > 0) {
+            foreach ($docentes->first() as $key => $item) {
+                if ($key != 'datos') {
+                    $criterios->push($key);
+                }
             }
         }
         $criterios = $criterios->sort();
 
-        $docentes->map(function ($docente) {
+        $docentes->transform(function ($docente) {
+
             $docente['datos']['label'] = $this->calificacionEncuesta($docente['datos']['promedio'])->label;
+
             $docente['datos']['calificacion'] = $this->calificacionEncuesta($docente['datos']['promedio'])->calificacion;
 
             return $docente;
         });
-
 
         $semestres = Semestre::orderBy('Semestre', 'Desc')->select('Semestre')->get()->take(35);
         $departamento = DepartamentoAcademico::findOrFail($departamento);
