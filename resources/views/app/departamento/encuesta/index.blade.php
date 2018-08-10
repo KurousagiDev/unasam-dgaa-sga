@@ -104,7 +104,7 @@
                                     @foreach($criterios as $criterio)
                                         <td>{{$docente[$criterio]['alumnos']}}</td>
                                         <td>{{$docente[$criterio]['suma']}}</td>
-                                        <td>{{$docente[$criterio]['promedio']}}</td>
+                                        <td>{{number_format(round($docente[$criterio]['promedio'],2),2)}}</td>
                                     @endforeach
                                     <td>{{number_format(round($docente['datos']['promedio'],2),2)}}</td>
                                     <td>
