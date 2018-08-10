@@ -35,6 +35,7 @@
                                 <th>Enc.</th>
                                 <th>Promedio</th>
                                 <th>Resultado</th>
+                                <th>Objetividad</th>
                                 <th></th>
                             </tr>
                             </thead>
