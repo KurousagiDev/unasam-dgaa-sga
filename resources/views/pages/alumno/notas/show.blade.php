@@ -111,6 +111,28 @@
                                         {{--round($curso->valor_total,2)>20?'--':round($curso->valor_total,2)--}}
                                     </td>
                                 </tr>
+                                @if($curso->sustitutorio)
+                                    <tr>
+                                        <td class=""></td>
+                                        <td class=""></td>
+                                        <td class=""></td>
+                                        <td class="text-bold ">Sustitutorio</td>
+                                        <td class="text-bold  text-right">
+                                            {{$curso->sustitutorio->sustitutorio<=20?$curso->sustitutorio->sustitutorio:'--'}}
+                                            ({{$curso->sustitutorio->sustitutorio<=20?$curso->sustitutorio->variable:'--'}}
+                                            )
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td class=""></td>
+                                        <td class=""></td>
+                                        <td class=""></td>
+                                        <td class="text-bold">Aplazado</td>
+                                        <td class="text-bold text-right">
+                                            {{$curso->sustitutorio->aplazado<=20?$curso->sustitutorio->aplazado:'--'}}
+                                        </td>
+                                    </tr>
+                                @endif
                                 </tfoot>
                             </table>
                         </div>

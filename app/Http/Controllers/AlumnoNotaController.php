@@ -137,6 +137,7 @@ class AlumnoNotaController extends Controller
                 }
                 $curso->valor_total = $curso->formulas->sum('valor_total') / $curso->formulas->sum('peso');
             }
+            $curso->sustitutorio = Aplazado::where('alumno', $curso->Alumno)->where('curso_programado_id', $curso->CursoProgramado)->first();
         }
         return $cursos_matriculados;
     }
