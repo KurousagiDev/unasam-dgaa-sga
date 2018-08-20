@@ -46,7 +46,7 @@ class ActasController extends Controller
             $trabajador->resumen = collect([
                 'total' => $trabajador->cursoprogramado($semestre)->count(),
                 'actas' => $trabajador->cursos->filter(function ($curso) {
-                    return $curso->acta->aprobado;
+                    return $curso->acta?$curso->acta->aprobado:false;
                 })->count()
             ]);
             return $trabajador;
