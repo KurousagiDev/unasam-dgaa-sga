@@ -62,10 +62,10 @@
                     <tbody>
                     @foreach($cursos as $curso)
                         <tr>
-                            <td>{{ $curso->escuela }}</td>
+                            <td>{{ utf8_encode($curso->escuela) }}</td>
                             <td>{{ $curso->curricula_id }}</td>
                             <td style="white-space: nowrap">{{ $curso->curso_id }}</td>
-                            <td>{{ $curso->curso }}</td>
+                            <td>{{ utf8_encode($curso->curso) }}</td>
                             <td class="text-center">{{ $curso->creditos }}</td>
                             <td class="text-center">{{ $curso->horas_teoria }}</td>
                             <td class="text-center">{{ $curso->horas_practica }}({{ $curso->horas_reales}})
