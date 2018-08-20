@@ -6,6 +6,7 @@ use App\Acta;
 use App\CursoProgramado;
 use App\DepartamentoAcademico;
 use App\Trabajador;
+use App\Traits\AsignaVariables;
 use PDF;
 use Illuminate\Http\Request;
 
@@ -14,6 +15,7 @@ use App\Http\Controllers\Controller;
 
 class ActasController extends Controller
 {
+    use AsignaVariables;
     /**
      * Display a listing of the resource.
      *
@@ -22,7 +24,7 @@ class ActasController extends Controller
     public function index($departamento_academico, Request $request)
     {
         $departamento_academico = DepartamentoAcademico::findOrFail($departamento_academico);
-        $semestre = '2017-2';
+        $semestre = $this->inicializarSemestre($request);
         $departamentos = user()->departamentos;
 
 
