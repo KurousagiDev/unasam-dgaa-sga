@@ -172,8 +172,9 @@ class SustitutorioController extends Controller
             }
         }
 
-        $formulas = Formula::where('curso_programado_id', $curso->CursoProgramado)->where('sustituible', 1)->lists('id');
-        $notas_bd = Nota::whereIn('formula_id', $formulas)->lists('id');
+        $formulas = Formula::withTrashed()->where('curso_programado_id', $curso->CursoProgramado)->where('sustituible', 1)->lists('id');
+        $formulas2 = Formula::withTrashed()->where('curso_programado_id', $curso->CursoProgramado)->lists('id');
+        $notas_bd = Nota::withTrashed()->whereIn('formula_id', $formulas2)->lists('id');
         Sustitutorio::whereIn('nota_id', $notas_bd)->delete();
 
         foreach ($request->get('alumnos') as $alumno) {
