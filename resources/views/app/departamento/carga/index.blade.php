@@ -89,8 +89,11 @@
                                     Horarios
                                 </a>
                             </div>
+                        </div>
+                        <br>
+                        <div class="row">
                             <div class="col-md-4">
-                                <a target="_blank" :href="'/departamento/'+departamento+'/horario/'+semestre+'?con_carga=1&pdf=1'" class="btn btn-info btn-labeled fa fa-calendar">
+                                <a target="_blank" :href="'/departamento/'+departamento+'/horario/'+semestre+'?con_carga=1&pdf=1'" class="btn btn-primary btn-labeled fa fa-calendar">
                                     Carga y horarios
                                 </a>
                             </div>
