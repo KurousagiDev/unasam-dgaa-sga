@@ -9,50 +9,12 @@ use App\Trabajador;
 use App\Silabo;
 use DB;
 use PDF;
-use Illuminate\Http\Request;
+use App\Http\Requests\DepartamentoRequest as Request;
 
 use App\Http\Requests;
 
 class ReporteDirectorDepartamentoController extends Controller
 {
-    public function formula(DepartamentoAcademico $departamentoacademico, Request $request)
-    {
-        $semestre = $request->has('semestre') ? $request->get('semestre') : config('settings')->semestre;
-        $trabajadores = $departamentoacademico->trabajadores->lists('Trabajador');
-        $docentes = CursoProgramado::select('TrabajadorTeoria')->whereIn('TrabajadorTeoria', $trabajadores)
-            ->where('semestre', $semestre)->distinct()->lists('TrabajadorTeoria');
-        $docentes = Trabajador::select('Trabajador','NombreCompleto','Nombre','ApellidoPaterno','ApellidoMaterno','Direccion')->whereIn('Trabajador', $docentes)->get();
-        $docentes->map(function ($docente) use ($semestre) {
-            $docente->NombreCompleto = utf8_encode($docente->NombreCompleto);
-            $docente->Nombre = utf8_encode($docente->Nombre);
-            $docente->ApellidoPaterno = utf8_encode($docente->ApellidoPaterno);
-            $docente->ApellidoMaterno = utf8_encode($docente->ApellidoMaterno);
-            $docente->Direccion = utf8_encode($docente->Direccion);
-            $docente->cursos = $docente->cursoprogramado($semestre)->get();
-            $docente->cursos->map(function ($curso) {
-                $curso->datos = $curso->datoscurso;
-                $curso->datos->Nombre = $curso->datoscurso->Nombre;
-                $curso->datos->Mascara = utf8_encode($curso->datoscurso->Mascara);
-                $curso->Nombre = utf8_encode($curso->Nombre);
-                $curso->datos->nombre_equipo_especializado = utf8_encode($curso->datoscurso->nombre_equipo_especializado);
-                $curso->revisado = $curso->checkIfFormulaRevisada();
-                $curso->completado = $curso->checkIfFormulaCorrecta();
-                $curso->silabo = Silabo::where([
-                    'escuela_id' => $curso->Escuela,
-                    'curricula' => $curso->Curricula,
-                    'curso' => trim($curso->Curso),
-                    'seccion' => $curso->Seccion,
-                    'semestre' => config('settings')->semestre
-                ])->first();
-                $curso->formula = Formula::where('curso_programado_id', $curso->CursoProgramado)->where('variable_id', '0')->get();
-                return $curso;
-            });
-            return $docente;
-        });
-        $departamentos = user()->departamentos;
-
-        return view('pages.director_departamento.formula.index', compact('departamentos', 'departamentoacademico', 'docentes'));
-    }
 
     /**
      * Pagina principal alternativas docentes

@@ -1,7 +1,6 @@
 <?php
 
 Route::group(['middleware' => ['web', 'auth:admin']], function () {
-    Route::get('departamento/{departamentoacademico}/formula', 'ReporteDirectorDepartamentoController@formula')->name('director_departamento.formula');
     Route::resource('revisionformula', 'RevisionFormulaController');
     Route::get('departamento/{departamentoacademico}/mismodocente/alternativas', 'ReporteDirectorDepartamentoController@alternativasMismoDocente')->name('departamento.report.alternativas_mismodocente');
     Route::get('departamento/{departamentoacademico}/mismodocente', 'ReporteDirectorDepartamentoController@alternativasMismoDocenteShow')->name('departamento.report.alternativas_mismodocente.show');
@@ -10,7 +9,6 @@ Route::group(['middleware' => ['web', 'auth:admin']], function () {
     Route::resource('departamento.actas', 'Web\Departamento\Supervision\ActasController');
     Route::resource('departamento.encuesta_academica', 'Web\Departamento\EncuestaController');
     Route::resource('encuesta_academica', 'Web\Departamento\EncuestaController');
-    Route::resource('departamento', 'Web\Departamento\DepartamentoController');
     Route::resource('departamento.horario', 'Web\Departamento\HorarioController');
     Route::get('departamento/{departamento}/carga/imprimir', 'Web\Departamento\CargaController@create_print')->name('departamento.carga.imprimir');
 
@@ -29,6 +27,13 @@ Route::group(['middleware' => ['web', 'auth:admin']], function () {
     Route::get('departamento/{departamento}/procesos/cumplimiento', 'Web\Departamento\ProcesosController@cumplimiento')->name('departamento.procesos.cumplimiento');
     Route::resource('departamento.cumplimiento', 'Web\Departamento\Supervision\CumplimientoController');
 
+    /**
+     * Validación de fórmulas
+     */
+    Route::resource('departamento.formula', 'Web\Departamento\ValidacionFormulasController');
+
+
+    Route::resource('departamento', 'Web\Departamento\DepartamentoController');
 });
 
 

@@ -3,7 +3,7 @@
     <hr class="new-section-sm bord-no mar-no">
     <div class="text-center">
         <h3>Distribución de carga académica</h3>
-        <p1 class="text-light">{{$departamento->nombre}}</p1>
+        <p class="text-light">{{$departamento->nombre}}</p>
     </div>
     <hr class="new-section-md bord-no  mar-no">
 @endsection

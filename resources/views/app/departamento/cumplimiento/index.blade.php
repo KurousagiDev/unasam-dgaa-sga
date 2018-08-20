@@ -2,9 +2,8 @@
 
 {{--Titulo--}}
 @section('title')
-    <h1 class="page-header text-overflow">Supervisión del cumplimiento de ingreso de recursos al SGA - {{$semestre}}
-        <small>{{$departamento_academico->nombre}}</small>
-    </h1>
+    <h1 class="page-header text-overflow">Supervisión del cumplimiento de ingreso de recursos al SGA</h1>
+    <p class="text-light">@{{departamento.nombre}}</p>
 @endsection
 
 {{--Contenido--}}
@@ -13,20 +12,53 @@
         <div class="col-md-12">
             <div class="panel panel-bordered-primary">
                 <div class="panel-heading">
-                    <div class="panel-control">
-                        <button class="btn btn-default" id="btn_cumplimiento_docente"
-                                data-target="#panel_cumplimiento_docente" v-on:click="fetchDocentes()"
-                                data-toggle="panel-overlay">
-                            <i class="fa fa-rotate-right fa-fw"></i> Recargar
-                        </button>
-                        <a class="btn btn-labeled btn-primary fa fa-print "
-                           href="{{route('departamento.cumplimiento.show', [$departamento_academico,'semestre'=>$semestre])}}">Imprimir</a>
-                    </div>
                     <h3 class="panel-title">
-                        Listado general de docentes
+                        Semestre @{{semestre.Semestre}}
                     </h3>
                 </div>
                 <div class="panel-body" id="panel_cumplimiento_docente">
+                    <div class="row">
+                        <div class="col-md-4">
+                            <label class="text-bold">Departamento académico</label>
+                            <select class="form-control" name="departamento_id" id="departamento_id"
+                                    v-model="departamento_id">
+                                @foreach($departamentos as $departamento)
+                                    <option value="{{$departamento->id}}">{{$departamento->nombre}}</option>
+                                @endforeach
+                            </select>
+                        </div>
+                        <div class="col-md-2">
+                            <label class="text-bold">Semestre</label>
+                            <select class="form-control" name="semestre" id="semestre"
+                                    v-model="semestre_id">
+                                @foreach($semestres as $s)
+                                    <option value="{{$s->Semestre}}">{{$s->Semestre}}</option>
+                                @endforeach
+                            </select>
+                        </div>
+                        <div class="col-md-2">
+                            <label>&nbsp;</label><br>
+                            <button @click="fetchDocentes('/api/departamento/'+departamento_id+'/cumplimiento?semestre='+semestre_id)"
+                                    class="btn btn-default">Seleccionar
+                            </button>
+                        </div>
+                        <div class="col-md-4 text-right pull-right">
+                            <label>&nbsp;</label><br>
+                            <a class="btn btn-labeled btn-primary fa fa-print "
+                               :href="'/departamento/'+departamento_id+'/cumplimiento/'+semestre_id">Imprimir</a>
+                            <button class="btn btn-default" id="btn_cumplimiento_docente"
+                                    data-target="#panel_cumplimiento_docente" @click="fetchDocentes()"
+                                    data-toggle="panel-overlay">
+                                <i class="fa fa-rotate-right fa-fw"></i> Por defecto
+                            </button>
+                        </div>
+                    </div>
+                    <hr>
+                    <div class="row">
+                        <div class="col-md-8">
+                            <h4>Cursos</h4>
+                        </div>
+                    </div>
                     <div class="row">
                         <input type="hidden" id="api_url"
                                value="{{route('api.departamento.cumplimiento.index', [$departamento_academico,'semestre'=>$semestre])}}">
@@ -156,12 +188,15 @@
 @section('js')
     <script>
         new Vue({
-            el: '#app',
+            el: '#container',
             data: {
                 docentes: [],
                 docente: {},
-                curso: {}
-
+                curso: {},
+                departamento: {},
+                departamento_id: '',
+                semestre_id: '',
+                semestre: {}
             },
             created: function () {
             },
@@ -175,10 +210,15 @@
                 this.fetchDocentes();
             },
             methods: {
-                fetchDocentes: function (cursos) {
+                fetchDocentes: function (url) {
+                    var url = url ? url : $("#api_url").val();
                     $('#btn_cumplimiento_docente').niftyOverlay('show');
-                    this.$http.get($("#api_url").val()).then(function (response) {
-                        this.docentes = response.data;
+                    this.$http.get(url).then(function (response) {
+                        this.docentes = response.data.docentes;
+                        this.semestre = response.data.semestre;
+                        this.semestre_id = response.data.semestre.Semestre;
+                        this.departamento = response.data.departamento;
+                        this.departamento_id = response.data.departamento.id;
                         this.$nextTick(function () {
                             $('[data-toggle="tooltip"]').tooltip();
                         });

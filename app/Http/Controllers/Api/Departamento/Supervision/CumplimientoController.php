@@ -6,6 +6,7 @@ use App\CursoProgramado;
 use App\DepartamentoAcademico;
 use App\Formula;
 use App\Models\Sga\Departamento\NotificacionIncumplimiento;
+use App\Semestre;
 use App\Silabo;
 use App\Trabajador;
 use Illuminate\Http\Request;
@@ -64,7 +65,12 @@ class CumplimientoController extends Controller
             ]);
             return $trabajador;
         });
-        return $trabajadores;
+
+        return [
+            'docentes' => $trabajadores,
+            'semestre' => Semestre::findOrFail($semestre),
+            'departamento' => $departamento_academico
+        ];
     }
 
     /**

@@ -1,11 +1,9 @@
 @extends('layout.principal')
 {{--Titulo--}}
 @section('title')
-    <h1 class="page-header text-overflow">Formato S06
-        <small>Formato de control de acciones de supervisión de la dirección de escuela sobre la actividad de
-            aprendizaje
-        </small>
-    </h1>
+    <h1 class="page-header text-overflow">Control de avance académico y asistencia a clases por el departamento
+        académico</h1>
+    <p class="text-light">{{user()->departamentos()->first()->nombre}}</p>
 @endsection
 {{--Contenido--}}
 @section('content')
@@ -14,7 +12,7 @@
             <div class="panel panel-bordered-primary">
                 <div class="panel-heading">
                     <h3 class="panel-title">
-                        Oficina General de Estudios
+                        Formato S06
                         <small>
                             Unidad de Programación y Control Académico
                         </small>

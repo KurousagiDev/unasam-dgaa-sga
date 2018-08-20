@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Web\Departamento\Supervision;
 
 use App\DepartamentoAcademico;
 use App\Http\Requests\DepartamentoRequest;
+use App\Semestre;
 use PDF;
 use Illuminate\Http\Request;
 
@@ -23,11 +24,14 @@ class CumplimientoController extends Controller
      */
     public function index($departamento_academico, DepartamentoRequest $request)
     {
+
         $semestre = $request->has('semestre') ? $request->get('semestre') : config('settings')->semestre;
-        $departamentos = user()->departamentos;
+        $departamentos = user()->departamentos()->orderBy('nombre')->get();
+        $semestres = Semestre::where('Semestre', '>=', '2016-1')->orderBy('Semestre', 'Desc')->get();
         $departamento_academico = DepartamentoAcademico::findOrFail($departamento_academico);
 
-        return view('app.departamento.cumplimiento.index', compact('semestre', 'departamento_academico', 'departamentos'));
+        return view('app.departamento.cumplimiento.index',
+            compact('semestre', 'departamento_academico', 'departamentos', 'semestres'));
     }
 
     /**
@@ -64,7 +68,7 @@ class CumplimientoController extends Controller
         $departamento_academico = DepartamentoAcademico::findOrFail($departamento_academico);
         $cumplimiento = new \App\Http\Controllers\Api\Departamento\Supervision\CumplimientoController;
         $docentes = $cumplimiento->index($departamento_academico->id, $request);
-        // dd($docentes);
+        $docentes = $docentes['docentes'];
         //return view('app.autoridades.director_departamento.supervision.cumplimiento.print', compact('docentes', 'semestre', 'departamento_academico', 'departamentos'));
 
         return PDF::loadView('app.departamento.cumplimiento.print',

@@ -14,11 +14,15 @@
         'icon'=>'ti-ruler-pencil', 'text' => 'Distribución de carga académica', 'is_title' => true])
 {{--Supervisión de cumplimiento de ingreso de recursos al SGA--}}
 @include('layout.sidebar._sidebar_item', ['id' => 'departamento_procesos_cumplimiento_index',
-        'url' => route('departamento.procesos.cumplimiento', user()->departamentos()->first()),
+        'url' => route('departamento.cumplimiento.index', user()->departamentos()->first()),
         'icon' => 'ti-check-box', 'text' => 'Cumplimiento SGA', 'is_title' => true])
 {{--Validación de fórmulas--}}
-@include('layout.sidebar._sidebar_item', ['id' => 'departamento_formula_index', 'url' => route('director_departamento.formula', user()->departamentos->first()),
+@include('layout.sidebar._sidebar_item', ['id' => 'departamento_formula_index', 'url' => route('departamento.formula.index', user()->departamentos->first()),
 'icon' => 'ti-pencil-alt', 'text' => 'Validación de fórmulas', 'is_title' => true])
+{{--Control de avance académico--}}
+@include('layout.sidebar._sidebar_item', ['id' => 'supervisiones_s06index', 'url' => route('supervision.s06.index'),
+'text' => 'Control de avance académico', 'icon' => 'ti-agenda', 'is_title' => true])
+
 
 <li class="list-divider"></li>
 <li class="list-header">Reportes</li>
@@ -35,11 +39,7 @@
 'icon' => 'fa fa-table', 'text' => 'Carga y horarios docentes', 'is_title' => true])
 @include('layout.sidebar._sidebar_item', ['id' => 'trabajador_index', 'url' => route('departamento.horario.index', user()->departamentos()->first()),
 'icon' => 'fa fa-calendar', 'text' => 'Reportes de horarios', 'is_title' => true])
-<li class="list-divider"></li>
-<li class="list-header">Supervisiones</li>
 
-@include('layout.sidebar._sidebar_item', ['id' => 'supervisiones_s06index', 'url' => route('supervision.s06.index'),
-'text' => 'Formatos S06', 'icon' => 'ti-agenda', 'is_title' => true])
 
 <li class="list-divider"></li>
 <li class="list-header">Otros</li>
