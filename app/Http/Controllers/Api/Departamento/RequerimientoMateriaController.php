@@ -61,7 +61,11 @@ class RequerimientoMateriaController extends Controller
         $cursos = collect(DB::connection('sqlsrv')->select('EXEC sga.kw_departamento_requerimiento_materias_show_listar_cursos ?,?', [
             $departamento->id, $semestre->Semestre
         ]));
-
+        $cursos->map(function ($curso) {
+            $curso->curso = utf8_encode($curso->curso);
+            $curso->escuela = utf8_encode($curso->escuela);
+            return $curso;
+        });
         $escuelas = $cursos->pluck('escuela', 'escuela_id');
         return compact('cursos', 'escuelas');
     }
