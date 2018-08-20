@@ -10,61 +10,72 @@
 @endsection
 {{--Contenido--}}
 @section('content')
-    <div class="row">
-        <div class="col-md-10 col-md-offset-1">
-            <div class="panel panel-bordered-primary" id="app">
+    <div class="row" id="app">
+        <div class="col-md-12">
+            <div class="panel panel-bordered-primary">
                 <div class="panel-heading">
                     <h3 class="panel-title">Requerimientos de prematrícula
                         <small>{{$escuela->nombre}}</small>
                     </h3>
                 </div>
                 <div class="panel-body">
+                    <input type="hidden" id="ruta_api_requerimiento"
+                           value="{{route('api.escuela.requerimientos.index', $escuela->id)}}">
+                    <input type="hidden" id="ruta_web_requerimiento"
+                           value="{{route('escuela.requerimientos.index', $escuela->id)}}">
+                    <input type="hidden" id="semestre_actual" value="{{$semestre}}">
                     <div class="row">
                         <div class="col-md-12 table-responsive">
                             <table id="tabla_cruces" style="font-size: 11px; width: 100%"
                                    class="table table-condensed table-bordered">
                                 <thead>
                                 <tr>
-                                    <th>N°</th>
+                                    <th width="3%">N°</th>
                                     <th>Código</th>
-                                    <th>Currícula</th>
+                                    <th width="3%">Cur.</th>
                                     <th>Curso</th>
-                                    <th>Ciclo</th>
-                                    <th>Tipo</th>
-                                    <th>Cred</th>
-                                    <th>HT</th>
-                                    <th>HP</th>
-                                    <th>Departamento Académico</th>
-                                    <th>Matriculados con pago</th>
-                                    <th>Prematriculados</th>
+                                    <th width="3%">Ciclo</th>
+                                    <th width="3%">Tipo</th>
+                                    <th width="3%">Cred</th>
+                                    <th width="3%">HT</th>
+                                    <th width="3%">HP</th>
+                                    <th>Departamento <br> Académico</th>
+                                    {{--}} <th>Matri.</th>--}}
+                                    <th>Prematri.</th>
+                                    <th>Solicitar</th>
                                 </tr>
                                 </thead>
                                 <tbody>
-                                @foreach($cursos as $key=>$curso)
-                                    <tr>
-                                        <td>
-                                            {{$key+1}}
-                                        </td>
-                                        <td>{{$curso->codigo_curso}}</td>
-                                        <td>{{$curso->curricula}}</td>
-                                        <td>
-                                            <a href="{{route('escuela.requerimientos.show', [
-                                            $escuela->id, $semestre,
-                                            'curso' =>$curso->codigo_curso,
-                                            'curricula' => $curso->curricula])}}">
-                                                {{$curso->nombre_curso}}
-                                            </a>
-                                        </td>
-                                        <td>{{$curso->ciclo}}</td>
-                                        <td>{{$curso->tipo_curso}}</td>
-                                        <td>{{$curso->creditos}}</td>
-                                        <td>{{$curso->ht}}</td>
-                                        <td>{{$curso->hp}}</td>
-                                        <td>{{$curso->departamento}}</td>
-                                        <td>{{$curso->alumnos_con_pago}}</td>
-                                        <td>{{$curso->alumnos}}</td>
-                                    </tr>
-                                @endforeach
+                                <tr v-for="(key, curso) in cursos">
+                                    <td>
+                                        @{{key+1}}
+                                    </td>
+                                    <td>@{{curso.codigo}}</td>
+                                    <td>@{{curso.curricula}}</td>
+                                    <td>
+                                        <a :href="ruta_web+'/{{$semestre}}?curso='+curso.codigo+'&curricula='+curso.curricula">
+                                            @{{curso.curso}}
+                                        </a>
+                                    </td>
+                                    <td class="text-center">@{{curso.ciclo}}</td>
+                                    <td class="text-center">@{{curso.tipo_curso}}</td>
+                                    <td class="text-center">@{{curso.creditos}}</td>
+                                    <td class="text-center">@{{curso.horas_teoria}}</td>
+                                    <td class="text-center">@{{curso.horas_practica}}(@{{curso.horas_reales}})</td>
+                                    <td>@{{curso.departamento}}</td>
+                                    {{--}}  <td class="text-center">@{{curso.alumnos_con_pago}}</td>--}}
+                                    <td class="text-center">@{{curso.alumnos}}</td>
+                                    <td>
+                                        <button v-if="curso.solicitado" class="btn btn-xs btn-success"
+                                                @click="solicitarCurso(curso, false)">
+                                            <i class=" fa fa-check"></i> Solicitado
+                                        </button>
+                                        <button v-else class="btn btn-xs btn-bordered-danger bord-no"
+                                                @click="solicitarCurso(curso, true)">
+                                            <i class=" fa fa-edit"></i> No solicitado
+                                        </button>
+                                    </td>
+                                </tr>
                                 </tbody>
                             </table>
                         </div>
@@ -74,7 +85,7 @@
         </div>
     </div>
 @endsection
-@section('containerclass','aside-bright aside-in')
+@section('containerclass','aside-bright')
 @section('aside')
     <p class="pad-hor mar-top text-semibold text-main">
         <span class="pull-right badge badge-warning">{{$escuelas->count()}}</span>Escuelas
@@ -82,7 +93,7 @@
     <!--Family-->
     <div class="list-group bg-trans">
         @foreach($escuelas->sortBy('nombre') as $escuela)
-            <a href="{{route('escuela.requerimientos.index', [$escuela, 'semestre'=>'2018-0'])}}"
+            <a href="{{route('escuela.requerimientos.index', [$escuela, 'semestre'=> $semestre])}}"
                class="list-group-item">
                 <div class="media-left pos-rel">
                     <img class="img-circle img-xs" src="{{asset('images/square.png')}}" alt="{{$escuela->nombre}}">
@@ -100,8 +111,32 @@
 @endsection
 @section('js')
     <script>
-        $(document).ready(function () {
-            $("#tabla_cruces").DataTable();
-        })
+
+        new Vue({
+            el: "#app",
+            data: {
+                cursos: [],
+                ruta_api: '',
+                ruta_web: ''
+            },
+            ready: function () {
+                this.obtenerCursos();
+            },
+            methods: {
+                obtenerCursos: function () {
+                    this.ruta_api = $("#ruta_api_requerimiento").val();
+                    this.ruta_web = $("#ruta_web_requerimiento").val();
+
+                    var semestre_actual = $("#semestre_actual").val();
+                    this.$http.get(this.ruta_api, {
+                        semestre: semestre_actual
+                    }).then(function (response) {
+                        this.cursos = response.data.cursos;
+                    }).catch(function () {
+                        swal('Error', 'No se pudo cargar', 'error');
+                    });
+                }
+            }
+        });
     </script>
 @endsection

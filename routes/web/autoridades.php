@@ -38,7 +38,7 @@ Route::group(['middleware' => ['web', 'director_escuela', 'encuesta']], function
     Route::resource('escuela.preactas', 'Web\Escuela\ImprimirPreactasController');
     Route::resource('escuela.convalidacion_interna', 'Web\Escuela\ConvalidacionInternaController');
     Route::resource('escuela.equivalencias', 'Web\Escuela\EquivalenciasController');
-    Route::resource('escuela.requerimientos', 'Web\Escuela\PreMatriculaController');
+    Route::resource('escuela.requerimientos', 'Web\Escuela\RequerimientoMateriaController');
     Route::resource('escuela.cambio_grupos', 'Web\Escuela\CambioGruposController');
     Route::resource('carta', 'CartaController');
 

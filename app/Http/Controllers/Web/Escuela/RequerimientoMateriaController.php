@@ -7,12 +7,11 @@ use App\Rendimiento;
 use App\Traits\AsignaVariables;
 use DB;
 use App\Escuela;
-use Illuminate\Http\Request;
 
-use App\Http\Requests;
+use App\Http\Requests\EscuelaRequest as Request;
 use App\Http\Controllers\Controller;
 
-class PreMatriculaController extends Controller
+class RequerimientoMateriaController extends Controller
 {
     use AsignaVariables;
 
@@ -24,18 +23,9 @@ class PreMatriculaController extends Controller
     public function index(Escuela $escuela, Request $request)
     {
         $semestre = $this->inicializarSemestre($request);
-        $cursos = collect(DB::connection('sqlsrv')->select('EXEC horarios.kw_escuela_obtener_cursos_programados ?,?', [
-            $escuela->escuela_id, $semestre
-        ]));
-
-        $cursos->map(function ($curso) {
-            $curso->nombre_curso = utf8_encode($curso->nombre_curso);
-            $curso->departamento = utf8_encode($curso->departamento);
-            return $curso;
-        });
 
         $escuelas = user()->escuelas;
-        return view('app.escuela.requerimiento.index', compact('escuela', 'semestre', 'cursos', 'escuelas'));
+        return view('app.escuela.requerimiento.index', compact('escuela', 'semestre', 'escuelas'));
     }
 
     /**

@@ -41,6 +41,7 @@ Route::group(['middleware' => ['auth:admin']], function () {
     Route::resource('escuela.alumnos', 'Api\Escuela\AlumnosController');
     Route::resource('escuela.cambio_grupos', 'Api\Escuela\CambioGruposController');
 
+    Route::resource('escuela.requerimientos', 'Api\Escuela\RequerimientoMateriaController');
 
     Route::resource('escuela.horario', 'Api\Escuela\HorarioController');
     Route::resource('escuela.validacion_horario', 'Api\Escuela\ValidacionHorarioController');
