@@ -31,7 +31,9 @@ class CumplimientoController extends Controller
         $semestre = $request->has('semestre') ? $request->get('semestre') : config('settings')->semestre;
 
         $trabajadores = Trabajador::conCarga($semestre)->select('Trabajador.Trabajador', 'Trabajador.NombreCompleto')
-            ->with('notificaciones_incumplimiento')
+            ->with(['notificaciones_incumplimiento' => function ($query) {
+                return $query->select('id', 'trabajador_id', 'semestre', 'motivo_notificacion', 'notificado');
+            }])
             ->where('DepartamentoAcademico', $departamento_academico->id)->distinct()->get();
 
         $trabajadores->map(function ($trabajador) use ($semestre) {
