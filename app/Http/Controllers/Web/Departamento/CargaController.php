@@ -64,9 +64,11 @@ class CargaController extends Controller
         }
 
         $con_alumnos = $this->asignarVariable('con_alumnos', 0, $request);
+        $filtro_escuela = $this->asignarVariable('escuela_id', '', $request);
         $con_alumnos = $con_alumnos == 1 ? true : false;
 
         $cursos = collect(DB::connection('sqlsrv')->select('EXEC kw_departamento_obtener_carga ?,?', [$departamento->id, $semestre]));
+
         $cursos->map(function ($curso) use ($semestre) {
             $curso->Nombre = utf8_encode($curso->Nombre);
             $curso->nombre_escuela = utf8_encode($curso->nombre_escuela);
@@ -97,6 +99,9 @@ class CargaController extends Controller
         });
         $escuelas = Escuela::select('nombre', 'abreviatura', 'escuela_id')->where('activo', 1)->get();
 
+        if($filtro_escuela != ''){
+            $cursos = $cursos->whereLoose('Escuela', $filtro_escuela);
+        }
         return PDF::loadView('app.departamento.carga.create_print', compact('escuelas', 'departamento', 'semestre', 'cursos','con_alumnos'))
             ->setOrientation('landscape')->stream('Carga académica por curso - ' . $departamento->nombre . ' - ' . $semestre . '.pdf');
     }

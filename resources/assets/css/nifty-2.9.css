@@ -6097,7 +6097,7 @@ button.list-group-item-dark:focus {
 /*======================================*/
 .modal {
     text-align: center;
-    z-index: 10000;
+    z-index: 9998;
 }
 .modal:before {
     content: '';

@@ -11,6 +11,9 @@
         <?php include(public_path() . '/css/bootstrap.css');?>
         thead {display: table-header-group}
         tfoot {display: table-row-group}
+        td, th, tr {
+            page-break-inside: avoid !important;
+        }
     </style>
     @yield('css')
 

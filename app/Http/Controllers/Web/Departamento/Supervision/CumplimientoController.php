@@ -27,7 +27,7 @@ class CumplimientoController extends Controller
         $departamentos = user()->departamentos;
         $departamento_academico = DepartamentoAcademico::findOrFail($departamento_academico);
 
-        return view('app.autoridades.director_departamento.supervision.cumplimiento.index', compact('semestre', 'departamento_academico', 'departamentos'));
+        return view('app.departamento.cumplimiento.index', compact('semestre', 'departamento_academico', 'departamentos'));
     }
 
     /**
@@ -67,7 +67,7 @@ class CumplimientoController extends Controller
         // dd($docentes);
         //return view('app.autoridades.director_departamento.supervision.cumplimiento.print', compact('docentes', 'semestre', 'departamento_academico', 'departamentos'));
 
-        return PDF::loadView('app.autoridades.director_departamento.supervision.cumplimiento.print',
+        return PDF::loadView('app.departamento.cumplimiento.print',
             compact('semestre', 'departamento_academico', 'departamentos', 'docentes'))
             ->stream('Supervisión del cumplimiento de ingreso de recursos al SGA - ' . $semestre . ' - ' . $departamento_academico->nombre . '.pdf');
 

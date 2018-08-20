@@ -2,6 +2,7 @@
 
 namespace App;
 
+use App\Models\Sga\Departamento\NotificacionIncumplimiento;
 use Carbon\Carbon;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 
@@ -233,6 +234,16 @@ class Trabajador extends Authenticatable
                 ->where('semestre', $semestre);
         }
         return $this->hasMany(ActividadSemestral::class, 'trabajador_id', 'Trabajador');
+    }
+
+    /**
+     * Retorna las notificaiones por incumplimiento de ingreso de recursos al sga del docente
+     *
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany
+     */
+    public function notificaciones_incumplimiento ()
+    {
+        return $this->hasMany(NotificacionIncumplimiento::class, 'trabajador_id','Trabajador');
     }
 
     /**

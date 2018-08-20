@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Api\Departamento\Supervision;
 use App\CursoProgramado;
 use App\DepartamentoAcademico;
 use App\Formula;
+use App\Models\Sga\Departamento\NotificacionIncumplimiento;
 use App\Silabo;
 use App\Trabajador;
 use Illuminate\Http\Request;
@@ -29,12 +30,15 @@ class CumplimientoController extends Controller
         $semestre = $request->has('semestre') ? $request->get('semestre') : config('settings')->semestre;
 
         $trabajadores = Trabajador::conCarga($semestre)->select('Trabajador.Trabajador', 'Trabajador.NombreCompleto')
+            ->with('notificaciones_incumplimiento')
             ->where('DepartamentoAcademico', $departamento_academico->id)->distinct()->get();
 
         $trabajadores->map(function ($trabajador) use ($semestre) {
             $trabajador->NombreCompleto = utf8_encode($trabajador->NombreCompleto);
             $trabajador->legajo = $trabajador->docente($semestre)->select('id')->first();
+
             $trabajador->actividad_semestral = $trabajador->actividad_semestral($semestre)->select('id')->first();
+
             $trabajador->cursos = $trabajador->cursoprogramado($semestre)
                 ->select('CursoProgramado.CursoProgramado', 'CursoProgramado.Escuela', 'CursoProgramado.Curricula', 'CursoProgramado.Curso', 'CursoProgramado.Seccion', 'CursoProgramado.Semestre')
                 ->get();
@@ -45,16 +49,16 @@ class CumplimientoController extends Controller
                     'curso' => trim($curso->Curso),
                     'seccion' => $curso->Seccion,
                     'semestre' => $semestre
-                ])->select('slug','id')->first();
+                ])->select('slug', 'id')->first();
                 $curso->formula = Formula::where('curso_programado_id', $curso->CursoProgramado)->where('variable_id', '0')->first() ? true : false;
                 return $curso;
             });
             $trabajador->silabo = collect([
                 'total' => $trabajador->cursoprogramado($semestre)->count(),
-                'formulas' => $trabajador->cursos->filter(function($curso){
+                'formulas' => $trabajador->cursos->filter(function ($curso) {
                     return $curso->formula == true;
                 })->count(),
-                'silabos' => $trabajador->cursos->filter(function($curso){
+                'silabos' => $trabajador->cursos->filter(function ($curso) {
                     return !is_null($curso->silabo);
                 })->count()
             ]);
@@ -81,7 +85,12 @@ class CumplimientoController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        $notificacion = NotificacionIncumplimiento::create([
+            'trabajador_id' => $request->get('docente')['Trabajador'],
+            'semestre' => $request->get('semestre'),
+            'motivo_notificacion' => $request->get('motivo')
+        ]);
+        return $notificacion;
     }
 
     /**

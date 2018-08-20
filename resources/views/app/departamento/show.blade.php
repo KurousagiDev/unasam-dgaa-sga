@@ -127,7 +127,7 @@
                         </div>
                         <div class="col-xs-4 text-center">
                             <a href="/docente/{{$departamento->id}}/export/2016-1?op=download"
-                               class="btn btn-icon btn-lg icon-2x ti-layout-list-thumb btn-danger add-tooltip"
+                               class="btn btn-icon btn-lg icon-2x ti-download btn-danger add-tooltip"
                                data-original-title="Descargar" target="_blank"></a>
                         </div>
                     </div>

@@ -8,16 +8,23 @@
 'icon' => 'ti-plus', 'text' => 'Agregar docente', 'is_title' => true])
 <li class="list-divider"></li>
 <li class="list-header">Procesos</li>
+{{--Distribución de carga académica--}}
+@include('layout.sidebar._sidebar_item', ['id' => 'departamento_procesos_carga_academica_index',
+        'url' => route('departamento.procesos.carga_academica', user()->departamentos()->first()),
+        'icon'=>'ti-ruler-pencil', 'text' => 'Distribución de carga académica', 'is_title' => true])
+{{--Supervisión de cumplimiento de ingreso de recursos al SGA--}}
+@include('layout.sidebar._sidebar_item', ['id' => 'departamento_procesos_cumplimiento_index',
+        'url' => route('departamento.procesos.cumplimiento', user()->departamentos()->first()),
+        'icon' => 'ti-check-box', 'text' => 'Cumplimiento SGA', 'is_title' => true])
+{{--Validación de fórmulas--}}
 @include('layout.sidebar._sidebar_item', ['id' => 'departamento_formula_index', 'url' => route('director_departamento.formula', user()->departamentos->first()),
-'icon' => 'ti-pencil-alt', 'text' => 'Revisión de fórmulas', 'is_title' => true])
-@include('layout.sidebar._sidebar_item', ['id' => 'departamento_carga_index', 'url' => route('departamento.carga.create', user()->departamentos()->first()),
-'icon' => 'ti-ruler-pencil', 'text' => 'Programación de carga', 'is_title' => true])
+'icon' => 'ti-pencil-alt', 'text' => 'Validación de fórmulas', 'is_title' => true])
+
 <li class="list-divider"></li>
 <li class="list-header">Reportes</li>
 @include('layout.sidebar._sidebar_item', ['id' => 'departamento_actas_index', 'url' => route('departamento.actas.index', user()->departamentos()->first()),
 'icon' => 'ti-check', 'text' => 'Constancia de validación de actas', 'is_title' => true])
-@include('layout.sidebar._sidebar_item', ['id' => 'departamento_cumplimiento_index', 'url' => route('departamento.cumplimiento.index', user()->departamentos()->first()),
-'icon' => 'ti-check-box', 'text' => 'Cumplimiento SGA', 'is_title' => true])
+
 @include('layout.sidebar._sidebar_item', ['id' => 'departamento_alternativas_index', 'url' => route('departamento.report.alternativas_mismodocente', user()->departamentos->first()),
 'icon' => 'ti-exchange-vertical', 'text' => 'Alternativas docentes', 'is_title' => true])
 @include('layout.sidebar._sidebar_item', ['id' => 'docente_index', 'url' => route('docente.index'),
