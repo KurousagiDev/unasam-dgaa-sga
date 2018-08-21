@@ -122,6 +122,9 @@ class MatriculaController extends Controller
         if ($semestre == '2018-0') {
             return redirect(route('nivelacion.alumno.matricula.show', [$alumno, $semestre]));
         }
+        if ($semestre == '2018-2') {
+            return abort(403);
+        }
         $semestre = Semestre::findOrFail($semestre);
         $cursos = $alumno->rendimientosSinCurricula($semestre->Semestre)->get();
 
