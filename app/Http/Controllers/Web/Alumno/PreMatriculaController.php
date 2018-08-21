@@ -321,22 +321,46 @@ class PreMatriculaController extends Controller
      */
     private function getPromedioAnterior(Alumno $alumno, $semestre)
     {
-        $promedios = DB::connection('sqlsrv')->select("exec spIT_CAPromedioAnteriorNuevisimo ?,?,?,?", [$alumno->alumno, $alumno->Escuela, $alumno->Curricula, $semestre])[0];
-        //dd($creditos_aprobados);
+        $promedios = collect(DB::connection('sqlsrv')->select("exec sga.kw_alumno_promedio_semestre_anterior ?,?,?,?", [
+            $alumno->alumno, $alumno->Escuela, $alumno->Curricula, $semestre
+        ]))->first();
 
-
-        $creditos_posibles = $promedios->creditosaprobados > 11 ? ($promedios->promediosemestreanterior >= 13 ? 25 : 24) : 16;
-
-        if ($alumno->forzar_regular == 1) {
-            $creditos_posibles = $creditos_posibles > 24 ? $creditos_posibles : 24;
+        $creditos_posibles = 16;
+        $condicion = 'Irregular';
+        if ($promedios->creditosmatriculados == $promedios->creditosaprobados) {
+            $condicion = 'Regular';
+            $creditos_posibles = 24;
         }
-        if ($alumno->forzar_regular == 2) {
-            $creditos_posibles = 25;
+        if ($promedios->creditosaprobados >= 12) {
+            $condicion = 'Regular';
+            $creditos_posibles = 24;
+            if ($promedios->promediosemestreanterior >= 13) {
+                $creditos_posibles = 25;
+            }
         }
         if ($alumno->forzar_regular == 3) {
+            $condicion = 'Regular';
             $creditos_posibles = 29;
-            return array($promedios, $creditos_posibles);
         }
+
+        /**
+         * 6: Alumnos en riesgo que aprobaron sus cursos
+         */
+        if ($alumno->forzar_regular == 4) {
+            $condicion = 'Regular';
+            $creditos_posibles = 24;
+        }
+        if ($alumno->forzar_regular == 5) {
+            $condicion = 'Irregular';
+            $creditos_posibles = 16;
+        }
+        if ($alumno->forzar_regular == 6) {
+            $condicion = 'Irregular';
+            $creditos_posibles = 24;
+        }
+
+        $promedios->condicion = $condicion;
+        $promedios->creditos_posibles = $creditos_posibles;
 
         return array($promedios, $creditos_posibles);
     }
