@@ -1,4 +1,8 @@
 <div class="row">
+    <h3>Distribución semanal de horas</h3>
+</div>
+<hr>
+<div class="row">
     <div class="col-md-4">
         <h4>Ocupación diaria de horarios</h4>
     </div>
