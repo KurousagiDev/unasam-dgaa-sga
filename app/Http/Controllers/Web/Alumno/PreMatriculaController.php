@@ -180,7 +180,7 @@ class PreMatriculaController extends Controller
             'UsuarioRegistro' => user()->getId(),
             'Aplazado' => 'NP',
             'EsAplazado' => 0,
-            'Observaciones' => 'Prematrícula 2018-1'
+            'Observaciones' => 'Prematrícula 2018-2'
         ]);
 
         return response([
