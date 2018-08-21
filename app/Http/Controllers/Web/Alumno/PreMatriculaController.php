@@ -59,6 +59,10 @@ class PreMatriculaController extends Controller
 
         $estado_alumno = $alumno->estado()->where('semestre', $semestre)->first();
 
+        if(!$estado_alumno){
+            abort(403, 'No se pudo encontrar al alumno');
+        };
+
         if (!$estado_alumno->puede_matricularse) {
             $razon = DB::connection('sqlsrv')->table('sga.estados')->where('id', $estado_alumno->estado_id)->first();
             $razon = $razon ? $razon->descripcion : '';

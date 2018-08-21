@@ -94,17 +94,6 @@ class HorarioController extends Controller
     public function store(Escuela $escuela, Request $request)
     {
 
-        if (!user()->administrador()) {
-            abort(403);
-            if (!user()->escuelas->contains('id', '25')) {
-                if ($escuela->horario()) {
-                    if ($escuela->horario()->validado) {
-                        // abort(403, 'Usted ya validó sus horarios');
-                    }
-                }
-            }
-
-        }
 
         $sede = $this->inicializarSede($request);
         $curso = (object)$request->get('seccion');
@@ -181,9 +170,7 @@ class HorarioController extends Controller
      */
     public function show(Escuela $escuela, $semestre, Request $request)
     {
-        if (!user()->administrador()) {
 
-        }
 
         $sede = $this->inicializarSede($request);
         $curso = (object)$request->get('seccion');
@@ -255,9 +242,7 @@ class HorarioController extends Controller
      */
     public function destroy($id, Request $request)
     {
-        if (!user()->administrador()) {
-            abort(403);
-        }
+
         $sede = $this->inicializarSede($request);
         $curso = (object)$request->get('seccion');
         $ambiente = $request->get('ambiente');
