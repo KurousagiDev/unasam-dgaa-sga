@@ -132,9 +132,15 @@
                         semestre: semestre_actual
                     }).then(function (response) {
                         this.cursos = response.data.cursos;
+                        this.$nextTick(function () {
+                            $("#tabla_cruces").DataTable();
+                        });
                     }).catch(function () {
                         swal('Error', 'No se pudo cargar', 'error');
                     });
+                },
+                solicitarCurso: function (curso) {
+                    curso.solicitado = !curso.solicitado;
                 }
             }
         });
