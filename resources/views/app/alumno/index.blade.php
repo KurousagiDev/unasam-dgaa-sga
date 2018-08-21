@@ -82,6 +82,8 @@
                                     <div class="btn-group">
                                         <a href="{{route('alumno.prematricula.create', [$resultado->alumno, config('settings.semestre')])}}" class="btn btn-sm btn-default"><i
                                                     class="pli-consulting icon-lg icon-fw"></i> Prematrícula</a>
+                                        <a href="{{route('alumno.matricula.create', [$resultado->alumno, config('settings.semestre')])}}" class="btn btn-sm btn-default"><i
+                                                    class="pli-consulting icon-lg icon-fw"></i> Matrícula</a>
                                         <a href="{{route('alumno.reportes', [$resultado->alumno])}}" class="btn btn-sm btn-default"><i
                                                     class="pli-mail icon-lg icon-fw"></i>
                                             Reportes</a>
