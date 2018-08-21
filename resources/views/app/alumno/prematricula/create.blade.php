@@ -123,6 +123,10 @@
                             <p class="list-group-item-text">{{$promedios->creditosaprobados}}</p>
                         </li>
                     </ul>
+                    @if(user()->administrador())
+                        <hr>
+                        <pre>{{$promedios}}</pre>
+                    @endif
                 </div>
             </div>
         </div>
