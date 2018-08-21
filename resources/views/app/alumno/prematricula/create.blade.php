@@ -121,6 +121,11 @@
                             <h4 class="list-group-item-heading">Créditos aprobados:</h4>
 
                             <p class="list-group-item-text">{{$promedios->creditosaprobados}}</p>
+                        </li
+                        <li class="list-group-item list-item-sm">
+                            <h4 class="list-group-item-heading">Créditos matriculados:</h4>
+
+                            <p class="list-group-item-text">{{$promedios->creditosmatriculados}}</p>
                         </li>
                     </ul>
                     @if(user()->administrador())
