@@ -113,7 +113,7 @@ class PreMatriculaController extends Controller
 
         list($promedios, $creditos_posibles) = $this->getPromedioAnterior($alumno, $semestre);
 
-        if ($estado_alumno->tipo_matricula == 'condicionada') {
+        if ($estado_alumno->tipo_matricula == 'condicionado') {
             $fecha_compromiso = Fundado::where('alumno_id', $alumno->getid())->first();
             return view('app.alumno.prematricula.create_reconsideracion',
                 compact('cursos', 'semestre', 'alumno', 'ciclo_maximo', 'fecha_compromiso', 'boleta_matricula', 'boletas_creditos', 'promedios', 'creditos_posibles', 'rendimientos_eliminados'));
