@@ -125,7 +125,7 @@
                     </ul>
                     @if(user()->administrador())
                         <hr>
-                        <pre>{{$promedios}}</pre>
+                        <pre>{{json_encode($promedios)}}</pre>
                     @endif
                 </div>
             </div>
