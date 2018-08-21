@@ -4,6 +4,7 @@
 
 <li class="list-header">Procesos</li>
 @include('layout.sidebar._sidebar_item', ['id' => 'alumno_index', 'url' => route('alumno.index'), 'icon' => 'ti-search','text' => 'Prematrícula', 'is_title' => true])
+@include('layout.sidebar._sidebar_item', ['id' => 'escuela_requerimientos_index', 'url' => route('escuela.requerimientos.index', [user()->escuelas->first(),'semestre'=>'2018-1']),'icon' => 'ti-file', 'text' => 'Solicitar apertura de cursos', 'is_title' => true])
 @include('layout.sidebar._sidebar_item', ['id' => 'escuela_horario_index', 'url' => route('escuela.horario.index', user()->escuelas->first()), 'icon' => 'ti-calendar','text' => 'Elaboración de horarios', 'is_title' => true])
 
 
@@ -44,7 +45,6 @@
 
 <li class="list-divider"></li>
 <li class="list-header">Reportes</li>
-@include('layout.sidebar._sidebar_item', ['id' => 'escuela_requerimientos_index', 'url' => route('escuela.requerimientos.index', [user()->escuelas->first(),'semestre'=>'2018-1']),'icon' => 'ti-file', 'text' => 'Requerimientos prematrícula', 'is_title' => true])
 @include('layout.sidebar._sidebar_item', ['id' => 'escuela_encuestas_index', 'url' => route('escuela.encuesta.index', user()->escuelas->first()),'icon' => 'ti-comments', 'text' => 'Encuestas por alumno', 'is_title' => true])
 @include('layout.sidebar._sidebar_item', ['id' => 'escuela_alumno_index', 'url' => route('escuela.alumnos.index', user()->escuelas->first()),'icon' => 'ti-id-badge', 'text' => 'Reporte de matriculados', 'is_title' => true])
 @include('layout.sidebar._sidebar_item', ['id' => 'escuela_alumno_index', 'url' => route('escuela.reporte.consolidado.index', [user()->escuelas->first(),'semestre'=>'2018-1']),'icon' => 'ti-id-badge', 'text' => 'Reporte consolidado', 'is_title' => true])

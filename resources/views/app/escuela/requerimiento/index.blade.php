@@ -1,10 +1,10 @@
 @extends('layout.principal')
 
 {{--Titulo--}}
-@section('pagetitle','Requerimientos de prematrícula - ' . $escuela->nombre)
+@section('pagetitle','Solicitar apertura de cursos - ' . $escuela->nombre)
 
 @section('title')
-    <h1 class="page-header text-overflow">Requerimientos de prematrícula - {{ $escuela->nombre}}
+    <h1 class="page-header text-overflow">Solicitar apertura de cursos - {{ $escuela->nombre}}
         <small>{{$semestre}}</small>
     </h1>
 @endsection
@@ -14,7 +14,7 @@
         <div class="col-md-12">
             <div class="panel panel-bordered-primary">
                 <div class="panel-heading">
-                    <h3 class="panel-title">Requerimientos de prematrícula
+                    <h3 class="panel-title">Solicitar apertura de cursos
                         <small>{{$escuela->nombre}}</small>
                     </h3>
                 </div>
