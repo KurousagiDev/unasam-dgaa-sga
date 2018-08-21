@@ -24,33 +24,22 @@
                     <div class="panel panel-colorful-info">
                         <div class="panel-heading">
                             <h3 class="panel-title text-main">
-                                CLASES DE REFORZAMIENTO ACADEMICO – 2018-1
+                                PREMATRICULA – 2018-2
 
                             </h3>
                         </div>
                         <div class="panel-body">
 
                             <h4 style="text-space: 10px">
-                                SE COMUNICA A TODOS LOS ESTUDIANTES QUE SE ENCUENTRAN EN RIESGO ACADEMICO,
-                                CORRESPONDIENTE AL SEMESTRE 2018-1; APERSONARSE AL SERVICIO DE PSICOLOGIA (Bach.
-                                Lourdes Caamaño)
-                                DE LA DIRECCION DE BIENESTAR UNIVERSITARIO - CIUDAD UNIVERSITARIA -
-                                SHANCAYAN PARA REALIZAR SU INSCRIPCIÓN EN LOS CURSOS QUE SE DICTAN POR REFORZAMIENTO
-                                ACADÉMICO .
-
-                                A FIN DE REALIZAR SU INSCRIPCION, EN EL HORARIO DE OFICINA de 8:00 a.m. a 1:00 p.m.
-                                y de 2:00 p.m. a 4:00 p.m.
+                                La prematrícula 2018-2 está habilitada.
 
                                 <br>
                             </h4>
 
-                            <p class=text-right>
-                                DBU / USYP
-                            </p>
                             <hr>
 
-                            <a href="/reforzamiento/2018-1/horario/1?pdf=1"
-                               class="btn btn-primary btn-block">Ver horarios y fechas</a>
+                            <a href="{{route('alumno.prematricula.create', $alumno->id)}}"
+                               class="btn btn-primary btn-block">Ir a prematrícula</a>
                         </div>
                     </div>
                     @include('app.alumno._show.cursos', ['alumno' => $alumno])

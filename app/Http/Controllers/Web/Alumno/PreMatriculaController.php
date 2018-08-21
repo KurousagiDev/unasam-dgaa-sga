@@ -91,7 +91,7 @@ class PreMatriculaController extends Controller
                 if (!$alumno->reconsiderado) {
                     $alumno->update([
                         'Activo' => 0,
-                        'razon_desactivado' => '2018-1. Situación académica en proceso de normalización. (' . $curso->veces . ')',
+                        'razon_desactivado' => '2018-2. Situación académica en proceso de normalización. (' . $curso->veces . ')',
                         'matricula_especial' => 1
                     ]);
                 }
@@ -105,11 +105,11 @@ class PreMatriculaController extends Controller
         $semestreoriginalEstudiante = $alumno->rendimientosSinCurriculaSinSemestre()->select('Semestre', 'Alumno')->where('TipoAprobado', 'M')
             ->distinct()->orderBy('Semestre', 'ASC')->first();
 
-        $semestreoriginalEstudiante = $semestreoriginalEstudiante ? $semestreoriginalEstudiante->Semestre : '2018-1';
+        $semestreoriginalEstudiante = $semestreoriginalEstudiante ? $semestreoriginalEstudiante->Semestre : $semestre;
         $semestreoriginalEstudiante = $alumno->SemestreIngreso ? $alumno->SemestreIngreso : $semestreoriginalEstudiante;
 
         $ciclo_maximo = Semestre::select('Semestre')->where('Semestre', '>=', $semestreoriginalEstudiante)
-            ->where('Semestre', 'NOT LIKE', '%-0')->where('Semestre', '<', '2018-1')->where('Activo', 1)->distinct()->count();
+            ->where('Semestre', 'NOT LIKE', '%-0')->where('Semestre', '<', $semestre)->where('Activo', 1)->distinct()->count();
 
         list($promedios, $creditos_posibles) = $this->getPromedioAnterior($alumno, $semestre);
 
@@ -325,7 +325,7 @@ class PreMatriculaController extends Controller
         //dd($creditos_aprobados);
 
 
-        $creditos_posibles = $promedios->creditosaprobados > 11 ? ($promedios->promediosemestreanterior >= 13 ? 25 : 24) : 11;
+        $creditos_posibles = $promedios->creditosaprobados > 11 ? ($promedios->promediosemestreanterior >= 13 ? 25 : 24) : 16;
 
         if ($alumno->forzar_regular == 1) {
             $creditos_posibles = $creditos_posibles > 24 ? $creditos_posibles : 24;

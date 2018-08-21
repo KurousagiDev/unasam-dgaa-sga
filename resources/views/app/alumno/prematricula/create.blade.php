@@ -35,7 +35,7 @@
                         <div class="row">
                             <div class="col-md-4 col-sm-6 col-xs-8">
                                 <p>
-                                    <span class="text-bold"> Total de Créditos Pre matriculados:</span> @{{creditosMatriculados}}
+                                    <span class="text-bold"> Total de Créditos Prematriculados:</span> @{{creditosMatriculados}}
                                 </p>
                             </div>
                         </div>
