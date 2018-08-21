@@ -18,10 +18,10 @@ class RevisaPreMatriculaHabilitada
         if (user()->esConsultas()) {
             return abort(403);
         }
-        if (!user()->administrador()) {
+       /* if (!user()->administrador()) {
             abort(403, 'La prematrícula ha terminado');
         }
-
+*/
         return $next($request);
     }
 }
