@@ -121,7 +121,7 @@
                             <h4 class="list-group-item-heading">Créditos aprobados:</h4>
 
                             <p class="list-group-item-text">{{$promedios->creditosaprobados}}</p>
-                        </li
+                        </li>
                         <li class="list-group-item list-item-sm">
                             <h4 class="list-group-item-heading">Créditos matriculados:</h4>
 
