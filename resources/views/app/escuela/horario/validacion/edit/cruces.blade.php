@@ -43,7 +43,9 @@
     </table>
     --}}
     <div class="row">
-        <h3>Horarios que ocasionan cierre de secciones</h3>
+        <div class="col-md-12">
+            <h3>Horarios que ocasionan cierre de secciones</h3>
+        </div>
     </div>
     <hr>
     <div class="row">

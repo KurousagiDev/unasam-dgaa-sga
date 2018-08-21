@@ -1,5 +1,7 @@
 <div class="row">
-    <h3>Distribución semanal de horas</h3>
+    <div class="col-md-12">
+        <h3>Distribución semanal de horas</h3>
+    </div>
 </div>
 <hr>
 <div class="row">

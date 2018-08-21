@@ -45,7 +45,9 @@
                                     <input type="hidden" id="route_api_inconsistencias_horarios_edit"
                                            value="{{route('api.escuela.inconsistencias.show',[$escuela, $horario->semestre])}}">
                                     <div class="row">
-                                        <h3>Inconsistencias de horarios</h3>
+                                        <div class="col-md-12">
+                                            <h3>Inconsistencias de horarios</h3>
+                                        </div>
                                     </div>
                                     <hr>
                                     <div class="row">
