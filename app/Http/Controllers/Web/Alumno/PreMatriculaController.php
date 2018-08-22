@@ -114,11 +114,6 @@ class PreMatriculaController extends Controller
         list($promedios, $creditos_posibles) = $this->getPromedioAnterior($alumno, $semestre);
 
 
-        if ($alumno->matricula_especial) {
-            return abort(403, 'Situación académica en proceso de normalización, ley 30220.');
-            return view('app.nivelacion.alumnos.matricula.create_alt',
-                compact('cursos', 'alumno', 'ciclo_maximo', 'boleta_matricula', 'boletas_creditos'));
-        }
 
         if ($estado_alumno->tipo_matricula == 'condicionado') {
             $fecha_compromiso = Fundado::where('alumno_id', $alumno->getid())->first();
@@ -126,6 +121,11 @@ class PreMatriculaController extends Controller
                 compact('cursos', 'semestre', 'alumno', 'ciclo_maximo', 'fecha_compromiso', 'boleta_matricula', 'boletas_creditos', 'promedios', 'creditos_posibles', 'rendimientos_eliminados'));
         }
 
+        if ($alumno->matricula_especial) {
+            return abort(403, 'Situación académica en proceso de normalización, ley 30220.');
+            return view('app.nivelacion.alumnos.matricula.create_alt',
+                compact('cursos', 'alumno', 'ciclo_maximo', 'boleta_matricula', 'boletas_creditos'));
+        }
 
 
         return view('app.alumno.prematricula.create',
