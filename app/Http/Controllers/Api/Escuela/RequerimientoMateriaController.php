@@ -73,11 +73,11 @@ class RequerimientoMateriaController extends Controller
             'solicitado' => true
         ]);
 
-        $requerimiento = $curso->requerimientos_materia()->where('semestre', $request->get('semestre'))->first();
+        $requerimiento = $curso->requerimientos_materia()->select('curso_id', 'semestre', 'solicitante_type', 'solicitante_id', 'solicitado')->where('semestre', $request->get('semestre'))->first();
 
         $solicitado = $requerimiento ? $requerimiento->solicitado == 1 : false;
 
-        return compact('solicitado','requerimiento');
+        return compact('solicitado', 'requerimiento');
     }
 
     /**
