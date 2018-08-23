@@ -7,7 +7,7 @@
     padding: 6px 17px;
 }
 
-.btn-hover-danger {
+.btn-bordered-danger {
     background-color: #fff;
     border-color: #ef5350 !important;
     color: #ee4a47;
@@ -23,6 +23,12 @@
     background-color: #fff;
     border-color: #1f897f !important;
     color: #1d8177;
+}
+
+.btn-bordered-info {
+    background-color: #fff;
+    border-color: #03a9f4 !important;
+    color: #03a1f4;
 }
 
 .modal-dialog{

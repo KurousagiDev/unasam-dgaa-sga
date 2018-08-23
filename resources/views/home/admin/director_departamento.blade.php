@@ -1,7 +1,7 @@
 <div class="row">
     @include('home.widgets._widget_mainlink', ['size' => 4, 'bg' => 'danger', 'icon' => 'fa-search', 'text' => 'Búsqueda de docentes', 'a' => route('trabajador.index')])
     @include('home.widgets._widget_mainlink', ['size' => 6, 'bg' => 'info', 'icon' => 'fa-briefcase', 'text' => 'Silabos y fórmulas docentes',
-    'a' => route('director_departamento.formula', user()->departamentos->first())])
+    'a' => route('departamento.formula.index', user()->departamentos->first())])
 </div>
 <div class="row">
     @include('home.widgets._widget_mainlink', ['size' => 8, 'bg' => 'primary', 'icon' => 'fa-briefcase', 'text' => 'Cumplimiento de ingreso de recursos al SGA',

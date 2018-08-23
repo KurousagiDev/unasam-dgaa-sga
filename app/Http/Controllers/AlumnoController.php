@@ -53,7 +53,7 @@ class AlumnoController extends Controller
 
         if ($request->has('q')) {
             DB::enableQueryLog();
-            $resultados = Alumno::select('alumno', 'NombreCompleto', 'Activo', 'Escuela', 'Dni')
+            $resultados = Alumno::select('alumno', 'NombreCompleto', 'Activo', 'Escuela', 'Dni', 'Varon')
                 ->where('alumno', 'LIKE', '%' . $criterio . '%')
                 ->orWhere('NombreCompleto', 'LIKE', '%' . utf8_decode($criterio) . '%')
                 ->orWhere('Dni', 'LIKE', '%' . utf8_decode($criterio) . '%')

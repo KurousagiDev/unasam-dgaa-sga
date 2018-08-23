@@ -1,8 +1,7 @@
 @extends('layout.principal')
 @section('title')
-    <h1 class="page-header text-overflow">Asignación de Carga Docente
-        <small>Para el semestre {{config('settings.semestre')}}</small>
-    </h1>
+    <h1 class="page-header text-overflow">Asignar Carga Docente</h1>
+    <p1 class="text-light">{{$departamento->nombre}}</p1>
 @endsection
 @section('content')
     <div class="row" id="app">
@@ -13,11 +12,6 @@
                         <input type="hidden"
                                value="{{route('departamento.carga.imprimir', [$departamento, 'semestre' => $semestre])}}"
                                id="route-imprimir">
-                        <a :href="ruta_imprimir"
-                           target="_blank"
-                           class="btn btn-default btn-labeled fa fa-print">
-                            Imprimir
-                        </a>
                     </div>
                     <h3 class="panel-title">Listado de cursos en su departamento académico</h3>
                 </div>
@@ -49,10 +43,10 @@
                         <div class="col-md-4">
                             <div class="form-group">
                                 <label for="escuela" class="control-label text-bold">Escuela</label>
-                                <select v-model="escuela" id="escuela" class="form-control">
+                                <select v-model="escuela" id="escuela" class="form-control" name="escuela_id">
                                     <option value="" selected>Todas las escuelas</option>
                                     @foreach($escuelas as $escuela)
-                                        <option value="{{$escuela->abreviatura}}">{{$escuela->nombre}}</option>
+                                        <option value="{{$escuela->escuela_id}}">{{$escuela->nombre}}</option>
                                     @endforeach
                                 </select>
                             </div>
@@ -67,9 +61,12 @@
                             </div>
                         </div>
                         <div class="col-md-4">
-                            <h4>{{$departamento->nombre}} <br>
-                                <small>Departamento Académico</small>
-                            </h4>
+                            <label>&nbsp;</label><br>
+                            <a :href="ruta_imprimir"
+                               target="_blank"
+                               class="btn btn-primary btn-labeled fa fa-print">
+                                Imprimir
+                            </a>
                         </div>
                     </div>
                     <div class="row">
@@ -96,7 +93,7 @@
                                 </thead>
                                 <tbody>
                                 <template
-                                        v-for="(index, curso) in cursos | filterBy escuela in 'abreviatura_escuela'">
+                                        v-for="(index, curso) in cursos | filterBy escuela in 'Escuela'">
                                     <template v-for="(index2, seccion) in curso.secciones"
                                               v-if="curso.secciones.length != 0">
                                         <tr v-for="(index3, grupo) in seccion.grupos">
@@ -125,10 +122,10 @@
                                                        data-original-title="Suficientes secciones programadas"
                                                        data-toggle="tooltip"
                                                        v-if="curso.pre_matriculados + curso.ingresantes<= curso.secciones.length * 50">@{{ curso.pre_matriculados+ curso.ingresantes}}</span>
-                                                   <span class="label label-warning"
-                                                         data-original-title="No hay suficientes secciones programadas"
-                                                         data-toggle="tooltip"
-                                                         v-if="curso.pre_matriculados + curso.ingresantes> curso.secciones.length * 50">@{{ curso.pre_matriculados+ curso.ingresantes}}</span>
+                                                <span class="label label-warning"
+                                                      data-original-title="No hay suficientes secciones programadas"
+                                                      data-toggle="tooltip"
+                                                      v-if="curso.pre_matriculados + curso.ingresantes> curso.secciones.length * 50">@{{ curso.pre_matriculados+ curso.ingresantes}}</span>
                                                 {{--}}
                                                                                                <span class="label label-primary" style="font-size:11px" data-toggle="tooltip"
                                                                                                      data-original-title="Matriculados / Prematriculados">
@@ -149,7 +146,8 @@
                                                     )
                                                     - @{{ seccion.nombre_docente }} - (@{{ seccion.Matriculado }}) -
                                                     [@{{ seccion.tipo }}]</a>
-                                                <span  v-if="!seccion.modificable">(@{{ seccion.Seccion }} ) - @{{ seccion.nombre_docente }} - (@{{ seccion.Matriculado }}
+                                                <span v-if="!seccion.modificable">(@{{ seccion.Seccion }}
+                                                    ) - @{{ seccion.nombre_docente }} - (@{{ seccion.Matriculado }}
                                                     ) - [@{{ seccion.tipo }} ]</span>
                                             </td>
                                             <td>
@@ -164,7 +162,8 @@
                                                    @click.prevent="modificarGrupo(grupo, seccion.grupos)">
                                                     (@{{ grupo.Grupo }}) - @{{ grupo.Nombredocente }}
                                                 </a>
-                                                <span  v-if="!grupo.modificable">(@{{ grupo.Grupo }}) - @{{ grupo.Nombredocente }}</span>
+                                                <span v-if="!grupo.modificable">(@{{ grupo.Grupo }}
+                                                    ) - @{{ grupo.Nombredocente }}</span>
                                             </td>
                                             <td v-if="index3 == 0"
                                                 :rowspan="seccion.grupos?seccion.grupos.length:1">
@@ -184,7 +183,7 @@
                                                 :rowspan="obtenerLongitud(curso)">@{{ curso.Curso}}</td>
                                             <td v-if="index2 == 0 "
                                                 :rowspan="obtenerLongitud(curso)">@{{ curso.Curricula}}</td>
-                                            <td width="40%" v-if="index2 == 0 "
+                                            <td width="30%" v-if="index2 == 0 "
                                                 :rowspan="obtenerLongitud(curso)">
                                                 <b>@{{ curso.Nombre}}</b></td>
                                             <td v-if="index2 == 0 "
@@ -256,7 +255,7 @@
                                             <td style="white-space: nowrap;">@{{ curso.abreviatura_escuela}}</td>
                                             <td style="white-space: nowrap;">@{{ curso.Curso}}</td>
                                             <td>@{{ curso.Curricula}}</td>
-                                            <td width="40%">
+                                            <td width="30%">
                                                 <b>@{{ curso.Nombre}}</b></td>
                                             <td>@{{ curso.Ciclo}}</td>
                                             <td class="text-right">@{{ curso.HorasTeoria}}</td>
@@ -660,6 +659,7 @@
                     if (this.cursos_con_carga) {
                         ruta = ruta + "&con_alumnos=1";
                     }
+                    ruta = ruta + "&escuela_id=" + this.escuela;
                     return ruta;
                 }
             },

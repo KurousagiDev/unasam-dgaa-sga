@@ -12,9 +12,9 @@ Route::group(['middleware' => ['auth:admin']], function () {
 
     Route::resource('modulo', 'Api\Maestros\ModuloController');
 
-
     Route::resource('departamento.cumplimiento', 'Api\Departamento\Supervision\CumplimientoController');
     Route::resource('departamento.actas', 'Api\Departamento\Supervision\ActasController');
+    Route::resource('departamento.requerimiento_materia', 'Api\Departamento\RequerimientoMateriaController');
     Route::resource('departamento.carga', 'Api\Departamento\CargaController');
     Route::resource('departamento.integrados', 'Api\Departamento\Carga\IntegrarController');
     Route::resource('riesgo_academico', 'Api\Escuela\RiesgoAcademicoController');
@@ -41,6 +41,7 @@ Route::group(['middleware' => ['auth:admin']], function () {
     Route::resource('escuela.alumnos', 'Api\Escuela\AlumnosController');
     Route::resource('escuela.cambio_grupos', 'Api\Escuela\CambioGruposController');
 
+    Route::resource('escuela.requerimientos', 'Api\Escuela\RequerimientoMateriaController');
 
     Route::resource('escuela.horario', 'Api\Escuela\HorarioController');
     Route::resource('escuela.validacion_horario', 'Api\Escuela\ValidacionHorarioController');

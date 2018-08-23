@@ -94,17 +94,6 @@ class HorarioController extends Controller
     public function store(Escuela $escuela, Request $request)
     {
 
-        if (!user()->administrador()) {
-            abort(403);
-            if (!user()->escuelas->contains('id', '25')) {
-                if ($escuela->horario()) {
-                    if ($escuela->horario()->validado) {
-                        // abort(403, 'Usted ya validó sus horarios');
-                    }
-                }
-            }
-
-        }
 
         $sede = $this->inicializarSede($request);
         $curso = (object)$request->get('seccion');
@@ -181,9 +170,7 @@ class HorarioController extends Controller
      */
     public function show(Escuela $escuela, $semestre, Request $request)
     {
-        if (!user()->administrador()) {
 
-        }
 
         $sede = $this->inicializarSede($request);
         $curso = (object)$request->get('seccion');
@@ -255,9 +242,7 @@ class HorarioController extends Controller
      */
     public function destroy($id, Request $request)
     {
-        if (!user()->administrador()) {
-            abort(403);
-        }
+
         $sede = $this->inicializarSede($request);
         $curso = (object)$request->get('seccion');
         $ambiente = $request->get('ambiente');
@@ -268,12 +253,7 @@ class HorarioController extends Controller
         $escuelas_usuario = user()->escuelas()->pluck('escuelas.escuela_id');
 
         $cargas_a_eliminar = json_encode(CargaLectiva::whereIn('CargaLectiva', collect($cargas)->flatten()->toArray())->get());
-        DB::table('auditoria_carga')->insert([
-            'accion' => 'Eliminar',
-            'descripcion' => $cargas_a_eliminar,
-            'usuario' => user()->getName(),
-            'created_at' => Carbon::now()->toDateTimeString()
-        ]);
+
         /*
                 foreach(collect($cargas)->flatten()->toArray() as $carga){
                     $carga_lectiva = CargaLectiva::find($carga);

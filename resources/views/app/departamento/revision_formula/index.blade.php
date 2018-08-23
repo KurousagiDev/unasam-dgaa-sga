@@ -2,26 +2,57 @@
 
 {{--Titulo--}}
 @section('title')
-    <h1 class="page-header text-overflow">Mis datos</h1>
-@endsection
-
-@section('breadcrumb')
-    <li><a href="{{url('/')}}">Inicio</a></li>
-    <li><a href="{{url('alumno')}}">Alumno</a></li>
+    <h1 class="page-header text-overflow">Validación de fórmulas</h1>
+    <p class="text-light">{{$departamento->nombre}}</p>
 @endsection
 
 {{--Contenido--}}
 @section('content')
     <div class="row" id="app">
         <div class="col-md-12">
-            <div class="panel panel-primary panel-bordered-primary">
+            <div class="panel panel-bordered-primary">
                 <div class="panel-heading">
                     <h3 class="panel-title">
-                        Lista de Sílabos y Fórmulas por Docente
+                        Semestre {{$semestre}}
                     </h3>
                     <input type="hidden" value="{{$docentes}}" id="docentes">
                 </div>
                 <div class="panel-body">
+                    <div class="row">
+                        <div class="col-md-4">
+                            <label class="text-bold">Departamento académico</label>
+                            <select class="form-control" name="departamento_id" id="departamento_id"
+                                    v-model="departamento_id">
+                                @foreach($departamentos as $departamento)
+                                    <option value="{{$departamento->id}}">{{$departamento->nombre}}</option>
+                                @endforeach
+                            </select>
+                        </div>
+                        <div class="col-md-2">
+                            <label class="text-bold">Semestre</label>
+                            <select class="form-control" name="semestre" id="semestre"
+                                    v-model="semestre_id">
+                                @foreach($semestres as $s)
+                                    <option value="{{$s->Semestre}}">{{$s->Semestre}}</option>
+                                @endforeach
+                            </select>
+                        </div>
+                        <div class="col-md-2">
+                            <label>&nbsp;</label><br>
+                            <a :href="'/departamento/'+departamento_id+'/formula?semestre='+semestre_id"
+                                    class="btn btn-default">Seleccionar
+                            </a>
+                        </div>
+                    </div>
+                    <hr>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h4>Docentes</h4>
+                        </div>
+                        <div class="col-md-6">
+                            <h4>Cursos</h4>
+                        </div>
+                    </div>
                     <div class="row">
                         <div class="col-md-6">
                             <table class="table table-bordered table-hover" id="docentes_table"
@@ -63,7 +94,7 @@
                                         <thead>
                                         <tr>
                                             <th>Curso</th>
-                                            <th>Silabo</th>
+                                            <th>Sílabo</th>
                                             <th>Revisado</th>
                                             <th>Completado</th>
                                         </tr>
@@ -87,7 +118,7 @@
                                             <td>
                                              <span class="label" style="font-size: 9px"
                                                    :class="curso.completado?'label-success':'label-danger'">
-                                                 @{{ curso.completado?'Correcto':'Incorrecto' }}
+                                                 @{{ curso.completado?'Validado':'Incorrecto' }}
                                              </span>
                                             </td>
                                         </tr>
@@ -103,32 +134,11 @@
         </div>
     </div>
 @endsection
-@section('containerclass','aside-in aside-bright')
-@section('aside')
-    <p class="pad-hor mar-top text-semibold text-main">
-        <span class="pull-right badge badge-warning">{{$departamentos->count()}}</span>Departamentos Academicos
-    </p>
-    <!--Family-->
-    <div class="list-group bg-trans">
-        @foreach($departamentos as $departamento)
-            <a href="{{route('director_departamento.formula', $departamento)}}" class="list-group-item">
-                <div class="media-left pos-rel">
-                    <img class="img-circle img-xs" src="{{asset('images/square.png')}}" alt="{{$departamento->nombre}}">
-                </div>
-                <div class="media-body">
-                    <p class="mar-no">{{$departamento->nombre}}</p>
-                    <small class="text-muted">{{$departamento->facultad->nombre}}</small>
-                </div>
-            </a>
-        @endforeach
-    </div>
-@endsection
 {{--Custom Imports--}}
 @section('css')
-    <link href='{{elixir('css/plugins/datatables.css')}}' rel="stylesheet">
     <style>
         .MathJax {
-            font-size: 50px !important;
+            font-size: 40px !important;
         }
     </style>
 @endsection
@@ -137,8 +147,10 @@
         MathJax.Hub.Config({
             tex2jax: {inlineMath: [["$","$"],["\\(","\\)"]]}
         });
+
+
+
     </script>
-    <script src='{{elixir('js/plugins/datatables.js')}}'></script>
     <script src="{{asset('js/plugins/bootbox.js')}}"></script>
     <script src="/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
 
@@ -154,15 +166,22 @@
             data: {
                 docentes: [],
                 docente: {},
-                curso: {}
-
+                curso: {},
+                departamento_id: '{{$departamento->id}}',
+                semestre_id: '{{$semestre}}'
             },
             created: function () {
                 this.docentes = JSON.parse($('#docentes').val());
                 $('#docentes').remove();
             },
             ready: function () {
-                $('#docentes_table').DataTable();
+                $('#docentes_table').DataTable({
+                    dom: 'frtip',
+                    pageLength: 15,
+                    language: {
+                        url: "//cdn.datatables.net/plug-ins/1.10.9/i18n/Spanish.json",
+                    }
+                });
             },
             methods: {
                 checkIfRevisado: function (cursos) {
@@ -222,11 +241,11 @@
                     var nombre_silabo = curso.silabo ? curso.silabo.nombre : 'No tiene';
                     formula = '$PF = $$' + formula + ' \\over ' + peso + '$';
                     bootbox.dialog({
-                        message: '<div class="row"> <div class="col-md-8">' +
-                        ' <h4 v-if="curso.silabo">Silabo</h4> <object v-if="curso.silabo" id="silabo-container"' +
+                        message: '<div class="row"> <div class="col-md-7">' +
+                        ' <h4 v-if="curso.silabo">Sílabo</h4> <object v-if="curso.silabo" id="silabo-container"' +
                         ' data="/res/silabos/' + nombre_silabo + '.pdf" type="application/pdf" width="100%" ' +
                         'height="600px"> </object>' + tiene_silabo +
-                        ' </div> <div class="col-md-4"> <h4 v-if="curso.formula">Formula <br><small>Formula ingresada</small></h4> <div style="font-size: 13px"' +
+                        ' </div> <div class="col-md-5"> <h4 v-if="curso.formula">Fórmula <br><small>Fórmula ingresada</small></h4> <div style="font-size: 13px"' +
                         '>' + formula + '</div> ' + tiene_formula + variables +
                         '<div class="col-md-12"><div class="form-group"><hr>' +
                         '<label>Comentarios: </label><input type="text" class="form-control" id="comentario">' +
@@ -235,7 +254,7 @@
                         size: 'large',
                         buttons: {
                             success: {
-                                label: "Correcto!",
+                                label: "Validar",
                                 className: "btn-success",
                                 callback: function () {
                                     var comentario = $('#comentario').val();
@@ -253,7 +272,7 @@
                                 }
                             },
                             danger: {
-                                label: "Incorrecto!",
+                                label: "Notificar al docente",
                                 className: "btn-danger",
                                 callback: function () {
                                     var comentario = $('#comentario').val();
@@ -271,7 +290,7 @@
                                 }
                             },
                             main: {
-                                label: "Cerrar",
+                                label: "Cancelar",
                                 className: "btn-primary",
                                 callback: function () {
 

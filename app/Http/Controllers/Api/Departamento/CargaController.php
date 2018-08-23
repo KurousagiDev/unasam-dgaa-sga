@@ -79,9 +79,11 @@ class CargaController extends Controller
      */
     public function store(Request $request)
     {
+        /*
         if (!user()->administrador()) {
             abort(403);
         }
+        */
 
         $this->validate($request, [
             'curso.Escuela' => 'required',
@@ -161,7 +163,7 @@ class CargaController extends Controller
         if ($request->get('tipo') == 'T') {
 
             $curso = CursoProgramado::findOrFail($id);
-
+/*
             if (!user()->administrador()) {
                 if (!$curso->modificable) {
                     return response([
@@ -169,7 +171,7 @@ class CargaController extends Controller
                     ], 403);
                 }
             }
-
+*/
             $datos = $request->get('seccion');
 
             $cruzeHorario = DB::connection('sqlsrv')->selectOne("SELECT COUNT(c.Semestre) AS cantidad FROM cargalectivazet c WHERE c.sede=? AND c.escuela=? AND c.curricula=?
@@ -279,7 +281,7 @@ class CargaController extends Controller
         if ($request->get('tipo') == 'T') {
 
             $curso = CursoProgramado::findOrFail($id);
-
+/*
             if (!user()->administrador()) {
                 // if (!$curso->modificable) {
                 return response([
@@ -287,7 +289,7 @@ class CargaController extends Controller
                 ], 403);
                 // }
             }
-
+*/
             Rendimiento::where('Curso', $curso->Curso)->where('Escuela', $curso->Escuela)->where('Curricula', $curso->Curricula)
                 ->where('Seccion', $curso->Seccion)->where('Semestre', $curso->Semestre)->where('Sede', '01')->delete();
 

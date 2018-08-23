@@ -2,6 +2,12 @@
 @include('layout.sidebar._sidebar_item', ['id' => 'alumno_index', 'url' => route('user.show', user()->id), 'icon' => 'ti-user','text' => 'Mis datos', 'is_title' => true])
 @include('layout.sidebar._sidebar_item', ['id' => 'alumno_index', 'url' => route('user.escuela.index', user()->id), 'icon' => 'ti-layout-grid4','text' => 'Escuelas', 'is_title' => true])
 
+<li class="list-header">Procesos</li>
+@include('layout.sidebar._sidebar_item', ['id' => 'alumno_index', 'url' => route('alumno.index'), 'icon' => 'ti-search','text' => 'Prematrícula', 'is_title' => true])
+@include('layout.sidebar._sidebar_item', ['id' => 'escuela_requerimientos_index', 'url' => route('escuela.requerimientos.index', [user()->escuelas->first(),'semestre'=>'2018-1']),'icon' => 'ti-file', 'text' => 'Solicitar apertura de cursos', 'is_title' => true])
+@include('layout.sidebar._sidebar_item', ['id' => 'escuela_horario_index', 'url' => route('escuela.horario.index', user()->escuelas->first()), 'icon' => 'ti-calendar','text' => 'Elaboración de horarios', 'is_title' => true])
+
+
 <li class="list-header">Alumnos</li>
 @include('layout.sidebar._sidebar_item', ['id' => 'alumno_index', 'url' => route('alumno.index'), 'icon' => 'ti-search','text' => 'Búsqueda', 'is_title' => true])
 @include('layout.sidebar._sidebar_item', ['id' => 'matricula_index', 'url' => route('escuela.matricula.index', user()->escuelas()->first()), 'icon' => 'ti-search','text' => 'Ficha de matrícula en bloque', 'is_title' => true])
@@ -31,7 +37,6 @@
 <li class="list-divider"></li>
 
 <li class="list-header">Escuela</li>
-@include('layout.sidebar._sidebar_item', ['id' => 'escuela_horario_index', 'url' => route('escuela.horario.index', user()->escuelas->first()), 'icon' => 'ti-calendar','text' => 'Programación de horarios', 'is_title' => true])
 @include('layout.sidebar._sidebar_item', ['id' => 'escuela_plancurricular_index', 'url' => route('escuela.plancurricular.index', user()->escuelas->first()),'icon' => 'ti-agenda', 'text' => 'Planes curriculares', 'is_title' => true])
 @include('layout.sidebar._sidebar_item', ['id' => 'escuela_convalidacion_interna_index', 'url' => route('escuela.convalidacion_interna.index', user()->escuelas->first()),'icon' => 'ti-split-v-alt', 'text' => 'Convalidaciones internas', 'is_title' => true])
 <li class="list-divider"></li>
@@ -40,10 +45,9 @@
 
 <li class="list-divider"></li>
 <li class="list-header">Reportes</li>
-@include('layout.sidebar._sidebar_item', ['id' => 'escuela_requerimientos_index', 'url' => route('escuela.requerimientos.index', [user()->escuelas->first(),'semestre'=>'2018-2']),'icon' => 'ti-file', 'text' => 'Requerimientos prematrícula', 'is_title' => true])
 @include('layout.sidebar._sidebar_item', ['id' => 'escuela_encuestas_index', 'url' => route('escuela.encuesta.index', user()->escuelas->first()),'icon' => 'ti-comments', 'text' => 'Encuestas por alumno', 'is_title' => true])
 @include('layout.sidebar._sidebar_item', ['id' => 'escuela_alumno_index', 'url' => route('escuela.alumnos.index', user()->escuelas->first()),'icon' => 'ti-id-badge', 'text' => 'Reporte de matriculados', 'is_title' => true])
-@include('layout.sidebar._sidebar_item', ['id' => 'escuela_alumno_index', 'url' => route('escuela.reporte.consolidado.index', [user()->escuelas->first(),'semestre'=>'2018-2']),'icon' => 'ti-id-badge', 'text' => 'Reporte consolidado', 'is_title' => true])
+@include('layout.sidebar._sidebar_item', ['id' => 'escuela_alumno_index', 'url' => route('escuela.reporte.consolidado.index', [user()->escuelas->first(),'semestre'=>'2018-1']),'icon' => 'ti-id-badge', 'text' => 'Reporte consolidado', 'is_title' => true])
 @include('layout.sidebar._sidebar_item', ['id' => 'escuela_cuadro_meritos_index', 'url' => route('escuela.cuadro_meritos.index', user()->escuelas->first()),'icon' => 'ti-star', 'text' => 'Reporte de cuadro de méritos', 'is_title' => true])
 @include('layout.sidebar._sidebar_item', ['id' => 'indicadores_index', 'url' => route('indicadores.index'),'icon' => 'ti-bar-chart', 'text' => 'Reportes estadísticos', 'is_title' => true])
 @include('layout.sidebar._sidebar_item', ['id' => 'escuela_equivalencias_index', 'url' => route('escuela.equivalencias.index', user()->escuelas->first()),'icon' => 'ti-notepad', 'text' => 'Reportes curriculares', 'is_title' => true])

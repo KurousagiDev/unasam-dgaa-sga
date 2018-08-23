@@ -2,6 +2,7 @@
 
 namespace App;
 
+use App\Models\RequerimientoMateria;
 use Illuminate\Database\Eloquent\Model;
 
 class Curso extends Model
@@ -45,6 +46,16 @@ class Curso extends Model
     public function departamento()
     {
         return $this->belongsTo(DepartamentoAcademico::class, 'DepartamentoAcademico');
+    }
+
+    /**
+     * Retorna todos los requerimientos que se hicieron de este curso
+     *
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany
+     */
+    public function requerimientos_materia()
+    {
+        return $this->hasMany(RequerimientoMateria::class, 'curso_id', 'id');
     }
 
 
@@ -93,10 +104,10 @@ class Curso extends Model
     public function scopeJoinRendimiento($query)
     {
         return $query->leftJoin('Rendimiento', function ($join) {
-                $join->on('Rendimiento.Escuela', '=', 'Curso.Escuela');
-                $join->on('Rendimiento.Curricula', '=', 'Curso.Curricula');
-                $join->on('Rendimiento.Curso', '=', 'Curso.Curso');
-            });
+            $join->on('Rendimiento.Escuela', '=', 'Curso.Escuela');
+            $join->on('Rendimiento.Curricula', '=', 'Curso.Curricula');
+            $join->on('Rendimiento.Curso', '=', 'Curso.Curso');
+        });
     }
 
     public function silabo()

@@ -43,6 +43,12 @@
     </table>
     --}}
     <div class="row">
+        <div class="col-md-12">
+            <h3>Horarios que ocasionan cierre de secciones</h3>
+        </div>
+    </div>
+    <hr>
+    <div class="row">
         <h4>Número de alumnos para aperturar un curso según el ciclo</h4>
 
         <h5>Directiva de implementación del semestre 2018-1, Art. 5.1 <b>C. 2, 3 y

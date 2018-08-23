@@ -127,7 +127,7 @@
                         </div>
                         <div class="col-xs-4 text-center">
                             <a href="/docente/{{$departamento->id}}/export/2016-1?op=download"
-                               class="btn btn-icon btn-lg icon-2x ti-layout-list-thumb btn-danger add-tooltip"
+                               class="btn btn-icon btn-lg icon-2x ti-download btn-danger add-tooltip"
                                data-original-title="Descargar" target="_blank"></a>
                         </div>
                     </div>
@@ -137,9 +137,24 @@
         <div class="col-md-4 col-xs-12">
             <div class="panel">
                 <div class="panel-heading">
-                    <h3 class="panel-title">Reportes</h3>
+                    <h3 class="panel-title">Procesos y reportes</h3>
                 </div>
                 <div class="list-group bg-trans">
+                    {{--Caraa--}}
+                    <a target="_blank"
+                       href="{{route('departamento.carga.create', $departamento->id)}}"
+                       class="list-group-item">
+                        <div class="media-left pos-rel">
+                            <div class="icon-wrap icon-wrap-sm icon-circle bg-purple">
+                                <i class="ti-bar-chart"></i>
+                            </div>
+                        </div>
+                        <div class="media-body">
+                            <p class="mar-no">Distribución de carga académica</p>
+                            <small class="text-muted">Programar la carga académica a los docentes en este semestre.
+                            </small>
+                        </div>
+                    </a>
                     {{--Cumplimiento--}}
                     <a target="_blank"
                        href="{{route('departamento.cumplimiento.index', $departamento)}}"
@@ -150,13 +165,13 @@
                             </div>
                         </div>
                         <div class="media-body">
-                            <p class="mar-no">Cumplimiento docente SGA</p>
+                            <p class="mar-no">Cumplimiento de ingreso de recursos al SGA</p>
                             <small class="text-muted">Resumen general de docentes que ingresaron datos al SGA</small>
                         </div>
                     </a>
                     {{--Revision--}}
                     <a target="_blank"
-                       href="{{route('director_departamento.formula', $departamento)}}"
+                       href="{{route('departamento.formula.index', $departamento)}}"
                        class="list-group-item">
                         <div class="media-left pos-rel">
                             <div class="icon-wrap icon-wrap-sm icon-circle bg-primary">
@@ -164,11 +179,11 @@
                             </div>
                         </div>
                         <div class="media-body">
-                            <p class="mar-no">Revisión de formulas</p>
+                            <p class="mar-no">Validación de formulas</p>
                             <small class="text-muted">Comparación entre fórmulas ingresadas y sílabos</small>
                         </div>
                     </a>
-                    {{--Alternativas--}}
+                    {{--Alternativas
                     <a target="_blank"
                        href="{{route('departamento.report.alternativas_mismodocente', $departamento)}}"
                        class="list-group-item">
@@ -181,8 +196,8 @@
                             <p class="mar-no">Alternativas de docentes</p>
                             <small class="text-muted">Para alumnos que han llevado una misma materia por 3 veces con el mismo docente</small>
                         </div>
-                    </a>
-                    {{--Alternativas--}}
+                    </a>--}}
+                    {{--Carga y horarios--}}
                     <a target="_blank"
                        href="{{route('departamento.carga.index', user()->departamentos()->first())}}"
                        class="list-group-item">
@@ -192,8 +207,8 @@
                             </div>
                         </div>
                         <div class="media-body">
-                            <p class="mar-no">Carga y horario</p>
-                            <small class="text-muted">Docentes que dictan cursos</small>
+                            <p class="mar-no">Consultar carga y horarios</p>
+                            <small class="text-muted">Carga académica del semestre actual.</small>
                         </div>
                     </a>
 

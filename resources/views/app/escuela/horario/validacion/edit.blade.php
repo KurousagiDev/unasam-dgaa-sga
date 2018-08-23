@@ -44,7 +44,12 @@
                                 <div style="min-height: 200px" class="row">
                                     <input type="hidden" id="route_api_inconsistencias_horarios_edit"
                                            value="{{route('api.escuela.inconsistencias.show',[$escuela, $horario->semestre])}}">
-
+                                    <div class="row">
+                                        <div class="col-md-12">
+                                            <h3>Inconsistencias de horarios</h3>
+                                        </div>
+                                    </div>
+                                    <hr>
                                     <div class="row">
                                         <div class="col-md-12">
                                             @include('app.escuela.horario.validacion.edit.horarios_partes_impares')

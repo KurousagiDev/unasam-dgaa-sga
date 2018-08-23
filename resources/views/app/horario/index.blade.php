@@ -32,7 +32,7 @@
                             </div>
                             <div class="row">
                                 <div class="col-md-6">
-                                    <h5>Programar los horarios manualmente</h5>
+                                    <h5>Programar los horarios</h5>
 
                                     <p>
                                         Para comenzar con el proceso de programación de horarios, haga click en el
@@ -42,18 +42,21 @@
                                         su programación de horarios.</p>
 
                                 </div>
-                                <div class="col-md-6">
-                                    <h5>Generar digitalmente los horarios</h5>
+                                @if(user()->administrador())
+                                    <div class="col-md-6">
+                                        <h5>Generar digitalmente los horarios</h5>
 
-                                    <p>O puede generar digitalmente sus horarios, el sistema buscará la mejor
-                                        distribución
-                                        respetando las reglas de la directiva de implementación del semestre. Este
-                                        horario
-                                        opcional <b>es una propuesta</b> que usted podrá modificar o aceptar según sea
-                                        su
-                                        preferencia.</p>
+                                        <p>O puede generar digitalmente sus horarios, el sistema buscará la mejor
+                                            distribución
+                                            respetando las reglas de la directiva de implementación del semestre. Este
+                                            horario
+                                            opcional <b>es una propuesta</b> que usted podrá modificar o aceptar según
+                                            sea
+                                            su
+                                            preferencia.</p>
 
-                                </div>
+                                    </div>
+                                @endif
                             </div>
                             <div class="row">
                                 <div class="col-md-6 text-center">
@@ -63,6 +66,7 @@
                                         PROGRAMAR HORARIOS
                                     </a>
                                 </div>
+                                @if(user()->administrador())
                                 <div class="col-md-6 text-center">
                                     <a :href="'/escuela/{{$escuela->id}}/generador'"
                                        target="_blank"
@@ -70,6 +74,7 @@
                                         GENERAR HORARIOS DIGITALMENTE
                                     </a>
                                 </div>
+                                    @endif
                             </div>
                             <hr>
                             <div class="row">

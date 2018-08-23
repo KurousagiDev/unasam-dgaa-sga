@@ -2,7 +2,7 @@
 
 @section('pagetitle', 'Horario - ' . $escuela->abreviatura)
 @section('title')
-    <h1 class="page-header text-overflow">Horarios - {{$escuela->nombre}}</h1>
+    <h1 class="page-header text-overflow">Programación de horarios - {{$escuela->nombre}}</h1>
 @endsection
 @section('content')
     <div id="app">
