@@ -4,8 +4,10 @@ namespace App\Http\Controllers\Web\Escuela;
 
 use App\Curso;
 use App\Rendimiento;
+use App\Semestre;
 use App\Traits\AsignaVariables;
 use DB;
+use PDF;
 use App\Escuela;
 
 use App\Http\Requests\EscuelaRequest as Request;
@@ -23,9 +25,29 @@ class RequerimientoMateriaController extends Controller
     public function index(Escuela $escuela, Request $request)
     {
         $semestre = $this->inicializarSemestre($request);
+        $escuelas = user()->escuelas()->orderBy('nombre', 'Asc')->get();
+        $semestres = Semestre::where('Semestre', '>=', '2016-1')->orderBy('Semestre', 'Desc')->get();
 
-        $escuelas = user()->escuelas;
-        return view('app.escuela.requerimiento.index', compact('escuela', 'semestre', 'escuelas'));
+        if ($request->has('pdf')) {
+
+            $cursos = collect(DB::connection('sqlsrv')->select('EXEC sga.kw_escuela_requerimiento_materias_index ?,?', [
+                $escuela->escuela_id, $semestre
+            ]));
+
+            $cursos->map(function ($curso) {
+                $curso->curso = utf8_encode($curso->curso);
+                $curso->departamento = utf8_encode($curso->departamento);
+                $curso->solicitado = $curso->solicitado ? $curso->solicitado == 1 : false;
+                return $curso;
+            });
+
+            return PDF::loadView('app.escuela.requerimiento.index_print',
+                compact('escuela', 'semestre', 'cursos'))->setOrientation('landscape')
+                ->stream('Requerimientos de materias - ' . $escuela->nombre . ' - ' . $semestre . '.pdf');
+        }
+
+
+        return view('app.escuela.requerimiento.index', compact('escuela', 'semestre', 'escuelas', 'semestres'));
     }
 
     /**

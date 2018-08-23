@@ -2,7 +2,8 @@
 
 namespace App\Http\Controllers\Api\Escuela;
 
-
+use App\Curso;
+use App\Models\RequerimientoMateria;
 use App\Traits\AsignaVariables;
 use DB;
 use App\Escuela;
@@ -32,7 +33,7 @@ class RequerimientoMateriaController extends Controller
         $cursos->map(function ($curso) {
             $curso->curso = utf8_encode($curso->curso);
             $curso->departamento = utf8_encode($curso->departamento);
-            $curso->solicitado = false;
+            $curso->solicitado = $curso->solicitado ? $curso->solicitado == 1 : false;
             return $curso;
         });
 
@@ -52,12 +53,31 @@ class RequerimientoMateriaController extends Controller
     /**
      * Store a newly created resource in storage.
      *
-     * @param  \Illuminate\Http\Request $request
+     * @param Escuela $escuela
+     * @param Request|\Illuminate\Http\Request $request
      * @return \Illuminate\Http\Response
      */
-    public function store(Request $request)
+    public function store(Escuela $escuela, Request $request)
     {
-        //
+        $curso = Curso::where('id', $request->get('id'))->firstOrFail();
+        if ($escuela->escuela_id != $curso->Escuela) {
+            $mensaje = 'No puede manejar los cursos de otra escuela';
+            return compact('mensaje');
+        }
+
+        RequerimientoMateria::create([
+            'curso_id' => $request->get('id'),
+            'semestre' => $request->get('semestre'),
+            'solicitante_type' => get_class(user()),
+            'solicitante_id' => user()->getId(),
+            'solicitado' => true
+        ]);
+
+        $requerimiento = $curso->requerimientos_materia()->where('semestre', $request->get('semestre'))->first();
+
+        $solicitado = $requerimiento ? $requerimiento->solicitado == 1 : false;
+
+        return compact('solicitado','requerimiento');
     }
 
     /**
@@ -100,8 +120,17 @@ class RequerimientoMateriaController extends Controller
      * @param  int $id
      * @return \Illuminate\Http\Response
      */
-    public function destroy($id)
+    public function destroy(Escuela $escuela, $requerimiento, Request $request)
     {
-        //
+        $requerimiento = RequerimientoMateria::findOrFail($requerimiento);
+        if ($escuela->escuela_id != $requerimiento->curso->Escuela) {
+            $mensaje = 'No puede manejar los cursos de otra escuela';
+            return compact('mensaje');
+        }
+
+        $requerimiento->delete();
+        $solicitado = false;
+
+        return compact('solicitado');
     }
 }
