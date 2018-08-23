@@ -71,7 +71,7 @@
                         <td class="text-center">{{ $curso->tipo_curso}}</td>
                         <td class="text-center">{{ $curso->creditos}}</td>
                         <td class="text-center">{{ $curso->horas_teoria}}</td>
-                        <td class="text-center">{{ $curso->horas_practica}}{{ $curso->horas_reales==$curso->horas_practica?'':('('+$curso->horas_reales+')') }}</td>
+                        <td class="text-center">{{ $curso->horas_practica}}{{ $curso->horas_reales==$curso->horas_practica?'':('('.$curso->horas_reales.')') }}</td>
                         <td>{{ $curso->departamento}}</td>
                         <td class="text-center">{{ $curso->alumnos}}</td>
                         <td>
