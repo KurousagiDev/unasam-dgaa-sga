@@ -96,9 +96,8 @@
                                         <td class="text-center">@{{ curso.ciclo_romano }}</td>
                                         <td class="text-center">@{{ curso.alumnos_count }}</td>
                                         <td>
-                                            <button class="btn btn-xs btn-danger">
-                                                <i class=" fa fa-check"></i> No Solicitado
-                                            </button>
+                                            <div class="label label-success" v-if="curso.solicitado">Solicitado</div>
+                                            <div class="label label-danger" v-else>No</div>
                                         </td>
                                     </tr>
                                     </tbody>

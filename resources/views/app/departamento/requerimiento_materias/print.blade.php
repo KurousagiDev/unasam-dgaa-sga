@@ -73,7 +73,11 @@
                             <td class="text-center">{{ $curso->ciclo_romano }}</td>
                             <td class="text-center">{{ $curso->alumnos_count }}</td>
                             <td>
-                                No solicitado
+                                @if($curso->solicitado)
+                                    <div class="label label-success">Solicitado</div>
+                                @else
+                                    <div class="label label-danger">No</div>
+                                @endif
                             </td>
                         </tr>
                     @endforeach

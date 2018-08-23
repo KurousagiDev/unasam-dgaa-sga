@@ -87,6 +87,13 @@ class RequerimientoMateriaController extends Controller
                 $cursos = $cursos->whereLoose('solicitado', 1);
             }
 
+            $cursos->map(function ($curso) {
+                $curso->curso = utf8_encode($curso->curso);
+                $curso->escuela = utf8_encode($curso->escuela);
+                $curso->solicitado = $curso->requerimiento_id ? true : false;
+                return $curso;
+            });
+
             return PDF::loadView('app.departamento.requerimiento_materias.print', compact('semestre', 'departamento', 'cursos'))
                 ->stream('Requerimientos de materias - ' . $departamento->nombre . ' - ' . $semestre->Semestre . '.pdf');
         }
