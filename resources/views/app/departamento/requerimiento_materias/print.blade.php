@@ -72,7 +72,9 @@
                             </td>
                             <td class="text-center">{{ $curso->ciclo_romano }}</td>
                             <td class="text-center">{{ $curso->alumnos_count }}</td>
-                            <td></td>
+                            <td>
+                                No solicitado
+                            </td>
                         </tr>
                     @endforeach
                     </tbody>

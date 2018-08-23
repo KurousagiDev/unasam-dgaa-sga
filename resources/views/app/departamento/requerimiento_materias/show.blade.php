@@ -96,8 +96,8 @@
                                         <td class="text-center">@{{ curso.ciclo_romano }}</td>
                                         <td class="text-center">@{{ curso.alumnos_count }}</td>
                                         <td>
-                                            <button class="btn btn-xs btn-success">
-                                                <i class=" fa fa-check"></i> Solicitado
+                                            <button class="btn btn-xs btn-danger">
+                                                <i class=" fa fa-check"></i> No Solicitado
                                             </button>
                                         </td>
                                     </tr>
