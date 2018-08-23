@@ -55,6 +55,9 @@ class MatriculaController extends Controller
         if (user()->esConsultas()) {
             abort(403);
         }
+        if (!user()->administrador()) {
+            abort(403, 'La matrícula aún no ha comenzado');
+        }
 
         $semestre = $this->inicializarSemestre($request);
         $estado_alumno = $alumno->estado()->where('semestre', $semestre)->first();
