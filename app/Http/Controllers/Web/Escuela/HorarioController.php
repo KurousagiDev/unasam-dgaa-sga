@@ -114,16 +114,8 @@ class HorarioController extends Controller
              }
             */
         }
-
         if (!user()->administrador()) {
-            if (!user()->escuelas->contains('id', '25')) {
-
-                if ($escuela->horario()) {
-                    if ($escuela->horario()->validado) {
-                        //  abort(403, 'Usted ya validó sus horarios');
-                    }
-                }
-            }
+            abort(403, 'El proceso de matrícula no ha comenzado');
         }
 
 
