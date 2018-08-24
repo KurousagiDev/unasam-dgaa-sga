@@ -127,6 +127,11 @@ class RequerimientoMateriaController extends Controller
      */
     public function destroy(Escuela $escuela, $requerimiento, Request $request)
     {
+        if(!user()->administrador()){
+            $mensaje = 'El periodo de solicitudes ha terminado';
+            return compact('mensaje');
+        }
+
         $requerimiento = RequerimientoMateria::findOrFail($requerimiento);
         if ($escuela->escuela_id != $requerimiento->curso->Escuela) {
             $mensaje = 'No puede manejar los cursos de otra escuela';
