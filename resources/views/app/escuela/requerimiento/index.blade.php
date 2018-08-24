@@ -179,8 +179,8 @@
                         this.$nextTick(function () {
                             $("#tabla_cruces").DataTable();
                         });
-                    }).catch(function () {
-                        swal('Error', 'No se pudo cargar', 'error');
+                    }).catch(function (response) {
+                        swal('Error', response.data ? response.data.mensaje : '', 'error');
                         $("#panel_cursos").niftyOverlay('hide');
                     });
                 },

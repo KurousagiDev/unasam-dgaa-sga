@@ -20,6 +20,12 @@ class CargaController extends Controller
 {
     use AsignaVariables;
 
+    public function __construct()
+    {
+        $this->middleware('carga_habilitada', ['only' => ['store', 'update', 'destroy', 'edit']]);
+    }
+
+
     /**
      * Display a listing of the resource.
      *
@@ -79,11 +85,6 @@ class CargaController extends Controller
      */
     public function store(Request $request)
     {
-        /*
-        if (!user()->administrador()) {
-            abort(403);
-        }
-        */
 
         $this->validate($request, [
             'curso.Escuela' => 'required',
@@ -156,22 +157,19 @@ class CargaController extends Controller
      */
     public function update($departamento, $id, Request $request)
     {
-        if (!user()->administrador()) {
-            abort(403);
-        }
 
         if ($request->get('tipo') == 'T') {
 
             $curso = CursoProgramado::findOrFail($id);
-/*
-            if (!user()->administrador()) {
-                if (!$curso->modificable) {
-                    return response([
-                        'mensaje' => 'No puede eliminar o modificar la carga ya programada'
-                    ], 403);
-                }
-            }
-*/
+            /*
+                        if (!user()->administrador()) {
+                            if (!$curso->modificable) {
+                                return response([
+                                    'mensaje' => 'No puede eliminar o modificar la carga ya programada'
+                                ], 403);
+                            }
+                        }
+            */
             $datos = $request->get('seccion');
 
             $cruzeHorario = DB::connection('sqlsrv')->selectOne("SELECT COUNT(c.Semestre) AS cantidad FROM cargalectivazet c WHERE c.sede=? AND c.escuela=? AND c.curricula=?
@@ -281,15 +279,15 @@ class CargaController extends Controller
         if ($request->get('tipo') == 'T') {
 
             $curso = CursoProgramado::findOrFail($id);
-/*
-            if (!user()->administrador()) {
-                // if (!$curso->modificable) {
-                return response([
-                    'mensaje' => 'No puede eliminar o modificar la carga ya programada'
-                ], 403);
-                // }
-            }
-*/
+            /*
+                        if (!user()->administrador()) {
+                            // if (!$curso->modificable) {
+                            return response([
+                                'mensaje' => 'No puede eliminar o modificar la carga ya programada'
+                            ], 403);
+                            // }
+                        }
+            */
             Rendimiento::where('Curso', $curso->Curso)->where('Escuela', $curso->Escuela)->where('Curricula', $curso->Curricula)
                 ->where('Seccion', $curso->Seccion)->where('Semestre', $curso->Semestre)->where('Sede', '01')->delete();
 
@@ -335,7 +333,7 @@ class CargaController extends Controller
      */
     private function fetchCursos($departamento, $semestre)
     {
-        $cursos = collect(DB::connection('sqlsrv')->select('EXEC kw_departamento_obtener_carga ?,?', [$departamento->id, $semestre]));
+        $cursos = collect(DB::connection('sqlsrv')->select('EXEC sga.kw_departamento_obtener_carga_solicitada ?,?', [$departamento->id, $semestre]));
 
         if (user()->esJefeLaboratorio()) {
             $laboratorio = $this->asignarVariable('laboratorio', user()->laboratorios()->first() ? user()->laboratorios()->first()->id : 0, request());
@@ -356,9 +354,7 @@ class CargaController extends Controller
                 ->where('Escuela', $curso->Escuela)->where('Curricula', $curso->Curricula)
                 ->get();
             $curso->secciones->transform(function ($seccion) use ($curso, $semestre) {
-                if (user()->administrador()) {
-                    $seccion->modificable = true;
-                }
+
                 $grupos = CursoProgramadoGrupo::where('Semestre', $semestre)->where('Curso', $curso->Curso)
                     ->where('Escuela', $curso->Escuela)->where('Curricula', $curso->Curricula)
                     ->where('Seccion', $seccion->Seccion)

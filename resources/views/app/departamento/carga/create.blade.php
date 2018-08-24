@@ -303,7 +303,7 @@
                                 MANUAL DE REGISTRO
                             </a>
                         </div>
-                        <hr>
+                      {{--  <hr>
                         <div class="row" style="font-size: 12px">
                             <hr>
 
@@ -314,7 +314,7 @@
                                     ({{Carbon::parse('2018-04-07 23:59:59')->diffForHumans()}})
                                 </b>
                             </h4>
-                        </div>
+                        </div>--}}
                     </div>
                 </div>
             </div>

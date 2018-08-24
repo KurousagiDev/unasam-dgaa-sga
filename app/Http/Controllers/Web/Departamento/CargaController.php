@@ -21,6 +21,11 @@ class CargaController extends Controller
 {
     use AsignaVariables;
 
+    public function __construct()
+    {
+
+    }
+
     /**
      * Display a listing of the resource.
      *
@@ -40,9 +45,7 @@ class CargaController extends Controller
      */
     public function create($departamento, Request $request)
     {
-        if (!user()->administrador()) {
-            abort(403, 'El proceso de carga académica no ha comenzado');
-        }
+
 
         $departamento = DepartamentoAcademico::findOrFail($departamento);
         $semestre = $this->inicializarSemestre($request);

@@ -59,6 +59,11 @@ class RequerimientoMateriaController extends Controller
      */
     public function store(Escuela $escuela, Request $request)
     {
+        if(!user()->administrador()){
+            $mensaje = 'El periodo de solicitudes ha terminado';
+            return compact('mensaje');
+        }
+
         $curso = Curso::where('id', $request->get('id'))->firstOrFail();
         if ($escuela->escuela_id != $curso->Escuela) {
             $mensaje = 'No puede manejar los cursos de otra escuela';
