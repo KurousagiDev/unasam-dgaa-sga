@@ -22,45 +22,9 @@ Route::group(['middleware' => ['auth:admin,alumno']], function () {
 /**
  * Para directores de escuela
  */
-Route::group(['middleware' => ['web', 'director_escuela', 'encuesta']], function () {
-    Route::resource('escuela.malla', 'MallaController');
-    Route::get('escuela/{escuela}/matricula/comparacion', 'ResumenMatriculaController@comparacion')->name('escuela.matricula.comparacion');
-    Route::get('escuela/{escuela}/matricula/proyeccion', 'ResumenMatriculaController@proyeccion')->name('escuela.matricula.proyeccion');
-    //Route::post('escuela/{escuela}/matricula/proyeccion', 'ResumenMatriculaController@store')->name('escuela.matricula.proyeccion.store');
-    Route::get('escuela/{escuela}/riesgoacademico', 'ReporteDirectorEscuelaController@riesgoAcademico')->name('escuela.report.riesgoacademico');
-    Route::get('mismodocente', 'ReporteDirectorEscuelaController@mismoDocente')->name('report.terceravez_mismodocente');
-    Route::get('escuela/{escuela}/mismodocente/alternativas', 'ReporteDirectorEscuelaController@alternativasMismoDocente')->name('escuela.report.alternativas_mismodocente');
-    Route::get('escuela/{escuela}/mismodocente', 'ReporteDirectorEscuelaController@alternativasMismoDocenteShow')->name('escuela.report.alternativas_mismodocente.show');
-    Route::resource('escuela.cruces', 'Escuela\CruceHorarioController');
-    Route::resource('escuela.encuesta', 'Web\Escuela\EncuestaController');
-    Route::resource('escuela.alumnos', 'Web\Escuela\AlumnosController');
-    Route::resource('escuela.cuadro_meritos', 'Web\Escuela\CuadroMeritosController');
-    Route::resource('escuela.preactas', 'Web\Escuela\ImprimirPreactasController');
-    Route::resource('escuela.convalidacion_interna', 'Web\Escuela\ConvalidacionInternaController');
-    Route::resource('escuela.equivalencias', 'Web\Escuela\EquivalenciasController');
-    Route::resource('escuela.requerimientos', 'Web\Escuela\RequerimientoMateriaController');
-    Route::resource('escuela.cambio_grupos', 'Web\Escuela\CambioGruposController');
-    Route::resource('carta', 'CartaController');
 
+require 'autoridades/director_escuela.php';
 
-    Route::resource('escuela.generador', 'Web\Escuela\GeneradorHorariosController');
-    Route::resource('escuela.matricula', 'Web\Escuela\MatriculaController');
-    //Route::resource('escuela.matriculados_general', 'Web\Escuela\MatriculadosGeneralController');
-
-    Route::resource('user.escuela', 'Web\User\EscuelaController');
-
-    Route::resource('solicitud', 'Web\Escuela\SolicitudController');
-    Route::get('escuela/{escuela}/mismodocente', 'ReporteDirectorEscuelaController@alternativasMismoDocenteShow')->name('escuela.report.alternativas_mismodocente.show');
-    Route::get('escuela/{escuela}/reporte/{semestre}/consolidado', 'ReporteEscuelaController@reporteConsolidado')->name('escuela.reporte.consolidado.index');
-
-});
-
-
-Route::group(['middleware' => ['web', 'director_escuela']], function () {
-    Route::get('escuela/{escuela}/carga/imprimir', 'Web\Escuela\CargaController@create_print')->name('escuela.carga.imprimir');
-    Route::resource('escuela.carga', 'Web\Escuela\CargaController');
-
-});
 /**
  * Supervisión
  */
@@ -69,14 +33,7 @@ Route::group(['prefix' => 'supervision', 'middleware' => ['web', 'director_escue
     Route::resource('escuela.s04', 'Web\Supervision\S04Controller');
 });
 
-Route::group(['middleware' => ['web', 'auth:admin,alumno']], function () {
-    Route::get('escuela/{escuela}/horario/todos', 'Web\Escuela\HorarioController@showAll');
 
-    Route::resource('escuela.horario', 'Web\Escuela\HorarioController');
-    Route::get('escuela/{escuela}/horario/{semestre}/generar', 'Web\Escuela\HorarioController@generarHorario');
-    Route::post('escuela/{escuela}/horario/{semestre}/generar', 'Web\Escuela\HorarioController@guardarHorarioGenerado');
-    Route::resource('escuela.validacion_horario', 'Web\Escuela\ValidacionHorarioController');
-});
 
 
 /**

@@ -34,7 +34,7 @@ class AmbienteController extends Controller
             $ambientes = $ambientes->whereIn('Ambiente.Ambiente', $ambientes_laboratorio);
         }
 
-        $ambientes = $ambientes->get();
+        $ambientes = $ambientes->orderBy('Ambiente.Ambiente')->get();
 
         $ambientes->map(function ($ambiente) {
             $ambiente->seleccionado = false;

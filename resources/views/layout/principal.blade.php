@@ -9,6 +9,7 @@
     <title>@yield('pagetitle','SGA Unasam')</title>
 
     {{--CSS--}}
+
     <link rel="stylesheet" href="{{elixir('css/main.css')}}">
     <link rel="stylesheet" href="{{asset('css/plugins/datatables.css')}}">
     <link rel="stylesheet" href="{{asset('icons/themify/themify-icons.css')}}">
@@ -16,6 +17,8 @@
     <link rel="stylesheet" href="{{asset('icons/premium-solid-icons.css')}}">
     <link rel="stylesheet" href="{{asset('css/font/css/font-awesome.min.css')}}">
     <link rel="stylesheet" href="{{asset('css/plugins/sweetalert.css')}}">
+    <!--script src="https://use.fontawesome.com/f7df602bce.js"></script-->
+
     @yield('css')
 
     <link id="theme" href="{{asset('css/themes/type-e/theme-navy.min.css')}}" rel="stylesheet">

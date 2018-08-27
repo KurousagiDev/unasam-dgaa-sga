@@ -71,6 +71,7 @@ class Kernel extends HttpKernel
         'permisos' => Middleware\CheckPermissions::class,
         'subir_dni' => Middleware\CheckIfDniSubido::class,
         'prematricula' => Middleware\RevisaPreMatriculaHabilitada::class,
-        'carga_habilitada' => Middleware\Departamento\RevisaCargaHabilitada::class
+        'carga_habilitada' => Middleware\Departamento\RevisaCargaHabilitada::class,
+        'horario_habilitado' => Middleware\Escuela\RevisaHorarioHabilitado::class
     ];
 }

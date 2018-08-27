@@ -31,7 +31,13 @@
     color: #03a1f4;
 }
 
-.modal-dialog{
+.btn-bordered-warning {
+    background-color: #fff;
+    border-color: #c47c0e !important;
+    color: #d58512;
+}
+
+.modal-dialog {
     z-index: 10000 !important;
     display: inline-block;
     vertical-align: middle;

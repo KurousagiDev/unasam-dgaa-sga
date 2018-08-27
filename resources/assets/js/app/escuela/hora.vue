@@ -1,12 +1,15 @@
 <template>
-    <div v-if="indice == 0" class="btn-group">
-        <button class="btn btn-primary btn-xs btn-icon mar-5-all btn-icon fa fa-plus" data-trigger="hover"
+    <div v-if="indice == 0 && (horario.disponible || (!horario.disponible && mostrar))" class="btn-group">
+        <button class="btn btn-bordered-info btn-hover-warning btn-xs mar-5-all btn-labeled fa fa-plus" data-trigger="hover"
                 data-toggle="popover" :data-content="texto_cruces" data-html="true"
-                v-if="!estaOcupado() && !cargando" @click="agregarHorario()">
-            {{horario.alumnos}}
+                v-if="!estaOcupado() && !cargando && horario.alumnos" @click="agregarHorario()">
+            {{horario.alumnos}} cruce(s)
         </button>
-
-        <button class="add-tooltip btn btn-danger btn-xs btn-labeled fa fa-remove alineado-medio btn-hover-danger"
+        <button class="btn btn-info btn-xs btn-icon mar-5-all btn-icon fa fa-plus" data-trigger="hover"
+                data-toggle="popover" :data-content="texto_cruces" data-html="true"
+                v-if="!estaOcupado() && !cargando && !horario.alumnos" @click="agregarHorario()">
+        </button>
+        <button class="add-tooltip btn btn-danger btn-bordered-danger btn-xs btn-labeled fa fa-remove alineado-medio btn-hover-danger"
                 data-trigger="hover" :id="'btn_ocupado_'+horario.hora"
                 data-toggle="popover" title="Ocupado en:"
                 :data-content="datosOcupado()" style="font-size: 10px"
@@ -17,8 +20,8 @@
         </button>
         <i v-if="cargando" class="fa fa-cog fa-spin fa-2x alineado-medio text-muted"></i>
     </div>
-    <div v-else class="btn-group">
-        <button class="add-tooltip btn btn-danger btn-xs btn-icon fa fa-remove alineado-medio btn-hover-danger"
+    <div v-if="indice != 0 && (horario.disponible || (!horario.disponible && mostrar))" class="btn-group">
+        <button class="add-tooltip btn btn-danger btn-bordered-danger btn-xs btn-icon fa fa-remove alineado-medio btn-hover-danger"
                 data-trigger="hover" :id="'btn_ocupado_'+horario.hora"
                 data-toggle="popover" title="Ocupado en:"
                 :data-content="datosOcupado()" style="font-size: 10px"
@@ -52,7 +55,7 @@
                 cargando: false
             }
         },
-        props: ['horario', 'seccion', 'ambiente', 'indice', 'escuela'],
+        props: ['horario', 'seccion', 'ambiente', 'indice', 'escuela', 'mostrar'],
         methods: {
             estaOcupado: function () {
                 if (this.horario)

@@ -152,7 +152,7 @@ class HorarioController extends Controller
                 }
             } catch (Exception $e) {
                 echo $e;
-                exit();
+               // exit();
                 $mensaje = "Error al procesar la petición a la base de datos";
             }
         }
@@ -293,10 +293,9 @@ class HorarioController extends Controller
      */
     private function prepararHorarios($sede, $curso, $ambiente)
     {
-        $horarios = DB::connection('sqlsrv')->select('EXEC kw_escuela_horarios_editar ?,?,?,?,?,?,?,?', [
+        $horarios = DB::connection('sqlsrv')->select('EXEC sga.kw_escuela_horario_edit ?,?,?,?,?,?,?,?', [
             $sede, $curso->escuela_id, $curso->curricula, $curso->codigo, $curso->semestre, $ambiente, $curso->docente_id, $curso->seccion
         ]);
-
         $horarios_finales = collect([]);
         foreach ($horarios as $key => $campo) {
             $array = [];

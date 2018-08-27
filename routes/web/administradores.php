@@ -9,6 +9,9 @@ Route::group(['middleware' => ['administrador']], function () {
     Route::resource('rol', 'RoleController');
     Route::resource('permiso', 'PermisoController');
 
+    Route::get('/apertura/semestre', 'AperturaSemestreController@semestre');
+    Route::resource('trabajador.horario_disponible','Web\Trabajador\HorariosDisponiblesController');
+
 });
 
 Route::group(['middleware' => ['administrador'], 'prefix' => 'indicadores'], function () {

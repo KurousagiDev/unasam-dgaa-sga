@@ -3,6 +3,7 @@
 namespace App;
 
 use App\Models\Sga\Departamento\NotificacionIncumplimiento;
+use App\Models\Trabajador\HorarioProhibido;
 use Carbon\Carbon;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 
@@ -205,6 +206,19 @@ class Trabajador extends Authenticatable
         return $this->hasMany(PropuestaPreCarga::class, 'trabajador_id', 'Trabajador');
     }
 
+
+    public function horarios_prohibidos($semestre = null)
+    {
+        if ($semestre) {
+            if (!is_string($semestre)) {
+                $semestre = $semestre->Semestre;
+            }
+            return $this->hasMany(HorarioProhibido::class)
+                ->where('semestre', $semestre);
+        }
+        return $this->hasMany(HorarioProhibido::class);
+    }
+
     /*
      * Retorna los fichas (legajos) docentes.
      * Opcional: Semestre
@@ -241,9 +255,9 @@ class Trabajador extends Authenticatable
      *
      * @return \Illuminate\Database\Eloquent\Relations\HasMany
      */
-    public function notificaciones_incumplimiento ()
+    public function notificaciones_incumplimiento()
     {
-        return $this->hasMany(NotificacionIncumplimiento::class, 'trabajador_id','Trabajador');
+        return $this->hasMany(NotificacionIncumplimiento::class, 'trabajador_id', 'Trabajador');
     }
 
     /**

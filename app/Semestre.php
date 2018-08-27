@@ -18,4 +18,9 @@ class Semestre extends Model
     protected $visible = [
         'Semestre'
     ];
+
+    public function scopeOrdenado($query)
+    {
+        return $query->orderBy('Semestre', 'Desc');
+    }
 }

@@ -67,14 +67,14 @@
                                     </a>
                                 </div>
                                 @if(user()->administrador())
-                                <div class="col-md-6 text-center">
-                                    <a :href="'/escuela/{{$escuela->id}}/generador'"
-                                       target="_blank"
-                                       class="btn btn-hover-primary btn-bordered-primary btn-rounded">
-                                        GENERAR HORARIOS DIGITALMENTE
-                                    </a>
-                                </div>
-                                    @endif
+                                    <div class="col-md-6 text-center">
+                                        <a :href="'/escuela/{{$escuela->id}}/generador'"
+                                           target="_blank"
+                                           class="btn btn-hover-primary btn-bordered-primary btn-rounded">
+                                            GENERAR HORARIOS DIGITALMENTE
+                                        </a>
+                                    </div>
+                                @endif
                             </div>
                             <hr>
                             <div class="row">
@@ -221,16 +221,7 @@
                 docente: 0
             },
             ready: function () {
-                $("#seccion_semestres").niftyOverlay();
-                var semestres = $("#semestres");
-                var semestre = $("#semestre");
-
-                this.semestres = JSON.parse(semestres.val());
-                this.semestre = semestre.val();
-
-                semestre.remove();
-                semestres.remove();
-                $("#seccion_semestres").niftyOverlay('show');
+                this.cargarSemestres("#seccion_semestres");
 
                 this.$http.get('/api/escuela/' + {{$escuela->id}} +'/ambientes', {
                     semestre: semestre

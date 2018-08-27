@@ -3,7 +3,7 @@ import horario from '../escuela/hora.vue';
 new Vue({
     el: '#app',
     data: {
-        semestre: '2017-1',
+        semestre: '2018-2',
         horarios: {},
         horario_curso: [],
         cursos: [],
@@ -21,11 +21,12 @@ new Vue({
         lista_horas_visible: false,
         hora_12: false,
         escuela: {},
-        semestre: ''
+        semestre: '',
+        mostrar_todo: false
     },
     components: {horario},
     created: function () {
-        Vue.nextTick(function () {
+        this.$nextTick(function () {
             $("#lista_cursos").niftyOverlay();
             $("#panel_horario_curso").niftyOverlay();
             $("#lista_ambientes").niftyOverlay();
@@ -105,16 +106,15 @@ new Vue({
         fetchHorarios: function () {
             $("#tabla_horarios").niftyOverlay('show');
 
-            this.$http.get('/api/escuela/' + this.escuela.id + '/horario/' + this.semestre, {
+            this.$http.post('/api/escuela/' + this.escuela.id + '/horario/' + this.semestre + '/all', {
                 seccion: this.selecciones.seccion,
                 ambiente: this.selecciones.ambiente
             }).then(function (response) {
                 this.horarios = response.data.horarios;
                 this.horario_curso = response.data.horario_programado;
                 this.lista_horas_visible = true;
-
                 $("#tabla_horarios").niftyOverlay('hide');
-                Vue.nextTick(function () {
+                this.$nextTick(function () {
                     $('[data-toggle="popover"]').popover();
                 });
             });
@@ -138,11 +138,10 @@ new Vue({
         },
         'selecciones': {
             handler: function (new_value, old_value) {
-                var ambiente = $.isEmptyObject(new_value.ambiente);
-                var seccion = $.isEmptyObject(new_value.seccion);
+                let ambiente = $.isEmptyObject(new_value.ambiente);
+                let seccion = $.isEmptyObject(new_value.seccion);
 
                 if (ambiente || seccion) {
-                    console.log('vacio');
                     return;
                 }
                 this.fetchHorarios();

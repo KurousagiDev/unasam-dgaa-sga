@@ -8,7 +8,6 @@ Route::group(['middleware' => ['auth:admin']], function () {
     Route::resource('cursoprogramado', 'Api\Maestros\CursoProgramadoController');
     Route::resource('departamento.cursos', 'Api\Maestros\DepartamentoCursoController');
     Route::resource('trabajador.horario', 'Api\Maestros\TrabajadorController');
-    Route::resource('escuela.ambientes', 'Api\Maestros\AmbienteController');
 
     Route::resource('modulo', 'Api\Maestros\ModuloController');
 
@@ -40,10 +39,12 @@ Route::group(['middleware' => ['auth:admin']], function () {
     Route::resource('escuela.encuesta', 'Api\Escuela\EncuestaController');
     Route::resource('escuela.alumnos', 'Api\Escuela\AlumnosController');
     Route::resource('escuela.cambio_grupos', 'Api\Escuela\CambioGruposController');
+    Route::resource('escuela.ambientes', 'Api\Maestros\AmbienteController');
 
     Route::resource('escuela.requerimientos', 'Api\Escuela\RequerimientoMateriaController');
 
-    Route::resource('escuela.horario', 'Api\Escuela\HorarioController');
+    Route::post('escuela/{escuela}/horario/{semestre}/all', 'Api\Escuela\Horario2Controller@obtenerHorarios');
+    Route::resource('escuela.horario', 'Api\Escuela\Horario2Controller');
     Route::resource('escuela.validacion_horario', 'Api\Escuela\ValidacionHorarioController');
     Route::resource('escuela.inconsistencias', 'Api\Escuela\InconsistenciasController');
     Route::resource('escuela.distribucion', 'Api\Escuela\DistribucionHorarioController');
@@ -90,3 +91,12 @@ Route::group(['middleware' => ['administrador']], function () {
 
 Route::get('indicadores/{semestre}', 'ReporteController@indicadores_api')->name('api.indicadores.index');
 
+/**
+ * Administradores
+ */
+
+Route::group(['middleware' => ['administrador']], function () {
+
+    Route::resource('trabajador.horario_disponible','Api\Trabajador\HorariosDisponiblesController');
+
+});
