@@ -115,7 +115,9 @@
                 </div>
             </div>
         </div>
+        {{--}}
         @include('home.widgets._widget_mainlink_small', ['size' => 4, 'bg' => 'pink', 'icon' => 'fa-file', 'text'=>'Directiva 2018-II','desc' => 'Proyecto de Directiva de implementación del semestre académico 2018-II', 'a' => '/encuesta'])
+ --}}
     </div>
 @endsection
 
@@ -124,7 +126,7 @@
     <div class="searchbox pad-all">
         <div class="input-group custom-search-form">
             <input type="text" class="form-control" v-model="filtro" placeholder="Filtrar...">
-                <span class="input-group-btn">
+            <span class="input-group-btn">
                     <button class="text-muted" type="button">
                         <i class="fa fa-search"></i>
                     </button>
