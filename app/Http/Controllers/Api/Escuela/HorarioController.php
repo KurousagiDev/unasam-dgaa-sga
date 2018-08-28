@@ -271,12 +271,23 @@ class HorarioController extends Controller
         if (user()->administrador()) {
             $cargas = CargaLectiva::whereIn('CargaLectiva', collect($cargas)->flatten()->toArray())->whereIn('Escuela', $escuelas_usuario)
                 ->delete();
+        }
+        if (user()->esJefeLaboratorio()) {
+            $cargas = CargaLectiva::whereIn('CargaLectiva', collect($cargas)->flatten()->toArray())->whereIn('Escuela', $escuelas_usuario)
+                ->whereIn('Ambiente', user()->laboratorios()->first()->ambientes()->pluck('ambiente_id'))
+                ->delete();
         } else {
             $cargas = CargaLectiva::whereIn('CargaLectiva', collect($cargas)->flatten()->toArray())->whereIn('Escuela', $escuelas_usuario)
                 ->where('modificable', 1)
                 ->delete();
         }
-
+        DB::table('auditoria_carga')->insert([
+            'accion' => 'Eliminar',
+            'descripcion' => $cargas_a_eliminar,
+            'usuario' => user()->getName(),
+            'created_at' => Carbon::now()->toDateTimeString(),
+            'cargas' => $cargas
+        ]);
         $mensaje = 'Se eliminaron ' . $cargas . ' horarios. ' . $cargas_no_modificables . ' eran no modificables';
         $horarios_finales = $this->prepararHorarios($sede, $curso, $ambiente);
         $horario = $horarios_finales->where('hora', $horario->hora)->first();
