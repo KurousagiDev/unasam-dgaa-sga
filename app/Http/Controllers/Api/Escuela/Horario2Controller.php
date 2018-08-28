@@ -117,17 +117,17 @@ class Horario2Controller extends Controller
 
 
         if (!user()->administrador() && !user()->esJefeLaboratorio()) {
-                $horas_por_dia = CargaLectiva::join('Horario', 'CargaLectivaZet.Horario', '=', 'Horario.Horario')
-                    ->where('CargaLectivaZet.Semestre', $curso->semestre)->where('CargaLectivaZet.Trabajador', $curso->docente_id)
-                    ->where('Horario.Dia', $turno->Dia)
-                    ->select('CargaLectivaZet.Horario')
-                    ->distinct('CargaLectivaZet.Horario')
-                    ->get()
-                    ->count();
-                if ($horas_por_dia + 1 > 6) {
-                    $sin_errores = false;
-                    $mensaje = 'No se pueden asignar más de 6 horas a un docente por día.)';
-                }
+            $horas_por_dia = CargaLectiva::join('Horario', 'CargaLectivaZet.Horario', '=', 'Horario.Horario')
+                ->where('CargaLectivaZet.Semestre', $curso->semestre)->where('CargaLectivaZet.Trabajador', $curso->docente_id)
+                ->where('Horario.Dia', $turno->Dia)
+                ->select('CargaLectivaZet.Horario')
+                ->distinct('CargaLectivaZet.Horario')
+                ->get()
+                ->count();
+            if ($horas_por_dia + 1 > 6) {
+                $sin_errores = false;
+                $mensaje = 'No se pueden asignar más de 6 horas a un docente por día.)';
+            }
         }
 
         if ($sin_errores) {
@@ -151,7 +151,7 @@ class Horario2Controller extends Controller
 
         $horarios = $this->prepararHorarios($sede, $curso, $ambiente);
         $horarios = $horarios->groupBy('hora');
-     //   $horario = $horarios_finales->where('hora', $horario->hora)->first();
+        //   $horario = $horarios_finales->where('hora', $horario->hora)->first();
         return response(compact('mensaje', 'horarios'), 200);
     }
 
@@ -266,11 +266,23 @@ class Horario2Controller extends Controller
         if (user()->administrador()) {
             $cargas = CargaLectiva::whereIn('CargaLectiva', collect($cargas)->flatten()->toArray())->whereIn('Escuela', $escuelas_usuario)
                 ->delete();
+        }
+        if (user()->esJefeLaboratorio()) {
+            $cargas = CargaLectiva::whereIn('CargaLectiva', collect($cargas)->flatten()->toArray())->whereIn('Escuela', $escuelas_usuario)
+                ->whereIn('Ambiente', user()->laboratorios()->first()->ambientes()->pluck('ambiente_id'))
+                ->delete();
         } else {
             $cargas = CargaLectiva::whereIn('CargaLectiva', collect($cargas)->flatten()->toArray())->whereIn('Escuela', $escuelas_usuario)
                 ->where('modificable', 1)
                 ->delete();
         }
+        DB::table('auditoria_carga')->insert([
+            'accion' => 'Eliminar',
+            'descripcion' => $cargas_a_eliminar,
+            'usuario' => user()->getName(),
+            'created_at' => Carbon::now()->toDateTimeString(),
+            'cargas' => $cargas
+        ]);
 
         $mensaje = 'Se eliminaron ' . $cargas . ' horarios. ' . $cargas_no_modificables . ' eran no modificables';
         $horarios = $this->prepararHorarios($sede, $curso, $ambiente);
