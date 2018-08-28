@@ -279,18 +279,18 @@ class CargaController extends Controller
         if ($request->get('tipo') == 'T') {
 
             $curso = CursoProgramado::findOrFail($id);
-            /*
-                        if (!user()->administrador()) {
-                            // if (!$curso->modificable) {
-                            return response([
-                                'mensaje' => 'No puede eliminar o modificar la carga ya programada'
-                            ], 403);
-                            // }
-                        }
-            */
-            Rendimiento::where('Curso', $curso->Curso)->where('Escuela', $curso->Escuela)->where('Curricula', $curso->Curricula)
-                ->where('Seccion', $curso->Seccion)->where('Semestre', $curso->Semestre)->where('Sede', '01')->delete();
 
+            if (!user()->administrador()) {
+                // if (!$curso->modificable) {
+                return response([
+                    'mensaje' => 'No puede eliminar o modificar la carga ya programada'
+                ], 403);
+                // }
+            }
+
+            /*    Rendimiento::where('Curso', $curso->Curso)->where('Escuela', $curso->Escuela)->where('Curricula', $curso->Curricula)
+                    ->where('Seccion', $curso->Seccion)->where('Semestre', $curso->Semestre)->where('Sede', '01')->delete();
+    */
             CargaLectiva::where('Curso', $curso->Curso)->where('Escuela', $curso->Escuela)->where('Curricula', $curso->Curricula)
                 ->where('Seccion', $curso->Seccion)->where('Semestre', $curso->Semestre)->delete();
 
@@ -313,9 +313,9 @@ class CargaController extends Controller
                     ], 403);
                 }
             }
-            Rendimiento::where('Curso', $curso->Curso)->where('Escuela', $curso->Escuela)->where('Curricula', $curso->Curricula)
-                ->where('Seccion', $curso->Seccion)->where('Grupo', $curso->Grupo)->where('Semestre', $curso->Semestre)->where('Sede', '01')->delete();
-
+            /*      Rendimiento::where('Curso', $curso->Curso)->where('Escuela', $curso->Escuela)->where('Curricula', $curso->Curricula)
+                      ->where('Seccion', $curso->Seccion)->where('Grupo', $curso->Grupo)->where('Semestre', $curso->Semestre)->where('Sede', '01')->delete();
+      */
             CargaLectiva::where('Curso', $curso->Curso)->where('Escuela', $curso->Escuela)->where('Curricula', $curso->Curricula)
                 ->where('Seccion', $curso->Seccion)->where('Grupo', $curso->Grupo)->where('Semestre', $curso->Semestre)->delete();
 
