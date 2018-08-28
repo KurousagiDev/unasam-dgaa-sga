@@ -107,16 +107,14 @@ class HorarioController extends Controller
     public function edit(Escuela $escuela, $semestre, Request $request)
     {
         if (!user()->administrador()) {
-            /* if (!user()->esJefeLaboratorio() && !user()->escuelas->contains('id', '25')) {
+            if (!user()->esJefeLaboratorio() /*&& !user()->escuelas->contains('id', '25')*/) {
                  return view('aviso', [
-                     'mensaje' => 'En estos momentos se están realizando los horarios de los laboratorios de ciencias básicas. <br> La programación de horarios estará habilitada a partir del día <strong>09 de abril 10:00:00 AM</strong>'
+                     'mensaje' => 'En estos momentos se están realizando los horarios de los laboratorios de ciencias básicas. <br> La programación de horarios estará habilitada a partir del día <strong>28/08/2018 11:00:00 AM</strong>'
                  ]);
              }
-            */
+
         }
-        if (!user()->administrador()) {
-            abort(403, 'El proceso de matrícula no ha comenzado');
-        }
+
 
 
         $sede = $this->inicializarSede($request);

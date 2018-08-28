@@ -333,13 +333,14 @@ class CargaController extends Controller
      */
     private function fetchCursos($departamento, $semestre)
     {
-        $cursos = collect(DB::connection('sqlsrv')->select('EXEC sga.kw_departamento_obtener_carga_solicitada ?,?', [$departamento->id, $semestre]));
-
         if (user()->esJefeLaboratorio()) {
             $laboratorio = $this->asignarVariable('laboratorio', user()->laboratorios()->first() ? user()->laboratorios()->first()->id : 0, request());
             $cursos = collect(DB::connection('sqlsrv')->select('EXEC sga.kw_departamento_obtener_carga_laboratorio ?,?,?', [
                 $departamento->id, $semestre, $laboratorio
             ]));
+        } else {
+            $cursos = collect(DB::connection('sqlsrv')->select('EXEC sga.kw_departamento_obtener_carga_solicitada ?,?', [$departamento->id, $semestre]));
+
         }
 
         $cursos->map(function ($curso) use ($semestre) {
