@@ -270,6 +270,7 @@ class Horario2Controller extends Controller
         if (user()->esJefeLaboratorio()) {
             $cargas = CargaLectiva::whereIn('CargaLectiva', collect($cargas)->flatten()->toArray())->whereIn('Escuela', $escuelas_usuario)
                 ->whereIn('Ambiente', user()->laboratorios()->first()->ambientes()->pluck('ambiente_id'))
+                ->where('modificable', 1)
                 ->delete();
         } else {
             $cargas = CargaLectiva::whereIn('CargaLectiva', collect($cargas)->flatten()->toArray())->whereIn('Escuela', $escuelas_usuario)
