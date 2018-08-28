@@ -19,7 +19,8 @@ class RevisaHorarioHabilitado
             return abort(403);
         }
         if (!user()->administrador()) {
-            // return response(['mensaje' => 'La programación de carga no está dentro de las fechas establecidas'],403);
+            if(!user()->escuelas->contains('id', '25'))
+             return response(['mensaje' => 'La programación de carga no está dentro de las fechas establecidas'],403);
         }
         return $next($request);
     }
