@@ -30,6 +30,7 @@ new Vue({
             $("#lista_cursos").niftyOverlay();
             $("#panel_horario_curso").niftyOverlay();
             $("#lista_ambientes").niftyOverlay();
+            this.mostrar_todo = $("#mostrar_todo").val() == 1;
             $("#tabla_horarios").niftyOverlay();
         });
         this.escuela = JSON.parse($("#escuela_datos").val());
@@ -128,8 +129,8 @@ new Vue({
         horariosInicializados: function () {
             return !$.isEmptyObject(this.horarios);
         },
-        curso_iniciado: function(){
-           return !_.isEmpty(this.curso);
+        curso_iniciado: function () {
+            return !_.isEmpty(this.curso);
         }
     },
     watch: {
@@ -150,8 +151,9 @@ new Vue({
         }
     },
     events: {
-        updateHoras: function () {
-            this.$http.get('/api/escuela/' + this.escuela.id + '/horario/' + this.semestre + '/edit', {
+        updateHoras: function (horarios) {
+            this.horarios = horarios;
+            this.$http.post('/api/escuela/' + this.escuela.id + '/horario/' + this.semestre + '/obten_hora_programadas', {
                 seccion: this.selecciones.seccion
             }).then(function (response) {
                 this.horario_curso = response.data.horarios;

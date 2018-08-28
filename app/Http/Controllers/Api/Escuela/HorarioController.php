@@ -93,8 +93,6 @@ class HorarioController extends Controller
      */
     public function store(Escuela $escuela, Request $request)
     {
-
-
         $sede = $this->inicializarSede($request);
         $curso = (object)$request->get('seccion');
         $horario = (object)$request->get('horario');
@@ -111,7 +109,7 @@ class HorarioController extends Controller
 
         if (!user()->administrador() && !user()->esJefeLaboratorio()) {
             if (!user()->escuelas->contains('id', '25')) {
-                if ($ciclo < 10) {
+               /* if ($ciclo < 10) {
                     if (user()->id != 69) {
                         if ($ciclo % 2 == 0 && $turno->Turno == 'M' && $seccion == '1') {
                             $sin_errores = false;
@@ -124,6 +122,7 @@ class HorarioController extends Controller
                     }
 
                 }
+               */
                 $horas_por_dia = CargaLectiva::join('Horario', 'CargaLectivaZet.Horario', '=', 'Horario.Horario')
                     ->where('CargaLectivaZet.Semestre', $curso->semestre)->where('CargaLectivaZet.Trabajador', $curso->docente_id)
                     ->where('Horario.Dia', $turno->Dia)

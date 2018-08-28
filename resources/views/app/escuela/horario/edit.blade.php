@@ -63,6 +63,13 @@
                     </h3>
                 </div>
                 <div class="panel-body">
+                    @if(user()->administrador() || user()->esJefeLaboratorio())
+                        <input type="hidden" id="mostrar_todo" value="1">
+                    @else
+                        <input type="hidden" id="mostrar_todo" value="0">
+                    @endif
+
+
                     <div class="row" v-if="horariosInicializados">
                         <table class="table table-bordered table-condensed">
                             <thead>
@@ -78,7 +85,7 @@
                             </thead>
                             <tbody v-show="selecciones.seccion.integrado != 'H'">
                             <tr v-for="i in 6">
-                               @include('app.escuela.horario._edit.horario')
+                                @include('app.escuela.horario._edit.horario')
                             </tr>
                             <tr>
                                 <td class="text-bold text-center" colspan="7">Cambio de turno</td>

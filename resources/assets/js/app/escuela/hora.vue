@@ -98,8 +98,8 @@
                     ambiente: this.ambiente
                 }).then(function (response) {
                     this.cargando = false;
-                    this.horario = response.data.horario;
-                    this.$dispatch('updateHoras');
+                  //  this.horario = response.data.horario;
+                    this.$dispatch('updateHoras', response.data.horarios);
                     this.notify('info', '', response.data.mensaje);
                     $(".popover").remove();
                     Vue.nextTick(function () {
@@ -121,13 +121,13 @@
                     cargas: this.horario.cargas
                 }).then(function (response) {
                     this.cargando = false;
-                    this.horario = response.data.horario;
+                    this.$dispatch('updateHoras', response.data.horarios);
                     this.notify('info', '', response.data.mensaje);
                     $(".popover").remove();
                     Vue.nextTick(function () {
                         $('[data-toggle="popover"]').popover();
                     });
-                    this.$dispatch('updateHoras');
+                 //   this.$dispatch('updateHoras');
                 }).catch(function (response) {
                     this.cargando = false;
                     this.notify('danger', response.data.mensaje);

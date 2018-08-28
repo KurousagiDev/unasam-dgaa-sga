@@ -117,20 +117,6 @@ class Horario2Controller extends Controller
 
 
         if (!user()->administrador() && !user()->esJefeLaboratorio()) {
-            if (!user()->escuelas->contains('id', '25')) {
-                if ($ciclo < 10) {
-                    if (user()->id != 69) {
-                        if ($ciclo % 2 == 0 && $turno->Turno == 'M' && $seccion == '1') {
-                            $sin_errores = false;
-                            $mensaje = 'No se pueden asignar horas a un curso par en el turno de mañana';
-                        }
-                        if ($ciclo % 2 != 0 && $turno->Turno == 'T' && $seccion == '1') {
-                            $sin_errores = false;
-                            $mensaje = 'No se pueden asignar horas a un curso impar en el turno de tarde';
-                        }
-                    }
-
-                }
                 $horas_por_dia = CargaLectiva::join('Horario', 'CargaLectivaZet.Horario', '=', 'Horario.Horario')
                     ->where('CargaLectivaZet.Semestre', $curso->semestre)->where('CargaLectivaZet.Trabajador', $curso->docente_id)
                     ->where('Horario.Dia', $turno->Dia)
@@ -140,9 +126,8 @@ class Horario2Controller extends Controller
                     ->count();
                 if ($horas_por_dia + 1 > 6) {
                     $sin_errores = false;
-                    $mensaje = 'No se pueden asignar más de 6 horas a un docente por día. Directiva 005 - 2017, 6.5 m)';
+                    $mensaje = 'No se pueden asignar más de 6 horas a un docente por día.)';
                 }
-            }
         }
 
         if ($sin_errores) {
@@ -164,9 +149,10 @@ class Horario2Controller extends Controller
             }
         }
 
-        $horarios_finales = $this->prepararHorarios($sede, $curso, $ambiente);
-        $horario = $horarios_finales->where('hora', $horario->hora)->first();
-        return response(compact('mensaje', 'horario'), 200);
+        $horarios = $this->prepararHorarios($sede, $curso, $ambiente);
+        $horarios = $horarios->groupBy('hora');
+     //   $horario = $horarios_finales->where('hora', $horario->hora)->first();
+        return response(compact('mensaje', 'horarios'), 200);
     }
 
     /**
@@ -207,7 +193,7 @@ class Horario2Controller extends Controller
      * @param  int $id
      * @return \Illuminate\Http\Response
      */
-    public function edit(Escuela $escuela, Request $request)
+    public function obtenHorasProgramadas(Escuela $escuela, Request $request)
     {
         if (!user()->administrador()) {
 
@@ -287,10 +273,12 @@ class Horario2Controller extends Controller
         }
 
         $mensaje = 'Se eliminaron ' . $cargas . ' horarios. ' . $cargas_no_modificables . ' eran no modificables';
-        $horarios_finales = $this->prepararHorarios($sede, $curso, $ambiente);
-        $horario = $horarios_finales->where('hora', $horario->hora)->first();
+        $horarios = $this->prepararHorarios($sede, $curso, $ambiente);
+        $horarios = $horarios->groupBy('hora');
 
-        return response(compact('mensaje', 'resultado', 'horario'), 200);
+        // $horario = $horarios_finales->where('hora', $horario->hora)->first();
+
+        return response(compact('mensaje', 'resultado', 'horarios'), 200);
     }
 
     /**

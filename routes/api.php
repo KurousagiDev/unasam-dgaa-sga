@@ -44,6 +44,7 @@ Route::group(['middleware' => ['auth:admin']], function () {
     Route::resource('escuela.requerimientos', 'Api\Escuela\RequerimientoMateriaController');
 
     Route::post('escuela/{escuela}/horario/{semestre}/all', 'Api\Escuela\Horario2Controller@obtenerHorarios');
+    Route::post('escuela/{escuela}/horario/{semestre}/obten_hora_programadas', 'Api\Escuela\Horario2Controller@obtenHorasProgramadas');
     Route::resource('escuela.horario', 'Api\Escuela\Horario2Controller');
     Route::resource('escuela.validacion_horario', 'Api\Escuela\ValidacionHorarioController');
     Route::resource('escuela.inconsistencias', 'Api\Escuela\InconsistenciasController');
