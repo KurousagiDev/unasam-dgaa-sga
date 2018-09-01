@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Alumno;
 
 use App\Alumno;
+use App\Models\Audit\Alumno\Horario;
 use DB;
 use PDF;
 use App\Models\Maestros\Semestre;
@@ -57,10 +58,24 @@ class HorarioController extends Controller
                 if (!$alumno->escuela->horario()->validado) {
                     abort(403, 'La matrícula no se encuentra habilitada. Los horarios no fueron validados por su DIRECCIÓN DE ESCUELA.');
                 }
-            }
-            else {
+            } else {
                 abort(403, 'La matrícula no se encuentra habilitada. Los horarios no fueron validados por su DIRECCIÓN DE ESCUELA.');
             }
+        }
+        if ((guard() == 'alumno' && ($alumno->getId() != user()->getId()))) {
+            Horario::create([
+                'alumno_id' => $alumno->getId(),
+                'ingresante_id' => user()->getId(),
+                'ingresante_type' => get_class(user())
+            ]);
+            return abort(403, 'Se ha encontrado actividad inusual en su cuenta de usuario, los datos de su sesión fueron guardados para su auditoría.');
+        }
+        if(guard()=='admin'){
+            Horario::create([
+                'alumno_id' => $alumno->getId(),
+                'ingresante_id' => user()->getId(),
+                'ingresante_type' => get_class(user())
+            ]);
         }
 
         $semestre = Semestre::findOrFail($id);
