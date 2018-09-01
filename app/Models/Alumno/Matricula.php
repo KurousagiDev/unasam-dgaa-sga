@@ -24,9 +24,11 @@ class Matricula extends Model
             'fecha_validacion', 'fecha_verificacion'
         ];
 
-        protected $dateFormat = 'Y-d-m H:i:s.u';
 
         */
+
+    protected $dateFormat = 'Y-d-m H:i:s.u';
+
     public function validador()
     {
         return $this->morphTo();

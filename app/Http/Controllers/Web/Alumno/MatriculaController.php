@@ -24,6 +24,11 @@ class MatriculaController extends Controller
 {
     use AsignaVariables;
 
+    public function __construct()
+    {
+        $this->middleware('matricula_habilitada', ['only' => ['create', 'store', 'update', 'destroy', 'edit']]);
+    }
+
     /**
      * Display a listing of the resource.
      *
@@ -34,7 +39,7 @@ class MatriculaController extends Controller
     {
         $semestres = $alumno->rendimientosSinCurricula()->where('TipoAprobado', 'M')->select('Semestre', 'Escuela')->distinct()->lists('Semestre');
         $ciclos = Ciclo::whereBetween('Valor', [1, 12])->orderBy('Valor')->get();
-        return view('pages.alumno.matricula.index', compact('semestres', 'alumno', 'ciclos'));
+        return view('app.alumno.matricula.index', compact('semestres', 'alumno', 'ciclos'));
     }
 
     /**
@@ -46,18 +51,6 @@ class MatriculaController extends Controller
      */
     public function create(Alumno $alumno, MatriculaRequest $request)
     {
-        if (guard() == 'alumno') {
-            abort(403);
-            if ($alumno->compromisos()->where('compromiso_id', 1)->get()->isEmpty()) {
-                return redirect(route('alumno.compromiso.index', $alumno));
-            }
-        }
-        if (user()->esConsultas()) {
-            abort(403);
-        }
-        if (!user()->administrador()) {
-            abort(403, 'La matrícula aún no ha comenzado');
-        }
 
         $semestre = $this->inicializarSemestre($request);
         $estado_alumno = $alumno->estado()->where('semestre', $semestre)->first();

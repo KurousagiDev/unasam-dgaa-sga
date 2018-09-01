@@ -41,7 +41,6 @@ class VerificacionController extends Controller
             return $semestre;
         });
         $semestres = $semestres->groupBy('escuela');
-
         return compact('semestres');
     }
 

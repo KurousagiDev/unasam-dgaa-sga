@@ -3,6 +3,7 @@
 namespace App;
 
 use App\Models\Alumno\Dni;
+use App\Models\Sga\EscuelaCiclo;
 use App\Models\Sga\Horario;
 use App\Models\Sga\MinimoCicloAlumno;
 use DB;
@@ -139,6 +140,43 @@ class Escuela extends Model
         return $this->hasMany(CursoProgramadoGrupo::class, 'Escuela', 'escuela_id');
     }
 
+
+    /**
+     * Retorna los ciclos, por semestre, aperturados en una escuela.
+     *
+     * @param null $semestre
+     * @return Escuela
+     */
+    public function getCiclosAttribute()
+    {
+        return $this->ciclos();
+    }
+
+    public function ciclos($semestre = null)
+    {
+        if ($semestre) {
+            if (!is_string($semestre)) {
+                $semestre = $semestre->Semestre;
+            }
+            return Ciclo::select('Ciclo.Escuela', 'Ciclo.Ciclo', 'Ciclo.Valor')->join('sga.escuela_ciclo', 'Ciclo.Valor', '=', 'sga.escuela_ciclo.ciclo')
+                ->where('sga.escuela_ciclo.escuela_id', $this->id)->where('sga.escuela_ciclo.semestre', $semestre);
+
+        }
+        return Ciclo::join('sga.escuela_ciclo', 'Ciclo.Valor', '=', 'sga.escuela_ciclo.ciclo')
+            ->where('sga.escuela_ciclo.escuela_id', $this->id);
+    }
+
+    public function ciclos_aperturados($semestre = null)
+    {
+        if ($semestre) {
+            if (!is_string($semestre)) {
+                $semestre = $semestre->Semestre;
+            }
+            return $this->hasMany(EscuelaCiclo::class)->where('semestre', $semestre);
+
+        }
+        return $this->hasMany(EscuelaCiclo::class);
+    }
 
     /**
      * Retorna las supervisiones S04 realizadas a en la escuela

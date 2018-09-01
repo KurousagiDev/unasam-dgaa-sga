@@ -24,6 +24,12 @@ class MatriculaController extends Controller
 {
     use AsignaVariables;
 
+
+    public function __construct()
+    {
+        $this->middleware('matricula_habilitada', ['only' => ['store', 'update', 'destroy', 'edit']]);
+    }
+
     /**
      * Display a listing of the resource.
      *
@@ -249,41 +255,26 @@ class MatriculaController extends Controller
 
     private function obtenCursosDisponibles(Alumno $alumno, $semestre)
     {
-        $cursos = collect(DB::connection('sqlsrv')->select('EXEC kw_cursos_faltantes ?,?,?,?,?,?,?', [
-            $alumno->getId(), $alumno->Escuela, $alumno->Curricula, $semestre, 'E', 'A', 'Z'
-        ]));
-        $cursos->map(function ($curso) use ($semestre, $alumno) {
-            $curso->nombre = utf8_encode($curso->nombre);
-            $curso->nombrecompleto = utf8_encode($curso->nombrecompleto);
-            $curso->nombreescuela = utf8_encode($curso->nombreescuela);
-            $curso->ciclo = (int)$curso->ciclo;
-            $curso->correlativo = utf8_encode($curso->correlativo);
-            $rendimiento = Rendimiento::where('Alumno', $curso->alumno)->where('Semestre', $semestre)
-                ->where('Curso', $curso->curso)->first();
-            $curso->rendimiento = $rendimiento ? $rendimiento->Rendimiento : 0;
-            $curso->modificable = $rendimiento ? $rendimiento->modificable : true;
-            $curso->seccion = $rendimiento ? $rendimiento->Seccion . '-' . $rendimiento->Grupo : '1-1';
-            $curso->veces = $alumno->rendimientosSinCurricula()->where('Promedio', '<', '11')
-                ->where('Curso', $curso->curso)->where('Semestre', '>=', '2015-1')
-                ->where('Semestre', '!=', '2017-0')
-                ->where('Semestre', '!=', '2018-0')
-                ->where('Semestre', '!=', $semestre)
-                ->count();
+        $cursos = collect(DB::connection('sqlsrv')->select('EXEC sga.kw_alumno_matricula_create ?', [$alumno->getId()]));
 
+        $cursos = $this->
+        dd($cursos);
+
+
+        $cursos->map(function ($curso) use ($semestre, $alumno) {
             if ($curso->veces > 3) {
                 if (!$alumno->reconsiderado) {
                     $alumno->update([
-                        //      'Activo' => 0,
                         'razon_desactivado' => '2017-2. Situación académica en proceso de normalización. (' . $curso->veces . ')',
                         'matricula_especial' => 1
                     ]);
                 }
             }
             $curso->grupos = collect(DB::connection('sqlsrv')->select('EXEC kw_secciones_programadas ?,?,?,?,?,?',
-                [$alumno->Sede, $alumno->Escuela, $alumno->Curricula, $curso->curso, $semestre, 'B']));
-
+                [$alumno->Sede, $curso->Escuela, $curso->Curricula, $curso->codigo, $semestre, 'B']));
             return $curso;
         });
+
         return $cursos;
     }
 

@@ -71,10 +71,10 @@
     (function (i, s, o, g, r, a, m) {
         i['GoogleAnalyticsObject'] = r;
         i[r] = i[r] || function () {
-                    (i[r].q = i[r].q || []).push(arguments)
-                }, i[r].l = 1 * new Date();
+                (i[r].q = i[r].q || []).push(arguments)
+            }, i[r].l = 1 * new Date();
         a = s.createElement(o),
-                m = s.getElementsByTagName(o)[0];
+            m = s.getElementsByTagName(o)[0];
         a.async = 1;
         a.src = g;
         m.parentNode.insertBefore(a, m)
@@ -82,74 +82,6 @@
 
     ga('create', 'UA-87942645-1', 'auto');
     ga('send', 'pageview');
-
-</script>
-<script>
-
-    $.extend(true, $.fn.dataTable.defaults, {
-        dom: 'lBfrtip',
-        pageLength: 25,
-        buttons: [
-            {
-                extend: 'print',
-                text: 'Imprimir',
-                className: 'btn btn-default btn-labeled fa fa-print pad-all',
-                customize: function (win) {
-                    $(win.document.body)
-                            .css('font-size', '8pt !important')
-                            .prepend(
-                                    '<img src="/images/logo_fras_lg.png" />'
-                            );
-
-                    $(win.document.body).find('table')
-                            .addClass('compact')
-                            .addClass('table-condensed')
-                            .css('font-size', '7pt');
-                    $(win.document.body).find('tr')
-                            .addClass('pad-no')
-                },
-                exportOptions: {
-                    columns: ':visible',
-                }
-            },
-            {
-                extend: 'pdf',
-                className: 'btn btn-default btn-labeled fa fa-file-pdf-o pad-all',
-                customize: function (win) {
-                    $(win.document.body)
-                            .css('font-size', '8pt !important')
-                            .prepend(
-                                    '<img src="/images/logo_fras_lg.png" />'
-                            );
-
-                    $(win.document.body).find('table')
-                            .addClass('compact')
-                            .addClass('table-condensed')
-                            .css('font-size', '7pt');
-                },
-                exportOptions: {
-                    columns: ':visible',
-                }
-            },
-            {
-                extend: 'excelHtml5',
-                text: 'Excel',
-                className: 'btn btn-default btn-labeled fa fa-file-excel-o pad-all'
-            }, {
-                extend: 'copyHtml5',
-                text: 'Copiar',
-                className: 'btn btn-default btn-labeled fa fa-copy pad-all'
-            },
-            {
-                extend: 'colvis',
-                text: 'Columnas',
-                className: 'btn btn-default btn-labeled fa fa-eye pad-all'
-            }
-        ],
-        "language": {
-            "url": "//cdn.datatables.net/plug-ins/1.10.9/i18n/Spanish.json",
-        }
-    });
 </script>
 @yield('js')
 <script>
@@ -165,22 +97,6 @@
     });
     @endforeach
     @endif
-
-
 </script>
-<!--Start of Tawk.to Script-->
-<script type="text/javascript">
-    /* var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
-     (function(){
-     var s1=document.createElement("script"),s0=document.getElementsByTagName("script")[0];
-     s1.async=true;
-     s1.src='https://embed.tawk.to/594ae6a1e9c6d324a4736aae/default';
-     s1.charset='UTF-8';
-     s1.setAttribute('crossorigin','*');
-     s0.parentNode.insertBefore(s1,s0);
-     })();
-     */
-</script>
-<!--End of Tawk.to Script-->
 </body>
 </html>

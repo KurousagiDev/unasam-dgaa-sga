@@ -3282,3 +3282,68 @@ b.each(function(a){c.cells(a.row,a.column).select()})})});c.on("draw.dtSelect.dt
     this;b.on("draw.dt.DT select.dt.DT deselect.dt.DT",function(){var c=b.rows({selected:!0}).flatten().length+b.columns({selected:!0}).flatten().length+b.cells({selected:!0}).flatten().length;a.enable(0<c)});this.disable()}}});e.each(["Row","Column","Cell"],function(b,a){var c=a.toLowerCase();g.ext.buttons["select"+a+"s"]={text:q("select"+a+"s","Select "+c+"s"),className:"buttons-select-"+c+"s",action:function(){this.select.items(c)},init:function(a){var b=this;a.on("selectItems.dt.DT",function(a,d,
                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      e){b.active(e===c)})}}});e(l).on("preInit.dt.dtSelect",function(b,a){"dt"===b.namespace&&g.select.init(new g.Api(a))});return g.select});
 //# sourceMappingURL=datatables.js.map
+
+$.extend(true, $.fn.dataTable.defaults, {
+    dom: 'lBfrtip',
+    pageLength: 25,
+    buttons: [
+        {
+            extend: 'print',
+            text: 'Imprimir',
+            className: 'btn btn-default btn-labeled fa fa-print pad-all',
+            customize: function (win) {
+                $(win.document.body)
+                    .css('font-size', '8pt !important')
+                    .prepend(
+                        '<img src="/images/logo_fras_lg.png" />'
+                    );
+
+                $(win.document.body).find('table')
+                    .addClass('compact')
+                    .addClass('table-condensed')
+                    .css('font-size', '7pt');
+                $(win.document.body).find('tr')
+                    .addClass('pad-no')
+            },
+            exportOptions: {
+                columns: ':visible',
+            }
+        },
+        {
+            extend: 'pdf',
+            className: 'btn btn-default btn-labeled fa fa-file-pdf-o pad-all',
+            customize: function (win) {
+                $(win.document.body)
+                    .css('font-size', '8pt !important')
+                    .prepend(
+                        '<img src="/images/logo_fras_lg.png" />'
+                    );
+
+                $(win.document.body).find('table')
+                    .addClass('compact')
+                    .addClass('table-condensed')
+                    .css('font-size', '7pt');
+            },
+            exportOptions: {
+                columns: ':visible',
+            }
+        },
+        {
+            extend: 'excelHtml5',
+            text: 'Excel',
+            className: 'btn btn-default btn-labeled fa fa-file-excel-o pad-all'
+        }, {
+            extend: 'copyHtml5',
+            text: 'Copiar',
+            className: 'btn btn-default btn-labeled fa fa-copy pad-all'
+        },
+        {
+            extend: 'colvis',
+            text: 'Columnas',
+            className: 'btn btn-default btn-labeled fa fa-eye pad-all'
+        }
+    ],
+    "language": {
+        "url": "//cdn.datatables.net/plug-ins/1.10.9/i18n/Spanish.json",
+    }
+});
