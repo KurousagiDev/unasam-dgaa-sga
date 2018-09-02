@@ -26,4 +26,34 @@ trait AsignaVariables
         return [$this->inicializarSemestre($request), $this->inicializarSede($request)];
     }
 
+    private function convierteConsultaAObjeto($collection)
+    {
+
+        $items = collect([]);
+        foreach ($collection as $key => $campo) {
+            $array = [];
+            foreach ($campo as $key => $value) {
+                if($this->endsWith($key, '_boolean')){
+                    $valor = $value == 1;
+                    array_set($array, substr($key, 0, (strlen($key)-8)), $valor);
+                    continue;
+                }
+                $valor = utf8_encode($value);
+                array_set($array, $key, $valor);
+            }
+            $items->push($array);
+        }
+
+        return collect(json_decode(json_encode($items)));
+    }
+
+    private function endsWith($haystack, $needle)
+    {
+        $length = strlen($needle);
+        if ($length == 0) {
+            return true;
+        }
+
+        return (substr($haystack, -$length) === $needle);
+    }
 }

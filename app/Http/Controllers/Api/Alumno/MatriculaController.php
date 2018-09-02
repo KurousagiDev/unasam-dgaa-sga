@@ -53,7 +53,7 @@ class MatriculaController extends Controller
     public function create(Alumno $alumno, MatriculaRequest $request)
     {
         $semestre = $this->inicializarSemestre($request);
-        $cursos = $this->obtenCursosDisponibles($alumno, $semestre);
+        list($ciclo_maximo, $cursos) = $this->obtenCursosDisponibles($alumno, $semestre);
 
 
         $boleta_matricula = Boleta::where('alumno', $alumno->getId())->where('semestre', $semestre)->where('tipo', 'M')->first();
@@ -68,8 +68,6 @@ class MatriculaController extends Controller
 
         $validado = $alumno->pago;
 
-        $ciclo_estudiante = $cursos->first() ? $cursos->first()->cicloreal : 1;
-        $ciclo_maximo = $this->obtenerCicloMaximo($alumno, $semestre, $ciclo_estudiante);
 
         $promedios = $this->obtenPromediosAnteriores($alumno, $semestre);
 
@@ -186,7 +184,10 @@ class MatriculaController extends Controller
         ]);
 
         return response([
-            'rendimiento' => $rendimiento->Rendimiento,
+            'rendimiento' => [
+                'seccion' => $rendimiento->Seccion . '-' . $rendimiento->Grupo,
+                'id' => $rendimiento->Rendimiento
+            ],
             'message' => $valida_matricula->mensaje
         ], 200);
     }
@@ -255,14 +256,19 @@ class MatriculaController extends Controller
 
     private function obtenCursosDisponibles(Alumno $alumno, $semestre)
     {
-        $cursos = collect(DB::connection('sqlsrv')->select('EXEC sga.kw_alumno_matricula_create ?', [$alumno->getId()]));
+        $cursos = DB::connection('sqlsrv')->select('EXEC sga.kw_alumno_matricula_create ?,?', [$alumno->getId(), $semestre]);
 
-        $cursos = $this->
-        dd($cursos);
+        $cursos = $this->convierteConsultaAObjeto($cursos);
+        $ciclo_estudiante = $cursos->first() ? $cursos->first()->cicloreal : 1;
+        $ciclo_maximo = $this->obtenerCicloMaximo($alumno, $semestre, $ciclo_estudiante);
 
+        $cursos->map(function ($curso) use ($semestre, $alumno, $ciclo_maximo) {
+            if ($curso->curso->ciclo->valor > $ciclo_maximo) {
+                $curso->llevable = false;
+                $curso->motivos = $curso->motivos . '\n Sólo puede llevar materias hasta el ciclo: ' . $ciclo_maximo;
+            }
 
-        $cursos->map(function ($curso) use ($semestre, $alumno) {
-            if ($curso->veces > 3) {
+            if ($curso->veces >= 3) {
                 if (!$alumno->reconsiderado) {
                     $alumno->update([
                         'razon_desactivado' => '2017-2. Situación académica en proceso de normalización. (' . $curso->veces . ')',
@@ -270,12 +276,19 @@ class MatriculaController extends Controller
                     ]);
                 }
             }
-            $curso->grupos = collect(DB::connection('sqlsrv')->select('EXEC kw_secciones_programadas ?,?,?,?,?,?',
-                [$alumno->Sede, $curso->Escuela, $curso->Curricula, $curso->codigo, $semestre, 'B']));
+            $curso->grupos = collect([]);
+            if ($curso->llevable) {
+                $curso->grupos = $this->convierteConsultaAObjeto(DB::connection('sqlsrv')->select('EXEC sga.kw_alumno_matricula_create_obtener_grupos ?,?',
+                    [$curso->curso->id, $semestre]));
+                if ($curso->grupos->count() == 0) {
+                    $curso->llevable = false;
+                    $curso->motivos = $curso->motivos . '\n No se aperturó este semestre.';
+                }
+            }
+            $curso->motivos = explode('\n', $curso->motivos);
             return $curso;
         });
-
-        return $cursos;
+        return [$ciclo_maximo, $cursos];
     }
 
     private function obtenerCicloMaximo(Alumno $alumno, $semestre, $ciclo_estudiante)

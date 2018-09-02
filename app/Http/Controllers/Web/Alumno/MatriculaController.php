@@ -213,18 +213,19 @@ class MatriculaController extends Controller
                 'msg' => 'No se puede modificar'
             ], 401);
         }
+
+
+        $rendimiento = Rendimiento::findOrFail($id);
         if (!user()->administrador()) {
+            if (!$rendimiento->modificable) {
+                return response([
+                    'msg' => 'No se puede modificar'
+                ], 401);
+            }
             abort(403);
         }
 
 
-        $rendimiento = Rendimiento::findOrFail($id);
-
-        if (!$rendimiento->modificable) {
-            return response([
-                'msg' => 'No se puede modificar'
-            ], 401);
-        }
         $rendimiento_audit = $rendimiento->toArray();
         unset($rendimiento_audit['Rendimiento']);
         $rendimiento_audit['razon_eliminacion'] = utf8_decode('Eliminado normalmente');
