@@ -72,11 +72,13 @@ class MatriculaController extends Controller
         ]);
 
 
-        if ($estado_alumno->tipo_matricula == 'condicionada') {
+        /*
+        if ($estado_alumno->tipo_matricula == 'condicionado') {
             $fecha_compromiso = Fundado::where('alumno_id', $alumno->getid())->first();
             return view('app.alumno.matricula.create_reconsideracion',
                 compact('cursos','estado_alumno', 'semestre', 'alumno', 'ciclo_maximo', 'fecha_compromiso', 'boleta_matricula', 'boletas_creditos', 'promedios', 'creditos_posibles', 'rendimientos_eliminados'));
         }
+        */
         if ($alumno->matricula_especial) {
             return abort(403, 'Situación académica en proceso de normalización, ley 30220.');
             return view('app.nivelacion.alumnos.matricula.create_alt',
@@ -85,7 +87,7 @@ class MatriculaController extends Controller
 
 
         return view('app.alumno.matricula.create',
-            compact('semestre', 'alumno', 'rendimientos_eliminados','estado_alumno'));
+            compact('semestre', 'alumno', 'rendimientos_eliminados', 'estado_alumno'));
     }
 
     /**

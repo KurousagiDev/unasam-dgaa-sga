@@ -262,8 +262,15 @@ class MatriculaController extends Controller
 
         $ciclo_estudiante = $cursos->first() ? $cursos->first()->cicloreal : 1;
         $ciclo_maximo = $this->obtenerCicloMaximo($alumno, $semestre, $ciclo_estudiante);
+        $vez_maxima = $cursos->max('veces');
+        $cursos->map(function ($curso) use ($semestre, $alumno, $ciclo_maximo, $vez_maxima) {
+            if ($vez_maxima >= 3) {
+                if ($curso->veces < 3) {
+                    $curso->llevable = false;
+                    $curso->motivos = $curso->motivos . '\n Solo puede llevar cursos en riesgo académico.';
+                }
+            }
 
-        $cursos->map(function ($curso) use ($semestre, $alumno, $ciclo_maximo) {
             if ($curso->curso->ciclo->valor > $ciclo_maximo) {
                 $curso->llevable = false;
                 $curso->motivos = $curso->motivos . '\n Sólo puede llevar materias hasta el ciclo: ' . $ciclo_maximo;
@@ -301,14 +308,16 @@ class MatriculaController extends Controller
         $ciclo_maximo = Semestre::select('Semestre')->where('Semestre', '>=', $semestreoriginalEstudiante)
             ->where('Semestre', 'NOT LIKE', '%-0')->where('Semestre', '<=', $semestre)->where('Activo', 1)->distinct()->count();
 
-        if ($ciclo_estudiante == 1) {
-            $ciclo_maximo_consecutivo = $ciclo_estudiante + 4;
-        } else
-            if ($ciclo_estudiante <= 4) {
-                $ciclo_maximo_consecutivo = $ciclo_estudiante + 3;
-            } else {
-                $ciclo_maximo_consecutivo = $ciclo_estudiante + 2;
-            }
+
+        if ($ciclo_estudiante == 1 || $ciclo_estudiante == 2) {
+            $ciclo_maximo_consecutivo = 6;
+        } elseif ($ciclo_estudiante == 3 || $ciclo_estudiante == 4) {
+            $ciclo_maximo_consecutivo = 7;
+        } elseif ($ciclo_estudiante == 5 || $ciclo_estudiante == 6) {
+            $ciclo_maximo_consecutivo = 8;
+        } else {
+            $ciclo_maximo_consecutivo = $ciclo_estudiante + 2;
+        }
         return $ciclo_maximo < $ciclo_maximo_consecutivo ? $ciclo_maximo : $ciclo_maximo_consecutivo;
     }
 
@@ -325,14 +334,14 @@ class MatriculaController extends Controller
             $creditos_posibles = 24;
         }
         if ($promedios->creditosaprobados >= 12) {
-            $condicion = 'Regular';
+            $condicion = 'Regular excepcional';
             $creditos_posibles = 24;
             if ($promedios->promediosemestreanterior >= 13) {
                 $creditos_posibles = 25;
             }
         }
-        if ($alumno->forzar_regular == 3) {
-            $condicion = 'Regular';
+        if ($promedios->creditos_restantes <= 29 && $condicion == 'Regular') {
+            $condicion = 'Regular última matrícula';
             $creditos_posibles = 29;
         }
 
