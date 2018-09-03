@@ -41,7 +41,7 @@
         <td v-if="curso.llevable || curso.matriculado">
             <button v-if="curso.matriculado == 1"
                     @click.prevent="quitarMatricula(curso)"
-                    @if(!user()->administrador())
+                    @if(guard()=='alumno')
                     :disabled="!curso.modificable"
                     @endif
                     class="btn btn-danger btn-xs">
