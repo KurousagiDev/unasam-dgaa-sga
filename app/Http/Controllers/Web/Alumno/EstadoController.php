@@ -71,7 +71,7 @@ class EstadoController extends Controller
      */
     public function edit($alumno, Estado $estado)
     {
-        $alumno = Alumno::select('alumno','NombreCompleto','Escuela','id')->where('alumno', $alumno)->first();
+        $alumno = Alumno::select('alumno','NombreCompleto','Escuela','id','Varon')->where('alumno', $alumno)->first();
         if ($estado->alumno_id != $alumno->getId()) {
             abort(403, 'No puede ver esta página');
         }
