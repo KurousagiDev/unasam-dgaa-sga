@@ -434,8 +434,8 @@
                     this.$http.delete('./' + curso.rendimiento.id).then(function () {
                         // swal('Completado', 'Eliminado', 'success');
                         curso.matriculado = 0;
-                    }).catch(function () {
-                        swal('Error', '', 'error');
+                    }).catch(function (response) {
+                        swal('Error', response.data?response.data.message:'', 'error');
                     });
                 }
             },

@@ -255,7 +255,8 @@ class MatriculaController extends Controller
         RendimientoEliminado::create($rendimiento_audit);
         $curso = $rendimiento->curso;
         $ciclo = $curso->ciclo ? $curso->ciclo->Valor : 1;
-        $minimo = MinimoCicloAlumno::select('alumnos_requeridos')->where('escuela_id', (int)$rendimiento->Escuela)->where('semestre', $rendimiento->Semestre)
+        $minimo = MinimoCicloAlumno::select('alumnos_requeridos')->where('escuela_id', (int)$rendimiento->Escuela)
+            ->where('semestre', $rendimiento->Semestre)
             ->where('ciclo_minimo', '<=', $ciclo)->where('ciclo_maximo', '>=', $ciclo)
             ->first();
 
