@@ -55,7 +55,7 @@ class MatriculaController extends Controller
         $semestre = $this->inicializarSemestre($request);
         list($ciclo_maximo, $cursos) = $this->obtenCursosDisponibles($alumno, $semestre);
 
-        dd($cursos);
+
         $boleta_matricula = Boleta::where('alumno', $alumno->getId())->where('semestre', $semestre)->where('tipo', 'M')->first();
         $boletas_creditos = Boleta::where('alumno', $alumno->getId())->where('semestre', $semestre)->where('tipo', 'C')->get();
 
@@ -259,6 +259,7 @@ class MatriculaController extends Controller
         $cursos = DB::connection('sqlsrv')->select('EXEC sga.kw_alumno_matricula_create ?,?', [$alumno->getId(), $semestre]);
 
         $cursos = $this->convierteConsultaAObjeto($cursos);
+        dd($cursos);
         $ciclo_estudiante = $cursos->first() ? $cursos->first()->cicloreal : 1;
         $ciclo_maximo = $this->obtenerCicloMaximo($alumno, $semestre, $ciclo_estudiante);
 
