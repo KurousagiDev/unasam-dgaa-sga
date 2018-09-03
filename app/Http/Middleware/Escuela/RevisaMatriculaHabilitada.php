@@ -19,7 +19,7 @@ class RevisaMatriculaHabilitada
             return abort(403);
         }
         if (!user()->administrador()) {
-            return false;
+            return abort(403);
         }
         return $next($request);
     }

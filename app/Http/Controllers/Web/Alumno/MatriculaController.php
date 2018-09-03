@@ -51,7 +51,6 @@ class MatriculaController extends Controller
      */
     public function create(Alumno $alumno, MatriculaRequest $request)
     {
-
         $semestre = $this->inicializarSemestre($request);
         $estado_alumno = $alumno->estado()->where('semestre', $semestre)->first();
 
@@ -83,6 +82,7 @@ class MatriculaController extends Controller
             return view('app.nivelacion.alumnos.matricula.create_alt',
                 compact('cursos', 'alumno', 'ciclo_maximo', 'boleta_matricula', 'boletas_creditos'));
         }
+
 
         return view('app.alumno.matricula.create',
             compact('semestre', 'alumno', 'rendimientos_eliminados','estado_alumno'));
