@@ -166,14 +166,14 @@ class MatriculaController extends Controller
             'Grupo' => explode('-', $request->get('seccion'))[1] ?: '1',
             'Semestre' => $semestre,
             'TipoAprobado' => 'M',
-            'TipoAprobado' => 'M',
             'Vez' => $request->get('veces') + 1,
             'Promedio' => 0,
             'PromedioAntes' => 0,
             'UsuarioRegistro' => user()->getId(),
             'Aplazado' => 'NP',
             'EsAplazado' => 0,
-            'Observaciones' => 'Matricula 2018-1'
+            'Observaciones' => 'Matricula 2018-2',
+            'modificable' => 1
         ]);
 
         return response([

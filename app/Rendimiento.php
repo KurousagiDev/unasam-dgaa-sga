@@ -16,7 +16,7 @@ class Rendimiento extends Model
         'modificable' => 'boolean'
     ];
     protected $fillable = [
-        'Alumno', 'Curso', 'Escuela', 'Curricula', 'Seccion', 'Grupo', 'UsuarioRegistro', 'Semestre', 'TipoAprobado', 'Vez', 'Promedio', 'PromedioAntes', 'Aplazado', 'EsAplazado', 'ES', 'Observaciones'
+        'Alumno', 'Curso', 'Escuela', 'Curricula', 'Seccion', 'Grupo', 'UsuarioRegistro', 'Semestre', 'TipoAprobado', 'Vez', 'Promedio', 'PromedioAntes', 'Aplazado', 'EsAplazado', 'ES', 'Observaciones', 'modificable'
     ];
 
     /**
@@ -107,7 +107,7 @@ class Rendimiento extends Model
             ->where('Rendimiento.Sede', $curso_programado->Sede)
             ->where('Rendimiento.Escuela', $curso_programado->Escuela)
             ->where('Rendimiento.Seccion', $curso_programado->Seccion)
-            ->where('Rendimiento.TipoAprobado','M')
+            ->where('Rendimiento.TipoAprobado', 'M')
             ->orderBy('Alumno.NombreCompleto');
 
     }
