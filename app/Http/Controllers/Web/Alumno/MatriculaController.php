@@ -51,6 +51,16 @@ class MatriculaController extends Controller
      */
     public function create(Alumno $alumno, MatriculaRequest $request)
     {
+        if (guard() == 'alumno') {
+            if ($alumno->escuela->horario()) {
+                if (!$alumno->escuela->horario()->validado) {
+                    abort(403, 'La matrícula no se encuentra habilitada. Los horarios no fueron validados por su DIRECCIÓN DE ESCUELA.');
+                }
+            } else {
+                abort(403, 'La matrícula no se encuentra habilitada. Los horarios no fueron validados por su DIRECCIÓN DE ESCUELA.');
+            }
+        }
+
         if (!in_array($alumno->Escuela, ['01', '02', '03', '06', '07', '09', '35', '36'])) {
             abort(403, 'La matrícula aún no ha comenzado');
         }
@@ -63,6 +73,7 @@ class MatriculaController extends Controller
             return view('errors.401', compact('alumno', 'razon'));
             abort(401, utf8_encode($razon));
         }
+
         if (!user()->administrador()) {
             if (!$estado_alumno->esta_matriculado) {
                 abort(403, 'Usted no se encuentra matriculado el semestre 2018-1.');

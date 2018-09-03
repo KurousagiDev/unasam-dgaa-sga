@@ -24,22 +24,22 @@
                     <div class="panel panel-colorful-info">
                         <div class="panel-heading">
                             <h3 class="panel-title text-main">
-                                PREMATRICULA – 2018-2
+                                MATRICULA – 2018-2
 
                             </h3>
                         </div>
                         <div class="panel-body">
 
                             <h4 style="text-space: 10px">
-                                La prematrícula 2018-2 está habilitada.
+                                La matrícula 2018-2 está habilitada.
 
                                 <br>
                             </h4>
 
                             <hr>
 
-                            <a href="{{route('alumno.prematricula.create', $alumno->id)}}"
-                               class="btn btn-primary btn-block">Ir a prematrícula</a>
+                            <a href="{{route('alumno.matricula.create', $alumno->id)}}"
+                               class="btn btn-primary btn-block">Ir a la matrícula</a>
                         </div>
                     </div>
                     @include('app.alumno._show.cursos', ['alumno' => $alumno])
