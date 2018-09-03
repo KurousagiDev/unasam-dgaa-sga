@@ -23,7 +23,7 @@ class AlumnoPolicy
     {
 
         if ($guard == 'admin') {
-            return $usuario->escuelas->contains('id', $alumno->Escuela);
+            return $usuario->escuelas->contains('escuela_id', $alumno->Escuela);
         }
 
         return $usuario == $alumno;

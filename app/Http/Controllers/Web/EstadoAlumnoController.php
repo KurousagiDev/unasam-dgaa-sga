@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Controllers\Web\Alumno;
+namespace App\Http\Controllers\Web;
 
 use App\Alumno;
 use Illuminate\Http\Request;
@@ -17,7 +17,7 @@ class EstadoAlumnoController extends Controller
      */
     public function index()
     {
-        return view('app.alumno.estado.index');
+        return view('app.estado_alumno.index');
     }
 
     /**

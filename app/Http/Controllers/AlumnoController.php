@@ -163,7 +163,7 @@ class AlumnoController extends Controller
         }
 
         $datos = $request->all();
-        if (!$request->has('pago')) {
+        if (!$request->has('pago') && !$request->has('Activo')) {
             $this->validate($request, [
                 'Dni' => 'required|digits:8',
                 'Ubigeo' => 'required|digits:6',

@@ -10,7 +10,7 @@
 {{--Contenido--}}
 @section('content')
     <div class="row" id="app">
-        <div class="col-md-9">
+        <div class="col-md-12">
             <div class="panel" id="panel_matricula" data-target="#panel_matricula">
                 <!--Panel heading-->
                 <div class="panel-heading">
@@ -19,22 +19,66 @@
 
                 <!--Panel body-->
                 <div class="panel-body">
-                    <div class="tab-content">
-                        <div class="tab-pane fade active in" id="demo-tabs-box-1">
+                    @if(user()->administrador())
+                        <div class="row">
+                            <div class="file-toolbar bord-ver">
+                                <div class="btn-file-toolbar">
+                                    <a class="btn btn-icon add-tooltip"
+                                       href="{{route('alumno.matricula.index', [$alumno->getId()])}}"
+                                       data-original-title="Índice" data-toggle="tooltip">
+                                        <i class="icon-2x pli-home"></i>
+                                    </a>
+                                    <a class="btn btn-icon add-tooltip" href="#" @click="inicializaCursos"
+                                       data-original-title="Recargar" data-toggle="tooltip">
+                                        <i class="icon-2x pli-reload-3"></i>
+                                    </a>
+                                </div>
+                                <div class="btn-file-toolbar">
+                                    <a class="btn btn-icon add-tooltip"
+                                       @click="sin_restricciones_horario = !sin_restricciones_horario"
+                                       :class="{'btn-info': sin_restricciones_horario}"
+                                       href="#" data-original-title="No revisar cruces de horario"
+                                       data-toggle="tooltip"><i class="icon-2x pli-calendar-clock"></i> No revisar
+                                        cruces</a>
+                                    <a class="btn btn-icon add-tooltip"
+                                       @click="sin_restricciones_capacidad = !sin_restricciones_capacidad"
+                                       :class="{'btn-info': sin_restricciones_capacidad}"
+                                       href="#" data-original-title="No revisar capacidad"
+                                       data-toggle="tooltip"><i class="icon-2x pli-full-view"></i> No revisar capacidad</a>
+                                    <a class="btn btn-icon add-tooltip"
+                                       @click="mostrar_especiales = !mostrar_especiales"
+                                       :class="{'btn-info': mostrar_especiales}"
+                                       href="#" data-original-title="Ver todos los cursos"
+                                       data-toggle="tooltip "><i class="icon-2x pli-numbering-list"></i> Ver todo</a>
+                                </div>
+                                <div class="btn-file-toolbar pull-right">
+                                    <a class="btn btn-icon add-tooltip"
+                                       href="{{route('alumno.estado.edit', [$alumno->getId(), $estado_alumno->id])}}"
+                                       data-original-title="Modificar estado del alumno"
+                                       data-toggle="tooltip"><i class="icon-2x pli-profile"></i></a>
+                                    <a class="btn btn-icon add-tooltip"
+                                       href="{{route('alumno.matricula.edit', [$alumno->getId(), $semestre])}}"
+                                       data-original-title="Editar cursos"
+                                       data-toggle="tooltip"><i class="icon-2x pli-file-edit"></i></a>
+                                </div>
+                            </div>
+                        </div>
+                    @endif
+                    <div class="row mar-top">
+                        <div class="col-md-12">
+                            <input type="hidden" id="ruta_obten_cursos"
+                                   value="{{route('api.alumno.matricula.create', [$alumno, 'semestre' => $semestre])}}">
+                            <input type="hidden" id="ruta_api_matricula_store"
+                                   value="{{route('api.alumno.matricula.store', [$alumno, 'semestre' => $semestre])}}">
                             <div class="row">
                                 <div class="col-md-8">
                                     <h4>Estudiante @{{ promedios.condicion }}
                                         <small>Puede llevar hasta <b>@{{ promedios.creditos_posibles }}</b> créditos
                                         </small>
                                     </h4>
-                                    <p class="text-muted">Puede llevar hasta @{{ ciclo_maximo }} ciclo</p>
+                                    <p class="text-semibold">Puede llevar hasta el ciclo: @{{ ciclo_maximo }}</p>
                                 </div>
-                                @if(guard()=='admin')
-                                    <div class="col-md-4">
-                                        <a href="{{route('alumno.matricula.edit', [$alumno->getId(), $semestre])}}"
-                                           class="btn btn-info">Modificar matrícula</a>
-                                    </div>
-                                @endif
+
                             </div>
                             <hr>
                             <div class="row">
@@ -44,22 +88,7 @@
                                     </p>
                                 </div>
                             </div>
-                            @if(user()->administrador())
-                                <div class="row">
-                                    <div class="col-md-4">
-                                        <input type="checkbox" v-model="sin_restricciones_horario" class="labelauty"
-                                               data-labelauty="No revisar horarios">
-                                    </div>
-                                    <div class="col-md-4">
-                                        <input type="checkbox" v-model="sin_restricciones_capacidad" class="labelauty"
-                                               data-labelauty="No revisar capacidad">
-                                    </div>
-                                    <div class="col-md-4 col-sm-6 col-xs-8 pull-right">
-                                        <input type="checkbox" v-model="mostrar_especiales" class="labelauty"
-                                               data-labelauty="Mostrar todo">
-                                    </div>
-                                </div>
-                            @endif
+
                             <div v-if="!validado" class="table-responsive">
                                 <div class="col-md-12">
                                     <div id="cursos-general" class="tab-pane fade active in">
@@ -76,43 +105,82 @@
                                         será
                                         eliminada automáticamente.
                                     </h4>
-                                    <p>Verifique la consistencia de su matrícula para no tener problemas posteriores.</p>
+                                    <p>Verifique la consistencia de su matrícula para no tener problemas
+                                        posteriores.</p>
                                 </div>
                             </div>
-                        </div>
-                        <div class="tab-pane fade" id="demo-tabs-box-2">
-                            <h3 class="panel-title">Matrícula - {{$alumno->NombreCompleto}} - {{$semestre}}</h3>
-                            <input type="hidden" id="ruta_obten_cursos"
-                                   value="{{route('api.alumno.matricula.create', [$alumno, 'semestre' => $semestre])}}">
-                            <input type="hidden" id="ruta_api_matricula_store"
-                                   value="{{route('api.alumno.matricula.store', [$alumno, 'semestre' => $semestre])}}">
                         </div>
                     </div>
                 </div>
             </div>
         </div>
-        <div class="col-md-3">
-            <div class="panel panel-bordered-primary">
-                <div class="panel-heading">
-                    <h3 class="panel-title">Controles</h3>
+    </div>
+
+@endsection
+@section('containerclass','aside-bright aside-in')
+@section('aside')
+    <ul class="nav nav-tabs nav-justified">
+        <li class="active">
+            <a href="#tab_reportes" data-toggle="tab" aria-expanded="true">
+                <i class="pli-project icon-lg icon-fw"></i> Reportes
+            </a>
+        </li>
+        <li class="">
+            <a href="#tab_validacion" data-toggle="tab" aria-expanded="false">
+                <i class="pli-check-2 icon-lg icon-fw"></i> Validación
+            </a>
+        </li>
+    </ul>
+    <div class="tab-content">
+        <div class="tab-pane fade  active in" id="tab_reportes">
+
+
+            @include('app.alumno._show.reportes', ['alumno'=>$alumno, 'semestre' => null])
+            <hr>
+            <ul class="list-group bg-trans">
+                <li class="list-group-item list-item-sm">
+                    <h5 class="list-group-item-heading ">Última matrícula</h5>
+
+                    <p class="list-group-item-text">@{{promedios.periodo}}</p>
+                </li>
+                <li class="list-group-item list-item-sm">
+                    <h5 class="list-group-item-heading">Promedio ponderado en el semestre anterior:</h5>
+
+                    <p class="list-group-item-text">@{{promedios.promediosemestreanterior}}</p>
+                </li>
+                <li class="list-group-item list-item-sm">
+                    <h5 class="list-group-item-heading">Promedio ponderado:</h5>
+
+                    <p class="list-group-item-text">@{{promedios.promediogeneral}}</p>
+                </li>
+                <li class="list-group-item list-item-sm">
+                    <h5 class="list-group-item-heading">Créditos aprobados:</h5>
+
+                    <p class="list-group-item-text">@{{promedios.creditosaprobados}}
+                        de @{{promedios.creditosmatriculados}}</p>
+                </li>
+            </ul>
+
+        </div>
+        <div class="tab-pane fade" id="tab_validacion">
+            @if (guard()=='admin')
+                <div class="row text-center mar-top">
+                    <div class="col-md-12">
+                        <button class="btn btn-info btn-lg hidden-print"
+                                v-if="!validado"
+                                v-on:click="verificar()">
+                            <i class="pli-security-check"></i> Validar Matrícula
+                        </button>
+                        <button class="btn btn-bordered-danger btn-hover-danger btn-lg hidden-print"
+                                v-else
+                                v-on:click="verificar()">
+                            <i class="pli-unlock"></i> Quitar validación
+                        </button>
+                    </div>
                 </div>
-                <div class="panel-body">
-                    @if (guard()=='admin')
-                        <div class="row text-center">
-                            <button class="btn btn-rounded btn-bordered-mint btn-hover-mint hidden-print"
-                                    v-if="!validado"
-                                    v-on:click="verificar()">
-                                <i class="fa fa-check-square "></i>
-                                Validar Matrícula
-                            </button>
-                            <button class="btn btn-rounded btn-bordered-danger btn-hover-danger hidden-print"
-                                    v-else
-                                    v-on:click="verificar()">
-                                <i class="fa fa-remove"></i>
-                                Quitar validación
-                            </button>
-                        </div>
-                        <hr>
+                <hr>
+                <div class="row" style="padding-left: 5px; padding-right: 5px">
+                    <div class="col-md-12">
                         <div class="form-group">
                             <label for="boleta_matricula" class="control-label">Boleta de matrícula:</label>
                             <table class="table table-condensed table-bordered">
@@ -139,6 +207,11 @@
                             </table>
 
                         </div>
+                    </div>
+
+                </div>
+                <div class="row" style="padding-left: 5px; padding-right: 5px">
+                    <div class="col-md-12">
                         <div class="form-group">
                             <label for="boleta_matricula" class="control-label">Boletas de créditos:</label>
 
@@ -173,55 +246,24 @@
                                 </tbody>
                             </table>
                         </div>
-                        <div class="row">
-                            <div class="col-md-9">
-                                <button class="btn btn-bordered-primary btn-hover-primary btn-labeled btn-rounded fa fa-save hidden-print"
-                                        v-on:click="guardarBoleta()">
-                                    Guardar
-                                </button>
-                            </div>
-                            <div class="col-md-3">
-                                <button class="btn btn-bordered-danger btn-hover-danger btn-rounded btn-icon fa fa-trash hidden-print"
-                                        v-on:click="eliminarBoleta()"></button>
-                            </div>
-                        </div>
-                        <hr>
-                    @endif
-                    @include('app.alumno._show.reportes', ['alumno'=>$alumno, 'semestre' => null])
-                    <hr>
-                    <ul class="list-group">
-                        <li class="list-group-item list-item-sm">
-                            <h5 class="list-group-item-heading ">Última matrícula</h5>
-
-                            <p class="list-group-item-text">@{{promedios.periodo}}</p>
-                        </li>
-                        <li class="list-group-item list-item-sm">
-                            <h5 class="list-group-item-heading">Promedio ponderado en el semestre anterior:</h5>
-
-                            <p class="list-group-item-text">@{{promedios.promediosemestreanterior}}</p>
-                        </li>
-                        <li class="list-group-item list-item-sm">
-                            <h5 class="list-group-item-heading">Promedio ponderado:</h5>
-
-                            <p class="list-group-item-text">@{{promedios.promediogeneral}}</p>
-                        </li>
-                        <li class="list-group-item list-item-sm">
-                            <h5 class="list-group-item-heading">Créditos aprobados:</h5>
-
-                            <p class="list-group-item-text">@{{promedios.creditosaprobados}}
-                                de @{{promedios.creditosmatriculados}}</p>
-                        </li>
-                    </ul>
-                    @if(user()->administrador())
-                        <hr>
-                        <pre>@{{estado_alumno | json}}</pre>
-                    @endif
+                    </div>
                 </div>
-            </div>
+                <div class="row" style="padding-left: 5px; padding-right: 5px">
+                    <div class="col-md-9">
+                        <button class="btn btn-bordered-primary btn-hover-primary btn-labeled fa fa-save hidden-print"
+                                v-on:click="guardarBoleta()">
+                            Guardar
+                        </button>
+                    </div>
+                    <div class="col-md-3 text-right">
+                        <button class="btn btn-bordered-danger btn-hover-danger btn-icon fa fa-trash hidden-print"
+                                v-on:click="eliminarBoleta()"></button>
+                    </div>
+                </div>
+                <hr>
+            @endif
         </div>
-
     </div>
-
 @endsection
 
 {{--Custom Imports--}}
@@ -236,7 +278,7 @@
     <script src='{{asset('js/plugins/lodash.js')}}'></script>
     <script>
         new Vue({
-            el: "#app",
+            el: "#container",
             data: {
                 cursos: [],
                 validado: false,

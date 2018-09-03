@@ -11,8 +11,7 @@
             </div>
         </div>
     @endif
-    <div class="list-group bg-trans"
-    >
+    <div class="list-group bg-trans">
         {{--RCI--}}
         @unless(user()->esConsultas())
             <a target="_blank" href="{{route('alumno.rci.show', $alumno)}}" class="list-group-item">

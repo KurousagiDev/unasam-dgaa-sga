@@ -16,6 +16,7 @@ Route::group(['middleware' => ['web', 'auth:admin,alumno']], function () {
     Route::resource('alumno', 'AlumnoController');
     Route::resource('alumno.dni', 'Web\Alumno\DniController');
     Route::resource('alumno.foto', 'Web\Alumno\FotoController');
+    Route::resource('alumno.estado', 'Web\Alumno\EstadoController');
 
     /*
      * TODO
@@ -24,7 +25,6 @@ Route::group(['middleware' => ['web', 'auth:admin,alumno']], function () {
      */
     Route::get('alumno/{alumno}/photo', 'AlumnoController@uploadPhoto')->name('alumno.photo');
     Route::post('alumno/{alumno}/photo', 'AlumnoController@savePhoto')->name('alumno.photo.store');
-
     /**
      * Reportes académicos
      */
@@ -50,8 +50,7 @@ Route::group(['middleware' => ['web', 'auth:admin,alumno']], function () {
     /**
      * Procesos académicos
      */
-    Route::get('alumno/{alumno}/photo', 'AlumnoController@uploadPhoto')->name('alumno.photo');
-    Route::post('alumno/{alumno}/photo', 'AlumnoController@savePhoto')->name('alumno.photo.store');
+
     Route::resource('alumno.encuesta', 'EncuestaController');
     Route::resource('alumno.horario', 'Alumno\HorarioController');
 
