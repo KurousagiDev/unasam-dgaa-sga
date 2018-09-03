@@ -14,7 +14,7 @@
                 <div class="panel-body">
                     <input type="hidden" id="ruta_update"
                            value="{{route('alumno.estado.update', [$alumno->getId(), $estado->id])}}">
-                    <input type="hidden" id="activo" value="{{$alumno->Activo}}">
+                    <input type="hidden" id="activo" value="{{$alumno->Activo?'1':'0'}}">
                     <input type="hidden" id="estado" value="{{$estado}}">
                     <div class="row">
                         <div class="col-md-6">
