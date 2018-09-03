@@ -14,11 +14,12 @@
                     <a href="#"><i class="icon-lg icon-fw pli-recycling"></i>Desactivar/Activar</a>
                 </li-->
                 <li class="divider"></li>
-                <li><a href="#"><i class="icon-lg icon-fw pli-mail"></i> Notificar</a>
-                </li>
-                <li><a href="#"><i class="icon-lg icon-fw pli-calendar-4"></i>Ver detalles</a>
-                </li>
-                <li><a href="#"><i class="icon-lg icon-fw pli-lock-user"></i> Situación</a>
+                {{--}}  <li><a href="#"><i class="icon-lg icon-fw pli-mail"></i> Estado</a>
+                  </li>
+                  <li><a href="#"><i class="icon-lg icon-fw pli-calendar-4"></i>Ver detalles</a>
+                  </li>--}}
+                <li><a href="{{route('alumno.estado.index', $resultado->alumno)}}"><i
+                                class="icon-lg icon-fw pli-lock-user"></i> Estado</a>
                 </li>
             </ul>
         </div>
@@ -49,7 +50,7 @@
                 <a href="{{route('alumno.reportes', [$resultado->alumno])}}" class="btn btn-sm btn-default"><i
                             class="pli-mail icon-lg icon-fw"></i>
                     Reportes</a>
-                <!--a href="{{route('certificados.alumno.solicitudes.index', [$resultado->alumno])}}"
+            <!--a href="{{route('certificados.alumno.solicitudes.index', [$resultado->alumno])}}"
                    class="btn btn-sm btn-default"><i
                             class="pli-pen-5 icon-lg icon-fw"></i>
                     Certificados</a-->

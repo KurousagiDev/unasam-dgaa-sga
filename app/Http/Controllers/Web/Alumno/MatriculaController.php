@@ -51,6 +51,9 @@ class MatriculaController extends Controller
      */
     public function create(Alumno $alumno, MatriculaRequest $request)
     {
+        if (!in_array($alumno->Escuela, ['01', '02', '03', '06', '07', '09', '35', '36'])) {
+            abort(403, 'La matrícula aún no ha comenzado');
+        }
         $semestre = $this->inicializarSemestre($request);
         $estado_alumno = $alumno->estado()->where('semestre', $semestre)->first();
 
@@ -63,6 +66,9 @@ class MatriculaController extends Controller
         if (!user()->administrador()) {
             if (!$estado_alumno->esta_matriculado) {
                 abort(403, 'Usted no se encuentra matriculado el semestre 2018-1.');
+            }
+            if (!$alumno->Activo) {
+                abort(403, 'Alumno no activo');
             }
         }
 
