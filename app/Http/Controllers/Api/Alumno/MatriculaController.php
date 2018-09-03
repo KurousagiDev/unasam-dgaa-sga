@@ -259,7 +259,7 @@ class MatriculaController extends Controller
         $cursos = DB::connection('sqlsrv')->select('EXEC sga.kw_alumno_matricula_create ?,?', [$alumno->getId(), $semestre]);
 
         $cursos = $this->convierteConsultaAObjeto($cursos);
-        dd($cursos);
+
         $ciclo_estudiante = $cursos->first() ? $cursos->first()->cicloreal : 1;
         $ciclo_maximo = $this->obtenerCicloMaximo($alumno, $semestre, $ciclo_estudiante);
 
