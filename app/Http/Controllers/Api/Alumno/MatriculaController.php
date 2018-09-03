@@ -97,12 +97,6 @@ class MatriculaController extends Controller
         }
 
 
-        if (!user()->administrador()) {
-            return response([
-                'message' => 'El periodo de matrícula ha terminado'
-            ], 403);
-        }
-
         $sin_restricciones_horario = false;
         $sin_restricciones_capacidad = false;
         if (user()->administrador()) {
