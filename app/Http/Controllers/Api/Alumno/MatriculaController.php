@@ -75,7 +75,9 @@ class MatriculaController extends Controller
         $estado_alumno = $alumno->estado()->where('semestre', $semestre)->first();
 
         if (guard() == 'alumno') {
-            return response(['mensaje' => 'Matrícula terminada'], 403);
+            if (!in_array($alumno->Escuela, ['01', '02', '03', '06', '07', '09', '35', '36'])) {
+                return response(['mensaje' => 'Matrícula terminada'], 403);
+            }
         }
 
         return compact('cursos', 'boleta_matricula', 'boletas_creditos', 'validado', 'ciclo_maximo', 'promedios', 'estado_alumno');
@@ -94,9 +96,6 @@ class MatriculaController extends Controller
             return back();
         }
 
-        if (guard() == 'alumno') {
-            abort(403);
-        }
 
         if (!user()->administrador()) {
             return response([
