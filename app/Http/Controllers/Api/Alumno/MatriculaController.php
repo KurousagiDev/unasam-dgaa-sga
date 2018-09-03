@@ -55,7 +55,7 @@ class MatriculaController extends Controller
         $semestre = $this->inicializarSemestre($request);
         list($ciclo_maximo, $cursos) = $this->obtenCursosDisponibles($alumno, $semestre);
 
-
+        dd($cursos);
         $boleta_matricula = Boleta::where('alumno', $alumno->getId())->where('semestre', $semestre)->where('tipo', 'M')->first();
         $boletas_creditos = Boleta::where('alumno', $alumno->getId())->where('semestre', $semestre)->where('tipo', 'C')->get();
 
