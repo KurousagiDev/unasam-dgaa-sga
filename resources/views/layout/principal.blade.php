@@ -83,6 +83,75 @@
     ga('create', 'UA-87942645-1', 'auto');
     ga('send', 'pageview');
 </script>
+
+<script>
+
+    $.extend(true, $.fn.dataTable.defaults, {
+        dom: 'lBfrtip',
+        pageLength: 25,
+        buttons: [
+            {
+                extend: 'print',
+                text: 'Imprimir',
+                className: 'btn btn-default btn-labeled fa fa-print pad-all',
+                customize: function (win) {
+                    $(win.document.body)
+                        .css('font-size', '8pt !important')
+                        .prepend(
+                            '<img src="/images/logo_fras_lg.png" />'
+                        );
+
+                    $(win.document.body).find('table')
+                        .addClass('compact')
+                        .addClass('table-condensed')
+                        .css('font-size', '7pt');
+                    $(win.document.body).find('tr')
+                        .addClass('pad-no')
+                },
+                exportOptions: {
+                    columns: ':visible',
+                }
+            },
+            {
+                extend: 'pdf',
+                className: 'btn btn-default btn-labeled fa fa-file-pdf-o pad-all',
+                customize: function (win) {
+                    $(win.document.body)
+                        .css('font-size', '8pt !important')
+                        .prepend(
+                            '<img src="/images/logo_fras_lg.png" />'
+                        );
+
+                    $(win.document.body).find('table')
+                        .addClass('compact')
+                        .addClass('table-condensed')
+                        .css('font-size', '7pt');
+                },
+                exportOptions: {
+                    columns: ':visible',
+                }
+            },
+            {
+                extend: 'excelHtml5',
+                text: 'Excel',
+                className: 'btn btn-default btn-labeled fa fa-file-excel-o pad-all'
+            },
+            {
+                extend: 'copyHtml5',
+                text: 'Copiar',
+                className: 'btn btn-default btn-labeled fa fa-copy pad-all'
+            },
+            {
+                extend: 'colvis',
+                text: 'Columnas',
+                className: 'btn btn-default btn-labeled fa fa-eye pad-all'
+            }
+        ],
+        "language": {
+            "url": "//cdn.datatables.net/plug-ins/1.10.9/i18n/Spanish.json",
+        }
+    });
+</script>
 @yield('js')
 <script>
     @if(Notifynder::entity(get_class(user()))->countNotRead(user()->getId())>0)
