@@ -49,7 +49,7 @@ class ResolucionController extends Controller
             }
             if ($datos['motivo'] == 'reserva') {
                 Alumno::whereIn('alumno', $datos['alumno'])->update(['Activo' => false, 'Observaciones' => 'Reserva ' . $datos['semestre']]);
-                $rendimientos = Rendimiento::whereIn('alumno', $datos['alumno'])->where('Semestre', $datos['semestre'])->get();
+                $rendimientos = Rendimiento::whereIn('alumno', $datos['alumno'])->where('TipoAprobado','M')->where('Semestre', $datos['semestre'])->get();
                 $rendimientos->each(function ($rendimiento) {
                     $rendimiento_audit = $rendimiento->toArray();
                     unset($rendimiento_audit['Rendimiento']);
@@ -58,12 +58,12 @@ class ResolucionController extends Controller
                     $rendimiento_audit['fecha_eliminacion'] = Carbon::now()->toDateTimeString();
                     RendimientoEliminado::create($rendimiento_audit);
                 });
-                Rendimiento::whereIn('alumno', $datos['alumno'])->where('Semestre', $datos['semestre'])->delete();
+                Rendimiento::whereIn('alumno', $datos['alumno'])->where('TipoAprobado','M')->where('Semestre', $datos['semestre'])->delete();
 
             }
             if ($datos['motivo'] == 'retiro') {
                 Alumno::whereIn('alumno', $datos['alumno'])->update(['Activo' => false, 'Observaciones' => 'Retiro ' . $datos['semestre']]);
-                $rendimientos = Rendimiento::whereIn('alumno', $datos['alumno'])->where('Semestre', $datos['semestre'])->get();
+                $rendimientos = Rendimiento::whereIn('alumno', $datos['alumno'])->where('TipoAprobado','M')->where('Semestre', $datos['semestre'])->get();
 
                 $rendimientos->each(function ($rendimiento) {
                         $rendimiento_audit = $rendimiento->toArray();
@@ -73,7 +73,7 @@ class ResolucionController extends Controller
                         $rendimiento_audit['fecha_eliminacion'] = Carbon::now()->toDateTimeString();
                         RendimientoEliminado::create($rendimiento_audit);
                     });
-                Rendimiento::whereIn('alumno', $datos['alumno'])->where('Semestre', $datos['semestre'])->delete();
+                Rendimiento::whereIn('alumno', $datos['alumno'])->where('TipoAprobado','M')->where('Semestre', $datos['semestre'])->delete();
 
             }
 
