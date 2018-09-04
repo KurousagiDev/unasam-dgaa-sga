@@ -173,7 +173,8 @@ class MatriculaController extends Controller
             'Aplazado' => 'NP',
             'EsAplazado' => 0,
             'Observaciones' => 'Matricula 2018-2',
-            'modificable' => 1
+            'modificable' => 1,
+            'adicional' => 1
         ]);
 
         return response([

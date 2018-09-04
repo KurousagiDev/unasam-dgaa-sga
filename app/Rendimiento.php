@@ -16,7 +16,7 @@ class Rendimiento extends Model
         'modificable' => 'boolean'
     ];
     protected $fillable = [
-        'Alumno', 'Curso', 'Escuela', 'Curricula', 'Seccion', 'Grupo', 'UsuarioRegistro', 'Semestre', 'TipoAprobado', 'Vez', 'Promedio', 'PromedioAntes', 'Aplazado', 'EsAplazado', 'ES', 'Observaciones', 'modificable'
+        'Alumno', 'Curso', 'Escuela', 'Curricula', 'Seccion', 'Grupo', 'UsuarioRegistro', 'Semestre', 'TipoAprobado', 'Vez', 'Promedio', 'PromedioAntes', 'Aplazado', 'EsAplazado', 'ES', 'Observaciones', 'modificable', 'adicional'
     ];
 
     /**

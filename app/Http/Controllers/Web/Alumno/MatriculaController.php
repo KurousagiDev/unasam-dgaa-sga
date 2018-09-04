@@ -61,8 +61,10 @@ class MatriculaController extends Controller
             }
         }
 
-        if (!in_array($alumno->Escuela, ['01', '02', '03', '06', '07', '09', '35', '36'])) {
-            abort(403, 'La matrícula aún no ha comenzado');
+        if (guard() == 'alumno') {
+            if (!in_array($alumno->Escuela, ['04', '05', '08', '12', '14', '16', '25'])) {
+                abort(403, 'La matrícula aún no ha comenzado');
+            }
         }
 
         $semestre = $this->inicializarSemestre($request);
@@ -141,7 +143,7 @@ class MatriculaController extends Controller
             return redirect(route('nivelacion.alumno.matricula.show', [$alumno, $semestre]));
         }
         if ($semestre == '2018-2') {
-          //  return abort(403);
+            //  return abort(403);
         }
         $semestre = Semestre::findOrFail($semestre);
         $cursos = $alumno->rendimientosSinCurricula($semestre->Semestre)->get();
@@ -236,15 +238,15 @@ class MatriculaController extends Controller
 
 
         $rendimiento = Rendimiento::findOrFail($id);
-     /*   if (!user()->administrador()) {
-            if (!$rendimiento->modificable) {
-                return response([
-                    'msg' => 'No se puede modificar'
-                ], 401);
-            }
-            abort(403);
-        }
-*/
+        /*   if (!user()->administrador()) {
+               if (!$rendimiento->modificable) {
+                   return response([
+                       'msg' => 'No se puede modificar'
+                   ], 401);
+               }
+               abort(403);
+           }
+   */
 
         $rendimiento_audit = $rendimiento->toArray();
         unset($rendimiento_audit['Rendimiento']);
