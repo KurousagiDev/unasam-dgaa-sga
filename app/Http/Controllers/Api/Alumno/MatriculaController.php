@@ -174,7 +174,7 @@ class MatriculaController extends Controller
             'EsAplazado' => 0,
             'Observaciones' => 'Matricula 2018-2',
             'modificable' => 1,
-            'adicional' => 1
+            'adicional' => 0
         ]);
 
         return response([
@@ -328,13 +328,14 @@ class MatriculaController extends Controller
             $creditos_posibles = 24;
         }
         if ($promedios->creditosaprobados >= 12) {
-            $condicion = 'Regular excepcional';
+            $condicion = 'Regular';
             $creditos_posibles = 24;
             if ($promedios->promediosemestreanterior >= 13) {
+                $condicion = 'Regular excepcional';
                 $creditos_posibles = 25;
             }
         }
-        if ($promedios->creditos_restantes <= 29 && $condicion == 'Regular') {
+        if ($promedios->creditos_restantes <= 29 && $condicion != 'Irregular') {
             $condicion = 'Regular última matrícula';
             $creditos_posibles = 29;
         }
