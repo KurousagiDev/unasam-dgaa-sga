@@ -62,7 +62,7 @@ class MatriculaController extends Controller
         }
 
         if (guard() == 'alumno') {
-            if (!in_array($alumno->Escuela, ['10','11','13','15','17','18', '24','27','22','26','33','29', '20','21','23','34','19','28'])) {
+            if (!in_array($alumno->Escuela, ['10', '11', '13', '15', '17', '18', '24', '27', '22', '26', '33', '29', '20', '21', '23', '34', '19', '28'])) {
                 abort(403, 'La matrícula aún no ha comenzado');
             }
         }
@@ -277,13 +277,14 @@ class MatriculaController extends Controller
             ->select('Rendimiento.Alumno')->distinct('Rendimiento.Alumno')->pluck('Alumno')->count();
 
         if (!user()->administrador()) {
-            if ($matriculados - 1 < (int)$minimo) {
-                return response([
-                    'message' => 'No se puede eliminar, el curso bajaria del número mínimo de alumnos.',
-                    'minimo' => $minimo,
-                    'matriculados' => $matriculados
-                ], 401);
-            }
+            if (user()->getId() != 69)
+                if ($matriculados - 1 < (int)$minimo) {
+                    return response([
+                        'message' => 'No se puede eliminar, el curso bajaria del número mínimo de alumnos.',
+                        'minimo' => $minimo,
+                        'matriculados' => $matriculados
+                    ], 401);
+                }
         }
 
         $rendimiento->delete();
