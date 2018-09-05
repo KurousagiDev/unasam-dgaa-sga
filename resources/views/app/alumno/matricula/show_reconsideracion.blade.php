@@ -79,30 +79,11 @@
                         <td>{{$curso?$curso->curso->Ciclo:''}}</td>
                         <td>{{$curso?$curso->curso->NumeroCreditos:''}}</td>
                         <td>{{$curso->veces}}</td>
-                        <td class="text-right">{{$curso?$curso->costo=$curso->curso->NumeroCreditos*(($curso->veces<=4?$curso->veces:4)-($curso->veces>0?1:0)):''}}
-                            .00
+                        <td class="text-right">
+                            {{$curso?$curso->costo=$curso->curso->NumeroCreditos*(($curso->veces<=4?$curso->veces:4)-($curso->veces>0?1:0)):''}}.00
                         </td>
                     </tr>
                 @endforeach
-                @if($cursos->whereLoose('adicional',1)->count()>0)
-                    <tr>
-                        <td colspan="8"><h4>Cursos matriculados en el proceso adicional 25, 26 y 27 de abril 2018</h4></td>
-                    </tr>
-                    @foreach($cursos->whereLoose('adicional',1) as $key=>$curso)
-                        <tr>
-                            <td class="text-center">{{$key+1}}</td>
-                            <td>{{$curso->Curricula}} {{$curso->Curso}}</td>
-                            <td>{{$curso->Seccion}} - {{$curso->Grupo}}</td>
-                            <td>{{$curso?$curso->curso->Nombre:''}}</td>
-                            <td>{{$curso?$curso->curso->Ciclo:''}}</td>
-                            <td>{{$curso?$curso->curso->NumeroCreditos:''}}</td>
-                            <td>{{$curso->veces}}</td>
-                            <td class="text-right">{{$curso?$curso->costo=$curso->curso->NumeroCreditos*(($curso->veces<=4?$curso->veces:4)-($curso->veces>0?1:0)):''}}
-                                .00
-                            </td>
-                        </tr>
-                    @endforeach
-                @endif
                 </tbody>
                 <tfoot>
                 @if(!$alumno->pago)
@@ -117,50 +98,6 @@
                     <td class="text-bold">Costo:</td>
                     <td class="text-bold text-right">S/. {{$cursos->sum('costo')}}.00</td>
                 </tr>
-                @if(!in_array($alumno->Escuela, [
-'10','11'          ]))
-                    <tr>
-                        <td colspan="5"></td>
-                        <td colspan="2" class="text-bold">Costo por matrícula:</td>
-                        <td class="text-bold text-right">
-                            S/. {{$matricula->fecha_creacion >= Carbon\Carbon::parse('2017-09-21 23:59:59')?'30':'30'}}
-                            @if(user()->administrador())
-                                -- {{$matricula->fecha_creacion >= Carbon\Carbon::parse('2017-09-21 23:59:59')?'30':'30'}}
-                            @endif</td>
-                    </tr>
-                    <tr>
-                        <td colspan="5"></td>
-                        <td colspan="2" class="text-bold">Costo total:</td>
-                        <td class="text-bold text-right">
-                            S/. {{$cursos->sum('costo') + ($alumno->tipo_matricula=='normal'?30:45)}}
-                            .00
-                            @if(user()->administrador())
-                                -- {{$cursos->sum('costo') + ($alumno->tipo_matricula=='normal'?30:45)}}
-                            @endif
-                        </td>
-                    </tr>
-                @else
-                    <tr>
-                        <td colspan="5"></td>
-                        <td colspan="2" class="text-bold">Costo por matrícula:</td>
-                        <td class="text-bold text-right">
-                            S/. {{$alumno->tipo_matricula=='normal'?30:45}}
-                            @if(user()->administrador())
-                                -- {{$alumno->tipo_matricula=='normal'?30:45}}
-                            @endif</td>
-                    </tr>
-                    <tr>
-                        <td colspan="5"></td>
-                        <td colspan="2" class="text-bold">Costo total:</td>
-                        <td class="text-bold text-right">
-                            S/. {{$cursos->sum('costo') + ($alumno->tipo_matricula=='normal'?30:45)}}
-                            .00
-                            @if(user()->administrador())
-                                -- {{$cursos->sum('costo') + ($alumno->tipo_matricula=='normal'?30:45)}}
-                            @endif
-                        </td>
-                    </tr>
-                @endif
                 </tfoot>
             </table>
         </div>
