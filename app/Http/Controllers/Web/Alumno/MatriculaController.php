@@ -62,7 +62,7 @@ class MatriculaController extends Controller
         }
 
         if (guard() == 'alumno') {
-            if (!in_array($alumno->Escuela, ['10', '11', '13', '15', '17', '18', '24', '27', '22', '26', '33', '29', '20', '21', '23', '34', '19', '28'])) {
+            if (!in_array($alumno->Escuela, ['100'])) {
                 abort(403, 'La matrícula aún no ha comenzado');
             }
         }
