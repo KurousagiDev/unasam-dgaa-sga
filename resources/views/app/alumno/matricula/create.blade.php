@@ -19,48 +19,57 @@
 
                 <!--Panel body-->
                 <div class="panel-body">
-                    @if(user()->administrador())
+                    @if(guard()=='admin')
                         <div class="row">
                             <div class="file-toolbar bord-ver">
+                                @if(user()->administrador() || user()->id == '34')
+                                    <div class="btn-file-toolbar">
+                                        <a class="btn btn-icon add-tooltip"
+                                           href="{{route('alumno.matricula.index', [$alumno->getId()])}}"
+                                           data-original-title="Índice" data-toggle="tooltip">
+                                            <i class="icon-2x pli-home"></i>
+                                        </a>
+                                        <a class="btn btn-icon add-tooltip" href="#" @click="inicializaCursos"
+                                           data-original-title="Recargar" data-toggle="tooltip">
+                                            <i class="icon-2x pli-reload-3"></i>
+                                        </a>
+                                    </div>
+                                @endif
                                 <div class="btn-file-toolbar">
-                                    <a class="btn btn-icon add-tooltip"
-                                       href="{{route('alumno.matricula.index', [$alumno->getId()])}}"
-                                       data-original-title="Índice" data-toggle="tooltip">
-                                        <i class="icon-2x pli-home"></i>
-                                    </a>
-                                    <a class="btn btn-icon add-tooltip" href="#" @click="inicializaCursos"
-                                       data-original-title="Recargar" data-toggle="tooltip">
-                                        <i class="icon-2x pli-reload-3"></i>
-                                    </a>
-                                </div>
-                                <div class="btn-file-toolbar">
-                                    <a class="btn btn-icon add-tooltip"
-                                       @click="sin_restricciones_horario = !sin_restricciones_horario"
-                                       :class="{'btn-info': sin_restricciones_horario}"
-                                       href="#" data-original-title="No revisar cruces de horario"
-                                       data-toggle="tooltip"><i class="icon-2x pli-calendar-clock"></i> No revisar
-                                        cruces</a>
-                                    <a class="btn btn-icon add-tooltip"
-                                       @click="sin_restricciones_capacidad = !sin_restricciones_capacidad"
-                                       :class="{'btn-info': sin_restricciones_capacidad}"
-                                       href="#" data-original-title="No revisar capacidad"
-                                       data-toggle="tooltip"><i class="icon-2x pli-full-view"></i> No revisar capacidad</a>
+                                    @if(user()->administrador() || user()->id == '34')
+                                        <a class="btn btn-icon add-tooltip"
+                                           @click="sin_restricciones_horario = !sin_restricciones_horario"
+                                           :class="{'btn-info': sin_restricciones_horario}"
+                                           href="#" data-original-title="No revisar cruces de horario"
+                                           data-toggle="tooltip"><i class="icon-2x pli-calendar-clock"></i> No revisar
+                                            cruces</a>
+                                        <a class="btn btn-icon add-tooltip"
+                                           @click="sin_restricciones_capacidad = !sin_restricciones_capacidad"
+                                           :class="{'btn-info': sin_restricciones_capacidad}"
+                                           href="#" data-original-title="No revisar capacidad"
+                                           data-toggle="tooltip"><i class="icon-2x pli-full-view"></i> No revisar
+                                            capacidad</a>
+                                    @endif
                                     <a class="btn btn-icon add-tooltip"
                                        @click="mostrar_especiales = !mostrar_especiales"
                                        :class="{'btn-info': mostrar_especiales}"
                                        href="#" data-original-title="Ver todos los cursos"
                                        data-toggle="tooltip "><i class="icon-2x pli-numbering-list"></i> Ver todo</a>
                                 </div>
-                                <div class="btn-file-toolbar pull-right">
-                                    <a class="btn btn-icon add-tooltip"
-                                       href="{{route('alumno.estado.edit', [$alumno->getId(), $estado_alumno->id])}}"
-                                       data-original-title="Modificar estado del alumno"
-                                       data-toggle="tooltip"><i class="icon-2x pli-profile"></i></a>
-                                    <a class="btn btn-icon add-tooltip"
-                                       href="{{route('alumno.matricula.edit', [$alumno->getId(), $semestre])}}"
-                                       data-original-title="Editar cursos"
-                                       data-toggle="tooltip"><i class="icon-2x pli-file-edit"></i></a>
-                                </div>
+                                @if(user()->administrador() || user()->id == '34')
+
+                                    <div class="btn-file-toolbar pull-right">
+                                        <a class="btn btn-icon add-tooltip"
+                                           href="{{route('alumno.estado.edit', [$alumno->getId(), $estado_alumno->id])}}"
+                                           data-original-title="Modificar estado del alumno"
+                                           data-toggle="tooltip"><i class="icon-2x pli-profile"></i></a>
+                                        <a class="btn btn-icon add-tooltip"
+                                           href="{{route('alumno.matricula.edit', [$alumno->getId(), $semestre])}}"
+                                           data-original-title="Editar cursos"
+                                           data-toggle="tooltip"><i class="icon-2x pli-file-edit"></i></a>
+                                    </div>
+                                @endif
+
                             </div>
                         </div>
                     @endif
@@ -435,7 +444,7 @@
                         // swal('Completado', 'Eliminado', 'success');
                         curso.matriculado = 0;
                     }).catch(function (response) {
-                        swal('Error', response.data?response.data.message:'', 'error');
+                        swal('Error', response.data ? response.data.message : '', 'error');
                     });
                 }
             },
