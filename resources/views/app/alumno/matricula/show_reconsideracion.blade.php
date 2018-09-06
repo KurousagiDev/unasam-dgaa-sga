@@ -92,6 +92,15 @@
                     </tr>
                 @endif
                 <tr>
+                    <td colspan="5"></td>
+                    <td colspan="2" class="text-bold">Costo por matrícula:</td>
+                    <td class="text-bold text-right">
+                        S/. {{ $alumno->costo_matricula}}
+                        @if(user()->administrador())
+                            -- {{ $alumno->costo_matricula}}
+                        @endif</td>
+                </tr>
+                <tr>
                     <td colspan="4"></td>
                     <td class="text-bold">Créditos:</td>
                     <td class="text-bold">{{$cursos->sum('curso.NumeroCreditos')}}</td>
