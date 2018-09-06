@@ -22,7 +22,7 @@
                     @if(guard()=='admin')
                         <div class="row">
                             <div class="file-toolbar bord-ver">
-                                @if(user()->administrador() || user()->id == '34')
+                                @if(user()->administrador())
                                     <div class="btn-file-toolbar">
                                         <a class="btn btn-icon add-tooltip"
                                            href="{{route('alumno.matricula.index', [$alumno->getId()])}}"
@@ -36,7 +36,7 @@
                                     </div>
                                 @endif
                                 <div class="btn-file-toolbar">
-                                    @if(user()->administrador() || user()->id == '34')
+                                    @if(user()->administrador())
                                         <a class="btn btn-icon add-tooltip"
                                            @click="sin_restricciones_horario = !sin_restricciones_horario"
                                            :class="{'btn-info': sin_restricciones_horario}"
@@ -50,14 +50,17 @@
                                            data-toggle="tooltip"><i class="icon-2x pli-full-view"></i> No revisar
                                             capacidad</a>
                                     @endif
-                                    <a class="btn btn-icon add-tooltip"
-                                       @click="mostrar_especiales = !mostrar_especiales"
-                                       :class="{'btn-info': mostrar_especiales}"
-                                       href="#" data-original-title="Ver todos los cursos"
-                                       data-toggle="tooltip "><i class="icon-2x pli-numbering-list"></i> Ver todo</a>
-                                </div>
-                                @if(user()->administrador() || user()->id == '34')
+                                    @if(user()->administrador() || user()->id == '34')
+                                        <a class="btn btn-icon add-tooltip"
+                                           @click="mostrar_especiales = !mostrar_especiales"
+                                           :class="{'btn-info': mostrar_especiales}"
+                                           href="#" data-original-title="Ver todos los cursos"
+                                           data-toggle="tooltip "><i class="icon-2x pli-numbering-list"></i> Ver
+                                            todo</a>
+                                    @endif
 
+                                </div>
+                                @if(user()->administrador())
                                     <div class="btn-file-toolbar pull-right">
                                         <a class="btn btn-icon add-tooltip"
                                            href="{{route('alumno.estado.edit', [$alumno->getId(), $estado_alumno->id])}}"
