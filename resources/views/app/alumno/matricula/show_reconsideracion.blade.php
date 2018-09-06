@@ -105,7 +105,7 @@
                     <td class="text-bold">Créditos:</td>
                     <td class="text-bold">{{$cursos->sum('curso.NumeroCreditos')}}</td>
                     <td class="text-bold">Costo:</td>
-                    <td class="text-bold text-right">S/. {{$cursos->sum('costo')}}.00</td>
+                    <td class="text-bold text-right">S/. {{$cursos->sum('costo') + $alumno->costo_matricula}}.00 </td>
                 </tr>
                 </tfoot>
             </table>
