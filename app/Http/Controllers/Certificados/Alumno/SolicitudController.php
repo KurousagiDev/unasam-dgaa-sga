@@ -36,13 +36,12 @@ class SolicitudController extends Controller
     {
         $tipos = Tipo::get();
 
-        $excepcionalidades = Excepcionalidad::select('id','descripcion','descuento')->activos()->get();
+        $excepcionalidades = Excepcionalidad::select('id', 'descripcion', 'descuento')->activos()->get();
         $excepcionalidades->map(function ($excepcionalidad) {
             return $excepcionalidad->descripcion = utf8_encode($excepcionalidad->descripcion);
         });
 
-        $alumno->semestre_estudiados = $alumno->rendimientos()->distinct('Semestre')->pluck('Semestre')->count();
-
+        $alumno->semestres_estudiados = $alumno->rendimientos()->distinct('Semestre')->pluck('Semestre')->count();
         return view('certificados.alumno.solicitudes.create', compact('tipos', 'alumno', 'excepcionalidades'));
 
     }
@@ -111,8 +110,12 @@ class SolicitudController extends Controller
      * @param  int $id
      * @return \Illuminate\Http\Response
      */
-    public function destroy($id)
+    public function destroy(Alumno $alumno, $solicitud, Request $request)
     {
-        //
+        $solicitud = Solicitud::findOrFail($solicitud);
+        $solicitud->delete();
+
+        return back();
+
     }
 }

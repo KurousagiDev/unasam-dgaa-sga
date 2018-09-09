@@ -3,7 +3,8 @@
 
 {{--Cabecera--}}
 @section('title')
-    <h1 class="page-header text-overflow">Registrar nuevo formato de identificación</h1>
+    <h1 class="page-header text-overflow">Registrar solicitud de certificados</h1>
+    <p>{{$alumno->NombreCompleto}}</p>
 @endsection
 
 {{--Content--}}
@@ -33,15 +34,17 @@
                                    data-original-title="Fondo blanco y traje elegante">¿Cómo debe ser la foto?</a>
                             </p>
 
-                            <div class="btn btn-primary btn-file">
-                                Seleccionar... <input type="file" name="foto" class="form-control" id="imgInp">
-                            </div>
+                            <a href="{{route('alumno.foto.create', [$alumno->getId()])}}"
+                               class="btn btn-primary btn-file" target="_blank">
+                                Seleccionar...
+                            </a>
                         </div>
                     </div>
                     <div class="col-md-8 eq-box-md eq-no-panel">
                         <div id="demo-main-wz">
                             @include('certificados.alumno.solicitudes.create._header')
-                            <form class="form-horizontal" method="POST"
+                            <form class="form-horizontal" method="POST" @submit.prevent="submitForm"
+                                  id="form_solicitud"
                                   action="{{route('certificados.alumno.solicitudes.store', $alumno->getId())}}">
                                 {{csrf_field()}}
                                 <div class="panel-body">
@@ -79,19 +82,25 @@
                                                 <div class="row">
                                                     <div class="col-md-6">
                                                         <p><b>Semestres
-                                                                estudiados: </b>{{$alumno->semestres_estudiados}}
+                                                                estudiados: </b>
+                                                            <span class="pull-right">{{$alumno->semestres_estudiados}}</span>
                                                         </p>
 
                                                         <p><b>Cantidad de certificados
-                                                                solicitados: </b> @{{ certificado.cantidad }}</p>
+                                                                solicitados: </b>
+                                                            <span class="pull-right">@{{ certificado.cantidad }}</span>
+                                                        </p>
 
                                                         <p><b>Descuento por
-                                                                excepcionalidades: @{{ certificado.descuento }}%
-                                                                (@{{ excepcionalidad.descripcion }})</b></p>
+                                                                excepcionalidades:
+                                                            </b> <span class="pull-right">@{{ certificado.descuento }}
+                                                                % </span>
+                                                            <br>
+                                                            (@{{ excepcionalidad.descripcion }})</p>
                                                     </div>
-                                                    <div class="col-md-6">
+                                                    <div class="col-md-3">
                                                         <p><b>Total: </b>
-                                                            @{{ (11*certificado.cantidad)*(certificado.descuento/100) }}
+                                                            <span class="pull-right"> S/ @{{  (certificado.cantidad)*(semestres_estudiados*10 * (1-certificado.descuento/100)) }} </span>
                                                         </p>
                                                     </div>
 
@@ -105,7 +114,8 @@
                                     <button type="button" class="previous btn btn-primary disabled">Anterior</button>
                                     <button type="button" class="next btn btn-primary">Siguiente</button>
                                     <button type="submit" class="finish btn btn-success" disabled=""
-                                            style="display: none;">Finalizar
+                                            style="display: none;">
+                                        Finalizar
                                     </button>
                                 </div>
                             </form>
@@ -173,7 +183,8 @@
                     excepcionalidad_id: 1,
                 },
                 excepcionalidad: {},
-                excepcionalidades: []
+                excepcionalidades: [],
+                semestres_estudiados: '{{$alumno->semestres_estudiados}}'
             },
             created: function () {
                 var excepcionalidades = $("#excepcionalidades");
@@ -184,6 +195,24 @@
                 setTimeout(function () {
                     $(".labelauty-async").labelauty();
                 }, 250)
+            },
+            methods: {
+                submitForm: function () {
+                    swal({
+                            title: "Registrar solicitud",
+                            text: "¿Está seguro de que desea registrar esta solicitud?",
+                            type: "warning",
+                            showCancelButton: true,
+                            closeOnConfirm: false,
+                            cancelButtonText: 'Cancelar',
+                            confirmButtonText: 'Sí, solicitar',
+                            showLoaderOnConfirm: true
+                        }, function () {
+                            swal('Correcto', 'Solicitud registrada', 'success');
+                            $("#form_solicitud").submit();
+                        }
+                    );
+                }
             },
             watch: {
                 excepcionalidades: function () {

@@ -1,7 +1,7 @@
 <div class="row">
     <input type="hidden" value="{{$excepcionalidades}}" id="excepcionalidades">
 
-    <div class="col-md-12">
+    <div class="col-md-8">
         <div class="form-block">
             <p>De tener alguna <strong>Excepcionalidad del Pago </strong>, elegir el motivo</p>
             <input v-for="(index, excepcion) in excepcionalidades"
@@ -14,6 +14,11 @@
         </div>
         <input type="hidden" name="excepcionalidad_id" :value="excepcionalidad.id">
 
+    </div>
+    <div class="col-md-4">
+        <div class="row">
+            <h5>Descuento: @{{ certificado.descuento }}%</h5>
+        </div>
     </div>
 </div>
 {{--}}

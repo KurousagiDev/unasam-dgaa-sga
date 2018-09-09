@@ -28,4 +28,9 @@ class Solicitud extends Model
     {
         return $this->belongsTo(Tipo::class);
     }
+
+    public function excepcionalidad ()
+    {
+        return $this->belongsTo(Excepcionalidad::class);
+    }
 }

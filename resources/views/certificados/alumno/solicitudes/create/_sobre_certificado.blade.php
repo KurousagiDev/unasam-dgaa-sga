@@ -26,4 +26,28 @@
     <small class="help-block">Una copia equivale al mismo precio <br>
         Ejm: Un certificado a 100 soles, 2 a 200 soles
     </small>
+    <hr>
+    <div class="row">
+        <div class="col-md-4">
+            <p><b>Semestres estudiados: </b> @{{ semestres_estudiados }}</p>
+        </div>
+        <div class="col-md-4">
+            <p><b>Costo por semestre: </b> <span class="pull-right">S/ 10.00</span></p>
+        </div>
+        <div class="col-md-4">
+            <p><b>Subtotal: </b> <span class="pull-right">S/ @{{ semestres_estudiados*10 }}.00</span></p>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-4">
+
+        </div>
+        <div class="col-md-4">
+            <p><b>Certificados solicitados: </b> <span class="pull-right">@{{ certificado.cantidad }}</span></p>
+        </div>
+        <div class="col-md-4">
+            <p><b>Total: </b> <span class="pull-right">S/ @{{ certificado.cantidad*semestres_estudiados*10 }}.00</span>
+            </p>
+        </div>
+    </div>
 </div>
