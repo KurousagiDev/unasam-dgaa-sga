@@ -135,6 +135,13 @@ class MatriculaController extends Controller
                 abort(403, 'La matrícula no se encuentra habilitada. Los horarios no fueron validados por su DIRECCIÓN DE ESCUELA.');
             }
         }
+
+        $estado_alumno = $alumno->estado()->where('semestre', $semestre)->first();
+
+        if (!$estado_alumno->puede_matricularse) {
+            abort(401);
+        }
+
         /*
          * TODO
          * Generalizar para todos los ciclos de nivelación
