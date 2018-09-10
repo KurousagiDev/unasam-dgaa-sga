@@ -22,6 +22,12 @@ class CargaController extends Controller
 {
     use AsignaVariables;
 
+    public function __construct()
+    {
+        $this->middleware('carga_habilitada', ['only' => ['store', 'update', 'destroy', 'edit']]);
+    }
+
+
     /**
      * Display a listing of the resource.
      *

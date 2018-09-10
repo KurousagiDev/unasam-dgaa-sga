@@ -20,6 +20,12 @@ class HorarioController extends Controller
 {
     use AsignaVariables;
 
+    public function __construct()
+    {
+        $this->middleware('horario_habilitado', ['only' => ['store', 'update', 'destroy', 'edit']]);
+    }
+
+
     /**
      * Display a listing of the resource.
      *
@@ -263,7 +269,9 @@ class HorarioController extends Controller
                 }
         */
 
-
+        if (!user()->administrador()) {
+            abort();
+        }
         $cargas_no_modificables = CargaLectiva::whereIn('CargaLectiva', collect($cargas)->flatten()->toArray())->whereIn('Escuela', $escuelas_usuario)
             ->where('modificable', 0)->count();
 
