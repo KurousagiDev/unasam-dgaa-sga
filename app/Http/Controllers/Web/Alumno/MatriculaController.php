@@ -176,9 +176,7 @@ class MatriculaController extends Controller
             $alumno->costo_matricula = 40;
         }
 
-        if ($alumno->reconsiderado) {
-            return PDF::loadView('app.alumno.matricula.show_reconsideracion', compact('cursos', 'alumno', 'semestre', 'matricula'))->stream('Ficha de matricula - ' . $alumno->getId() . '.pdf');
-        }
+
 
         $estado_alumno = $alumno->estado()->where('semestre', $semestre)->first();
 
@@ -190,7 +188,9 @@ class MatriculaController extends Controller
             }
         }
 
-
+        if ($alumno->reconsiderado) {
+            return PDF::loadView('app.alumno.matricula.show_reconsideracion', compact('cursos', 'alumno', 'semestre', 'matricula'))->stream('Ficha de matricula - ' . $alumno->getId() . '.pdf');
+        }
         return PDF::loadView('app.alumno.matricula.show', compact('cursos', 'alumno', 'semestre', 'matricula'))->stream('Ficha de matricula - ' . $alumno->getId() . '.pdf');
         // return view('pages.alumno.matricula.show', compact('cursos', 'alumno', 'semestre','matricula'));
     }
