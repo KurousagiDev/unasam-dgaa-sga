@@ -138,8 +138,8 @@
         @endif
         @if($estado_alumno && !$estado_alumno->puede_matricularse)
             <div class="row">
-                <h4 class="text-danger">{{utf8_encode($estado_alumno->detalle_estado->razon)}}</h4>
+                <h4 class="text-danger">Motivo: {{utf8_encode($estado_alumno->detalle_estado->razon)}}</h4>
             </div>
-            @endif
+        @endif
     </div>
 @endsection
