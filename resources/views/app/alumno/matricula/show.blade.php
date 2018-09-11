@@ -136,5 +136,10 @@
                     solamente de índole informativo y no tiene validez para trámites oficiales.</h3>
             </div>
         @endif
+        @if($estado_alumno && !$estado_alumno->puede_matricularse)
+            <div class="row">
+                <h4 class="text-danger">{{utf8_encode($estado_alumno->detalle_estado->razon)}}</h4>
+            </div>
+            @endif
     </div>
 @endsection

@@ -136,13 +136,6 @@ class MatriculaController extends Controller
             }
         }
 
-        $estado_alumno = $alumno->estado()->where('semestre', $semestre)->first();
-
-        if (!$estado_alumno->puede_matricularse) {
-            $razon = DB::connection('sqlsrv')->table('sga.estados')->where('id', $estado_alumno->estado_id)->first();
-            $razon = $razon ? $razon->descripcion : '';
-            return view('errors.401', compact('alumno', 'razon'));
-        }
 
         /*
          * TODO
@@ -186,6 +179,17 @@ class MatriculaController extends Controller
         if ($alumno->reconsiderado) {
             return PDF::loadView('app.alumno.matricula.show_reconsideracion', compact('cursos', 'alumno', 'semestre', 'matricula'))->stream('Ficha de matricula - ' . $alumno->getId() . '.pdf');
         }
+
+        $estado_alumno = $alumno->estado()->where('semestre', $semestre)->first();
+
+        if (!user()->administrador()) {
+            if ($estado_alumno && !$estado_alumno->puede_matricularse) {
+                $razon = DB::connection('sqlsrv')->table('sga.estados')->where('id', $estado_alumno->estado_id)->first();
+                $razon = $razon ? $razon->descripcion : '';
+                return view('errors.401', compact('alumno', 'razon'));
+            }
+        }
+
 
         return PDF::loadView('app.alumno.matricula.show', compact('cursos', 'alumno', 'semestre', 'matricula'))->stream('Ficha de matricula - ' . $alumno->getId() . '.pdf');
         // return view('pages.alumno.matricula.show', compact('cursos', 'alumno', 'semestre','matricula'));
