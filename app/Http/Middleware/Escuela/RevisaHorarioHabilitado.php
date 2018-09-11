@@ -19,7 +19,7 @@ class RevisaHorarioHabilitado
             return abort(403);
         }
         if (!user()->administrador()) {
-            if(!user()->escuelas->contains('id', '19'))
+            if(!user()->escuelas->contains('id', '16'))
             return response(['mensaje' => 'La programación de horarios no está dentro de las fechas establecidas'],403);
         }
         return $next($request);
