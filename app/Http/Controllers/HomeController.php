@@ -34,13 +34,15 @@ class HomeController extends Controller
     public function index()
     {
         if (guard() == 'alumno') {
-            //  if (Matricula::where('alumno_id', user()->id)->get()->isEmpty()) {
-            //    return redirect(route('alumno.verificacion.create', user()->id));
-            //   }
-          /*  if (Encuesta::where('user', user()->getId())->get()->isEmpty()) {
-                return redirect(route('encuesta.index'));
-            }*/
-        //    return redirect(route('alumno.mostrarencuesta.index', user()));
+            if (Encuesta::where('user', user()->getId())->get()->isEmpty()) {
+                $horas = Rendimiento::joinCargaLectiva()->where('Rendimiento.Alumno', user()->getId())->whereIn('CargaLectivaZet.Ambiente', ['B300', 'B301'])
+                    ->where('Rendimiento.Semestre', config('settings.semestre'))->count();
+
+                if ($horas != 0) {
+                    return redirect(route('encuesta.index'));
+                }
+            }
+
             return redirect(route('alumno.show', user()));
         }
 
@@ -79,7 +81,7 @@ class HomeController extends Controller
                 if (!user()->password_cambiado) {
                     return redirect(route('auth.password.reset'));
                 }
-               // return redirect(route('escuela.matricula.sinpago.index', user()->escuelas->first()));
+                // return redirect(route('escuela.matricula.sinpago.index', user()->escuelas->first()));
                 return redirect(route('escuela.show', user()->escuelas->first()));
             }
 

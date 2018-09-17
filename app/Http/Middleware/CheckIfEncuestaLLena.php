@@ -3,9 +3,11 @@
 namespace App\Http\Middleware;
 
 use App\Alumno;
+use App\CargaLectiva;
 use App\Curricula;
 use App\Models\Alumno\Matricula;
 use App\Models\Evaluacion\Progreso;
+use App\Rendimiento;
 use DB;
 use App\Encuesta;
 use Closure;
@@ -39,7 +41,12 @@ class CheckIfEncuestaLlena
 
         if (guard() == 'alumno') {
             if (Encuesta::where('user', user()->getId())->get()->isEmpty()) {
-                return redirect(route('encuesta.index'));
+                $horas = Rendimiento::joinCargaLectiva()->where('Rendimiento.Alumno', user()->getId())->whereIn('CargaLectivaZet.Ambiente', ['B300', 'B301'])
+                    ->where('Rendimiento.Semestre', config('settings.semestre'))->count();
+
+                if ($horas != 0) {
+                    return redirect(route('encuesta.index'));
+                }
             }
             /*
                  if (Matricula::where('alumno_id', user()->id)->get()->isEmpty()) {
