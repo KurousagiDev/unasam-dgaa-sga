@@ -87,6 +87,17 @@ class Rendimiento extends Model
             ->first()->CursoProgramado;
     }
 
+    public function scopeJoinCargaLectiva($query)
+    {
+        return $query->join('CargaLectivaZet', function ($join) {
+            $join->on('CargaLectivaZet.Escuela', '=', 'Rendimiento.Escuela');
+            $join->on('CargaLectivaZet.Curricula', '=', 'Rendimiento.Curricula');
+            $join->on('CargaLectivaZet.Curso', '=', 'Rendimiento.Curso');
+            $join->on('CargaLectivaZet.Semestre', '=', 'Rendimiento.Semestre');
+            $join->on('CargaLectivaZet.Seccion', '=', "Rendimiento.Seccion");
+            $join->on('CargaLectivaZet.Sede', '=', "Rendimiento.Sede");
+        });
+    }
 
     public function scopeCursosDesaprobadosAlumno($query, Alumno $alumno, $semestre)
     {
