@@ -18,26 +18,46 @@
             </div>
             <div class="panel-body">
                 <div class="row">
-                    <h5>Por favor complete la encuesta, si ya lo hizo, active el botón "Declaro haber comlpetado la
-                        encuesta al final de la página. Gracias</h5>
+                    <div class="col-md-4 text-center">
+                        <img src="{{ asset('/images/logo_frase_md.png')}}"
+                             width="200px" height="50px" alt="Unasam">
+                    </div>
+                    <div class="col-md-4 text-center">
+                        <h5 class="text-center">Vicerrectorado académico <br>
+                            <small> Oficina General de Estudios</small>
+                        </h5>
+                    </div>
                 </div>
+                <hr>
+                <div class="row">
+                    <h4 class="text-thin">
+                        Estimado(a). Docente: <br>
+                        Por favor lea el siguiente documento, sobre las normas a seguir en los laboratorios de Biología.
+                    </h4>
+                </div>
+                <hr>
                 <form action="{{route('encuesta.store')}}" method="POST">
                     {{csrf_field()}}
-                    <div class="col-md-12">
-                        <iframe src="https://docs.google.com/forms/d/e/1FAIpQLSdd-w2F5n8V0NVWEGIFsrX-WwtRln7usuk8e4qD6C6Lvv6oMw/viewform?embedded=true"
-                                width="100%" height="600" frameborder="0" marginheight="0" marginwidth="0">Loading...
-                        </iframe>
+                    <div class="row">
+                        <div class="col-md-12">
+                            <iframe src="/res/ManualBiologia.pdf"
+                                    width="100%" height="700" frameborder="0" marginheight="0" marginwidth="0">
+                                Loading...
+                            </iframe>
+                        </div>
                     </div>
-                    <div class="col-md-12">
-                        <div class="form-group">
-                            <button type="submit"
-                                    class="btn btn-hover-primary btn-default btn-lg btn-labeled fa fa-save">
-                                Declaro haber completado la encuesta.
-                            </button>
+                    <hr>
+                    <div class="row">
+                        <div class="col-md-6 col-md-offset-3">
+                            <div class="form-group">
+                                <button type="submit"
+                                        class="btn btn-block btn-rounded btn-hover-primary btn-bordered-primary btn-default btn-lg btn-labeled fa fa-save">
+                                    Declaro haber leído las normas del laboratorio.
+                                </button>
+                            </div>
                         </div>
                     </div>
                 </form>
-
             </div>
         </div>
     </div>

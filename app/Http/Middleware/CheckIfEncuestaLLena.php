@@ -25,11 +25,13 @@ class CheckIfEncuestaLlena
     {
         //dd('docente');
         if (guard() == 'docente') {
-            /* if (Progreso::where('usuario_id', user()->getId())->get()->isEmpty()) {
-                 return redirect(route('evaluaciones.progreso.create', ['evaluacion' => '1']));
-             }*/
             if (Encuesta::where('user', user()->getId())->get()->isEmpty()) {
-                return redirect(route('encuesta.index'));
+                $horas = CargaLectiva::where('Trabajador', user()->getId())->whereIn('Ambiente', ['B300', 'B301'])
+                    ->where('Semestre', config('settings.semestre'))->count();
+
+                if ($horas != 0) {
+                    return redirect(route('encuesta.index'));
+                }
             }
         }
         if (guard() == 'admin') {
