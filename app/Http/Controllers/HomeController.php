@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\CargaLectiva;
 use App\Encuesta;
 use App\Models\Alumno\Matricula;
 use App\Models\Evaluacion\Progreso;
