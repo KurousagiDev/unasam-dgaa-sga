@@ -71,7 +71,6 @@ class ActividadSemestralController extends Controller
             'trabajador_id' => $trabajador->getId(),
             'semestre' => '2018-2',
             'contenido' => json_encode($request->all()),
-
         ]);
 
         return 'Correcto';

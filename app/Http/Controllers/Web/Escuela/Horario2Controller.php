@@ -38,7 +38,7 @@ class Horario2Controller extends Controller
             }
 
             if ($escuela->escuela_id != user()->Escuela) {
-                abort(403, 'No puede realizar esta acción, los datos de su sesión quedaron rgistrados con fines de auditoría');
+                abort(403, 'No puede realizar esta acción, los datos de su sesión quedaron registrados con fines de auditoría');
             }
         }
 
