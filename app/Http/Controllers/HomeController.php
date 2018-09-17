@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Encuesta;
 use App\Models\Alumno\Matricula;
 use App\Models\Evaluacion\Progreso;
+use App\Rendimiento;
 use Illuminate\Http\Request;
 
 use App\Http\Requests;
