@@ -256,7 +256,7 @@ class MatriculaController extends Controller
                     'msg' => 'No se puede modificar'
                 ], 401);
             }
-            abort(403);
+        //    abort(403);
         }
 
         /*   if (!user()->administrador()) {
