@@ -166,7 +166,7 @@ class AlumnoController extends Controller
         if (!$request->has('pago') && !$request->has('Activo')) {
             $this->validate($request, [
                 'Dni' => 'required|digits:8',
-                'Ubigeo' => 'required|digits:6',
+              //  'Ubigeo' => 'required|digits:6',
                 'Direccion' => 'required',
                 'FechaNacimiento' => 'required',
                 'Email' => 'required|email',
