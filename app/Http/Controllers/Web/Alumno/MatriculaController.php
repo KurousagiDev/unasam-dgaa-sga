@@ -248,9 +248,17 @@ class MatriculaController extends Controller
                 'msg' => 'No se puede modificar'
             ], 401);
         }
-
-
         $rendimiento = Rendimiento::findOrFail($id);
+
+        if (!user()->administrador()) {
+            if (!$rendimiento->modificable) {
+                return response([
+                    'msg' => 'No se puede modificar'
+                ], 401);
+            }
+            abort(403);
+        }
+
         /*   if (!user()->administrador()) {
                if (!$rendimiento->modificable) {
                    return response([
