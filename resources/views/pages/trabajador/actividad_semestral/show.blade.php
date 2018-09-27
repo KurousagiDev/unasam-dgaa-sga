@@ -80,7 +80,7 @@
                 </tbody>
             </table>
         </div>
-	<br><br><br>
+	<br>
         <h4 class="mar-no">II. Distribución horaria semanal</h4>
 
         <div class="row">
@@ -89,13 +89,13 @@
                 <tr>
                     <th colspan="3">1. Carga académica
                     </th>
-                    <th colspan="6" class="text-right">AÑO Y SEMESTRE ACADEMICO: {{config('settings')->semestre}}</th>
+                    <th colspan="6" class="text-right">AÑO Y SEMESTRE ACADÉMICO: {{config('settings')->semestre}}</th>
                 </tr>
                 <tr>
-                    <th colspan="2" width="35%">Cursos asignados</th>
+                    <th colspan="2" width="35%">Materias asignadas</th>
                     <th>Ciclo</th>
                     <th width="25%">Escuela</th>
-                    <th>Creditos</th>
+                    <th>Créditos</th>
                     <th>HT</th>
                     <th>HP</th>
                     <th width="10%">Total horas</th>
