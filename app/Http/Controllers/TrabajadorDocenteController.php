@@ -110,6 +110,12 @@ class TrabajadorDocenteController extends Controller
         return view('pages.trabajador.docente.edit')->withDocente($docente->load('grados'))
             ->withTrabajador($trabajador);
     }
+    public function copy(Trabajador $trabajador, Docente $docente, StoreDocenteRequest $request)
+    {
+       // $trabajador->FechaNacimiento = Carbon::parse($trabajador->FechaNacimiento);
+        return view('pages.trabajador.docente.copy')->withDocente($docente->load('grados'))
+            ->withTrabajador($trabajador);
+    }
 
     /**
      * Update the specified resource in storage.
