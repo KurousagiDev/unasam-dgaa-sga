@@ -112,6 +112,12 @@ class TrabajadorDocenteController extends Controller
     }
     public function copy(Trabajador $trabajador, Docente $docente, StoreDocenteRequest $request)
     {
+        if (!Docente::tieneficha($trabajador)->get()->isEmpty()) {
+            Session::flash('message', 'Ya existe una ficha de datos registrada para este semestre');
+            Session::flash('type', 'warning');
+            return redirect(route('trabajador.docente.index', $trabajador))->with(['message', 'type']);
+        }
+
        // $trabajador->FechaNacimiento = Carbon::parse($trabajador->FechaNacimiento);
         return view('pages.trabajador.docente.copy')->withDocente($docente->load('grados'))
             ->withTrabajador($trabajador);
