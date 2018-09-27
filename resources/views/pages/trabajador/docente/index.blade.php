@@ -59,9 +59,9 @@
                                             <a href="{{route('trabajador.docente.show', [$ficha->trabajador, 'docente' => $ficha, 'op' => 'download'])}}"
                                                data-original-title="Descargar"
                                                class="add-tooltip btn btn-xs btn-default btn-hover-mint btn-icon fa fa-download"></a>
-                                            <a href="{{route('trabajador.docente.edit', [$ficha->trabajador, $ficha])}}"
+                                            <a href="{{route('trabajador.docente.copy', [$ficha->trabajador, $ficha])}}"
                                                data-original-title="Copiar"
-                                               class="add-tooltip btn btn-default btn-hover-primary btn-xs btn-icon fa fa-duplicate"></a>
+                                               class="add-tooltip btn btn-default btn-hover-primary btn-xs btn-icon fa fa-copy"></a>
                                             @if($ficha->semestre == config('settings')->semestre)
                                                 <a href="{{route('trabajador.docente.edit', [$ficha->trabajador, $ficha])}}"
                                                    data-original-title="Modificar"
