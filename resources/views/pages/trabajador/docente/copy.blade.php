@@ -11,7 +11,7 @@
 
 {{--Content--}}
 @section('content')
-    <div class="panel panel-bordered-primary panel-primary" id="edit">
+    <div class="panel panel-bordered-primary panel-primary" id="copy">
         <div class="panel-heading">
             <h3 class="panel-title">
                 Ficha del docente
@@ -38,64 +38,5 @@
 @endsection
 @section('js')
     <script src="{{asset('js//plugins/bootstrap-datepicker.js')}}"></script>
-    <script>
-
-        new Vue({
-            el: '#edit',
-            ready: function () {
-                $('#docente_fechanacimiento').datepicker();
-                $('#informacion_fecha_ingreso').datepicker();
-                $('#informacion_fecha_resolucion').datepicker();
-                this.docente = JSON.parse($('#docente').val());
-                this.grados = JSON.parse($('#grados').val());
-                this.idiomas = JSON.parse($('#idiomas').val());
-            },
-            data: {
-                docente: {
-                    fecha_nacimiento: '',
-                    celular: '',
-                    telefono: '',
-                    dedicacion: 'Tiempo completo',
-                    categoria: 'Auxiliar',
-                    nacionalidad: '',
-                    email: '',
-                    dni: '',
-                    nombres: '',
-                    apellido_materno: '',
-                    apellido_paterno: '',
-                    titulo_profesional: '',
-                    bachiller: '',
-                    fecha_ingreso_unasam: '',
-                    num_resolucion_ingreso: '',
-                    docencia_postgrado_maestria: false,
-                    docencia_postgrado_doctorado: false,
-                    docencia_pregrado: false,
-                    fecha_resolucion_ingreso: '',
-                    tiene_cargo_administrativo: false,
-                    tiene_proyecto: false
-                },
-                grados: [],
-                idiomas: [],
-                nivel: ''
-            },
-            components: {grados},
-            methods: {
-                guardarFicha: function () {
-                    this.$http.post('../docente', this.$data).then(function () {
-                        swal('Completado', 'Guardado', 'success');
-                    });
-                },
-                addIdioma: function () {
-                    this.idiomas.push({});
-                },
-                reset: function () {
-                    window.location = "./";
-                },
-                submit: function () {
-                },
-                error: function () {
-                }
-            }
-        });
-    </script>
+    <script src="{{elixir('js/docente.js')}}"></script>
 @endsection
