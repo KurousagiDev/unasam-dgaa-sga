@@ -152,11 +152,11 @@ class MatriculaController extends Controller
         $carga_completa = $this->revisaCapacidadGrupo($alumno, $request, $semestre);
 
         if ($carga_completa == 0 && !$sin_restricciones_capacidad) {
-            if (user()->getId() != 69){
-            return response([
-                'message' => 'No se puede matricular a este curso, su capacidad esta completa'
-            ], 403);
-        }
+            if (user()->getId() != 69) {
+                return response([
+                    'message' => 'No se puede matricular a este curso, su capacidad esta completa'
+                ], 403);
+            }
         }
 
         $rendimiento = Rendimiento::create([
@@ -269,6 +269,9 @@ class MatriculaController extends Controller
 
             if ($curso->curso->ciclo->valor > $ciclo_maximo) {
                 $curso->llevable = false;
+                if (user()->administrador()) {
+                    $curso->llevable = true;
+                }
                 $curso->motivos = $curso->motivos . '\n Sólo puede llevar materias hasta el ciclo: ' . $ciclo_maximo;
             }
 
