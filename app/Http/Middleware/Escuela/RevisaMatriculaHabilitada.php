@@ -19,9 +19,7 @@ class RevisaMatriculaHabilitada
             return abort(403);
         }
         if (!user()->administrador()) {
-            if (!user()->escuelas->contains('id', '16')) {
-                return abort(403, 'Matrícula fuera de fecha.');
-            }
+            return abort(403, 'Matrícula fuera de fecha.');
         }
         return $next($request);
     }
