@@ -118,7 +118,9 @@ class ClaseController extends Controller
                 return $clase;
             }
 
-            $clase->update(utf8_decode($request->only('tema')));
+            $clase->update([
+                'tema' => utf8_decode($request->get('tema'))
+            ]);
 
             return $clase->tema;
         } else {
