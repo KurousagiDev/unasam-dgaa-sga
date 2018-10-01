@@ -1,0 +1,151 @@
+<?php
+
+namespace App\Http\Controllers\Inasistencia;
+
+use App\Alumno;
+use App\Models\Asistencia\Clases;
+use App\Trabajador;
+use App\Http\Requests\TrabajadorRequest as Request;
+use App\Traits\AsignaVariables;
+use DB;
+
+use App\Http\Requests;
+use App\Http\Controllers\Controller;
+
+class ClaseController extends Controller
+{
+    use AsignaVariables;
+
+    /**
+     * Display a listing of the resource.
+     *
+     * @return \Illuminate\Http\Response
+     */
+    public function index()
+    {
+        //
+    }
+
+    /**
+     * Show the form for creating a new resource.
+     *
+     * @return \Illuminate\Http\Response
+     */
+    public function create()
+    {
+        //
+    }
+
+    /**
+     * Store a newly created resource in storage.
+     *
+     * @param  \Illuminate\Http\Request $request
+     * @return \Illuminate\Http\Response
+     */
+    public function store(Request $request)
+    {
+        //
+    }
+
+    /**
+     * Display the specified resource.
+     *
+     * @param Trabajador $trabajador
+     * @param Clases $clase
+     * @return \Illuminate\Http\Response
+     * @internal param int $id
+     */
+    public function show(Trabajador $trabajador, $clase_id, Request $request)
+    {
+        //REGISTRAR LAS INASISTENCIAS
+        $tipo = $request->get('tipo');
+        $curso_programado_id = $request->get('curso_programado_id');
+        $curso_programado_type = $request->get('curso_programado_type');
+        if ($curso_programado_type == 'AppCursoProgramado') {
+            $curso_programado_type = 'App\CursoProgramado';
+        }
+        if ($curso_programado_type == 'AppCursoProgramadoGrupo') {
+            $curso_programado_type = 'App\CursoProgramadoGrupo';
+        }
+        $alumnos = DB::connection('sqlsrv')->select("exec asistencia.kv_Listar_alumnos_ahora ?,?,?,?",
+            [$curso_programado_id, $curso_programado_type, $clase_id, $tipo]);
+        $alumnos = collect($alumnos);
+        $alumnos = $this->convierteConsultaAObjeto($alumnos);
+        $clase = Clases::findOrFail($clase_id);
+
+        return compact('alumnos', 'clase');
+    }
+
+    /**
+     * Show the form for editing the specified resource.
+     *
+     * @param Trabajador $trabajador
+     * @param Clases $clase
+     * @param Request $request
+     * @return \Illuminate\Http\Response
+     * @internal param int $id
+     */
+    public function edit(Trabajador $trabajador, $curso_programado_id, Request $request)
+    {
+        $tipo = $request->get('tipo');
+        $clase_id = $request->get('clase_id');
+        $curso_programado_type = $request->get('curso_programado_type');
+        $cursos = DB::connection('sqlsrv')->select("exec asistencia.kv_Listar_alumnos_ahora ?,?,?,?",
+            [$curso_programado_id, $curso_programado_type, $clase_id, $tipo]);
+
+        $cursos = collect($cursos);
+
+        return view('asistencia.docente.curso.edit', ['docente' => $trabajador, 'cursos' => $cursos, 'clase_id' => $clase_id,
+            'curso_programado_type' => $curso_programado_type, 'curso_programado_id' => $curso_programado_id, 'tipo' => $tipo]);
+    }
+
+    /**
+     * Update the specified resource in storage.
+     *
+     * @param  \Illuminate\Http\Request $request
+     * @param Clases $clase
+     * @return \Illuminate\Http\Response
+     * @internal param int $id
+     */
+    public function update(Request $request, Trabajador $trabajador, Clases $clase)
+    {
+        if ($request->has('tema')) {
+            $this->validate($request, [
+                'tema' => 'required'
+            ]);
+
+            if ($request->get('tema') == $clase->tema) {
+                return $clase;
+            }
+
+            $clase->update($request->only('tema'));
+
+            return $clase->tema;
+        } else {
+            $this->validate($request, [
+                'contra' => 'required',
+                'validado' => 'required',
+                'delegado' => 'required'
+            ]);
+            $alumno = Alumno::findOrFail($request->get('delegado'));
+            $password = $request->get('contra');
+            if ($password == trim($alumno->password)) {
+                $clase->update(['validado' => 1, 'estado' => 'COMPLETADO', 'validador_id' => user()->getId(), 'validador_type' => get_class(user())]);
+                return response(['message' => 'Asistencia validada correctamente', 200]);
+            }
+            return response(['message' => 'No se pudo validar'], 401);
+        }
+
+    }
+
+    /**
+     * Remove the specified resource from storage.
+     *
+     * @param  int $id
+     * @return \Illuminate\Http\Response
+     */
+    public function destroy($id)
+    {
+        //
+    }
+}

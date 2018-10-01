@@ -5,8 +5,8 @@
 @endsection
 @section('content')
     <div class="row" id="app">
-        @foreach($cursos as $curso)
-            <div class="col-sm-4 col-md-3">
+        @foreach($cursos->whereInLoose('tipo',['P','N']) as $curso)
+            <div class="col-sm-4 col-md-4">
 
                 <div class="panel pos-rel  panel-bordered-primary">
                     {{--}}
@@ -32,23 +32,24 @@
                         <div class="media pad-ver">
                             <div class="media-left">
                                 <a href="#" class="box-inline">
-                                    <div class="icon-wrap icon-wrap-xs icon-circle {{$curso->tipo_hora=='P'?'bg-success':'bg-danger'}}">
-                                        <span class="text-2x">&nbsp;{{$curso->tipo_hora}}&nbsp;</span>
+                                    <div class="icon-wrap icon-wrap-xs icon-circle {{$curso->tipo_sesion=='P'?'bg-success':'bg-danger'}}">
+                                        <span class="text-2x">&nbsp;{{$curso->tipo_sesion}}&nbsp;</span>
                                     </div>
                                 </a>
                             </div>
                             <div class="media-body pad-top">
                                 <a href="#" class="box-inline">
-                                    <span class="text-lg text-semibold text-main">{{$curso->nombre}}</span>
-                                    <p class="text-sm">{{$curso->escuela}}</p>
+                                    <span class="text-lg text-semibold text-main">{{$curso->nombre_curso}}</span>
+                                    <p class="text-sm">{{$curso->nombre_escuela}}</p>
                                 </a>
                             </div>
                         </div>
-                        <p class="pad-btm bord-bt text-sm">Código: {{$curso->codigo}}<br> Seccion: {{$curso->seccion}}
+                        <p class="pad-btm bord-bt text-sm">Código: {{$curso->curso_id}}<br> Seccion: {{$curso->seccion}}
                         </p>
                         <div class="text-center pad-to">
                             <div class="btn-group">
-                                <a href="{{route('asistencia.trabajador.clase.edit', [$docente->Trabajador, $curso->clase_id])}}"
+                                <a href="{{route('asistencia.trabajador.clase.edit', [$docente->Trabajador, $curso->curso_programado_id,
+                                 'curso_programado_type'=>$curso->curso_programado_type,'clase_id'=>$curso->id,'tipo'=>$curso->tipo])}}"
                                    class="btn btn-sm btn-default btn-hover-primary">
                                     <i class="pli-consulting icon-lg icon-fw"></i>Registrar asistencia</a>
                             </div>

@@ -3,7 +3,7 @@
 @section('content')
     <div class="row" id="app">
         <input type="hidden" id="ruta_datos"
-               value="{{route('asistencia.trabajador.clase.show', [$trabajador->Trabajador, $clase->id])}}">
+               value="{{route('asistencia.trabajador.clase.show', [$docente->Trabajador, $clase_id])}}">
         <div class="col-md-8">
             <div class="panel panel-bordered-primary" id="panel" data-target="#panel">
                 <div class="panel-heading">
@@ -41,9 +41,11 @@
                     <div class="row table-responsive" v-if="alumnos.length > 0">
                         <div class="col-md-12">
                             <table class="table table-condensed table-bordered" style="font-size: 11px">
+
                                 <thead>
                                 <tr>
                                     <th>N°</th>
+                                    <th>ESCUELA</th>
                                     <th>CODIGO</th>
                                     <th>ESTUDIANTE</th>
                                     <th>ASISTIÓ</th>
@@ -52,17 +54,18 @@
                                 <tbody>
                                 <tr v-for="(index, a) in alumnos | filterBy busqueda in 'alumno' 'NombreCompleto'">
                                     <td class="text-center">@{{ index + 1 }}</td>
-                                    <td class="text-bold">@{{a.alumno}}</td>
-                                    <td>@{{a.NombreCompleto}}</td>
+                                    <td class="text-bold">@{{a.escuela.nombre}}</td>
+                                    <td class="text-bold">@{{a.alumno.codigo}}</td>
+                                    <td>@{{a.alumno.nombre}}</td>
                                     <td class="text-center" v-if="!a.cargando">
                                         <button data-original-title="Asistió" data-toggle="tooltip"
                                                 class="add-tooltip btn btn-info btn-icon btn-sm"
-                                                v-on:click="cambiarAsistencia(a)"
-                                                v-if="a.estado">
+                                                v-on:click="registrarInasistencia(a)"
+                                                v-if="!a.inasistencia_id">
                                             <i class="pli-checked-user icon-lg"></i></button>
                                         <button data-original-title="No Asistió" data-toggle="tooltip"
                                                 class="add-tooltip btn btn-danger btn-icon btn-sm"
-                                                v-on:click="cambiarAsistencia(a)"
+                                                v-on:click="eliminarInasistencia(a)"
                                                 v-else>
                                             <i class="pli-remove-user icon-lg"></i></button>
                                     </td>
@@ -72,6 +75,7 @@
                                 </tr>
                                 </tbody>
                             </table>
+
                         </div>
                     </div>
                     <div class="col-md-12" v-else>
@@ -94,7 +98,7 @@
                             <label for="delegado">Delegado</label>
                             <select name="delegado" id="delegado" v-model="delegado" class="form-control">
                                 <option :value="alumno.alumno"
-                                        v-for="alumno in alumnos">@{{ alumno.NombreCompleto }}</option>
+                                        v-for="alumno in alumnos">@{{ alumno.alumno.nombre }}</option>
                             </select>
                         </div>
                     </div>
@@ -115,9 +119,9 @@
                         <div class="row">
                             <div class="col-md-12">
                                 <div class="form-group">
-                                    <label for="password" class="control-label">Password</label>
-                                    <input type="password" class="form-control" id="password" name="password"
-                                           v-model="password">
+                                    <label for="contra" class="control-label">Password</label>
+                                    <input type="password" class="form-control" id="contra" name="contra"
+                                           v-model="contra">
                                 </div>
                             </div>
                         </div>
@@ -125,7 +129,8 @@
                     <div class="modal-footer">
                         <div class="row">
                             <div class="col-md-12 text-center">
-                                <button type="submit" class="btn btn-bordered-primary btn-rounded btn-hover-primary" @click="validado">
+                                <button type="submit" class="btn btn-bordered-primary btn-rounded btn-hover-primary"
+                                        @click="validado">
                                     Validar
                                 </button>
                             </div>
@@ -220,35 +225,20 @@
         }
 
         @-ms-keyframes cssload-load {
-
-        0
-        %
-        {
-            left: 0
-        ;
-            height: 18px
-        ;
-            width: 9px
-        ;
-        }
-        50
-        %
-        {
-            height: 5px
-        ;
-            width: 24px
-        ;
-        }
-        100
-        %
-        {
-            left: 141px
-        ;
-            height: 18px
-        ;
-            width: 9px
-        ;
-        }
+            0% {
+                left: 0;
+                height: 18px;
+                width: 9px;
+            }
+            50% {
+                height: 5px;
+                width: 24px;
+            }
+            100% {
+                left: 141px;
+                height: 18px;
+                width: 9px;
+            }
         }
 
         @-webkit-keyframes cssload-load {
@@ -293,7 +283,9 @@
             data: {
                 alumnos: [],
                 clase: {tema: '', id: 0},
-                busqueda: ''
+                busqueda: '',
+                contra: '',
+                delegado: ''
             },
             ready: function () {
                 $("#panel").niftyOverlay();
@@ -319,7 +311,10 @@
                 listarAlumnos: function () {
                     var ruta = $("#ruta_datos").val();
                     $("#panel").niftyOverlay('show');
-                    this.$http.get(ruta).then(function (response) {
+                    this.$http.get(ruta, {
+                        'curso_programado_id': '{{$curso_programado_id}}', 'tipo': '{{$tipo}}',
+                        'curso_programado_type': '{{ $curso_programado_type }}'
+                    }).then(function (response) {
                         this.alumnos = response.data.alumnos;
                         this.clase.tema = response.data.clase.tema;
                         this.clase.id = response.data.clase.id;
@@ -335,12 +330,22 @@
                         }, 10);
                     })
                 },
-                cambiarAsistencia: function (a) {
+                registrarInasistencia: function (a) {
                     a.cargando = true;
-                    this.$http.put('/asistencia/asistencia/' + a.asistencia_id, {
-                        estado: !a.estado
+                    this.$http.post('/asistencia/asistencia/', {
+                        alumno_id: a.alumno.codigo,
+                        clase_id: a.clase_id
                     }).then(function (data) {
-                        a.estado = !a.estado;
+                        a.inasistencia_id = data.data.id;
+                        a.cargando = false;
+                    }).catch(function (data) {
+                        a.cargando = false;
+                    });
+                },
+                eliminarInasistencia: function (a) {
+                    a.cargando = true;
+                    this.$http.delete('/asistencia/asistencia/' + a.inasistencia_id).then(function (data) {
+                        a.inasistencia_id = null;
                         a.cargando = false;
                     }).catch(function (data) {
                         a.cargando = false;
@@ -350,7 +355,15 @@
                     $("#modal_1").modal('show');
                 },
                 validado(){
-                    swal('Completado','Este registro de asistencia de estudiantes fue validada','success');
+                    this.$http.patch('/asistencia/trabajador/{{$docente->Trabajador}}/clase/{{$clase_id}}', {
+                        'validado': 1,
+                        'contra': this.contra,
+                        'delegado': this.delegado.codigo
+                    }).then(function (data) {
+                        swal('Completado', data.data.message, 'success');
+                    }).catch(function (data) {
+                        swal('Error', data.data.message, 'error');
+                    });
                     $("#modal_1").modal('hide');
                 }
             }

@@ -83,18 +83,16 @@ Route::group(['middleware' => ['auth:admin,docente']], function () {
  * Asistencia
  */
 Route::group(['prefix' => 'asistencia', 'middleware' => ['auth:admin,docente']], function () {
-    Route::resource('trabajador.curso', 'Asistencia\CursoController');
-    Route::resource('trabajador.clase', 'Asistencia\ClaseController');
-    Route::resource('trabajador', 'Asistencia\TrabajadorController');
+    Route::resource('trabajador.curso', 'Inasistencia\CursoController');
+    Route::resource('trabajador.clase', 'Inasistencia\ClaseController');
+    Route::resource('trabajador.reporte', 'Inasistencia\ReporteController');
+    Route::resource('curso.reprogramacion', 'Inasistencia\ReprogramacionController');
+    Route::resource('curso.s01', 'Inasistencia\S01Controller');
+    Route::resource('curso.s02', 'Inasistencia\S02Controller');
+    Route::resource('curso.s03', 'Inasistencia\S03Controller');
+    Route::resource('trabajador', 'Inasistencia\TrabajadorController');
 
-
-    Route::resource('trabajador.reporte', 'Asistencia\ReporteController');
-    Route::resource('curso.reprogramacion', 'Asistencia\ReprogramacionController');
-    Route::resource('curso.s01', 'Asistencia\S01Controller');
-    Route::resource('curso.s02', 'Asistencia\S02Controller');
-    Route::resource('curso.s03', 'Asistencia\S03Controller');
-
-    Route::resource('consolidado', 'Asistencia\ConsolidadoController');
-    Route::resource('asistencia', 'Asistencia\AsistenciaController');
+    Route::resource('consolidado', 'Inasistencia\ConsolidadoController');
+    Route::resource('asistencia', 'Inasistencia\AsistenciaController');
 });
 
