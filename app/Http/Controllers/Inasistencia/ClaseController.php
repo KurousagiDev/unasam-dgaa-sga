@@ -72,7 +72,7 @@ class ClaseController extends Controller
         $alumnos = collect($alumnos);
         $alumnos = $this->convierteConsultaAObjeto($alumnos);
         $clase = Clases::findOrFail($clase_id);
-
+        $clase->tema = utf8_encode($clase->tema);
         return compact('alumnos', 'clase');
     }
 
@@ -118,7 +118,7 @@ class ClaseController extends Controller
                 return $clase;
             }
 
-            $clase->update($request->only('tema'));
+            $clase->update(utf8_decode($request->only('tema')));
 
             return $clase->tema;
         } else {
