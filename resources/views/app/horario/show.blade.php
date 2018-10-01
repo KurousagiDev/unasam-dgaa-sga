@@ -49,7 +49,7 @@
                 </div>
                 <div class="row" style="page-break-after: always">
 
-                    <table class="table table-bordered table-condensed" style="border-color: #7f7f7f">
+                    <table class="table table-bordered table-condensed" style="border-color: #7f7f7f; font-size: 12px">
                         <thead>
                         <tr>
                             <th style="border-color: #7f7f7f"><b>Nro</b></th>
@@ -92,7 +92,7 @@
                         </div>
                     @endif
                     <table class="table table-bordered table-condensed"
-                           style="border-color: #7f7f7f; page-break-inside: avoid">
+                           style="border-color: #7f7f7f; page-break-inside: avoid; font-size: 12px">
                         <thead>
                         <tr>
                             <th class="text-center" style="border-color: #7f7f7f">Hora</th>
