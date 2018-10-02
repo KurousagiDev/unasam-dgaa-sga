@@ -17,7 +17,7 @@
                 Math.round(getPromedioFinal(nota).toFixed(2)) }}</p>
         </td>
         <td style="padding-bottom: 1px; padding-top: 1px; text-align: right">
-            {{nota.sustitutorio>20?'--':nota.sustitutorio}}({{nota.variable_sustituida}})
+            {{nota.sustitutorio>20?'':nota.sustitutorio}}({{nota.variable_sustituida}})
         </td>
         <td style="padding-bottom: 1px; padding-top: 1px; text-align: right" class="bg-gray">
             <p v-if="nota.sustitutorio <= 20 && nota.sustitutorio >= 0" class="text-right text-bold mar-no"
@@ -26,7 +26,7 @@
                 nota.nota_id))}}
             </p>
 
-            <p v-else class="text-right text-bold mar-no">--</p>
+            <p v-else class="text-right text-bold mar-no"></p>
         </td>
         <td style="padding-bottom: 1px; padding-top: 1px; text-align: right">
             {{calculaAplazado(nota)}}
