@@ -2,10 +2,10 @@
 
 {{--Titulo--}}
 @section('title')
-    <h1 class="page-header text-overflow">Retiro de materias - {{$semestre}}</h1>
+    <h1 class="page-header text-overflow">Retiro de materia - {{$semestre}}</h1>
     <p class="text-light">{{$alumno->NombreCompleto}}</p>
 @endsection
-@section('pagetitle','Retiro de materias - ' . $semestre)
+@section('pagetitle','Retiro de materia - ' . $semestre)
 
 {{--Contenido--}}
 @section('content')
@@ -15,7 +15,7 @@
                 <div class="panel panel-bordered-primary" id="app">
                     <div class="panel-heading">
                         <h3 class="panel-title">
-                            Retiro de materias
+                            Retiro de materia
                             <small>{{$semestre}}</small>
                             <input type="hidden" id="cursos" value="{{$cursos}}">
                         </h3>

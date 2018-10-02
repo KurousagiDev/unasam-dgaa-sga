@@ -91,9 +91,9 @@
                                     <p class="text-semibold">Puede llevar hasta el ciclo: @{{ ciclo_maximo }}</p>
                                 </div>
                                 <div class="col-md-6" style="vertical-align: middle !important">
-                                    <a class="btn-link text-2x text-bold"
+                                    <a class="btn-link text-2x"
                                        href="{{route('alumno.matricula.edit', [$alumno->getId(), $semestre])}}">
-                                        Ir al retiro de materias
+                                        Ir al retiro de materia
                                     </a>
                                 </div>
                             </div>
