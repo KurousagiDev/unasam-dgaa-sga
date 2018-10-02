@@ -83,14 +83,19 @@
                             <input type="hidden" id="ruta_api_matricula_store"
                                    value="{{route('api.alumno.matricula.store', [$alumno, 'semestre' => $semestre])}}">
                             <div class="row">
-                                <div class="col-md-8">
+                                <div class="col-md-6">
                                     <h4>Estudiante @{{ promedios.condicion }}
                                         <small>Puede llevar hasta <b>@{{ promedios.creditos_posibles }}</b> créditos
                                         </small>
                                     </h4>
                                     <p class="text-semibold">Puede llevar hasta el ciclo: @{{ ciclo_maximo }}</p>
                                 </div>
-
+                                <div class="col-md-6" style="vertical-align: middle !important">
+                                    <a class="btn-link text-2x text-bold"
+                                       href="{{route('alumno.matricula.edit', [$alumno->getId(), $semestre])}}">
+                                        Ir al retiro de materias
+                                    </a>
+                                </div>
                             </div>
                             <hr>
                             <div class="row">

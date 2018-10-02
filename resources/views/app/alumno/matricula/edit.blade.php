@@ -1,7 +1,11 @@
 @extends('layout.principal')
 
 {{--Titulo--}}
-@section('pagetitle','Matricula ' . $semestre)
+@section('title')
+    <h1 class="page-header text-overflow">Retiro de materias - {{$semestre}}</h1>
+    <p class="text-light">{{$alumno->NombreCompleto}}</p>
+@endsection
+@section('pagetitle','Retiro de materias - ' . $semestre)
 
 {{--Contenido--}}
 @section('content')
@@ -11,7 +15,7 @@
                 <div class="panel panel-bordered-primary" id="app">
                     <div class="panel-heading">
                         <h3 class="panel-title">
-                            Cursos matriculados
+                            Retiro de materias
                             <small>{{$semestre}}</small>
                             <input type="hidden" id="cursos" value="{{$cursos}}">
                         </h3>
@@ -19,7 +23,8 @@
                     <div class="panel-body">
                         <div class="row">
                             <div class="col-md-12">
-                                <table class="table table-bordered table-condensed" id="tabla_cursos">
+                                <table class="table table-bordered table-condensed" id="tabla_cursos"
+                                       style="font-size: 12px">
                                     <thead>
                                     <tr>
                                         <th>Código</th>
@@ -49,9 +54,9 @@
                                         @endif
 
                                         <td>
-                                            <button class="btn btn-hover-danger btn-xs btn-block"
+                                            <button class="btn btn-bordered-danger btn-hover-danger btn-xs"
                                                     v-on:click="eliminarMatricula(curso)">
-                                                <i class="fa fa-remove"></i>
+                                                <i class="pli-remove-window"></i> Retirar materia
                                             </button>
                                         </td>
                                     </tr>
@@ -83,11 +88,26 @@
             },
             methods: {
                 eliminarMatricula: function (curso) {
-                    this.$http.delete('/alumno/{{$alumno->getId()}}/matricula/' + curso.rendimiento).then(function () {
-                        this.cursos.$remove(curso);
-                    }).catch(function () {
-                        swal('Error', '', 'error');
-                    });
+                    var self = this;
+                    swal({
+                            title: "Retiro de materias",
+                            text: "¿Está seguro de que desea retirar al estudiante esta materia? Esta operación NO puede ser revertida y solo puede ejecutarse una vez.",
+                            type: "warning",
+                            showCancelButton: true,
+                            closeOnConfirm: false,
+                            cancelButtonText: 'Cancelar',
+                            confirmButtonText: 'Sí, retirar',
+                            showLoaderOnConfirm: true
+                        }, function () {
+                            self.$http.delete('/api/alumno/{{$alumno->getId()}}/matricula/' + curso.rendimiento).then(function (response) {
+                                this.cursos.$remove(curso);
+                                swal('Completado', response.data.msg, 'success');
+                            }).catch(function (response) {
+                                swal('Error', response.data.msg, 'error');
+                            });
+                        }
+                    );
+
                 }
             }
         });

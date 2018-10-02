@@ -5,6 +5,7 @@ namespace App;
 use App\Models\Alumno\Estado;
 use App\Models\Alumno\Matricula;
 use App\Models\Alumno\Suspension;
+use App\Models\Audit\Alumno\RetiroMateria;
 use App\Models\Certificados\Solicitud;
 use App\Models\Sga\CompromisoAlumno;
 use Carbon\Carbon;
@@ -115,6 +116,17 @@ class Alumno extends Authenticatable
     public function estado()
     {
         return $this->hasOne(Estado::class);
+    }
+
+
+    /**
+     * Retorna los retiros de materia del alumno
+     *
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany
+     */
+    public function retiros_materia()
+    {
+        return $this->hasMany(RetiroMateria::class, 'alumno_id');
     }
 
     /**
