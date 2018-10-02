@@ -75,7 +75,7 @@ class CursoProgramado extends Model
 
     public function checkIfFormulaCorrecta()
     {
-        $result = RevisionFormula::where('curso_programado_id', $this->CursoProgramado)->first();
+        $result = RevisionFormula::where('curso_programado_id', $this->CursoProgramado)->orderBy('id','Desc')->first();
         if (!$result) {
             return false;
         }
@@ -84,7 +84,7 @@ class CursoProgramado extends Model
 
     public function checkIfFormulaRevisada()
     {
-        $result = RevisionFormula::where('curso_programado_id', $this->CursoProgramado)->first();
+        $result = RevisionFormula::where('curso_programado_id', $this->CursoProgramado)->orderBy('id','Desc')->first();
         if (!$result) {
             return false;
         }
