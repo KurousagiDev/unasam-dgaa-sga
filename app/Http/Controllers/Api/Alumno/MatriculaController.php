@@ -26,7 +26,7 @@ class MatriculaController extends Controller
 
     public function __construct()
     {
-        $this->middleware('matricula_habilitada', ['only' => ['store', 'destroy', 'edit']]);
+        $this->middleware('matricula_habilitada', ['only' => ['store', 'edit']]);
     }
 
     /**
