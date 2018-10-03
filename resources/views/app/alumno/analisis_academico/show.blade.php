@@ -302,7 +302,7 @@
     </div>
     @endif
     <div class="row">
-        <h4>Cursos desaprobados en la última curricula</h4>
+        <h4>Cursos desaprobados desde el 2015-1</h4>
     </div>
     <div class="row">
         <table class="table table-bordered">
