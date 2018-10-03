@@ -13,7 +13,6 @@
     @endif
     <div class="list-group bg-trans">
         {{--RCI--}}
-        @unless(user()->esConsultas())
             <a target="_blank" href="{{route('alumno.rci.show', $alumno)}}" class="list-group-item">
                 <div class="media-left pos-rel">
                     <div class="icon-wrap icon-wrap-sm icon-circle bg-success">
@@ -25,8 +24,19 @@
                     <small class="text-muted">Record Curricular Integral</small>
                 </div>
             </a>
-        @endunless
-
+        {{--Consolidado Histórico--}}
+        <a :href="'/alumno/{{$alumno->getId()}}/consolidado_notas/'+semestre+'?tipo=historico'"
+           class="list-group-item" target="_blank">
+            <div class="media-left pos-rel">
+                <div class="icon-wrap icon-wrap-sm icon-circle bg-danger">
+                    <i class="ti-agenda"></i>
+                </div>
+            </div>
+            <div class="media-body">
+                <p class="mar-no">Consolidado Histórico</p>
+                <small class="text-muted">Consolidado de notas histórico</small>
+            </div>
+        </a>
         @if(isset($semestre) && $semestre)
             {{--Ficha de Matricula--}}
             <a :href="'/alumno/{{$alumno->getId()}}/matricula/'+semestre"
@@ -82,19 +92,7 @@
                         <small class="text-muted">Detalle de notas del semestre @{{ semestre }}</small>
                     </div>
                 </a>
-                {{--Consolidado Histórico--}}
-                <a :href="'/alumno/{{$alumno->getId()}}/consolidado_notas/'+semestre+'?tipo=historico'"
-                   class="list-group-item" target="_blank">
-                    <div class="media-left pos-rel">
-                        <div class="icon-wrap icon-wrap-sm icon-circle bg-danger">
-                            <i class="ti-agenda"></i>
-                        </div>
-                    </div>
-                    <div class="media-body">
-                        <p class="mar-no">Consolidado Histórico</p>
-                        <small class="text-muted">Consolidado de notas histórico</small>
-                    </div>
-                </a>
+
                 {{--Consolidado Aprobados--}}
                 <a :href="'/alumno/{{$alumno->getId()}}/consolidado_notas/'+semestre+'?tipo=aprobados'"
                    class="list-group-item" target="_blank">

@@ -230,7 +230,7 @@ class AlumnoController extends Controller
     public function rci(Alumno $alumno, Request $request)
     {
         if (user()->esConsultas()) {
-            abort(403);
+        //    abort(403);
         }
         $cursos = DB::connection('sqlsrv')->select('spIT_CAReporteCurricularIntegral ?,?,?', [$alumno->getId(), $alumno->Escuela, $alumno->Curricula]);
         //$semestre = Semestre::findOrFail(config('settings')->semestre);
