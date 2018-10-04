@@ -21,6 +21,8 @@ class ReporteDocenteController extends Controller
 
     public function horario(Trabajador $trabajador, Semestre $semestre)
     {
+        abort(403, 'Los horarios están siendo procesados según acuerdo de asamble universtiaria.');
+
         $cabecera = DB::connection('sqlsrv')->select("spIT_CAReporteHorarioDocenteZetCabecera ?,?", array($trabajador->Trabajador, $semestre->Semestre));
         $horarios = DB::connection('sqlsrv')->select("spIT_CAReporteHorarioDocenteZetNuevo ?,?", array($trabajador->Trabajador, $semestre->Semestre));
 

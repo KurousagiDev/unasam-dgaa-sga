@@ -53,6 +53,7 @@ class HorarioController extends Controller
      */
     public function show(Alumno $alumno, $id, Request $request)
     {
+        abort(403, 'Los horarios están siendo procesados según acuerdo de asamble universtiaria.');
         if (guard() == 'alumno') {
             if ($alumno->escuela->horario()) {
                 if (!$alumno->escuela->horario()->validado) {
