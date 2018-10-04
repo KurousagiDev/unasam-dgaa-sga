@@ -28,7 +28,7 @@ class Horario2Controller extends Controller
 
     public function show(Escuela $escuela, $semestre, Request $request)
     {
-        abort(403, 'Los horarios están siendo procesados según acuerdo de asamble universtiaria.');
+        //abort(403, 'Los horarios están siendo procesados según acuerdo de asamblea universtiaria.');
 
         if (guard() == 'alumno') {
             if ($escuela->horario()) {
@@ -167,7 +167,7 @@ class Horario2Controller extends Controller
         if (!user()->administrador()) {
             abort(403);
         }
-        $semestre =  $this->inicializarSemestre($request);
+        $semestre = $this->inicializarSemestre($request);
         $semestre = Semestre::findOrFail($semestre);
         $escuelas = Escuela::where('activo', 1)->get();
         foreach ($escuelas as $escuela) {
