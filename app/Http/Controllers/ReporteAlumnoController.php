@@ -27,7 +27,7 @@ class ReporteAlumnoController extends Controller
 
         $curriculaAnterior = Rendimiento::select('Curricula')->where('Alumno', $alumno->alumno)
             ->where('TipoAprobado', 'M')
-            ->whereIn('Semestre', ['2016-1', '2015-2', '2015-1', '2014-2'])->firstOrFail();
+            ->whereIn('Semestre', ['2016-1', '2015-2', '2015-1', '2014-2','2010-1'])->firstOrFail();
         $curriculaAnterior = $curriculaAnterior->Curricula;
 
         $curriculaActual = $alumno->Curricula;
