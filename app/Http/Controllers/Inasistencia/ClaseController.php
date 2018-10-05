@@ -130,7 +130,7 @@ class ClaseController extends Controller
                 'delegado' => 'required'
             ]);
             $alumno = Alumno::findOrFail($request->get('delegado'));
-            $password = $request->get('contra');
+            $password = utf8_decode($request->get('contra'));
             if ($password == trim($alumno->password)) {
                 $clase->update(['validado' => 1, 'estado' => 'COMPLETADO', 'validador_id' => user()->getId(), 'validador_type' => get_class(user())]);
                 return response(['message' => 'Asistencia validada correctamente', 200]);
