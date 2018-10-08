@@ -8,338 +8,59 @@
 
 {{--Content--}}
 @section('content')
-    <div class="col-md-12" id="app">
+    <div class="col-md-12" id="app" data-target="#app">
         <div class="tab-base tab-stacked-left">
 
             <!--Nav tabs-->
             <ul class="nav nav-tabs">
-                <li class="active">
-                    <a data-toggle="tab" href="#demo-stk-lft-tab-1" aria-expanded="true">
-                            <span class="icon-wrap icon-wrap-xs icon-circle bg-dark">
-                            <span class="wz-icon icon-txt text-bold">1</span>
-
-													</span> Registrar Boleta</a>
-                </li>
-                <li class="">
-                    <a data-toggle="tab" href="#demo-stk-lft-tab-2" aria-expanded="false"><span
-                                class="icon-wrap icon-wrap-xs icon-circle bg-dark">
-                            <span class="wz-icon icon-txt text-bold">2</span>
-
-													</span> Constancia
-                        de Biblioteca</a>
-                </li>
-                <li class="">
-                    <a data-toggle="tab" href="#demo-stk-lft-tab-3" aria-expanded="false"><span
-                                class="icon-wrap icon-wrap-xs icon-circle bg-dark">
-                            <span class="wz-icon icon-txt text-bold">3</span>
-
-													</span> Resoluciones
-                        (Convalidación, otros)</a>
-                </li>
+                <input type="hidden" id="ruta_boletas_index"
+                       value="{{route('certificados.solicitud.boletas.index', $solicitud)}}">
+                @include('certificados.alumno.solicitudes.edit.tab_header')
             </ul>
 
             <!--Tabs Content-->
             <div class="tab-content">
-                <div id="demo-stk-lft-tab-1" class="tab-pane fade active in">
+                <div id="demo-stk-lft-tab-1" class="tab-pane fade">
                     <h4 class="text-thin">Registre los datos de su(s) boleta(s)</h4>
-
                     <div class="panel" id="panel-boletas">
-
-                        <form method="POST" action="guardarBoleta" @submit.prevent="guardar">
+                        <input type="hidden" id="ruta_boletas_store"
+                               value="{{route('certificados.solicitud.boletas.store', $solicitud)}}">
+                        <form method="POST" @submit.prevent="" id="form_boletas">
                             {!! csrf_field() !!}
-                            <div class="panel-body">
-                                <div class="row">
-                                    <div class="col-md-4">
-                                        <div class="form-group  has-feedback"><label for="demo-msk-resol">Nro. de
-                                                Boleta:</label>
-                                            <input type="text" id="demo-msk-resol" name="numBoleta"
-                                                   class="form-control"
-                                                   placeholder="999999" v-model="boleta.numero" required>
-                                        </div>
-                                    </div>
-                                    <div class="col-md-4">
-                                        <div class="form-group has-feedback"><label>Monto:</label>
-                                            <input type="number" name="monto" id="copias"
-                                                   onchange="handleChange(this);"
-                                                   min='1' maxlength="2" value="1" required="required"
-                                                   class="form-control" v-model="boleta.monto">
-                                        </div>
-                                    </div>
-                                    <div class="col-md-4">
-                                        <div class="form-group has-feedback"><label>Fecha:</label>
-
-                                            <div id="demo-dp-component">
-                                                <div class="input-group date">
-                                                    <input type="date" name="fecha" id="performDateView"
-                                                           class="form-control " v-model="boleta.fecha">
-                                                    <span class="input-group-addon"><i class="fa fa-calendar fa-lg"></i></span>
-                                                </div>
-                                            </div>
-
-                                        </div>
-                                    </div>
-                                    <div class="row">
-                                        <div class="col-md-12">
-
-                                            <table id="example2" class="table table-bordered table-hover">
-                                                <thead>
-                                                <tr>
-                                                    <th>Manejar</th>
-                                                    <th>Boleta</th>
-                                                    <th>Fecha</th>
-                                                    <th>Monto</th>
-                                                </tr>
-                                                </thead>
-                                                <tbody>
-
-                                                <tr v-for="b in boletas">
-                                                    <td>
-                                                        <div class="btn-group btn-group-xs">
-                                                            <button type="button" @click="boletas.$remove(b)"
-                                                               class="btn bg-purple" data-toggle="tooltip"
-                                                               title="Eliminar">
-                                                                <i
-                                                                        class="fa fa-trash"></i>
-                                                            </button>
-                                                        </div>
-                                                    </td>
-                                                    <td>@{{ b.numero }} </td>
-                                                    <td>@{{ b.fecha}}</td>
-                                                    <td>@{{ b.monto}}</td>
-                                                </tr>
-
-                                                </tbody>
-                                            </table>
-
-                                        </div>
-
-                                    </div>
-                                    <hr>
-                                    <div class="row">
-                                        <div class="col-md-12">
-                                            <button class="btn btn-info" type="button" v-on:click="addBoleta">Agregar
-                                            </button>
-                                        </div>
-                                    </div>
-                                    <div class="row">
-                                        <div class="col-md-12">
-                                            {{--}} <p>Le falta pagar S/. @foreach ($monto as $mon) {{$mon->Monto}} @endforeach
-                                                 sol(es)</p>--}}
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="panel-footer text-right">
-
-                                    @if (user()->administrador())
-                                        <a href="/certificados/public/registrarIngreso/1"
-                                           class="btn btn-info" data-toggle="tooltip"
-                                           title="Aceptar Solicitud">
-                                            Aceptar Solicitud
-                                        </a>
-                                    @endif
-                                </div>
-
-                            </div>
+                            @include('certificados.alumno.solicitudes.edit.tab_boletas')
                         </form>
                     </div>
                 </div>
                 <div id="demo-stk-lft-tab-2" class="tab-pane fade">
                     <h4 class="text-thin">Registre el Número de Constancia de no adeudar a la Biblioteca</h4>
-
                     <p class="text-warning">Si es la segunda vez que solicita un certificado, no es necesario que
                         cuente con esta constancia</p>
-
                     <div class="panel">
-
-
-                        <!--Block Styled Form -->
-                        <!--=============== ====================================-->
+                        <input type="hidden" id="ruta_solicitud_update"
+                               value="{{route('certificados.alumno.solicitudes.update', [$alumno, $solicitud])}}">
                         <form method="POST" action="guardarConstancia">
                             {!! csrf_field() !!}
                             <input type="hidden" name="numsolicitud" value="1">
-
-                            <div class="panel-body">
-                                <div class="row">
-                                    <div class="col-md-4">
-                                        <div class="form-group"><label>CONSTANCIA N°</label>
-
-                                        </div>
-                                    </div>
-                                    <div class="col-md-6">
-                                        <input type="text" name="numBiblioteca" class="form-control"
-                                               placeholder="xxx-201x">
-                                        {{--}} @foreach($constancias as $constancia)value="{{$constancia->nroconstbiblio}}"@endforeach>--}}
-                                    </div>
-                                </div>
-
-
-                            </div>
-                            <div class="panel-footer text-right">
-                                <button class="btn btn-info" type="button" v-on:click="guardaBiblioteca">Guardar
-                                </button>
-                                @if (user()->administrador())
-                                    <a href="/certificados/public/registrarIngreso/1"
-                                       class="btn btn-warning" data-toggle="tooltip"
-                                       title="Aceptar Solicitud">
-                                        Aceptar Solicitud
-                                    </a>
-                                @endif
-                            </div>
+                            @include('certificados.alumno.solicitudes.edit.tab_constancia')
                         </form>
                     </div>
                 </div>
-                <div id="demo-stk-lft-tab-3" class="tab-pane fade">
-                    <h4 class="text-thin">Registrar Resoluciones</h4>
-
+                {{--}} <div id="demo-stk-lft-tab-3" class="tab-pane fade">
+                     <h4 class="text-thin">Registrar Resoluciones</h4>
+                     <div class="panel">
+                         <form method="POST" action="guardarResolucion">
+                             {!! csrf_field() !!}
+                             <input type="hidden" name="numsolicitud" value="1">
+                             @include('certificados.alumno.solicitudes.edit.tab_otros_documentos')
+                         </form>
+                     </div>
+                 </div>--}}
+                <div id="demo-stk-lft-tab-4" class="tab-pane fade active in">
+                    <h4 class="text-thin">Resumen de la solicitud</h4>
+                    <input type="hidden" id="ruta_solicitud_index"
+                           value="{{route('certificados.alumno.solicitudes.index', $alumno)}}">
                     <div class="panel">
-
-
-                        <!--Block Styled Form -->
-                        <!--=============== ====================================-->
-                        <form method="POST" action="guardarResolucion">
-                            {!! csrf_field() !!}
-                            <input type="hidden" name="numsolicitud" value="1">
-
-                            <div class="panel-body">
-
-                                <div class="row">
-                                    <div class="col-md-12">
-                                        <div class="col-md-6">
-
-                                            <div class="form-group"><label for="demo-msk-resol">Número de
-                                                    Resolución:</label>
-                                                <input type="text" style="text-transform:uppercase"
-                                                       name="Resoluciones"
-                                                       class="form-control" maxlength="13"
-                                                       placeholder="FAC/XXXXXX">
-                                            </div>
-                                        </div>
-
-                                        <div class="col-md-6">
-
-                                            <div class="form-group"><label>Fecha de Resolución:</label>
-                                                <input type="date" name="fecharesol" class="form-control"
-                                                       min=”1900-10-08″
-                                                ></div>
-                                        </div>
-                                        <div class="form-group">
-                                            <label>Tipo:
-                                            </label>
-
-                                            <div class="pad-ver">
-                                                <label class="form-radio form-icon btn btn-primary form-text active">CONVALIDACION
-                                                    POR CAMBIO
-                                                    CURRICULAR
-                                                    <input type="radio" name="tiporesol" checked="checked"
-                                                           value="CE">
-                                                </label>
-                                                <!--<label class="form-radio form-icon btn btn-primary form-text active">GRADOS
-                                                    Y TITULOS
-                                                    <input type="radio" name="tiporesol" value="GR">
-                                                </label>
-                                                <label class="form-radio form-icon btn btn-primary form-text active">RESERVA
-                                                    <input type="radio" name="tiporesol" value="RE">
-                                                </label>-->
-                                                <label class="form-radio form-icon btn btn-primary form-text active">SUFICIENCIA
-                                                    <input type="radio" name="tiporesol" value="SU">
-                                                </label>
-                                                <label class="form-radio form-icon btn btn-primary form-text active">CONVALIDACIÓN
-                                                    POR TRASLADO
-                                                    INTERNO
-                                                    <input type="radio" name="tiporesol" value="TI">
-                                                </label>
-                                                <label class="form-radio form-icon btn btn-primary form-text active">CONVALIDACIÓN
-                                                    POR TRASLADO
-                                                    EXTERNO
-                                                    <input type="radio" name="tiporesol" value="TX">
-                                                </label>
-                                                <label class="form-radio form-icon btn btn-primary form-text active">
-                                                    AYUDANTÍA DE CÁTEDRA
-                                                    <input type="radio" name="tiporesol" value="CA">
-                                                </label>
-                                                <label class="form-radio form-icon btn btn-primary form-text active">TRABAJADOR
-                                                    EN PLANILLA
-                                                    <input type="radio" name="tiporesol" value="CT">
-                                                </label>
-
-
-                                                <label class="form-radio form-icon btn btn-primary form-text active">OTRO
-                                                    MOTIVO
-                                                    <input type="radio" id="tiporesolOT" name="tiporesol" value="OT"
-                                                           onchange="displayTextBox()">
-
-                                                </label>
-                                                <br>
-                                                <label>Otros: Detalle el motivo de la resolución</label>
-                                                <input type="text" name="razon" id="razon" class="form-control"
-                                                       placeholder="Motivo de la Resolución" disabled>
-
-
-                                            </div>
-                                        </div>
-                                    </div>
-
-
-                                </div>
-
-
-                            </div>
-                            <div class="panel-footer text-right">
-                                <button class="btn btn-info" type="submit">Guardar</button>
-                                @if (user()->administrador())
-                                    <a href="/certificados/public/registrarIngreso/1"
-                                       class="btn btn-warning" data-toggle="tooltip"
-                                       title="Aceptar Solicitud">
-                                        Aceptar Solicitud
-                                    </a>
-                                @endif
-                            </div>
-                        </form>
-                        <div class="panel-body">
-                            <div class="row">
-                                <div class="col-md-12">
-
-                                    <table id="example3" class="table table-bordered table-hover">
-                                        <thead>
-                                        <tr>
-                                            <th>Manejar</th>
-                                            <th>Resolucion</th>
-                                            <th>Tipo</th>
-                                            <th>Fecha</th>
-                                            <th>Razon</th>
-                                        </tr>
-                                        </thead>
-                                        {{--}}    <tbody>
-                                            @foreach($resoluciones as $resolucion)
-                                                <tr>
-                                                    <td>
-                                                        <div class="btn-group btn-group-xs">
-                                                            <form method='post'
-                                                                  action="eliminar/res">
-                                                                {!! csrf_field() !!}
-                                                                <input type="hidden" name="numeroRes"
-                                                                       value="{{$resolucion->nroresolucion  }}">
-                                                                <button type="submit"
-                                                                        class="btn bg-purple" data-toggle="tooltip"
-                                                                        title="Eliminar">
-                                                                    <i
-                                                                            class="fa fa-trash"></i>
-                                                                </button>
-                                                            </form>
-                                                        </div>
-                                                    </td>
-                                                    <td>{{ $resolucion->nroresolucion }} </td>
-                                                    <td>{{ $resolucion->TipoResolucion}}</td>
-                                                    <td>{{ $resolucion->fecharesol}}</td>
-                                                    <td>{{ $resolucion->razonresol}}</td>
-                                                </tr>
-                                            @endforeach
-                                            </tbody>--}}
-                                    </table>
-                                </div>
-                            </div>
-                        </div>
-
+                        @include('certificados.alumno.solicitudes.edit.tab_resumen')
                     </div>
                 </div>
             </div>
@@ -350,106 +71,148 @@
 
 {{--Custom Imports--}}
 @section('css')
-    <link rel="stylesheet" href="{{asset('css/jquery-ui.min.css')}}">
-    <link rel="stylesheet" href="{{asset('css/plugins/cropper.min.css')}}">
-    <link rel="stylesheet" href="{{asset('css/plugins/wizard_components.css')}}">
 @endsection
 @section('js')
-    <script src="{{asset('js/jquery-ui.min.js')}}"></script>
-    <script src="{{asset('js/plugins/wizard_components.js')}}"></script>
-    <script src="{{asset('js/plugins/cropper.min.js')}}"></script>
+    <script src="{{asset('js/plugins/lodash.js')}}"></script>
+
     <script>
         new Vue({
             el: "#app",
             data: {
-                boleta: {monto: '', fecha: '', numero: ''},
-                boletas: []
+                boleta: {
+                    monto: '', fecha: '', numero: ''
+                },
+                solicitud: {
+                    id: 0, semestre: '', cantidad: 0, monto: 0, fecha: '', estado: 0, tipo_id: 0, excepcionalidad_id: 0,
+                    solicitante_id: '', solicitante_type: '', constancia_biblioteca: '', constancia_anterior: '',
+                    boletas: []
+                }
+            },
+            ready: function () {
+                $("#panel_boletas").niftyOverlay();
+                $("#panel_biblioteca").niftyOverlay();
+                this.obtenerSolicitud();
             },
             methods: {
-                addBoleta: function () {
-                    this.boletas.push(this.boleta);
+                obtenerSolicitud: function () {
+                    this.$http.get($("#ruta_boletas_index").val()).then(function (response) {
+                        this.solicitud.id = response.data.solicitud.id;
+                        this.solicitud.semestre = response.data.solicitud.semestre;
+                        this.solicitud.constancia_biblioteca = response.data.solicitud.constancia_biblioteca;
+                        this.solicitud.constancia_anterior = response.data.solicitud.constancia_biblioteca;
+                        this.solicitud.cantidad = response.data.solicitud.cantidad;
+                        this.solicitud.monto = response.data.solicitud.monto;
+                        this.solicitud.fecha = response.data.solicitud.fecha;
+                        this.solicitud.estado = response.data.solicitud.estado;
+                        this.solicitud.tipo_id = response.data.solicitud.tipo_id;
+                        this.solicitud.excepcionalidad_id = response.data.solicitud.excepcionalidad_id;
+                        this.solicitud.solicitante_id = response.data.solicitud.solicitante_id;
+                        this.solicitud.solicitante_type = response.data.solicitud.solicitante_type;
+                        this.solicitud.boletas = response.data.solicitud.boletas;
+                    });
                 },
-                guardaBiblioteca: function () {
-                    swal('Completado', '', 'success');
+                agregarBoleta: function () {
+                    if (!$('#form_boletas')[0].checkValidity()) {
+                        this.notify('warning', 'Cuidado', 'Está intentando ingresar datos incorrectos');
+                        $('<input type="submit">').hide().appendTo('#form_boletas').click().remove();
+                        return;
+                    }
+
+                    let self = this;
+                    swal({
+                            title: "Agregar boleta",
+                            text: "¿Está seguro de que desea agregar esta boleta?",
+                            type: "warning",
+                            showCancelButton: true,
+                            closeOnConfirm: false,
+                            cancelButtonText: 'Cancelar',
+                            confirmButtonText: 'Sí, agregar',
+                            showLoaderOnConfirm: true
+                        }, function () {
+                            $("#panel_boletas").niftyOverlay('show');
+                            self.$http.post($("#ruta_boletas_store").val(), {
+                                boleta: self.boleta
+                            }).then(function (response) {
+                                swal('Completado', 'Boleta agregada', 'success');
+                                self.solicitud.boletas.push(response.data.boleta);
+                                $("#panel_boletas").niftyOverlay('hide');
+                            }).catch(function (response) {
+                                swal('Error', response.data.message, 'error');
+                                $("#panel_boletas").niftyOverlay('hide');
+                            });
+                        }
+                    );
+                },
+                eliminarBoleta: function (boleta) {
+                    this.solicitud.boletas.$remove(boleta);
+                },
+                guardarConstanciaBiblioteca: function () {
+                    let self = this;
+                    swal({
+                            title: "Guardar constancia",
+                            text: "¿Está seguro de que desea guardar esta constancia de no adeudo?",
+                            type: "warning",
+                            showCancelButton: true,
+                            closeOnConfirm: false,
+                            cancelButtonText: 'Cancelar',
+                            confirmButtonText: 'Sí, guardar',
+                            showLoaderOnConfirm: true
+                        }, function () {
+                            $("#panel_biblioteca").niftyOverlay('show');
+                            self.$http.patch($("#ruta_solicitud_update").val(), {
+                                constancia_biblioteca: self.solicitud.constancia_biblioteca
+                            }).then(function (response) {
+                                swal('Completado', 'Constancia guardada', 'success');
+                                self.solicitud.constancia_biblioteca = response.data.solicitud.constancia_biblioteca;
+                                self.solicitud.constancia_anterior = response.data.solicitud.constancia_biblioteca;
+                                $("#panel_biblioteca").niftyOverlay('hide');
+                            }).catch(function (response) {
+                                swal('Error', response.data.message, 'error');
+                                self.solicitud.constancia_biblioteca = self.solicitud.constancia_anterior;
+                                $("#panel_biblioteca").niftyOverlay('hide');
+                            });
+                        }
+                    );
+                },
+                aprobarSolicitud: function () {
+                    let self = this;
+                    swal({
+                            title: "Aprobar solicitud",
+                            text: "¿Está seguro de que desea aprobar esta solicitud de certificado?",
+                            type: "warning",
+                            showCancelButton: true,
+                            closeOnConfirm: false,
+                            cancelButtonText: 'Cancelar',
+                            confirmButtonText: 'Sí, aprobar',
+                            showLoaderOnConfirm: true
+                        }, function () {
+                            $("#panel_biblioteca").niftyOverlay('show');
+                            self.$http.patch($("#ruta_solicitud_update").val(), {
+                                estado: 1
+                            }).then(function (response) {
+                                swal('Completado', 'Solicitud aprobada', 'success');
+                                window.location = $("#ruta_solicitud_index").val();
+                                $("#panel_biblioteca").niftyOverlay('hide');
+                            }).catch(function (response) {
+                                swal('Error', response.data.message, 'error');
+                                $("#panel_biblioteca").niftyOverlay('hide');
+                            });
+                        }
+                    );
+                },
+                formatea_numero: function (n, d) {
+                    return n.toFixed(d);
+                },
+                sumar: function (datos, criterio) {
+                    return _.sumBy(datos, criterio)
+                }
+            },
+            computed: {
+                boleta_monto_restante: function () {
+                    let monto_restante = this.solicitud.monto - this.sumar(this.solicitud.boletas, 'monto');
+                    return monto_restante < 0 ? 0 : monto_restante;
                 }
             }
         })
-    </script>
-    <script>
-        $('solicitud').DataTable({
-            "responsive": true,
-            "stateSave": true,
-            "language": {
-                "url": "//cdn.datatables.net/plug-ins/1.10.9/i18n/Spanish.json",
-            }
-        });
-
-        $('#solicitud_index').addClass('active');
-
-        $(document).ready(function () {
-            // Apply jrac on some image.
-            $('#imagen').cropper({
-                minCropBoxWidth: 240,
-                minCropBoxHeight: 288,
-                crop: function (e) {
-
-                }
-            });
-
-            function readURL(input) {
-
-                if (input.files && input.files[0]) {
-                    var reader = new FileReader();
-
-                    reader.onload = function (e) {
-                        $('#image').attr('src', e.target.result);
-                    };
-
-                    reader.readAsDataURL(input.files[0]);
-                }
-            }
-
-            $("#imgInp").change(function () {
-                readURL(this);
-            });
-
-        });
-
-        $('#demo-main-wz').bootstrapWizard({
-            tabClass: 'wz-steps',
-            nextSelector: '.next',
-            previousSelector: '.previous',
-            onTabClick: function (tab, navigation, index) {
-                return false;
-            },
-            onInit: function () {
-                $('#demo-main-wz').find('.finish').hide().prop('disabled', true);
-            },
-            onTabShow: function (tab, navigation, index) {
-                var $total = navigation.find('li').length;
-                var $current = index + 1;
-                var $percent = ($current / $total) * 100;
-                var wdt = 100 / $total;
-                var lft = wdt * index;
-
-                $('#demo-main-wz').find('.progress-bar').css({
-                    width: wdt + '%',
-                    left: lft + "%",
-                    'position': 'relative',
-                    'transition': 'all .5s'
-                });
-
-
-                // If it's the last tab then hide the last button and show the finish instead
-                if ($current >= $total) {
-                    $('#demo-main-wz').find('.next').hide();
-                    $('#demo-main-wz').find('.finish').show();
-                    $('#demo-main-wz').find('.finish').prop('disabled', false);
-                } else {
-                    $('#demo-main-wz').find('.next').show();
-                    $('#demo-main-wz').find('.finish').hide().prop('disabled', true);
-                }
-            }
-        });
     </script>
 @endsection

@@ -13,7 +13,11 @@ class Solicitud extends Model
     protected $connection = 'sqlsrv';
 
     protected $fillable = [
-        'solicitante_id', 'solicitante_type', 'semestre', 'monto', 'cantidad', 'fecha', 'estado', 'tipo_id', 'excepcionalidad_id'
+        'constancia_biblioteca','solicitante_id', 'solicitante_type', 'semestre', 'monto', 'cantidad', 'fecha', 'estado', 'tipo_id', 'excepcionalidad_id'
+    ];
+
+    protected $casts = [
+        'monto' => 'float'
     ];
 
     public function numeroSolicitud()
@@ -29,8 +33,13 @@ class Solicitud extends Model
         return $this->belongsTo(Tipo::class);
     }
 
-    public function excepcionalidad ()
+    public function excepcionalidad()
     {
         return $this->belongsTo(Excepcionalidad::class);
+    }
+
+    public function boletas()
+    {
+        return $this->hasMany(Boleta::class);
     }
 }
