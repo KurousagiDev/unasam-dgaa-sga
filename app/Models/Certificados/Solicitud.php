@@ -20,6 +20,11 @@ class Solicitud extends Model
         'monto' => 'float'
     ];
 
+    protected $hidden = [
+        'created_at','updated_at','deleted_at'
+    ];
+
+
     public function numeroSolicitud()
     {
         return sprintf('%09d', $this->id);

@@ -25,6 +25,10 @@ class Boleta extends Model
         'monto' => 'float'
     ];
 
+    protected $hidden = [
+        'created_at','updated_at','deleted_at'
+    ];
+
     public function solicitud()
     {
         return $this->belongsTo(Solicitud::class);
