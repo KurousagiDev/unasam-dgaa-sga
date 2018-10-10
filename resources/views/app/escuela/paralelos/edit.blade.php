@@ -47,9 +47,11 @@
                     </td>
                     <td>
                         <button class="btn btn-xs btn-primary btn-labeled fa fa-save"
+                                v-if="!curso.matriculado"
                                 @click="matricular(curso)">
                             Matricular
                         </button>
+                        <div v-else class="label label-success">Matriculado</div>
                     </td>
                 </tr>
                 </tbody>

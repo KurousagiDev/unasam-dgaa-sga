@@ -153,9 +153,17 @@ class MatriculaController extends Controller
         $carga_completa = $this->revisaCapacidadGrupo($alumno, $request, $semestre);
 
         if ($carga_completa == 0 && !$sin_restricciones_capacidad) {
-            if (user()->getId() != 69) {
+            return response([
+                'message' => 'No se puede matricular a este curso, su capacidad esta completa'
+            ], 403);
+        }
+
+        if ($request->has('motivo') && $request->get('motivo') == 'Paralelos') {
+            $paralelos = Rendimiento::where('Alumno', $alumno->getId())->where('Semestre', $semestre)
+                ->where('Observaciones', 'Paralelos')->count();
+            if ($paralelos > 0) {
                 return response([
-                    'message' => 'No se puede matricular a este curso, su capacidad esta completa'
+                    'message' => 'No se puede matricular a más de un paralelo'
                 ], 403);
             }
         }
