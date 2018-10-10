@@ -160,7 +160,7 @@ class MatriculaController extends Controller
 
         if ($request->has('motivo') && $request->get('motivo') == 'Paralelos') {
             $paralelos = Rendimiento::where('Alumno', $alumno->getId())->where('Semestre', $semestre)
-                ->where('Observaciones', 'Paralelos')->count();
+                ->where('Observaciones', 'LIKE', 'Paralelos')->count();
             if ($paralelos > 0) {
                 return response([
                     'message' => 'No se puede matricular a más de un paralelo'
