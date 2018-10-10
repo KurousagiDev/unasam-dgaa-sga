@@ -26,7 +26,7 @@ class MatriculaController extends Controller
 
     public function __construct()
     {
-        $this->middleware('matricula_habilitada', ['only' => ['store', 'edit', 'destroy']]);
+        $this->middleware('matricula_habilitada', ['only' => ['edit', 'destroy']]);
     }
 
     /**
@@ -95,7 +95,9 @@ class MatriculaController extends Controller
             return back();
         }
 
-
+        if (!$request->has('motivo') || $request->get('motivo') != 'Paralelos') {
+            return abort(403);
+        }
         $sin_restricciones_horario = false;
         $sin_restricciones_capacidad = false;
         if (user()->administrador()) {
@@ -173,7 +175,7 @@ class MatriculaController extends Controller
             'UsuarioRegistro' => user()->getId(),
             'Aplazado' => 'NP',
             'EsAplazado' => 0,
-            'Observaciones' => 'Matricula 2018-2',
+            'Observaciones' => $request->get('motivo'),
             'modificable' => 1,
             'adicional' => 0
         ]);

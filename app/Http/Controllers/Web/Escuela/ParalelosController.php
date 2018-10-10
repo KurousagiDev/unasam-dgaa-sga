@@ -75,13 +75,31 @@ class ParalelosController extends Controller
      */
     public function edit(Escuela $escuela, $alumno, Request $request)
     {
+        $semestre = $this->inicializarSemestre($request);
+
         $alumno = Alumno::findOrFail($alumno);
         if ($alumno->Escuela != $escuela->escuela_id) {
             abort(403);
         }
 
+        $cursos = DB::connection('sqlsrv')->select('EXEC sga.kw_escuela_paralelos_edit_listar_materias ?,?', [
+            $alumno->getId(), $semestre
+        ]);
+        $cursos = $this->convierteConsultaAObjeto(collect($cursos));
 
-        return view('app.escuela.paralelos.index', compact('escuela', 'alumnos', 'escuelas'));
+        $cursos->map(function ($curso) use ($semestre) {
+
+            $curso->grupos = collect([]);
+            $curso->grupos = $this->convierteConsultaAObjeto(DB::connection('sqlsrv')->select('EXEC sga.kw_alumno_matricula_create_obtener_grupos ?,?',
+                [$curso->curso->id, $semestre]));
+            if ($curso->grupos->count() == 0) {
+                $curso->llevable = false;
+                $curso->motivos = $curso->motivos . '\n No se aperturó este semestre.';
+            }
+            $curso->motivos = explode('\n', $curso->motivos);
+            return $curso;
+        });
+        return view('app.escuela.paralelos.edit', compact('escuela', 'cursos', 'alumno', 'semestre'));
 
     }
 
