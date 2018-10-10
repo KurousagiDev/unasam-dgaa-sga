@@ -95,7 +95,7 @@ class MatriculaController extends Controller
             return back();
         }
 
-        if (!$request->has('motivo') || $request->get('motivo') != 'Paralelos') {
+        if (!$request->has('motivo')) {
             if (!user()->administrador()) {
                 return abort(403);
             }
