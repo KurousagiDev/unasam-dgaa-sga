@@ -96,7 +96,9 @@ class MatriculaController extends Controller
         }
 
         if (!$request->has('motivo') || $request->get('motivo') != 'Paralelos') {
-            return abort(403);
+            if (!user()->administrador()) {
+                return abort(403);
+            }
         }
         $sin_restricciones_horario = false;
         $sin_restricciones_capacidad = false;
@@ -183,7 +185,7 @@ class MatriculaController extends Controller
             'UsuarioRegistro' => user()->getId(),
             'Aplazado' => 'NP',
             'EsAplazado' => 0,
-            'Observaciones' => $request->get('motivo'),
+            'Observaciones' => $request->has('motivo')?$request->get('motivo'):'----',
             'modificable' => 1,
             'adicional' => 0
         ]);
