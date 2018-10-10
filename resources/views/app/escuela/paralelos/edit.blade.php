@@ -22,6 +22,7 @@
                     <th>Ciclo</th>
                     <th>Créd.</th>
                     <th>Grupos</th>
+                    <th>Justificacion</th>
                     <th></th>
                 </tr>
                 </thead>
@@ -44,6 +45,9 @@
                             </option>
                         </select>
                         <span v-else class="label label-danger">Sin grupos</span>
+                    </td>
+                    <td>
+                        <textfield rows="5" class="form-control" v-model="curso.justificacion"></textfield>
                     </td>
                     <td>
                         <button class="btn btn-xs btn-primary btn-labeled fa fa-save"
@@ -88,7 +92,7 @@
                         curricula: curso.curso.curricula,
                         veces: curso.veces,
                         mostrar: curso.llevable,
-                        motivo: 'Paralelos'
+                        motivo: 'Paralelos - ' + curso.justificacion
                     }).then(function (response) {
                         swal('Completado', 'Agregado', 'success');
                         curso.matriculado = true;

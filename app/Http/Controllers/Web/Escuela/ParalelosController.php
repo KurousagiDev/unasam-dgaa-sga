@@ -88,7 +88,6 @@ class ParalelosController extends Controller
         $cursos = $this->convierteConsultaAObjeto(collect($cursos));
 
         $cursos->map(function ($curso) use ($semestre) {
-
             $curso->grupos = collect([]);
             $curso->grupos = $this->convierteConsultaAObjeto(DB::connection('sqlsrv')->select('EXEC sga.kw_alumno_matricula_create_obtener_grupos ?,?',
                 [$curso->curso->id, $semestre]));
