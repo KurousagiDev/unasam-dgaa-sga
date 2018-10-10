@@ -51,11 +51,12 @@
                     </td>
                     <td>
                         <button class="btn btn-xs btn-primary btn-labeled fa fa-save"
-                                v-if="!curso.matriculado"
+                                v-if="!curso.matriculado && curso.justificacion.length >= 15"
                                 @click="matricular(curso)">
                             Matricular
                         </button>
-                        <div v-else class="label label-success">Matriculado</div>
+                        <div v-if="curso.matriculado" class="label label-success">Matriculado</div>
+                        <div v-if="curso.justificacion.length < 15 && !curso.matriculado" class="label label-danger">Ingrese una justificación</div>
                     </td>
                 </tr>
                 </tbody>
