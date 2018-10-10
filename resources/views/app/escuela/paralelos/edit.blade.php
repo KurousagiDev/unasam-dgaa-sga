@@ -47,7 +47,7 @@
                         <span v-else class="label label-danger">Sin grupos</span>
                     </td>
                     <td>
-                        <textfield rows="5" class="form-control" v-model="curso.justificacion"></textfield>
+                        <textarea rows="5" class="form-control" v-model="curso.justificacion"></textarea>
                     </td>
                     <td>
                         <button class="btn btn-xs btn-primary btn-labeled fa fa-save"
