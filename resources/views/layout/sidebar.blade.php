@@ -92,6 +92,10 @@
                            'icon' => 'ti-file', 'text' => 'Directiva 2018-1', 'is_title' => false])
                         @include('layout.sidebar._sidebar_item', ['id' => 'plan_index3', 'url' => '/manual/reglamento_programacion.pdf',
                        'icon' => 'ti-file', 'text' => 'Reglamento de programación y control', 'is_title' => true])
+                            @include('layout.sidebar._sidebar_item', ['id' => 'plan_index4', 'url' => '/protocolos_seguridad_laboratorios.rar',
+                       'icon' => 'ti-file', 'text' => 'Protocolos de Seguridad de Laboratorios', 'is_title' => true])
+                   @include('layout.sidebar._sidebar_item', ['id' => 'plan_index5', 'url' => 'http://campus.unasam.edu.pe',
+                       'icon' => 'ti-file', 'text' => 'Campus unasam', 'is_title' => true])
                     </ul>
 
                 </div>
