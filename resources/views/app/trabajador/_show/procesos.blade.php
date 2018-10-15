@@ -120,8 +120,8 @@
                 <small class="text-muted">Relación de alumnos matriculados en mis cursos</small>
             </div>
         </a>
-        {{--Actividad semestral
-        <a href="{{route('asistencia.trabajador.reporte.index', $trabajador->Trabajador)}}"
+        {{--Actividad semestral--}}
+        <a href="{{route('asistencia.trabajador.index', $trabajador->Trabajador)}}"
            class="list-group-item" target="_blank">
             <div class="media-left pos-rel">
                 <div class="icon-wrap icon-wrap-sm icon-circle bg-mint">
@@ -130,8 +130,8 @@
             </div>
             <div class="media-body">
                 <p class="mar-no">Registro de asistencia</p>
-                <small class="text-muted">Reportes del registro de asistencia</small>
+                <small class="text-muted"></small>
             </div>
-        </a>--}}
+        </a>
     </div>
 </div>
