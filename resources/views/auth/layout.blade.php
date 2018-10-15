@@ -17,7 +17,7 @@
             <div class="carousel-inner" role="listbox">
                 <a href="/res/protocolos_seguridad_laboratorios.rar" class="item active"
                    style="background-image:url(/images/bg/bg_formatos_laboratorio.png);
-                background-size:cover;background-repeat: no-repeat;background-position: 50% 50%;">
+                background-repeat: no-repeat;background-position: 50% 50%;">
                 </a>
                 <div class="item"
                      style="background-image:url(/images/bg/bg_fondo_comunicado_asistencia.png);
