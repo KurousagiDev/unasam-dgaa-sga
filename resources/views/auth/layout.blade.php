@@ -15,24 +15,27 @@
     <div class="session-wrapper">
         <div class="session-carousel slide" data-ride="carousel" data-interval="3000">
             <div class="carousel-inner" role="listbox">
-                <div class="item active"
+                <a href="/res/protocolos_seguridad_laboratorios.rar" class="item active"
+                   style="background-image:url(/images/bg/bg_formatos_laboratorio.png);
+                background-size:cover;background-repeat: no-repeat;background-position: 50% 50%;">
+                </a>
+                <div class="item"
                      style="background-image:url(/images/bg/bg_fondo_comunicado_asistencia.png);
                        background-size: cover;background-repeat:no-repeat;background-position: 50% 50%;">
                 </div>
-                </div>
-                {{--   <div class="item" style="background-image:url(/images/bg/bg-comunicado-matricula-2018-1.png);background-size:cover;background-repeat: no-repeat;background-position: 50% 50%;">
-                        </div>
-                    <div class="item" style="background-image:url(http://lorempixel.com/1200/800?3);background-size:cover;background-repeat: no-repeat;background-position: 50% 50%;">
-                    </div>--}}
             </div>
+            {{--
+                <div class="item" style="background-image:url(http://lorempixel.com/1200/800?3);background-size:cover;background-repeat: no-repeat;background-position: 50% 50%;">
+                </div>--}}
         </div>
-        <div class="card bg-white no-border">
-            <div class="card-block" style="padding-top: 10px">
-                @yield('form')
-            </div>
-        </div>
-        <div class="push"></div>
     </div>
+    <div class="card bg-white no-border">
+        <div class="card-block" style="padding-top: 10px">
+            @yield('form')
+        </div>
+    </div>
+    <div class="push"></div>
+</div>
 </div>
 <script>
     <?php if (!isset($_SERVER['HTTP_USER_AGENT']) || stripos($_SERVER['HTTP_USER_AGENT'], 'Speed Insights') === false): ?>
