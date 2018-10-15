@@ -1,8 +1,9 @@
 <?php
 
-namespace App\Http\Controllers\Asistencia;
+namespace App\Http\Controllers\Inasistencia;
 
 use App\Trabajador;
+use App\Traits\AsignaVariables;
 use Illuminate\Http\Request;
 use DB;
 use App\Http\Controllers\Controller;
@@ -10,16 +11,14 @@ use App\Http\Controllers\Controller;
 
 class ReporteController extends Controller
 {
+    use AsignaVariables;
+
     public function index(Trabajador $trabajador, Request $request)
     {
+        $semestre = $this->inicializarSemestre($request);
+        $cursos = DB::connection('sqlsrv')->select("exec asistencia.kw_reportes_listar_cursos ?,?", [$trabajador->Trabajador, $semestre]);
+        $cursos = $this->convierteConsultaAObjeto($cursos);
 
-        $cursos = DB::connection('sqlsrv')->select("exec asistencia.trabajador_curso ?", [$trabajador->Trabajador]);
-        $cursos = collect($cursos);
-        $cursos->map(function ($curso) {
-            $curso->Escuela = utf8_encode($curso->Escuela);
-            $curso->Nombre = utf8_encode($curso->Nombre);
-            return $curso;
-        });
         return view('asistencia.docente.reportes.index', ['docente' => $trabajador, 'cursos' => $cursos]);
     }
 

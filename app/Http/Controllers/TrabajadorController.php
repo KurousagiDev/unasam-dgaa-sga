@@ -24,7 +24,7 @@ class TrabajadorController extends Controller
             'q' => 'min:4'
         ]);
 
-        $criterio = $request->has('q') ? $request->get('q') : '';
+        $criterio = $request->has('q') ? utf8_decode($request->get('q')) : '';
         $incluir_todos = $request->has('a') ? $request->get('a') : false;
 
 

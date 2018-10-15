@@ -174,6 +174,10 @@ class AlumnoController extends Controller
             ]);
             $datos['Direccion'] = utf8_decode($datos['Direccion']);
         }
+        if ($request->has('password')) {
+            $datos['password'] = utf8_decode($datos['password']);
+        }
+
 
         $alumno->update($datos);
 

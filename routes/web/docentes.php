@@ -90,6 +90,7 @@ Route::group(['prefix' => 'asistencia', 'middleware' => ['auth:admin,docente']],
     Route::resource('curso.s01', 'Inasistencia\S01Controller');
     Route::resource('curso.s02', 'Inasistencia\S02Controller');
     Route::resource('curso.s03', 'Inasistencia\S03Controller');
+    Route::resource('curso.historial_asistencia', 'Inasistencia\HistorialAsistenciaController');
     Route::resource('trabajador', 'Inasistencia\TrabajadorController');
 
     Route::resource('consolidado', 'Inasistencia\ConsolidadoController');

@@ -94,11 +94,8 @@ class MatriculaController extends Controller
         if (user()->esConsultas()) {
             return back();
         }
-
-        if (!$request->has('motivo')) {
-            if (!user()->administrador()) {
-                return abort(403);
-            }
+        if (!user()->administrador()) {
+            return abort(403);
         }
         $sin_restricciones_horario = false;
         $sin_restricciones_capacidad = false;
