@@ -121,7 +121,7 @@
             </div>
         </a>
         {{--Actividad semestral--}}
-        <a href="{{route('asistencia.trabajador.index', $trabajador->Trabajador)}}"
+        <a href="{{route('asistencia.trabajador.show', $trabajador->Trabajador)}}"
            class="list-group-item" target="_blank">
             <div class="media-left pos-rel">
                 <div class="icon-wrap icon-wrap-sm icon-circle bg-mint">
