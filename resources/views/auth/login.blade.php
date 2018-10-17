@@ -3,7 +3,7 @@
     <form role="form" class="form-layout" action="/login" method="POST">
         {{csrf_field()}}
         <div class="text-center m-a-0">
-            <img src="/images/logo_frase.png" alt="">
+            <img src="/images/logoapp.png" alt="">
             <h4 class="text-uppercase">Bienvenido al <br>Sistema de Gestión Académica <br>UNASAM</h4>
 
             <p>Por favor ingrese a su cuenta</p>
