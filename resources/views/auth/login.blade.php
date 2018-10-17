@@ -29,7 +29,7 @@
         </div>
         <div class="list-group">
             <a class="list-group-item list-item-sm" href="/reportes">Reportes de licenciamiento</a>
-            <a class="list-group-item list-item-sm" href="http://35.196.233.20">
+            <a class="list-group-item list-item-sm" href="http://104.196.164.66">
                 SIGA UNASAM 2016 - Solo para reportes históricos
             </a>
         </div>
