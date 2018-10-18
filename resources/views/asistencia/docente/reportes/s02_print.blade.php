@@ -1,11 +1,11 @@
 @extends('print.layout')
 @section('content')
     <div>
-        <table class="table table-bordered table-condensed" style="font-size: 10px">
+        <table class="table table-bordered" style="font-size: 11px">
             <thead>
             <tr>
                 <th colspan="2" rowspan="3" class="text-center">
-                    <img src="{{ public_path() .'/images/unasam-logo-bw.png'}}" style="height: 60px">
+                    <img src="/images/unasam-logo-bw.png" style="height: 90px">
                 </th>
                 <th class="text-center" colspan="6">FORMATO DE CONTROL DE ASISTENCIA A CLASES</th>
             </tr>
@@ -22,9 +22,9 @@
                 <td class="bg-gray-dark">{{$curso->Semestre}}</td>
                 <th></th>
                 <th>SEMANA LECTIVA N°</th>
-                <td colspan="2">{{$curso->Semestre}}</td>
+                <td colspan="2">{{$clase->numero_semana}}</td>
                 <th>SESION DE CLASE N°</th>
-                <td>{{$clase->cronograma->numero_sesion}}</td>
+                <td>{{$clase->sesion->numero_sesion}}</td>
             </tr>
             <tr>
                 <th>FECHA</th>
@@ -40,13 +40,13 @@
             </tr>
             <tr>
                 <th>AULA</th>
-                <td>E401</td>
+                <td>{{$clase->ambiente}}</td>
                 <th>ESCUELA</th>
                 <td colspan="5">{{$curso->escuela->nombre}}</td>
             </tr>
             <tr>
                 <th>ASISTENTES</th>
-                <td>{{$clase->asistencias->count()}}</td>
+                <td>{{$clase->inasistencias->count()}}</td>
                 <th>TEMA</th>
                 <td colspan="5">{{$clase->tema}}</td>
             </tr>
@@ -58,17 +58,17 @@
             </tr>
             </thead>
             <tbody>
-            @foreach($clase->asistencias as $key=>$asistencia)
+            @foreach($alumnos as $key=>$alumno)
                 <tr>
                     <td class="text-center">{{$key+1}}</td>
                     <td colspan="5" class="text-left"
-                        style="white-space: nowrap">{{utf8_encode($asistencia->datosalumno->NombreCompleto)}}</td>
-                    <td class="text-center">{{$asistencia->alumno}}</td>
-                    <td class="text-center">{{$asistencia->estado==1?'PRESENTE':'AUSENTE'}}</td>
+                        style="white-space: nowrap">{{$alumno->alumno}}</td>
+                    <td class="text-center">{{$alumno->codigo}}</td>
+                    <td class="text-center">{{$alumno->asistio?'AUSENTE':'PRESENTE'}}</td>
                 </tr>
             @endforeach
             </tbody>
-            <tfoot>
+            <tfoot ng-repeat="d in datos">
             <tr>
                 <td colspan="8"></td>
             </tr>
@@ -76,8 +76,8 @@
                 <td rowspan="2" class="text-center" style="vertical-align: middle">CLASE REGULAR</td>
                 <td colspan="2" class="text-center">HORA INICIO</td>
                 <td colspan="3" class="text-center">{{Carbon::parse($clase->fechaini)->format('d/m/Y h:i A')}}</td>
-                <td></td>
-                <td></td>
+                <td class="text-center">VALIDADO</td>
+                <td class="text-center">VALIDADO</td>
             </tr>
             <tr>
                 <td colspan="2" class="text-center">HORA CULMINACION</td>

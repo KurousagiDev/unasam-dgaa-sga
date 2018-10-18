@@ -17,7 +17,6 @@
         </div>
         <div class="panel-body">
             <div class="table-responsive">
-                <div class="table-responsive">
                     <table class="table table-bordered" style="font-size: 11px">
                         <thead>
                         <tr>
@@ -39,7 +38,7 @@
                             <td class="bg-gray-dark">{{$curso->Semestre}}</td>
                             <th></th>
                             <th>SEMANA LECTIVA N°</th>
-                            <td colspan="2">{{$curso->Semestre}}</td>
+                            <td colspan="2">{{$clase->numero_semana}}</td>
                             <th>SESION DE CLASE N°</th>
                             <td>{{$clase->sesion->numero_sesion}}</td>
                         </tr>
@@ -104,7 +103,6 @@
                         </tr>
                         </tfoot>
                     </table>
-                </div>
             </div>
         </div>
     </div>

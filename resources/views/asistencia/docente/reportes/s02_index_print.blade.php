@@ -47,37 +47,41 @@
     </table>
 
     <h4>Programación de clases</h4>
-    <table class="table table-bordered table-condensed" style="font-size: 11px">
-        <thead>
-        <tr>
-            <th class="text-center" width="15%">Semana</th>
-            @foreach($clases->first() as $numero_sesion=>$clase)
-                <th class="text-center">Sesión {{$clase->sesion}}</th>
-            @endforeach
-        </tr>
-        </thead>
-        <tbody>
-        @foreach($clases as $numero_semana=>$semanas)
-            <tr>
-                <td class="text-center">
-                    {{$numero_semana}}
-                </td>
-                @foreach($semanas as $clase)
-                    <td class="text-center">
-                        @if($clase->asistencias->count()>0)
-                            <a href="{{route('asistencia.curso.s02.show', [$curso_programado, $clase->id])}}"
-                               class="btn btn-primary btn-xs" target="_blank">
-                                {{$clase->asistencias->whereLoose('estado','1')->count()}} asistentes
-                            </a>
-                        @else
-                            No registrado
-                        @endif
-                    </td>
+    <div class="row">
+        <div class="col-md-8">
+            <table class="table table-bordered table-condensed" style="font-size: 11px">
+                <thead>
+                <tr>
+                    <th class="text-center" width="15%">Semana</th>
+                    @foreach($clases->first() as $numero_sesion=>$clase)
+                        <th class="text-center">Sesión {{$clase->sesion}}</th>
+                    @endforeach
+                </tr>
+                </thead>
+                <tbody>
+                @foreach($clases as $numero_semana=>$semanas)
+                    <tr>
+                        <td class="text-center">
+                            {{$numero_semana}}
+                        </td>
+                        @foreach($semanas as $clase)
+                            <td class="text-center">
+                                @if($clase->inasistencias->count()>0)
+                                    <a href="{{route('asistencia.curso.s02.show', [$curso_programado, $clase->id])}}"
+                                       class="btn btn-primary btn-xs" target="_blank">
+                                        <i class="psi-address-book-2"></i> Ver reporte
+                                    </a>
+                                @else
+                                    No registrado
+                                @endif
+                            </td>
+                        @endforeach
+                    </tr>
                 @endforeach
-            </tr>
-        @endforeach
-        </tbody>
-    </table>
+                </tbody>
+            </table>
+        </div>
+    </div>
 
 @endsection
 @section('css')

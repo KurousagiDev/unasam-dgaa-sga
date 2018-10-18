@@ -40,7 +40,7 @@ class S02Controller extends Controller
         }
         //   $cronogramas = $curso->sesiones()->with('clases.inasistencias')->get();
         $cronogramas = $trabajador->sesiones()->with('curso_programado')->where('semestre', $curso->Semestre)->with('clases.inasistencias')->get();
-        $cronogramas = $cronogramas->filter(function($cronograma) use ($curso){
+        $cronogramas = $cronogramas->filter(function ($cronograma) use ($curso) {
             $curso_igual = $cronograma->curso_programado->datoscurso->id == $curso->datoscurso->id;
             $sesion_igual = $cronograma->curso_programado->Sesion == $curso->Sesion;
             return $curso_igual && $sesion_igual;
@@ -58,12 +58,12 @@ class S02Controller extends Controller
         $clases = $clases->groupBy('numero_semana');
 
         if ($request->has('pdf')) {
-            return PDF::loadView('asistencia.docente.reportes.s02_index_print', compact('cronogramas', 'curso', 'trabajador', 'clases', 'tipo', 'curso_programado'))
+            return PDF::loadView('asistencia.docente.reportes.s02_index_print', compact('cronogramas', 'curso', 'trabajador', 'clases', 'tipo', 'curso_programado', 'alumnos'))
                 ->stream('Formato S02.pdf');
         }
 
         if ($request->has('asist')) {
-            return view('asistencia.docente.reportes.s02_asis', compact('cronogramas', 'curso', 'trabajador', 'clases', 'tipo', 'curso_programado'));
+            return view('asistencia.docente.reportes.s02_asis', compact('cronogramas', 'curso', 'trabajador', 'clases', 'tipo', 'curso_programado', 'alumnos'));
         }
         return view('asistencia.docente.reportes.s02', compact('cronogramas', 'curso', 'trabajador', 'clases', 'tipo', 'curso_programado'));
     }
