@@ -58,12 +58,12 @@ class S02Controller extends Controller
         $clases = $clases->groupBy('numero_semana');
 
         if ($request->has('pdf')) {
-            return PDF::loadView('asistencia.docente.reportes.s02_index_print', compact('cronogramas', 'curso', 'trabajador', 'clases', 'tipo', 'curso_programado', 'alumnos'))
+            return PDF::loadView('asistencia.docente.reportes.s02_index_print', compact('cronogramas', 'curso', 'trabajador', 'clases', 'tipo', 'curso_programado'))
                 ->stream('Formato S02.pdf');
         }
 
         if ($request->has('asist')) {
-            return view('asistencia.docente.reportes.s02_asis', compact('cronogramas', 'curso', 'trabajador', 'clases', 'tipo', 'curso_programado', 'alumnos'));
+            return view('asistencia.docente.reportes.s02_asis', compact('cronogramas', 'curso', 'trabajador', 'clases', 'tipo', 'curso_programado'));
         }
         return view('asistencia.docente.reportes.s02', compact('cronogramas', 'curso', 'trabajador', 'clases', 'tipo', 'curso_programado'));
     }
@@ -115,7 +115,7 @@ class S02Controller extends Controller
         $alumnos = $this->convierteConsultaAObjeto($alumnos->toArray());
 
         if ($request->has('pdf')) {
-            return PDF::loadView('asistencia.docente.reportes.s02_print', compact('curso', 'trabajador', 'clase', 'tipo', 'curso_programado'))
+            return PDF::loadView('asistencia.docente.reportes.s02_print', compact('curso', 'trabajador', 'clase', 'tipo', 'curso_programado', 'alumnos'))
                 ->stream('Formato S02.pdf');
         }
         return view('asistencia.docente.reportes.s02_show', compact('curso', 'trabajador', 'clase', 'tipo', 'curso_programado', 'alumnos'));
