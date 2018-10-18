@@ -44,9 +44,9 @@ class CursoProgramadoGrupo extends Model
         return $this->belongsTo(Trabajador::class, 'Trabajador', 'Trabajador');
     }
 
-    public function cronogramas()
+    public function sesiones()
     {
-        return $this->hasMany(\App\Models\Asistencia\Cronograma::class, 'CursoProgramadoGrupo');
+        return $this->morphMany(Sesiones::class, 'curso_programado');
     }
 
 
@@ -89,7 +89,14 @@ class CursoProgramadoGrupo extends Model
             $join->on('CursoProgramadoGrupo.Grupo', '=', "Rendimiento.Grupo");
         });
     }
-
+    public function scopeJoinAlumno($query)
+    {
+        return $query->join('Alumno', 'Rendimiento.Alumno', ' = ', 'Alumno.Alumno');
+    }
+    public function scopeFiltrarCursoProgramado($query)
+    {
+        return $query->where('CursoProgramadoGrupo', $this->CursoProgramadoGrupo);
+    }
     /**
      * Join a la tabla cursos
      *

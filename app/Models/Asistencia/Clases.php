@@ -14,21 +14,26 @@ class Clases extends Model
         'numero_semana','fecha_inicio', 'fecha_fin', 'validado','tema','sesion_id','estado','ambiente','validador_id','validador_type'
     ];
 
+    protected $casts = [
+        'validado' => 'boolean'
+    ];
+
     public function alumnos()
     {
         return $this->belongsToMany(\App\Alumno::class, 'asistencia.inasistencias', 'clase_id', 'alumno')
             ->withPivot('estado', 'id');
     }
 
-    public function asistencias()
+    public function inasistencias()
     {
-        return $this->hasMany(Inasistencias::class);
+        return $this->hasMany(Inasistencias::class,'clase_id');
     }
 
-    public function cronograma()
+    public function sesion()
     {
-        return $this->belongsTo(Sesiones::class);
+        return $this->belongsTo(Sesiones::class,'sesion_id');
     }
+
 
 
 }

@@ -27,11 +27,11 @@ class S02Controller extends Controller
             'tipo' => 'required'
         ]);
         $tipo = $request->get('tipo');
-        if ($tipo == 'T') {
+        if ($tipo == 'App\CursoProgramado') {
             $curso = CursoProgramado::findOrFail($curso_programado);
             $trabajador = Trabajador::findOrFail($curso->TrabajadorTeoria);
         }
-        if ($tipo == 'P') {
+        if ($tipo == 'App\CursoProgramadoGrupo') {
             $curso = CursoProgramadoGrupo::findOrFail($curso_programado);
             $trabajador = Trabajador::findOrFail($curso->Trabajador);
         }

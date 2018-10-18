@@ -28,25 +28,26 @@
                             Tipo: {{$curso->es_teoria?'Teoría':'Práctica'}}<br> Seccion: {{$curso->seccion}}
                         </p>
                         <div class="text-center pad-to">
-                            <div class="row">
-                                <div class="btn-group">
-                                    <a href="{{route('asistencia.curso.historial_asistencia.index', [$curso->curso_programado_id, 'tipo' => $curso->curso_programado_type])}}"
-                                       class="btn btn-sm btn-default btn-hover-primary">
-                                        <i class="pli-notepad icon-lg icon-fw"></i>Historial de asistencias</a>
-                                </div>
-                            </div>
+                            <a href="{{route('asistencia.curso.s02.index', [$curso->curso_programado_id, 'tipo' => $curso->curso_programado_type])}}"
+                               class="btn btn-sm btn-default btn-hover-primary">
+                                <i class="pli-consulting icon-lg icon-fw"></i>Formato S02</a>
                         </div>
 
                         {{--
                         <div class="text-center pad-to">
                             <div class="row">
                                 <div class="btn-group">
+                                  <div class="row">
+                                <div class="btn-group">
+                                    <a href="{{route('asistencia.curso.historial_asistencia.index', [$curso->curso_programado_id, 'tipo' => $curso->curso_programado_type])}}"
+                                       class="btn btn-sm btn-default btn-hover-primary">
+                                        <i class="pli-notepad icon-lg icon-fw"></i>Historial de asistencias</a>
+                                </div>
+                            </div>
                                     <a href="{{route('asistencia.curso.s01.index', [$curso->curso_programado_id, 'tipo' => $curso->curso_programado_type])}}"
                                        class="btn btn-sm btn-default btn-hover-primary">
                                         <i class="pli-consulting icon-lg icon-fw"></i>Formato S01</a>
-                                    <a href="{{route('asistencia.curso.s02.index', [$curso->curso_programado_id, 'tipo' => $curso->curso_programado_type])}}"
-                                       class="btn btn-sm btn-default btn-hover-primary">
-                                        <i class="pli-consulting icon-lg icon-fw"></i>Formato S02</a>
+
                                     <a href="{{route('asistencia.curso.s03.index', [$curso->curso_programado_id, 'tipo' => $curso->curso_programado_type])}}"
                                        class="btn btn-sm btn-default btn-hover-primary">
                                         <i class="pli-consulting icon-lg icon-fw"></i>Formato S03</a>

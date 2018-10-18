@@ -30,16 +30,23 @@
                         </div>
                         <div class="panel-body">
 
-                            <h4 style="text-space: 10px">
-                                La matrícula 2018-2 está habilitada.
+                            <h2 class="text-main">CLASES DE REFORZAMIENTO ACADEMICO – 2018-2 <br>
+                            </h2>
 
-                                <br>
+                            <h4 style="text-space: 10px">
+                                SE COMUNICA A TODOS LOS ESTUDIANTES QUE SE ENCUENTRAN EN RIESGO ACADEMICO,
+                                CORRESPONDIENTE AL SEMESTRE 2018-I; APERSONARSE AL SERVICIO DE PSICOLOGIA (Bach. Lourdes Caamaño)
+                                DE LA DIRECCION DE BIENESTAR UNIVERSITARIO - CIUDAD UNIVERSITARIA -
+                                SHANCAYAN PARA REALIZAR SU INSCRIPCIÓN EN LOS CURSOS QUE SE DICTAN POR REFORZAMIENTO ACADÉMICO.
                             </h4>
+                            <p class=text-right>
+                                DBU / USYP
+                            </p>
 
                             <hr>
 
-                            <a href="{{route('alumno.matricula.create', $alumno->id)}}"
-                               class="btn btn-primary btn-block">Ir a la matrícula</a>
+                            <a href="{{route('reforzamiento.horario.show', ['2018-2','2018-2'])}}"
+                               class="btn btn-primary btn-block">Ver los horarios</a>
                         </div>
                     </div>
                     @include('app.alumno._show.cursos', ['alumno' => $alumno])

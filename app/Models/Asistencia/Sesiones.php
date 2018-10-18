@@ -16,10 +16,11 @@ class Sesiones extends Model
     ];
     public function clases()
     {
-        return $this->hasMany(Clases::class);
+        return $this->hasMany(Clases::class, 'sesion_id');
     }
 
-    public function carga()
+
+    public function curso_programado()
     {
         return $this->morphTo();
     }

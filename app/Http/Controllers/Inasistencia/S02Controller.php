@@ -1,8 +1,9 @@
 <?php
 
-namespace App\Http\Controllers\Asistencia;
+namespace App\Http\Controllers\Inasistencia;
 
 use App\Models\Asistencia\Clases;
+use App\Traits\AsignaVariables;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use App\CursoProgramado;
@@ -16,6 +17,8 @@ use App\Http\Controllers\Controller;
 
 class S02Controller extends Controller
 {
+    use AsignaVariables;
+
     /**
      * Display a listing of the resource.
      *
@@ -27,15 +30,21 @@ class S02Controller extends Controller
             'tipo' => 'required'
         ]);
         $tipo = $request->get('tipo');
-        if ($tipo == 'T') {
+        if ($tipo == 'App\CursoProgramado') {
             $curso = CursoProgramado::findOrFail($curso_programado);
             $trabajador = Trabajador::findOrFail($curso->TrabajadorTeoria);
         }
-        if ($tipo == 'P') {
+        if ($tipo == 'App\CursoProgramadoGrupo') {
             $curso = CursoProgramadoGrupo::findOrFail($curso_programado);
             $trabajador = Trabajador::findOrFail($curso->Trabajador);
         }
-        $cronogramas = $curso->cronogramas()->with('clases.asistencias')->get();
+        //   $cronogramas = $curso->sesiones()->with('clases.inasistencias')->get();
+        $cronogramas = $trabajador->sesiones()->with('curso_programado')->where('semestre', $curso->Semestre)->with('clases.inasistencias')->get();
+        $cronogramas = $cronogramas->filter(function($cronograma) use ($curso){
+            $curso_igual = $cronograma->curso_programado->datoscurso->id == $curso->datoscurso->id;
+            $sesion_igual = $cronograma->curso_programado->Sesion == $curso->Sesion;
+            return $curso_igual && $sesion_igual;
+        });
         $clases = collect();
         foreach ($cronogramas as $cronograma) {
             foreach ($cronograma->clases as $clase) {
@@ -45,15 +54,15 @@ class S02Controller extends Controller
                 $clases->push($clase);
             }
         }
-
-        $clases = $clases->sortBy('orden');
+        $clases = $clases->sortBy('numero_semana');
         $clases = $clases->groupBy('numero_semana');
+
         if ($request->has('pdf')) {
             return PDF::loadView('asistencia.docente.reportes.s02_index_print', compact('cronogramas', 'curso', 'trabajador', 'clases', 'tipo', 'curso_programado'))
                 ->stream('Formato S02.pdf');
         }
 
-        if($request->has('asist')){
+        if ($request->has('asist')) {
             return view('asistencia.docente.reportes.s02_asis', compact('cronogramas', 'curso', 'trabajador', 'clases', 'tipo', 'curso_programado'));
         }
         return view('asistencia.docente.reportes.s02', compact('cronogramas', 'curso', 'trabajador', 'clases', 'tipo', 'curso_programado'));
@@ -91,20 +100,25 @@ class S02Controller extends Controller
         $clase = Clases::findOrFail($clase);
         $tipo = $clase->TipoHora;
 
-        if ($tipo == 'T') {
-            $curso = CursoProgramado::findOrFail($clase->cronograma->CursoProgramado);
-            $trabajador = Trabajador::findOrFail($curso->TrabajadorTeoria);
-        }
-        if ($tipo == 'P') {
-            $curso = CursoProgramadoGrupo::findOrFail($clase->cronograma->CursoProgramadoGrupo);
-            $trabajador = Trabajador::findOrFail($curso->Trabajador);
-        }
-        $clase->load('asistencias.datosalumno');
+        $curso = $clase->sesion->curso_programado;
+        $clase->load('inasistencias');
+        $trabajador = $curso->trabajador;
+
+        $alumnos = $curso->joinRendimientos()->joinAlumno()->filtrarCursoProgramado()
+            ->select('Rendimiento.Alumno as codigo', 'Alumno.NombreCompleto as alumno')
+            ->where('TipoAprobado', 'M')->orderBy('Alumno.NombreCompleto', 'desc')->get();
+
+        $alumnos->map(function ($alumno) use ($clase) {
+            $alumno->asistio = $clase->inasistencias->where('alumno_id', $alumno->codigo)->first() ? true : false;
+            return $alumno;
+        });
+        $alumnos = $this->convierteConsultaAObjeto($alumnos->toArray());
+
         if ($request->has('pdf')) {
             return PDF::loadView('asistencia.docente.reportes.s02_print', compact('curso', 'trabajador', 'clase', 'tipo', 'curso_programado'))
                 ->stream('Formato S02.pdf');
         }
-        return view('asistencia.docente.reportes.s02_show', compact('curso', 'trabajador', 'clase', 'tipo', 'curso_programado'));
+        return view('asistencia.docente.reportes.s02_show', compact('curso', 'trabajador', 'clase', 'tipo', 'curso_programado', 'alumnos'));
     }
 
     /**

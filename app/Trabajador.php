@@ -2,6 +2,7 @@
 
 namespace App;
 
+use App\Models\Asistencia\Sesiones;
 use App\Models\Sga\Departamento\NotificacionIncumplimiento;
 use App\Models\Trabajador\HorarioProhibido;
 use Carbon\Carbon;
@@ -103,6 +104,17 @@ class Trabajador extends Authenticatable
     {
         return $this->belongsTo(DepartamentoAcademico::class, 'DepartamentoAcademico');
     }
+
+    /**
+     * Retorna las sesiones del trabajador
+     *
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo
+     */
+    public function sesiones()
+    {
+        return $this->hasMany(Sesiones::class);
+    }
+
 
     /**
      * Retorna si el modelo es un administrador

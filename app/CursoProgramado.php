@@ -2,6 +2,7 @@
 
 namespace App;
 
+use App\Models\Asistencia\Sesiones;
 use Illuminate\Database\Eloquent\Model;
 
 class CursoProgramado extends Model
@@ -73,9 +74,14 @@ class CursoProgramado extends Model
         return $this->belongsTo(Trabajador::class, 'TrabajadorTeoria', 'Trabajador');
     }
 
+    public function trabajador()
+    {
+        return $this->belongsTo(Trabajador::class, 'TrabajadorTeoria', 'Trabajador');
+    }
+
     public function checkIfFormulaCorrecta()
     {
-        $result = RevisionFormula::where('curso_programado_id', $this->CursoProgramado)->orderBy('id','Desc')->first();
+        $result = RevisionFormula::where('curso_programado_id', $this->CursoProgramado)->orderBy('id', 'Desc')->first();
         if (!$result) {
             return false;
         }
@@ -84,16 +90,16 @@ class CursoProgramado extends Model
 
     public function checkIfFormulaRevisada()
     {
-        $result = RevisionFormula::where('curso_programado_id', $this->CursoProgramado)->orderBy('id','Desc')->first();
+        $result = RevisionFormula::where('curso_programado_id', $this->CursoProgramado)->orderBy('id', 'Desc')->first();
         if (!$result) {
             return false;
         }
         return $result->revisado;
     }
 
-    public function cronogramas()
+    public function sesiones()
     {
-        return $this->hasMany(\App\Models\Asistencia\Cronograma::class, 'CursoProgramado');
+        return $this->morphMany(Sesiones::class, 'curso_programado');
     }
 
     public function scopeProgramados($query, $semestre = null)
@@ -154,7 +160,14 @@ class CursoProgramado extends Model
             $join->on('CursoProgramado.Seccion', '=', "Rendimiento.Seccion");
         });
     }
-
+    public function scopeJoinAlumno($query)
+    {
+        return $query->join('Alumno', 'Rendimiento.Alumno', ' = ', 'Alumno.Alumno');
+    }
+    public function scopeFiltrarCursoProgramado($query)
+    {
+        return $query->where('CursoProgramado', $this->CursoProgramado);
+    }
     /**
      * Join a la tabla cursos
      *
