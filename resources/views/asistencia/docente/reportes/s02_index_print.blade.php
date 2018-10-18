@@ -64,7 +64,7 @@
                 </td>
                 @foreach($semanas as $clase)
                     <td class="text-center">
-                        @if($clase->asistencias->count()>0)
+                        @if($clase->validado)
                             <a href="{{route('asistencia.curso.s02.show', [$curso_programado, $clase->id])}}"
                                class="btn btn-primary btn-xs" target="_blank">
                                 {{$clase->inasistencias->whereLoose('estado','1')->count()}} inasistentes
