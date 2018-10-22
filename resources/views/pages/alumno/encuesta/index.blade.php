@@ -21,7 +21,7 @@
                 <div class="col-md-12">
                     <p class="text-bold">
                         Se les hace de conocimiento a todos los estudiantes que la aplicación de Encuesta Académica del
-                        Desempeño Docente se realiza en la décimocuarta semana de desarrollo de clases.{{-- en forma
+                        Desempeño Docente se realiza en la sétima semana de desarrollo de clases.{{-- en forma
                         OBLIGATORIA, según la directiva correspondiente aquellos estudiantes que no realicen dicha
                         encuesta académica serán IMPEDIDOS DE RENDIR LOS EXÁMENES PARCIALES--}}
                     </p>
