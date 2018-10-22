@@ -30,11 +30,11 @@
                     <table class="table table-bordered">
                         <tbody>
                         <tr>
-                            <th width="3%">1</th>
-                            <th width="3%">2</th>
-                            <th width="3%">3</th>
-                            <th width="3%">4</th>
-                            <th width="3%">5</th>
+                            <td>1. Nunca</td>
+                            <td>2. Muy pocas veces</td>
+                            <td>3. A veces</td>
+                            <td>4. Frecuentemente</td>
+                            <td>5. Siempre</td>
                         </tr>
                         </tbody>
                     </table>
