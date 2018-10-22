@@ -100,23 +100,23 @@
                         <li class="list-divider"></li>
                         <li class="list-header">Manuales</li>
 
-                        @if(guard()=='alumno')
+                        @if(guard()=='alumno' || user()->administrador())
                             @include('layout.sidebar._sidebar_item', [
                                 'id' => 'plan_index6','url' => '/res/mv3_sistema_informacion_matricula.pdf',
-                                'icon' => 'ti-file', 'text' => 'Sistema docente', 'is_title' => true
+                                'icon' => 'ti-file', 'text' => 'Sistema de matrícula', 'is_title' => true
                             ])
                             @include('layout.sidebar._sidebar_item', [
                                 'id' => 'plan_index7', 'url' => '/res/mv5_sistema_virtual_aprendizaje.pdf',
                                 'icon' => 'ti-file', 'text' => 'Sistema virtual de aprendizaje', 'is_title' => true
                             ])
-                        @elseif(guard()=='docente')
+                        @elseif(guard()=='docente' || user()->administrador())
                             @include('layout.sidebar._sidebar_item', [
                                 'id' => 'plan_index8', 'url' => '/res/mv2_sistema_informacion_docente.pdf',
-                                'icon' => 'ti-file', 'text' => 'Sistema de registro académico', 'is_title' => true
+                                'icon' => 'ti-file', 'text' => 'Sistema docente', 'is_title' => true
                             ])
                             @include('layout.sidebar._sidebar_item', [
                                 'id' => 'plan_index9', 'url' => '/res/mv4_sistema_informacion_registro_academico.pdf',
-                                'icon' => 'ti-file', 'text' => 'Sistema virtual de aprendizaje', 'is_title' => true
+                                'icon' => 'ti-file', 'text' => 'Sistema de registro académico', 'is_title' => true
                             ])
                             @include('layout.sidebar._sidebar_item', [
                                 'id' => 'plan_index7', 'url' => '/res/mv5_sistema_virtual_aprendizaje.pdf',
