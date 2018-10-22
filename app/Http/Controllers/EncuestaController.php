@@ -66,7 +66,7 @@ class EncuestaController extends Controller
          */
         }
         $this->validate($request, [
-            'preguntas.*.respuesta' => 'required|min:1|max:4|numeric'
+            'preguntas.*.respuesta' => 'required|min:1|max:5|numeric'
         ]);
 
         $respuestas = $request->get('preguntas');

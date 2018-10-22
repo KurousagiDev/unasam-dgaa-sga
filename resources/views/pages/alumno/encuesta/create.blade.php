@@ -30,10 +30,11 @@
                     <table class="table table-bordered">
                         <tbody>
                         <tr>
-                            <td>1. Muy pocas veces</td>
-                            <td>2. Pocas veces</td>
-                            <td>3. Casi siempre</td>
-                            <td>4. Siempre</td>
+                            <th width="3%">1</th>
+                            <th width="3%">2</th>
+                            <th width="3%">3</th>
+                            <th width="3%">4</th>
+                            <th width="3%">5</th>
                         </tr>
                         </tbody>
                     </table>
@@ -89,6 +90,12 @@
                                 <td style="padding: 2px">
                                     <label class="mar-no form-radio form-icon form-no-label btn btn-default btn-hover-success">
                                         <input type="radio" :name="'pregunta' + pregunta.pregunta" value="4"
+                                               v-model="pregunta.respuesta">
+                                    </label>
+                                </td>
+                                <td style="padding: 2px">
+                                    <label class="mar-no form-radio form-icon form-no-label btn btn-default btn-hover-mint">
+                                        <input type="radio" :name="'pregunta' + pregunta.pregunta" value="5"
                                                v-model="pregunta.respuesta">
                                     </label>
                                 </td>
