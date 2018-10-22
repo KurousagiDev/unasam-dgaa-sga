@@ -54,13 +54,14 @@
                                 <th rowspan="2">
                                     Indicador de desempeño docente
                                 </th>
-                                <th colspan="4" class="text-center">Valoración</th>
+                                <th colspan="5" class="text-center">Valoración</th>
                             </tr>
                             <tr class="bg-gray">
                                 <th width="3%" class="text-center">1</th>
                                 <th width="3%" class="text-center">2</th>
                                 <th width="3%" class="text-center">3</th>
                                 <th width="3%" class="text-center">4</th>
+                                <th width="3%" class="text-center">5</th>
                             </tr>
                             </thead>
                             <tbody>
