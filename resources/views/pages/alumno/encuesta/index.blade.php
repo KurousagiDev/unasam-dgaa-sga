@@ -57,7 +57,7 @@
                                 <td>
                                     @unless ($curso->Encuesta)
                                         <a class="btn btn-xs btn-mint btn-labeled fa fa-external-link"
-                                           href="{{route('alumno.mostrarencuesta.create', [$alumno, 'curso' => $curso])}}">
+                                           href="{{route('alumno.encuesta.create', [$alumno, 'curso' => $curso])}}">
                                             Ir a la encuesta
                                         </a>
                                     @endunless

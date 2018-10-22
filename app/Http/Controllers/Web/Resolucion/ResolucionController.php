@@ -43,11 +43,15 @@ class ResolucionController extends Controller
         $datos = $request->get('resolucion');
         $datos['alumnos'] = json_encode($datos['alumno']);
         $datos['semestre'] = config('settings.semestre');
-
             if ($datos['motivo'] == 'reincorporacion') {
+                return abort(403, 'El proceso de registro de resoluciones ha terminado');
+
                 Alumno::whereIn('alumno', $datos['alumno'])->update(['Activo' => true, 'Observaciones' => 'Reincorporación ' . $datos['semestre']]);
+
             }
             if ($datos['motivo'] == 'reserva') {
+                return abort(403, 'El proceso de registro de resoluciones ha terminado');
+
                 Alumno::whereIn('alumno', $datos['alumno'])->update(['Activo' => false, 'Observaciones' => 'Reserva ' . $datos['semestre']]);
                 $rendimientos = Rendimiento::whereIn('alumno', $datos['alumno'])->where('TipoAprobado','M')->where('Semestre', $datos['semestre'])->get();
                 $rendimientos->each(function ($rendimiento) {
@@ -62,6 +66,8 @@ class ResolucionController extends Controller
 
             }
             if ($datos['motivo'] == 'retiro') {
+                return abort(403, 'El proceso de registro de resoluciones ha terminado');
+
                 Alumno::whereIn('alumno', $datos['alumno'])->update(['Activo' => false, 'Observaciones' => 'Retiro ' . $datos['semestre']]);
                 $rendimientos = Rendimiento::whereIn('alumno', $datos['alumno'])->where('TipoAprobado','M')->where('Semestre', $datos['semestre'])->get();
 

@@ -4,13 +4,7 @@
 {{--Cabecera--}}
 @section('title')
     <h1 class="page-header text-overflow">Encuesta estudiantil {{$rendimiento->Semestre}}</h1>
-@endsection
-@section('breadcrumb')
-    <li><a href="{{url('/')}}">Inicio</a></li>
-    <li><a href="{{route('alumno.encuesta.index', $alumno)}}">Encuesta {{$rendimiento->Semestre}}</a></li>
-    <li>
-        <a href="{{route('alumno.encuesta.create', [$alumno, 'curso' => $rendimiento])}}">{{$rendimiento->curso->Nombre}}</a>
-    </li>
+    <p class="text-light">{{$alumno->NombreCompleto}}</p>
 @endsection
 
 {{--Content--}}
@@ -36,11 +30,10 @@
                     <table class="table table-bordered">
                         <tbody>
                         <tr>
-                            <td>1. Nunca</td>
-                            <td>2. Muy pocas veces</td>
-                            <td>3. A veces</td>
-                            <td>4. Frecuentemente</td>
-                            <td>5. Siempre</td>
+                            <td>1. Muy pocas veces</td>
+                            <td>2. Pocas veces</td>
+                            <td>3. Casi siempre</td>
+                            <td>4. Siempre</td>
                         </tr>
                         </tbody>
                     </table>
@@ -53,31 +46,30 @@
                       method="POST"
                       v-ajax complete="Encuesta guardada">
                     <div class="col-md-12">
-                        <table class="table table-striped table-hover table-bordered" style="border: solid 2px">
+                        <table class="table table-bordered table-hover" style="border: solid 2px">
                             <thead>
-                            <tr>
-                                <th rowspan="2" width="4%" style="vertical-align: middle;line-height: 24px">N°</th>
-                                <th rowspan="2" style="vertical-align: middle;line-height: 24px">Indicador de desempeño
-                                    docente
+                            <tr class="bg-gray">
+                                <th rowspan="2" width="4%">N°</th>
+                                <th rowspan="2">
+                                    Indicador de desempeño docente
                                 </th>
-                                <th colspan="5" style="line-height: 12px">Valoración</th>
+                                <th colspan="4" class="text-center">Valoración</th>
                             </tr>
-                            <tr>
-                                <th width="3%">1</th>
-                                <th width="3%">2</th>
-                                <th width="3%">3</th>
-                                <th width="3%">4</th>
-                                <th width="3%">5</th>
+                            <tr class="bg-gray">
+                                <th width="3%" class="text-center">1</th>
+                                <th width="3%" class="text-center">2</th>
+                                <th width="3%" class="text-center">3</th>
+                                <th width="3%" class="text-center">4</th>
                             </tr>
                             </thead>
                             <tbody>
                             <tr v-for="(index, pregunta) in preguntas">
                                 <td style="text-align: center; vertical-align: middle;padding: 1px">@{{index+1}}</td>
-                                <td style="vertical-align: middle;padding: 1px">
-                                    <strong>@{{pregunta.descripcion}}</strong>
+                                <td style="vertical-align: middle">
+                                    <span class="text-semibold">@{{pregunta.descripcion}}</span>
                                 </td>
                                 <td style="padding: 2px">
-                                    <label class="mar-no form-radio form-icon form-no-label btn btn-default btn-hover-info">
+                                    <label class="mar-no form-radio form-icon form-no-label btn btn-default btn-hover-primary">
                                         <input type="radio" :name="'pregunta' + pregunta.pregunta" value="1"
                                                v-model="pregunta.respuesta">
                                     </label>
@@ -89,20 +81,14 @@
                                     </label>
                                 </td>
                                 <td style="padding: 2px">
-                                    <label class="mar-no form-radio form-icon form-no-label btn btn-default btn-hover-primary">
+                                    <label class="mar-no form-radio form-icon form-no-label btn btn-default btn-hover-mint">
                                         <input type="radio" :name="'pregunta' + pregunta.pregunta" value="3"
                                                v-model="pregunta.respuesta">
                                     </label>
                                 </td>
                                 <td style="padding: 2px">
-                                    <label class="mar-no form-radio form-icon form-no-label btn btn-default btn-hover-primary">
+                                    <label class="mar-no form-radio form-icon form-no-label btn btn-default btn-hover-success">
                                         <input type="radio" :name="'pregunta' + pregunta.pregunta" value="4"
-                                               v-model="pregunta.respuesta">
-                                    </label>
-                                </td>
-                                <td style="padding: 2px">
-                                    <label class="mar-no form-radio form-icon form-no-label btn btn-default btn-hover-mint">
-                                        <input type="radio" :name="'pregunta' + pregunta.pregunta" value="5"
                                                v-model="pregunta.respuesta">
                                     </label>
                                 </td>
