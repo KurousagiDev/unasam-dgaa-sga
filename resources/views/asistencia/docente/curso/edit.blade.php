@@ -110,7 +110,7 @@
                 <hr>
                 <div class="row">
                     <div class="col-md-12 text-center">
-                        <table  class="table table-condensed table-bordered" style="font-size: 11px">
+                        <table class="table table-condensed table-bordered" style="font-size: 11px">
                             <thead>
                             <tr>
                                 <th class="text-center">CONDICIÓN</th>
@@ -122,12 +122,12 @@
                             <tr>
                                 <td>Inasistentes</td>
                                 <td>@{{ inasistentes }}</td>
-                                <td> @{{ (inasistentes/(asistentes+inasistentes))*100 }}</td>
+                                <td> @{{ formateDecimales((inasistentes/(asistentes+inasistentes))*100) }}</td>
                             </tr>
                             <tr>
                                 <td>Asistentes</td>
                                 <td> @{{ asistentes }}</td>
-                                <td>@{{ (asistentes/(asistentes+inasistentes))*100 }}</td>
+                                <td>@{{ formateDecimales((asistentes/(asistentes+inasistentes))*100) }}</td>
                             </tr>
                             <td>TOTAL</td>
                             <td>@{{inasistentes+asistentes}}</td>
@@ -158,7 +158,8 @@
                     <div class="modal-footer">
                         <div class="row">
                             <div class="col-md-12 text-center">
-                                <button type="submit" class="btn btn-bordered-primary btn-rounded btn-hover-primary" @click="validado">
+                                <button type="submit" class="btn btn-bordered-primary btn-rounded btn-hover-primary"
+                                        @click="validado">
                                     Validar
                                 </button>
                             </div>
@@ -167,7 +168,7 @@
                     <div class="modal-footer">
                         <div class="row">
                             <div class="col-md-12 text-center">
-                                <table  class="table table-condensed table-bordered" style="font-size: 11px">
+                                <table class="table table-condensed table-bordered" style="font-size: 11px">
                                     <thead>
                                     <tr>
                                         <th class="text-center">CONDICIÓN</th>
@@ -179,12 +180,12 @@
                                     <tr>
                                         <td>Inasistentes</td>
                                         <td>@{{ inasistentes }}</td>
-                                        <td> @{{ (inasistentes/(asistentes+inasistentes))*100 }}</td>
+                                        <td> @{{ formateDecimales((inasistentes/(asistentes+inasistentes))*100) }}</td>
                                     </tr>
                                     <tr>
                                         <td>Asistentes</td>
                                         <td> @{{ asistentes }}</td>
-                                        <td>@{{ (asistentes/(asistentes+inasistentes))*100 }}</td>
+                                        <td>@{{ formateDecimales((asistentes/(asistentes+inasistentes))*100) }}</td>
                                     </tr>
                                     <td>TOTAL</td>
                                     <td>@{{inasistentes+asistentes}}</td>
@@ -283,20 +284,35 @@
         }
 
         @-ms-keyframes cssload-load {
-            0% {
-                left: 0;
-                height: 18px;
-                width: 9px;
-            }
-            50% {
-                height: 5px;
-                width: 24px;
-            }
-            100% {
-                left: 141px;
-                height: 18px;
-                width: 9px;
-            }
+
+        0
+        %
+        {
+            left: 0
+        ;
+            height: 18px
+        ;
+            width: 9px
+        ;
+        }
+        50
+        %
+        {
+            height: 5px
+        ;
+            width: 24px
+        ;
+        }
+        100
+        %
+        {
+            left: 141px
+        ;
+            height: 18px
+        ;
+            width: 9px
+        ;
+        }
         }
 
         @-webkit-keyframes cssload-load {
@@ -370,9 +386,9 @@
                 listarAlumnos: function () {
                     var ruta = $("#ruta_datos").val();
                     $("#panel").niftyOverlay('show');
-                    this.$http.get(ruta,{
-                        'curso_programado_id':'{{$curso_programado_id}}','tipo':'{{$tipo}}',
-                        'curso_programado_type':'{{$curso_programado_type}}'
+                    this.$http.get(ruta, {
+                        'curso_programado_id': '{{$curso_programado_id}}', 'tipo': '{{$tipo}}',
+                        'curso_programado_type': '{{$curso_programado_type}}'
                     }).then(function (response) {
                         this.alumnos = response.data.alumnos;
                         this.clase.tema = response.data.clase.tema;
@@ -392,8 +408,8 @@
                 registrarInasistencia: function (a) {
                     a.cargando = true;
                     this.$http.post('/asistencia/asistencia/', {
-                        alumno_id:a.alumno.codigo,
-                        clase_id:a.clase_id
+                        alumno_id: a.alumno.codigo,
+                        clase_id: a.clase_id
                     }).then(function (data) {
                         a.inasistencia_id = data.data.id;
                         a.cargando = false;
@@ -403,7 +419,7 @@
                 },
                 eliminarInasistencia: function (a) {
                     a.cargando = true;
-                    this.$http.delete('/asistencia/asistencia/'+ a.inasistencia_id ).then(function (data) {
+                    this.$http.delete('/asistencia/asistencia/' + a.inasistencia_id).then(function (data) {
                         a.inasistencia_id = null;
                         a.cargando = false;
                     }).catch(function (data) {
@@ -414,31 +430,35 @@
                     $("#modal_1").modal('show');
                 },
                 validado(){
-                    this.$http.patch('/asistencia/trabajador/{{$docente->Trabajador}}/clase/{{$clase_id}}',{
-                        'validado':1,
+                    this.$http.patch('/asistencia/trabajador/{{$docente->Trabajador}}/clase/{{$clase_id}}', {
+                        'validado': 1,
                         'contra': this.contra,
                         'delegado': this.delegado.codigo
                     }).then(function (data) {
-                        swal('Completado',data.data.message,'success');
+                        swal('Completado', data.data.message, 'success');
                     }).catch(function (data) {
-                        swal('Error',data.data.message,'error');
+                        swal('Error', data.data.message, 'error');
                     });
                     $("#modal_1").modal('hide');
+                },
+                formateDecimales: function (numero) {
+                    numero = parseFloat(numero);
+                    return numero.toFixed(2);
                 }
             },
-            computed:{
-                inasistentes:function () {
-                    let asistentes=0;
-                    for(var i in this.alumnos){
-                        if(this.alumnos[i].inasistencia_id){
+            computed: {
+                inasistentes: function () {
+                    let asistentes = 0;
+                    for (var i in this.alumnos) {
+                        if (this.alumnos[i].inasistencia_id) {
                             asistentes++;
                         }
                     }
                     return asistentes;
                 },
-                asistentes:function () {
+                asistentes: function () {
                     return _.countBy(this.alumnos, function (alumno) {
-                        return alumno.inasistencia_id==0 || alumno.inasistencia_id==null ;
+                        return alumno.inasistencia_id == 0 || alumno.inasistencia_id == null;
                     }).true;
                 }
             }
