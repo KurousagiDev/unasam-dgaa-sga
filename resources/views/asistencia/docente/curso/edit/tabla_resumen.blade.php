@@ -1,4 +1,4 @@
-<table class="table table-condensed table-bordered" style="font-size: 13px; font-color: #888">
+<table class="table table-condensed table-bordered" style="font-size: 12px; font-color: #444">
     <thead>
     <tr class="bg-gray-dark">
         <th class="text-center">CONDICIÓN</th>
@@ -9,12 +9,14 @@
     <tbody>
     <tr>
         <td class="text-bold">Inasistentes</td>
-        <td>@{{ inasistentes }}</td>
+        <td>
+            <span class="label label-danger">@{{ inasistentes }}</span>
+        </td>
         <td> @{{ formateDecimales((inasistentes/(asistentes+inasistentes))*100) }}</td>
     </tr>
     <tr>
         <td class="text-bold">Asistentes</td>
-        <td> @{{ asistentes }}</td>
+        <td><span class="label label-success">@{{ asistentes }}</span></td>
         <td>@{{ formateDecimales((asistentes/(asistentes+inasistentes))*100) }}</td>
     </tr>
     <td class="text-bold">TOTAL</td>
