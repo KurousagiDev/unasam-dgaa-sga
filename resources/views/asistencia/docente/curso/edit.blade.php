@@ -107,6 +107,35 @@
                     </div>
 
                 </div>
+                <hr>
+                <div class="row">
+                    <div class="col-md-12 text-center">
+                        <table  class="table table-condensed table-bordered" style="font-size: 11px">
+                            <thead>
+                            <tr>
+                                <th class="text-center">CONDICIÓN</th>
+                                <th class="text-center">CANTIDAD</th>
+                                <th class="text-center">%</th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            <tr>
+                                <td>Inasistentes</td>
+                                <td>@{{ inasistentes }}</td>
+                                <td> @{{ (inasistentes/(asistentes+inasistentes))*100 }}</td>
+                            </tr>
+                            <tr>
+                                <td>Asistentes</td>
+                                <td> @{{ asistentes }}</td>
+                                <td>@{{ (asistentes/(asistentes+inasistentes))*100 }}</td>
+                            </tr>
+                            <td>TOTAL</td>
+                            <td>@{{inasistentes+asistentes}}</td>
+                            <td></td>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
             </div>
         </div>
         <div class="modal fade" id="modal_1" role="dialog" tabindex="-1">
@@ -129,10 +158,39 @@
                     <div class="modal-footer">
                         <div class="row">
                             <div class="col-md-12 text-center">
-                                <button type="submit" class="btn btn-bordered-primary btn-rounded btn-hover-primary"
-                                        @click="validado">
+                                <button type="submit" class="btn btn-bordered-primary btn-rounded btn-hover-primary" @click="validado">
                                     Validar
                                 </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <div class="row">
+                            <div class="col-md-12 text-center">
+                                <table  class="table table-condensed table-bordered" style="font-size: 11px">
+                                    <thead>
+                                    <tr>
+                                        <th class="text-center">CONDICIÓN</th>
+                                        <th class="text-center">CANTIDAD</th>
+                                        <th class="text-center">%</th>
+                                    </tr>
+                                    </thead>
+                                    <tbody>
+                                    <tr>
+                                        <td>Inasistentes</td>
+                                        <td>@{{ inasistentes }}</td>
+                                        <td> @{{ (inasistentes/(asistentes+inasistentes))*100 }}</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Asistentes</td>
+                                        <td> @{{ asistentes }}</td>
+                                        <td>@{{ (asistentes/(asistentes+inasistentes))*100 }}</td>
+                                    </tr>
+                                    <td>TOTAL</td>
+                                    <td>@{{inasistentes+asistentes}}</td>
+                                    <td></td>
+                                    </tbody>
+                                </table>
                             </div>
                         </div>
                     </div>
@@ -277,6 +335,7 @@
     </style>
 @endsection
 @section('js')
+    <script src='{{asset('js/plugins/lodash.js')}}'></script>
     <script>
         new Vue({
             el: "#app",
@@ -311,9 +370,9 @@
                 listarAlumnos: function () {
                     var ruta = $("#ruta_datos").val();
                     $("#panel").niftyOverlay('show');
-                    this.$http.get(ruta, {
-                        'curso_programado_id': '{{$curso_programado_id}}', 'tipo': '{{$tipo}}',
-                        'curso_programado_type': '{{ $curso_programado_type }}'
+                    this.$http.get(ruta,{
+                        'curso_programado_id':'{{$curso_programado_id}}','tipo':'{{$tipo}}',
+                        'curso_programado_type':'{{$curso_programado_type}}'
                     }).then(function (response) {
                         this.alumnos = response.data.alumnos;
                         this.clase.tema = response.data.clase.tema;
@@ -333,8 +392,8 @@
                 registrarInasistencia: function (a) {
                     a.cargando = true;
                     this.$http.post('/asistencia/asistencia/', {
-                        alumno_id: a.alumno.codigo,
-                        clase_id: a.clase_id
+                        alumno_id:a.alumno.codigo,
+                        clase_id:a.clase_id
                     }).then(function (data) {
                         a.inasistencia_id = data.data.id;
                         a.cargando = false;
@@ -344,7 +403,7 @@
                 },
                 eliminarInasistencia: function (a) {
                     a.cargando = true;
-                    this.$http.delete('/asistencia/asistencia/' + a.inasistencia_id).then(function (data) {
+                    this.$http.delete('/asistencia/asistencia/'+ a.inasistencia_id ).then(function (data) {
                         a.inasistencia_id = null;
                         a.cargando = false;
                     }).catch(function (data) {
@@ -355,16 +414,32 @@
                     $("#modal_1").modal('show');
                 },
                 validado(){
-                    this.$http.patch('/asistencia/trabajador/{{$docente->Trabajador}}/clase/{{$clase_id}}', {
-                        'validado': 1,
+                    this.$http.patch('/asistencia/trabajador/{{$docente->Trabajador}}/clase/{{$clase_id}}',{
+                        'validado':1,
                         'contra': this.contra,
                         'delegado': this.delegado.codigo
                     }).then(function (data) {
-                        swal('Completado', data.data.message, 'success');
+                        swal('Completado',data.data.message,'success');
                     }).catch(function (data) {
-                        swal('Error', data.data.message, 'error');
+                        swal('Error',data.data.message,'error');
                     });
                     $("#modal_1").modal('hide');
+                }
+            },
+            computed:{
+                inasistentes:function () {
+                    let asistentes=0;
+                    for(var i in this.alumnos){
+                        if(this.alumnos[i].inasistencia_id){
+                            asistentes++;
+                        }
+                    }
+                    return asistentes;
+                },
+                asistentes:function () {
+                    return _.countBy(this.alumnos, function (alumno) {
+                        return alumno.inasistencia_id==0 || alumno.inasistencia_id==null ;
+                    }).true;
                 }
             }
         })
