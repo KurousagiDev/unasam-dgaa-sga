@@ -12,15 +12,15 @@
         <td>
             <span class="label label-danger">@{{ inasistentes }}</span>
         </td>
-        <td> @{{ formateDecimales((inasistentes/(asistentes+inasistentes))*100) }}</td>
+        <td class="text-right"> @{{ formateDecimales((inasistentes/(asistentes+inasistentes))*100) }}%</td>
     </tr>
     <tr>
         <td class="text-bold">Asistentes</td>
         <td><span class="label label-success">@{{ asistentes }}</span></td>
-        <td>@{{ formateDecimales((asistentes/(asistentes+inasistentes))*100) }}</td>
+        <td class="text-right">@{{ formateDecimales((asistentes/(asistentes+inasistentes))*100) }}%</td>
     </tr>
     <td class="text-bold">TOTAL</td>
-    <td class="text-bold">@{{inasistentes+asistentes}}</td>
+    <td class="text-bold text-right">@{{inasistentes+asistentes}}</td>
     <td>100%</td>
     </tbody>
 </table>
