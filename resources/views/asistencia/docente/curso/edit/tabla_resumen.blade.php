@@ -20,7 +20,7 @@
         <td class="text-right">@{{ formateDecimales((asistentes/(asistentes+inasistentes))*100) }}%</td>
     </tr>
     <td class="text-bold">TOTAL</td>
-    <td class="text-bold text-right">@{{inasistentes+asistentes}}</td>
-    <td>100%</td>
+    <td class="text-bold">@{{inasistentes+asistentes}}</td>
+    <td class="text-right">100%</td>
     </tbody>
 </table>
