@@ -110,30 +110,7 @@
                 <hr>
                 <div class="row">
                     <div class="col-md-12 text-center">
-                        <table class="table table-condensed table-bordered" style="font-size: 11px">
-                            <thead>
-                            <tr>
-                                <th class="text-center">CONDICIÓN</th>
-                                <th class="text-center">CANTIDAD</th>
-                                <th class="text-center">%</th>
-                            </tr>
-                            </thead>
-                            <tbody>
-                            <tr>
-                                <td>Inasistentes</td>
-                                <td>@{{ inasistentes }}</td>
-                                <td> @{{ formateDecimales((inasistentes/(asistentes+inasistentes))*100) }}</td>
-                            </tr>
-                            <tr>
-                                <td>Asistentes</td>
-                                <td> @{{ asistentes }}</td>
-                                <td>@{{ formateDecimales((asistentes/(asistentes+inasistentes))*100) }}</td>
-                            </tr>
-                            <td>TOTAL</td>
-                            <td>@{{inasistentes+asistentes}}</td>
-                            <td></td>
-                            </tbody>
-                        </table>
+                        @include('asistencia.docente.curso.edit.tabla_resumen')
                     </div>
                 </div>
             </div>
@@ -168,30 +145,7 @@
                     <div class="modal-footer">
                         <div class="row">
                             <div class="col-md-12 text-center">
-                                <table class="table table-condensed table-bordered" style="font-size: 11px">
-                                    <thead>
-                                    <tr>
-                                        <th class="text-center">CONDICIÓN</th>
-                                        <th class="text-center">CANTIDAD</th>
-                                        <th class="text-center">%</th>
-                                    </tr>
-                                    </thead>
-                                    <tbody>
-                                    <tr>
-                                        <td>Inasistentes</td>
-                                        <td>@{{ inasistentes }}</td>
-                                        <td> @{{ formateDecimales((inasistentes/(asistentes+inasistentes))*100) }}</td>
-                                    </tr>
-                                    <tr>
-                                        <td>Asistentes</td>
-                                        <td> @{{ asistentes }}</td>
-                                        <td>@{{ formateDecimales((asistentes/(asistentes+inasistentes))*100) }}</td>
-                                    </tr>
-                                    <td>TOTAL</td>
-                                    <td>@{{inasistentes+asistentes}}</td>
-                                    <td></td>
-                                    </tbody>
-                                </table>
+                                @include('asistencia.docente.curso.edit.tabla_resumen')
                             </div>
                         </div>
                     </div>
