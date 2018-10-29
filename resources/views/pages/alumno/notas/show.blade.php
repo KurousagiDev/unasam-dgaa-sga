@@ -139,10 +139,8 @@
                     @else
                         <div class="alert alert-info">
                             Srs. Estudiantes: Se les recuerda y exorta a cumplir puntualmente las normas de índole
-                            académico, por lo que se les pide completar de manera extraordinaria la encuesta al
-                            desempeño docente.
-                            Recordemos que en la semana 14 del semestre {{$semestre->Semestre}} se lleva a cabo
-                            la segunda parte de la encuesta al desempeño docente según RR N° 414-2007-UNASAM.
+                            académico, por lo que se les pide completar la encuesta al
+                            desempeño docente dentro de las fechas establecidas.
                         </div>
                     @endif
                 @endif

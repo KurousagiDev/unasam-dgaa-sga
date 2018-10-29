@@ -24,8 +24,9 @@
                     <hr>
                     <div class="row">
                         <h4 class="text-thin">
-                            Estimado(a). Estudiante Santiaguino(a): <br>
-                            Por favor lea el siguiente documento, sobre las normas a seguir en los laboratorios de Biología.
+                            Srs. Estudiantes Santiaguinos: <br>
+                            Se les solicita completar la encuesta:
+                            Gracias por su apoyo
                         </h4>
                     </div>
                     <hr>
@@ -33,19 +34,32 @@
                         {{csrf_field()}}
                         <div class="row">
                             <div class="col-md-12">
-                                <iframe src="/res/ManualBiologia.pdf"
-                                        width="100%" height="700" frameborder="0" marginheight="0" marginwidth="0">
-                                    Loading...
-                                </iframe>
+                                <?php
+                                $suma = DB::connection('sqlsrv')->select("SELECT SUM(CASE WHEN C.TipoCurso ='O' THEN C.NumeroCreditos END) AS 'obligatorios',
+                        SUM(CASE WHEN C.TipoCurso ='E' THEN C.NumeroCreditos END) AS 'electivos' FROM Curso C
+                        INNER JOIN Rendimiento R ON C.Curso = R.Curso AND C.Escuela = R.Escuela AND C.Curricula = R.Curricula
+                        WHERE R.Alumno = ? AND R.Escuela = ? AND R.Curricula = ? AND (R.TipoAprobado = ? OR R.TipoAprobado = ?) AND R.Promedio > ?", [
+                                    user()->alumno, user()->Escuela, user()->Curricula, 'M', 'E', 10
+                                ])[0];
+
+                                $curricula = App\Curricula::where('Escuela', user()->Escuela)->where('Curricula', user()->Curricula)->first();
+
+                                ?>
+                                @if($suma->obligatorios >= $curricula->CreditosMinimosObligatorios && $suma->electivos >= $curricula->CreditosMinimosElectivos)
+                                    <iframe src="https://docs.google.com/forms/d/e/1FAIpQLSfsZ3vCv9kxaQbjRuP9ocFcbKqEXvLhpsZnKrK7dU3O1H5fhA/viewform?embedded=true"
+                                            width="100%" height="700" frameborder="0" marginheight="0" marginwidth="0">
+                                        Loading...
+                                    </iframe>
+                                @endif
                             </div>
                         </div>
                         <hr>
                         <div class="row">
-                            <div class="col-md-6 col-md-offset-3">
+                            <div class="col-md-4 col-md-offset-4">
                                 <div class="form-group">
                                     <button type="submit"
                                             class="btn btn-block btn-rounded btn-hover-primary btn-bordered-primary btn-default btn-lg btn-labeled fa fa-save">
-                                        Declaro haber leído las normas del laboratorio.
+                                        Declaro haber completado la encuesta.
                                     </button>
                                 </div>
                             </div>
