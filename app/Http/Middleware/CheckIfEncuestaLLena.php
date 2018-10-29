@@ -43,12 +43,19 @@ class CheckIfEncuestaLlena
 
         if (guard() == 'alumno') {
             if (Encuesta::where('user', user()->getId())->get()->isEmpty()) {
-                $horas = Rendimiento::joinCargaLectiva()->where('Rendimiento.Alumno', user()->getId())->whereIn('CargaLectivaZet.Ambiente', ['B300', 'B301'])
-                    ->where('Rendimiento.Semestre', config('settings.semestre'))->count();
+                $suma = DB::connection('sqlsrv')->select("SELECT SUM(CASE WHEN C.TipoCurso ='O' THEN C.NumeroCreditos END) AS 'obligatorios',
+                        SUM(CASE WHEN C.TipoCurso ='E' THEN C.NumeroCreditos END) AS 'electivos' FROM Curso C
+                        INNER JOIN Rendimiento R ON C.Curso = R.Curso AND C.Escuela = R.Escuela AND C.Curricula = R.Curricula
+                        WHERE R.Alumno = ? AND R.Escuela = ? AND R.Curricula = ? AND (R.TipoAprobado = ? OR R.TipoAprobado = ?) AND R.Promedio > ?", [
+                    user()->alumno, user()->Escuela, user()->Curricula, 'M', 'E', 10
+                ])[0];
 
-                if ($horas != 0) {
+                $curricula = Curricula::where('Escuela', user()->Escuela)->where('Curricula', user()->Curricula)->first();
+
+                if ($suma->obligatorios >= $curricula->CreditosMinimosObligatorios && $suma->electivos >= $curricula->CreditosMinimosElectivos) {
                     return redirect(route('encuesta.index'));
                 }
+
             }
             /*
                  if (Matricula::where('alumno_id', user()->id)->get()->isEmpty()) {

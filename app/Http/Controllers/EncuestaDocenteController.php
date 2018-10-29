@@ -3,7 +3,6 @@
 namespace App\Http\Controllers;
 
 use App\Encuesta;
-use App\Models\Alumno\Colegio;
 use Illuminate\Http\Request;
 
 use App\Http\Requests;
@@ -18,11 +17,7 @@ class EncuestaDocenteController extends Controller
     public function index()
     {
         if (guard() == 'alumno') {
-            /**
-             * Arqueo, Medicas y Derecho
-             */
-            $colegios = Colegio::where('activo', 1)->orderBy('ColegioProcedencia', 'Desc')->get();
-            return view('pages.encuesta_alumno', compact('colegios'));
+           return view('pages.encuesta_alumno');
         }
         if (guard() == 'admin') {
             return view('pages.encuesta_admin');
@@ -37,7 +32,7 @@ class EncuestaDocenteController extends Controller
      */
     public function create()
     {
-        //
+//
     }
 
     /**
@@ -49,10 +44,10 @@ class EncuestaDocenteController extends Controller
     public function store(Request $request)
     {
 
-       /* if (guard() == 'alumno') {
-            user()->update([
-                'ColegioProcedencia' => $request->get('ColegioProcedencia')
-            ]);
+        /* if (guard() == 'alumno') {
+        user()->update([
+        'ColegioProcedencia' => $request->get('ColegioProcedencia')
+        ]);
         }*/
         Encuesta::create([
             'user' => user()->getId(),
@@ -70,7 +65,7 @@ class EncuestaDocenteController extends Controller
      */
     public function show($id)
     {
-        //
+//
     }
 
     /**
@@ -81,7 +76,7 @@ class EncuestaDocenteController extends Controller
      */
     public function edit($id)
     {
-        //
+//
     }
 
     /**
@@ -93,7 +88,7 @@ class EncuestaDocenteController extends Controller
      */
     public function update(Request $request, $id)
     {
-        //
+//
     }
 
     /**
@@ -104,6 +99,6 @@ class EncuestaDocenteController extends Controller
      */
     public function destroy($id)
     {
-        //
+//
     }
 }
