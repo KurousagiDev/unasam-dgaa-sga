@@ -87,5 +87,18 @@
                 </div>
             </a>
         @endif
+        {{--Reporte de asistencia--}}
+        <a href="{{route('asistencia.trabajador.reporte.index', $trabajador->Trabajador)}}"
+           class="list-group-item" target="_blank">
+            <div class="media-left pos-rel">
+                <div class="icon-wrap icon-wrap-sm icon-circle bg-mint">
+                    <i class="ti-medall"></i>
+                </div>
+            </div>
+            <div class="media-body">
+                <p class="mar-no">Reportes de asistencia</p>
+                <small class="text-muted"></small>
+            </div>
+        </a>
     </div>
 </div>
