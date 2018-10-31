@@ -111,5 +111,7 @@ class CursoProgramadoGrupo extends Model
             $join->on('CursoProgramadoGrupo.Curso', '=', 'Curso.Curso');
         });
     }
-
+    public function getId(){
+        return $this->CursoProgramadoGrupo;
+    }
 }

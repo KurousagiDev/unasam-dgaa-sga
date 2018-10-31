@@ -154,4 +154,42 @@ class S02Controller extends Controller
     {
         //
     }
+    public function regularizar($curso_programado, Request $request){
+        $this->validate($request, [
+            'tipo' => 'required'
+        ]);
+        $tipo = $request->get('tipo');
+        if ($tipo == 'App\CursoProgramado') {
+            $curso = CursoProgramado::findOrFail($curso_programado);
+            $trabajador = Trabajador::findOrFail($curso->TrabajadorTeoria);
+        }
+        if ($tipo == 'App\CursoProgramadoGrupo') {
+            $curso = CursoProgramadoGrupo::findOrFail($curso_programado);
+            $trabajador = Trabajador::findOrFail($curso->Trabajador);
+        }
+        //   $cronogramas = $curso->sesiones()->with('clases.inasistencias')->get();
+        $cronogramas = $trabajador->sesiones()->with('curso_programado')->where('semestre', $curso->Semestre)->with('clases.inasistencias')->get();
+        $cronogramas = $cronogramas->filter(function ($cronograma) use ($curso) {
+            $curso_igual = $cronograma->curso_programado->datoscurso->id == $curso->datoscurso->id;
+            $sesion_igual = $cronograma->curso_programado->Sesion == $curso->Sesion;
+            return $curso_igual && $sesion_igual;
+        });
+        $clases = collect();
+        foreach ($cronogramas as $cronograma) {
+            foreach ($cronograma->clases as $clase) {
+                $clase->curso_programado = $clase->sesion->curso_programado;
+                $clase->sesion = $cronograma->numero_sesion;
+
+                $clase->orden = $cronograma->clases->count() * $clase->numero_semana + $cronograma->numero_sesion;
+                $clase->horas = $cronograma->numero_horas;
+                $clases->push($clase);
+            }
+        }
+        $clases = $clases->sortBy('numero_semana');
+        $clases = $clases->groupBy('numero_semana');
+
+
+        return view('asistencia.docente.reportes.regularizar', compact('cronogramas', 'curso', 'trabajador', 'clases', 'tipo', 'curso_programado'));
+
+    }
 }

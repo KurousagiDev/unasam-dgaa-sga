@@ -28,15 +28,28 @@
                             Tipo: {{$curso->curso_programado_type?'Teoría':'Práctica'}}<br> Seccion: {{$curso->seccion}}
                         </p>
                         <div class="text-center pad-to">
-                            <a href="{{route('asistencia.curso.s02.index', [$curso->curso_programado_id, 'tipo' => $curso->curso_programado_type])}}"
-                               class="btn btn-sm btn-default btn-hover-primary">
-                                <i class="pli-consulting icon-lg icon-fw"></i>Formato S02</a>
-                            <a href="{{route('asistencia.curso.s03.mostrar', ['curso'=>$curso->curso,'seccion'=>$curso->seccion,'curricula'=>$curso->Curricula,
-                            'escuela'=>$curso->escuela_id,'semestre'=>$semestre])}}"
-                               class="btn btn-sm btn-default btn-hover-primary">
-                                <i class="pli-consulting icon-lg icon-fw"></i>Formato S03</a>
+                            <div class="row">
+                                <div class="btn-group">
 
+                                    <a href="{{route('asistencia.curso.s02.index', [$curso->curso_programado_id, 'tipo' => $curso->curso_programado_type])}}"
+                                       class="btn btn-sm btn-default btn-hover-primary">
+                                        <i class="pli-consulting icon-lg icon-fw"></i>Formato S02</a>
+                                    <a href="{{route('asistencia.curso.s03.mostrar', ['curso'=>$curso->curso,'seccion'=>$curso->seccion,'curricula'=>$curso->Curricula,
+                            'escuela'=>$curso->escuela_id,'semestre'=>$semestre])}}"
+                                       class="btn btn-sm btn-default btn-hover-primary">
+                                        <i class="pli-consulting icon-lg icon-fw"></i>Formato S03</a>
+                                </div>
+                            </div>
+                            <br>
+                            <div class="row">
+                                <div class="btn-group">
+                                    <a href="{{route('asistencia.curso.s02.regularizar', [$curso->curso_programado_id, 'tipo' => $curso->curso_programado_type])}}"
+                                       class="btn btn-sm btn-default btn-hover-primary">
+                                        <i class="pli-consulting icon-lg icon-fw"></i>Regularizar asistencia</a>
+                                </div>
+                            </div>
                         </div>
+
 
                         {{--
                         <div class="text-center pad-to">
@@ -72,6 +85,8 @@
                         </div>
                         --}}
                     </div>
+                    <br>
+
                 </div>
             </div>
         @endforeach

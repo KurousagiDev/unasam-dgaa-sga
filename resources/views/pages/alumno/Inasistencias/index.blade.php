@@ -13,7 +13,7 @@
         </div>
         <div class="panel-body">
             <div class="row">
-                <div class="col-md-2">
+                <div class="col-md-4">
 
                     <table class="table table-bordered" style="font-size: 13px">
                         <thead>
@@ -37,24 +37,27 @@
                                     </tr>
                                 </table>
                             </td>
-                            <td>
-                                <table class="table table-bordered" style="font-size: 13px; float: left;">
-                                    <tr>
-                                        <td class="text-bold" style="white-space: nowrap">Clases Efectivas</td>
-                                        <td style="white-space: nowrap">Son las clases dictadas</td>
-                                    </tr>
-                                    <tr>
-                                        <td class="text-bold" style="white-space: nowrap">Clases Lectivas</td>
-                                        <td style="white-space: nowrap">Es el total de clases programadas durante el
-                                            semestre
-                                        </td>
-                                    </tr>
-                                </table>
-                            </td>
                         </tr>
                     </table>
-
                 </div>
+                    <div class="col-md-4">
+                        <td>
+                            <table class="table table-bordered" style="font-size: 13px; float: left;">
+                                <tr>
+                                    <td class="text-bold" style="white-space: nowrap">Clases Efectivas</td>
+                                    <td style="white-space: nowrap">Son las clases dictadas</td>
+                                </tr>
+                                <tr>
+                                    <td class="text-bold" style="white-space: nowrap">Clases Lectivas</td>
+                                    <td style="white-space: nowrap">Es el total de clases programadas durante el
+                                        semestre
+                                    </td>
+                                </tr>
+                            </table>
+                        </td>
+                    </div>
+
+
             </div>
 
             <div class="row">

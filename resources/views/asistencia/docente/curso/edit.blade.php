@@ -11,13 +11,13 @@
                 </div>
                 <div class="panel-body" id="panel_tema" data-target="#panel_tema" style="height: 80px">
                     <div class="row">
-                        <div class="col-md-9">
+                        <div class="col-md-9 col-xs-9">
                             <div class="form-group">
                                 <label for="tema" class="control-label">Tema</label>
                                 <input type="text" class="form-control" id="tema" name="tema" v-model="clase.tema" style=" border-color: #25476a">
                             </div>
                         </div>
-                        <div class="col-md-3">
+                        <div class="col-md-3 col-xs-3">
                             <div class="form-group" v-if="clase.tema">
                                 <label class="control-label">&nbsp;</label><br>
                                 <button class="btn btn-primary" @click="registrarTema" v-if="clase.tema.length > 0">
@@ -29,7 +29,7 @@
                 </div>
                 <div class="panel-body" style="height:112px">
                     <div class="row">
-                        <div class="col-md-4 text-center">
+                        <div class="col-md-4 col-xs-12 text-center">
                             <div class="form-group">
                                 <table class="table table-bordered" style="font-border: 14px">
                                     <tr>

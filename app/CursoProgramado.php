@@ -198,4 +198,7 @@ class CursoProgramado extends Model
             $join->on('CursoProgramado.TrabajadorTeoria', '=', "CursoProgramadoGrupo.Trabajador");
         });
     }
+    public function getId(){
+        return $this->CursoProgramado;
+    }
 }
