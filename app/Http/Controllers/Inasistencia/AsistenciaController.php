@@ -39,7 +39,10 @@ class AsistenciaController extends Controller
     public function store(Request $request)
     {
         $inasistencia=Inasistencias::create($request->all());
-        return $inasistencia;
+        if($request->ajax() || $request->wantsJson()){
+            return $inasistencia;
+        }
+        return back();
     }
 
     /**
@@ -90,8 +93,12 @@ class AsistenciaController extends Controller
      * @param  int $id
      * @return \Illuminate\Http\Response
      */
-    public function destroy($id)
+    public function destroy($id, Request $request)
     {
         Inasistencias::findOrFail($id)->delete();
+        if($request->ajax() || $request->wantsJson()){
+            return;
+        }
+        return back();
     }
 }

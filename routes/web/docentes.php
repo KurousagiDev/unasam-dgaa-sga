@@ -93,6 +93,8 @@ Route::group(['prefix' => 'asistencia', 'middleware' => ['auth:admin,docente']],
     Route::resource('curso.historial_asistencia', 'Inasistencia\HistorialAsistenciaController');
     Route::resource('trabajador', 'Inasistencia\TrabajadorController');
 
+    Route::get('s03/{curso}','Inasistencia\S03Controller@mostrar')->name('asistencia.curso.s03.mostrar');
+
     Route::resource('consolidado', 'Inasistencia\ConsolidadoController');
     Route::resource('asistencia', 'Inasistencia\AsistenciaController');
 });

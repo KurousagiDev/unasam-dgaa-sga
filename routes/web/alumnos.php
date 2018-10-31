@@ -115,3 +115,7 @@ Route::group(['prefix' => 'certificados', 'middleware' => ['administrador']], fu
 Route::get('alumno/{alumno}/notas/{semestre}', 'ReporteAlumnoController@notas')->name('alumno.notas');
 Route::get('alumno/{alumno}/notas2/{semestre}', 'ReporteAlumnoController@notas2')->name('alumno.notas2');
 
+/**
+ * Reporte Inasistencias
+ */
+Route::get('alumno/{alumno}/inasistencias', 'AlumnoController@reporteInasistencias')->name('alumno.reporteInasistencias');

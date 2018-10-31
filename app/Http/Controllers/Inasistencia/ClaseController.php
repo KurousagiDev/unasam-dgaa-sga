@@ -109,6 +109,9 @@ class ClaseController extends Controller
      */
     public function update(Request $request, Trabajador $trabajador, Clases $clase)
     {
+        if($request->has('validar')){
+            $clase->update(['validado'=>true,'estado'=>'COMPLETADO','validador_id'=>user()->getId(),'validador_type'=>get_class(user())]);
+        }
         if ($request->has('tema')) {
             $this->validate($request, [
                 'tema' => 'required'

@@ -12,7 +12,7 @@
                         <div class="media pad-ver">
                             <div class="media-left">
                                 <a href="#" class="box-inline">
-                                    <div class="icon-wrap icon-wrap-sm icon-circle {{$curso->es_teoria?'bg-primary':'bg-danger'}}">
+                                    <div class="icon-wrap icon-wrap-sm icon-circle {{$curso->curso_programado_type=='App\CursoProgramado'?'bg-primary':'bg-danger'}}">
                                         <i class="ti-agenda"></i>
                                     </div>
                                 </a>
@@ -20,17 +20,22 @@
                             <div class="media-body pad-top">
                                 <a href="#" class="box-inline">
                                     <span class="text-lg text-semibold text-main">{{$curso->nombre}}</span>
-                                    <p class="text-sm">{{$curso->escuela->nombre}}</p>
+                                    <p class="text-sm">{{$curso->nombre_escuela}}</p>
                                 </a>
                             </div>
                         </div>
-                        <p class="pad-btm bord-bt text-sm">Código: {{$curso->codigo}},
-                            Tipo: {{$curso->es_teoria?'Teoría':'Práctica'}}<br> Seccion: {{$curso->seccion}}
+                        <p class="pad-btm bord-bt text-sm">Código: {{$curso->curso}},
+                            Tipo: {{$curso->curso_programado_type?'Teoría':'Práctica'}}<br> Seccion: {{$curso->seccion}}
                         </p>
                         <div class="text-center pad-to">
                             <a href="{{route('asistencia.curso.s02.index', [$curso->curso_programado_id, 'tipo' => $curso->curso_programado_type])}}"
                                class="btn btn-sm btn-default btn-hover-primary">
                                 <i class="pli-consulting icon-lg icon-fw"></i>Formato S02</a>
+                            <a href="{{route('asistencia.curso.s03.mostrar', ['curso'=>$curso->curso,'seccion'=>$curso->seccion,'curricula'=>$curso->Curricula,
+                            'escuela'=>$curso->escuela_id,'semestre'=>$semestre])}}"
+                               class="btn btn-sm btn-default btn-hover-primary">
+                                <i class="pli-consulting icon-lg icon-fw"></i>Formato S03</a>
+
                         </div>
 
                         {{--

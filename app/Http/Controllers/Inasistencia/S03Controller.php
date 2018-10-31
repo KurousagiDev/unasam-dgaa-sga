@@ -1,13 +1,18 @@
 <?php
 
-namespace App\Http\Controllers\Asistencia;
+namespace App\Http\Controllers\Inasistencia;
 
 use App\Alumno;
+use App\Curso;
+use App\Escuela;
 use App\Models\Asistencia\Clases;
+use App\Models\Asistencia\Inasistencias;
+use App\Rendimiento;
 use Illuminate\Http\Request;
 use App\CursoProgramado;
 use App\CursoProgramadoGrupo;
 use App\Trabajador;
+use Illuminate\Support\Facades\DB;
 use PDF;
 
 
@@ -146,6 +151,40 @@ class S03Controller extends Controller
      */
     public function destroy($id)
     {
-        //
+        Inasistencias::findOrFail($id)->delete();
     }
+    public function mostrar($curso,Request $request){
+
+        $seccion=$request->get('seccion');
+        $curricula=$request->get('curricula');
+        $escuela_id=$request->get('escuela');
+        $semestre=$request->get('semestre');
+        $nombre_curso=Curso::findOrFail($curso);
+        $nombre_esc=Escuela::findOrFail($escuela_id);
+
+        $num_semana=Clases::select('numero_semana')->groupBy('numero_semana')->orderBy('numero_semana')->get();
+
+        $alumnos=Rendimiento::select('Rendimiento.Rendimiento','Alumno.Alumno','Alumno.NombreCompleto')->where('Rendimiento.Semestre',$semestre)->where('Rendimiento.Curso',$curso)->where('Rendimiento.Seccion',$seccion)->
+        where('Rendimiento.Curricula',$curricula)->where('Rendimiento.Sede','01')->where('Rendimiento.Escuela',$escuela_id)
+            ->join('alumno','rendimiento.alumno','=','alumno.alumno')->orderBy('Alumno.NombreCompleto','ASC')->get();
+        $alumnos=collect($alumnos);
+
+        foreach ($alumnos as $rendimiento){
+            $rendimiento->sesiones=collect(DB::connection('sqlsrv')->select("exec asistencia.ck_num_sesiones ?", [$rendimiento->Rendimiento]));
+            $rendimiento->inasistencias=collect(DB::connection('sqlsrv')->select("exec asistencia.ck_inasistencia_por_estudiante_por_clase ?", [$rendimiento->Alumno]));
+            $rendimiento->clasesdictadas= $rendimiento->inasistencias->whereLoose('Rendimiento',$rendimiento->Rendimiento)->whereInLoose('estado',['P','A'])->count();
+
+            /*$rendimiento->clase_id=Clases::lists('id')->where('numero_semana',$num_semana)->where('sesion_id',$rendimiento->sesiones->id)->all();
+
+            */}
+        $total_clases=($num_semana->count())*(count($alumnos->first()->sesiones));
+
+        $trabajador=CursoProgramado::select('TrabajadorTeoria')->where('CursoProgramado.Semestre',$semestre)->where('CursoProgramado.Curso',$curso)->where('CursoProgramado.Seccion',$seccion)->
+        where('CursoProgramado.Curricula',$curricula)->where('CursoProgramado.Sede','01')->where('CursoProgramado.Escuela',$escuela_id)->first();
+
+
+        return view('asistencia.docente.reportes.s03', compact('alumnos','nom_escuela','num_semana','trabajador','nombre_curso','total_clases','nombre_esc'));
+    }
+
+
 }

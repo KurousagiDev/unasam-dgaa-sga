@@ -207,6 +207,19 @@
                         <small class="text-muted">Solo notas aprobatorias</small>
                     </div>
                 </a>
+                {{--Asistencias--}}
+                    <a href="{{route('alumno.reporteInasistencias',[$alumno,'semestre'=>config('settings')->semestre])}}" class="list-group-item" target="_blank">
+                        <div class="media-left pos-rel">
+                            <div class="icon-wrap icon-wrap-sm icon-circle bg-pink">
+                                <i class="ti-layout-list-thumb"></i>
+                            </div>
+                        </div>
+                        <div class="media-body">
+                            <p class="mar-no">Listado de Asistencias</p>
+                            <small class="text-muted">Mis asistencias {{config('settings')->semestre}}</small>
+                        </div>
+
+                    </a>
             @endunless
         @endif
     </div>

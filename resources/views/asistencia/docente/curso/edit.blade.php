@@ -9,12 +9,12 @@
                 <div class="panel-heading">
                     <h3 class="panel-title">Registrar Tema de Sesión de Clases</h3>
                 </div>
-                <div class="panel-body" id="panel_tema" data-target="#panel_tema">
+                <div class="panel-body" id="panel_tema" data-target="#panel_tema" style="height: 80px">
                     <div class="row">
                         <div class="col-md-9">
                             <div class="form-group">
                                 <label for="tema" class="control-label">Tema</label>
-                                <input type="text" class="form-control" id="tema" name="tema" v-model="clase.tema">
+                                <input type="text" class="form-control" id="tema" name="tema" v-model="clase.tema" style=" border-color: #25476a">
                             </div>
                         </div>
                         <div class="col-md-3">
@@ -23,6 +23,27 @@
                                 <button class="btn btn-primary" @click="registrarTema" v-if="clase.tema.length > 0">
                                     Guardar
                                 </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="panel-body" style="height:112px">
+                    <div class="row">
+                        <div class="col-md-4 text-center">
+                            <div class="form-group">
+                                <table class="table table-bordered" style="font-border: 14px">
+                                    <tr>
+                                        <td>
+                                            <button class="btn btn-xs btn-info btn-rounded" disabled>P</button>
+                                        </td>
+                                        <td>Presente</td>
+                                    <tr>
+                                        <td>
+                                            <button class="btn btn-xs btn-danger btn-rounded" disabled>A</button>
+                                        </td>
+                                        <td>Ausente</td>
+                                    </tr>
+                                </table>
                             </div>
                         </div>
                     </div>
@@ -48,7 +69,7 @@
                                     <th>ESCUELA</th>
                                     <th>CODIGO</th>
                                     <th>ESTUDIANTE</th>
-                                    <th>ASISTIÓ</th>
+                                    <th>ASISTENCIA</th>
                                 </tr>
                                 </thead>
                                 <tbody>
@@ -58,16 +79,18 @@
                                     <td class="text-bold">@{{a.alumno.codigo}}</td>
                                     <td>@{{a.alumno.nombre}}</td>
                                     <td class="text-center" v-if="!a.cargando">
-                                        <button data-original-title="Asistió" data-toggle="tooltip"
-                                                class="add-tooltip btn btn-info btn-icon btn-sm"
+                                        <button data-original-title="Presente" data-toggle="tooltip"
+                                                class="btn btn-info btn-rounded"
                                                 v-on:click="registrarInasistencia(a)"
                                                 v-if="!a.inasistencia_id">
-                                            <i class="pli-checked-user icon-lg"></i></button>
-                                        <button data-original-title="No Asistió" data-toggle="tooltip"
-                                                class="add-tooltip btn btn-danger btn-icon btn-sm"
+                                            P
+                                        </button>
+                                        <button data-original-title="Ausente" data-toggle="tooltip"
+                                                class="btn btn-danger btn-rounded"
                                                 v-on:click="eliminarInasistencia(a)"
                                                 v-else>
-                                            <i class="pli-remove-user icon-lg"></i></button>
+                                            A
+                                        </button>
                                     </td>
                                     <td v-else style="height: 38px">
                                         <div class="cssload-loader">Cargando</div>
@@ -107,10 +130,34 @@
                     </div>
 
                 </div>
-                <hr>
-                <div class="row">
-                    <div class="col-md-12 text-center">
-                        @include('asistencia.docente.curso.edit.tabla_resumen')
+                <div class="modal-footer">
+                    <div class="row">
+                        <div class="col-md-12 text-center">
+                            <table class="table table-condensed table-bordered" style="font-size: 11px">
+                                <thead>
+                                <tr class="bg-gray-dark">
+                                    <th class="text-center">CONDICIÓN</th>
+                                    <th class="text-center">CANTIDAD</th>
+                                    <th class="text-center">%</th>
+                                </tr>
+                                </thead>
+                                <tbody>
+                                <tr>
+                                    <td><button class="btn btn-xs btn-danger btn-rounded" disabled>A</button> Ausentes</td>
+                                    <td><label class="label label-danger">@{{ inasistentes }}</label></td>
+                                    <td> @{{ porcentaje(inasistentes,(asistentes+inasistentes))}}</td>
+                                </tr>
+                                <tr>
+                                    <td><button class="btn btn-xs btn-info btn-rounded" disabled>P</button> Presentes</td>
+                                    <td><label class="label label-info"> @{{ asistentes }}</label></td>
+                                    <td>@{{ porcentaje(asistentes,(asistentes+inasistentes))}}</td>
+                                </tr>
+                                <td>TOTAL</td>
+                                <td>@{{inasistentes+asistentes}}</td>
+                                <td>100%</td>
+                                </tbody>
+                            </table>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -141,11 +188,34 @@
                                 </button>
                             </div>
                         </div>
-                    </div>
-                    <div class="modal-footer">
-                        <div class="row">
-                            <div class="col-md-12 text-center">
-                                @include('asistencia.docente.curso.edit.tabla_resumen')
+                        <div class="modal-footer">
+                            <div class="row">
+                                <div class="col-md-12 text-center">
+                                    <table class="table table-condensed table-bordered" style="font-size: 11px">
+                                        <thead>
+                                        <tr class="bg-gray-dark">
+                                            <th class="text-center">CONDICIÓN</th>
+                                            <th class="text-center">CANTIDAD</th>
+                                            <th class="text-center">%</th>
+                                        </tr>
+                                        </thead>
+                                        <tbody>
+                                        <tr>
+                                            <td><button class="btn btn-xs btn-danger btn-rounded" disabled>A</button> Ausentes</td>
+                                            <td><label class="label label-danger">@{{ inasistentes }}</label></td>
+                                            <td> @{{ porcentaje(inasistentes,(asistentes+inasistentes))}}</td>
+                                        </tr>
+                                        <tr>
+                                            <td><button class="btn btn-xs btn-info btn-rounded" disabled>P</button> Presentes</td>
+                                            <td><label class="label label-info"> @{{ asistentes }}</label></td>
+                                            <td>@{{ porcentaje(asistentes,(asistentes+inasistentes))}}</td>
+                                        </tr>
+                                        <td>TOTAL</td>
+                                        <td>@{{inasistentes+asistentes}}</td>
+                                        <td>100%</td>
+                                        </tbody>
+                                    </table>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -159,6 +229,12 @@
     <style>
         td {
             vertical-align: middle !important;
+        }
+
+        #altura {
+            height: 100px;
+            width: 800px;
+            overflow: hidden;
         }
 
         .cssload-loader {
@@ -395,11 +471,11 @@
                     });
                     $("#modal_1").modal('hide');
                 },
-                formateDecimales: function (numero) {
-                    numero = parseFloat(numero);
-                    return numero.toFixed(2);
+                porcentaje: function(a,b){
+                    return (a/b*100).toFixed(2);
                 }
             },
+
             computed: {
                 inasistentes: function () {
                     let asistentes = 0;
@@ -411,9 +487,10 @@
                     return asistentes;
                 },
                 asistentes: function () {
-                    return _.countBy(this.alumnos, function (alumno) {
+                    let asistente= _.countBy(this.alumnos, function (alumno) {
                         return alumno.inasistencia_id == 0 || alumno.inasistencia_id == null;
                     }).true;
+                    return asistente?asistente:0;
                 }
             }
         })

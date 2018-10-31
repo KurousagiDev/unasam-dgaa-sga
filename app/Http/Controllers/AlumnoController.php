@@ -4,6 +4,8 @@ namespace App\Http\Controllers;
 
 use App\Foto;
 use App\Http\Requests\MatriculaRequest AS Request;
+use App\Models\Asistencia\Clase;
+use App\Models\Asistencia\Clases;
 use App\Traits\AsignaVariables;
 use Fenos\Notifynder\Facades\Notifynder;
 
@@ -274,4 +276,23 @@ class AlumnoController extends Controller
     {
         return view('pages.alumno.reportes_index', compact('alumno'));
     }
+    public function reporteInasistencias(Request $request, Alumno $alumno){
+
+        $semestre=$request->get('semestre');
+        $cursos= $alumno->rendimientosSinCurricula($semestre)->get();
+        $num_semana=Clases::select('numero_semana')->groupBy('numero_semana')->orderBy('numero_semana')->get();
+
+        $inasistencias=collect(DB::connection('sqlsrv')->select('exec asistencia.ck_inasistencia_por_estudiante_por_clase ?', [$alumno->id]));
+
+        $cursos->map(function ($curso) use ($inasistencias){
+            $curso->sesiones=DB::connection('sqlsrv')->select('exec asistencia.ck_num_sesiones ?', [$curso->Rendimiento]);
+            $curso->clasesdictadas= $inasistencias->whereLoose('Rendimiento',$curso->Rendimiento)->whereInLoose('estado',['P','A'])->count();
+
+            return $curso;
+        });
+
+
+        return view('pages.alumno.Inasistencias.index', compact('alumno','cursos','num_semana','inasistencias'));
+    }
+
 }

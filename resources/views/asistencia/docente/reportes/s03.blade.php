@@ -1,130 +1,186 @@
 @extends('layout.principal')
+
+@section('title')
+    <h1 class="page-header text-overflow">Escuela: {{$nombre_esc->nombre}}</h1>
+@endsection
 @section('content')
-    <div class="panel panel-bordered-primary">
+    <div class="panel panel-bordered-primary" id="app">
         <div class="panel-heading">
-            <div class="panel-control">
-                <div class="input-group-wrap">
-                    <div class="input-group text-right">
-                        <span class="input-group-btn">
-                            <a target="_blank"
-                               href="{{route('asistencia.curso.s03.index', [$curso_programado, 'tipo' => $tipo, 'pdf' => true])}}"
-                               class="btn btn-primary" type="button"><i class="fa fa-print"> </i> Imprimir</a>
-                        </span>
+            <h3 class="panel-title">Consolidado de Control de Asistencia del Estudiante</h3>
+        </div>
+        <div class="panel-body">
+            <div class="row">
+                <div class="col-md-2">
+                    <table class="table table-bordered" style="font-size: 13px">
+                        <thead>
+                        <th colspan="4" style="font-size: 13px">Leyenda</th>
+                        </thead>
+                        <tr>
+                            <td><button class="btn btn-xs btn-info btn-rounded" disabled>P</button> </td>
+                            <td>Presente</td>
+                            <td class="text-bold" style="white-space: nowrap">Clases Efectivas</td>
+                            <td style="white-space: nowrap">Son las clases dictadas</td>
+                        <tr>
+                            <td><button  class="btn btn-xs btn-danger btn-rounded" disabled>A</button> </td>
+                            <td>Ausente</td>
+                            <td class="text-bold" style="white-space: nowrap">Clases Lectivas</td>
+                            <td style="white-space: nowrap">Es el total de clases programadas durante el semestre</td>
+                        </tr>
+                        <tr>
+                            <td class="centrar"> <button class="btn btn-xs btn-mint btn-icon">
+                                    <i class="psi-pen-5 icon-lg" disabled></i>
+                                </button></td>
+                            <td>Habilitar edición</td>
+                            <td colspan="2">Botón que permite la edición de asistencias, por defecto cargará a todos los estudiantes como presentes</td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-12">
+                    <table class="table table-bordered table-condensed" style="font-size: 12px">
+                        <thead>
+                        <tr>
+                            <th class="text-center bg-gray-dark" colspan="10">REPORTE CONSOLIDADO DE ASISTENCIAS A
+                                CLASES DEL CURSO {{$nombre_curso->Nombre}}
+                            </th>
+                        </tr>
+                        </thead>
+                    </table>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="table-responsive">
+                        <table class="table table-bordered table-condensed" style="font-size: 10px">
+                            <thead>
+                            <tr>
+                                <th class="text-center bg-gray-dark centrar"  rowspan="2">Código</th>
+                                <th class="text-center bg-gray-dark centrar">Semanas</th>
+                                @foreach($num_semana as $semana)
+                                    <th class="text-center bg-gray-dark"
+                                        colspan="{{count($alumnos->first()->sesiones)}}">{{$semana->numero_semana}}</th>
+                                @endforeach
+                                <th class="text-center bg-gray-dark centrar colorborde" colspan="4" style="white-space: nowrap">Clases Efectivas</th>
+                                <th class="text-center bg-gray-dark centrar colorborde" colspan="4" style="white-space: nowrap">Clases Lectivas</th>
+                            </tr>
+
+                            <tr>
+                                <th class="text-center bg-gray-dark centrar" width="20%">Sesiones</th>
+                                @foreach($num_semana as $semana)
+                                    @foreach($alumnos->first()->sesiones as $sesion)
+                                        <th class="text-center bg-gray-dark centrar">{{$sesion->numero_sesion}}
+                                            <form action="{{route('asistencia.trabajador.clase.update',[$trabajador->TrabajadorTeoria,
+                                        $alumnos->first()->inasistencias->whereLoose('numero_semana',$semana->numero_semana)->whereLoose('numero_sesion',$sesion->numero_sesion)->whereLoose('Rendimiento',$alumnos->first()->Rendimiento)->first()->clase_id])}}"
+                                                  method="POST">
+                                                {{csrf_field()}}
+                                                {{method_field('PATCH')}}
+                                                @unless(
+                                            Carbon::parse($alumnos->first()->inasistencias->whereLoose('numero_semana',$semana->numero_semana)->whereLoose('numero_sesion',$sesion->numero_sesion)->whereLoose('Rendimiento',$alumnos->first()->Rendimiento)->first()->fecha_inicio)->isFuture()==true
+                                            )
+                                                    <button class="add-tooltip btn btn-xs btn-mint btn-icon" data-original-title="Habilitar edición" data-toggle="tooltip" type="submit" name="validar" value="1">
+                                                        <i class="psi-pen-5 icon-lg"></i>
+                                                    </button>
+                                                @endunless
+
+                                            </form>
+                                        </th>
+                                    @endforeach
+                                @endforeach
+                                <th class="text-center bg-gray-dark centrar colorborde"  width="4%">P</th>
+                                <th class="text-center bg-gray-dark centrar" width="4%">%</th>
+                                <th class="text-center bg-gray-dark centrar" width="4%">A</th>
+                                <th class="text-center bg-gray-dark centrar" width="4%">%</th>
+
+                                <th class="text-center bg-gray-dark centrar colorborde"  width="4%">P</th>
+                                <th class="text-center bg-gray-dark centrar" width="4%">%</th>
+                                <th class="text-center bg-gray-dark centrar" width="4%">A</th>
+                                <th class="text-center bg-gray-dark centrar" width="4%">%</th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            @foreach($alumnos as $alumno)
+                                <tr>
+                                    <td>{{$alumno->Alumno}}</td>
+                                    <td style="white-space: nowrap">{{$alumno->NombreCompleto}}</td>
+                                    @foreach($num_semana as $semana)
+                                        @foreach($alumno->sesiones as $sesion)
+                                            <td class="text-center" style="vertical-align: middle; padding: 2px">
+
+                                                @if($alumno->inasistencias->whereLoose('numero_semana', $semana->numero_semana)->whereLoose('numero_sesion', $sesion->numero_sesion)->whereLoose('Rendimiento',$alumno->Rendimiento)->first()->estado
+                                                        =='-')
+                                                    -
+                                                @else
+                                                    @if($alumno->inasistencias->whereLoose('numero_semana', $semana->numero_semana)->whereLoose('numero_sesion', $sesion->numero_sesion)->whereLoose('Rendimiento',$alumno->Rendimiento)->first()->estado
+                                                       =='P')
+                                                        <form action="{{route('asistencia.asistencia.store')}}" method="POST">
+                                                            {{csrf_field()}}
+                                                            <input  name="alumno_id" value="{{$alumno->Alumno}}" type="hidden">
+                                                            <input  name="clase_id" value="{{$alumno->inasistencias->whereLoose('numero_semana', $semana->numero_semana)->whereLoose('numero_sesion', $sesion->numero_sesion)->whereLoose('Rendimiento',$alumno->Rendimiento)->first()->clase_id}}"
+                                                                    type="hidden">
+
+                                                            <button class="btn btn-xs btn-info btn-rounded" type="submit">P</button>
+                                                        </form>
+                                                    @else
+                                                        <form action="{{route('asistencia.asistencia.destroy',$alumno->inasistencias->whereLoose('numero_semana', $semana->numero_semana)->whereLoose('numero_sesion', $sesion->numero_sesion)->whereLoose('Rendimiento',$alumno->Rendimiento)->first()->id)}}" method="POST">
+                                                            {{csrf_field()}}
+                                                            {{method_field('DELETE')}}
+                                                            <button  class="btn btn-xs btn-danger btn-rounded"type="submit">A</button>
+                                                        </form>
+                                                    @endif
+                                                @endif
+
+
+                                            </td>
+                                        @endforeach
+                                    @endforeach
+                                    <td class="text-center colorborde" style="vertical-align: middle;">
+                                        {{$alumno->inasistencias->whereLoose('Rendimiento',$alumno->Rendimiento)->whereLoose('estado','P')->count()}}
+                                    </td>
+                                    <td class="text-center" style="vertical-align: middle;">
+                                        {{round($alumno->inasistencias->whereLoose('Rendimiento',$alumno->Rendimiento)->whereLoose('estado','P')->count()/($alumno->clasesdictadas==0?1:$alumno->clasesdictadas)*100,2)}}%
+                                    </td>
+                                    <td class="text-center" style="vertical-align: middle;">
+                                        {{$alumno->inasistencias->whereLoose('Rendimiento',$alumno->Rendimiento)->whereLoose('estado','A')->count()}}
+                                    </td>
+                                    <td class="text-center" style="vertical-align: middle;">
+                                        {{100-(round($alumno->inasistencias->whereLoose('Rendimiento',$alumno->Rendimiento)->whereLoose('estado','P')->count()/($alumno->clasesdictadas==0?1:$alumno->clasesdictadas)*100,2))}}%
+                                    </td>
+                                    <td class="text-center colorborde"style="vertical-align: middle;" >
+                                        {{$alumno->inasistencias->whereLoose('Rendimiento',$alumno->Rendimiento)->whereLoose('estado','P')->count()}}
+                                    </td>
+                                    <td class="text-center"style="vertical-align: middle;">
+                                        {{round(($alumno->inasistencias->whereLoose('Rendimiento',$alumno->Rendimiento)->whereLoose('estado','P')->count())/($total_clases)*100,2)}}%
+                                    </td>
+                                    <td class="text-center"style="vertical-align: middle;">
+                                        {{$alumno->inasistencias->whereLoose('Rendimiento',$alumno->Rendimiento)->whereLoose('estado','A')->count()}}
+                                    </td>
+                                    <td class="text-center"style="vertical-align: middle;">
+                                        {{round(($alumno->inasistencias->whereLoose('Rendimiento',$alumno->Rendimiento)->whereLoose('estado','A')->count())/($total_clases)*100,2)}}%
+                                    </td>
+                                </tr>
+                            @endforeach
+                            </tbody>
+                        </table>
                     </div>
                 </div>
             </div>
-            <h3 class="panel-title">Formato de supervisión S03</h3>
-        </div>
-        <div class="panel-body">
-            <div class="table-responsive">
-                <table class="table table-bordered table-condensed" style="font-size: 11px">
-                    <thead>
-                    <tr>
-                        <th colspan="2" rowspan="3" class="text-center">
-                            <img src="/images/unasam-logo-bw.png" style="height: 90px">
-                        </th>
-                        <th class="text-center" colspan="29">FORMATO CONSOLIDADO DE CONTROL DE ASISTENCIA A CLASES</th>
-                    </tr>
-                    <tr>
-                        <th style="text-align: right;" colspan="14">FACULTAD:</th>
-                        <th colspan="15">{{$curso->escuela->facultad->nombre}}</th>
-                    </tr>
-                    <tr>
-                        <th style="text-align: right;" colspan="14">DEPARTAMENTO ACADÉMICO:</th>
-                        <th colspan="15">{{$curso->datoscurso->departamento->nombre}}</th>
-                    </tr>
-                    <tr>
-                        <th class="bg-gray-dark" colspan="2">SEMESTRE {{$curso->Semestre}}</th>
-                        <th colspan="29"></th>
-                    </tr>
-                    <tr>
-                        <th colspan="2">DOCENTE:</th>
-                        <td>{{utf8_encode($trabajador->NombreCompleto)}}</td>
-                        <th rowspan="2"></th>
-                        <th colspan="4">ASIGNATURA</th>
-                        <td colspan="9">{{utf8_encode($curso->datoscurso->Nombre)}}</td>
-                        <th colspan="2">ESCUELA</th>
-                        <td colspan="12">{{strtoupper($curso->escuela->nombre)}}</td>
-                    </tr>
-                    <tr>
-                        <th class="bg-gray-dark" colspan="2">DPTO. ACADEMICO</th>
-                        <td>{{$curso->datoscurso->departamento->nombre}}</td>
-                        <th colspan="4">CREDITOS</th>
-                        <td>{{utf8_encode($curso->datoscurso->NumeroCreditos)}}</td>
-                        <th colspan="3">TEORIA</th>
-                        <td></td>
-                        <th colspan="3">PRACTICA</th>
-                        <td></td>
-                        <th colspan="4">MATRICULADOS</th>
-                        <td>{{$curso->Matriculado}}</td>
-                        <th colspan="8">SESIONES PROGRAMADAS</th>
-                        <td>{{$clases->count()}}</td>
-                    </tr>
-                    </thead>
-                </table>
-                <table class="table table-bordered table-condensed" style="font-size: 11px">
-                    <thead>
-                    <tr>
-                        <th class="text-center bg-gray-dark" rowspan="2">N°</th>
-                        <th class="text-center bg-gray-dark" rowspan="2">Código</th>
-                        <th class="text-center bg-gray-dark" rowspan="2">Apellidos y Nombres</th>
-                        @foreach($clases as $numero_semana=>$semana)
-                            <th class="text-center bg-gray-dark" colspan="{{$semana->count()}}">{{$numero_semana}}</th>
-                        @endforeach
-                        <td class="text-center bg-gray-dark" colspan="4">TOTAL</td>
-                    </tr>
-                    <tr>
-                        @foreach($clases as $semana)
-                            @foreach($semana as $clase)
-                                <th class="text-center bg-gray-dark">{{$clase->sesion}}</th>
-                            @endforeach
-                        @endforeach
-                        <th class="text-center bg-gray-dark">P</th>
-                        <th class="text-center bg-gray-dark">%</th>
-                        <th class="text-center bg-gray-dark">A</th>
-                        <th class="text-center bg-gray-dark">%</th>
-                    </tr>
-                    </thead>
-                    <tbody>
-                    @foreach($alumnos as $key=>$alumno)
-                        <tr>
-                            <td>{{$key+1}}</td>
-                            <td style="white-space: nowrap !important">{{$alumno->alumno}}</td>
-                            <td style="white-space: nowrap !important">{{utf8_encode($alumno->NombreCompleto)}}</td>
-                            <?php
-                            $asistencias_por_alumno = 0;
-                            $inasistencias_por_alumno = 0;
-                            ?>
-                            @foreach($clases as $semana)
-                                @foreach($semana as $clase)
-                                    <?php
-                                    $asistencia = $clase->asistencias->whereLoose('alumno', $alumno->alumno)->first();
-                                    if ($asistencia && $asistencia->estado == 1) {
-                                        $asistencias_por_alumno++;
-                                    }
-                                    if ($asistencia && $asistencia->estado == 0) {
-                                        $inasistencias_por_alumno++;
-                                    }
 
-                                    ?>
-                                    <td class="text-center">
-                                        <span data-original-title="Semana: {{$clase->numero_semana}}, Sesión: {{$clase->sesion}}"
-                                              class="add-tooltip" data-toggle="tooltip">
-                                            {{$asistencia?($asistencia->estado==1?'P':'A'):'-'}}
-                                        </span>
-                                    </td>
-                                @endforeach
-                            @endforeach
-                            <td>{{$asistencias_por_alumno}}</td>
-                            <td>{{round($asistencias_por_alumno*100/$clases->flatten()->count(),2)}}%</td>
-                            <td>{{$inasistencias_por_alumno}}</td>
-                            <td>{{round($inasistencias_por_alumno*100/$clases->flatten()->count(),2)}}%</td>
-                        </tr>
-                    @endforeach
-                    </tbody>
-
-                </table>
-            </div>
         </div>
     </div>
+@endsection
+@section('css')
+    <style>
+        td, th, thead, tr, tbody, table, tfoot {
+            page-break-inside: avoid !important;
+        }
+
+        .centrar {
+            vertical-align: middle !important;
+            font-size: 13px !important;
+        }
+        .colorborde{
+            border-left: 2px ridge lightblue !important;
+        }
+    </style>
 @endsection

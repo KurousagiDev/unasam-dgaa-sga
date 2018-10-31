@@ -16,10 +16,10 @@ class ReporteController extends Controller
     public function index(Trabajador $trabajador, Request $request)
     {
         $semestre = $this->inicializarSemestre($request);
-        $cursos = DB::connection('sqlsrv')->select("exec asistencia.kw_reportes_listar_cursos ?,?", [$trabajador->Trabajador, $semestre]);
+        $cursos = DB::connection('sqlsrv')->select("exec asistencia.ck_listar_materias_total ?,?", [$trabajador->Trabajador, $semestre]);
         $cursos = $this->convierteConsultaAObjeto($cursos);
 
-        return view('asistencia.docente.reportes.index', ['docente' => $trabajador, 'cursos' => $cursos]);
+        return view('asistencia.docente.reportes.index', ['docente' => $trabajador, 'cursos' => $cursos,'semestre'=>$semestre]);
     }
 
     public function create(Request $request)
