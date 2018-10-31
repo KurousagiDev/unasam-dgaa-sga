@@ -53,6 +53,7 @@
                             </td>
                         </tr>
                     </table>
+
                 </div>
             </div>
 
@@ -148,15 +149,13 @@
                                         {{$inasistencias->whereLoose('Rendimiento',$curso->Rendimiento)->whereLoose('estado','P')->count()}}
                                     </td>
                                     <td class="text-center" style="vertical-align: middle;">
-                                        {{round(($inasistencias->whereLoose('Rendimiento',$curso->Rendimiento)->whereLoose('estado','P')->count())/((($num_semana->count())*(count($curso->sesiones))))==0?1:(($num_semana->count())*(count($curso->sesiones)))*100,2)}}
-                                        %
+                                        {{round(($inasistencias->whereLoose('Rendimiento',$curso->Rendimiento)->whereLoose('estado','P')->count())/($curso->totalclases==0?1:$curso->totalclases)*100,2)}}%
                                     </td>
                                     <td class="text-center" style="vertical-align: middle;">
                                         {{$inasistencias->whereLoose('Rendimiento',$curso->Rendimiento)->whereLoose('estado','A')->count()}}</td>
                                     </td>
                                     <td class="text-center" style="vertical-align: middle;">
-                                        {{round(($inasistencias->whereLoose('Rendimiento',$curso->Rendimiento)->whereLoose('estado','A')->count())/((($num_semana->count())*(count($curso->sesiones))))==0?1:(($num_semana->count())*(count($curso->sesiones)))*100,2)}}
-                                        %
+                                        {{round(($inasistencias->whereLoose('Rendimiento',$curso->Rendimiento)->whereLoose('estado','A')->count())/($curso->totalclases==0?1:$curso->totalclases)*100,2)}}%
                                     </td>
                                 </tr>
                                 </tbody>

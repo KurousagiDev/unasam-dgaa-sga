@@ -284,10 +284,10 @@ class AlumnoController extends Controller
 
         $inasistencias=collect(DB::connection('sqlsrv')->select('exec asistencia.ck_inasistencia_por_estudiante_por_clase ?', [$alumno->id]));
 
-        $cursos->map(function ($curso) use ($inasistencias){
+        $cursos->map(function ($curso) use ($inasistencias,$num_semana){
             $curso->sesiones=DB::connection('sqlsrv')->select('exec asistencia.ck_num_sesiones ?', [$curso->Rendimiento]);
             $curso->clasesdictadas= $inasistencias->whereLoose('Rendimiento',$curso->Rendimiento)->whereInLoose('estado',['P','A'])->count();
-
+            $curso->totalclases=($num_semana->count())*(count($curso->sesiones));
             return $curso;
         });
 
