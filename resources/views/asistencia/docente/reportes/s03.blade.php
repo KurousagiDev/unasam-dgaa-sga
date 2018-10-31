@@ -42,7 +42,7 @@
                         <thead>
                         <tr>
                             <th class="text-center bg-gray-dark" colspan="10">REPORTE CONSOLIDADO DE ASISTENCIAS A
-                                CLASES DEL CURSO {{$nombre_curso->Nombre}}
+                                CLASES DEL CURSO {{utf8_encode($nombre_curso->Nombre)}}
                             </th>
                         </tr>
                         </thead>
@@ -102,7 +102,7 @@
                             @foreach($alumnos as $alumno)
                                 <tr>
                                     <td>{{$alumno->Alumno}}</td>
-                                    <td style="white-space: nowrap">{{$alumno->NombreCompleto}}</td>
+                                    <td style="white-space: nowrap">{{utf8_encode($alumno->NombreCompleto)}}</td>
                                     @foreach($num_semana as $semana)
                                         @foreach($alumno->sesiones as $sesion)
                                             <td class="text-center" style="vertical-align: middle; padding: 2px">

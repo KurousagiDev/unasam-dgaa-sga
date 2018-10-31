@@ -1,10 +1,10 @@
 @extends('layout.principal')
 
 @section('title')
-    <h1 class="page-header text-overflow">Reportes: {{$alumno->NombreCompleto}}
+    <h1 class="page-header text-overflow">Reportes: {{utf8_encode($alumno->NombreCompleto)}}
         <small>{{$alumno->getId()}}</small>
     </h1>
-    <h1 class="page-header text-overflow">Escuela: {{$alumno->escuela->nombre}} </h1>
+    <h1 class="page-header text-overflow">Escuela: {{utf8_encode($alumno->escuela->nombre)}} </h1>
 @endsection
 @section('content')
     <div class="panel panel-bordered-primary">
@@ -76,7 +76,7 @@
                             <table class="table table-bordered table-condensed" style="font-size: 10px">
                                 <thead>
                                 <tr>
-                                    <th class="text-bold bg-gray-dark" colspan="80">{{$curso->curso->Nombre}}</th>
+                                    <th class="text-bold bg-gray-dark" colspan="80">{{utf8_encode($curso->curso->Nombre)}}</th>
                                 </tr>
                                 <tr>
                                     <th class="text-center bg-gray-dark centrar" width="10%">Semanas</th>
