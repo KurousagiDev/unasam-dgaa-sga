@@ -40,7 +40,7 @@
                         <div class="list-group">
                             @foreach($escuelas->sortBy('nombre') as $escuela)
                                 <a class="list-group-item list-item-sm"
-                                   href="https://storage.googleapis.com/unasam-bucket-1/Indicador 02/MV1. PLAN DE ESTUDIO P{{$escuela->codigo_plan_curricular}}.PDF">{{$escuela->nombre}}</a>
+                                   href="https://storage.googleapis.com/unasam-bucket-1/Indicador 2/MV1. PLAN DE ESTUDIO P{{$escuela->codigo_plan_curricular}}.PDF">{{$escuela->nombre}}</a>
                             @endforeach
                         </div>
                     </div>
