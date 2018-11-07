@@ -64,6 +64,7 @@
         @include('layout.sidebar._sidebar_item', ['id' => 'alumno_index', 'url' => route('alumno.index'), 'text' => 'Alumnos', 'is_title' => false])
         {{--Búsqueda de docentes--}}
         @include('layout.sidebar._sidebar_item', ['id' => 'trabajador_index', 'url' => route('trabajador.index'), 'text' => 'Docentes', 'is_title' => false])
+        @include('layout.sidebar._sidebar_item', ['id' => 'suspension_index', 'url' => route('suspension.index'), 'text' => 'Suspender Clases', 'is_title' => false])
     </ul>
 </li>
 <li class="list-divider"></li>

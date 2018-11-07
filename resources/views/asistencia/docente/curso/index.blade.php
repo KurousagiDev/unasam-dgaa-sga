@@ -48,10 +48,16 @@
                         </p>
                         <div class="text-center pad-to">
                             <div class="btn-group">
+                                @if($curso->estado=='pendiente' || $curso->estado=='COMPLETADO')
                                 <a href="{{route('asistencia.trabajador.clase.edit', [$docente->Trabajador, $curso->curso_programado_id,
                                  'curso_programado_type'=>$curso->curso_programado_type,'clase_id'=>$curso->id,'tipo'=>$curso->tipo])}}"
                                    class="btn btn-sm btn-default btn-hover-primary">
                                     <i class="pli-consulting icon-lg icon-fw"></i>Registrar asistencia</a>
+                                    @else
+                                <div class="alert-danger" style="border-radius: 5px">
+                                    {{utf8_decode($curso->estado)}}
+                                </div>
+                                    @endif
                             </div>
                         </div>
                     </div>

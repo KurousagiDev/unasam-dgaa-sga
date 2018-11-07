@@ -23,6 +23,11 @@ Route::group(['middleware' => ['administrador'], 'prefix' => 'indicadores'], fun
 Route::group(['middleware' => ['administrador'], 'prefix' => 'minedu'], function () {
     Route::resource('matriculados', 'Web\Misc\MineduMatriculadosController@matriculados');
 });
+/**
+ * Suspensión de clases
+ */
+Route::get('suspension/','Escuela\SuspensionController@index')->name('suspension.index');
+Route::patch('suspension/','Escuela\SuspensionController@suspender_general')->name('suspension.suspender_general');
 
 
 
