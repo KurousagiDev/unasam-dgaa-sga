@@ -63,7 +63,22 @@
                             <tr>
                                 <th class="text-center" width="15%">Semana</th>
                                 @foreach($clases->first() as $numero_sesion=>$clase)
-                                    <th class="text-center">Sesión {{$clase->sesion}}</th>
+                                    @if($clase->curso_programado->Grupo==null)
+                                        <th class="text-center">Sesión {{$clase->sesion}}
+                                            | Teoría  <a href="#" class="add-tooltip fa fa-info-circle fa-lg unselectable"
+                                                         data-html="true"
+                                                         data-title="<h4>Hora de clase</h4><p style='width:150px'> {{Carbon::parse($clase->fecha_inicio)->format('l')}}
+                                                         {{Carbon::parse($clase->fecha_inicio)->format('H:i')}}-{{Carbon::parse($clase->fecha_fin)->format('H:i')}} </p>"
+                                                         data-original-title="" title=""></a></th>
+                                    @else
+                                        <th class="text-center">Sesión {{$clase->sesion}}| Grupo {{$clase->curso_programado->Grupo}}
+                                            <a href="#" class="add-tooltip fa fa-info-circle fa-lg unselectable"
+                                               data-html="true"
+                                               data-title="<h4>Hora de clase</h4><p style='width:150px'> <?php setLocale(LC_TIME, 'es_PE'); Carbon::setLocale('es'); echo Carbon::parse($clase->fecha_inicio)->format('l');?>
+                                               {{Carbon::parse($clase->fecha_inicio)->format('H:i')}}-{{Carbon::parse($clase->fecha_fin)->format('H:i')}} </p>"
+                                               data-original-title="" title=""></a></th>
+
+                                    @endif
                                 @endforeach
                             </tr>
                             </thead>
@@ -79,7 +94,7 @@
                                             @unless(
                                         Carbon::parse($clase->fecha_inicio)->isFuture()
                                         )
-                                            <a href="{{route('asistencia.trabajador.clase.edit', [$trabajador->Trabajador, $clase->curso_programado->getId(),
+                                            <a href="{{route('asistencia.trabajador.clase.regularizar', [$trabajador->Trabajador, $clase->curso_programado->getId(),
                                  'curso_programado_type'=>get_class($clase->curso_programado),'clase_id'=>$clase->id,'tipo'=>$clase->curso_programado->tipo?:'N'])}}"
                                                class="btn btn-mint btn-rounded btn-xs" target="_blank">Regularizar asistencia
                                             </a>

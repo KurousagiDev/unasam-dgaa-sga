@@ -84,6 +84,8 @@ Route::group(['middleware' => ['auth:admin,docente']], function () {
  */
 Route::group(['prefix' => 'asistencia', 'middleware' => ['auth:admin,docente']], function () {
     Route::resource('trabajador.curso', 'Inasistencia\CursoController');
+
+    Route::get('trabajador/{trabajador}/clase/{curso}/reprogramar','Inasistencia\ClaseController@regularizar')->name('asistencia.trabajador.clase.regularizar');
     Route::resource('trabajador.clase', 'Inasistencia\ClaseController');
     Route::resource('trabajador.reporte', 'Inasistencia\ReporteController');
     Route::resource('curso.reprogramacion', 'Inasistencia\ReprogramacionController');

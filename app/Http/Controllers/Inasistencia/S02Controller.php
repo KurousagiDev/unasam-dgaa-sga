@@ -39,11 +39,11 @@ class S02Controller extends Controller
             $trabajador = Trabajador::findOrFail($curso->Trabajador);
         }
         //   $cronogramas = $curso->sesiones()->with('clases.inasistencias')->get();
-        $cronogramas = $trabajador->sesiones()->with('curso_programado')->where('semestre', $curso->Semestre)->with('clases.inasistencias')->get();
+        $cronogramas = $trabajador->sesiones()->orderBy('id','ASC')->with('curso_programado')->where('semestre', $curso->Semestre)->with('clases.inasistencias')->get();
         $cronogramas = $cronogramas->filter(function ($cronograma) use ($curso) {
             $curso_igual = $cronograma->curso_programado->datoscurso->id == $curso->datoscurso->id;
-            $sesion_igual = $cronograma->curso_programado->Sesion == $curso->Sesion;
-            return $curso_igual && $sesion_igual;
+            $seccion_igual = $cronograma->curso_programado->Seccion == $curso->Seccion;
+            return $curso_igual && $seccion_igual;
         });
         $clases = collect();
         foreach ($cronogramas as $cronograma) {
@@ -56,6 +56,10 @@ class S02Controller extends Controller
         }
         $clases = $clases->sortBy('numero_semana');
         $clases = $clases->groupBy('numero_semana');
+
+        $clases->transform(function($clase){
+            return $clase->sortBy('sesion_id');
+        });
 
         if ($request->has('pdf')) {
             return PDF::loadView('asistencia.docente.reportes.s02_index_print', compact('cronogramas', 'curso', 'trabajador', 'clases', 'tipo', 'curso_programado'))
@@ -168,11 +172,11 @@ class S02Controller extends Controller
             $trabajador = Trabajador::findOrFail($curso->Trabajador);
         }
         //   $cronogramas = $curso->sesiones()->with('clases.inasistencias')->get();
-        $cronogramas = $trabajador->sesiones()->with('curso_programado')->where('semestre', $curso->Semestre)->with('clases.inasistencias')->get();
+        $cronogramas = $trabajador->sesiones()->orderBy('id','ASC')->with('curso_programado')->where('semestre', $curso->Semestre)->with('clases.inasistencias')->get();
         $cronogramas = $cronogramas->filter(function ($cronograma) use ($curso) {
             $curso_igual = $cronograma->curso_programado->datoscurso->id == $curso->datoscurso->id;
-            $sesion_igual = $cronograma->curso_programado->Sesion == $curso->Sesion;
-            return $curso_igual && $sesion_igual;
+            $seccion_igual = $cronograma->curso_programado->Seccion == $curso->Seccion;
+            return $curso_igual && $seccion_igual;
         });
         $clases = collect();
         foreach ($cronogramas as $cronograma) {
@@ -188,6 +192,9 @@ class S02Controller extends Controller
         $clases = $clases->sortBy('numero_semana');
         $clases = $clases->groupBy('numero_semana');
 
+        $clases->transform(function($clase){
+            return $clase->sortBy('sesion_id');
+        });
 
         return view('asistencia.docente.reportes.regularizar', compact('cronogramas', 'curso', 'trabajador', 'clases', 'tipo', 'curso_programado'));
 
