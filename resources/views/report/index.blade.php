@@ -40,7 +40,7 @@
                         <div class="list-group">
                             @foreach($escuelas->sortBy('nombre') as $escuela)
                                 <a class="list-group-item list-item-sm"
-                                   href="{{route('escuela.plancurricular.show', [$escuela, $escuela->curriculas()->where('Vigente', '1')->orderBy('Curricula', 'Desc')->first()['Curricula']])}}">{{$escuela->nombre}}</a>
+                                   href="https://storage.googleapis.com/unasam-bucket-1/Indicador 2/MV1. PLAN DE ESTUDIO P{{$escuela->codigo_plan_curricular}}.PDF">{{$escuela->nombre}}</a>
                             @endforeach
                         </div>
                     </div>
