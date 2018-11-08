@@ -45,11 +45,10 @@
                             <br>
                             <div class="row">
                                 <div class="btn-group">
-                                    <a href="{{route('asistencia.curso.s02.regularizar', [$curso->curso_programado_id, 'tipo' => $curso->curso_programado_type])}}"
-                                       class="btn btn-sm btn-default btn-hover-primary">
-                                        <i class="pli-consulting icon-lg icon-fw"></i>Regularizar asistencia</a>
-                                    @if(user()->administrador())
-                                        {{json_encode($curso)}}
+                                    @if($curso->tipo_integracion != 'P')
+                                        <a href="{{route('asistencia.curso.s02.regularizar', [$curso->curso_programado_id, 'tipo' => $curso->curso_programado_type])}}"
+                                           class="btn btn-sm btn-default btn-hover-primary">
+                                            <i class="pli-consulting icon-lg icon-fw"></i>Regularizar asistencia</a>
                                     @endif
                                 </div>
                             </div>
