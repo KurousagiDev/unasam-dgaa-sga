@@ -152,7 +152,7 @@
                     <tr>
                         <td>15:00 - 16:00</td>
                         <td></td>
-                        <td>Matemática I<br>MONZON BRICEÑO ELI<br>I301 (FIMGM)</td>
+                        <td>Matemática I<br>MONZON BRICEÑO ELI<br>N304</td>
                         <td>Matemática Básica<br>PARI SOTO ANDREA ROSARIO<br>K400 (FIC)</td>
                         <td></td>
                         <td></td>
@@ -161,7 +161,7 @@
                     <tr>
                         <td>16:00 - 17:00</td>
                         <td></td>
-                        <td>Matemática I<br>MONZON BRICEÑO ELI<br>I301 (FIMGM)</td>
+                        <td>Matemática I<br>MONZON BRICEÑO ELI<br>N304</td>
                         <td></td>
                         <td></td>
                         <td></td>
@@ -276,7 +276,7 @@
                         <td>9:00 - 10:00</td>
                         <td></td>
                         <td></td>
-                        <td></td>
+                        <td>Matemática II<br>MIRANDA VEGA ROBERT<br>N402</td>
                         <td></td>
                         <td></td>
                         <td></td>
@@ -285,7 +285,7 @@
                         <td>10:00 - 11:00</td>
                         <td></td>
                         <td></td>
-                        <td></td>
+                        <td>Matemática II<br>MIRANDA VEGA ROBERT<br>N402</td>
                         <td></td>
                         <td></td>
                         <td></td>
@@ -338,7 +338,7 @@
                     <tr>
                         <td>16:00 - 17:00</td>
                         <td></td>
-                        <td>Matemática I<br>PARI SOTO ANDREA ROSARIO<br>K402 (FIC)</td>
+                        <td>Matemática I<br>PARI SOTO ANDREA LUISA<br>N402</td>
                         <td>Biología<br>LIÑAN HERRERA JOSE LUIS<br>I301 (FIMGM)</td>
                         <td></td>
                         <td></td>
@@ -347,7 +347,7 @@
                     <tr>
                         <td>17:00 - 18:00</td>
                         <td></td>
-                        <td>Matemática I<br>PARI SOTO ANDREA ROSARIO<br>K402 (FIC)</td>
+                        <td>Matemática I<br>PARI SOTO ANDREA LUISA<br>N402</td>
                         <td>Biología<br>LIÑAN HERRERA JOSE LUIS<br>I301 (FIMGM)</td>
                         <td></td>
                         <td></td>
@@ -506,7 +506,7 @@
                     <tr>
                         <td>15:00 - 16:00</td>
                         <td></td>
-                        <td></td>
+                        <td>Matemática I <br>SOTO GONZALEZ ABENCIA <br>I301 (FIMGM)</td>
                         <td>Física I<br>CAMACHO MAMANI WILSON<br>I404 (FIMGM)</td>
                         <td></td>
                         <td></td>
@@ -515,7 +515,7 @@
                     <tr>
                         <td>16:00 - 17:00</td>
                         <td></td>
-                        <td></td>
+                        <td>Matemática I <br>SOTO GONZALEZ ABENCIA <br>I301 (FIMGM)</td>
                         <td>Física I<br>CAMACHO MAMANI WILSON<br>I404 (FIMGM)</td>
                         <td></td>
                         <td></td>
