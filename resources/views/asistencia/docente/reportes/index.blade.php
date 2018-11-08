@@ -38,7 +38,7 @@
                                         <a href="{{route('asistencia.curso.s03.mostrar', ['curso'=>$curso->curso,'seccion'=>$curso->seccion,'curricula'=>$curso->Curricula,
                             'escuela'=>$curso->escuela_id,'semestre'=>$semestre])}}"
                                            class="btn btn-sm btn-default btn-hover-primary">
-                                            <i class="pli-consulting icon-lg icon-fw"></i>Formato S03</a>--}}
+                                            <i class="pli-consulting icon-lg icon-fw"></i>Formato S03</a>
                                     @endif
                                 </div>
                             </div>
@@ -48,6 +48,9 @@
                                     <a href="{{route('asistencia.curso.s02.regularizar', [$curso->curso_programado_id, 'tipo' => $curso->curso_programado_type])}}"
                                        class="btn btn-sm btn-default btn-hover-primary">
                                         <i class="pli-consulting icon-lg icon-fw"></i>Regularizar asistencia</a>
+                                    @if(user()->administrador())
+                                        {{$curso}}
+                                    @endif
                                 </div>
                             </div>
                         </div>
