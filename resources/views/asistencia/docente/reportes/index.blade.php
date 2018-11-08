@@ -50,7 +50,7 @@
                                            class="btn btn-sm btn-default btn-hover-primary">
                                             <i class="pli-consulting icon-lg icon-fw"></i>Regularizar asistencia</a>
                                     @else
-                                        <h5>No puede regularizar las asistencias de un curso hijo. Regularízelas en el curso padre.</h5>
+                                        <h5>No puede regularizar las asistencias de un curso hijo. Regularízelas en el curso padre. Para mayor informacion contactarse con Christian Gonzales: 964503787</h5>
                                     @endif
                                 </div>
                             </div>
