@@ -20,7 +20,7 @@
                 background-size:contain;background-repeat: no-repeat;background-position: 50% 50%;">
                 </a>
                 <div class="item"
-                     style="background-image:url(/images/bg/bg_fondo_comunicado_asistencia.png);
+                     style="background-image:url(/images/bg/bg_barrio_seguro.jpg);
                        background-size: cover;background-repeat:no-repeat;background-position: 50% 50%;">
                 </div>
             </div>
