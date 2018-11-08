@@ -193,6 +193,7 @@ class S02Controller extends Controller
         $clases = $clases->sortBy('numero_semana');
         $clases = $clases->groupBy('numero_semana');
         if(user()->administrador()){
+            dd($cronogramas);
             dd($clases);
         }
         $clases->transform(function($clase){
