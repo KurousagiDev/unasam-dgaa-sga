@@ -49,7 +49,7 @@
                                        class="btn btn-sm btn-default btn-hover-primary">
                                         <i class="pli-consulting icon-lg icon-fw"></i>Regularizar asistencia</a>
                                     @if(user()->administrador())
-                                        {{$curso}}
+                                        {{json_encode($curso)}}
                                     @endif
                                 </div>
                             </div>
