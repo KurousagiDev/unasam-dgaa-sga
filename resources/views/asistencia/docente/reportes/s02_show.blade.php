@@ -64,7 +64,7 @@
                             <th>ASISTENTES</th>
                             <td>{{$clase->inasistencias->count()}}</td>
                             <th>TEMA</th>
-                            <td colspan="5">{{$clase->tema}}</td>
+                            <td colspan="5">{{utf8_decode($clase->tema)}}</td>
                         </tr>
                         <tr class="bg-gray-dark">
                             <th class="text-center">N°</th>

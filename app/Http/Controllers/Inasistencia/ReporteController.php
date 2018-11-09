@@ -76,4 +76,15 @@ class ReporteController extends Controller
         });
         return response()->json($a);
     }
+
+    public function regularizar(Trabajador $trabajador, Request $request)
+    {
+        $semestre = $this->inicializarSemestre($request);
+        $cursos = DB::connection('sqlsrv')->select("exec asistencia.ck_listar_materias_total ?,?", [$trabajador->Trabajador,
+            $semestre]);
+
+        $cursos = $this->convierteConsultaAObjeto(collect($cursos));
+
+        return view('asistencia.docente.reportes.ant_regularizar', ['docente' => $trabajador, 'cursos' => $cursos, 'semestre' => $semestre]);
+    }
 }

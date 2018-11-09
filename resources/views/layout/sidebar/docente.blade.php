@@ -113,6 +113,9 @@
 @include('layout.sidebar._sidebar_item', ['id' => 'docente_asistencia2', 'url' => route('asistencia.trabajador.reporte.index', user()->Trabajador),
 'icon' => 'ti-check-box', 'text' => 'Reportes de asistencia', 'is_title' => true])
 
+@include('layout.sidebar._sidebar_item', ['id' => 'docente_asistencia3', 'url' => route('asistencia.trabajador.reporte.regularizar', user()->Trabajador),
+'icon' => 'ti-write', 'text' => 'Regularización de asistencia', 'is_title' => true])
+
 <li class="list-divider"></li>
 <li class="list-header">Evaluaciones</li>
 

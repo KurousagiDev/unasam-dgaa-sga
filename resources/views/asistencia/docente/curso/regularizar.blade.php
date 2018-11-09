@@ -11,14 +11,14 @@
                 </div>
                 <div class="panel-body" id="panel_tema" data-target="#panel_tema" style="height: 80px">
                     <div class="row">
-                        <div class="col-md-9">
+                        <div class="col-md-9 col-xs-9">
                             <div class="form-group">
                                 <label for="tema" class="control-label">Tema</label>
                                 <input type="text" class="form-control" id="tema" name="tema" v-model="clase.tema"
                                        style=" border-color: #25476a">
                             </div>
                         </div>
-                        <div class="col-md-3">
+                        <div class="col-md-3 col-xs-3">
                             <div class="form-group" v-if="clase.tema">
                                 <label class="control-label">&nbsp;</label><br>
                                 <button class="btn btn-primary" @click="registrarTema" v-if="clase.tema.length > 0">
@@ -62,7 +62,7 @@
                 <div class="panel-body">
                     <div class="row table-responsive" v-if="alumnos.length > 0">
                         <div class="col-md-12">
-                            <table class="table table-condensed table-bordered" style="font-size: 11px">
+                            <table class="table table-condensed table-bordered" style="font-size: 11px" v-if="clase.tema">
 
                                 <thead>
                                 <tr>
@@ -99,7 +99,11 @@
                                 </tr>
                                 </tbody>
                             </table>
-
+                            <div class="col-md-12" v-else>
+                                <div class="alert alert-danger media fade in">
+                                    <strong>Debe guardar su tema antes de llenar su asistencia</strong>
+                                </div>
+                            </div>
                         </div>
                     </div>
                     <div class="col-md-12" v-else>

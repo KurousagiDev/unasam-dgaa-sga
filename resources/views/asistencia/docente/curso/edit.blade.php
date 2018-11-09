@@ -14,7 +14,8 @@
                         <div class="col-md-9 col-xs-9">
                             <div class="form-group">
                                 <label for="tema" class="control-label">Tema</label>
-                                <input type="text" class="form-control" id="tema" name="tema" v-model="clase.tema" style=" border-color: #25476a">
+                                <input type="text" class="form-control" id="tema" name="tema" v-model="clase.tema"
+                                       style=" border-color: #25476a">
                             </div>
                         </div>
                         <div class="col-md-3 col-xs-3">
