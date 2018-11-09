@@ -3,6 +3,7 @@
 namespace App;
 
 use Illuminate\Database\Eloquent\Model;
+use phpDocumentor\Reflection\Types\This;
 
 class CursoProgramadoGrupo extends Model
 {
@@ -113,5 +114,20 @@ class CursoProgramadoGrupo extends Model
     }
     public function getId(){
         return $this->CursoProgramadoGrupo;
+    }
+    public  function  getTipoAttribute(){
+
+        $result=CursoProgramado::where('Sede',$this->Sede)->
+                                            where('Semestre',$this->Semestre)->
+                                            where('Escuela',$this->Escuela)->
+                                            where('Curricula',$this->Curricula)->
+                                            where('Curso',$this->Curso)->
+                                            where('Seccion',$this->Seccion)->
+                                            first();
+        if ($result){
+            return $result->tipo;
+        }
+        return 'N';
+
     }
 }
