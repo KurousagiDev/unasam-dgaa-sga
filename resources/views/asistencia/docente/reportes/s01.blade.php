@@ -72,11 +72,11 @@
                     </tr>
                     @foreach($cronogramas as $cronograma)
                         <tr>
-                            <td>{{$cronograma->carga_type=='App\CursoProgramado'?'Teoría':'Práctica'}}</td>
-                            <td colspan="2" width="25%">{{$cronograma->numero_horas}}</td>
-                            <td colspan="2" width="25%">{{$cronograma->carga?$cronograma->carga->Ambiente:'E401'}}</td>
-                            <td>{{$cronograma->horario_inicio->Dia}}</td>
-                            <td>{{\Carbon\Carbon::parse($cronograma->horario_inicio->HoraIni)->format('h:i A')}}</td>
+                            <td>{{$cronograma->curso_programado_type=='App\CursoProgramado'?'Teoría':'Práctica'}}</td>
+                            <td colspan="2" width="25%">{{$cronograma->numero_sesion}}</td>
+                            <td colspan="2" width="25%">Ambiente</td>
+                            <td></td>
+                            <td></td>
                         </tr>
                     @endforeach
                     </thead>
@@ -93,14 +93,16 @@
                     </tr>
                     </thead>
                     <tbody>
-                    @foreach($clases as $clase)
+                    @foreach($clases as $numero_semana=>$semanas)
                         <tr>
-                            <td class="text-center">{{$clase->numero_semana}}</td>
+                            <td class="text-center">{{$numero_semana}}</td>
+                            @foreach($semanas as $clase)
                             <td class="text-center">{{$clase->sesion}}</td>
                             <td class="text-center">{{$clase->horas}}</td>
                             <td>{{$clase->tema}}</td>
-                            <td class="text-center" width="10%">{{Carbon::parse($clase->fechaini)->format('d/m/Y')}}{{$clase->estado=='REPROGRAMADO'?' (R)':''}}</td>
+                            <td class="text-center" width="10%">{{Carbon::parse($clase->fecha_inicio)->format('d/m/Y')}}{{$clase->estado !='pendiente' ?'(S)':''}}</td>
                             <td></td>
+                                @endforeach
                         </tr>
                     @endforeach
                     </tbody>

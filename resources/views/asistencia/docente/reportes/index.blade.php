@@ -31,6 +31,10 @@
                             <div class="row">
                                 <div class="btn-group">
 
+                                    {{--<a href="{{route('asistencia.curso.s01.index', [$curso->curso_programado_id, 'tipo' => $curso->curso_programado_type])}}"
+                                       class="btn btn-sm btn-default btn-hover-primary">
+                                        <i class="pli-consulting icon-lg icon-fw"></i>Formato S01</a>
+--}}
                                     <a href="{{route('asistencia.curso.s02.index', [$curso->curso_programado_id, 'tipo' => $curso->curso_programado_type])}}"
                                        class="btn btn-sm btn-default btn-hover-primary">
                                         <i class="pli-consulting icon-lg icon-fw"></i>Formato S02</a>

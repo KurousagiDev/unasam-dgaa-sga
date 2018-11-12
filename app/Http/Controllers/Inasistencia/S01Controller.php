@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Controllers\Asistencia;
+namespace App\Http\Controllers\Inasistencia;
 
 use App\CursoProgramado;
 use App\CursoProgramadoGrupo;
@@ -25,15 +25,20 @@ class S01Controller extends Controller
         ]);
 
         $tipo = $request->get('tipo');
-        if ($tipo == 'T') {
+        if ($tipo == 'App\CursoProgramado') {
             $curso = CursoProgramado::findOrFail($curso_programado);
             $trabajador = Trabajador::findOrFail($curso->TrabajadorTeoria);
         }
-        if ($tipo == 'P') {
+        if ($tipo == 'App\CursoProgramadoGrupo') {
             $curso = CursoProgramadoGrupo::findOrFail($curso_programado);
             $trabajador = Trabajador::findOrFail($curso->Trabajador);
         }
-        $cronogramas = $curso->cronogramas()->with('clases')->get();
+        $cronogramas = $trabajador->sesiones()->orderBy('id','ASC')->with('curso_programado')->where('semestre', $curso->Semestre)->with('clases.inasistencias')->get();
+        $cronogramas = $cronogramas->filter(function ($cronograma) use ($curso) {
+            $curso_igual = $cronograma->curso_programado->datoscurso->id == $curso->datoscurso->id;
+            $seccion_igual = $cronograma->curso_programado->Seccion == $curso->Seccion;
+            return $curso_igual && $seccion_igual;
+        });
         $clases = collect();
         foreach ($cronogramas as $cronograma) {
             foreach ($cronograma->clases as $clase) {
@@ -44,7 +49,14 @@ class S01Controller extends Controller
             }
         }
 
-        $clases = $clases->sortBy('orden');
+        $clases = $clases->sortBy('numero_semana');
+        $clases = $clases->groupBy('numero_semana');
+
+        $clases->transform(function($clase){
+            return $clase->sortBy('sesion_id');
+        });
+
+
         if ($request->has('pdf')) {
             return PDF::loadView('asistencia.docente.reportes.s01_print', compact('cronogramas', 'curso', 'trabajador', 'clases'))
                 ->stream('Formato S01.pdf');
