@@ -77,7 +77,7 @@
                href="{{route('trabajador.actividad_semestral.show', [$trabajador->Trabajador, 'actividad_semestral' => $trabajador->actividad_semestral()->first()->id])}}"
                class="list-group-item">
                 <div class="media-left pos-rel">
-                    <div class="icon-wrap icon-wrap-sm icon-circle bg-mint">
+                    <div class="icon-wrap icon-wrap-sm icon-circle bg-danger">
                         <i class="ti-calendar"></i>
                     </div>
                 </div>
@@ -92,12 +92,25 @@
            class="list-group-item" target="_blank">
             <div class="media-left pos-rel">
                 <div class="icon-wrap icon-wrap-sm icon-circle bg-mint">
-                    <i class="ti-medall"></i>
+                    <i class="ti-check-box"></i>
                 </div>
             </div>
             <div class="media-body">
                 <p class="mar-no">Reportes de asistencia</p>
-                <small class="text-muted"></small>
+                <small class="text-muted">Formatos S01, S02 y S03</small>
+            </div>
+        </a>
+        {{--Regularizar Asistencia--}}
+        <a href="{{route('asistencia.trabajador.reporte.regularizar', $trabajador->Trabajador)}}"
+           class="list-group-item" target="_blank">
+            <div class="media-left pos-rel">
+                <div class="icon-wrap icon-wrap-sm icon-circle bg-purple">
+                    <i class="ti-write"></i>
+                </div>
+            </div>
+            <div class="media-body">
+                <p class="mar-no">Regularizar asistencia</p>
+                <small class="text-muted">Ingresar asistencias de sesiones pasadas</small>
             </div>
         </a>
     </div>

@@ -130,7 +130,7 @@
             </div>
             <div class="media-body">
                 <p class="mar-no">Registro de asistencia</p>
-                <small class="text-muted"></small>
+                <small class="text-muted">Registrar asistencia de la materia programada ahora</small>
             </div>
         </a>
     </div>
