@@ -26,7 +26,7 @@ class MatriculaController extends Controller
 
     public function __construct()
     {
-        $this->middleware('matricula_habilitada', ['only' => ['edit', 'destroy']]);
+        $this->middleware('matricula_habilitada', ['only' => ['edit']]);
     }
 
     /**
@@ -182,7 +182,7 @@ class MatriculaController extends Controller
             'UsuarioRegistro' => user()->getId(),
             'Aplazado' => 'NP',
             'EsAplazado' => 0,
-            'Observaciones' => $request->has('motivo')?$request->get('motivo'):'----',
+            'Observaciones' => $request->has('motivo') ? $request->get('motivo') : '----',
             'modificable' => 1,
             'adicional' => 0
         ]);
@@ -258,7 +258,7 @@ class MatriculaController extends Controller
 
         $rendimiento_audit = $rendimiento->toArray();
         unset($rendimiento_audit['Rendimiento']);
-        $rendimiento_audit['razon_eliminacion'] = utf8_decode('Eliminado por retiro de materias 4ta semana');
+        $rendimiento_audit['razon_eliminacion'] = utf8_decode('Eliminado por retiro de materias 4ta semana, 10ma semana');
         $rendimiento_audit['usuario'] = user()->getName();
         $rendimiento_audit['fecha_eliminacion'] = Carbon::now()->toDateTimeString();
 
@@ -308,7 +308,9 @@ class MatriculaController extends Controller
             'rendimiento_eliminado_id' => $rendimiento_audit->Rendimiento,
             'motivo' => 'Retiro de materias, 4ta semana.'
         ]);
-        $rendimiento->delete();
+        if ($rendimiento->Vez >= 3) {
+            $rendimiento->delete();
+        }
     }
 
     private function checkIfMatriculaHabilitada($alumno)
