@@ -32,7 +32,8 @@
                 <div class="row">
                     <h4 class="text-thin">
                         Estimado(a). Docente: <br>
-                        Por favor lea el siguiente documento, sobre las normas a seguir en los laboratorios de Biología.
+                        Se les solicita completar la encuesta:
+                        Gracias por su apoyo
                     </h4>
                 </div>
                 <hr>
@@ -40,7 +41,7 @@
                     {{csrf_field()}}
                     <div class="row">
                         <div class="col-md-12">
-                            <iframe src="/res/ManualBiologia.pdf"
+                            <iframe src="https://docs.google.com/forms/d/e/1FAIpQLSfSPJRxllBuCkInikcR6ZRTTHtxpH_3atqVGzEXQ7O3StFEWw/viewform?embedded=true"
                                     width="100%" height="700" frameborder="0" marginheight="0" marginwidth="0">
                                 Loading...
                             </iframe>

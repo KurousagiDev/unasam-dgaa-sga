@@ -16,6 +16,8 @@ class Curso extends Model
     protected $casts = [
         'Curso' => 'string',
         'Ciclo' => 'string',
+        'Escuela' => 'string',
+        'Curricula' => 'string',
         'NumeroCreditos' => 'integer'
     ];
 

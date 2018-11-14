@@ -35,22 +35,24 @@
                         <div class="row">
                             <div class="col-md-12">
                                 <?php
+                                    /*
                                 $suma = DB::connection('sqlsrv')->select("SELECT SUM(CASE WHEN C.TipoCurso ='O' THEN C.NumeroCreditos END) AS 'obligatorios',
                         SUM(CASE WHEN C.TipoCurso ='E' THEN C.NumeroCreditos END) AS 'electivos' FROM Curso C
                         INNER JOIN Rendimiento R ON C.Curso = R.Curso AND C.Escuela = R.Escuela AND C.Curricula = R.Curricula
                         WHERE R.Alumno = ? AND R.Escuela = ? AND R.Curricula = ? AND (R.TipoAprobado = ? OR R.TipoAprobado = ?) AND R.Promedio > ?", [
                                     user()->alumno, user()->Escuela, user()->Curricula, 'M', 'E', 10
                                 ])[0];
-
                                 $curricula = App\Curricula::where('Escuela', user()->Escuela)->where('Curricula', user()->Curricula)->first();
-
-                                ?>
                                 @if($suma->obligatorios >= $curricula->CreditosMinimosObligatorios && $suma->electivos >= $curricula->CreditosMinimosElectivos)
-                                    <iframe src="https://docs.google.com/forms/d/e/1FAIpQLSfsZ3vCv9kxaQbjRuP9ocFcbKqEXvLhpsZnKrK7dU3O1H5fhA/viewform?embedded=true"
+
+
+                                @endif
+                                */
+                                    ?>
+                                    <iframe src="https://docs.google.com/forms/d/e/1FAIpQLSevsu-zJFqTCIEd9e3PgjFP7YtPbbyhCMnoLfYvgLJdhEWL8w/viewform?embedded=true"
                                             width="100%" height="700" frameborder="0" marginheight="0" marginwidth="0">
                                         Loading...
                                     </iframe>
-                                @endif
                             </div>
                         </div>
                         <hr>
