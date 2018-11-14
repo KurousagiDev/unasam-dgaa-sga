@@ -57,7 +57,7 @@
                         </div>
                         <hr>
                         <div class="row">
-                            <div class="col-md-4 col-md-offset-4">
+                            <div class="col-md-6 col-md-offset-3">
                                 <div class="form-group">
                                     <button type="submit"
                                             class="btn btn-block btn-rounded btn-hover-primary btn-bordered-primary btn-default btn-lg btn-labeled fa fa-save">

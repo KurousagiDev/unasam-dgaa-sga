@@ -53,7 +53,7 @@
                             <div class="form-group">
                                 <button type="submit"
                                         class="btn btn-block btn-rounded btn-hover-primary btn-bordered-primary btn-default btn-lg btn-labeled fa fa-save">
-                                    Declaro haber leído las normas del laboratorio.
+                                    Declaro haber completado la encuesta.
                                 </button>
                             </div>
                         </div>
