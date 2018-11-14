@@ -66,7 +66,7 @@ class ResolucionController extends Controller
         }
         if ($datos['motivo'] == 'retiro') {
 
-            Alumno::whereIn('alumno', $datos['alumno'])->update(['Activo' => false, 'Observaciones' => 'Retiro ' . $datos['semestre']]);
+            Alumno::whereIn('alumno', $datos['alumno'])->update(['Observaciones' => 'Retiro de semestre' . $datos['semestre']]);
             $rendimientos = Rendimiento::whereIn('alumno', $datos['alumno'])->where('TipoAprobado', 'M')->where('Semestre', $datos['semestre'])->get();
 
             $rendimientos->each(function ($rendimiento) {
