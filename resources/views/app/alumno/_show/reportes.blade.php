@@ -120,7 +120,7 @@
                     </div>
                 </a>
                 {{--Asistencias--}}
-                <a :href="'/alumno/{{$alumno->getId()}}/asistencias/'+semestre"
+                <a :href="'/alumno/{{$alumno->getId()}}/inasistencias?semestre='+semestre"
                    class="list-group-item" target="_blank">
                     <div class="media-left pos-rel">
                         <div class="icon-wrap icon-wrap-sm icon-circle bg-pink">
