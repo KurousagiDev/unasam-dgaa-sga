@@ -16,6 +16,9 @@
 @if(user()->roles->contains('codigo', 'consultas'))
     @include('layout.sidebar._consultas')
 @endif
+@if(user()->roles->contains('codigo', 'consultas_docentes'))
+    @include('layout.sidebar._consultas_docentes')
+@endif
 @if(user()->esJefeLaboratorio())
     @include('layout.sidebar._jefes_laboratorio')
 @endif

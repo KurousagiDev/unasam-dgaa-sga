@@ -54,7 +54,7 @@
                         <div class="list-group">
                             @foreach($escuelas->sortBy('nombre') as $escuela)
                                 <a class="list-group-item list-item-sm"
-                                   href="/res/mallas_firmadas/{{strtoupper($escuela->nombre)}}.pdf">{{strtoupper($escuela->nombre)}}</a>
+                                   href="/res/mallas_firmadas/{{$escuela->nombre}}.pdf">{{$escuela->nombre}}</a>
                             @endforeach
                         </div>
                     </div>

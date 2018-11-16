@@ -13,6 +13,9 @@ class CursoProgramadoGrupo extends Model
     public $timestamps = false;
 
     protected $casts = [
+        'Curso' => 'string',
+        'Escuela' => 'string',
+        'Curricula' => 'string',
         'escuela' => 'integer',
         'revisado' => 'boolean',
         'completado' => 'boolean',

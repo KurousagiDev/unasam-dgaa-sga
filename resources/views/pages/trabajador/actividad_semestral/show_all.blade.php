@@ -20,7 +20,7 @@
             <hr>
             <div class="row">
                 <div class="col-xs-10">
-                    <h2 class="mar-no">{{$actividad_semestre->trabajador->NombreCompleto}}
+                    <h2 class="mar-no">{{utf8_encode($actividad_semestre->trabajador->NombreCompleto)}}
                     </h2>
                 </div>
                 <div class="col-xs-2 pull-right">
@@ -34,7 +34,7 @@
             <div class="row">
                 <div class="col-xs-12">
                     <h3>Declaración de Actividad Semestral
-                        <small>2018-1</small>
+                        <small>2018-2</small>
                     </h3>
                 </div>
             </div>
@@ -82,9 +82,7 @@
                         </tbody>
                     </table>
                 </div>
-                <br><br><br>
                 <h4 class="mar-no">II. Distribución horaria semanal</h4>
-
                 <div class="row">
                     <table class="table table-condensed table-bordered" style="font-size: 11px">
                         <tbody>
