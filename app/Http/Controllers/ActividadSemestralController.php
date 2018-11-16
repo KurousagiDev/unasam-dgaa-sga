@@ -170,8 +170,10 @@ GROUP BY trabajador_id'));
     public function showDepartamento(Request $request, $departamento)
     {
         $departamento = DepartamentoAcademico::findOrFail($departamento);
+        $docentes = $departamento->trabajadores()->where('Dedicacion','!=','JP')->get();
+        $docentes = CursoProgramado::where('Semestre', confing('settings.semestre'))->whereIn('TrabajadorTeoria', [$docentes->pluck('Trabajador')])->select('TrabajadorTeoria as Trabajador')->get();
         $actividades = ActividadSemestral::select('trabajador_id', DB::raw('MAX(semestre) AS semestre'), DB::raw('MAX(id) AS id'))
-            ->whereIn('trabajador_id', $departamento->trabajadores->pluck('Trabajador'))->groupBy('trabajador_id')->get();
+            ->whereIn('trabajador_id', $docentes->pluck('Trabajador'))->groupBy('trabajador_id')->get();
         $actividades_semestre = ActividadSemestral::whereIn('id', $actividades->pluck('id'))->get();
 
         foreach ($actividades_semestre as $key => $actividad_semestre) {
