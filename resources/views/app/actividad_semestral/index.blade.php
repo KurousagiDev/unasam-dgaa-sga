@@ -44,6 +44,6 @@
             data: {
                 departamento: 0
             }
-        };
+        });
     </script>
 @endsection
