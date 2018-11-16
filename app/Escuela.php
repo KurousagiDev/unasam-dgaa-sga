@@ -46,12 +46,12 @@ class Escuela extends Model
     {
         return $this->hasMany(Silabo::class);
     }
-
+/*
     public function getNombreAttribute($value)
     {
         return ucfirst(mb_strtolower($value, 'UTF-8'));
     }
-
+*/
     public function users()
     {
         return $this->belongsToMany(\App\User::class);
