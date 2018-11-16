@@ -82,9 +82,7 @@
                         </tbody>
                     </table>
                 </div>
-                <br><br><br>
                 <h4 class="mar-no">II. Distribución horaria semanal</h4>
-
                 <div class="row">
                     <table class="table table-condensed table-bordered" style="font-size: 11px">
                         <tbody>
