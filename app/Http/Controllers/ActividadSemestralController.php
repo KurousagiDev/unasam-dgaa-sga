@@ -26,6 +26,17 @@ class ActividadSemestralController extends Controller
     }
 
     /**
+     * Display a listing of the resource.
+     *
+     * @return \Illuminate\Http\Response
+     */
+    public function indexDepartamento()
+    {
+        $departamentos = DepartamentoAcademico::get();
+        return view('app.actividad_semestral.index', compact('departamentos'));
+    }
+
+    /**
      * Show the form for creating a new resource.
      *
      * @param Trabajador $trabajador

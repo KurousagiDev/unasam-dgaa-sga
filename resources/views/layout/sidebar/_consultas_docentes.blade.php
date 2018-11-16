@@ -7,6 +7,8 @@
 'icon' => 'fa fa-table', 'text' => 'Carga y horarios docentes', 'is_title' => true])
 @include('layout.sidebar._sidebar_item', ['id' => 'docente_index', 'url' => route('docente.index'),
 'icon' => 'ti ti-user', 'text' => 'Legajos docentes', 'is_title' => true])
+@include('layout.sidebar._sidebar_item', ['id' => 'actividad_semestral_index', 'url' => route('actividad_semestral.index'),
+'icon' => 'ti ti-file', 'text' => 'Actividad semestral', 'is_title' => true])
 
 <li class="list-header">Otros</li>
 @include('layout.sidebar._sidebar_item', ['id' => 'encuesta_academica_index', 'url' => route('encuesta_academica.index'),
