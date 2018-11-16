@@ -159,7 +159,7 @@ GROUP BY trabajador_id'));
         $departamento = DepartamentoAcademico::findOrFail($departamento);
         $actividades = ActividadSemestral::select('trabajador_id', DB::raw('MAX(semestre) AS semestre'), DB::raw('MAX(id) AS id'))
             ->whereIn('trabajador_id', [$departamento->trabajadores->pluck('Trabajador')])->groupBy('trabajador_id')->get();
-
+        dd($actividades);
         $actividades_semestre = ActividadSemestral::whereIn('id', $actividades->pluck('id'))->paginate(25);
 
         foreach($actividades_semestre as $key=>$actividad_semestre){
