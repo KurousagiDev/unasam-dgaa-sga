@@ -157,9 +157,10 @@ GROUP BY trabajador_id'));
     public function showDepartamento(Request $request, $departamento)
     {
         $departamento = DepartamentoAcademico::findOrFail($departamento);
+        $tra = $departamento->trabajadores->pluck('Trabajador');
         $actividades = ActividadSemestral::select('trabajador_id', DB::raw('MAX(semestre) AS semestre'), DB::raw('MAX(id) AS id'))
             ->whereIn('trabajador_id', [$departamento->trabajadores->pluck('Trabajador')])->groupBy('trabajador_id')->get();
-        dd($actividades);
+        dd(compact('departamento', 'tra'));
         $actividades_semestre = ActividadSemestral::whereIn('id', $actividades->pluck('id'))->paginate(25);
 
         foreach($actividades_semestre as $key=>$actividad_semestre){
