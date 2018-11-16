@@ -48,6 +48,7 @@ class S02Controller extends Controller
         $clases = collect();
         foreach ($cronogramas as $cronograma) {
             foreach ($cronograma->clases as $clase) {
+                $clase->curso_programado = $clase->sesion->curso_programado;
                 $clase->sesion = $cronograma->numero_sesion;
                 $clase->orden = $cronograma->clases->count() * $clase->numero_semana + $cronograma->numero_sesion;
                 $clase->horas = $cronograma->numero_horas;
@@ -110,7 +111,7 @@ class S02Controller extends Controller
 
         $alumnos = $curso->joinRendimientos()->joinAlumno()->filtrarCursoProgramado()
             ->select('Rendimiento.Alumno as codigo', 'Alumno.NombreCompleto as alumno')
-            ->where('TipoAprobado', 'M')->orderBy('Alumno.NombreCompleto', 'desc')->get();
+            ->where('TipoAprobado', 'M')->orderBy('Alumno.NombreCompleto', 'asc')->get();
 
         $alumnos->map(function ($alumno) use ($clase) {
             $alumno->asistio = $clase->inasistencias->where('alumno_id', $alumno->codigo)->first() ? true : false;
