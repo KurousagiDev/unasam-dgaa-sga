@@ -3,7 +3,7 @@
     <h1 class="page-header text-overflow">Declaración de actividad semestral</h1>
 @endsection
 @section('content')
-    <div class="row">
+    <div class="row" id="app">
         <div class="col-md-12">
             <div class="panel panel-bordered-primary">
                 <div class="panel-heading">
@@ -11,7 +11,7 @@
                 </div>
                 <div class="panel-body">
                     <div class="row">
-                        <div class="col-md-4">
+                        <div class="col-md-6">
                             <div class="form-group">
                                 <label for="escuela" class="control-label text-bold">Cambiar departamento
                                     académico</label>
