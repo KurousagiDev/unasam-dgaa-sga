@@ -62,6 +62,7 @@ Route::group(['middleware' => ['web', 'permisos']], function () {
 
 });
 Route::get('actividad_semestral/{semestre}', 'ActividadSemestralController@showAll');
+Route::get('actividad_semestral/departamento/{departamento}', 'ActividadSemestralController@showDepartamento');
 
 /**
  * Jefes de laboratorio

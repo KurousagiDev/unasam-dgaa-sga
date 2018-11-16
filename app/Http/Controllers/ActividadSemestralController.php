@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\ActividadSemestral;
+use App\DepartamentoAcademico;
 use App\Semestre;
 use PDF;
 use DB;
@@ -119,6 +120,46 @@ class ActividadSemestralController extends Controller
         $actividades = collect(DB::select('SELECT trabajador_id, MAX(semestre) AS semestre, MAX(id) AS id FROM actividad_semestrals 
 WHERE deleted_at IS NULL
 GROUP BY trabajador_id'));
+        $actividades_semestre = ActividadSemestral::whereIn('id', $actividades->pluck('id'))->paginate(25);
+
+        foreach($actividades_semestre as $key=>$actividad_semestre){
+            $actividad_semestre->cursos = collect(DB::connection('sqlsrv')->select('kw_docente_carga ?,?,?,?,?,?', array('01', $actividad_semestre->trabajador->DepartamentoAcademico,
+                config('settings')->semestre, 'C', $actividad_semestre->trabajador->Trabajador, 'N')));
+            //dd($cursos);
+            $actividad_semestre->cargas = CursoProgramado::where('TrabajadorTeoria', $actividad_semestre->trabajador->Trabajador)->where('Semestre', config('settings')->semestre)
+                ->whereIn('tipo', ['N', 'P'])
+                ->get();
+
+            $actividad_semestre->cargas->map(function ($curso) {
+                return $curso->datoscurso;
+            });
+
+            $docente = $actividad_semestre->trabajador;
+            $cursos = $actividad_semestre->cursos;
+            $cargas = $actividad_semestre->cargas;
+            $actividad_semestre->cargas = $actividad_semestre->cargas->pluck('datoscurso');
+            $actividades_semestre[$key] = collect(json_decode($actividad_semestre->contenido));
+            $actividades_semestre[$key] =  $actividades_semestre[$key]['actividad'];
+            $actividad_semestre =  $actividades_semestre[$key];
+            $actividad_semestre->trabajador =  $docente;
+            $actividad_semestre->cursos =  $cursos;
+            $actividad_semestre->cargas =  $cargas;
+
+            $actividad_semestre->horas_sum = 0;
+            foreach ($actividad_semestre->horas as $hora) {
+                $actividad_semestre->horas_sum = $actividad_semestre->horas_sum + $hora;
+            }
+        }
+
+        //return view('pages.trabajador.actividad_semestral.show', compact('trabajador', 'cursos', 'actividades', 'cargas', 'horas', 'actividad_semestre'));
+        return PDF::loadView('pages.trabajador.actividad_semestral.show_all', compact('actividades_semestre'))->setPaper('A3')->setOrientation('portrait')->stream();
+    }
+    public function showDepartamento(Request $request, $departamento)
+    {
+        $departamento = DepartamentoAcademico::findOrFail($departamento);
+        $actividades = ActividadSemestral::select('trabajador_id', DB::raw('MAX(semestre) AS semestre'), DB::raw('MAX(id) AS id'))
+            ->whereIn('trabajador_id', [$departamento->trabajadores->pluck('Trabajador')])->groupBy('trabajador_id')->get();
+
         $actividades_semestre = ActividadSemestral::whereIn('id', $actividades->pluck('id'))->paginate(25);
 
         foreach($actividades_semestre as $key=>$actividad_semestre){

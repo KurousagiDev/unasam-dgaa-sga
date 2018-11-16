@@ -1,0 +1,13 @@
+<li class="list-divider"></li>
+
+
+<li class="list-divider"></li>
+<li class="list-header">Docentes</li>
+@include('layout.sidebar._sidebar_item', ['id' => 'trabajador_index', 'url' => route('departamento.carga.index', user()->departamentos()->first()),
+'icon' => 'fa fa-table', 'text' => 'Carga y horarios docentes', 'is_title' => true])
+@include('layout.sidebar._sidebar_item', ['id' => 'docente_index', 'url' => route('docente.index'),
+'icon' => 'ti ti-user', 'text' => 'Legajos docentes', 'is_title' => true])
+
+<li class="list-header">Otros</li>
+@include('layout.sidebar._sidebar_item', ['id' => 'encuesta_academica_index', 'url' => route('encuesta_academica.index'),
+'icon' => 'ti-calendar', 'text' => 'Resultados encuestas', 'is_title' => true])
