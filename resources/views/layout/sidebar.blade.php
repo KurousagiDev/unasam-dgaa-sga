@@ -84,7 +84,10 @@
                             @include('layout.sidebar.autoridad')
                         @endif
 
-
+                        <li class="list-divider"></li>
+                        <li class="list-header">Licenciamiento</li>
+                        @include('layout.sidebar._sidebar_item', ['id' => 'plan_index1', 'url' => '/reportes',
+                  'icon' => 'ti-file', 'text' => 'Reportes de licenciamiento', 'is_title' => false, 'class'=> ''])
                         <li class="list-divider"></li>
                         <li class="list-header">Directivas</li>
                         @include('layout.sidebar._sidebar_item', ['id' => 'plan_index1', 'url' => '/res/cronogramas/2018-2.jpg',

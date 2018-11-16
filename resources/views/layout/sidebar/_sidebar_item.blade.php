@@ -1,5 +1,5 @@
 <li id="{{$id}}">
-    <a href="{{$url}}" target="{{isset($target)?$target:''}}">
+    <a href="{{$url}}" class="{{isset($class)?$class:''}}" target="{{isset($target)?$target:''}}">
         @if(isset($icon))
             <i class="{{$icon}}"></i>
         @endif
