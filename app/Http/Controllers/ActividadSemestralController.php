@@ -171,7 +171,7 @@ GROUP BY trabajador_id'));
     {
         $departamento = DepartamentoAcademico::findOrFail($departamento);
         $docentes = $departamento->trabajadores()->where('Dedicacion','!=','JP')->get();
-        $docentes = CursoProgramado::where('Semestre', config('settings.semestre'))->whereIn('TrabajadorTeoria', [$docentes->pluck('Trabajador')])->select('TrabajadorTeoria as Trabajador')->get();
+        $docentes = CursoProgramado::where('Semestre', config('settings.semestre'))->whereIn('TrabajadorTeoria', $docentes->pluck('Trabajador'))->select('TrabajadorTeoria as Trabajador')->get();
         $actividades = ActividadSemestral::select('trabajador_id', DB::raw('MAX(semestre) AS semestre'), DB::raw('MAX(id) AS id'))
             ->whereIn('trabajador_id', $docentes->pluck('Trabajador'))->groupBy('trabajador_id')->get();
         $actividades_semestre = ActividadSemestral::whereIn('id', $actividades->pluck('id'))->get();
