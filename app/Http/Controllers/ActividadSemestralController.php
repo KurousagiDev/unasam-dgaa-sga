@@ -135,8 +135,8 @@ GROUP BY trabajador_id'));
         $actividades_semestre = ActividadSemestral::whereIn('id', $actividades->pluck('id'))->paginate(25);
 
         foreach ($actividades_semestre as $key => $actividad_semestre) {
-            $actividad_semestre->cursos = collect(DB::connection('sqlsrv')->select('kw_docente_carga ?,?,?,?,?,?', array('01', $actividad_semestre->trabajador->DepartamentoAcademico,
-                config('settings')->semestre, 'C', $actividad_semestre->trabajador->Trabajador, 'N')));
+            $actividad_semestre->cursos = collect(DB::connection('sqlsrv')->select('kw_docente_carga ?,?,?,?,?,?,?', array('01', $actividad_semestre->trabajador->DepartamentoAcademico,
+                config('settings')->semestre, 'C', $actividad_semestre->trabajador->Trabajador, 'N', $request->get('filtro'))));
             //dd($cursos);
             $actividad_semestre->cargas = CursoProgramado::where('TrabajadorTeoria', $actividad_semestre->trabajador->Trabajador)->where('Semestre', config('settings')->semestre)
                 ->whereIn('tipo', ['N', 'P'])
