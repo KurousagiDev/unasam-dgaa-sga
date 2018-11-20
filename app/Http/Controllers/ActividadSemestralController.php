@@ -188,7 +188,7 @@ GROUP BY trabajador_id'));
                 $docentes = $departamento->trabajadores()->get();
                 break;
             default;
-                $docentes = [];
+                $docentes = collect([]);
                 break;
         }
         $docentes = CursoProgramado::where('Semestre', config('settings.semestre'))->whereIn('TrabajadorTeoria', $docentes->pluck('Trabajador'))->select('TrabajadorTeoria as Trabajador')->get();

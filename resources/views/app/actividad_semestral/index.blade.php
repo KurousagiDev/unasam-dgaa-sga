@@ -28,16 +28,16 @@
                                 Filtro
                             </label>
                             <select v-model="filtro" id="filtro" class="form-control">
-                                    <option value="1">Sólo Nombrados</option>
-                                    <option value="2">Sólo Contratados</option>
-                                    <option value="2">Sólo Jefes de práctica</option>
-                                    <option value="2">Todo</option>
+                                <option value="1">Sólo Nombrados</option>
+                                <option value="2">Sólo Contratados</option>
+                                <option value="2">Sólo Jefes de práctica</option>
+                                <option value="2">Todo</option>
                             </select>
                         </div>
                         <div class="col-md-4">
                             <label class="control-label text-bold">&nbsp;</label><br>
                             <a type="submit" :disabled="departamento == 0"
-                               :href="'/actividad_semestral/departamento/'+departamento"
+                               :href="'/actividad_semestral/departamento/'+departamento+'?filtro='+filtro"
                                class="btn btn-bordered-primary btn-hover-primary btn-rounded">
                                 <i class="ti-check"> </i> Imprimir reporte
                             </a>
