@@ -278,7 +278,7 @@
                 <div class="row">
                     <div class="col-md-4 pull-right">
 
-                        Huaraz, 19 de abril de 2018
+                        Huaraz, {{Carbon::now()->format('d/m/Y')}}
                     </div>
                 </div>
                 <hr>
