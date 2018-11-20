@@ -91,7 +91,7 @@
                                 </select>
                             </div>
                         </div>
-                        <div class="row">
+                        <div class="row mt-30">
                             <div class="col-md-4">
                                 <a target="_blank" :href="'/carga/'+departamento+'?semestre='+semestre+'&filtro='+filtro"
                                    class="btn btn-mint btn-labeled fa fa-folder-open-o">
