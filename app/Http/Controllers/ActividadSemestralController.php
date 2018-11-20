@@ -170,8 +170,29 @@ GROUP BY trabajador_id'));
     public function showDepartamento(Request $request, $departamento)
     {
         $departamento = DepartamentoAcademico::findOrFail($departamento);
-        $docentes = $departamento->trabajadores()->where('Dedicacion','!=','JP')->get();
+        $docentes = $departamento->trabajadores()->where('Dedicacion', '!=', 'JP')->get();
+
+        $filtro = $request->get('filtro');
+
+        switch ($filtro) {
+            case 1:
+                $docentes = $departamento->trabajadores()->where('Condicion', '01')->where('Categoria', '!=', '04')->get();
+                break;
+            case 2:
+                $docentes = $departamento->trabajadores()->where('Condicion', '02')->where('Categoria', '!=', '04')->get();
+                break;
+            case 3:
+                $docentes = $departamento->trabajadores()->where('Categoria', '04')->get();
+                break;
+            case 4:
+                $docentes = $departamento->trabajadores()->get();
+                break;
+            default;
+                $docentes = [];
+                break;
+        }
         $docentes = CursoProgramado::where('Semestre', config('settings.semestre'))->whereIn('TrabajadorTeoria', $docentes->pluck('Trabajador'))->select('TrabajadorTeoria as Trabajador')->get();
+
         $actividades = ActividadSemestral::select('trabajador_id', DB::raw('MAX(semestre) AS semestre'), DB::raw('MAX(id) AS id'))
             ->whereIn('trabajador_id', $docentes->pluck('Trabajador'))->groupBy('trabajador_id')->get();
         $actividades_semestre = ActividadSemestral::whereIn('id', $actividades->pluck('id'))->get();

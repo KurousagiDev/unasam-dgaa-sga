@@ -11,10 +11,10 @@
                 </div>
                 <div class="panel-body">
                     <div class="row">
-                        <div class="col-md-6">
+                        <div class="col-md-5">
                             <div class="form-group">
-                                <label for="escuela" class="control-label text-bold">Cambiar departamento
-                                    académico</label>
+                                <label for="departamento" class="control-label text-bold">
+                                    Cambiar departamento académico</label>
                                 <select v-model="departamento" id="departamento" class="form-control">
                                     <option value="0">Seleccione un departamento</option>
                                     @foreach(user()->departamentos as $dep)
@@ -22,6 +22,17 @@
                                     @endforeach
                                 </select>
                             </div>
+                        </div>
+                        <div class="col-md-3">
+                            <label for="filtro" class="control-label text-bold">
+                                Filtro
+                            </label>
+                            <select v-model="filtro" id="filtro" class="form-control">
+                                    <option value="1">Sólo Nombrados</option>
+                                    <option value="2">Sólo Contratados</option>
+                                    <option value="2">Sólo Jefes de práctica</option>
+                                    <option value="2">Todo</option>
+                            </select>
                         </div>
                         <div class="col-md-4">
                             <label class="control-label text-bold">&nbsp;</label><br>
@@ -42,7 +53,8 @@
         new Vue({
             el: "#app",
             data: {
-                departamento: 0
+                departamento: 0,
+                filtro: 1
             }
         });
     </script>
