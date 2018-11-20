@@ -103,7 +103,7 @@
                             </div>
                             <div class="col-md-4">
                                 <a target="_blank"
-                                   :href="'/departamento/'+departamento+'/horario/'+semestre+'&filtro='+filtro"
+                                   :href="'/departamento/'+departamento+'/horario/'+semestre+'?filtro='+filtro"
                                    class="btn btn-danger btn-labeled fa fa-calendar">
                                     Horarios
                                 </a>
