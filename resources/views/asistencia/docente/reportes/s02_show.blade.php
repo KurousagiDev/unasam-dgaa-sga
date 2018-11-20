@@ -52,7 +52,7 @@
                             <th>HORA</th>
                             <td>{{Carbon::parse($clase->fecha_inicio)->format('h:i A')}} - {{Carbon::parse($clase->fecha_fin)->format('h:i A')}}</td>
                             <th>ASIGNATURA</th>
-                            <td colspan="5">{{utf8_encode($curso->datoscurso->Nombre)}}</td>
+                            <td colspan="5">{{$curso->datoscurso->Nombre}}</td>
                         </tr>
                         <tr>
                             <th>AULA</th>
