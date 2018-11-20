@@ -133,8 +133,8 @@ class CargaController extends Controller
     {
         $departamento = DepartamentoAcademico::findOrFail($departamento);
         $semestre = $request->has('semestre') ? $request->get('semestre') : config('settings')->semestre;
-        $docentes = collect(DB::connection('sqlsrv')->select('kw_docente_carga ?,?,?,?,?,?', ['01', $departamento->id,
-            $semestre, 'A', '', 'N']))->groupBy('trabajador');
+        $docentes = collect(DB::connection('sqlsrv')->select('kw_docente_carga ?,?,?,?,?,?,?', ['01', $departamento->id,
+            $semestre, 'A', '', 'N', $request->get('filtro')]))->groupBy('trabajador');
 
 
         $docentes->transform(function ($docente) {

@@ -79,13 +79,29 @@
                     </div>
                     <div class="panel-body">
                         <div class="row">
+                            <div class="col-md-12">
+                                <label for="filtro" class="control-label text-bold">
+                                    Filtro
+                                </label>
+                                <select v-model="filtro" id="filtro" class="form-control">
+                                    <option value="1">Sólo Nombrados</option>
+                                    <option value="2">Sólo Contratados</option>
+                                    <option value="3">Sólo Jefes de práctica</option>
+                                    <option value="4">Todo</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="row">
                             <div class="col-md-4">
-                                <a target="_blank" :href="'/carga/'+departamento+'?semestre='+semestre" class="btn btn-mint btn-labeled fa fa-folder-open-o">
+                                <a target="_blank" :href="'/carga/'+departamento+'?semestre='+semestre'&filtro='+filtro"
+                                   class="btn btn-mint btn-labeled fa fa-folder-open-o">
                                     Cargas
                                 </a>
                             </div>
                             <div class="col-md-4">
-                                <a target="_blank" :href="'/departamento/'+departamento+'/horario/'+semestre" class="btn btn-danger btn-labeled fa fa-calendar">
+                                <a target="_blank"
+                                   :href="'/departamento/'+departamento+'/horario/'+semestre+'&filtro='+filtro"
+                                   class="btn btn-danger btn-labeled fa fa-calendar">
                                     Horarios
                                 </a>
                             </div>
@@ -93,7 +109,9 @@
                         <br>
                         <div class="row">
                             <div class="col-md-4">
-                                <a target="_blank" :href="'/departamento/'+departamento+'/horario/'+semestre+'?con_carga=1&pdf=1'" class="btn btn-primary btn-labeled fa fa-calendar">
+                                <a target="_blank"
+                                   :href="'/departamento/'+departamento+'/horario/'+semestre+'?con_carga=1&pdf=1&filtro='+filtro"
+                                   class="btn btn-primary btn-labeled fa fa-calendar">
                                     Carga y horarios
                                 </a>
                             </div>
@@ -187,7 +205,8 @@
             data: {
                 docentes: [],
                 departamento: 0,
-                semestre: '{{config('settings.semestre')}}'
+                semestre: '{{config('settings.semestre')}}',
+                filtro: 1
             },
             ready: function () {
                 $('#btn_seleccionar').niftyOverlay({
