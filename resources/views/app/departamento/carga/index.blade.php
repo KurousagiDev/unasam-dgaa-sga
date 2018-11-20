@@ -80,20 +80,23 @@
                     <div class="panel-body">
                         <div class="row">
                             <div class="col-md-12">
-                                <label for="filtro" class="control-label text-bold">
-                                    Filtro
-                                </label>
-                                <select v-model="filtro" id="filtro" class="form-control">
-                                    <option value="1">Sólo Nombrados</option>
-                                    <option value="2">Sólo Contratados</option>
-                                    <option value="3">Sólo Jefes de práctica</option>
-                                    <option value="4">Todo</option>
-                                </select>
+                                <div class="form-group">
+                                    <label for="filtro" class="control-label text-bold">
+                                        Filtro
+                                    </label>
+                                    <select v-model="filtro" id="filtro" class="form-control">
+                                        <option value="1">Sólo Nombrados</option>
+                                        <option value="2">Sólo Contratados</option>
+                                        <option value="3">Sólo Jefes de práctica</option>
+                                        <option value="4">Todo</option>
+                                    </select>
+                                </div>
                             </div>
                         </div>
                         <div class="row mt-30">
                             <div class="col-md-4">
-                                <a target="_blank" :href="'/carga/'+departamento+'?semestre='+semestre+'&filtro='+filtro"
+                                <a target="_blank"
+                                   :href="'/carga/'+departamento+'?semestre='+semestre+'&filtro='+filtro"
                                    class="btn btn-mint btn-labeled fa fa-folder-open-o">
                                     Cargas
                                 </a>
