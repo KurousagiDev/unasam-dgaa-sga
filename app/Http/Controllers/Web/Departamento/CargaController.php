@@ -104,10 +104,10 @@ class CargaController extends Controller
         });
         $escuelas = Escuela::select('nombre', 'abreviatura', 'escuela_id')->where('activo', 1)->get();
 
-        if($filtro_escuela != ''){
+        if ($filtro_escuela != '') {
             $cursos = $cursos->whereLoose('Escuela', $filtro_escuela);
         }
-        return PDF::loadView('app.departamento.carga.create_print', compact('escuelas', 'departamento', 'semestre', 'cursos','con_alumnos'))
+        return PDF::loadView('app.departamento.carga.create_print', compact('escuelas', 'departamento', 'semestre', 'cursos', 'con_alumnos'))
             ->setOrientation('landscape')->stream('Carga académica por curso - ' . $departamento->nombre . ' - ' . $semestre . '.pdf');
     }
 
@@ -132,9 +132,10 @@ class CargaController extends Controller
     public function show($departamento, Request $request)
     {
         $departamento = DepartamentoAcademico::findOrFail($departamento);
+        $filtro = $request->get('filtro');
         $semestre = $request->has('semestre') ? $request->get('semestre') : config('settings')->semestre;
         $docentes = collect(DB::connection('sqlsrv')->select('kw_docente_carga ?,?,?,?,?,?,?', ['01', $departamento->id,
-            $semestre, 'A', '', 'N', $request->get('filtro')]))->groupBy('trabajador');
+            $semestre, 'A', '', 'N', $filtro]))->groupBy('trabajador');
 
 
         $docentes->transform(function ($docente) {
@@ -144,7 +145,7 @@ class CargaController extends Controller
             return PDF::loadView('app.departamento.carga.print', compact('docentes', 'departamento', 'semestre'))
                 ->stream('Carga académica - ' . $departamento->nombre . ' - ' . $semestre . '.pdf');
         }
-        return view('app.departamento.carga.show', compact('docentes', 'departamento', 'semestre'));
+        return view('app.departamento.carga.show', compact('docentes', 'departamento', 'semestre', 'filtro'));
     }
 
     /**

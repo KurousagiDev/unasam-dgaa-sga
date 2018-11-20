@@ -63,11 +63,12 @@ class HorarioController extends Controller
      */
     public function show($departamento, $semestre, Request $request)
     {
+        $filtro = $request->get('filtro');
         if ($request->has('con_carga')) {
             $departamento = DepartamentoAcademico::findOrFail($departamento);
             $sede = '01';
             $docentes = collect(DB::connection('sqlsrv')
-                ->select('EXEC kw_departamento_docentes_con_carga ?,?,?,?', [$sede, $departamento->id, $semestre, $request->get('filtro')]));
+                ->select('EXEC kw_departamento_docentes_con_carga ?,?,?,?', [$sede, $departamento->id, $semestre, $filtro]));
 
             $docentes->map(function ($docente) use ($semestre) {
                 $cargas = collect(DB::connection('sqlsrv')->select('kw_reporte_carga_siga ?,?,?,?,?,?', array('01', $docente->departamento_academico,
@@ -100,8 +101,7 @@ class HorarioController extends Controller
         $departamento = DepartamentoAcademico::findOrFail($departamento);
         $sede = '01';
 
-        $docentes = collect(DB::connection('sqlsrv')
-            ->select('EXEC kw_departamento_docentes_con_carga ?,?,?,?', [$sede, $departamento->id, $semestre, $request->get('filtro')]));
+        $docentes = collect(DB::connection('sqlsrv')->select('EXEC kw_departamento_docentes_con_carga ?,?,?,?', [$sede, $departamento->id, $semestre, $filtro]));
 
         $docentes->map(function ($docente) use ($semestre) {
             $cabecera = DB::connection('sqlsrv')->select("spIT_CAReporteHorarioDocenteZetCabecera ?,?", array($docente->codigo, $semestre));
@@ -112,10 +112,10 @@ class HorarioController extends Controller
         });
 
         if ($request->has('pdf')) {
-            return PDF::loadView('app.departamento.horario.print', compact('docentes', 'departamento', 'semestre'))
+            return PDF::loadView('app.departamento.horario.print', compact('docentes', 'departamento', 'semestre','filtro'))
                 ->stream('Carga académica - ' . $departamento->nombre . ' - ' . $semestre . '.pdf');
         }
-        return view('app.departamento.horario.show', compact('docentes', 'departamento', 'semestre'));
+        return view('app.departamento.horario.show', compact('docentes', 'departamento', 'semestre','filtro'));
     }
 
     /**

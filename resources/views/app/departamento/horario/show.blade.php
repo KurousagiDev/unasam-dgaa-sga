@@ -7,7 +7,7 @@
             <div class="panel panel-bordered-primary" id="panel_docentes">
                 <div class="panel-heading">
                     <div class="panel-control">
-                            <a href="/departamento/{{$departamento->id}}/horario/{{$semestre}}?&pdf=true" class="btn btn-labeled btn-primary fa fa-print">Imprimir
+                            <a href="/departamento/{{$departamento->id}}/horario/{{$semestre}}?&pdf=true&filtro={{$filtro}}" class="btn btn-labeled btn-primary fa fa-print">Imprimir
                             </a>
                     </div>
                     <h3 class="panel-title">Horario - {{$departamento->nombre}} - {{$semestre}}</h3>
