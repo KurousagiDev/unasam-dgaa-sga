@@ -249,11 +249,11 @@ class MatriculaController extends Controller
         $rendimiento = Rendimiento::findOrFail($id);
 
         if (!user()->administrador()) {
-            /*
+
                   return response([
                       'msg' => 'No se puede modificar'
                   ], 401);
-            */
+
         }
 
         $rendimiento_audit = $rendimiento->toArray();
