@@ -67,7 +67,6 @@
                             <th>Teléfono</th>
                             <th>Celular</th>
                             <th>Fecha de nacimiento</th>
-                            °
                             <th>Fecha de ingreso a la UNASAM</th>
                         </tr>
                         </tbody>
