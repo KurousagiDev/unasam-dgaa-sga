@@ -54,12 +54,16 @@ class CumplimientoController extends Controller
                     'semestre' => $semestre
                 ])->select('slug', 'id')->first();
                 $curso->formula = Formula::where('curso_programado_id', $curso->CursoProgramado)->where('variable_id', '0')->first() ? true : false;
+                $curso->nota = Formula::where('curso_programado_id', $curso->CursoProgramado)->where('modificado',1)->where('variable_id', '0')->first() ? true : false;
                 return $curso;
             });
             $trabajador->silabo = collect([
                 'total' => $trabajador->cursoprogramado($semestre)->count(),
                 'formulas' => $trabajador->cursos->filter(function ($curso) {
                     return $curso->formula == true;
+                })->count(),
+                'notas' => $trabajador->cursos->filter(function ($curso) {
+                    return $curso->nota == true;
                 })->count(),
                 'silabos' => $trabajador->cursos->filter(function ($curso) {
                     return !is_null($curso->silabo);

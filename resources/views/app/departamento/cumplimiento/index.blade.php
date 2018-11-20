@@ -72,6 +72,7 @@
                                     <th width="12%" colspan="2" class="text-center">Legajo</th>
                                     <th colspan="2" class="text-center">Sílabo</th>
                                     <th colspan="2" class="text-center">Fórmula</th>
+                                    <th colspan="2" class="text-center">Registro <br> de notas</th>
                                     <th width="12%" colspan="2" class="text-center">Plan de <br>acción <br>semanal
                                     </th>
                                 </tr>
@@ -141,7 +142,7 @@
                                         </div>
                                     </td>
                                     <td width="5%" class="text-left no-bord-lft">
-                                        <a :href="'/trabajador/'+docente.Trabajador+'/silabo/create'"
+                                        <a :href="'/trabajador/'+docente.Trabajador+'/formula/create'"
                                            v-if="docente.silabo.formulas == docente.silabo.total"
                                            data-toggle="tooltip" data-original-title="Ver fórmulas"
                                            class="btn btn-xs btn-hover-info btn-icon add-tooltip">
@@ -152,6 +153,33 @@
                                                 :data-original-title="textoNotificacion(docente, 'formulas')"
                                                 class="btn btn-xs btn-hover-danger btn-icon add-tooltip bord-no"
                                                 :class="{'btn-bordered-danger': buscaNotificaciones(docente, 'formulas') <= 0}">
+                                            <i class="fa fa-send"></i>
+                                        </button>
+                                    </td>
+                                    <td class="no-bord-rgt">
+                                        @{{ docente.silabo.notas }}/@{{ docente.silabo.total }}
+                                        -
+                                        @{{ obtenerPorcentaje(docente.silabo.notas, docente.silabo.total) }}%
+                                        <div class="progress progress-sm">
+                                            <div :style="'width:'+ obtenerPorcentaje(docente.silabo.notas, docente.silabo.total) +'%'"
+                                                 class="progress-bar"
+                                                 :class="obtenerClase(docente.silabo.notas, docente.silabo.total)">
+                                                @{{obtenerPorcentaje(docente.silabo.notas, docente.silabo.total)}}
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td width="5%" class="text-left no-bord-lft">
+                                        <a :href="'/trabajador/'+docente.Trabajador+'/nota'"
+                                           v-if="docente.silabo.notas == docente.silabo.total"
+                                           data-toggle="tooltip" data-original-title="Ver fórmulas"
+                                           class="btn btn-xs btn-hover-info btn-icon add-tooltip">
+                                            <i class="fa fa-file"></i>
+                                        </a>
+                                        <button v-else @click="notificarDocente(docente, 'notas')"
+                                                data-toggle="tooltip"
+                                                :data-original-title="textoNotificacion(docente, 'notas')"
+                                                class="btn btn-xs btn-hover-danger btn-icon add-tooltip bord-no"
+                                                :class="{'btn-bordered-danger': buscaNotificaciones(docente, 'notas') <= 0}">
                                             <i class="fa fa-send"></i>
                                         </button>
                                     </td>
