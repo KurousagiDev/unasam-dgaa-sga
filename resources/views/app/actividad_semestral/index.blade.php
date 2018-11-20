@@ -36,9 +36,10 @@
                         </div>
                         <div class="col-md-4">
                             <label class="control-label text-bold">&nbsp;</label><br>
-                            <a type="submit" :disabled="departamento == 0"
+                            <a :disabled="departamento == 0"
                                :href="'/actividad_semestral/departamento/'+departamento+'?filtro='+filtro"
-                               class="btn btn-bordered-primary btn-hover-primary btn-rounded">
+                               class="btn btn-bordered-primary btn-hover-primary btn-rounded"
+                               :class="{'disabled' : departamento == 0}" target="_blank">
                                 <i class="ti-check"> </i> Imprimir reporte
                             </a>
                         </div>
