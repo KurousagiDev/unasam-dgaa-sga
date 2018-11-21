@@ -117,8 +117,8 @@
         <a :href="'/trabajador/{{$trabajador->Trabajador}}/carpeta/'+semestre"
            class="list-group-item" target="_blank">
             <div class="media-left pos-rel">
-                <div class="icon-wrap icon-wrap-sm icon-circle bg-danger">
-                    <i class="ti-write"></i>
+                <div class="icon-wrap icon-wrap-sm icon-circle bg-info">
+                    <i class="fa fa-file"></i>
                 </div>
             </div>
             <div class="media-body">
