@@ -44,7 +44,7 @@ class CambioGruposController extends Controller
         }
 
         if(user()->administrador()){
-            dd($alumnos);
+      //      dd($alumnos);
         }
         $trabajadores = Trabajador::select('Trabajador', 'NombreCompleto')->whereIn('Trabajador', $alumnos->unique('TrabajadorTeoria')->pluck('TrabajadorTeoria'))->get();
         $alumnos->map(function ($curso) use ($trabajadores) {
@@ -52,6 +52,7 @@ class CambioGruposController extends Controller
             $trabajador = $trabajadores->where('Trabajador', $curso->TrabajadorTeoria)->first() ? $trabajadores->where('Trabajador', $curso->TrabajadorTeoria)->first()->NombreCompleto : '--';
             $curso->docente = utf8_encode($trabajador);
             return $curso;
+
         });
 
 
