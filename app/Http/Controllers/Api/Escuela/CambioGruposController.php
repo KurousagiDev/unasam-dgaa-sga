@@ -44,7 +44,7 @@ class CambioGruposController extends Controller
         }
 
         if(user()->administrador()){
-            return $alumnos;
+            dd($alumnos);
         }
         $trabajadores = Trabajador::select('Trabajador', 'NombreCompleto')->whereIn('Trabajador', $alumnos->unique('TrabajadorTeoria')->pluck('TrabajadorTeoria'))->get();
         $alumnos->map(function ($curso) use ($trabajadores) {
