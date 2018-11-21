@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\CursoProgramado;
+use App\Semestre;
 use App\Trabajador;
 use DB;
 use App\Http\Requests\TrabajadorRequest as Request;
@@ -246,5 +247,11 @@ class TrabajadorController extends Controller
             $curso->color = DB::connection('sqlsrv')->table('color')->where('color', $c)->first()->descripcion;
         }
         return $cursos;
+    }
+
+
+    public function carpeta(Trabajador $trabajador, Semestre $semestre)
+    {
+        return view('app.trabajador.carpeta', compact('trabajador', 'semestre'));
     }
 }
