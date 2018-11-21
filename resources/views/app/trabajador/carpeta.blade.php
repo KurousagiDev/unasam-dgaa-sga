@@ -13,15 +13,27 @@
                 <div class="panel-body">
                     <div class="row">
                         <div class="col-md-6 text-center">
-                            <h4>Misión</h4>
+                            <h3>Misión</h3>
                             <p>Formar Profesionales líderes y emprendedores con valores éticos, comprometidos con el
                                 desarrollo sostenible de la región a través de la investigación con responsabilidad
                                 social.</p>
                         </div>
                         <div class="col-md-6 text-center">
-                            <h4>Visión</h4>
+                            <h3>Visión</h3>
                             <p>Ser reconocidos nacional e internacionalmente por la calidad en la formación profesional
                                 científica, tecnológica y humanística.</p>
+                        </div>
+                    </div>
+                    <hr>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h4>Carga docente</h4>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6 text-center">
+                            <p>Puede encontrar su carga académica de este semestre en el siguiente enlace: </p>
+                            <a href="{{route('trabajador.carga.show', [$trabajador->Trabajador, $semestre->Semestre])}}" class="btn btn-bordered-primary btn-hover-primary bord-no">Carga docente</a>
                         </div>
                     </div>
                 </div>
