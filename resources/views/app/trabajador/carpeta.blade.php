@@ -11,7 +11,19 @@
                     <h3 class="panel-title"></h3>
                 </div>
                 <div class="panel-body">
-
+                    <div class="row">
+                        <div class="col-md-6 text-center">
+                            <h4>Misión</h4>
+                            <p>Formar Profesionales líderes y emprendedores con valores éticos, comprometidos con el
+                                desarrollo sostenible de la región a través de la investigación con responsabilidad
+                                social.</p>
+                        </div>
+                        <div class="col-md-6 text-center">
+                            <h4>Visión</h4>
+                            <p>Ser reconocidos nacional e internacionalmente por la calidad en la formación profesional
+                                científica, tecnológica y humanística.</p>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
