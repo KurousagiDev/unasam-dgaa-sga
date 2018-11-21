@@ -43,6 +43,9 @@ class CambioGruposController extends Controller
                 ->get();
         }
 
+        if(user()->administrador()){
+            return $alumnos;
+        }
         $trabajadores = Trabajador::select('Trabajador', 'NombreCompleto')->whereIn('Trabajador', $alumnos->unique('TrabajadorTeoria')->pluck('TrabajadorTeoria'))->get();
         $alumnos->map(function ($curso) use ($trabajadores) {
             $curso->nombre = utf8_encode($curso->nombre);
