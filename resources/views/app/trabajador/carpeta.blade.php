@@ -7,10 +7,19 @@
     <div class="row">
         <div class="col-md-12">
             <div class="panel panel-bordered-primary panel-primary">
-                <div class="panel-heading">
-                    <h3 class="panel-title">Carpeta digital docente</h3>
-                </div>
                 <div class="panel-body">
+                    <div class="row">
+                        <div class="col-md-4 text-center">
+                            <img src="{{ asset('/images/logo_frase_md.png')}}"
+                                 width="200px" height="50px" alt="Unasam">
+                        </div>
+                        <div class="col-md-4 text-center">
+                            <h5 class="text-center">Vicerrectorado académico <br>
+                                <small> Oficina General de Estudios</small>
+                            </h5>
+                        </div>
+                    </div>
+                    <hr>
                     <div class="row">
                         <div class="col-md-6 text-center">
                             <h3>Misión</h3>
@@ -43,6 +52,12 @@
                             <p>Puede encontrar su horario de clases de este semestre en el siguiente enlace: </p>
                             <a href="{{route('trabajador.horario.show', [$trabajador->Trabajador, $semestre->Semestre])}}"
                                class="btn btn-bordered-primary btn-hover-primary bord-no">HORARIO DOCENTE</a>
+                        </div>
+                    </div>
+                    <hr>
+                    <div class="row">
+                        <div class="col-md-6 text-center">
+
                         </div>
                     </div>
                 </div>
