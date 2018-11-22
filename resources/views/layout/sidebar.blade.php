@@ -108,8 +108,8 @@
                                 'id' => 'plan_index6','url' => '/res/manuales/mv3_sistema_informacion_matricula.pdf',
                                 'icon' => 'ti-file', 'text' => 'Sistema de matrícula', 'is_title' => true
                             ])
-                            @include('layout.sidebar._sidebar_item', [
-                                'id' => 'plan_index7', 'url' => '/res/manuales/mv5_sistema_virtual_aprendizaje.pdf',
+                                @include('layout.sidebar._sidebar_item', [
+                                'id' => 'plan_index6','url' => '/res/manuales/manual_sva_estudiantes.pdf',
                                 'icon' => 'ti-file', 'text' => 'Sistema virtual de aprendizaje', 'is_title' => true
                             ])
                         @elseif(guard()=='docente' || user()->administrador())
