@@ -148,11 +148,15 @@ class Alumno extends Authenticatable
     ];
 
 
-   public function getFacultad()
+   	public function getFacultad()
     {
         return $this->escuela->facultad->nombre;
     }
 
+ 	public function getDepartamento()
+    {
+        return $this->escuela->nombre;
+    }
     /**
      * Formatea los nombres del estudiante
      *
