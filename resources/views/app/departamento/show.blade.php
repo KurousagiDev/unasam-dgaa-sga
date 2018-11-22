@@ -211,6 +211,32 @@
                             <small class="text-muted">Carga académica del semestre actual.</small>
                         </div>
                     </a>
+                    <a target="_blank"
+                       href="{{route('departamento.asistencia.show',[$departamento,$semestre->Semestre])}}"
+                       class="list-group-item">
+                        <div class="media-left pos-rel">
+                            <div class="icon-wrap icon-wrap-sm icon-circle bg-danger">
+                                <i class="pli  pli-fax"></i>
+                            </div>
+                        </div>
+                        <div class="media-body">
+                            <p class="mar-no">Consultar el uso del registro  de asistencia</p>
+                            <small class="text-muted">Uso del registro de asistencia por docente</small>
+                        </div>
+                    </a>
+                    <a target="_blank"
+                       href="{{route('departamento.sva.show',[$departamento])}}"
+                       class="list-group-item">
+                        <div class="media-left pos-rel">
+                            <div class="icon-wrap icon-wrap-sm icon-circle bg-info">
+                                <i class="pli pli-printer"></i>
+                            </div>
+                        </div>
+                        <div class="media-body">
+                            <p class="mar-no">Consultar el uso del SVA</p>
+                            <small class="text-muted">Uso del Sistema Virtual de Aprendizaje</small>
+                        </div>
+                    </a>
 
                 </div>
             </div>

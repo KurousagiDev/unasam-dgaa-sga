@@ -68,10 +68,11 @@ return [
 
         'pgsql' => [
             'driver' => 'pgsql',
-            'host' => env('DB_HOST', 'localhost'),
-            'database' => env('DB_DATABASE', 'forge'),
-            'username' => env('DB_USERNAME', 'forge'),
-            'password' => env('DB_PASSWORD', ''),
+            'host' => env('DB_HOST_SVA', 'localhost'),
+            'port' => env('DB_PORT_SVA', '5432'),
+            'database' => env('DB_DATABASE_SVA', 'forge'),
+            'username' => env('DB_USERNAME_SVA', 'forge'),
+            'password' => env('DB_PASSWORD_SVA', ''),
             'charset' => 'utf8',
             'prefix' => '',
             'schema' => 'public',

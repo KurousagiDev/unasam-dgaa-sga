@@ -9,6 +9,7 @@ use App\Silabo;
 
 use App\Http\Requests;
 use App\Http\Controllers\Controller;
+use Illuminate\Support\Facades\DB;
 
 class DepartamentoController extends Controller
 {
@@ -104,4 +105,6 @@ class DepartamentoController extends Controller
     {
         //
     }
+
+
 }

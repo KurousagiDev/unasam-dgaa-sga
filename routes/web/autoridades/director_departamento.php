@@ -14,6 +14,7 @@ Route::group(['middleware' => ['web', 'auth:admin']], function () {
 
     Route::resource('escuela.dni', 'Web\Escuela\DniController');
 
+
     /**
      * Distribución de carga académica
      */
@@ -45,3 +46,12 @@ Route::group(['middleware' => ['web', 'auth:admin'], 'prefix' => 'nivelacion'], 
 Route::group(['prefix' => 'supervision', 'middleware' => ['web', 'auth:admin']], function () {
     Route::resource('s06', 'Web\Supervision\S06Controller');
 });
+/**
+ * Uso de asistencia
+ */
+Route::get('departamento/{departamento}/asistencia/{semestre}','Web\Departamento\AsistenciaController@show')->name('departamento.asistencia.show');
+
+/**
+ * Uso de sva
+ */
+Route::get('departamento/{departamento}/sva','Web\Departamento\SvaController@show')->name('departamento.sva.show');
