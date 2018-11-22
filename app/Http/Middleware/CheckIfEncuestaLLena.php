@@ -37,8 +37,8 @@ class CheckIfEncuestaLlena
         }
 
         if (guard() == 'alumno') {
-            if (Encuesta::where('user', user()->getId())->get()->isEmpty()) {
-                return redirect(route('encuesta.index'));
+            if (user()->evaluaciones()->where('evaluacion_id',2)->get()->isEmpty()) {
+                return redirect(route('evaluaciones.progreso.create', ['evaluacion'=>2]));
             }
         }
         return $next($request);

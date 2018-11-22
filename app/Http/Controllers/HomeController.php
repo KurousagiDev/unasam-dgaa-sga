@@ -37,15 +37,9 @@ class HomeController extends Controller
     public function index()
     {
         if (guard() == 'alumno') {
-            if (Encuesta::where('user', user()->getId())->get()->isEmpty()) {
-                $horas = Rendimiento::joinCargaLectiva()->where('Rendimiento.Alumno', user()->getId())->whereIn('CargaLectivaZet.Ambiente', ['B300', 'B301'])
-                    ->where('Rendimiento.Semestre', config('settings.semestre'))->count();
-
-                if ($horas != 0) {
-                    return redirect(route('encuesta.index'));
-                }
+            if (user()->evaluaciones()->where('evaluacion_id',2)->get()->isEmpty()) {
+                return redirect(route('evaluaciones.progreso.create', ['evaluacion'=>2]));
             }
-
             return redirect(route('alumno.show', user()));
         }
 
