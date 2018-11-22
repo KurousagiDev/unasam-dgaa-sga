@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\CargaLectiva;
 use App\Encuesta;
 use App\Models\Alumno\Matricula;
+use App\Models\Evaluacion\Evaluacion;
 use App\Models\Evaluacion\Progreso;
 use App\Rendimiento;
 use Illuminate\Http\Request;
@@ -49,13 +50,8 @@ class HomeController extends Controller
         }
 
         if (guard() == 'docente') {
-            if (Encuesta::where('user', user()->getId())->get()->isEmpty()) {
-                $horas = CargaLectiva::where('Trabajador', user()->getId())->whereIn('Ambiente', ['B300', 'B301'])
-                    ->where('Semestre', config('settings.semestre'))->count();
-
-                if ($horas != 0) {
-                    return redirect(route('encuesta.index'));
-                }
+            if (user()->evaluaciones()->where('evaluacion_id',2)->get()->isEmpty()) {
+                    return redirect(route('evaluaciones.progreso.create', ['evaluacion'=>2]));
             }
             return redirect(route('trabajador.show', user()));
         }

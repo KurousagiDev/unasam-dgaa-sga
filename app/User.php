@@ -3,6 +3,7 @@
 namespace App;
 
 use App\Models\Audit\Horario;
+use App\Models\Evaluacion\Progreso;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 
 class User extends Authenticatable
@@ -283,4 +284,9 @@ class User extends Authenticatable
         return $this->morphMany(Horario::class, 'usuario');
     }
 
+
+    public function evaluaciones()
+    {
+        return $this->morphMany(Progreso::class, 'usuario');
+    }
 }

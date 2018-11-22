@@ -7,6 +7,7 @@ use App\Models\Alumno\Matricula;
 use App\Models\Alumno\Suspension;
 use App\Models\Audit\Alumno\RetiroMateria;
 use App\Models\Certificados\Solicitud;
+use App\Models\Evaluacion\Progreso;
 use App\Models\Sga\CompromisoAlumno;
 use Carbon\Carbon;
 use Fenos\Notifynder\Notifable;
@@ -341,6 +342,16 @@ class Alumno extends Authenticatable
     public function compromisos()
     {
         return $this->morphMany(CompromisoAlumno::class, 'aceptante');
+    }
+
+    /**
+     * Evaluaciones del docente
+     *
+     * @return \Illuminate\Database\Eloquent\Relations\MorphMany
+     */
+    public function evaluaciones()
+    {
+        return $this->morphMany(Progreso::class, 'usuario');
     }
 
     public function getTieneDniValidoAttribute()

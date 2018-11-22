@@ -3,6 +3,7 @@
 namespace App;
 
 use App\Models\Asistencia\Sesiones;
+use App\Models\Evaluacion\Progreso;
 use App\Models\Sga\Departamento\NotificacionIncumplimiento;
 use App\Models\Trabajador\HorarioProhibido;
 use Carbon\Carbon;
@@ -270,6 +271,16 @@ class Trabajador extends Authenticatable
     public function notificaciones_incumplimiento()
     {
         return $this->hasMany(NotificacionIncumplimiento::class, 'trabajador_id', 'Trabajador');
+    }
+
+    /**
+     * Evaluaciones del docente
+     *
+     * @return \Illuminate\Database\Eloquent\Relations\MorphMany
+     */
+    public function evaluaciones()
+    {
+        return $this->morphMany(Progreso::class, 'usuario');
     }
 
     /**
