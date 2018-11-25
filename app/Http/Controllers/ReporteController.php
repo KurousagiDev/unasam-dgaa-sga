@@ -6,6 +6,7 @@ use App\Alumno;
 use App\Escuela;
 use App\Rendimiento;
 use App\Semestre;
+use App\Traits\AsignaVariables;
 use DB;
 use PDF;
 use Illuminate\Http\Request;
@@ -14,10 +15,23 @@ use App\Http\Requests;
 
 class ReporteController extends Controller
 {
+    use AsignaVariables;
+
     public function index()
     {
         $semestres = Semestre::where('Semestre', '>=', '2005-1')->orderBy('Semestre', 'Desc')->get();
         return view('report.index', compact('semestres'))->withEscuelas(Escuela::where('mostrar', '1')->get());
+    }
+
+    public function normativa()
+    {
+        $semestre = $this->inicializarSemestre(request());
+        return view('report.normativa', compact('semestre'));
+    }
+    public function manuales()
+    {
+        $semestre = $this->inicializarSemestre(request());
+        return view('report.manuales', compact('semestre'));
     }
 
     public function desaprobadosGeneral()

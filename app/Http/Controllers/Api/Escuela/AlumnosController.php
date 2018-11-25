@@ -37,7 +37,6 @@ class AlumnosController extends Controller
         }
         if ($tipo == 1) {
             $alumnos = collect(DB::connection('sqlsrv')->select('EXEC kw_escuela_alumnos ?,?,?', [$escuela->escuela_id, $semestre, $tipo]));
-
         }
         if ($tipo == 2) {
             $alumnos = collect(DB::connection('sqlsrv')->select('EXEC spIT_CAReporteMatriculados ?,?,?', array('01', $escuela->escuela_id, $semestre)));
