@@ -149,7 +149,7 @@ class Trabajador extends Authenticatable
     }
     public function getPassword()
     {
-        return $this->Password;
+        return $this->password;
     }
 
     /**
