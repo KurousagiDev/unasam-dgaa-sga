@@ -9,11 +9,12 @@ use App\Silabo;
 
 use App\Http\Requests;
 use App\Http\Controllers\Controller;
+use App\Traits\AsignaVariables;
 use Illuminate\Support\Facades\DB;
 
 class DepartamentoController extends Controller
 {
-
+    use AsignaVariables;
 /*
     public function __construct(Requests\DepartamentoRequest $request)
     {
@@ -103,8 +104,5 @@ class DepartamentoController extends Controller
      */
     public function destroy($id)
     {
-        //
     }
-
-
 }

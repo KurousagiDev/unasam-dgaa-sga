@@ -40,11 +40,11 @@ class CambioGruposController extends Controller
                 ->select('CursoProgramadoGrupo.Trabajador as TrabajadorTeoria', 'CursoProgramadoGrupo.CursoProgramadoGrupo as CursoProgramado', 'CursoProgramadoGrupo.Curso as curso', 'CursoProgramadoGrupo.Curricula as curricula', 'Curso.Nombre as nombre', 'Curso.Ciclo as ciclo',
                     'CursoProgramadoGrupo.Seccion as seccion', 'CursoProgramadoGrupo.Escuela as escuela', 'CursoProgramadoGrupo.Grupo as grupo', DB::raw("COUNT(DISTINCT Rendimiento.Alumno) AS 'matriculados', '1' AS 'tipo'"))
                 ->groupBy('CursoProgramadoGrupo.Trabajador', 'CursoProgramadoGrupo.CursoProgramadoGrupo', 'CursoProgramadoGrupo.Escuela', 'CursoProgramadoGrupo.Curricula', 'CursoProgramadoGrupo.Curso', 'Curso.Ciclo', 'Curso.Nombre', 'CursoProgramadoGrupo.Seccion', 'CursoProgramadoGrupo.Grupo')
-                ->get();
+                ->take(2)->get();
         }
 
         if(user()->administrador()){
-      //      dd($alumnos);
+            return json_encode($alumnos);
         }
         $trabajadores = Trabajador::select('Trabajador', 'NombreCompleto')->whereIn('Trabajador', $alumnos->unique('TrabajadorTeoria')->pluck('TrabajadorTeoria'))->get();
         $alumnos->map(function ($curso) use ($trabajadores) {

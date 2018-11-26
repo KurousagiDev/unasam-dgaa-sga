@@ -47,7 +47,7 @@
                         </div>
                         <div class="col-md-3">
                             <a class="btn btn-mint btn-xs btn-labeled fa fa-print pull-right" target="_blank"
-                               href="./{{$curso_programado->CursoProgramado}}?tipo={{$tipo}}&pdf=true">Imprimir</a>
+                               href="./{{$tipo=='T'?$curso_programado->CursoProgramado:$curso_programado->CursoProgramadoGrupo}}?tipo={{$tipo}}&pdf=true">Imprimir</a>
                         </div>
                     </div>
                     <div class="row">

@@ -83,7 +83,10 @@
                         @if (guard()=='admin')
                             @include('layout.sidebar.autoridad')
                         @endif
-
+                        <li class="list-divider"></li>
+                        <li class="list-header">Plataformas</li>
+                        @include('layout.sidebar._sidebar_item', ['id' => 'plan_index1', 'url' => '/sva',
+                  'icon' => 'ti-tablet', 'text' => 'Campus virtual UNASAM', 'is_title' => false, 'class'=> ''])
                         <li class="list-divider"></li>
                         <li class="list-header">Licenciamiento</li>
                         @include('layout.sidebar._sidebar_item', ['id' => 'plan_index1', 'url' => '/reportes',

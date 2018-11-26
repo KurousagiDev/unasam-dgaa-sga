@@ -289,4 +289,9 @@ class User extends Authenticatable
     {
         return $this->morphMany(Progreso::class, 'usuario');
     }
+
+    public function getPassword()
+    {
+        return $this->password;
+    }
 }

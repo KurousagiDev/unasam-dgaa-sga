@@ -21,12 +21,12 @@ class ReporteDocenteController extends Controller
 
     public function horario(Trabajador $trabajador, Semestre $semestre)
     {
-        //abort(403, 'Los horarios están siendo procesados según acuerdo de asamble universtiaria.');
+        //abort(403, 'Los horarios están siendo procesados según acuerdo de asamblea universtiaria.');
 
         $cabecera = DB::connection('sqlsrv')->select("spIT_CAReporteHorarioDocenteZetCabecera ?,?", array($trabajador->Trabajador, $semestre->Semestre));
         $horarios = DB::connection('sqlsrv')->select("spIT_CAReporteHorarioDocenteZetNuevo ?,?", array($trabajador->Trabajador, $semestre->Semestre));
 
-        return View('pages.trabajador.horario.show', compact('trabajador', 'cabecera', 'horarios', 'semestre'));
+    //    return View('pages.trabajador.horario.show', compact('trabajador', 'cabecera', 'horarios', 'semestre'));
 
 
         return PDF::loadView('pages.trabajador.horario.show', compact('trabajador', 'cabecera', 'horarios', 'semestre'))->stream('Horario - ' . $semestre->Semestre . ' - ' . $trabajador->NombreCompleto . '.pdf');

@@ -147,6 +147,10 @@ class Trabajador extends Authenticatable
     {
         return $this->Trabajador;
     }
+    public function getPassword()
+    {
+        return $this->Password;
+    }
 
     /**
      * Retorna en nombre del trabajador

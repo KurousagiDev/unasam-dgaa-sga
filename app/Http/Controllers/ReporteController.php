@@ -28,10 +28,16 @@ class ReporteController extends Controller
         $semestre = $this->inicializarSemestre(request());
         return view('report.normativa', compact('semestre'));
     }
+
     public function manuales()
     {
         $semestre = $this->inicializarSemestre(request());
         return view('report.manuales', compact('semestre'));
+    }
+
+    public function sva()
+    {
+        return view('report.sva');
     }
 
     public function desaprobadosGeneral()

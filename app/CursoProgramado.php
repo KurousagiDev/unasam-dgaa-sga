@@ -12,7 +12,6 @@ class CursoProgramado extends Model
     protected $primaryKey = 'CursoProgramado';
     public $timestamps = false;
 
-
     protected $casts = [
         'escuela' => 'integer',
         'revisado' => 'boolean',

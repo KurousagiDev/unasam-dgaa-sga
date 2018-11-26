@@ -24,9 +24,19 @@
                         <div class="col-md-6">
                             <h4 class="text-thin">Reglamento de programación y control de las actividades
                                 académicas</h4>
-                            <a href="/manual/reglamento_programacion.pdf" target="_blank"
-                               class="btn btn-bordered-primary btn-hover-primary bord-no btn-labeled">
-                                VER REGLAMENTO</a>
+
+                            <div class="btn-group dropdown">
+                                <a href="/manual/reglamento_programacion.pdf" target="_blank"
+                                   class="btn btn-bordered-primary btn-hover-primary bord-no btn-labeled">
+                                    VER REGLAMENTO</a>
+                                <button class="btn btn-bordered-primary btn-hover-primary  bord-no dropdown-toggle dropdown-toggle-icon"
+                                        data-toggle="dropdown" type="button">
+                                    <i class="dropdown-caret"></i>Modificatorias
+                                </button>
+                                <ul class="dropdown-menu">
+                                    <li><a href="/res/resoluciones/RCU-263-481.pdf">RCU 263, 304 y 484</a></li>
+                                </ul>
+                            </div>
                         </div>
                         <div class="col-md-6">
                             <h4 class="text-thin">Protocolos de Seguridad <br> de Laboratorios</h4>
@@ -34,7 +44,8 @@
                                 <a href="/res/protocolos_seguridad_laboratorios.rar" target="_blank"
                                    class="btn btn-bordered-primary btn-hover-primary bord-no btn-labeled">
                                     DESCARGAR PROTOCOLOS</a>
-                                <button class="btn btn-bordered-primary btn-hover-primary  bord-no dropdown-toggle dropdown-toggle-icon" data-toggle="dropdown" type="button">
+                                <button class="btn btn-bordered-primary btn-hover-primary  bord-no dropdown-toggle dropdown-toggle-icon"
+                                        data-toggle="dropdown" type="button">
                                     <i class="dropdown-caret"></i>Específicos
                                 </button>
                                 <ul class="dropdown-menu">
@@ -43,6 +54,16 @@
                                     <li><a href="/res/protocolos/FCAM.rar">Facultad de Ciencias del Ambiente</a></li>
                                 </ul>
                             </div>
+                        </div>
+                    </div>
+                    <hr>
+                    <div class="row mar-top">
+                        <div class="col-md-12">
+                            <h4>Otras normativas</h4>
+                            <a href="http://licenciamiento.unasam.edu.pe/" target="_blank"
+                               class="btn btn-bordered-primary btn-hover-primary bord-no btn-labeled fa fa-external-link">
+                                IR A REPORTES
+                            </a>
                         </div>
                     </div>
                 </div>
