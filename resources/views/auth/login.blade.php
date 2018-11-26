@@ -29,6 +29,8 @@
         </div>
         <div class="list-group">
             <a class="list-group-item list-item-sm" href="/reportes">Reportes de licenciamiento</a>
+            <a class="list-group-item list-item-sm" href="/normatividad">Normatividad vigente</a>
+            <a class="list-group-item list-item-sm" href="/manuales">Manuales de uso</a>
             <a class="list-group-item list-item-sm active" href="http://campus.unasam.edu.pe">Sistema virtual de aprendizaje</a>
             <a class="list-group-item list-item-sm" href="http://104.196.164.66">
                 SIGA UNASAM 2016 - Solo para reportes históricos
