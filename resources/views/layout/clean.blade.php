@@ -13,13 +13,13 @@
 <body class="nifty-ready" style="font-size: 14px">
 <div id="container" class="cls-container">
     {{--Imagen de fondo--}}
-    <div id="bg-overlay" class="bg-img"></div>
+    <div id="bg-overlay" class="bg-img" style="background-image: url('/images/bg/bg-img-7.jpg');"></div>
     {{--Cabecera--}}
     <div class="cls-header cls-header-lg">
         <div class="cls-brand">
             <a class="box-inline" href="{{url("/")}}">
-                <img alt="Unasam" src='{{asset("images/logo.png")}}' class="brand-icon">
-                <span class="brand-title" style="color: rgba(212, 212, 212, 0.8)">UNASAM <span class="text-thin">SGA</span></span>
+                <img alt="Unasam" src='{{asset("images/logo_frase.png")}}' class="brand-icon">
+                <span class="brand-title" style="color: rgba(212, 212, 212, 0.8)">UNASAM <span class="text-thin">Sistema de Gestión Académica - SGA</span></span>
             </a>
         </div>
     </div>

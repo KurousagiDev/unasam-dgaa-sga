@@ -1,0 +1,66 @@
+@extends('layout.clean')
+@section('form')
+    <div class="cls-content" id="app">
+        <div class="col-md-8 col-md-offset-2">
+            <div class="panel">
+                <div class="panel-body">
+                    <h3 class="pad-btm">Normatividad vigente</h3>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h4 class="text-thin">Cronograma {{$semestre}}</h4>
+                            <a href="/res/cronogramas/{{$semestre}}.jpg" target="_blank"
+                               class="btn btn-bordered-primary btn-hover-primary bord-no btn-labeled">
+                                VER CRONOGRAMA</a>
+                        </div>
+                        <div class="col-md-6">
+                            <h4 class="text-thin">Directiva {{$semestre}}</h4>
+                            <a href="http://sisres.unasam.edu.pe/Resoluciones/RCUR/RCUR-395-2018-UNASAM.pdf"
+                               target="_blank"
+                               class="btn btn-bordered-primary btn-hover-primary bord-no btn-labeled">
+                                VER DIRECTIVA</a>
+                        </div>
+                    </div>
+                    <div class="row mar-top pad-top">
+                        <div class="col-md-6">
+                            <h4 class="text-thin">Reglamento de programación y control de las actividades
+                                académicas</h4>
+                            <a href="/manual/reglamento_programacion.pdf" target="_blank"
+                               class="btn btn-bordered-primary btn-hover-primary bord-no btn-labeled">
+                                VER REGLAMENTO</a>
+                        </div>
+                        <div class="col-md-6">
+                            <h4 class="text-thin">Protocolos de Seguridad <br> de Laboratorios</h4>
+                            <div class="btn-group dropdown">
+                                <a href="/res/protocolos_seguridad_laboratorios.rar" target="_blank"
+                                   class="btn btn-bordered-primary btn-hover-primary bord-no btn-labeled">
+                                    DESCARGAR PROTOCOLOS</a>
+                                <button class="btn btn-bordered-primary btn-hover-primary  bord-no dropdown-toggle dropdown-toggle-icon" data-toggle="dropdown" type="button">
+                                    <i class="dropdown-caret"></i>Específicos
+                                </button>
+                                <ul class="dropdown-menu">
+                                    <li><a href="/res/protocolos/FC.rar">Facultad de Ciencias</a></li>
+                                    <li><a href="/res/protocolos/FCA.rar">Facultad de Ciencias Agrarias</a></li>
+                                    <li><a href="/res/protocolos/FCAM.rar">Facultad de Ciencias del Ambiente</a></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+@endsection
+@section('css')
+    <style>
+        .cls-header {
+            background-color: rgba(0, 0, 0, 0.45) !important;
+        }
+
+        .bg-img {
+            opacity: 0.95 !important;
+        }
+    </style>
+@endsection
+@section('js')
+@endsection

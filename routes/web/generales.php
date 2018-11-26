@@ -35,6 +35,8 @@ Route::get('/landing', function () {
     return view('auth.redirect');
 });
 
+Route::get('dashboard/admin','Web\DashboardController@admin')->name('dashboard.admin');
+
 /* Route::get('/gracias', function () {
      return view('pages.gracias');
  });

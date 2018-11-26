@@ -176,6 +176,8 @@ return [
         //SimpleSoftwareIO\QrCode\QrCodeServiceProvider::class,
         //Appzcoder\CrudGenerator\CrudGeneratorServiceProvider::class,
         Collective\Html\HtmlServiceProvider::class,
+        Spatie\LaravelAnalytics\LaravelAnalyticsServiceProvider::class,
+
     ],
 
     /*
@@ -234,7 +236,9 @@ return [
         'Zipper' => Chumper\Zipper\Zipper::class,
         'Form' => Collective\Html\FormFacade::class,
         'HTML' => Collective\Html\HtmlFacade::class,
-        'QrCode' => SimpleSoftwareIO\QrCode\Facades\QrCode::class
+        'QrCode' => SimpleSoftwareIO\QrCode\Facades\QrCode::class,
+        'Analytics' => Spatie\LaravelAnalytics\LaravelAnalyticsFacade::class,
+
     ],
 
 ];

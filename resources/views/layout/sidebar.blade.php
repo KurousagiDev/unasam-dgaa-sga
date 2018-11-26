@@ -87,45 +87,11 @@
                         <li class="list-divider"></li>
                         <li class="list-header">Licenciamiento</li>
                         @include('layout.sidebar._sidebar_item', ['id' => 'plan_index1', 'url' => '/reportes',
-                  'icon' => 'ti-file', 'text' => 'Reportes de licenciamiento', 'is_title' => false, 'class'=> ''])
-                        <li class="list-divider"></li>
-                        <li class="list-header">Directivas</li>
-                        @include('layout.sidebar._sidebar_item', ['id' => 'plan_index1', 'url' => '/res/cronogramas/2018-2.jpg',
-                       'icon' => 'ti-file', 'text' => 'Cronograma 2018-2', 'is_title' => false])
-                        @include('layout.sidebar._sidebar_item', ['id' => 'plan_index2', 'url' => 'http://sisres.unasam.edu.pe/Resoluciones/RCUR/RCUR-395-2018-UNASAM.pdf',
-                       'icon' => 'ti-file', 'text' => 'Directiva 2018-2', 'is_title' => false])
-                        @include('layout.sidebar._sidebar_item', ['id' => 'plan_index3', 'url' => '/manual/reglamento_programacion.pdf',
-                       'icon' => 'ti-file', 'text' => 'Reglamento de programación y control', 'is_title' => true])
-                        @include('layout.sidebar._sidebar_item', ['id' => 'plan_index4', 'url' => '/res/protocolos_seguridad_laboratorios.rar',
-                       'icon' => 'ti-file', 'text' => 'Protocolos de Seguridad de Laboratorios', 'is_title' => true])
-                        @include('layout.sidebar._sidebar_item', ['id' => 'plan_index5', 'url' => 'http://campus.unasam.edu.pe',
-                       'icon' => 'ti-file', 'text' => 'Campus unasam', 'is_title' => true])
-                        <li class="list-divider"></li>
-                        <li class="list-header">Manuales</li>
-
-                        @if(guard()=='alumno')
-                            @include('layout.sidebar._sidebar_item', [
-                                'id' => 'plan_index6','url' => '/res/manuales/mv3_sistema_informacion_matricula.pdf',
-                                'icon' => 'ti-file', 'text' => 'Sistema de matrícula', 'is_title' => true
-                            ])
-                                @include('layout.sidebar._sidebar_item', [
-                                'id' => 'plan_index6','url' => '/res/manuales/manual_sva_estudiantes.pdf',
-                                'icon' => 'ti-file', 'text' => 'Sistema virtual de aprendizaje', 'is_title' => true
-                            ])
-                        @elseif(guard()=='docente' || user()->administrador())
-                            @include('layout.sidebar._sidebar_item', [
-                                'id' => 'plan_index8', 'url' => '/res/manuales/mv2_sistema_informacion_docente.pdf',
-                                'icon' => 'ti-file', 'text' => 'Sistema docente', 'is_title' => true
-                            ])
-                            @include('layout.sidebar._sidebar_item', [
-                                'id' => 'plan_index9', 'url' => '/res/manuales/mv4_sistema_informacion_registro_academico.pdf',
-                                'icon' => 'ti-file', 'text' => 'Sistema de registro académico', 'is_title' => true
-                            ])
-                            @include('layout.sidebar._sidebar_item', [
-                                'id' => 'plan_index7', 'url' => '/res/manuales/mv5_sistema_virtual_aprendizaje.pdf',
-                                'icon' => 'ti-file', 'text' => 'Sistema virtual de aprendizaje', 'is_title' => true
-                            ])
-                        @endif
+                  'icon' => 'pli-folder-with-document', 'text' => 'Reportes', 'is_title' => false, 'class'=> ''])
+                        @include('layout.sidebar._sidebar_item', ['id' => 'plan_index2', 'url' => '/normativa',
+                       'icon' => 'pli-file-clipboard-file-text', 'text' => 'Normatividad', 'is_title' => false])
+                        @include('layout.sidebar._sidebar_item', ['id' => 'plan_index3', 'url' => '/manuales',
+                 'icon' => 'pli-books', 'text' => 'Manuales', 'is_title' => false])
                     </ul>
 
                 </div>
