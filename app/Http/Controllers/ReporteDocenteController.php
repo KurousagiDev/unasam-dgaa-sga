@@ -26,6 +26,9 @@ class ReporteDocenteController extends Controller
         $cabecera = DB::connection('sqlsrv')->select("spIT_CAReporteHorarioDocenteZetCabecera ?,?", array($trabajador->Trabajador, $semestre->Semestre));
         $horarios = DB::connection('sqlsrv')->select("spIT_CAReporteHorarioDocenteZetNuevo ?,?", array($trabajador->Trabajador, $semestre->Semestre));
 
+        return View('pages.trabajador.horario.show', compact('trabajador', 'cabecera', 'horarios', 'semestre'));
+
+
         return PDF::loadView('pages.trabajador.horario.show', compact('trabajador', 'cabecera', 'horarios', 'semestre'))->stream('Horario - ' . $semestre->Semestre . ' - ' . $trabajador->NombreCompleto . '.pdf');
     }
 

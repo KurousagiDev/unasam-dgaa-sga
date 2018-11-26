@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers\Inasistencia;
 
+use App\CursoProgramado;
+use App\CursoProgramadoGrupo;
 use App\Trabajador;
 use App\Traits\AsignaVariables;
 use Illuminate\Http\Request;
@@ -86,5 +88,59 @@ class ReporteController extends Controller
         $cursos = $this->convierteConsultaAObjeto(collect($cursos));
 
         return view('asistencia.docente.reportes.ant_regularizar', ['docente' => $trabajador, 'cursos' => $cursos, 'semestre' => $semestre]);
+    }
+
+    public function asistencia_docente(Trabajador $trabajador, Request $request){
+        $semestre = $this->inicializarSemestre($request);
+        $cursos = DB::connection('sqlsrv')->select("exec asistencia.ck_listar_materias_total ?,?", [$trabajador->Trabajador,
+            $semestre]);
+
+        $cursos = $this->convierteConsultaAObjeto(collect($cursos));
+
+        return view('asistencia.docente.reportes.ant_asistencia_docente', ['docente' => $trabajador, 'cursos' => $cursos, 'semestre' => $semestre]);
+
+    }
+
+    public function mostrar_asistencia_docente($curso_programado, Request $request){
+        $this->validate($request, [
+            'tipo' => 'required'
+        ]);
+        $tipo = $request->get('tipo');
+        if ($tipo == 'App\CursoProgramado') {
+            $curso = CursoProgramado::findOrFail($curso_programado);
+            $trabajador = Trabajador::findOrFail($curso->TrabajadorTeoria);
+        }
+        if ($tipo == 'App\CursoProgramadoGrupo') {
+            $curso = CursoProgramadoGrupo::findOrFail($curso_programado);
+            $trabajador = Trabajador::findOrFail($curso->Trabajador);
+        }
+        //   $cronogramas = $curso->sesiones()->with('clases.inasistencias')->get();
+        $cronogramas = $trabajador->sesiones()->orderBy('id','ASC')->with('curso_programado')->where('semestre', $curso->Semestre)->with('clases.inasistencias')->get();
+
+        $cronogramas = $cronogramas->filter(function ($cronograma) use ($curso) {
+            $curso_igual = $cronograma->curso_programado->datoscurso->id == $curso->datoscurso->id;
+            $seccion_igual = $cronograma->curso_programado->Seccion == $curso->Seccion;
+            return $curso_igual && $seccion_igual;
+        });
+        $clases = collect();
+        foreach ($cronogramas as $cronograma) {
+            foreach ($cronograma->clases as $clase) {
+                $clase->curso_programado = $clase->sesion->curso_programado;
+                $clase->sesion = $cronograma->numero_sesion;
+
+                $clase->orden = $cronograma->clases->count() * $clase->numero_semana + $cronograma->numero_sesion;
+                $clase->horas = $cronograma->numero_horas;
+                $clases->push($clase);
+            }
+        }
+        $clases = $clases->sortBy('numero_semana');
+        $clases = $clases->groupBy('numero_semana');
+
+        $clases->transform(function($clase){
+            return $clase->sortBy('sesion_id');
+        });
+
+        return view('asistencia.docente.curso.asistencia_docente', compact('cronogramas', 'curso', 'trabajador', 'clases', 'tipo', 'curso_programado'));
+
     }
 }

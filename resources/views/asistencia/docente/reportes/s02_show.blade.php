@@ -21,7 +21,7 @@
                         <thead>
                         <tr>
                             <th colspan="2" rowspan="3" class="text-center">
-                                <img src="/images/unasam-logo-bw.png" style="height: 90px">
+                                <img src="/images/ESCUDO_OFICIAL_UNASAM.png" style="height: 90px">
                             </th>
                             <th class="text-center" colspan="6">FORMATO DE CONTROL DE ASISTENCIA A CLASES</th>
                         </tr>
@@ -62,7 +62,7 @@
                         </tr>
                         <tr>
                             <th>ASISTENTES</th>
-                            <td>{{$alumnos->count()-$clase->inasistencias->count()}}</td>
+                            <td>{{count($alumnos) - $alumnos->whereLoose('asistio', true)->count()}}</td>
                             <th>TEMA</th>
                             <td colspan="5">{{utf8_decode($clase->tema)}}</td>
                         </tr>

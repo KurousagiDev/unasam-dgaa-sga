@@ -20,11 +20,6 @@ Route::group(['middleware' => ['auth:admin,docente']], function () {
     Route::get('trabajador/{trabajador}/horario/{semestre}', 'ReporteDocenteController@horario')->name('trabajador.horario.show');
     Route::get('trabajador/{trabajador}/carga/{semestre}', 'ReporteDocenteController@carga')->name('trabajador.carga.show');
     Route::get('trabajador/{trabajador}/carga/all', 'ReporteDocenteController@cargaAll')->name('trabajador.carga.show_all');
-
-    /**
-     * Carpeta
-     */
-    Route::get('trabajador/{trabajador}/carpeta/{semestre}', 'TrabajadorController@carpeta')->name('trabajador.carpeta.index');
 });
 
 /**
@@ -90,21 +85,25 @@ Route::group(['middleware' => ['auth:admin,docente']], function () {
 Route::group(['prefix' => 'asistencia', 'middleware' => ['auth:admin,docente']], function () {
     Route::resource('trabajador.curso', 'Inasistencia\CursoController');
 
-    Route::get('trabajador/{trabajador}/clase/{curso}/reprogramar', 'Inasistencia\ClaseController@regularizar')->name('asistencia.trabajador.clase.regularizar');
+    Route::get('trabajador/{trabajador}/clase/{curso}/reprogramar','Inasistencia\ClaseController@regularizar')->name('asistencia.trabajador.clase.regularizar');
     Route::resource('trabajador.clase', 'Inasistencia\ClaseController');
+
+    Route::get('trabajador/{trabajador}/asistenciaDocente','Inasistencia\ReporteController@asistencia_docente')->name('asistencia.trabajador.reporte.asistenciadocente');
+    Route::get('curso/{curso}/reporte/asistenciadocente','Inasistencia\ReporteController@mostrar_asistencia_docente')->name('asistencia.trabajador.reporte.mostrarasistenciadocente');
     Route::resource('trabajador.reporte', 'Inasistencia\ReporteController');
 
     Route::get('trabajador/{trabajador}/regularizar', 'Inasistencia\ReporteController@regularizar')->name('asistencia.trabajador.reporte.regularizar');
 
     Route::resource('curso.reprogramacion', 'Inasistencia\ReprogramacionController');
     Route::resource('curso.s01', 'Inasistencia\S01Controller');
-    Route::get('curso/{curso}/s02/reprogramar', 'Inasistencia\S02Controller@regularizar')->name('asistencia.curso.s02.regularizar');
+    Route::get('curso/{curso}/s02/reprogramar','Inasistencia\S02Controller@regularizar')->name('asistencia.curso.s02.regularizar');
     Route::resource('curso.s02', 'Inasistencia\S02Controller');
     Route::resource('curso.s03', 'Inasistencia\S03Controller');
     Route::resource('curso.historial_asistencia', 'Inasistencia\HistorialAsistenciaController');
     Route::resource('trabajador', 'Inasistencia\TrabajadorController');
 
-    Route::get('s03/{curso}', 'Inasistencia\S03Controller@mostrar')->name('asistencia.curso.s03.mostrar');
+    Route::get('s03/{curso}/ReporteS03','Inasistencia\S03Controller@mostrar')->name('asistencia.curso.s03.mostrar');
+    Route::get('s03/{curso}','Inasistencia\S03Controller@ant_s03')->name('asistencia.curso.s03.ant_s03');
 
     Route::resource('consolidado', 'Inasistencia\ConsolidadoController');
     Route::resource('asistencia', 'Inasistencia\AsistenciaController');

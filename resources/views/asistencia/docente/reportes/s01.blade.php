@@ -15,13 +15,15 @@
             </div>
             <h3 class="panel-title">Formato de supervisión S01</h3>
         </div>
+
+
         <div class="panel-body">
             <div class="table-responsive">
                 <table class="table table-bordered table-condensed" style="font-size: 11px">
                     <thead>
                     <tr>
                         <th colspan="1" rowspan="3" class="text-center" width="15%">
-                            <img src="/images/unasam-logo-bw.png" style="height: 90px">
+                            <img src="/images/ESCUDO_OFICIAL_UNASAM.png" style="height: 90px">
                         </th>
                         <th class="text-center" colspan="6">FORMATO DE CONTROL DE AVANCE ACADÉMICO</th>
                     </tr>
@@ -72,42 +74,104 @@
                     </tr>
                     @foreach($cronogramas as $cronograma)
                         <tr>
-                            <td>{{$cronograma->curso_programado_type=='App\CursoProgramado'?'Teoría':'Práctica'}}</td>
-                            <td colspan="2" width="25%">{{$cronograma->numero_sesion}}</td>
-                            <td colspan="2" width="25%">Ambiente</td>
-                            <td></td>
-                            <td></td>
+                            <td class="text-center">{{$cronograma->tipo_sesion=='T'?'Teoría':($cronograma->tipo_sesion=='P'?'Práctica':'Teoría-Práctica')}}</td>
+                            <td class="text-center" colspan="2"
+                                width="25%">{{Carbon::parse($cronograma->clases->first()->fecha_fin)->diffInHours(Carbon::parse($cronograma->clases->first()->fecha_inicio))}}</td>
+                            <td class="text-center" colspan="2"
+                                width="25%">{{$cronograma->clases->first()->ambiente}}</td>
+                            <td class="text-center">{{Carbon::parse($cronograma->clases->first()->fecha_inicio)->format('l')}}</td>
+                            <td class="text-center">{{Carbon::parse($cronograma->clases->first()->fecha_inicio)->format('h:i A')}}
+                                - {{Carbon::parse($cronograma->clases->first()->fecha_fin)->format('h:i A')}}</td>
                         </tr>
                     @endforeach
                     </thead>
                 </table>
+
                 <table class="table table-bordered table-condensed" style="font-size: 11px">
                     <thead>
                     <tr>
                         <th class="text-center" width="7%">Semana</th>
                         <th class="text-center" width="7%">Sesión</th>
+                        <th class="text-center" width="7%">Grupo</th>
                         <th class="text-center" width="7%">Horas</th>
-                        <th class="text-center" width="40%">Tema a desarrollar</th>
+                        <th class="text-center" width="38%">Tema a desarrollar</th>
+                        <th class="text-center" width="9.5%">Registrar Tema</th>
                         <th class="text-center">Fecha</th>
                         <th class="text-center">Firma</th>
                     </tr>
                     </thead>
                     <tbody>
                     @foreach($clases as $numero_semana=>$semanas)
-                        <tr>
-                            <td class="text-center">{{$numero_semana}}</td>
-                            @foreach($semanas as $clase)
-                            <td class="text-center">{{$clase->sesion}}</td>
-                            <td class="text-center">{{$clase->horas}}</td>
-                            <td>{{$clase->tema}}</td>
-                            <td class="text-center" width="10%">{{Carbon::parse($clase->fecha_inicio)->format('d/m/Y')}}{{$clase->estado !='pendiente' ?'(S)':''}}</td>
-                            <td></td>
-                                @endforeach
-                        </tr>
+                        @foreach($semanas as $clase)
+                            <tr>
+                                @if(collect($semanas)->first()==$clase)
+                                    <td class="text-center" rowspan="{{count($semanas)}}">{{$numero_semana}}</td>
+                                @endif
+                                <th class="text-center">{{$clase->sesion}}
+                                @if($clase->curso_programado->Grupo==null)
+                                    <th class="text-center"> Teoría <a href="#"
+                                                                       class="add-tooltip fa fa-info-circle fa-lg unselectable"
+                                                                       data-html="true"
+                                                                       data-title="<h4>Hora de clase</h4><p style='width:150px'> {{Carbon::parse($clase->fecha_inicio)->format('l')}}
+                                                                       {{Carbon::parse($clase->fecha_inicio)->format('H:i')}}-{{Carbon::parse($clase->fecha_fin)->format('H:i')}} </p>"
+                                                                       data-original-title="" title=""></a></th>
+                                @else
+                                    <th class="text-center"> Grupo {{$clase->curso_programado->Grupo}}
+                                        <a href="#" class="add-tooltip fa fa-info-circle fa-lg unselectable"
+                                           data-html="true"
+                                           data-title="<h4>Hora de clase</h4><p style='width:150px'> <?php setLocale(LC_TIME, 'es_PE'); Carbon::setLocale('es'); echo Carbon::parse($clase->fecha_inicio)->format('l');?>
+                                           {{Carbon::parse($clase->fecha_inicio)->format('H:i')}}-{{Carbon::parse($clase->fecha_fin)->format('H:i')}} </p>"
+                                           data-original-title="" title=""></a></th>
+
+                                @endif
+                                <td class="text-center">{{Carbon::parse($clase->fecha_fin)->diffInHours(Carbon::parse($clase->fecha_inicio))}}</td>
+                                <td>
+                                    <form action="{{route('asistencia.curso.s01.update',[$curso->getId(),$clase->id])}}"
+                                          method="POST">
+                                        {{csrf_field()}}
+                                        {{method_field('PATCH')}}
+                                        <input id="tema_programado" name="tema_programado" class="form-control"
+                                               style="width: 100% !important;" type="text"
+                                               value="{{utf8_encode($clase->tema)}}" required>
+                                <td class="text-center">
+                                    <button class="btn btn-mint btn-hover-mint" type="submit"><i class="fa fa-save"></i>
+                                    </button>
+                                </td>
+
+                                </form>
+                                </td>
+                                <td class="text-center"
+                                    width="10%">{{Carbon::parse($clase->fecha_inicio)->format('d/m/Y')}}{{starts_with($clase->estado,'SUS')?'(S)':(starts_with($clase->estado,'REP')?'(R)':'')}}</td>
+                                <td></td>
+                            </tr>
+                        @endforeach
                     @endforeach
                     </tbody>
                 </table>
+
             </div>
         </div>
     </div>
+@endsection
+@section('js')
+    <script type="text/javascript">
+
+        @if(Session::has('mensaje'))
+        $.niftyNoty({
+            'message': '{{Session::get('mensaje')}}',
+            'container': 'floating',
+            'type': 'success',
+            'timer': 2500
+        });
+        @else
+            @if(Session::has('mensaje1'))
+        $.niftyNoty({
+            'message': '{{Session::get('mensaje1')}}',
+            'container': 'floating',
+            'type': 'danger',
+            'timer': 2500
+        });
+        @endif
+        @endif
+    </script>
 @endsection

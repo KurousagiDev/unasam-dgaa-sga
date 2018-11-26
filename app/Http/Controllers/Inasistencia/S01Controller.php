@@ -4,7 +4,10 @@ namespace App\Http\Controllers\Inasistencia;
 
 use App\CursoProgramado;
 use App\CursoProgramadoGrupo;
+use App\Models\Asistencia\Clase;
+use App\Models\Asistencia\Clases;
 use App\Trabajador;
+use Carbon\Carbon;
 use Illuminate\Http\Request;
 use PDF;
 
@@ -42,19 +45,27 @@ class S01Controller extends Controller
         $clases = collect();
         foreach ($cronogramas as $cronograma) {
             foreach ($cronograma->clases as $clase) {
+                $clase->curso_programado = $clase->sesion->curso_programado;
                 $clase->sesion = $cronograma->numero_sesion;
                 $clase->orden = $cronograma->clases->count() * $clase->numero_semana + $cronograma->numero_sesion;
                 $clase->horas = $cronograma->numero_horas;
+
                 $clases->push($clase);
             }
         }
 
         $clases = $clases->sortBy('numero_semana');
+
+
         $clases = $clases->groupBy('numero_semana');
 
         $clases->transform(function($clase){
             return $clase->sortBy('sesion_id');
         });
+
+        Carbon::setLocale('es');
+        Carbon::setUTF8(true);
+        setlocale(LC_TIME, 'es_ES');
 
 
         if ($request->has('pdf')) {
@@ -114,9 +125,20 @@ class S01Controller extends Controller
      * @param  int $id
      * @return \Illuminate\Http\Response
      */
-    public function update(Request $request, $id)
+    public function update(Request $request, $curso_programado, $clase)
     {
-        //
+        $clase=Clases::findOrFail($clase);
+
+
+        if($request->has('tema_programado')){
+            $tema_programado=$request->get('tema_programado');
+
+            $clase->update(['tema'=>$tema_programado,'tema_programado'=>$tema_programado]);
+            return back()->with('mensaje','Tema guardado');
+
+        }else{
+            return back()->with('mensaje1','NO SE PUDO GUARDAR EL TEMA');
+        }
     }
 
     /**

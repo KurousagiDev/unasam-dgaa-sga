@@ -7,6 +7,7 @@ use App\Models\Asistencia\Clases;
 use App\Trabajador;
 use App\Http\Requests\TrabajadorRequest as Request;
 use App\Traits\AsignaVariables;
+use Carbon\Carbon;
 use DB;
 
 use App\Http\Requests;
@@ -122,7 +123,11 @@ class ClaseController extends Controller
             }
 
             $clase->update([
-                'tema' => utf8_decode($request->get('tema'))
+                'tema' => utf8_decode($request->get('tema')),
+                'validado'=>true,
+                'estado'=>'COMPLETADO',
+                'validador_id'=>user()->getId(),
+                'validador_type'=>get_class(user())
             ]);
 
             return $clase->tema;
@@ -159,6 +164,12 @@ class ClaseController extends Controller
         $clase_id = $request->get('clase_id');
         $curso_programado_type = $request->get('curso_programado_type');
         $clase=Clases::findOrFail($clase_id);
+
+        if($clase->tema && Carbon::parse($clase->fecha_inicio)->isPast() && $clase->estado=='pendiente'){
+            $clase->update(
+            ['estado'=>'COMPLETADO']
+            );
+        }
 
         return view('asistencia.docente.curso.regularizar', ['docente' => $trabajador, 'clase_id' => $clase_id,
             'curso_programado_type' => $curso_programado_type, 'curso_programado_id' => $curso_programado_id, 'tipo' => $tipo, 'clase'=>$clase]);

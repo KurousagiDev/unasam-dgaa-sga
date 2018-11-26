@@ -21,7 +21,7 @@
                     <thead>
                     <tr>
                         <th colspan="1" rowspan="3" class="text-center" width="15%">
-                            <img src="/images/unasam-logo-bw.png" style="height: 90px">
+                            <img src="/images/ESCUDO_OFICIAL_UNASAM.png" style="height: 90px">
                         </th>
                         <th class="text-center" colspan="6">FORMATO DE CONTROL DE ASISTENCIA A CLASES</th>
                     </tr>

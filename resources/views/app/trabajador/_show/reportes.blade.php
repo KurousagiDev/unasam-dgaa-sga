@@ -113,6 +113,19 @@
                 <small class="text-muted">Ingresar asistencias de sesiones pasadas</small>
             </div>
         </a>
+        {{--Reporte de asistencia del docente--}}
+        <a href="{{route('asistencia.trabajador.reporte.asistenciadocente', $trabajador->Trabajador)}}"
+           class="list-group-item" target="_blank">
+            <div class="media-left pos-rel">
+                <div class="icon-wrap icon-wrap-sm icon-circle bg-success">
+                    <i class="fa fa-vcard"></i>
+                </div>
+            </div>
+            <div class="media-body">
+                <p class="mar-no">Reporte de asistencia del docente</p>
+                <small class="text-muted">Ingresar asistencias de sesiones pasadas</small>
+            </div>
+        </a>
         {{--Regularizar Asistencia--}}
         <a :href="'/trabajador/{{$trabajador->Trabajador}}/carpeta/'+semestre"
            class="list-group-item" target="_blank">

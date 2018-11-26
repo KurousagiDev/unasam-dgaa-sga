@@ -6,6 +6,18 @@
 @section('content')
     <div class="panel panel-bordered-primary" id="app">
         <div class="panel-heading">
+            <div class="panel-control">
+                <div class="input-group-wrap">
+                    <div class="input-group text-right">
+                        <span class="input-group-btn">
+                            <a target="_blank"
+                                   href="{{route('asistencia.curso.s03.mostrar', ['curso'=>$curso,'seccion'=>$seccion,'curricula'=>$curricula,
+                            'escuela'=>$nombre_esc->escuela_id,'semestre'=>$semestre,'grupo'=>$grupo, 'pdf' => true])}}"
+                               class="btn btn-primary" type="button"><i class="fa fa-print"> </i> Imprimir</a>
+                        </span>
+                    </div>
+                </div>
+            </div>
             <h3 class="panel-title">Consolidado de Control de Asistencia del Estudiante</h3>
         </div>
         <div class="panel-body">
@@ -16,11 +28,11 @@
                 </div>
             </div>
             <div class="row">
-                <div class="col-md-6">
+                <div class="col-md-2">
                     <table class=" table table-bordered" style="font-size: 13px">
                         <tr>
                             <td>
-                                <button class="btn btn-xs btn-info btn-rounded" disabled>P</button>
+                                <button class="btn btn-xs btn-mint btn-rounded" disabled>P</button>
                             </td>
                             <td colspan="2">Presente</td>
 
@@ -30,17 +42,6 @@
                             </td>
                             <td colspan="2">Ausente</td>
 
-                        </tr>
-                        <tr>
-                            <td class="centrar">
-                                <button class="btn btn-xs btn-mint btn-icon">
-                                    <i class="psi-pen-5 icon-lg" disabled></i>
-                                </button>
-                            </td>
-                            <td>Habilitar edición</td>
-                            <td>Botón que permite la edición de asistencias, por defecto cargará a todos los
-                                estudiantes como presentes
-                            </td>
                         </tr>
                     </table>
                 </div>
@@ -79,6 +80,7 @@
                     <table class="table table-bordered table-condensed" style="font-size: 10px">
                         <thead>
                         <tr>
+                            <th class="text-center bg-gray-dark centrar" rowspan="2">N°</th>
                             <th class="text-center bg-gray-dark centrar" rowspan="2">Código</th>
                             <th class="text-center bg-gray-dark centrar">Semanas</th>
                             @foreach($num_semana as $semana)
@@ -99,8 +101,8 @@
                             <th class="text-center bg-gray-dark centrar" width="20%">Sesiones</th>
                             @foreach($num_semana as $semana)
                                 @foreach($alumnos->first()->sesiones as $sesion)
-                                    <th class="text-center bg-gray-dark centrar">{{$sesion->numero_sesion}}
-                                        <form action="{{route('asistencia.trabajador.clase.update',[$trabajador->TrabajadorTeoria,
+                                    <th class="text-center bg-gray-dark">{{$sesion->numero_sesion}}
+                                      {{--  <form action="{{route('asistencia.trabajador.clase.update',[$trabajador->TrabajadorTeoria,
                                         $alumnos->first()->inasistencias->whereLoose('numero_semana',$semana->numero_semana)->whereLoose('numero_sesion',$sesion->numero_sesion)->whereLoose('Rendimiento',$alumnos->first()->Rendimiento)->first()->clase_id])}}"
                                               method="POST">
                                             {{csrf_field()}}
@@ -116,6 +118,7 @@
                                             @endunless
 
                                         </form>
+                                        --}}
                                     </th>
                                 @endforeach
                             @endforeach
@@ -131,8 +134,9 @@
                         </tr>
                         </thead>
                         <tbody>
-                        @foreach($alumnos as $alumno)
+                        @foreach($alumnos as $k=>$alumno)
                             <tr>
+                                <td>{{$k+1}}</td>
                                 <td>{{$alumno->Alumno}}</td>
                                 <td style="white-space: nowrap">{{utf8_encode($alumno->NombreCompleto)}}</td>
                                 @foreach($num_semana as $semana)
@@ -145,7 +149,7 @@
                                             @else
                                                 @if($alumno->inasistencias->whereLoose('numero_semana', $semana->numero_semana)->whereLoose('numero_sesion', $sesion->numero_sesion)->whereLoose('Rendimiento',$alumno->Rendimiento)->first()->estado
                                                    =='P')
-                                                    <form action="{{route('asistencia.asistencia.store')}}"
+                                                   {{-- <form action="{{route('asistencia.asistencia.store')}}"
                                                           method="POST">
                                                         {{csrf_field()}}
                                                         <input name="alumno_id" value="{{$alumno->Alumno}}"
@@ -153,19 +157,22 @@
                                                         <input name="clase_id"
                                                                value="{{$alumno->inasistencias->whereLoose('numero_semana', $semana->numero_semana)->whereLoose('numero_sesion', $sesion->numero_sesion)->whereLoose('Rendimiento',$alumno->Rendimiento)->first()->clase_id}}"
                                                                type="hidden">
+--}}
+                                                <div class="label label-mint label-lg">
+                                                    P
+                                                </div>
 
-                                                        <button class="btn btn-xs btn-info btn-rounded" type="submit">P
-                                                        </button>
-                                                    </form>
+                                                   {{-- </form>--}}
                                                 @else
-                                                    <form action="{{route('asistencia.asistencia.destroy',$alumno->inasistencias->whereLoose('numero_semana', $semana->numero_semana)->whereLoose('numero_sesion', $sesion->numero_sesion)->whereLoose('Rendimiento',$alumno->Rendimiento)->first()->id)}}"
+                                                   {{-- <form action="{{route('asistencia.asistencia.destroy',$alumno->inasistencias->whereLoose('numero_semana', $semana->numero_semana)->whereLoose('numero_sesion', $sesion->numero_sesion)->whereLoose('Rendimiento',$alumno->Rendimiento)->first()->id)}}"
                                                           method="POST">
                                                         {{csrf_field()}}
                                                         {{method_field('DELETE')}}
-                                                        <button class="btn btn-xs btn-danger btn-rounded" type="submit">
-                                                            A
-                                                        </button>
-                                                    </form>
+                                                        --}}
+                                                    <div class="label label-danger label-lg">
+                                                        A
+                                                    </div>
+                                                    {{--</form>--}}
                                                 @endif
                                             @endif
 
@@ -177,29 +184,25 @@
                                     {{$alumno->inasistencias->whereLoose('Rendimiento',$alumno->Rendimiento)->whereLoose('estado','P')->count()}}
                                 </td>
                                 <td class="text-center" style="vertical-align: middle;">
-                                    {{round($alumno->inasistencias->whereLoose('Rendimiento',$alumno->Rendimiento)->whereLoose('estado','P')->count()/($alumno->clasesdictadas==0?1:$alumno->clasesdictadas)*100,2)}}
-                                    %
+                                    {{round($alumno->inasistencias->whereLoose('Rendimiento',$alumno->Rendimiento)->whereLoose('estado','P')->count()/($alumno->clasesdictadas==0?1:$alumno->clasesdictadas)*100,2)}}%
                                 </td>
                                 <td class="text-center" style="vertical-align: middle;">
                                     {{$alumno->inasistencias->whereLoose('Rendimiento',$alumno->Rendimiento)->whereLoose('estado','A')->count()}}
                                 </td>
                                 <td class="text-center" style="vertical-align: middle;">
-                                    {{100-(round($alumno->inasistencias->whereLoose('Rendimiento',$alumno->Rendimiento)->whereLoose('estado','P')->count()/($alumno->clasesdictadas==0?1:$alumno->clasesdictadas)*100,2))}}
-                                    %
+                                    {{100-(round($alumno->inasistencias->whereLoose('Rendimiento',$alumno->Rendimiento)->whereLoose('estado','P')->count()/($alumno->clasesdictadas==0?1:$alumno->clasesdictadas)*100,2))}}%
                                 </td>
                                 <td class="text-center colorborde" style="vertical-align: middle;">
                                     {{$alumno->inasistencias->whereLoose('Rendimiento',$alumno->Rendimiento)->whereLoose('estado','P')->count()}}
                                 </td>
                                 <td class="text-center" style="vertical-align: middle;">
-                                    {{round(($alumno->inasistencias->whereLoose('Rendimiento',$alumno->Rendimiento)->whereLoose('estado','P')->count())/($total_clases)*100,2)}}
-                                    %
+                                    {{round(($alumno->inasistencias->whereLoose('Rendimiento',$alumno->Rendimiento)->whereLoose('estado','P')->count())/($total_clases)*100,2)}}%
                                 </td>
                                 <td class="text-center" style="vertical-align: middle;">
                                     {{$alumno->inasistencias->whereLoose('Rendimiento',$alumno->Rendimiento)->whereLoose('estado','A')->count()}}
                                 </td>
                                 <td class="text-center" style="vertical-align: middle;">
-                                    {{round(($alumno->inasistencias->whereLoose('Rendimiento',$alumno->Rendimiento)->whereLoose('estado','A')->count())/($total_clases)*100,2)}}
-                                    %
+                                    {{round(($alumno->inasistencias->whereLoose('Rendimiento',$alumno->Rendimiento)->whereLoose('estado','A')->count())/($total_clases)*100,2)}}%
                                 </td>
                             </tr>
                         @endforeach

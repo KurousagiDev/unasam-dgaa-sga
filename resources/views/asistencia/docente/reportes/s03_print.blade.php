@@ -1,119 +1,172 @@
 @extends('print.layout')
 @section('content')
-    <div>
-        <table class="table table-bordered table-condensed" style="font-size: 11px">
-            <thead>
-            <tr>
-                <th colspan="2" rowspan="3" class="text-center">
-                    <img src="{{ public_path() .'/images/unasam-logo-bw.png'}}" style="height: 60px">
-                </th>
-                <th class="text-center" colspan="29">FORMATO CONSOLIDADO DE CONTROL DE ASISTENCIA A CLASES</th>
-            </tr>
-            <tr>
-                <th style="text-align: right;" colspan="14">FACULTAD:</th>
-                <th colspan="15">{{$curso->escuela->facultad->nombre}}</th>
-            </tr>
-            <tr>
-                <th style="text-align: right;" colspan="14">DEPARTAMENTO ACADÉMICO:</th>
-                <th colspan="15">{{$curso->datoscurso->departamento->nombre}}</th>
-            </tr>
-            <tr>
-                <th class="bg-gray-dark" colspan="2">SEMESTRE {{$curso->Semestre}}</th>
-                <th colspan="29"></th>
-            </tr>
-            <tr>
-                <th colspan="2">DOCENTE:</th>
-                <td>{{utf8_encode($trabajador->NombreCompleto)}}</td>
-                <th rowspan="2"></th>
-                <th colspan="4">ASIGNATURA</th>
-                <td colspan="9">{{utf8_encode($curso->datoscurso->Nombre)}}</td>
-                <th colspan="2">ESCUELA</th>
-                <td colspan="12">{{strtoupper($curso->escuela->nombre)}}</td>
-            </tr>
-            <tr>
-                <th class="bg-gray-dark" colspan="2">DPTO. ACADEMICO</th>
-                <td>{{$curso->datoscurso->departamento->nombre}}</td>
-                <th colspan="4">CREDITOS</th>
-                <td>{{utf8_encode($curso->datoscurso->NumeroCreditos)}}</td>
-                <th colspan="3">TEORIA</th>
-                <td></td>
-                <th colspan="3">PRACTICA</th>
-                <td></td>
-                <th colspan="4">MATRICULADOS</th>
-                <td>{{$curso->Matriculado}}</td>
-                <th colspan="8">SESIONES PROGRAMADAS</th>
-                <td>{{$clases->count()}}</td>
-            </tr>
-            </thead>
-        </table>
-        <table class="table table-bordered table-condensed" style="font-size: 11px">
-            <thead>
-            <tr>
-                <th class="text-center bg-gray-dark" rowspan="2">N°</th>
-                <th class="text-center bg-gray-dark" rowspan="2">Código</th>
-                <th class="text-center bg-gray-dark" rowspan="2">Apellidos y Nombres</th>
-                @foreach($clases as $numero_semana=>$semana)
-                    <th class="text-center bg-gray-dark" colspan="{{$semana->count()}}">{{$numero_semana}}</th>
-                @endforeach
-                <td class="text-center bg-gray-dark" colspan="4">TOTAL</td>
-            </tr>
-            <tr>
-                @foreach($clases as $semana)
-                    @foreach($semana as $clase)
-                        <th class="text-center bg-gray-dark">{{$clase->sesion}}</th>
-                    @endforeach
-                @endforeach
-                <th class="text-center bg-gray-dark">P</th>
-                <th class="text-center bg-gray-dark">%</th>
-                <th class="text-center bg-gray-dark">A</th>
-                <th class="text-center bg-gray-dark">%</th>
-            </tr>
-            </thead>
-            <tbody>
-            @foreach($alumnos as $key=>$alumno)
+    <div class="container" style="border-style: groove;">
+        <div class="row" style="border-style: groove;">
+
+            <table class="table table-bordered table-condensed" style="font-size: 11px">
+                <thead>
                 <tr>
-                    <td>{{$key+1}}</td>
-                    <td style="white-space: nowrap !important">{{$alumno->alumno}}</td>
-                    <td style="white-space: nowrap !important">{{utf8_encode($alumno->NombreCompleto)}}</td>
-                    <?php
-                    $asistencias_por_alumno = 0;
-                    $inasistencias_por_alumno = 0;
-                    ?>
-                    @foreach($clases as $semana)
-                        @foreach($semana as $clase)
-                            <?php
-                            $asistencia = $clase->asistencias->whereLoose('alumno', $alumno->alumno)->first();
-                            if ($asistencia && $asistencia->estado == 1) {
-                                $asistencias_por_alumno++;
-                            }
-                            if ($asistencia && $asistencia->estado == 0) {
-                                $inasistencias_por_alumno++;
-                            }
-
-                            ?>
-                            <td class="text-center">
-                                        <span data-original-title="Semana: {{$clase->numero_semana}}, Sesión: {{$clase->sesion}}"
-                                              class="add-tooltip" data-toggle="tooltip">
-                                            {{$asistencia?($asistencia->estado==1?'P':'A'):'-'}}
-                                        </span>
-                            </td>
-                        @endforeach
-                    @endforeach
-                    <td>{{$asistencias_por_alumno}}</td>
-                    <td>{{round($asistencias_por_alumno*100/$clases->flatten()->count(),2)}}%</td>
-                    <td>{{$inasistencias_por_alumno}}</td>
-                    <td>{{round($inasistencias_por_alumno*100/$clases->flatten()->count(),2)}}%</td>
+                    <th colspan="1" rowspan="3" class="text-center" width="15%">
+                        <img src="{{ public_path() .'/images/logo_fras_lg.png'}}" style="height: 60px">
+                    </th>
+                    <th class="text-center" colspan="11">FORMATO CONSOLIDADO DE CONTROL DE ASISTENCIA A CLASE</th>
+                    <th rowspan="3" class="text-center" width="15%">
+                        <img src="{{ public_path() .'/images/logo_ogev_md.png'}}" style="height: 82px">
+                    </th>
                 </tr>
-            @endforeach
-            </tbody>
+                <tr>
+                    <th style="text-align: right;" colspan="4">FACULTAD:</th>
+                    <th colspan="7">{{$nombre_esc->facultad->nombre}}</th>
+                </tr>
+                <tr>
+                    <th style="text-align: right;" colspan="4">DEPARTAMENTO ACADÉMICO DEL DOCENTE:</th>
+                    <th colspan="7">{{$nombre_curso->departamento->nombre}}</th>
+                </tr>
+                <tr>
+                    <th class="bg-gray-dark text-right">SEMESTRE</th>
+                    <td class="bg-gray-dark" width="10%">{{$semestre}}</td>
+                </tr>
+                <tr>
+                    <th class="bg-gray-dark text-center" style="vertical-align: middle;" rowspan="2">DOCENTE</th>
+                    <th class="text-center" style="vertical-align: middle;" width="20%" rowspan="2">{{utf8_encode($trabajador->trabajador->NombreCompleto)}}</th>
+                    <th class="bg-gray-dark text-center" style="vertical-align: middle;" rowspan="2" width="12%">ASIGNATURA</th>
+                    <th class=" text-center" colspan="6">{{utf8_encode($nombre_curso->Nombre)}}</th>
+                    <th class="bg-gray-dark text-center" width="8%">ESCUELA</th>
+                    <th class=" text-center" colspan="3">{{$nombre_esc->nombre}}</th>
+                </tr>
+                <tr>
+                    <th class="bg-gray-dark text-center" width="8%">CRÉDITOS</th>
+                    <th class="text-center">{{$nombre_curso->NumeroCreditos}}</th>
+                    <th class="bg-gray-dark text-center" width="8%">TEORÍA</th>
+                    <th class="text-center">{{$nombre_curso->HorasTeoria}}</th>
+                    <th class="bg-gray-dark text-center" width="8%">PRACTICA</th>
+                    <th class="text-center">{{$nombre_curso->HorasPractica}}</th>
+                    <th class="bg-gray-dark text-center" width="9%">MATRICULADOS</th>
+                    <th class="text-center">{{$alumnos->count()}}</th>
+                    <th class="bg-gray-dark text-center" width="12%">SESIONES PROGRAMADAS</th>
+                    <th class="text-center" width="1%">{{$total_clases}}</th>
+                </tr>
+                </thead>
+            </table>
+        </div>
 
-        </table>
+
+        <div class="row">
+            <div class="col-xs-12">
+                <table class="table table-bordered table-condensed" style="font-size: 10px">
+                    <thead>
+                    <tr>
+                        <th class="text-center bg-gray-dark centrar" rowspan="2">N°</th>
+                        <th class="text-center bg-gray-dark centrar" rowspan="2">CÓDIGO</th>
+                        <th class="text-center bg-gray-dark centrar" rowspan="2">APELLIDOS Y NOMBRES</th>
+                        @foreach($num_semana as $semana)
+                            <th class="text-center bg-gray-dark"
+                                colspan="{{count($alumnos->first()->sesiones)}}">{{$semana->numero_semana}}</th>
+                        @endforeach
+                        <th class="text-center bg-gray-dark centrar colorborde" colspan="4"
+                            style="white-space: nowrap">
+                            Clases Efectivas
+                        </th>
+                        <th class="text-center bg-gray-dark centrar colorborde" colspan="4"
+                            style="white-space: nowrap">
+                            Clases Lectivas
+                        </th>
+                    </tr>
+
+                    <tr>
+
+                        @foreach($num_semana as $semana)
+                            @foreach($alumnos->first()->sesiones as $sesion)
+                                <th class="text-center bg-gray-dark">{{$sesion->numero_sesion}}
+                                </th>
+                            @endforeach
+                        @endforeach
+                        <th class="text-center bg-gray-dark centrar colorborde" width="2%">P</th>
+                        <th class="text-center bg-gray-dark centrar" width="4%">%</th>
+                        <th class="text-center bg-gray-dark centrar" width="2%">A</th>
+                        <th class="text-center bg-gray-dark centrar" width="4%">%</th>
+
+                        <th class="text-center bg-gray-dark centrar colorborde" width="2%">P</th>
+                        <th class="text-center bg-gray-dark centrar" width="4%">%</th>
+                        <th class="text-center bg-gray-dark centrar" width="2%">A</th>
+                        <th class="text-center bg-gray-dark centrar" width="4%">%</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    @foreach($alumnos as $k=>$alumno)
+                        <tr>
+                            <td>{{$k+1}}</td>
+                            <td>{{$alumno->Alumno}}</td>
+                            <td style="white-space: nowrap">{{utf8_encode($alumno->NombreCompleto)}}</td>
+                            @foreach($num_semana as $semana)
+                                @foreach($alumno->sesiones as $sesion)
+                                    <td class="text-center" style="vertical-align: middle; padding: 2px">
+
+                                        @if($alumno->inasistencias->whereLoose('numero_semana', $semana->numero_semana)->whereLoose('numero_sesion', $sesion->numero_sesion)->whereLoose('Rendimiento',$alumno->Rendimiento)->first()->estado
+                                                =='-')
+                                            -
+                                        @else
+                                            @if($alumno->inasistencias->whereLoose('numero_semana', $semana->numero_semana)->whereLoose('numero_sesion', $sesion->numero_sesion)->whereLoose('Rendimiento',$alumno->Rendimiento)->first()->estado
+                                               =='P')
+                                                P
+                                            @else
+                                                A
+                                            @endif
+                                        @endif
+                                    </td>
+                                @endforeach
+                            @endforeach
+                            <td class="text-center colorborde" style="vertical-align: middle;">
+                                {{$alumno->inasistencias->whereLoose('Rendimiento',$alumno->Rendimiento)->whereLoose('estado','P')->count()}}
+                            </td>
+                            <td class="text-center" style="vertical-align: middle;">
+                                {{round($alumno->inasistencias->whereLoose('Rendimiento',$alumno->Rendimiento)->whereLoose('estado','P')->count()/($alumno->clasesdictadas==0?1:$alumno->clasesdictadas)*100,2)}}
+                                %
+                            </td>
+                            <td class="text-center" style="vertical-align: middle;">
+                                {{$alumno->inasistencias->whereLoose('Rendimiento',$alumno->Rendimiento)->whereLoose('estado','A')->count()}}
+                            </td>
+                            <td class="text-center" style="vertical-align: middle;">
+                                {{100-(round($alumno->inasistencias->whereLoose('Rendimiento',$alumno->Rendimiento)->whereLoose('estado','P')->count()/($alumno->clasesdictadas==0?1:$alumno->clasesdictadas)*100,2))}}
+                                %
+                            </td>
+                            <td class="text-center colorborde" style="vertical-align: middle;">
+                                {{$alumno->inasistencias->whereLoose('Rendimiento',$alumno->Rendimiento)->whereLoose('estado','P')->count()}}
+                            </td>
+                            <td class="text-center" style="vertical-align: middle;">
+                                {{round(($alumno->inasistencias->whereLoose('Rendimiento',$alumno->Rendimiento)->whereLoose('estado','P')->count())/($total_clases)*100,2)}}
+                                %
+                            </td>
+                            <td class="text-center" style="vertical-align: middle;">
+                                {{$alumno->inasistencias->whereLoose('Rendimiento',$alumno->Rendimiento)->whereLoose('estado','A')->count()}}
+                            </td>
+                            <td class="text-center" style="vertical-align: middle;">
+                                {{round(($alumno->inasistencias->whereLoose('Rendimiento',$alumno->Rendimiento)->whereLoose('estado','A')->count())/($total_clases)*100,2)}}
+                                %
+                            </td>
+                        </tr>
+                    @endforeach
+                    </tbody>
+                </table>
+
+            </div>
+        </div>
     </div>
+
 @endsection
 @section('css')
     <style>
-        td, th, thead, tr, tbody, table, tfoot {
+        td, th, thead, tr, tfoot {
             page-break-inside: avoid !important;
+        }
+
+        .centrar {
+            vertical-align: middle !important;
+            font-size: 13px !important;
+        }
+
+        .colorborde {
+            border-left: 2px ridge lightblue !important;
         }
     </style>
 @endsection

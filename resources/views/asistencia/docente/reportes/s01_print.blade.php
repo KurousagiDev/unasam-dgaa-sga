@@ -5,17 +5,20 @@
             <thead>
             <tr>
                 <th colspan="1" rowspan="3" class="text-center" width="15%">
-                    <img src="{{ public_path() .'/images/unasam-logo-bw.png'}}" style="height: 60px">
+                    <img src="{{ public_path() .'/images/logo_fras_lg.png'}}" style="height: 60px">
                 </th>
-                <th class="text-center" colspan="6">FORMATO DE CONTROL DE AVANCE ACADÉMICO</th>
+                <th class="text-center" colspan="5">FORMATO DE CONTROL DE AVANCE ACADÉMICO</th>
+                <th rowspan="3" class="text-center" width="15%">
+                    <img src="{{ public_path() .'/images/logo_ogev_md.png'}}" style="height: 75px">
+                </th>
             </tr>
             <tr>
                 <th style="text-align: right;" colspan="3">FACULTAD:</th>
-                <th colspan="3">{{$curso->escuela->facultad->nombre}}</th>
+                <th colspan="2.5">{{$curso->escuela->facultad->nombre}}</th>
             </tr>
             <tr>
-                <th style="text-align: right;" colspan="3" width="45%">DEPARTAMENTO ACADÉMICO:</th>
-                <th colspan="3">{{$curso->datoscurso->departamento->nombre}}</th>
+                <th style="text-align: right;" colspan="3">DEPARTAMENTO ACADÉMICO:</th>
+                <th colspan="2.5">{{$curso->datoscurso->departamento->nombre}}</th>
             </tr>
             <tr>
                 <th class="bg-gray-dark">SEMESTRE</th>
@@ -56,11 +59,12 @@
             </tr>
             @foreach($cronogramas as $cronograma)
                 <tr>
-                    <td>{{$cronograma->carga_type=='App\CursoProgramado'?'Teoría':'Práctica'}}</td>
-                    <td colspan="2" width="25%">{{$cronograma->numero_horas}}</td>
-                    <td colspan="2" width="25%">{{$cronograma->carga?$cronograma->carga->Ambiente:'E401'}}</td>
-                    <td>{{$cronograma->horario_inicio->Dia}}</td>
-                    <td>{{\Carbon\Carbon::parse($cronograma->horario_inicio->HoraIni)->format('h:i A')}}</td>
+                    <td class="text-center">{{$cronograma->tipo_sesion=='T'?'Teoría':($cronograma->tipo_sesion=='P'?'Práctica':'Teoría-Práctica')}}</td>
+                    <td colspan="2" class="text-center" width="25%">{{Carbon::parse($cronograma->clases->first()->fecha_fin)->diffInHours(Carbon::parse($cronograma->clases->first()->fecha_inicio))}}</td>
+                    <td colspan="2" class="text-center" width="25%">{{$cronograma->clases->first()->ambiente}}</td>
+                    <td class="text-center">{{Carbon::parse($cronograma->clases->first()->fecha_inicio)->format('l')}}</td>
+                    <td class="text-center">{{Carbon::parse($cronograma->clases->first()->fecha_inicio)->format('h:i A')}}
+                        - {{Carbon::parse($cronograma->clases->first()->fecha_fin)->format('h:i A')}}</td>
                 </tr>
             @endforeach
             </thead>
@@ -70,6 +74,7 @@
             <tr>
                 <th class="text-center" width="7%">Semana</th>
                 <th class="text-center" width="7%">Sesión</th>
+                <th class="text-center" width="7%">Grupo</th>
                 <th class="text-center" width="7%">Horas</th>
                 <th class="text-center" width="40%">Tema a desarrollar</th>
                 <th class="text-center">Fecha</th>
@@ -77,15 +82,36 @@
             </tr>
             </thead>
             <tbody>
-            @foreach($clases as $clase)
-                <tr>
-                    <td class="text-center">{{$clase->numero_semana}}</td>
-                    <td class="text-center">{{$clase->sesion}}</td>
-                    <td class="text-center">{{$clase->horas}}</td>
-                    <td>{{$clase->tema}}</td>
-                    <td class="text-center" width="13%">{{Carbon::parse($clase->fechaini)->format('d/m/Y')}}{{$clase->estado=='REPROGRAMADO'?' (R)':''}}</td>
-                    <td></td>
-                </tr>
+            @foreach($clases as $numero_semana=>$semanas)
+                @foreach($semanas as $clase)
+                    <tr>
+                        @if(collect($semanas)->first()==$clase)
+                            <td class="text-center" rowspan="{{count($semanas)}}">{{$numero_semana}}</td>
+                        @endif
+                        <th class="text-center">{{$clase->sesion}}
+                        @if($clase->curso_programado->Grupo==null)
+                            <th class="text-center"> Teoría <a href="#"
+                                                               class="add-tooltip fa fa-info-circle fa-lg unselectable"
+                                                               data-html="true"
+                                                               data-title="<h4>Hora de clase</h4><p style='width:150px'> {{Carbon::parse($clase->fecha_inicio)->format('l')}}
+                                                               {{Carbon::parse($clase->fecha_inicio)->format('H:i')}}-{{Carbon::parse($clase->fecha_fin)->format('H:i')}} </p>"
+                                                               data-original-title="" title=""></a></th>
+                        @else
+                            <th class="text-center"> Grupo {{$clase->curso_programado->Grupo}}
+                                <a href="#" class="add-tooltip fa fa-info-circle fa-lg unselectable"
+                                   data-html="true"
+                                   data-title="<h4>Hora de clase</h4><p style='width:150px'> <?php setLocale(LC_TIME, 'es_PE'); Carbon::setLocale('es'); echo Carbon::parse($clase->fecha_inicio)->format('l');?>
+                                   {{Carbon::parse($clase->fecha_inicio)->format('H:i')}}-{{Carbon::parse($clase->fecha_fin)->format('H:i')}} </p>"
+                                   data-original-title="" title=""></a></th>
+
+                        @endif
+                        <td class="text-center">{{Carbon::parse($clase->fecha_fin)->diffInHours(Carbon::parse($clase->fecha_inicio))}}</td>
+                        <td class="text-center">{{utf8_encode($clase->tema)}} </td>
+                        <td class="text-center"
+                            width="10%">{{Carbon::parse($clase->fecha_inicio)->format('d/m/Y')}}{{starts_with($clase->estado,'SUS')?'(S)':(starts_with($clase->estado,'REP')?'(R)':'')}}</td>
+                        <td></td>
+                    </tr>
+                @endforeach
             @endforeach
             </tbody>
         </table>

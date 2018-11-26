@@ -115,8 +115,10 @@ class S02Controller extends Controller
 
         $alumnos->map(function ($alumno) use ($clase) {
             $alumno->asistio = $clase->inasistencias->where('alumno_id', $alumno->codigo)->first() ? true : false;
+
             return $alumno;
         });
+
         $alumnos = $this->convierteConsultaAObjeto($alumnos->toArray());
 
         if ($request->has('pdf')) {

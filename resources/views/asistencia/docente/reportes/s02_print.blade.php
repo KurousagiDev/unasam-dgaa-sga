@@ -5,7 +5,7 @@
             <thead>
             <tr>
                 <th colspan="2" rowspan="3" class="text-center">
-                    <img src="/images/unasam-logo-bw.png" style="height: 90px">
+                    <img src="{{ public_path() .'/images/logo_fras_lg.png'}}" style="height: 90px">
                 </th>
                 <th class="text-center" colspan="6">FORMATO DE CONTROL DE ASISTENCIA A CLASES</th>
             </tr>
@@ -20,21 +20,21 @@
             <tr>
                 <th class="bg-gray-dark">SEMESTRE</th>
                 <td class="bg-gray-dark">{{$curso->Semestre}}</td>
-                <th></th>
-                <th>SEMANA LECTIVA N°</th>
+                <th >SEMANA LECTIVA N°</th>
                 <td colspan="2">{{$clase->numero_semana}}</td>
                 <th>SESION DE CLASE N°</th>
                 <td>{{$clase->sesion->numero_sesion}}</td>
+                <th></th>
             </tr>
             <tr>
                 <th>FECHA</th>
-                <td>{{Carbon::parse($clase->fechaini)->format('d/m/Y')}}</td>
+                <td>{{Carbon::parse($clase->fecha_inicio)->format('d/m/Y')}}</td>
                 <th>DOCENTE</th>
                 <td colspan="5">{{utf8_encode($trabajador->NombreCompleto)}}</td>
             </tr>
             <tr>
                 <th>HORA</th>
-                <td>{{Carbon::parse($clase->fechaini)->format('h:i A')}}</td>
+                <td>{{Carbon::parse($clase->fecha_inicio)->format('h:i A')}} - {{Carbon::parse($clase->fecha_fin)->format('h:i A')}}</td>
                 <th>ASIGNATURA</th>
                 <td colspan="5">{{utf8_encode($curso->datoscurso->Nombre)}}</td>
             </tr>
@@ -46,7 +46,7 @@
             </tr>
             <tr>
                 <th>ASISTENTES</th>
-                <td>{{$clase->inasistencias->count()}}</td>
+                <td>{{count($alumnos) - $alumnos->whereLoose('asistio', true)->count()}}</td>
                 <th>TEMA</th>
                 <td colspan="5">{{$clase->tema}}</td>
             </tr>
@@ -75,13 +75,13 @@
             <tr>
                 <td rowspan="2" class="text-center" style="vertical-align: middle">CLASE REGULAR</td>
                 <td colspan="2" class="text-center">HORA INICIO</td>
-                <td colspan="3" class="text-center">{{Carbon::parse($clase->fechaini)->format('d/m/Y h:i A')}}</td>
+                <td colspan="3" class="text-center">{{Carbon::parse($clase->fecha_inicio)->format('h:i A')}}</td>
                 <td class="text-center">VALIDADO</td>
                 <td class="text-center">VALIDADO</td>
             </tr>
             <tr>
                 <td colspan="2" class="text-center">HORA CULMINACION</td>
-                <td colspan="3" class="text-center">{{Carbon::parse($clase->fechafin)->format('d/m/Y h:i A')}}</td>
+                <td colspan="3" class="text-center">{{Carbon::parse($clase->fecha_fin)->format('h:i A')}}</td>
                 <td class="text-center">FIRMA DELEGADO</td>
                 <td class="text-center">FIRMA DOCENTE</td>
             </tr>

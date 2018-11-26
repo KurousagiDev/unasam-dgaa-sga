@@ -32,6 +32,10 @@
                         <span class="label label-danger pull-right">{{$escuela->cursos()->count()}}</span>
                         Cursos
                     </a>
+                    <a class="list-group-item list-item-sm" href="{{route('escuela.asistencia.index', [$escuela->id])}}">
+                        <span class="label label-success pull-right">{{$escuela->cursos()->count()}}</span>
+                        Reportes de asistencia
+                    </a>
                 </div>
             </div>
         </div>

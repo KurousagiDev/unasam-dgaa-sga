@@ -57,4 +57,14 @@ Route::group(['middleware' => ['web', 'auth:admin,alumno']], function () {
     Route::get('escuela/{escuela}/horario/{semestre}/generar', 'Web\Escuela\HorarioController@generarHorario');
     Route::post('escuela/{escuela}/horario/{semestre}/generar', 'Web\Escuela\HorarioController@guardarHorarioGenerado');
     Route::resource('escuela.validacion_horario', 'Web\Escuela\ValidacionHorarioController');
+
+    /**
+     * Inasistencias
+     */
+
+    Route::get('escuela/{escuela}/asistencia','Web\Escuela\AsistenciaController@index')->name('escuela.asistencia.index');
+    Route::get('escuela/{escuela}/asistencia/{semestre}','Web\Escuela\AsistenciaController@show')->name('escuela.asistencia.show');
+
+
+
 });

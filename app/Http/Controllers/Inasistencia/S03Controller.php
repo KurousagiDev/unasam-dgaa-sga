@@ -8,6 +8,7 @@ use App\Escuela;
 use App\Models\Asistencia\Clases;
 use App\Models\Asistencia\Inasistencias;
 use App\Rendimiento;
+use App\Traits\AsignaVariables;
 use Illuminate\Http\Request;
 use App\CursoProgramado;
 use App\CursoProgramadoGrupo;
@@ -21,6 +22,7 @@ use App\Http\Controllers\Controller;
 
 class S03Controller extends Controller
 {
+    use AsignaVariables;
     /**
      * Display a listing of the resource.
      *
@@ -156,16 +158,19 @@ class S03Controller extends Controller
     public function mostrar($curso,Request $request){
 
         $seccion=$request->get('seccion');
+
         $curricula=$request->get('curricula');
         $escuela_id=$request->get('escuela');
         $semestre=$request->get('semestre');
-        $nombre_curso=Curso::findOrFail($curso);
+        $nombre_curso=Curso::where('Escuela',$escuela_id)->where('Curricula',$curricula)->where('Curso',$curso)->firstOrFail();
+
         $nombre_esc=Escuela::findOrFail($escuela_id);
+        $grupo=$request->get('grupo');
 
         $num_semana=Clases::select('numero_semana')->groupBy('numero_semana')->orderBy('numero_semana')->get();
 
         $alumnos=Rendimiento::select('Rendimiento.Rendimiento','Alumno.Alumno','Alumno.NombreCompleto')->where('Rendimiento.Semestre',$semestre)->where('Rendimiento.Curso',$curso)->where('Rendimiento.Seccion',$seccion)->
-        where('Rendimiento.Curricula',$curricula)->where('Rendimiento.Sede','01')->where('Rendimiento.Escuela',$escuela_id)
+        where('Rendimiento.Curricula',$curricula)->where('Rendimiento.Sede','01')->where('Rendimiento.Escuela',$escuela_id)->where('Rendimiento.grupo',$grupo)
             ->join('alumno','rendimiento.alumno','=','alumno.alumno')->orderBy('Alumno.NombreCompleto','ASC')->get();
         $alumnos=collect($alumnos);
 
@@ -182,9 +187,44 @@ class S03Controller extends Controller
         $trabajador=CursoProgramado::select('TrabajadorTeoria')->where('CursoProgramado.Semestre',$semestre)->where('CursoProgramado.Curso',$curso)->where('CursoProgramado.Seccion',$seccion)->
         where('CursoProgramado.Curricula',$curricula)->where('CursoProgramado.Sede','01')->where('CursoProgramado.Escuela',$escuela_id)->first();
 
+        if ($request->has('pdf')) {
+            return PDF::Loadview('asistencia.docente.reportes.s03_print',
+                compact('alumnos','num_semana','trabajador','nombre_curso','total_clases','nombre_esc','curso','seccion','curricula','semestre'))
+                ->setOrientation('landscape')
+                ->stream('Reporte S03.pdf');
+        }
 
-        return view('asistencia.docente.reportes.s03', compact('alumnos','nom_escuela','num_semana','trabajador','nombre_curso','total_clases','nombre_esc'));
+        return view('asistencia.docente.reportes.s03',
+            compact('alumnos','num_semana','trabajador','nombre_curso','total_clases','nombre_esc','curso','seccion','curricula','semestre','grupo'));
     }
 
+
+
+    public function ant_s03($curso,Request $request){
+
+        $seccion=$request->get('seccion');
+        $curricula=$request->get('curricula');
+        $escuela_id=$request->get('escuela');
+        $semestre=$request->get('semestre');
+        $nombre_curso=Curso::findOrFail($curso);
+        $datos_curso=Curso::where('Curso',$nombre_curso->Curso)->where('Escuela',$escuela_id)->where('Curricula',$curricula)->first();
+        $nombre_esc=Escuela::findOrFail($escuela_id);
+        $tipo=$request->get('tipo');
+        $trabajador=$request->get('trabajador');
+
+
+        if($tipo=='App\CursoProgramado')
+        $grupo=CursoProgramadoGrupo::where('Sede','01')->where('Escuela',$escuela_id)->where('Curricula',$curricula)
+            ->where('Curso',$nombre_curso->Curso)->where('Semestre',$semestre)->where('Seccion',$seccion)->get();
+
+        if($tipo=='App\CursoProgramadoGrupo')
+            $grupo=CursoProgramadoGrupo::where('Sede','01')->where('Escuela',$escuela_id)->where('Curricula',$curricula)
+                ->where('Curso',$nombre_curso->Curso)->where('Semestre',$semestre)->where('Seccion',$seccion)
+                ->where('Trabajador',$trabajador)->get();
+
+        return view('asistencia.docente.reportes.ant_s03',
+            compact('grupo','datos_curso','nombre_esc'));
+
+    }
 
 }

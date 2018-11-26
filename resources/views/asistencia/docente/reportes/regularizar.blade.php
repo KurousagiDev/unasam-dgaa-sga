@@ -97,7 +97,7 @@
                                                 @unless(
                                             Carbon::parse($clase->fecha_inicio)->isFuture()
                                             )
-                                                    @if($clase->estado != 'pendiente' || $clase->tema)
+                                                    @if($clase->estado != 'pendiente')
                                                         <a href="{{route('asistencia.trabajador.clase.regularizar', [$trabajador->Trabajador, $clase->curso_programado->getId(),
                                  'curso_programado_type'=>get_class($clase->curso_programado),'clase_id'=>$clase->id,'tipo'=>$clase->curso_programado->tipo?:'N'])}}"
                                                            class="btn btn-mint btn-rounded btn-xs" target="_blank">
