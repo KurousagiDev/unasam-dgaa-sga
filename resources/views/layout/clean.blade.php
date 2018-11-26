@@ -20,6 +20,7 @@
             <a class="box-inline" href="{{url("/")}}">
                 <img alt="Unasam" src='{{asset("images/logo_frase.png")}}' class="brand-icon">
                 <span class="brand-title" style="color: rgba(212, 212, 212, 0.8)">UNASAM <span class="text-thin">Sistema de Gestión Académica - SGA</span></span>
+                <img alt="Unasam" src='{{asset("images/logo_ogevl_md.png")}}' class="brand-icon">
             </a>
         </div>
     </div>
