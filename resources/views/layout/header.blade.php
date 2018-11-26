@@ -51,7 +51,9 @@
 
             </ul>
             <ul class="nav navbar-top-links">
-
+                <li style="vertical-align: middle;">
+                <img src="{{asset('images/logo_ogevl_md.png')}}" alt="Nifty Logo" class="brand-icon" style="width: 120px; height: 48px;">
+                </li>
 
                 <!--Notification dropdown-->
                 <!--~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~-->
@@ -60,6 +62,7 @@
                         <i class="pli-bell"></i>
                         <span class="badge badge-header badge-danger"></span>
                     </a>
+
 
 
                     <!--Notification dropdown menu-->
@@ -152,7 +155,6 @@
                 </li>
                 <!--~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~-->
                 <!--End notifications dropdown-->
-
 
 
                 <!--User dropdown-->
