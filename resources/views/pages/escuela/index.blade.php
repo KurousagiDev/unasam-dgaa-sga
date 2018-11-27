@@ -50,10 +50,10 @@
                     <tbody>
                     @foreach($escuelas as $escuela)
                         <tr>
-                            <td>{{$escuela->facultad->nombre}}</td>
-                            <td>{{$escuela->nombre}}</td>
+                            <td>{{$escuela->facultad}}</td>
+                            <td>{{$escuela->escuela}}</td>
                             <td>Bachiller</td>
-                            <td>{{$escuela->numero_alumnos($semestre)}}</td>
+                            <td>{{$escuela->alumnos}}</td>
                         </tr>
                     @endforeach
                     </tbody>
