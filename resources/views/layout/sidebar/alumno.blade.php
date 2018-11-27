@@ -39,7 +39,7 @@ user()), 'icon' => 'ti-bar-chart', 'text' => 'Todos los reportes', 'is_title' =>
 
     <ul class="collapse">
         <li>
-            <a href="{{route('alumno.matricula.create', [user()->id])}}">Ficha
+            <a href="{{route('alumno.matricula.index', [user()->id])}}">Ficha
                 de Matricula</a></li>
         <li><a href="{{route('alumno.nota.index', user())}}">Avance de Notas</a></li>
         <li>
