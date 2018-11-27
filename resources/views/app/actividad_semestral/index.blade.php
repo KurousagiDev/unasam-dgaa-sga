@@ -30,8 +30,8 @@
                             <select v-model="filtro" id="filtro" class="form-control">
                                 <option value="1">Sólo Nombrados</option>
                                 <option value="2">Sólo Contratados</option>
-                                <option value="3">Sólo Jefes de práctica</option>
-                                <option value="4">Todo</option>
+                                <!--option value="3">Sólo Jefes de práctica</option-->
+                                <!--option value="4">Todos</option-->
                             </select>
                         </div>
                         <div class="col-md-4">
