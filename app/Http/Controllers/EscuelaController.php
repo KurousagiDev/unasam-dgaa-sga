@@ -28,7 +28,7 @@ class EscuelaController extends Controller
         $escuelas = DB::connection('sqlsrv')->select("SELECT F.Descripcion AS 'facultad', E.Descripcion AS 'escuela', COUNT(DISTINCT R.Alumno) AS 'alumnos' FROM Rendimiento R INNER JOIN Escuela E ON E.Escuela = R.Escuela
 INNER JOIN Facultad F ON F.Facultad = E.Facultad
 WHERE R.Semestre = ? AND R.TipoAprobado = ?
-GROUP BY F.Descripcion, E.Descripcion ORDER BY E.Descripcion", [$semestre, 'M']);
+GROUP BY F.Descripcion, E.Descripcion ORDER BY F.Descripcion, E.Descripcion", [$semestre, 'M']);
 
             $escuelas = $this->convierteConsultaAObjeto($escuelas);
         return PDF::loadView('pages.escuela.index', compact('escuelas', 'semestre', 'egresados'))->stream('Lista de alumnos por escuela.pdf');
