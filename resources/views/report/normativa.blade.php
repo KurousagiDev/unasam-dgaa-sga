@@ -64,7 +64,15 @@
                                class="btn btn-bordered-primary btn-hover-primary bord-no btn-labeled">
                                 VER REGLAMENTO</a>
                         </div>
+                    </div>
+                    <div class="row mar-top pad-top">
+                        <div class="col-md-6">
+                            <h4 class="text-thin">Reglamento de gestión de sílabos por competencias</h4>
 
+                            <a href="/reglamentos/gestion_silabos.pdf" target="_blank"
+                               class="btn btn-bordered-primary btn-hover-primary bord-no btn-labeled">
+                                VER REGLAMENTO</a>
+                        </div>
                     </div>
                     <hr>
                     <div class="row mar-top">
