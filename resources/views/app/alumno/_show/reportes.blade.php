@@ -25,18 +25,7 @@
                 </div>
             </a>
         {{--Consolidado Histórico--}}
-        <a :href="'/alumno/{{$alumno->getId()}}/consolidado_notas/'+semestre+'?tipo=historico'"
-           class="list-group-item" target="_blank">
-            <div class="media-left pos-rel">
-                <div class="icon-wrap icon-wrap-sm icon-circle bg-danger">
-                    <i class="ti-agenda"></i>
-                </div>
-            </div>
-            <div class="media-body">
-                <p class="mar-no">Consolidado Histórico</p>
-                <small class="text-muted">Consolidado de notas histórico</small>
-            </div>
-        </a>
+
         @if(isset($semestre) && $semestre)
             {{--Ficha de Matricula--}}
             <a :href="'/alumno/{{$alumno->getId()}}/matricula/'+semestre"
