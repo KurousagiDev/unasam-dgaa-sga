@@ -29,8 +29,8 @@
 @include('layout.sidebar._sidebar_item', ['id' => 'departamento_actas_index', 'url' => route('departamento.actas.index', user()->departamentos()->first()),
 'icon' => 'ti-check', 'text' => 'Constancia de validación de actas', 'is_title' => true])
 
-@include('layout.sidebar._sidebar_item', ['id' => 'departamento_alternativas_index', 'url' => route('departamento.report.alternativas_mismodocente', user()->departamentos->first()),
-'icon' => 'ti-exchange-vertical', 'text' => 'Alternativas docentes', 'is_title' => true])
+{{--@include('layout.sidebar._sidebar_item', ['id' => 'departamento_alternativas_index', 'url' => route('departamento.report.alternativas_mismodocente', user()->departamentos->first()),
+'icon' => 'ti-exchange-vertical', 'text' => 'Alternativas docentes', 'is_title' => true])--}}
 @include('layout.sidebar._sidebar_item', ['id' => 'docente_index', 'url' => route('docente.index'),
 'icon' => 'ti ti-user', 'text' => 'Legajos docentes', 'is_title' => true])
 @include('layout.sidebar._sidebar_item', ['id' => 'docente_index', 'target' => '_blank','url' => route('silabo.export.index', config('settings')->semestre),
