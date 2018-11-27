@@ -97,14 +97,6 @@
            </span>
     </a>
 </li>
-<li id="manual_show">
-    <a href="{{route('manual.show')}}">
-        <i class="fa fa-book"></i>
-        <span class="menu-title">
-              Ver manual de usuario
-           </span>
-    </a>
-</li>
 <li class="list-divider"></li>
 <li class="list-header">Asistencia</li>
 @include('layout.sidebar._sidebar_item', ['id' => 'docente_asistencia', 'url' => route('asistencia.trabajador.show', user()->Trabajador),

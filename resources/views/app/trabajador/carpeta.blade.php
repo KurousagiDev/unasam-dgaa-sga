@@ -18,6 +18,10 @@
                                 <small> Oficina General de Estudios</small>
                             </h5>
                         </div>
+                        <div class="col-md-4 text-center">
+                            <img src="{{ asset('/images/logo_ogevl_md.png')}}"
+                                 width="150px" height="50px" alt="Unasam">
+                        </div>
                     </div>
                     <hr>
                     <div class="row">
@@ -57,8 +61,24 @@
                     <hr>
                     <div class="row">
                         <div class="col-md-6 text-center">
-
+                            <h4>Legajo docente</h4>
                         </div>
+                        <div class="col-md-6 text-center">
+                            <h4>Plan de acción semanal</h4>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6 text-center">
+                           <p>Consolidado de sus datos personales, grados, títulos y otra información a lo largo de los semestres.</p>
+                            <a href="{{route('trabajador.docente.index', [$trabajador->Trabajador])}}"
+                               class="btn btn-bordered-primary btn-hover-primary bord-no">LEGAJO DOCENTE</a>
+                        </div>
+                        <div class="col-md-6 text-center">
+                            <p>Su declaración de actividades semanales. Puede revisarlo en el siguiente vínculo</p>
+                            <a href="{{route('trabajador.actividad_semestral.show', [$trabajador->Trabajador, 'actividad_semestral' => $trabajador->actividad_semestral()->first()->id])}}"
+                               class="btn btn-bordered-primary btn-hover-primary bord-no">PLAN DE ACCIÓN SEMANAL</a>
+                        </div>
+
                     </div>
                 </div>
             </div>

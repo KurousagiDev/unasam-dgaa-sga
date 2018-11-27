@@ -82,7 +82,7 @@
                     </div>
                 </div>
                 <div class="media-body">
-                    <p class="mar-no">Declaración de 40 horas</p>
+                    <p class="mar-no">Plan de acción semanal</p>
                     <small class="text-muted">Imprimir mi declaración académica semestral</small>
                 </div>
             </a>

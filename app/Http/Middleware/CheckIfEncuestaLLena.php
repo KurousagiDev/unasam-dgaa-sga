@@ -25,9 +25,6 @@ class CheckIfEncuestaLlena
     {
         //dd('docente');
         if (guard() == 'docente') {
-            if (user()->evaluaciones()->where('evaluacion_id',2)->get()->isEmpty()) {
-                return redirect(route('evaluaciones.progreso.create', ['evaluacion'=>2]));
-            }
         }
         if (guard() == 'admin') {
             return $next($request);
@@ -35,11 +32,7 @@ class CheckIfEncuestaLlena
                 return redirect(route('encuesta.index'));
             }
         }
-
         if (guard() == 'alumno') {
-            if (user()->evaluaciones()->where('evaluacion_id',2)->get()->isEmpty()) {
-                return redirect(route('evaluaciones.progreso.create', ['evaluacion'=>2]));
-            }
         }
         return $next($request);
     }
