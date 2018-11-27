@@ -23,6 +23,11 @@ class CheckIfFichaDocenteExists
                 }
             }
         }
+        if (guard() == 'admin') {
+            if (!user()->administrador()) {
+                abort(403, 'No puede acceder a este módulo');
+            }
+        }
         return $next($request);
     }
 }
