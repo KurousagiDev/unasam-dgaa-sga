@@ -6,6 +6,9 @@
  * Time: 17:51
  */
 
+Route::resource('lectura', 'LecturaController');
+
+
 /**
  * Rutas accesibles exclusivamente para alumnos y administradores, 'encuesta'
  */
@@ -79,12 +82,11 @@ Route::group(['middleware' => ['web', 'auth:admin,alumno', 'encuesta']], functio
      */
 
     Route::resource('alumno.mostrarencuesta', 'EncuestaObjeController');
-    Route::resource('lectura', 'LecturaController');
 
 });
 
 /**
- * Nivelación , 'prefix' => 'nivelacion'
+ * Nivelación , 'prefix' => '   nivelacion'
  */
 
 Route::group(['middleware' => ['web', 'auth:admin,alumno']], function () {
