@@ -79,6 +79,7 @@ Route::group(['middleware' => ['web', 'auth:admin,alumno', 'encuesta']], functio
      */
 
     Route::resource('alumno.mostrarencuesta', 'EncuestaObjeController');
+    Route::resource('lectura', 'LecturaController');
 
 });
 
