@@ -25,8 +25,8 @@
                     <div class="row">
                         <h4 class="text-thin">
                             Srs. Estudiantes Santiaguinos: <br>
-                            Se les solicita completar la encuesta:
-                            Gracias por su apoyo
+                            Por favor lea el siguiente documento, sobre las normas a seguir en los laboratorios de Ciencias.
+
                         </h4>
                     </div>
                     <hr>
@@ -49,7 +49,7 @@
                                 @endif
                                 */
                                     ?>
-                                    <iframe src="https://docs.google.com/forms/d/e/1FAIpQLSevsu-zJFqTCIEd9e3PgjFP7YtPbbyhCMnoLfYvgLJdhEWL8w/viewform?embedded=true"
+                                    <iframe src="/res/protocolos/centro_computo_FC.pdf"
                                             width="100%" height="700" frameborder="0" marginheight="0" marginwidth="0">
                                         Loading...
                                     </iframe>
@@ -61,7 +61,7 @@
                                 <div class="form-group">
                                     <button type="submit"
                                             class="btn btn-block btn-rounded btn-hover-primary btn-bordered-primary btn-default btn-lg btn-labeled fa fa-save">
-                                        Declaro haber completado la encuesta.
+                                        Declaro haber leído las normas.
                                     </button>
                                 </div>
                             </div>

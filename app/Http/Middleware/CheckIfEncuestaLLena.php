@@ -5,6 +5,7 @@ namespace App\Http\Middleware;
 use App\Alumno;
 use App\CargaLectiva;
 use App\Curricula;
+use App\Lectura;
 use App\Models\Alumno\Matricula;
 use App\Models\Evaluacion\Progreso;
 use App\Rendimiento;
@@ -33,6 +34,11 @@ class CheckIfEncuestaLlena
             }
         }
         if (guard() == 'alumno') {
+            if (in_array(user()->Escuela, ['25','04','05'])) {
+                if (Lectura::where('usuario_id', user()->getId())->where('anuncio_id',1)->get()->isEmpty()) {
+                    return redirect(route('encuesta.index'));
+                }
+            }
         }
         return $next($request);
     }
