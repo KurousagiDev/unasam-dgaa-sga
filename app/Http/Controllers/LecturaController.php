@@ -45,6 +45,8 @@ class LecturaController extends Controller
             'usuario_id' => user()->getId(),
             'usuario_type' => 'App\Alumno'
         ]);
+
+        return redirect('/');
     }
 
     /**
