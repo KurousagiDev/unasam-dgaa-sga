@@ -37,6 +37,9 @@ class LecturaController extends Controller
      */
     public function store(Request $request)
     {
+        if(user()->administrador()){
+            dd($request->all());
+        }
         Lectura::create([
             'anuncio_id' => $request->get('anuncio_id'),
             'usuario_id' => user()->getId(),
