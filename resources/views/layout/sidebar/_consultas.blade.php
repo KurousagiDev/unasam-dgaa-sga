@@ -72,6 +72,9 @@
         {{--Carga--}}
         @include('layout.sidebar._sidebar_item', ['id' => 'departamento_carga_index', 'url' => route('departamento.carga.index', user()->departamentos()->first()),
         'text' => 'Carga y horarios docentes', 'is_title' => false])
+        @include('layout.sidebar._sidebar_item', ['id' => 'departamento_procesos_cumplimiento_index',
+        'url' => route('departamento.cumplimiento.index', user()->departamentos()->first()),
+        'icon' => 'ti-check-box', 'text' => 'Cumplimiento SGA', 'is_title' => true])
     </ul>
 </li>
 
