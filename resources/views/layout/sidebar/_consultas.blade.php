@@ -77,5 +77,5 @@
 
 <li class="list-divider"></li>
 <li class="list-header">Otros</li>
-@include('layout.sidebar._sidebar_item', ['id' => 'encuesta_academica_index', 'url' => route('encuesta_academica.index'),
+@include('layout.sidebar._sidebar_item', ['id' => 'encuesta_academica_index', 'url' => route('encuesta_academica.index', ['departamento' => user()->departamentos()->first()->id]),
 'icon' => 'ti-calendar', 'text' => 'Resultados encuestas', 'is_title' => true])
