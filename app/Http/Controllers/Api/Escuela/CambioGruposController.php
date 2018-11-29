@@ -7,6 +7,7 @@ use App\CursoProgramadoGrupo;
 use App\Escuela;
 use App\Rendimiento;
 use App\Trabajador;
+use App\Traits\AsignaVariables;
 use DB;
 
 use App\Http\Requests\EscuelaRequest as Request;
@@ -16,6 +17,7 @@ use App\Http\Controllers\Controller;
 
 class CambioGruposController extends Controller
 {
+    use AsignaVariables;
     /**
      * Display a listing of the resource.
      *
