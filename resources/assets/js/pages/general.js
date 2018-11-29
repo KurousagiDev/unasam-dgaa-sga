@@ -37,8 +37,9 @@ Vue.mixin({
                 $(panel).niftyOverlay('hide');
             });
         },
-        iniciarDataTable: function (tabla, contenedor) {
+        iniciarDataTable: function (tabla, contenedor, length) {
             $('[data-toggle="tooltip"]').tooltip();
+            length = length || 25;
             var dtHandle = $(tabla).DataTable({
                 select: {
                     style: 'os',
@@ -117,7 +118,6 @@ Vue.mixin({
             dtHandle.buttons()
                 .container()
                 .appendTo(contenedor);
-            console.log(contenedor);
         }
     }
 });

@@ -5,7 +5,7 @@
 @endsection
 @section('content')
     <div class="row" id="app">
-        <div class="col-md-4">
+        <div class="col-md-3">
             <div class="panel panel-bordered-primary">
                 <div class="panel-heading">
                     <h3 class="panel-title">
@@ -70,77 +70,74 @@
                         </div>
                     </div>
                 </div>
+                <div class="panel-body">
+                    <div class="row">
+                        <div class="form-group" id="table_buttons_container"></div>
+                    </div>
+                </div>
             </div>
         </div>
-        <div class="col-md-8">
+        <div class="col-md-9">
             <div class="panel">
                 <div class="panel-heading">
+                    <div class="panel-control">
+                        <ul class="nav nav-tabs">
+                            <li class="active"><a href="#tabs_graficos" data-toggle="tab">Gráficos</a></li>
+                            <li><a href="#tabs_detalles" data-toggle="tab">Detalles</a></li>
+                        </ul>
+                    </div>
                     <h3 class="panel-title">Datos</h3>
                 </div>
                 <div class="panel-body">
-                    <table class="table table-condensed" style="font-size: 11px">
-                        <thead>
-                        <tr>
-                            <th>Semestre</th>
-                            <th>Departamento</th>
-                            <th>Horas Teoria</th>
-                            <th>%</th>
-                            <th>Horas Práctica</th>
-                            <th>%</th>
-                            <th>Horas Totales</th>
-                            <th>%</th>
-                            <th>Docentes</th>
-                        </tr>
-                        </thead>
-                        <tbody>
-                        <tr v-for="docente in docentes">
-                            <td>@{{ docente.semestre }}</td>
-                            <td>@{{ docente.departamento_id }}</td>
-                            <td>@{{ docente.suma_horas_teoria }}</td>
-                            <td>@{{ docente.promedio_horas_teoria }}</td>
-                            <td>@{{ docente.suma_horas_practica }}</td>
-                            <td>@{{ docente.promedio_horas_practica }}</td>
-                            <td>@{{ docente.suma_horas_totales }}</td>
-                            <td>@{{ docente.promedio_horas_totales }}</td>
-                            <td>@{{ docente.numero_docentes }}</td>
-                        </tr>
-                        </tbody>
-                    </table>
+                    <div class="tab-content">
+                        <div class="tab-pane fade in active" id="tabs_graficos">
+                            <div class="row">
+                                <div id="main" style="width:100%; height:400px;"></div>
+                            </div>
+                        </div>
+                        <div class="tab-pane fade" id="tabs_detalles">
+                            <div class="row table-responsive"  v-if="docentes.length > 0">
+                                <table id="tabla_datos" class="table table-condensed" style="font-size: 11px">
+                                    <thead>
+                                    <tr>
+                                        <th>Semestre</th>
+                                        <th>Departamento</th>
+                                        <th>Horas Teoria</th>
+                                        <th>%</th>
+                                        <th>Horas Práctica</th>
+                                        <th>%</th>
+                                        <th>Horas Totales</th>
+                                        <th>%</th>
+                                        <th>Docentes</th>
+                                    </tr>
+                                    </thead>
+                                    <tbody>
+                                    <tr v-for="docente in docentes">
+                                        <td>@{{ docente.semestre }}</td>
+                                        <td>@{{ docente.departamento_id }}</td>
+                                        <td>@{{ docente.suma_horas_teoria }}</td>
+                                        <td>@{{ docente.promedio_horas_teoria }}</td>
+                                        <td>@{{ docente.suma_horas_practica }}</td>
+                                        <td>@{{ docente.promedio_horas_practica }}</td>
+                                        <td>@{{ docente.suma_horas_totales }}</td>
+                                        <td>@{{ docente.promedio_horas_totales }}</td>
+                                        <td>@{{ docente.numero_docentes }}</td>
+                                    </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
     </div>
 @endsection
 @section('css')
-    <style>
-        #page-title, .breadcrumb {
-            padding: 0;
-            margin: 0;
-        }
-
-        .text-center {
-            vertical-align: middle !important;
-        }
-    </style>
-    <link rel="stylesheet" href="{{asset('css/plugins/select2.css')}}">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/rateYo/2.3.2/jquery.rateyo.min.css">
-
-@endsection
-@section('css')
-    <style>
-        #page-title, .breadcrumb {
-            padding: 0;
-            margin: 0;
-        }
-
-        .text-center {
-            vertical-align: middle !important;
-        }
-    </style>
     <link rel="stylesheet" href="{{asset('css/plugins/select2.css')}}">
 @endsection
 @section('js')
-    <script src="{{asset('js/plugins/lodash.js')}}"></script>
+    <script src="{{asset('js/plugins/echarts.common.min.js')}}"></script>
     <script src="{{asset('js/plugins/select2.js')}}"></script>
     <script>
         new Vue({
@@ -152,7 +149,10 @@
                 semestre_inicio: '2014-1',
                 semestre_fin: '{{config('settings.semestre')}}',
                 ruta: '',
-                docentes: []
+                docentes: [],
+                datos_grafico: [],
+                semestres: [],
+                nombres: []
             },
             ready: function () {
                 $("#panel_cumplimiento").niftyOverlay();
@@ -160,15 +160,47 @@
             },
             methods: {
                 obtenerDocentes: function () {
+                    var self = this;
                     $("#panel_cumplimiento").niftyOverlay('show');
+                    $("#tabla_datos").DataTable().destroy();
+
                     this.$http.get(this.ruta + '/' + this.semestre_inicio + '/' + this.semestre_fin, {
                         departamentos: this.departamentos
                     }).then(function (response) {
                         this.docentes = response.data.docentes;
+                        this.nombres = response.data.nombres;
+                        this.semestres = response.data.semestres;
+                        this.datos_grafico = response.data.datos_grafico;
+                        Vue.nextTick(function () {
+                            self.iniciarDataTable('#tabla_datos', '#table_buttons_container', 10);
+                        });
+                        this.iniciarGrafico();
                         $("#panel_cumplimiento").niftyOverlay('hide');
                     }).catch(function () {
                         $("#panel_cumplimiento").niftyOverlay('hide');
                     });
+                },
+                iniciarGrafico: function(){
+                    var myChart = echarts.init(document.getElementById('main'));
+
+                    // specify chart configuration item and data
+                    var option = {
+                        title: {
+                            text: 'Docentes por departamento'
+                        },
+                        tooltip: {},
+                        legend: {
+                            data: this.nombres
+                        },
+                        xAxis: {
+                            data: this.semestres
+                        },
+                        yAxis: {},
+                        series: this.datos_grafico
+                    };
+
+                    // use configuration item and data specified to show chart
+                    myChart.setOption(option);
                 }
             }
         });
