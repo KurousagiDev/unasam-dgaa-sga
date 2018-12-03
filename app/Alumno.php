@@ -322,6 +322,11 @@ class Alumno extends Authenticatable
     {
         return $this->alumno;
     }
+    public function getUsername()
+    {
+        return $this->alumno;
+    }
+
     public function getPassword()
     {
         return $this->password;

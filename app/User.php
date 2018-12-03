@@ -227,6 +227,11 @@ class User extends Authenticatable
         return $this->id;
     }
 
+    public function getUsername()
+    {
+        return $this->id;
+    }
+
     public function getName()
     {
         return $this->id . ' - ' . $this->username;
