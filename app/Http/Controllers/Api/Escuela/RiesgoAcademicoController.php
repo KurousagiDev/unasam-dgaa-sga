@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Api\Escuela;
 
 use App\Escuela;
+use App\Traits\AsignaVariables;
 use Illuminate\Http\Request;
 use DB;
 
@@ -11,6 +12,7 @@ use App\Http\Controllers\Controller;
 
 class RiesgoAcademicoController extends Controller
 {
+    use AsignaVariables;
 
 
     public function __construct(Request $request)
@@ -40,19 +42,12 @@ class RiesgoAcademicoController extends Controller
         }
         $escuelas = implode($escuelas, ',');
 
-        $veces = $request->has('veces') ? $request->get('veces') : [2,3,4,5,6];
+        $veces = $request->has('veces') ? $request->get('veces') : [2,3,4];
         $veces = implode($veces, ',');
 
 
         $alumnos = collect(DB::connection('sqlsrv')->select('EXEC kw_escuela_riesgo_academico ?,?,?,?,?', ['2015-1', $semestre, $escuelas, $veces, $tipo]));
-        $alumnos->map(function ($alumno) {
-            $alumno->escuela = utf8_encode($alumno->escuela);
-            $alumno->alumno = utf8_encode($alumno->alumno);
-            $alumno->curso = utf8_encode($alumno->curso);
-            $alumno->docente = utf8_encode($alumno->docente);
-            return $alumno;
-        });
-
+        $alumnos = $this->convierteConsultaAObjeto($alumnos->toArray());
         return $alumnos;
     }
 

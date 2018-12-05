@@ -121,6 +121,10 @@
                                     <th>Escuela</th>
                                     <th>Veces</th>
                                     <th>Promedio</th>
+                                    <th>Email</th>
+                                    <th>Direccion</th>
+                                    <th>Celular</th>
+                                    <th>Telefono</th>
                                 </tr>
                                 </thead>
                                 <tbody>
@@ -134,6 +138,10 @@
                                     <td>@{{ alumno.escuela }}</td>
                                     <td>@{{ alumno.veces }}</td>
                                     <td>@{{ alumno.promedio }}</td>
+                                    <td>@{{ alumno.email }}</td>
+                                    <td>@{{ alumno.direccion }}</td>
+                                    <td>@{{ alumno.celular }}</td>
+                                    <td>@{{ alumno.telefono }}</td>
                                 </tr>
                                 </tbody>
                             </table>
