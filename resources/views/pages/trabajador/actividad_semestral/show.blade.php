@@ -71,7 +71,7 @@
                 </tbody>
                 <tbody>
                 <tr>
-                    <td>{{$trabajador->Direccion}}</td>
+                    <td>{{utf8_encode($trabajador->Direccion)}}</td>
                     <td>{{$trabajador->Telefono}}</td>
                     <td>{{$trabajador->Celular}}</td>
                     <td>{{$trabajador->FechaNacimiento}}</td>
