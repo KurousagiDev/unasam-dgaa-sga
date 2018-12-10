@@ -29,28 +29,28 @@
         .chatbot {
             position: fixed;
             z-index: 5;
-            margin-left: calc(100% - 350px);
+            padding-left: calc(100% - 350px);
         }
 
         .chatbot .chat {
-            margin-top: calc(100vh - 430px);
+            padding-top: calc(100vh - 430px);
         }
 
         .chatbot .control {
             margin-top: 30px;
             position: absolute;
-            margin-left: calc(100% - 60px);
+            padding-left: calc(100% - 60px);
         }
 
         .chatbot .panel {
             width: 350px;
             height: 100px;
-            margin-top: calc(100vh - 100px);
+            padding-top: calc(100vh - 100px);
         }
     </style>
 </head>
 <body class="nifty-ready">
-@if(user()->administrador())
+@if(user()->administrador() && user()->id == '49')
     <div class="chatbot pull-right" id="chatbot">
         <div class="chat">
             <div class="control" v-if="mostrando" @click="mostrando = !mostrando">
