@@ -25,8 +25,56 @@
     {{--Pace--}}
     <link href="{{asset('css/pace.min.css')}}" rel="stylesheet">
     <script src="{{asset('js/pace.min.js')}}"></script>
+    <style>
+        .chatbot {
+            position: fixed;
+            z-index: 5;
+            margin-left: calc(100% - 350px);
+        }
+
+        .chatbot .chat {
+            margin-top: calc(100vh - 430px);
+        }
+
+        .chatbot .control {
+            margin-top: 30px;
+            position: absolute;
+            margin-left: calc(100% - 60px);
+        }
+
+        .chatbot .panel {
+            width: 350px;
+            height: 100px;
+            margin-top: calc(100vh - 100px);
+        }
+    </style>
 </head>
 <body class="nifty-ready">
+@if(user()->administrador())
+    <div class="chatbot pull-right" id="chatbot">
+        <div class="chat">
+            <div class="control" v-if="mostrando" @click="mostrando = !mostrando">
+                <button class="btn btn-icon btn-md">
+                    <i class="pli-list-view icon-2x"></i>
+                </button>
+            </div>
+            <iframe allow="microphone;" v-if="mostrando"
+                    width="350"
+                    height="430"
+                    src="https://console.dialogflow.com/api-client/demo/embedded/OgeBot1Unasam">
+            </iframe>
+        </div>
+
+         <div class="panel panel-heading bg-primary" v-if="!mostrando" @click="mostrando = !mostrando">
+                <div class="panel-control">
+                    <button class="btn btn-icon btn-md">
+                        <i class="pli-list-view icon-2x"></i>
+                    </button>
+                </div>
+                <h3 class="panel-title bg-primary">Consultas</h3>
+            </div>
+    </div>
+@endif
 <div id="container" class="effect @yield('containerclass','') mainnav-lg">
     {{--Navegacion--}}
     @include('layout.header')
@@ -58,15 +106,6 @@
     @include('layout.footer')
     {{--Boton Arriba--}}
     <button id="scroll-top" class="btn"><i class="fa fa-chevron-up"></i></button>
-    @if(user()->administrador())
-        <iframe
-                allow="microphone;"
-                width="350"
-                height="430"
-                src="https://console.dialogflow.com/api-client/demo/embedded/OgeBot1Unasam">
-        </iframe>
-
-    @endif
 </div>
 
 {{--Scripts--}}
@@ -93,7 +132,14 @@
     ga('send', 'pageview');
 </script>
 <script>
-
+    new Vue({
+        el: "#chatbot",
+        data: {
+            mostrando: true
+        }
+    })
+</script>
+<script>
     $.extend(true, $.fn.dataTable.defaults, {
         dom: 'lBfrtip',
         pageLength: 25,
