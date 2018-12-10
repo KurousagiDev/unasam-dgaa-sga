@@ -135,7 +135,7 @@
     new Vue({
         el: "#chatbot",
         data: {
-            mostrando: true
+            mostrando: false
         }
     })
 </script>
