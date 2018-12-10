@@ -16,6 +16,10 @@
         <div class="session-carousel slide" data-ride="carousel" data-interval="3000">
             <div class="carousel-inner" role="listbox">
                 <div class="item active"
+                     style="background-image:url(/images/bg/bg_bienestar_3.jpg);
+                       background-size: contain;background-repeat:no-repeat;background-position: 50% 50%;">
+                </div>
+                <div class="item"
                      style="background-image:url(/images/bg/bg_carpeta_docente.jpg);
                 background-size:contain;background-repeat: no-repeat;background-position: 50% 50%;">
                 </div>
@@ -23,10 +27,7 @@
                    style="background-image:url(/images/bg/bg_pago_virtual.png);
                 background-size:contain;background-repeat: no-repeat;background-position: 50% 50%;">
                 </a>
-                <div class="item"
-                     style="background-image:url(/images/bg/bg_barrio_seguro.jpg);
-                       background-size: contain;background-repeat:no-repeat;background-position: 50% 50%;">
-                </div>
+
                 <a href="/res/protocolos_seguridad_laboratorios.rar" class="item"
                    style="background-image:url(/images/bg/bg_formatos_laboratorio.png);
                 background-size:contain;background-repeat: no-repeat;background-position: 50% 50%;">
