@@ -58,6 +58,15 @@
     @include('layout.footer')
     {{--Boton Arriba--}}
     <button id="scroll-top" class="btn"><i class="fa fa-chevron-up"></i></button>
+    @if(user()->administrador())
+        <iframe
+                allow="microphone;"
+                width="350"
+                height="430"
+                src="https://console.dialogflow.com/api-client/demo/embedded/OgeBot1Unasam">
+        </iframe>
+
+    @endif
 </div>
 
 {{--Scripts--}}
@@ -83,7 +92,6 @@
     ga('create', 'UA-87942645-1', 'auto');
     ga('send', 'pageview');
 </script>
-
 <script>
 
     $.extend(true, $.fn.dataTable.defaults, {
