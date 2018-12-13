@@ -74,6 +74,7 @@ class ClaseController extends Controller
         $alumnos = $this->convierteConsultaAObjeto($alumnos);
         $clase = Clases::findOrFail($clase_id);
         $clase->tema = utf8_encode($clase->tema);
+        $clase->tema_programado = utf8_encode($clase->tema_programado);
         return compact('alumnos', 'clase');
     }
 

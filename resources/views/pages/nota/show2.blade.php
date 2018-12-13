@@ -8,14 +8,17 @@
         <input type="hidden" id="variables" value="{{$variables}}">
 
         <div v-for="(pagina, nota) in notas">
-            <img src="{{ public_path() .'/images/unasam-logo-sm.jpg'}}" width="50px" height="50px" alt="Unasam"
-                 style="float: left; position: absolute">
-
             <div class="row">
-                <div class="col-xs-12">
+                <div class="col-xs-3">
+                    <img src="{{ public_path() .'/images/logo_frase_md.png'}}" width="215px" height="60px" alt="Unasam">
+                </div>
+                <div class="col-xs-6">
                     <h4 class="text-center">Universidad Nacional Santiago Antúnez de Mayolo <br></h4>
                     <h5 class="text-center">Vicerrectorado Académico<br>
                         Oficina General de Estudios</h5>
+                </div>
+                <div class="col-xs-3 text-right">
+                    <img src="{{ public_path() .'/images/logo_ogevl_md.png'}}" width="175px" height="60px" alt="Unasam">
                 </div>
             </div>
             <div class="row">
@@ -50,7 +53,7 @@
                         </tr>
                         <tr>
                             <td><b>Curso: </b></td>
-                            <td>{{$curso->Nombre}}&nbsp;&nbsp;<b>Grupo: </b>{{$curso_programado->Seccion}}</td>
+                            <td>{{$curso->Curso}} - {{$curso->Nombre}}&nbsp;&nbsp;<b>Grupo: </b>{{$curso_programado->Seccion}}</td>
                         </tr>
                         <tr>
                             <td><b>Docente: </b></td>

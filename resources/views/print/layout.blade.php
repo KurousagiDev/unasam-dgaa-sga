@@ -14,6 +14,10 @@
         td, th, tr {
             page-break-inside: avoid !important;
         }
+        body {
+            margin: 0;
+            font-family: 'Titillium Web', sans-serif;
+        }
     </style>
     @yield('css')
 

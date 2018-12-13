@@ -147,6 +147,17 @@ class Trabajador extends Authenticatable
     {
         return $this->Trabajador;
     }
+
+    /**
+     * Retorna el nombre de usuario.
+     *
+     * @return mixed
+     */
+    public function getUsername()
+    {
+        return $this->Dni;
+    }
+
     public function getPassword()
     {
         return $this->password;

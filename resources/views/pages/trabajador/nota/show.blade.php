@@ -12,7 +12,6 @@
                     <h3 class="text-center">Universidad Nacional Santiago Antúnez de Mayolo</h3>
                 </div>
             </div>
-
             <div class="row">
                 <div class="col-xs-12">
                 </div>
@@ -48,7 +47,7 @@
                         </tr>
                         <tr>
                             <td><b>Curso: </b></td>
-                            <td>{{$curso->Nombre}}&nbsp;&nbsp;<b>Grupo: </b>{{$curso_programado->Seccion}}</td>
+                            <td>{{$curso->Curso}} - {{$curso->Nombre}}&nbsp;&nbsp;<b>Grupo: </b>{{$curso_programado->Seccion}}</td>
                         </tr>
                         <tr>
                             <td><b>Docente: </b></td>

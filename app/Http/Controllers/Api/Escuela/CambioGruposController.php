@@ -7,6 +7,7 @@ use App\CursoProgramadoGrupo;
 use App\Escuela;
 use App\Rendimiento;
 use App\Trabajador;
+use App\Traits\AsignaVariables;
 use DB;
 
 use App\Http\Requests\EscuelaRequest as Request;
@@ -16,6 +17,7 @@ use App\Http\Controllers\Controller;
 
 class CambioGruposController extends Controller
 {
+    use AsignaVariables;
     /**
      * Display a listing of the resource.
      *
@@ -29,31 +31,14 @@ class CambioGruposController extends Controller
         $semestre = $request->has('semestre') ? $request->get('semestre') : config('settings.semestre');
 
         if ($tipo == 0) {
-            $alumnos = CursoProgramado::where('CursoProgramado.Escuela', $escuela->escuela_id)->where('CursoProgramado.Semestre', $semestre)->joinRendimientos()->joinCursos()
-                ->select('CursoProgramado.TrabajadorTeoria', 'Cursoprogramado.Curso as curso', 'Cursoprogramado.Curricula as curricula', 'Curso.Nombre as nombre', 'Curso.Ciclo as ciclo',
-                    'CursoProgramado.Seccion AS seccion', 'CursoProgramado.CursoProgramado', 'CursoProgramado.Escuela as escuela', DB::raw("COUNT(DISTINCT Rendimiento.Alumno) AS 'matriculados', '--' AS 'grupo', '0' AS 'tipo'"))
-                ->groupBy('CursoProgramado.TrabajadorTeoria', 'CursoProgramado.CursoProgramado', 'Cursoprogramado.Curricula', 'CursoProgramado.Escuela', 'Cursoprogramado.Curso', 'Curso.Nombre', 'CursoProgramado.Seccion', 'Curso.Ciclo')
-                ->get();
+            $alumnos = collect(DB::connection('sqlsrv')->select('EXEC kw_escuela_alumnos ?,?,?', [$escuela->escuela_id, $semestre, $tipo]));
         }
         if ($tipo == 1) {
-            $alumnos = CursoProgramadoGrupo::where('CursoProgramadoGrupo.Escuela', $escuela->escuela_id)->where('CursoProgramadoGrupo.Semestre', $semestre)->joinRendimientos()->joinCursos()
-                ->select('CursoProgramadoGrupo.Trabajador as TrabajadorTeoria', 'CursoProgramadoGrupo.CursoProgramadoGrupo as CursoProgramado', 'CursoProgramadoGrupo.Curso as curso', 'CursoProgramadoGrupo.Curricula as curricula', 'Curso.Nombre as nombre', 'Curso.Ciclo as ciclo',
-                    'CursoProgramadoGrupo.Seccion as seccion', 'CursoProgramadoGrupo.Escuela as escuela', 'CursoProgramadoGrupo.Grupo as grupo', DB::raw("COUNT(DISTINCT Rendimiento.Alumno) AS 'matriculados', '1' AS 'tipo'"))
-                ->groupBy('CursoProgramadoGrupo.Trabajador', 'CursoProgramadoGrupo.CursoProgramadoGrupo', 'CursoProgramadoGrupo.Escuela', 'CursoProgramadoGrupo.Curricula', 'CursoProgramadoGrupo.Curso', 'Curso.Ciclo', 'Curso.Nombre', 'CursoProgramadoGrupo.Seccion', 'CursoProgramadoGrupo.Grupo')
-                ->take(2)->get();
+            $alumnos = collect(DB::connection('sqlsrv')->select('EXEC kw_escuela_alumnos ?,?,?', [$escuela->escuela_id, $semestre, $tipo]));
         }
 
-        if(user()->administrador()){
-            return json_encode($alumnos);
-        }
-        $trabajadores = Trabajador::select('Trabajador', 'NombreCompleto')->whereIn('Trabajador', $alumnos->unique('TrabajadorTeoria')->pluck('TrabajadorTeoria'))->get();
-        $alumnos->map(function ($curso) use ($trabajadores) {
-            $curso->nombre = utf8_encode($curso->nombre);
-            $trabajador = $trabajadores->where('Trabajador', $curso->TrabajadorTeoria)->first() ? $trabajadores->where('Trabajador', $curso->TrabajadorTeoria)->first()->NombreCompleto : '--';
-            $curso->docente = utf8_encode($trabajador);
-            return $curso;
 
-        });
+        $alumnos = $this->convierteConsultaAObjeto($alumnos->toArray());
 
 
         return response([
