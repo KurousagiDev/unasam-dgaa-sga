@@ -8,9 +8,9 @@
                     <div class="row">
                         <div class="col-md-6">
                             <h4 class="text-thin">Cronograma {{$semestre}}</h4>
-                            <a href="/res/cronogramas/{{$semestre}}.jpg" target="_blank"
+                            <a href="/res/cronogramas/{{$semestre}}-adecuado.pdf" target="_blank"
                                class="btn btn-bordered-primary btn-hover-primary bord-no btn-labeled">
-                                VER CRONOGRAMA</a>
+                                VER CRONOGRAMA ADECUADO</a>
                         </div>
                         <div class="col-md-6">
                             <h4 class="text-thin">Directiva {{$semestre}}</h4>
