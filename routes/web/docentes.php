@@ -12,7 +12,7 @@
 /**
  * Legajos docentes
  */
-Route::group(['middleware' => ['auth:admin,docente,encuesta']], function () {
+Route::group(['middleware' => ['auth:admin,docente','encuesta']], function () {
     Route::get('trabajador/{trabajador}/docente/{docente}/copy', 'TrabajadorDocenteController@copy')->name('trabajador.docente.copy');
     Route::resource('trabajador.docente', 'TrabajadorDocenteController');
     Route::resource('trabajador.actividad_semestral', 'ActividadSemestralController');
@@ -36,7 +36,7 @@ Route::group(['middleware' => ['auth:admin,docente']], function () {
 /**
  * Silabos, fórmulas y Notas
  */
-Route::group(['middleware' => ['auth:admin,docente', 'fichadocente']], function () {
+Route::group(['middleware' => ['auth:admin,docente', 'fichadocente','encuesta']], function () {
     /**
      * Silabos
      */
