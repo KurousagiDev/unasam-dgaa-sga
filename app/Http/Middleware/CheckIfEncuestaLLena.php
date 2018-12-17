@@ -7,6 +7,7 @@ use App\CargaLectiva;
 use App\Curricula;
 use App\Lectura;
 use App\Models\Alumno\Matricula;
+use App\Models\Evaluacion\Emprendedor;
 use App\Models\Evaluacion\Progreso;
 use App\Rendimiento;
 use DB;
@@ -37,8 +38,8 @@ class CheckIfEncuestaLlena
             }
         }
         if (guard() == 'alumno') {
-            if (Lectura::where('usuario_id', user()->getId())->where('anuncio_id', 2)->get()->isEmpty()) {
-                return redirect(route('encuesta.index'));
+            if (Emprendedor::where('usuario_id', user()->getId())->get()->isEmpty()) {
+                return redirect(route('evaluaciones.emprendedores.index'));
             }
         }
         return $next($request);

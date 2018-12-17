@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\CargaLectiva;
 use App\Encuesta;
 use App\Models\Alumno\Matricula;
+use App\Models\Evaluacion\Emprendedor;
 use App\Models\Evaluacion\Evaluacion;
 use App\Models\Evaluacion\Progreso;
 use App\Rendimiento;
@@ -36,8 +37,8 @@ class HomeController extends Controller
      */
     public function index()
     {
-        if (guard() == 'alumno') {
-            return redirect(route('alumno.show', user()));
+        if (Emprendedor::where('usuario_id', user()->getId())->get()->isEmpty()) {
+            return redirect(route('evaluaciones.emprendedores.index'));
         }
 
         if (guard() == 'docente') {
