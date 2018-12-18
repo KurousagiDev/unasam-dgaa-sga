@@ -40,7 +40,7 @@
                                         <i class="pli-consulting icon-lg icon-fw"></i>Formato S02</a>
 
                                         <a href="{{route('asistencia.curso.s03.ant_s03', ['curso'=>$curso->curso,'seccion'=>$curso->seccion,'curricula'=>$curso->Curricula,
-                            'escuela'=>$curso->escuela_id,'semestre'=>$semestre,'tipo' => $curso->curso_programado_type,'trabajador'=>$docente])}}"
+                            'escuela'=>$curso->escuela_id,'semestre'=>$semestre,'tipo' => $curso->curso_programado_type,'trabajador'=>$docente,'tipo_integracion'=>$curso->tipo_integracion])}}"
                                            class="btn btn-sm btn-default btn-hover-primary">
                                             <i class="pli-consulting icon-lg icon-fw"></i>Formato S03</a>
 

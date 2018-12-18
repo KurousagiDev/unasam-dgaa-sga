@@ -202,6 +202,7 @@ class S03Controller extends Controller
 
     public function ant_s03($curso,Request $request){
 
+
         $seccion=$request->get('seccion');
         $curricula=$request->get('curricula');
         $escuela_id=$request->get('escuela');
@@ -212,6 +213,10 @@ class S03Controller extends Controller
         $tipo=$request->get('tipo');
         $trabajador=$request->get('trabajador');
 
+        if($request->get('tipo_integracion')=='H'){
+           DB::connection('sqlsrv')->update("exec asistencia.cr_llenar_datos_curso_hijo ?,?,?,?,?,?", [$semestre,
+               $escuela_id,$curricula,$nombre_curso->Curso,$seccion,$trabajador]);
+        }
 
         if($tipo=='App\CursoProgramado')
         $grupo=CursoProgramadoGrupo::where('Sede','01')->where('Escuela',$escuela_id)->where('Curricula',$curricula)
