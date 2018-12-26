@@ -10,6 +10,8 @@
                 <div class="panel panel-bordered-primary">
                     <div class="panel-heading">
                         <h3 class="panel-title">Departamento Académico</h3>
+                        <input type="hidden" id="resumen_estadistico" value="{{$resumen_estadistico}}">
+                        <input type="hidden" id="titulos" value="{{$titulos}}">
                     </div>
                     <div class="panel-body">
                         <div class="row">
@@ -48,7 +50,34 @@
                     </div>
                 </div>
             </div>
+            <div class="row">
+                <div class="panel panel-bordered-primary">
+                    <div class="panel panel-success ">
+                        <div class="pad-all">
+                            <p class="text-lg text-semibold"><i class="demo-pli-data-storage icon-fw"></i>Resumen
+                                estadístico</p>
+                        </div>
+                        <div class="list-group bg-trans pad-btm">
+                            <a class="list-group-item">
+                                <i class="pli-students icon-lg icon-fw"></i>
+                                <span class="pull-right text-bold">{{$tdocentes}}</span>
+                                Docentes
+                            </a>
+                            <a class="list-group-item">
+                                <i class="pli-books icon-lg icon-fw"></i>
+                                <span class="pull-right text-bold">{{$tdocentesusan}}</span>
+                                Usan el SVA
+                            </a>
+                            <a class="list-group-item">
+                                <i class="pli-building icon-lg icon-fw"></i>
+                                <span class="pull-right text-bold">{{$tdocentesnousan}}</span>
+                                No usan el SVA
+                            </a>
+                        </div>
 
+                    </div>
+                </div>
+            </div>
         </div>
         <div class="col-md-9">
             <div class="panel panel-bordered-primary" id="panel_docentes">
@@ -66,8 +95,6 @@
                                     <th class="text-center">Dni</th>
                                     <th class="text-center">Nombres y Apellidos</th>
                                     <th class="text-center">Usa el SVA</th>
-
-
                                 </tr>
                                 </thead>
                                 <tbody>
@@ -77,7 +104,9 @@
                                         <td class="text-center">{{$svad->Trabajador}}</td>
                                         <td class="text-center">{{$svad->Dni}}</td>
                                         <td>{{$svad->NombreCompleto}}</td>
-                                        <td class="text-center">{{$svad->usa}}</td>
+                                        <td class="no-bord-rgt text-center">
+                                            <span class="{{$svad->usa=='No'?'badge badge-danger':'badge badge-mint'}}">{{$svad->usa}}</span>
+                                        </td>
 
                                     </tr>
                                 @endforeach
@@ -85,11 +114,18 @@
                             </table>
                         </div>
                     </div>
-                    <div class="row" v-else>
-                        <div class="col-md-12">
-
+                </div>
+            </div>
+            <div class="col-md-12">
+                <div class="row">
+                    <div class="panel panel-bordered-primary">
+                        <div class="panel-body">
+                            <div class="row">
+                                Total de docentes: {{$tdocentes}}
+                            </div>
+                            <div class="row" id="grafico_resumen_estadistico"
+                                 style="width: 100%; height:500px"></div>
                         </div>
-
                     </div>
                 </div>
             </div>
@@ -113,6 +149,7 @@
 @section('js')
     <script src="{{asset('js/plugins/lodash.js')}}"></script>
     <script src="{{asset('js/plugins/select2.js')}}"></script>
+    <script src="{{asset('js/plugins/echarts/dist/echarts-all-english-v2.js')}}"></script>
 
     <script>
         new Vue({
@@ -135,5 +172,53 @@
                 }
             }
         });
+        var chart_resumen_estadistico = echarts.init(document.getElementById('grafico_resumen_estadistico'));
+
+        var option = {
+            title: {
+                text:'Resumen Estadístico',
+                subtext: 'Semestre: '+'{{config('settings.semestre')}}',
+                x: 'left'
+            },
+            tooltip: {
+                trigger: 'item',
+                formatter: "{a} <br/>{b} : {c} ({d}%)"
+            },
+            legend: {
+                x: 'center',
+                orientation: 'vertical',
+                y: 'bottom',
+                data: JSON.parse($("#titulos").val())
+            },
+            toolbox: {
+                show: true,
+                feature: {
+                    dataView: {show: true, readOnly: false},
+                    magicType: {
+                        show: true,
+                        type: ['pie', 'funnel']
+                    },
+                    restore: {show: true},
+                    saveAsImage: {show: true}
+                }
+            },
+            calculable: true,
+            series: [
+                {
+                    name: 'Docentes',
+                    type: 'pie',
+                    radius: [30, 110],
+                    //  center: ['75%', 200],
+                    // roseType: 'area',
+                    //x: '50%',               // for funnel
+                    max: 40,                // for funnel
+                    sort: 'ascending',     // for funnel
+                    data: JSON.parse($("#resumen_estadistico").val())
+                }
+            ]
+        };
+
+        chart_resumen_estadistico.setOption(option);
+
     </script>
 @endsection

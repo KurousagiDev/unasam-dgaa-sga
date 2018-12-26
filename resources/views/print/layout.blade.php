@@ -16,7 +16,7 @@
         }
         body {
             margin: 0;
-            font-family: 'Titillium Web', sans-serif;
+            font-family: 'Lato', sans-serif;
         }
     </style>
     @yield('css')

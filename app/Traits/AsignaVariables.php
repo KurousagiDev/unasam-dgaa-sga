@@ -46,6 +46,26 @@ trait AsignaVariables
 
         return collect(json_decode(json_encode($items)));
     }
+    private function convierteConsultaAObjetoSinUTF($collection)
+    {
+
+        $items = collect([]);
+        foreach ($collection as $key => $campo) {
+            $array = [];
+            foreach ($campo as $key => $value) {
+                if($this->endsWith($key, '_boolean')){
+                    $valor = $value == 1;
+                    array_set($array, substr($key, 0, (strlen($key)-8)), $valor);
+                    continue;
+                }
+                $valor = $value;
+                array_set($array, $key, $valor);
+            }
+            $items->push($array);
+        }
+
+        return collect(json_decode(json_encode($items)));
+    }
 
     private function endsWith($haystack, $needle)
     {

@@ -189,8 +189,21 @@
                         </div>
                     </a>
                     <a target="_blank"
-                       href="{{route('departamento.sva.show',[user()->departamentos->first()->id])}}"
+                       href="{{route('departamento.asistencia.index',[$semestre])}}"
                        class="list-group-item">
+                        <div class="media-left pos-rel">
+                            <div class="icon-wrap icon-wrap-sm icon-circle bg-success">
+                                <i class="pli  pli-folder-block"></i>
+                            </div>
+                        </div>
+                        <div class="media-body">
+                            <p class="mar-no">Consultar el uso del registro de asistencia por Departamento Académico</p>
+                            <small class="text-muted">Uso del registro de asistencia por Departamento Académico</small>
+                        </div>
+                    </a>
+                    <a target="_blank"
+                           href="{{route('departamento.sva.show',[user()->departamentos->first()->id])}}"
+                           class="list-group-item">
                         <div class="media-left pos-rel">
                             <div class="icon-wrap icon-wrap-sm icon-circle bg-info">
                                 <i class="pli pli-printer"></i>
@@ -199,6 +212,19 @@
                         <div class="media-body">
                             <p class="mar-no">Consultar el uso del SVA</p>
                             <small class="text-muted">Uso del Sistema Virtual de Aprendizaje</small>
+                        </div>
+                    </a>
+                    <a target="_blank"
+                       href="{{route('departamento.sva.index')}}"
+                       class="list-group-item">
+                        <div class="media-left pos-rel">
+                            <div class="icon-wrap icon-wrap-sm icon-circle bg-dark">
+                                <i class="pli pli-big-data"></i>
+                            </div>
+                        </div>
+                        <div class="media-body">
+                            <p class="mar-no">Consultar el uso del SVA por Departamento Académico</p>
+                            <small class="text-muted">Uso del Sistema Virtual de Aprendizaje por Departamento Académico</small>
                         </div>
                     </a>
 

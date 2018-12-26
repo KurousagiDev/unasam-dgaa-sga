@@ -30,6 +30,13 @@ Route::group(['middleware' => ['administrador'], 'prefix' => 'minedu'], function
 Route::get('suspension/','Escuela\SuspensionController@index')->name('suspension.index');
 Route::patch('suspension/','Escuela\SuspensionController@suspender_general')->name('suspension.suspender_general');
 
-
+/**
+ * asistencia
+ */
+Route::get('asistencia/uso/{semestre}','Web\Departamento\AsistenciaController@index')->name('departamento.asistencia.index');
+/**
+ * sva
+ */
+Route::get('sva/uso','Web\Departamento\SvaController@index')->name('departamento.sva.index');
 
 
