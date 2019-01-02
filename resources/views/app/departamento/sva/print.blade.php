@@ -107,7 +107,7 @@
                                 %
                                             <div class="progress progress-sm">
                                                 <div style="width:{{$tdocentesnousan/$tdocentes*100}}%"
-                                                     class="progress-bar {{$tdocentesnousan/$tdocentes*100<=25?'progress-bar-success':
+                                                     class="progress-bar {{$tdocentesnousan/$tdocentes*100<=25?'progress-bar-warning':
                                                 ($tdocentesnousan/$tdocentes*100<=50?'progress-bar-warning':'progress-bar-danger') }}">
                                                     {{sprintf('%0.2f',$tdocentesnousan/$tdocentes*100)}}%
                                                 </div>

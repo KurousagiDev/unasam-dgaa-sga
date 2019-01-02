@@ -65,6 +65,11 @@ Route::group(['middleware' => ['web', 'auth:admin,alumno']], function () {
     Route::get('escuela/{escuela}/asistencia','Web\Escuela\AsistenciaController@index')->name('escuela.asistencia.index');
     Route::get('escuela/{escuela}/asistencia/{semestre}','Web\Escuela\AsistenciaController@show')->name('escuela.asistencia.show');
 
+    /**
+     * Uso de sva por curso
+     */
+    Route::get('escuela/{escuela}/sva/{semestre}','Web\Escuela\SvaController@show')->name('escuela.sva.show');
+
 
 
 });

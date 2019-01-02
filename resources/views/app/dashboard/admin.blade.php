@@ -227,7 +227,32 @@
                             <small class="text-muted">Uso del Sistema Virtual de Aprendizaje por Departamento Académico</small>
                         </div>
                     </a>
-
+                    <a target="_blank"
+                       href="{{route('escuela.sva.show',[user()->escuelas->first()->id,$semestre])}}"
+                       class="list-group-item">
+                        <div class="media-left pos-rel">
+                            <div class="icon-wrap icon-wrap-sm icon-circle bg-warning">
+                                <i class="pli pli-data-sharing"></i>
+                            </div>
+                        </div>
+                        <div class="media-body">
+                            <p class="mar-no">Consultar el uso del SVA por materia</p>
+                            <small class="text-muted">Uso del Sistema Virtual de Aprendizaje por cada materia</small>
+                        </div>
+                    </a>
+                    <a target="_blank"
+                       href="{{route('escuela.sva.index',[$semestre])}}"
+                       class="list-group-item">
+                        <div class="media-left pos-rel">
+                            <div class="icon-wrap icon-wrap-sm icon-circle bg-info">
+                                <i class="pli pli-data-cloud"></i>
+                            </div>
+                        </div>
+                        <div class="media-body">
+                            <p class="mar-no">Consultar el uso del SVA por Escuela Profesional</p>
+                            <small class="text-muted">Uso del Sistema Virtual de Aprendizaje por Escuela Profesional</small>
+                        </div>
+                    </a>
                 </div>
             </div>
         </div>

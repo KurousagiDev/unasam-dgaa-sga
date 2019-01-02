@@ -16,7 +16,7 @@
                     </div>
                 </div>
                 <hr>
-                <p class="mar-all text-muted" style="font-size: 11px">El SGA (Sistema de Gestión Académica)
+                <p class="mar-all text-muted" style="font-size: 12px">El SGA (Sistema de Gestión Académica)
                     Web de la Univesidad Nacional Santiago Antúnez de
                     Mayolo, a travéz de la Oficina General de Estudios pone a disposición su nueva plataforma web para
                     la gestión académica, haciéndo uso de las últimas tecnologías de información con la finalidad de
@@ -39,7 +39,8 @@
                 </div>
             </div>
         </div>
-        <div class="col-md-3">
+
+        <div class="col-md-4">
             <div class="panel">
                 <div class="pad-all bg-info text-center">
 
@@ -63,7 +64,29 @@
                     </div>
                 </div>
             </div>
-        </div>
+            <div class="panel">
+                    <div class="panel-heading">
+                        <h3 class="panel-title">Procesos y reportes</h3>
+                    </div>
+                    <div class="list-group bg-trans">
+                        <a target="_blank"
+                           href="{{route('escuela.sva.show',[$escuela,$semestre])}}"
+                           class="list-group-item">
+                            <div class="media-left pos-rel">
+                                <div class="icon-wrap icon-wrap-sm icon-circle bg-warning">
+                                    <i class="pli pli-data-sharing"></i>
+                                </div>
+                            </div>
+                            <div class="media-body">
+                                <p class="mar-no">Consultar el uso del SVA por materia</p>
+                                <small class="text-muted">Uso del Sistema Virtual de Aprendizaje por cada materia</small>
+                            </div>
+                        </a>
+                    </div>
+            </div>
+
+            </div>
+
         <div class="col-md-3">
             <div class="panel panel-danger panel-colorful">
                 <div class="pad-all media">
@@ -107,18 +130,18 @@
                     sistema
                 </div>
             </div>
+            <div class="panel panel-bordered-{{$escuela->activo?'success':'danger'}}">
+                    <div class="text-center pad-top">
+                        <p class="text-lg text-bold">
+                            <i class="ti-check-box icon-fw icon-2x"></i><br>Escuela {{$escuela->activo?'activa':'no activa'}}
+                        </p>
+                    </div>
+            </div>
+
             <!--===================================================-->
 
         </div>
-        <div class="col-md-2">
-            <div class="panel panel-bordered-{{$escuela->activo?'success':'danger'}}">
-                <div class="text-center pad-top">
-                    <p class="text-lg text-bold">
-                        <i class="ti-check-box icon-fw icon-2x"></i><br>Escuela {{$escuela->activo?'activa':'no activa'}}
-                    </p>
-                </div>
-            </div>
-        </div>
+
         {{--}}
         @include('home.widgets._widget_mainlink_small', ['size' => 4, 'bg' => 'pink', 'icon' => 'fa-file', 'text'=>'Directiva 2018-II','desc' => 'Proyecto de Directiva de implementación del semestre académico 2018-II', 'a' => '/encuesta'])
  --}}

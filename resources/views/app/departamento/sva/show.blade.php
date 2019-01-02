@@ -73,6 +73,36 @@
                                 <span class="pull-right text-bold">{{$tdocentesnousan}}</span>
                                 No usan el SVA
                             </a>
+                            <a class="list-group-item">
+                                <i class="ti-stats-up icon-lg icon-fw"></i>
+                                <span class="pull-right text-bold">
+                                 {{sprintf('%0.2f',$tdocentesusan/$tdocentes*100)}}
+                                    %
+                                            <div class="progress progress-sm">
+                                                <div style="width:{{$tdocentesusan/$tdocentes*100}}%"
+                                                     class="progress-bar {{$tdocentesusan/$tdocentes*100<=25?'progress-bar-danger':
+                                                ($tdocentesusan/$tdocentes*100<=50?'progress-bar-warning':'progress-bar-success') }}">
+                                                    {{sprintf('%0.2f',$tdocentesusan/$tdocentes*100)}}%
+                                                </div>
+                                            </div>
+                                </span>
+                                % que usa el SVA
+                            </a>
+                            <a class="list-group-item">
+                                <i class="ti-stats-down icon-lg icon-fw"></i>
+                                <span class="pull-right text-bold">
+                                 {{sprintf('%0.2f',$tdocentesnousan/$tdocentes*100)}}
+                                    %
+                                            <div class="progress progress-sm">
+                                                <div style="width:{{$tdocentesnousan/$tdocentes*100}}%"
+                                                     class="progress-bar {{$tdocentesnousan/$tdocentes*100<=25?'progress-bar-warning':
+                                                ($tdocentesnousan/$tdocentes*100<=50?'progress-bar-warning':'progress-bar-danger') }}">
+                                                    {{sprintf('%0.2f',$tdocentesnousan/$tdocentes*100)}}%
+                                                </div>
+                                            </div>
+                                </span>
+                                % que no usa el SVA
+                            </a>
                         </div>
 
                     </div>

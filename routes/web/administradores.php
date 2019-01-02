@@ -38,5 +38,6 @@ Route::get('asistencia/uso/{semestre}','Web\Departamento\AsistenciaController@in
  * sva
  */
 Route::get('sva/uso','Web\Departamento\SvaController@index')->name('departamento.sva.index');
+Route::get('sva/uso/{semestre}','Web\Escuela\SvaController@index')->name('escuela.sva.index');
 
 

@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Web\Departamento;
 
 use App\DepartamentoAcademico;
+use App\Semestre;
 use App\Traits\AsignaVariables;
 use Illuminate\Http\Request;
 
@@ -60,5 +61,6 @@ class SvaController extends Controller
         }
         return view('app.departamento.sva.index', compact('sva','tdocentes','tdocentesnousan','tdocentesusan','resumen_estadistico','titulos'));
     }
+
 
 }
