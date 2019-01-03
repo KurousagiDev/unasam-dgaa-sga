@@ -101,7 +101,7 @@
                                     <tr>
                                         <td class="text-center">{{$k+1}}</td>
                                       {{--<td>{{$svad->Facultad}}</td>--}}
-                                        <td>{{$svad->Departamento}}</td>
+                                        <td><a class="btn-link" href="/departamento/{{$svad->DepartamentoAcademico}}/sva">{{$svad->Departamento}}</a></td>
                                         <td class="text-center">{{$svad->num_docentes}}</td>
                                         <td class="text-center">{{$svad->usan_sva}}</td>
                                         <td class="text-center">{{$svad->no_usan_sva}}</td>

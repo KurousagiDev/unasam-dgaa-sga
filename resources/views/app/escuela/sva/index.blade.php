@@ -134,7 +134,7 @@
                                 @foreach($sva as $k=>$svad)
                                     <tr>
                                         <td class="text-center">{{$k+1}}</td>
-                                        <td class="text-left">{{$svad->escuela}}</td>
+                                        <td><a class="btn-link" href="/escuela/{{$svad->escuela_id}}/sva/{{$svad->semestre_id}}">{{$svad->escuela}}</a></td>
                                         <td class="text-center">{{$svad->num_cursos}}</td>
                                         <td class="text-center">{{$svad->usan_sva}}</td>
                                         <td class="text-center">{{$svad->no_usan_sva}}</td>

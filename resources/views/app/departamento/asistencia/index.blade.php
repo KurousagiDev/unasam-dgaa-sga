@@ -122,7 +122,7 @@
                                 @foreach($asistencias as $k=>$asistencia)
                                     <tr>
                                         <td class="text-center">{{$k+1}}</td>
-                                        <td>{{$asistencia->Departamento}}</td>
+                                        <td><a class="btn-link" href="/departamento/{{$asistencia->departamento_id}}/asistencia/{{config('settings.semestre')}}">{{$asistencia->Departamento}}</a></td>
                                         <td class="text-center">{{$asistencia->num_docentes}}</td>
                                         <td class="text-center">{{$asistencia->usan_asistencia}}</td>
                                         <td class="text-center">{{$asistencia->no_usan_asistencia}}</td>
