@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\CargaLectiva;
 use App\Encuesta;
+use App\Lectura;
 use App\Models\Alumno\Matricula;
 use App\Models\Evaluacion\Emprendedor;
 use App\Models\Evaluacion\Evaluacion;
