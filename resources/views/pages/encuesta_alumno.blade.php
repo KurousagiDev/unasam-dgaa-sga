@@ -50,10 +50,11 @@
                             @endif
                             */
                                 ?>
-                                <iframe src="https://docs.google.com/forms/d/e/1FAIpQLSfWezIf3Gy2iKdmVd0bKkZGmrcQCWzgturr9IDU-6_-TjLmZw/viewform?embedded=true"
+                                <iframe src="https://docs.google.com/forms/d/e/1FAIpQLSfvzfCFZs5odx1cIbzd6bwTuMsN0nob7nuVwFtymCQc-TKdZA/viewform?embedded=true"
                                         width="100%" height="700" frameborder="0" marginheight="0" marginwidth="0">
                                     Loading...
                                 </iframe>
+                                    <iframe src="" width="640" height="3331" frameborder="0" marginheight="0" marginwidth="0">Cargando…</iframe>
                             </div>
                         </div>
                         <hr>

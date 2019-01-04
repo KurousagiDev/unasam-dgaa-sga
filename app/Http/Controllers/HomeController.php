@@ -37,12 +37,18 @@ class HomeController extends Controller
      */
     public function index()
     {
-        if (Emprendedor::where('usuario_id', user()->getId())->get()->isEmpty()) {
-            return redirect(route('evaluaciones.emprendedores.index'));
+        if (guard() == 'alumno') {
+            if (Lectura::where('usuario_id', user()->getId())->where('anuncio_id', 3)->get()->isEmpty()) {
+                return redirect(route('evaluaciones.emprendedores.index'));
+            }
         }
 
         if (guard() == 'docente') {
-            return redirect(route('trabajador.show', user()));
+            if (Lectura::where('usuario_id', user()->getId())->where('anuncio_id', 3)->get()->isEmpty()) {
+                return redirect(route('encuesta.index'));
+            } else {
+                return redirect(route('trabajador.show', user()));
+            }
         }
 
         if (guard() == 'admin') {
