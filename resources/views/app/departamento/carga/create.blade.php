@@ -59,6 +59,7 @@
                                        v-model="cursos_con_carga">
                                 <label for="cursos_con_carga">Ver solo los cursos con alumnos</label>
                             </div>
+
                         </div>
                         <div class="col-md-4">
                             <label>&nbsp;</label><br>

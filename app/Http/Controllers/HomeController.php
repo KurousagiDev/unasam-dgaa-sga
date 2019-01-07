@@ -9,6 +9,8 @@ use App\Models\Alumno\Matricula;
 use App\Models\Evaluacion\Emprendedor;
 use App\Models\Evaluacion\Evaluacion;
 use App\Models\Evaluacion\Progreso;
+use App\Models\Tutoria\Alumno;
+use App\Models\Tutoria\Ficha;
 use App\Rendimiento;
 use Illuminate\Http\Request;
 
@@ -39,6 +41,11 @@ class HomeController extends Controller
     public function index()
     {
         if (guard() == 'alumno') {
+            if (!Alumno::where('alumno_id', user()->getId())->get()->isEmpty()) {
+                if (Ficha::where('alumno_id', user()->getId())->get()->isEmpty()) {
+                    return redirect(route('tutoria.alumno.ficha.create', user()->getId()));
+                }
+            }
             if (Lectura::where('usuario_id', user()->getId())->where('anuncio_id', 3)->get()->isEmpty()) {
                 return redirect(route('encuesta.index'));
             }

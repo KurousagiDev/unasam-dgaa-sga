@@ -112,6 +112,15 @@ Route::group(['prefix' => 'certificados', 'middleware' => ['administrador']], fu
 });
 
 /**
+ * Tutoria
+ */
+Route::group(['prefix' => 'tutoria', 'middleware' => ['web', 'auth:admin,alumno']], function () {
+    Route::resource('alumno.ficha', 'Tutoria\FichaController');
+    Route::resource('alumno', 'Tutoria\AlumnoController');
+});
+
+
+/**
  * Por Eliminar
  */
 

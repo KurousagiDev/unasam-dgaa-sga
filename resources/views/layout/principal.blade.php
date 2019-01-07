@@ -50,7 +50,7 @@
     </style>
 </head>
 <body class="nifty-ready">
-@if(user()->administrador() && user()->id == '49')
+@if(user()->administrador() && user()->id == '490')
     <div class="chatbot pull-right" id="chatbot">
         <div class="chat">
             <div class="control" v-if="mostrando" @click="mostrando = !mostrando">
@@ -131,14 +131,14 @@
     ga('create', 'UA-87942645-1', 'auto');
     ga('send', 'pageview');
 </script>
-<script>
+<!--script>
     new Vue({
         el: "#chatbot",
         data: {
             mostrando: false
         }
     })
-</script>
+</script-->
 <script>
     $.extend(true, $.fn.dataTable.defaults, {
         dom: 'lBfrtip',

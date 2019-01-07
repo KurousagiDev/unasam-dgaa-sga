@@ -38,11 +38,11 @@ class Alumno extends Authenticatable
     protected $fillable = [
         'Dni', 'Direccion', 'Telefono', 'Celular', 'Email', 'PaginaWeb', 'pago', 'FechaNacimiento',
         'Curricula', 'Varon', 'Activo', 'razon_desactivado', 'matricula_especial', 'reconsiderado',
-        'password', 'ColegioProcedencia', 'Varon', 'Ubigeo'
+        'password', 'ColegioProcedencia', 'Varon', 'Ubigeo', 'ModalidadIngreso'
     ];
 
     protected $dates = [
-        'FechaNacimiento'
+        //   'FechaNacimiento'
     ];
 
     protected $appends = [
@@ -148,15 +148,16 @@ class Alumno extends Authenticatable
     ];
 
 
-   	public function getFacultad()
+    public function getFacultad()
     {
         return $this->escuela->facultad->nombre;
     }
 
- 	public function getDepartamento()
+    public function getDepartamento()
     {
         return $this->escuela->nombre;
     }
+
     /**
      * Formatea los nombres del estudiante
      *
@@ -222,7 +223,7 @@ class Alumno extends Authenticatable
 
     public function getFechanacimientoAttribute($value)
     {
-        return Carbon::parse($value)->format('d/m/Y');
+        //    return Carbon::parse($value)->format('d/m/Y');
     }
 
     /**
@@ -230,11 +231,11 @@ class Alumno extends Authenticatable
      *
      * @param $value
      */
-    public function setFechanacimientoAttribute($value)
+   /* public function setFechanacimientoAttribute($value)
     {
-        $this->attributes['FechaNacimiento'] = Carbon::createFromFormat('d/m/Y', $value)->format('Y-m-d');
+        //    $this->attributes['FechaNacimiento'] = Carbon::createFromFormat('d/m/Y', $value)->format('Y-m-d');
     }
-
+*/
 
     /**
      * Retorna las matrículas de los estudiantes
@@ -322,6 +323,7 @@ class Alumno extends Authenticatable
     {
         return $this->alumno;
     }
+
     public function getUsername()
     {
         return $this->alumno;
@@ -370,6 +372,17 @@ class Alumno extends Authenticatable
     public function evaluaciones()
     {
         return $this->morphMany(Progreso::class, 'usuario');
+    }
+
+
+    /**
+     * Fichas de tutoria
+     *
+     */
+
+    public function fichas_tutoria()
+    {
+        return $this->hasMany(\App\Models\Tutoria\Ficha::class);
     }
 
     public function getTieneDniValidoAttribute()
