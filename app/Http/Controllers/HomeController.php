@@ -49,6 +49,7 @@ class HomeController extends Controller
             if (Lectura::where('usuario_id', user()->getId())->where('anuncio_id', 3)->get()->isEmpty()) {
                 return redirect(route('encuesta.index'));
             }
+            return redirect(route('alumno.show', user()->getId()));
         }
 
         if (guard() == 'docente') {
