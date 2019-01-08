@@ -83,7 +83,7 @@
                 </div>
                 <div class="panel-body">
                     <div class="row">
-                        <div class="col-md-12">
+                        <div class="col-md-12 table-responsive">
                             <table class="table table-condensed table-hover" id="tab">
                                 <thead>
                                 <tr>
