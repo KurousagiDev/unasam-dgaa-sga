@@ -2,11 +2,13 @@
 
 namespace App\Http\Controllers\Web\Supervision;
 
+use App\DepartamentoAcademico;
 use App\Escuela;
 use App\Trabajador;
 use App\Traits\AsignaVariables;
-use Illuminate\Http\Request;
+use App\Http\Requests\DepartamentoRequest as Request;
 use PDF;
+use DB;
 
 use App\Http\Requests;
 use App\Http\Controllers\Controller;
@@ -22,25 +24,15 @@ class S04Controller extends Controller
      * @param Request $request
      * @return \Illuminate\Http\Response
      */
-    public function index(Escuela $escuela, Request $request)
+    public function index($departamento, Request $request)
     {
+        $departamento = DepartamentoAcademico::findOrFail($departamento);
         $semestre = $this->inicializarSemestre($request);
-        $docentes_teoria = $escuela->cursos_programados()->select('TrabajadorTeoria')->where('semestre', $semestre)->distinct('TrabajadorTeoria')->pluck('TrabajadorTeoria');
-        $docentes_practica = $escuela->cursos_programados_grupo()->select('Trabajador')->where('semestre', $semestre)->distinct('Trabajador')->pluck('Trabajador');
-        $docentes = $docentes_teoria->merge($docentes_practica)->unique();
 
-        $docentes = Trabajador::select('NombreCompleto as nombres', 'Trabajador as id', 'DepartamentoAcademico', 'Condicion', 'Dedicacion', 'CargoAdministrativo', 'Categoria')
-            ->with('departamento', 'condicion', 'categoria', 'cargo', 'dedicacion')->whereIn('Trabajador', $docentes->all())->get();
+        $docentes = DB::connection('sqlsrv')->select('EXEC supervisiones.kw_departamento_docentes_index ?,?', [$departamento->id, $semestre]);
 
-        $docentes =  $docentes->each(function($docente){
-            $docente->nombres = utf8_encode($docente->nombres);
-            $docente->id = utf8_encode($docente->id);
-
-            return $docente;
-        });
-
-        dd($docentes->first()->toArray());
-        return view('supervisiones.s04.index', compact('supervisiones'));
+        dd($docentes);
+        return view('supervisiones.s04.index', compact('docentes'));
     }
 
     /**
