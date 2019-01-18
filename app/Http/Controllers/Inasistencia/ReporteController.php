@@ -9,6 +9,7 @@ use App\Traits\AsignaVariables;
 use Illuminate\Http\Request;
 use DB;
 use App\Http\Controllers\Controller;
+use PDF;
 
 
 class ReporteController extends Controller
@@ -97,6 +98,7 @@ class ReporteController extends Controller
 
         $cursos = $this->convierteConsultaAObjeto(collect($cursos));
 
+
         return view('asistencia.docente.reportes.ant_asistencia_docente', ['docente' => $trabajador, 'cursos' => $cursos, 'semestre' => $semestre]);
 
     }
@@ -139,6 +141,12 @@ class ReporteController extends Controller
         $clases->transform(function($clase){
             return $clase->sortBy('sesion_id');
         });
+
+        if ($request->has('pdf')) {
+            return PDF::Loadview('asistencia.docente.reportes.asistencia_docente_print',
+                compact('cronogramas', 'curso', 'trabajador', 'clases', 'tipo', 'curso_programado'))
+                ->stream('Reporte de asistencia docente.pdf');
+        }
 
         return view('asistencia.docente.curso.asistencia_docente', compact('cronogramas', 'curso', 'trabajador', 'clases', 'tipo', 'curso_programado'));
 

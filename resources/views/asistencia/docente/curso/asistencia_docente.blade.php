@@ -2,6 +2,18 @@
 @section('content')
     <div class="panel panel-bordered-primary">
         <div class="panel-heading">
+            <div class="panel-control">
+                <div class="input-group-wrap">
+                    <div class="input-group text-right">
+                        <span class="input-group-btn">
+                            <a target="_blank"
+                               href="{{route('asistencia.trabajador.reporte.mostrarasistenciadocente', ['curso_programado'=>$curso_programado,
+                                'tipo' => $tipo, 'pdf' => true])}}"
+                               class="btn btn-primary" type="button"><i class="fa fa-print"> </i> Imprimir</a>
+                        </span>
+                    </div>
+                </div>
+            </div>
             <h3 class="panel-title">Reporte de asistencia del docente</h3>
         </div>
         <div class="panel-body">
