@@ -15,6 +15,8 @@
                         <div class="row">
                             <div class="col-md-12 form-group">
                                 <label for="semestre" class="control-badge">Semestre: </label>
+                                <input type="hidden" id="resumen_estadistico" value="{{$resumen_estadistico}}">
+                                <input type="hidden" id="titulos" value="{{$titulos}}">
                                 <select v-select="semestre" class="form-control" id="semestre"
                                         name="semestre"
                                         v-model="semestre" style="font-size: 12px">

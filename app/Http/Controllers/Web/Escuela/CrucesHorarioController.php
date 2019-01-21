@@ -28,9 +28,9 @@ class CrucesHorarioController extends Controller
             $titu5='N° de estudiantes sin cruce de horario';
             $tipos='estudiantes';
         $resumen_estadistico=collect([
-            ['value' => $total_cruces, 'name' => 'N° de estudiantes con cruces de horario'],
-            ['value' => $total_sin_cruces, 'name' => 'N° de estudiantes con cruces de horario']]);
-        $titulos = collect(['N° de estudiantes con cruces de horario', 'N° de estudiantes con cruces de horario']);
+            ['value' => $total_cruces, 'name' => 'Estudiantes con cruces de horario'],
+            ['value' => $total_sin_cruces, 'name' => 'Estudiantes sin cruces de horario']]);
+        $titulos = collect(['Estudiantes con cruces de horario', 'Estudiantes sin cruces de horario']);
         }
         if($tipo=='matriculas'){
             $total=$rcruces->sum('num_matriculas');
@@ -41,9 +41,9 @@ class CrucesHorarioController extends Controller
             $titu5='N° de matrículas sin cruce de horario';
             $tipos='matrículas';
         $resumen_estadistico=collect([
-            ['value' => $total_cruces, 'name' => 'N° de matrículas con cruces de horario'],
-            ['value' => $total_sin_cruces, 'name' => 'N° de Matrículas sin cruces de horario']]);
-        $titulos = collect(['Número de Matrículas con cruces de horario', 'Número de Matrículas sin cruces de horario']);
+            ['value' => $total_cruces, 'name' => 'Matrículas con cruces de horario'],
+            ['value' => $total_sin_cruces, 'name' => 'Matrículas sin cruces de horario']]);
+        $titulos = collect(['Matrículas con cruces de horario', 'Matrículas sin cruces de horario']);
         }
         $tipoc=$tipo;
 
