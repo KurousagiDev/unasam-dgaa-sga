@@ -74,8 +74,8 @@ class MatriculaController extends Controller
         $estado_alumno = $alumno->estado()->where('semestre', $semestre)->first();
 
         if (guard() == 'alumno') {
-            if (!in_array($alumno->Escuela, ['100'])) {
-                return response(['mensaje' => 'Matrícula terminada'], 403);
+            if (user()->getId() != '121.2403.610') {
+                abort(403, 'La matrícula aún no ha comenzado');
             }
         }
 
