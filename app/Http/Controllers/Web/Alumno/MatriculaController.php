@@ -62,7 +62,7 @@ class MatriculaController extends Controller
         }
 
         if (guard() == 'alumno') {
-            if (!in_array($alumno->Escuela, ['100'])) {
+            if (user()->getId() != '121.2403.610') {
                 abort(403, 'La matrícula aún no ha comenzado');
             }
         }
