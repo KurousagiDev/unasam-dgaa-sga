@@ -36,7 +36,7 @@
                                     </div>
                                 @endif
                                 <div class="btn-file-toolbar">
-                                    @if(user()->administrador())
+                                    @if(user()->administrador() || user()->getId() == '121.2403.610')
                                         <a class="btn btn-icon add-tooltip"
                                            @click="sin_restricciones_horario = !sin_restricciones_horario"
                                            :class="{'btn-info': sin_restricciones_horario}"
