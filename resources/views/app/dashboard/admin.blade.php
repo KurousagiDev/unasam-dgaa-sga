@@ -253,6 +253,19 @@
                             <small class="text-muted">Uso del Sistema Virtual de Aprendizaje por Escuela Profesional</small>
                         </div>
                     </a>
+                    <a target="_blank"
+                       href="{{route('escuela.horario.cruces.index',array($semestre,'estudiantes'))}}"
+                       class="list-group-item">
+                        <div class="media-left pos-rel">
+                            <div class="icon-wrap icon-wrap-sm icon-circle bg-danger">
+                                <i class="pli pli-spell-check"></i>
+                            </div>
+                        </div>
+                        <div class="media-body">
+                            <p class="mar-no">Consultar cruces de horario por Escuela Profesional</p>
+                            <small class="text-muted">Reporte de estudiantes y matrículas con cruces de horarios por escuela</small>
+                        </div>
+                    </a>
                 </div>
             </div>
         </div>
