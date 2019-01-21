@@ -29,11 +29,11 @@
         .chatbot {
             position: fixed;
             z-index: 5;
-            padding-left: calc(100% - 350px);
+            margin-left: calc(100% - 350px);
         }
 
         .chatbot .chat {
-            padding-top: calc(100vh - 430px);
+            margin-top: calc(100vh - 430px);
         }
 
         .chatbot .control {
@@ -45,7 +45,7 @@
         .chatbot .panel {
             width: 350px;
             height: 100px;
-            padding-top: calc(100vh - 100px);
+            margin-top: calc(100vh - 100px);
         }
     </style>
 </head>
