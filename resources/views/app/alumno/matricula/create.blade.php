@@ -36,7 +36,7 @@
                                     </div>
                                 @endif
                                 <div class="btn-file-toolbar">
-                                    @if(user()->administrador() || user()->getId() == '121.2403.610')
+                                    @if(user()->administrador())
                                         <a class="btn btn-icon add-tooltip"
                                            @click="sin_restricciones_horario = !sin_restricciones_horario"
                                            :class="{'btn-info': sin_restricciones_horario}"
@@ -50,7 +50,7 @@
                                            data-toggle="tooltip"><i class="icon-2x pli-full-view"></i> No revisar
                                             capacidad</a>
                                     @endif
-                                    @if(user()->administrador() || user()->id == '34')
+                                    @if(user()->administrador() || user()->id == '34'  || user()->getId() == '121.2403.610')
                                         <a class="btn btn-icon add-tooltip"
                                            @click="mostrar_especiales = !mostrar_especiales"
                                            :class="{'btn-info': mostrar_especiales}"
