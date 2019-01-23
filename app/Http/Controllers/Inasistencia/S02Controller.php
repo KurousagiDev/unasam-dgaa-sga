@@ -4,11 +4,13 @@ namespace App\Http\Controllers\Inasistencia;
 
 use App\Models\Asistencia\Clases;
 use App\Traits\AsignaVariables;
+use BaconQrCode\Common\ReedSolomonCodec;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use App\CursoProgramado;
 use App\CursoProgramadoGrupo;
 use App\Trabajador;
+use DB;
 use PDF;
 
 
@@ -201,6 +203,32 @@ class S02Controller extends Controller
         });
 
         return view('asistencia.docente.reportes.regularizar', compact('cronogramas', 'curso', 'trabajador', 'clases', 'tipo', 'curso_programado'));
+    }
+    public function s02_padre($curso_programado, $clase_id, Request $request)
+    {
+        $clase = Clases::findOrFail($clase_id);
+        $tipo = $clase->TipoHora;
+        $tipoc=$request->get('tipo');
+        $curso_programado_id=$request->get('curso_programado_id');
+        $curso_programado_type=$request->get('curso_programado_type');
+        $curso = $clase->sesion->curso_programado;
+        $clase->load('inasistencias');
+        $trabajador = $curso->trabajador;
 
+        $alumnos = DB::connection('sqlsrv')->select("exec asistencia.kv_Listar_alumnos_ahora ?,?,?,?",
+          [$curso_programado_id, $curso_programado_type, $clase_id, $tipoc]);
+
+        $alumnos=collect($alumnos);
+        $alumnos = $this->convierteConsultaAObjeto($alumnos->toArray());
+        $alumnos->map(function ($alumno) use ($clase) {
+            $alumno->asistio = $clase->inasistencias->where('alumno_id', $alumno->alumno->codigo)->first() ? true : false;
+            return $alumno;
+        });
+        if ($request->has('pdf')) {
+            return PDF::loadView('asistencia.docente.reportes.s02_padre_print', compact('curso', 'trabajador', 'clase', 'tipo', 'curso_programado', 'alumnos'))
+                ->stream('Formato S02.pdf');
+        }
+
+        return view('asistencia.docente.reportes.s02_padre', compact('curso', 'trabajador', 'clase', 'tipo', 'curso_programado', 'alumnos'));
     }
 }
