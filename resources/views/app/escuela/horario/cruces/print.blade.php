@@ -62,23 +62,23 @@
                             </tr>
                         @endforeach
                     @endif
-                    @if($tipoc=='matriculas')
+                    @if($tipoc=='horas')
                         @foreach($rcruces as $k=>$cruces)
                             <tr>
                                 <td class="text-center">{{$k+1}}</td>
                                 {{--<td>{{$svad->Facultad}}</td>--}}
                                 <td class="text-left">{{$cruces->Descripcion}}</td>
-                                <td class="text-center">{{$cruces->num_matriculas}}</td>
-                                <td class="text-center">{{$cruces->num_cruces_matriculas}}</td>
-                                <td class="text-center">{{$cruces->num_matriculas-$cruces->num_cruces_matriculas}}</td>
+                                <td class="text-center">{{$cruces->num_horas}}</td>
+                                <td class="text-center">{{$cruces->num_cruces_horas}}</td>
+                                <td class="text-center">{{$cruces->num_horas-$cruces->num_cruces_horas}}</td>
                                 <td class="no-bord-rgt text-center">
-                                    {{sprintf('%0.2f',$cruces->num_cruces_matriculas/$cruces->num_matriculas*100)}}
+                                    {{sprintf('%0.2f',$cruces->num_cruces_horas/$cruces->num_horas*100)}}
                                     %
                                     <div class="progress progress-sm">
-                                        <div style="width:{{$cruces->num_cruces_matriculas/$cruces->num_matriculas*100}}%"
-                                             class="progress-bar {{$cruces->num_cruces_matriculas/$cruces->num_matriculas*100<=25?'progress-bar-danger':
-                                                ($cruces->num_cruces_matriculas/$cruces->num_matriculas*100<=50?'progress-bar-warning':'progress-bar-success') }}">
-                                            {{sprintf('%0.2f',$cruces->num_cruces_matriculas/$cruces->num_matriculas*100)}}
+                                        <div style="width:{{$cruces->num_cruces_horas/$cruces->num_horas*100}}%"
+                                             class="progress-bar {{$cruces->num_cruces_horas/$cruces->num_horas*100<=25?'progress-bar-danger':
+                                                ($cruces->num_cruces_horas/$cruces->num_horas*100<=50?'progress-bar-warning':'progress-bar-success') }}">
+                                            {{sprintf('%0.2f',$cruces->num_cruces_horas/$cruces->num_horas*100)}}
                                             %
                                         </div>
                                     </div>
@@ -141,7 +141,7 @@
                         </tr>
                         <tr>
                             <td class="text-center">5</td>
-                            <td class="text-left">% de {{$tipos}} con cruces de horario</td>
+                            <td class="text-left">% de {{$tipos}} sin cruces de horario</td>
                             <td class="text-center">
                                 <i class="ti-stats-down icon-lg icon-fw"></i>
                                 <span class="text-bold">

@@ -35,7 +35,7 @@
                                         v-model="tipo" style="font-size: 12px">
                                     <option value="0">Seleccione...</option>
                                     <option value="estudiantes">Estudiantes</option>
-                                    <option value="matriculas">Matrículas</option>
+                                    <option value="horas">Horas</option>
 
                                 </select>
                             </div>
@@ -168,23 +168,23 @@
                                         </tr>
                                     @endforeach
                                 @endif
-                                @if($tipoc=='matriculas')
+                                @if($tipoc=='horas')
                                     @foreach($rcruces as $k=>$cruces)
                                     <tr>
                                         <td class="text-center">{{$k+1}}</td>
                                         {{--<td>{{$svad->Facultad}}</td>--}}
                                         <td class="text-left">{{$cruces->Descripcion}}</td>
-                                        <td class="text-center">{{$cruces->num_matriculas}}</td>
-                                        <td class="text-center">{{$cruces->num_cruces_matriculas}}</td>
-                                        <td class="text-center">{{$cruces->num_matriculas-$cruces->num_cruces_matriculas}}</td>
+                                        <td class="text-center">{{$cruces->num_horas}}</td>
+                                        <td class="text-center">{{$cruces->num_cruces_horas}}</td>
+                                        <td class="text-center">{{$cruces->num_horas-$cruces->num_cruces_horas}}</td>
                                         <td class="no-bord-rgt text-center">
-                                            {{sprintf('%0.2f',$cruces->num_cruces_matriculas/$cruces->num_matriculas*100)}}
+                                            {{sprintf('%0.2f',$cruces->num_cruces_horas/$cruces->num_horas*100)}}
                                             %
                                             <div class="progress progress-sm">
-                                                <div style="width:{{$cruces->num_cruces_matriculas/$cruces->num_matriculas*100}}%"
-                                                     class="progress-bar {{$cruces->num_cruces_matriculas/$cruces->num_matriculas*100<=1?'progress-bar-success':
-                                                ($cruces->num_cruces_matriculas/$cruces->num_matriculas*100<=10?'progress-bar-warning':'progress-bar-danger') }}">
-                                                    {{sprintf('%0.2f',$cruces->num_cruces_matriculas/$cruces->num_matriculas*100)}}
+                                                <div style="width:{{$cruces->num_cruces_horas/$cruces->num_horas*100}}%"
+                                                     class="progress-bar {{$cruces->num_cruces_horas/$cruces->num_horas*100<=1?'progress-bar-success':
+                                                ($cruces->num_cruces_horas/$cruces->num_horas*100<=10?'progress-bar-warning':'progress-bar-danger') }}">
+                                                    {{sprintf('%0.2f',$cruces->num_cruces_horas/$cruces->num_horas*100)}}
                                                     %
                                                 </div>
                                             </div>
