@@ -32,18 +32,18 @@ class CrucesHorarioController extends Controller
             ['value' => $total_sin_cruces, 'name' => 'Estudiantes sin cruces de horario']]);
         $titulos = collect(['Estudiantes con cruces de horario', 'Estudiantes sin cruces de horario']);
         }
-        if($tipo=='matriculas'){
-            $total=$rcruces->sum('num_matriculas');
-            $total_cruces=$rcruces->sum('num_cruces_matriculas');
+        if($tipo=='horas'){
+            $total=$rcruces->sum('num_horas');
+            $total_cruces=$rcruces->sum('num_cruces_horas');
             $total_sin_cruces=$total-$total_cruces;
-            $titu3='N° de matrículas';
-            $titu4='N° de matrículas con cruce de horario';
-            $titu5='N° de matrículas sin cruce de horario';
-            $tipos='matrículas';
+            $titu3='N° de horas';
+            $titu4='N° de horas con cruce de horario';
+            $titu5='N° de horas sin cruce de horario';
+            $tipos='horas';
         $resumen_estadistico=collect([
-            ['value' => $total_cruces, 'name' => 'Matrículas con cruces de horario'],
-            ['value' => $total_sin_cruces, 'name' => 'Matrículas sin cruces de horario']]);
-        $titulos = collect(['Matrículas con cruces de horario', 'Matrículas sin cruces de horario']);
+            ['value' => $total_cruces, 'name' => 'Horas con cruces de horario'],
+            ['value' => $total_sin_cruces, 'name' => 'Horas sin cruces de horario']]);
+        $titulos = collect(['Horas con cruces de horario', 'Horas sin cruces de horario']);
         }
         $tipoc=$tipo;
 
@@ -51,6 +51,10 @@ class CrucesHorarioController extends Controller
             return PDF::loadView('app.escuela.horario.cruces.print', compact('rcruces','total','total_cruces','total_sin_cruces','titu3','titu4','titu5','tipos','tipoc'))->stream();
         }
         return view('app.escuela.horario.cruces.index', compact('rcruces','total','total_cruces','total_sin_cruces','resumen_estadistico','titulos','semestres','titu3','titu4','titu5','tipos','tipoc'));
+    }
+    public function show($semestre, $escuela,Request $request)
+    {
+
     }
 
 
