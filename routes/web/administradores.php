@@ -40,7 +40,7 @@ Route::get('asistencia/uso/{semestre}','Web\Departamento\AsistenciaController@in
 Route::get('sva/uso','Web\Departamento\SvaController@index')->name('departamento.sva.index');
 Route::get('sva/uso/{semestre}','Web\Escuela\SvaController@index')->name('escuela.sva.index');
 /**
- * Rporte de cruces de horario
+ * Reporte de cruces de horario
  */
 Route::get('horario/cruces/{semestre}/{tipo}','Web\Escuela\CrucesHorarioController@index')->name('escuela.horario.cruces.index');
 

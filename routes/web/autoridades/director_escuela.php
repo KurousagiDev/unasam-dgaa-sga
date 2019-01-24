@@ -70,6 +70,11 @@ Route::group(['middleware' => ['web', 'auth:admin,alumno']], function () {
      */
     Route::get('escuela/{escuela}/sva/{semestre}','Web\Escuela\SvaController@show')->name('escuela.sva.show');
 
+    /**
+     * Número de horas con cruces de horario por estudiante
+     */
+    Route::get('estudiante/{escuela}/cruces/{semestre}','Web\Escuela\CrucesHorarioController@show')->name('app.escuela.horario.cruces.show');
+
 
 
 });

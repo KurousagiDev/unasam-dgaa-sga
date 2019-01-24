@@ -82,6 +82,19 @@
                                 <small class="text-muted">Uso del Sistema Virtual de Aprendizaje por cada materia</small>
                             </div>
                         </a>
+                        <a target="_blank"
+                           href="{{route('app.escuela.horario.cruces.show',[$escuela,$semestre])}}"
+                           class="list-group-item">
+                            <div class="media-left pos-rel">
+                                <div class="icon-wrap icon-wrap-sm icon-circle bg-danger">
+                                    <i class="pli pli-calendar"></i>
+                                </div>
+                            </div>
+                            <div class="media-body">
+                                <p class="mar-no">Consultar estudiantes con cruce de horario</p>
+                                <small class="text-muted">Lista de estuadiantes con cruce de horario en su escuela</small>
+                            </div>
+                        </a>
                     </div>
             </div>
 

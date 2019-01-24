@@ -149,7 +149,7 @@
                                         <tr>
                                             <td class="text-center">{{$k+1}}</td>
                                             {{--<td>{{$svad->Facultad}}</td>--}}
-                                            <td class="text-left">{{$cruces->Descripcion}}</td>
+                                            <td><a class="btn-link" href="/estudiante/{{$cruces->Escuela}}/cruces/{{$cruces->Semestre}}">{{$cruces->Descripcion}} </a></td>
                                             <td class="text-center">{{$cruces->num_estudiante}}</td>
                                             <td class="text-center">{{$cruces->num_cruces_estudiantes}}</td>
                                             <td class="text-center">{{$cruces->num_estudiante-$cruces->num_cruces_estudiantes}}</td>
@@ -170,26 +170,26 @@
                                 @endif
                                 @if($tipoc=='horas')
                                     @foreach($rcruces as $k=>$cruces)
-                                    <tr>
-                                        <td class="text-center">{{$k+1}}</td>
-                                        {{--<td>{{$svad->Facultad}}</td>--}}
-                                        <td class="text-left">{{$cruces->Descripcion}}</td>
-                                        <td class="text-center">{{$cruces->num_horas}}</td>
-                                        <td class="text-center">{{$cruces->num_cruces_horas}}</td>
-                                        <td class="text-center">{{$cruces->num_horas-$cruces->num_cruces_horas}}</td>
-                                        <td class="no-bord-rgt text-center">
-                                            {{sprintf('%0.2f',$cruces->num_cruces_horas/$cruces->num_horas*100)}}
-                                            %
-                                            <div class="progress progress-sm">
-                                                <div style="width:{{$cruces->num_cruces_horas/$cruces->num_horas*100}}%"
-                                                     class="progress-bar {{$cruces->num_cruces_horas/$cruces->num_horas*100<=1?'progress-bar-success':
+                                        <tr>
+                                            <td class="text-center">{{$k+1}}</td>
+                                            {{--<td>{{$svad->Facultad}}</td>--}}
+                                            <td><a class="btn-link" href="/estudiante/{{$cruces->Escuela}}/cruces/{{$cruces->Semestre}}">{{$cruces->Descripcion}} </a></td>
+                                            <td class="text-center">{{$cruces->num_horas}}</td>
+                                            <td class="text-center">{{$cruces->num_cruces_horas}}</td>
+                                            <td class="text-center">{{$cruces->num_horas-$cruces->num_cruces_horas}}</td>
+                                            <td class="no-bord-rgt text-center">
+                                                {{sprintf('%0.2f',$cruces->num_cruces_horas/$cruces->num_horas*100)}}
+                                                %
+                                                <div class="progress progress-sm">
+                                                    <div style="width:{{$cruces->num_cruces_horas/$cruces->num_horas*100}}%"
+                                                         class="progress-bar {{$cruces->num_cruces_horas/$cruces->num_horas*100<=1?'progress-bar-success':
                                                 ($cruces->num_cruces_horas/$cruces->num_horas*100<=10?'progress-bar-warning':'progress-bar-danger') }}">
-                                                    {{sprintf('%0.2f',$cruces->num_cruces_horas/$cruces->num_horas*100)}}
-                                                    %
+                                                        {{sprintf('%0.2f',$cruces->num_cruces_horas/$cruces->num_horas*100)}}
+                                                        %
+                                                    </div>
                                                 </div>
-                                            </div>
-                                        </td>
-                                    </tr>
+                                            </td>
+                                        </tr>
                                     @endforeach
                                 @endif
                                 </tbody>
