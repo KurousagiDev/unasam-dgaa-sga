@@ -74,15 +74,13 @@
                                 <span class="pull-right text-bold">{{$testudiantes}}</span>
                                 Total de estudiantes con cruces de horario
                             </a>
-
                         </div>
-
                     </div>
                 </div>
             </div>
         </div>
         <div class="col-md-8">
-            <div class="panel panel-bordered-primary" id="panel_docentes">
+            <div class="panel panel-bordered-primary" id="panel_estudiantes">
                 <div class="panel-heading">
                     <h3 class="panel-title text-center">Reporte de estudiantes con cruce de horario</h3>
                 </div>
@@ -93,18 +91,17 @@
                                 <thead>
                                 <tr>
                                     <th class="text-center" width="%5">N°</th>
-                                    {{-- <th class="text-center">Facultad</th>--}}
                                     <th class="text-center">Codigo</th>
                                     <th class="text-center">Estudiante</th>
                                     <th class="text-center"># de horas con cruce</th>
-                                    <th class="text-center" colspan="2" width="12%">Opciones</th>
+                                    <th class="text-center"  width="12%">Opciones</th>
+                                    <th></th>
                                 </tr>
                                 </thead>
                                 <tbody>
                                     @foreach($scruces as $k=>$cruces)
                                         <tr>
                                             <td class="text-center">{{$k+1}}</td>
-                                            {{--<td>{{$svad->Facultad}}</td>--}}
                                             <td class="text-left" > {{$cruces->Codigo}}</td>
                                             <td class="text-left">{{$cruces->NombreCompleto}}</td>
                                             <td class="text-center">{{$cruces->num_horas_cruces}}</td>
@@ -141,13 +138,12 @@
 @section('js')
     <script src="{{asset('js/plugins/lodash.js')}}"></script>
     <script src="{{asset('js/plugins/select2.js')}}"></script>
-
+    <script src="{{asset('js/plugins/echarts/dist/echarts-all-english-v2.js')}}"></script>
     <script>
         new Vue({
             el: "#app",
             data: {
                 escuela:0,
-                codigo:'',
                 semestre: '{{config('settings.semestre')}}'
             },
             ready: function () {
@@ -162,9 +158,6 @@
             computed: {
                 link: function () {
                     return '/estudiante/' + this.escuela +'/cruces/'+ this.semestre
-                },
-                linke: function () {
-                    return '/alumno/'+this.codigo+'/horario/'+this.semestre
                 }
             }
         });
