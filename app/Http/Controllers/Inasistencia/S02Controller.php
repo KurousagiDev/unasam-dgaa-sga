@@ -297,7 +297,6 @@ class S02Controller extends Controller
 
                 return $alumno;
             });
-
             $clase->alumnos = $clase->alumnos->chunk(25);
         }
 

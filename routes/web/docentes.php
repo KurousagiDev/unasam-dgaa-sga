@@ -100,7 +100,8 @@ Route::group(['prefix' => 'asistencia', 'middleware' => ['auth:admin,docente']],
     Route::resource('curso.reprogramacion', 'Inasistencia\ReprogramacionController');
     Route::resource('curso.s01', 'Inasistencia\S01Controller');
     Route::get('curso/{curso}/s02/reprogramar', 'Inasistencia\S02Controller@regularizar')->name('asistencia.curso.s02.regularizar');
-        Route::get('trabajador/{trabajador}/clase/{curso}/reporte', 'Inasistencia\S02Controller@s02_padre')->name('asistencia.curso.s02_padre');
+    Route::get('trabajador/{trabajador}/clase/{curso}/reporte', 'Inasistencia\S02Controller@s02_padre')->name('asistencia.curso.s02_padre');
+    Route::get('curso/{curso}', 'Inasistencia\S02Controller@s02_all')->name('asistencia.curso.s02_all');
 
     Route::resource('curso.s02', 'Inasistencia\S02Controller');
     Route::resource('curso.s03', 'Inasistencia\S03Controller');
