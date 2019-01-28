@@ -132,7 +132,7 @@ class S02Controller extends Controller
 
         $asistentes=count($alumnos) - $alumnos->WhereLoose('asistio',true)->count();
         if ($request->has('pdf')) {
-            $alumnos = $alumnos->chunk(25);
+            $alumnos = $alumnos->chunk(30);
             return PDF::loadView('asistencia.docente.reportes.s02_print', compact('curso', 'trabajador', 'clase', 'tipo', 'curso_programado', 'alumnos','asistentes'))
                 ->stream('Formato S02.pdf');
         }
@@ -297,7 +297,7 @@ class S02Controller extends Controller
 
                 return $alumno;
             });
-            $clase->alumnos = $clase->alumnos->chunk(25);
+            $clase->alumnos = $clase->alumnos->chunk(30);
         }
 
         return PDF::loadView('asistencia.docente.reportes.s02_print_all', compact('cronogramas', 'curso', 'trabajador', 'clases', 'tipo', 'curso_programado', 'alumnos'))
