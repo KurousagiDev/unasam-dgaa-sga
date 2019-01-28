@@ -111,6 +111,7 @@ Route::group(['middleware' => ['web', 'auth:admin']], function () {
 Route::get('reportes', 'ReporteController@index');
 Route::get('normativa', 'ReporteController@normativa');
 Route::get('manuales', 'ReporteController@manuales');
+Route::get('privacidad', 'ReporteController@privacidad');
 Route::get('sva', 'ReporteController@sva');
 Route::get('indicadores', 'ReporteController@indicadores')->name('indicadores.index');
 Route::get('desaprobados/general', 'ReporteController@desaprobadosGeneral');
