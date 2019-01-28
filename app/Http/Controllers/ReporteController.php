@@ -40,6 +40,11 @@ class ReporteController extends Controller
         return view('report.sva');
     }
 
+    public function privacidad()
+    {
+        return response()->file('/res/privacidad.pdf');
+    }
+
     public function desaprobadosGeneral()
     {
         $alumnos_en_riesgo = DB::connection('sqlsrv')->select('EXEC kw_alumnos_numero_veces_g ?', [4]);
