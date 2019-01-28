@@ -301,7 +301,7 @@ class S02Controller extends Controller
         }
 
         return PDF::loadView('asistencia.docente.reportes.s02_print_all', compact('cronogramas', 'curso', 'trabajador', 'clases', 'tipo', 'curso_programado', 'alumnos'))
-            ->stream('Formatos S02.pdf');
+            ->stream('Formatos S02 - '.$curso->escuela->nombre.'.pdf');
 
     }
 }
