@@ -42,7 +42,7 @@ class ReporteController extends Controller
 
     public function privacidad()
     {
-        return response()->file('/res/privacidad.pdf');
+        return response()->file('res/privacidad.pdf');
     }
 
     public function desaprobadosGeneral()
