@@ -60,6 +60,10 @@ return [
             'driver' => 'local',
             'root' => public_path('res/dnis'),
         ],
+        'public' => [
+            'driver' => 'local',
+            'root' => public_path('res'),
+        ],
         's3' => [
             'driver' => 's3',
             'key' => 'your-key',
