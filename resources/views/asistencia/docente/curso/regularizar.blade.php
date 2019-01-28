@@ -62,7 +62,8 @@
                 <div class="panel-body">
                     <div class="row table-responsive" v-if="alumnos.length > 0">
                         <div class="col-md-12">
-                            <table class="table table-condensed table-bordered" style="font-size: 11px" v-if="clase.tema">
+                            <table class="table table-condensed table-bordered" style="font-size: 11px"
+                                   v-if="clase.tema">
 
                                 <thead>
                                 <tr>
@@ -118,29 +119,30 @@
         <div class="col-md-4">
             <div class="panel panel-bordered-primary">
 
-                        <div class="modal-footer">
-                            <div class="row">
-                                <div class="col-md-12 text-center">
-                                    <table class="table table-condensed table-bordered" style="font-size: 11px;font-border: 14px">
-                                        <tr>
-                                            <td class="text-center">Semana</td>
-                                            <td class="text-center">{{$clase->numero_semana}}</td>
-                                        </tr>
-                                        <tr>
-                                            <td class="text-center">Sesión</td>
-                                            <td class="text-center">{{$clase->sesion->numero_sesion}}</td>
-                                        </tr>
-                                        <tr>
-                                            <td>Hora inicio</td>
-                                            <td>{{Carbon::parse($clase->fecha_inicio)->format('H:i')}}</td>
-                                        </tr>
-                                        <tr>
-                                            <td>Hora fin</td>
-                                            <td>{{Carbon::parse($clase->fecha_fin)->format('H:i')}}</td>
-                                        </tr>
-                                    </table>
-                                </div>
-                            </div>
+                <div class="modal-footer">
+                    <div class="row">
+                        <div class="col-md-12 text-center">
+                            <table class="table table-condensed table-bordered"
+                                   style="font-size: 11px;font-border: 14px">
+                                <tr>
+                                    <td class="text-center">Semana</td>
+                                    <td class="text-center">{{$clase->numero_semana}}</td>
+                                </tr>
+                                <tr>
+                                    <td class="text-center">Sesión</td>
+                                    <td class="text-center">{{$clase->sesion->numero_sesion}}</td>
+                                </tr>
+                                <tr>
+                                    <td>Hora inicio</td>
+                                    <td>{{Carbon::parse($clase->fecha_inicio)->format('H:i')}}</td>
+                                </tr>
+                                <tr>
+                                    <td>Hora fin</td>
+                                    <td>{{Carbon::parse($clase->fecha_fin)->format('H:i')}}</td>
+                                </tr>
+                            </table>
+                        </div>
+                    </div>
                 </div>
                 <div class="modal-footer">
                     <div class="row">
