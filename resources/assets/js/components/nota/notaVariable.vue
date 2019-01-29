@@ -155,12 +155,12 @@
                         for (var j in variables[i].detalles) {
                             if (nota_id == variables[i].detalles[j].nota_id) {
                                 suma_pesos = suma_pesos + parseFloat(variables[i].detalles[j].peso);
-                                suma_nota = suma_nota + parseFloat(variables[i].detalles[j].peso) * parseFloat(sustitutorio);
+                                suma_nota = suma_nota + parseFloat((parseFloat(variables[i].peso) * parseFloat(sustitutorio)).toFixed(2));
                             }
                             else {
                                 if (parseFloat(variables[i].detalles[j].valor) <= 20) {
                                     suma_pesos = suma_pesos + parseFloat(variables[i].detalles[j].peso);
-                                    suma_nota = suma_nota + parseFloat(variables[i].detalles[j].peso) * parseFloat(variables[i].detalles[j].valor);
+                                    suma_nota = suma_nota + parseFloat((parseFloat(variables[i].peso) * parseFloat(variables[i].valor)).toFixed(2));
                                 }
                             }
                         }
