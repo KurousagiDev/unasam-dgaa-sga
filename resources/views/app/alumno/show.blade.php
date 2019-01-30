@@ -24,28 +24,24 @@
                     <div class="panel panel-colorful-info">
                         <div class="panel-heading">
                             <h3 class="panel-title text-main">
-                                MATRICULA – 2018-2
+                                MATRICULA – 2019-0
 
                             </h3>
                         </div>
                         <div class="panel-body">
 
-                            <h2 class="text-main">CLASES DE REFORZAMIENTO ACADEMICO – 2018-2 <br>
+                            <h2 class="text-main">MATRÍCULA AL SEMESTRE 2019-0 <br>
                             </h2>
 
                             <h4 style="text-space: 10px">
-                                SE COMUNICA A TODOS LOS ESTUDIANTES QUE SE ENCUENTRAN EN RIESGO ACADEMICO,
-                                CORRESPONDIENTE AL SEMESTRE 2018-I; APERSONARSE AL SERVICIO DE PSICOLOGIA (Bach. Lourdes Caamaño)
-                                DE LA DIRECCION DE BIENESTAR UNIVERSITARIO - CIUDAD UNIVERSITARIA -
-                                SHANCAYAN PARA REALIZAR SU INSCRIPCIÓN EN LOS CURSOS QUE SE DICTAN POR REFORZAMIENTO ACADÉMICO.
-                            </h4>
+                                SE COMUNICA A TODOS LOS ESTUDIANTES QUE LA MATRÍCULA AL SEMESTRE 2019-0, SE ENCUENTRA HABILITADA</h4>
                             <p class=text-right>
                                 DBU / USYP
                             </p>
 
                             <hr>
 
-                            <a href="{{route('reforzamiento.horario.show', ['2018-2','2018-2'])}}"
+                            <a href="{{route('alumno.prematricula.create', [$alumno])}}"
                                class="btn btn-primary btn-block">Ver los horarios</a>
                         </div>
                     </div>
