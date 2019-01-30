@@ -3,7 +3,7 @@
         <ul class="list-group">
             @foreach($ficha->razones_estudio as $razon)
                 <li class="list-group-item list-item-sm">
-                    {{$razon->nombre}}
+                    {{utf8_encode($razon->nombre)}}
                 </li>
             @endforeach
         </ul>
