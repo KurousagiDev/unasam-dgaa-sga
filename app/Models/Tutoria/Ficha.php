@@ -48,4 +48,9 @@ class Ficha extends Model
     {
         return $this->belongsToMany(RiesgoAprendizaje::class, 'tutoria.ficha_riesgo_aprendizaje', 'ficha_id', 'riesgo_aprendizaje_id');
     }
+
+    public function alumno()
+    {
+        return $this->belongsTo(\App\Alumno::class);
+    }
 }

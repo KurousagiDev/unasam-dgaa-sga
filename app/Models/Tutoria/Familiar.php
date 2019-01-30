@@ -17,4 +17,9 @@ class Familiar extends Model
     {
         return $this->belongsToMany(Idioma::class, 'tutoria.familiar_idioma', 'familiar_id', 'idioma_id');
     }
+
+    public function nivel_instruccion()
+    {
+        return $this->hasOne(NivelInstruccion::class, 'id', 'nivel_instruccion_id');
+    }
 }

@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Tutoria;
 use App\Alumno;
 use App\Models\Tutoria\ApoyoFamiliar;
 use App\Models\Tutoria\DesarrolloPersonal;
+use App\Models\Tutoria\Ficha;
 use App\Models\Tutoria\HabitoEstudio;
 use App\Models\Tutoria\Idioma;
 use App\Models\Tutoria\NivelInstruccion;
@@ -13,6 +14,7 @@ use App\Models\Tutoria\RazonEstudio;
 use App\Models\Tutoria\RiesgoAprendizaje;
 use App\Traits\AsignaVariables;
 use Illuminate\Http\Request;
+use PDF;
 
 use App\Http\Requests;
 use App\Http\Controllers\Controller;
@@ -100,9 +102,40 @@ class FichaController extends Controller
      * @param  int $id
      * @return \Illuminate\Http\Response
      */
-    public function show($id)
+    public function show($alumno, $ficha)
     {
-        //
+        $ficha = Ficha::findOrFail($ficha);
+
+        $niveles = NivelInstruccion::get();
+        $niveles = $this->convierteConsultaAObjeto($niveles->toArray());
+
+        $idiomas = Idioma::get();
+        $idiomas = $this->convierteConsultaAObjeto($idiomas->toArray());
+
+        $apoyos = ApoyoFamiliar::get();
+        $apoyos = $this->convierteConsultaAObjeto($apoyos->toArray());
+
+        $habitos = HabitoEstudio::get();
+        $habitos = $this->convierteConsultaAObjeto($habitos->toArray());
+
+        $razones = RazonEstudio::get();
+        $razones = $this->convierteConsultaAObjeto($razones->toArray());
+
+        $riesgos = RiesgoAprendizaje::get();
+        $riesgos = $this->convierteConsultaAObjeto($riesgos->toArray());
+
+        $pasatiempos = Pasatiempo::get();
+        $pasatiempos = $this->convierteConsultaAObjeto($pasatiempos->toArray());
+
+        $desarrollos = DesarrolloPersonal::get();
+        $desarrollos = $this->convierteConsultaAObjeto($desarrollos->toArray());
+
+        $alumno = $ficha->alumno;
+
+        return PDF::loadView('tutoria.ficha.show',
+            compact('ficha', 'alumno', 'niveles', 'idiomas', 'apoyos', 'habitos', 'razones', 'riesgos', 'pasatiempos', 'desarrollos'))
+            ->stream('Ficha de tutoria - ' . $alumno->getId() . '.pdf');
+
     }
 
     /**
