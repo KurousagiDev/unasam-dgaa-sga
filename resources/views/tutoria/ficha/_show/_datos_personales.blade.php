@@ -54,7 +54,7 @@
     <div class="col-xs-5">
         <div class="form-group">
             <label for="persona_contacto" class="control-label">Persona a contactar en caso de emergencia</label><br>
-            {{utf8_encode$ficha->persona_contacto)}}
+            {{utf8_encode($ficha->persona_contacto)}}
         </div>
     </div>
     <div class="col-xs-3">
