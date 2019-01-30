@@ -16,7 +16,7 @@
             <div class="col-xs-4 text-right">
                 <img src="{{ public_path() .'/images/unasam-logo2.png'}}"
                      style="float: right;"
-                     width="75px" height="75px" alt="Unasam">
+                     width="65px" height="75px" alt="Unasam">
             </div>
 
         </div>
