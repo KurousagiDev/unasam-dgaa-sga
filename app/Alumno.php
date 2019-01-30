@@ -223,6 +223,7 @@ class Alumno extends Authenticatable
 
     public function getFechanacimientoAttribute($value)
     {
+        return $value;
         //    return Carbon::parse($value)->format('d/m/Y');
     }
 
