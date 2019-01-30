@@ -8,8 +8,9 @@
                      style="float: left;"
                      width="90px" height="70px" alt="Unasam">
             </div>
-            <div class="col-xs-4">
-
+            <div class="col-xs-4 text-center">
+                <h4>UNIVERSIDAD NACIONAL <br>SANTIAGO ANTÚNEZ DE MAYOLO</h4>
+                <h5>Dirección de Bienestar Universitario</h5>
             </div>
             <div class="col-xs-4">
                 <img src="{{ public_path() .'/images/logo_frase_md.png'}}"
