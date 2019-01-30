@@ -19,7 +19,7 @@
 
                 <!--Panel body-->
                 <div class="panel-body">
-                    @if(guard()=='admin' || (guard()=='alumno' && user()->getId() == '121.2403.610'))
+                    @if(guard()=='admin' || (guard()=='alumno'))
                         <div class="row">
                             <div class="file-toolbar bord-ver">
                                 @if(user()->administrador())
@@ -50,7 +50,7 @@
                                            data-toggle="tooltip"><i class="icon-2x pli-full-view"></i> No revisar
                                             capacidad</a>
                                     @endif
-                                    @if(user()->administrador() || user()->id == '34'  || user()->getId() == '121.2403.610')
+                                    @if(user()->administrador())
                                         <a class="btn btn-icon add-tooltip"
                                            @click="mostrar_especiales = !mostrar_especiales"
                                            :class="{'btn-info': mostrar_especiales}"
@@ -88,7 +88,7 @@
                                         <small>Puede llevar hasta <b>@{{ promedios.creditos_posibles }}</b> créditos
                                         </small>
                                     </h4>
-                                    <p class="text-semibold">Puede llevar hasta el ciclo: @{{ ciclo_maximo }}</p>
+                                    <p class="text-semibold">Puede llevar hasta el @{{ ciclo_maximo_romano }} ciclo</p>
                                 </div>
                                 <div class="col-md-6" style="vertical-align: middle !important">
                                     <a class="btn-link text-2x"
@@ -106,14 +106,14 @@
                                 </div>
                             </div>
 
-                            <div v-if="!validado" class="table-responsive">
+                            <div class="table-responsive">
                                 <div class="col-md-12">
                                     <div id="cursos-general" class="tab-pane fade active in">
                                         @include('app.alumno.matricula.create.table_cursos_disponibles')
                                     </div>
                                 </div>
                             </div>
-                            <div class="alert alert-info" v-else>La matrícula ha sido validada, no puede hacer cambios.
+                            <div class="alert alert-info" v-if="validado">La matrícula ha sido validada, no puede hacer cambios.
                             </div>
                             <hr>
                             <div class="row">
@@ -138,6 +138,11 @@
 @section('aside')
     <ul class="nav nav-tabs nav-justified">
         <li class="active">
+            <a href="#tab_configuraciones" data-toggle="tab" aria-expanded="true">
+                <i class="pli-gear icon-lg icon-fw"></i> Datos
+            </a>
+        </li>
+        <li class="">
             <a href="#tab_reportes" data-toggle="tab" aria-expanded="true">
                 <i class="pli-project icon-lg icon-fw"></i> Reportes
             </a>
@@ -149,12 +154,19 @@
         </li>
     </ul>
     <div class="tab-content">
-        <div class="tab-pane fade  active in" id="tab_reportes">
-
-
-            @include('app.alumno._show.reportes', ['alumno'=>$alumno, 'semestre' => null])
-            <hr>
+        <div class="tab-pane fade  active in" id="tab_configuraciones">
             <ul class="list-group bg-trans">
+                <li class="list-group-item list-item-sm">
+                    <h4 class="list-group-item-heading ">Estudiante @{{ promedios.condicion }}</h4>
+
+                    <p class="list-group-item-text">Puede llevar hasta <b>@{{ promedios.creditos_posibles }}</b>
+                        créditos</p>
+                </li>
+                <li class="list-group-item list-item-sm">
+                    <h5 class="list-group-item-heading">Ciclo máximo que puede cursar:</h5>
+
+                    <p class="list-group-item-text">@{{ ciclo_maximo_romano }}</p>
+                </li>
                 <li class="list-group-item list-item-sm">
                     <h5 class="list-group-item-heading ">Última matrícula</h5>
 
@@ -177,7 +189,36 @@
                         de @{{promedios.creditosmatriculados}}</p>
                 </li>
             </ul>
+            <hr>
+            <ul class="list-group bg-trans">
+                <li class="list-group-item list-item-sm">
+                    <h5 class="list-group-item-heading ">Monto de matrícula</h5>
 
+                    <p class="list-group-item-text">S/ {{sprintf('%.2f',config('settings.monto_matricula'))}}</p>
+                </li>
+                <li class="list-group-item list-item-sm">
+                    <h5 class="list-group-item-heading ">Monto por crédito</h5>
+
+                    <p class="list-group-item-text">S/ {{sprintf('%.2f',config('settings.monto_creditos'))}}</p>
+                </li>
+                <li class="list-group-item list-item-sm">
+                    <h5 class="list-group-item-heading">Se permiten adelantar cursos:</h5>
+
+                    @if(config('settings.permitir_adelantar_cursos'))
+                        <div class="label label-success">Sí</div>
+                    @else
+                        <div class="label label-danger">No</div>
+                    @endif
+                </li>
+                <li class="list-group-item list-item-sm">
+                    <h5 class="list-group-item-heading">Cursos máximos que puede llevar:</h5>
+
+                    <p class="list-group-item-text">{{config('settings.numero_maximo_cursos')}}</p>
+                </li>
+            </ul>
+        </div>
+        <div class="tab-pane fade in" id="tab_reportes">
+            @include('app.alumno._show.reportes', ['alumno'=>$alumno, 'semestre' => null])
         </div>
         <div class="tab-pane fade" id="tab_validacion">
             @if (guard()=='admin')
@@ -454,6 +495,19 @@
                     }).catch(function (response) {
                         swal('Error', response.data ? response.data.message : '', 'error');
                     });
+                },
+                romanize: function (num) {
+                    if (isNaN(num))
+                        return NaN;
+                    let digits = String(+num).split(""),
+                        key = ["", "C", "CC", "CCC", "CD", "D", "DC", "DCC", "DCCC", "CM",
+                            "", "X", "XX", "XXX", "XL", "L", "LX", "LXX", "LXXX", "XC",
+                            "", "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX"],
+                        roman = "",
+                        i = 3;
+                    while (i--)
+                        roman = (key[+digits.pop() + (i * 10)] || "") + roman;
+                    return Array(+digits.join("") + 1).join("M") + roman;
                 }
             },
             computed: {
@@ -470,6 +524,9 @@
                         return 0;
                     });
                 },
+                ciclo_maximo_romano: function () {
+                    return this.romanize(this.ciclo_maximo);
+                }
             }
         })
     </script>

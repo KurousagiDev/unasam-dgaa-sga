@@ -203,7 +203,7 @@ class NotaController extends Controller
         $pdf->setOption('enable-javascript', true);
         $pdf->setOption('javascript-delay', 2000);
         $pdf->setOption('no-stop-slow-scripts', true);
-        // return view('pages.nota.show2', compact('notas', 'curso', 'escuela', 'curso_programado', 'variables',  'trabajador'));
+       //  return view('pages.nota.show2', compact('notas', 'curso', 'escuela', 'curso_programado', 'variables',  'trabajador'));
 
         $pdf->loadView('pages.nota.show2', compact('notas', 'curso', 'escuela', 'curso_programado', 'variables', 'trabajador'))->setPaper('a4')->setOrientation('landscape');
         $filename = 'Notas - ' . $curso->Nombre . '.pdf';

@@ -48,7 +48,7 @@
                         </tr>
                         <tr>
                             <td><b>Curso: </b></td>
-                            <td>{{$curso->Nombre}}&nbsp;&nbsp;<b>Grupo: </b>{{$curso_programado->Seccion}}</td>
+                            <td>{{$curso->Curso}} - {{$curso->Nombre}}&nbsp;&nbsp;<b>Grupo: </b>{{$curso_programado->Seccion}}</td>
                         </tr>
                         <tr>
                             <td><b>Docente: </b></td>

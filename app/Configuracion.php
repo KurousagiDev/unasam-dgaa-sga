@@ -9,14 +9,16 @@ class Configuracion extends Model
     protected $table = 'configuraciones';
 
     protected $fillable = [
-        'actas'
+        'actas', 'numero_maximo_cursos', 'permitir_adelantar_cursos', 'matricula', 'monto_matricula', 'pedir_ficha', 'semestre'
     ];
 
 
     protected $casts = [
         'matricula' => 'boolean',
         'actas' => 'boolean',
-        'pedir_ficha' => 'boolean'
+        'pedir_ficha' => 'boolean',
+        'numero_maximo_cursos' => 'integer',
+        'permitir_adelantar_cursos' => 'boolean'
     ];
 
     /**
