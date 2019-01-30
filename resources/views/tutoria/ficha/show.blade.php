@@ -12,10 +12,10 @@
                 <h4>UNIVERSIDAD NACIONAL <br>SANTIAGO ANTÚNEZ DE MAYOLO</h4>
                 <h5>Dirección de Bienestar Universitario</h5>
             </div>
-            <div class="col-xs-4">
+            <div class="col-xs-4 text-left">
                 <img src="{{ public_path() .'/images/logo_frase_md.png'}}"
                      style="float: left;"
-                     width="280px" height="70px" alt="Unasam">
+                     width="250px" height="70px" alt="Unasam">
             </div>
 
         </div>
