@@ -7,7 +7,7 @@
     <div class="col-xs-4">
         <div class="form-group">
             <label for="fecha_nacimiento" class="control-label">Fecha de nacimiento</label><br>
-            {{ $alumno->FechaNacimiento }}
+            {{ json_encode($alumno->FechaNacimiento) }}
         </div>
     </div>
     <div class="col-xs-3">

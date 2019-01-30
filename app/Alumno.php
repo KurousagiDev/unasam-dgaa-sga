@@ -232,11 +232,16 @@ class Alumno extends Authenticatable
      *
      * @param $value
      */
-   /* public function setFechanacimientoAttribute($value)
+    /* public function setFechanacimientoAttribute($value)
+     {
+         //    $this->attributes['FechaNacimiento'] = Carbon::createFromFormat('d/m/Y', $value)->format('Y-m-d');
+     }
+ */
+
+    public function modalidad_ingreso()
     {
-        //    $this->attributes['FechaNacimiento'] = Carbon::createFromFormat('d/m/Y', $value)->format('Y-m-d');
+        return $this->belongsTo(ModalidadIngreso::class, 'ModalidadIngreso', 'ModalidadIngreso');
     }
-*/
 
     /**
      * Retorna las matrículas de los estudiantes

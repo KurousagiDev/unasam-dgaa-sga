@@ -3,18 +3,18 @@
 @section('content')
     <div class="container" id="app" data-target="#app">
         <div class="row">
-            <div class="col-xs-col-xs">
+            <div class="col-xs-4">
                 <img src="{{ public_path() .'/images/escudo_peru.png'}}"
                      style="float: left;"
-                     width="90px" height="90px" alt="Unasam">
+                     width="90px" height="70px" alt="Unasam">
             </div>
-            <div class="col-xs-col-xs">
+            <div class="col-xs-4">
 
             </div>
-            <div class="col-xs-col-xs">
+            <div class="col-xs-4">
                 <img src="{{ public_path() .'/images/logo_frase_md.png'}}"
                      style="float: left;"
-                     width="350px" height="90px" alt="Unasam">
+                     width="280px" height="70px" alt="Unasam">
             </div>
 
         </div>
@@ -31,7 +31,6 @@
             <h4>I. Datos generales</h4>
         </div>
         @include('tutoria.ficha._show._datos_generales')
-
         <div class="row">
             <h4>II. Datos personales</h4>
         </div>
