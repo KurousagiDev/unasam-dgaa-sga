@@ -13,9 +13,9 @@
                 <small>Una nueva universidad para el desarrollo</small></h4>
                 <h5>Dirección de Bienestar Universitario</h5>
             </div>
-            <div class="col-xs-4 text-left">
-                <img src="{{ public_path() .'/images/logo.png'}}"
-                     style="float: left;"
+            <div class="col-xs-4 text-right">
+                <img src="{{ public_path() .'/images/unasam-logo2.png'}}"
+                     style="float: right;"
                      width="75px" height="75px" alt="Unasam">
             </div>
 
