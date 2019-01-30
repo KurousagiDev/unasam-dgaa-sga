@@ -7,7 +7,7 @@
     <div class="col-xs-4">
         <div class="form-group">
             <label for="fecha_nacimiento" class="control-label">Fecha de nacimiento</label><br>
-            {{ json_encode($alumno->FechaNacimiento) }}
+            {{ \Carbon\Carbon::parse($alumno->FechaNacimiento)->format('d/m/Y') }}
         </div>
     </div>
     <div class="col-xs-3">
@@ -86,7 +86,7 @@
                 <tr>
                     <td>{{$familiar->nombre_familiar}}</td>
                     <td>{{$familiar->nivel_instruccion->nombre}}</td>
-                    <td>{{$familiar->idiomas->pluck('nombre')}}</td>
+                    <td>{{implode(',',$familiar->idiomas->pluck('nombre')->toArray())}}</td>
                     <td>{{$familiar->telefono}}</td>
                     <td>{{$familiar->vivo==1?'Vivo':'Fallecido'}}</td>
                 </tr>
