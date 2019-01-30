@@ -6,16 +6,17 @@
             <div class="col-xs-4">
                 <img src="{{ public_path() .'/images/escudo_peru.png'}}"
                      style="float: left;"
-                     width="90px" height="70px" alt="Unasam">
+                     width="75px" height="75px" alt="Unasam">
             </div>
             <div class="col-xs-4 text-center">
-                <h4>UNIVERSIDAD NACIONAL <br>SANTIAGO ANTÚNEZ DE MAYOLO</h4>
+                <h4>UNIVERSIDAD NACIONAL <br>SANTIAGO ANTÚNEZ DE MAYOLO <br>
+                <small>Una nueva universidad para el desarrollo</small></h4>
                 <h5>Dirección de Bienestar Universitario</h5>
             </div>
             <div class="col-xs-4 text-left">
-                <img src="{{ public_path() .'/images/logo_frase_md.png'}}"
+                <img src="{{ public_path() .'/images/logo.png'}}"
                      style="float: left;"
-                     width="250px" height="70px" alt="Unasam">
+                     width="75px" height="75px" alt="Unasam">
             </div>
 
         </div>
