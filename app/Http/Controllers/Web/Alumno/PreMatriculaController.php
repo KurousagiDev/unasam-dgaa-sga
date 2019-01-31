@@ -111,16 +111,6 @@ class PreMatriculaController extends Controller
      */
     public function show(Alumno $alumno, $semestre, MatriculaRequest $request)
     {
-        if (guard() == 'alumno') {
-            if ($alumno->escuela->horario()) {
-                if (!$alumno->escuela->horario()->validado) {
-                    abort(403, 'La matrícula no se encuentra habilitada. Los horarios no fueron validados por su DIRECCIÓN DE ESCUELA.');
-                }
-            } else {
-                abort(403, 'La matrícula no se encuentra habilitada. Los horarios no fueron validados por su DIRECCIÓN DE ESCUELA.');
-            }
-        }
-
 
         /*
          * TODO

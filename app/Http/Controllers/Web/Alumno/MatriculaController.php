@@ -144,6 +144,9 @@ class MatriculaController extends Controller
         if ($semestre == '2018-0') {
             return redirect(route('nivelacion.alumno.matricula.show', [$alumno, $semestre]));
         }
+        if ($semestre == '2019-0') {
+        return redirect(route('alumno.prematricula.show', [$alumno, $semestre]));
+    }
         if ($semestre == '2018-2') {
             //  return abort(403);
         }
