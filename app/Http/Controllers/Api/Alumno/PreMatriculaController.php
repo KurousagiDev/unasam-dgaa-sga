@@ -358,7 +358,6 @@ class PreMatriculaController extends Controller
         $ciclo_maximo = Semestre::select('Semestre')->where('Semestre', '>=', $semestreoriginalEstudiante)
             ->where('Semestre', 'NOT LIKE', '%-0')->where('Semestre', '<=', $semestre)->where('Activo', 1)->distinct()->count();
 
-
         if ($ciclo_estudiante == 1 || $ciclo_estudiante == 2) {
             $ciclo_maximo_consecutivo = 6;
         } elseif ($ciclo_estudiante == 3 || $ciclo_estudiante == 4) {
