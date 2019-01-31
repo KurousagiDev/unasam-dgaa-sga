@@ -14,7 +14,7 @@
                     {{--Plan Curricular
                     @include('app.alumno._show.plan_curricular', ['alumno' => $alumno])--}}
                     {{--Reportes--}}
-                    @include('app.alumno._show.reportes', ['alumno' => $alumno, 'prematricula' => true])
+                    @include('app.alumno._show.reportes', ['alumno' => $alumno, 'prematricula' => false])
                 </div>
                 <div class="fluid">
                     {{--Estado

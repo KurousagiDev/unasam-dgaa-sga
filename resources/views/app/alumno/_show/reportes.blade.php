@@ -28,7 +28,7 @@
 
         @if(isset($semestre) && $semestre)
             {{--Ficha de Matricula--}}
-            <a :href="'/alumno/{{$alumno->getId()}}/matricula/'+semestre"
+            <a :href="'/alumno/{{$alumno->getId()}}/prematricula/'+semestre"
                target="_blank" class="list-group-item">
                 <div class="media-left pos-rel">
                     <div class="icon-wrap icon-wrap-sm icon-circle bg-primary">
@@ -148,11 +148,11 @@
                     <div class="media-body">
                         <p class="mar-no">Constancia de prematrícula</p>
                         <small class="text-muted">{{config('settings')->semestre}}</small>
-                    </div>
+                    </div>  
                 </a>
             @else
                 <a target="_blank"
-                   href="{{route('alumno.matricula.show', [$alumno, config('settings')->semestre])}}"
+                   href="{{route('alumno.prematricula.show', [$alumno, config('settings')->semestre])}}"
                    class="list-group-item">
                     <div class="media-left pos-rel">
                         <div class="icon-wrap icon-wrap-sm icon-circle bg-primary">
