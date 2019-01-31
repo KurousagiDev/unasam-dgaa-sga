@@ -34,7 +34,7 @@
                             </h2>
 
                             <h4 style="text-space: 10px">
-                                SE COMUNICA A TODOS LOS ESTUDIANTES QUE LA MATRÍCULA AL SEMESTRE 2019-0, SE ENCUENTRA HABILITADA</h4>
+                                SE COMUNICA A TODOS LOS ESTUDIANTES QUE LA MATRÍCULA AL SEMESTRE 2019-0 ESTARÁ ACTIVA EN BREVE</h4>
                             <p class=text-right>
                                 DBU / USYP
                             </p>
@@ -42,7 +42,7 @@
                             <hr>
 
                             <a href="{{route('alumno.prematricula.create', [$alumno])}}"
-                               class="btn btn-primary btn-block">Ver los horarios</a>
+                               class="btn btn-primary btn-block">Ir a la matrícula</a>
                         </div>
                     </div>
                     @include('app.alumno._show.cursos', ['alumno' => $alumno])
