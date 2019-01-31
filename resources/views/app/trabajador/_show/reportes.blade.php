@@ -88,7 +88,7 @@
             </a>
         @endif
         {{--Reporte de asistencia--}}
-        <a href="{{route('asistencia.trabajador.reporte.index', [$trabajador->Trabajador, 'semestre' => $semestre])}}"
+        <a href="{{route('asistencia.trabajador.reporte.index', [$trabajador->Trabajador, 'semestre' => '2018-2'])}}"
            class="list-group-item" target="_blank">
             <div class="media-left pos-rel">
                 <div class="icon-wrap icon-wrap-sm icon-circle bg-mint">
