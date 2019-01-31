@@ -51,21 +51,6 @@ class PreMatriculaController extends Controller
      */
     public function create(Alumno $alumno, MatriculaRequest $request)
     {
-        if (guard() == 'alumno') {
-            if ($alumno->escuela->horario()) {
-                if (!$alumno->escuela->horario()->validado) {
-                    abort(403, 'La prematrícula no se encuentra habilitada. Los horarios no fueron validados por su DIRECCIÓN DE ESCUELA.');
-                }
-            } else {
-                abort(403, 'La prematrícula no se encuentra habilitada. Los horarios no fueron validados por su DIRECCIÓN DE ESCUELA.');
-            }
-        }
-
-        if (guard() == 'alumno') {
-            if (user()->getId() != '121.2403.610') {
-                abort(403, 'La matrícula aún no ha comenzado');
-            }
-        }
 
         $semestre = $this->inicializarSemestre($request);
         $estado_alumno = $alumno->estado()->where('semestre', $semestre)->first();
@@ -155,6 +140,7 @@ class PreMatriculaController extends Controller
                 ->where('Curso', $curso->Curso)->where('Semestre', '>=', '2015-1')
                 ->where('Semestre', '!=', '2017-0')
                 ->where('Semestre', '!=', '2018-0')
+                ->where('Semestre', '!=', '2019-0')
                 ->count();
         });
 
