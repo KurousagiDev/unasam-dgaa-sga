@@ -1,0 +1,50 @@
+<h4 class="text-thin">Cursos</h4>
+<table id="matricula"
+       class="table table-condensed table-hover"
+       style="width: 100%; font-size: 12px">
+    <thead>
+    <tr>
+        <th>Estado</th>
+        <th width="40%">Curso</th>
+        <th class="hidden-xs">Cic-Cred-T</th>
+        <th class="hidden-xs">Vez</th>
+        <th>Control</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr v-for="curso in cursos | orderBy n" :class="{'bg-gray':curso.matriculado}"
+        v-if="((curso.llevable || curso.matriculado) && !mostrar_especiales) || mostrar_especiales">
+        <td>
+            <span class="label label-success" v-if="curso.matriculado"><i class="psi-quill-3"></i> Matriculado</span>
+        </td>
+        <td>
+            <p class="mar-no text-bold">@{{ curso.curso.nombre }}</p>
+            <p class="mar-no text-thin">@{{ curso.curso.codigo }}</p>
+        </td>
+        <td>
+            <span class="label label-info">@{{ curso.curso.ciclo.romano }} - @{{ curso.curso.numero_creditos }}
+                - @{{ curso.curso.tipo }}</span></td>
+        <td class="text-center">@{{ curso.veces }}</td>
+        <td v-if="curso.llevable || curso.matriculado">
+            <button v-if="curso.matriculado == 1"
+                    @click.prevent="quitarMatricula(curso)"
+                    @if(guard()=='alumno')
+                    :disabled="!curso.modificable"
+                    @endif
+                    class="btn btn-danger btn-xs">
+                <i class="psi-eraser-2"></i> Quitar
+            </button>
+            <button @click.prevent="agregaMatricula(curso)"
+                    v-if="curso.matriculado == 0"
+                    class="btn btn-success btn-xs">
+                <i class="psi-pen-3"></i> Inscribirse
+            </button>
+        </td>
+        <td v-else colspan="2">
+                <span class="label label-default" v-for="motivo in curso.motivos" style="display: block"
+                      v-if="motivo != ''">@{{ motivo }}</span><br>
+
+        </td>
+    </tr>
+    </tbody>
+</table>
