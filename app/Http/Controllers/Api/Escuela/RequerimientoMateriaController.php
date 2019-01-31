@@ -59,8 +59,8 @@ class RequerimientoMateriaController extends Controller
      */
     public function store(Escuela $escuela, Request $request)
     {
-        if(!user()->administrador()){
-            $mensaje = 'El periodo de solicitudes ha terminado';
+        if (!user()->administrador()) {
+            //  $mensaje = 'El periodo de solicitudes ha terminado';
             return compact('mensaje');
         }
 
@@ -127,7 +127,7 @@ class RequerimientoMateriaController extends Controller
      */
     public function destroy(Escuela $escuela, $requerimiento, Request $request)
     {
-        if(!user()->administrador()){
+        if (!user()->administrador()) {
             $mensaje = 'El periodo de solicitudes ha terminado';
             return compact('mensaje');
         }
