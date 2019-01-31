@@ -28,7 +28,7 @@
 
         @if(isset($semestre) && $semestre)
             {{--Ficha de Matricula--}}
-            <a :href="'/alumno/{{$alumno->getId()}}/prematricula/'+semestre"
+            <a :href="'/alumno/{{$alumno->getId()}}/'+semestre=='2019-0'?'prematricula':'matricula'+'/'+semestre"
                target="_blank" class="list-group-item">
                 <div class="media-left pos-rel">
                     <div class="icon-wrap icon-wrap-sm icon-circle bg-primary">
