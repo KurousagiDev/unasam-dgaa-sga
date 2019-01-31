@@ -55,9 +55,9 @@ class ActaController extends Controller
         $cursos_programados->map(function ($curso) {
             $curso->nombre = utf8_encode($curso->nombre);
             $curso->nombre_escuela = utf8_encode($curso->nombre_escuela);
-            $docente = $curso->trabajadorteoria()->select('NombreCompleto','Trabajador','DepartamentoAcademico')->first();
-            $curso->docente = utf8_encode($docente?$docente->NombreCompleto:'--');
-            $curso->departamento_academico = $docente?($docente->departamento?$docente->departamento->nombre:'-'):'--';
+            $docente = $curso->trabajadorteoria()->select('NombreCompleto', 'Trabajador', 'DepartamentoAcademico')->first();
+            $curso->docente = utf8_encode($docente ? $docente->NombreCompleto : '--');
+            $curso->departamento_academico = $docente ? ($docente->departamento ? $docente->departamento->nombre : '-') : '--';
             return $curso;
         });
         return response([
@@ -117,7 +117,7 @@ class ActaController extends Controller
     {
         $curso_programado = CursoProgramado::find($curso);
         if (guard() == 'docente') {
-             // return;
+            abort(403, 'Proceso de validación finalizada');
             if ($curso_programado->TrabajadorTeoria != user()->getId()) {
                 return response('No puede acceder', 403);
             }
@@ -162,19 +162,20 @@ class ActaController extends Controller
 
         $curso_programado = CursoProgramado::findOrFail($curso);
         if (guard() == 'docente') {
-      //      return response(['message' => 'Proceso de validación finalizada'], 401);
+            return response(['message' => 'Proceso de validación finalizada'], 401);
             if ($curso_programado->TrabajadorTeoria != user()->getId()) {
                 return response('No puede acceder', 403);
             }
         }
         if (!user()->administrador()) {
-            if ($curso_programado->acta){
-            if ($curso_programado->acta->aprobado) {
-                return response(['No puede modificar esta acta'], 403);
+            if ($curso_programado->acta) {
+                if ($curso_programado->acta->aprobado) {
+                    return response(['No puede modificar esta acta'], 403);
+                }
+                if ($curso_programado->acta->imprimir) {
+                    return response(['Acta impresa'], 403);
+                }
             }
-            if ($curso_programado->acta->imprimir) {
-                return response(['Acta impresa'], 403);
-            }}
         }
         if (guard() == 'admin') {
             if (!user()->administrador()) {
@@ -237,7 +238,7 @@ class ActaController extends Controller
             }
 
             foreach ($acta->detalles as $nota) {
- $rendimiento = $rendimientos->whereLoose('Alumno', $nota->alumno)->first();
+                $rendimiento = $rendimientos->whereLoose('Alumno', $nota->alumno)->first();
                 $nota_antes = $nota->aplazado > 20 || $nota->aplazado < 0 ? $nota->promedio_calculado_final : ($nota->promedio_sustituido > 20 || $nota->promedio_sustituido < 0 ? $nota->promedio_final : $nota->promedio_sustituido);
                 $aplazado = $nota->aplazado > 20 || $nota->aplazado < 0 ? 'NP' : $nota->aplazado;
                 $promedio = $nota->promedio_calculado_final;
@@ -256,7 +257,8 @@ class ActaController extends Controller
                     'Aplazado' => $aplazado,
                     'EsAplazado' => $es_aplazado,
                     'Observaciones' => 'EXT'
-                ]);            }
+                ]);
+            }
 
 
             $pdf = App::make('snappy.pdf.wrapper');
