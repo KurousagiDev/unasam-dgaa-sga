@@ -73,12 +73,6 @@ class PreMatriculaController extends Controller
 
         $estado_alumno = $alumno->estado()->where('semestre', $semestre)->first();
 
-        if (guard() == 'alumno') {
-            if (user()->getId() != '121.2403.610') {
-                abort(403, 'La matrícula aún no ha comenzado');
-            }
-        }
-
         return compact('cursos', 'boleta_matricula', 'boletas_creditos', 'validado', 'ciclo_maximo', 'promedios', 'estado_alumno');
     }
 
