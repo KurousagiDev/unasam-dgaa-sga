@@ -20,7 +20,7 @@ class RevisaPreMatriculaHabilitada
         }
         if (!user()->administrador()) {
             if (guard() == 'alumno') {
-                if (!in_array(user()->Escuela, ['06', '08', '25', '02', '35', '13', '15', '09', '16', '11', '10'])) {
+                if (!in_array(user()->Escuela, ['04','05','06', '08', '25', '02', '35', '13', '15', '09', '16', '11', '10'])) {
                     abort(403, 'El ciclo de nivelación no ha sido confirmado por su consejo de facultad');
                 }
             }
