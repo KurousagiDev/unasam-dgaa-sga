@@ -213,7 +213,7 @@
             </ul>
         </div>
         <div class="tab-pane fade in" id="tab_reportes">
-            @include('app.alumno._show.reportes', ['alumno'=>$alumno, 'semestre' => null])
+            @include('app.alumno._show.reportes', ['alumno'=>$alumno, 'semestre' => null, 'prematricula' => true])
         </div>
         <div class="tab-pane fade" id="tab_validacion">
             @if (guard()=='admin')
