@@ -52,7 +52,7 @@
                     <th width="3%">HP</th>
                     <th>Departamento <br> Académico</th>
                     {{--}} <th>Matri.</th>--}}
-                    <th>Prematri.</th>
+                    <th>Matriculados</th>
                     <th>Solicitar</th>
                 </tr>
                 </thead>
