@@ -26,7 +26,7 @@ class MatriculaController extends Controller
 
     public function __construct()
     {
-        $this->middleware('matricula_habilitada', ['only' => ['store', 'destroy','update']]);
+        $this->middleware('matricula_habilitada', ['only' => ['store', 'destroy', 'update']]);
     }
 
     /**
@@ -127,13 +127,7 @@ class MatriculaController extends Controller
     public function show(Alumno $alumno, $semestre, MatriculaRequest $request)
     {
         if (guard() == 'alumno') {
-            if ($alumno->escuela->horario()) {
-                if (!$alumno->escuela->horario()->validado) {
-                    abort(403, 'La matrícula no se encuentra habilitada. Los horarios no fueron validados por su DIRECCIÓN DE ESCUELA.');
-                }
-            } else {
-                abort(403, 'La matrícula no se encuentra habilitada. Los horarios no fueron validados por su DIRECCIÓN DE ESCUELA.');
-            }
+
         }
 
 
@@ -145,8 +139,8 @@ class MatriculaController extends Controller
             return redirect(route('nivelacion.alumno.matricula.show', [$alumno, $semestre]));
         }
         if ($semestre == '2019-0') {
-        return redirect(route('alumno.prematricula.show', [$alumno, $semestre]));
-    }
+            return redirect(route('alumno.prematricula.show', [$alumno, $semestre]));
+        }
         if ($semestre == '2018-2') {
             //  return abort(403);
         }
@@ -180,7 +174,6 @@ class MatriculaController extends Controller
         }
 
 
-
         $estado_alumno = $alumno->estado()->where('semestre', $semestre)->first();
 
         if (!user()->administrador()) {
@@ -209,7 +202,7 @@ class MatriculaController extends Controller
     public function edit(Alumno $alumno, $semestre)
     {
         if (!user()->administrador()) {
-          //  abort(403, 'El proceso de matrícula no ha comenzado');
+            //  abort(403, 'El proceso de matrícula no ha comenzado');
         }
 
         $cursos = collect(DB::connection('sqlsrv')->select('EXEC kw_alumnos_cursos_matriculados ?,?,?', [
@@ -259,7 +252,7 @@ class MatriculaController extends Controller
                     'msg' => 'No se puede modificar'
                 ], 401);
             }
-        //    abort(403);
+            //    abort(403);
         }
 
         /*   if (!user()->administrador()) {
