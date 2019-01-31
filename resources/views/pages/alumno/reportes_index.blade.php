@@ -12,7 +12,7 @@
             @include('app.alumno._show.perfil', ['alumno' => $alumno])
         </div>
         <div class="col-md-4">
-            @include('app.alumno._show.reportes', ['alumno' => $alumno, 'semestre' => true])
+            @include('app.alumno._show.reportes', ['alumno' => $alumno, 'semestre' => true, 'prematricula' => true])
         </div>
         <div class="col-md-4">
             @include('app.alumno._show.vinculos', ['alumno' => $alumno])
