@@ -21,7 +21,7 @@ class RevisaSiUsuarioJefeLaboratorio
         if (user()->administrador()) {
             return $next($request);
         }
-        if (user()->esJefeLaboratorio()) {
+        if (user()->esJefeLaboratorio() || user()->esCoordinadorNivelacion()) {
             return $next($request);
         }
         abort(403, 'No tiene permiso para acceder a este módulo');

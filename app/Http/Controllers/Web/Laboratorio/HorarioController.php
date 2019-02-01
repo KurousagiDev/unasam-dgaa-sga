@@ -88,10 +88,15 @@ class HorarioController extends Controller
      * @param  int $id
      * @return \Illuminate\Http\Response
      */
-    public function edit($id)
+    public function edit(Escuela $escuela, $semestre, Request $request)
     {
-        //
+
+        $sede = $this->inicializarSede($request);
+        $semestre = Semestre::findOrFail($semestre);
+
+        return view('app.laboratorio.horario.edit', compact('semestre', 'escuela'));
     }
+
 
     /**
      * Update the specified resource in storage.

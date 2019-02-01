@@ -2,7 +2,11 @@
 
 @section('pagetitle', 'Horario - ' . $escuela->abreviatura)
 @section('title')
-    <h1 class="page-header text-overflow">Horarios - {{$escuela->nombre}}</h1>
+    <div class="row">
+        <div class="col-md-6">
+            <h1 class="page-header text-overflow">Horarios - {{$escuela->nombre}}</h1>
+        </div>
+    </div>
 @endsection
 @section('content')
     <div id="app" class="row">
@@ -13,8 +17,8 @@
                         <small>{{$escuela->abreviatura}}</small>
                         |
                         <span class="label label-primary">Horas Teoría: @{{ curso.horas_teoria }}</span>
-                           <span class="label label-danger">Horas Práctica: @{{ curso.horas_practica }}
-                               (@{{ (curso.horas_reales - curso.horas_teoria)}})</span>
+                        <span class="label label-danger">Horas Práctica: @{{ curso.horas_practica }}
+                            (@{{ (curso.horas_reales - curso.horas_teoria)}})</span>
                     </h3>
                     <h3 class="panel-title" v-else>
                         Curso no seleccionado
@@ -30,7 +34,7 @@
                                  :data-toggle="grupo.integrado == 'H'?'tooltip':'none'">
                                 <input type="radio" name="seccion" :id="'seccion'+key+grupo.grupo"
                                        class="labelauty" v-model="selecciones.seccion" :value="grupo"
-                                       :disabled="grupo.integrado == 'H'"
+
                                        :data-labelauty="grupo.tipo + ' - ' + (grupo.tipo=='P'?grupo.grupo:'')+ ' - ' + grupo.docente">
                             </div>
                         </div>
@@ -59,6 +63,13 @@
                     </h3>
                 </div>
                 <div class="panel-body">
+                    @if(user()->administrador() || user()->esJefeLaboratorio())
+                        <input type="hidden" id="mostrar_todo" value="1">
+                    @else
+                        <input type="hidden" id="mostrar_todo" value="0">
+                    @endif
+
+
                     <div class="row" v-if="horariosInicializados">
                         <table class="table table-bordered table-condensed">
                             <thead>
@@ -72,20 +83,22 @@
                                 <th class="text-center">Sábado</th>
                             </tr>
                             </thead>
-                            <tbody>
-                            <tr v-for="i in 15">
-                                <td class="text-center">
-                                    <span class="label label-success" v-if="hora_12">@{{ i+7 }}:00 - @{{ i+8 }}
-                                        :00</span>
-                                    <span class="label label-success" v-if="!hora_12">@{{ i + 7 > 12?i-5+':00':i+7+':00'}}
-                                        - @{{ i + 7 > 11?i-4+':00' + 'pm':i+8+':00' + i+8>=12?'pm':'am' }}</span>
-
-                                </td>
-                                <td v-for="j in 6" class="text-center pad-no">
-                                    <horario v-for="(index, hora) in horarios[i+1 + 15*j]"
-                                             :indice="index" :escuela="escuela.id"
-                                             :horario="hora" :seccion="selecciones.seccion"
-                                             :ambiente="selecciones.ambiente.codigo"></horario>
+                            <tbody v-show="selecciones.seccion.integrado != 'H'">
+                            <tr v-for="i in 6">
+                                @include('app.escuela.horario._edit.horario')
+                            </tr>
+                            <tr>
+                                <td class="text-bold text-center" colspan="7">Cambio de turno</td>
+                            </tr>
+                            <tr v-for="i in 15" v-if="i>=6">
+                                @include('app.escuela.horario._edit.horario')
+                            </tr>
+                            </tbody>
+                            <tbody v-show="selecciones.seccion.integrado == 'H'">
+                            <tr>
+                                <td colspan="7">
+                                    No se puede programar, este curso corresponde a una sección o grupo HIJO. <br>
+                                    <span class="text-semibold">Por favor modifique el horario en el curso padre.</span>
                                 </td>
                             </tr>
                             </tbody>
@@ -144,12 +157,44 @@
                         </div>
                     </div>
                 </div>
-                <div class="panel-heading" v-if="!lista_horas_visible">
+                <div class="panel-body" v-if="lista_horas_visible" id="panel_horario_curso"
+                     data-target="#panel_horario_curso">
+                    <div class="row">
+                        <div class="col-md-12">
+                            <table class="table table-condensed">
+                                <thead>
+                                <tr>
+                                    <th>Día</th>
+                                    <th>Hora</th>
+                                    <th>Tipo</th>
+                                    <th>Ambiente</th>
+                                    <th></th>
+                                </tr>
+                                </thead>
+                                <tbody>
+                                <tr v-for="horario in horario_curso">
+                                    <td>@{{horario.dia}}</td>
+                                    <td>@{{horario.hinicio}} - @{{horario.hfin}}</td>
+                                    <td>@{{horario.tipohora}}</td>
+                                    <td>@{{horario.ambiente}}</td>
+                                    <td>
+                                        <button class="btn btn-danger btn-xs btn-icon fa fa-remove"
+                                                :onclick="'$(\'#btn_ocupado_'+horario.horario+'\').click()'"></button>
+                                    </td>
+                                </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="panel panel-bordered-primary">
+                <div class="panel-heading">
                     <h3 class="panel-title">
                         Ambientes
                     </h3>
                 </div>
-                <div class="panel-body" v-if="!lista_horas_visible">
+                <div class="panel-body">
                     <div class="row">
                         <div class="col-md-12">
                             <div class="form-group">
@@ -186,36 +231,6 @@
                     <hr>
                     <div class="row">
 
-                    </div>
-                </div>
-                <div class="panel-body" v-if="lista_horas_visible" id="panel_horario_curso"
-                     data-target="#panel_horario_curso">
-                    <div class="row">
-                        <div class="col-md-12">
-                            <table class="table table-condensed">
-                                <thead>
-                                <tr>
-                                    <th>Día</th>
-                                    <th>Hora</th>
-                                    <th>Tipo</th>
-                                    <th>Ambiente</th>
-                                    <th></th>
-                                </tr>
-                                </thead>
-                                <tbody>
-                                <tr v-for="horario in horario_curso">
-                                    <td>@{{horario.dia}}</td>
-                                    <td>@{{horario.hinicio}} - @{{horario.hfin}}</td>
-                                    <td>@{{horario.tipohora}}</td>
-                                    <td>@{{horario.ambiente}}</td>
-                                    <td>
-                                        <button class="btn btn-danger btn-xs btn-icon fa fa-remove"
-                                                :onclick="'$(\'#btn_ocupado_'+horario.horario+'\').click()'"></button>
-                                    </td>
-                                </tr>
-                                </tbody>
-                            </table>
-                        </div>
                     </div>
                 </div>
             </div>

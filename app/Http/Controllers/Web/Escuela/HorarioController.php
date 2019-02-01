@@ -116,9 +116,9 @@ class HorarioController extends Controller
              }
 
         }
-
-
-
+        return view('aviso', [
+            'mensaje' => 'En estos momentos se están realizando los horarios de los laboratorios de ciencias básicas. <br> La programación de horarios estará habilitada a partir del día <strong>28/08/2018 11:00:00 AM</strong>'
+        ]);
         $sede = $this->inicializarSede($request);
         $semestre = Semestre::findOrFail($semestre);
 

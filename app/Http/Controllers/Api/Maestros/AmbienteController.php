@@ -33,6 +33,11 @@ class AmbienteController extends Controller
             $ambientes_laboratorio = $ambientes_laboratorio->pluck('ambientes')->flatten()->pluck('Ambiente');
             $ambientes = $ambientes->whereIn('Ambiente.Ambiente', $ambientes_laboratorio);
         }
+        if (user()->id == 66 && !in_array($escuela->escuela_id, user()->escuelas->pluck('escuela_id')->toArray())) {            $ambientes_laboratorio = user()->laboratorios()->with('ambientes')->get();
+            $ambientes_laboratorio = $ambientes_laboratorio->pluck('ambientes')->flatten()->pluck('Ambiente');
+            $ambientes = $ambientes->whereIn('Ambiente.Ambiente', $ambientes_laboratorio);
+        }
+
 
         $ambientes = $ambientes->orderBy('Ambiente.Ambiente')->get();
 
