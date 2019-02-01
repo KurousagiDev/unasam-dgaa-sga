@@ -102,9 +102,7 @@ class Horario2Controller extends Controller
         $semestre = config('settings')->semestre;
         $escuelas = user()->escuelas;
 
-        if (user()->id == 66) {
-            $escuelas = Escuela::get();
-        }
+
         $ambientes = Ambiente::select('Ambiente')->get();
         $curriculas = CargaLectiva::where('Semestre', $semestre)->where('Escuela', $escuela->escuela_id)
             ->select('Curricula')->distinct('Curricula')->pluck('Curricula');

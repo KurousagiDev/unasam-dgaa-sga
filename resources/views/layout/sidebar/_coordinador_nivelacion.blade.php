@@ -22,13 +22,21 @@
         @include('layout.sidebar._sidebar_item', ['id' => 'docente_index2', 'url' => route('escuela.cruces.index', [user()->escuelas()->first()->getId()]), 'text' => 'Matriculas Eliminadas', 'is_title' => false])
     </ul>
 </li>
-<li class="list-divider"></li>
+
 @if(user()->departamentos()->count()>0)
     <li class="list-divider"></li>
     <li class="list-header">Departamento</li>
     @include('layout.sidebar._sidebar_item', ['id' => 'departamento_carga_index', 'url' => route('departamento.carga.create', user()->departamentos()->first()),
     'icon' => 'ti-ruler-pencil', 'text' => 'Programación de carga', 'is_title' => true])
 @endif
+@if(user()->laboratorios()->count()>0)
+    <li class="list-divider"></li>
+    <li class="list-header">Laboratorios</li>
+    @include('layout.sidebar._sidebar_item', ['id' => 'laboratorio_horarios_index', 'url' => route('laboratorio.horario.index', user()->laboratorios->first()),'icon' => 'ti-calendar', 'text' => 'Programación de horarios', 'is_title' => true])
+
+@endif
+
+<li class="list-divider"></li>
 
 <li class="list-header">Escuela</li>
 {{--

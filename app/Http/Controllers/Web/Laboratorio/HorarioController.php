@@ -45,8 +45,11 @@ class HorarioController extends Controller
         });
 
 
-
         $escuelas = user()->escuelas;
+        if (user()->id == 66) {
+            $escuelas = Escuela::get();
+        }
+
         return view('app.laboratorio.horario.index', compact('laboratorio', 'semestres', 'laboratorios', 'semestre', 'ambientes', 'docentes', 'escuelas'));
     }
 
