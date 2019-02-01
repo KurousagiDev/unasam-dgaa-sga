@@ -305,12 +305,8 @@ class CargaController extends Controller
             $datos['Trabajador'] = $datos['Trabajador'] ? $datos['Trabajador'] : null;
 
             $docente = Trabajador::find($request->get('grupo')['Trabajador']);
-            $cursos_con_docente = $docente->cursoprogramado($curso->Semestre)->distinct()->count();
-            if ($cursos_con_docente >= 2) {
-                return response([
-                    'mensaje' => 'No puede asignar más de 2 cursos a un docente'
-                ], 401);
-            }
+
+
             if (in_array($docente->DepartamentoAcademico, ['56', '57'])) {
                 $dicto_ciclo_pasado = CursoProgramado::where('Escuela', $curso->Escuela)
                     ->where('Curricula', $curso->Curricula)->where('Curso', $curso->Curso)
