@@ -69,7 +69,7 @@ class CargaController extends Controller
         $semestre = $this->asignarVariable('semestre', config('settings.semestre'), $request);
 
         $docentes = $this->fetchDocentes($departamento);
-        $cursos = $this->fetchCursos($departamento, $semestre, $laborat);
+        $cursos = $this->fetchCursos($departamento, $semestre);
 
         return response([
             'docentes' => $docentes,
