@@ -14,6 +14,7 @@
                         <input type="hidden" id="semestres" value="{{$semestres}}">
                         <input type="hidden" id="ambientes" value="{{$ambientes}}">
                         <input type="hidden" id="semestre" value="{{$semestre}}">
+                        <input type="hidden" id="escuelas" value="{{$escuelas}}">
                     </h3>
                 </div>
                 <div class="collapse-in panel-overlay-wrap">
@@ -161,9 +162,13 @@
 
                 this.ambientes = JSON.parse(ambientes.val());
                 this.ambiente = this.ambientes[0].codigo;
-
-                this.cargarEscuelas('#panel-escuelas');
                 ambientes.remove();
+
+                var escuelas = $("#escuelas");
+                this.escuelas = JSON.parse(escuelas.val());
+                this.escuela = this.escuelas[0].codigo;
+                escuelas.remove();
+
             }
         });
     </script>
