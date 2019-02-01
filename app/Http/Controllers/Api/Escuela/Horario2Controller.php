@@ -53,7 +53,7 @@ class Horario2Controller extends Controller
         if (user()->id == 66 && !in_array($escuela->escuela_id, user()->escuelas->pluck('escuela_id')->toArray())) {
             $laboratorio = $this->asignarVariable('laboratorio', user()->laboratorios()->first() ? user()->laboratorios()->first()->id : 0, $request);
             $cursos = collect(DB::connection('sqlsrv')->select('EXEC sga.kw_escuela_horario_lista_cursos_laboratorio_todo ?,?,?,?', [
-                $sede, $escuela->escuela_id, $semestre, $laboratorio
+                $sede, $escuela->escuela_id, $semestre, user()->id
             ]));
         }
 
