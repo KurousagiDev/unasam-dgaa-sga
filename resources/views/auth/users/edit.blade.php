@@ -69,6 +69,24 @@
                             </select>
                         </div>
                     </div>
+                    <div class="row">
+                        <div class="col-md-4">
+                            <div class="form-group">
+                                <label for="puede_llenar_carga" class="control-label">Puede llenar carga</label>
+                                <input type="hidden" class="form-control" id="puede_llenar_carga1" name="puede_llenar_carga" value="0">
+                                <input type="checkbox" class="form-control" id="puede_llenar_carga" name="puede_llenar_carga" value="1"
+                                class="labelauty" data-labelauty="No|Sí">
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="form-group">
+                                <label for="puede_llenar_horarios" class="control-label">Puede llenar horarios</label>
+                                <input type="hidden" class="form-control" id="puede_llenar_horarios1" name="puede_llenar_horarios" value="0">
+                                <input type="checkbox" class="form-control" id="puede_llenar_horarios" name="puede_llenar_horarios" value="1"
+                                       class="labelauty" data-labelauty="No|Sí">
+                            </div>
+                        </div>
+                    </div>
                     <hr>
                     <button type="submit" class="btn btn-primary btn-labeled fa fa-save">Guardar</button>
                 </form>

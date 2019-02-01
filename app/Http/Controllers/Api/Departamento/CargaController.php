@@ -99,6 +99,14 @@ class CargaController extends Controller
         $curso = (object)$request->get('curso');
         $seccion = (object)$request->get('seccion');
 
+        $docente = Trabajador::find($seccion->TrabajadorTeoria);
+        $cursos_con_docente = $docente->cursoprogramado($semestre)->distinct()->count();
+        if ($cursos_con_docente >= 2) {
+            return response([
+                'message' => 'No puede asignar más de 2 cursos a un docente'
+            ], 401);
+        }
+
         if ($tipo == 'T') {
             return $this->guardarSeccion($seccion, $sede, $curso, $semestre);
         }
@@ -199,6 +207,13 @@ class CargaController extends Controller
             }
 
             $docente = Trabajador::find($request->get('seccion')['TrabajadorTeoria']);
+
+            $cursos_con_docente = $docente->cursoprogramado($curso->Semestre)->distinct()->count();
+            if ($cursos_con_docente >= 2) {
+                return response([
+                    'mensaje' => 'No puede asignar más de 2 cursos a un docente'
+                ], 401);
+            }
             $docente = $docente ? utf8_encode($docente->NombreCompleto) : '-- Sin asignacion --';
 
             $datos['Nombredocente'] = $docente;
@@ -256,9 +271,17 @@ class CargaController extends Controller
             }
             $datos['Trabajador'] = $datos['Trabajador'] ? $datos['Trabajador'] : null;
 
-            $curso->update($datos);
             $docente = Trabajador::find($request->get('grupo')['Trabajador']);
+            $cursos_con_docente = $docente->cursoprogramado($curso->Semestre)->distinct()->count();
+            if ($cursos_con_docente >= 2) {
+                return response([
+                    'mensaje' => 'No puede asignar más de 2 cursos a un docente'
+                ], 401);
+            }
             $docente = $docente ? utf8_encode($docente->NombreCompleto) : '-- Sin asignacion --';
+
+            $curso->update($datos);
+
             $curso->Nombredocente = $docente;
             return response([
                 'grupo' => $curso
@@ -281,11 +304,11 @@ class CargaController extends Controller
             $curso = CursoProgramado::findOrFail($id);
 
             if (!user()->administrador()) {
-                // if (!$curso->modificable) {
-                return response([
-                    'mensaje' => 'No puede eliminar o modificar la carga ya programada'
-                ], 403);
-                // }
+                if (!$curso->modificable) {
+                    return response([
+                        'mensaje' => 'No puede eliminar o modificar la carga ya programada'
+                    ], 403);
+                }
             }
 
             /*    Rendimiento::where('Curso', $curso->Curso)->where('Escuela', $curso->Escuela)->where('Curricula', $curso->Curricula)
@@ -340,7 +363,6 @@ class CargaController extends Controller
             ]));
         } else {
             $cursos = collect(DB::connection('sqlsrv')->select('EXEC sga.kw_departamento_obtener_carga_solicitada ?,?', [$departamento->id, $semestre]));
-
         }
 
         $cursos->map(function ($curso) use ($semestre) {
@@ -388,7 +410,8 @@ class CargaController extends Controller
      */
     private function fetchDocentes($departamento)
     {
-        $docentes = $departamento->trabajadores()->select('Trabajador', 'NombreCompleto')->get();
+        $docentes = $departamento->trabajadores()->whereNotIn('Categoria', ['04', '05'])
+            ->where('Dedicacion', '!=', 'JP')->where('NombreCompleto', 'NOT LIKE', '%CONTRATO%')->select('Trabajador', 'NombreCompleto')->get();
         $docentes->map(function ($docente) {
             return $docente->NombreCompleto = utf8_encode($docente->NombreCompleto);
         });

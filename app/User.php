@@ -14,7 +14,7 @@ class User extends Authenticatable
      * @var array
      */
     protected $fillable = [
-        'username', 'nivel', 'password', 'user_id', 'user_id_update', 'password_cambiado'
+        'username', 'nivel', 'password', 'user_id', 'user_id_update', 'password_cambiado', 'puede_llenar_carga', 'puede_llenar_horarios'
     ];
 
     /**
@@ -33,7 +33,9 @@ class User extends Authenticatable
      * @var array
      */
     protected $casts = [
-        'nivel' => 'integer'
+        'nivel' => 'integer',
+        'puede_llenar_carga' => 'boolean',
+        'puede_llenar_horarios' => 'boolean'
     ];
 
     /**

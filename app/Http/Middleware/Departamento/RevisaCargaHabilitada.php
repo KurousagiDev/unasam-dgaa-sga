@@ -9,8 +9,8 @@ class RevisaCargaHabilitada
     /**
      * Handle an incoming request.
      *
-     * @param  \Illuminate\Http\Request  $request
-     * @param  \Closure  $next
+     * @param  \Illuminate\Http\Request $request
+     * @param  \Closure $next
      * @return mixed
      */
     public function handle($request, Closure $next)
@@ -19,7 +19,9 @@ class RevisaCargaHabilitada
             return abort(403);
         }
         if (!user()->administrador()) {
-           return response(['mensaje' => 'La programación de carga no está dentro de las fechas establecidas'],403);
+            if (user()->puede_llenar_carga) {
+                return response(['mensaje' => 'La programación de carga no está dentro de las fechas establecidas'], 403);
+            }
         }
         return $next($request);
     }
