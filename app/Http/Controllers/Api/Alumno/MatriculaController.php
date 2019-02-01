@@ -392,7 +392,7 @@ class MatriculaController extends Controller
             } elseif ($ciclo_estudiante == 5 || $ciclo_estudiante == 6) {
                 $ciclo_maximo_consecutivo = 8;
             } else {
-                $ciclo_maximo_consecutivo = $ciclo_estudiante + 3;
+                $ciclo_maximo_consecutivo = $ciclo_estudiante + 2;
             }
 
 
