@@ -385,19 +385,6 @@ class MatriculaController extends Controller
             ->where('Semestre', 'NOT LIKE', '%-0')->where('Semestre', '<=', $semestre)->where('Activo', 1)->distinct()->count();
 
 
-        if (in_array($alumno->Escuela, ['17', '18', '24', '27', '22', '26', '33', '29', '20', '21', '23', '34', '19', '28'])) {
-            if ($ciclo_estudiante == 1 || $ciclo_estudiante == 2) {
-                $ciclo_maximo_consecutivo = 6;
-            } elseif ($ciclo_estudiante == 3 || $ciclo_estudiante == 4) {
-                $ciclo_maximo_consecutivo = 8;
-            } elseif ($ciclo_estudiante == 5 || $ciclo_estudiante == 6) {
-                $ciclo_maximo_consecutivo = 9;
-            } elseif ($ciclo_estudiante == 7) {
-                $ciclo_maximo_consecutivo = 10;
-            } else {
-                $ciclo_maximo_consecutivo = $ciclo_estudiante + 2;
-            }
-        } else {
             if ($ciclo_estudiante == 1 || $ciclo_estudiante == 2) {
                 $ciclo_maximo_consecutivo = 6;
             } elseif ($ciclo_estudiante == 3 || $ciclo_estudiante == 4) {
@@ -407,7 +394,7 @@ class MatriculaController extends Controller
             } else {
                 $ciclo_maximo_consecutivo = $ciclo_estudiante + 3;
             }
-        }
+
 
 
         return $ciclo_maximo < $ciclo_maximo_consecutivo ? $ciclo_maximo : $ciclo_maximo_consecutivo;
