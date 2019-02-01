@@ -99,7 +99,7 @@ class CargaController extends Controller
         $curso = (object)$request->get('curso');
         $seccion = (object)$request->get('seccion');
 
-        $docente = Trabajador::find($seccion->TrabajadorTeoria);
+        $docente = Trabajador::find($seccion->Trabajador);
         $cursos_con_docente = $docente->cursoprogramado($semestre)->distinct()->count();
         if ($cursos_con_docente >= 2) {
             return response([
