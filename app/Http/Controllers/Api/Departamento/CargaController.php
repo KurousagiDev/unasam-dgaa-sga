@@ -103,7 +103,7 @@ class CargaController extends Controller
         $cursos_con_docente = $docente->cursoprogramado($semestre)->distinct()->count();
         if ($cursos_con_docente >= 2) {
             return response([
-                'message' => 'No puede asignar más de 2 cursos a un docente'
+                'mensaje' => 'No puede asignar más de 2 cursos a un docente'
             ], 401);
         }
         if (in_array($docente->DepartamentoAcademico, ['56', '57'])) {
@@ -116,7 +116,7 @@ class CargaController extends Controller
 
             if ($dicto_ciclo_pasado) {
                 return response([
-                    'message' => 'El docente dictó este curso el semestre pasado. Art.5.2.6 Directiva 2019-0'
+                    'mensaje' => 'El docente dictó este curso el semestre pasado. Art.5.2.6 Directiva 2019-0'
                 ], 401);
             }
         }
