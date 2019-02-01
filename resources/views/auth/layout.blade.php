@@ -15,21 +15,15 @@
     <div class="session-wrapper">
         <div class="session-carousel slide" data-ride="carousel" data-interval="3000">
             <div class="carousel-inner" role="listbox">
+
                 <div class="item active"
+                     style="background-image:url(/images/bg/bg_recuperacion_2019_1.jpg);
+                background-size:contain;background-repeat: no-repeat;background-position: 50% 50%;">
+                </div>
+                <div class="item"
                      style="background-image:url(/images/bg/bg_carpeta_docente.jpg);
                 background-size:contain;background-repeat: no-repeat;background-position: 50% 50%;">
                 </div>
-                <a href="http://www.unasam.edu.pe/pagosVirtuales.php" class="item"
-                   style="background-image:url(/images/bg/bg_pago_virtual.png);
-                background-size:contain;background-repeat: no-repeat;background-position: 50% 50%;">
-                </a>
-
-                <a href="/res/protocolos_seguridad_laboratorios.rar" class="item"
-                   style="background-image:url(/images/bg/bg_formatos_laboratorio.png);
-                background-size:contain;background-repeat: no-repeat;background-position: 50% 50%;">
-                </a>
-
-
             </div>
             {{--
                 <div class="item" style="background-image:url(http://lorempixel.com/1200/800?3);background-size:cover;background-repeat: no-repeat;background-position: 50% 50%;">
