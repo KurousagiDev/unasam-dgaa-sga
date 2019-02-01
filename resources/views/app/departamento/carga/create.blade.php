@@ -439,7 +439,7 @@
                         $("#modal_agregar_seccion").niftyOverlay('hide');
                     }).catch(function (response) {
                         $("#modal_agregar_seccion").niftyOverlay('hide');
-                        swal('Error', 'No se pudo guardar', 'error');
+                        swal('Error', response.data.mensaje, 'error');
                     });
                 },
                 modificarSeccion: function (seccion, secciones, curso) {

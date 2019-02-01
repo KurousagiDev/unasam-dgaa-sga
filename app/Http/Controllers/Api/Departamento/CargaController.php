@@ -106,6 +106,20 @@ class CargaController extends Controller
                 'message' => 'No puede asignar más de 2 cursos a un docente'
             ], 401);
         }
+        if (in_array($docente->DepartamentoAcademico, ['56', '57'])) {
+            $dicto_ciclo_pasado = CursoProgramado::where('Escuela', $curso->Escuela)
+                ->where('Curricula', $curso->Curricula)->where('Curso', $curso->Curso)
+                ->where('TrabajadorTeoria', $seccion->TrabajadorTeoria)
+                ->where('Semestre', '2018-2')
+                ->first();
+            $dicto_ciclo_pasado = $dicto_ciclo_pasado ? true : false;
+
+            if ($dicto_ciclo_pasado) {
+                return response([
+                    'message' => 'El docente dictó este curso el semestre pasado. Art.5.2.6 Directiva 2019-0'
+                ], 401);
+            }
+        }
 
         if ($tipo == 'T') {
             return $this->guardarSeccion($seccion, $sede, $curso, $semestre);
