@@ -114,21 +114,7 @@ class HorarioController extends Controller
 
 
         if (!user()->administrador() && !user()->esJefeLaboratorio()) {
-            if (!user()->escuelas->contains('id', '25')) {
-               /* if ($ciclo < 10) {
-                    if (user()->id != 69) {
-                        if ($ciclo % 2 == 0 && $turno->Turno == 'M' && $seccion == '1') {
-                            $sin_errores = false;
-                            $mensaje = 'No se pueden asignar horas a un curso par en el turno de mañana';
-                        }
-                        if ($ciclo % 2 != 0 && $turno->Turno == 'T' && $seccion == '1') {
-                            $sin_errores = false;
-                            $mensaje = 'No se pueden asignar horas a un curso impar en el turno de tarde';
-                        }
-                    }
-
-                }
-               */
+            if (user()->escuelas->contains('id', '205')) {
                 $horas_por_dia = CargaLectiva::join('Horario', 'CargaLectivaZet.Horario', '=', 'Horario.Horario')
                     ->where('CargaLectivaZet.Semestre', $curso->semestre)->where('CargaLectivaZet.Trabajador', $curso->docente_id)
                     ->where('Horario.Dia', $turno->Dia)
@@ -270,7 +256,7 @@ class HorarioController extends Controller
         */
 
         if (!user()->administrador()) {
-            abort();
+            //abort();
         }
         $cargas_no_modificables = CargaLectiva::whereIn('CargaLectiva', collect($cargas)->flatten()->toArray())->whereIn('Escuela', $escuelas_usuario)
             ->where('modificable', 0)->count();

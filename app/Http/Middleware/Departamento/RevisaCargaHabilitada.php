@@ -19,7 +19,7 @@ class RevisaCargaHabilitada
             return abort(403);
         }
         if (!user()->administrador()) {
-            if (user()->puede_llenar_carga) {
+            if (!user()->puede_llenar_carga) {
                 return response(['mensaje' => 'La programación de carga no está dentro de las fechas establecidas'], 403);
             }
         }
