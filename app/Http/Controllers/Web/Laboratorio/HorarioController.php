@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Web\Laboratorio;
 
 use App\CargaLectiva;
+use App\Escuela;
 use App\Models\Maestros\Ambiente;
 use App\Models\Sga\Laboratorio;
 use App\Semestre;
