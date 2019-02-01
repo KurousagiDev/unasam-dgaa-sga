@@ -23,8 +23,9 @@ class CargaController extends Controller
 
     public function __construct()
     {
-
+        $this->middleware('carga_habilitada', ['only' => ['create']]);
     }
+
 
     /**
      * Display a listing of the resource.
