@@ -98,9 +98,11 @@ class CargaController extends Controller
         $tipo = $this->asignarVariable('tipo', 'T', $request);
         $curso = (object)$request->get('curso');
         $seccion = (object)$request->get('seccion');
-
         $docente = Trabajador::find($seccion->Trabajador);
+
         if ($tipo == 'T') {
+            $docente = Trabajador::find($seccion->TrabajadorTeoria);
+
             $cursos_con_docente = $docente->cursoprogramado($semestre)->distinct()->count();
             if ($cursos_con_docente >= 2) {
                 return response([
