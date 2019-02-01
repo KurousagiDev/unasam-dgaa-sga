@@ -250,9 +250,9 @@ class MatriculaController extends Controller
 
         if (!user()->administrador()) {
 
-                  return response([
-                      'msg' => 'No se puede modificar'
-                  ], 401);
+            return response([
+                'msg' => 'No se puede modificar'
+            ], 401);
 
         }
 
@@ -372,9 +372,9 @@ class MatriculaController extends Controller
             }
             $curso->motivos = explode('\n', $curso->motivos);
 
-            if (in_array(user()->getId(), ['181.2806.058','181.2806.043','181.2806.056','181.2806.070','181.2806.068','181.2806.053','181.2806.031','181.2806.069','181.2806.042',
-                '181.2806.008','181.2806.028','171.2806.038','171.2806.042','181.2806.067','181.2806.048','181.2904.029','181.2904.019','181.2904.002','181.2904.010'])) {
-                if($curso->curso->codigo != 'CB-M01'){
+            if (in_array(user()->getId(), ['181.2806.058', '181.2806.043', '181.2806.056', '181.2806.070', '181.2806.068', '181.2806.053', '181.2806.031', '181.2806.069', '181.2806.042',
+                '181.2806.008', '181.2806.028', '171.2806.038', '171.2806.042', '181.2806.067', '181.2806.048', '181.2904.029', '181.2904.019', '181.2904.002', '181.2904.010'])) {
+                if ($curso->curso->codigo == 'CB-M01') {
                     $curso->llevable = false;
                 }
             }
@@ -394,16 +394,15 @@ class MatriculaController extends Controller
             ->where('Semestre', 'NOT LIKE', '%-0')->where('Semestre', '<=', $semestre)->where('Activo', 1)->distinct()->count();
 
 
-            if ($ciclo_estudiante == 1 || $ciclo_estudiante == 2) {
-                $ciclo_maximo_consecutivo = 6;
-            } elseif ($ciclo_estudiante == 3 || $ciclo_estudiante == 4) {
-                $ciclo_maximo_consecutivo = 7;
-            } elseif ($ciclo_estudiante == 5 || $ciclo_estudiante == 6) {
-                $ciclo_maximo_consecutivo = 8;
-            } else {
-                $ciclo_maximo_consecutivo = $ciclo_estudiante + 2;
-            }
-
+        if ($ciclo_estudiante == 1 || $ciclo_estudiante == 2) {
+            $ciclo_maximo_consecutivo = 6;
+        } elseif ($ciclo_estudiante == 3 || $ciclo_estudiante == 4) {
+            $ciclo_maximo_consecutivo = 7;
+        } elseif ($ciclo_estudiante == 5 || $ciclo_estudiante == 6) {
+            $ciclo_maximo_consecutivo = 8;
+        } else {
+            $ciclo_maximo_consecutivo = $ciclo_estudiante + 2;
+        }
 
 
         return $ciclo_maximo < $ciclo_maximo_consecutivo ? $ciclo_maximo : $ciclo_maximo_consecutivo;
