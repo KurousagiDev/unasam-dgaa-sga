@@ -273,7 +273,7 @@
                             <table class="table table-condensed table-bordered">
                                 <thead>
                                 <tr>
-                                    <th>Número/Descripción</th>
+                                    <th>Número</th>
                                     <th>Monto</th>
                                     <th></th>
                                 </tr>
