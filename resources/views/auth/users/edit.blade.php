@@ -75,10 +75,10 @@
                                 <label for="puede_llenar_carga" class="control-label">Puede llenar carga</label>
                                 <input type="hidden" class="form-control" id="puede_llenar_carga1"
                                        name="puede_llenar_carga" value="0">
-                                <input type="checkbox" class="form-control" id="puede_llenar_carga"
-                                       {{$usuario->puede_llenar_horarios?'checked':''}}
+                                <input type="checkbox" class="form-control labelauty" id="puede_llenar_carga"
+                                       {{$usuario->puede_llenar_carga?'checked':''}}
                                        name="puede_llenar_carga" value="1"
-                                       class="labelauty" data-labelauty="No|Sí">
+                                       data-labelauty="No|Sí">
                             </div>
                         </div>
                         <div class="col-md-4">
@@ -86,10 +86,10 @@
                                 <label for="puede_llenar_horarios" class="control-label">Puede llenar horarios</label>
                                 <input type="hidden" class="form-control" id="puede_llenar_horarios1"
                                        name="puede_llenar_horarios" value="0">
-                                <input type="checkbox" class="form-control" id="puede_llenar_horarios"
+                                <input type="checkbox" class="form-control labelauty" id="puede_llenar_horarios"
                                        {{$usuario->puede_llenar_horarios?'checked':''}}
                                        name="puede_llenar_horarios" value="1"
-                                       class="labelauty" data-labelauty="No|Sí">
+                                       data-labelauty="No|Sí">
                             </div>
                         </div>
                     </div>
