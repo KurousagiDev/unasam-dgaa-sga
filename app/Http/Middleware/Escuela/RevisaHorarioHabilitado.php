@@ -20,8 +20,10 @@ class RevisaHorarioHabilitado
         }
         if (!user()->administrador()) {
             if (!user()->puede_llenar_horarios) {
-                return response(['mensaje' => 'La programación de horarios no está dentro de las fechas establecidas'], 403);
-            }
+                if ($request->wantsJson()) {
+                    return response(['mensaje' => 'La programación de horarios no está dentro de las fechas establecidas'], 403);
+                }
+                return abort(403, 'La programación de horarios no está dentro de las fechas establecidas');            }
             // if(!user()->escuelas->contains('id', '16'))
             //    return response(['mensaje' => 'La programación de horarios no está dentro de las fechas establecidas'],403);
         }
