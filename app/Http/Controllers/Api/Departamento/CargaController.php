@@ -111,7 +111,7 @@ class CargaController extends Controller
         if (in_array($docente->DepartamentoAcademico, ['56', '57'])) {
             $dicto_ciclo_pasado = CursoProgramado::where('Escuela', $curso->Escuela)
                 ->where('Curricula', $curso->Curricula)->where('Curso', $curso->Curso)
-                ->where('TrabajadorTeoria', $seccion->TrabajadorTeoria)
+                ->where('TrabajadorTeoria', $seccion->Trabajador)
                 ->where('Semestre', '2018-2')
                 ->first();
             $dicto_ciclo_pasado = $dicto_ciclo_pasado ? true : false;
