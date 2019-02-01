@@ -19,7 +19,7 @@ class RevisaPreMatriculaHabilitada
             return abort(403);
         }
         if (!user()->administrador()) {
-            if (!config('settings.matricula')) {
+            if (config('settings.matricula') == 0) {
                 abort(403, 'Periodo de matrícula finalizado');
             }
             if (guard() == 'alumno') {
