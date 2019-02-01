@@ -104,7 +104,11 @@ class CargaController extends Controller
             $docente = Trabajador::find($seccion->TrabajadorTeoria);
 
             $cursos_con_docente = $docente->cursoprogramado($semestre)->whereIn('Tipo',['P','N'])->distinct()->count();
-            if ($cursos_con_docente >= 5) {
+            $cursos_maximos_docente = 2;
+            if(user()->administrador() || user()->id == 66){
+                $cursos_maximos_docente = 5;
+            }
+            if ($cursos_con_docente >= $cursos_maximos_docente) {
                 return response([
                     'mensaje' => 'No puede asignar más de 2 cursos a un docente'
                 ], 401);
