@@ -254,7 +254,7 @@ class Horario2Controller extends Controller
         $escuelas_usuario = user()->escuelas()->pluck('escuelas.escuela_id');
 
         if(user()->id == 66){
-            $escuelas_usuario = Escuela::get()->pluck('Escuela');
+            $escuelas_usuario = Escuela::get()->pluck('escuela_id');
         }
 
         $cargas_a_eliminar = json_encode(CargaLectiva::whereIn('CargaLectiva', collect($cargas)->flatten()->toArray())->get());
