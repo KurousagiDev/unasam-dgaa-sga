@@ -360,12 +360,7 @@ class MatriculaController extends Controller
                     ]);
                 }
             }
-            if (in_array(user()->getId(), ['181.2806.058','181.2806.043','181.2806.056','181.2806.070','181.2806.068','181.2806.053','181.2806.031','181.2806.069','181.2806.042',
-                '181.2806.008','181.2806.028','171.2806.038','171.2806.042','181.2806.067','181.2806.048','181.2904.029','181.2904.019','181.2904.002','181.2904.010'])) {
-                if($curso->curso->codigo != 'CB-M01'){
-                    $curso->llevable = false;
-                }
-            }
+
             $curso->grupos = collect([]);
             if ($curso->llevable) {
                 $curso->grupos = $this->convierteConsultaAObjeto(DB::connection('sqlsrv')->select('EXEC sga.kw_alumno_matricula_create_obtener_grupos ?,?',
@@ -376,6 +371,14 @@ class MatriculaController extends Controller
                 }
             }
             $curso->motivos = explode('\n', $curso->motivos);
+
+            if (in_array(user()->getId(), ['181.2806.058','181.2806.043','181.2806.056','181.2806.070','181.2806.068','181.2806.053','181.2806.031','181.2806.069','181.2806.042',
+                '181.2806.008','181.2806.028','171.2806.038','171.2806.042','181.2806.067','181.2806.048','181.2904.029','181.2904.019','181.2904.002','181.2904.010'])) {
+                if($curso->curso->codigo != 'CB-M01'){
+                    $curso->llevable = false;
+                }
+            }
+
             return $curso;
         });
         return [$ciclo_maximo, $cursos];
