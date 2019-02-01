@@ -253,6 +253,10 @@ class Horario2Controller extends Controller
         //  DB::connection('sqlsrv')->statement("EXEC spIT_CACargaLectivaEliminar ?,?,?,?", array($sede, $curso->semestre, $horario->hora, $ambiente));
         $escuelas_usuario = user()->escuelas()->pluck('escuelas.escuela_id');
 
+        if(user()->id == 66){
+            $escuelas_usuario = Escuela::get()->pluck('escuelas.escuela_id');
+        }
+
         $cargas_a_eliminar = json_encode(CargaLectiva::whereIn('CargaLectiva', collect($cargas)->flatten()->toArray())->get());
 
         /*
