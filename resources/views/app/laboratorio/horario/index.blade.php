@@ -166,7 +166,7 @@
 
                 var escuelas = $("#escuelas");
                 this.escuelas = JSON.parse(escuelas.val());
-                this.escuela = this.escuelas[0].codigo;
+                this.escuela = this.escuelas[0].id;
                 escuelas.remove();
 
             }
