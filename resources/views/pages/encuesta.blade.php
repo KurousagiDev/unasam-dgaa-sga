@@ -39,7 +39,7 @@
                 </div>
                 <div class="row">
                     <div class="col-md-8 col-md-offset-2">
-                        <p>Yo, {{user()->NombreCompleto}}, docente del departamento académico
+                        <p>Yo, {{utf8_encode(user()->NombreCompleto)}}, docente del departamento académico
                             de {{user()->departamento->nombre}} de la UNASAM, me compromero a cumplir las funciones
                             estipuladas en la Directiva N° 001-2019-UNASAM-VRAC-OGE "Normas Operativas para la
                             Implementación y Desarrollo del ciclo de Recuperación 2019-0 de la UNASAM", aprobada con
