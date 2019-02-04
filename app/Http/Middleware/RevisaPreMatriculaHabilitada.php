@@ -19,10 +19,10 @@ class RevisaPreMatriculaHabilitada
             return abort(403);
         }
         if (!user()->administrador()) {
-            if (config('settings.matricula') == 0) {
-                abort(403, 'Periodo de matrícula finalizado');
-            }
             if (guard() == 'alumno') {
+                if (config('settings.matricula') == 0) {
+                    abort(403, 'Periodo de matrícula finalizado');
+                }
                 if (in_array(user()->getId(), ['181.2806.058', '181.2806.043', '181.2806.056', '181.2806.070', '181.2806.068', '181.2806.053', '181.2806.031', '181.2806.069', '181.2806.042',
                     '181.2806.008', '181.2806.028', '171.2806.038', '171.2806.042', '181.2806.067', '181.2806.048', '181.2904.029', '181.2904.019', '181.2904.002', '181.2904.010'])) {
                     return $next($request);
@@ -31,6 +31,9 @@ class RevisaPreMatriculaHabilitada
                 if (!in_array(user()->Escuela, ['01', '03', '04', '05', '06', '07', '08', '25', '02', '35', '12', '14', '13', '15', '09', '16', '11', '10', '36'])) {
                     abort(403, 'El ciclo de nivelación no ha sido confirmado por su consejo de facultad');
                 }
+            }
+            if (config('settings.validacion_matricula') == 0) {
+                abort(403, 'Periodo de matrícula finalizado');
             }
         }
         return $next($request);
