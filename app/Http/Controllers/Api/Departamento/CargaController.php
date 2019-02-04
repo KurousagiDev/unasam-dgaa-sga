@@ -231,7 +231,11 @@ class CargaController extends Controller
             $docente = Trabajador::find($request->get('seccion')['TrabajadorTeoria']);
 
             $cursos_con_docente = $docente->cursoprogramado($curso->Semestre)->distinct()->count();
-            if ($cursos_con_docente >= 2) {
+            $cursos_maximos_docente = 2;
+            if(user()->administrador() || user()->id == 66){
+                $cursos_maximos_docente = 5;
+            }
+            if ($cursos_con_docente >= $cursos_maximos_docente) {
                 return response([
                     'mensaje' => 'No puede asignar más de 2 cursos a un docente'
                 ], 401);
@@ -364,7 +368,7 @@ class CargaController extends Controller
             }
             /*    Rendimiento::where('Curso', $curso->Curso)->where('Escuela', $curso->Escuela)->where('Curricula', $curso->Curricula)
                     ->where('Seccion', $curso->Seccion)->where('Semestre', $curso->Semestre)->where('Sede', '01')->delete();
-    */
+            */
             CargaLectiva::where('Curso', $curso->Curso)->where('Escuela', $curso->Escuela)->where('Curricula', $curso->Curricula)
                 ->where('Seccion', $curso->Seccion)->where('Semestre', $curso->Semestre)->delete();
 
