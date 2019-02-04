@@ -41,7 +41,9 @@ class RevisaPreMatriculaHabilitada
                  */
 
             }
-
+            if (!in_array(user()->Escuela, ['10','11'])) {
+                abort(403, 'La matricula ha terminado');
+            }
             if (config('settings.validacion_matricula') == 0) {
                 abort(403, 'Periodo de matrícula finalizado');
             }
