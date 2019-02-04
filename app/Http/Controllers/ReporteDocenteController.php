@@ -23,7 +23,7 @@ class ReporteDocenteController extends Controller
     {
 
         if(guard()=='docente'){
-            abort(403,'Los horarios están siendo asignados');
+          //  abort(403,'Los horarios están siendo asignados');
         }
         $cabecera = DB::connection('sqlsrv')->select("spIT_CAReporteHorarioDocenteZetCabecera ?,?", array($trabajador->Trabajador, $semestre->Semestre));
         $horarios = DB::connection('sqlsrv')->select("spIT_CAReporteHorarioDocenteZetNuevo ?,?", array($trabajador->Trabajador, $semestre->Semestre));
@@ -37,7 +37,7 @@ class ReporteDocenteController extends Controller
     public function carga(Trabajador $trabajador, Semestre $semestre)
     {
         if(guard()=='docente'){
-            abort(403,'La carga está siendo asignada');
+           // abort(403,'La carga está siendo asignada');
         }
         $carga = DB::connection('sqlsrv')->select('spIT_CAReporteCarga ?,?,?,?,?,?', array('01', $trabajador->DepartamentoAcademico, $semestre->Semestre, 'C', $trabajador->Trabajador, 'N'));
         return PDF::loadView('pages.trabajador.carga.show', compact('trabajador', 'carga', 'semestre'))->stream('Carga académica - ' . $semestre->Semestre . ' - ' . $trabajador->NombreCompleto . '.pdf');
