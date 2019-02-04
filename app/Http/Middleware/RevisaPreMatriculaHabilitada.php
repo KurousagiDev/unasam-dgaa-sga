@@ -24,9 +24,7 @@ class RevisaPreMatriculaHabilitada
                 if (in_array(user()->getId(), ['092.1604.368', '112.1604.433', '102.1604.441', '121.1803.572'])) {
                     return $next($request);
                 }
-                if (!in_array(user()->Escuela, ['01', '03'])) {
-                    abort(403, 'La matricula ha terminado');
-                }
+
                 if (config('settings.matricula') == 0) {
                     abort(403, 'Periodo de matrícula finalizado');
                 }
@@ -43,6 +41,7 @@ class RevisaPreMatriculaHabilitada
                  */
 
             }
+
             if (config('settings.validacion_matricula') == 0) {
                 abort(403, 'Periodo de matrícula finalizado');
             }
