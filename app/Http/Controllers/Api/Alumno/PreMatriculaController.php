@@ -343,7 +343,7 @@ class PreMatriculaController extends Controller
                 }
             }
 
-            if (!in_array($alumno->getId(), ['092.1604.368', '112.1604.433', '102.1604.441'])) {
+            if (!in_array($alumno->getId(), ['092.1604.368', '112.1604.433', '102.1604.441','121.1803.572'])) {
                 $curso->grupos = collect([]);
                 if ($curso->llevable) {
                     $curso->grupos = $this->convierteConsultaAObjeto(DB::connection('sqlsrv')->select('EXEC sga.kw_alumno_matricula_create_obtener_grupos ?,?',
