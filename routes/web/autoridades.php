@@ -59,7 +59,6 @@ Route::group(['middleware' => ['web', 'permisos']], function () {
     Route::post('download/silabo', 'SilaboController@export')->name('silabo.export');
     Route::get('download/{semestre}/foto', 'FotoController@download')->name('alumno.foto.export');
 
-
 });
 Route::get('actividad_semestral/departamento', 'ActividadSemestralController@indexDepartamento')->name('actividad_semestral.index');
 Route::get('actividad_semestral/departamento/{departamento}', 'ActividadSemestralController@showDepartamento');

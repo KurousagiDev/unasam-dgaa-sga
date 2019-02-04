@@ -71,12 +71,17 @@
     <ul class="collapse">
         {{--Carga--}}
         @include('layout.sidebar._sidebar_item', ['id' => 'departamento_carga_index', 'url' => route('departamento.carga.index', user()->departamentos()->first()),
-        'text' => 'Carga y horarios docentes', 'is_title' => false])
+        'text' => 'Carga y horarios docentes', 'is_title' => true])
         @include('layout.sidebar._sidebar_item', ['id' => 'departamento_procesos_cumplimiento_index',
         'url' => route('departamento.cumplimiento.index', user()->departamentos()->first()),
         'icon' => 'ti-check-box', 'text' => 'Cumplimiento SGA', 'is_title' => true])
     </ul>
 </li>
+
+<li class="list-divider"></li>
+<li class="list-header">Supervisiones</li>
+@include('layout.sidebar._sidebar_item', ['id' => 'supervision_asistencia_index', 'url' => route('supervision.asistencia.index'),
+    'text' => 'Supervisión docente', 'is_title' => true, 'icon' => 'pli-folder-with-document'])
 
 <li class="list-divider"></li>
 <li class="list-header">Otros</li>

@@ -46,3 +46,9 @@ Route::get('sva/uso/{semestre}','Web\Escuela\SvaController@index')->name('escuel
  */
 Route::get('horario/cruces/{semestre}/{tipo}','Web\Escuela\CrucesHorarioController@index')->name('escuela.horario.cruces.index');
 
+
+
+Route::group(['middleware' => ['permisos'],  'prefix' => 'supervision'], function () {
+    Route::resource('asistencia','Web\Supervision\AsistenciaController');
+});
+

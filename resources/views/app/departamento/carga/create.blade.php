@@ -1,7 +1,7 @@
 @extends('layout.principal')
 @section('title')
     <h1 class="page-header text-overflow">Asignar Carga Docente</h1>
-    <p1 class="text-light">{{$departamento->nombre}}</p1>
+    <p class="text-light">{{$departamento->nombre}}</p>
 @endsection
 @section('content')
     <div class="row" id="app">
