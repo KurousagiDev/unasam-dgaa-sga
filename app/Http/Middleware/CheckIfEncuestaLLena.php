@@ -28,7 +28,7 @@ class CheckIfEncuestaLlena
     {
         //dd('docente');
         if (guard() == 'docente') {
-            if (Lectura::where('usuario_id', user()->getId())->where('anuncio_id', 3)->get()->isEmpty()) {
+            if (Lectura::where('usuario_id', user()->getId())->where('anuncio_id', 4)->get()->isEmpty()) {
                 return redirect(route('encuesta.index'));
             }
         }

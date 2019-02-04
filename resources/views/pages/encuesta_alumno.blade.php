@@ -20,6 +20,10 @@
                                 <small> Oficina General de Estudios</small>
                             </h5>
                         </div>
+                        <div class="col-md-4 text-center">
+                            <img src="{{ asset('/images/logo_frase_md.png')}}"
+                                 width="200px" height="50px" alt="Unasam">
+                        </div>
                     </div>
                     <hr>
                     <div class="row">
