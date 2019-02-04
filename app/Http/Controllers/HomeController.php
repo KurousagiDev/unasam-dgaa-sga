@@ -47,17 +47,20 @@ class HomeController extends Controller
                 }
             }
             if (Lectura::where('usuario_id', user()->getId())->where('anuncio_id', 3)->get()->isEmpty()) {
-           //     return redirect(route('encuesta.index'));
+                //     return redirect(route('encuesta.index'));
             }
             return redirect(route('alumno.show', user()->getId()));
         }
 
         if (guard() == 'docente') {
-            if (Lectura::where('usuario_id', user()->getId())->where('anuncio_id', 4)->get()->isEmpty()) {
-                return redirect(route('encuesta.index'));
-            } else {
-                return redirect(route('trabajador.show', user()));
+            if (user()->cursoprogramado(config('settings.semestre'))->count() > 0) {
+                if (Lectura::where('usuario_id', user()->getId())->where('anuncio_id', 4)->get()->isEmpty()) {
+                    return redirect(route('encuesta.index'));
+                } else {
+                    return redirect(route('trabajador.show', user()));
+                }
             }
+            return redirect(route('trabajador.show', user()));
         }
 
         if (guard() == 'admin') {
