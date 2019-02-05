@@ -102,7 +102,7 @@
 @include('layout.sidebar._sidebar_item', ['id' => 'docente_asistencia', 'url' => route('asistencia.trabajador.show', user()->Trabajador),
 'icon' => 'ti-check-box', 'text' => 'Registro de asistencia de estudiantes', 'is_title' => true])
 
-@include('layout.sidebar._sidebar_item', ['id' => 'docente_asistencia2', 'url' => route('asistencia.trabajador.reporte.index', [user()->Trabajador, 'semestre' => '2018-2']),
+@include('layout.sidebar._sidebar_item', ['id' => 'docente_asistencia2', 'url' => route('asistencia.trabajador.reporte.index', [user()->Trabajador, 'semestre' => '2019-0']),
 'icon' => 'ti-check-box', 'text' => 'Reportes de asistencia', 'is_title' => true])
 
 @include('layout.sidebar._sidebar_item', ['id' => 'docente_asistencia3', 'url' => route('asistencia.trabajador.reporte.regularizar', user()->Trabajador),
