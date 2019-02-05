@@ -48,6 +48,7 @@
                             </div>
                         </div>
                         <br>
+                        @if(user()->administrador())
                         <div class="text-center pad-to">
                             <div class="row">
                                 <div class="btn-group">
@@ -60,9 +61,8 @@
                                     @endif
                                 </div>
                             </div>
-
                         </div>
-
+                        @endif
                         {{--
                         <div class="text-center pad-to">
                             <div class="row">
