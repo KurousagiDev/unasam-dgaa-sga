@@ -26,7 +26,7 @@ class PreMatriculaController extends Controller
 
     public function __construct()
     {
-        $this->middleware('prematricula', ['only' => ['create','store', 'destroy','update']]);
+        $this->middleware('prematricula', ['only' => ['store', 'destroy','update']]);
     }
 
     /**
