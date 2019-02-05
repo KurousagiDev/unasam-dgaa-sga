@@ -176,7 +176,7 @@ class S03Controller extends Controller
 
         foreach ($alumnos as $rendimiento){
             $rendimiento->sesiones=collect(DB::connection('sqlsrv')->select("exec asistencia.ck_num_sesiones ?", [$rendimiento->Rendimiento]));
-            $rendimiento->inasistencias=collect(DB::connection('sqlsrv')->select("exec asistencia.ck_inasistencia_por_estudiante_por_clase ?", [$rendimiento->Alumno]));
+            $rendimiento->inasistencias=collect(DB::connection('sqlsrv')->select("exec asistencia.ck_inasistencia_por_estudiante_por_clase ?,?", [$rendimiento->Alumno,$semestre]));
             $rendimiento->clasesdictadas= $rendimiento->inasistencias->whereLoose('Rendimiento',$rendimiento->Rendimiento)->whereInLoose('estado',['P','A'])->count();
 
             /*$rendimiento->clase_id=Clases::lists('id')->where('numero_semana',$num_semana)->where('sesion_id',$rendimiento->sesiones->id)->all();
