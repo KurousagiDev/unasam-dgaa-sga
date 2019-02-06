@@ -176,7 +176,7 @@
             </div>
         </div>
         <div class="row">
-            <div class="col-md-6 text-center">
+            <div class="col-xs-4 text-center">
                 <table class="table table-bordered">
                     <thead>
                     <tr>
@@ -185,7 +185,7 @@
                     </tr>
                     </thead>
                     <tbody>
-                    @foreach($alumnos->groupBy('veces') as $index=>$alumno)
+                    @foreach($alumnos->sortBy('veces')->groupBy('veces') as $index=>$alumno)
                         <tr>
                             <td>{{$index}}</td>
                             <td>{{$alumnos->whereLoose('veces', $index)->count()}}</td>
@@ -195,6 +195,35 @@
                 </table>
             </div>
         </div>
+        <div class="row">
+            <div class="col-md-12">
+                <h5>Cursos hijo</h5>
+            </div>
+        </div>
+        @foreach($hijos->chunk(3) as $grupo)
+            <div class="row">
+                @foreach($grupo as $hijo)
+                <div class="col-xs-4 text-center">
+                    <table class="table table-bordered">
+                        <thead>
+                        <tr>
+                            <th>Vez</th>
+                            <th>Alumnos</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        @foreach($hijo->alumnos->sortBy('veces')->groupBy('veces') as $index=>$a)
+                            <tr>
+                                <td>{{$index}}</td>
+                                <td>{{$a->count()}}</td>
+                            </tr>
+                        @endforeach
+                        </tbody>
+                    </table>
+                </div>
+                @endforeach
+            </div>
+        @endforeach
     </div>
 @endsection
 @section('css')
