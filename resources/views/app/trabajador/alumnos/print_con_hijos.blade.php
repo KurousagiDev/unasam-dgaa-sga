@@ -128,7 +128,7 @@
             </div>
             <div class="row">
                 <div class="col-xs-4">
-                    <h4>Seccion: {{$hijo->curso->seccion}}</h4>
+                    <h4>Seccion: {{$hijo->hijo->seccion}}</h4>
                 </div>
             </div>
             <hr>

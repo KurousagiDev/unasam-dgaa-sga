@@ -99,12 +99,13 @@ class AlumnosController extends Controller
                 $hijos = $this->convierteConsultaAObjeto($hijos);
                 foreach ($hijos as $hijo) {
                     $hijo->alumnos = Rendimiento::select('Rendimiento.Alumno', 'Alumno.NombreCompleto', 'Rendimiento.Vez')
-                        ->conAlumnos($curso_programado)->get();
-                    $hijo->alumnos->map(function ($alumno) use ($request, $curso_programado) {
-                        $alumno->veces = Rendimiento::where('Alumno', $alumno->Alumno)->where('Escuela', $curso_programado->Escuela)
-                            ->where('Curso', $curso_programado->Curso)->where('Semestre', '>=', '2015-1')
+                        ->conAlumnos($hijo->hijo->curso_programado_id)->get();
+
+                    $hijo->alumnos->map(function ($alumno) use ($request, $hijo) {
+                        $alumno->veces = Rendimiento::where('Alumno', $alumno->Alumno)->where('Escuela', $hijo->hijo->escuela->id)
+                            ->where('Curso', $hijo->hijo->codigo)->where('Semestre', '>=', '2015-1')
                             ->where('Semestre', '!=', '2017-0')->where('Semestre', '!=', '2018-0')->where('Semestre', '!=', '2019-0')->where('Promedio', '<', '11')
-                            ->where('Semestre', '<', $curso_programado->Semestre)->count();
+                            ->where('Semestre', '<', $hijo->curso->semestre)->count();
                         return $alumno;
                     });
                 }
