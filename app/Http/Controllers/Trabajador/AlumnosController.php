@@ -93,10 +93,12 @@ class AlumnosController extends Controller
 
         $escuela = Escuela::findOrFail($curso_programado->Escuela);
 
-        if ($tipo == 'T' && $curso_programado->tipo = 'P') {
-            $hijos = DB::connection('sqlsrv')->select('EXEC kw_integracion_obtener_hijos ?', [$curso_programado->CursoProgramado]);
-            $hijos = $this->convierteConsultaAObjeto($hijos);
-            dd($hijos);
+        if (user()->administrador()) {
+            if ($tipo == 'T' && $curso_programado->tipo = 'P') {
+                $hijos = DB::connection('sqlsrv')->select('EXEC kw_integracion_obtener_hijos ?', [$curso_programado->CursoProgramado]);
+                $hijos = $this->convierteConsultaAObjeto($hijos);
+                dd($hijos);
+            }
         }
 
         if ($request->has('pdf')) {
