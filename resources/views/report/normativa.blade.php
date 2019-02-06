@@ -8,13 +8,13 @@
                     <div class="row">
                         <div class="col-md-6">
                             <h4 class="text-thin">Cronograma {{$semestre}}</h4>
-                            <a href="/res/cronogramas/{{$semestre}}-adecuado-2.pdf" target="_blank"
+                            <a href="/res/cronogramas/{{$semestre}}.pdf" target="_blank"
                                class="btn btn-bordered-primary btn-hover-primary bord-no btn-labeled">
                                 VER CRONOGRAMA ADECUADO</a>
                         </div>
                         <div class="col-md-6">
                             <h4 class="text-thin">Directiva {{$semestre}}</h4>
-                            <a href="http://sisres.unasam.edu.pe/Resoluciones/RCUR/RCUR-395-2018-UNASAM.pdf"
+                            <a href="/res/cronogramas/{{$semestre}}.pdf"
                                target="_blank"
                                class="btn btn-bordered-primary btn-hover-primary bord-no btn-labeled">
                                 VER DIRECTIVA</a>
