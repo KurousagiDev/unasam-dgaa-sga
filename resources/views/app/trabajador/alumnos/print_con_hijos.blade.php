@@ -146,13 +146,13 @@
                         </tr>
                         </thead>
                         <tbody>
-                        @foreach($hijo->alumnos as $key=>$alumno)
+                        @foreach($hijo->alumnos as $key=>$a)
                             <tr style="page-break-inside: avoid">
                                 <td>{{$key+1}}</td>
-                                <td>{{$alumno->Alumno}}</td>
-                                <td>{{utf8_encode($alumno->NombreCompleto)}}</td>
-                                <td>{{$alumno->veces}}
-                                    @if(user()->administrador() && $alumno->veces == 0)
+                                <td>{{$a->Alumno}}</td>
+                                <td>{{utf8_encode($a->NombreCompleto)}}</td>
+                                <td>{{$a->veces}}
+                                    @if(user()->administrador() && $a->veces == 0)
                                         <i class="fa fa-check text-success"></i>
                                     @endif
                                 </td>
