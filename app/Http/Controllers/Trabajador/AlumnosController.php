@@ -90,7 +90,8 @@ class AlumnosController extends Controller
         $escuela = Escuela::findOrFail($curso_programado->Escuela);
 
         if ($request->has('pdf')) {
-            return PDF::loadView('app.trabajador.alumnos.print', compact('trabajador', 'alumnos', 'tipo', 'curso_programado', 'escuela'))->stream();
+            return PDF::loadView('app.trabajador.alumnos.print', compact('trabajador', 'alumnos', 'tipo', 'curso_programado', 'escuela'))
+                ->stream($curso_programado->datoscurso->Nombre . ' - ' . $curso_programado->Seccion . ' - ' . $curso_programado->Semestre . '.pdf');
         }
         return view('app.trabajador.alumnos.show', compact('trabajador', 'alumnos', 'tipo', 'curso_programado', 'escuela'));
     }
