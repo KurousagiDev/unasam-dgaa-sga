@@ -164,6 +164,38 @@
             </div>
         </div>
     @endforeach
+    <div class="container break-before">
+        <div class="row">
+            <div class="col-md-12">
+                <h4>Resumen</h4>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-12">
+                <h5>Curso padre</h5>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-6 text-center">
+                <table class="table table-bordered">
+                    <thead>
+                    <tr>
+                        <th>Vez</th>
+                        <th>Alumnos</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    @foreach($alumnos->groupBy('veces') as $index=>$alumno)
+                        <tr>
+                            <td>{{$index}}</td>
+                            <td>{{$alumnos->whereLoose('veces', $index)->count()}}</td>
+                        </tr>
+                    @endforeach
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
 @endsection
 @section('css')
     <style>
