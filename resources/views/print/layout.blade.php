@@ -6,9 +6,12 @@
 
     <title>@yield('title','Impresión')</title>
     {{--<link href="{{public_path() . '/css/main.css'}}" rel="stylesheet">--}}
+    <link rel="stylesheet" href="{{public_path()}}/css/font/css/font-awesome.min.css">
+
     <style>
         <?php include(public_path() . '/css/main.css');?>
         <?php include(public_path() . '/css/bootstrap.css');?>
+
         thead {display: table-header-group}
         tfoot {display: table-row-group}
         td, th, tr {
