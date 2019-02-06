@@ -342,18 +342,14 @@ class PreMatriculaController extends Controller
                     ]);
                 }
             }
-
-            if (!in_array($alumno->getId(), ['092.1604.368', '112.1604.433', '102.1604.441','121.1803.572'])) {
-                $curso->grupos = collect([]);
-                if ($curso->llevable) {
-                    $curso->grupos = $this->convierteConsultaAObjeto(DB::connection('sqlsrv')->select('EXEC sga.kw_alumno_matricula_create_obtener_grupos ?,?',
-                        [$curso->curso->id, $semestre]));
-                    if ($curso->grupos->count() == 0) {
-                        $curso->llevable = false;
-                        $curso->motivos = $curso->motivos . '\n No se aperturó este semestre.';
-                    }
+            $curso->grupos = collect([]);
+            if ($curso->llevable) {
+                $curso->grupos = $this->convierteConsultaAObjeto(DB::connection('sqlsrv')->select('EXEC sga.kw_alumno_matricula_create_obtener_grupos ?,?',
+                    [$curso->curso->id, $semestre]));
+                if ($curso->grupos->count() == 0) {
+                    $curso->llevable = false;
+                    $curso->motivos = $curso->motivos . '\n No se aperturó este semestre.';
                 }
-
             }
 
             if (in_array(user()->getId(), ['181.2806.058', '181.2806.043', '181.2806.056', '181.2806.070', '181.2806.068', '181.2806.053', '181.2806.031', '181.2806.069', '181.2806.042',
