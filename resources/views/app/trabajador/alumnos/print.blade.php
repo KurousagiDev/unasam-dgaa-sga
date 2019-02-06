@@ -74,7 +74,9 @@
                             <td>{{$alumno->Alumno}}</td>
                             <td>{{utf8_encode($alumno->NombreCompleto)}}</td>
                             <td>{{$alumno->veces}}
-                                    <i class="fa fa-check text-success"></i>
+                                @if(user()->administrador())
+                                    <i class="fa fa-user"></i>
+                                @endif
                             </td>
                         </tr>
                     @endforeach
