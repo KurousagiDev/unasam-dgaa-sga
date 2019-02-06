@@ -97,7 +97,19 @@ class AlumnosController extends Controller
             if ($tipo == 'T' && $curso_programado->tipo = 'P') {
                 $hijos = DB::connection('sqlsrv')->select('EXEC sga.kw_integracion_obtener_hijos ?', [$curso_programado->CursoProgramado]);
                 $hijos = $this->convierteConsultaAObjeto($hijos);
-                dd($hijos);
+                foreach ($hijos as $hijo) {
+                    $hijo->alumnos = Rendimiento::select('Rendimiento.Alumno', 'Alumno.NombreCompleto', 'Rendimiento.Vez')
+                        ->conAlumnos($curso_programado)->get();
+                    $hijo->alumnos->map(function ($alumno) use ($request, $curso_programado) {
+                        $alumno->veces = Rendimiento::where('Alumno', $alumno->Alumno)->where('Escuela', $curso_programado->Escuela)
+                            ->where('Curso', $curso_programado->Curso)->where('Semestre', '>=', '2015-1')
+                            ->where('Semestre', '!=', '2017-0')->where('Semestre', '!=', '2018-0')->where('Semestre', '!=', '2019-0')->where('Promedio', '<', '11')
+                            ->where('Semestre', '<', $curso_programado->Semestre)->count();
+                        return $alumno;
+                    });
+                }
+                return PDF::loadView('app.trabajador.alumnos.print_con_hijos', compact('trabajador', 'alumnos', 'tipo', 'curso_programado', 'escuela', 'hijos'))
+                    ->stream($curso_programado->datoscurso->Nombre . ' - ' . $curso_programado->Seccion . ' - ' . $curso_programado->Semestre . ' - con integraciones.pdf');
             }
         }
 
