@@ -86,7 +86,7 @@
         </div>
     </div>
     @foreach($hijos as $hijo)
-        <div class="container">
+        <div class="container break-before">
             <div class="row">
                 <div class="col-xs-12">
                     <img src="{{ public_path() .'/images/logo_frase_md.png'}}"
@@ -169,6 +169,10 @@
     <style>
         td, th, tr, table {
             border-color: #7f7f7f !important;
+        }
+
+        .break-before {
+            page-break-before: always;
         }
     </style>
 @endsection
