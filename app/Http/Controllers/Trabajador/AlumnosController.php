@@ -8,6 +8,7 @@ use App\Escuela;
 use App\Rendimiento;
 use App\Semestre;
 use App\Trabajador;
+use App\Traits\AsignaVariables;
 use DB;
 use PDF;
 use App\Http\Requests\TrabajadorRequest as Request;
@@ -17,6 +18,9 @@ use App\Http\Controllers\Controller;
 
 class AlumnosController extends Controller
 {
+
+    use AsignaVariables;
+
     /**
      * Display a listing of the resource.
      *
@@ -81,13 +85,19 @@ class AlumnosController extends Controller
 
         $alumnos->map(function ($alumno) use ($request, $curso_programado) {
             $alumno->veces = Rendimiento::where('Alumno', $alumno->Alumno)->where('Escuela', $curso_programado->Escuela)
-                    ->where('Curso', $curso_programado->Curso)->where('Semestre', '>=', '2015-1')
-                    ->where('Semestre', '!=', '2017-0')->where('Semestre', '!=', '2018-0')->where('Semestre', '!=', '2019-0')->where('Promedio', '<', '11')
-                    ->where('Semestre', '<', $curso_programado->Semestre)->count();
+                ->where('Curso', $curso_programado->Curso)->where('Semestre', '>=', '2015-1')
+                ->where('Semestre', '!=', '2017-0')->where('Semestre', '!=', '2018-0')->where('Semestre', '!=', '2019-0')->where('Promedio', '<', '11')
+                ->where('Semestre', '<', $curso_programado->Semestre)->count();
             return $alumno;
         });
 
         $escuela = Escuela::findOrFail($curso_programado->Escuela);
+
+        if ($tipo == 'T' && $curso_programado->tipo = 'P') {
+            $hijos = DB::connection('sqlsrv')->select('EXEC kw_integracion_obtener_hijos ?', [$curso_programado->CursoProgramado]);
+            $hijos = $this->convierteConsultaAObjeto($hijos);
+            dd($hijos);
+        }
 
         if ($request->has('pdf')) {
             return PDF::loadView('app.trabajador.alumnos.print', compact('trabajador', 'alumnos', 'tipo', 'curso_programado', 'escuela'))
