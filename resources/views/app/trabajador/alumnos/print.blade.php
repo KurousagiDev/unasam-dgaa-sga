@@ -38,7 +38,8 @@
         </div>
         <div class="row">
             <div class="col-xs-8">
-                <h4>Docente: <small>{{$trabajador->NombreCompleto}}</small>
+                <h4>Docente:
+                    <small>{{$trabajador->NombreCompleto}}</small>
                 </h4>
             </div>
         </div>
@@ -72,7 +73,11 @@
                             <td>{{$key+1}}</td>
                             <td>{{$alumno->Alumno}}</td>
                             <td>{{utf8_encode($alumno->NombreCompleto)}}</td>
-                            <td>{{$alumno->veces}}</td>
+                            <td>{{$alumno->veces}}
+                                @if($alumno->veces == 0)
+                                    <i class="fa fa-check text-success"></i>
+                                @endif
+                            </td>
                         </tr>
                     @endforeach
                     </tbody>
