@@ -95,7 +95,7 @@ class AlumnosController extends Controller
 
         if (user()->administrador()) {
             if ($tipo == 'T' && $curso_programado->tipo = 'P') {
-                $hijos = DB::connection('sqlsrv')->select('EXEC kw_integracion_obtener_hijos ?', [$curso_programado->CursoProgramado]);
+                $hijos = DB::connection('sqlsrv')->select('EXEC sga.kw_integracion_obtener_hijos ?', [$curso_programado->CursoProgramado]);
                 $hijos = $this->convierteConsultaAObjeto($hijos);
                 dd($hijos);
             }
