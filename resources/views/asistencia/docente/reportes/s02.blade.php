@@ -106,7 +106,7 @@
                                     </td>
                                     @foreach($semanas as $clase)
                                         <td class="text-center">
-                                            @if($clase->inasistencias->count()>0 || $clase->validado || !!$clase->tema)
+                                            @if($clase->inasistencias->count()>0 || $clase->validado || $clase->estado=='COMPLETADO')
                                                 <a href="{{route('asistencia.curso.s02.show', [$curso_programado, $clase->id])}}"
                                                    class="btn btn-primary btn-xs" target="_blank">
                                                     <i class="psi-address-book-2"></i> Ver reporte
