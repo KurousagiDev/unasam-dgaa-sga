@@ -101,7 +101,7 @@
             </div>
         </a>
         {{--Regularizar Asistencia--}}
-        @if(user()->administrador())
+
         <a href="{{route('asistencia.trabajador.reporte.regularizar', $trabajador->Trabajador)}}"
            class="list-group-item" target="_blank">
             <div class="media-left pos-rel">
@@ -114,7 +114,7 @@
                 <small class="text-muted">Ingresar asistencias de sesiones pasadas</small>
             </div>
         </a>
-        @endif
+
         {{--Reporte de asistencia del docente--}}
         <a href="{{route('asistencia.trabajador.reporte.asistenciadocente', $trabajador->Trabajador)}}"
            class="list-group-item" target="_blank">
