@@ -56,8 +56,8 @@ Route::group(['middleware' => ['auth:admin']], function () {
      * Supervisiones
      */
 
-    Route::group(['prefix' => 'supervision', 'middleware' => ['director_escuela']], function () {
-        Route::resource('escuela.s04', 'Api\Supervision\S04Controller');
+    Route::group(['prefix' => 'supervision', 'middleware' => ['auth:admin']], function () {
+        Route::resource('departamento.s04', 'Api\Supervision\S04Controller');
     });
 });
 

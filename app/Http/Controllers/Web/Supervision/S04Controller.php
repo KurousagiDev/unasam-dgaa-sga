@@ -4,9 +4,12 @@ namespace App\Http\Controllers\Web\Supervision;
 
 use App\DepartamentoAcademico;
 use App\Escuela;
+use App\Models\Asistencia\Clases;
+use App\Models\Supervision\S04;
 use App\Trabajador;
 use App\Traits\AsignaVariables;
 use App\Http\Requests\DepartamentoRequest as Request;
+use Carbon\Carbon;
 use PDF;
 use DB;
 
@@ -40,16 +43,19 @@ class S04Controller extends Controller
      *
      * @return \Illuminate\Http\Response
      */
-    public function create(Escuela $escuela, Request $request)
+    public function create($departamento, Request $request)
     {
         $semestre = $this->inicializarSemestre($request);
-        $docentes_teoria = $escuela->cursos_programados()->select('TrabajadorTeoria')->where('semestre', $semestre)->distinct('TrabajadorTeoria')->pluck('TrabajadorTeoria');
-        $docentes_practica = $escuela->cursos_programados_grupo()->select('Trabajador')->where('semestre', $semestre)->distinct('Trabajador')->pluck('Trabajador');
-        $docentes = $docentes_teoria->merge($docentes_practica)->unique();
-
-        $docentes = Trabajador::select('NombreCompleto as nombres', 'Trabajador as id')->whereIn('Trabajador', $docentes->all())->get();
-
-        return view('supervisiones.s04.create', compact('docentes','escuela'));
+        $cursos = DB::connection('sqlsrv')->select("exec supervisiones.kw_encuentra_clases_ahora ?,?", [$semestre, $departamento]);
+        $cursos = collect($cursos);
+        $cursos = $this->convierteConsultaAObjeto($cursos);
+        $cursos->map(function ($curso) {
+            $curso->fecha_inicio = Carbon::parse($curso->fecha_inicio)->format('h:i A');
+            $curso->fecha_fin = Carbon::parse($curso->fecha_fin)->format('h:i A');
+            $curso->supervisado = false;
+            return $curso;
+        });
+        return view('supervisiones.s04.create', compact('cursos', 'semestre', 'departamento'));
     }
 
     /**
@@ -60,6 +66,19 @@ class S04Controller extends Controller
      */
     public function store(Request $request)
     {
+        $datos = $request->get('supervision');
+        $datos['fecha'] = $datos['fecha'] . ' ' . $datos['hora'];
+
+        $clase = Clases::findOrFail($request->get('clase_id'));
+        $datos['semestre'] = $clase->sesion->semestre;
+        $datos['ambiente_id'] = $clase->ambiente;
+        $datos['departamento_id'] = $clase->sesion->curso_programado->datoscurso->DepartamentoAcademico;
+        $datos['supervisor_type'] = get_class(user());
+        $datos['supervisor_id'] = user()->getId();
+        $datos['trabajador_id'] = $clase->sesion->trabajador_id;
+        array_forget($datos, 'hora');
+        $datos['clase_id'] = $clase->id;
+        S04::create($datos);
 
     }
 
@@ -81,8 +100,19 @@ class S04Controller extends Controller
      * @param  int $id
      * @return \Illuminate\Http\Response
      */
-    public function edit()
+    public function edit($departamento, $clase, Request $request)
     {
+        $sede = $this->inicializarSede($request);
+        $departamento = DepartamentoAcademico::findOrFail($departamento);
+        $clase = Clases::findOrFail($clase);
+        $curso = $clase->sesion->curso_programado->datoscurso;
+        $semestre = $this->inicializarSemestre($request);
+        $docente = $clase->sesion->curso_programado->trabajador;
+
+        // dd($docentes);
+        //  $docentes = Trabajador::select('NombreCompleto as nombres', 'Trabajador as id')->whereIn('Trabajador', $docentes->all())->get();
+
+        return view('supervisiones.s04.edit', compact('docente', 'departamento', 'curso', 'clase'));
 
     }
 

@@ -28,6 +28,8 @@
     <li class="list-header">Departamento</li>
     @include('layout.sidebar._sidebar_item', ['id' => 'departamento_carga_index', 'url' => route('departamento.carga.create', user()->departamentos()->first()),
     'icon' => 'ti-ruler-pencil', 'text' => 'Programación de carga', 'is_title' => true])
+    @include('layout.sidebar._sidebar_item', ['id' => 'departamento_s04_index', 'url' => route('supervision.departamento.s04.create', user()->departamentos()->first()),
+   'icon' => 'ti-ruler-pencil', 'text' => 'Supervisión S04', 'is_title' => true])
 @endif
 @if(user()->laboratorios()->count()>0)
     <li class="list-divider"></li>

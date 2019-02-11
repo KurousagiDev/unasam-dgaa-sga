@@ -1,77 +1,72 @@
 @extends('layout.principal')
 {{--Titulo--}}
 @section('title')
-    <div class="row">
-        <div class="col-md-9">
-            <h1 class="page-header text-overflow">Formato de supervisión S04
-                <small>Formato de control de avance académico y asistencia a clases</small>
-                </h1>
-        </div>
-        <div class="col-md-3">
-            <br>
-            <a href="{{route('supervision.s04.create')}}" class="btn btn-success btn-labeled fa fa-plus pull-right">Registrar
-                supervisión</a>
-        </div>
-    </div>
+    <h1 class="page-header text-overflow">Formato de supervisión de docentes</h1>
+    <p class="text-light">Cumplimiento de asistencia a clases {{$semestre}}</p>
 @endsection
 {{--Contenido--}}
 @section('content')
-    <div class="row">
-        @foreach($supervisiones as $supervision)
-            <div class="col-md-3">
-                <div class="panel panel-info panel-colorful text-center">
-                    <div class="panel-body">
-                        <div class="row pad-top">
-                            <div class="col-xs-6">
-                                <i class="icon-3x icon-fw">N°0{{$supervision->numero}}</i>
+    @foreach($cursos->chunk(3) as $grupo)
+        <div class="row">
+            @foreach($grupo as $curso)
+                <div class="col-md-4 col-xs-12 col-sm-6">
+                    <div class="panel panel-bordered-primary">
+                        <div class="panel-heading">
+                            @if($curso->supervisado)
+                                <div class="panel-control">
+                                    <span class="label label-success"><i class="fa fa-check"></i> Supervisado</span>
+                                </div>
+                            @endif
+                            <h3 class="panel-title">{{$curso->escuela->nombre}}</h3>
+                        </div>
+                        <div class="panel-body" data-match-height="paneles">
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <h4>{{$curso->nombre}}<br>
+                                        <small>{{$curso->codigo}}</small>
+                                    </h4>
+                                </div>
                             </div>
-                            <div class="col-xs-6">
-                                <p>Semestre</p>
-
-                                <p class="text-2x">{{$supervision->semestre}}</p>
-
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <h5>{{$curso->docente->nombre_completo}}</h5>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-4 col-xs-4 text-center">
+                                    <div class="label label-info">
+                                        {{$curso->fecha_inicio}} - {{$curso->fecha_fin}}
+                                    </div>
+                                </div>
+                                <div class="col-md-4 col-xs-4 text-center">
+                                    <div class="label label-success">
+                                        {{--}} Sección: {{$curso->seccion}}, Grupo: {{$curso->grupo}}--}}
+                                        {{$curso->ambiente}}
+                                    </div>
+                                </div>
+                                <div class="col-md-4 col-xs-4 text-center">
+                                    <div class="label label-danger">
+                                        {{$curso->tipo_sesion=='T'?'Teoría':'Práctica'}}
+                                        {{--=='T'?'Teoría':'Práctica'--}}
+                                    </div>
+                                </div>
                             </div>
                         </div>
-                        <hr class="mar-ver">
-
-                        <h4 class="text-light mar-no pad-top">Formato S07</h4>
-
-                        <p>{{$supervision->asignaturas_supervisadas}} / {{$supervision->asignaturas_programadas}} <br>
-                            Asignaturas supervisadas</p>
-                        <hr class="mar-ver">
-                        <div class="row">
-                            <div class="col-xs-4">
-                                <a class="btn btn-hover-info" href="{{route('supervision.s07.show', $supervision)}}">
-                                    <i class="ti-agenda icon-2x" width="32" height="32"></i>
-
-                                    <p class="text-sm text-semibold mar-no">Ver</p>
-                                </a>
-
-                            </div>
-                            <div class="col-xs-4">
-                                <a class="btn btn-hover-info" href="{{route('supervision.s07.edit', $supervision)}}">
-                                    <i class="ti-pencil-alt icon-2x" width="32" height="32"></i>
-
-                                    <p class="text-sm mar-no">Modificar</p>
-                                </a>
-                            </div>
-                            <div class="col-xs-4">
-                                <form action="{{route('supervision.s07.destroy', $supervision)}}" method="POST">
-                                    {{csrf_field()}}
-                                    {{method_field('DELETE')}}
-                                    <button class="btn btn-hover-info">
-                                        <i class="ti-trash icon-2x" width="32" height="32"></i>
-
-                                        <p class="text-sm mar-no">Eliminar</p>
-                                    </button>
-                                </form>
+                        <div class="panel-footer">
+                            <div class="row">
+                                <div class="col-md-12 text-center">
+                                    <a href="{{route('supervision.departamento.s04.edit', [$departamento, $curso->id])}}"
+                                       class="btn btn-default btn-labeled">
+                                        <i class="btn-label pli-calendar-4"></i>Registrar supervisión</a>
+                                </div>
                             </div>
                         </div>
                     </div>
                 </div>
-            </div>
-        @endforeach
-    </div>
+            @endforeach
+        </div>
+    @endforeach
+
 @endsection
 {{--Custom Imports--}}
 @section('css')
@@ -83,5 +78,5 @@
     </style>
 @endsection
 @section('js')
-
+    <script src="{{asset('js/plugins/match-height.js')}}"></script>
 @endsection
