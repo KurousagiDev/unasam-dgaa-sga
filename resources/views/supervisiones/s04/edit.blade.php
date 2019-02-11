@@ -263,7 +263,8 @@
                         supervision: this.docente.supervision,
                         clase_id: '{{$clase->id}}'
                     }).then(function (response) {
-
+                        swal('Correcto','Guardado correctamente');
+                        window.location = $("#ruta_store");
                     });
                 }
             },
