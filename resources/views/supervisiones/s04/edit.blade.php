@@ -17,8 +17,8 @@
                 </div>
                 <div class="panel-body">
                     <div class="row">
-                        <input type="hidden" id="ruta_store"
-                               value="{{route('supervision.departamento.s04.store', $departamento)}}">
+                        <input type="hidden" id="ruta_store" value="{{route('supervision.departamento.s04.store', $departamento)}}">
+                        <input type="hidden" id="ruta_create" value="{{route('supervision.departamento.s04.create', $departamento->id)}}">
                         <div class="col-md-12">
                             <h3>Docente: <span class="text-normal">{{ $docente->NombreCompleto }}</span></h3>
                         </div>
@@ -264,7 +264,9 @@
                         clase_id: '{{$clase->id}}'
                     }).then(function (response) {
                         swal('Correcto','Guardado correctamente');
-                        window.location = $("#ruta_store");
+                       setTimeout(function(){
+                           window.location = $("#ruta_create");
+                       },1000);
                     });
                 }
             },
