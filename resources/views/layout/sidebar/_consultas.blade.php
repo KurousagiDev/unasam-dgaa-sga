@@ -82,6 +82,8 @@
 <li class="list-header">Supervisiones</li>
 @include('layout.sidebar._sidebar_item', ['id' => 'supervision_asistencia_index', 'url' => route('supervision.asistencia.index'),
     'text' => 'Supervisión docente', 'is_title' => true, 'icon' => 'pli-folder-with-document'])
+@include('layout.sidebar._sidebar_item', ['id' => 'departamento_s04_index', 'url' => route('supervision.departamento.s04.create', user()->departamentos()->first()),
+'icon' => 'ti-ruler-pencil', 'text' => 'Supervisión S04', 'is_title' => true])
 
 <li class="list-divider"></li>
 <li class="list-header">Otros</li>
