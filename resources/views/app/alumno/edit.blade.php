@@ -61,9 +61,9 @@
                             <div class="col-md-6">
                                 <label for="FechaNacimiento" class="control-label">Fecha de nacimiento: <span
                                             class="text-danger">*</span></label>
-                                <input type="text" class="form-control" id="FechaNacimiento" v-model="FechaNacimiento"
+                                <input type="date" class="form-control" id="FechaNacimiento" v-model="FechaNacimiento"
                                        placeholder="Fecha de nacimiento"
-                                       value="{{$alumno->FechaNacimiento}}">
+                                       value="{{\Carbon\Carbon::parse($alumno->FechaNacimiento)->toDateString()}}">
                             </div>
                             <div class="col-md-3">
                                 <label for="PaginaWeb" class="control-label">Pagina Web</label>
@@ -162,7 +162,7 @@
                         headers: {'X-CSRF-TOKEN': $('meta[name="_token"]').attr('content')}
                     });
                 });
-                $('#FechaNacimiento').datepicker();
+
                 $('#btn_guardar').niftyOverlay({
                     title: 'Guardando...',
                     desc: 'Por favor espere un momento.'
