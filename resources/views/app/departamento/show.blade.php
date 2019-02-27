@@ -225,7 +225,7 @@
                         </div>
                     </a>
                     <a target="_blank"
-                       href="{{route('departamento.sva.show',[$departamento])}}"
+                       href="{{route('departamento.sva.show',[$departamento,$semestre])}}"
                        class="list-group-item">
                         <div class="media-left pos-rel">
                             <div class="icon-wrap icon-wrap-sm icon-circle bg-info">

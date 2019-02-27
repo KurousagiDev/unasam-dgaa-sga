@@ -128,7 +128,6 @@
             padding: 0;
             margin: 0;
         }
-
         .text-center {
             vertical-align: middle !important;
         }
@@ -152,7 +151,6 @@
                     title: 'Cargando...',
                     desc: 'Por favor espere un momento.'
                 });
-
             },
             methods: {},
             computed: {

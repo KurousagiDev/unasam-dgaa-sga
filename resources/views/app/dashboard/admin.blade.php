@@ -202,7 +202,7 @@
                         </div>
                     </a>
                     <a target="_blank"
-                           href="{{route('departamento.sva.show',[user()->departamentos->first()->id])}}"
+                           href="{{route('departamento.sva.show',[user()->departamentos->first()->id,$semestre])}}"
                            class="list-group-item">
                         <div class="media-left pos-rel">
                             <div class="icon-wrap icon-wrap-sm icon-circle bg-info">
@@ -215,7 +215,7 @@
                         </div>
                     </a>
                     <a target="_blank"
-                       href="{{route('departamento.sva.index')}}"
+                       href="{{route('departamento.sva.index',[$semestre])}}"
                        class="list-group-item">
                         <div class="media-left pos-rel">
                             <div class="icon-wrap icon-wrap-sm icon-circle bg-dark">

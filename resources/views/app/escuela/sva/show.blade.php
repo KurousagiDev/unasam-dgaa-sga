@@ -201,7 +201,7 @@
             el: "#app",
             data: {
                 escuela: 0,
-                semestre:'2018-2'
+                semestre:'2019-0'
             },
             ready: function () {
                 $('#tab').DataTable();

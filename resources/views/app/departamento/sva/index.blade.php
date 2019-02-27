@@ -8,6 +8,48 @@
         <div class="col-md-3">
             <div class="row">
                 <div class="panel panel-bordered-primary">
+                    <div class="panel-heading">
+                        <h3 class="panel-title">Opciones</h3>
+                    </div>
+                    <div class="panel-body">
+                        <div class="row">
+                            <div class="col-md-12 form-group">
+                                <label for="semestre" class="control-badge">Semestre: </label>
+                                <select v-select="semestre" class="form-control" id="semestre"
+                                        name="semestre"
+                                        v-model="semestre" style="font-size: 12px">
+                                    <option value="0">Seleccione el semestre...</option>
+                                    @foreach($semestres as $semestre)
+                                        <option value="{{$semestre->Semestre}}">{{$semestre->Semestre}}</option>
+                                    @endforeach
+                                </select>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-4">
+                                <div class="form-group ">
+                                    <a :href="link" class="btn btn-primary btn-labeled fa fa-hand-pointer-o"
+                                       id="btn_seleccionar"
+                                       data-target="#panel_docentes, #panel_general"
+                                       data-toggle="panel-overlay">Seleccionar
+                                    </a>
+                                </div>
+                            </div>
+                            <div class="col-md-4 col-md-offset-4">
+                                <div class="form-group pull-right">
+                                    <a :href="link+'?pdf=1'" class="btn btn-info btn-labeled fa fa-print"
+                                       id="btn_seleccionar"
+                                       data-target="#panel_docentes, #panel_general"
+                                       data-toggle="panel-overlay">Imprimir
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="panel panel-bordered-primary">
                     <input type="hidden" id="resumen_estadistico" value="{{$resumen_estadistico}}">
                     <input type="hidden" id="titulos" value="{{$titulos}}">
                     <div class="panel panel-success ">
@@ -97,22 +139,22 @@
                                 </tr>
                                 </thead>
                                 <tbody>
-                                @foreach($sva as $k=>$svad)
+                                @foreach($departamentos->values() as $k=>$svad)
                                     <tr>
                                         <td class="text-center">{{$k+1}}</td>
                                       {{--<td>{{$svad->Facultad}}</td>--}}
-                                        <td><a class="btn-link" href="/departamento/{{$svad->DepartamentoAcademico}}/sva">{{$svad->Departamento}}</a></td>
-                                        <td class="text-center">{{$svad->num_docentes}}</td>
-                                        <td class="text-center">{{$svad->usan_sva}}</td>
-                                        <td class="text-center">{{$svad->no_usan_sva}}</td>
+                                        <td><a class="btn-link" href="/departamento/{{$svad->first()->DepartamentoAcademico}}/sva/{{config('settings.semestre')}}">{{$svad->first()->Departamento}}</a></td>
+                                        <td class="text-center">{{$svad->count()}}</td>
+                                        <td class="text-center">{{$svad->whereLoose('usa','Sí')->count()}}</td>
+                                        <td class="text-center">{{$svad->whereLoose('usa','No')->count()}}</td>
                                         <td class="no-bord-rgt text-center">
-                                            {{sprintf('%0.2f',$svad->usan_sva/$svad->num_docentes*100)}}
+                                            {{sprintf('%0.2f',$svad->whereLoose('usa','Sí')->count()/$svad->count()*100)}}
                                             %
                                             <div class="progress progress-sm">
-                                                <div style="width:{{$svad->usan_sva/$svad->num_docentes*100}}%"
-                                                     class="progress-bar {{$svad->usan_sva/$svad->num_docentes*100<=25?'progress-bar-danger':
-                                                ($svad->usan_sva/$svad->num_docentes*100<=50?'progress-bar-warning':'progress-bar-success') }}">
-                                                    {{sprintf('%0.2f',$svad->usan_sva/$svad->num_docentes*100)}}%
+                                                <div style="width:{{$svad->whereLoose('usa','Sí')->count()/$svad->count()*100}}%"
+                                                     class="progress-bar {{$svad->whereLoose('usa','Sí')->count()/$svad->count()*100<=25?'progress-bar-danger':
+                                                ($svad->whereLoose('usa','Sí')->count()/$svad->count()*100<=50?'progress-bar-warning':'progress-bar-success') }}">
+                                                    {{sprintf('%0.2f',$svad->whereLoose('usa','Sí')->count()/$svad->count()*100)}}%
                                                 </div>
                                             </div>
                                         </td>
@@ -163,7 +205,8 @@
         new Vue({
             el: "#app",
             data: {
-                departamento: 0
+                departamento: 0,
+                semestre:'{{config('settings.semestre')}}'
             },
             ready: function () {
                 $('#tab').DataTable();
@@ -176,7 +219,7 @@
             methods: {},
             computed: {
                 link: function () {
-                    return '/sva/uso'
+                    return '/sva/uso/departamento/'+this.semestre
                 }
             }
         });

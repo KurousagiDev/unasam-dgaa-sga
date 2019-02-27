@@ -54,4 +54,4 @@ Route::get('departamento/{departamento}/asistencia/{semestre}','Web\Departamento
 /**
  * Uso de sva
  */
-Route::get('departamento/{departamento}/sva','Web\Departamento\SvaController@show')->name('departamento.sva.show');
+Route::get('departamento/{departamento}/sva/{semestre_id}','Web\Departamento\SvaController@show')->name('departamento.sva.show');

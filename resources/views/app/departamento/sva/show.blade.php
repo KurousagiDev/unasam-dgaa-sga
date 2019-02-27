@@ -15,6 +15,17 @@
                     </div>
                     <div class="panel-body">
                         <div class="row">
+                           <div class="col-md-12 form-group">
+                            <label for="semestre" class="control-badge">Semestre: </label>
+                            <select v-select="semestre" class="form-control" id="semestre"
+                                    name="semestre"
+                                    v-model="semestre" style="font-size: 12px">
+                                <option value="0">Seleccione el semestre...</option>
+                                @foreach($semestres as $semestre)
+                                    <option value="{{$semestre->Semestre}}">{{$semestre->Semestre}}</option>
+                                @endforeach
+                            </select>
+                           </div>
                             <div class="col-md-12 form-group">
                                 <label for="departamento" class="control-badge">Departamento</label>
                                 <select v-select="departamento" class="form-control" id="departamento"
@@ -185,7 +196,8 @@
         new Vue({
             el: "#app",
             data: {
-                departamento: 0
+                departamento: 0,
+                semestre:'{{config('settings.semestre')}}'
             },
             ready: function () {
                 $('#tab').DataTable();
@@ -198,7 +210,7 @@
             methods: {},
             computed: {
                 link: function () {
-                    return '/departamento/' + this.departamento + '/sva'
+                    return '/departamento/' + this.departamento + '/sva/'+this.semestre
                 }
             }
         });

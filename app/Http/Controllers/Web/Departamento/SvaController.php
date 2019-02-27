@@ -16,13 +16,14 @@ class SvaController extends Controller
 {
     use AsignaVariables;
 
-    public function show($departamento, Request $request)
+    public function show($departamento,$semestre, Request $request)
     {
-        $sva = DB::connection('pgsql')->table('sga.kv_view_uso_sva')->where('DepartamentoAcademico', $departamento)->get();
+        $sva = DB::connection('pgsql')->select("SELECT * FROM sga.kv_obtener_uso_cda(?,?)",[$departamento,$semestre]);
         $sva = $this->convierteConsultaAObjetoSinUTF($sva);
         $departamentos = user()->departamentos;
         $departamento = user()->departamentos()->findOrFail($departamento);
-        $tdocentes = $sva->Count();
+        $tdocentes = $sva->count();
+        $semestres=Semestre::all();
         if($tdocentes==0){
         $tdocentes=1;
         }
@@ -45,21 +46,23 @@ class SvaController extends Controller
         return view('app.departamento.sva.show', compact('sva', 'semestres', 'departamentos', 'tdocentesusan', 'tdocentesnousan', 'tdocentes','resumen_estadistico','titulos'));
     }
 
-    public function index(Request $request)
+    public function index($semestre,Request $request)
     {
-        $sva = DB::connection('pgsql')->table('sga.kv_view_uso_sva_general')->get();
+        $sva = DB::connection('pgsql')->select("SELECT * FROM sga.kv_obtener_uso_cda_general(?)",[$semestre]);
         $sva = $this->convierteConsultaAObjetoSinUTF($sva);
-        $tdocentes=$sva->sum('num_docentes');
-        $tdocentesusan=$sva->sum('usan_sva');
-        $tdocentesnousan=$sva->sum('no_usan_sva');
+        $departamentos=$sva->groupBy('Departamento');
+        $tdocentes=$sva->count();
+        $tdocentesusan=$sva->whereLoose('usa','Sí')->count();
+        $tdocentesnousan=$sva->whereLoose('usa','No')->count();
+        $semestres=Semestre::all();
         $resumen_estadistico=collect([
             ['value' => $tdocentesusan, 'name' => 'Usan el SVA'],
             ['value' => $tdocentesnousan, 'name' => 'No usan el SVA']]);
         $titulos = collect(['Usan el SVA', 'No usan el SVA']);
         if ($request->has('pdf')) {
-            return PDF::loadView('app.departamento.sva.print_consolidado', compact('sva','tdocentes','tdocentesnousan','tdocentesusan'))->stream();
+            return PDF::loadView('app.departamento.sva.print_consolidado', compact('departamentos','tdocentes','tdocentesnousan','tdocentesusan'))->stream();
         }
-        return view('app.departamento.sva.index', compact('sva','tdocentes','tdocentesnousan','tdocentesusan','resumen_estadistico','titulos'));
+        return view('app.departamento.sva.index', compact('departamentos','tdocentes','semestres','tdocentesnousan','tdocentesusan','resumen_estadistico','titulos'));
     }
 
 
