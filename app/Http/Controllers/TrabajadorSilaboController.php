@@ -53,7 +53,7 @@ class TrabajadorSilaboController extends Controller
                         'curricula' => $curso->Curricula,
                         'curso' => trim($curso->Curso),
                         'seccion' => $curso->Seccion,
-                        'semestre' => config('settings')->semestre
+                        'semestre' => $semestre
                     ])->first()
                 ];
             });
