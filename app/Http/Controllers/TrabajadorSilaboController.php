@@ -37,25 +37,23 @@ class TrabajadorSilaboController extends Controller
             $cursos->map(function ($curso) use ($semestre) {
                 return [
                     $curso->escuela_id = $curso->Escuela,
-                    $curso->nombre_docente = $curso->Nombredocente,
+                    $curso->nombre_docente = utf8_encode($curso->Nombredocente),
                     $curso->nombre_escuela = $curso->escuela->nombre,
                     $curso->nombre_curso = $curso->datoscurso->Nombre,
                     $curso->curricula = $curso->Curricula,
                     $curso->curso = trim($curso->Curso),
-                    $curso->datoscurso->Nombre = utf8_encode($curso->datoscurso->Nombre),
-                    $curso->datoscurso->nombre_equipo_especializado = utf8_encode($curso->datoscurso->nombre_equipo_especializado),
-                    $curso->curso_programado_id = $curso->CursoProgramado,
-
-                    $curso->datoscurso->Mascara = utf8_encode($curso->datoscurso->Mascara),
-                    $curso->seccion = $curso->Seccion,
+                    $curso->datoscurso->Nombre =  utf8_encode($curso->datoscurso->Nombre),
+                    $curso->datoscurso->Mascara =  utf8_encode($curso->datoscurso->Mascara),
+                    $curso->datoscurso->nombre_equipo_especializado =  utf8_encode($curso->datoscurso->nombre_equipo_especializado),
 
                     $curso->docente = $curso->Trabajador,
+                    $curso->seccion = $curso->Seccion,
                     $curso->silabo = Silabo::where([
                         'escuela_id' => $curso->Escuela,
                         'curricula' => $curso->Curricula,
                         'curso' => trim($curso->Curso),
                         'seccion' => $curso->Seccion,
-                        'semestre' => $semestre
+                        'semestre' => config('settings')->semestre
                     ])->first()
                 ];
             });
