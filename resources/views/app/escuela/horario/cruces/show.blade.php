@@ -87,14 +87,14 @@
                 <div class="panel-body">
                     <div class="row">
                         <div class="col-md-12 table-responsive">
-                            <table class="table table-condensed table-hover" id="tab">
+                            <table class="table table-condensed table-hover" id="tab" style="font-size: 12px">
                                 <thead>
                                 <tr>
                                     <th class="text-center" width="%5">N°</th>
                                     <th class="text-center">Codigo</th>
                                     <th class="text-center">Estudiante</th>
                                     <th class="text-center"># de horas con cruce</th>
-                                    <th class="text-center" width="20%">Opciones</th>
+                                    <th class="text-center">Opciones</th>
                                 </tr>
                                 </thead>
                                 <tbody>
@@ -135,6 +135,10 @@
         }
 
         .text-center {
+            vertical-align: middle !important;
+        }
+
+        td {
             vertical-align: middle !important;
         }
     </style>
