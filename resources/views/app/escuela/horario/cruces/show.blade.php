@@ -107,10 +107,10 @@
                                         <td class="text-center">
                                             <div class="btn-group">
                                                 <a href="/alumno/{{$cruces->Codigo}}/horario/{{$semestre}}"
-                                                   class="btn btn-info btn-labeled fa fa-desktop"
+                                                   class="btn btn-info btn-xs btn-labeled fa fa-desktop"
                                                    id="btn_verh">Horario</a>
                                                 <a href="/alumno/{{$cruces->Codigo}}/reportes"
-                                                   class="btn btn-success btn-labeled fa fa-user-circle"
+                                                   class="btn btn-success  btn-xs btn-labeled fa fa-user-circle"
                                                    id="btn_verp">Perfil</a>
                                             </div>
                                         </td>
