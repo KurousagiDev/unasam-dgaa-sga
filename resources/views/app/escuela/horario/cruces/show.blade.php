@@ -33,7 +33,7 @@
                                         v-model="escuela" style="font-size: 12px">
                                     <option value="0">Seleccione el escuela...</option>
                                     @foreach($escuelas as $escuela)
-                                        <option value="{{$escuela->id}}">{{$escuela->nombre}}</option>
+                                        <option value="{{$escuela->escuela_id}}">{{$escuela->nombre}}</option>
                                     @endforeach
                                 </select>
                             </div>
@@ -106,7 +106,7 @@
                                         <td class="text-center">{{$cruces->num_horas_cruces}}</td>
                                         <td class="text-center">
                                             <div class="btn-group">
-                                                <a href="/alumno/{{$cruces->Codigo}}/horario/{{config('settings.semestre')}}"
+                                                <a href="/alumno/{{$cruces->Codigo}}/horario/{{$semestre}}"
                                                    class="btn btn-info btn-labeled fa fa-desktop"
                                                    id="btn_verh">Horario</a>
                                                 <a href="/alumno/{{$cruces->Codigo}}/reportes"
