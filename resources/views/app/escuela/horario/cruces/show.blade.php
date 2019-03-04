@@ -94,23 +94,28 @@
                                     <th class="text-center">Codigo</th>
                                     <th class="text-center">Estudiante</th>
                                     <th class="text-center"># de horas con cruce</th>
-                                    <th class="text-center"  width="12%">Opciones</th>
-                                    <th></th>
+                                    <th class="text-center" width="20%">Opciones</th>
                                 </tr>
                                 </thead>
                                 <tbody>
-                                    @foreach($scruces as $k=>$cruces)
-                                        <tr>
-                                            <td class="text-center">{{$k+1}}</td>
-                                            <td class="text-left" > {{$cruces->Codigo}}</td>
-                                            <td class="text-left">{{$cruces->NombreCompleto}}</td>
-                                            <td class="text-center">{{$cruces->num_horas_cruces}}</td>
-                                            <td class="text-center"><a href="/alumno/{{$cruces->Codigo}}/horario/{{config('settings.semestre')}}" class="btn btn-info btn-labeled fa fa-desktop"
-                                                   id="btn_verh">Horario</a></td>
-                                            <td><a href="/alumno/{{$cruces->Codigo}}/reportes" class="btn btn-success btn-labeled fa fa-user-circle"
-                                                   id="btn_verp" >Perfil</a></td>
-                                        </tr>
-                                    @endforeach
+                                @foreach($scruces as $k=>$cruces)
+                                    <tr>
+                                        <td class="text-center">{{$k+1}}</td>
+                                        <td class="text-left"> {{$cruces->Codigo}}</td>
+                                        <td class="text-left">{{$cruces->NombreCompleto}}</td>
+                                        <td class="text-center">{{$cruces->num_horas_cruces}}</td>
+                                        <td class="text-center">
+                                            <div class="btn-group">
+                                                <a href="/alumno/{{$cruces->Codigo}}/horario/{{config('settings.semestre')}}"
+                                                   class="btn btn-info btn-labeled fa fa-desktop"
+                                                   id="btn_verh">Horario</a>
+                                                <a href="/alumno/{{$cruces->Codigo}}/reportes"
+                                                   class="btn btn-success btn-labeled fa fa-user-circle"
+                                                   id="btn_verp">Perfil</a>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                @endforeach
                                 </tbody>
                             </table>
                         </div>
@@ -128,6 +133,7 @@
             padding: 0;
             margin: 0;
         }
+
         .text-center {
             vertical-align: middle !important;
         }
@@ -142,7 +148,7 @@
         new Vue({
             el: "#app",
             data: {
-                escuela:0,
+                escuela: 0,
                 semestre: '{{config('settings.semestre')}}'
             },
             ready: function () {
@@ -155,7 +161,7 @@
             methods: {},
             computed: {
                 link: function () {
-                    return '/estudiante/' + this.escuela +'/cruces/'+ this.semestre
+                    return '/estudiante/' + this.escuela + '/cruces/' + this.semestre
                 }
             }
         });
