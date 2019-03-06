@@ -12,6 +12,7 @@ use DB;
 
 use App\Http\Requests;
 use App\Http\Controllers\Controller;
+use Faker\Provider\DateTime;
 
 class ClaseController extends Controller
 {
@@ -138,11 +139,13 @@ class ClaseController extends Controller
                 'validado' => 'required',
                 'delegado' => 'required'
             ]);
+            $date = date('Y-m-d H:i:s');
             $alumno = Alumno::findOrFail($request->get('delegado'));
             $contrabd=strtolower($alumno->password);
             $password = strtolower(utf8_decode($request->get('contra')));
             if ($password == trim($contrabd)) {
-                $clase->update(['validado' => 1, 'estado' => 'COMPLETADO', 'validador_id' => user()->getId(), 'validador_type' => get_class(user())]);
+                $clase->update(['validado' => 1, 'estado' => 'COMPLETADO', 'validador_id' => user()->getId(), 'validador_type' => get_class(user()),
+                    'fecha_ingreso'=>$date,'alumno'=>$request->get('delegado')]);
                 return response(['message' => 'Asistencia validada correctamente', 200]);
             }
             return response(['message' => 'No se pudo validar'], 401);

@@ -12,7 +12,7 @@ class Clases extends Model
 
     protected $fillable = [
         'numero_semana','fecha_inicio', 'fecha_fin', 'validado','tema','sesion_id','estado','ambiente','validador_id','validador_type',
-        'tema_programado'
+        'tema_programado','fecha_ingreso','alumno'
     ];
 
     protected $casts = [
@@ -34,7 +34,13 @@ class Clases extends Model
     {
         return $this->belongsTo(Sesiones::class,'sesion_id');
     }
-
+    public function reprogramaciones()
+    {
+        return $this->hasMany(ClaseReprogramada::class,'clase_id');
+    }
+    public function reprogramacion(){
+        return $this->hasOne(ClaseReprogramada::class, 'clase_id')->orderBy('created_at','desc');
+    }
 
 
 }
