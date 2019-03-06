@@ -139,7 +139,7 @@ class ClaseController extends Controller
                 'validado' => 'required',
                 'delegado' => 'required'
             ]);
-            $date = date('Y-m-d H:i:s');
+            $date = Carbon::now();
             $alumno = Alumno::findOrFail($request->get('delegado'));
             $contrabd=strtolower($alumno->password);
             $password = strtolower(utf8_decode($request->get('contra')));
