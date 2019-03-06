@@ -114,6 +114,27 @@
                         </div>
                     </div>
                 </div>
+                @if(user()->administrador())
+                <div class="panel-body" id="panel_observacion" data-target="#panel_observacion" style="height: 80px">
+                    <div class="row">
+                        <div class="col-md-9 col-xs-9">
+                            <div class="form-group">
+                                <label for="observacion" class="control-label">Observacion</label>
+                                <input type="text" class="form-control" id="observacion" name="observacion" v-model="clase.observacion"
+                                       style=" border-color: #25476a">
+                            </div>
+                        </div>
+                        <div class="col-md-3 col-xs-3">
+                            <div class="form-group" v-if="clase.observacion">
+                                <label class="control-label">&nbsp;</label><br>
+                                <button class="btn btn-primary" @click="registrarObservacion" v-if="clase.observacion.length > 0">
+                                    Guardar Observacion
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                    @endif
             </div>
         </div>
         <div class="col-md-4">
@@ -180,277 +201,293 @@
                 </div>
             </div>
         </div>
-    </div>
 
-@endsection
-@section('css')
-    <style>
-        td {
-            vertical-align: middle !important;
-        }
-
-        #altura {
-            height: 100px;
-            width: 800px;
-            overflow: hidden;
-        }
-
-        .cssload-loader {
-            width: 150px;
-            height: 30px;
-            line-height: 30px;
-            text-align: center;
-            position: absolute;
-            left: 65%;
-            transform: translate(-50%, -50%);
-            -o-transform: translate(-50%, -50%);
-            -ms-transform: translate(-50%, -50%);
-            -webkit-transform: translate(-50%, -50%);
-            -moz-transform: translate(-50%, -50%);
-            font-family: helvetica, arial, sans-serif;
-            text-transform: uppercase;
-            font-weight: 900;
-            font-size: 11px;
-            color: rgba(0, 0, 0, 0.75);
-            letter-spacing: 0.2em;
-        }
-
-        .cssload-loader::before, .cssload-loader::after {
-            content: "";
-            display: block;
-            width: 9px;
-            height: 9px;
-            background: rgb(8, 165, 204);
-            position: absolute;
-            animation: cssload-load 0.81s infinite alternate ease-in-out;
-            -o-animation: cssload-load 0.81s infinite alternate ease-in-out;
-            -ms-animation: cssload-load 0.81s infinite alternate ease-in-out;
-            -webkit-animation: cssload-load 0.81s infinite alternate ease-in-out;
-            -moz-animation: cssload-load 0.81s infinite alternate ease-in-out;
-        }
-
-        .cssload-loader::before {
-            top: 0;
-        }
-
-        .cssload-loader::after {
-            bottom: 0;
-        }
-
-        @keyframes cssload-load {
-            0% {
-                left: 0;
-                height: 18px;
-                width: 9px;
-            }
-            50% {
-                height: 5px;
-                width: 24px;
-            }
-            100% {
-                left: 141px;
-                height: 18px;
-                width: 9px;
-            }
-        }
-
-        @-o-keyframes cssload-load {
-            0% {
-                left: 0;
-                height: 18px;
-                width: 9px;
-            }
-            50% {
-                height: 5px;
-                width: 24px;
-            }
-            100% {
-                left: 141px;
-                height: 18px;
-                width: 9px;
-            }
-        }
-
-        @-ms-keyframes cssload-load {
-
-        0
-        %
-        {
-            left: 0
-        ;
-            height: 18px
-        ;
-            width: 9px
-        ;
-        }
-        50
-        %
-        {
-            height: 5px
-        ;
-            width: 24px
-        ;
-        }
-        100
-        %
-        {
-            left: 141px
-        ;
-            height: 18px
-        ;
-            width: 9px
-        ;
-        }
-        }
-
-        @-webkit-keyframes cssload-load {
-            0% {
-                left: 0;
-                height: 18px;
-                width: 9px;
-            }
-            50% {
-                height: 5px;
-                width: 24px;
-            }
-            100% {
-                left: 141px;
-                height: 18px;
-                width: 9px;
-            }
-        }
-
-        @-moz-keyframes cssload-load {
-            0% {
-                left: 0;
-                height: 18px;
-                width: 9px;
-            }
-            50% {
-                height: 5px;
-                width: 24px;
-            }
-            100% {
-                left: 141px;
-                height: 18px;
-                width: 9px;
-            }
-        }
-    </style>
-@endsection
-@section('js')
-    <script src='{{asset('js/plugins/lodash.js')}}'></script>
-    <script>
-        new Vue({
-            el: "#app",
-            data: {
-                alumnos: [],
-                clase: {tema: '', id: 0},
-                busqueda: '',
-                contra: '',
-                delegado: ''
-            },
-            ready: function () {
-                $("#panel").niftyOverlay();
-                $("#panel_tema").niftyOverlay();
-                this.listarAlumnos();
-            },
-            methods: {
-                registrarTema: function () {
-                    var ruta = $("#ruta_datos").val();
-                    $("#panel_tema").niftyOverlay('show');
-                    this.$http.patch(ruta, {
-                        tema: this.clase.tema
-                    }).then(function (response) {
-                        this.clase.tema = response.data;
-                        $("#panel_tema").niftyOverlay('hide');
-                        this.notify('success', 'Completado', '');
-                    }).catch(function (response) {
-                        this.notify('danger', 'No se guardó', '');
-
-                        $("#panel_tema").niftyOverlay('hide');
-                    });
-                },
-                listarAlumnos: function () {
-                    var ruta = $("#ruta_datos").val();
-                    $("#panel").niftyOverlay('show');
-                    this.$http.get(ruta, {
-                        'curso_programado_id': '{{$curso_programado_id}}', 'tipo': '{{$tipo}}',
-                        'curso_programado_type': '{{$curso_programado_type}}'
-                    }).then(function (response) {
-                        this.alumnos = response.data.alumnos;
-                        this.clase.tema = response.data.clase.tema;
-                        this.clase.id = response.data.clase.id;
-                        this.clase.TipoHora = response.data.clase.TipoHora;
-                        $("#panel").niftyOverlay('hide');
-                        setTimeout(function () {
-                            $('[data-toggle="tooltip"]').tooltip();
-                        }, 10);
-                    }).catch(function (response) {
-                        $("#panel").niftyOverlay('hide');
-                        setTimeout(function () {
-                            $('[data-toggle="tooltip"]').tooltip();
-                        }, 10);
-                    })
-                },
-                registrarInasistencia: function (a) {
-                    a.cargando = true;
-                    this.$http.post('/asistencia/asistencia/', {
-                        alumno_id: a.alumno.codigo,
-                        clase_id: a.clase_id
-                    }).then(function (data) {
-                        a.inasistencia_id = data.data.id;
-                        a.cargando = false;
-                    }).catch(function (data) {
-                        a.cargando = false;
-                    });
-                },
-                eliminarInasistencia: function (a) {
-                    a.cargando = true;
-                    this.$http.delete('/asistencia/asistencia/' + a.inasistencia_id).then(function (data) {
-                        a.inasistencia_id = null;
-                        a.cargando = false;
-                    }).catch(function (data) {
-                        a.cargando = false;
-                    });
-                },
-                validar(){
-                    $("#modal_1").modal('show');
-                },
-                validado(){
-                    this.$http.patch('/asistencia/trabajador/{{$docente->Trabajador}}/clase/{{$clase_id}}', {
-                        'validado': 1,
-                        'contra': this.contra,
-                        'delegado': this.delegado.codigo
-                    }).then(function (data) {
-                        swal('Completado', data.data.message, 'success');
-                    }).catch(function (data) {
-                        swal('Error', data.data.message, 'error');
-                    });
-                    $("#modal_1").modal('hide');
-                },
-                porcentaje: function (a, b) {
-                    return (a / b * 100).toFixed(2);
+        @endsection
+        @section('css')
+            <style>
+                td {
+                    vertical-align: middle !important;
                 }
-            },
 
-            computed: {
-                inasistentes: function () {
-                    let asistentes = 0;
-                    for (var i in this.alumnos) {
-                        if (this.alumnos[i].inasistencia_id) {
-                            asistentes++;
+                #altura {
+                    height: 100px;
+                    width: 800px;
+                    overflow: hidden;
+                }
+
+                .cssload-loader {
+                    width: 150px;
+                    height: 30px;
+                    line-height: 30px;
+                    text-align: center;
+                    position: absolute;
+                    left: 65%;
+                    transform: translate(-50%, -50%);
+                    -o-transform: translate(-50%, -50%);
+                    -ms-transform: translate(-50%, -50%);
+                    -webkit-transform: translate(-50%, -50%);
+                    -moz-transform: translate(-50%, -50%);
+                    font-family: helvetica, arial, sans-serif;
+                    text-transform: uppercase;
+                    font-weight: 900;
+                    font-size: 11px;
+                    color: rgba(0, 0, 0, 0.75);
+                    letter-spacing: 0.2em;
+                }
+
+                .cssload-loader::before, .cssload-loader::after {
+                    content: "";
+                    display: block;
+                    width: 9px;
+                    height: 9px;
+                    background: rgb(8, 165, 204);
+                    position: absolute;
+                    animation: cssload-load 0.81s infinite alternate ease-in-out;
+                    -o-animation: cssload-load 0.81s infinite alternate ease-in-out;
+                    -ms-animation: cssload-load 0.81s infinite alternate ease-in-out;
+                    -webkit-animation: cssload-load 0.81s infinite alternate ease-in-out;
+                    -moz-animation: cssload-load 0.81s infinite alternate ease-in-out;
+                }
+
+                .cssload-loader::before {
+                    top: 0;
+                }
+
+                .cssload-loader::after {
+                    bottom: 0;
+                }
+
+                @keyframes cssload-load {
+                    0% {
+                        left: 0;
+                        height: 18px;
+                        width: 9px;
+                    }
+                    50% {
+                        height: 5px;
+                        width: 24px;
+                    }
+                    100% {
+                        left: 141px;
+                        height: 18px;
+                        width: 9px;
+                    }
+                }
+
+                @-o-keyframes cssload-load {
+                    0% {
+                        left: 0;
+                        height: 18px;
+                        width: 9px;
+                    }
+                    50% {
+                        height: 5px;
+                        width: 24px;
+                    }
+                    100% {
+                        left: 141px;
+                        height: 18px;
+                        width: 9px;
+                    }
+                }
+
+                @-ms-keyframes cssload-load {
+
+                0
+                %
+                {
+                    left: 0
+                ;
+                    height: 18px
+                ;
+                    width: 9px
+                ;
+                }
+                50
+                %
+                {
+                    height: 5px
+                ;
+                    width: 24px
+                ;
+                }
+                100
+                %
+                {
+                    left: 141px
+                ;
+                    height: 18px
+                ;
+                    width: 9px
+                ;
+                }
+                }
+
+                @-webkit-keyframes cssload-load {
+                    0% {
+                        left: 0;
+                        height: 18px;
+                        width: 9px;
+                    }
+                    50% {
+                        height: 5px;
+                        width: 24px;
+                    }
+                    100% {
+                        left: 141px;
+                        height: 18px;
+                        width: 9px;
+                    }
+                }
+
+                @-moz-keyframes cssload-load {
+                    0% {
+                        left: 0;
+                        height: 18px;
+                        width: 9px;
+                    }
+                    50% {
+                        height: 5px;
+                        width: 24px;
+                    }
+                    100% {
+                        left: 141px;
+                        height: 18px;
+                        width: 9px;
+                    }
+                }
+            </style>
+        @endsection
+        @section('js')
+            <script src='{{asset('js/plugins/lodash.js')}}'></script>
+            <script>
+                new Vue({
+                    el: "#app",
+                    data: {
+                        alumnos: [],
+                        clase: {tema: '', id: 0,observacion: ''},
+                        busqueda: '',
+                        contra: '',
+                        delegado: ''
+                    },
+                    ready: function () {
+                        $("#panel").niftyOverlay();
+                        $("#panel_tema").niftyOverlay();
+                        $("#panel_obervacion").niftyOverlay();
+                        this.listarAlumnos();
+                    },
+                    methods: {
+                        registrarTema: function () {
+                            var ruta = $("#ruta_datos").val();
+                            $("#panel_tema").niftyOverlay('show');
+                            this.$http.patch(ruta, {
+                                tema: this.clase.tema
+                            }).then(function (response) {
+                                this.clase.tema = response.data;
+                                $("#panel_tema").niftyOverlay('hide');
+                                this.notify('success', 'Completado', '');
+                            }).catch(function (response) {
+                                this.notify('danger', 'No se guardó', '');
+
+                                $("#panel_tema").niftyOverlay('hide');
+                            });
+                        },
+                        registrarObservacion: function () {
+                            var ruta = $("#ruta_datos").val();
+                            $("#panel_observacion").niftyOverlay('show');
+                            this.$http.patch(ruta, {
+                                observacion: this.clase.observacion
+                            }).then(function (response) {
+                                this.clase.observacion = response.data;
+                                $("#panel_observacion").niftyOverlay('hide');
+                                this.notify('success', 'Completado', '');
+                            }).catch(function (response) {
+                                this.notify('danger', 'No se guardó', '');
+
+                                $("#panel_observacion").niftyOverlay('hide');
+                            });
+                        },
+
+                        listarAlumnos: function () {
+                            var ruta = $("#ruta_datos").val();
+                            $("#panel").niftyOverlay('show');
+                            this.$http.get(ruta, {
+                                'curso_programado_id': '{{$curso_programado_id}}', 'tipo': '{{$tipo}}',
+                                'curso_programado_type': '{{$curso_programado_type}}'
+                            }).then(function (response) {
+                                this.alumnos = response.data.alumnos;
+                                this.clase.tema = response.data.clase.tema;
+                                this.clase.id = response.data.clase.id;
+                                this.clase.TipoHora = response.data.clase.TipoHora;
+                                $("#panel").niftyOverlay('hide');
+                                setTimeout(function () {
+                                    $('[data-toggle="tooltip"]').tooltip();
+                                }, 10);
+                            }).catch(function (response) {
+                                $("#panel").niftyOverlay('hide');
+                                setTimeout(function () {
+                                    $('[data-toggle="tooltip"]').tooltip();
+                                }, 10);
+                            })
+                        },
+                        registrarInasistencia: function (a) {
+                            a.cargando = true;
+                            this.$http.post('/asistencia/asistencia/', {
+                                alumno_id: a.alumno.codigo,
+                                clase_id: a.clase_id
+                            }).then(function (data) {
+                                a.inasistencia_id = data.data.id;
+                                a.cargando = false;
+                            }).catch(function (data) {
+                                a.cargando = false;
+                            });
+                        },
+                        eliminarInasistencia: function (a) {
+                            a.cargando = true;
+                            this.$http.delete('/asistencia/asistencia/' + a.inasistencia_id).then(function (data) {
+                                a.inasistencia_id = null;
+                                a.cargando = false;
+                            }).catch(function (data) {
+                                a.cargando = false;
+                            });
+                        },
+                        validar(){
+                            $("#modal_1").modal('show');
+                        },
+                        validado(){
+                            this.$http.patch('/asistencia/trabajador/{{$docente->Trabajador}}/clase/{{$clase_id}}', {
+                                'validado': 1,
+                                'contra': this.contra,
+                                'delegado': this.delegado.codigo
+                            }).then(function (data) {
+                                swal('Completado', data.data.message, 'success');
+                            }).catch(function (data) {
+                                swal('Error', data.data.message, 'error');
+                            });
+                            $("#modal_1").modal('hide');
+                        },
+                        porcentaje: function (a, b) {
+                            return (a / b * 100).toFixed(2);
+                        }
+                    },
+
+                    computed: {
+                        inasistentes: function () {
+                            let asistentes = 0;
+                            for (var i in this.alumnos) {
+                                if (this.alumnos[i].inasistencia_id) {
+                                    asistentes++;
+                                }
+                            }
+                            return asistentes;
+                        },
+                        asistentes: function () {
+                            let asistente = _.countBy(this.alumnos, function (alumno) {
+                                return alumno.inasistencia_id == 0 || alumno.inasistencia_id == null;
+                            }).true;
+                            return asistente ? asistente : 0;
                         }
                     }
-                    return asistentes;
-                },
-                asistentes: function () {
-                    let asistente = _.countBy(this.alumnos, function (alumno) {
-                        return alumno.inasistencia_id == 0 || alumno.inasistencia_id == null;
-                    }).true;
-                    return asistente ? asistente : 0;
-                }
-            }
-        })
-    </script>
+                })
+            </script>
 @endsection

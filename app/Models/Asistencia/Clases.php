@@ -12,7 +12,7 @@ class Clases extends Model
 
     protected $fillable = [
         'numero_semana','fecha_inicio', 'fecha_fin', 'validado','tema','sesion_id','estado','ambiente','validador_id','validador_type',
-        'tema_programado','fecha_ingreso','alumno'
+        'tema_programado','fecha_ingreso','alumno','observacion'
     ];
 
     protected $casts = [

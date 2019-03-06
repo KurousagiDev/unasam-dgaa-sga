@@ -115,6 +115,12 @@ class ClaseController extends Controller
         if($request->has('validar')){
             $clase->update(['validado'=>true,'estado'=>'COMPLETADO','validador_id'=>user()->getId(),'validador_type'=>get_class(user())]);
         }
+        if($request->has('observacion') && user()->administrador()){
+            $clase->update([
+                'observacion'=>$request->get('observacion')
+            ]);
+            return $clase->observacion;
+        }
         if ($request->has('tema')) {
             $this->validate($request, [
                 'tema' => 'required'
