@@ -18,7 +18,7 @@
                         </div>
                         <div class="col-xs-3">
                             <h4 class="text-center">COMITÉ ELECTORAL <br> FE-UNASAM <br>
-                                <small>Elecciones estudiantiles 2017-I</small>
+                                <small>Elecciones estudiantiles {{$semestre}}</small>
                             </h4>
                         </div>
                     </div>
@@ -31,7 +31,7 @@
                         </div>
                         <div class="col-xs-2 pull-right">
                             <div class="text-right">
-                                Fecha: 11/05/2017
+                                Fecha: {{\Carbon\Carbon::now()->format('d/m/Y')}}
                             </div>
                         </div>
                     </div>

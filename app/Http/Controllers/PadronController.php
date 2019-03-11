@@ -25,8 +25,10 @@ class PadronController extends Controller
 
     public function especifico(Request $request)
     {
+        $semestre = $this->inicializarSemestre($request);
+
         list($intervalo, $nombre, $facultades) = $this->prepareFacultades($request);
-        return PDF::loadView('report.padron.especifico', compact('nombre', 'facultades', 'intervalo'))
+        return PDF::loadView('report.padron.especifico', compact('nombre', 'facultades', 'intervalo', 'semestre'))
             ->stream('Padrón electoral - ' . $nombre);
     }
 
