@@ -24,7 +24,7 @@ class CheckIfFichaDocenteExists
             }
         }
         if (guard() == 'admin') {
-            if (!user()->administrador() || !user()->esCoordinadorNivelacion()) {
+            if (!user()->administrador() && !user()->esCoordinadorNivelacion()) {
                 abort(403, 'No puede acceder a este módulo');
             }
         }
