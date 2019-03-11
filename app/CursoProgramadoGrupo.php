@@ -133,4 +133,18 @@ class CursoProgramadoGrupo extends Model
         return 'N';
 
     }
+    public function matriculados($query,$semestre){
+
+        $new_query=$query->select('Rendimiento.Alumno')->join('Rendimiento', function ($join) {
+            $join->on('CursoProgramadoGrupo.Sede', '=', 'Rendimiento.Sede');
+            $join->on('CursoProgramadoGrupo.Escuela', '=', 'Rendimiento.Escuela');
+            $join->on('CursoProgramadoGrupo.Curricula', '=', 'Rendimiento.Curricula');
+            $join->on('CursoProgramadoGrupo.Curso', '=', 'Rendimiento.Curso');
+            $join->on('CursoProgramadoGrupo.Semestre', '=', 'Rendimiento.Semestre');
+            $join->on('CursoProgramadoGrupo.Seccion', '=', "Rendimiento.Seccion");
+        })->where('Rendimiento.Semestre','=',$semestre)
+            ->where('CursoProgramadoGrupo.CursoProgramadoGrupo','=',$this->CursoProgramadoGrupo);
+        return ($new_query);
+
+    }
 }

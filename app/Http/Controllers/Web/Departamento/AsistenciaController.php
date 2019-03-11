@@ -2,8 +2,11 @@
 
 namespace App\Http\Controllers\Web\Departamento;
 
+use App\CursoProgramado;
 use App\DepartamentoAcademico;
+use App\Models\Asistencia\Sesiones;
 use App\Semestre;
+use App\Trabajador;
 use App\Traits\AsignaVariables;
 use Illuminate\Http\Request;
 
@@ -58,6 +61,20 @@ class AsistenciaController extends Controller
             return PDF::loadView('app.departamento.asistencia.print_consolidado', compact('asistencias', 'semestres','tdocentes','tdocentesusan','tdocentesnousan'))->stream();
         }
         return view('app.departamento.asistencia.index', compact('asistencias','semestres','tdocentes','tdocentesusan','tdocentesnousan','resumen_estadistico','titulos'));
+    }
+
+    public function ver_detalle($departamento,$semestre,$trabajador){
+
+        $trabajador=Trabajador::findOrFail($trabajador);
+        $sesiones = $trabajador->sesiones()->where('semestre', $semestre)->get();
+
+        $sesiones->load('curso_programado');
+        $sesiones->each(function($sesion){
+            return $sesion->curso_programado->load('datoscurso');
+        });
+        $cursos = $sesiones->groupBy('curso_programado.datoscurso.id');
+
+        return view('app.departamento.asistencia.detalle',compact('semestre','trabajador','cursos'));
     }
 
 }

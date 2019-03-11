@@ -200,4 +200,18 @@ class CursoProgramado extends Model
     public function getId(){
         return $this->CursoProgramado;
     }
+    public function matriculados($query,$semestre){
+
+        $new_query=$query->select('Rendimiento.Alumno')->join('Rendimiento', function ($join) {
+            $join->on('CursoProgramado.Sede', '=', 'Rendimiento.Sede');
+            $join->on('CursoProgramado.Escuela', '=', 'Rendimiento.Escuela');
+            $join->on('CursoProgramado.Curricula', '=', 'Rendimiento.Curricula');
+            $join->on('CursoProgramado.Curso', '=', 'Rendimiento.Curso');
+            $join->on('CursoProgramado.Semestre', '=', 'Rendimiento.Semestre');
+            $join->on('CursoProgramado.Seccion', '=', "Rendimiento.Seccion");
+        })->where('Rendimiento.Semestre','=',$semestre)
+            ->where('CursoProgramado.CursoProgramado','=',$this->CursoProgramado);
+        return ($new_query);
+
+    }
 }

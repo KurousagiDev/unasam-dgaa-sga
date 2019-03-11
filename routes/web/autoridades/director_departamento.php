@@ -50,6 +50,7 @@ Route::group(['prefix' => 'supervision', 'middleware' => ['web', 'auth:admin']],
  * Uso de asistencia
  */
 Route::get('departamento/{departamento}/asistencia/{semestre}','Web\Departamento\AsistenciaController@show')->name('departamento.asistencia.show');
+Route::get('departamento/{departamento}/asistencia/{semestre}/trabajador/{trabajador}','Web\Departamento\AsistenciaController@ver_detalle')->name('departamento.asistencia.detalle');
 
 /**
  * Uso de sva
