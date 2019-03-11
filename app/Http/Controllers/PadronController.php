@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\CursoProgramado;
 use App\Facultad;
 use App\Rendimiento;
+use App\Traits\AsignaVariables;
 use Illuminate\Http\Request;
 use PDF;
 use DB;
@@ -13,10 +14,13 @@ use App\Http\Requests;
 
 class PadronController extends Controller
 {
+    use AsignaVariables;
+
     public function general(Request $request)
     {
+        $semestre = $this->inicializarSemestre($request);
         list($intervalo, $nombre, $facultades) = $this->prepareFacultades($request);
-        return PDF::loadView('report.padron.general', compact('nombre', 'facultades', 'intervalo'))->stream('Padrón general - ' . $nombre);
+        return PDF::loadView('report.padron.general', compact('nombre', 'facultades', 'intervalo', 'semestre'))->stream('Padrón general - ' . $nombre);
     }
 
     public function especifico(Request $request)
