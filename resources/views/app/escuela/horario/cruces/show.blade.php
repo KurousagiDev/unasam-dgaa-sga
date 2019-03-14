@@ -19,8 +19,8 @@
                                         name="semestre"
                                         v-model="semestre" style="font-size: 12px">
                                     <option value="0">Seleccione el semestre...</option>
-                                    @foreach($semestres as $semestre)
-                                        <option value="{{$semestre->Semestre}}">{{$semestre->Semestre}}</option>
+                                    @foreach($semestres as $s)
+                                        <option value="{{$s->Semestre}}">{{$s->Semestre}}</option>
                                     @endforeach
                                 </select>
                             </div>

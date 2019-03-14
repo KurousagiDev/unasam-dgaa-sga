@@ -64,9 +64,9 @@ class CrucesHorarioController extends Controller
         $testudiantes = $scruces->count();
 
         if ($request->has('pdf')) {
-            return PDF::loadView('app.escuela.horario.cruces.show_print', compact('scruces', 'semestres', 'escuelas', 'escuela', 'testudiantes'))->stream();
+            return PDF::loadView('app.escuela.horario.cruces.show_print', compact('semestre', 'scruces', 'semestres', 'escuelas', 'escuela', 'testudiantes'))->stream();
         }
-        return view('app.escuela.horario.cruces.show', compact('scruces', 'semestres', 'escuelas', 'testudiantes'));
+        return view('app.escuela.horario.cruces.show', compact('semestre', 'scruces', 'semestres', 'escuelas', 'testudiantes'));
 
 
     }
