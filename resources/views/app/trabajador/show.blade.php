@@ -7,8 +7,11 @@
             <div class="col-md-12">
                 <div class="jumbotron text-main">
                     <h1>COMUNICADO</h1>
-                    <p>Se comunica a todos los docentes con carga en el presente semestre 2018-2, que el ingreso y validación de notas es <b>HASTA</b> el día 30/01/2019 11:59 pm. Posteriormente no habrá lugar a reclamos.</p>
-                    <p><a href="{{route('trabajador.nota.index', $trabajador->Trabajador)}}" class="btn btn-primary btn-lg">Ir al ingreso de notas</a></p>
+                    <p>Se comunica a todos los docentes con carga en el presente semestre 2018-2, que el ingreso y
+                        validación de notas es <b>HASTA</b> el día 30/01/2019 11:59 pm. Posteriormente no habrá lugar a
+                        reclamos.</p>
+                    <p><a href="{{route('trabajador.nota.index', $trabajador->Trabajador)}}"
+                          class="btn btn-primary btn-lg">Ir al ingreso de notas</a></p>
                 </div>
             </div>
             <div class="col-md-4">
@@ -17,9 +20,11 @@
             <div class="col-md-4">
                 @include('app.trabajador/_show/reportes', ['trabajador' => $trabajador])
             </div>
-            <div class="col-md-4">
-                @include('app.trabajador/_show/procesos', ['trabajador' => $trabajador])
-            </div>
+            @if(user()->getId() == $trabajador->Trabajador || user()->administrador())
+                <div class="col-md-4">
+                    @include('app.trabajador/_show/procesos', ['trabajador' => $trabajador])
+                </div>
+            @endif
             <div class="col-md-6">
                 <div class="panel panel-colorful panel-info">
                     <div class="panel-body">
