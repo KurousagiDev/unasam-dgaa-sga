@@ -20,6 +20,7 @@
         @include('layout.sidebar._sidebar_item', ['id' => 'riesgoacademico_index', 'url' => route('report.terceravez'), 'text' => 'Riesgo académico', 'is_title' => false])
         {{--Matriculas Eliminadas--}}
         @include('layout.sidebar._sidebar_item', ['id' => 'docente_index2', 'url' => route('escuela.cruces.index', [user()->escuelas()->first()->getId()]), 'text' => 'Matriculas Eliminadas', 'is_title' => false])
+        @include('layout.sidebar._sidebar_item', ['id' => 'docente_index3', 'url' => route('prorateo.index', [user()->escuelas()->first()->getId()]), 'text' => 'Pagos docentes', 'is_title' => false])
     </ul>
 </li>
 
