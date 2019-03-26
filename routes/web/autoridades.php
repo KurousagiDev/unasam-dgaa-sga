@@ -65,6 +65,9 @@ Route::get('actividad_semestral/departamento/{departamento}', 'ActividadSemestra
 Route::get('actividad_semestral/{semestre}', 'ActividadSemestralController@showAll');
 
 
+Route::resource('prorateo', 'ProrateoController');
+
+
 /**
  * Jefes de laboratorio
  */
