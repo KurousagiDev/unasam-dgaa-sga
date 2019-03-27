@@ -82,8 +82,13 @@
                         </div>
                     </div>
                     <div class="row">
+                        <div class="col-md-12" id="button_container">
+
+                        </div>
+                    </div>
+                    <div class="row" v-if="docentes.length > 0">
                         <div class="col-md-12">
-                            <table class="table table-bordered" style="font-size: 11px">
+                            <table class="table table-bordered" style="font-size: 11px" id="table_reporte">
                                 <thead>
                                 <tr>
                                     <th>Código</th>
@@ -94,6 +99,7 @@
                                     <th width="6%">Nota</th>
                                     <th width="6%">Legajo</th>
                                     <th width="6%">40 horas</th>
+                                    <th width="6%">Puntaje</th>
                                     <th width="6%">Resumen</th>
                                 </tr>
                                 </thead>
@@ -112,6 +118,9 @@
                                     <td>
                                         <span v-if="docente.actividad_semestral" class="badge badge-mint">Sí</span>
                                         <span v-else class="badge badge-danger">No</span>
+                                    </td>
+                                    <td>
+                                            @{{ getResumen(docente) }}
                                     </td>
                                     <td>
                                         <div :id="docente.codigo.trim()">
@@ -167,6 +176,8 @@
             },
             methods: {
                 consultaCumplimiento: function () {
+                    $("#table_reporte").DataTable().destroy();
+var self = this;
                     $("#panel_cumplimiento").niftyOverlay('show');
                     this.$http.get('/indicadores/cumplimiento_sga/' + this.semestre, {
                         fecha_fin: this.fecha_fin,
@@ -174,6 +185,9 @@
                         departamento: this.departamento
                     }).then(function (response) {
                         this.docentes = response.data;
+                        Vue.nextTick(function () {
+                            self.iniciarDataTable('#table_reporte', '#button_container');
+                        });
                         $("#panel_cumplimiento").niftyOverlay('hide');
                     }).catch(function (response) {
                         $("#panel_cumplimiento").niftyOverlay('hide');
@@ -206,9 +220,9 @@
                 }
             },
             computed: {
-                orderedDocentes: function (){
+                orderedDocentes: function () {
                     var self = this;
-                    return _.orderBy(self.docentes, function(docente){
+                    return _.orderBy(self.docentes, function (docente) {
                         return self.getResumen(docente);
                     }, 'desc')
                 }
