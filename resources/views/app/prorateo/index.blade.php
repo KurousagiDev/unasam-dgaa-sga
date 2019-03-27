@@ -4,231 +4,266 @@
 @section('pagetitle','Prorateo de pagos docentes')
 
 @section('title')
-    <h1 class="page-header text-overflow">Reporte de pagos docentes</h1>
-    <p class="text-light">{{$semestre}}</p>
+    <h1 class="page-header text-overflow">Reporte de productividad docente</h1>
+    <p class="text-light">Semestre {{$semestre->Semestre}}</p>
 @endsection
 @section('content')
     <div class="row">
         <div class="col-md-12">
-            <div class="panel panel-bordered-primary">
-                @foreach($cursos as $curso)
-                    <div class="panel-heading">
-                        <h3 class="panel-title">{{$curso->docente->nombre_completo}}</h3>
-                    </div>
-                    <div class="panel-body">
-                        <div class="row">
-                            <div class="col-md-6">
-                                <h4>{{$curso->padre->curso->nombre}}
-                                    <small>{{$curso->padre->curso->codigo}}</small>
-                                </h4>
-                            </div>
-                            <div class="col-md-3 text-right">
-                                <h3>Total correspondiente:</h3>
-                            </div>
-                            <div class="col-md-3">
-                                <h3>S/. {{sprintf('%.2f',$curso->costo_dictado)}}</h3>
-                            </div>
-                        </div>
-                        <div class="row">
-                            <div class="col-md-6">
-                                <h5>{{$curso->padre->escuela->nombre}}</h5>
-                            </div>
-                            <div class="col-md-3">
+            <div class="tab-base">
 
+                <!--Nav tabs-->
+                <ul class="nav nav-tabs tabs-right">
+                    <li class="active">
+                        <a data-toggle="tab" href="#demo-rgt-tab-1">Resumen</a>
+                    </li>
+                    <li>
+                        <a data-toggle="tab" href="#demo-rgt-tab-2">Integrados <span
+                                    class="badge badge-success">{{$cursos_integrados->count()}}</span></a>
+                    </li>
+                    <li>
+                        <a data-toggle="tab" href="#demo-rgt-tab-3">No integrados</a>
+                    </li>
+                </ul>
+
+                <!--Tabs Content-->
+                <div class="tab-content">
+                    <div id="demo-rgt-tab-1" class="tab-pane fade active in">
+                        @foreach($cursos_integrados as $curso)
+                            <div class="panel-body">
+                                <div class="row">
+                                    <div class="col-md-12">
+                                        <h3>{{$curso->docente->nombre_completo}}</h3>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-4">
+                                        <h4>{{$curso->padre->curso->nombre}}
+                                            <small>{{$curso->padre->curso->codigo}}</small>
+                                        </h4>
+                                    </div>
+                                    <div class="col-md-2">
+                                        <h5><span class="label label-mint">Curso Integrado</span></h5>
+                                    </div>
+                                    <div class="col-md-2">
+                                        <h5>
+                                            <span class="label label-{{$curso->horas_dictadas/$curso->horas >= 0.75?'success':($curso->horas_dictadas/$curso->horas>=0.25?'warning':'danger')}}">Horas dictadas: {{$curso->horas_dictadas}}
+                                                /{{$curso->horas}}</span></h5>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <h4>Total correspondiente: S/. {{sprintf('%.2f',$curso->costo_dictado)}}
+                                            <small>de S/. {{sprintf('%.2f',$curso->costo_total)}}</small>
+                                        </h4>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <h5>Detalles</h5>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-12 table-responsive">
+                                        <table class="table table-bordered table-condensed">
+                                            <thead>
+                                            <tr>
+                                                <th>Escuela</th>
+                                                <th>Código</th>
+                                                <th>Curso</th>
+                                                <th>Alumnos</th>
+                                                <th>Horas esperadas</th>
+                                                <th>Horas dictadas</th>
+                                                <th>Monto esperado</th>
+                                                <th>Monto dictado</th>
+                                            </tr>
+                                            </thead>
+                                            <tbody>
+                                            <tr>
+                                                <td colspan="8" class="text-bold text-center">Curso padre</td>
+                                            </tr>
+                                            <tr>
+                                                <td>{{$curso->padre->escuela->nombre}}</td>
+                                                <td>{{$curso->padre->curso->curricula}}</td>
+                                                <td>{{$curso->padre->curso->nombre}}</td>
+                                                <td class="text-right">{{$curso->padre->alumnos}}</td>
+                                                <td class="text-right">{{$curso->horas}}</td>
+                                                <td class="text-right">{{$curso->horas_dictadas}}</td>
+                                                <td class="text-right">
+                                                    S/. {{sprintf('%.2f',$curso->padre->costo_total)}}</td>
+                                                <td class="text-right">
+                                                    S/. {{sprintf('%.2f',$curso->padre->costo_dictado)}}</td>
+                                            </tr>
+                                            <tr>
+                                                <td colspan="8" class="text-bold text-center">Cursos hijo</td>
+                                            </tr>
+                                            @foreach($curso->hijos as $hijo)
+                                                <tr>
+                                                    <td>{{$hijo->escuela->nombre}}</td>
+                                                    <td>{{$hijo->curso->curricula}}</td>
+                                                    <td>{{$hijo->curso->nombre}}</td>
+                                                    <td class="text-right">{{$hijo->alumnos}}</td>
+                                                    <td class="text-right">{{$curso->horas}}</td>
+                                                    <td class="text-right">{{$curso->horas_dictadas}}</td>
+                                                    <td class="text-right">
+                                                        S/. {{sprintf('%.2f',$hijo->costo_total)}}</td>
+                                                    <td class="text-right">
+                                                        S/. {{sprintf('%.2f',$hijo->costo_dictado)}}</td>
+                                                </tr>
+                                            @endforeach
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
                             </div>
-                            <div class="col-md-3">
-                                <h6>de S/. {{sprintf('%.2f',$curso->costo_total)}}</h6>
+                            <hr>
+                        @endforeach
+                    </div>
+                    <div id="demo-rgt-tab-2" class="tab-pane fade">
+                        <div class="row">
+                            <div class="col-md-12">
+                                <h3>Cursos Integrados</h3>
                             </div>
                         </div>
                         <div class="row">
-                            <div class="col-md-9">
-                                <table class="table table-bordered table-condensed">
+                            <div class="col-md-12 table-responsive">
+                                <table class="table table-bordered table-condensed" style="font-size: 11px">
                                     <thead>
                                     <tr>
-                                        <th>Horas <br> esperadas <br>(1)</th>
-                                        <th>Horas <br> dictadas <br>(2)</th>
-                                        <th>Monto <br> por hora <br>(3)</th>
-                                        <th>Alumnos en el <br>curso padre <br>(4)</th>
-                                        <th>Alumnos en los <br>cursos hijo <br>(5)</th>
-                                        <th>Monto real <br>curso padre <br> (2)*(3)*(4)/(4)+(5)</th>
-                                        <th>Monto real <br>cursos hijo</th>
-                                        <th>Monto real <br>total</th>
+                                        <th colspan="8" class="text-center border-first">Padre</th>
+                                        <th colspan="5" class="text-center border-first">Hijo</th>
+                                        <th colspan="3" class="text-center border-first">Total</th>
+                                    </tr>
+                                    <tr>
+                                        <th class="border-start">Escuela</th>
+                                        <th class="border-center">Código</th>
+                                        <th class="border-center">Currícula</th>
+                                        <th class="border-center">Docente</th>
+                                        <th class="border-center">Nombre</th>
+                                        <th class="border-center">Alumnos</th>
+                                        <th class="border-center">Pago esperado</th>
+                                        <th class="border-end">Pago real</th>
+
+                                        <th class="border-start">Escuela</th>
+                                        <!--th>Código</th>
+                                        <th>Currícula</th-->
+                                        <th class="border-center">Nombre</th>
+                                        <th class="border-center">Alumnos</th>
+                                        <th class="border-center">Pago esperado</th>
+                                        <th class="border-end">Pago real</th>
+
+                                        <th class="border-start">Alumnos</th>
+                                        <th class="border-center">Pago esperado</th>
+                                        <th class="border-end">Pago real</th>
                                     </tr>
                                     </thead>
-                                    <tbody>
-                                    <tr>
-                                        <td>{{$curso->horas_esperadas}}</td>
-                                        <td>{{$curso->horas_dictadas}}</td>
-                                        <td>S/. 25.00</td>
-                                        <td>{{$curso->padre->alumnos}}</td>
-                                        <td>{{$curso->hijos->sum('alumnos')}}</td>
-                                        <td>S/. {{sprintf('%.2f',$curso->padre->costo_total)}}</td>
-                                        <td>S/. {{sprintf('%.2f',$curso->hijos->sum('costo_total'))}}</td>
-                                        <td>S/. {{sprintf('%.2f',$curso->costo_total)}}</td>
-                                    </tr>
+                                    <tbody class="border-all">
+                                    @foreach($cursos_integrados as $key=>$curso)
+                                        @foreach($curso->hijos as $key2=>$hijo)
+                                            <tr class="{{count($curso->hijos)==1?'border-all':($key2==0?'border-first':($key2==count($curso->hijos)?'border-last':'border-middle'))}}">
+                                                @if($key2==0)
+                                                    <td rowspan="{{count($curso->hijos)}}" class="padre">
+                                                        {{$curso->padre->escuela->abreviacion}}
+                                                    </td>
+                                                    <td rowspan="{{count($curso->hijos)}}" class="padre">
+                                                        {{$curso->padre->curso->codigo}}
+                                                    </td>
+                                                    <td rowspan="{{count($curso->hijos)}}" class="padre">
+                                                        {{$curso->padre->curso->curricula}}
+                                                    </td>
+                                                    <td rowspan="{{count($curso->hijos)}}" class="padre">
+                                                        {{$curso->padre->curso->nombre}}
+                                                    </td>
+                                                    <td rowspan="{{count($curso->hijos)}}" class="padre">
+                                                        {{$curso->docente->nombre_completo}}
+                                                    </td>
+                                                    <td rowspan="{{count($curso->hijos)}}" class="padre text-right">
+                                                        {{$curso->padre->alumnos}}
+                                                    </td>
+                                                    <td rowspan="{{count($curso->hijos)}}"
+                                                        style="white-space: nowrap"
+                                                        class="padre text-right">
+                                                        S/. {{sprintf('%.2f',$curso->padre->costo_total)}}
+                                                    </td>
+                                                    <td rowspan="{{count($curso->hijos)}}"
+                                                        style="white-space: nowrap"
+                                                        class="padre text-right border-end">
+                                                        S/. {{sprintf('%.2f',$curso->padre->costo_dictado)}}
+                                                    </td>
+                                                @endif
+                                                <td>{{$hijo->escuela->abreviacion}}</td>
+                                            <!--td>{{$hijo->curso->codigo}}</td>
+                                            <td>{{$hijo->curso->curricula}}</td-->
+                                                <td>{{$hijo->curso->nombre}}</td>
+                                                <td class="text-right">{{$hijo->alumnos}}</td>
+                                                <td class="text-right" style="white-space: nowrap">
+                                                    S/. {{sprintf('%.2f',$hijo->costo_total)}}
+                                                </td>
+                                                <td class="text-right" style="white-space: nowrap">
+                                                    S/. {{sprintf('%.2f',$hijo->costo_dictado)}}
+                                                </td>
+                                                @if($key2==0)
+                                                    <td rowspan="{{count($curso->hijos)}}"
+                                                        class="padre text-right border-start">
+                                                        {{$curso->alumnos}}
+                                                    </td>
+                                                    <td rowspan="{{count($curso->hijos)}}"
+                                                        style="white-space: nowrap"
+                                                        class="padre text-right">
+                                                        S/. {{sprintf('%.2f',($curso->costo_total))}}
+                                                    </td>
+                                                    <td rowspan="{{count($curso->hijos)}}"
+                                                        style="white-space: nowrap"
+                                                        class="padre text-right border-end text-bold">
+                                                        S/. {{sprintf('%.2f',($curso->costo_dictado))}}
+                                                    </td>
+                                                @endif
+                                            </tr>
+                                        @endforeach
+                                    @endforeach
                                     </tbody>
                                 </table>
                             </div>
                         </div>
-                        <div class="row">
-                            <div class="col-md-6">
-                                <p><b>Horas esperadas:</b> {{$curso->horas_esperadas}}</p>
-                            </div>
-                        </div>
-                        <div class="row">
-                            <div class="col-md-6">
-                                <p><b>Horas dictadas:</b> {{$curso->horas_dictadas}}</p>
-                            </div>
-                        </div>
-                        <div class="row">
-                            <div class="col-md-2">
-                                <h4>Curso padre</h4>
-                            </div>
-                            <div class="col-md-2">
-                                <h4>Cursos hijo</h4>
-                            </div>
-                            <div class="col-md-2">
-                                <h4>Total</h4>
-                            </div>
-                        </div>
-                        <div class="row">
-                            <div class="col-md-2">
-                                <h5>Monto esperado: <span
-                                            class="text-thin">S/. {{sprintf('%.2f',$curso->padre->costo_total)}}</span>
-                                </h5>
-                            </div>
-                            <div class="col-md-2">
-                                <h5>Monto esperado: <span
-                                            class="text-thin">S/. {{sprintf('%.2f',$curso->hijos->sum('costo_total'))}}</span>
-                                </h5>
-                            </div>
-                            <div class="col-md-2">
-                                <h5>Monto esperado: <span
-                                            class="text-thin">S/. {{sprintf('%.2f',$curso->costo_total)}}</span>
-                                </h5>
-                            </div>
-                        </div>
-                        <div class="row">
-                            <div class="col-md-2">
-                                <h5>Monto real: <span
-                                            class="text-thin">S/. {{sprintf('%.2f',$curso->padre->costo_dictado)}}</span>
-                                </h5>
-                            </div>
-                            <div class="col-md-2">
-                                <h5>Monto real: <span
-                                            class="text-thin">S/. {{sprintf('%.2f',$curso->hijos->sum('costo_dictado'))}}</span>
-                                </h5>
-                            </div>
-                            <div class="col-md-2">
-                                <h5>Monto real: <span
-                                            class="text-thin">S/. {{sprintf('%.2f',$curso->costo_dictado)}}</span>
-                                </h5>
-                            </div>
-                        </div>
                     </div>
-                    <hr>
-                @endforeach
-            </div>
-
-            <div class="panel panel-bordered-primary">
-                <div class="panel-heading">
-                    <h3 class="panel-title">Pagos</h3>
-                </div>
-                <div class="panel-body">
-                    <div class="row">
-                        <div class="col-md-12">
-                            <table class="table table-bordered table-condensed" style="font-size: 11px">
-                                <thead>
-                                <tr>
-                                    <th colspan="7" class="text-center border-first">Padre</th>
-                                    <th colspan="5" class="text-center border-first">Hijo</th>
-                                    <th colspan="3" class="text-center border-first">Total</th>
-                                </tr>
-                                <tr>
-                                    <th class="border-start">Escuela</th>
-                                    <th class="border-center">Código</th>
-                                    <th class="border-center">Currícula</th>
-                                    <th class="border-center">Nombre</th>
-                                    <th class="border-center">Alumnos</th>
-                                    <th class="border-center">Pago esperado</th>
-                                    <th class="border-end">Pago real</th>
-
-                                    <th class="border-start">Escuela</th>
-                                    <!--th>Código</th>
-                                    <th>Currícula</th-->
-                                    <th class="border-center">Nombre</th>
-                                    <th class="border-center">Alumnos</th>
-                                    <th class="border-center">Pago esperado</th>
-                                    <th class="border-end">Pago real</th>
-
-                                    <th class="border-start">Alumnos</th>
-                                    <th class="border-center">Pago esperado</th>
-                                    <th class="border-end">Pago real</th>
-                                </tr>
-                                </thead>
-                                <tbody class="border-all">
-                                @foreach($cursos as $key=>$curso)
-                                    @foreach($curso->hijos as $key2=>$hijo)
-                                        <tr class="{{count($curso->hijos)==1?'border-all':($key2==0?'border-first':($key2==count($curso->hijos)?'border-last':'border-middle'))}}">
-                                            @if($key2==0)
-                                                <td rowspan="{{count($curso->hijos)}}" class="padre">
-                                                    {{$curso->padre->escuela->abreviacion}}
-                                                </td>
-                                                <td rowspan="{{count($curso->hijos)}}" class="padre">
-                                                    {{$curso->padre->curso->codigo}}
-                                                </td>
-                                                <td rowspan="{{count($curso->hijos)}}" class="padre">
-                                                    {{$curso->padre->curso->curricula}}
-                                                </td>
-                                                <td rowspan="{{count($curso->hijos)}}" class="padre">
-                                                    {{$curso->padre->curso->nombre}}
-                                                </td>
-                                                <td rowspan="{{count($curso->hijos)}}" class="padre text-right">
-                                                    {{$curso->padre->alumnos}}
-                                                </td>
-                                                <td rowspan="{{count($curso->hijos)}}"
-                                                    style="white-space: nowrap"
-                                                    class="padre text-right">
-                                                    S/. {{sprintf('%.2f',$curso->padre->costo_total)}}
-                                                </td>
-                                                <td rowspan="{{count($curso->hijos)}}"
-                                                    style="white-space: nowrap"
-                                                    class="padre text-right border-end">
-                                                    S/. {{sprintf('%.2f',$curso->padre->costo_dictado)}}
-                                                </td>
-                                            @endif
-                                            <td>{{$hijo->escuela->abreviacion}}</td>
-                                        <!--td>{{$hijo->curso->codigo}}</td>
-                                            <td>{{$hijo->curso->curricula}}</td-->
-                                            <td>{{$hijo->curso->nombre}}</td>
-                                            <td class="text-right">{{$hijo->alumnos}}</td>
-                                            <td class="text-right" style="white-space: nowrap">
-                                                S/. {{sprintf('%.2f',$hijo->costo_total)}}
-                                            </td>
-                                            <td class="text-right" style="white-space: nowrap">
-                                                S/. {{sprintf('%.2f',$hijo->costo_dictado)}}
-                                            </td>
-                                            @if($key2==0)
-                                                <td rowspan="{{count($curso->hijos)}}"
-                                                    class="padre text-right border-start">
-                                                    {{$curso->alumnos}}
-                                                </td>
-                                                <td rowspan="{{count($curso->hijos)}}"
-                                                    style="white-space: nowrap"
-                                                    class="padre text-right">
-                                                    S/. {{sprintf('%.2f',($curso->costo_total))}}
-                                                </td>
-                                                <td rowspan="{{count($curso->hijos)}}"
-                                                    style="white-space: nowrap"
-                                                    class="padre text-right border-end text-bold">
-                                                    S/. {{sprintf('%.2f',($curso->costo_dictado))}}
-                                                </td>
-                                            @endif
+                    <div id="demo-rgt-tab-3" class="tab-pane fade">
+                        <div class="row">
+                            <div class="col-md-12">
+                                <h3>Cursos Integrados</h3>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12 table-responsive">
+                                <table class="table table-bordered table-condensed" style="font-size: 11px">
+                                    <thead>
+                                    <tr>
+                                        <th>Escuela</th>
+                                        <th>Currícula</th>
+                                        <th>Código</th>
+                                        <th>Docente</th>
+                                        <th>Curso</th>
+                                        <th>Horas esperadas</th>
+                                        <th>Pago esperado</th>
+                                        <th>Horas reales</th>
+                                        <th>Pago real</th>
+                                    </tr>
+                                    </thead>
+                                    <tbody>
+                                    @foreach($cursos_no_integrados as $key=>$c)
+                                        <tr>
+                                            <td>{{$c->escuela->nombre}}</td>
+                                            <td>{{$c->curricula}}</td>
+                                            <td>{{$c->codigo}}</td>
+                                            <td>{{$c->docente->nombre_completo}}</td>
+                                            <td>{{$c->nombre}}</td>
+                                            <td class="text-right" style="white-space: nowrap">{{$c->horas}}</td>
+                                            <td class="text-right" style="white-space: nowrap">S/. {{sprintf('%.2f',$c->costo_total)}}</td>
+                                            <td class="text-right" style="white-space: nowrap">{{$c->horas_dictadas}}</td>
+                                            <td class="text-bold text-right" style="white-space: nowrap">
+                                                S/. {{sprintf('%.2f',$c->costo_dictado)}}</td>
                                         </tr>
                                     @endforeach
-                                @endforeach
-                                </tbody>
-                            </table>
+                                    </tbody>
+                                </table>
+                            </div>
                         </div>
                     </div>
                 </div>

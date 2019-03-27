@@ -20,13 +20,13 @@ class ProrateoController extends Controller
         // $departamento = DepartamentoAcademico::findOrFail($departamento);
         $semestre = Semestre::findOrFail($semestre);
 
-        $cursos = DB::connection('sqlsrv')->select('EXEC sga.kw_prorateo_pagos_nivelacion ?', [$semestre->Semestre]);
+        $cursos_integrados = DB::connection('sqlsrv')->select('EXEC sga.kw_prorateo_pagos_nivelacion ?', [$semestre->Semestre]);
 
-        $cursos = $this->convierteConsultaAObjeto($cursos);
-        $cursos = $cursos->groupBy('padre.curso_programado_id');
+        $cursos_integrados = $this->convierteConsultaAObjeto($cursos_integrados);
+        $cursos_integrados = $cursos_integrados->groupBy('padre.curso_programado_id');
 
         $cursos_final = collect([]);
-        foreach ($cursos as $hijos) {
+        foreach ($cursos_integrados as $hijos) {
             $hijos_final = collect([]);
             foreach ($hijos as $hijo) {
                 $hijos_final->push($hijo->hijo);
@@ -34,7 +34,10 @@ class ProrateoController extends Controller
             $hijo->hijos = $hijos_final;
             $cursos_final->push($hijo);
         }
-        $cursos = $cursos_final;
-        return view('app.prorateo.index', compact('semestre', 'cursos'));
+        $cursos_integrados = $cursos_final;
+
+        $cursos_no_integrados = DB::connection('sqlsrv')->select('EXEC sga.kw_prorateo_pagos_nivelacion_no_integrados ?', [$semestre->Semestre]);
+        $cursos_no_integrados = $this->convierteConsultaAObjeto($cursos_no_integrados);
+        return view('app.prorateo.index', compact('semestre', 'cursos_integrados', 'cursos_no_integrados'));
     }
 }

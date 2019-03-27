@@ -100,7 +100,7 @@ class ActividadSemestralController extends Controller
         $actividad_semestre = ActividadSemestral::where('trabajador_id', $trabajador->getId())->firstOrFail();
 
         $cursos = collect(DB::connection('sqlsrv')->select('kw_docente_carga ?,?,?,?,?,?', array('01', $trabajador->DepartamentoAcademico,
-            config('settings')->semestre, 'C', $trabajador->Trabajador, 'N')));
+            '2018-2', 'C', $trabajador->Trabajador, 'N')));
         //dd($cursos);
         $cargas = CursoProgramado::where('TrabajadorTeoria', $trabajador->Trabajador)->where('Semestre', config('settings')->semestre)
             ->whereIn('tipo', ['N', 'P'])
