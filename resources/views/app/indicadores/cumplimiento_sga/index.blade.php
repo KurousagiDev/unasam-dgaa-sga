@@ -66,6 +66,15 @@
                                 @endforeach
                             </select>
                         </div>
+                        <div class="col-md-6">
+                            <h5 class="text-thin">Ordenar por</h5>
+                            <select v-select="order" class="form-control" id="departamento" name="departamento"
+                                    v-model="order">
+                                <option value="1">Asc</option>
+                                <option value="-1">Desc</option>
+
+                            </select>
+                        </div>
                     </div>
                     <div class="row">
                         <div class="col-md-12">
@@ -89,7 +98,7 @@
                                 </tr>
                                 </thead>
                                 <tbody>
-                                <tr v-for="docente in docentes">
+                                <tr v-for="docente in orderedDocentes">
                                     <td>@{{ docente.codigo }}</td>
                                     <td>@{{ docente.NombreCompleto }}</td>
                                     <td>@{{ docente.departamento.nombre }}</td>
@@ -138,6 +147,7 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/rateYo/2.3.2/jquery.rateyo.min.js"></script>
     <script src="{{asset('js/plugins/select2.js')}}"></script>
     <script src="{{asset('js/plugins/easypiechart.min.js')}}"></script>
+    <script src="/js/plugins/lodash.js"></script>
     <script>
         new Vue({
             el: "#app",
@@ -147,8 +157,9 @@
                 cantidad: 50,
                 departamento: 0,
                 fecha_inicio: '2017-04-24',
-                fecha_fin: '2017-08-08',
-                docentes: []
+                fecha_fin: '2018-09-16',
+                docentes: [],
+                order: 1
             },
             ready: function () {
                 $("#panel_cumplimiento").niftyOverlay();
@@ -159,7 +170,8 @@
                     $("#panel_cumplimiento").niftyOverlay('show');
                     this.$http.get('/indicadores/cumplimiento_sga/' + this.semestre, {
                         fecha_fin: this.fecha_fin,
-                        cantidad: this.cantidad
+                        cantidad: this.cantidad,
+                        departamento: this.departamento
                     }).then(function (response) {
                         this.docentes = response.data;
                         $("#panel_cumplimiento").niftyOverlay('hide');
@@ -191,6 +203,14 @@
                     var actividad_semestral = docente.actividad_semestral ? 1 : 0;
 
                     return silabos + formulas + notas + legajo + actividad_semestral;
+                }
+            },
+            computed: {
+                orderedDocentes: function (){
+                    var self = this;
+                    return _.orderBy(self.docentes, function(docente){
+                        return self.getResumen(docente);
+                    }, 'desc')
                 }
             }
         });

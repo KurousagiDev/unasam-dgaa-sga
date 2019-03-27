@@ -61,13 +61,14 @@ class CumplimientoSGAController extends Controller
         $trabajadores = Trabajador::conCarga($semestre)
             ->select('Trabajador.DepartamentoAcademico','Trabajador.Trabajador',
                 'Trabajador.Trabajador as codigo', 'Trabajador.NombreCompleto')
+            ->where('DepartamentoAcademico', $request->get('departamento'))
             ->distinct()->get()->take($cantidad);
         $fecha_fin = $this->asignarVariable('fecha_fin', Carbon::now(), $request);
         $trabajadores->map(function ($trabajador) use ($semestre, $fecha_fin) {
             $trabajador->NombreCompleto =utf8_encode($trabajador->NombreCompleto);
             $trabajador->departamento = $trabajador->departamento?$trabajador->departamento->nombre:'--No encontrado--';
             $trabajador->legajo = $trabajador->docente($semestre)->select('id')->where('created_at','<=',$fecha_fin)->first();
-            $trabajador->actividad_semestral = $trabajador->actividad_semestral($semestre)->select('id')->where('created_at','<=',$fecha_fin)->first();
+            $trabajador->actividad_semestral = $trabajador->actividad_semestral($semestre)->withTrashed()->select('id')->where('created_at','<=',$fecha_fin)->first();
             $trabajador->cursos = $trabajador->cursoprogramado($semestre)
                 ->select('CursoProgramado.CursoProgramado', 'CursoProgramado.Escuela', 'CursoProgramado.Curricula', 'CursoProgramado.Curso', 'CursoProgramado.Seccion', 'CursoProgramado.Semestre')
                 ->get();
