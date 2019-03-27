@@ -186,7 +186,7 @@ var self = this;
                     }).then(function (response) {
                         this.docentes = response.data;
                         Vue.nextTick(function () {
-                            self.iniciarDataTable('#table_reporte', '#button_container');
+                            self.iniciarDataTable2('#table_reporte', '#button_container');
                         });
                         $("#panel_cumplimiento").niftyOverlay('hide');
                     }).catch(function (response) {
@@ -217,6 +217,93 @@ var self = this;
                     var actividad_semestral = docente.actividad_semestral ? 1 : 0;
 
                     return silabos + formulas + notas + legajo + actividad_semestral;
+                },
+                iniciarDataTable2: function (tabla, contenedor, length) {
+                    $('[data-toggle="tooltip"]').tooltip();
+                    length = length || 25;
+                    var dtHandle = $(tabla).DataTable({
+                        select: {
+                            style: 'os',
+                            selector: 'td:first-child'
+                        },
+                        //  rowId: this.primary_key,
+                        //  columns: this.headers,
+                        //   data: this.rows,
+                        pageLength: 25,
+                        language: {
+                            "sProcessing": "Procesando...",
+                            "sLengthMenu": "Mostrar _MENU_ registros",
+                            "sZeroRecords": "No se encontraron resultados",
+                            "sEmptyTable": "Ningún dato disponible en esta tabla",
+                            "sInfo": "Mostrando registros del _START_ al _END_ de un total de _TOTAL_ registros",
+                            "sInfoEmpty": "Mostrando registros del 0 al 0 de un total de 0 registros",
+                            "sInfoFiltered": "(filtrado de un total de _MAX_ registros)",
+                            "sInfoPostFix": "",
+                            "sSearch": "Buscar:",
+                            "sUrl": "",
+                            "sInfoThousands": ",",
+                            "sLoadingRecords": "Cargando...",
+                            "oPaginate": {
+                                "sFirst": "Primero",
+                                "sLast": "Último",
+                                "sNext": "Siguiente",
+                                "sPrevious": "Anterior"
+                            },
+                            "oAria": {
+                                "sSortAscending": ": Activar para ordenar la columna de manera ascendente",
+                                "sSortDescending": ": Activar para ordenar la columna de manera descendente"
+                            }
+                        },
+                        buttons: [
+                            {
+                                extend: 'pdfHtml5',
+                                className: 'btn btn-danger btn-labeled fa fa-file-pdf-o',
+                                exportOptions: {
+                                    columns: ':visible'
+                                }
+                            },
+                            {
+                                extend: 'excelHtml5',
+                                text: 'Excel',
+                                className: 'btn btn-success btn-labeled fa fa-file-excel-o'
+                            },
+                            {
+                                extend: 'copyHtml5',
+                                text: 'Copiar',
+                                className: 'btn btn-default btn-labeled fa fa-copy pad-all'
+                            },
+                            {
+                                extend: 'print',
+                                text: 'Imprimir',
+                                className: 'btn btn-primary btn-labeled fa fa-print',
+                                customize: function (win) {
+                                    $(win.document.body)
+                                        .css('font-size', '8pt !important')
+                                        .prepend(
+                                            '<img src="/images/logo_fras_lg.png" />'
+                                        );
+
+                                    $(win.document.body).find('table')
+                                        .addClass('compact')
+                                        .addClass('table-condensed')
+                                        .css('font-size', '7pt');
+                                    $(win.document.body).find('tr')
+                                        .addClass('pad-no')
+                                },
+                                exportOptions: {
+                                    columns: ':visible',
+                                }
+                            },
+                            {
+                                extend: 'colvis',
+                                text: 'Ver/Ocultar columnas',
+                                className: 'btn btn-purple btn-labeled fa fa-eye'
+                            }
+                        ]
+                    });
+                    dtHandle.buttons()
+                        .container()
+                        .appendTo(contenedor);
                 }
             },
             computed: {
