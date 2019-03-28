@@ -12,7 +12,7 @@
             <i class="fa fa-dollar"></i>
             <span class="menu-title">
                 Productividad docente
-                <span class="label label-success pull-right">Nuevo</span>
+                <span class="label label-success pull-right">N</span>
             </span>
 
     </a>
