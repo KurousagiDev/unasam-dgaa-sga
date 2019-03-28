@@ -14,10 +14,10 @@
 
                 <!--Nav tabs-->
                 <ul class="nav nav-tabs tabs-right">
-                    <li class="active">
+                    <!--li class="active">
                         <a data-toggle="tab" href="#demo-rgt-tab-1">Resumen</a>
-                    </li>
-                    <li>
+                    </li-->
+                    <li class="active">
                         <a data-toggle="tab" href="#demo-rgt-tab-2">Integrados <span
                                     class="badge badge-success">{{$cursos_integrados->count()}}</span></a>
                     </li>
@@ -28,7 +28,7 @@
 
                 <!--Tabs Content-->
                 <div class="tab-content">
-                    <div id="demo-rgt-tab-1" class="tab-pane fade active in">
+                    <div id="demo-rgt-tab-1" class="tab-pane fade">
                         @foreach($cursos_integrados as $curso)
                             <div class="panel-body">
                                 <div class="row">
@@ -117,7 +117,7 @@
                             <hr>
                         @endforeach
                     </div>
-                    <div id="demo-rgt-tab-2" class="tab-pane fade">
+                    <div id="demo-rgt-tab-2" class="tab-pane fade active in">
                         <div class="row">
                             <div class="col-md-12">
                                 <h3>Cursos Integrados</h3>
@@ -227,7 +227,7 @@
                     <div id="demo-rgt-tab-3" class="tab-pane fade">
                         <div class="row">
                             <div class="col-md-12">
-                                <h3>Cursos Integrados</h3>
+                                <h3>Cursos No integrados</h3>
                             </div>
                         </div>
                         <div class="row">
@@ -258,7 +258,7 @@
                                             <td class="text-right" style="white-space: nowrap">S/. {{sprintf('%.2f',$c->costo_total)}}</td>
                                             <td class="text-right" style="white-space: nowrap">{{$c->horas_dictadas}}</td>
                                             <td class="text-bold text-right" style="white-space: nowrap">
-                                                S/. {{sprintf('%.2f',$c->costo_dictado)}}</td>
+                                                S/. {{sprintf('%.2f',$c->ad_honorem?0:$c->costo_dictado)}} {{$c->ad_honorem?'('.$c->observaciones.')':''}}</td>
                                         </tr>
                                     @endforeach
                                     </tbody>
