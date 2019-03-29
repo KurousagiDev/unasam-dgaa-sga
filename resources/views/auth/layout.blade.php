@@ -16,6 +16,10 @@
         <div class="session-carousel slide" data-ride="carousel" data-interval="3000">
             <div class="carousel-inner" role="listbox">
                 <div class="item active"
+                     style="background-image:url(/images/bg/bg_banner_capacitacion_2019.png);
+                background-size:contain;background-repeat: no-repeat;background-position: 50% 50%;">
+                </div>
+                <div class="item"
                      style="background-image:url(/images/bg/bg_aviso_actualizar_datos.png);
                 background-size:contain;background-repeat: no-repeat;background-position: 50% 50%;">
                 </div>
@@ -23,11 +27,6 @@
                      style="background-image:url(/images/bg/bg_recuperacion_2019_1.jpg);
                 background-size:contain;background-repeat: no-repeat;background-position: 50% 50%;">
                 </div>
-                <div class="item"
-                     style="background-image:url(/images/bg/bg_carpeta_docente.jpg);
-                background-size:contain;background-repeat: no-repeat;background-position: 50% 50%;">
-                </div>
-
             </div>
             {{--
                 <div class="item" style="background-image:url(http://lorempixel.com/1200/800?3);background-size:cover;background-repeat: no-repeat;background-position: 50% 50%;">
