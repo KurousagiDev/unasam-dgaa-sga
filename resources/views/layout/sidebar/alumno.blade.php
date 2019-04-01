@@ -86,7 +86,7 @@ user()), 'icon' => 'ti-bar-chart', 'text' => 'Todos los reportes', 'is_title' =>
 <li>
     <a href="{{route('alumno.prematricula.create', user())}}">
         <i class="fa fa-newspaper-o"></i>
-        <span class="menu-title">Prematrícula 2019-0</span>
+        <span class="menu-title">Prematrícula 2019-1</span>
     </a>
 </li>
 

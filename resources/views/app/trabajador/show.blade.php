@@ -5,6 +5,54 @@
     <div class="fixed-fluid" id="app" data-target="#app">
         <div class="fluid">
             <div class="col-md-12">
+                <div class="panel panel-bordered-primary">
+                    <div class="panel-body">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <img src="/images/bg/bg_banner_capacitacion_2019.png" style="width: 100%" alt="">
+                            </div>
+                            <div class="col-md-6" style="vertical-align: middle">
+                                <div class="row">
+                                    <div class="col-md-12  text-center">
+                                        <h3>Capacitación docente 2019-I</h3>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-12" style="font-size: 15px">
+                                        <ul>
+                                            <li>El control de asistencia se realizará en forma digital</li>
+                                            <li>Para la certificación se considerará la asistencia en su totalidad de
+                                                los días <b>03, 04 y 05 de abril</b> (mañana y tarde) y la presentación
+                                                del producto
+                                                requerido en el taller.
+                                            </li>
+                                            <li>Se recomienda portar laptop para los talleres.</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-12 text-right">
+                                        Quedan {{120-$inscritos}} cupo(s).
+
+                                    </div>
+                                </div>
+                                <hr>
+                                <div class="row" v-if="inscrito == 0">
+                                    <div class="col-md-12  text-center">
+                                        <button class="btn btn-info btn-lg" @click="inscribirse">Inscribirse</button>
+                                    </div>
+                                </div>
+                                <div class="row" v-if="inscrito == 1">
+                                    <div class="col-md-12  text-center">
+                                        <h4 class="text-success">Ya está inscrito</h4>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        <!--div class="col-md-12">
                 <div class="jumbotron text-main">
                     <h1>COMUNICADO</h1>
                     <p>Se comunica a todos los docentes con carga en el presente semestre 2018-2, que el ingreso y
@@ -13,7 +61,7 @@
                     <p><a href="{{route('trabajador.nota.index', $trabajador->Trabajador)}}"
                           class="btn btn-primary btn-lg">Ir al ingreso de notas</a></p>
                 </div>
-            </div>
+            </div-->
             <div class="col-md-4">
                 @include('app.trabajador/_show/perfil', ['trabajador' => $trabajador])
             </div>
@@ -144,7 +192,8 @@
             el: "#app",
             data: {
                 semestres: [],
-                semestre: ''
+                semestre: '',
+                inscrito: {{$inscrito}}
             },
             created: function () {
                 $('#app').niftyOverlay();
@@ -156,6 +205,19 @@
                 }).catch(function (response) {
                     $('#app').niftyOverlay('hide');
                 });
+            },
+            methods: {
+                inscribirse: function () {
+                    $('#app').niftyOverlay('show');
+                    this.$http.get('/api/inscripcion', {
+                        trabajador_id: '{{$trabajador->Trabajador}}'
+                    }).then(function (response) {
+                        this.inscrito = response.data.inscripcion;
+                        $('#app').niftyOverlay('hide');
+                    }).catch(function (response) {
+                        $('#app').niftyOverlay('hide');
+                    });
+                }
             }
         });
     </script>

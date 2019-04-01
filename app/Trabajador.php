@@ -224,6 +224,12 @@ class Trabajador extends Authenticatable
         return $this->belongsTo(Cargo::class, 'CargoAdministrativo', 'CargoAdministrativo');
     }
 
+
+    public function inscripcion()
+    {
+        return $this->hasOne(\App\Models\Sga\Inscripcion::class, 'trabajador_id', 'Trabajador');
+    }
+
     /**
      * Retorna la propuesta de precarga de los docentes
      *
