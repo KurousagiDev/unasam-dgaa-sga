@@ -85,13 +85,13 @@
                         <td>{{$curso?$curso->curso->Ciclo:''}}</td>
                         <td>{{$curso?$curso->curso->NumeroCreditos:''}}</td>
                         <td>{{$curso->veces}}</td>
-                        <td class="text-right">{{$curso->costo = $curso->curso->NumeroCreditos*40}}
+                        <!--td class="text-right">{{$curso->costo = $curso->curso->NumeroCreditos*40}}
                             .00
-                        </td>
+                        </td-->
                     </tr>
                 @endforeach
                 </tbody>
-                <tfoot>
+                <!--tfoot>
                 <tr>
                     <td colspan="4"></td>
                     <td class="text-bold">Créditos:</td>
@@ -119,7 +119,7 @@
                         @endif
                     </td>
                 </tr>
-                </tfoot>
+                </tfoot-->
             </table>
         </div>
         <div class="row">
