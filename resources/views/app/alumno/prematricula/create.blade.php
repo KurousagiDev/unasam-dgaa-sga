@@ -14,7 +14,7 @@
             <div class="panel" id="panel_matricula" data-target="#panel_matricula">
                 <!--Panel heading-->
                 <div class="panel-heading">
-                    <h3 class="panel-title">Proceso de matrícula {{$semestre}}</h3>
+                    <h3 class="panel-title">Proceso de matrícula 2 {{$semestre}}</h3>
                 </div>
 
                 <!--Panel body-->
@@ -76,6 +76,17 @@
                             </div>
                         </div>
                     @endif
+                    <div class="row">
+                        <div class="alert alert-warning">
+                            <h4>Estimado estudiante
+                            </h4>
+                            <p>Se le recomienda priorizar la matrícula priorizar la matrícula en materias
+                                correspondientes a ciclos <b>impares</b> <br>
+                                Para el caso de los ciclos pares (materias críticas), la programación de la materia y su
+                                matrícula será atendida de acuerdo a la oferta académica disponible(docentes, ambientes
+                                y horarios) y que no afecta la programación y ejecución de actividades del semetre 2019-I.</p>
+                        </div>
+                    </div>
                     <div class="row mar-top">
                         <div class="col-md-12">
                             <input type="hidden" id="ruta_obten_cursos"
@@ -395,7 +406,7 @@
                         swal('Error', 'No puede matricularse a más de {{config('settings.numero_maximo_cursos')}} cursos', 'error');
                         return;
                     }
-                    @endif
+                            @endif
 
                     var ruta = $("#ruta_api_matricula_store");
                     $("#panel_matricula").niftyOverlay('show');
