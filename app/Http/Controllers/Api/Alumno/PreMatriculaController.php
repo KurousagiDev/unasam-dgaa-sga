@@ -343,17 +343,17 @@ class PreMatriculaController extends Controller
                     ]);
                 }
             }
-           /*
-            $curso->grupos = collect([]);
-            if ($curso->llevable) {
-                $curso->grupos = $this->convierteConsultaAObjeto(DB::connection('sqlsrv')->select('EXEC sga.kw_alumno_matricula_create_obtener_grupos ?,?',
-                    [$curso->curso->id, $semestre]));
-                if ($curso->grupos->count() == 0) {
-                    $curso->llevable = false;
-                    $curso->motivos = $curso->motivos . '\n No se aperturó este semestre.';
-                }
-            }
-*/
+            /*
+             $curso->grupos = collect([]);
+             if ($curso->llevable) {
+                 $curso->grupos = $this->convierteConsultaAObjeto(DB::connection('sqlsrv')->select('EXEC sga.kw_alumno_matricula_create_obtener_grupos ?,?',
+                     [$curso->curso->id, $semestre]));
+                 if ($curso->grupos->count() == 0) {
+                     $curso->llevable = false;
+                     $curso->motivos = $curso->motivos . '\n No se aperturó este semestre.';
+                 }
+             }
+ */
             if (in_array(user()->getId(), ['181.2806.058', '181.2806.043', '181.2806.056', '181.2806.070', '181.2806.068', '181.2806.053', '181.2806.031', '181.2806.069', '181.2806.042',
                 '181.2806.008', '181.2806.028', '171.2806.038', '171.2806.042', '181.2806.067', '181.2806.048', '181.2904.029', '181.2904.019', '181.2904.002', '181.2904.010'])) {
                 if ($curso->curso->codigo != 'CB-M01') {
@@ -385,7 +385,7 @@ class PreMatriculaController extends Controller
             $ciclo_maximo_consecutivo = 8;
         } elseif ($ciclo_estudiante == 6 || $ciclo_estudiante == 7) {
             $ciclo_maximo_consecutivo = 9;
-        }  elseif ($ciclo_estudiante == 8) {
+        } elseif ($ciclo_estudiante == 8) {
             $ciclo_maximo_consecutivo = 10;
         } else {
             $ciclo_maximo_consecutivo = $ciclo_estudiante + 2;
@@ -401,7 +401,7 @@ class PreMatriculaController extends Controller
             $alumno->alumno, $alumno->Escuela, $alumno->Curricula, $semestre
         ]))->first();
 
-        $creditos_posibles = 100;
+        $creditos_posibles = 24;
         $condicion = 'Irregular';
         if ($promedios->creditosmatriculados == $promedios->creditosaprobados) {
             $condicion = 'Regular';

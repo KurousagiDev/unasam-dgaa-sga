@@ -80,7 +80,7 @@
                         <div class="alert alert-warning">
                             <h4>Estimado estudiante
                             </h4>
-                            <p>Se le recomienda priorizar la matrícula priorizar la matrícula en materias
+                            <p>Se le recomienda priorizar la matrícula en materias
                                 correspondientes a ciclos <b>impares</b> <br>
                                 Para el caso de los ciclos pares (materias críticas), la programación de la materia y su
                                 matrícula será atendida de acuerdo a la oferta académica disponible(docentes, ambientes
