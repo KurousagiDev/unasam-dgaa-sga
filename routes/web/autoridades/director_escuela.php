@@ -75,6 +75,12 @@ Route::group(['middleware' => ['web', 'auth:admin,alumno']], function () {
      */
     Route::get('estudiante/{escuela}/cruces/{semestre}','Web\Escuela\CrucesHorarioController@show')->name('app.escuela.horario.cruces.show');
 
+/**
+     * Indicadores
+     */
+    Route::get('escuela/{escuela}/indicadores','Web\Escuela\IndicadoresController@show')->name('app.escuela.indicadores.gestion_horarios.show');
+    Route::get('escuela/{escuela}/indicadores/{semestre}','Web\Escuela\IndicadoresController@index')->name('app.escuela.indicadores.gestion_horarios.index');
+
 
 
 });

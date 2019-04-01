@@ -95,6 +95,20 @@
                                 <small class="text-muted">Lista de estuadiantes con cruce de horario en su escuela</small>
                             </div>
                         </a>
+                        <a target="_blank"
+                          {{--href="{{route('app.escuela.indicadores.gestion_horarios.show',[$escuela,$semestre])}}"--}}
+                          href="{{route('app.escuela.indicadores.gestion_horarios.index',[$escuela,$semestre])}}"
+                           class="list-group-item">
+                            <div class="media-left pos-rel">
+                                <div class="icon-wrap icon-wrap-sm icon-circle bg-primary">
+                                    <i class="ti-bar-chart"></i>
+                                </div>
+                            </div>
+                            <div class="media-body">
+                                <p class="mar-no">Indicadores de gestión</p>
+                                <small class="text-muted">Indicadores de gestión del director de escuela</small>
+                            </div>
+                        </a>
                     </div>
             </div>
 
@@ -159,6 +173,7 @@
         @include('home.widgets._widget_mainlink_small', ['size' => 4, 'bg' => 'pink', 'icon' => 'fa-file', 'text'=>'Directiva 2018-II','desc' => 'Proyecto de Directiva de implementación del semestre académico 2018-II', 'a' => '/encuesta'])
  --}}
     </div>
+
 @endsection
 
 @section('containerclass','aside-bright')
