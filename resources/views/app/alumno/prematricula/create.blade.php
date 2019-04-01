@@ -2,7 +2,7 @@
 
 {{--Titulo--}}
 @section('title')
-    <h1 class="page-header text-overflow">Registro de matrícula {{$semestre}}</h1>
+    <h1 class="page-header text-overflow">Registro de prematrícula {{$semestre}}</h1>
     <p class="text-light">{{$alumno->NombreCompleto}}</p>
 @endsection
 @section('pagetitle','Prematrícula ' . $semestre)

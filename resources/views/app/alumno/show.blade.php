@@ -24,17 +24,17 @@
                     <div class="panel panel-colorful-info">
                         <div class="panel-heading">
                             <h3 class="panel-title text-main">
-                                MATRICULA – 2019-0
+                                PREMATRICULA – 2019-1
 
                             </h3>
                         </div>
                         <div class="panel-body">
 
-                            <h2 class="text-main">MATRÍCULA AL SEMESTRE 2019-0 <br>
+                            <h2 class="text-main">PREMATRÍCULA AL SEMESTRE 2019-1 <br>
                             </h2>
 
                             <h4 style="text-space: 10px">
-                                SE COMUNICA A TODOS LOS ESTUDIANTES QUE LA MATRÍCULA AL SEMESTRE 2019-0 ESTARÁ ACTIVA EN BREVE</h4>
+                                SE COMUNICA A TODOS LOS ESTUDIANTES QUE LA PREMATRÍCULA AL SEMESTRE 2019-1 ESTÁ ACTIVA</h4>
                             <p class=text-right>
                                 DBU / USYP
                             </p>
