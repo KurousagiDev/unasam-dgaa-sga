@@ -5,7 +5,7 @@
     <h1 class="page-header text-overflow">Registro de matrícula {{$semestre}}</h1>
     <p class="text-light">{{$alumno->NombreCompleto}}</p>
 @endsection
-@section('pagetitle','Matrícula ' . $semestre)
+@section('pagetitle','Prematrícula ' . $semestre)
 
 {{--Contenido--}}
 @section('content')
@@ -14,7 +14,7 @@
             <div class="panel" id="panel_matricula" data-target="#panel_matricula">
                 <!--Panel heading-->
                 <div class="panel-heading">
-                    <h3 class="panel-title">Proceso de matrícula 2 {{$semestre}}</h3>
+                    <h3 class="panel-title">Proceso de prematrícula {{$semestre}}</h3>
                 </div>
 
                 <!--Panel body-->
