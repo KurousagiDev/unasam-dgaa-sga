@@ -84,7 +84,8 @@
                                 correspondientes a ciclos <b>impares</b> <br>
                                 Para el caso de los ciclos pares (materias críticas), la programación de la materia y su
                                 matrícula será atendida de acuerdo a la oferta académica disponible(docentes, ambientes
-                                y horarios) y que no afecta la programación y ejecución de actividades del semetre 2019-I.</p>
+                                y horarios) y que no afecta la programación y ejecución de actividades del semetre
+                                2019-I.</p>
                         </div>
                     </div>
                     <div class="row mar-top">
@@ -424,6 +425,7 @@
                         curso.matriculado = true;
                         $("#panel_matricula").niftyOverlay('hide');
                         curso.rendimiento = response.data.rendimiento;
+                        curso.modificable = response.data.modificable;
                     }).catch(function (response) {
                         swal('Error', response.data.message, 'error');
                         $("#panel_matricula").niftyOverlay('hide');
