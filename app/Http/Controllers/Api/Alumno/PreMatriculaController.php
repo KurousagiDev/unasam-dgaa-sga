@@ -382,11 +382,11 @@ class PreMatriculaController extends Controller
         } elseif ($ciclo_estudiante == 2 || $ciclo_estudiante == 3) {
             $ciclo_maximo_consecutivo = 7;
         } elseif ($ciclo_estudiante == 4 || $ciclo_estudiante == 5) {
-            $ciclo_maximo_consecutivo = 9;
+            $ciclo_maximo_consecutivo = 8;
         } elseif ($ciclo_estudiante == 6 || $ciclo_estudiante == 7) {
-            $ciclo_maximo_consecutivo = 10;
+            $ciclo_maximo_consecutivo = 9;
         }  elseif ($ciclo_estudiante == 8) {
-            $ciclo_maximo_consecutivo = 11;
+            $ciclo_maximo_consecutivo = 10;
         } else {
             $ciclo_maximo_consecutivo = $ciclo_estudiante + 2;
         }
