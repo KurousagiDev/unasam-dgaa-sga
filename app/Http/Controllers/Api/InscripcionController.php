@@ -21,9 +21,9 @@ class InscripcionController extends Controller
 
         $trabajador = Trabajador::findOrFail($request->get('trabajador_id'));
 
-        if (user() != 'administrador') {
+        if (!user()->administrador()) {
             if (user()->getId() != $trabajador->Trabajador) {
-                abort(403, 'No tiene permisop para ver este recurso');
+                abort(403, 'No tiene permiso para ver este recurso');
             }
         }
 
