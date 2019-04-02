@@ -19,6 +19,19 @@
                         <small class="text-muted">Subir los silabos de mis cursos</small>
                     </div>
                 </a>
+
+                <a target="_blank" href="{{route('trabajador.silabo_competencias.create', $trabajador->Trabajador)}}"
+                   class="list-group-item">
+                    <div class="media-left pos-rel">
+                        <div class="icon-wrap icon-wrap-sm icon-circle bg-purple">
+                            <i class="ti-bar-chart"></i>
+                        </div>
+                    </div>
+                    <div class="media-body">
+                        <p class="mar-no">Registro de Silabo Digital</p>
+                        <small class="text-muted">Registrar silabo digital</small>
+                    </div>
+                </a>
                 {{--Formulas--}}
                 <a target="_blank" href="{{route('trabajador.formula.create', $trabajador->Trabajador)}}"
                    class="list-group-item">

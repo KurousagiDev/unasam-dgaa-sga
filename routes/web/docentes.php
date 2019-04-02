@@ -44,6 +44,11 @@ Route::group(['middleware' => ['auth:admin,docente', 'fichadocente','encuesta']]
      */
     Route::resource('trabajador.silabo', 'TrabajadorSilaboController');
     Route::resource('silabo', 'SilaboController');
+    /**
+     * Silabos Competencias
+     */
+    Route::resource('trabajador.silabo_competencias', 'TrabajadorSilaboCompetenciasController');
+    /*Route::resource('silabo_competencias', 'SilaboCompetenciasController');
 
     /**
      * Fórmulas

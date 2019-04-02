@@ -1,0 +1,285 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\CursoProgramado;
+use App\Escuela;
+use App\Models\Sga\Bibliografia;
+use App\Models\Sga\Duracion;
+use App\Models\Sga\Sumilla;
+use App\Models\Sga\SumillaCapacidad;
+use App\Models\Sga\SumillaProblema;
+use App\Models\Sga\TipoCompetencia;
+use App\Models\Sga\Unidad;
+use App\Models\Sga\UnidadSemana;
+use App\PreRequisito;
+use App\Silabo;
+use App\Trabajador;
+use App\Http\Requests\TrabajadorRequest as Request;
+use PDF;
+
+use App\Http\Requests;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Facades\File;
+
+class TrabajadorSilaboCompetenciasController extends Controller
+{
+
+    public function __construct()
+    {
+        //$this->middleware('auth:alumno, docente,admin');
+    }
+
+    /**
+     * Display a listing of the resource.
+     *
+     * @return \Illuminate\Http\Response
+     */
+    public function index(Trabajador $trabajador, Request $request)
+    {
+        $alumno = user();
+
+        if ($request->ajax()) {
+
+            $semestre = $request->get('semestre');
+            $cursos = $trabajador->cursoprogramado($request->get('semestre'))->get();
+
+            $cursos->map(function ($curso) use ($semestre) {
+                return [
+                    $curso->escuela_id = $curso->Escuela,
+                    $curso->nombre_docente = utf8_encode($curso->Nombredocente),
+                    $curso->nombre_escuela = $curso->escuela->nombre,
+                    $curso->nombre_curso = $curso->datoscurso->Nombre,
+                    $curso->curricula = $curso->Curricula,
+                    $curso->curso = trim($curso->Curso),
+                    $curso->datoscurso->Nombre = utf8_encode($curso->datoscurso->Nombre),
+                    $curso->datoscurso->Mascara = utf8_encode($curso->datoscurso->Mascara),
+                    $curso->datoscurso->nombre_equipo_especializado = utf8_encode($curso->datoscurso->nombre_equipo_especializado),
+
+                    $curso->docente = $curso->Trabajador,
+                    $curso->seccion = $curso->Seccion,
+                    $curso->silabo = Silabo::where([
+                        'escuela_id' => $curso->Escuela,
+                        'curricula' => $curso->Curricula,
+                        'curso' => trim($curso->Curso),
+                        'seccion' => $curso->Seccion,
+                        'semestre' => $semestre
+                    ])->first()
+                ];
+            });
+            return $cursos;
+        }
+
+        return view('pages.silabo.index');
+    }
+
+    /**
+     * Show the form for creating a new resource.
+     *
+     * @return \Illuminate\Http\Response
+     */
+    public function create(Request $request, Trabajador $trabajador)
+    {
+
+        //return;
+
+        $cursos = $trabajador->cursoprogramado(config('settings')->semestre)->get();
+        $semestres = $trabajador->cursoprogramado()->select('Semestre')->orderBy('Semestre', 'desc')->distinct()->get()->lists('Semestre');
+
+        $cursos->map(function ($curso, $key) {
+            return [
+                $curso->escuela_id = $curso->Escuela,
+                $curso->nombre_docente = utf8_encode($curso->Nombredocente),
+                $curso->nombre_escuela = $curso->escuela->nombre,
+                $curso->nombre_curso = $curso->datoscurso->Nombre,
+                $curso->curricula = $curso->Curricula,
+                $curso->curso = trim($curso->Curso),
+                $curso->datoscurso->Nombre = utf8_encode($curso->datoscurso->Nombre),
+                $curso->datoscurso->Mascara = utf8_encode($curso->datoscurso->Mascara),
+                $curso->datoscurso->nombre_equipo_especializado = utf8_encode($curso->datoscurso->nombre_equipo_especializado),
+
+                $curso->docente = $curso->Trabajador,
+                $curso->seccion = $curso->Seccion,
+                $curso->silabo = \App\Models\Sga\Silabo::where([
+                    'CursoProgramado' => $curso->CursoProgramado
+                ])->first()
+            ];
+        });
+        return view('app.trabajador.silabo_competencias.create', compact('cursos', 'semestres', 'trabajador'));
+    }
+
+    /**
+     * Store a newly created resource in storage.
+     *
+     * @param  \Illuminate\Http\Request $request
+     * @return \Illuminate\Http\Response
+     */
+    public function store($cursoprogramado, Request $request)
+    {
+        $this->validate($request, [
+            'silabo.resumen' => 'required',
+            'silabo.competencia' => 'required',
+            'silabo.tipocompetencia' => 'required',
+            'silabo.unidadcompetencia' => 'required',
+            'silabo.capacidades' => 'required',
+            'silabo.problemas' => 'required',
+            'silabo.libros' => 'required',
+            'silabo.paginas' => 'required',
+            'silabo.consejeria' => 'required',
+            'silabo.investigacion' => 'required',
+            'silabo.responsabilidad' => 'required',
+            'silabo.unidades' => 'required',
+        ]);
+        $capacidades = $request->get('silabo')['capacidades'];
+        $problemas = $request->get('silabo')['problemas'];
+        $unidades = $request->get('silabo')['unidades'];
+        $libros = $request->get('silabo')['libros'];
+        $paginas = $request->get('silabo')['paginas'];
+
+        $sumilla = Sumilla::create([
+            'resumen' => $request->get('silabo')['resumen'],
+            'competencia' => $request->get('silabo')['competencia'],
+            'tipoCompetencia_id' => $request->get('silabo')['tipocompetencia'],
+            'unidadCompetencia' => $request->get('silabo')['unidadcompetencia']
+        ]);
+        foreach ($capacidades as $capacidad) {
+            SumillaCapacidad::create([
+                'sumilla_id' => $sumilla->id,
+                'capacidad' => $capacidad['capacidad']
+            ]);
+        }
+        foreach ($problemas as $problema) {
+            SumillaProblema::create([
+                'sumilla_id' => $sumilla->id,
+                'problema' => $problema['problema']
+            ]);
+        }
+        $silabo = \App\Models\Sga\Silabo::create([
+            'sumilla_id' => $sumilla->id,
+            'consejeria' => $request->get('silabo')['consejeria'],
+            'investigacion' => $request->get('silabo')['investigacion'],
+            'responsabilidad' => $request->get('silabo')['responsabilidad'],
+            'CursoProgramado' => $cursoprogramado,
+            'duracion_id' => $request->get('duracion')
+        ]);
+        foreach ($unidades as $unidad) {
+            $uni = Unidad::create([
+                'indicador' => $unidad['indicador'],
+                'nombreUnidad' => $unidad['nombre'],
+                'numeroUnidad' => $unidad['numero'],
+                'peso' => $unidad['peso'],
+                'silabo_id' => $silabo->id,
+                'instrumento' => $unidad['instrumento'],
+                'procedimiento' => $unidad['procedimiento'],
+                'evidencia' => $unidad['evidencia'],
+            ]);
+            foreach ($unidad['semanas'] as $semana) {
+                UnidadSemana::create([
+                    'unidad_id' => $uni->id,
+                    'semana' => $semana['semana'],
+                    'saber' => $semana['saber'],
+                    'saberSer' => $semana['saberSer'],
+                    'saberHacer' => $semana['saberHacer'],
+                    'recurso' => $semana['recurso'],
+                    'actividad' => $semana['actividad']
+                ]);
+            }
+        }
+        foreach ($libros as $libro) {
+            Bibliografia::create([
+                'silabo_id' => $silabo->id,
+                'tipoReferencia' => 'libro',
+                'referencia' => $libro['referencia']
+                /*'autor' => $libro['autor'],
+                'titulo' => $libro['titulo'],
+                'año' => $libro['anio'],
+                'editorial' => $libro['editorial'],
+                'pais' => $libro['pais']*/
+            ]);
+        }
+        foreach ($paginas as $pagina) {
+            Bibliografia::create([
+                'silabo_id' => $silabo->id,
+                'tipoReferencia' => 'paginaweb',
+                'referenciaelectronica' => $pagina['referenciaelectronica']
+/*
+                'direccionPagina' => $pagina['link'],
+                'fechaConsulta' => $pagina['fecha'],
+                'nombrePagina' => $pagina['nombre']*/
+            ]);
+        }
+
+        return back();
+    }
+
+    /**
+     * Display the specified resource.
+     *
+     * @param  Silabo $silabo
+     * @return \Illuminate\Http\Response
+     */
+    public function show(Trabajador $trabajador, $cursoprogramado, Request $request)
+    {
+        $cursoprogramado = CursoProgramado::findOrFail($cursoprogramado);
+        $duracion = Duracion::where('semestre', $cursoprogramado->Semestre)->first();
+
+        if ($request->has('pdf')) {
+            return PDF::loadView('app.trabajador.silabo_competencias.print', compact('trabajador', 'cursoprogramado', 'duracion'))
+                ->stream('Silabo.pdf');
+        }
+
+        return view('app.trabajador.silabo_competencias.reporte', compact('trabajador', 'cursoprogramado', 'duracion'));
+    }
+
+    /**
+     * Show the form for editing the specified resource.
+     *
+     * @param  Silabo $silabo
+     * @return \Illuminate\Http\Response
+     */
+    public function edit(Trabajador $trabajador, $cursoprogramado)
+    {
+
+        $cursoprogramado = CursoProgramado::findOrFail($cursoprogramado);
+        $duracion = Duracion::where('semestre', $cursoprogramado->Semestre)->first();
+        $tipocompetencia = TipoCompetencia::all();
+
+        return view('app.trabajador.silabo_competencias.index', compact('cursoprogramado', 'trabajador', 'duracion', 'tipocompetencia'));
+    }
+
+    /**
+     * Update the specified resource in storage.
+     *
+     * @param  \Illuminate\Http\Request $request
+     * @param  Silabo $silabo
+     * @return \Illuminate\Http\Response
+     */
+    public function update(Request $request, Silabo $silabo)
+    {
+        //
+    }
+
+    /**
+     * Remove the specified resource from storage.
+     *
+     * @param  Silabo $silabo
+     * @return \Illuminate\Http\Response
+     */
+    public function destroy(Request $request, Trabajador $trabajador, $silabo)
+    {
+
+        $semestre = $request->has('semestre') ? $request->get('semestre') : config('settings.semestre');
+        $cursos = $trabajador->cursoprogramado($semestre)->get();
+
+        $cursos->each(function ($curso) {
+            return Silabo::where([
+                'escuela_id' => $curso->Escuela,
+                'curricula' => $curso->Curricula,
+                'curso' => trim($curso->Curso),
+                'seccion' => $curso->Seccion,
+                'semestre' => config('settings')->semestre
+            ])->delete();
+        });
+    }
+}
