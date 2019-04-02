@@ -3,7 +3,7 @@
 @include('layout.sidebar._sidebar_item', ['id' => 'alumno_index', 'url' => route('user.escuela.index', user()->id), 'icon' => 'ti-layout-grid4','text' => 'Escuelas', 'is_title' => true])
 
 <li class="list-header">Procesos</li>
-@include('layout.sidebar._sidebar_item', ['id' => 'escuela_requerimientos_index', 'url' => route('escuela.requerimientos.index', [user()->escuelas->first(),'semestre'=>'2018-2']),'icon' => 'ti-file', 'text' => 'Solicitar apertura de cursos', 'is_title' => true])
+@include('layout.sidebar._sidebar_item', ['id' => 'escuela_requerimientos_index', 'url' => route('escuela.requerimientos.index', [user()->escuelas->first(),'semestre'=> config('settings.semestre')]),'icon' => 'ti-file', 'text' => 'Solicitar apertura de cursos', 'is_title' => true])
 @include('layout.sidebar._sidebar_item', ['id' => 'escuela_horario_index', 'url' => route('escuela.horario.index', user()->escuelas->first()), 'icon' => 'ti-calendar','text' => 'Elaboración de horarios', 'is_title' => true])
 @include('layout.sidebar._sidebar_item', ['id' => 'escuela_paralelos_index', 'url' => route('escuela.paralelos.index', user()->escuelas->first()), 'icon' => 'pli-arrow-inside','text' => 'Materias paralelas', 'is_title' => true])
 
