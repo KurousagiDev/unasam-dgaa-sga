@@ -95,7 +95,7 @@
                                         <span class="label label-info">@{{curso.ciclo}}-@{{curso.creditos}}
                                             -@{{curso.tipo_curso}}</span></td>
                                     <td class="text-center">
-                                          <span class="label label-success">@{{curso.horas_teoria}}-@{{curso.horas_practica}}@{{ curso.horas_reales==curso.horas_practica?'':('('+curso.horas_reales+')') }}</span>
+                                          <span class="label label-mint">@{{curso.horas_teoria}}-@{{curso.horas_practica}}@{{ curso.horas_reales==curso.horas_practica?'':('('+curso.horas_reales+')') }}</span>
                                     </td>
                                     <td>@{{curso.departamento}}</td>
                                     {{--}}  <td class="text-center">@{{curso.alumnos_con_pago}}</td>--}}
