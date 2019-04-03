@@ -230,8 +230,8 @@
                     let cursos_no_criticos_solicitados = 0;
                     let self = this;
 
-                    numero_cursos_no_criticos = _.filter(self.cursos, {'critico': false});
-                    cursos_no_criticos_solicitados = _.filter(self.cursos, {'critico': false, 'solicitado': true});
+                    numero_cursos_no_criticos = _.filter(self.cursos, {'critico': false, 'dictable': true});
+                    cursos_no_criticos_solicitados = _.filter(self.cursos, {'critico': false, 'solicitado': true, 'dictable': true});
 
                     return 100 * (cursos_no_criticos_solicitados.length / numero_cursos_no_criticos.length);
                 },
