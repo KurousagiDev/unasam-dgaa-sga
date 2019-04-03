@@ -61,12 +61,20 @@
                             </div>
 
                         </div>
-                        <div class="col-md-4">
+                        <div class="col-md-2">
                             <label>&nbsp;</label><br>
                             <a :href="ruta_imprimir"
                                target="_blank"
                                class="btn btn-primary btn-labeled fa fa-print">
                                 Imprimir
+                            </a>
+                        </div>
+                        <div class="col-md-2">
+                            <label>&nbsp;</label><br>
+                            <a href="{{route('departamento.integracion.edit', [$departamento, $semestre])}}"
+                               target="_blank"
+                               class="btn btn-primary btn-labeled fa fa-print">
+                                Ver integrados
                             </a>
                         </div>
                     </div>

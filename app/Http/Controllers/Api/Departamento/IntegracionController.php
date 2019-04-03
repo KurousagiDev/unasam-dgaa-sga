@@ -80,10 +80,10 @@ class IntegracionController extends Controller
         foreach ($cursos as $hijos) {
             $hijos_final = collect([]);
             foreach ($hijos as $hijo) {
-                $hijos_final->push($hijo['hijo']);
+                $hijos_final->push($hijo->hijo);
             }
-            $hijo = $hijos->first()['curso'];
-            $hijo['hijos'] = $hijos_final;
+            $hijo = $hijos->first()->curso;
+            $hijo->hijos = $hijos_final;
             $cursos_final->push($hijo);
         }
         $cursos = $cursos_final;
