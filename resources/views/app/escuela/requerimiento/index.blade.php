@@ -70,19 +70,17 @@
                                     <th>Código</th>
                                     <th width="3%">Cur.</th>
                                     <th>Curso</th>
-                                    <th width="3%">Ciclo</th>
-                                    <th width="3%">Tipo</th>
-                                    <th width="3%">Cred</th>
-                                    <th width="3%">HT</th>
-                                    <th width="3%">HP</th>
+                                    <th width="3%" style="white-space: nowrap">Cic-Cred-T</th>
+                                    <th width="3%" style="white-space: nowrap">HT-HP</th>
                                     <th>Departamento <br> Académico</th>
                                     {{--}} <th>Matri.</th>--}}
                                     <th>Matriculados</th>
                                     <th>Solicitar</th>
+                                    <th width="3%">Crítico</th>
                                 </tr>
                                 </thead>
                                 <tbody>
-                                <tr v-for="(key, curso) in cursos">
+                                <tr v-for="(key, curso) in cursos" v-if="curso.dictable == dictable">
                                     <td>
                                         @{{key+1}}
                                     </td>
@@ -93,11 +91,12 @@
                                             @{{curso.curso}}
                                         </a>
                                     </td>
-                                    <td class="text-center">@{{curso.ciclo}}</td>
-                                    <td class="text-center">@{{curso.tipo_curso}}</td>
-                                    <td class="text-center">@{{curso.creditos}}</td>
-                                    <td class="text-center">@{{curso.horas_teoria}}</td>
-                                    <td class="text-center">@{{curso.horas_practica}}@{{ curso.horas_reales==curso.horas_practica?'':('('+curso.horas_reales+')') }}</td>
+                                    <td class="text-center">
+                                        <span class="label label-info">@{{curso.ciclo}}-@{{curso.creditos}}
+                                            -@{{curso.tipo_curso}}</span></td>
+                                    <td class="text-center">
+                                          <span class="label label-success">@{{curso.horas_teoria}}-@{{curso.horas_practica}}@{{ curso.horas_reales==curso.horas_practica?'':('('+curso.horas_reales+')') }}</span>
+                                    </td>
                                     <td>@{{curso.departamento}}</td>
                                     {{--}}  <td class="text-center">@{{curso.alumnos_con_pago}}</td>--}}
                                     <td class="text-center">@{{curso.alumnos}}</td>
@@ -110,6 +109,9 @@
                                                 @click="solicitarCurso(curso)">
                                             <i class=" fa fa-edit"></i> No solicitado
                                         </button>
+                                    </td>
+                                    <td class="text-center">
+                                        <span class="label label-danger" v-if="curso.critico">Crítico</span>
                                     </td>
                                 </tr>
                                 </tbody>
@@ -156,7 +158,8 @@
                 ruta_web: '',
                 semestre_actual: '',
                 escuela_id: '{{$escuela->escuela_id}}',
-                semestre_id: '{{$semestre}}'
+                semestre_id: '{{$semestre}}',
+                dictable: true
             },
             created: function () {
                 $("#panel_cursos").niftyOverlay();
