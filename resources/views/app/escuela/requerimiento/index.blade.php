@@ -70,8 +70,11 @@
                                     <th>Código</th>
                                     <th width="3%">Cur.</th>
                                     <th>Curso</th>
-                                    <th width="3%" style="white-space: nowrap">Cic-Cred-T</th>
-                                    <th width="3%" style="white-space: nowrap">HT-HP</th>
+                                    <th width="3%" style="white-space: nowrap">Cic</th>
+                                    <th width="3%" style="white-space: nowrap">Cred</th>
+                                    <th width="3%" style="white-space: nowrap">T</th>
+                                    <th width="3%" style="white-space: nowrap">HT</th>
+                                    <th width="3%" style="white-space: nowrap">HP</th>
                                     <th>Departamento <br> Académico</th>
                                     {{--}} <th>Matri.</th>--}}
                                     <th>Matriculados</th>
@@ -91,12 +94,11 @@
                                             @{{curso.curso}}
                                         </a>
                                     </td>
-                                    <td class="text-center">
-                                        <span class="label label-info">@{{curso.ciclo}}-@{{curso.creditos}}
-                                            -@{{curso.tipo_curso}}</span></td>
-                                    <td class="text-center">
-                                          <span class="label label-mint">@{{curso.horas_teoria}}-@{{curso.horas_practica}}@{{ curso.horas_reales==curso.horas_practica?'':('('+curso.horas_reales+')') }}</span>
-                                    </td>
+                                    <td class="text-center">@{{curso.ciclo}}</td>
+                                    <td class="text-center">@{{curso.creditos}}</td>
+                                    <td class="text-center">@{{curso.tipo_curso}}</td>
+                                    <td class="text-center">@{{curso.horas_teoria}}</td>
+                                    <td class="text-center">@{{curso.horas_practica}}@{{ curso.horas_reales==curso.horas_practica?'':('('+curso.horas_reales+')') }}</td>
                                     <td>@{{curso.departamento}}</td>
                                     {{--}}  <td class="text-center">@{{curso.alumnos_con_pago}}</td>--}}
                                     <td class="text-center">@{{curso.alumnos}}</td>
@@ -180,7 +182,7 @@
                         this.cursos = response.data.cursos;
                         $("#panel_cursos").niftyOverlay('hide');
                         this.$nextTick(function () {
-                            $("#tabla_cruces").DataTable();
+                           // $("#tabla_cruces").DataTable();
                         });
                     }).catch(function (response) {
                         swal('Error', response.data ? response.data.mensaje : '', 'error');
