@@ -30,6 +30,9 @@ class InscripcionController extends Controller
         $datos['fecha_inscripcion'] = Carbon::now()->toDateString();
         $inscripciones = !!$trabajador->inscripcion;
 
+        if(!user()->administrador()){
+            abort(403);
+        }
         if (!$inscripciones)
             $inscripcion = Inscripcion::create($datos);
 
