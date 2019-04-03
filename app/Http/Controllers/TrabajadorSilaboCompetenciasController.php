@@ -60,7 +60,7 @@ class TrabajadorSilaboCompetenciasController extends Controller
 
                     $curso->docente = $curso->Trabajador,
                     $curso->seccion = $curso->Seccion,
-                    $curso->silabo = \App\Models\Sga\Silabo::where([
+                    $curso->silabo = !!\App\Models\Sga\Silabo::where([
                         'CursoProgramado' => $curso->CursoProgramado
                     ])->first()
                 ];
@@ -98,7 +98,7 @@ class TrabajadorSilaboCompetenciasController extends Controller
 
                 $curso->docente = $curso->Trabajador,
                 $curso->seccion = $curso->Seccion,
-                $curso->silabo = \App\Models\Sga\Silabo::where([
+                $curso->silabo = !!\App\Models\Sga\Silabo::where([
                     'CursoProgramado' => $curso->CursoProgramado
                 ])->first()
             ];
