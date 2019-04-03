@@ -83,13 +83,13 @@
                             <h4>Cursos de ciclos impares</h4>
                         </div>
                     </div>
-                    @include('app.departamento.carga.create.tabla', ['cursos' => 'cursos_impares'])
+                    @include('app.departamento.carga.create.tabla', ['cursos' => 'cursos_impares', 'mostrar' => true])
                     <div class="row">
                         <div class="col-md-12">
                             <h4>Cursos críticos</h4>
                         </div>
                     </div>
-                    @include('app.departamento.carga.create.tabla', ['cursos' => 'cursos_pares'])
+                    @include('app.departamento.carga.create.tabla', ['cursos' => 'cursos_pares', 'mostrar' => 'suficientes_cursos_impares_programados'])
                 </div>
             </div>
         </div>

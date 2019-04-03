@@ -1,4 +1,4 @@
-<div class="row">
+<div class="row" v-show="{{$mostrar}}">
     <div class="col-md-12 table-responsive">
         <table class="table table-hover table-condensed table-bordered" id="table_teoria"
                style="width: 100%; font-size: 11px">
