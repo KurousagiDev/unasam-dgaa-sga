@@ -19,7 +19,6 @@
                     </h3>
                 </div>
                 <div class="panel-body">
-                    @{{ criticosDictables }}
                     <input type="hidden" id="ruta_api_requerimiento"
                            value="{{route('api.escuela.requerimientos.index', $escuela->id)}}">
                     <input type="hidden" id="ruta_web_requerimiento"

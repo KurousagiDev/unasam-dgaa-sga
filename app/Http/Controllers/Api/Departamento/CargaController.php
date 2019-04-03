@@ -465,8 +465,7 @@ class CargaController extends Controller
      */
     private function fetchDocentes($departamento)
     {
-        $docentes = $departamento->trabajadores()->whereNotIn('Categoria', ['04', '05'])
-            ->where('Dedicacion', '!=', 'JP')->where('NombreCompleto', 'NOT LIKE', '%CONTRATO%')->select('Trabajador', 'NombreCompleto')->get();
+        $docentes = $departamento->trabajadores()->select('Trabajador', 'NombreCompleto')->get();
         $docentes->map(function ($docente) {
             return $docente->NombreCompleto = utf8_encode($docente->NombreCompleto);
         });
