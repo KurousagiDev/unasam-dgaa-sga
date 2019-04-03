@@ -92,7 +92,7 @@
             },
             methods: {
                 showCursos: function (semestre) {
-                    this.$http.get('/trabajador/{{$trabajador->Trabajador}}/silabo', {
+                    this.$http.get('/trabajador/{{$trabajador->Trabajador}}/silabo_competencias', {
                         semestre: semestre
                     }).then(function (response) {
                         console.log(response.data);

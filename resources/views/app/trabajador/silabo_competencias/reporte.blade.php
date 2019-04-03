@@ -271,6 +271,30 @@
                         <div class="col-md-12">
                             <p><b>3.3. Sistema de evaluación</b></p>
                         </div>
+                        <div class="row">
+                        <div class="col-md-12">
+                            El sistema de evaluación adoptado para la asignatura será:
+                        </div>
+                        </div>
+                        @foreach($cursoprogramado->silaboCompetencia->unidades as $unidad)
+                            <div class="col-md-3">
+                                - Unidad Didáctica {{$unidad->numeroUnidad}}
+                            </div>
+                            <div class="col-md-9">
+                                : UD{{$unidad->numeroUnidad}}
+                            </div>
+                        @endforeach
+                        <div class="row">
+                            <div class="col-md-12">
+                            PF: @foreach($cursoprogramado->silaboCompetencia->unidades as $key=>$unidad)
+                                    @if($key==0)
+                                        {{$unidad->peso/100}}UD{{$unidad->numeroUnidad}} +
+                                        @else
+                                        {{$unidad->peso/100}}UD{{$unidad->numeroUnidad}}
+                                    @endif
+                                    @endforeach
+                            </div>
+                        </div>
                     </div>
                     <div class="row">
                         <p><b>IV. INVESTIGACIÓN FORMATIVA</b></p>
@@ -301,16 +325,16 @@
                     </div>
                     <div class="row">
                         @foreach($cursoprogramado->silaboCompetencia->bibliografias as $bibliografia)
-                        @if($bibliografia->tipoReferencia=='libro')
-                        <div class="col-md-12">
-                            - {{$bibliografia->referencia}}.
-                        </div>
+                            @if($bibliografia->tipoReferencia=='libro')
+                                <div class="col-md-12">
+                                    - {{$bibliografia->referencia}}.
+                                </div>
                             @else
                                 <div class="col-md-12">
                                     - {{$bibliografia->referenciaelectronica}}.
                                 </div>
                             @endif
-                            @endforeach
+                        @endforeach
                     </div>
                 </div>
             </div>

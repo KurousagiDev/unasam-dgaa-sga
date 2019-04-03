@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\CursoProgramado;
 use App\Escuela;
+use App\Formula;
 use App\Models\Sga\Bibliografia;
 use App\Models\Sga\Duracion;
 use App\Models\Sga\Sumilla;
@@ -59,12 +60,8 @@ class TrabajadorSilaboCompetenciasController extends Controller
 
                     $curso->docente = $curso->Trabajador,
                     $curso->seccion = $curso->Seccion,
-                    $curso->silabo = Silabo::where([
-                        'escuela_id' => $curso->Escuela,
-                        'curricula' => $curso->Curricula,
-                        'curso' => trim($curso->Curso),
-                        'seccion' => $curso->Seccion,
-                        'semestre' => $semestre
+                    $curso->silabo = \App\Models\Sga\Silabo::where([
+                        'CursoProgramado' => $curso->CursoProgramado
                     ])->first()
                 ];
             });
@@ -174,6 +171,16 @@ class TrabajadorSilaboCompetenciasController extends Controller
                 'procedimiento' => $unidad['procedimiento'],
                 'evidencia' => $unidad['evidencia'],
             ]);
+            foreach ($unidades as $unidad) {
+                Formula::create([
+                    'curso_programado_id' => $cursoprogramado,
+                    'variable' => 'UD'.$unidad['numero'],
+                    'descripcion'=>'Unidad Didactica'.$unidad['numero'],
+                    'peso'=>$unidad['peso'],
+                    'tipo'=>1,
+                    'variable_id'=>0
+                ]);
+            }
             foreach ($unidad['semanas'] as $semana) {
                 UnidadSemana::create([
                     'unidad_id' => $uni->id,
@@ -203,10 +210,10 @@ class TrabajadorSilaboCompetenciasController extends Controller
                 'silabo_id' => $silabo->id,
                 'tipoReferencia' => 'paginaweb',
                 'referenciaelectronica' => $pagina['referenciaelectronica']
-/*
-                'direccionPagina' => $pagina['link'],
-                'fechaConsulta' => $pagina['fecha'],
-                'nombrePagina' => $pagina['nombre']*/
+                /*
+                                'direccionPagina' => $pagina['link'],
+                                'fechaConsulta' => $pagina['fecha'],
+                                'nombrePagina' => $pagina['nombre']*/
             ]);
         }
 
@@ -242,9 +249,8 @@ class TrabajadorSilaboCompetenciasController extends Controller
     {
 
         $cursoprogramado = CursoProgramado::findOrFail($cursoprogramado);
-        $duracion = Duracion::where('semestre', $cursoprogramado->Semestre)->first();
+        $duracion = Duracion::where('Semestre', $cursoprogramado->Semestre)->first();
         $tipocompetencia = TipoCompetencia::all();
-
         return view('app.trabajador.silabo_competencias.index', compact('cursoprogramado', 'trabajador', 'duracion', 'tipocompetencia'));
     }
 

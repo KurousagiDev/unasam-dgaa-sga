@@ -392,10 +392,10 @@
                                                     </td>
                                                     <td>
                                                         <div class="form-group">
-                                                            <textarea class="form-control z-depth-1" cols="20"
+                                                            <input class="form-control z-depth-1" cols="20" type="number"
                                                                       rows="5" v-model="unidad.peso"
                                                                       placeholder="Peso" required>
-                                                            </textarea>
+                                                            </input>
                                                         </div>
                                                     </td>
                                                 </tr>

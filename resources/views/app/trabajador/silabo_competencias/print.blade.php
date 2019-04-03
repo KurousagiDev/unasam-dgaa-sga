@@ -14,7 +14,7 @@
             <hr>
             <div class="row">
                 <div class="col-md-12" align="center">
-                    <p><b>SILABO DE {{utf8_decode($cursoprogramado->datoscurso->Nombre)}}</b></p>
+                    <p><b>SILABO DE {{utf8_encode($cursoprogramado->datoscurso->Nombre)}}</b></p>
                 </div>
             </div>
             <div class="row">
@@ -137,46 +137,46 @@
                 <p><b>II. SUMILLA</b></p>
             </div>
             <div class="row">
-                <div class="col-xs-12">
+                <div class="col-xs-12 espacio1">
                     <p><b>2.1. Resumen</b></p>
                 </div>
-                <div class="col-xs-12">
+                <div class="col-xs-12 espacio2" style="text-align: justify;">
                     {{$cursoprogramado->silaboCompetencia->sumilla->resumen}}
                 </div>
             </div>
             <div class="row">
-                <div class="col-xs-12">
+                <div class="col-xs-12 espacio1">
                     <p><b>2.2. Relación con el perfil del egresado</b></p>
                 </div>
-                <div class="col-xs-12">
+                <div class="col-xs-12 espacio2">
                     <p><b>2.2.1. Competencia genérica o específica</b></p>
                 </div>
-                <div class="col-xs-12">
+                <div class="col-xs-12 espacio3" style="text-align: justify;">
                     {{$cursoprogramado->silaboCompetencia->sumilla->competencia}}
                 </div>
-                <div class="col-xs-12">
+                <div class="col-xs-12 espacio2">
                     <p><b>2.2.2. Unidad de competencia</b></p>
                 </div>
-                <div class="col-xs-12">
+                <div class="col-xs-12 espacio3" style="text-align: justify;">
                     {{$cursoprogramado->silaboCompetencia->sumilla->unidadCompetencia}}
                 </div>
             </div>
             <div class="row">
-                <div class="col-xs-12">
+                <div class="col-xs-12 espacio1">
                     <p><b>2.3. Capacidades</b></p>
                 </div>
                 @foreach($cursoprogramado->silaboCompetencia->sumilla->sumilla_capacidades as $capacidad)
-                    <div class="col-xs-12">
+                    <div class="col-xs-12 espacio2" style="text-align: justify;">
                         - {{$capacidad->capacidad}}
                     </div>
                 @endforeach
             </div>
             <div class="row">
-                <div class="col-xs-12">
+                <div class="col-xs-12 espacio1">
                     <p><b>2.4. Problemas</b></p>
                 </div>
                 @foreach($cursoprogramado->silaboCompetencia->sumilla->sumilla_problemas as $problema)
-                    <div class="col-xs-12">
+                    <div class="col-xs-12 espacio2" style="text-align: justify;">
                         - {{$problema->problema}}
                     </div>
                 @endforeach
@@ -185,24 +185,24 @@
                 <p><b>III. PROGRAMACIÓN Y EVALUACIÓN</b></p>
             </div>
             <div class="row">
-                <div class="col-xs-12">
+                <div class="col-xs-12 espacio1">
                     <p><b>3.1. Programación de contenidos y actividades</b></p>
                 </div>
             </div>
             <div class="row">
-                <div class="col-xs-12">
+                <div class="col-xs-12 espacio2">
                     @foreach($cursoprogramado->silaboCompetencia->unidades as $unidad)
                         <table class="table table-responsive table-bordered">
                             <thead>
                             <tr><b>Unidad Didáctica {{$unidad->numeroUnidad}}: {{$unidad->nombreUnidad}}</b>
                             </tr>
                             <tr>
-                                <th width="10%">Semana</th>
-                                <th width="15%">Saber</th>
+                                <th width="6%">Semana</th>
+                                <th width="14%">Saber</th>
                                 <th width="15%">Saber hacer</th>
                                 <th width="15%">Saber ser</th>
-                                <th width="22%">Actividad(es) de aprendizaje</th>
-                                <th width="22%">Recurso(s)</th>
+                                <th width="18%">Actividad(es) de aprendizaje</th>
+                                <th width="12%">Recurso(s)</th>
                             </tr>
                             </thead>
                             <tbody>
@@ -220,7 +220,7 @@
                         </table>
                     @endforeach
                     <div class="row">
-                        <div class="col-xs-12">
+                        <div class="col-xs-12 espacio1">
                             <p><b>3.2. Procedimientos de evaluación</b></p>
                         </div>
                     </div>
@@ -229,10 +229,11 @@
                             <table class="table table-responsive table-bordered">
                                 <thead>
                                 <tr>
-                                    <th width="10%">Unidad</th>
+                                    <th width="7%">Unidad</th>
                                     <th width="20%">Indicadores de Evaluación</th>
-                                    <th width="20%">Procedimiento</th>
                                     <th width="20%">Instrumento(s)</th>
+                                    <th width="20%">Procedimiento(s)</th>
+                                    <th width="20%">Evidencia o producto</th>
                                     <th width="15%">Peso</th>
                                 </tr>
                                 </thead>
@@ -241,8 +242,9 @@
                                     <tr>
                                         <td>{{$unidad->numeroUnidad}}</td>
                                         <td>{{$unidad->indicador}}</td>
-                                        <td>{{$unidad->procedimiento}}</td>
                                         <td>{{$unidad->instrumento}}</td>
+                                        <td>{{$unidad->procedimiento}}</td>
+                                        <td>{{$unidad->evidencia}}</td>
                                         <td>{{$unidad->peso}}</td>
                                     </tr>
                                 @endforeach
@@ -251,15 +253,44 @@
                         </div>
                     </div>
                     <div class="row">
-                        <div class="col-xs-12">
+                        <div class="col-md-12 espacio1">
                             <p><b>3.3. Sistema de evaluación</b></p>
                         </div>
+                        <div class="row">
+                            <div class="col-xs-12 espacio2">
+                                El sistema de evaluación adoptado para la asignatura será:
+                            </div>
+                        </div>
+                        <div class="row">
+                            <br>
+                        @foreach($cursoprogramado->silaboCompetencia->unidades as $unidad)
+                            <div class="col-xs-2 espacio3">
+                                - Unidad Didáctica {{$unidad->numeroUnidad}}
+                            </div>
+                            <div class="col-xs-8">
+                                : UD{{$unidad->numeroUnidad}}
+                            </div>
+                        @endforeach
+                        </div>
+                        <br>
+                        <div class="row">
+                            <div class="col-xs-12 espacio3">
+                                <b>PF:</b> @foreach($cursoprogramado->silaboCompetencia->unidades as $key=>$unidad)
+                                    @if($key==0)
+                                        {{$unidad->peso/100}}UD{{$unidad->numeroUnidad}} +
+                                    @else
+                                        {{$unidad->peso/100}}UD{{$unidad->numeroUnidad}}
+                                    @endif
+                                @endforeach
+                            </div>
+                        </div>
                     </div>
+                        <br>
                     <div class="row">
                         <p><b>IV. INVESTIGACIÓN FORMATIVA</b></p>
                     </div>
                     <div class="row">
-                        <div class="col-xs-12">
+                        <div class="col-xs-12 espacio1" style="text-align: justify;">
                             {{$cursoprogramado->silaboCompetencia->investigacion}}
                         </div>
                     </div>
@@ -267,7 +298,7 @@
                         <p><b>V. RESPONSABILIDAD SOCIAL</b></p>
                     </div>
                     <div class="row">
-                        <div class="col-xs-12">
+                        <div class="col-xs-12 espacio1" style="text-align: justify;">
                             {{$cursoprogramado->silaboCompetencia->responsabilidad}}
                         </div>
                     </div>
@@ -275,7 +306,7 @@
                         <p><b>VI. CONSEJERÍA/ORIENTACIÓN</b></p>
                     </div>
                     <div class="row">
-                        <div class="col-xs-12">
+                        <div class="col-xs-12 espacio1" style="text-align: justify;">
                             {{$cursoprogramado->silaboCompetencia->consejeria}}
                         </div>
                     </div>
@@ -285,12 +316,12 @@
                     <div class="row">
                         @foreach($cursoprogramado->silaboCompetencia->bibliografias as $bibliografia)
                             @if($bibliografia->tipoReferencia=='libro')
-                                <div class="col-xs-12">
+                                <div class="col-xs-12 espacio1">
                                     - {{$bibliografia->autor}} ({{$bibliografia->año}}) <b><i>{{$bibliografia->titulo}}.</i></b>
                                     {{$bibliografia->pais}}; Editorial: {{$bibliografia->editorial}}.
                                 </div>
                             @else
-                                <div class="col-xs-12">
+                                <div class="col-xs-12 espacio1">
                                     - {{$bibliografia->direccionPagina}}; {{$bibliografia->nombrePagina}}. Fecha de consulta:
                                     {{$bibliografia->fechaConsulta}}.
                                 </div>
@@ -306,6 +337,12 @@
     <style>
         .espacio1 {
             margin-left: 10px;
+        }
+        .espacio2{
+            margin-left: 40px;
+        }
+        .espacio3{
+            margin-left: 85px;
         }
     </style>
     @endsection
