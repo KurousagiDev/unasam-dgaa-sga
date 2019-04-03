@@ -29,7 +29,7 @@
             <hr>
             <div class="row">
                 <div class="col-md-12" align="center">
-                    <p><b>SILABO DE {{utf8_decode($cursoprogramado->datoscurso->Nombre)}}</b></p>
+                    <p><b>SILABO DE {{utf8_encode($cursoprogramado->datoscurso->Nombre)}}</b></p>
                 </div>
             </div>
             <div class="row">
@@ -40,7 +40,7 @@
                     <p><b>1.1. Escuela Profesional:</b></p>
                 </div>
                 <div class="col-md-6">
-                    {{$cursoprogramado->escuela->nombre}}
+                    {{utf8_encode($cursoprogramado->escuela->nombre)}}
                 </div>
             </div>
             <div class="row">

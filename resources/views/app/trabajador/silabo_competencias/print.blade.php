@@ -317,13 +317,11 @@
                         @foreach($cursoprogramado->silaboCompetencia->bibliografias as $bibliografia)
                             @if($bibliografia->tipoReferencia=='libro')
                                 <div class="col-xs-12 espacio1">
-                                    - {{$bibliografia->autor}} ({{$bibliografia->año}}) <b><i>{{$bibliografia->titulo}}.</i></b>
-                                    {{$bibliografia->pais}}; Editorial: {{$bibliografia->editorial}}.
+                                    - {{$bibliografia->referencia}}.
                                 </div>
                             @else
                                 <div class="col-xs-12 espacio1">
-                                    - {{$bibliografia->direccionPagina}}; {{$bibliografia->nombrePagina}}. Fecha de consulta:
-                                    {{$bibliografia->fechaConsulta}}.
+                                    - {{$bibliografia->referenciaelectronica}}.
                                 </div>
                             @endif
                         @endforeach

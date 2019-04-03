@@ -12,7 +12,7 @@
                     <img src="/images/unasam-logo2.png" style="height: 95px">
                 </div>
                 <div class="col-md-10">
-                    <p><b>SILABO DE {{$cursoprogramado->datoscurso->Nombre}}</b></p>
+                    <p><b>SILABO DE {{utf8_encode($cursoprogramado->datoscurso->Nombre)}}</b></p>
                 </div>
                 <div class="row">
                     <div class="col-md-8">
@@ -166,7 +166,7 @@
                                         <select class="form-control" v-model="silabo.tipocompetencia" required>
                                             <option value="0" selected>Seleccione...</option>
                                             @foreach($tipocompetencia as $tipo)
-                                                <option value="{{$tipo->id}}">{{$tipo->descripcion}}</option>
+                                                <option value="{{$tipo->id}}">{{utf8_encode($tipo->descripcion)}}</option>
                                             @endforeach
                                         </select>
                                     </div>
