@@ -83,6 +83,7 @@ class RequerimientoMateriaController extends Controller
 
                 $cursos = $cursos->whereLoose('escuela_id', $filtro_escuela);
             }
+            dd($cursos);
             if ($filtro_solicitados == 1) {
                 $cursos = $cursos->whereLoose('solicitado', 1);
             }
