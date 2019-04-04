@@ -11,8 +11,8 @@
             <th>Ci</th>
             <th>HT</th>
             <th>HP</th>
-            <th>Mat</th>
-            <th><span data-original-title="Ingresantes" data-toggle="tooltip">Ingre</span></th>
+            <th><span data-original-title="Prematriculados + Ingresantes" data-toggle="tooltip" data-placement="bottom">Alu</span></th>
+            <th><span data-original-title="Ingresantes" data-toggle="tooltip" data-placement="bottom">Ingre</span></th>
             <th>T</th>
             <th>Secciones (T)</th>
             <th>I</th>
