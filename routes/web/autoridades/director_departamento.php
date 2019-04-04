@@ -22,6 +22,8 @@ Route::group(['middleware' => ['web', 'auth:admin']], function () {
     Route::resource('departamento.requerimiento_materia', 'Web\Departamento\RequerimientoMateriaController');
     Route::resource('departamento.carga', 'Web\Departamento\CargaController');
 
+    Route::resource('departamento.integracion', 'Web\Departamento\IntegracionController');
+
     /**
      * Supervisión de cumplimiento de ingreso de recursos al SGA
      */
@@ -56,3 +58,5 @@ Route::get('departamento/{departamento}/asistencia/{semestre}/trabajador/{trabaj
  * Uso de sva
  */
 Route::get('departamento/{departamento}/sva/{semestre_id}','Web\Departamento\SvaController@show')->name('departamento.sva.show');
+
+

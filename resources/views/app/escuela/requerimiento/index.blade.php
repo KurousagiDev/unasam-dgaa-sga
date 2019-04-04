@@ -102,7 +102,7 @@
                                     <td>@{{curso.departamento}}</td>
                                     {{--}}  <td class="text-center">@{{curso.alumnos_con_pago}}</td>--}}
                                     <td class="text-center">@{{curso.alumnos}}</td>
-                                    <td>
+                                    <td v-if="!curso.critico || (curso.critico && criticosDictables)">
                                         <button v-if="curso.solicitado" class="btn btn-xs btn-success"
                                                 @click="eliminarSolicitud(curso)">
                                             <i class=" fa fa-check"></i> Solicitado
@@ -112,8 +112,13 @@
                                             <i class=" fa fa-edit"></i> No solicitado
                                         </button>
                                     </td>
-                                    <td class="text-center">
+                                    <td class="text-center"
+                                        v-if="!curso.critico || (curso.critico && criticosDictables)">
                                         <span class="label label-danger" v-if="curso.critico">Crítico</span>
+                                    </td>
+                                    <td v-if="curso.critico && !criticosDictables" colspan="2">
+                                        <div class="label label-default">Debe programar los cursos no críticos primero
+                                        </div>
                                     </td>
                                 </tr>
                                 </tbody>
@@ -150,6 +155,7 @@
 @section('css')
 @endsection
 @section('js')
+    <script src="{{asset('/js/plugins/lodash.js')}}"></script>
     <script>
 
         new Vue({
@@ -161,7 +167,8 @@
                 semestre_actual: '',
                 escuela_id: '{{$escuela->escuela_id}}',
                 semestre_id: '{{$semestre}}',
-                dictable: true
+                dictable: true,
+                porcentaje_minimo_dictable: 75
             },
             created: function () {
                 $("#panel_cursos").niftyOverlay();
@@ -182,7 +189,7 @@
                         this.cursos = response.data.cursos;
                         $("#panel_cursos").niftyOverlay('hide');
                         this.$nextTick(function () {
-                           // $("#tabla_cruces").DataTable();
+                            // $("#tabla_cruces").DataTable();
                         });
                     }).catch(function (response) {
                         swal('Error', response.data ? response.data.mensaje : '', 'error');
@@ -214,6 +221,22 @@
                         swal('Error', response.data.mensaje, 'error');
                         $("#panel_cursos").niftyOverlay('hide');
                     });
+                }
+            },
+            computed: {
+                criticosProgramados(){
+                    let numero_cursos_no_criticos = 0;
+                    let cursos_no_criticos_solicitados = 0;
+                    let self = this;
+
+                    numero_cursos_no_criticos = _.filter(self.cursos, {'critico': false, 'dictable': true});
+                    cursos_no_criticos_solicitados = _.filter(self.cursos, {'critico': false, 'solicitado': true, 'dictable': true});
+
+                    return 100 * (cursos_no_criticos_solicitados.length / numero_cursos_no_criticos.length);
+                },
+                criticosDictables(){
+
+                    return this.criticosProgramados > this.porcentaje_minimo_dictable;
                 }
             }
         });
