@@ -100,36 +100,37 @@ class CargaController extends Controller
         $seccion = (object)$request->get('seccion');
         $docente = Trabajador::find($seccion->Trabajador);
 
-        if ($tipo == 'T') {
-            $docente = Trabajador::find($seccion->TrabajadorTeoria);
-
-            $cursos_con_docente = $docente->cursoprogramado($semestre)->whereIn('Tipo',['P','N'])->distinct()->count();
-            $cursos_maximos_docente = 200;
-            if(user()->administrador() || user()->id == 66){
-                $cursos_maximos_docente = 500;
-            }
-            if ($cursos_con_docente >= $cursos_maximos_docente) {
-                return response([
-                    'mensaje' => 'No puede asignar más de 2 cursos a un docente'
-                ], 401);
-            }
-        }
         /*
-        if (in_array($docente->DepartamentoAcademico, ['56', '57'])) {
-            $dicto_ciclo_pasado = CursoProgramado::where('Escuela', $curso->Escuela)
-                ->where('Curricula', $curso->Curricula)->where('Curso', $curso->Curso)
-                ->where('TrabajadorTeoria', $seccion->Trabajador)
-                ->where('Semestre', '2018-2')
-                ->first();
-            $dicto_ciclo_pasado = $dicto_ciclo_pasado ? true : false;
+            if ($tipo == 'T') {
+                $docente = Trabajador::find($seccion->TrabajadorTeoria);
 
-            if ($dicto_ciclo_pasado) {
-                return response([
-                    'mensaje' => 'El docente dictó este curso el semestre pasado. Art.5.2.6 Directiva 2019-0'
-                ], 401);
+                $cursos_con_docente = $docente->cursoprogramado($semestre)->whereIn('Tipo',['P','N'])->distinct()->count();
+                $cursos_maximos_docente = 200;
+                if(user()->administrador() || user()->id == 66){
+                    $cursos_maximos_docente = 500;
+                }
+                if ($cursos_con_docente >= $cursos_maximos_docente) {
+                    return response([
+                        'mensaje' => 'No puede asignar más de 2 cursos a un docente'
+                    ], 401);
+                }
             }
-        }
-*/
+
+            if (in_array($docente->DepartamentoAcademico, ['56', '57'])) {
+                $dicto_ciclo_pasado = CursoProgramado::where('Escuela', $curso->Escuela)
+                    ->where('Curricula', $curso->Curricula)->where('Curso', $curso->Curso)
+                    ->where('TrabajadorTeoria', $seccion->Trabajador)
+                    ->where('Semestre', '2018-2')
+                    ->first();
+                $dicto_ciclo_pasado = $dicto_ciclo_pasado ? true : false;
+
+                if ($dicto_ciclo_pasado) {
+                    return response([
+                        'mensaje' => 'El docente dictó este curso el semestre pasado. Art.5.2.6 Directiva 2019-0'
+                    ], 401);
+                }
+            }
+    */
         if ($tipo == 'T') {
             return $this->guardarSeccion($seccion, $sede, $curso, $semestre);
         }
