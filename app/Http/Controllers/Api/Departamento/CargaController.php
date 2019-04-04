@@ -104,9 +104,9 @@ class CargaController extends Controller
             $docente = Trabajador::find($seccion->TrabajadorTeoria);
 
             $cursos_con_docente = $docente->cursoprogramado($semestre)->whereIn('Tipo',['P','N'])->distinct()->count();
-            $cursos_maximos_docente = 2;
+            $cursos_maximos_docente = 200;
             if(user()->administrador() || user()->id == 66){
-                $cursos_maximos_docente = 5;
+                $cursos_maximos_docente = 500;
             }
             if ($cursos_con_docente >= $cursos_maximos_docente) {
                 return response([
@@ -114,6 +114,7 @@ class CargaController extends Controller
                 ], 401);
             }
         }
+        /*
         if (in_array($docente->DepartamentoAcademico, ['56', '57'])) {
             $dicto_ciclo_pasado = CursoProgramado::where('Escuela', $curso->Escuela)
                 ->where('Curricula', $curso->Curricula)->where('Curso', $curso->Curso)
@@ -128,7 +129,7 @@ class CargaController extends Controller
                 ], 401);
             }
         }
-
+*/
         if ($tipo == 'T') {
             return $this->guardarSeccion($seccion, $sede, $curso, $semestre);
         }
