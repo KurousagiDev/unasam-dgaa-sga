@@ -207,7 +207,7 @@
                         curso.requerimiento_id = response.data.requerimiento.id;
                         $("#panel_cursos").niftyOverlay('hide');
                     }).catch(function (response) {
-                        swal('Error', response.data ? response.data.mensaje : '', 'error');
+                        swal('Error', response.data ? response.data.mensaje : 'Proceso de requerimientos terminado', 'error');
                         $("#panel_cursos").niftyOverlay('hide');
                     });
                 },

@@ -30,14 +30,14 @@ class RequerimientoMateriaController extends Controller
             $escuela->escuela_id, $semestre
         ]));
         $cursos = $this->convierteConsultaAObjeto($cursos);
-       // dd($cursos);
-       /* $cursos->map(function ($curso) {
-            $curso->curso = utf8_encode($curso->curso);
-            $curso->departamento = utf8_encode($curso->departamento);
-            $curso->solicitado = $curso->solicitado ? $curso->solicitado == 1 : false;
-            return $curso;
-        });
-*/
+        // dd($cursos);
+        /* $cursos->map(function ($curso) {
+             $curso->curso = utf8_encode($curso->curso);
+             $curso->departamento = utf8_encode($curso->departamento);
+             $curso->solicitado = $curso->solicitado ? $curso->solicitado == 1 : false;
+             return $curso;
+         });
+ */
         return compact('cursos');
     }
 
@@ -61,8 +61,8 @@ class RequerimientoMateriaController extends Controller
     public function store(Escuela $escuela, Request $request)
     {
         if (!user()->administrador()) {
-            //  $mensaje = 'El periodo de solicitudes ha terminado';
-            //  return compact('mensaje');
+            $mensaje = 'El periodo de solicitudes ha terminado';
+            return compact('mensaje');
         }
 
         $curso = Curso::where('id', $request->get('id'))->firstOrFail();
@@ -137,8 +137,8 @@ class RequerimientoMateriaController extends Controller
     public function destroy(Escuela $escuela, $requerimiento, Request $request)
     {
         if (!user()->administrador()) {
-          //  $mensaje = 'El periodo de solicitudes ha terminado';
-          //  return compact('mensaje');
+            $mensaje = 'El periodo de solicitudes ha terminado';
+            return compact('mensaje');
         }
 
         $requerimiento = RequerimientoMateria::findOrFail($requerimiento);
