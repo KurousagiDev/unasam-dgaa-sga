@@ -6,12 +6,13 @@
             <th>N°</th>
             <th>Escuela</th>
             <th>Código</th>
-            <th>Curr.</th>
+            <th>Cur</th>
             <th>Curso</th>
             <th>Ci</th>
             <th>HT</th>
             <th>HP</th>
             <th>Mat</th>
+            <th>Ingresantes</th>
             <th>T</th>
             <th>Secciones (T)</th>
             <th>I</th>
@@ -60,6 +61,12 @@
                                                                            @{{ curso.pre_matriculados_con_pago}}/
                                                                            @{{ curso.pre_matriculados + curso.ingresantes}}</span>
                        --}}
+                    </td>
+                    <td v-if="index2 == 0 && index3 == 0" :rowspan="obtenerLongitud(curso)"
+                        class="text-center text-thin">
+                        <div class="label label-info"
+                             data-original-title="Número de ingresantes según Oficina de Admisión al 01 de abril de 2019"
+                             data-toggle="tooltip">@{{ curso.ingresantes}}</div>
                     </td>
                     <td v-if="index2 == 0 && index3 == 0" :rowspan="obtenerLongitud(curso)">
                         <button class="btn btn-xs btn-default btn-hover-primary btn-icon fa fa-plus mar-no"

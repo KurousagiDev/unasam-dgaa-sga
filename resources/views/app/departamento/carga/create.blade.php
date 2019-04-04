@@ -207,7 +207,7 @@
                     });
                     this.secciones = _.difference(secciones, diferencia);
                     this.seccion.Seccion = this.secciones[0];
-                    this.seccion.Capacidad = 50;
+                    this.seccion.Capacidad = 40;
                     this.docentes_agregar = secciones_agregar;
                     this.curso = curso;
                 },
@@ -299,7 +299,7 @@
                     this.grupos = _.difference(grupos, diferencia);
                     this.grupo.Grupo = this.grupos[0];
                     this.grupo.Seccion = seccion.Seccion;
-                    this.grupo.Capacidad = 50;
+                    this.grupo.Capacidad = 40;
 
                     this.curso = curso;
                 },
@@ -450,12 +450,12 @@
                 },
                 cursos_pares: function () {
                     return _.filter(this.cursos, function (curso) {
-                        return parseInt(curso.Valor) % 2 === 0;
+                        return parseInt(curso.Valor) % 2 === 0 && curso.Valor <= 8;
                     });
                 },
                 cursos_impares: function () {
                     return _.filter(this.cursos, function (curso) {
-                        return parseInt(curso.Valor) % 2 !== 0;
+                        return parseInt(curso.Valor) % 2 !== 0 || $curso.Valor >= 8;
                     });
                 },
                 cursos_impares_programados: function () {
