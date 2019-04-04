@@ -231,7 +231,7 @@ class CargaController extends Controller
             }
 
             $docente = Trabajador::find($request->get('seccion')['TrabajadorTeoria']);
-
+            /*
             $cursos_con_docente = $docente->cursoprogramado($curso->Semestre)->distinct()->count();
             $cursos_maximos_docente = 2;
             if(user()->administrador() || user()->id == 66){
@@ -242,6 +242,7 @@ class CargaController extends Controller
                     'mensaje' => 'No puede asignar más de 2 cursos a un docente'
                 ], 401);
             }
+
             if (in_array($docente->DepartamentoAcademico, ['56', '57'])) {
                 $dicto_ciclo_pasado = CursoProgramado::where('Escuela', $curso->Escuela)
                     ->where('Curricula', $curso->Curricula)->where('Curso', $curso->Curso)
@@ -256,6 +257,7 @@ class CargaController extends Controller
                     ], 401);
                 }
             }
+            */
 
             $docente = $docente ? utf8_encode($docente->NombreCompleto) : '-- Sin asignacion --';
 
@@ -279,11 +281,12 @@ class CargaController extends Controller
             $curso = CursoProgramadoGrupo::findOrFail($id);
 
             if (!user()->administrador()) {
-                if (!$curso->modificable) {
+               /* if (!$curso->modificable) {
                     return response([
                         'mensaje' => 'No puede eliminar o modificar la carga ya programada'
                     ], 403);
                 }
+               */
             }
 
             $datos = $request->get('grupo');
@@ -316,7 +319,7 @@ class CargaController extends Controller
 
             $docente = Trabajador::find($request->get('grupo')['Trabajador']);
 
-
+/*
             if (in_array($docente->DepartamentoAcademico, ['56', '57'])) {
                 $dicto_ciclo_pasado = CursoProgramado::where('Escuela', $curso->Escuela)
                     ->where('Curricula', $curso->Curricula)->where('Curso', $curso->Curso)
@@ -331,6 +334,7 @@ class CargaController extends Controller
                     ], 401);
                 }
             }
+*/
             $docente = $docente ? utf8_encode($docente->NombreCompleto) : '-- Sin asignacion --';
 
             $curso->update($datos);
@@ -357,11 +361,12 @@ class CargaController extends Controller
             $curso = CursoProgramado::findOrFail($id);
 
             if (!user()->administrador()) {
-                if (!$curso->modificable) {
+            /*    if (!$curso->modificable) {
                     return response([
                         'mensaje' => 'No puede eliminar o modificar la carga ya programada'
                     ], 403);
                 }
+            */
             }
 
             if(user()->id == 49){
@@ -387,11 +392,11 @@ class CargaController extends Controller
             $curso = CursoProgramadoGrupo::findOrFail($id);
 
             if (!user()->administrador()) {
-                if (!$curso->modificable) {
+               /* if (!$curso->modificable) {
                     return response([
                         'mensaje' => 'No puede eliminar o modificar la carga ya programada'
                     ], 403);
-                }
+                }*/
             }
             /*      Rendimiento::where('Curso', $curso->Curso)->where('Escuela', $curso->Escuela)->where('Curricula', $curso->Curricula)
                       ->where('Seccion', $curso->Seccion)->where('Grupo', $curso->Grupo)->where('Semestre', $curso->Semestre)->where('Sede', '01')->delete();
