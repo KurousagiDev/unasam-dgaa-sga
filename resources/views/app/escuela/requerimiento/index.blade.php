@@ -53,14 +53,16 @@
                             <a class="btn btn-labeled btn-primary fa fa-print "
                                href="{{route('escuela.requerimientos.index', [$escuela->id, 'pdf' => true, 'semestre' => $semestre])}}">Imprimir</a>
                         </div>
-                        <div class="col-md-2">
-                            <label>Mostrar no requeribles</label><br>
-                            <select class="form-control" name="semestre" id="semestre"
-                                    v-model="dictable">
-                                <option :value="true">No</option>
-                                <option :value="false">Sí</option>
-                            </select>
-                        </div>
+                        @if(user()->administrador())
+                            <div class="col-md-2">
+                                <label>Mostrar no requeribles</label><br>
+                                <select class="form-control" name="semestre" id="semestre"
+                                        v-model="dictable">
+                                    <option :value="true">No</option>
+                                    <option :value="false">Sí</option>
+                                </select>
+                            </div>
+                        @endif
                     </div>
                     <hr>
                     <div class="row">
@@ -238,7 +240,11 @@
                     let self = this;
 
                     numero_cursos_no_criticos = _.filter(self.cursos, {'critico': false, 'dictable': true});
-                    cursos_no_criticos_solicitados = _.filter(self.cursos, {'critico': false, 'solicitado': true, 'dictable': true});
+                    cursos_no_criticos_solicitados = _.filter(self.cursos, {
+                        'critico': false,
+                        'solicitado': true,
+                        'dictable': true
+                    });
 
                     return 100 * (cursos_no_criticos_solicitados.length / numero_cursos_no_criticos.length);
                 },
