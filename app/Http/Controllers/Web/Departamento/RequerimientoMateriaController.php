@@ -79,14 +79,6 @@ class RequerimientoMateriaController extends Controller
             $filtro_escuela = $this->asignarVariable('escuela_id', '', $request);
             $filtro_solicitados = $this->asignarVariable('solo_solicitados', 0, $request);
 
-            if ($filtro_escuela != '') {
-
-                $cursos = $cursos->whereLoose('escuela_id', $filtro_escuela);
-            }
-            dd($cursos);
-            if ($filtro_solicitados == 1) {
-                $cursos = $cursos->whereLoose('solicitado', 1);
-            }
 
             $cursos->map(function ($curso) {
                 $curso->curso = utf8_encode($curso->curso);
@@ -94,6 +86,16 @@ class RequerimientoMateriaController extends Controller
                 $curso->solicitado = $curso->requerimiento_id ? true : false;
                 return $curso;
             });
+
+            if ($filtro_escuela != '') {
+
+                $cursos = $cursos->whereLoose('escuela_id', $filtro_escuela);
+            }
+
+            if ($filtro_solicitados == 1) {
+                $cursos = $cursos->whereLoose('solicitado', 1);
+            }
+
 
             return PDF::loadView('app.departamento.requerimiento_materias.print', compact('semestre', 'departamento', 'cursos'))
                 ->stream('Requerimientos de materias - ' . $departamento->nombre . ' - ' . $semestre->Semestre . '.pdf');
