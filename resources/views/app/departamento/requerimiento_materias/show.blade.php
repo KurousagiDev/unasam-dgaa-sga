@@ -133,7 +133,7 @@
                         this.escuelas = response.data.escuelas;
                         $("#panel_cursos").niftyOverlay('hide');
                         Vue.nextTick(function(){
-                            $("#tabla").DataTable()
+                          //  $("#tabla").DataTable()
                         });
                     }).catch(function () {
                         swal('Error', 'No se pudo cargar', 'error');
