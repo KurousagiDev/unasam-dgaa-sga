@@ -122,9 +122,7 @@
             ready: function () {
                 $("#panel_cursos").niftyOverlay();
                 this.obtenerCursos();
-                Vue.nextTick(function(){
-                    $("#tabla").DataTable()
-                });
+
             },
             methods: {
                 obtenerCursos: function () {
@@ -134,6 +132,9 @@
                         this.cursos = response.data.cursos;
                         this.escuelas = response.data.escuelas;
                         $("#panel_cursos").niftyOverlay('hide');
+                        Vue.nextTick(function(){
+                            $("#tabla").DataTable()
+                        });
                     }).catch(function () {
                         swal('Error', 'No se pudo cargar', 'error');
                         $("#panel_cursos").niftyOverlay('hide');
