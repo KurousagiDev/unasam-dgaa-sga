@@ -97,7 +97,7 @@
                     <div class="row" v-else>
                         <div class="col-md-12">
                             <div class="alert alert-info">
-                                <h5>Debe asignar primero la carga de los ciclos <b>impares</b> para poder asignar la carga de los cursos críticos.</h5>
+                                Debe asignar primero la carga de los ciclos <b>impares</b> para poder asignar la carga de los cursos críticos.
                             </div>
                         </div>
                     </div>
