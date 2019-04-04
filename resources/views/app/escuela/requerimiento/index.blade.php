@@ -48,10 +48,18 @@
                                class="btn btn-default">Seleccionar
                             </a>
                         </div>
-                        <div class="col-md-4 text-right pull-right">
+                        <div class="col-md-2 text-right pull-right">
                             <label>&nbsp;</label><br>
                             <a class="btn btn-labeled btn-primary fa fa-print "
                                href="{{route('escuela.requerimientos.index', [$escuela->id, 'pdf' => true, 'semestre' => $semestre])}}">Imprimir</a>
+                        </div>
+                        <div class="col-md-2">
+                            <label>Mostrar no requeribles</label><br>
+                            <select class="form-control" name="semestre" id="semestre"
+                                    v-model="dictable">
+                                <option :value="true">No</option>
+                                <option :value="false">Sí</option>
+                            </select>
                         </div>
                     </div>
                     <hr>
