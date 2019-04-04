@@ -62,12 +62,7 @@
                                                                            @{{ curso.pre_matriculados + curso.ingresantes}}</span>
                        --}}
                     </td>
-                    <td v-if="index2 == 0 && index3 == 0" :rowspan="obtenerLongitud(curso)"
-                        class="text-center text-thin">
-                        <div class="label label-info"
-                             data-original-title="Suficientes secciones programadas"
-                             data-toggle="tooltip">@{{ curso.ingresantes}}</div>
-                    </td>
+
                     <td v-if="index2 == 0 && index3 == 0" :rowspan="obtenerLongitud(curso)"
                         class="text-center text-thin">
                         <div class="label label-info"
