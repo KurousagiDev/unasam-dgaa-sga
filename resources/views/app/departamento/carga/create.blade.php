@@ -170,7 +170,7 @@
                     disponibles: [],
                     total_padre: {}
                 },
-                porcentaje_dictable: 75
+                porcentaje_dictable: 55
             },
             ready: function () {
 
@@ -455,7 +455,7 @@
                 },
                 cursos_impares: function () {
                     return _.filter(this.cursos, function (curso) {
-                        return parseInt(curso.Valor) % 2 !== 0 || curso.Valor >= 8;
+                        return parseInt(curso.Valor) % 2 !== 0 || curso.Valor >= 8 || ;
                     });
                 },
                 cursos_impares_programados: function () {
