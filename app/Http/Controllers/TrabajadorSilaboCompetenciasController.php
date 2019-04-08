@@ -44,7 +44,9 @@ class TrabajadorSilaboCompetenciasController extends Controller
         if ($request->ajax()) {
 
             $semestre = $request->get('semestre');
-            $cursos = $trabajador->cursoprogramado($request->get('semestre'))->get();
+            $cursos = $trabajador->cursoprogramado($semestre)->with(['silaboCompetencia' => function($a){
+                $a->select('id','CursoProgramado');
+            }])->get();
 
             $cursos->map(function ($curso) use ($semestre) {
                 return [
@@ -60,9 +62,7 @@ class TrabajadorSilaboCompetenciasController extends Controller
 
                     $curso->docente = $curso->Trabajador,
                     $curso->seccion = $curso->Seccion,
-                    $curso->silabo = !!\App\Models\Sga\Silabo::where([
-                        'CursoProgramado' => $curso->CursoProgramado
-                    ])->first()
+                    $curso->tienesilabo=!!$curso->silaboCompetencia
                 ];
             });
             return $cursos;
@@ -81,7 +81,10 @@ class TrabajadorSilaboCompetenciasController extends Controller
 
         //return;
 
-        $cursos = $trabajador->cursoprogramado(config('settings')->semestre)->get();
+        $cursos = $trabajador->cursoprogramado(config('settings')->semestre)->with(['silaboCompetencia' => function($a){
+            $a->select('id','CursoProgramado');
+        }])->get();
+
         $semestres = $trabajador->cursoprogramado()->select('Semestre')->orderBy('Semestre', 'desc')->distinct()->get()->lists('Semestre');
 
         $cursos->map(function ($curso, $key) {
@@ -98,10 +101,7 @@ class TrabajadorSilaboCompetenciasController extends Controller
 
                 $curso->docente = $curso->Trabajador,
                 $curso->seccion = $curso->Seccion,
-
-                $curso->silabo = !!\App\Models\Sga\Silabo::select('id')->where([
-                    'CursoProgramado' => $curso->CursoProgramado
-                ])->first()
+                $curso->tienesilabo=!!$curso->silaboCompetencia
             ];
         });
         return view('app.trabajador.silabo_competencias.create', compact('cursos', 'semestres', 'trabajador'));

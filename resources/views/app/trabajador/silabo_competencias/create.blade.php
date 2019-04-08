@@ -1,4 +1,3 @@
-
 @extends('layout.principal')
 @section('pagetitle', 'Silabo por Competencias')
 
@@ -33,12 +32,12 @@
                     <input type="hidden" id="cursos" value="{{$cursos}}">
 
                     <div class="list-group">
-                       {{--  :href="'/trabajador/{{$trabajador->Trabajador}}/silabo_competencias/'+curso.CursoProgramado+'/edit'"
---}}
+                        {{--  :href="'/trabajador/{{$trabajador->Trabajador}}/silabo_competencias/'+curso.CursoProgramado+'/edit'"
+ --}}
                         <a v-for="curso in cursos" class="list-group-item" href="#"
                            v-on:click='showSilabo(curso)'>
-                            <span v-if="!curso.silabo" class="badge badge-danger">Falta silabo</span>
-                            <span v-if="curso.silabo" class="badge badge-success">Correcto</span>
+                            <span v-if="!curso.tienesilabo" class="badge badge-danger">Falta silabo</span>
+                            <span v-if="curso.tienesilabo" class="badge badge-success">Correcto</span>
                             @{{ curso.nombre_curso }} - Sección @{{ curso.seccion }}
                             <br>
                             @{{ curso.escuela.nombre}}
@@ -53,20 +52,24 @@
                         </h4>
                     </div>
                     <div class="row">
-                        <a v-if="curso.silabo" :href="'/trabajador/{{$trabajador->Trabajador}}/silabo_competencias/'+curso.CursoProgramado"
+                        <a v-if="curso.tienesilabo"
+                           :href="'/trabajador/{{$trabajador->Trabajador}}/silabo_competencias/'+curso.CursoProgramado"
                            class="btn btn-xs btn-info btn-labeled fa fa-plus">
                             Ver Silabo
                         </a>
                     </div>
 
-                    <div class="row">
-                        <a v-if="!curso.silabo" :href="'/trabajador/{{$trabajador->Trabajador}}/silabo_competencias/'+curso.CursoProgramado+'/edit'"
+                    <div class="row" v-if="!!curso">
+                        <a v-if="!curso.tienesilabo"
+                           :href="'/trabajador/{{$trabajador->Trabajador}}/silabo_competencias/'+curso.CursoProgramado+'/edit'"
                            class="btn btn-xs btn-info btn-labeled fa fa-plus">
                             Registrar Silabo
                         </a>
-                        <p v-if="!curso.silabo" class="text-danger text-2x">No se encontró un silabo para este curso</p>
-
-
+                        <p v-if="!curso.tienesilabo" class="text-danger text-2x">No se encontró un silabo para este
+                            curso</p>
+                    </div>
+                    <div class="row" v-else>
+                        No se ha seleccionado un curso
                     </div>
 
                 </div>
@@ -85,7 +88,7 @@
                 cursos: '',
                 semestre: '',
                 curso: '',
-                CursoProgramado:''
+                CursoProgramado: ''
             },
             ready: function () {
                 this.cursos = JSON.parse($('#cursos').val());
