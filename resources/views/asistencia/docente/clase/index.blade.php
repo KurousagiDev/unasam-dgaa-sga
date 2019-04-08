@@ -34,11 +34,6 @@
                 </div>
             </div>
             <hr>
-            <div class="row">
-                <div class="col-md-12">
-                    <h3>Lista de clases programadas</h3>
-                </div>
-            </div>
             <div class="row table-responsive">
                 <div class="col-md-8">
                     <table class="table table-bordered table-condensed" style="font-size: 11px">
@@ -46,7 +41,23 @@
                         <tr>
                             <th class="text-center" width="15%">Semana</th>
                             @foreach($clases->first() as $numero_sesion=>$clase)
-                                <th class="text-center">Sesión {{$clase->sesion}}</th>
+                                @if($clase->curso_programado->Grupo==null)
+                                    <th class="text-center">Sesión {{$clase->sesion}}
+                                        | Teoría <a href="#"
+                                                    class="add-tooltip fa fa-info-circle fa-lg unselectable"
+                                                    data-html="true"
+                                                    data-title="<h4>Hora de clase</h4><p style='width:150px'> {{Carbon::parse($clase->fecha_inicio)->format('l')}}
+                                                    {{Carbon::parse($clase->fecha_inicio)->format('H:i')}}-{{Carbon::parse($clase->fecha_fin)->format('H:i')}} </p>"
+                                                    data-original-title="" title=""></a></th>
+                                @else
+                                    <th class="text-center">Sesión {{$clase->sesion}}|Practica|Grupo {{$clase->curso_programado->Grupo}}
+                                        <a href="#" class="add-tooltip fa fa-info-circle fa-lg unselectable"
+                                           data-html="true"
+                                           data-title="<h4>Hora de clase</h4><p style='width:150px'> <?php setLocale(LC_TIME, 'es_PE'); Carbon::setLocale('es'); echo Carbon::parse($clase->fecha_inicio)->format('l');?>
+                                           {{Carbon::parse($clase->fecha_inicio)->format('H:i')}}-{{Carbon::parse($clase->fecha_fin)->format('H:i')}} </p>"
+                                           data-original-title="" title=""></a></th>
+
+                                @endif
                             @endforeach
                         </tr>
                         </thead>
@@ -58,13 +69,18 @@
                                 </td>
                                 @foreach($semanas as $clase)
                                     <td class="text-center">
-                                        @if($clase->asistencias->count()==0 && $clase->reprogramable)
-                                            <a href="{{route('asistencia.curso.reprogramacion.edit', [$curso_programado, $clase->id])}}"
-                                               class="btn btn-primary btn-xs" target="_blank">
-                                                <i class="psi-pen-2"></i> Reprogramar
-                                            </a>
-                                        @elseif(!$clase->reprogramable)
-                                            No reprogramable
+                                        @if($clase->estado=='pendiente')
+                                            @if($clase->reprogramacion)
+                                                <a href="{{route('asistencia.curso.reprogramacion.mostrarReprogramacion', [$curso_programado, $clase->id])}}"
+                                                   class="btn {{$clase->reprogramacion->estado=='PENDIENTE'?'btn-info':($clase->reprogramacion->estado=='REPROGRAMADO'?'btn-success':'btn-danger')}} btn-xs" target="_blank">
+                                                    <i class="{{$clase->reprogramacion->estado=='PENDIENTE'?'fa fa-spinner':($clase->reprogramacion->estado=='REPROGRAMADO'?'fa fa-check-square':'fa fa-times-rectangle')}}"></i> {{$clase->reprogramacion->estado}}
+                                                </a>
+                                                @else
+                                                <a href="{{route('asistencia.curso.reprogramacion.edit', [$curso_programado, $clase->id])}}"
+                                                   class="btn btn-primary btn-xs" target="_blank">
+                                                    <i class="psi-pen-2"></i> Reprogramar
+                                                </a>
+                                                @endif
                                         @else
                                             Asistencia registrada
                                         @endif

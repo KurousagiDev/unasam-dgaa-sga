@@ -80,7 +80,7 @@
                             <table class="table table-bordered table-condensed" style="font-size: 10px">
                                 <thead>
                                 <tr>
-                                    <th class="text-bold bg-gray-dark" colspan="80">{{utf8_encode($curso->curso->Nombre)}}</th>
+                                    <th class="text-bold bg-gray-dark" colspan="80">{{utf8_decode($curso->curso->Nombre)}}</th>
                                 </tr>
                                 <tr>
                                     <th class="text-center bg-gray-dark centrar" width="10%">Semanas</th>

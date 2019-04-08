@@ -64,6 +64,18 @@ Route::group(['middleware' => ['web', 'auth:admin,alumno']], function () {
 
     Route::get('escuela/{escuela}/asistencia','Web\Escuela\AsistenciaController@index')->name('escuela.asistencia.index');
     Route::get('escuela/{escuela}/asistencia/{semestre}','Web\Escuela\AsistenciaController@show')->name('escuela.asistencia.show');
+    /**
+     * Suspensión de clases
+     */
+    Route::get('suspension/{escuela}','Escuela\SuspensionController@show')->name('suspension.show');
+    Route::patch('suspension/{escuela}','Escuela\SuspensionController@update')->name('suspension.update');
+
+    /**
+     *Reprogramación de clases
+     */
+    Route::get('reprogramacion/{escuela}','Inasistencia\ReprogramacionController@verReprogramacion')->name('reprogramacion.verReprogramacion');
+    Route::patch('reprogramacion/{clase}','Inasistencia\ReprogramacionController@update')->name('reprogramacion.update');
+
 
     /**
      * Uso de sva por curso
