@@ -98,7 +98,8 @@ class TrabajadorSilaboCompetenciasController extends Controller
 
                 $curso->docente = $curso->Trabajador,
                 $curso->seccion = $curso->Seccion,
-                $curso->silabo = !!\App\Models\Sga\Silabo::where([
+
+                $curso->silabo = !!\App\Models\Sga\Silabo::select('id')->where([
                     'CursoProgramado' => $curso->CursoProgramado
                 ])->first()
             ];
@@ -112,8 +113,9 @@ class TrabajadorSilaboCompetenciasController extends Controller
      * @param  \Illuminate\Http\Request $request
      * @return \Illuminate\Http\Response
      */
-    public function store($cursoprogramado, Request $request)
+    public function store(Trabajador $trabajador, Request $request)
     {
+
         $this->validate($request, [
             'silabo.resumen' => 'required',
             'silabo.competencia' => 'required',
@@ -157,7 +159,7 @@ class TrabajadorSilaboCompetenciasController extends Controller
             'consejeria' => $request->get('silabo')['consejeria'],
             'investigacion' => $request->get('silabo')['investigacion'],
             'responsabilidad' => $request->get('silabo')['responsabilidad'],
-            'CursoProgramado' => $cursoprogramado,
+            'CursoProgramado' => $request->get('cursoprogramado'),
             'duracion_id' => $request->get('duracion')
         ]);
         foreach ($unidades as $unidad) {
@@ -173,7 +175,7 @@ class TrabajadorSilaboCompetenciasController extends Controller
             ]);
             foreach ($unidades as $unidad) {
                 Formula::create([
-                    'curso_programado_id' => $cursoprogramado,
+                    'curso_programado_id' => $request->get('cursoprogramado'),
                     'variable' => 'UD'.$unidad['numero'],
                     'descripcion'=>'Unidad Didactica'.$unidad['numero'],
                     'peso'=>$unidad['peso'],

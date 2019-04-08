@@ -145,7 +145,7 @@
                 <!--Form-->
                 <form class="form-horizontal">
                     <input type="hidden" id="ruta_datos"
-                           value="{{route('trabajador.silabo_competencias.store', [$cursoprogramado->CursoProgramado,'duracion'=>$duracion->id])}}">
+                           value="{{route('trabajador.silabo_competencias.store', [$trabajador->Trabajador,'cursoprogramado'=>$cursoprogramado,'duracion'=>$duracion->id])}}">
                     <div class="panel-body">
                         <div class="tab-content">
 
