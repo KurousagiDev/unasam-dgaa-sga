@@ -10,17 +10,22 @@
                     <div class="panel-body">
                         <div class="row">
                             <div class="col-md-6">
-                                <img src="/images/bg/bg_banner_capacitacion_2019.png" style="width: 100%" alt="">
+                                <img src="/images/bg/bg_banner_capacitacion_20192.png" style="width: 100%" alt="">
                             </div>
                             <div class="col-md-6" style="vertical-align: middle">
                                 <div class="row">
                                     <div class="col-md-12  text-center">
-                                        <h3>Capacitación docente 2019-I</h3>
+                                        <h3>Seminario Taller de mentoring y acompañamiento 2019-1</h3>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-12  text-center">
+                                        <h4>Lugar: Auditorio de telemática</h4>
                                     </div>
                                 </div>
                                 <div class="row">
                                     <div class="col-md-12" style="font-size: 15px">
-                                        <ul>
+                                        <!--ul>
                                             <li>El control de asistencia se realizará en forma digital</li>
                                             <li>Para la certificación se considerará la asistencia en su totalidad de
                                                 los días <b>03, 04 y 05 de abril</b> (mañana y tarde) y la presentación
@@ -28,14 +33,14 @@
                                                 requerido en el taller.
                                             </li>
                                             <li>Se recomienda portar laptop para los talleres.</li>
-                                        </ul>
+                                        </ul-->
                                     </div>
                                 </div>
                                 <div class="row">
-                                    <div class="col-md-12 text-right">
+                                    <!--div class="col-md-12 text-right">
                                         Quedan {{120-$inscritos}} cupo(s).
 
-                                    </div>
+                                    </div-->
                                 </div>
                                 <hr>
                                 <div class="row" v-if="inscrito == 0">
