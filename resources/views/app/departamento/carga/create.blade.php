@@ -170,7 +170,7 @@
                     disponibles: [],
                     total_padre: {}
                 },
-                porcentaje_dictable: 55
+                porcentaje_dictable: 15
             },
             ready: function () {
 

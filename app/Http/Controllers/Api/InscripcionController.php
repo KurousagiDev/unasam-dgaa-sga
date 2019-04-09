@@ -31,7 +31,7 @@ class InscripcionController extends Controller
         $inscripciones = !!$trabajador->inscripcion;
 
         if(!user()->administrador()){
-            abort(403);
+//            abort(403);
         }
         if (!$inscripciones)
             $inscripcion = Inscripcion::create($datos);

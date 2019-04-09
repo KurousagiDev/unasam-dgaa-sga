@@ -4,7 +4,7 @@
 @section('content')
     <div class="fixed-fluid" id="app" data-target="#app">
         <div class="fluid">
-            @if(user()->administrador())
+            @if(!user()->administrador())
             <div class="col-md-12">
                 <div class="panel panel-bordered-primary">
                     <div class="panel-body">
