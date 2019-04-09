@@ -10,7 +10,7 @@
                     <div class="panel-body">
                         <div class="row">
                             <div class="col-md-6">
-                                <img src="/images/bg/bg_banner_capacitacion_20192.png" style="width: 100%" alt="">
+                                <img src="/images/bg/bg_capacitacion_10_11_12_abril.png" style="width: 100%" alt="">
                             </div>
                             <div class="col-md-6" style="vertical-align: middle">
                                 <div class="row">
@@ -20,7 +20,8 @@
                                 </div>
                                 <div class="row">
                                     <div class="col-md-12  text-center">
-                                        <h4>Lugar: Auditorio de telemática</h4>
+                                        <h4>Lugar: Auditorio de la facultad de ciencias</h4>
+                                        <h4>Fechas: 10, 11 y 12 de abril</h4>
                                     </div>
                                 </div>
                                 <div class="row">
