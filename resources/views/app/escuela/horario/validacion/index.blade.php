@@ -28,7 +28,7 @@
                         </tr>
                         </thead>
                         <tbody>
-                        @foreach($escuela->horarios as $index=>$horario)
+                        @foreach($horarios as $index=>$horario)
                             <tr>
                                 <td> {{$index+1}} </td>
                                 <td> {{$horario->semestre}} </td>

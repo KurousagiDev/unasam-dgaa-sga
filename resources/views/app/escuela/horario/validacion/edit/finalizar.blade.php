@@ -11,33 +11,15 @@
         <hr>
 
         <h4>Inconsistencias</h4>
-
-        <div class="col-md-12">
-            {{--    <h5>Horarios programados en un turno que no les
-                    corresponde: @{{ inconsistencias_criterio('horarios_ciclos_pares') + inconsistencias_criterio('horarios_ciclos_impares')}}
-                    justificados
-                    de @{{ calculaObjectoLength(inconsistencias.horarios_ciclos_pares) + calculaObjectoLength(inconsistencias.horarios_ciclos_impares)}}
-                    <span class="label label-success"
-                          v-if="par_impar_justificado"><i
-                                class="fa fa-check"></i> Todo justificado</span>
-                </h5>
-                --}}
-            <h5>Cursos que sobrepasan el límite de alumnos por
-                sección: @{{ inconsistencias_criterio('cursos_sobrepasan_cupos') }}
-                justificados de @{{ inconsistencias.cursos_sobrepasan_cupos.length}}
-                <span class="label label-success"
-                      v-if="maximo_justificado"><i
-                            class="fa fa-check"></i> Todo justificado</span>
-            </h5>
-            <h5>Cursos que no llegan al mínimo número de
-                alumnos: @{{ inconsistencias_criterio('cursos_sin_numero_minimo') }}
-                justificados de @{{ inconsistencias.cursos_sin_numero_minimo.length}}
-                <span class="label label-success"
-                      v-if="minimo_justificado"><i
-                            class="fa fa-check"></i> Todo justificado</span>
-            </h5>
-
-        </div>
+        <p>Secciones programadas en un turno distinto al que corresponse:
+            @{{ inconsistencias.horarios_ciclos_pares.length + inconsistencias.horarios_ciclos_impares.length}}
+        </p>
+        <span class="label label-success"><i
+                    class="fa fa-check"></i> Revisado</span>
+        <p style="padding-top: 10px">Secciones cuyos alumnos aun no han sido distribuidos: @{{ inconsistencias.cursos_sin_numero_minimo.length}}
+        </p>
+        <span class="label label-success"><i
+                    class="fa fa-check"></i> Revisado</span>
         <hr>
         <h4>Distribución de horas</h4>
 
@@ -50,7 +32,7 @@
         </div>
     </div>
     <div class="col-md-6 text-center" style="vertical-align: middle"
-         v-if="minimo_justificado && maximo_justificado && par_impar_justificado">
+        {{-- v-if="minimo_justificado && maximo_justificado && par_impar_justificado"--}}>
         <h4>Todo está listo para terminar la validación</h4>
 
         <p>Presione el siguiente botón para terminar la validación y publicar los
@@ -60,16 +42,16 @@
 
         <hr>
         <button class="btn btn-bordered-mint btn-hover-mint  btn-rounded"
-                v-on:clicK="publicarHorarios">
+                v-on:click="publicarHorarios">
             <i class="ti-check"></i>
             Terminar validación y publicar horarios
         </button>
     </div>
-    <div class="col-md-6 text-center" v-else>
+    <!--div class="col-md-6 text-center" v-else>
         <div class="alert alert-danger" role="alert">
             <h4>Debe completar todas las validaciones antes de poder validar este horario</h4>
         </div>
-    </div>
+    </div-->
     @if(user()->administrador())
         <button class="btn btn-bordered-mint btn-hover-mint  btn-rounded"
                 v-on:clicK="publicarHorarios">

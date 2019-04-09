@@ -66,7 +66,7 @@
                                 </h5>
                                 <p>@{{ hora.horas }} hora(s) programadas en el
                                     turno incorrecto</p>
-                                <div class="row">
+                                <!--div class="row">
                                     <div class="col-md-12">
                                         <h5>Justificación</h5>
                                     </div>
@@ -78,7 +78,7 @@
                                               v-model="hora.justificacion"></textarea>
                                         </div>
                                     </div>
-                                </div>
+                                </div-->
                             </li>
                         </ul>
                     </div>
@@ -150,7 +150,7 @@
                                 </h5>
                                 <p>@{{ hora.horas }} hora(s) programadas en el
                                     turno incorrecto</p>
-                                <div class="row">
+                                <!--div class="row">
                                     <div class="col-md-12">
                                         <h5>Justificación</h5>
                                     </div>
@@ -162,7 +162,7 @@
                                               v-model="hora.justificacion"></textarea>
                                         </div>
                                     </div>
-                                </div>
+                                </div-->
                             </li>
                         </ul>
                     </div>

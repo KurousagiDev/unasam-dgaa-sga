@@ -24,8 +24,8 @@ class ValidacionHorarioController extends Controller
     {
         // $escuela->horario();
         $escuela->horario();
-
-        return view('app.escuela.horario.validacion.index', compact('escuela'));
+        $horarios = $escuela->horarios()->orderBy('semestre','desc')->get();
+        return view('app.escuela.horario.validacion.index', compact('escuela','horarios'));
     }
 
     /**
