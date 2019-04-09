@@ -10,7 +10,7 @@
                     <div class="panel-body">
                         <div class="row">
                             <div class="col-md-6">
-                                <img src="/images/bg/bg_capacitacion_10_11_12_abril.png" style="width: 100%" alt="">
+                                <img src="/images/bg/bg_capacitacion_10_11_12_abril.jpg" style="width: 100%" alt="">
                             </div>
                             <div class="col-md-6" style="vertical-align: middle">
                                 <div class="row">
