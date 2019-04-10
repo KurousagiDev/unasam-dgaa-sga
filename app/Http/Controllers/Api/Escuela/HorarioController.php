@@ -114,7 +114,7 @@ class HorarioController extends Controller
 
 
         if (!user()->administrador() && !user()->esJefeLaboratorio()) {
-            if (user()->escuelas->contains('id', '205')) {
+            if (user()->id != 69) {
                 $horas_por_dia = CargaLectiva::join('Horario', 'CargaLectivaZet.Horario', '=', 'Horario.Horario')
                     ->where('CargaLectivaZet.Semestre', $curso->semestre)->where('CargaLectivaZet.Trabajador', $curso->docente_id)
                     ->where('Horario.Dia', $turno->Dia)
@@ -124,7 +124,7 @@ class HorarioController extends Controller
                     ->count();
                 if ($horas_por_dia + 1 > 6) {
                     $sin_errores = false;
-                    $mensaje = 'No se pueden asignar más de 6 horas a un docente por día. Directiva 005 - 2017, 6.5 m)';
+                    $mensaje = 'No se pueden asignar más de 6 horas a un docente por día.)';
                 }
             }
         }
