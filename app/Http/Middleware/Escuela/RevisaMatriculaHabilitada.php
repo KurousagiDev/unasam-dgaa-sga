@@ -17,7 +17,7 @@ class RevisaMatriculaHabilitada
     {
 
         if (user()->administrador()) {
-            //return $next($request);
+            return $next($request);
         }
         if (user()->esConsultas()) {
             return abort(403);
@@ -31,13 +31,13 @@ class RevisaMatriculaHabilitada
             ->wherePivot('proceso_id', config('settings.proceso_matricula_id'))->count();
 
         if (guard() == 'alumno') {
-            if (config('settings.matricula') == 1) {
-                return abort(403, 'La matrícula en esta escuela no está en las fechas permitidas');
+            if (config('settings.matricula') == 0) {
+                return abort(403, 'La matrícula en esta escuela se está preparando debido a la separación de grupos');
             }
             if($procesos > 0){
                 return $next($request);
             }
-            return abort(403, 'La matrícula en esta escuela no está en las fechas permitidas');
+            return abort(403, 'La matrícula en esta escuela se está preparando debido a la separación de grupos');
         }
         if (guard() == 'admin') {
             if (config('settings.validacion_matricula') == 0) {
@@ -45,6 +45,6 @@ class RevisaMatriculaHabilitada
             }
             return $next($request);
         }
-        return abort(403, 'La matrícula en esta escuela no está en las fechas permitidas');
+        return abort(403, 'La matrícula en esta escuela se está preparando debido a la separación de grupos');
     }
 }
