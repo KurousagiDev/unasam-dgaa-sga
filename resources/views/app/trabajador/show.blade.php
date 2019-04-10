@@ -4,7 +4,6 @@
 @section('content')
     <div class="fixed-fluid" id="app" data-target="#app">
         <div class="fluid">
-            @if(!user()->administrador())
             <div class="col-md-12">
                 <div class="panel panel-bordered-primary">
                     <div class="panel-body">
@@ -21,7 +20,16 @@
                                 <div class="row">
                                     <div class="col-md-12  text-center">
                                         <h4>Lugar: Auditorio de la facultad de ciencias</h4>
-                                        <h4>Fechas: 10, 11 y 12 de abril</h4>
+                                        <h4>Fechas: 11, 12 de abril</h4>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-12  text-center">
+                                        <h2>Comunicado</h2>
+                                        <h3>Por motivos de fuerza mayor el inicio del Taller de mentoring y
+                                            acompañamiento 2019-1 ha sido reprogramado a las siguientes fechas: <br>
+                                            11, 12 de abril, fecha del último día por decidirse.</h3>
+                                        <h3>Esperamos su comprensión.</h3>
                                     </div>
                                 </div>
                                 <div class="row">
@@ -38,13 +46,13 @@
                                     </div>
                                 </div>
                                 <div class="row">
-                                    <!--div class="col-md-12 text-right">
+                                <!--div class="col-md-12 text-right">
                                         Quedan {{120-$inscritos}} cupo(s).
 
                                     </div-->
                                 </div>
                                 <hr>
-                                <div class="row" v-if="inscrito == 0">
+                                <!--div class="row" v-if="inscrito == 0">
                                     <div class="col-md-12  text-center">
                                         <button class="btn btn-info btn-lg" @click="inscribirse">Inscribirse</button>
                                     </div>
@@ -53,13 +61,17 @@
                                     <div class="col-md-12  text-center">
                                         <h4 class="text-success">Ya está inscrito</h4>
                                     </div>
+                                </div-->
+                                <div class="row">
+                                    <div class="col-md-12  text-center">
+                                        <h4 class="text-danger">Cupos agotados</h4>
+                                    </div>
                                 </div>
                             </div>
                         </div>
                     </div>
                 </div>
             </div>
-            @endif
         <!--div class="col-md-12">
                 <div class="jumbotron text-main">
                     <h1>COMUNICADO</h1>
