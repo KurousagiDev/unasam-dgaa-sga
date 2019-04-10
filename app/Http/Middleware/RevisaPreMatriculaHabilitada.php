@@ -28,6 +28,6 @@ class RevisaPreMatriculaHabilitada
                 abort(403, 'Periodo de matrícula finalizado');
             }
         }
-        return $next($request);
+        return abort(403);
     }
 }

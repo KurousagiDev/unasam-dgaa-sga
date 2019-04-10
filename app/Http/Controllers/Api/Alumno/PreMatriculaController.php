@@ -67,9 +67,7 @@ class PreMatriculaController extends Controller
 
         $validado = $alumno->pago;
 
-
         $promedios = $this->obtenPromediosAnteriores($alumno, $semestre);
-
 
         $estado_alumno = $alumno->estado()->where('semestre', $semestre)->first();
 

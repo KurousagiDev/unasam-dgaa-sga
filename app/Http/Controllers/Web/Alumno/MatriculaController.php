@@ -26,7 +26,7 @@ class MatriculaController extends Controller
 
     public function __construct()
     {
-        $this->middleware('matricula_habilitada', ['only' => ['store', 'destroy', 'update']]);
+        $this->middleware('matricula_habilitada', ['only' => ['create','store', 'destroy', 'update']]);
     }
 
     /**
@@ -58,12 +58,6 @@ class MatriculaController extends Controller
                 }
             } else {
                 abort(403, 'La matrícula no se encuentra habilitada. Los horarios no fueron validados por su DIRECCIÓN DE ESCUELA.');
-            }
-        }
-
-        if (guard() == 'alumno') {
-            if (user()->getId() != '121.2403.610') {
-                abort(403, 'La matrícula aún no ha comenzado');
             }
         }
 
