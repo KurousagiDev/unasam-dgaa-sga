@@ -63,7 +63,7 @@ class CumplimientoController extends Controller
      */
     public function show($departamento_academico, $semestre, Request $request)
     {
-        $semestre = $request->has('semestre') ? $request->get('semestre') : config('settings')->semestre;
+//        $semestre = $request->has('semestre') ? $request->get('semestre') : config('settings')->semestre;
         $departamentos = user()->departamentos;
         $departamento_academico = DepartamentoAcademico::findOrFail($departamento_academico);
         $cumplimiento = new \App\Http\Controllers\Api\Departamento\Supervision\CumplimientoController;
