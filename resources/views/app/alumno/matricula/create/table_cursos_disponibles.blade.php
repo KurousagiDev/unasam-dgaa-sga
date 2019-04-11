@@ -47,13 +47,13 @@
                     class="btn btn-danger btn-xs">
                 <i class="psi-eraser-2"></i> Quitar
             </button>
-            <div class="addTooltip label label-default" data-toggle="tooltip"
+            <!--div class="addTooltip label label-default" data-toggle="tooltip"
                  v-if="curso.curso.ciclo.valor == 1"
                  data-original-title="No permitido por que no se cuenta con la lista de ingresantes">
                 No permitido
-            </div>
+            </div-->
             <button @click.prevent="agregaMatricula(curso)"
-                    v-if="curso.matriculado == 0 && curso.grupos.length > 0 && curso.curso.ciclo.valor != 1"
+                    v-if="curso.matriculado == 0 && curso.grupos.length > 0{{--&& curso.curso.ciclo.valor != 1--}}"
                     class="btn btn-success btn-xs">
                 <i class="psi-pen-3"></i> Inscribirse
             </button>
