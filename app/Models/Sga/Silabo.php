@@ -24,4 +24,12 @@ class Silabo extends Model
     public function bibliografias(){
         return $this->hasMany(Bibliografia::class);
     }
+
+    public function libros(){
+        return $this->hasMany(Bibliografia::class)->where('tipoReferencia','libro');
+    }
+    public function paginas(){
+        return $this->hasMany(Bibliografia::class)->where('tipoReferencia','paginaweb');
+    }
+
 }

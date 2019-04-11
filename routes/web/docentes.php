@@ -48,6 +48,8 @@ Route::group(['middleware' => ['auth:admin,docente', 'fichadocente','encuesta']]
      * Silabos Competencias
      */
     Route::resource('trabajador.silabo_competencias', 'TrabajadorSilaboCompetenciasController');
+    Route::get('trabajador/{trabajador}/silabo_competencias/{cursoprogramado}/mostrarSilabo', 'TrabajadorSilaboCompetenciasController@mostrarSilabo')->name('mostrarSilabo');
+    Route::get('trabajador/{trabajador}/silabo_competencias/{cursoprogramado}/mandarSilabo', 'TrabajadorSilaboCompetenciasController@mandarSilabo')->name('mandarSilabo');
     /*Route::resource('silabo_competencias', 'SilaboCompetenciasController');
 
     /**

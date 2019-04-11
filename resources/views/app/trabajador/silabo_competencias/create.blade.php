@@ -51,11 +51,25 @@
                             <small>@{{ curso.nombre_curso }}</small>
                         </h4>
                     </div>
+
+
                     <div class="row">
                         <a v-if="curso.tienesilabo"
                            :href="'/trabajador/{{$trabajador->Trabajador}}/silabo_competencias/'+curso.CursoProgramado"
                            class="btn btn-xs btn-info btn-labeled fa fa-plus">
                             Ver Silabo
+                        </a>
+                        <a v-if="curso.tienesilabo"
+                           :href="'/trabajador/{{$trabajador->Trabajador}}/silabo_competencias/'+curso.CursoProgramado+'/mostrarSilabo'"
+                           class="btn btn-xs btn-info btn-labeled fa fa-plus">
+                            Editar Silabo
+                        </a>
+
+                        <a v-if="curso.tienesilabo"
+                           href="#"
+                           v-on:click='eliminarSilabo(curso.CursoProgramado)'
+                           class="btn btn-xs btn-danger btn-labeled fa fa-plus">
+                            Eliminar Silabo
                         </a>
                     </div>
 
@@ -105,6 +119,27 @@
                 showSilabo: function (curso) {
                     this.curso = curso;
                     $('#silabo-container').load(curso.silabo);
+                },
+                eliminarSilabo: function (cursoprogramado) {
+                    var self = this;
+                    swal({
+                            title: "Eliminar silabo",
+                            text: "¿Está seguro de que desea eliminar este silabo? Una vez que elimine el silabo, no podrá recuperar los datos eliminados.",
+                            type: "warning",
+                            showCancelButton: true,
+                            closeOnConfirm: false,
+                            cancelButtonText: 'Cancelar',
+                            confirmButtonText: 'Sí, eliminar',
+                            showLoaderOnConfirm: true
+                        }, function () {
+                            self.$http.delete('/trabajador/{{$trabajador->Trabajador}}/silabo_competencias/' + cursoprogramado, {}).then(function (response) {
+                                swal('Correcto', 'Silabo eliminado', 'success');
+                                location.reload;
+                            }).catch(function (response) {
+                                swal('Error', response.data.message, 'error');
+                            });
+                        }
+                    );
                 }
             }
         });

@@ -14,7 +14,7 @@ class Sumilla extends Model
     ];
 
     public function tipoCompetencia(){
-        return $this->hasMany(TipoCompetencia::class);
+        return $this->belongsTo(TipoCompetencia::class);
     }
 
     public function sumilla_capacidades(){

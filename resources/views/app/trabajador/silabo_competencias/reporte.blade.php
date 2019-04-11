@@ -33,7 +33,7 @@
                 </div>
             </div>
             <div class="row">
-                <p><b>I. DATOS GENERALES</b></p>
+                <p><b>I. IDENTIFICACIÓN</b></p>
             </div>
             <div class="row">
                 <div class="col-md-3">

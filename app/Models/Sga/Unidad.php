@@ -21,4 +21,8 @@ class Unidad extends Model
     public function unidad_semanas(){
         return $this->hasMany(UnidadSemana::class);
     }
+
+    public function semanas(){
+        return $this->hasMany(UnidadSemana::class);
+    }
 }
