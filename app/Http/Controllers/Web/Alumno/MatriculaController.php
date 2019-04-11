@@ -241,7 +241,7 @@ class MatriculaController extends Controller
         }
         if ($alumno->pago == 1) {
             return response([
-                'msg' => 'No se puede modificar'
+                'message' => 'No se puede modificar, ya está validado'
             ], 401);
         }
         $rendimiento = Rendimiento::findOrFail($id);
