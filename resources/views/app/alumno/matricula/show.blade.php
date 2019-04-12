@@ -152,7 +152,7 @@
         @if($alumno->pago)
         <div class="row">
             <div class="col-xs-4 col-xs-offset-8 text-right">
-                {!! QrCode::errorCorrection('M')->margin(0)->size(175)->generate(route('alumno.matricula.show', [$alumno, $semestre->Semestre])) !!}
+                {!! QrCode::errorCorrection('M')->margin(0)->size(150)->generate(route('alumno.matricula.show', [$alumno, $semestre->Semestre])) !!}
             </div>
         </div>
         @endif
