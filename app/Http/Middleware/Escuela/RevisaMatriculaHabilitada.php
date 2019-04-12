@@ -31,7 +31,7 @@ class RevisaMatriculaHabilitada
             ->wherePivot('proceso_id', config('settings.proceso_matricula_id'))->count();
 
         if (guard() == 'alumno') {
-            if (config('settings.matricula') == 1) {
+            if (config('settings.matricula') == 0) {
                 return abort(403, 'La matrícula en esta escuela no está en las fechas permitidas');
             }
             if($procesos > 0){
