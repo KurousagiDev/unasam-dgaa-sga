@@ -10,12 +10,12 @@
                      width="220px" height="60px" alt="Unasam">
             </div>
             <div class="col-xs-6">
-                <h4 class="text-center">Universidad Nacional Santiago Antúnez de Mayolo <br></h4>
+                <h4 class="text-center" style="padding-top: 5px">Universidad Nacional Santiago Antúnez de Mayolo <br></h4>
                 <h5 class="text-center">Vicerrectorado Académico<br>
                     Oficina General de Estudios</h5>
             </div>
             <div class="col-xs-3 text-right">
-                <img src="{{ public_path() .'/images/logo_ogevl_md.png'}}" width="190px" height="60px" alt="Unasam">
+                <img src="{{ public_path() .'/images/logo_ogevl_md.png'}}" width="180px" height="60px" alt="Unasam">
             </div>
         </div>
         <hr>
@@ -32,7 +32,7 @@
                 @endif
             </div>
             <div class="col-xs-4 pull-right">
-                <div class="text-right">
+                <div class="text-right" style="font-size: 9px">
                     {{Carbon::now()}}
                     <br>
                     {{user()->getId()}}
