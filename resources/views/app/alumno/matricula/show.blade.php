@@ -5,13 +5,17 @@
 @section('content')
     <div class="container">
         <div class="row">
-            <div class="col-xs-12">
+            <div class="col-xs-3">
                 <img src="{{ public_path() .'/images/logo_frase_md.png'}}"
-                     style="float: left;"
-                     width="350px" height="90px" alt="Unasam">
-                <h4 class="text-center pull-right">Vicerrectorado académico <br>
-                    <small> Oficina General de Estudios</small>
-                </h4>
+                     width="220px" height="60px" alt="Unasam">
+            </div>
+            <div class="col-xs-6">
+                <h4 class="text-center">Universidad Nacional Santiago Antúnez de Mayolo <br></h4>
+                <h5 class="text-center">Vicerrectorado Académico<br>
+                    Oficina General de Estudios</h5>
+            </div>
+            <div class="col-xs-3 text-right">
+                <img src="{{ public_path() .'/images/logo_ogevl_md.png'}}" width="190px" height="60px" alt="Unasam">
             </div>
         </div>
         <hr>
@@ -79,7 +83,7 @@
                 @foreach($cursos as $key=>$curso)
                     <tr>
                         <td class="text-center">{{$key+1}}</td>
-                        <td>{{$curso->Curricula}} {{$curso->Curso}}</td>
+                        <td style="white-space: nowrap">{{$curso->Curricula}} {{$curso->Curso}}</td>
                         <td>{{$curso->Seccion}} - {{$curso->Grupo}}</td>
                         <td>{{$curso?$curso->curso->Nombre:''}}</td>
                         <td>{{$curso?$curso->curso->Ciclo:''}}</td>
