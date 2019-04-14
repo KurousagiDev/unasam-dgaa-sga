@@ -12,7 +12,7 @@
                     <img src="/images/unasam-logo2.png" style="height: 95px">
                 </div>
                 <div class="col-md-10">
-                    <p><b>SILABO DE {{utf8_encode($cursoprogramado->datoscurso->Nombre)}}</b></p>
+                    <p><b>SILABO DE {{$cursoprogramado->datoscurso->Nombre}}</b></p>
                 </div>
                 <div class="row">
                     <div class="col-md-8">
