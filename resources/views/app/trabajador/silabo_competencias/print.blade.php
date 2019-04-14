@@ -331,7 +331,7 @@
             </div>
             <div class="row">
                 <div class="col-xs-11 text-right">
-                    Huaraz, {{($cursoprogramado->silaboCompetencia->created_at)}}
+                    Huaraz, {{Carbon::parse($cursoprogramado->silaboCompetencia->created_at)->format('d/m/Y')}}
                 </div>
             </div>
 
