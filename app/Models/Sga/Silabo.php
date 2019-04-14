@@ -8,7 +8,7 @@ class Silabo extends Model
 {
     protected $table = 'sga.silabos';
     protected $connection = 'sqlsrv';
-    protected $dateFormat = 'Y-m-d H:i:s.u';
+    //protected $dateFormat = 'Y-m-d H:i:s.u';
 
     protected $fillable = [
         'CursoProgramado', 'investigacion', 'responsabilidad', 'consejeria', 'duracion_id', 'sumilla_id'
