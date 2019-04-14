@@ -149,7 +149,7 @@
                                 @foreach($asistencias as $k=>$asistencia)
                                     <tr>
                                         <td class="text-center">{{$k+1}}</td>
-                                        <td>{{$asistencia->NombreCompleto}}</td>
+                                        <td><a href="{{route('departamento.asistencia.detalle',['trabajador'=>$asistencia->Trabajador,'departamento'=>$departamento->id,'semestre'=>config('settings.semestre')])}}">{{$asistencia->NombreCompleto}}</a></td>
                                         <td class="text-center">{{$asistencia->TOTAL_ASISTENCIAS}}</td>
                                         <td class="text-center">{{$asistencia->NUMF}}</td>
                                         <td class="text-center">{{$asistencia->ASISTENCIAS_REGISTRADAS}}</td>

@@ -82,8 +82,9 @@
 @endsection
 @section('css')
     <style>
-        td, th, thead, tr, tbody, table, tfoot {
+        td, th, thead, tr, tfoot {
             page-break-inside: avoid !important;
         }
     </style>
+
 @endsection

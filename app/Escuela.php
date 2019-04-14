@@ -3,6 +3,7 @@
 namespace App;
 
 use App\Models\Alumno\Dni;
+use App\Models\Asistencia\ClaseReprogramada;
 use App\Models\Sga\EscuelaCiclo;
 use App\Models\Sga\Horario;
 use App\Models\Sga\MinimoCicloAlumno;
@@ -227,5 +228,10 @@ class Escuela extends Model
         }
         return $this->lista_alumnos()->joinRendimiento()->select(DB::raw('COUNT(DISTINCT Rendimiento.Alumno) as numero'))
             ->where('Rendimiento.Semestre', $semestre)->distinct()->where('pago', $pago)->first()->numero;
+    }
+
+    public function reprogramaciones(){
+
+        return $this->hasMany(ClaseReprogramada::class);
     }
 }

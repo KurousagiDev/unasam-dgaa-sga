@@ -119,4 +119,9 @@ class Curso extends Model
             ->where('curricula', $this->curricula);
     }
 
+    public function prerequisitos(){
+        return $this->hasMany(PreRequisito::class,'Curso','Curso')
+            ->where('Escuela',$this->Escuela)
+            ->where('Curricula',$this->Curricula);
+    }
 }

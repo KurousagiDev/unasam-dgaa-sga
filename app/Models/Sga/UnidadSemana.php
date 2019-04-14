@@ -1,0 +1,19 @@
+<?php
+
+namespace App\Models\Sga;
+
+use Illuminate\Database\Eloquent\Model;
+
+class UnidadSemana extends Model
+{
+    protected $table = 'sga.unidad_semanas';
+    protected $connection = 'sqlsrv';
+
+    protected $fillable = [
+        'semana', 'saber', 'saberHacer', 'saberSer', 'actividad', 'recurso','unidad_id'
+    ];
+
+    public function unidad(){
+        return $this->belongsTo(Unidad::class);
+    }
+}

@@ -6,6 +6,10 @@
 @include('layout.sidebar._sidebar_item', ['id' => 'escuela_requerimientos_index', 'url' => route('escuela.requerimientos.index', [user()->escuelas->first(),'semestre'=> config('settings.semestre')]),'icon' => 'ti-file', 'text' => 'Solicitar apertura de cursos', 'is_title' => true])
 @include('layout.sidebar._sidebar_item', ['id' => 'escuela_horario_index', 'url' => route('escuela.horario.index', user()->escuelas->first()), 'icon' => 'ti-calendar','text' => 'Elaboración de horarios', 'is_title' => true])
 @include('layout.sidebar._sidebar_item', ['id' => 'escuela_paralelos_index', 'url' => route('escuela.paralelos.index', user()->escuelas->first()), 'icon' => 'pli-arrow-inside','text' => 'Materias paralelas', 'is_title' => true])
+{{--Asistencia
+@include('layout.sidebar._sidebar_item', ['id' => 'escuela_suspension_index', 'url' => route('suspension.show', user()->escuelas->first()), 'icon' => 'fa fa-calendar-times-o','text' => 'Registro de suspensión de clases', 'is_title' => true])
+--}}
+@include('layout.sidebar._sidebar_item', ['id' => 'asistencia_dir_escuela_index', 'url' => route('reprogramacion.verReprogramacion', user()->escuelas->first()), 'icon' => 'fa fa-calendar-times-o','text' => 'Clases reprogramadas', 'is_title' => true])
 
 <li class="list-header">Alumnos</li>
 @include('layout.sidebar._sidebar_item', ['id' => 'alumno_index', 'url' => route('alumno.index'), 'icon' => 'ti-search','text' => 'Búsqueda', 'is_title' => true])
