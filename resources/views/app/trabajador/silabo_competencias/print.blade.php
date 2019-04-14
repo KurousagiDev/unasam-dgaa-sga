@@ -331,7 +331,7 @@
             </div>
             <div class="row">
                 <div class="col-xs-11 text-right">
-                    Huaraz, {{\Carbon\Carbon::($cursoprogramado->silaboCompetencia->created_at)->format('d/m/Y')}}
+                    Huaraz, {{\Carbon\Carbon::createFromFormat('Y-m-d H:i:s.u',$cursoprogramado->silaboCompetencia->created_at)->format('d/m/Y')}}
                 </div>
             </div>
 
