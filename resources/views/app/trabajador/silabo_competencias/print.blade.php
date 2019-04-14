@@ -331,7 +331,7 @@
             </div>
             <div class="row">
                 <div class="col-xs-11 text-right">
-                    Huaraz, {{($cursoprogramado->silaboCompetencia->created_at)->format('d/m/Y')}}
+                    Huaraz, {{($cursoprogramado->silaboCompetencia->created_at)}}
                 </div>
             </div>
 
