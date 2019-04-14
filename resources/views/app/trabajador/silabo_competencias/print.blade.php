@@ -14,7 +14,7 @@
             <hr>
             <div class="row">
                 <div class="col-md-12" align="center">
-                    <p><b><h3>SILABO DE {{utf8_encode($cursoprogramado->datoscurso->Nombre)}}</h3></b></p>
+                    <h3><b>SILABO DE {{$cursoprogramado->datoscurso->Nombre}}</b></h3>
                 </div>
             </div>
             <br>
@@ -332,6 +332,7 @@
             <div class="row">
                 <div class="col-xs-11 text-right">
                     Huaraz, {{--\Carbon\Carbon::createFromFormat('Y-m-d H:',$cursoprogramado->silaboCompetencia->created_at)->format('d/m/Y')--}}
+                            {{$cursoprogramado->silaboCompetencia->created_at}}
                 </div>
             </div>
 
