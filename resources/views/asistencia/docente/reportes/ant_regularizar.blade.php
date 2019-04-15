@@ -31,6 +31,9 @@
                             <div class="row">
                                 <div class="btn-group">
                                     @if($curso->tipo_integracion != 'H')
+                                        <a href="{{route('asistencia.curso.reprogramacion.index', [$curso->curso_programado_id,'tipo'=>$curso->curso_programado_type,'tipo_sesion'=>$curso->tipo])}}"
+                                           class="btn btn-sm btn-default btn-hover-info">
+                                            <i class="pli-pen-4 icon-lg icon-fw"></i>Reprogramación</a>
                                         <a href="{{route('asistencia.curso.s02.regularizar', [$curso->curso_programado_id, 'tipo' => $curso->curso_programado_type])}}"
                                            class="btn btn-sm btn-default btn-hover-primary">
                                             <i class="pli-consulting icon-lg icon-fw"></i>Regularizar asistencia</a>

@@ -1,0 +1,28 @@
+<?php
+
+namespace App\Models\Sga;
+
+use Illuminate\Database\Eloquent\Model;
+
+class Unidad extends Model
+{
+    protected $table = 'sga.unidades';
+    protected $connection = 'sqlsrv';
+
+    protected $fillable = [
+        'nombreUnidad', 'numeroUnidad', 'indicador', 'procedimiento', 'instrumento', 'peso','silabo_id',
+        'evidencia'
+    ];
+
+    public function silabo(){
+        return $this->hasMany(Silabo::class);
+    }
+
+    public function unidad_semanas(){
+        return $this->hasMany(UnidadSemana::class);
+    }
+
+    public function semanas(){
+        return $this->hasMany(UnidadSemana::class);
+    }
+}

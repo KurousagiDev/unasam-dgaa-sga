@@ -43,7 +43,7 @@ class CursoProgramado extends Model
 
     public function escuela()
     {
-        return $this->hasOne(Escuela::class, 'id', 'Escuela');
+        return $this->hasOne(Escuela::class, 'escuela_id', 'Escuela');
     }
 
     public function formulas()
@@ -61,6 +61,10 @@ class CursoProgramado extends Model
         return $this->hasOne(Silabo::class, 'curso', 'Curso')
             ->where('escuela_id', $this->Escuela)
             ->where('curricula', $this->Curricula);
+    }
+
+    public function silaboCompetencia(){
+        return $this->hasOne(\App\Models\Sga\Silabo::class,'CursoProgramado','CursoProgramado');
     }
 
     public function getCursoAttribute($value)
@@ -214,4 +218,5 @@ class CursoProgramado extends Model
         return ($new_query);
 
     }
+
 }

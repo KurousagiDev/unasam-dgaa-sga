@@ -189,7 +189,8 @@ class S02Controller extends Controller
             $trabajador = Trabajador::findOrFail($curso->Trabajador);
         }
         //   $cronogramas = $curso->sesiones()->with('clases.inasistencias')->get();
-        $cronogramas = $trabajador->sesiones()->orderBy('id', 'ASC')->with('curso_programado')->where('semestre', $curso->Semestre)->with('clases.inasistencias')->get();
+        $cronogramas = $trabajador->sesiones()->orderBy('id', 'ASC')->with('curso_programado')
+            ->where('semestre', $curso->Semestre)->with('clases.inasistencias')->get();
 
         $cronogramas = $cronogramas->filter(function ($cronograma) use ($curso) {
             $curso_igual = $cronograma->curso_programado->datoscurso->id == $curso->datoscurso->id;

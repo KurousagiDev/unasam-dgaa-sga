@@ -4,6 +4,7 @@
 @section('content')
     <div class="fixed-fluid" id="app" data-target="#app">
         <div class="fluid">
+            {{--}}
             <div class="col-md-12">
                 <div class="panel panel-bordered-primary">
                     <div class="panel-body">
@@ -71,7 +72,7 @@
                         </div>
                     </div>
                 </div>
-            </div>
+            </div>--}}
         <!--div class="col-md-12">
                 <div class="jumbotron text-main">
                     <h1>COMUNICADO</h1>

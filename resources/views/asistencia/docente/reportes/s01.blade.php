@@ -46,7 +46,7 @@
                     </tr>
                     <tr>
                         <th>Asignatura</th>
-                        <td colspan="4" width="60%">{{utf8_encode($curso->datoscurso->Nombre)}}</td>
+                        <td colspan="4" width="60%">{{utf8_decode($curso->datoscurso->Nombre)}}</td>
                         <th>Créditos</th>
                         <td>{{utf8_encode($curso->datoscurso->NumeroCreditos)}}</td>
                     </tr>

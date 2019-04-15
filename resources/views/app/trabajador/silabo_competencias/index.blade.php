@@ -1,0 +1,741 @@
+@extends('layout.principal')
+@section('pagetitle', 'Silabo por Competencias')
+
+{{--Cabecera--}}
+@section('title')
+
+    <h1 class="page-header text-overflow">Registrar silabo</h1>
+    <div class="panel panel-bordered-primary">
+        <div class="panel-body">
+            <div class="row">
+                <div class="col-md-2">
+                    <img src="/images/unasam-logo2.png" style="height: 95px">
+                </div>
+                <div class="col-md-10">
+                    <p><b>SILABO DE {{$cursoprogramado->datoscurso->Nombre}}</b></p>
+                </div>
+                <div class="row">
+                    <div class="col-md-8">
+                        <p><b>Facultad</b>: {{$cursoprogramado->escuela->facultad->nombre}}</p>
+                    </div>
+
+                    <div class="col-md-6">
+                        <p><b>Carrera Profesional:</b> {{strtoupper($cursoprogramado->escuela->nombre)}}</p>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-3">
+                    <p><b>Semestre Académico:</b> {{$cursoprogramado->Semestre}}</p>
+                </div>
+                <div class="col-md-6">
+                    <p><b>Duración:</b> Fecha de inicio: {{$duracion->fecha_inicio}}
+                        Fecha de término: {{$duracion->fecha_fin}}</p>
+                </div>
+                <div class="col-md-2">
+                    <p><b>Ciclo Académico:</b> {{$cursoprogramado->datoscurso->ciclo->Ciclo}}</p>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-3">
+                    <p><b>Código de curso:</b> {{$cursoprogramado->datoscurso->Curso}}</p>
+                </div>
+                <div class="col-md-3">
+                    <p><b>Crédito(s):</b> {{$cursoprogramado->datoscurso->NumeroCreditos}}</p>
+                </div>
+                <div class="col-md-5">
+                    <p>
+                        <b>Requisitos:</b> {{implode($cursoprogramado->datoscurso->prerequisitos->pluck('CursoPre')->toArray(), ', ')}}
+                    </p>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-3">
+                    <p><b>Sección:</b> {{$cursoprogramado->Seccion}}</p>
+                </div>
+                <div class="col-md-4">
+                    <p><b>Extensión horaria:</b> Teoría : {{$cursoprogramado->datoscurso->HorasTeoria}}
+                        Practica: {{$cursoprogramado->datoscurso->HorasPractica}}</p>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-5">
+                    <p><b>Docente:</b> {{utf8_encode($trabajador->NombreCompleto)}}</p>
+                </div>
+                <div class="col-md-2">
+                    <p><b>Condición:</b> {{$trabajador->condicion->Descripcion}}</p>
+                </div>
+                <div class="col-md-2">
+                    <p><b>Categoría:</b> {{$trabajador->categoria->Descripcion}}</p>
+                </div>
+                <div class="col-md-2">
+                    <p><b>Dedicación:</b> {{$trabajador->dedicacion->Descripcion}}</p>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-4">
+                    <p><b>Email:</b> {{$trabajador->Email}}</p>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-12" id="app">
+        <div class="panel">
+            <!-- Bubble Numbers Form Wizard -->
+            <div id="demo-step-wz">
+                <div class="wz-heading wz-w-label bg-info">
+                    <!--Progress bar-->
+                    <div class="progress progress-xs">
+                        <div style="width: 0%; margin: 0px 12.5%;" class="progress-bar progress-bar-dark"></div>
+                    </div>
+                    <!--Nav-->
+                    <ul class="wz-steps wz-icon-bw wz-nav-off text-lg">
+                        <li class="col-xs-2 active">
+                            <a data-toggle="tab" href="#demo-step-tab1" aria-expanded="true">
+					                                <span class="icon-wrap icon-wrap-xs icon-circle bg-dark mar-ver">
+					                                    <span class="wz-icon icon-txt text-bold">1</span>
+					                                    <i class="wz-icon-done psi-like"></i>
+					                                </span>
+                                <small class="wz-desc box-block text-semibold">Sumilla</small>
+                            </a>
+                        </li>
+                        <li class="col-xs-2">
+                            <a data-toggle="tab" href="#demo-step-tab2">
+					                                <span class="icon-wrap icon-wrap-xs icon-circle bg-dark mar-ver">
+					                                    <span class="wz-icon icon-txt text-bold">2</span>
+					                                    <i class="wz-icon-done psi-like"></i>
+					                                </span>
+                                <small class="wz-desc box-block text-semibold">Programación y Evaluación</small>
+                            </a>
+                        </li>
+                        <li class="col-xs-3">
+                            <a data-toggle="tab" href="#demo-step-tab3">
+					                                <span class="icon-wrap icon-wrap-xs icon-circle bg-dark mar-ver">
+					                                    <span class="wz-icon icon-txt text-bold">3</span>
+					                                    <i class="wz-icon-done psi-like"></i>
+					                                </span>
+                                <small class="wz-desc box-block text-semibold">Procedimientos de Evaluación</small>
+                            </a>
+                        </li>
+                        <li class="col-xs-3">
+                            <a data-toggle="tab" href="#demo-step-tab4">
+					                                <span class="icon-wrap icon-wrap-xs icon-circle bg-dark mar-ver">
+					                                    <span class="wz-icon icon-txt text-bold">4</span>
+					                                    <i class="wz-icon-done psi-like"></i>
+					                                </span>
+                                <small class="wz-desc box-block text-semibold">Investigación Informativa y Consejería
+                                </small>
+                            </a>
+                        </li>
+                        <li class="col-xs-2">
+                            <a data-toggle="tab" href="#demo-step-tab5">
+					                                <span class="icon-wrap icon-wrap-xs icon-circle bg-dark mar-ver">
+					                                    <span class="wz-icon icon-txt text-bold">5</span>
+					                                    <i class="wz-icon-done psi-like"></i>
+					                                </span>
+                                <small class="wz-desc box-block text-semibold">Bibliografía</small>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <!--Form-->
+                <form class="form-horizontal">
+                    <input type="hidden" id="ruta_datos"
+                           value="{{route('trabajador.silabo_competencias.store', [$trabajador->Trabajador,'cursoprogramado'=>$cursoprogramado,'duracion'=>$duracion->id])}}">
+                    <div class="panel-body">
+                        <div class="tab-content">
+
+                            <!--First tab-->
+                            <div id="demo-step-tab1" class="tab-pane active in">
+                                <div class="form-group">
+                                    <label class="col-lg-2 control-label"><b>Resumen</b></label>
+                                    <div class="col-lg-6">
+                                        <textarea class="form-control z-depth-1" v-model="silabo.resumen" cols="20"
+                                                  rows="5" required></textarea>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="col-lg-3 control-label"><b>Relación con el perfil del
+                                            egresado: </b></label>
+                                    <label class="col-lg-2 control-label"><b>Tipo de competencia</b></label>
+                                    <div class="col-lg-2">
+                                        <select class="form-control" v-model="silabo.tipocompetencia" required>
+                                            <option value="0" selected>Seleccione...</option>
+                                            @foreach($tipocompetencia as $tipo)
+                                                <option value="{{$tipo->id}}">{{utf8_encode($tipo->descripcion)}}</option>
+                                            @endforeach
+                                        </select>
+                                    </div>
+                                    <label class="col-lg-1 control-label"><b>Competencia:</b></label>
+                                    <div class="col-lg-4">
+                                        <textarea class="form-control z-depth-1" v-model="silabo.competencia"
+                                                  cols="20"
+                                                  rows="5" required></textarea>
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="col-lg-3 control-label"><b>Unidad de Competencia</b></label>
+                                    <div class="col-lg-4">
+                                        <textarea class="form-control z-depth-1" v-model="silabo.unidadcompetencia"
+                                                  cols="20"
+                                                  rows="5" required></textarea>
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <div class="row">
+                                        <label class="col-lg-3 control-label"><b>Capacidades</b></label>
+                                        <div class="col-lg-4">
+                                            <button class="btn btn-xs btn-primary btn-labeled fa fa-plus"
+                                                    v-on:click="agregarCapacidad" type="button">
+                                            </button>
+                                        </div>
+                                    </div>
+                                    <div class="row" v-for="capacidad in silabo.capacidades" style="padding-top: 5px">
+                                        <div class="col-md-5 col-md-offset-3">
+                                            <input type="text" placeholder="capacidad" v-model="capacidad.capacidad"
+                                                   class="form-control" required>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <button class="btn btn-xs btn-danger btn-labeled fa fa-remove"
+                                                    v-on:click.prevent="silabo.capacidades.$remove(capacidad)">Eliminar
+                                            </button>
+                                        </div>
+                                    </div>
+
+                                </div>
+                                <div class="form-group">
+                                    <div class="row">
+                                        <label class="col-lg-3 control-label"><b>Problemas que resuelve</b></label>
+                                        <div class="col-lg-4">
+                                            <button class="btn btn-xs btn-primary btn-labeled fa fa-plus"
+                                                    v-on:click="agregarProblema" type="button">
+                                            </button>
+                                        </div>
+                                    </div>
+                                    <div class="row" v-for="problema in silabo.problemas" style="padding-top: 5px">
+                                        <div class="col-md-5 col-md-offset-3">
+                                            <input type="text" placeholder="problema" v-model="problema.problema"
+                                                   class="form-control" required>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <button class="btn btn-xs btn-danger btn-labeled fa fa-remove"
+                                                    v-on:click.prevent="silabo.problemas.$remove(problema)">Eliminar
+                                            </button>
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div>
+                            <!--Second tab-->
+                            <div id="demo-step-tab2" class="tab-pane fade">
+                                <div class="form-group">
+                                    <label class="col-lg-3 control-label"><b>Unidades</b></label>
+
+                                    <div class="col-md-4">
+                                        <button class="btn btn-xs btn-info btn-labeled fa fa-plus"
+                                                v-on:click.prevent="agregarUnidad()">Agregar
+                                        </button>
+                                    </div>
+
+                                    <div class="row">
+                                        <div class="col-md-12" v-for="(numunidad,unidad) in silabo.unidades">
+                                            <table class="table table-responsive table-bordered">
+                                                <thead>
+                                                <tr>Unidad Didáctica @{{ numunidad +1}}:
+                                                    <input type="text" class="form-control" v-model="unidad.nombre"
+                                                           placeholder="Nombre de Unidad" required>
+                                                    <button class="btn btn-xs btn-danger btn-labeled fa fa-remove"
+                                                            v-on:click.prevent="silabo.unidades.$remove(unidad)">
+                                                        Eliminar
+                                                        Unidad
+                                                    </button>
+                                                </tr>
+                                                <tr>
+                                                    <th width="10%">Semana
+                                                        <button class="btn btn-xs btn-info btn-labeled fa fa-plus"
+                                                                v-on:click.prevent="agregarSemana(unidad)">Agregar
+                                                        </button>
+                                                    </th>
+                                                    <th width="15%">Saber</th>
+                                                    <th width="15%">Saber hacer</th>
+                                                    <th width="15%">Saber ser</th>
+                                                    <th width="22%">Actividad(es) de aprendizaje</th>
+                                                    <th width="22%">Recurso(s)</th>
+                                                    <th width="22%">Control</th>
+                                                </tr>
+                                                </thead>
+                                                <tbody>
+                                                <tr v-for="(index,semana) in unidad.semanas">
+                                                    <td>
+                                                        <div class="form-group">
+                                                            <input type="text" class="form-control"
+                                                                   v-model="semana.semana"
+                                                                   :value="obtenerNumero(numunidad,index)"
+                                                                   disabled="true" required>
+                                                        </div>
+                                                    </td>
+                                                    <td>
+                                                        <div class="form-group">
+                                                        <textarea class="form-control z-depth-1" cols="20"
+                                                                  rows="5" v-model="semana.saber"
+                                                                  placeholder="Saber" required></textarea>
+                                                        </div>
+                                                    </td>
+                                                    <td>
+                                                        <div class="form-group">
+                                                        <textarea class="form-control z-depth-1" cols="20"
+                                                                  rows="5" v-model="semana.saberHacer"
+                                                                  placeholder="Saber Hacer" required></textarea>
+                                                        </div>
+                                                    </td>
+                                                    <td>
+                                                        <div class="form-group">
+                                                            <textarea class="form-control z-depth-1" cols="20"
+                                                                      rows="5" v-model="semana.saberSer"
+                                                                      placeholder="Saber ser" required></textarea>
+                                                        </div>
+                                                    </td>
+                                                    <td>
+                                                        <div class="form-group">
+                                                            <textarea class="form-control z-depth-1" cols="20"
+                                                                      rows="5" v-model="semana.actividad"
+                                                                      placeholder="Actividades de aprendizaje" required>
+
+                                                            </textarea>
+                                                        </div>
+                                                    </td>
+                                                    <td>
+                                                        <div class="form-group">
+                                                            <textarea class="form-control z-depth-1" cols="20"
+                                                                      rows="5" v-model="semana.recurso"
+                                                                      placeholder="Recurso(s)" required>
+
+                                                            </textarea>
+                                                        </div>
+                                                    </td>
+                                                    <td>
+                                                        <button class="btn btn-xs btn-danger btn-labeled fa fa-remove"
+                                                                v-on:click.prevent="unidad.semanas.$remove(semana)">
+                                                            Eliminar Semana
+                                                        </button>
+                                                    </td>
+                                                </tr>
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!--Third tab-->
+                            <div id="demo-step-tab3" class="tab-pane">
+                                <div class="form-group">
+                                    <div class="row">
+                                        <div class="col-md-12">
+                                            <table class="table table-responsive table-bordered">
+                                                <thead>
+                                                <tr>
+                                                    <th width="10%">Unidad</th>
+                                                    <th width="20%">Indicadores de Evaluación</th>
+                                                    <th width="20%">Instrumento(s)</th>
+                                                    <th width="20%">Procedimiento</th>
+                                                    <th width="20%">Evidencia</th>
+                                                    <th width="15%">Peso</th>
+                                                </tr>
+                                                </thead>
+                                                <tbody>
+                                                <tr v-for="(index,unidad) in silabo.unidades">
+                                                    <td>
+                                                        <div class="form-group">
+                                                            <input type="text" class="form-control"
+                                                                   v-model="unidad.numero"
+                                                                   :value="index+1" required disabled="true">
+                                                        </div>
+                                                    </td>
+                                                    <td>
+                                                        <div class="form-group">
+                                                            <textarea class="form-control z-depth-1" cols="20"
+                                                                      rows="5" v-model="unidad.indicador"
+                                                                      placeholder="Indicadores de evaluación" required>
+                                                            </textarea>
+                                                        </div>
+                                                    </td>
+                                                    <td>
+                                                        <div class="form-group">
+                                                            <textarea class="form-control z-depth-1" cols="20"
+                                                                      rows="5" v-model="unidad.instrumento"
+                                                                      placeholder="Procedimiento" required>
+                                                            </textarea>
+                                                        </div>
+                                                    </td>
+                                                    <td>
+                                                        <div class="form-group">
+                                                            <textarea class="form-control z-depth-1" cols="20"
+                                                                      rows="5" v-model="unidad.procedimiento"
+                                                                      placeholder="Instrumento" required>
+                                                            </textarea>
+                                                        </div>
+                                                    </td>
+                                                    <td>
+                                                        <div class="form-group">
+                                                            <textarea class="form-control z-depth-1" cols="20"
+                                                                      rows="5" v-model="unidad.evidencia"
+                                                                      placeholder="Evidencia" required>
+                                                            </textarea>
+                                                        </div>
+                                                    </td>
+                                                    <td>
+                                                        <div class="form-group">
+                                                            <input class="form-control z-depth-1" cols="20" type="number"
+                                                                      rows="5" v-model="unidad.peso"
+                                                                      placeholder="Peso" required>
+                                                            </input>
+                                                        </div>
+                                                    </td>
+                                                </tr>
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                        <div class="col-ld-3">
+                                            <a target="_blank"
+                                               href="{{route('trabajador.formula.create', $trabajador->Trabajador)}}"
+                                               class="btn btn-sm btn-primary">
+                                                <i class="pli-pen-4 icon-lg icon-fw"></i>Ingreso de formulas</a></a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <!--Fourth tab-->
+                            <div id="demo-step-tab4" class="tab-pane">
+                                <div class="form-group">
+                                    <label class="col-lg-3 control-label"><b>Investigación formativa</b></label>
+                                    <div class="col-lg-4">
+                                        <textarea class="form-control z-depth-1" v-model="silabo.investigacion"
+                                                  cols="20"
+                                                  rows="5" required></textarea>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="col-lg-3 control-label"><b>Responsabilidad social</b></label>
+                                    <div class="col-lg-4">
+                                        <textarea class="form-control z-depth-1" v-model="silabo.responsabilidad"
+                                                  cols="20"
+                                                  rows="5" required></textarea>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="col-lg-3 control-label"><b>Consejería/tutoría</b></label>
+                                    <div class="col-lg-4">
+                                        <textarea class="form-control z-depth-1" v-model="silabo.consejeria" cols="20"
+                                                  rows="5" required></textarea>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!--five tab-->
+                            <div id="demo-step-tab5" class="tab-pane mar-btm text-center">
+                                <div class="form-group">
+                                    <label class="col-lg-2 control-label"><b>Referencia bibliográfica</b></label>
+                                    <div class="col-md-2">
+                                        <button class="btn btn-xs btn-info btn-labeled fa fa-plus"
+                                                v-on:click.prevent="agregarLibro()">Agregar
+                                        </button>
+                                    </div>
+                                    <label class="col-lg-2 control-label"><b>Referencia electrónica</b></label>
+
+                                    <div class="col-md-3">
+                                        <button class="btn btn-xs btn-info btn-labeled fa fa-plus"
+                                                v-on:click.prevent="agregarPagina()">Agregar
+                                        </button>
+                                    </div>
+
+                                </div>
+                                <div class="row">
+                                    <div class="panel-body panel-bordered-primary" v-for="libro in silabo.libros">
+                                        <div class="form-group">
+                                            <label class="col-lg-3 control-label"><b>Referencia
+                                                    bibliográfica:</b></label>
+                                            <div class="col-lg-6">
+                                                <input type="text" placeholder="referencia bibliográfica"
+                                                       v-model="libro.referencia"
+                                                       class="form-control" required>
+                                            </div>
+                                            <div class="col-lg-2">
+                                                <button class="btn btn-xs btn-danger btn-labeled fa fa-remove"
+                                                        v-on:click.prevent="silabo.libros.$remove(libro)">
+                                                    Eliminar referencia
+                                                </button>
+                                            </div>
+
+                                            {{--<label class="col-lg-1 control-label"><b>Autor(es):</b></label>
+                                            <div class="col-lg-3">
+                                                <input type="text" placeholder="autor" v-model="libro.autor"
+                                                       class="form-control" required>
+                                            </div>
+                                            <label class="col-lg-1 control-label"><b>Titulo</b></label>
+                                            <div class="col-lg-3">
+                                                <input type="text" placeholder="titulo" v-model="libro.titulo"
+                                                       class="form-control" required>
+                                            </div>
+                                            <label class="col-lg-1 control-label"><b>Editorial</b></label>
+                                            <div class="col-lg-3">
+                                                <input type="text" placeholder="editorial" v-model="libro.editorial"
+                                                       class="form-control" required>
+                                            </div>
+
+                                        </div>
+                                        <div class="form-group">
+                                            <label class="col-lg-1 control-label"><b>Año:</b></label>
+                                            <div class="col-lg-3">
+                                                <input type="number" placeholder="autor" v-model="libro.anio"
+                                                       class="form-control" required>
+                                            </div>
+                                            <label class="col-lg-1 control-label"><b>País:</b></label>
+                                            <div class="col-lg-3">
+                                                <input type="text" placeholder="país" v-model="libro.pais"
+                                                       class="form-control" required>
+                                            </div>
+                                            <div class="col-lg-2">
+                                                <button class="btn btn-xs btn-danger btn-labeled fa fa-remove"
+                                                        v-on:click.prevent="silabo.libros.$remove(libro)">
+                                                    Eliminar referencia
+                                                </button>
+                                            </div>
+                                            --}}
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="panel-body panel-bordered-primary" v-for="pagina in silabo.paginas">
+                                        <div class="form-group">
+                                            <label class="col-lg-2 control-label"><b>Referencia electrónica</b></label>
+                                            <div class="col-lg-6">
+                                                <input type="text" placeholder="link"
+                                                       v-model="pagina.referenciaelectronica"
+                                                       class="form-control" required>
+                                            </div>
+
+                                            <div class="col-lg-2">
+                                                <button class="btn btn-xs btn-danger btn-labeled fa fa-remove"
+                                                        v-on:click.prevent="silabo.paginas.$remove(pagina)">
+                                                    Eliminar referencia
+                                                </button>
+                                            </div>
+
+
+                                            {{-- <label class="col-lg-2 control-label"><b>Página web (link):</b></label>
+                                            <div class="col-lg-5">
+                                                <input type="text" placeholder="link" v-model="pagina.link"
+                                                       class="form-control" required>
+                                            </div>
+
+                                            <label class="col-lg-2 control-label"><b>Nombre de página web</b></label>
+                                            <div class="col-lg-3">
+                                                <input type="text" placeholder="nombre de la página web"
+                                                       v-model="pagina.nombre"
+                                                       class="form-control" required>
+                                            </div>
+                                        </div>
+                                        <div class="form-group">
+                                            <label class="col-lg-2 control-label"><b>Fecha de Consulta:</b></label>
+                                            <div class="col-lg-3">
+                                                <input type="date" placeholder="fecha de consulta"
+                                                       v-model="pagina.fecha"
+                                                       class="form-control" required>
+                                            </div>
+                                            <div class="col-lg-2">
+                                                <button class="btn btn-xs btn-danger btn-labeled fa fa-remove"
+                                                        v-on:click.prevent="silabo.paginas.$remove(pagina)">
+                                                    Eliminar página
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    --}}
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!--Footer button-->
+                        <div class="panel-footer text-right">
+                            <div class="box-inline">
+                                <button type="button" class="previous btn btn-info disabled">Anterior</button>
+                                <button type="button" class="next btn btn-info">Siguiente</button>
+                                <button type="button" @click="guardarSilabo" class="finish btn btn-info" disabled=""
+                                        style="display: none;">
+                                    Guardar Silabo
+                                </button>
+                            </div>
+                        </div>
+                </form>
+            </div>
+            <!--===================================================-->
+            <!-- End Bubble Numbers Form Wizard -->
+
+        </div>
+    </div>
+@endsection
+@section('js')
+    <script src="/js/plugins/wizard_components.js"></script>
+    <script>
+        new Vue({
+            el: '#app',
+            data: {
+                silabo: {
+                    resumen: '',
+                    tipocompetencia: '',
+                    competencia: '',
+                    unidadcompetencia: '',
+                    consejeria: '',
+                    investigacion: '',
+                    responsabilidad: '',
+                    capacidades: [],
+                    problemas: [],
+                    unidades: [],
+                    libros: [],
+                    paginas: []
+                },
+                c: 0
+            },
+            ready: function () {
+                $("#panel_observacion").niftyOverlay();
+            },
+            methods: {
+                agregarCapacidad: function () {
+                    this.silabo.capacidades.push({
+                        capacidad: ''
+                    });
+                },
+                agregarProblema: function () {
+                    this.silabo.problemas.push({
+                        problema: ''
+                    });
+                },
+                agregarUnidad: function () {
+                    this.silabo.unidades.push({
+                        unidad: '',
+                        semanas: [],
+                        nombre: '',
+                        numero: 0,
+                        indicador: '',
+                        procedimiento: '',
+                        instrumento: '',
+                        evidencia:'',
+                        peso: ''
+                    });
+                },
+                agregarSemana: function (unidad) {
+                    let c = 0;
+
+                    for (let u in this.silabo.unidades) {
+                        console.log(this.silabo.unidades[u].semanas);
+                        for (let semana in this.silabo.unidades[u].semanas) {
+
+                            c++;
+                        }
+                    }
+                    if(c==16){
+                        swal('Alerta','No se puede agregar mas de 16 semanas','error');
+                        return
+                    }
+                    unidad.semanas.push({
+                        saber: '',
+                        saberHacer: '',
+                        saberSer: '',
+                        actividad: '',
+                        recurso: ''
+                    });
+                },
+                agregarLibro: function () {
+                    this.silabo.libros.push({
+                        autor: '',
+                        titulo: '',
+                        editorial: '',
+                        anio: '',
+                        pais: ''
+                    });
+                },
+                agregarPagina: function () {
+                    this.silabo.paginas.push({
+                        link: '',
+                        nombre: '',
+                        fecha: ''
+                    });
+                },
+                guardarSilabo: function () {
+                    var ruta = $("#ruta_datos").val();
+                    $("#panel_observacion").niftyOverlay('show');
+                    this.$http.post(ruta, {
+                        silabo: this.silabo
+                    }).then(function (response) {
+                        $("#panel_observacion").niftyOverlay('hide');
+                        this.notify('success', 'Completado', '');
+
+                    }).catch(function (response) {
+                        this.notify('danger', 'No se guardó', '');
+                        $("#panel_observacion").niftyOverlay('hide');
+                    });
+                },
+                obtenerNumero: function (numunidad, index) {
+                    let c = 1;
+
+                    for (unidad in this.silabo.unidades) {
+                        console.log(this.silabo.unidades[unidad].semanas);
+                        for (semana in this.silabo.unidades[unidad].semanas) {
+                            console.log(unidad + ' -- ' + numunidad);
+                            console.log(semana + ' -- ' + index);
+                            if (unidad == numunidad && index == semana) {
+                                return c;
+                            }
+                            c++;
+                        }
+                    }
+                    return c;
+                }
+            }
+        })
+
+        $('#demo-step-wz').bootstrapWizard({
+            tabClass: 'wz-steps',
+            nextSelector: '.next',
+            previousSelector: '.previous',
+            onTabClick: function (tab, navigation, index) {
+                return false;
+            },
+            onInit: function () {
+                $('#demo-step-wz').find('.finish').hide().prop('disabled', true);
+            },
+            onTabShow: function (tab, navigation, index) {
+                var $total = navigation.find('li').length;
+                var $current = index + 1;
+                var $percent = (index / $total) * 100;
+                var wdt = 100 / $total;
+                var lft = wdt * index;
+                var margin = (100 / $total) / 2;
+                $('#demo-step-wz').find('.progress-bar').css({
+                    width: $percent + '%',
+                    'margin': 0 + 'px ' + margin + '%'
+                });
+
+                // If it's the last tab then hide the last button and show the finish instead
+                if ($current >= $total) {
+                    $('#demo-step-wz').find('.next').hide();
+                    $('#demo-step-wz').find('.finish').show();
+                    $('#demo-step-wz').find('.finish').prop('disabled', false);
+                } else {
+                    $('#demo-step-wz').find('.next').show();
+                    $('#demo-step-wz').find('.finish').hide().prop('disabled', true);
+                }
+            }
+        });
+
+    </script>
+@endsection
