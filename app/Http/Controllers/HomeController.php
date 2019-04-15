@@ -52,7 +52,7 @@ class HomeController extends Controller
               }*/
             $respuestas = Respuesta::where('alumno_id', user()->getId())->where('semestre', '2019-1')->count();
             if ($respuestas < 1 && user()->escuela->id == 9) {
-                return redirect(route('alumno.sondeo', user()->getId()));
+                return redirect(route('alumno.sondeo.create', user()->getId()));
             }
             return redirect(route('alumno.show', user()->getId()));
 
