@@ -81,7 +81,7 @@ class ActividadSemestralController extends Controller
         ActividadSemestral::where('trabajador_id', $trabajador->getId())->delete();
         ActividadSemestral::create([
             'trabajador_id' => $trabajador->getId(),
-            'semestre' => '2018-2',
+            'semestre' => '2019-1',
             'contenido' => json_encode($request->all()),
         ]);
 
