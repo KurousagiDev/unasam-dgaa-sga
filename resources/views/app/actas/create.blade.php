@@ -51,7 +51,7 @@
             <h3>Lista de cursos programados en el semestre: </h3>
 
             <div class="row">
-                <div class="col-md-12">
+                <div class="col-md-12 table-responsive">
                     <table class="table table-bordered table-condensed" id="table_actas" style="font-size: 11px">
                         <thead>
                         <tr class="bg-gray-dark">

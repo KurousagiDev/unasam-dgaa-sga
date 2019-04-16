@@ -26,7 +26,7 @@ class MatriculaController extends Controller
 
     public function __construct()
     {
-        $this->middleware('matricula_habilitada', ['only' =>  ['edit', 'store', 'destroy']]);
+        $this->middleware('matricula_habilitada', ['only' => ['edit', 'store', 'destroy']]);
     }
 
     /**
@@ -95,6 +95,13 @@ class MatriculaController extends Controller
         if (!$estado_alumno->puede_matricularse) {
             return response(['message' => 'Alumno Desactivado'], 403);
         }
+        /**
+         * No revisar la capacidad para estos alumnos
+         */
+        if ($estado_alumno->estado_id == '34') {
+            $sin_restricciones_capacidad = true;
+        }
+
         if ($alumno->pago) {
             return response(['message' => 'No se pueden hacer cambios, la matrícula ya está verificada'], 403);
         }
@@ -240,11 +247,11 @@ class MatriculaController extends Controller
             ], 401);
         }
         if (!user()->administrador()) {
-/*
-            return response([
-                'msg' => 'No se puede modificar'
-            ], 401);
-*/
+            /*
+                        return response([
+                            'msg' => 'No se puede modificar'
+                        ], 401);
+            */
         }
 
         $rendimiento_audit = $rendimiento->toArray();
@@ -252,14 +259,14 @@ class MatriculaController extends Controller
         $rendimiento_audit['razon_eliminacion'] = utf8_decode('Eliminado normalmente');
         $rendimiento_audit['usuario'] = user()->getName();
         $rendimiento_audit['fecha_eliminacion'] = Carbon::now()->toDateTimeString();
-/*
-        $materias_eliminadas = $alumno->retiros_materia()->where('semestre', $rendimiento->Semestre)->count();
-        if ($materias_eliminadas > 0) {
-            return response([
-                'msg' => 'Solo se puede retirar de una materia'
-            ], 401);
-        }
-*/
+        /*
+                $materias_eliminadas = $alumno->retiros_materia()->where('semestre', $rendimiento->Semestre)->count();
+                if ($materias_eliminadas > 0) {
+                    return response([
+                        'msg' => 'Solo se puede retirar de una materia'
+                    ], 401);
+                }
+        */
         $curso = $rendimiento->curso;
         $ciclo = $curso->ciclo ? $curso->ciclo->Valor : 1;
         $minimo = MinimoCicloAlumno::select('alumnos_requeridos')->where('escuela_id', (int)$rendimiento->Escuela)
@@ -296,18 +303,18 @@ class MatriculaController extends Controller
 
         $rendimiento->delete();
 
-      /*  $alumno->retiros_materia()->create([
-            'retirador_id' => user()->getId(),
-            'retirador_type' => get_class(user()),
-            'semestre' => $rendimiento_audit->Semestre,
-            'rendimiento_eliminado_id' => $rendimiento_audit->Rendimiento,
-            'motivo' => 'Retiro de materias, 4ta semana.'
-        ]);
+        /*  $alumno->retiros_materia()->create([
+              'retirador_id' => user()->getId(),
+              'retirador_type' => get_class(user()),
+              'semestre' => $rendimiento_audit->Semestre,
+              'rendimiento_eliminado_id' => $rendimiento_audit->Rendimiento,
+              'motivo' => 'Retiro de materias, 4ta semana.'
+          ]);
 
-        if ($rendimiento->Vez >= 3) {
-            $rendimiento->delete();
-        }
-       */
+          if ($rendimiento->Vez >= 3) {
+              $rendimiento->delete();
+          }
+         */
     }
 
     private function checkIfMatriculaHabilitada($alumno)
@@ -344,7 +351,7 @@ class MatriculaController extends Controller
             if ($curso->curso->ciclo->valor > $ciclo_maximo) {
                 $curso->llevable = false;
                 if (user()->administrador()) {
-             //       $curso->llevable = true;
+                    //       $curso->llevable = true;
                 }
                 $curso->motivos = $curso->motivos . '\n Sólo puede llevar materias hasta el ciclo: ' . $ciclo_maximo;
             }
@@ -396,7 +403,6 @@ class MatriculaController extends Controller
         } else {
             $ciclo_maximo_consecutivo = $ciclo_estudiante + 2;
         }
-
 
 
         return $ciclo_maximo < $ciclo_maximo_consecutivo ? $ciclo_maximo : $ciclo_maximo_consecutivo;

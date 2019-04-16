@@ -73,7 +73,7 @@
                     </div>
                 </div>
                 <hr>
-                <div class="col-md-12">
+                <div class="col-md-12 table-responsive">
                     <table class="table table-bordered table-hover table-condensed" id="docentes_table">
                         <thead class="bg-gray-dark">
                         <tr>

@@ -9,6 +9,16 @@
 Asistencia
 @include('layout.sidebar._sidebar_item', ['id' => 'escuela_suspension_index', 'url' => route('suspension.show', user()->escuelas->first()), 'icon' => 'fa fa-calendar-times-o','text' => 'Registro de suspensión de clases', 'is_title' => true])
 --}}
+
+<a href="{{route('escuela.reincorporacion.index', [user()->escuelas->first()])}}" class="active">
+
+    <i class="fa fa-dollar"></i>
+    <span class="menu-title">
+                Matrícula por reincorporación
+                <span class="label label-success pull-right">N</span>
+    </span>
+</a>
+
 @include('layout.sidebar._sidebar_item', ['id' => 'asistencia_dir_escuela_index', 'url' => route('reprogramacion.verReprogramacion', user()->escuelas->first()), 'icon' => 'fa fa-calendar-times-o','text' => 'Clases reprogramadas', 'is_title' => true])
 
 <li class="list-header">Alumnos</li>
