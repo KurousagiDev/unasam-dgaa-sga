@@ -28,7 +28,9 @@ new Vue({
 new Vue({
     el: '#app_datos',
     data: {
-        trabajador: {}
+        trabajador: {
+
+        }
     },
     ready: function () {
         var trabajador = $("#trabajador");
