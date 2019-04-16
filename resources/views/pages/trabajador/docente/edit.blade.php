@@ -18,7 +18,7 @@
             </h3>
         </div>
         <div class="panel-body">
-            <input type="hidden" id="ruta_edit" value="{{route('docente.update', $docente)}}">
+            <input type="hidden" id="ruta_edit" value="{{route('docente.update', $docente->id)}}">
             <form action="{{route('docente.update', $docente)}}" method="POST" @submit.prevent="guardarFicha()">
                 {{csrf_field()}}
                 {{method_field('PUT')}}
