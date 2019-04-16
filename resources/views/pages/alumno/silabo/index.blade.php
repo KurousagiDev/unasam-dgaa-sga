@@ -65,13 +65,20 @@
                                 <td>@{{ curso.datos_curso.Curso }}</td>
                                 <td>@{{ curso.datos_curso.Nombre }}</td>
                                 <td>
-                                    <a v-if="curso.silabo"
+                                    <a v-if="!!curso.CursoProgramado.silabo_competencia"
                                        class="btn btn-labeled btn-xs btn-default btn-hover-mint fa fa-file-pdf-o"
-                                       :href="'/res/silabos/' + curso.silabo.slug + '.pdf'">
+                                       :href="'/trabajador/'+curso.CursoProgramado.Trabajador+'/silabo_competencias/'+curso.CursoProgramado.CursoProgramado">
                                         Ver sílabo
                                     </a>
 
-                                    <p class="pad-no mar-no" v-else> - No encontrado -</p>
+                                    <a v-if="!!curso.silabo && !curso.CursoProgramado.silabo_competencia"
+                                       class="btn btn-labeled btn-xs btn-default btn-hover-mint fa fa-file-pdf-o"
+                                       :href="'/res/silabos/' + curso.silabo.slug + '.pdf'">
+
+                                        Ver sílabo
+                                    </a>
+
+                                    <p class="pad-no mar-no" v-if="!curso.silabo && !curso.CursoProgramado.silabo_competencia"> - No encontrado -</p>
                                 </td>
                             </tr>
                             </tbody>
