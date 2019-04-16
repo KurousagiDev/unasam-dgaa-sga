@@ -49,6 +49,7 @@
                         </div>
                     </div>
                 </div>
+                {{--
                 <div class="panel-heading">
                     <div class="panel-control">
                         <div class="input-group-wrap">
@@ -58,7 +59,7 @@
                         </div>
                     </div>
                     <h3 class="panel-title">Alumnos</h3>
-                </div>
+                </div>--}}
                 <div class="panel-body">
                     <div class="row table-responsive" v-if="alumnos.length > 0">
                         <div class="col-md-12">

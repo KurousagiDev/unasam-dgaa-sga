@@ -82,7 +82,7 @@
         </div>
     </div>
 
-    <div class="col-lg-12" id="app">
+    <div class="col-lg-12" id="app" data-target="#app">
         <div class="panel">
             <!-- Bubble Numbers Form Wizard -->
             <div id="demo-step-wz">
@@ -164,7 +164,7 @@
                                     <label class="col-lg-2 control-label"><b>Tipo de competencia</b></label>
                                     <div class="col-lg-2">
                                         <select class="form-control" v-model="silabo.tipocompetencia" required>
-                                            <option value="0" selected>Seleccione...</option>
+
                                             @foreach($tipocompetencia as $tipo)
                                                 <option value="{{$tipo->id}}">{{utf8_encode($tipo->descripcion)}}</option>
                                             @endforeach
@@ -591,7 +591,7 @@
             data: {
                 silabo: {
                     resumen: '',
-                    tipocompetencia: '',
+                    tipocompetencia: 1,
                     competencia: '',
                     unidadcompetencia: '',
                     consejeria: '',
@@ -603,10 +603,11 @@
                     libros: [],
                     paginas: []
                 },
-                c: 0
+                c: 0,
+                cargando:false,
             },
             ready: function () {
-                $("#panel_observacion").niftyOverlay();
+                $("#app").niftyOverlay();
             },
             methods: {
                 agregarCapacidad: function () {
@@ -672,16 +673,18 @@
                 },
                 guardarSilabo: function () {
                     var ruta = $("#ruta_datos").val();
-                    $("#panel_observacion").niftyOverlay('show');
+                    $("#app").niftyOverlay('show');
+                    this.cargando=true;
                     this.$http.post(ruta, {
                         silabo: this.silabo
                     }).then(function (response) {
-                        $("#panel_observacion").niftyOverlay('hide');
+                        $("#app").niftyOverlay('hide');
+                        this.cargando= false;
                         this.notify('success', 'Completado', '');
 
                     }).catch(function (response) {
-                        this.notify('danger', 'No se guardó', '');
-                        $("#panel_observacion").niftyOverlay('hide');
+                        this.notify('danger', response.data, '');
+                        $("#app").niftyOverlay('hide');
                     });
                 },
                 obtenerNumero: function (numunidad, index) {

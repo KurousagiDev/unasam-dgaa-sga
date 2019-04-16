@@ -248,7 +248,7 @@
                                             <table class="table table-responsive table-bordered">
                                                 <thead>
                                                 <tr>Unidad Didáctica @{{ numunidad +1}}:
-                                                    <input type="text" class="form-control" v-model="unidad.nombre"
+                                                    <input type="text" class="form-control" v-model="unidad.nombreUnidad"
                                                            placeholder="Nombre de Unidad" required>
                                                     <button class="btn btn-xs btn-danger btn-labeled fa fa-remove"
                                                             v-on:click.prevent="silabo.unidades.$remove(unidad)">

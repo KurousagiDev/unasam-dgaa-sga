@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Alumno;
+use App\CursoProgramado;
 use App\Silabo;
 use Illuminate\Http\Request;
 
@@ -29,6 +30,16 @@ class AlumnoSilaboController extends Controller
                 'seccion' => $curso->Seccion,
                 'semestre' => $curso->Semestre
             ])->first();
+
+            $curso->CursoProgramado=CursoProgramado::where([
+                'Escuela'=>$curso->Escuela,
+                'Curricula'=>$curso->Curricula,
+                'Curso'=>trim($curso->Curso),
+                'Seccion'=>$curso->Seccion,
+                'Semestre'=>$curso->Semestre
+            ])->with(['silaboCompetencia' => function ($a) {
+                $a->select('id', 'CursoProgramado','validado')->where('validado','1');
+            }])->first();
 
             $curso->datos_curso = $curso->curso()->select('Curso', 'Nombre')->first();
 
