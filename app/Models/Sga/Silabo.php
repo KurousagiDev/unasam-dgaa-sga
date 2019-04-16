@@ -13,6 +13,10 @@ class Silabo extends Model
         'CursoProgramado', 'investigacion', 'responsabilidad', 'consejeria', 'duracion_id', 'sumilla_id'
     ];
 
+    protected $hidden=[
+        'created_at','updated_at'
+    ];
+
     public function sumilla(){
         return $this->belongsTo(Sumilla::class);
     }

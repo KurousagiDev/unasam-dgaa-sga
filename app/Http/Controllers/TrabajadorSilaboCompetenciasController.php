@@ -116,10 +116,10 @@ class TrabajadorSilaboCompetenciasController extends Controller
      */
     public function store(Trabajador $trabajador, Request $request)
     {
-        $silabo_competencia=\App\Models\Sga\Silabo::where('CursoProgramado',$request->get('cursoprogramado'))
-        ->count();
-        if($silabo_competencia>=1){
-         return response('Ya existe un silabo guardado',401);
+        $silabo_competencia = \App\Models\Sga\Silabo::where('CursoProgramado', $request->get('cursoprogramado'))
+            ->count();
+        if ($silabo_competencia >= 1) {
+            return response('Ya existe un silabo guardado', 401);
         }
         $capacidades = $request->get('silabo')['capacidades'];
         $problemas = $request->get('silabo')['problemas'];
@@ -153,27 +153,29 @@ class TrabajadorSilaboCompetenciasController extends Controller
             'CursoProgramado' => $request->get('cursoprogramado'),
             'duracion_id' => $request->get('duracion')
         ]);
-        foreach ($unidades as $unidad) {
-            $uni = Unidad::create([
-                'indicador' => $unidad['indicador'],
-                'nombreUnidad' => $unidad['nombre'],
-                'numeroUnidad' => $unidad['numero'],
-                'peso' => $unidad['peso'],
-                'silabo_id' => $silabo->id,
-                'instrumento' => $unidad['instrumento'],
-                'procedimiento' => $unidad['procedimiento'],
-                'evidencia' => $unidad['evidencia'],
-            ]);
-
-            foreach ($unidad['semanas'] as $semana) {
-                $uni->semanas()->create([
-                    'semana' => $semana['semana'],
-                    'saber' => $semana['saber'],
-                    'saberSer' => $semana['saberSer'],
-                    'saberHacer' => $semana['saberHacer'],
-                    'recurso' => $semana['recurso'],
-                    'actividad' => $semana['actividad']
+        if ($request->has('silabo')['unidades']) {
+            foreach ($unidades as $unidad) {
+                $uni = Unidad::create([
+                    'indicador' => $unidad['indicador'],
+                    'nombreUnidad' => $unidad['nombre'],
+                    'numeroUnidad' => $unidad['numero'],
+                    'peso' => $unidad['peso'],
+                    'silabo_id' => $silabo->id,
+                    'instrumento' => $unidad['instrumento'],
+                    'procedimiento' => $unidad['procedimiento'],
+                    'evidencia' => $unidad['evidencia'],
                 ]);
+
+                foreach ($unidad['semanas'] as $semana) {
+                    $uni->semanas()->create([
+                        'semana' => $semana['semana'],
+                        'saber' => $semana['saber'],
+                        'saberSer' => $semana['saberSer'],
+                        'saberHacer' => $semana['saberHacer'],
+                        'recurso' => $semana['recurso'],
+                        'actividad' => $semana['actividad']
+                    ]);
+                }
             }
         }
         foreach ($unidades as $unidad) {
@@ -256,20 +258,20 @@ class TrabajadorSilaboCompetenciasController extends Controller
      */
     public function update(Trabajador $trabajador, $cursoprogramado, Request $request)
     {
-       /* $this->validate($request, [
-            'silabo.resumen' => 'required',
-            'silabo.competencia' => 'required',
-            'silabo.tipoCompetencia' => 'required',
-            'silabo.unidadcompetencia' => 'required',
-            'silabo.capacidades' => 'required',
-            'silabo.problemas' => 'required',
-            'silabo.libros' => 'required',
-            'silabo.paginas' => 'required',
-            'silabo.consejeria' => 'required',
-            'silabo.investigacion' => 'required',
-            'silabo.responsabilidad' => 'required',
-            'silabo.unidades' => 'required',
-        ]);*/
+        /* $this->validate($request, [
+             'silabo.resumen' => 'required',
+             'silabo.competencia' => 'required',
+             'silabo.tipoCompetencia' => 'required',
+             'silabo.unidadcompetencia' => 'required',
+             'silabo.capacidades' => 'required',
+             'silabo.problemas' => 'required',
+             'silabo.libros' => 'required',
+             'silabo.paginas' => 'required',
+             'silabo.consejeria' => 'required',
+             'silabo.investigacion' => 'required',
+             'silabo.responsabilidad' => 'required',
+             'silabo.unidades' => 'required',
+         ]);*/
 
         $capacidades = $request->get('silabo')['capacidades'];
         $problemas = $request->get('silabo')['problemas'];
@@ -367,21 +369,21 @@ class TrabajadorSilaboCompetenciasController extends Controller
      * @param  Silabo $silabo
      * @return \Illuminate\Http\Response
      */
-    public function destroy(Trabajador $trabajador, $cursoprogramado,Request $request)
+    public function destroy(Trabajador $trabajador, $cursoprogramado, Request $request)
     {
-        $silabo=\App\Models\Sga\Silabo::where('CursoProgramado',$cursoprogramado)->first();
-        $sumilla_id=$silabo->sumilla->id;
+        $silabo = \App\Models\Sga\Silabo::where('CursoProgramado', $cursoprogramado)->first();
+        $sumilla_id = $silabo->sumilla->id;
         $silabo->sumilla->sumilla_problemas()->delete();
         $silabo->sumilla->sumilla_capacidades()->delete();
 
-        foreach ($silabo->unidades as $unidad){
+        foreach ($silabo->unidades as $unidad) {
             $unidad->semanas()->delete();
             $unidad->delete();
         }
         $silabo->libros()->delete();
         $silabo->paginas()->delete();
         $silabo->delete();
-        $sumilla=Sumilla::findOrFail($sumilla_id);
+        $sumilla = Sumilla::findOrFail($sumilla_id);
         $sumilla->delete();
     }
 
@@ -398,9 +400,9 @@ class TrabajadorSilaboCompetenciasController extends Controller
     public function mandarSilabo(Trabajador $trabajador, $cursoprogramado, Request $request)
     {
         $silabo = \App\Models\Sga\Silabo::where('CursoProgramado', $cursoprogramado)->first();
-        $silabo->consejeria=utf8_encode($silabo->consejeria);
-        $silabo->investigacion=utf8_encode($silabo->investigacion);
-        $silabo->responsabilidad=utf8_encode($silabo->responsabilidad);
+        $silabo->consejeria = utf8_encode($silabo->consejeria);
+        $silabo->investigacion = utf8_encode($silabo->investigacion);
+        $silabo->responsabilidad = utf8_encode($silabo->responsabilidad);
         $silabo->resumen = utf8_encode($silabo->sumilla->resumen);
         $silabo->sumilla_id = $silabo->sumilla->id;
         $silabo->tipoCompetencia = $silabo->sumilla->tipoCompetencia_id;
@@ -410,46 +412,46 @@ class TrabajadorSilaboCompetenciasController extends Controller
         $silabo->capacidades = collect([]);
 
         foreach ($silabo->sumilla->sumilla_capacidades as $capacidad) {
-            $capacidad->capacidad=utf8_encode($capacidad->capacidad);
+            $capacidad->capacidad = utf8_encode($capacidad->capacidad);
             $silabo->capacidades->push($capacidad);
         }
 
         $silabo->problemas = collect([]);
 
         foreach ($silabo->sumilla->sumilla_problemas as $problema) {
-            $problema->problema=utf8_encode($problema->problema);
+            $problema->problema = utf8_encode($problema->problema);
             $silabo->problemas->push($problema);
         }
 
         $silabo->load('unidades.semanas', 'libros', 'paginas');
 
-        $silabo->unidades->map(function ($unidad){
-          $unidad->indicador=utf8_encode($unidad->indicador);
-          $unidad->nombreUnidad=utf8_encode($unidad->nombreUnidad);
-          $unidad->instrumento=utf8_encode($unidad->instrumento);
-          $unidad->procedimiento=utf8_encode($unidad->procedimiento);
-          $unidad->evidencia=utf8_encode($unidad->evidencia);
-          $unidad->semanas->map(function ($semana){
-             $semana->saberSer=utf8_encode($semana->saberSer);
-             $semana->saber=utf8_encode($semana->saber);
-             $semana->saberHacer=utf8_encode($semana->saberHacer);
-             $semana->actividad=utf8_encode($semana->actividad);
-             $semana->recurso=utf8_encode($semana->recurso);
-             return $semana;
-          });
-          return $unidad;
+        $silabo->unidades->map(function ($unidad) {
+            $unidad->indicador = utf8_encode($unidad->indicador);
+            $unidad->nombreUnidad = utf8_encode($unidad->nombreUnidad);
+            $unidad->instrumento = utf8_encode($unidad->instrumento);
+            $unidad->procedimiento = utf8_encode($unidad->procedimiento);
+            $unidad->evidencia = utf8_encode($unidad->evidencia);
+            $unidad->semanas->map(function ($semana) {
+                $semana->saberSer = utf8_encode($semana->saberSer);
+                $semana->saber = utf8_encode($semana->saber);
+                $semana->saberHacer = utf8_encode($semana->saberHacer);
+                $semana->actividad = utf8_encode($semana->actividad);
+                $semana->recurso = utf8_encode($semana->recurso);
+                return $semana;
+            });
+            return $unidad;
         });
 
-        $silabo->libros->map(function($libro){
-           $libro->tipoReferencia=utf8_encode($libro->tipoReferencia);
-           $libro->referencia=utf8_encode($libro->referencia);
-           return $libro;
+        $silabo->libros->map(function ($libro) {
+            $libro->tipoReferencia = utf8_encode($libro->tipoReferencia);
+            $libro->referencia = utf8_encode($libro->referencia);
+            return $libro;
         });
 
-        $silabo->paginas->map(function($pagina){
-           $pagina->tipoReferencia=utf8_encode($pagina->tipoReferencia);
-           $pagina->referencia=utf8_encode($pagina->referencia);
-           return $pagina;
+        $silabo->paginas->map(function ($pagina) {
+            $pagina->tipoReferencia = utf8_encode($pagina->tipoReferencia);
+            $pagina->referenciaelectronica = utf8_encode($pagina->referenciaelectronica);
+            return $pagina;
         });
 
         /*$silabo->unidades->map(function ($unidad){

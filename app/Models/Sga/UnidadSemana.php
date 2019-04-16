@@ -13,6 +13,11 @@ class UnidadSemana extends Model
         'semana', 'saber', 'saberHacer', 'saberSer', 'actividad', 'recurso','unidad_id'
     ];
 
+    protected $hidden=[
+        'created_at','updated_at'
+    ];
+
+
     public function unidad(){
         return $this->belongsTo(Unidad::class);
     }
