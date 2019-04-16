@@ -95,7 +95,7 @@ new Vue({
     components: {grados},
     methods: {
         guardarFicha: function () {
-            this.$http.patch('.', this.$data).then(function () {
+            this.$http.patch($("#ruta_edit").val(), this.$data).then(function () {
                 swal('Completado', 'Guardado', 'success');
             });
         },
