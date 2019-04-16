@@ -49,37 +49,45 @@
                     </div>
                     <div class="row">
                         <div class="col-md-12 table-responsive">
-                            <table class="table ">
-                                <thead>
-                                <tr>
-                                    <th>Código</th>
-                                    <th>Alumno</th>
-                                    <th>Estado</th>
-                                    <th></th>
-                                </tr>
-                                </thead>
-                                <tbody>
-                                @foreach($reincorporaciones as $reincorporacion)
+                            @if(count($reincorporaciones) > 0)
+                                <table class="table ">
+                                    <thead>
                                     <tr>
-                                        <td>{{$reincorporacion->alumno_id}}</td>
-                                        <td>{{$reincorporacion->alumno->nombre_completo}}</td>
-                                        <td>
-                                            @if($reincorporacion->puede_matricularse)
-                                                <div class="label label-success">Puede matricularse</div>
-                                            @else
-                                                <div class="label label-danger">No puede matricularse</div>
-                                            @endif
-                                        </td>
-                                        <td>
-                                            <a href="{{route('alumno.matricula.create', [$reincorporacion->alumno_id, $semestre])}}"
-                                               class="btn btn-xs btn-mint btn-labeled" target="_blank">
-                                                <i class="btn-label pli-pen-3"></i> Ir a matrícula
-                                            </a>
-                                        </td>
+                                        <th>Código</th>
+                                        <th>Alumno</th>
+                                        <th>Estado</th>
+                                        <th></th>
                                     </tr>
-                                @endforeach
-                                </tbody>
-                            </table>
+                                    </thead>
+                                    <tbody>
+                                    @foreach($reincorporaciones as $reincorporacion)
+                                        <tr>
+                                            <td>{{$reincorporacion->alumno_id}}</td>
+                                            <td>{{$reincorporacion->alumno->nombre_completo}}</td>
+                                            <td>
+                                                @if($reincorporacion->puede_matricularse)
+                                                    <div class="label label-success">Puede matricularse</div>
+                                                @else
+                                                    <div class="label label-danger">No puede matricularse</div>
+                                                @endif
+                                            </td>
+                                            <td>
+                                                <a href="{{route('alumno.matricula.create', [$reincorporacion->alumno_id, $semestre])}}"
+                                                   class="btn btn-xs btn-mint btn-labeled" target="_blank">
+                                                    <i class="btn-label pli-pen-3"></i> Ir a matrícula
+                                                </a>
+                                            </td>
+                                        </tr>
+                                    @endforeach
+                                    </tbody>
+                                </table>
+                            @else
+                                <div class="alert alert-danger">
+                                    <p>
+                                        No se han encontrado reincorporaciones pendientes de matrícula en esta escuela.
+                                    </p>
+                                </div>
+                            @endif
                         </div>
                     </div>
                 </div>
