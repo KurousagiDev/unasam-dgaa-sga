@@ -13,19 +13,17 @@ class StoreDocenteRequest extends Request
      */
     public function authorize()
     {
-        if ($docente = $this->route('docente')) {
-            if (guard() == 'docente') {
-                return trim(user()->Trabajador) == trim($docente->trabajador);
-            }
-
-            if (guard() == 'admin') {
-                return true;
-            }
-
-            return false;
+        $docente = $this->route('docente');
+        if (is_null($docente)) {
+            return true;
         }
-
-        return true;
+        if (guard() == 'docente') {
+            return trim(user()->Trabajador) == trim($docente->trabajador);
+        }
+        if (guard() == 'admin') {
+            return true;
+        }
+        return false;
     }
 
     /**
