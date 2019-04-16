@@ -31,31 +31,44 @@
                 </div>
                 <hr>
                 <div class="row">
-                    <div class="col-md-12 text-center">
-                        <h4 class="text-thin">
-                            Compromiso
-                        </h4>
-                    </div>
-                </div>
-                <div class="row">
-                    <div class="col-md-8 col-md-offset-2">
-                        <p>Yo, {{utf8_encode(user()->NombreCompleto)}}, docente del departamento académico
-                            de {{user()->departamento->nombre}} de la UNASAM, me compromero a cumplir las funciones
-                            estipuladas en la Directiva N° 001-2019-UNASAM-VRAC-OGE "Normas Operativas para la
-                            Implementación y Desarrollo del ciclo de Recuperación 2019-0 de la UNASAM", aprobada con
-                            Resolución Rectoral N°045-2019-UNASAM, referidas a las siguientes actividades (inciso 5.2.4
-                            sobre las funciones de los docentes):</p>
+                    <div class="col-md-8 col-md-offset-2" style="text-align: justify">
+                        <h4>Acciones de Ecoeficiencia Digital en el contexto de la Gestión Académica de la UNASAM</h4>
+                        <p>
+                            Posterior a:
+                        </p>
                         <ul>
-                            <li>Registro de asistencia a través del SGA</li>
-                            <li>Registro de información en el SGA (Sílabos, fórmulas, notas)</li>
-                            <li>Uso del Campus Digital de Aprendizaje (ex SVA)</li>
+                            <li>La Distribución de Carga Académica y registro en el SGA (Hasta el 05/04/2019)</li>
+                            <li>Elaboración de Horarios de Clases y registro en el SGA (Hasta el 09/04/2019)</li>
                         </ul>
+                        <ol>
+                            <li>El Docente debe consultar en el SGA lo siguiente:</li>
+                            <ul>
+                                <li>Su Carga académica</li>
+                                <li>Su Horario de clases</li>
+                            </ul>
+                            <li>
+                                Así como debe enterarse, que el Director de Departamento Académico, requiere el registro
+                                / actualización en el SGA de la siguiente información:
+                            </li>
+                            <ul>
+                                <li>Elaboración del sílabo de cada materia asignada en su Carga Académica. Si el sílabo
+                                    es
+                                    elaborado con enfoque por competencias registrar la información en el SGA. Otro caso
+                                    subir el archivo digital en formato PDF
+                                </li>
+                                <li>Actualización del Legajo Personal en el SGA</li>
+                                <li>Registro de las actividades semanales de 40 horas y 32 horas para docentes nombrados
+                                    y
+                                    contratados respectivamente en el SGA
+                                </li>
+                            </ul>
+                        </ol>
                     </div>
                 </div>
             </div>
             <div class="panel-footer">
                 <form action="{{route('lectura.store')}}" method="POST">
-                    <input type="hidden" name="anuncio_id" value="4">
+                    <input type="hidden" name="anuncio_id" value="5">
                 {{csrf_field()}}
                 <!--div class="row">
                           <div class="col-md-12">
@@ -84,7 +97,7 @@
                         <div class="col-md-12 text-center">
                             <button type="submit"
                                     class="btn btn-bordered-primary btn-default btn-labeled fa fa-save">
-                                Declaro haber leído y acepto el compromiso.
+                                Declaro haber leído este comunicado.
                             </button>
                         </div>
                     </div>
