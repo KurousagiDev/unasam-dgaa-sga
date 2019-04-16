@@ -17,6 +17,7 @@
                 Ficha del docente
             </h3>
         </div>
+        {{$docente}}
         <div class="panel-body">
             <input type="hidden" id="ruta_store" value="{{route('trabajador.docente.store', $docente->Trabajador)}}">
             <form action="{{route('docente.store', $docente)}}" method="POST" @submit.prevent="guardarFicha()">
