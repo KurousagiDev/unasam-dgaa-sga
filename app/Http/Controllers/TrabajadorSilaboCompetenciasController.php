@@ -398,14 +398,14 @@ class TrabajadorSilaboCompetenciasController extends Controller
     public function mandarSilabo(Trabajador $trabajador, $cursoprogramado, Request $request)
     {
         $silabo = \App\Models\Sga\Silabo::where('CursoProgramado', $cursoprogramado)->first();
-        $silabo->consejeria=utf8_encode($silabo->consejeria);
-        $silabo->investigacion=utf8_encode($silabo->investigacion);
-        $silabo->responsabilidad=utf8_encode($silabo->responsabilidad);
+        $silabo->consejeria=$silabo->consejeria;
+        $silabo->investigacion=$silabo->investigacion;
+        $silabo->responsabilidad=$silabo->responsabilidad;
         $silabo->resumen = $silabo->sumilla->resumen;
         $silabo->sumilla_id = $silabo->sumilla->id;
         $silabo->tipoCompetencia = $silabo->sumilla->tipoCompetencia_id;
-        $silabo->competencia = utf8_encode($silabo->sumilla->competencia);
-        $silabo->unidadcompetencia = utf8_encode($silabo->sumilla->unidadCompetencia);
+        $silabo->competencia = $silabo->sumilla->competencia;
+        $silabo->unidadcompetencia = $silabo->sumilla->unidadCompetencia;
 
         $silabo->capacidades = collect([]);
 
