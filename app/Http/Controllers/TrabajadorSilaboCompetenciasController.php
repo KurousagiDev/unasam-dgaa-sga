@@ -401,7 +401,7 @@ class TrabajadorSilaboCompetenciasController extends Controller
         $silabo->consejeria=utf8_encode($silabo->consejeria);
         $silabo->investigacion=utf8_encode($silabo->investigacion);
         $silabo->responsabilidad=utf8_encode($silabo->responsabilidad);
-        $silabo->resumen = utf8_encode($silabo->sumilla->resumen);
+        $silabo->resumen = $silabo->sumilla->resumen;
         $silabo->sumilla_id = $silabo->sumilla->id;
         $silabo->tipoCompetencia = $silabo->sumilla->tipoCompetencia_id;
         $silabo->competencia = utf8_encode($silabo->sumilla->competencia);
