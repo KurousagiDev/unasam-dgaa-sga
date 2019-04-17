@@ -410,45 +410,45 @@ class TrabajadorSilaboCompetenciasController extends Controller
         $silabo->capacidades = collect([]);
 
         foreach ($silabo->sumilla->sumilla_capacidades as $capacidad) {
-            $capacidad->capacidad=utf8_encode($capacidad->capacidad);
+            $capacidad->capacidad=$capacidad->capacidad;
             $silabo->capacidades->push($capacidad);
         }
 
         $silabo->problemas = collect([]);
 
         foreach ($silabo->sumilla->sumilla_problemas as $problema) {
-            $problema->problema=utf8_encode($problema->problema);
+            $problema->problema=$problema->problema;
             $silabo->problemas->push($problema);
         }
 
         $silabo->load('unidades.semanas', 'libros', 'paginas');
 
         $silabo->unidades->map(function ($unidad){
-          $unidad->indicador=utf8_encode($unidad->indicador);
-          $unidad->nombreUnidad=utf8_encode($unidad->nombreUnidad);
-          $unidad->instrumento=utf8_encode($unidad->instrumento);
-          $unidad->procedimiento=utf8_encode($unidad->procedimiento);
-          $unidad->evidencia=utf8_encode($unidad->evidencia);
+          $unidad->indicador=$unidad->indicador;
+          $unidad->nombreUnidad=$unidad->nombreUnidad;
+          $unidad->instrumento=$unidad->instrumento;
+          $unidad->procedimiento=$unidad->procedimiento;
+          $unidad->evidencia=$unidad->evidencia;
           $unidad->semanas->map(function ($semana){
-             $semana->saberSer=utf8_encode($semana->saberSer);
-             $semana->saber=utf8_encode($semana->saber);
-             $semana->saberHacer=utf8_encode($semana->saberHacer);
-             $semana->actividad=utf8_encode($semana->actividad);
-             $semana->recurso=utf8_encode($semana->recurso);
+             $semana->saberSer=$semana->saberSer;
+             $semana->saber=$semana->saber;
+             $semana->saberHacer=$semana->saberHacer;
+             $semana->actividad=$semana->actividad;
+             $semana->recurso=$semana->recurso;
              return $semana;
           });
           return $unidad;
         });
 
         $silabo->libros->map(function($libro){
-           $libro->tipoReferencia=utf8_encode($libro->tipoReferencia);
-           $libro->referencia=utf8_encode($libro->referencia);
+           $libro->tipoReferencia=$libro->tipoReferencia;
+           $libro->referencia=$libro->referencia;
            return $libro;
         });
 
         $silabo->paginas->map(function($pagina){
-           $pagina->tipoReferencia=utf8_encode($pagina->tipoReferencia);
-           $pagina->referencia=utf8_encode($pagina->referencia);
+           $pagina->tipoReferencia=$pagina->tipoReferencia;
+           $pagina->referencia=$pagina->referencia;
            return $pagina;
         });
 
