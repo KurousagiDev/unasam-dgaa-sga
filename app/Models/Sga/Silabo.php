@@ -10,6 +10,10 @@ class Silabo extends Model
     protected $connection = 'sqlsrv';
     //protected $dateFormat = 'Y-m-d H:i:s.u';
 
+    protected $hidden = [
+        'created_at','updated_at'
+    ];
+
     protected $fillable = [
         'CursoProgramado', 'investigacion', 'responsabilidad', 'consejeria', 'duracion_id', 'sumilla_id'
     ];

@@ -9,6 +9,10 @@ class Sumilla extends Model
     protected $table = 'sga.sumillas';
     protected $connection = 'sqlsrv';
 
+    protected $hidden = [
+        'created_at','updated_at'
+    ];
+
     protected $fillable = [
         'resumen', 'tipoCompetencia_id', 'competencia', 'unidadCompetencia'
     ];
