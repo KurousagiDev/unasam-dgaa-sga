@@ -109,6 +109,7 @@ class ValidacionSilaboController extends Controller
         }
 
         $silabo->validado = !$silabo->validado;
+        $silabo->validador_id = user()->getId();
 
         $silabo->save();
 
