@@ -9,6 +9,10 @@ class Unidad extends Model
     protected $table = 'sga.unidades';
     protected $connection = 'sqlsrv';
 
+    protected $hidden = [
+        'created_at','updated_at'
+    ];
+
     protected $fillable = [
         'nombreUnidad', 'numeroUnidad', 'indicador', 'procedimiento', 'instrumento', 'peso','silabo_id',
         'evidencia'
