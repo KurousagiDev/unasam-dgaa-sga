@@ -1,0 +1,130 @@
+<?php
+
+namespace App\Http\Controllers\Web\Escuela;
+
+use App\Escuela;
+use App\Models\Sga\Silabo;
+use App\Traits\AsignaVariables;
+use App\Http\Requests\EscuelaRequest as Request;
+use DB;
+use App\Http\Controllers\Controller;
+
+class ValidacionSilaboController extends Controller
+{
+    use AsignaVariables;
+
+    /**
+     * Display a listing of the resource.
+     *
+     * @param Escuela $escuela
+     * @param Request $request
+     * @return \Illuminate\Http\Response
+     */
+    public function index(Escuela $escuela, Request $request)
+    {
+        list($escuelas, $semestres) = $this->inicializarSelectorEscuelas();
+        $semestre = $this->inicializarSemestre($request);
+        $silabos = DB::connection('sqlsrv')->select('EXEC sga.kw_escuela_silabo_validacion_index ?,?', [$semestre, $escuela->escuela_id]);
+        $silabos = $this->convierteConsultaAObjeto($silabos);
+
+        return view('app.escuela.silabo.validacion.index',
+            compact('escuela', 'escuelas', 'semestre', 'semestres', 'silabos'));
+    }
+
+    /**
+     * Show the form for creating a new resource.
+     *
+     * @return \Illuminate\Http\Response
+     */
+    public function create()
+    {
+        //
+    }
+
+    /**
+     * Store a newly created resource in storage.
+     *
+     * @param  \Illuminate\Http\Request $request
+     * @return \Illuminate\Http\Response
+     */
+    public function store(Request $request)
+    {
+        //
+    }
+
+    /**
+     * Display the specified resource.
+     *
+     * @param  int $id
+     * @return \Illuminate\Http\Response
+     */
+    public function show(Escuela $escuela, $silabo, Request $request)
+    {
+        $silabo = Silabo::findOrFail($silabo);
+
+        if ($escuela->escuela_id != $silabo->curso_programado->Escuela) {
+            abort(403, 'Este curso no corresponde a esta escuela');
+        }
+
+        return view('app.escuela.silabo.validacion.show',
+            compact('escuela', 'silabo'));
+    }
+
+    /**
+     * Show the form for editing the specified resource.
+     *
+     * @param Escuela $escuela
+     * @param $silabo
+     * @param Request $request
+     * @return \Illuminate\Http\Response
+     * @internal param int $id
+     */
+    public function edit(Escuela $escuela, $silabo, Request $request)
+    {
+        $silabo = Silabo::findOrFail($silabo);
+
+        if ($escuela->escuela_id != $silabo->curso_programado->Escuela) {
+            abort(403, 'Este curso no corresponde a esta escuela');
+        }
+
+        return view('app.escuela.silabo.validacion.edit',
+            compact('escuela', 'silabo'));
+    }
+
+    /**
+     * Update the specified resource in storage.
+     *
+     * @param Escuela $escuela
+     * @param $silabo
+     * @param Request|\Illuminate\Http\Request $request
+     * @return \Illuminate\Http\Response
+     * @internal param int $id
+     */
+    public function update(Escuela $escuela, $silabo, Request $request)
+    {
+        $silabo = Silabo::findOrFail($silabo);
+
+        if ($escuela->escuela_id != $silabo->curso_programado->Escuela) {
+            abort(403, 'Este curso no corresponde a esta escuela');
+        }
+
+        $silabo->validado = !$silabo->validado;
+
+        $silabo->save();
+
+        return response([
+            'validado' => $silabo->validado
+        ], 200);
+    }
+
+    /**
+     * Remove the specified resource from storage.
+     *
+     * @param  int $id
+     * @return \Illuminate\Http\Response
+     */
+    public function destroy($id)
+    {
+        //
+    }
+}

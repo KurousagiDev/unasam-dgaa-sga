@@ -39,6 +39,8 @@ Route::group(['middleware' => ['web', 'director_escuela', 'encuesta']], function
     Route::get('escuela/{escuela}/mismodocente', 'ReporteDirectorEscuelaController@alternativasMismoDocenteShow')->name('escuela.report.alternativas_mismodocente.show');
     Route::get('escuela/{escuela}/reporte/{semestre}/consolidado', 'ReporteEscuelaController@reporteConsolidado')->name('escuela.reporte.consolidado.index');
 
+
+    Route::resource('escuela.validacion_silabo','Web\Escuela\ValidacionSilaboController');
 });
 
 

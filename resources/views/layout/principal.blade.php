@@ -91,10 +91,11 @@
                 <div id="page-title">
                     @yield('title')
                 </div>
+                <ol class="breadcrumb">
+                    @yield('breadcrumb')
+                </ol>
             </div>
-            <ol class="breadcrumb">
-                @yield('breadcrumb')
-            </ol>
+
             {{--Contenido Principal--}}
             <div id="page-content">
                 @yield('content')

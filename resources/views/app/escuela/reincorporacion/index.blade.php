@@ -1,7 +1,10 @@
 @extends('layout.principal')
 @section('title')
-    <h1 class="page-header text-overflow">Reincorporaciones {{$semestre}}</h1>
-    <p class="text-light">{{$escuela->nombre}}</p>
+    <h1 class="page-header text-overflow">Matrícula por reincoporación</h1>
+@endsection
+@section('breadcrumb')
+    <li>{{$escuela->nombre}}</li>
+    <li class="active">{{$semestre}}</li>
 @endsection
 @section('content')
     <div class="row" id="app">
@@ -11,31 +14,7 @@
                     <h3 class="panel-title">Alumnos reincorporados</h3>
                 </div>
                 <div class="panel-body">
-                    <div class="row">
-                        <div class="col-md-4">
-                            <label class="text-light text-bold">Escuela</label>
-                            <select class="form-control" name="escuela_id" id="escuela_id" v-model="escuela_id">
-                                @foreach($escuelas as $e)
-                                    <option value="{{$e->id}}">{{$e->nombre}}</option>
-                                @endforeach
-                            </select>
-                        </div>
-                        <div class="col-md-2">
-                            <label class="text-bold">Semestre</label>
-                            <select class="form-control" name="semestre" id="semestre"
-                                    v-model="semestre_id">
-                                @foreach($semestres as $s)
-                                    <option value="{{$s->Semestre}}">{{$s->Semestre}}</option>
-                                @endforeach
-                            </select>
-                        </div>
-                        <div class="col-md-2">
-                            <label>&nbsp;</label><br>
-                            <a :href="'/escuela/'+escuela_id+'/reincorporacion?semestre='+semestre_id"
-                               class="btn btn-default">Seleccionar
-                            </a>
-                        </div>
-                    </div>
+                    @include('app.escuela._selector_escuelas', compact('semestres','escuelas') + ['modulo' => 'reincorporacion'])
                     <hr>
                     <div class="row">
                         <div class="col-md-12">
