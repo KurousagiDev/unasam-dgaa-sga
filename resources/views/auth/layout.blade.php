@@ -16,15 +16,15 @@
         <div class="session-carousel slide" data-ride="carousel" data-interval="3000">
             <div class="carousel-inner" role="listbox">
                 <div class="item active"
+                     style="background-image:url(/images/bg/bg_bienvenida_20191.jpg);
+                background-size:contain;background-repeat: no-repeat;background-position: 50% 50%;">
+                </div>
+                <div class="item"
                      style="background-image:url(/images/bg/bg_carnet_2019.png);
                 background-size:contain;background-repeat: no-repeat;background-position: 50% 50%;">
                 </div>
                 <div class="item"
                      style="background-image:url(/images/bg/bg_matricula.png);
-                background-size:contain;background-repeat: no-repeat;background-position: 50% 50%;">
-                </div>
-                <div class="item"
-                     style="background-image:url(/images/bg/bg_capacitacion_10_11_12_abril.jpg);
                 background-size:contain;background-repeat: no-repeat;background-position: 50% 50%;">
                 </div>
             </div>
