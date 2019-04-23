@@ -31,7 +31,6 @@
                 <!--End Navigation toogle button-->
 
 
-
                 <!--Search-->
                 <!--~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~-->
                 <li>
@@ -52,7 +51,8 @@
             </ul>
             <ul class="nav navbar-top-links">
                 <li style="vertical-align: middle;">
-                <img src="{{asset('images/logo_ogevl_md.png')}}" alt="Nifty Logo" class="brand-icon" style="width: 120px; height: 48px;">
+                    <img src="{{asset('images/logo_ogevl_md.png')}}" alt="Nifty Logo" class="brand-icon"
+                         style="width: 120px; height: 48px;">
                 </li>
 
                 <!--Notification dropdown-->
@@ -64,20 +64,39 @@
                     </a>
 
 
-
                     <!--Notification dropdown menu-->
                     <div class="dropdown-menu dropdown-menu-md dropdown-menu-right">
                         <div class="nano scrollable has-scrollbar" style="height: 0px;">
                             <div class="nano-content" tabindex="0" style="right: -17px;">
                                 <ul class="head-list">
+                                    @if(guard()=='docente')
+                                        @foreach(user()->notificaciones_incumplimiento()->where('semestre', config('settings.semestre'))->get() as $notificacion)
+                                            <li>
+                                                <a href="#" class="media add-tooltip"
+                                                   title="">
+                                                    <div class="media-left">
+                                                        <i class="demo-pli-data-settings icon-2x text-main"></i>
+                                                    </div>
+                                                    <div class="media-body">
+                                                        <p class="text-nowrap text-main text-semibold">{{ucfirst($notificacion->motivo_notificacion)}}</p>
+                                                        <p class="mar-no text-nowrap text-main text-semibold">{{$notificacion->mensaje}}</p>
+                                                    </div>
+                                                </a>
+
+                                            </li>
+                                        @endforeach
+                                    @endif
                                 </ul>
                             </div>
-                            <div class="nano-pane" style="display: none;"><div class="nano-slider" style="height: 20px; transform: translate(0px, 0px);"></div></div></div>
+                            <div class="nano-pane" style="display: none;">
+                                <div class="nano-slider" style="height: 20px; transform: translate(0px, 0px);"></div>
+                            </div>
+                        </div>
 
                         <!--Dropdown footer-->
                         <div class="pad-all bord-top">
                             <a href="#" class="btn-link text-main box-block">
-                                <i class="pci-chevron chevron-right pull-right"></i>Show All Notifications
+                                <i class="pci-chevron chevron-right pull-right"></i>Ver todas las notificaciones
                             </a>
                         </div>
                     </div>
