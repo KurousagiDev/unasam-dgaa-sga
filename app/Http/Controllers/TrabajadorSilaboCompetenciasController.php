@@ -119,7 +119,7 @@ class TrabajadorSilaboCompetenciasController extends Controller
         $silabo_competencia = \App\Models\Sga\Silabo::where('CursoProgramado', $request->get('cursoprogramado'))
             ->count();
         if ($silabo_competencia >= 1) {
-            return response('Ya existe un silabo guardado', 401);
+            return response('Ya existe un silabo guardado, pase a editarlo', 401);
         }
         $capacidades = $request->get('silabo')['capacidades'];
         $problemas = $request->get('silabo')['problemas'];
@@ -153,7 +153,7 @@ class TrabajadorSilaboCompetenciasController extends Controller
             'CursoProgramado' => $request->get('cursoprogramado'),
             'duracion_id' => $request->get('duracion')
         ]);
-        if ($request->has('silabo')['unidades']) {
+
             foreach ($unidades as $unidad) {
                 $uni = Unidad::create([
                     'indicador' => $unidad['indicador'],
@@ -177,7 +177,7 @@ class TrabajadorSilaboCompetenciasController extends Controller
                     ]);
                 }
             }
-        }
+
         foreach ($unidades as $unidad) {
             Formula::create([
                 'curso_programado_id' => $request->get('cursoprogramado'),
@@ -237,7 +237,7 @@ class TrabajadorSilaboCompetenciasController extends Controller
                 ->stream('Silabo.pdf');
         }
 
-        return view('app.trabajador.silabo_competencias.reporte', compact('trabajador', 'cursoprogramado', 'duracion'));
+        return view('app.trabajador.silabo_competencias.reporte', compact('trabajador', 'cursoprogramado', 'duracion','formulas'));
     }
 
     /**
