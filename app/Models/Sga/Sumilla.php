@@ -17,7 +17,11 @@ class Sumilla extends Model
         'resumen', 'tipoCompetencia_id', 'competencia', 'unidadCompetencia'
     ];
 
-   public function tipoCompetencia(){
+    protected $hidden=[
+        'created_at','updated_at'
+    ];
+
+    public function tipoCompetencia(){
         return $this->belongsTo(TipoCompetencia::class);
     }
 

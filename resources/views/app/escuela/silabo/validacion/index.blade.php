@@ -36,6 +36,7 @@
                                 <th>Créd.</th>
                                 <th>Tipo</th>
                                 <th>Docente</th>
+                                <th>Revisado</th>
                                 <th>Estado</th>
                                 <!--th>Departamento</th-->
                                 <th></th>
@@ -53,7 +54,14 @@
                                     <td>{{$silabo->curso->tipo}}</td>
                                     <td>{{$silabo->docente->nombre_completo}}</td>
                                     <td>
-                                        @if($silabo->validado)
+                                        @if($silabo->revisado)
+                                            <div class="label label-success">Revisado</div>
+                                        @else
+                                            <div class="label label-danger">Pendiente</div>
+                                        @endif
+                                    </td>
+                                    <td>
+                                        @if($silabo->valido)
                                             <div class="label label-success">Validado</div>
                                         @else
                                             <div class="label label-danger">No validado</div>
@@ -61,7 +69,7 @@
                                     </td>
                                 <!--td>{{$silabo->departamento->nombre}}</td-->
                                     <td>
-                                        @if($silabo->validado)
+                                        @if($silabo->valido)
                                             <a href="{{route('escuela.validacion_silabo.show', [$escuela->id, $silabo->id])}}"
                                                class="btn btn-default btn-labeled btn-xs btn-hover-mint" target="_blank">
                                                 <i class="btn-label pli-preview"></i> Ver sílabo validado

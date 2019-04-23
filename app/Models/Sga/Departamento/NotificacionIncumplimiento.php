@@ -10,6 +10,6 @@ class NotificacionIncumplimiento extends Model
     protected $connection = 'sqlsrv';
 
     protected $fillable = [
-        'trabajador_id', 'semestre', 'motivo_notificacion', 'notificado'
+        'trabajador_id', 'semestre', 'motivo_notificacion', 'notificado', 'mensaje'
     ];
 }
