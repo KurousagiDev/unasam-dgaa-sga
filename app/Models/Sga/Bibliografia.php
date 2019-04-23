@@ -18,7 +18,4 @@ class Bibliografia extends Model
         'tipoReferencia','referencia','referenciaelectronica'
     ];
 
-    protected $hidden=[
-        'created_at','updated_at'
-    ];
 }

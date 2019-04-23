@@ -22,6 +22,8 @@ Route::group(['middleware' => ['auth:admin']], function () {
 
     Route::resource('escuela.carga', 'Api\Escuela\CargaController');
 
+    Route::resource('notificacion_incumplimiento', 'Api\NotificacionIncumplimientoController');
+
 
 });
 
@@ -30,7 +32,7 @@ Route::group(['middleware' => ['auth:admin,docente,alumno']], function () {
     Route::resource('sondeo', 'Api\Alumno\SondeoController');
     Route::resource('respuesta', 'Api\Alumno\RespuestaController');
     Route::resource('pregunta', 'Api\Misc\PreguntaController');
-    Route::get('inscripcion','Api\InscripcionController@inscribirse');
+    Route::get('inscripcion', 'Api\InscripcionController@inscribirse');
 
 });
 
@@ -103,6 +105,6 @@ Route::get('indicadores/{semestre}', 'ReporteController@indicadores_api')->name(
 
 Route::group(['middleware' => ['administrador']], function () {
 
-    Route::resource('trabajador.horario_disponible','Api\Trabajador\HorariosDisponiblesController');
+    Route::resource('trabajador.horario_disponible', 'Api\Trabajador\HorariosDisponiblesController');
 
 });

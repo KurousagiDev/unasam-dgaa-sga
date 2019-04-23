@@ -12,7 +12,7 @@ class Silabo extends Model
     //protected $dateFormat = 'Y-m-d H:i:s.u';
 
     protected $casts = [
-        'validado' => 'boolean'
+        'valido' => 'boolean'
     ];
 
     protected $hidden = [

@@ -6,6 +6,7 @@ use App\Escuela;
 use App\Models\Sga\Silabo;
 use App\Traits\AsignaVariables;
 use App\Http\Requests\EscuelaRequest as Request;
+use Carbon\Carbon;
 use DB;
 use App\Http\Controllers\Controller;
 
@@ -108,13 +109,14 @@ class ValidacionSilaboController extends Controller
             abort(403, 'Este curso no corresponde a esta escuela');
         }
 
-        $silabo->validado = !$silabo->validado;
+        $silabo->valido = $request->get('valido');
         $silabo->validador_id = user()->getId();
+        $silabo->fecha_validacion = Carbon::now()->toDateTimeString();
 
         $silabo->save();
 
         return response([
-            'validado' => $silabo->validado
+            'valido' => $silabo->valido
         ], 200);
     }
 

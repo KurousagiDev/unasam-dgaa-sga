@@ -12,4 +12,8 @@ class TipoCompetencia extends Model
     protected $fillable = [
         'descripcion'
     ];
+
+    protected $hidden = [
+        'created_at','updated_at'
+    ];
 }

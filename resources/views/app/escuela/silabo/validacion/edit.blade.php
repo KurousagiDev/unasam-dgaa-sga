@@ -11,7 +11,7 @@
     <div class="row" id="app" data-target="#app">
         <input type="hidden" id="ruta_update"
                value="{{route('escuela.validacion_silabo.update', [$escuela->escuela_id, $silabo->id])}}">
-        <input type="hidden" id="silabo_validado" value="{{$silabo->validado}}">
+        <input type="hidden" id="silabo_validado" value="{{$silabo->valido}}">
         <div class="col-md-9">
             @include('app.escuela.silabo.validacion.edit._panel_ver_silabo')
         </div>
@@ -25,26 +25,55 @@
         new Vue({
             el: "#app",
             data: {
-                validado: false
+                valido: false,
+                mensaje: ''
             },
             ready: function () {
                 $("#app").niftyOverlay();
-                this.validado = !!$("#silabo_validado").val();
+                this.valido = !!$("#silabo_validado").val();
             },
             methods: {
                 validar: function (valido) {
                     let ruta = $("#ruta_update").val();
                     let self = this;
 
-                    let titulo = valido ? '¿Validar sílabo?' : '¿Quitar validación?';
-                    let subtitulo = valido ? '¿Está seguro de que desea validar este sílabo? El docente podrá socializar el sílabo una vez que esté validado.' : '';
+                    let titulo = valido ? '¿Validar sílabo?' : '¿Marcar como no válido?';
+                    let subtitulo = valido ? '¿Está seguro de que desea validar este sílabo? El docente podrá socializar el sílabo una vez que esté validado.' : 'Puede insertar una notificación al docente en la parte inferior';
                     swal({
                             title: titulo, text: subtitulo, type: "warning", showCancelButton: true, closeOnConfirm: false,
                             cancelButtonText: 'Cancelar', confirmButtonText: 'Sí', showLoaderOnConfirm: true
                         }, function () {
-                            self.$http.patch(ruta).then(function (response) {
+                            self.$http.patch(ruta, {
+                                valido: valido
+                            }).then(function (response) {
                                 swal('Correcto', 'Sílabo validado', 'success');
-                                self.validado = response.data.validado;
+                                self.valido = response.data.valido;
+                            }).catch(function (response) {
+                                swal('Error', response.data.message, 'error');
+                            });
+                        }
+                    );
+                },
+                notificar(){
+                    let self = this;
+                    swal({
+                            title: 'Enviar notificación',
+                            text: '¿Desea enviar esta notificación al docente?',
+                            type: "warning",
+                            showCancelButton: true,
+                            closeOnConfirm: false,
+                            cancelButtonText: 'Cancelar',
+                            confirmButtonText: 'Sí, enviar',
+                            showLoaderOnConfirm: true
+                        }, function () {
+                            self.$http.post('/api/notificacion_incumplimiento', {
+                                mensaje: self.mensaje,
+                                motivo_notificacion: 'silabo_competencias',
+                                trabajador_id: '{{$silabo->curso_programado->TrabajadorTeoria}}',
+                                semestre: '{{$silabo->curso_programado->Semestre}}'
+                            }).then(function (response) {
+                                swal('Correcto', 'Notificado', 'success');
+                                //self.valido = response.data.valido;
                             }).catch(function (response) {
                                 swal('Error', response.data.message, 'error');
                             });
