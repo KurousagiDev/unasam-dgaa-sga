@@ -225,9 +225,15 @@ class TrabajadorSilaboCompetenciasController extends Controller
     {
         $cursoprogramado = CursoProgramado::findOrFail($cursoprogramado);
         $duracion = Duracion::where('semestre', $cursoprogramado->Semestre)->first();
+        $formulas=Formula::where('curso_programado_id', $cursoprogramado->CursoProgramado)->where('variable_id', 0)->get();
+        $formulas->map(function ($formula) {
+            $formula->detalle= Formula::where('variable_id', $formula->id)->where('tipo', 1)->get();
+            return $formula;
+        });
 
         if ($request->has('pdf')) {
-            return PDF::loadView('app.trabajador.silabo_competencias.print', compact('trabajador', 'cursoprogramado', 'duracion'))
+
+            return PDF::loadView('app.trabajador.silabo_competencias.print', compact('trabajador', 'cursoprogramado', 'duracion','formulas'))
                 ->stream('Silabo.pdf');
         }
 
