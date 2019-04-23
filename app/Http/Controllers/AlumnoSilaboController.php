@@ -38,7 +38,7 @@ class AlumnoSilaboController extends Controller
                 'Seccion'=>$curso->Seccion,
                 'Semestre'=>$curso->Semestre
             ])->with(['silaboCompetencia' => function ($a) {
-                $a->select('id', 'CursoProgramado','validado')->where('validado','1');
+                $a->select('id', 'CursoProgramado','validado')->where('valido','1');
             }])->first();
 
             $curso->datos_curso = $curso->curso()->select('Curso', 'Nombre')->first();
