@@ -17,4 +17,8 @@ class Bibliografia extends Model
         'autor', 'titulo', 'año', 'editorial', 'pais', 'direccionPagina','fechaConsulta','nombrePagina','silabo_id',
         'tipoReferencia','referencia','referenciaelectronica'
     ];
+
+    protected $hidden=[
+        'created_at','updated_at'
+    ];
 }

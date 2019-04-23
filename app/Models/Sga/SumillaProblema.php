@@ -9,7 +9,7 @@ class SumillaProblema extends Model
     protected $table = 'sga.sumilla_problemas';
     protected $connection = 'sqlsrv';
 
-    protected $hidden = [
+    protected $hidden=[
         'created_at','updated_at'
     ];
 

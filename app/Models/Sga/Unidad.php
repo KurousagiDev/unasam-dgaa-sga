@@ -18,6 +18,10 @@ class Unidad extends Model
         'evidencia'
     ];
 
+    protected $hidden=[
+        'created_at','updated_at'
+    ];
+
     public function silabo(){
         return $this->hasMany(Silabo::class);
     }

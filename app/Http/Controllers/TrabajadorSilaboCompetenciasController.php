@@ -116,10 +116,10 @@ class TrabajadorSilaboCompetenciasController extends Controller
      */
     public function store(Trabajador $trabajador, Request $request)
     {
-        $silabo_competencia=\App\Models\Sga\Silabo::where('CursoProgramado',$request->get('cursoprogramado'))
-        ->count();
-        if($silabo_competencia>=1){
-         return response('Ya existe un silabo guardado',401);
+        $silabo_competencia = \App\Models\Sga\Silabo::where('CursoProgramado', $request->get('cursoprogramado'))
+            ->count();
+        if ($silabo_competencia >= 1) {
+            return response('Ya existe un silabo guardado', 401);
         }
         $capacidades = $request->get('silabo')['capacidades'];
         $problemas = $request->get('silabo')['problemas'];
@@ -153,27 +153,29 @@ class TrabajadorSilaboCompetenciasController extends Controller
             'CursoProgramado' => $request->get('cursoprogramado'),
             'duracion_id' => $request->get('duracion')
         ]);
-        foreach ($unidades as $unidad) {
-            $uni = Unidad::create([
-                'indicador' => $unidad['indicador'],
-                'nombreUnidad' => $unidad['nombre'],
-                'numeroUnidad' => $unidad['numero'],
-                'peso' => $unidad['peso'],
-                'silabo_id' => $silabo->id,
-                'instrumento' => $unidad['instrumento'],
-                'procedimiento' => $unidad['procedimiento'],
-                'evidencia' => $unidad['evidencia'],
-            ]);
-
-            foreach ($unidad['semanas'] as $semana) {
-                $uni->semanas()->create([
-                    'semana' => $semana['semana'],
-                    'saber' => $semana['saber'],
-                    'saberSer' => $semana['saberSer'],
-                    'saberHacer' => $semana['saberHacer'],
-                    'recurso' => $semana['recurso'],
-                    'actividad' => $semana['actividad']
+        if ($request->has('silabo')['unidades']) {
+            foreach ($unidades as $unidad) {
+                $uni = Unidad::create([
+                    'indicador' => $unidad['indicador'],
+                    'nombreUnidad' => $unidad['nombre'],
+                    'numeroUnidad' => $unidad['numero'],
+                    'peso' => $unidad['peso'],
+                    'silabo_id' => $silabo->id,
+                    'instrumento' => $unidad['instrumento'],
+                    'procedimiento' => $unidad['procedimiento'],
+                    'evidencia' => $unidad['evidencia'],
                 ]);
+
+                foreach ($unidad['semanas'] as $semana) {
+                    $uni->semanas()->create([
+                        'semana' => $semana['semana'],
+                        'saber' => $semana['saber'],
+                        'saberSer' => $semana['saberSer'],
+                        'saberHacer' => $semana['saberHacer'],
+                        'recurso' => $semana['recurso'],
+                        'actividad' => $semana['actividad']
+                    ]);
+                }
             }
         }
         foreach ($unidades as $unidad) {
@@ -223,9 +225,15 @@ class TrabajadorSilaboCompetenciasController extends Controller
     {
         $cursoprogramado = CursoProgramado::findOrFail($cursoprogramado);
         $duracion = Duracion::where('semestre', $cursoprogramado->Semestre)->first();
+        $formulas=Formula::where('curso_programado_id', $cursoprogramado->CursoProgramado)->where('variable_id', 0)->get();
+        $formulas->map(function ($formula) {
+            $formula->detalle= Formula::where('variable_id', $formula->id)->where('tipo', 1)->get();
+            return $formula;
+        });
 
         if ($request->has('pdf')) {
-            return PDF::loadView('app.trabajador.silabo_competencias.print', compact('trabajador', 'cursoprogramado', 'duracion'))
+
+            return PDF::loadView('app.trabajador.silabo_competencias.print', compact('trabajador', 'cursoprogramado', 'duracion','formulas'))
                 ->stream('Silabo.pdf');
         }
 
@@ -256,20 +264,20 @@ class TrabajadorSilaboCompetenciasController extends Controller
      */
     public function update(Trabajador $trabajador, $cursoprogramado, Request $request)
     {
-       /* $this->validate($request, [
-            'silabo.resumen' => 'required',
-            'silabo.competencia' => 'required',
-            'silabo.tipoCompetencia' => 'required',
-            'silabo.unidadcompetencia' => 'required',
-            'silabo.capacidades' => 'required',
-            'silabo.problemas' => 'required',
-            'silabo.libros' => 'required',
-            'silabo.paginas' => 'required',
-            'silabo.consejeria' => 'required',
-            'silabo.investigacion' => 'required',
-            'silabo.responsabilidad' => 'required',
-            'silabo.unidades' => 'required',
-        ]);*/
+        /* $this->validate($request, [
+             'silabo.resumen' => 'required',
+             'silabo.competencia' => 'required',
+             'silabo.tipoCompetencia' => 'required',
+             'silabo.unidadcompetencia' => 'required',
+             'silabo.capacidades' => 'required',
+             'silabo.problemas' => 'required',
+             'silabo.libros' => 'required',
+             'silabo.paginas' => 'required',
+             'silabo.consejeria' => 'required',
+             'silabo.investigacion' => 'required',
+             'silabo.responsabilidad' => 'required',
+             'silabo.unidades' => 'required',
+         ]);*/
 
         $capacidades = $request->get('silabo')['capacidades'];
         $problemas = $request->get('silabo')['problemas'];
@@ -367,21 +375,21 @@ class TrabajadorSilaboCompetenciasController extends Controller
      * @param  Silabo $silabo
      * @return \Illuminate\Http\Response
      */
-    public function destroy(Trabajador $trabajador, $cursoprogramado,Request $request)
+    public function destroy(Trabajador $trabajador, $cursoprogramado, Request $request)
     {
-        $silabo=\App\Models\Sga\Silabo::where('CursoProgramado',$cursoprogramado)->first();
-        $sumilla_id=$silabo->sumilla->id;
+        $silabo = \App\Models\Sga\Silabo::where('CursoProgramado', $cursoprogramado)->first();
+        $sumilla_id = $silabo->sumilla->id;
         $silabo->sumilla->sumilla_problemas()->delete();
         $silabo->sumilla->sumilla_capacidades()->delete();
 
-        foreach ($silabo->unidades as $unidad){
+        foreach ($silabo->unidades as $unidad) {
             $unidad->semanas()->delete();
             $unidad->delete();
         }
         $silabo->libros()->delete();
         $silabo->paginas()->delete();
         $silabo->delete();
-        $sumilla=Sumilla::findOrFail($sumilla_id);
+        $sumilla = Sumilla::findOrFail($sumilla_id);
         $sumilla->delete();
     }
 

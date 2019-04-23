@@ -261,29 +261,48 @@
                         El sistema de evaluación adoptado para la asignatura será:
                     </div>
                 </div>
-                <div class="row">
-                    <br>
-                    @foreach($cursoprogramado->silaboCompetencia->unidades as $unidad)
-                        <div class="col-xs-3 espacio3">
-                            - Unidad Didáctica {{$unidad->numeroUnidad}}
-                        </div>
-                        <div class="">
-                            : UD{{$unidad->numeroUnidad}}
-                        </div>
-                    @endforeach
-                </div>
                 <br>
                 <div class="row">
-                    <div class="col-xs-12 espacio3">
-                        <b>PF:</b> @foreach($cursoprogramado->silaboCompetencia->unidades as $key=>$unidad)
-                            @if($key==0)
-                                {{sprintf('%0.2f',$unidad->peso)}}*UD{{$unidad->numeroUnidad}}
-                            @else
-                                + {{sprintf('%0.2f',$unidad->peso)}}*UD{{$unidad->numeroUnidad}}
-                            @endif
-                        @endforeach
+                    <div class="col-xs-12">
+                        <p class="text-center text-bold">PF:
+                            <ins>@foreach($formulas as $key=>$formula)
+                                    @if($key==0)
+                                        {{sprintf('%0.2f',$formula->peso)}}*{{$formula->variable}}
+                                    @else
+                                        + {{sprintf('%0.2f',$formula->peso)}}*{{$formula->variable}}
+                                    @endif
+                                @endforeach</ins>
+                            <br>
+                            {{$formulas->sum('peso')}}
+
+                        </p>
                     </div>
                 </div>
+
+                <div class="row">
+                    <div class="col-xs-6 espacio2">
+                        @foreach($formulas as $formula)
+                            <b>{{$formula->variable}}:</b> {{$formula->descripcion}} <br>
+                            @if($formula->detalle->count() !=0)
+                                <p class="text-center text-bold">
+                                    <ins> @foreach($formula->detalle as $key=>$detalle)
+                                            @if($key==0)
+                                                {{$detalle->peso}}*{{$detalle->variable}}
+                                            @else
+                                                +  {{$detalle->peso}}*{{$detalle->variable}}
+                                            @endif
+                                        @endforeach
+                                    </ins>
+                                    <br>
+                                    {{$formula->detalle->sum('peso')}}<br>
+                                </p>
+                            @endif
+                        @endforeach
+                        <br>
+                    </div>
+                </div>
+
+
             </div>
             <br>
             <div class="row espacio4">
