@@ -36,6 +36,7 @@
                                 <th>Créd.</th>
                                 <th>Tipo</th>
                                 <th>Docente</th>
+                                <th>Revisado</th>
                                 <th>Estado</th>
                                 <!--th>Departamento</th-->
                                 <th></th>
@@ -52,6 +53,13 @@
                                     <td>{{$silabo->curso->numero_creditos}}</td>
                                     <td>{{$silabo->curso->tipo}}</td>
                                     <td>{{$silabo->docente->nombre_completo}}</td>
+                                    <td>
+                                        @if($silabo->revisado)
+                                            <div class="label label-success">Revisado</div>
+                                        @else
+                                            <div class="label label-danger">Pendiente</div>
+                                        @endif
+                                    </td>
                                     <td>
                                         @if($silabo->valido)
                                             <div class="label label-success">Validado</div>

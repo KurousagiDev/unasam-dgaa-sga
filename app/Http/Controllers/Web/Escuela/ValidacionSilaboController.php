@@ -109,6 +109,7 @@ class ValidacionSilaboController extends Controller
             abort(403, 'Este curso no corresponde a esta escuela');
         }
 
+        $silabo->revisado = true;
         $silabo->valido = $request->get('valido');
         $silabo->validador_id = user()->getId();
         $silabo->fecha_validacion = Carbon::now()->toDateTimeString();
