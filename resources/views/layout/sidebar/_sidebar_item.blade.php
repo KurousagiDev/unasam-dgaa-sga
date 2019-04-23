@@ -5,11 +5,14 @@
         @endif
         @if($is_title)
             <span class="menu-title">
-            <!--strong-->
-                @endif
-                {{$text}}
-                @if($is_title)
-                        <!--/strong-->
+                <!--strong-->
+            @endif
+            {{$text}}
+            @if($is_title)
+                <!--/strong-->
+                    @if(isset($new) && $new)
+                        <span class="label label-success pull-right">N</span>
+                    @endif
             </span>
         @endif
     </a>

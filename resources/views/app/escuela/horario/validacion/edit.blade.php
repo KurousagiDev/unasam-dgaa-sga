@@ -55,56 +55,56 @@
                                             @include('app.escuela.horario.validacion.edit.horarios_partes_impares')
                                         </div>
                                     </div>
-                                    <hr>
-                                    <div class="row">
+                                <div class="row">
                                         <div class="col-md-6">
-                                            @include('app.escuela.horario.validacion.edit.maximo_numero')
-                                        </div>
-                                        <div class="col-md-6">
+
                                             @include('app.escuela.horario.validacion.edit.minimo_numero')
+
                                         </div>
+                                        {{--<div class="col-md-6">
+                                            @include('app.escuela.horario.validacion.edit.maximo_numero')                                        </div>--}}
                                     </div>
                                     <hr>
 
                                     <div class="row">
                                         <div class="col-md-9">
-                                          {{--}} <h5>Horarios programados en un turno que no les
-                                                corresponde: @{{ inconsistencias_criterio('horarios_ciclos_pares') + inconsistencias_criterio('horarios_ciclos_impares')}}
-                                                justificados
-                                                de @{{ calculaObjectoLength(inconsistencias.horarios_ciclos_pares) + calculaObjectoLength(inconsistencias.horarios_ciclos_impares)}}
-                                                <span class="label label-success"
-                                                      v-if="par_impar_justificado"><i
-                                                            class="fa fa-check"></i> Todo justificado</span>
-                                            </h5>--}}
-                                            <h5>Cursos que sobrepasan el límite de alumnos por
-                                                sección: @{{ inconsistencias_criterio('cursos_sobrepasan_cupos') }}
-                                                justificados de @{{ inconsistencias.cursos_sobrepasan_cupos.length}}
-                                                <span class="label label-success"
-                                                      v-if="maximo_justificado"><i
-                                                            class="fa fa-check"></i> Todo justificado</span>
-                                            </h5>
-                                            <h5>Cursos que no llegan al mínimo número de
-                                                alumnos: @{{ inconsistencias_criterio('cursos_sin_numero_minimo') }}
-                                                justificados de @{{ inconsistencias.cursos_sin_numero_minimo.length}}
-                                                <span class="label label-success"
-                                                      v-if="minimo_justificado"><i
-                                                            class="fa fa-check"></i> Todo justificado</span>
-                                            </h5>
-
+                                            {{--}} <h5>Horarios programados en un turno que no les
+                                                  corresponde: @{{ inconsistencias_criterio('horarios_ciclos_pares') + inconsistencias_criterio('horarios_ciclos_impares')}}
+                                                  justificados
+                                                  de @{{ calculaObjectoLength(inconsistencias.horarios_ciclos_pares) + calculaObjectoLength(inconsistencias.horarios_ciclos_impares)}}
+                                                  <span class="label label-success"
+                                                        v-if="par_impar_justificado"><i
+                                                              class="fa fa-check"></i> Todo justificado</span>
+                                              </h5>
+                                              <h5>Cursos que sobrepasan el límite de alumnos por
+                                                  sección: @{{ inconsistencias_criterio('cursos_sobrepasan_cupos') }}
+                                                  justificados de @{{ inconsistencias.cursos_sobrepasan_cupos.length}}
+                                                  <span class="label label-success"
+                                                        v-if="maximo_justificado"><i
+                                                              class="fa fa-check"></i> Todo justificado</span>
+                                              </h5>
+                                              <h5>Cursos que no llegan al mínimo número de
+                                                  alumnos: @{{ inconsistencias_criterio('cursos_sin_numero_minimo') }}
+                                                  justificados de @{{ inconsistencias.cursos_sin_numero_minimo.length}}
+                                                  <span class="label label-success"
+                                                        v-if="minimo_justificado"><i
+                                                              class="fa fa-check"></i> Todo justificado</span>
+                                              </h5>
+  --}}
                                         </div>
                                         <div class="col-md-3">
 
                                             <div class="row">
-                                                <button type="button" class="next btn btn-primary btn-lg pull-right"
-                                                        :disabled="!maximo_justificado || !minimo_justificado || !par_impar_justificado">
+                                                <button type="button" class="next btn btn-primary btn-lg"
+                                                        {{--:disabled="!maximo_justificado || !minimo_justificado || !par_impar_justificado"--}}>
                                                     Siguiente paso <i class="ti-arrow-right"></i>
                                                 </button>
                                             </div>
-                                            <div class="row">
+                                            <!--div class="row">
                                                 <h5 class="text-danger"
                                                     v-if="!maximo_justificado || !minimo_justificado || !par_impar_justificado">
                                                     Debe justificar todas las inconsistencias</h5>
-                                            </div>
+                                            </div-->
                                         </div>
                                     </div>
                                 </div>
@@ -263,7 +263,8 @@
                             window.location = ruta_horario;
                         }).catch(function () {
                             swal('Error', 'No se envió, revise su conexión a internet.', 'error');
-                        });;
+                        });
+                        ;
                     });
 
                 },
@@ -290,10 +291,10 @@
                 },
                 par_impar_justificado: function () {
                     return true;
-                /*    var justificadas = this.inconsistencias_criterio('horarios_ciclos_pares') + this.inconsistencias_criterio('horarios_ciclos_impares');
-                    var totales = this.calculaObjectoLength(this.inconsistencias.horarios_ciclos_pares) + this.calculaObjectoLength(this.inconsistencias.horarios_ciclos_impares);
-                    return justificadas == totales;
-                    */
+                    /*    var justificadas = this.inconsistencias_criterio('horarios_ciclos_pares') + this.inconsistencias_criterio('horarios_ciclos_impares');
+                     var totales = this.calculaObjectoLength(this.inconsistencias.horarios_ciclos_pares) + this.calculaObjectoLength(this.inconsistencias.horarios_ciclos_impares);
+                     return justificadas == totales;
+                     */
                 },
                 maximo_justificado: function () {
                     return this.inconsistencias_criterio('cursos_sobrepasan_cupos') == this.inconsistencias.cursos_sobrepasan_cupos.length;

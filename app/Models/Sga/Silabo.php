@@ -8,6 +8,11 @@ class Silabo extends Model
 {
     protected $table = 'sga.silabos';
     protected $connection = 'sqlsrv';
+    //protected $dateFormat = 'Y-m-d H:i:s.u';
+
+    protected $casts = [
+        'validado' => 'boolean'
+    ];
 
     protected $hidden = [
         'created_at','updated_at'

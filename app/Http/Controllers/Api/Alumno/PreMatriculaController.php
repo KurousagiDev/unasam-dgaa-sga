@@ -67,9 +67,7 @@ class PreMatriculaController extends Controller
 
         $validado = $alumno->pago;
 
-
         $promedios = $this->obtenPromediosAnteriores($alumno, $semestre);
-
 
         $estado_alumno = $alumno->estado()->where('semestre', $semestre)->first();
 
@@ -119,7 +117,7 @@ class PreMatriculaController extends Controller
 
         $valida_matricula = $this->revisaValidadMatricula($alumno, $request, $semestre, $promedios);
 
-        if ($alumno->rendimientosSinCurricula($semestre)->get()->count() >= 2 && !$sin_restricciones_capacidad) {
+        if ($alumno->rendimientosSinCurricula($semestre)->get()->count() >= config('settings.numero_maximo_cursos') && !$sin_restricciones_capacidad) {
             return response([
                 'message' => 'No puede matricularse a más de dos cursos'
             ], 403);
@@ -172,9 +170,10 @@ class PreMatriculaController extends Controller
         return response([
             'rendimiento' => [
                 'seccion' => $rendimiento->Seccion . '-' . $rendimiento->Grupo,
-                'id' => $rendimiento->Rendimiento
+                'id' => $rendimiento->Rendimiento,
             ],
-            'message' => $valida_matricula->mensaje
+            'modificable' => $rendimiento->modificable,
+            'message' => $valida_matricula->mensaje,
         ], 200);
     }
 
@@ -342,23 +341,25 @@ class PreMatriculaController extends Controller
                     ]);
                 }
             }
-            $curso->grupos = collect([]);
-            if ($curso->llevable) {
-                $curso->grupos = $this->convierteConsultaAObjeto(DB::connection('sqlsrv')->select('EXEC sga.kw_alumno_matricula_create_obtener_grupos ?,?',
-                    [$curso->curso->id, $semestre]));
-                if ($curso->grupos->count() == 0) {
-                    $curso->llevable = false;
-                    $curso->motivos = $curso->motivos . '\n No se aperturó este semestre.';
-                }
-            }
-
+            /*
+             $curso->grupos = collect([]);
+             if ($curso->llevable) {
+                 $curso->grupos = $this->convierteConsultaAObjeto(DB::connection('sqlsrv')->select('EXEC sga.kw_alumno_matricula_create_obtener_grupos ?,?',
+                     [$curso->curso->id, $semestre]));
+                 if ($curso->grupos->count() == 0) {
+                     $curso->llevable = false;
+                     $curso->motivos = $curso->motivos . '\n No se aperturó este semestre.';
+                 }
+             }
+ */
+            /*
             if (in_array(user()->getId(), ['181.2806.058', '181.2806.043', '181.2806.056', '181.2806.070', '181.2806.068', '181.2806.053', '181.2806.031', '181.2806.069', '181.2806.042',
                 '181.2806.008', '181.2806.028', '171.2806.038', '171.2806.042', '181.2806.067', '181.2806.048', '181.2904.029', '181.2904.019', '181.2904.002', '181.2904.010'])) {
                 if ($curso->curso->codigo != 'CB-M01') {
                     $curso->llevable = false;
                 }
             }
-
+*/
 
             $curso->motivos = explode('\n', $curso->motivos);
             return $curso;
@@ -375,12 +376,16 @@ class PreMatriculaController extends Controller
         $ciclo_maximo = Semestre::select('Semestre')->where('Semestre', '>=', $semestreoriginalEstudiante)
             ->where('Semestre', 'NOT LIKE', '%-0')->where('Semestre', '<=', $semestre)->where('Activo', 1)->distinct()->count();
 
-        if ($ciclo_estudiante == 1 || $ciclo_estudiante == 2) {
-            $ciclo_maximo_consecutivo = 6;
-        } elseif ($ciclo_estudiante == 3 || $ciclo_estudiante == 4) {
+        if ($ciclo_estudiante == 1) {
+            $ciclo_maximo_consecutivo = 5;
+        } elseif ($ciclo_estudiante == 2 || $ciclo_estudiante == 3) {
             $ciclo_maximo_consecutivo = 7;
-        } elseif ($ciclo_estudiante == 5 || $ciclo_estudiante == 6) {
+        } elseif ($ciclo_estudiante == 4 || $ciclo_estudiante == 5) {
             $ciclo_maximo_consecutivo = 8;
+        } elseif ($ciclo_estudiante == 6 || $ciclo_estudiante == 7) {
+            $ciclo_maximo_consecutivo = 9;
+        } elseif ($ciclo_estudiante == 8) {
+            $ciclo_maximo_consecutivo = 10;
         } else {
             $ciclo_maximo_consecutivo = $ciclo_estudiante + 2;
         }
@@ -395,7 +400,7 @@ class PreMatriculaController extends Controller
             $alumno->alumno, $alumno->Escuela, $alumno->Curricula, $semestre
         ]))->first();
 
-        $creditos_posibles = 16;
+        $creditos_posibles = 24;
         $condicion = 'Irregular';
         if ($promedios->creditosmatriculados == $promedios->creditosaprobados) {
             $condicion = 'Regular';

@@ -2,6 +2,7 @@
 
 namespace App\Models\Alumno;
 
+use App\Alumno;
 use Illuminate\Database\Eloquent\Model;
 
 class Estado extends Model
@@ -33,5 +34,11 @@ class Estado extends Model
             return true;
         }
         return false;
+    }
+
+
+    public function alumno ()
+    {
+        return $this->belongsTo(Alumno::class);
     }
 }

@@ -29,14 +29,15 @@ class RequerimientoMateriaController extends Controller
         $cursos = collect(DB::connection('sqlsrv')->select('EXEC sga.kw_escuela_requerimiento_materias_index ?,?', [
             $escuela->escuela_id, $semestre
         ]));
-
-        $cursos->map(function ($curso) {
-            $curso->curso = utf8_encode($curso->curso);
-            $curso->departamento = utf8_encode($curso->departamento);
-            $curso->solicitado = $curso->solicitado ? $curso->solicitado == 1 : false;
-            return $curso;
-        });
-
+        $cursos = $this->convierteConsultaAObjeto($cursos);
+        // dd($cursos);
+        /* $cursos->map(function ($curso) {
+             $curso->curso = utf8_encode($curso->curso);
+             $curso->departamento = utf8_encode($curso->departamento);
+             $curso->solicitado = $curso->solicitado ? $curso->solicitado == 1 : false;
+             return $curso;
+         });
+ */
         return compact('cursos');
     }
 
@@ -60,7 +61,7 @@ class RequerimientoMateriaController extends Controller
     public function store(Escuela $escuela, Request $request)
     {
         if (!user()->administrador()) {
-            //  $mensaje = 'El periodo de solicitudes ha terminado';
+            $mensaje = 'El periodo de solicitudes ha terminado';
             return compact('mensaje');
         }
 
@@ -68,6 +69,14 @@ class RequerimientoMateriaController extends Controller
         if ($escuela->escuela_id != $curso->Escuela) {
             $mensaje = 'No puede manejar los cursos de otra escuela';
             return compact('mensaje');
+        }
+
+        $requerimientos = $curso->requerimientos_materia()->where('semestre', $request->get('semestre'))->where('curso_id', $request->get('id'))->count();
+
+        if ($requerimientos > 0) {
+            return response([
+                'mensaje' => 'Ya esta solicitado'
+            ], 403);
         }
 
         RequerimientoMateria::create([

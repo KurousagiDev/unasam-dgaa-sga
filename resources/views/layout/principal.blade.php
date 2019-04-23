@@ -26,6 +26,11 @@
     <link href="{{asset('css/pace.min.css')}}" rel="stylesheet">
     <script src="{{asset('js/pace.min.js')}}"></script>
     <style>
+        body, #content-container {
+            color: #444;
+        }
+    </style>
+    <!--style>
         .chatbot {
             position: fixed;
             z-index: 5;
@@ -47,11 +52,11 @@
             height: 100px;
             margin-top: calc(100vh - 100px);
         }
-    </style>
+    </style-->
 </head>
 <body class="nifty-ready">
 @if(guard() == 'alumno' && user()->getId() == '141.2502.126')
-    <div class="chatbot pull-right" id="chatbot">
+    <!--div class="chatbot pull-right" id="chatbot">
         <div class="chat">
             <div class="control" v-if="mostrando" @click="mostrando = !mostrando">
                 <button class="btn btn-icon btn-md">
@@ -73,7 +78,7 @@
                 </div>
                 <h3 class="panel-title bg-primary">Consultas</h3>
             </div>
-    </div>
+    </div-->
 @endif
 <div id="container" class="effect @yield('containerclass','') mainnav-lg">
     {{--Navegacion--}}
@@ -86,10 +91,11 @@
                 <div id="page-title">
                     @yield('title')
                 </div>
+                <ol class="breadcrumb">
+                    @yield('breadcrumb')
+                </ol>
             </div>
-            <ol class="breadcrumb">
-                @yield('breadcrumb')
-            </ol>
+
             {{--Contenido Principal--}}
             <div id="page-content">
                 @yield('content')
@@ -131,14 +137,14 @@
     ga('create', 'UA-87942645-1', 'auto');
     ga('send', 'pageview');
 </script>
-<script>
+<!--script>
     new Vue({
         el: "#chatbot",
         data: {
             mostrando: false
         }
     })
-</script>
+</script-->
 <script>
     $.extend(true, $.fn.dataTable.defaults, {
         dom: 'lBfrtip',

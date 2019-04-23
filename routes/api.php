@@ -16,6 +16,8 @@ Route::group(['middleware' => ['auth:admin']], function () {
     Route::resource('departamento.requerimiento_materia', 'Api\Departamento\RequerimientoMateriaController');
     Route::resource('departamento.carga', 'Api\Departamento\CargaController');
     Route::resource('departamento.integrados', 'Api\Departamento\Carga\IntegrarController');
+    Route::resource('departamento.integracion', 'Api\Departamento\IntegracionController');
+
     Route::resource('riesgo_academico', 'Api\Escuela\RiesgoAcademicoController');
 
     Route::resource('escuela.carga', 'Api\Escuela\CargaController');
@@ -28,6 +30,8 @@ Route::group(['middleware' => ['auth:admin,docente,alumno']], function () {
     Route::resource('sondeo', 'Api\Alumno\SondeoController');
     Route::resource('respuesta', 'Api\Alumno\RespuestaController');
     Route::resource('pregunta', 'Api\Misc\PreguntaController');
+    Route::get('inscripcion','Api\InscripcionController@inscribirse');
+
 });
 
 

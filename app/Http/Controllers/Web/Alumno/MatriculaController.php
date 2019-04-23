@@ -26,7 +26,7 @@ class MatriculaController extends Controller
 
     public function __construct()
     {
-        $this->middleware('matricula_habilitada', ['only' => ['store', 'destroy', 'update']]);
+        $this->middleware('matricula_habilitada', ['only' => ['create','store', 'destroy', 'update']]);
     }
 
     /**
@@ -51,19 +51,13 @@ class MatriculaController extends Controller
      */
     public function create(Alumno $alumno, MatriculaRequest $request)
     {
-        if (guard() == 'alumno') {
+        if (guard() == 'alumno' || guard() == 'admin') {
             if ($alumno->escuela->horario()) {
                 if (!$alumno->escuela->horario()->validado) {
                     abort(403, 'La matrícula no se encuentra habilitada. Los horarios no fueron validados por su DIRECCIÓN DE ESCUELA.');
                 }
             } else {
                 abort(403, 'La matrícula no se encuentra habilitada. Los horarios no fueron validados por su DIRECCIÓN DE ESCUELA.');
-            }
-        }
-
-        if (guard() == 'alumno') {
-            if (user()->getId() != '121.2403.610') {
-                abort(403, 'La matrícula aún no ha comenzado');
             }
         }
 
@@ -152,6 +146,7 @@ class MatriculaController extends Controller
                 ->where('Curso', $curso->Curso)->where('Semestre', '>=', '2015-1')
                 ->where('Semestre', '!=', '2017-0')
                 ->where('Semestre', '!=', '2018-0')
+                ->where('Semestre', '!=', '2019-0')
                 ->count();
         });
 
@@ -242,6 +237,11 @@ class MatriculaController extends Controller
         if (user()->esConsultas()) {
             return response([
                 'msg' => 'No se puede modificar'
+            ], 401);
+        }
+        if ($alumno->pago == 1) {
+            return response([
+                'message' => 'No se puede modificar, ya está validado'
             ], 401);
         }
         $rendimiento = Rendimiento::findOrFail($id);

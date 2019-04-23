@@ -118,9 +118,11 @@ new Vue({
                 this.$nextTick(function () {
                     $('[data-toggle="popover"]').popover();
                 });
+            }).catch(function () {
+                $("#tabla_horarios").niftyOverlay('hide');
+                $("#lista_cursos").niftyOverlay('hide');
             });
         },
-
     },
     computed: {
         secciones: function () {

@@ -7,6 +7,7 @@ use App\CargaLectiva;
 use App\Curricula;
 use App\Lectura;
 use App\Models\Alumno\Matricula;
+use App\Models\Alumno\Respuesta;
 use App\Models\Evaluacion\Emprendedor;
 use App\Models\Evaluacion\Progreso;
 use App\Models\Tutoria\Ficha;
@@ -29,7 +30,7 @@ class CheckIfEncuestaLlena
         //dd('docente');
         if (guard() == 'docente') {
             if(user()->cursoprogramado(config('settings.semestre'))->count() > 0){
-                if (Lectura::where('usuario_id', user()->getId())->where('anuncio_id', 4)->get()->isEmpty()) {
+                if (Lectura::where('usuario_id', user()->getId())->where('anuncio_id', 5)->get()->isEmpty()) {
                     return redirect(route('encuesta.index'));
                 }
             }
@@ -41,14 +42,13 @@ class CheckIfEncuestaLlena
             }
         }
         if (guard() == 'alumno') {
-            if (!\App\Models\Tutoria\Alumno::where('alumno_id', user()->getId())->get()->isEmpty()) {
-                if (Ficha::where('alumno_id', user()->getId())->get()->isEmpty()) {
-                    return redirect(route('tutoria.alumno.ficha.create', user()->getId()));
-                }
-            }
+            $respuestas = Respuesta::where('alumno_id', user()->getId())->where('semestre', '2019-1')->count();
+            if ($respuestas < 1 && user()->escuela->id == 9) {
+                return redirect(route('alumno.sondeo.create', user()->getId()));
+            }/*
             if (Lectura::where('usuario_id', user()->getId())->where('anuncio_id', 3)->get()->isEmpty()) {
                 return redirect(route('encuesta.index'));
-            }
+            }*/
         }
         return $next($request);
     }

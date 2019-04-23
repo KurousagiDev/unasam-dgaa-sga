@@ -6,20 +6,6 @@
         @if(guard() == 'admin')
             {{--Silabos--}}
             @unless(user()->esConsultas())
-
-                <a target="_blank" href="{{route('trabajador.silabo.create', $trabajador->Trabajador)}}"
-                   class="list-group-item">
-                    <div class="media-left pos-rel">
-                        <div class="icon-wrap icon-wrap-sm icon-circle bg-purple">
-                            <i class="ti-bar-chart"></i>
-                        </div>
-                    </div>
-                    <div class="media-body">
-                        <p class="mar-no">Ingreso de silabos</p>
-                        <small class="text-muted">Subir los silabos de mis cursos</small>
-                    </div>
-                </a>
-
                 <a target="_blank" href="{{route('trabajador.silabo_competencias.create', $trabajador->Trabajador)}}"
                    class="list-group-item">
                     <div class="media-left pos-rel">
@@ -28,8 +14,20 @@
                         </div>
                     </div>
                     <div class="media-body">
-                        <p class="mar-no">Registro de Silabo Digital</p>
+                        <p class="mar-no">Registro de Silabo por competencias</p>
                         <small class="text-muted">Registrar silabo digital</small>
+                    </div>
+                </a>
+                <a target="_blank" href="{{route('trabajador.silabo.create', $trabajador->Trabajador)}}"
+                   class="list-group-item">
+                    <div class="media-left pos-rel">
+                        <div class="icon-wrap icon-wrap-sm icon-circle bg-purple">
+                            <i class="ti-bar-chart"></i>
+                        </div>
+                    </div>
+                    <div class="media-body">
+                        <p class="mar-no">Subir sílabos por objetivos</p>
+                        <small class="text-muted">Subir los silabos de mis cursos</small>
                     </div>
                 </a>
                 {{--Formulas--}}
@@ -63,18 +61,6 @@
         @else{{--Silabos--}}
         @unless(user()->esConsultas())
 
-            <a target="_blank" href="{{route('silabo.create')}}"
-               class="list-group-item">
-                <div class="media-left pos-rel">
-                    <div class="icon-wrap icon-wrap-sm icon-circle bg-purple">
-                        <i class="ti-bar-chart"></i>
-                    </div>
-                </div>
-                <div class="media-body">
-                    <p class="mar-no">Ingreso de silabos</p>
-                    <small class="text-muted">Subir los silabos de mis cursos</small>
-                </div>
-            </a>
             <a target="_blank" href="{{route('trabajador.silabo_competencias.create', $trabajador->Trabajador)}}"
                class="list-group-item">
                 <div class="media-left pos-rel">
@@ -83,8 +69,20 @@
                     </div>
                 </div>
                 <div class="media-body">
-                    <p class="mar-no">Registro de Silabo Digital</p>
+                    <p class="mar-no">Registro de Silabo por competencias</p>
                     <small class="text-muted">Registrar silabo digital</small>
+                </div>
+            </a>
+            <a target="_blank" href="{{route('silabo.create')}}"
+               class="list-group-item">
+                <div class="media-left pos-rel">
+                    <div class="icon-wrap icon-wrap-sm icon-circle bg-purple">
+                        <i class="ti-bar-chart"></i>
+                    </div>
+                </div>
+                <div class="media-body">
+                    <p class="mar-no">Ingreso de sílabos por objetivos</p>
+                    <small class="text-muted">Subir los silabos de mis cursos</small>
                 </div>
             </a>
             {{--Formulas--}}

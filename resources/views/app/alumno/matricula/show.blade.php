@@ -5,13 +5,17 @@
 @section('content')
     <div class="container">
         <div class="row">
-            <div class="col-xs-12">
+            <div class="col-xs-3">
                 <img src="{{ public_path() .'/images/logo_frase_md.png'}}"
-                     style="float: left;"
-                     width="350px" height="90px" alt="Unasam">
-                <h4 class="text-center pull-right">Vicerrectorado académico <br>
-                    <small> Oficina General de Estudios</small>
-                </h4>
+                     width="220px" height="60px" alt="Unasam">
+            </div>
+            <div class="col-xs-6">
+                <h4 class="text-center">Universidad Nacional Santiago Antúnez de Mayolo <br></h4>
+                <h5 class="text-center">Vicerrectorado Académico<br>
+                    Oficina General de Estudios</h5>
+            </div>
+            <div class="col-xs-3 text-right">
+                <img src="{{ public_path() .'/images/logo_ogevl_md.png'}}" width="180px" height="60px" alt="Unasam">
             </div>
         </div>
         <hr>
@@ -28,7 +32,7 @@
                 @endif
             </div>
             <div class="col-xs-4 pull-right">
-                <div class="text-right">
+                <div class="text-right" style="font-size: 10px">
                     {{Carbon::now()}}
                     <br>
                     {{user()->getId()}}
@@ -43,12 +47,12 @@
             </div>
         </div>
         <div class="row">
-            <div class="col-xs-4">
+            <div class="col-xs-6">
                 <p>
                     <strong>Escuela: </strong>{{$alumno->escuela->nombre}}
                 </p>
             </div>
-            <div class="col-xs-4">
+            <div class="col-xs-2">
                 <p><strong>Currícula: </strong>{{$alumno->Curricula}}</p>
             </div>
             <div class="col-xs-4 text-right">
@@ -62,84 +66,95 @@
             </div>
         </div>
         <div class="row">
-            <table class="table table-bordered" width="100%">
-                <thead>
-                <tr>
-                    <th>N°</th>
-                    <th>Código</th>
-                    <th>Grupo</th>
-                    <th>Curso</th>
-                    <th>Ciclo</th>
-                    <th>Créditos</th>
-                    <th>Vez</th>
-                    <th>Costo{{ !$alumno->pago?'.':'' }}</th>
-                </tr>
-                </thead>
-                <tbody>
-                @foreach($cursos as $key=>$curso)
+            <div class="col-xs-12">
+                <table class="table table-bordered" width="100%">
+                    <thead>
                     <tr>
-                        <td class="text-center">{{$key+1}}</td>
-                        <td>{{$curso->Curricula}} {{$curso->Curso}}</td>
-                        <td>{{$curso->Seccion}} - {{$curso->Grupo}}</td>
-                        <td>{{$curso?$curso->curso->Nombre:''}}</td>
-                        <td>{{$curso?$curso->curso->Ciclo:''}}</td>
-                        <td>{{$curso?$curso->curso->NumeroCreditos:''}}</td>
-                        <td>{{$curso->veces}}</td>
-                        <td class="text-right">{{$curso?$curso->costo=$curso->curso->NumeroCreditos*(($curso->veces<=4?$curso->veces:4)-($curso->veces>0?1:0)):''}}
+                        <th>N°</th>
+                        <th>Código</th>
+                        <th>Grupo</th>
+                        <th>Curso</th>
+                        <th>Ciclo</th>
+                        <th>Créditos</th>
+                        <th>Vez</th>
+                        <th>Costo{{ !$alumno->pago?'.':'' }}</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    @foreach($cursos as $key=>$curso)
+                        <tr>
+                            <td class="text-center">{{$key+1}}</td>
+                            <td style="white-space: nowrap">{{$curso->Curricula}} {{$curso->Curso}}</td>
+                            <td>{{$curso->Seccion}} - {{$curso->Grupo}}</td>
+                            <td>{{$curso?$curso->curso->Nombre:''}}</td>
+                            <td>{{$curso?$curso->curso->Ciclo:''}}</td>
+                            <td>{{$curso?$curso->curso->NumeroCreditos:''}}</td>
+                            <td>{{$curso->veces}}</td>
+                            <td class="text-right">{{$curso?$curso->costo=$curso->curso->NumeroCreditos*(($curso->veces<=4?$curso->veces:4)-($curso->veces>0?1:0)):''}}
+                                .00
+                            </td>
+                        </tr>
+                    @endforeach
+                    </tbody>
+                    <tfoot>
+                    <tr>
+                        <td colspan="4"></td>
+                        <td class="text-bold">Créditos:</td>
+                        <td class="text-bold">{{$cursos->sum('curso.NumeroCreditos')}}</td>
+                        <td class="text-bold">Costo:</td>
+                        <td class="text-bold text-right">S/. {{$cursos->sum('costo')}}.00</td>
+                    </tr>
+                    <tr>
+                        <td colspan="5"></td>
+                        <td colspan="2" class="text-bold">Costo por matrícula:</td>
+                        <td class="text-bold text-right">
+                            S/. {{ $alumno->costo_matricula}}
+                            @if(user()->administrador())
+                                -- {{ $alumno->costo_matricula}}
+                            @endif</td>
+                    </tr>
+                    <tr>
+                        <td colspan="5"></td>
+                        <td colspan="2" class="text-bold">Costo total:</td>
+                        <td class="text-bold text-right">
+                            S/. {{$cursos->sum('costo') + $alumno->costo_matricula}}
                             .00
+                            @if(user()->administrador())
+                                -- {{$cursos->sum('costo') + $alumno->costo_matricula}}
+                            @endif
                         </td>
                     </tr>
-                @endforeach
-                </tbody>
-                <tfoot>
-                <tr>
-                    <td colspan="4"></td>
-                    <td class="text-bold">Créditos:</td>
-                    <td class="text-bold">{{$cursos->sum('curso.NumeroCreditos')}}</td>
-                    <td class="text-bold">Costo:</td>
-                    <td class="text-bold text-right">S/. {{$cursos->sum('costo')}}.00</td>
-                </tr>
-                <tr>
-                    <td colspan="5"></td>
-                    <td colspan="2" class="text-bold">Costo por matrícula:</td>
-                    <td class="text-bold text-right">
-                        S/. {{ $alumno->costo_matricula}}
-                        @if(user()->administrador())
-                            -- {{ $alumno->costo_matricula}}
-                        @endif</td>
-                </tr>
-                <tr>
-                    <td colspan="5"></td>
-                    <td colspan="2" class="text-bold">Costo total:</td>
-                    <td class="text-bold text-right">
-                        S/. {{$cursos->sum('costo') + $alumno->costo_matricula}}
-                        .00
-                        @if(user()->administrador())
-                            -- {{$cursos->sum('costo') + $alumno->costo_matricula}}
-                        @endif
-                    </td>
-                </tr>
-                </tfoot>
-            </table>
+                    </tfoot>
+                </table>
+            </div>
         </div>
         <div class="row">
-            <h5>
+            <p>
                 Mediante la impresión de esta ficha de matrícula, reconozco no tener cruces de horarios ni
                 inconsistencias en mi matrícula.
                 En caso contrario, tengo conocimiento de que tales inconsistencias serán corregidas automáticamente por
                 el SGA.
-            </h5>
+            </p>
         </div>
         @if(!$alumno->pago)
             <div class="row">
-                <h3 class="text-bold">Documento de caracter informativo. La información contenidad en este documento es
-                    solamente de índole informativo y no tiene validez para trámites oficiales.</h3>
+                <div class="col-xs-12">
+                    <h3 class="text-bold">Documento de caracter informativo. La información contenidad en este documento es
+                        solamente de índole informativo y no tiene validez para trámites oficiales.</h3>
+                </div>
             </div>
         @endif
         @if($estado_alumno && !$estado_alumno->puede_matricularse)
             <div class="row">
                 <h4 class="text-danger">Motivo: {{utf8_encode($estado_alumno->detalle_estado->razon)}}</h4>
             </div>
+        @endif
+        @if($alumno->pago)
+        <div class="row">
+            <div class="col-xs-4 col-xs-offset-8 text-right">
+                {!! QrCode::errorCorrection('M')->margin(0)->size(150)->generate(route('alumno.matricula.show', [$alumno, $semestre->Semestre])) !!}
+            </div>
+        </div>
         @endif
     </div>
 @endsection

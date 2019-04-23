@@ -68,7 +68,7 @@
                         </div>
                         <div class="row">
                             <div class="col-md-12 table-responsive">
-                                <table class="table table-condensed table-hover" style="font-size: 12px">
+                                <table id="tabla" class="table table-condensed table-hover" style="font-size: 12px">
                                     <thead>
                                     <tr>
                                         <th>Escuela</th>
@@ -122,6 +122,7 @@
             ready: function () {
                 $("#panel_cursos").niftyOverlay();
                 this.obtenerCursos();
+
             },
             methods: {
                 obtenerCursos: function () {
@@ -131,6 +132,9 @@
                         this.cursos = response.data.cursos;
                         this.escuelas = response.data.escuelas;
                         $("#panel_cursos").niftyOverlay('hide');
+                        Vue.nextTick(function(){
+                          //  $("#tabla").DataTable()
+                        });
                     }).catch(function () {
                         swal('Error', 'No se pudo cargar', 'error');
                         $("#panel_cursos").niftyOverlay('hide');

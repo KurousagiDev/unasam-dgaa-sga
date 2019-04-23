@@ -240,6 +240,7 @@
                                         <th>Código</th>
                                         <th>Docente</th>
                                         <th>Curso</th>
+                                        <th>Alumnos</th>
                                         <th>Horas esperadas</th>
                                         <th>Pago esperado</th>
                                         <th>Horas reales</th>
@@ -254,6 +255,7 @@
                                             <td>{{$c->codigo}}</td>
                                             <td>{{$c->docente->nombre_completo}}</td>
                                             <td>{{$c->nombre}}</td>
+                                            <td>{{$c->alumnos}}</td>
                                             <td class="text-right" style="white-space: nowrap">{{$c->horas}}</td>
                                             <td class="text-right" style="white-space: nowrap">S/. {{sprintf('%.2f',$c->costo_total)}}</td>
                                             <td class="text-right" style="white-space: nowrap">{{$c->horas_dictadas}}</td>

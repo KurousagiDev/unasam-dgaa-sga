@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Nivelacion;
 
 use App\Boleta;
+use App\Traits\AsignaVariables;
 use Illuminate\Http\Request;
 
 use App\Http\Requests;
@@ -10,6 +11,7 @@ use App\Http\Controllers\Controller;
 
 class BoletaController extends Controller
 {
+    use AsignaVariables;
     /**
      * Display a listing of the resource.
      *
@@ -38,8 +40,8 @@ class BoletaController extends Controller
      */
     public function store(Request $request)
     {
-        //   dd($request->all());
-        Boleta::where('semestre', '2019-0')->where('alumno', $request->get('alumno'))->delete();
+        $semestre = $this->inicializarSemestre($request);
+        Boleta::where('semestre', $semestre)->where('alumno', $request->get('alumno'))->delete();
 
         if ($request->has('delete')) {
             return ['correcto'];
@@ -47,7 +49,7 @@ class BoletaController extends Controller
 
         Boleta::create([
             'alumno' => $request->get('alumno'),
-            'semestre' => '2019-0',
+            'semestre' => $semestre,
             'numero' => $request->get('boleta_matricula')['numero'],
             'monto' => $request->get('boleta_matricula')['monto'],
             'tipo' => 'M',
@@ -57,7 +59,7 @@ class BoletaController extends Controller
             foreach ($request->get('boletas_creditos') as $boleta) {
                 Boleta::create([
                     'alumno' => $request->get('alumno'),
-                    'semestre' => '2019-0',
+                    'semestre' => $semestre,
                     'numero' => $boleta['numero']?$boleta['numero']:'--',
                     'monto' => $boleta['monto']?$boleta['monto']:'--',
                     'tipo' => 'C',

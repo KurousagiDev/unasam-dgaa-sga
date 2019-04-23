@@ -217,7 +217,7 @@
                 </tr>
                 <tr style="page-break-inside: avoid;">
                     <td colspan="4">¿Está actualmente estudiando?</td>
-                    <td colspan="8">Sí</td>
+                    <td colspan="8">{{$titulo->estudios_concluidos && $titulo->graduado ? 'Concluidos':'Sí'}}</td>
                 </tr>
                 <tr style="page-break-inside: avoid;">
                     <td colspan="3">¿Estudios concluidos?</td>

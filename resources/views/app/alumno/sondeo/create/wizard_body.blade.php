@@ -52,7 +52,7 @@
                                value="0">
                         <input type="hidden" name="respuesta[0][pregunta_id]" value="1">
                         <input type="hidden" name="respuesta[0][semestre]"
-                               value="2017-1">
+                               value="2019-1">
                         <input type="hidden" name="respuesta[0][alumno_id]"
                                value="{{$alumno->id}}">
                     </div>
@@ -112,7 +112,7 @@
                                 <input type="hidden" name="respuesta[{{$pregunta->tipo + 1}}][pregunta_id]"
                                        value="{{$pregunta->id}}">
                                 <input type="hidden" name="respuesta[{{$pregunta->tipo + 1}}][semestre]"
-                                       value="2017-1">
+                                       value="2019-1">
                                 <input type="hidden" name="respuesta[{{$pregunta->tipo + 1}}][alumno_id]"
                                        value="{{$alumno->id}}">
                             </td>

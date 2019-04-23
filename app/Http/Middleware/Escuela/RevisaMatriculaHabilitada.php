@@ -15,12 +15,36 @@ class RevisaMatriculaHabilitada
      */
     public function handle($request, Closure $next)
     {
+
+        if (user()->administrador()) {
+            return $next($request);
+        }
         if (user()->esConsultas()) {
             return abort(403);
         }
-        if (!user()->administrador()) {
-            return abort(403, 'Matrícula fuera de fecha.');
+        $alumno = $request->route('alumno');
+
+        if (!isset($alumno)) {
+            return abort(403);
         }
-        return $next($request);
+        $procesos = $alumno->escuela->procesos()->wherePivot('permitido', '1')->wherePivot('semestre_id', config('settings.semestre'))
+            ->wherePivot('proceso_id', config('settings.proceso_matricula_id'))->count();
+
+        if (guard() == 'alumno') {
+            if (config('settings.matricula') == 0) {
+                return abort(403, 'La matrícula en esta escuela no está en las fechas permitidas');
+            }
+            if($procesos > 0){
+                return $next($request);
+            }
+            return abort(403, 'La matrícula en esta escuela no está en las fechas permitidas');
+        }
+        if (guard() == 'admin') {
+            if (config('settings.validacion_matricula') == 0) {
+                return abort(403, 'La matrícula en esta escuela no está en las fechas permitidas');
+            }
+            return $next($request);
+        }
+        return abort(403, 'La matrícula en esta escuela no está en las fechas permitidas');
     }
 }

@@ -48,11 +48,21 @@
                                class="btn btn-default">Seleccionar
                             </a>
                         </div>
-                        <div class="col-md-4 text-right pull-right">
+                        <div class="col-md-2 text-right pull-right">
                             <label>&nbsp;</label><br>
                             <a class="btn btn-labeled btn-primary fa fa-print "
                                href="{{route('escuela.requerimientos.index', [$escuela->id, 'pdf' => true, 'semestre' => $semestre])}}">Imprimir</a>
                         </div>
+                        @if(user()->administrador())
+                            <div class="col-md-2">
+                                <label>Mostrar no requeribles</label><br>
+                                <select class="form-control" name="semestre" id="semestre"
+                                        v-model="dictable">
+                                    <option :value="true">No</option>
+                                    <option :value="false">Sí</option>
+                                </select>
+                            </div>
+                        @endif
                     </div>
                     <hr>
                     <div class="row">
@@ -70,19 +80,20 @@
                                     <th>Código</th>
                                     <th width="3%">Cur.</th>
                                     <th>Curso</th>
-                                    <th width="3%">Ciclo</th>
-                                    <th width="3%">Tipo</th>
-                                    <th width="3%">Cred</th>
-                                    <th width="3%">HT</th>
-                                    <th width="3%">HP</th>
+                                    <th width="3%" style="white-space: nowrap">Cic</th>
+                                    <th width="3%" style="white-space: nowrap">Cred</th>
+                                    <th width="3%" style="white-space: nowrap">T</th>
+                                    <th width="3%" style="white-space: nowrap">HT</th>
+                                    <th width="3%" style="white-space: nowrap">HP</th>
                                     <th>Departamento <br> Académico</th>
                                     {{--}} <th>Matri.</th>--}}
                                     <th>Matriculados</th>
                                     <th>Solicitar</th>
+                                    <th width="3%">Crítico</th>
                                 </tr>
                                 </thead>
                                 <tbody>
-                                <tr v-for="(key, curso) in cursos">
+                                <tr v-for="(key, curso) in cursos" v-if="curso.dictable == dictable">
                                     <td>
                                         @{{key+1}}
                                     </td>
@@ -94,14 +105,14 @@
                                         </a>
                                     </td>
                                     <td class="text-center">@{{curso.ciclo}}</td>
-                                    <td class="text-center">@{{curso.tipo_curso}}</td>
                                     <td class="text-center">@{{curso.creditos}}</td>
+                                    <td class="text-center">@{{curso.tipo_curso}}</td>
                                     <td class="text-center">@{{curso.horas_teoria}}</td>
                                     <td class="text-center">@{{curso.horas_practica}}@{{ curso.horas_reales==curso.horas_practica?'':('('+curso.horas_reales+')') }}</td>
                                     <td>@{{curso.departamento}}</td>
                                     {{--}}  <td class="text-center">@{{curso.alumnos_con_pago}}</td>--}}
                                     <td class="text-center">@{{curso.alumnos}}</td>
-                                    <td>
+                                    <td v-if="!curso.critico || (curso.critico && criticosDictables)">
                                         <button v-if="curso.solicitado" class="btn btn-xs btn-success"
                                                 @click="eliminarSolicitud(curso)">
                                             <i class=" fa fa-check"></i> Solicitado
@@ -110,6 +121,14 @@
                                                 @click="solicitarCurso(curso)">
                                             <i class=" fa fa-edit"></i> No solicitado
                                         </button>
+                                    </td>
+                                    <td class="text-center"
+                                        v-if="!curso.critico || (curso.critico && criticosDictables)">
+                                        <span class="label label-danger" v-if="curso.critico">Crítico</span>
+                                    </td>
+                                    <td v-if="curso.critico && !criticosDictables" colspan="2">
+                                        <div class="label label-default">Debe programar los cursos no críticos primero
+                                        </div>
                                     </td>
                                 </tr>
                                 </tbody>
@@ -146,6 +165,7 @@
 @section('css')
 @endsection
 @section('js')
+    <script src="{{asset('/js/plugins/lodash.js')}}"></script>
     <script>
 
         new Vue({
@@ -156,7 +176,9 @@
                 ruta_web: '',
                 semestre_actual: '',
                 escuela_id: '{{$escuela->escuela_id}}',
-                semestre_id: '{{$semestre}}'
+                semestre_id: '{{$semestre}}',
+                dictable: true,
+                porcentaje_minimo_dictable: 72
             },
             created: function () {
                 $("#panel_cursos").niftyOverlay();
@@ -177,7 +199,7 @@
                         this.cursos = response.data.cursos;
                         $("#panel_cursos").niftyOverlay('hide');
                         this.$nextTick(function () {
-                            $("#tabla_cruces").DataTable();
+                            // $("#tabla_cruces").DataTable();
                         });
                     }).catch(function (response) {
                         swal('Error', response.data ? response.data.mensaje : '', 'error');
@@ -195,7 +217,7 @@
                         curso.requerimiento_id = response.data.requerimiento.id;
                         $("#panel_cursos").niftyOverlay('hide');
                     }).catch(function (response) {
-                        swal('Error', response.data ? response.data.mensaje : '', 'error');
+                        swal('Error', response.data ? response.data.mensaje : 'Proceso de requerimientos terminado', 'error');
                         $("#panel_cursos").niftyOverlay('hide');
                     });
                 },
@@ -209,6 +231,26 @@
                         swal('Error', response.data.mensaje, 'error');
                         $("#panel_cursos").niftyOverlay('hide');
                     });
+                }
+            },
+            computed: {
+                criticosProgramados(){
+                    let numero_cursos_no_criticos = 0;
+                    let cursos_no_criticos_solicitados = 0;
+                    let self = this;
+
+                    numero_cursos_no_criticos = _.filter(self.cursos, {'critico': false, 'dictable': true});
+                    cursos_no_criticos_solicitados = _.filter(self.cursos, {
+                        'critico': false,
+                        'solicitado': true,
+                        'dictable': true
+                    });
+
+                    return 100 * (cursos_no_criticos_solicitados.length / numero_cursos_no_criticos.length);
+                },
+                criticosDictables(){
+
+                    return this.criticosProgramados > this.porcentaje_minimo_dictable;
                 }
             }
         });

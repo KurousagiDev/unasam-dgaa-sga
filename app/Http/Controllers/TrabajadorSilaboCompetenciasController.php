@@ -406,58 +406,58 @@ class TrabajadorSilaboCompetenciasController extends Controller
     public function mandarSilabo(Trabajador $trabajador, $cursoprogramado, Request $request)
     {
         $silabo = \App\Models\Sga\Silabo::where('CursoProgramado', $cursoprogramado)->first();
-        $silabo->consejeria = utf8_encode($silabo->consejeria);
-        $silabo->investigacion = utf8_encode($silabo->investigacion);
-        $silabo->responsabilidad = utf8_encode($silabo->responsabilidad);
-        $silabo->resumen = utf8_encode($silabo->sumilla->resumen);
+        $silabo->consejeria=$silabo->consejeria;
+        $silabo->investigacion=$silabo->investigacion;
+        $silabo->responsabilidad=$silabo->responsabilidad;
+        $silabo->resumen = $silabo->sumilla->resumen;
         $silabo->sumilla_id = $silabo->sumilla->id;
         $silabo->tipoCompetencia = $silabo->sumilla->tipoCompetencia_id;
-        $silabo->competencia = utf8_encode($silabo->sumilla->competencia);
-        $silabo->unidadcompetencia = utf8_encode($silabo->sumilla->unidadCompetencia);
+        $silabo->competencia = $silabo->sumilla->competencia;
+        $silabo->unidadcompetencia = $silabo->sumilla->unidadCompetencia;
 
         $silabo->capacidades = collect([]);
 
         foreach ($silabo->sumilla->sumilla_capacidades as $capacidad) {
-            $capacidad->capacidad = utf8_encode($capacidad->capacidad);
+            $capacidad->capacidad=$capacidad->capacidad;
             $silabo->capacidades->push($capacidad);
         }
 
         $silabo->problemas = collect([]);
 
         foreach ($silabo->sumilla->sumilla_problemas as $problema) {
-            $problema->problema = utf8_encode($problema->problema);
+            $problema->problema=$problema->problema;
             $silabo->problemas->push($problema);
         }
 
         $silabo->load('unidades.semanas', 'libros', 'paginas');
 
-        $silabo->unidades->map(function ($unidad) {
-            $unidad->indicador = utf8_encode($unidad->indicador);
-            $unidad->nombreUnidad = utf8_encode($unidad->nombreUnidad);
-            $unidad->instrumento = utf8_encode($unidad->instrumento);
-            $unidad->procedimiento = utf8_encode($unidad->procedimiento);
-            $unidad->evidencia = utf8_encode($unidad->evidencia);
-            $unidad->semanas->map(function ($semana) {
-                $semana->saberSer = utf8_encode($semana->saberSer);
-                $semana->saber = utf8_encode($semana->saber);
-                $semana->saberHacer = utf8_encode($semana->saberHacer);
-                $semana->actividad = utf8_encode($semana->actividad);
-                $semana->recurso = utf8_encode($semana->recurso);
-                return $semana;
-            });
-            return $unidad;
+        $silabo->unidades->map(function ($unidad){
+          $unidad->indicador=$unidad->indicador;
+          $unidad->nombreUnidad=$unidad->nombreUnidad;
+          $unidad->instrumento=$unidad->instrumento;
+          $unidad->procedimiento=$unidad->procedimiento;
+          $unidad->evidencia=$unidad->evidencia;
+          $unidad->semanas->map(function ($semana){
+             $semana->saberSer=$semana->saberSer;
+             $semana->saber=$semana->saber;
+             $semana->saberHacer=$semana->saberHacer;
+             $semana->actividad=$semana->actividad;
+             $semana->recurso=$semana->recurso;
+             return $semana;
+          });
+          return $unidad;
         });
 
-        $silabo->libros->map(function ($libro) {
-            $libro->tipoReferencia = utf8_encode($libro->tipoReferencia);
-            $libro->referencia = utf8_encode($libro->referencia);
-            return $libro;
+        $silabo->libros->map(function($libro){
+           $libro->tipoReferencia=$libro->tipoReferencia;
+           $libro->referencia=$libro->referencia;
+           return $libro;
         });
 
-        $silabo->paginas->map(function ($pagina) {
-            $pagina->tipoReferencia = utf8_encode($pagina->tipoReferencia);
-            $pagina->referenciaelectronica = utf8_encode($pagina->referenciaelectronica);
-            return $pagina;
+        $silabo->paginas->map(function($pagina){
+           $pagina->tipoReferencia=$pagina->tipoReferencia;
+           $pagina->referencia=$pagina->referencia;
+           return $pagina;
         });
 
         /*$silabo->unidades->map(function ($unidad){

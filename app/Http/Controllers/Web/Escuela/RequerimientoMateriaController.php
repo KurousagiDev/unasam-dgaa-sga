@@ -33,14 +33,15 @@ class RequerimientoMateriaController extends Controller
             $cursos = collect(DB::connection('sqlsrv')->select('EXEC sga.kw_escuela_requerimiento_materias_index ?,?', [
                 $escuela->escuela_id, $semestre
             ]));
-
+            $cursos = $this->convierteConsultaAObjeto($cursos);
+/*
             $cursos->map(function ($curso) {
                 $curso->curso = utf8_encode($curso->curso);
                 $curso->departamento = utf8_encode($curso->departamento);
                 $curso->solicitado = $curso->solicitado ? $curso->solicitado == 1 : false;
                 return $curso;
             });
-
+*/
             return PDF::loadView('app.escuela.requerimiento.index_print',
                 compact('escuela', 'semestre', 'cursos'))->setOrientation('landscape')
                 ->stream('Requerimientos de materias - ' . $escuela->nombre . ' - ' . $semestre . '.pdf');

@@ -7,6 +7,7 @@ use App\Models\Asistencia\ClaseReprogramada;
 use App\Models\Sga\EscuelaCiclo;
 use App\Models\Sga\Horario;
 use App\Models\Sga\MinimoCicloAlumno;
+use App\Models\Sga\Proceso;
 use DB;
 use Illuminate\Database\Eloquent\Model;
 
@@ -47,12 +48,13 @@ class Escuela extends Model
     {
         return $this->hasMany(Silabo::class);
     }
-/*
-    public function getNombreAttribute($value)
-    {
-        return ucfirst(mb_strtolower($value, 'UTF-8'));
-    }
-*/
+
+    /*
+        public function getNombreAttribute($value)
+        {
+            return ucfirst(mb_strtolower($value, 'UTF-8'));
+        }
+    */
     public function users()
     {
         return $this->belongsToMany(\App\User::class);
@@ -86,6 +88,12 @@ class Escuela extends Model
     public function minimo_alumnos_por_ciclo()
     {
         return $this->hasMany(MinimoCicloAlumno::class);
+    }
+
+
+    public function procesos()
+    {
+        return $this->belongsToMany(Proceso::class, 'sga.escuela_proceso');
     }
 
     /**

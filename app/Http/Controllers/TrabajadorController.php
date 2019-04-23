@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\CursoProgramado;
+use App\Models\Sga\Inscripcion;
 use App\Semestre;
 use App\Trabajador;
 use DB;
@@ -80,6 +81,7 @@ class TrabajadorController extends Controller
             abort(403);
         }
 
+
         return view('app.trabajador.create');
     }
 
@@ -154,7 +156,10 @@ class TrabajadorController extends Controller
             'Proyección Social', 'Cargos directivos', 'Autoridades', 'Comisiones Permanentes', 'Comisiones Transitorias',
             'Producción Intelectual', 'Capacitación', 'Registro de información digital', 'Elaboración de material digital']);
 
-        return view('app.trabajador.show', compact('trabajador', 'cursos', 'actividad_semestre', 'titulos'));
+        $inscrito = $trabajador->inscripcion ? 1 : 0;
+        $inscritos = Inscripcion::count();
+
+        return view('app.trabajador.show', compact('trabajador', 'cursos', 'actividad_semestre', 'titulos', 'inscrito', 'inscritos'));
     }
 
     /**

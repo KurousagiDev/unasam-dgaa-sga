@@ -152,7 +152,7 @@
                 </a>
             @else
                 <a target="_blank"
-                   href="{{route('alumno.prematricula.show', [$alumno, config('settings')->semestre])}}"
+                   href="{{route('alumno.matricula.show', [$alumno, config('settings')->semestre])}}"
                    class="list-group-item">
                     <div class="media-left pos-rel">
                         <div class="icon-wrap icon-wrap-sm icon-circle bg-primary">

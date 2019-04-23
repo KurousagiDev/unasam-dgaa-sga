@@ -7,7 +7,7 @@
 <li class="list-header">Reportes</li>
 
 <li id="docente_index3">
-    <a href="{{route('prorateo.index', [user()->escuelas()->first()->getId()])}}" class="active">
+    <a href="{{route('prorateo.index', [user()->escuelas()->first()->getId(), 'semestre' => '2019-0'])}}" class="active">
 
             <i class="fa fa-dollar"></i>
             <span class="menu-title">

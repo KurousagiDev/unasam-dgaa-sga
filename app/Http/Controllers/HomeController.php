@@ -6,6 +6,7 @@ use App\CargaLectiva;
 use App\Encuesta;
 use App\Lectura;
 use App\Models\Alumno\Matricula;
+use App\Models\Alumno\Respuesta;
 use App\Models\Evaluacion\Emprendedor;
 use App\Models\Evaluacion\Evaluacion;
 use App\Models\Evaluacion\Progreso;
@@ -41,23 +42,27 @@ class HomeController extends Controller
     public function index()
     {
         if (guard() == 'alumno') {
-            if (!Alumno::where('alumno_id', user()->getId())->get()->isEmpty()) {
-                if (Ficha::where('alumno_id', user()->getId())->get()->isEmpty()) {
-                    return redirect(route('tutoria.alumno.ficha.create', user()->getId()));
-                }
+            /*  if (!Alumno::where('alumno_id', user()->getId())->get()->isEmpty()) {
+                  if (Ficha::where('alumno_id', user()->getId())->get()->isEmpty()) {
+                      return redirect(route('tutoria.alumno.ficha.create', user()->getId()));
+                  }
+              }
+              if (Lectura::where('usuario_id', user()->getId())->where('anuncio_id', 3)->get()->isEmpty()) {
+                  //     return redirect(route('encuesta.index'));
+              }*/
+            $respuestas = Respuesta::where('alumno_id', user()->getId())->where('semestre', '2019-1')->count();
+            if ($respuestas < 1 && user()->escuela->id == 9) {
+                return redirect(route('alumno.sondeo.create', user()->getId()));
             }
-            if (Lectura::where('usuario_id', user()->getId())->where('anuncio_id', 3)->get()->isEmpty()) {
-                //     return redirect(route('encuesta.index'));
-            }
-            return redirect(route('alumno.edit', user()->getId()));
+            return redirect(route('alumno.show', user()->getId()));
+
         }
 
         if (guard() == 'docente') {
-            if (user()->cursoprogramado(config('settings.semestre'))->count() > 0) {
-                if (Lectura::where('usuario_id', user()->getId())->where('anuncio_id', 4)->get()->isEmpty()) {
+            //return redirect(route('trabajador.show', user()));
+            if(user()->cursoprogramado(config('settings.semestre'))->count() > 0){
+                if (Lectura::where('usuario_id', user()->getId())->where('anuncio_id', 5)->get()->isEmpty()) {
                     return redirect(route('encuesta.index'));
-                } else {
-                    return redirect(route('trabajador.show', user()));
                 }
             }
             return redirect(route('trabajador.show', user()));

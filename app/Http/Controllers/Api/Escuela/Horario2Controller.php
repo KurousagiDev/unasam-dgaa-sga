@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Api\Escuela;
 
 use App\CargaLectiva;
+use App\CargaLectivaEliminada;
 use App\Ciclo;
 use App\Curso;
 use App\CursoProgramado;
@@ -131,7 +132,7 @@ class Horario2Controller extends Controller
                 ->distinct('CargaLectivaZet.Horario')
                 ->get()
                 ->count();
-            if ($horas_por_dia + 1 > 12) {
+            if ($horas_por_dia + 1 > 6) {
                 $sin_errores = false;
                 $mensaje = 'No se pueden asignar más de 6 horas a un docente por día.)';
             }
@@ -139,10 +140,10 @@ class Horario2Controller extends Controller
 
         if ($sin_errores) {
             try {
-                $resultado = DB::connection('sqlsrv')
-                    ->select("spIT_CACargaLectivaNuevo ?,?,?,?,?,?,?,?,?,?,?", array($sede, $escuela->escuela_id,
-                        $curso->curricula, $curso->codigo, $curso->semestre, $curso->seccion
-                    , $curso->grupo == 0 ? 1 : $curso->grupo, $horario->hora, $ambiente, $curso->tipo, $curso->docente_id));
+                $resultado = DB::connection('sqlsrv')->select("EXEC sga.kw_escuela_horario_store ?,?,?,?,?,?,?,?,?,?,?,?,?,?", [
+                    $sede, $escuela->escuela_id, $curso->curricula, $curso->codigo, $curso->semestre, $curso->seccion
+                    , $curso->grupo == 0 ? 1 : $curso->grupo, $horario->hora, $ambiente, $curso->tipo, $curso->docente_id,
+                    0, user()->getId(), get_class(user())]);
 
                 if ($resultado != Null) {
                     $mensaje = utf8_encode($resultado[0]->mensaje);
@@ -253,7 +254,7 @@ class Horario2Controller extends Controller
         //  DB::connection('sqlsrv')->statement("EXEC spIT_CACargaLectivaEliminar ?,?,?,?", array($sede, $curso->semestre, $horario->hora, $ambiente));
         $escuelas_usuario = user()->escuelas()->pluck('escuelas.escuela_id');
 
-        if(user()->id == 66){
+        if (user()->id == 66) {
             $escuelas_usuario = Escuela::get()->pluck('escuela_id');
         }
 
@@ -273,27 +274,30 @@ class Horario2Controller extends Controller
         $cargas_no_modificables = CargaLectiva::whereIn('CargaLectiva', collect($cargas)->flatten()->toArray())->whereIn('Escuela', $escuelas_usuario)
             ->where('modificable', 0)->count();
 
-
         if (user()->administrador()) {
-            $cargas = CargaLectiva::whereIn('CargaLectiva', collect($cargas)->flatten()->toArray())->whereIn('Escuela', $escuelas_usuario)
-                ->delete();
-        }
-        if (user()->esJefeLaboratorio()) {
+            $cargas = CargaLectiva::whereIn('CargaLectiva', collect($cargas)->flatten()->toArray())
+                ->whereIn('Escuela', $escuelas_usuario);
+        } elseif (user()->esJefeLaboratorio()) {
             $cargas = CargaLectiva::whereIn('CargaLectiva', collect($cargas)->flatten()->toArray())->whereIn('Escuela', $escuelas_usuario)
                 ->whereIn('Ambiente', user()->laboratorios()->first()->ambientes()->pluck('ambiente_id'))
-                ->where('modificable', 1)
-                ->delete();
+                ->where('modificable', 1);
         } else {
             $cargas = CargaLectiva::whereIn('CargaLectiva', collect($cargas)->flatten()->toArray())->whereIn('Escuela', $escuelas_usuario)
-                ->where('modificable', 1)
-                ->delete();
+                ->where('modificable', 1);
         }
+        foreach ($cargas->get() as $carga) {
+
+            CargaLectivaEliminada::persist($carga);
+        }
+
+        $cargas = $cargas->delete();
+
         DB::table('auditoria_carga')->insert([
             'accion' => 'Eliminar',
             'descripcion' => $cargas_a_eliminar,
             'usuario' => user()->getName(),
             'created_at' => Carbon::now()->toDateTimeString(),
-            'cargas' => $cargas
+            //  'cargas' => $cargas
         ]);
 
         $mensaje = 'Se eliminaron ' . $cargas . ' horarios. ' . $cargas_no_modificables . ' eran no modificables';

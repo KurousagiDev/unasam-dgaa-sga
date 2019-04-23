@@ -50,14 +50,14 @@
                                            data-toggle="tooltip"><i class="icon-2x pli-full-view"></i> No revisar
                                             capacidad</a>
                                     @endif
-                                    @if(user()->administrador())
+
                                         <a class="btn btn-icon add-tooltip"
                                            @click="mostrar_especiales = !mostrar_especiales"
                                            :class="{'btn-info': mostrar_especiales}"
                                            href="#" data-original-title="Ver todos los cursos"
                                            data-toggle="tooltip "><i class="icon-2x pli-numbering-list"></i> Ver
                                             todo</a>
-                                    @endif
+
 
                                 </div>
                                 @if(user()->administrador())
@@ -90,12 +90,13 @@
                                     </h4>
                                     <p class="text-semibold">Puede llevar hasta el @{{ ciclo_maximo_romano }} ciclo</p>
                                 </div>
+                                {{--
                                 <div class="col-md-6" style="vertical-align: middle !important">
                                     <a class="btn-link text-2x"
                                        href="{{route('alumno.matricula.edit', [$alumno->getId(), $semestre])}}">
                                         Ir al retiro de materia
                                     </a>
-                                </div>
+                                </div>--}}
                             </div>
                             <hr>
                             <div class="row">
@@ -379,6 +380,9 @@
                         this.ciclo_maximo = response.data.ciclo_maximo;
                         this.estado_alumno = response.data.estado_alumno;
                         $("#panel_matricula").niftyOverlay('hide');
+                        Vue.nextTick(function () {
+                            $('[data-toggle="tooltip"]').tooltip();
+                        });
                     }).catch(function (response) {
                         swal('No permitido', response.data.mensaje, 'error');
                     });

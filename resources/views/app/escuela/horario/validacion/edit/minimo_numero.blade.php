@@ -5,15 +5,16 @@
             4.</b></h5>
 
     <p>Existe un número mínimo de alumnos que deben estar matriculados en una
-        materia para que se aperture durante el semestre 2018-1
+        materia para que se aperture durante el semestre 2019-1
 
-                                                <span data-original-title="{!! $texto_minimos  !!} "
-                                                      data-toggle="tooltip" class="add-tooltip"
-                                                      data-html="true"
-                                                      data-placement="left">
+        <span data-original-title="{!! $texto_minimos  !!} "
+              data-toggle="tooltip" class="add-tooltip"
+              data-html="true"
+              data-placement="left">
                                                     <i class="ti-info-alt"></i>
                                                 </span>
     </p>
+    <p>Estas secciones aun no tienen alumnos porque la separación no ha sido realizada</p>
 </div>
 <div class="row" v-if="inconsistencias.cursos_sin_numero_minimo.length > 0">
     <div class="col-md-12 pad-no table-responsive" style="padding-right: 15px !important">
@@ -122,7 +123,7 @@
                                     implementación de este semestre..</p>
                             </div>
                         </div>
-                        <div class="row">
+                        <!--div class="row">
                             <div class="col-md-12">
                                 <h5>Justificación</h5>
                             </div>
@@ -134,7 +135,7 @@
                                               v-model="curso.justificacion"></textarea>
                                 </div>
                             </div>
-                        </div>
+                        </div-->
                     </td>
                 </tr>
             </template>

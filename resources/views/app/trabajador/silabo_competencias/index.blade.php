@@ -12,7 +12,7 @@
                     <img src="/images/unasam-logo2.png" style="height: 95px">
                 </div>
                 <div class="col-md-10">
-                    <p><b>SILABO DE {{utf8_encode($cursoprogramado->datoscurso->Nombre)}}</b></p>
+                    <p><b>SILABO DE {{$cursoprogramado->datoscurso->Nombre}}</b></p>
                 </div>
                 <div class="row">
                     <div class="col-md-8">
@@ -575,13 +575,19 @@
                                 </button>
                             </div>
                         </div>
+                    </div>
                 </form>
             </div>
             <!--===================================================-->
             <!-- End Bubble Numbers Form Wizard -->
-
+            <div class="panel text-center">
+                <button type="button" @click="guardarSilabo" class="btn btn-info">
+                    Guardar Silabo
+                </button>
+            </div>
         </div>
     </div>
+
 @endsection
 @section('js')
     <script src="/js/plugins/wizard_components.js"></script>
@@ -739,6 +745,5 @@
                 }
             }
         });
-
     </script>
 @endsection
