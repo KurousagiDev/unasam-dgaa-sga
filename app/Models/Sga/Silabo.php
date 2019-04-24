@@ -52,4 +52,9 @@ class Silabo extends Model
     {
         return $this->belongsTo(CursoProgramado::class, 'CursoProgramado', 'CursoProgramado');
     }
+
+    public function duracion()
+    {
+        return $this->belongsTo(Duracion::class);
+    }
 }

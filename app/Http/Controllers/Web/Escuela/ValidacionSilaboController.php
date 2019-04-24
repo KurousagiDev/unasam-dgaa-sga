@@ -83,11 +83,10 @@ class ValidacionSilaboController extends Controller
     public function edit(Escuela $escuela, $silabo, Request $request)
     {
         $silabo = Silabo::findOrFail($silabo);
-/*
+
         if ($escuela->escuela_id != $silabo->curso_programado->Escuela) {
             abort(403, 'Este curso no corresponde a esta escuela');
         }
-*/
 
         return view('app.escuela.silabo.validacion.edit',
             compact('escuela', 'silabo'));
@@ -107,10 +106,10 @@ class ValidacionSilaboController extends Controller
         $silabo = Silabo::findOrFail($silabo);
 
 
-        /*if ($escuela->escuela_id != $silabo->curso_programado->Escuela) {
-          //  abort(403, 'Este curso no corresponde a esta escuela');
+        if ($escuela->escuela_id != $silabo->curso_programado->Escuela) {
+            abort(403, 'Este curso no corresponde a esta escuela');
         }
-*/
+
 
         $silabo->revisado = true;
         $silabo->valido = $request->get('valido');
