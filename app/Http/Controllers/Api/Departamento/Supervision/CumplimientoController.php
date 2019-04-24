@@ -54,7 +54,6 @@ class CumplimientoController extends Controller
                     'semestre' => $semestre
                 ])->select('slug', 'id')->first();
                 $silabo_competencias = $curso->silaboCompetencia;
-
                 $curso->silabo = !!$silabo || !!$silabo_competencias;
                 $curso->formula = Formula::where('curso_programado_id', $curso->CursoProgramado)->where('variable_id', '0')->first() ? true : false;
                 $curso->nota = Formula::where('curso_programado_id', $curso->CursoProgramado)->where('modificado', 1)->where('variable_id', '0')->first() ? true : false;
@@ -70,7 +69,7 @@ class CumplimientoController extends Controller
                     return $curso->nota == true;
                 })->count(),
                 'silabos' => $trabajador->cursos->filter(function ($curso) {
-                    return !is_null($curso->silabo);
+                    return $curso->silabo == true;
                 })->count()
             ]);
             return $trabajador;
