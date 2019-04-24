@@ -3,18 +3,18 @@
     <div class="panel panel-bordered-primary">
         <div class="panel-body" style="font-size: 22px">
             <div class="row">
-                <div class="col-md-8" align="center">
+                <div class="col-xs-8" align="center">
                     <p><b><h2>UNIVERSIDAD NACIONAL</h2></b></p>
                     <p><b><h2>SANTIAGO ANTÚNEZ DE MAYOLO</h2></b></p>
-                    <div class="col-md-2" align="center">
+                    <div class="col-xs-2" align="center">
                         <img src="{{ public_path() .'/images/unasam-logo2.png'}}" style="height: 105px;">
                     </div>
                 </div>
             </div>
             <hr>
             <div class="row">
-                <div class="col-md-12" align="center">
-                    <h3><b>SILABO DE {{$cursoprogramado->datoscurso->Nombre}}</b></h3>
+                <div class="col-xs-12" align="center">
+                    <h3><b>SÍLABO DE {{$cursoprogramado->datoscurso->Nombre}}</b></h3>
                 </div>
             </div>
             <br>
@@ -101,7 +101,7 @@
                     <p><b>1.10. Docente</b></p>
                 </div>
                 <div class="">
-                    : {{utf8_encode(ucwords(strtolower($trabajador->NombreCompleto)))}}
+                    : {{utf8_encode(ucwords(strtoupper($trabajador->NombreCompleto)))}}
                 </div>
             </div>
             <div class="row">
@@ -357,7 +357,7 @@
 
             <div class="row" style="padding-top: 120px">
                 <div class="col-xs-6 col-xs-offset-6 text-center" style="border-top: 2px solid">
-                    {{trim($trabajador->NombreCompleto)}}
+                    {{utf8_encode(trim($trabajador->NombreCompleto))}}
                 </div>
             </div>
             <div class="row">

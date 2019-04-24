@@ -272,27 +272,47 @@
                             <p><b>3.3. Sistema de evaluación</b></p>
                         </div>
                         <div class="row">
-                        <div class="col-md-12">
-                            El sistema de evaluación adoptado para la asignatura será:
-                        </div>
-                        </div>
-                        @foreach($cursoprogramado->silaboCompetencia->unidades as $unidad)
-                            <div class="col-md-3">
-                                - Unidad Didáctica {{$unidad->numeroUnidad}}
+                            <div class="col-md-12 espacio1">
+                                El sistema de evaluación adoptado para la asignatura será:
                             </div>
-                            <div class="col-md-9">
-                                : UD{{$unidad->numeroUnidad}}
-                            </div>
-                        @endforeach
+                        </div>
                         <div class="row">
                             <div class="col-md-12">
-                            PF: @foreach($cursoprogramado->silaboCompetencia->unidades as $key=>$unidad)
-                                    @if($key==0)
-                                        {{$unidad->peso/100}}UD{{$unidad->numeroUnidad}} +
-                                        @else
-                                        {{$unidad->peso/100}}UD{{$unidad->numeroUnidad}}
+                                <p class="text-center text-bold">PF:
+                                    <ins>@foreach($formulas as $key=>$formula)
+                                            @if($key==0)
+                                                {{sprintf('%0.2f',$formula->peso)}}*{{$formula->variable}}
+                                            @else
+                                                + {{sprintf('%0.2f',$formula->peso)}}*{{$formula->variable}}
+                                            @endif
+                                        @endforeach</ins>
+                                    <br>
+                                    {{$formulas->sum('peso')}}
+
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 espacio2">
+                                @foreach($formulas as $formula)
+                                    <b>{{$formula->variable}}:</b> {{$formula->descripcion}} <br>
+                                    @if($formula->detalle->count() !=0)
+                                        <p class="text-center text-bold">
+                                            <ins> @foreach($formula->detalle as $key=>$detalle)
+                                                    @if($key==0)
+                                                        {{$detalle->peso}}*{{$detalle->variable}}
+                                                    @else
+                                                        +  {{$detalle->peso}}*{{$detalle->variable}}
+                                                    @endif
+                                                @endforeach
+                                            </ins>
+                                            <br>
+                                            {{$formula->detalle->sum('peso')}}<br>
+                                        </p>
                                     @endif
-                                    @endforeach
+                                @endforeach
+                                <br>
                             </div>
                         </div>
                     </div>
@@ -340,5 +360,27 @@
             </div>
         </div>
     </div>
+@endsection
+@section('css')
+    <style>
+        .espacio1 {
+            margin-left: 165px;
+        }
 
+        .espacio2 {
+            margin-left: 205px;
+        }
+
+        .espacio3 {
+            margin-left: 280px;
+        }
+
+        .espacio4 {
+            margin-left: 140px;
+        }
+
+        .derecha1 {
+            margin-right: 110px;
+        }
+    </style>
 @endsection
