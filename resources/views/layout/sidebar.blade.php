@@ -34,9 +34,6 @@
                         </div>
                     </div>
 
-
-                    <!--Shortcut buttons-->
-                    <!--================================-->
                     <div id="mainnav-shortcut" class="hidden">
                         <ul class="list-unstyled shortcut-wrap">
                             <li class="col-xs-3" data-content="My Profile" data-original-title="" title="">
@@ -83,6 +80,26 @@
                         @if (guard()=='admin')
                             @include('layout.sidebar.autoridad')
                         @endif
+                    </ul>
+                    <div class="mainnav-widget">
+
+                        <div id="demo-wg-server" class="hide-small mainnav-widget-content">
+                            <ul class="list-group">
+                                <li class="list-divider mar-no"></li>
+                                <li class="list-header pad-no mar-ver" style="margin-top: 10px !important">Programa innóvate Perú</li>
+                                <li class="mar-btm">
+                                    <p>Concurso de innovación y absorción tecnológica</p>
+                                </li>
+                                <li>
+                                    <img src="/images/logo_onnovate.png" alt="">
+                                </li>
+                                <li class="pad-ver"><a href="/res/ppt_publicidad_innovacion.pdf"
+                                                       class="btn btn-success">Más detalles</a></li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <ul id="mainnav-menu" class="list-group">
                         <li class="list-divider"></li>
                         <li class="list-header">Plataformas</li>
                         @include('layout.sidebar._sidebar_item', ['id' => 'plan_index1', 'url' => '/sva',

@@ -2,6 +2,7 @@
 
 namespace App\Models\Sga;
 
+use App\CursoProgramado;
 use Illuminate\Database\Eloquent\Model;
 
 class Silabo extends Model
@@ -15,30 +16,45 @@ class Silabo extends Model
     ];
 
     protected $hidden = [
-        'created_at','updated_at'
+        'created_at', 'updated_at'
     ];
 
     protected $fillable = [
         'CursoProgramado', 'investigacion', 'responsabilidad', 'consejeria', 'duracion_id', 'sumilla_id'
     ];
 
-    public function sumilla(){
+    public function sumilla()
+    {
         return $this->belongsTo(Sumilla::class);
     }
 
-    public function unidades(){
+    public function unidades()
+    {
         return $this->hasMany(Unidad::class);
     }
 
-    public function bibliografias(){
+    public function bibliografias()
+    {
         return $this->hasMany(Bibliografia::class);
     }
 
-    public function libros(){
-        return $this->hasMany(Bibliografia::class)->where('tipoReferencia','libro');
-    }
-    public function paginas(){
-        return $this->hasMany(Bibliografia::class)->where('tipoReferencia','paginaweb');
+    public function libros()
+    {
+        return $this->hasMany(Bibliografia::class)->where('tipoReferencia', 'libro');
     }
 
+    public function paginas()
+    {
+        return $this->hasMany(Bibliografia::class)->where('tipoReferencia', 'paginaweb');
+    }
+
+    public function curso_programado()
+    {
+        return $this->belongsTo(CursoProgramado::class, 'CursoProgramado', 'CursoProgramado');
+    }
+
+    public function duracion()
+    {
+        return $this->belongsTo(Duracion::class);
+    }
 }
