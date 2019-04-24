@@ -63,7 +63,8 @@
                 <div class="panel-body">
                     <div class="row table-responsive" v-if="alumnos.length > 0">
                         <div class="col-md-12">
-                            <table class="table table-condensed table-bordered" style="font-size: 11px">
+                            <table class="table table-condensed table-bordered" style="font-size: 11px"
+                                   v-if="clase.tema">
 
                                 <thead>
                                 <tr>
@@ -100,7 +101,11 @@
                                 </tr>
                                 </tbody>
                             </table>
-
+                            <div class="col-md-12" v-else>
+                                <div class="alert alert-danger media fade in">
+                                    <strong>Debe guardar el tema antes de llenar su asistencia</strong>
+                                </div>
+                            </div>
                         </div>
                     </div>
                     <div class="col-md-12" v-else>
@@ -145,12 +150,18 @@
                                 </thead>
                                 <tbody>
                                 <tr>
-                                    <td><button class="btn btn-xs btn-danger btn-rounded" disabled>A</button> Ausentes</td>
+                                    <td>
+                                        <button class="btn btn-xs btn-danger btn-rounded" disabled>A</button>
+                                        Ausentes
+                                    </td>
                                     <td><label class="label label-danger">@{{ inasistentes }}</label></td>
                                     <td> @{{ porcentaje(inasistentes,(asistentes+inasistentes))}}</td>
                                 </tr>
                                 <tr>
-                                    <td><button class="btn btn-xs btn-info btn-rounded" disabled>P</button> Presentes</td>
+                                    <td>
+                                        <button class="btn btn-xs btn-info btn-rounded" disabled>P</button>
+                                        Presentes
+                                    </td>
                                     <td><label class="label label-info"> @{{ asistentes }}</label></td>
                                     <td>@{{ porcentaje(asistentes,(asistentes+inasistentes))}}</td>
                                 </tr>
@@ -203,12 +214,18 @@
                                         </thead>
                                         <tbody>
                                         <tr>
-                                            <td><button class="btn btn-xs btn-danger btn-rounded" disabled>A</button> Ausentes</td>
+                                            <td>
+                                                <button class="btn btn-xs btn-danger btn-rounded" disabled>A</button>
+                                                Ausentes
+                                            </td>
                                             <td><label class="label label-danger">@{{ inasistentes }}</label></td>
                                             <td> @{{ porcentaje(inasistentes,(asistentes+inasistentes))}}</td>
                                         </tr>
                                         <tr>
-                                            <td><button class="btn btn-xs btn-info btn-rounded" disabled>P</button> Presentes</td>
+                                            <td>
+                                                <button class="btn btn-xs btn-info btn-rounded" disabled>P</button>
+                                                Presentes
+                                            </td>
                                             <td><label class="label label-info"> @{{ asistentes }}</label></td>
                                             <td>@{{ porcentaje(asistentes,(asistentes+inasistentes))}}</td>
                                         </tr>
@@ -473,8 +490,8 @@
                     });
                     $("#modal_1").modal('hide');
                 },
-                porcentaje: function(a,b){
-                    return (a/b*100).toFixed(2);
+                porcentaje: function (a, b) {
+                    return (a / b * 100).toFixed(2);
                 }
             },
 
@@ -489,10 +506,10 @@
                     return asistentes;
                 },
                 asistentes: function () {
-                    let asistente= _.countBy(this.alumnos, function (alumno) {
+                    let asistente = _.countBy(this.alumnos, function (alumno) {
                         return alumno.inasistencia_id == 0 || alumno.inasistencia_id == null;
                     }).true;
-                    return asistente?asistente:0;
+                    return asistente ? asistente : 0;
                 }
             }
         })

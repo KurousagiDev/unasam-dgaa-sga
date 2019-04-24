@@ -115,26 +115,29 @@
                     </div>
                 </div>
                 @if(user()->administrador())
-                <div class="panel-body" id="panel_observacion" data-target="#panel_observacion" style="height: 80px">
-                    <div class="row">
-                        <div class="col-md-9 col-xs-9">
-                            <div class="form-group">
-                                <label for="observacion" class="control-label">Observacion</label>
-                                <input type="text" class="form-control" id="observacion" name="observacion" v-model="clase.observacion"
-                                       style=" border-color: #25476a">
+                    <div class="panel-body" id="panel_observacion" data-target="#panel_observacion"
+                         style="height: 80px">
+                        <div class="row">
+                            <div class="col-md-9 col-xs-9">
+                                <div class="form-group">
+                                    <label for="observacion" class="control-label">Observacion</label>
+                                    <input type="text" class="form-control" id="observacion" name="observacion"
+                                           v-model="clase.observacion"
+                                           style=" border-color: #25476a">
+                                </div>
                             </div>
-                        </div>
-                        <div class="col-md-3 col-xs-3">
-                            <div class="form-group" v-if="clase.observacion">
-                                <label class="control-label">&nbsp;</label><br>
-                                <button class="btn btn-primary" @click="registrarObservacion" v-if="clase.observacion.length > 0">
-                                    Guardar Observacion
-                                </button>
+                            <div class="col-md-3 col-xs-3">
+                                <div class="form-group" v-if="clase.observacion">
+                                    <label class="control-label">&nbsp;</label><br>
+                                    <button class="btn btn-primary" @click="registrarObservacion"
+                                            v-if="clase.observacion.length > 0">
+                                        Guardar Observacion
+                                    </button>
+                                </div>
                             </div>
                         </div>
                     </div>
-                </div>
-                    @endif
+                @endif
             </div>
         </div>
         <div class="col-md-4">
@@ -365,7 +368,7 @@
                     el: "#app",
                     data: {
                         alumnos: [],
-                        clase: {tema: '', id: 0,observacion: ''},
+                        clase: {tema: '', id: 0, observacion: ''},
                         busqueda: '',
                         contra: '',
                         delegado: ''
