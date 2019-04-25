@@ -6,7 +6,7 @@ use App\Silabo;
 use App\Trabajador;
 use App\Traits\AsignaVariables;
 use App\Http\Requests\TrabajadorRequest as Request;
-use App\Http\Requests;
+use DB;
 use App\Http\Controllers\Controller;
 
 class SilaboController extends Controller
@@ -23,23 +23,24 @@ class SilaboController extends Controller
     public function index(Trabajador $trabajador, Request $request)
     {
         $semestre = $this->inicializarSemestre($request);
-        $cursos = $trabajador->cursoprogramado($semestre)->select('Escuela', 'Curricula', 'Curso', 'Seccion', 'CursoProgramado')->get();
+        $cargas = DB::connection('sqlsrv')->select('EXEC sga.trabajador_silabo_index ?,?', [
+            $semestre, $trabajador->Trabajador
+        ]);
+        $cargas = $this->convierteConsultaAObjeto($cargas);
 
-        $cursos->map(function ($curso) use ($semestre) {
-            $curso->silabo = Silabo::where([
-                'escuela_id' => $curso->Escuela,
-                'curricula' => $curso->Curricula,
-                'curso' => trim($curso->Curso),
-                'seccion' => $curso->Seccion,
+        $cargas->map(function ($carga) use ($semestre) {
+            $carga->silabo = Silabo::where([
+                'escuela_id' => $carga->curso->escuela->id,
+                'curricula' => $carga->curso->curricula,
+                'curso' => trim($carga->curso->codigo),
+                'seccion' => $carga->seccion,
                 'semestre' => $semestre
             ])->select('slug', 'id')->first();
-
-            return $curso;
+            $carga->tiene_silabo = !!$carga->silabo;
+            return $carga;
         });
 
-        $cursos->load('silaboCompetencia', 'datoscurso');
-
-        return compact('semestre', 'cursos');
+        return compact('semestre', 'cargas');
     }
 
     /**
