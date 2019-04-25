@@ -687,7 +687,7 @@
                         $("#app").niftyOverlay('hide');
                         this.cargando= false;
                         this.notify('success', 'Completado', '');
-
+                        window.location='/trabajador/{{$trabajador->Trabajador}}/silabo_competencias/create';
                     }).catch(function (response) {
                         this.notify('danger', response.data, '');
                         $("#app").niftyOverlay('hide');
