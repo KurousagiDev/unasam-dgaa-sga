@@ -82,7 +82,7 @@
         </div>
     </div>
 
-    <div class="col-lg-12" id="app">
+    <div class="col-lg-12" id="app" data-target="#app">
         <div class="panel">
             <!-- Bubble Numbers Form Wizard -->
             <div id="demo-step-wz">
@@ -248,10 +248,11 @@
                                             <table class="table table-responsive table-bordered">
                                                 <thead>
                                                 <tr>Unidad Didáctica @{{ numunidad +1}}:
-                                                    <input type="text" class="form-control" v-model="unidad.nombreUnidad"
+                                                    <input type="text" class="form-control"
+                                                           v-model="unidad.nombreUnidad"
                                                            placeholder="Nombre de Unidad" required>
                                                     <button class="btn btn-xs btn-danger btn-labeled fa fa-remove"
-                                                            v-on:click.prevent="silabo.unidades.$remove(unidad)">
+                                                            v-on:click.prevent="eliminarUnidad(unidad)">
                                                         Eliminar
                                                         Unidad
                                                     </button>
@@ -321,7 +322,7 @@
                                                     </td>
                                                     <td>
                                                         <button class="btn btn-xs btn-danger btn-labeled fa fa-remove"
-                                                                v-on:click.prevent="unidad.semanas.$remove(semana)">
+                                                                v-on:click.prevent="eliminarSemanas(unidad,semana)">
                                                             Eliminar Semana
                                                         </button>
                                                     </td>
@@ -570,13 +571,20 @@
                                 </button>
                             </div>
                         </div>
+                    </div>
                 </form>
+                <!--===================================================-->
+                <!-- End Bubble Numbers Form Wizard -->
             </div>
-            <!--===================================================-->
-            <!-- End Bubble Numbers Form Wizard -->
-
+            <div class="panel text-center">
+                <button type="button" @click="guardarSilabo" class="finish btn btn-success">
+                    Editar Silabo
+                </button>
+            </div>
         </div>
     </div>
+
+
 @endsection
 @section('js')
     <script src="/js/plugins/wizard_components.js"></script>
@@ -598,12 +606,14 @@
                     libros: [],
                     paginas: []
                 },
+                // unidades_eliminadas: [],
+                // semanas_eliminadas: [],
 
                 c: 0
             },
             ready: function () {
                 this.obtenerSilabo();
-                $("#panel_observacion").niftyOverlay();
+                $("#app").niftyOverlay();
             },
             methods: {
 
@@ -611,12 +621,13 @@
                     this.$http.get('/trabajador/{{$trabajador->Trabajador}}/silabo_competencias/{{$cursoprogramado->CursoProgramado}}/mandarSilabo')
                         .then(function (response) {
                             this.silabo = response.data.silabo;
-                            $("#panel_observacion").niftyOverlay('hide');
+                            $("#app").niftyOverlay('hide');
                             this.notify('success', 'Se cargaron los datos correctamente', '');
-
+                            //this.unidades_eliminadas=[];
+                            //this.semanas_eliminadas=[];
                         }).catch(function (response) {
                         this.notify('danger', 'No se cargó el silabo', '');
-                        $("#panel_observacion").niftyOverlay('hide');
+                        $("#app").niftyOverlay('hide');
                     });
                 },
 
@@ -640,7 +651,7 @@
                         procedimiento: '',
                         instrumento: '',
                         evidencia: '',
-                        peso: ''
+                        peso: '1'
                     });
                 },
                 agregarSemana: function (unidad) {
@@ -683,16 +694,19 @@
                 },
                 guardarSilabo: function () {
                     var ruta = $("#ruta_datos").val();
-                    $("#panel_observacion").niftyOverlay('show');
+                    $("#app").niftyOverlay('show');
                     this.$http.patch(ruta, {
-                        silabo: this.silabo
+                        silabo: this.silabo,
+                        //unidades_eliminadas: this.unidades_eliminadas,
+                        //semanas_eliminadas: this.semanas_eliminadas,
                     }).then(function (response) {
-                        $("#panel_observacion").niftyOverlay('hide');
+                        $("#app").niftyOverlay('hide');
                         this.notify('success', 'Silabo editado', '');
+                        this.obtenerSilabo();
 
                     }).catch(function (response) {
                         this.notify('danger', 'No se editó', '');
-                        $("#panel_observacion").niftyOverlay('hide');
+                        $("#app").niftyOverlay('hide');
                     });
                 },
                 obtenerNumero: function (numunidad, index) {
@@ -710,6 +724,14 @@
                         }
                     }
                     return c;
+                },
+                eliminarUnidad: function (unidad) {
+                    this.silabo.unidades.$remove(unidad);
+                    //this.unidades_eliminadas.push(unidad);
+                },
+                eliminarSemana: function (unidad, semana) {
+                    unidad.semanas.$remove(semana);
+                    //this.semanas_eliminadas.push(semana);
                 }
             }
         })

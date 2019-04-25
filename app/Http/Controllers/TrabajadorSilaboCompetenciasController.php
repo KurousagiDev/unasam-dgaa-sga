@@ -154,29 +154,29 @@ class TrabajadorSilaboCompetenciasController extends Controller
             'duracion_id' => $request->get('duracion')
         ]);
 
-            foreach ($unidades as $unidad) {
-                $uni = Unidad::create([
-                    'indicador' => $unidad['indicador'],
-                    'nombreUnidad' => $unidad['nombre'],
-                    'numeroUnidad' => $unidad['numero'],
-                    'peso' => $unidad['peso'],
-                    'silabo_id' => $silabo->id,
-                    'instrumento' => $unidad['instrumento'],
-                    'procedimiento' => $unidad['procedimiento'],
-                    'evidencia' => $unidad['evidencia'],
-                ]);
+        foreach ($unidades as $unidad) {
+            $uni = Unidad::create([
+                'indicador' => $unidad['indicador'],
+                'nombreUnidad' => $unidad['nombre'],
+                'numeroUnidad' => $unidad['numero'],
+                'peso' => $unidad['peso'],
+                'silabo_id' => $silabo->id,
+                'instrumento' => $unidad['instrumento'],
+                'procedimiento' => $unidad['procedimiento'],
+                'evidencia' => $unidad['evidencia'],
+            ]);
 
-                foreach ($unidad['semanas'] as $semana) {
-                    $uni->semanas()->create([
-                        'semana' => $semana['semana'],
-                        'saber' => $semana['saber'],
-                        'saberSer' => $semana['saberSer'],
-                        'saberHacer' => $semana['saberHacer'],
-                        'recurso' => $semana['recurso'],
-                        'actividad' => $semana['actividad']
-                    ]);
-                }
+            foreach ($unidad['semanas'] as $semana) {
+                $uni->semanas()->create([
+                    'semana' => $semana['semana'],
+                    'saber' => $semana['saber'],
+                    'saberSer' => $semana['saberSer'],
+                    'saberHacer' => $semana['saberHacer'],
+                    'recurso' => $semana['recurso'],
+                    'actividad' => $semana['actividad']
+                ]);
             }
+        }
 
         foreach ($unidades as $unidad) {
             Formula::create([
@@ -225,19 +225,19 @@ class TrabajadorSilaboCompetenciasController extends Controller
     {
         $cursoprogramado = CursoProgramado::findOrFail($cursoprogramado);
         $duracion = Duracion::where('semestre', $cursoprogramado->Semestre)->first();
-        $formulas=Formula::where('curso_programado_id', $cursoprogramado->CursoProgramado)->where('variable_id', 0)->get();
+        $formulas = Formula::where('curso_programado_id', $cursoprogramado->CursoProgramado)->where('variable_id', 0)->get();
         $formulas->map(function ($formula) {
-            $formula->detalle= Formula::where('variable_id', $formula->id)->where('tipo', 1)->get();
+            $formula->detalle = Formula::where('variable_id', $formula->id)->where('tipo', 1)->get();
             return $formula;
         });
 
         if ($request->has('pdf')) {
 
-            return PDF::loadView('app.trabajador.silabo_competencias.print', compact('trabajador', 'cursoprogramado', 'duracion','formulas'))
+            return PDF::loadView('app.trabajador.silabo_competencias.print', compact('trabajador', 'cursoprogramado', 'duracion', 'formulas'))
                 ->stream('Silabo.pdf');
         }
 
-        return view('app.trabajador.silabo_competencias.reporte', compact('trabajador', 'cursoprogramado', 'duracion','formulas'));
+        return view('app.trabajador.silabo_competencias.reporte', compact('trabajador', 'cursoprogramado', 'duracion', 'formulas'));
     }
 
     /**
@@ -284,7 +284,19 @@ class TrabajadorSilaboCompetenciasController extends Controller
         $unidades = $request->get('silabo')['unidades'];
         $libros = $request->get('silabo')['libros'];
         $paginas = $request->get('silabo')['paginas'];
+       // $unidades_eliminadas = $request->get('unidades_eliminadas');
+       // $semanas_eliminadas = $request->get('semanas_eliminadas');
 
+        /* foreach ($unidades_eliminadas as $eliminada){
+            $unidad=Unidad::findOrFail($eliminada['id']);
+            $unidad->semanas()->delete();
+            $unidad->delete();
+        }
+        foreach ($semanas_eliminadas as $eliminada){
+            $semana=UnidadSemana::findOrFail($eliminada->id);
+            $semana->delete();
+        }
+        */
         $sumilla = Sumilla::findOrFail($request->get('silabo')['sumilla_id']);
 
         $sumilla->update([
@@ -317,30 +329,57 @@ class TrabajadorSilaboCompetenciasController extends Controller
         ]);
 
         foreach ($unidades as $unidad) {
-            $uni = $silabo->unidades()->where('id', $unidad['id'])->firstOrFail();
+            if (isset($unidad['id'])) {
+                $uni = $silabo->unidades()->where('id', $unidad['id'])->firstOrFail();
 
-            $uni->update([
-                'indicador' => $unidad['indicador'],
-                'nombreUnidad' => $unidad['nombreUnidad'],
-                'numeroUnidad' => $unidad['numero'],
-                'peso' => $unidad['peso'],
-                'silabo_id' => $silabo->id,
-                'instrumento' => $unidad['instrumento'],
-                'procedimiento' => $unidad['procedimiento'],
-                'evidencia' => $unidad['evidencia'],
-            ]);
-            $uni->semanas()->delete();
-            foreach ($unidad['semanas'] as $semana) {
-                $uni->semanas()->create([
-                    'semana' => $semana['semana'],
-                    'saber' => $semana['saber'],
-                    'saberSer' => $semana['saberSer'],
-                    'saberHacer' => $semana['saberHacer'],
-                    'recurso' => $semana['recurso'],
-                    'actividad' => $semana['actividad']
+                $uni->update([
+                    'indicador' => $unidad['indicador'],
+                    'nombreUnidad' => $unidad['nombreUnidad'],
+                    'numeroUnidad' => $unidad['numero'],
+                    'peso' => $unidad['peso'],
+                    'silabo_id' => $silabo->id,
+                    'instrumento' => $unidad['instrumento'],
+                    'procedimiento' => $unidad['procedimiento'],
+                    'evidencia' => $unidad['evidencia'],
                 ]);
+                $uni->semanas()->delete();
+                foreach ($unidad['semanas'] as $semana) {
+                    $uni->semanas()->create([
+                        'semana' => $semana['semana'],
+                        'saber' => $semana['saber'],
+                        'saberSer' => $semana['saberSer'],
+                        'saberHacer' => $semana['saberHacer'],
+                        'recurso' => $semana['recurso'],
+                        'actividad' => $semana['actividad']
+                    ]);
+
+                }
+            } else {
+
+                $uni = Unidad::create([
+                    'indicador' => $unidad['indicador'],
+                    'nombreUnidad' => $unidad['nombreUnidad'],
+                    'numeroUnidad' => $unidad['numero'],
+                    'peso' => $unidad['peso'],
+                    'silabo_id' => $silabo->id,
+                    'instrumento' => $unidad['instrumento'],
+                    'procedimiento' => $unidad['procedimiento'],
+                    'evidencia' => $unidad['evidencia'],
+                ]);
+
+                foreach ($unidad['semanas'] as $semana) {
+                    $uni->semanas()->create([
+                        'semana' => $semana['semana'],
+                        'saber' => $semana['saber'],
+                        'saberSer' => $semana['saberSer'],
+                        'saberHacer' => $semana['saberHacer'],
+                        'recurso' => $semana['recurso'],
+                        'actividad' => $semana['actividad']
+                    ]);
+                }
             }
         }
+
         $silabo->libros()->delete();
         foreach ($libros as $libro) {
             $silabo->bibliografias()->create([
@@ -406,9 +445,9 @@ class TrabajadorSilaboCompetenciasController extends Controller
     public function mandarSilabo(Trabajador $trabajador, $cursoprogramado, Request $request)
     {
         $silabo = \App\Models\Sga\Silabo::where('CursoProgramado', $cursoprogramado)->first();
-        $silabo->consejeria=$silabo->consejeria;
-        $silabo->investigacion=$silabo->investigacion;
-        $silabo->responsabilidad=$silabo->responsabilidad;
+        $silabo->consejeria = $silabo->consejeria;
+        $silabo->investigacion = $silabo->investigacion;
+        $silabo->responsabilidad = $silabo->responsabilidad;
         $silabo->resumen = $silabo->sumilla->resumen;
         $silabo->sumilla_id = $silabo->sumilla->id;
         $silabo->tipoCompetencia = $silabo->sumilla->tipoCompetencia_id;
@@ -418,46 +457,46 @@ class TrabajadorSilaboCompetenciasController extends Controller
         $silabo->capacidades = collect([]);
 
         foreach ($silabo->sumilla->sumilla_capacidades as $capacidad) {
-            $capacidad->capacidad=$capacidad->capacidad;
+            $capacidad->capacidad = $capacidad->capacidad;
             $silabo->capacidades->push($capacidad);
         }
 
         $silabo->problemas = collect([]);
 
         foreach ($silabo->sumilla->sumilla_problemas as $problema) {
-            $problema->problema=$problema->problema;
+            $problema->problema = $problema->problema;
             $silabo->problemas->push($problema);
         }
 
         $silabo->load('unidades.semanas', 'libros', 'paginas');
 
-        $silabo->unidades->map(function ($unidad){
-          $unidad->indicador=$unidad->indicador;
-          $unidad->nombreUnidad=$unidad->nombreUnidad;
-          $unidad->instrumento=$unidad->instrumento;
-          $unidad->procedimiento=$unidad->procedimiento;
-          $unidad->evidencia=$unidad->evidencia;
-          $unidad->semanas->map(function ($semana){
-             $semana->saberSer=$semana->saberSer;
-             $semana->saber=$semana->saber;
-             $semana->saberHacer=$semana->saberHacer;
-             $semana->actividad=$semana->actividad;
-             $semana->recurso=$semana->recurso;
-             return $semana;
-          });
-          return $unidad;
+        $silabo->unidades->map(function ($unidad) {
+            $unidad->indicador = $unidad->indicador;
+            $unidad->nombreUnidad = $unidad->nombreUnidad;
+            $unidad->instrumento = $unidad->instrumento;
+            $unidad->procedimiento = $unidad->procedimiento;
+            $unidad->evidencia = $unidad->evidencia;
+            $unidad->semanas->map(function ($semana) {
+                $semana->saberSer = $semana->saberSer;
+                $semana->saber = $semana->saber;
+                $semana->saberHacer = $semana->saberHacer;
+                $semana->actividad = $semana->actividad;
+                $semana->recurso = $semana->recurso;
+                return $semana;
+            });
+            return $unidad;
         });
 
-        $silabo->libros->map(function($libro){
-           $libro->tipoReferencia=$libro->tipoReferencia;
-           $libro->referencia=$libro->referencia;
-           return $libro;
+        $silabo->libros->map(function ($libro) {
+            $libro->tipoReferencia = $libro->tipoReferencia;
+            $libro->referencia = $libro->referencia;
+            return $libro;
         });
 
-        $silabo->paginas->map(function($pagina){
-           $pagina->tipoReferencia=$pagina->tipoReferencia;
-           $pagina->referencia=$pagina->referencia;
-           return $pagina;
+        $silabo->paginas->map(function ($pagina) {
+            $pagina->tipoReferencia = $pagina->tipoReferencia;
+            $pagina->referencia = $pagina->referencia;
+            return $pagina;
         });
 
         /*$silabo->unidades->map(function ($unidad){

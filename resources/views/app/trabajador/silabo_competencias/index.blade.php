@@ -636,7 +636,7 @@
                         procedimiento: '',
                         instrumento: '',
                         evidencia:'',
-                        peso: ''
+                        peso: '1'
                     });
                 },
                 agregarSemana: function (unidad) {

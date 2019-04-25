@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Inasistencia;
 
 use App\Alumno;
 use App\Models\Asistencia\Clases;
+use App\Models\Asistencia\ValidacionAsistencias;
 use App\Trabajador;
 use App\Http\Requests\TrabajadorRequest as Request;
 use App\Traits\AsignaVariables;
@@ -149,12 +150,21 @@ class ClaseController extends Controller
             $alumno = Alumno::findOrFail($request->get('delegado'));
             $contrabd=strtolower($alumno->password);
             $password = strtolower(utf8_decode($request->get('contra')));
-            if ($password == trim($contrabd)) {
+            if (trim($password) == trim($contrabd)) {
                 $clase->update(['validado' => 1, 'estado' => 'COMPLETADO', 'validador_id' => user()->getId(), 'validador_type' => get_class(user()),
                     'fecha_ingreso'=>$date,'alumno'=>$request->get('delegado')]);
                 return response(['message' => 'Asistencia validada correctamente', 200]);
+            }else{
+                ValidacionAsistencias::create([
+                    'clase_id'=>$clase->id,
+                    'Alumno'=>$request->get('delegado'),
+                    'password_ingresado'=>$password,
+                    'password_actual'=>$contrabd,
+                    'fecha_registro'=>$date,
+                    'usuario'=>user()->getId()
+                ]);
+                return response(['message' => 'No se pudo validar'], 401);
             }
-            return response(['message' => 'No se pudo validar'], 401);
         }
 
     }
