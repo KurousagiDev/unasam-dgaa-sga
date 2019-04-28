@@ -1,0 +1,111 @@
+<?php
+
+namespace App\Http\Controllers\Api\Trabajador;
+
+use App\Silabo;
+use App\Trabajador;
+use App\Traits\AsignaVariables;
+use App\Http\Requests\TrabajadorRequest as Request;
+use DB;
+use App\Http\Controllers\Controller;
+
+class SilaboController extends Controller
+{
+    use AsignaVariables;
+
+    /**
+     * Display a listing of the resource.
+     *
+     * @param Trabajador $trabajador
+     * @param Request $request
+     * @return \Illuminate\Http\Response
+     */
+    public function index(Trabajador $trabajador, Request $request)
+    {
+        $semestre = $this->inicializarSemestre($request);
+        $cargas = DB::connection('sqlsrv')->select('EXEC sga.trabajador_silabo_index ?,?', [
+            $semestre, $trabajador->Trabajador
+        ]);
+        $cargas = $this->convierteConsultaAObjeto($cargas);
+
+        $cargas->map(function ($carga) use ($semestre) {
+            $carga->silabo = Silabo::where([
+                'escuela_id' => $carga->curso->escuela->id,
+                'curricula' => $carga->curso->curricula,
+                'curso' => trim($carga->curso->codigo),
+                'seccion' => $carga->seccion,
+                'semestre' => $semestre
+            ])->select('slug', 'id')->first();
+            $carga->tiene_silabo = !!$carga->silabo;
+            return $carga;
+        });
+
+        return compact('semestre', 'cargas');
+    }
+
+    /**
+     * Show the form for creating a new resource.
+     *
+     * @return \Illuminate\Http\Response
+     */
+    public function create()
+    {
+        //
+    }
+
+    /**
+     * Store a newly created resource in storage.
+     *
+     * @param  \Illuminate\Http\Request $request
+     * @return \Illuminate\Http\Response
+     */
+    public function store(Request $request)
+    {
+        //
+    }
+
+    /**
+     * Display the specified resource.
+     *
+     * @param  int $id
+     * @return \Illuminate\Http\Response
+     */
+    public function show($id)
+    {
+        //
+    }
+
+    /**
+     * Show the form for editing the specified resource.
+     *
+     * @param  int $id
+     * @return \Illuminate\Http\Response
+     */
+    public function edit($id)
+    {
+        //
+    }
+
+    /**
+     * Update the specified resource in storage.
+     *
+     * @param  \Illuminate\Http\Request $request
+     * @param  int $id
+     * @return \Illuminate\Http\Response
+     */
+    public function update(Request $request, $id)
+    {
+        //
+    }
+
+    /**
+     * Remove the specified resource from storage.
+     *
+     * @param  int $id
+     * @return \Illuminate\Http\Response
+     */
+    public function destroy($id)
+    {
+        //
+    }
+}

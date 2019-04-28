@@ -84,6 +84,14 @@ Route::group(['middleware' => ['auth:admin,alumno']], function () {
 
 });
 
+/**
+ * Docentes
+ */
+
+Route::group(['middleware' => ['auth:admin,docente']], function () {
+    Route::resource('trabajador.silabo', 'Api\Trabajador\SilaboController');
+});
+
 
 /**
  * Secretarios de facultad

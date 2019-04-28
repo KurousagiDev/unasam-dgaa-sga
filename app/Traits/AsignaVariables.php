@@ -27,6 +27,13 @@ trait AsignaVariables
         return [$escuelas, $semestres];
     }
 
+    private function listarSemestres($semestre_inicial = '2016-1')
+    {
+        $semestres = Semestre::where('Semestre', '>=', $semestre_inicial)->orderBy('Semestre', 'Desc')->get();
+
+        return $semestres;
+    }
+
     private function inicializarSede($request)
     {
         return $this->asignarVariable('sede', '01', $request);
