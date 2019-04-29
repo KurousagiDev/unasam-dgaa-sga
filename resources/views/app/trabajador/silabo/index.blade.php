@@ -128,7 +128,7 @@
                                     <div class="row">
                                         <div class="col-md-12">
                                             <h5 class="text-thin">Visualización</h5>
-                                            <a :href="'/trabajador/{{$trabajador->Trabajador}}/competencias/'+carga.curso_programado_id"
+                                            <a :href="'/trabajador/{{$trabajador->Trabajador}}/silabo_competencias/'+carga.curso_programado_id"
                                                class="btn btn-default btn-labeled">
                                                 <i class="btn-label pli-tablet"></i>
                                                 Ver sílabo
@@ -138,7 +138,7 @@
                                     <div class="row" v-if="carga.competencias.valido">
                                         <div class="col-md-12">
                                             <h5 class="text-thin">Socialización</h5>
-                                            <a href="'/trabajador/{{$trabajador->Trabajador}}/competencias/'+carga.curso_programado_id"
+                                            <a href="'/trabajador/{{$trabajador->Trabajador}}/silabo_competencias/'+carga.curso_programado_id"
                                                class="btn btn-default btn-labeled">
                                                 <i class="btn-label pli-people-on-cloud"></i>
                                                 Socializar sílabo
@@ -149,7 +149,7 @@
                                         <div class="col-md-12">
                                             <h5 class="text-thin">Control</h5>
                                             <div class="btn-group" v-if="!carga.competencias.valido">
-                                                <a href="'/trabajador/{{$trabajador->Trabajador}}/competencias/'+carga.curso_programado_id+'/mostrarSilabo'"
+                                                <a :href="'/trabajador/{{$trabajador->Trabajador}}/silabo_competencias/'+carga.curso_programado_id+'/mostrarSilabo'"
                                                    class="btn btn-default btn-labeled">
                                                     <i class="btn-label pli-pen-5"></i>
                                                     Modificar
@@ -263,7 +263,7 @@
                             </div>
                             <div class="row">
                                 <div class="col-md-12">
-                                    <a :href="'/trabajador/{{$trabajador->Trabajador}}/competencias/'+carga.curso_programado_id+'/edit'"
+                                    <a :href="'/trabajador/{{$trabajador->Trabajador}}/silabo_competencias/'+carga.curso_programado_id+'/edit'"
                                        class="btn btn-primary btn-block">Registrar sílabo</a>
                                 </div>
                             </div>
