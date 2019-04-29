@@ -26,7 +26,7 @@
                         </div>
                     </div>
                     <div class="media-body">
-                        <p class="mar-no">Subir sílabos por objetivos</p>
+                        <p class="mar-no">Registro de sílabos</p>
                         <small class="text-muted">Subir los silabos de mis cursos</small>
                     </div>
                 </a>
@@ -81,7 +81,7 @@
                     </div>
                 </div>
                 <div class="media-body">
-                    <p class="mar-no">Ingreso de sílabos por objetivos</p>
+                    <p class="mar-no">Registro de sílabos</p>
                     <small class="text-muted">Subir los silabos de mis cursos</small>
                 </div>
             </a>
