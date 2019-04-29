@@ -37,17 +37,17 @@
                                    @click="seleccionar(carga)">
                                     <div class="badge"
                                          :class="{'badge-default' : carga.seleccionado, 'badge-success': !carga.seleccionado}"
-                                         v-if="carga.tiene_silabo_competencias">
+                                         v-if="carga.tiene_competencias">
                                         <i class="fa fa-check"></i> Competencias
                                     </div>
                                     <div class="badge"
                                          :class="{'badge-default' : carga.seleccionado, 'badge-info': !carga.seleccionado}"
-                                         v-if="carga.tiene_silabo && !carga.tiene_silabo_competencias">
+                                         v-if="carga.tiene_silabo && !carga.tiene_competencias">
                                         <i class="fa fa-check"></i> Objetivos
                                     </div>
                                     <div class="badge"
                                          :class="{'badge-default' : carga.seleccionado, 'badge-danger': !carga.seleccionado}"
-                                         v-if="!carga.tiene_silabo && !carga.tiene_silabo_competencias">
+                                         v-if="!carga.tiene_silabo && !carga.tiene_competencias">
                                         <i class="fa fa-remove"></i> No registrado
                                     </div>
                                     <h5 class="text-normal mar-no" :class="{'text-light' : carga.seleccionado}">
@@ -76,7 +76,7 @@
                             <div class="label label-info">Sección @{{ carga.seccion }}</div>
                         </div>
                     </div>
-                    <div class="row" v-if="carga.tiene_silabo_competencias">
+                    <div class="row" v-if="carga.tiene_competencias">
                         <div class="col-md-12 col-sm-12">
                             <div class="row">
                                 <div class="col-md-12">
@@ -98,21 +98,21 @@
                                     <div class="row">
                                         <div class="col-md-12">
                                             <h5 class="text-thin">Estado de la revisión</h5>
-                                            <div class="label label-success" v-if="carga.silabo_competencias.revisado">
+                                            <div class="label label-success" v-if="carga.competencias.revisado">
                                                 Revisado
                                             </div>
                                             <div class="label label-danger" v-else>No revisado</div>
                                         </div>
                                     </div>
-                                    <div class="row" v-if="carga.silabo_competencias.revisado">
+                                    <div class="row" v-if="carga.competencias.revisado">
                                         <div class="col-md-12">
                                             <h5 class="text-thin">Estado de la validación</h5>
                                             <div class="label label-success"
-                                                 v-if="carga.silabo_competencias.valido">
+                                                 v-if="carga.competencias.valido">
                                                 Sílabo válido
                                             </div>
                                             <div class="label label-danger"
-                                                 v-if="!carga.silabo_competencias.valido">
+                                                 v-if="!carga.competencias.valido">
                                                 Sílabo observado
                                             </div>
                                         </div>
@@ -128,17 +128,17 @@
                                     <div class="row">
                                         <div class="col-md-12">
                                             <h5 class="text-thin">Visualización</h5>
-                                            <a :href="'/trabajador/{{$trabajador->Trabajador}}/silabo_competencias/'+carga.curso_programado_id"
+                                            <a :href="'/trabajador/{{$trabajador->Trabajador}}/competencias/'+carga.curso_programado_id"
                                                class="btn btn-default btn-labeled">
                                                 <i class="btn-label pli-tablet"></i>
                                                 Ver sílabo
                                             </a>
                                         </div>
                                     </div>
-                                    <div class="row" v-if="carga.silabo_competencias.valido">
+                                    <div class="row" v-if="carga.competencias.valido">
                                         <div class="col-md-12">
                                             <h5 class="text-thin">Socialización</h5>
-                                            <a href="'/trabajador/{{$trabajador->Trabajador}}/silabo_competencias/'+carga.curso_programado_id"
+                                            <a href="'/trabajador/{{$trabajador->Trabajador}}/competencias/'+carga.curso_programado_id"
                                                class="btn btn-default btn-labeled">
                                                 <i class="btn-label pli-people-on-cloud"></i>
                                                 Socializar sílabo
@@ -148,8 +148,8 @@
                                     <div class="row">
                                         <div class="col-md-12">
                                             <h5 class="text-thin">Control</h5>
-                                            <div class="btn-group" v-if="!carga.silabo_competencias.valido">
-                                                <a href="'/trabajador/{{$trabajador->Trabajador}}/silabo_competencias/'+carga.curso_programado_id+'/mostrarSilabo'"
+                                            <div class="btn-group" v-if="!carga.competencias.valido">
+                                                <a href="'/trabajador/{{$trabajador->Trabajador}}/competencias/'+carga.curso_programado_id+'/mostrarSilabo'"
                                                    class="btn btn-default btn-labeled">
                                                     <i class="btn-label pli-pen-5"></i>
                                                     Modificar
@@ -160,7 +160,7 @@
                                                     Eliminar
                                                 </button>
                                             </div>
-                                            <div class="alert alert-info" v-if="carga.silabo_competencias.valido">
+                                            <div class="alert alert-info" v-if="carga.competencias.valido">
                                                 No puede modificar un sílabo validado
                                             </div>
                                         </div>
@@ -169,7 +169,7 @@
                             </div>
                         </div>
                     </div>
-                    <div class="row" v-if="carga.tiene_silabo && !carga.tiene_silabo_competencias">
+                    <div class="row" v-if="carga.tiene_silabo && !carga.tiene_competencias">
                         <div class="col-md-12">
                             <div class="row">
                                 <div class="col-md-12">
@@ -218,7 +218,7 @@
                             </div>
                         </div>
                     </div>
-                    <div class="row" v-if="!carga.tiene_silabo && !carga.tiene_silabo_competencias">
+                    <div class="row" v-if="!carga.tiene_silabo && !carga.tiene_competencias">
                         <div class="col-md-6 col-sm-6">
                             <div class="row">
                                 <div class="col-md-12">
@@ -263,7 +263,7 @@
                             </div>
                             <div class="row">
                                 <div class="col-md-12">
-                                    <a :href="'/trabajador/{{$trabajador->Trabajador}}/silabo_competencias/'+carga.curso_programado_id+'/edit'"
+                                    <a :href="'/trabajador/{{$trabajador->Trabajador}}/competencias/'+carga.curso_programado_id+'/edit'"
                                        class="btn btn-primary btn-block">Registrar sílabo</a>
                                 </div>
                             </div>
@@ -318,7 +318,7 @@
                     }
                     carga.seleccionado = true;
                     this.carga = carga;
-                    if (!this.carga.tiene_silabo_competencias) {
+                    if (!this.carga.tiene_competencias) {
                         Vue.nextTick(function () {
                             var myDropzone = new Dropzone("#silabo_dropzone");
                             myDropzone.on("success", function (file) {
@@ -344,7 +344,7 @@
                             confirmButtonText: 'Sí, eliminar',
                             showLoaderOnConfirm: true
                         }, function () {
-                            self.$http.delete('/trabajador/{{$trabajador->Trabajador}}/silabo_competencias/' + cursoprogramado, {}).then(function (response) {
+                            self.$http.delete('/trabajador/{{$trabajador->Trabajador}}/competencias/' + cursoprogramado, {}).then(function (response) {
                                 swal('Correcto', 'Silabo eliminado', 'success');
                                 location.reload();
                             }).catch(function (response) {
