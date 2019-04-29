@@ -6,7 +6,7 @@
         @if(guard() == 'admin')
             {{--Silabos--}}
             @unless(user()->esConsultas())
-                <a target="_blank" href="{{route('trabajador.silabo_competencias.create', $trabajador->Trabajador)}}"
+                <!--a target="_blank" href="{{route('trabajador.silabo_competencias.create', $trabajador->Trabajador)}}"
                    class="list-group-item">
                     <div class="media-left pos-rel">
                         <div class="icon-wrap icon-wrap-sm icon-circle bg-purple">
@@ -17,8 +17,8 @@
                         <p class="mar-no">Registro de Silabo por competencias</p>
                         <small class="text-muted">Registrar silabo digital</small>
                     </div>
-                </a>
-                <a target="_blank" href="{{route('trabajador.silabo.create', $trabajador->Trabajador)}}"
+                </a-->
+                <a target="_blank" href="{{route('trabajador.silabo.index', $trabajador->Trabajador)}}"
                    class="list-group-item">
                     <div class="media-left pos-rel">
                         <div class="icon-wrap icon-wrap-sm icon-circle bg-purple">
@@ -61,7 +61,7 @@
         @else{{--Silabos--}}
         @unless(user()->esConsultas())
 
-            <a target="_blank" href="{{route('trabajador.silabo_competencias.create', $trabajador->Trabajador)}}"
+            <!--a target="_blank" href="{{route('trabajador.silabo_competencias.create', $trabajador->Trabajador)}}"
                class="list-group-item">
                 <div class="media-left pos-rel">
                     <div class="icon-wrap icon-wrap-sm icon-circle bg-purple">
@@ -72,8 +72,8 @@
                     <p class="mar-no">Registro de Silabo por competencias</p>
                     <small class="text-muted">Registrar silabo digital</small>
                 </div>
-            </a>
-            <a target="_blank" href="{{route('silabo.create')}}"
+            </a-->
+            <a target="_blank" href="{{route('trabajador.silabo.index', $trabajador->Trabajador)}}"
                class="list-group-item">
                 <div class="media-left pos-rel">
                     <div class="icon-wrap icon-wrap-sm icon-circle bg-purple">

@@ -14,7 +14,7 @@
                         </div>
                         <div class="col-md-6">
                             <h4 class="text-thin">Directiva {{$semestre}}</h4>
-                            <a href="/res/cronogramas/{{$semestre}}.pdf"
+                            <a href="/res/cronogramas/directiva_{{$semestre}}.pdf"
                                target="_blank"
                                class="btn btn-bordered-primary btn-hover-primary bord-no btn-labeled">
                                 VER DIRECTIVA</a>

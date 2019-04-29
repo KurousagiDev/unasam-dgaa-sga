@@ -23,7 +23,7 @@ class SilaboController extends Controller
     public function index(Trabajador $trabajador, Request $request)
     {
         $semestre = $this->inicializarSemestre($request);
-        $cargas = DB::connection('sqlsrv')->select('EXEC sga.trabajador_silabo_index ?,?', [
+        $cargas = DB::connection('sqlsrv')->select('EXEC sga.kw_trabajador_silabo_index ?,?', [
             $semestre, $trabajador->Trabajador
         ]);
         $cargas = $this->convierteConsultaAObjeto($cargas);
