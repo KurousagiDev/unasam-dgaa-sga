@@ -29,7 +29,7 @@
 
 
     <li id="ficha_index">
-        <a href="{{route('silabo.create')}}">
+        <a href="{{route('trabajador.silabo.create', user()->getId())}}">
             <i class="fa fa-book"></i>
             <span class="menu-title">
               Subir sílabos
