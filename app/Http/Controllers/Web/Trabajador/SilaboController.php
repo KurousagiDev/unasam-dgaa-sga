@@ -2,12 +2,15 @@
 
 namespace App\Http\Controllers\Web\Trabajador;
 
+use App\CursoProgramado;
 use App\Trabajador;
 use App\Traits\AsignaVariables;
 use App\Http\Requests\TrabajadorRequest as Request;
 
 use App\Http\Requests;
 use App\Http\Controllers\Controller;
+use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Facades\File;
 
 class SilaboController extends Controller
 {
@@ -47,7 +50,37 @@ class SilaboController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        $this->validate($request, [
+            'file' => 'required|mimes:pdf',
+            'curso_programado' => 'required'
+        ]);
+
+        $curso_programado = CursoProgramado::findOrFail($request->get('curso_programado'));
+
+        $nombre = str_slug($curso_programado->datoscurso->NombreCompleto);
+        if ($curso_programado->silabo) {
+            $curso_programado->silabo()->delete();
+        }
+        $silabo = [
+            'semestre' => $curso_programado->Semestre,
+            'curso' => $curso_programado->Curso,
+            'seccion' => $curso_programado->Seccion,
+            'curricula' => $curso_programado->Curricula,
+            'escuela_id' => $curso_programado->Escuela,
+            'docente' => $curso_programado->TrabajadorTeoria,
+            'slug' => $nombre
+        ];
+
+
+        $slug = str_slug(implode('-', $silabo));
+
+        $silabo['slug'] = $slug;
+        $silabo['nombre'] = $slug;
+
+        $curso_programado->silabo()->create($silabo);
+        Storage::disk('silabos')->put($slug . '.pdf', File::get($request->file('file')));
+
+        return response('Completado', 200);
     }
 
     /**

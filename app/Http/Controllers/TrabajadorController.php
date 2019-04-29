@@ -6,6 +6,7 @@ use App\CursoProgramado;
 use App\Models\Sga\Inscripcion;
 use App\Semestre;
 use App\Trabajador;
+use App\Traits\AsignaVariables;
 use DB;
 use App\Http\Requests\TrabajadorRequest as Request;
 
@@ -13,6 +14,8 @@ use App\Http\Requests;
 
 class TrabajadorController extends Controller
 {
+    use AsignaVariables;
+
     /**
      * Display a listing of the resource.
      *
@@ -25,6 +28,7 @@ class TrabajadorController extends Controller
         $this->validate($request, [
             'q' => 'min:4'
         ]);
+        $semestre = $this->inicializarSemestre($request);
 
         $criterio = $request->has('q') ? utf8_decode($request->get('q')) : '';
         $incluir_todos = $request->has('a') ? $request->get('a') : false;
@@ -32,17 +36,17 @@ class TrabajadorController extends Controller
 
         if ($request->has('q')) {
             DB::enableQueryLog();
-            $resultados = Trabajador::select('Dni', 'NombreCompleto', 'Trabajador', 'DepartamentoAcademico')
-                ->where('Dni', 'LIKE', '%' . $criterio . '%')
-                ->orWhere('NombreCompleto', 'LIKE', '%' . $criterio . '%')
-                ->orWhere('Trabajador', 'LIKE', '%' . $criterio . '%')
-                ->get()
-                ->whereInLoose('DepartamentoAcademico', user()->departamentos()->pluck('id')->toArray());
+            $resultados = Trabajador::distinct()->select('Trabajador.Dni', 'Trabajador.NombreCompleto', 'Trabajador.Trabajador', 'Trabajador.DepartamentoAcademico')
+                ->where('Trabajador.Dni', 'LIKE', '%' . $criterio . '%')
+                ->orWhere('Trabajador.NombreCompleto', 'LIKE', '%' . $criterio . '%')
+                ->orWhere('Trabajador.Trabajador', 'LIKE', '%' . $criterio . '%')
+                ->whereIn('Trabajador.DepartamentoAcademico', user()->departamentos()->pluck('id')->toArray());
+            //  ->get();
 
             if ($incluir_todos) {
-                $cursos_programados = CursoProgramado::where('Semestre', config('settings')->semestre)->pluck('TrabajadorTeoria');
-                $resultados = $resultados->whereInLoose('Trabajador', $cursos_programados->toArray());
+                $resultados->conCarga($semestre);
             }
+            $resultados = $resultados->get();
 
             $time = array_get(DB::getQueryLog(), '0.time');
             DB::disableQueryLog();

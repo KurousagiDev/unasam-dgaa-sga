@@ -66,9 +66,6 @@
         </div>
         <div class="col-md-7">
             <div class="panel">
-                <div class="panel-heading">
-                    <h3 class="panel-title">Sílabo</h3>
-                </div>
                 <div class="panel-body" v-if="carga.id != 0">
                     <div class="row">
                         <div class="col-md-9 col-sm-9">
@@ -77,6 +74,148 @@
                         </div>
                         <div class="col-md-3 col-sm-3">
                             <div class="label label-info">Sección @{{ carga.seccion }}</div>
+                        </div>
+                    </div>
+                    <div class="row" v-if="carga.tiene_silabo_competencias">
+                        <div class="col-md-12 col-sm-12">
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <h5>Sílabo por competencias</h5>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <p>Se ha registrado un sílabo por competencias.</p>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="row">
+                                        <div class="col-md-12">
+                                            <h5>Estados</h5>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-md-12">
+                                            <h5 class="text-thin">Estado de la revisión</h5>
+                                            <div class="label label-success" v-if="carga.silabo_competencias.revisado">
+                                                Revisado
+                                            </div>
+                                            <div class="label label-danger" v-else>No revisado</div>
+                                        </div>
+                                    </div>
+                                    <div class="row" v-if="carga.silabo_competencias.revisado">
+                                        <div class="col-md-12">
+                                            <h5 class="text-thin">Estado de la validación</h5>
+                                            <div class="label label-success"
+                                                 v-if="carga.silabo_competencias.valido">
+                                                Sílabo válido
+                                            </div>
+                                            <div class="label label-danger"
+                                                 v-if="!carga.silabo_competencias.valido">
+                                                Sílabo observado
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="row">
+                                        <div class="col-md-12">
+                                            <h5>Acciones</h5>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-md-12">
+                                            <h5 class="text-thin">Visualización</h5>
+                                            <a :href="'/trabajador/{{$trabajador->Trabajador}}/silabo_competencias/'+carga.curso_programado_id"
+                                               class="btn btn-default btn-labeled">
+                                                <i class="btn-label pli-tablet"></i>
+                                                Ver sílabo
+                                            </a>
+                                        </div>
+                                    </div>
+                                    <div class="row" v-if="carga.silabo_competencias.valido">
+                                        <div class="col-md-12">
+                                            <h5 class="text-thin">Socialización</h5>
+                                            <a href="'/trabajador/{{$trabajador->Trabajador}}/silabo_competencias/'+carga.curso_programado_id"
+                                               class="btn btn-default btn-labeled">
+                                                <i class="btn-label pli-people-on-cloud"></i>
+                                                Socializar sílabo
+                                            </a>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-md-12">
+                                            <h5 class="text-thin">Control</h5>
+                                            <div class="btn-group" v-if="!carga.silabo_competencias.valido">
+                                                <a href="'/trabajador/{{$trabajador->Trabajador}}/silabo_competencias/'+carga.curso_programado_id+'/mostrarSilabo'"
+                                                   class="btn btn-default btn-labeled">
+                                                    <i class="btn-label pli-pen-5"></i>
+                                                    Modificar
+                                                </a>
+                                                <button type="button" @click="eliminarSilabo(carga.curso_programado_id)"
+                                                        class="btn btn-default btn-bordered-danger btn-hover-danger btn-labeled">
+                                                    <i class="btn-label pli-trash"></i>
+                                                    Eliminar
+                                                </button>
+                                            </div>
+                                            <div class="alert alert-info" v-if="carga.silabo_competencias.valido">
+                                                No puede modificar un sílabo validado
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row" v-if="carga.tiene_silabo && !carga.tiene_silabo_competencias">
+                        <div class="col-md-12">
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <h5>Sílabo por objetivos</h5>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <object id="silabo-container"
+                                            :data="'/res/silabos/' + carga.silabo.slug + '.pdf?v={{random_int(1,1000)}}'"
+                                            type="application/pdf"
+                                            width="100%"
+                                            height="600px">
+                                    </object>
+                                </div>
+                            </div>
+                            <hr>
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <h5 class="text-thin">Reemplazar sílabo subido: </h5>
+                                    <form action="{{route('trabajador.silabo.store', [$trabajador->Trabajador])}}"
+                                          id="silabo_dropzone" method="POST" enctype="multipart/form-data"
+                                          class="dropzone dz-clickable">
+                                        {{csrf_field()}}
+                                        <input type="hidden" :value="carga.curso_programado_id" name="curso_programado">
+                                        <div class="dz-default dz-message">
+                                            <div class="dz-icon">
+                                                <i class="ti-cloud-up icon-5x"></i>
+                                            </div>
+                                            <div>
+                                                <span class="dz-text">Arrastra los archivos para subir</span>
+
+                                                <p class="text-sm text-muted">o haz click para seleccionarlos
+                                                    manualmente</p>
+                                            </div>
+                                        </div>
+                                    </form>
+                                    <div class="row">
+                                        <div class="col-md-12">
+                                            <small>Puede reemplazar el sílabo subido volviendo a subir un nuevo archivo.
+                                                <br>Peso máximo 1.5 Mb. Formatos permitidos: .pdf
+                                            </small>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
                         </div>
                     </div>
                     <div class="row" v-if="!carga.tiene_silabo && !carga.tiene_silabo_competencias">
@@ -93,6 +232,7 @@
                                           id="silabo_dropzone" method="POST" enctype="multipart/form-data"
                                           class="dropzone dz-clickable">
                                         {{csrf_field()}}
+                                        <input type="hidden" :value="carga.curso_programado_id" name="curso_programado">
                                         <div class="dz-default dz-message">
                                             <div class="dz-icon">
                                                 <i class="ti-cloud-up icon-5x"></i>
@@ -124,7 +264,7 @@
                             <div class="row">
                                 <div class="col-md-12">
                                     <a :href="'/trabajador/{{$trabajador->Trabajador}}/silabo_competencias/'+carga.curso_programado_id+'/edit'"
-                                    class="btn btn-primary btn-block">Registrar sílabo</a>
+                                       class="btn btn-primary btn-block">Registrar sílabo</a>
                                 </div>
                             </div>
                         </div>
@@ -159,6 +299,7 @@
                 }
             },
             ready: function () {
+                Dropzone.autoDiscover = false;
                 this.semestre = $("#semestre").val();
             },
             methods: {
@@ -177,9 +318,40 @@
                     }
                     carga.seleccionado = true;
                     this.carga = carga;
-                    Vue.nextTick(function () {
-                        $("#silabo_dropzone").dropzone();
-                    })
+                    if (!this.carga.tiene_silabo_competencias) {
+                        Vue.nextTick(function () {
+                            var myDropzone = new Dropzone("#silabo_dropzone");
+                            myDropzone.on("success", function (file) {
+                                swal('Agregado', 'Silabo registrado', 'success');
+                                location.reload()
+                            });
+                            myDropzone.on("error", function (file) {
+                                myDropzone.removeAllFiles();
+                                swal('Error', 'No se pudo subir, asegurese que sea un archivo pdf y el peso sea menor a 1.5Mb', 'error');
+                            });
+                        })
+                    }
+                },
+                eliminarSilabo: function (cursoprogramado) {
+                    var self = this;
+                    swal({
+                            title: "Eliminar silabo",
+                            text: "¿Está seguro de que desea eliminar este silabo? Una vez que elimine el silabo, no podrá recuperar los datos eliminados.",
+                            type: "warning",
+                            showCancelButton: true,
+                            closeOnConfirm: false,
+                            cancelButtonText: 'Cancelar',
+                            confirmButtonText: 'Sí, eliminar',
+                            showLoaderOnConfirm: true
+                        }, function () {
+                            self.$http.delete('/trabajador/{{$trabajador->Trabajador}}/silabo_competencias/' + cursoprogramado, {}).then(function (response) {
+                                swal('Correcto', 'Silabo eliminado', 'success');
+                                location.reload();
+                            }).catch(function (response) {
+                                swal('Error', response.data.message, 'error');
+                            });
+                        }
+                    );
                 }
             },
             watch: {

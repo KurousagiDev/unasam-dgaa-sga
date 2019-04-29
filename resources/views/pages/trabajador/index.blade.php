@@ -3,33 +3,34 @@
 
 {{--Cabecera--}}
 @section('title')
-    <h1 class="page-header">Búsqueda de docentes</h1>
+    <h1 class="page-header">Búsqueda</h1>
 @endsection
 @section('breadcrumb')
-    <div class="row pad-ver mar-btm bg-trans-dark">
+    <li class="active">Docentes</li>
+@endsection
+{{--Content--}}
+@section('content')
+    @include('errors.common')
+    <div class="row pad-btm">
         <form action="{{route('trabajador.index')}}" method="get">
             <div class='input-group mar-btm col-xs-12 col-sm-10 col-sm-offset-1 pad-hor'>
                 <span class="input-group-addon">
-					<label class="form-checkbox form-icon active">Solo docentes con carga
+					<label class="form-checkbox form-icon active">Docentes con carga
                         <input type="checkbox" name="a" class="form-control" checked value="true">
                     </label>
 				</span>
                 <input type="text" name="q" class="form-control input-lg" placeholder="Buscar..." minlength="4"
                        value="{{$criterio}}">
-            <span class="input-group-btn">
-			<button type="submit" class="btn btn-primary btn-lg btn-labeled fa fa-search" type="button">Buscar</button>
-
+                <span class="input-group-btn">
+			<button type="submit" class="btn btn-default btn-lg btn-labeled" type="button">
+                <i class="btn-label pli-search-on-cloud"></i> Buscar
+            </button>
 			</span>
 
             </div>
 
         </form>
     </div>
-@endsection
-
-{{--Content--}}
-@section('content')
-    @include('errors.common')
     @if ($resultados->count()>0)
         <div class="row">
             <div class="pad-btm mar-btm text-center">
@@ -42,38 +43,36 @@
         </div>
         <div class="row">
             <div class="col-md-12">
-                <div class="panel panel-bordered-primary">
-                    <div class="panel-heading">
-                        <h3 class="panel-title">Docentes
-                        </h3>
-                    </div>
+                <div class="panel">
                     <div class="panel-body">
-                        <table id="busqueda" class="table table-bordered dataTable table-hover table-condensed"
+                        <table id="busqueda" class="table table-striped dataTable table-vcenter"
                                width="100%">
                             <thead>
                             <tr>
                                 <td>Dni</td>
+                                <td>Código</td>
                                 <td>Docente</td>
                                 <td>Departamento Académico</td>
-                                <td>Control</td>
+                                <td></td>
                             </tr>
                             </thead>
                             <tbody>
                             @foreach($resultados as $resultado)
                                 <tr>
                                     <td>{{$resultado->Dni}}</td>
+                                    <td>{{$resultado->Trabajador}}</td>
                                     <td>{{utf8_encode($resultado->NombreCompleto)}}</td>
                                     <td>{{$resultado->departamento?$resultado->departamento->nombre:'-No asignado-'}}</td>
-                                    <td class="text-center">
-                                        <div class="btn-group">
+                                    <td class="text-center min-width">
+                                        <div class="btn-groups">
                                             <a href="{{route('trabajador.show', $resultado)}}"
-                                               class="btn btn-xs btn-success">Seleccionar</a>
+                                               data-original-title="Ver docente"
+                                               class="btn btn-icon pli-file-text-image icon-lg add-tooltip"></a>
                                             <a href="{{route('trabajador.edit', $resultado)}}"
                                                data-original-title="Modificar"
-                                               class="btn btn-xs btn-info btn-icon add-tooltip fa fa-edit">
+                                               class="btn btn-icon pli-pen-5 icon-lg add-tooltip">
                                             </a>
                                         </div>
-
                                     </td>
                                 </tr>
                             @endforeach
