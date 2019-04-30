@@ -413,15 +413,12 @@
         MathJax.Hub.Config({
             tex2jax: {inlineMath: [["$","$"],["\\(","\\)"]]}
         });
-
-
-
     </script>
     <script src="{{public_path()}}/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
 @endsection
 @section('css')
     <style>
-        p {
+        p, li {
             text-align: justify !important;
         }
 
@@ -429,7 +426,7 @@
             font-size: 35px !important;
         }
 
-        .row {
+        .row, thead {
             page-break-inside: avoid !important;
         }
     </style>
