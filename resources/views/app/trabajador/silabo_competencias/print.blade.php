@@ -8,7 +8,7 @@
                      width="250px" height="65px" alt="Unasam">
             </div>
             <div class="col-xs-6 text-right" style="padding-top-top: 10px">
-                <h5 style="font-weight: 100 !important;">
+                <h5 style="font-weight: 300 !important;">
                     DEPARTAMENTO ACADÉMICO <br>
                     {{$cursoprogramado->datoscurso->departamento->nombre}}
                 </h5>
