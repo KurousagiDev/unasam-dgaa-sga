@@ -30,7 +30,7 @@ class SilaboController extends Controller
         ]);
         $cargas = $this->convierteConsultaAObjeto($cargas);
 
-        $cargas->map(function ($carga) use ($semestre) {
+        $cargas->map(function ($carga) use ($semestre, $trabajador) {
             $carga->silabo = Silabo::where([
                 'escuela_id' => $carga->curso->escuela->id,
                 'curricula' => $carga->curso->curricula,
@@ -39,7 +39,8 @@ class SilaboController extends Controller
                 'semestre' => $semestre
             ])->select('slug', 'id')->first();
             $carga->tiene_silabo = !!$carga->silabo;
-            $carga->notificaciones = $carga->trabajadorteoria->notificaciones_incumplimiento()->select('id', 'mensaje')->where('semestre', $semestre)->where('motivo_notificacion', 'silabo_competencias')->get();
+            $carga->notificaciones = NotificacionIncumplimiento::select('id', 'mensaje')->where('trabajador', $trabajador->Trabajador)
+                ->where('semestre', $semestre)->where('motivo_notificacion', 'silabo_competencias')->get();
             $carga->notificaciones->map(function ($notificacion) {
                 $notificacion->mensaje = utf8_encode($notificacion->mensaje);
                 return $notificacion;
