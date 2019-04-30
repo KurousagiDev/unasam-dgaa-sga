@@ -119,23 +119,19 @@ class TestController extends Controller
     }
 
 
-    public function test2()
+    public function test2(Request $request)
     {
-        $resoluciones = Resolucion::where('alumnos', '!=', null)->where('motivo', 'reserva')->get();
+        $str = $request->get('str');
+        $str = substr($str, 0, strpos($str, '@'));
 
-        foreach ($resoluciones as $resolucion) {
-            $alumnos = json_decode($resolucion->alumnos);
-            foreach ($alumnos as $alumno) {
-                DB::connection('sqlsrv')->table('sga.resoluciones')->insert([
-                    'numero_resolucion' => $resolucion->numero_resolucion,
-                    'fecha_resolucion' => $resolucion->fecha_resolucion,
-                    'alumno_id' => $alumno,
-                    'motivo' => $resolucion->motivo,
-                    'created_at' => $resolucion->created_at,
-                    'semestre' => $resolucion->semestre,
-                    'descripcion' => $resolucion->descripcion
-                ]);
-            }
-        }
+
+        return substr($this->clean($str),0,11);
+    }
+
+    private function clean($string)
+    {
+        $string = str_replace(' ', '-', $string); // Replaces all spaces with hyphens.
+
+        return preg_replace('/[^A-Za-z0-9\-]/', '', $string); // Removes special chars.
     }
 }

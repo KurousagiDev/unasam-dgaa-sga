@@ -2,12 +2,14 @@
 
 namespace App\Http\Controllers\Api\Trabajador;
 
+use App\Models\Sga\Departamento\NotificacionIncumplimiento;
 use App\Silabo;
 use App\Trabajador;
 use App\Traits\AsignaVariables;
 use App\Http\Requests\TrabajadorRequest as Request;
 use DB;
 use App\Http\Controllers\Controller;
+use function foo\func;
 
 class SilaboController extends Controller
 {
@@ -37,6 +39,11 @@ class SilaboController extends Controller
                 'semestre' => $semestre
             ])->select('slug', 'id')->first();
             $carga->tiene_silabo = !!$carga->silabo;
+            $carga->notificaciones = NotificacionIncumplimiento::select('id', 'mensaje')->where('semestre', $semestre)->where('motivo_notificacion', 'silabo_competencias')->get();
+            $carga->notificaciones->map(function ($notificacion) {
+                $notificacion->mensaje = utf8_encode($notificacion->mensaje);
+                return $notificacion;
+            });
             return $carga;
         });
 

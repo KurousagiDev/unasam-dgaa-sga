@@ -167,6 +167,19 @@
                                     </div>
                                 </div>
                             </div>
+                            <hr>
+                            <div class="row" v-if="!carga.competencias.valido && carga.competencias.revisado">
+                                <div class="col-md-12">
+                                    <h3 class="text-danger"><i class="fa fa-warning"></i> Observaciones</h3>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-12"  v-if="!carga.competencias.valido && carga.competencias.revisado">
+                                    <ul>
+                                        <li v-for="notificacion in carga.notificaciones">@{{ notificacion.mensaje }}</li>
+                                    </ul>
+                                </div>
+                            </div>
                         </div>
                     </div>
                     <div class="row" v-if="carga.tiene_silabo && !carga.tiene_competencias">

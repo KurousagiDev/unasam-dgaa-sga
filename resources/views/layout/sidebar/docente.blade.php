@@ -2,7 +2,7 @@
     <li>
         <a href="#">
             <i class="fa fa-bar-chart"></i>
-            <span class="menu-title">Fichas de datos</span>
+            <span class="menu-title">Legajos</span>
             <i class="arrow"></i>
         </a>
 
@@ -29,7 +29,7 @@
 
 
     <li id="ficha_index">
-        <a href="{{route('trabajador.silabo.create', user()->getId())}}">
+        <a href="{{route('trabajador.silabo.index', user()->getId())}}">
             <i class="fa fa-book"></i>
             <span class="menu-title">
               Subir sílabos
