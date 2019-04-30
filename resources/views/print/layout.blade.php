@@ -21,6 +21,10 @@
             margin: 0;
             font-family: 'Lato', sans-serif;
         }
+
+        .mar-lft {
+            margin-left: 10px;
+        }
     </style>
     @yield('css')
 
