@@ -232,7 +232,7 @@ class TrabajadorSilaboCompetenciasController extends Controller
         });
 
         if ($request->has('pdf')) {
-            return view('app.trabajador.silabo_competencias.print', compact('trabajador', 'cursoprogramado', 'duracion', 'formulas'));
+         //   return view('app.trabajador.silabo_competencias.print', compact('trabajador', 'cursoprogramado', 'duracion', 'formulas'));
             return PDF::loadView('app.trabajador.silabo_competencias.print', compact('trabajador', 'cursoprogramado', 'duracion', 'formulas'))
                 ->setOption('enable-javascript', true)
                 ->setOption('javascript-delay', 2500)
