@@ -128,7 +128,6 @@
                             </div>
                         </div>
                     </div>
-
                 </div>
             </div>
         </div>
@@ -147,9 +146,6 @@
         MathJax.Hub.Config({
             tex2jax: {inlineMath: [["$","$"],["\\(","\\)"]]}
         });
-
-
-
     </script>
     <script src="{{asset('js/plugins/bootbox.js')}}"></script>
     <script src="/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>

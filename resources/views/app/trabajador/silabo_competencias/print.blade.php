@@ -274,7 +274,6 @@
                                 @endforeach</ins>
                             <br>
                             {{$formulas->sum('peso')}}
-
                         </p>
                     </div>
                 </div>

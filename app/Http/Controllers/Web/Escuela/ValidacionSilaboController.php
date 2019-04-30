@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Web\Escuela;
 
 use App\Escuela;
+use App\Formula;
 use App\Models\Sga\Silabo;
 use App\Traits\AsignaVariables;
 use App\Http\Requests\EscuelaRequest as Request;
@@ -66,9 +67,13 @@ class ValidacionSilaboController extends Controller
         if ($escuela->escuela_id != $silabo->curso_programado->Escuela) {
             abort(403, 'Este curso no corresponde a esta escuela');
         }
-
+        $formulas = $silabo->curso_programado->formulas()->where('variable_id', 0)->get();
+        $formulas->map(function ($formula) {
+            $formula->detalle = Formula::where('variable_id', $formula->id)->where('tipo', 1)->get();
+            return $formula;
+        });
         return view('app.escuela.silabo.validacion.show',
-            compact('escuela', 'silabo'));
+            compact('escuela', 'silabo', 'formulas'));
     }
 
     /**
@@ -87,9 +92,13 @@ class ValidacionSilaboController extends Controller
         if ($escuela->escuela_id != $silabo->curso_programado->Escuela) {
             abort(403, 'Este curso no corresponde a esta escuela');
         }
-
+        $formulas = $silabo->curso_programado->formulas()->where('variable_id', 0)->get();
+        $formulas->map(function ($formula) {
+            $formula->detalle = Formula::where('variable_id', $formula->id)->where('tipo', 1)->get();
+            return $formula;
+        });
         return view('app.escuela.silabo.validacion.edit',
-            compact('escuela', 'silabo'));
+            compact('escuela', 'silabo', 'formulas'));
     }
 
     /**
