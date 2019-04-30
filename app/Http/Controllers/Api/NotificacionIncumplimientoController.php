@@ -55,7 +55,7 @@ class NotificacionIncumplimientoController extends Controller
         $notificacion->semestre = $semestre;
         $notificacion->motivo_notificacion = $request->get('motivo_notificacion');
         $notificacion->notificado = $notificado;
-        $notificacion->mensaje = $request->get('mensaje');
+        $notificacion->mensaje = utf8_decode($request->get('mensaje'));
 
         $notificacion->save();
 
