@@ -48,6 +48,13 @@
                 {{$cursoprogramado->Semestre}}
             </div>
         </div>
+        @if(!$cursoprogramado->silaboCompetencia->valido)
+            <div style="position: absolute; opacity: 0.35;" class="rotate">
+                <h1 class="text-danger" style="font-size: 100px">Sílabo no validado</h1>
+
+                <h1>Este sílabo aún no ha sido validado por la dirección de escuela y puede estar sujeto a cambios.</h1>
+            </div>
+        @endif
         <div class="row mar-lft">
             <div class="col-xs-3">
                 <p><b>1.3. Ciclo Académico:</b></p>
@@ -208,6 +215,13 @@
                 <p><b>III. PROGRAMACIÓN Y EVALUACIÓN</b></p>
             </div>
         </div>
+        @if(!$cursoprogramado->silaboCompetencia->valido)
+        <div style="position: absolute; opacity: 0.35;" class="rotate">
+            <h1 class="text-danger" style="font-size: 100px">Sílabo no validado</h1>
+
+            <h1>Este sílabo aún no ha sido validado por la dirección de escuela y puede estar sujeto a cambios.</h1>
+        </div>
+        @endif
         <div class="row mar-lft">
             <div class="col-md-12">
                 <p><b>3.1. Programación de contenidos y actividades</b></p>
@@ -428,6 +442,25 @@
 
         .row, thead {
             page-break-inside: avoid !important;
+        }
+
+        .rotate {
+
+            /* Safari */
+            -webkit-transform: rotate(-30deg);
+
+            /* Firefox */
+            -moz-transform: rotate(-30deg);
+
+            /* IE */
+            -ms-transform: rotate(-30deg);
+
+            /* Opera */
+            -o-transform: rotate(-30deg);
+
+            /* Internet Explorer */
+            filter: progid:DXImageTransform.Microsoft.BasicImage(rotation=3);
+
         }
     </style>
 @endsection
