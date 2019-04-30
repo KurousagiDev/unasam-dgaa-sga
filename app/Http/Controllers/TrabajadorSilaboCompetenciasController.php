@@ -235,7 +235,7 @@ class TrabajadorSilaboCompetenciasController extends Controller
 
             return PDF::loadView('app.trabajador.silabo_competencias.print', compact('trabajador', 'cursoprogramado', 'duracion', 'formulas'))
                 ->setOption('enable-javascript', true)
-                ->setOption('javascript-delay', 1500)
+                ->setOption('javascript-delay', 2500)
                 ->setPaper('A4')
                 ->setOption('no-stop-slow-scripts', true)
                 ->stream('Silabo.pdf');

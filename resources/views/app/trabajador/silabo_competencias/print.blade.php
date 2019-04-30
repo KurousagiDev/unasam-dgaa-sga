@@ -280,59 +280,61 @@
                 </table>
             </div>
         </div>
-        <div class="row mar-lft">
-            <div class="col-md-12">
-                <p><b>3.3. Sistema de evaluación</b></p>
+        <div style="page-break-inside: avoid !important">
+            <div class="row mar-lft">
+                <div class="col-md-12">
+                    <p><b>3.3. Sistema de evaluación</b></p>
+                </div>
             </div>
-        </div>
-        <div class="row mar-lft">
-            <div class="col-md-12">
-                <p>El sistema de evaluación adoptado para la asignatura será:</p>
+            <div class="row mar-lft">
+                <div class="col-md-12">
+                    <p>El sistema de evaluación adoptado para la asignatura será:</p>
+                </div>
             </div>
-        </div>
-        <div class="row mar-lft">
-            <div class="col-md-12">
-                <p class="text-center text-bold">
-                    $$
-                    PF = {
-                    @foreach($formulas as $key=>$formula)
-                        @if($key==0)
-                            {{sprintf('%0.2f',$formula->peso)}}{{$formula->variable}}
-                        @else
-                            + {{sprintf('%0.2f',$formula->peso)}}{{$formula->variable}}
-                        @endif
-                    @endforeach
-                    \over {{$formulas->sum('peso')}}
-                    }
-                    $$
-                </p>
-            </div>
-        </div>
-        <div class="row mar-lft">
-            <div class="col-md-12">
-                @foreach($formulas as $formula)
-                    <div class="row">
-                        <div class="col-md-12">
-                            <b>{{$formula->variable}}:</b> {{$formula->descripcion}}
-                            @if($formula->detalle->count() !=0)
-                                <div style="font-size: 20px !important;" class="text-left text-bold">
-                                    $$
-                                    @foreach($formula->detalle as $key=>$detalle)
-                                        @if($key==0)
-                                            {{$detalle->peso}}{{$detalle->variable}}
-                                        @else
-                                            +  {{$detalle->peso}}{{$detalle->variable}}
-                                        @endif
-                                    @endforeach
-                                    \over
-                                    {{$formula->detalle->sum('peso')}}
-                                    $$
-                                </div>
+            <div class="row mar-lft">
+                <div class="col-md-12">
+                    <p class="text-center text-bold">
+                        $$
+                        PF = {
+                        @foreach($formulas as $key=>$formula)
+                            @if($key==0)
+                                {{sprintf('%0.2f',$formula->peso)}}{{$formula->variable}}
+                            @else
+                                + {{sprintf('%0.2f',$formula->peso)}}{{$formula->variable}}
                             @endif
+                        @endforeach
+                        \over {{$formulas->sum('peso')}}
+                        }
+                        $$
+                    </p>
+                </div>
+            </div>
+            <div class="row mar-lft">
+                <div class="col-md-12">
+                    @foreach($formulas as $formula)
+                        <div class="row">
+                            <div class="col-md-12">
+                                <b>{{$formula->variable}}:</b> {{$formula->descripcion}}
+                                @if($formula->detalle->count() !=0)
+                                    <div style="font-size: 20px !important;" class="text-left text-bold">
+                                        $$
+                                        @foreach($formula->detalle as $key=>$detalle)
+                                            @if($key==0)
+                                                {{$detalle->peso}}{{$detalle->variable}}
+                                            @else
+                                                +  {{$detalle->peso}}{{$detalle->variable}}
+                                            @endif
+                                        @endforeach
+                                        \over
+                                        {{$formula->detalle->sum('peso')}}
+                                        $$
+                                    </div>
+                                @endif
+                            </div>
                         </div>
-                    </div>
-                @endforeach
-                <br>
+                    @endforeach
+                    <br>
+                </div>
             </div>
         </div>
         {{--IV. Investigación formativa--}}
@@ -411,6 +413,7 @@
         MathJax.Hub.Config({
             tex2jax: {inlineMath: [["$","$"],["\\(","\\)"]]}
         });
+
 
 
     </script>
