@@ -182,7 +182,7 @@ class SustitutorioController extends Controller
             if ($nota) {
                 Sustitutorio::create([
                     'aplazado' => isset($alumno['aplazado']) ? ($alumno['aplazado'] == '' ? 21 : $alumno['aplazado']) : 21,
-                    'aplazado' => 21,
+                  //  'aplazado' => 21,
                     'sustitutorio' => isset($alumno['sustitutorio']) ? ($alumno['sustitutorio'] == '' ? 21 : $alumno['sustitutorio']) : 21,
                     'nota_id' => isset($alumno['nota_id']) ? $alumno['nota_id'] : $alumno['sustituibles'][0]['id']
                 ]);
