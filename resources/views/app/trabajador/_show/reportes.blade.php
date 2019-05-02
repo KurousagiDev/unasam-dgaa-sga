@@ -53,24 +53,22 @@
             </a>
         @endunless
 
-        @if($trabajador->docente()->count() > 0)
-            @unless(user()->esConsultas())
-                {{--Legajo--}}
-                <a target="_blank"
-                   href="{{route('trabajador.docente.index', [$trabajador->Trabajador])}}"
-                   class="list-group-item">
-                    <div class="media-left pos-rel">
-                        <div class="icon-wrap icon-wrap-sm icon-circle bg-pink">
-                            <i class="fa fa-file-pdf-o"></i>
-                        </div>
+        @unless(user()->esConsultas())
+            {{--Legajo--}}
+            <a target="_blank"
+               href="{{route('trabajador.docente.index', [$trabajador->Trabajador])}}"
+               class="list-group-item">
+                <div class="media-left pos-rel">
+                    <div class="icon-wrap icon-wrap-sm icon-circle bg-pink">
+                        <i class="fa fa-file-pdf-o"></i>
                     </div>
-                    <div class="media-body">
-                        <p class="mar-no">Legajo docente</p>
-                        <small class="text-muted">Mi ficha de información docente</small>
-                    </div>
-                </a>
-            @endunless
-        @endif
+                </div>
+                <div class="media-body">
+                    <p class="mar-no">Legajo docente</p>
+                    <small class="text-muted">Mi ficha de información docente</small>
+                </div>
+            </a>
+        @endunless
         @if($trabajador->actividad_semestral()->count() > 0)
             {{--40 horas--}}
             <a target="_blank"
@@ -88,7 +86,7 @@
             </a>
         @endif
         {{--Reporte de asistencia--}}
-       {{-- href="{{route('asistencia.trabajador.reporte.index', [$trabajador->Trabajador, 'semestre' => '2019-0'])}}--}}
+        {{-- href="{{route('asistencia.trabajador.reporte.index', [$trabajador->Trabajador, 'semestre' => '2019-0'])}}--}}
         <a :href="'/asistencia/trabajador/{{$trabajador->Trabajador}}/reporte?semestre='+semestre"
            class="list-group-item" target="_blank">
             <div class="media-left pos-rel">
@@ -105,20 +103,20 @@
 
         href="{{route('asistencia.trabajador.reporte.regularizar', $trabajador->Trabajador)}}"
         --}}
-@if(user()->administrador())
-        <a :href="'/asistencia/trabajador/{{$trabajador->Trabajador}}/regularizar?semestre='+semestre"
-           class="list-group-item" target="_blank">
-            <div class="media-left pos-rel">
-                <div class="icon-wrap icon-wrap-sm icon-circle bg-purple">
-                    <i class="ti-write"></i>
+        @if(user()->administrador())
+            <a :href="'/asistencia/trabajador/{{$trabajador->Trabajador}}/regularizar?semestre='+semestre"
+               class="list-group-item" target="_blank">
+                <div class="media-left pos-rel">
+                    <div class="icon-wrap icon-wrap-sm icon-circle bg-purple">
+                        <i class="ti-write"></i>
+                    </div>
                 </div>
-            </div>
-            <div class="media-body">
-                <p class="mar-no">Regularizar asistencia</p>
-                <small class="text-muted">Ingresar asistencias de sesiones pasadas: @{{ semestre }}</small>
-            </div>
-        </a>
-@endif
+                <div class="media-body">
+                    <p class="mar-no">Regularizar asistencia</p>
+                    <small class="text-muted">Ingresar asistencias de sesiones pasadas: @{{ semestre }}</small>
+                </div>
+            </a>
+        @endif
         {{--Reporte de asistencia del docente
         href="{{route('asistencia.trabajador.reporte.asistenciadocente', $trabajador->Trabajador)}}
         --}}
