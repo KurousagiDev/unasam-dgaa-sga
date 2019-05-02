@@ -38,7 +38,7 @@ class SustitutorioController extends Controller
             'TipoAprobado' => 'M'
         ])->lists('Alumno');
 
-        $alumnos = Alumno::select('Email','NombreCompleto','Direccion','id','alumno')->whereIn('Alumno', $alumnos)->orderBy('NombreCompleto')->get();
+        $alumnos = Alumno::select('Email', 'NombreCompleto', 'Direccion', 'id', 'alumno')->whereIn('Alumno', $alumnos)->orderBy('NombreCompleto')->get();
 
         $variables = Formula::where('curso_programado_id', $curso->CursoProgramado)->where('variable_id', 0)->get();
         $variables->map(function ($variable) {
@@ -83,7 +83,7 @@ class SustitutorioController extends Controller
 
     public function edit($curso)
     {
-    //    return;
+        //    return;
         $curso = CursoProgramado::findOrFail($curso);
 
         if ($curso->acta) {
@@ -92,10 +92,10 @@ class SustitutorioController extends Controller
             }
         }
 
-        if(guard()=='docente'){
-          //  return;
-            if($curso->TrabajadorTeoria != user()->getId()){
-                return response('No puede acceder',403);
+        if (guard() == 'docente') {
+            //  return;
+            if ($curso->TrabajadorTeoria != user()->getId()) {
+                return response('No puede acceder', 403);
             }
         }
 
@@ -115,7 +115,7 @@ class SustitutorioController extends Controller
             'TipoAprobado' => 'M'
         ])->lists('Alumno');
 
-        $alumnos = Alumno::select('Email','NombreCompleto','Direccion','id','alumno')->whereIn('Alumno', $alumnos)->orderBy('NombreCompleto')->get();
+        $alumnos = Alumno::select('Email', 'NombreCompleto', 'Direccion', 'id', 'alumno')->whereIn('Alumno', $alumnos)->orderBy('NombreCompleto')->get();
 
 
         $variables = Formula::where('curso_programado_id', $curso->CursoProgramado)->where('variable_id', 0)->get();
@@ -157,18 +157,18 @@ class SustitutorioController extends Controller
         }
 
         $datoscurso = $curso->datoscurso()->first();
-        return view('pages.nota.sustitutorio', compact('curso', 'alumnos', 'formulas','datoscurso'));
+        return view('pages.nota.sustitutorio', compact('curso', 'alumnos', 'formulas', 'datoscurso'));
     }
 
     public function update(Request $request, $curso)
     {
-       // return;
+        // return;
         $curso = CursoProgramado::findOrFail($curso);
 
-        if(guard()=='docente'){
-         //   return;
-            if($curso->TrabajadorTeoria != user()->getId()){
-                return response('No puede acceder',403);
+        if (guard() == 'docente') {
+            //   return;
+            if ($curso->TrabajadorTeoria != user()->getId()) {
+                return response('No puede acceder', 403);
             }
         }
 
@@ -181,7 +181,7 @@ class SustitutorioController extends Controller
             $nota = Nota::where('formula_id', $alumno['variable'])->where('alumno', $alumno['alumno'])->first();
             if ($nota) {
                 Sustitutorio::create([
-                  //  'aplazado' => isset($alumno['aplazado']) ? ($alumno['aplazado'] == '' ? 21 : $alumno['aplazado']) : 21,
+                    'aplazado' => isset($alumno['aplazado']) ? ($alumno['aplazado'] == '' ? 21 : $alumno['aplazado']) : 21,
                     'aplazado' => 21,
                     'sustitutorio' => isset($alumno['sustitutorio']) ? ($alumno['sustitutorio'] == '' ? 21 : $alumno['sustitutorio']) : 21,
                     'nota_id' => isset($alumno['nota_id']) ? $alumno['nota_id'] : $alumno['sustituibles'][0]['id']
