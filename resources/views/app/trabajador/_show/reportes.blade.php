@@ -105,7 +105,7 @@
 
         href="{{route('asistencia.trabajador.reporte.regularizar', $trabajador->Trabajador)}}"
         --}}
-@if(user()->administrador())
+{{--@if(user()->administrador())--}}
         <a :href="'/asistencia/trabajador/{{$trabajador->Trabajador}}/regularizar?semestre='+semestre"
            class="list-group-item" target="_blank">
             <div class="media-left pos-rel">
@@ -118,7 +118,7 @@
                 <small class="text-muted">Ingresar asistencias de sesiones pasadas: @{{ semestre }}</small>
             </div>
         </a>
-@endif
+        {{--@endif--}}
         {{--Reporte de asistencia del docente
         href="{{route('asistencia.trabajador.reporte.asistenciadocente', $trabajador->Trabajador)}}
         --}}
