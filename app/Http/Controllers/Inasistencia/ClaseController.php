@@ -113,14 +113,27 @@ class ClaseController extends Controller
      */
     public function update(Request $request, Trabajador $trabajador, Clases $clase)
     {
-        if($request->has('validar')){
-            $clase->update(['validado'=>true,'estado'=>'COMPLETADO','validador_id'=>user()->getId(),'validador_type'=>get_class(user())]);
+        $date = Carbon::now();
+
+        if ($request->has('validar')) {
+            $clase->update(['validado' => true, 'estado' => 'COMPLETADO', 'validador_id' => user()->getId(), 'validador_type' => get_class(user())]);
         }
-        if($request->has('observacion') && user()->administrador()){
+        if ($request->has('observacion') && user()->administrador()) {
             $clase->update([
-                'observacion'=>$request->get('observacion')
+                'observacion' => $request->get('observacion')
             ]);
             return $clase->observacion;
+        }
+        if ($request->has('justificacion')) {
+            if ($request->get('justificacion') == $clase->justificacion) {
+                return $clase;
+            }
+            $clase->update([
+                'justificacion' => $request->get('justificacion'),
+                'fecha_regularizacion' => $date,
+                'regularizado' => 1
+            ]);
+            return $clase->justificacion;
         }
         if ($request->has('tema')) {
             $this->validate($request, [
@@ -133,10 +146,10 @@ class ClaseController extends Controller
 
             $clase->update([
                 'tema' => utf8_decode($request->get('tema')),
-                'validado'=>true,
-                'estado'=>'COMPLETADO',
-                'validador_id'=>user()->getId(),
-                'validador_type'=>get_class(user())
+                'validado' => true,
+                'estado' => 'COMPLETADO',
+                'validador_id' => user()->getId(),
+                'validador_type' => get_class(user())
             ]);
 
             return $clase->tema;
@@ -146,22 +159,21 @@ class ClaseController extends Controller
                 'validado' => 'required',
                 'delegado' => 'required'
             ]);
-            $date = Carbon::now();
             $alumno = Alumno::findOrFail($request->get('delegado'));
-            $contrabd=strtolower($alumno->password);
+            $contrabd = strtolower($alumno->password);
             $password = strtolower(utf8_decode($request->get('contra')));
             if (trim($password) == trim($contrabd)) {
                 $clase->update(['validado' => 1, 'estado' => 'COMPLETADO', 'validador_id' => user()->getId(), 'validador_type' => get_class(user()),
-                    'fecha_ingreso'=>$date,'alumno'=>$request->get('delegado')]);
+                    'fecha_ingreso' => $date, 'alumno' => $request->get('delegado')]);
                 return response(['message' => 'Asistencia validada correctamente', 200]);
-            }else{
+            } else {
                 ValidacionAsistencias::create([
-                    'clase_id'=>$clase->id,
-                    'Alumno'=>$request->get('delegado'),
-                    'password_ingresado'=>$password,
-                    'password_actual'=>$contrabd,
-                    'fecha_registro'=>$date,
-                    'usuario'=>user()->getId()
+                    'clase_id' => $clase->id,
+                    'Alumno' => $request->get('delegado'),
+                    'password_ingresado' => $password,
+                    'password_actual' => $contrabd,
+                    'fecha_registro' => $date,
+                    'usuario' => user()->getId()
                 ]);
                 return response(['message' => 'No se pudo validar'], 401);
             }
@@ -179,20 +191,21 @@ class ClaseController extends Controller
     {
         //
     }
+
     public function regularizar(Trabajador $trabajador, $curso_programado_id, Request $request)
     {
         $tipo = $request->get('tipo');
         $clase_id = $request->get('clase_id');
         $curso_programado_type = $request->get('curso_programado_type');
-        $clase=Clases::findOrFail($clase_id);
+        $clase = Clases::findOrFail($clase_id);
 
-        if($clase->tema && Carbon::parse($clase->fecha_inicio)->isPast() && $clase->estado=='pendiente'){
+        if ($clase->tema && Carbon::parse($clase->fecha_inicio)->isPast() && $clase->estado == 'pendiente') {
             $clase->update(
-            ['estado'=>'COMPLETADO']
+                ['estado' => 'COMPLETADO']
             );
         }
 
         return view('asistencia.docente.curso.regularizar', ['docente' => $trabajador, 'clase_id' => $clase_id,
-            'curso_programado_type' => $curso_programado_type, 'curso_programado_id' => $curso_programado_id, 'tipo' => $tipo, 'clase'=>$clase]);
+            'curso_programado_type' => $curso_programado_type, 'curso_programado_id' => $curso_programado_id, 'tipo' => $tipo, 'clase' => $clase]);
     }
 }

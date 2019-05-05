@@ -729,7 +729,7 @@
                     this.silabo.unidades.$remove(unidad);
                     //this.unidades_eliminadas.push(unidad);
                 },
-                eliminarSemana: function (unidad, semana) {
+                eliminarSemanas: function (unidad, semana) {
                     unidad.semanas.$remove(semana);
                     //this.semanas_eliminadas.push(semana);
                 }

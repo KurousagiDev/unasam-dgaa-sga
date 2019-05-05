@@ -22,7 +22,29 @@
                             <div class="form-group" v-if="clase.tema">
                                 <label class="control-label">&nbsp;</label><br>
                                 <button class="btn btn-primary" @click="registrarTema" v-if="clase.tema.length > 0">
-                                    Guardar
+                                    Guardar tema
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="panel-body" id="panel_justificacion" data-target="#panel_justificacion" style="height: 80px">
+
+                    <div class="row">
+                        <div class="col-md-9 col-xs-9">
+                            <div class="form-group">
+                                <label for="justificacion" class="control-label">Justificación</label>
+                                <input type="text" class="form-control" id="justificacion" name="justificacion"
+                                       v-model="clase.justificacion"
+                                       style=" border-color: #25476a">
+                            </div>
+                        </div>
+                        <div class="col-md-3 col-xs-3">
+                            <div class="form-group" v-if="clase.justificacion">
+                                <label class="control-label">&nbsp;</label><br>
+                                <button class="btn btn-primary" @click="registrarJustificacion"
+                                        v-if="clase.justificacion.length > 0">
+                                    Guardar justificación
                                 </button>
                             </div>
                         </div>
@@ -63,7 +85,7 @@
                     <div class="row table-responsive" v-if="alumnos.length > 0">
                         <div class="col-md-12">
                             <table class="table table-condensed table-bordered" style="font-size: 11px"
-                                   v-if="clase.tema">
+                                   v-if="clase.tema && clase.justificacion">
 
                                 <thead>
                                 <tr>
@@ -102,7 +124,8 @@
                             </table>
                             <div class="col-md-12" v-else>
                                 <div class="alert alert-danger media fade in">
-                                    <strong>Debe guardar su tema antes de llenar su asistencia</strong>
+                                    <strong>Antes de regularizar su asistencia debe guardar el tema y la justificación por la cual no registró su
+                                        asistencia dentro de las horas programadas.</strong>
                                 </div>
                             </div>
                         </div>
@@ -368,7 +391,7 @@
                     el: "#app",
                     data: {
                         alumnos: [],
-                        clase: {tema: '', id: 0, observacion: ''},
+                        clase: {tema: '', id: 0, observacion: '',justificacion:''},
                         busqueda: '',
                         contra: '',
                         delegado: ''
@@ -377,6 +400,7 @@
                         $("#panel").niftyOverlay();
                         $("#panel_tema").niftyOverlay();
                         $("#panel_obervacion").niftyOverlay();
+                        $("#panel_justificacion").niftyOverlay();
                         this.listarAlumnos();
                     },
                     methods: {
@@ -408,6 +432,21 @@
                                 this.notify('danger', 'No se guardó', '');
 
                                 $("#panel_observacion").niftyOverlay('hide');
+                            });
+                        },
+                        registrarJustificacion: function () {
+                            var ruta = $("#ruta_datos").val();
+                            $("#panel_justificacion").niftyOverlay('show');
+                            this.$http.patch(ruta, {
+                                justificacion: this.clase.justificacion
+                            }).then(function (response) {
+                                this.clase.justificacion = response.data;
+                                $("#panel_justificacion").niftyOverlay('hide');
+                                this.notify('success', 'Justificación guardada', '');
+                            }).catch(function (response) {
+                                this.notify('danger', 'No se guardó', '');
+
+                                $("#panel_justificacion").niftyOverlay('hide');
                             });
                         },
 
