@@ -26,7 +26,7 @@ class MatriculaController extends Controller
 
     public function __construct()
     {
-        $this->middleware('matricula_habilitada', ['only' => ['edit', 'store', 'destroy']]);
+        $this->middleware('matricula_habilitada', ['only' => ['edit', 'store']]);
     }
 
     /**
@@ -303,15 +303,15 @@ class MatriculaController extends Controller
 
         $rendimiento->delete();
 
-        /*  $alumno->retiros_materia()->create([
-              'retirador_id' => user()->getId(),
-              'retirador_type' => get_class(user()),
-              'semestre' => $rendimiento_audit->Semestre,
-              'rendimiento_eliminado_id' => $rendimiento_audit->Rendimiento,
-              'motivo' => 'Retiro de materias, 4ta semana.'
-          ]);
+        $alumno->retiros_materia()->create([
+            'retirador_id' => user()->getId(),
+            'retirador_type' => get_class(user()),
+            'semestre' => $rendimiento_audit->Semestre,
+            'rendimiento_eliminado_id' => $rendimiento_audit->Rendimiento,
+            'motivo' => 'Retiro de materias, 4ta semana.'
+        ]);
 
-          if ($rendimiento->Vez >= 3) {
+        /*  if ($rendimiento->Vez >= 3) {
               $rendimiento->delete();
           }
          */
