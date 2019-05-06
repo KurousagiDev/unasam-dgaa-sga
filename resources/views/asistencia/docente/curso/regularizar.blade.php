@@ -459,6 +459,7 @@
                             }).then(function (response) {
                                 this.alumnos = response.data.alumnos;
                                 this.clase.tema = response.data.clase.tema;
+                                this.clase.justificacion = response.data.clase.justificacion;
                                 this.clase.id = response.data.clase.id;
                                 this.clase.TipoHora = response.data.clase.TipoHora;
                                 $("#panel").niftyOverlay('hide');
