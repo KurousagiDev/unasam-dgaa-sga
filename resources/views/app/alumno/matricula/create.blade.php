@@ -51,12 +51,12 @@
                                             capacidad</a>
                                     @endif
 
-                                        <a class="btn btn-icon add-tooltip"
-                                           @click="mostrar_especiales = !mostrar_especiales"
-                                           :class="{'btn-info': mostrar_especiales}"
-                                           href="#" data-original-title="Ver todos los cursos"
-                                           data-toggle="tooltip "><i class="icon-2x pli-numbering-list"></i> Ver
-                                            todo</a>
+                                    <a class="btn btn-icon add-tooltip"
+                                       @click="mostrar_especiales = !mostrar_especiales"
+                                       :class="{'btn-info': mostrar_especiales}"
+                                       href="#" data-original-title="Ver todos los cursos"
+                                       data-toggle="tooltip "><i class="icon-2x pli-numbering-list"></i> Ver
+                                        todo</a>
 
 
                                 </div>
@@ -90,13 +90,12 @@
                                     </h4>
                                     <p class="text-semibold">Puede llevar hasta el @{{ ciclo_maximo_romano }} ciclo</p>
                                 </div>
-                                {{--
-                                <div class="col-md-6" style="vertical-align: middle !important">
-                                    <a class="btn-link text-2x"
+                                <div class="col-md-6 text-center">
+                                    <a class="btn btn-pink btn-lg btn-labeled"
                                        href="{{route('alumno.matricula.edit', [$alumno->getId(), $semestre])}}">
-                                        Ir al retiro de materia
+                                        <i class="psi-pen-5 btn-label"></i> Ir al retiro de materia
                                     </a>
-                                </div>--}}
+                                </div>
                             </div>
                             <hr>
                             <div class="row">
@@ -114,7 +113,8 @@
                                     </div>
                                 </div>
                             </div>
-                            <div class="alert alert-info" v-if="validado">La matrícula ha sido validada, no puede hacer cambios.
+                            <div class="alert alert-info" v-if="validado">La matrícula ha sido validada, no puede hacer
+                                cambios.
                             </div>
                             <hr>
                             <div class="row">
