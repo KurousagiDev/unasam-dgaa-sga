@@ -241,12 +241,12 @@ class MatriculaController extends Controller
             ], 401);
         }
         $rendimiento = Rendimiento::findOrFail($id);
-      /*  if ($alumno->pago == 1) {
-            return response([
-                'message' => 'No se puede modificar, ya está validado'
-            ], 401);
-        }
-      */
+        /*  if ($alumno->pago == 1) {
+              return response([
+                  'message' => 'No se puede modificar, ya está validado'
+              ], 401);
+          }
+        */
         if (!user()->administrador()) {
             /*
                         return response([
@@ -260,14 +260,18 @@ class MatriculaController extends Controller
         $rendimiento_audit['razon_eliminacion'] = utf8_decode('Eliminado normalmente');
         $rendimiento_audit['usuario'] = user()->getName();
         $rendimiento_audit['fecha_eliminacion'] = Carbon::now()->toDateTimeString();
-        /*
-                $materias_eliminadas = $alumno->retiros_materia()->where('semestre', $rendimiento->Semestre)->count();
-                if ($materias_eliminadas > 0) {
-                    return response([
-                        'msg' => 'Solo se puede retirar de una materia'
-                    ], 401);
-                }
-        */
+
+        if (!user()->administrador()) {
+
+            $materias_eliminadas = $alumno->retiros_materia()->count();
+            if ($materias_eliminadas > 0) {
+                return response([
+                    'msg' => 'Solo se puede retirar de una materia'
+                ], 401);
+            }
+        }
+
+
         $curso = $rendimiento->curso;
         $ciclo = $curso->ciclo ? $curso->ciclo->Valor : 1;
         $minimo = MinimoCicloAlumno::select('alumnos_requeridos')->where('escuela_id', (int)$rendimiento->Escuela)
