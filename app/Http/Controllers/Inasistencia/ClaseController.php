@@ -126,7 +126,7 @@ class ClaseController extends Controller
         }
         if ($request->has('justificacion')) {
             if ($request->get('justificacion') == $clase->justificacion) {
-                return $clase;
+                return $clase->justificacion;
             }
             $clase->update([
                 'justificacion' => $request->get('justificacion'),
