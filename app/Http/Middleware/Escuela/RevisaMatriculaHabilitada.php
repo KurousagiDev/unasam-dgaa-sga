@@ -43,6 +43,12 @@ class RevisaMatriculaHabilitada
             if (config('settings.validacion_matricula') == 0) {
                 return abort(403, 'La matrícula en esta escuela no está en las fechas permitidas');
             }
+            if($procesos > 0){
+                return $next($request);
+            }
+            if (config('settings.validacion_matricula') == 0) {
+                return abort(403, 'La matrícula en esta escuela no está en las fechas permitidas');
+            }
             return $next($request);
         }
         return abort(403, 'La matrícula en esta escuela no está en las fechas permitidas');
