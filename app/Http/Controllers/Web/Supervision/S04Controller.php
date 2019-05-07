@@ -52,7 +52,7 @@ class S04Controller extends Controller
         $cursos->map(function ($curso) {
             $curso->fecha_inicio = Carbon::parse($curso->fecha_inicio)->format('h:i A');
             $curso->fecha_fin = Carbon::parse($curso->fecha_fin)->format('h:i A');
-            $curso->supervisado = false;
+            //$curso->supervisado = false;
             return $curso;
         });
         return view('supervisiones.s04.create', compact('cursos', 'semestre', 'departamento'));

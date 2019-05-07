@@ -19,9 +19,13 @@
 {{--Validación de fórmulas--}}
 @include('layout.sidebar._sidebar_item', ['id' => 'departamento_formula_index', 'url' => route('departamento.formula.index', user()->departamentos->first()),
 'icon' => 'ti-pencil-alt', 'text' => 'Validación de fórmulas', 'is_title' => true])
-{{--Control de avance académico--}}
+{{--Control de avance académico
 @include('layout.sidebar._sidebar_item', ['id' => 'supervisiones_s06index', 'url' => route('supervision.s06.index'),
 'text' => 'Control de avance académico', 'icon' => 'ti-agenda', 'is_title' => true])
+--}}
+{{--Formato S04--}}
+@include('layout.sidebar._sidebar_item', ['id' => 'departamento_s04_index', 'url' => route('supervision.departamento.s04.create', user()->departamentos()->first()),
+'icon' => 'ti-ruler-pencil', 'text' => 'Supervisión S04', 'is_title' => true])
 
 
 <li class="list-divider"></li>

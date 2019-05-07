@@ -28,7 +28,7 @@ require 'autoridades/director_escuela.php';
 /**
  * Supervisión
  */
-Route::group(['prefix' => 'supervision', 'middleware' => ['web', 'director_escuela']], function () {
+Route::group(['prefix' => 'supervision', 'middleware' => ['web', 'auth:admin']], function () {
     Route::resource('s07', 'Web\Supervision\S07Controller');
     Route::resource('departamento.s04', 'Web\Supervision\S04Controller');
 });

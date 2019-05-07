@@ -18,7 +18,6 @@ class DepartamentoRequest extends Request
             return true;
         }
         $departamento = $this->route('departamento');
-
         if (is_string($departamento)) {
             $departamento = DepartamentoAcademico::findOrFail($departamento);
         }
