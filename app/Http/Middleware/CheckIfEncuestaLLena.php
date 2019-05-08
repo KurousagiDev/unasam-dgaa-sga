@@ -29,7 +29,7 @@ class CheckIfEncuestaLlena
     {
         //dd('docente');
         if (guard() == 'docente') {
-            if(user()->cursoprogramado(config('settings.semestre'))->count() > 0){
+            if (user()->cursoprogramado(config('settings.semestre'))->count() > 0) {
                 if (Lectura::where('usuario_id', user()->getId())->where('anuncio_id', 5)->get()->isEmpty()) {
                     return redirect(route('encuesta.index'));
                 }
@@ -42,13 +42,14 @@ class CheckIfEncuestaLlena
             }
         }
         if (guard() == 'alumno') {
-            $respuestas = Respuesta::where('alumno_id', user()->getId())->where('semestre', '2019-1')->count();
-            if ($respuestas < 1 && user()->escuela->id == 9) {
-                return redirect(route('alumno.sondeo.create', user()->getId()));
-            }/*
-            if (Lectura::where('usuario_id', user()->getId())->where('anuncio_id', 3)->get()->isEmpty()) {
+            /*  $respuestas = Respuesta::where('alumno_id', user()->getId())->where('semestre', '2019-1')->count();
+              if ($respuestas < 1 && user()->escuela->id == 9) {
+                  return redirect(route('alumno.sondeo.create', user()->getId()));
+              }
+            */
+            if (Lectura::where('usuario_id', user()->getId())->where('anuncio_id', 6)->get()->isEmpty()) {
                 return redirect(route('encuesta.index'));
-            }*/
+            }
         }
         return $next($request);
     }

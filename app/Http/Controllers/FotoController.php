@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Foto;
 use App\Semestre;
+use App\Traits\AsignaVariables;
 use Chumper\Zipper\Facades\Zipper;
 use Fenos\Notifynder\Facades\Notifynder;
 use Illuminate\Http\Request;
@@ -16,6 +17,7 @@ use ZipArchive;
 
 class FotoController extends Controller
 {
+    use AsignaVariables;
     /**
      * Display a listing of the resource.
      *
@@ -106,11 +108,12 @@ class FotoController extends Controller
         //
     }
 
-    public function download(Semestre $semestre)
+    public function download(Semestre $semestre, Request $request)
     {
         $storage = Storage::disk('fotos');
       //  $fotos = Foto::where('revisado', 0)->get();
-        $fotos = Foto::where('foto_correcta', '10')->get();
+        $semestre = $this->inicializarSemestre($request);
+        $fotos = Foto::where('foto_correcta', '10')->where('semestre', $semestre)->get();
         $archivos = $storage->allFiles('new');
         $storage->delete($archivos);
 

@@ -32,18 +32,23 @@ class LecturaController extends Controller
     /**
      * Store a newly created resource in storage.
      *
-     * @param  \Illuminate\Http\Request  $request
+     * @param  \Illuminate\Http\Request $request
      * @return \Illuminate\Http\Response
      */
     public function store(Request $request)
     {
-        if(user()->administrador()){
+        if (user()->administrador()) {
             dd($request->all());
+        }
+        if (guard() == 'alumno') {
+            user()->update([
+                'ColegioProcedencia' => $request->get('ColegioProcedencia')
+            ]);
         }
         Lectura::create([
             'anuncio_id' => $request->get('anuncio_id'),
             'usuario_id' => user()->getId(),
-            'usuario_type' => 'App\Alumno'
+            'usuario_type' => get_class(user())
         ]);
 
         return redirect('/');
@@ -52,7 +57,7 @@ class LecturaController extends Controller
     /**
      * Display the specified resource.
      *
-     * @param  int  $id
+     * @param  int $id
      * @return \Illuminate\Http\Response
      */
     public function show($id)
@@ -63,7 +68,7 @@ class LecturaController extends Controller
     /**
      * Show the form for editing the specified resource.
      *
-     * @param  int  $id
+     * @param  int $id
      * @return \Illuminate\Http\Response
      */
     public function edit($id)
@@ -74,8 +79,8 @@ class LecturaController extends Controller
     /**
      * Update the specified resource in storage.
      *
-     * @param  \Illuminate\Http\Request  $request
-     * @param  int  $id
+     * @param  \Illuminate\Http\Request $request
+     * @param  int $id
      * @return \Illuminate\Http\Response
      */
     public function update(Request $request, $id)
@@ -86,7 +91,7 @@ class LecturaController extends Controller
     /**
      * Remove the specified resource from storage.
      *
-     * @param  int  $id
+     * @param  int $id
      * @return \Illuminate\Http\Response
      */
     public function destroy($id)
