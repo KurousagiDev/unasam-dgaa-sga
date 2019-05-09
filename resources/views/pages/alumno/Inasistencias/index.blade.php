@@ -73,16 +73,17 @@
                     </table>
                 </div>
             </div>
-            <div class="row">
-                <div class="col-md-12">
-                    <div class="table-responsive">
-                        @foreach($cursos as $curso)
+            @foreach($cursos as $curso)
+                <div class="row">
+                    <div class="col-md-12">
+                        <h4>{{$curso->curso->Nombre}}</h4>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="table-responsive">
                             <table class="table table-bordered table-condensed" style="font-size: 10px">
                                 <thead>
-                                <tr>
-                                    <th class="text-bold bg-gray-dark"
-                                        colspan="80">{{utf8_encode($curso->curso->Nombre)}}</th>
-                                </tr>
                                 <tr>
                                     <th class="text-center bg-gray-dark centrar" width="10%">Semanas</th>
                                     @foreach($num_semana as $semana)
@@ -137,7 +138,7 @@
                                             @else
                                                 <td>
                                                     @if(user()->administrador())
-                                                        No generado
+                                                        <i class="pli-horse icon-3x addTooltip" data-toggle="tooltip" data-original-title="Falta generar"></i>
                                                     @endif
                                                 </td>
                                             @endif
@@ -173,10 +174,10 @@
                                 </tr>
                                 </tbody>
                             </table>
-                        @endforeach
+                        </div>
                     </div>
                 </div>
-            </div>
+            @endforeach
         </div>
     </div>
 @endsection
