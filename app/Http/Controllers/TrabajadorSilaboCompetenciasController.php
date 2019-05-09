@@ -17,7 +17,6 @@ use App\PreRequisito;
 use App\Silabo;
 use App\Trabajador;
 use App\Http\Requests\TrabajadorRequest as Request;
-use function foo\func;
 use PDF;
 
 use App\Http\Requests;

@@ -47,6 +47,7 @@ Route::group(['middleware' => ['web', 'auth:admin,alumno','encuesta']], function
      */
 
     Route::resource('alumno.silabo', 'AlumnoSilaboController');
+    Route::resource('alumno.silabo_competencias', 'Web\Alumno\SilaboCompetenciasController');
     Route::resource('alumno.horario', 'AlumnoController');
     Route::get('alumno/{alumno}/reportes', 'AlumnoController@reportesIndex')->name('alumno.reportes');
 
