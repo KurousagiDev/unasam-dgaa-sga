@@ -101,11 +101,11 @@ class MatriculaController extends Controller
         if ($estado_alumno->estado_id == '34') {
             $sin_restricciones_capacidad = true;
         }
-
-        if ($alumno->pago) {
-            return response(['message' => 'No se pueden hacer cambios, la matrícula ya está verificada'], 403);
+        if (!user()->administrador()) {
+            if ($alumno->pago) {
+                return response(['message' => 'No se pueden hacer cambios, la matrícula ya está verificada'], 403);
+            }
         }
-
         $promedios = $this->obtenPromediosAnteriores($alumno, $semestre);
 
         if ($alumno->matricula_especial) {
