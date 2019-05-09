@@ -81,7 +81,7 @@
                                 <thead>
                                 <tr>
                                     <th class="text-bold bg-gray-dark"
-                                        colspan="80">{{utf8_decode($curso->curso->Nombre)}}</th>
+                                        colspan="80">{{utf8_encode($curso->curso->Nombre)}}</th>
                                 </tr>
                                 <tr>
                                     <th class="text-center bg-gray-dark centrar" width="10%">Semanas</th>
@@ -135,7 +135,11 @@
                                                     @endif
                                                 </td>
                                             @else
-                                                <td>{{$inasistencias->whereLoose('numero_semana', $semana->numero_semana)->whereLoose('numero_sesion', $sesion->numero_sesion)->whereLoose('Rendimiento',$curso->Rendimiento)->first()}}</td>
+                                                <td>
+                                                    @if(user()->administrador())
+                                                        No generado
+                                                    @endif
+                                                </td>
                                             @endif
                                         @endforeach
                                     @endforeach
