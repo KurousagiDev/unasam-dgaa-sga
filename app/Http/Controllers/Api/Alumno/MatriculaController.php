@@ -356,7 +356,7 @@ class MatriculaController extends Controller
             if ($curso->curso->ciclo->valor > $ciclo_maximo) {
                 $curso->llevable = false;
                 if (user()->administrador()) {
-                    //       $curso->llevable = true;
+                    $curso->llevable = true;
                 }
                 $curso->motivos = $curso->motivos . '\n Sólo puede llevar materias hasta el ciclo: ' . $ciclo_maximo;
             }
