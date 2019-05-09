@@ -40,22 +40,22 @@
                         </tr>
                     </table>
                 </div>
-                    <div class="col-md-4">
-                        <td>
-                            <table class="table table-bordered" style="font-size: 13px; float: left;">
-                                <tr>
-                                    <td class="text-bold" style="white-space: nowrap">Clases Efectivas</td>
-                                    <td style="white-space: nowrap">Son las clases dictadas</td>
-                                </tr>
-                                <tr>
-                                    <td class="text-bold" style="white-space: nowrap">Clases Lectivas</td>
-                                    <td style="white-space: nowrap">Es el total de clases programadas durante el
-                                        semestre
-                                    </td>
-                                </tr>
-                            </table>
-                        </td>
-                    </div>
+                <div class="col-md-4">
+                    <td>
+                        <table class="table table-bordered" style="font-size: 13px; float: left;">
+                            <tr>
+                                <td class="text-bold" style="white-space: nowrap">Clases Efectivas</td>
+                                <td style="white-space: nowrap">Son las clases dictadas</td>
+                            </tr>
+                            <tr>
+                                <td class="text-bold" style="white-space: nowrap">Clases Lectivas</td>
+                                <td style="white-space: nowrap">Es el total de clases programadas durante el
+                                    semestre
+                                </td>
+                            </tr>
+                        </table>
+                    </td>
+                </div>
 
 
             </div>
@@ -80,7 +80,8 @@
                             <table class="table table-bordered table-condensed" style="font-size: 10px">
                                 <thead>
                                 <tr>
-                                    <th class="text-bold bg-gray-dark" colspan="80">{{utf8_decode($curso->curso->Nombre)}}</th>
+                                    <th class="text-bold bg-gray-dark"
+                                        colspan="80">{{utf8_decode($curso->curso->Nombre)}}</th>
                                 </tr>
                                 <tr>
                                     <th class="text-center bg-gray-dark centrar" width="10%">Semanas</th>
@@ -119,20 +120,23 @@
                                     <td style="font-size: 12px">Asistencias</td>
                                     @foreach($num_semana as $semana)
                                         @foreach($curso->sesiones as $sesion)
-                                            <td class="text-center" style="vertical-align: middle; padding: 3px">
-                                                @if($inasistencias->whereLoose('numero_semana', $semana->numero_semana)->whereLoose('numero_sesion', $sesion->numero_sesion)->whereLoose('Rendimiento',$curso->Rendimiento)->first()->estado
-                                                =='-')
-                                                    -
-                                                @else
+                                            @if($inasistencias->whereLoose('numero_semana', $semana->numero_semana)->whereLoose('numero_sesion', $sesion->numero_sesion)->whereLoose('Rendimiento',$curso->Rendimiento)->first())
+                                                <td class="text-center" style="vertical-align: middle; padding: 3px">
                                                     @if($inasistencias->whereLoose('numero_semana', $semana->numero_semana)->whereLoose('numero_sesion', $sesion->numero_sesion)->whereLoose('Rendimiento',$curso->Rendimiento)->first()->estado
-                                                    =='P')
-                                                        <button class="btn btn-xs btn-info btn-rounded">P</button>
+                                                    =='-')
+                                                        -
                                                     @else
-                                                        <button class="btn btn-xs btn-danger btn-rounded">A</button>
+                                                        @if($inasistencias->whereLoose('numero_semana', $semana->numero_semana)->whereLoose('numero_sesion', $sesion->numero_sesion)->whereLoose('Rendimiento',$curso->Rendimiento)->first()->estado
+                                                        =='P')
+                                                            <button class="btn btn-xs btn-info btn-rounded">P</button>
+                                                        @else
+                                                            <button class="btn btn-xs btn-danger btn-rounded">A</button>
+                                                        @endif
                                                     @endif
-                                                @endif
-                                            </td>
-
+                                                </td>
+                                            @else
+                                                <td>{{$inasistencias->whereLoose('numero_semana', $semana->numero_semana)->whereLoose('numero_sesion', $sesion->numero_sesion)->whereLoose('Rendimiento',$curso->Rendimiento)->first()}}</td>
+                                            @endif
                                         @endforeach
                                     @endforeach
                                     <td class="text-center colorborde" style="vertical-align: middle;">
@@ -152,13 +156,15 @@
                                         {{$inasistencias->whereLoose('Rendimiento',$curso->Rendimiento)->whereLoose('estado','P')->count()}}
                                     </td>
                                     <td class="text-center" style="vertical-align: middle;">
-                                        {{round(($inasistencias->whereLoose('Rendimiento',$curso->Rendimiento)->whereLoose('estado','P')->count())/($curso->totalclases==0?1:$curso->totalclases)*100,2)}}%
+                                        {{round(($inasistencias->whereLoose('Rendimiento',$curso->Rendimiento)->whereLoose('estado','P')->count())/($curso->totalclases==0?1:$curso->totalclases)*100,2)}}
+                                        %
                                     </td>
                                     <td class="text-center" style="vertical-align: middle;">
                                         {{$inasistencias->whereLoose('Rendimiento',$curso->Rendimiento)->whereLoose('estado','A')->count()}}</td>
                                     </td>
                                     <td class="text-center" style="vertical-align: middle;">
-                                        {{round(($inasistencias->whereLoose('Rendimiento',$curso->Rendimiento)->whereLoose('estado','A')->count())/($curso->totalclases==0?1:$curso->totalclases)*100,2)}}%
+                                        {{round(($inasistencias->whereLoose('Rendimiento',$curso->Rendimiento)->whereLoose('estado','A')->count())/($curso->totalclases==0?1:$curso->totalclases)*100,2)}}
+                                        %
                                     </td>
                                 </tr>
                                 </tbody>
