@@ -138,7 +138,7 @@
                                             @else
                                                 <td>
                                                     @if(user()->administrador())
-                                                        <i class="pli-horse icon-3x add-tooltip" data-toggle="tooltip" data-original-title="Falta generar"></i>
+                                                        <i class="pli-horse icon-2x add-tooltip" data-toggle="tooltip" data-original-title="Falta generar"></i>
                                                     @endif
                                                 </td>
                                             @endif
