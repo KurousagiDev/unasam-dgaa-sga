@@ -14,7 +14,6 @@
         <div class="panel-body">
             <div class="row">
                 <div class="col-md-4">
-
                     <table class="table table-bordered" style="font-size: 13px">
                         <thead>
                         <th colspan="4" style="font-size: 13px">Leyenda</th>
@@ -56,10 +55,7 @@
                         </table>
                     </td>
                 </div>
-
-
             </div>
-
             <div class="row">
                 <div class="col-md-12">
                     <table class="table table-bordered table-condensed" style="font-size: 12px">
@@ -138,7 +134,8 @@
                                             @else
                                                 <td>
                                                     @if(user()->administrador())
-                                                        <i class="pli-horse icon-2x add-tooltip" data-toggle="tooltip" data-original-title="Falta generar"></i>
+                                                        <i class="pli-horse icon-2x add-tooltip" data-toggle="tooltip"
+                                                           data-original-title="Falta generar"></i>
                                                     @endif
                                                 </td>
                                             @endif
