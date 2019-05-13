@@ -94,31 +94,59 @@
                                         @foreach($semanas as $clase)
 
                                             <td class="text-center">
-                                                @unless(
-                                            Carbon::parse($clase->fecha_inicio)->isFuture()
-                                            )
-                                                    @if($clase->estado != 'pendiente')
-                                                        <a href="{{route('asistencia.trabajador.clase.regularizar', [$trabajador->Trabajador, $clase->curso_programado->getId(),
+                                                @if(user()->administrador())
+                                                    @unless(Carbon::parse($clase->fecha_inicio)->isFuture())
+                                                        @if($clase->estado != 'pendiente')
+                                                            <a href="{{route('asistencia.trabajador.clase.regularizar', [$trabajador->Trabajador, $clase->curso_programado->getId(),
                                  'curso_programado_type'=>get_class($clase->curso_programado),'clase_id'=>$clase->id,'tipo'=>$clase->curso_programado->tipo?:'N'])}}"
-                                                           class="btn btn-mint btn-rounded btn-xs" target="_blank">
-                                                            Asistencia regularizada
-                                                        </a>
-                                                    @if($curso->escuela->id=='18' || $curso->escuela->id=='24' || $curso->escuela->id=='27' || $curso->escuela->id=='26' || $curso->escuela->id=='29'
-                                                    || $curso->escuela->id=='21'|| $curso->escuela->id=='34'|| $curso->escuela->id=='19' || $curso->escuela->id=='28')
-                                                        <a href="{{route('asistencia.curso.s02_padre', [$trabajador->Trabajador,'clase_id'=>$clase->id,
+                                                               class="btn btn-mint btn-rounded btn-xs" target="_blank">
+                                                                Asistencia regularizada
+                                                            </a>
+                                                            @if($curso->escuela->id=='18' || $curso->escuela->id=='24' || $curso->escuela->id=='27' || $curso->escuela->id=='26' || $curso->escuela->id=='29'
+                                                            || $curso->escuela->id=='21'|| $curso->escuela->id=='34'|| $curso->escuela->id=='19' || $curso->escuela->id=='28')
+                                                                <a href="{{route('asistencia.curso.s02_padre', [$trabajador->Trabajador,'clase_id'=>$clase->id,
                                  'curso_programado_type'=>get_class($clase->curso_programado),'curso_programado_id'=>$clase->curso_programado->getId(),'tipo'=>$clase->curso_programado->tipo?:'N'])}}"
-                                                           class="btn btn-xs btn-default btn-hover-primary">
-                                                            <i class="ti-printer icon-lg"></i></a>
-                                                        @endif
-                                                    @else
-                                                        <a href="{{route('asistencia.trabajador.clase.regularizar', [$trabajador->Trabajador, $clase->curso_programado->getId(),
+                                                                   class="btn btn-xs btn-default btn-hover-primary">
+                                                                    <i class="ti-printer icon-lg"></i></a>
+                                                            @endif
+                                                        @else
+                                                            <a href="{{route('asistencia.trabajador.clase.regularizar', [$trabajador->Trabajador, $clase->curso_programado->getId(),
                                  'curso_programado_type'=>get_class($clase->curso_programado),'clase_id'=>$clase->id,'tipo'=>$clase->curso_programado->tipo?:'N'])}}"
-                                                           class="btn btn-danger btn-rounded btn-xs" target="_blank">
-                                                            Regularización pendiente
-                                                        </a>
-                                                    @endif
+                                                               class="btn btn-danger btn-rounded btn-xs"
+                                                               target="_blank">
+                                                                Regularización pendiente
+                                                            </a>
+                                                        @endif
+                                                    @endunless
+                                                @else
+                                                    @if(
+                                               Carbon::parse($clase->fecha_fin)< Carbon::now() && Carbon::now() < Carbon::parse($clase->fecha_fin)->addHour('24')
+                                                )
+                                                        @if($clase->estado != 'pendiente')
+                                                            <a href="{{route('asistencia.trabajador.clase.regularizar', [$trabajador->Trabajador, $clase->curso_programado->getId(),
+                                 'curso_programado_type'=>get_class($clase->curso_programado),'clase_id'=>$clase->id,'tipo'=>$clase->curso_programado->tipo?:'N'])}}"
+                                                               class="btn btn-mint btn-rounded btn-xs" target="_blank">
+                                                                Asistencia regularizada
+                                                            </a>
+                                                            @if($curso->escuela->id=='18' || $curso->escuela->id=='24' || $curso->escuela->id=='27' || $curso->escuela->id=='26' || $curso->escuela->id=='29'
+                                                            || $curso->escuela->id=='21'|| $curso->escuela->id=='34'|| $curso->escuela->id=='19' || $curso->escuela->id=='28')
+                                                                <a href="{{route('asistencia.curso.s02_padre', [$trabajador->Trabajador,'clase_id'=>$clase->id,
+                                 'curso_programado_type'=>get_class($clase->curso_programado),'curso_programado_id'=>$clase->curso_programado->getId(),'tipo'=>$clase->curso_programado->tipo?:'N'])}}"
+                                                                   class="btn btn-xs btn-default btn-hover-primary">
+                                                                    <i class="ti-printer icon-lg"></i></a>
+                                                            @endif
+                                                        @else
+                                                            <a href="{{route('asistencia.trabajador.clase.regularizar', [$trabajador->Trabajador, $clase->curso_programado->getId(),
+                                 'curso_programado_type'=>get_class($clase->curso_programado),'clase_id'=>$clase->id,'tipo'=>$clase->curso_programado->tipo?:'N'])}}"
+                                                               class="btn btn-danger btn-rounded btn-xs"
+                                                               target="_blank">
+                                                                Regularización pendiente
+                                                            </a>
+                                                        @endif
 
-                                                @endunless
+                                                    @endif
+                                                @endif
+
                                             </td>
 
                                         @endforeach
