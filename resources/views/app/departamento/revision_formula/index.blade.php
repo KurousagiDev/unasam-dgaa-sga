@@ -40,7 +40,7 @@
                         <div class="col-md-2">
                             <label>&nbsp;</label><br>
                             <a :href="'/departamento/'+departamento_id+'/formula?semestre='+semestre_id"
-                                    class="btn btn-default">Seleccionar
+                               class="btn btn-default">Seleccionar
                             </a>
                         </div>
                     </div>
@@ -67,7 +67,7 @@
                                 <tbody>
                                 <tr v-for="docente in docentes" style="cursor: pointer"
                                     v-on:click="asignDocente(docente)">
-                                    <td style="vertical-align: middle; text-align: center">@{{docente.NombreCompleto}}</td>
+                                    <td style="vertical-align: middle; text-align: center">@{{docente.nombre_completo}}</td>
 
                                     <td style="vertical-align: middle; text-align: center">
                                     <span class="label" style="font-size: 9px"
@@ -84,7 +84,7 @@
                         <div class="col-md-6">
                             <div class="row">
                                 <div class="col-md-12">
-                                    <h4 class="text-black">@{{ docente.NombreCompleto }}</h4>
+                                    <h4 class="text-black">@{{ docente.nombre_completo }}</h4>
                                 </div>
                             </div>
                             <div class="row">
@@ -102,24 +102,29 @@
                                         <tbody>
                                         <tr v-for="curso in docente.cursos" style="cursor: pointer"
                                             v-on:click="asignCurso(curso)">
-                                            <td>@{{ curso.datos.Nombre }}</td>
-                                            <td>
+                                            <td>@{{ curso.curso.nombre }}</td>
+                                            <td v-if="!curso.tiene_competencias">
                                              <span class="label" style="font-size: 9px"
                                                    :class="curso.silabo?'label-success':'label-danger'">
                                                  @{{ curso.silabo?'Tiene silabo':'No tiene silabo' }}
                                              </span>
                                             </td>
-                                            <td>
+                                            <td v-if="!curso.tiene_competencias">
                                              <span class="label" style="font-size: 9px"
                                                    :class="curso.revisado?'label-success':'label-danger'">
                                                  @{{ curso.revisado?'Revisado':'No revisado' }}
                                              </span>
                                             </td>
-                                            <td>
+                                            <td v-if="!curso.tiene_competencias">
                                              <span class="label" style="font-size: 9px"
                                                    :class="curso.completado?'label-success':'label-danger'">
                                                  @{{ curso.completado?'Validado':'Incorrecto' }}
                                              </span>
+                                            </td>
+                                            <td v-if="curso.tiene_competencias" colspan="3">
+                                                <div class="label label-info">
+                                                    Este sílabo tiene un sílabo por competencias, la validación es realizada por la dirección de escuela
+                                                </div>
                                             </td>
                                         </tr>
                                         </tbody>
@@ -146,6 +151,7 @@
         MathJax.Hub.Config({
             tex2jax: {inlineMath: [["$","$"],["\\(","\\)"]]}
         });
+
     </script>
     <script src="{{asset('js/plugins/bootbox.js')}}"></script>
     <script src="/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
@@ -246,7 +252,7 @@
                         '<div class="col-md-12"><div class="form-group"><hr>' +
                         '<label>Comentarios: </label><input type="text" class="form-control" id="comentario">' +
                         '</div> </div>',
-                        title: curso.datos.Nombre,
+                        title: curso.curso.nombre,
                         size: 'large',
                         buttons: {
                             success: {

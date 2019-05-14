@@ -42,8 +42,8 @@ class RevisionFormulaController extends Controller
             abort(403);
         }
 
-        $curso = CursoProgramado::findOrFail($request->get('curso')['CursoProgramado']);
-        $revision = RevisionFormula::find($request->get('curso')['CursoProgramado']);
+        $curso = CursoProgramado::findOrFail($request->get('curso')['id']);
+        $revision = RevisionFormula::find($request->get('curso')['id']);
 
         if (!$revision) {
             RevisionFormula::create([

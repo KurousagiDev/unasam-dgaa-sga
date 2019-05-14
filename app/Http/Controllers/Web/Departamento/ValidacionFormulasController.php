@@ -7,7 +7,9 @@ use App\DepartamentoAcademico;
 use App\Formula;
 use App\Http\Requests\DepartamentoRequest as Request;
 
-use App\Http\Requests;
+use App\RevisionFormula;
+use App\Traits\AsignaVariables;
+use DB;
 use App\Http\Controllers\Controller;
 use App\Semestre;
 use App\Silabo;
@@ -15,6 +17,8 @@ use App\Trabajador;
 
 class ValidacionFormulasController extends Controller
 {
+    use AsignaVariables;
+
     /**
      * Display a listing of the resource.
      *
@@ -25,41 +29,35 @@ class ValidacionFormulasController extends Controller
         $departamento = DepartamentoAcademico::findOrFail($departamento);
         $semestre = $request->has('semestre') ? $request->get('semestre') : config('settings')->semestre;
 
-        $trabajadores = $departamento->trabajadores->lists('Trabajador');
-        $docentes = CursoProgramado::select('TrabajadorTeoria')->whereIn('TrabajadorTeoria', $trabajadores)
-            ->where('semestre', $semestre)->distinct()->lists('TrabajadorTeoria');
-        $docentes = Trabajador::select('Trabajador', 'NombreCompleto', 'Nombre', 'ApellidoPaterno', 'ApellidoMaterno', 'Direccion')->whereIn('Trabajador', $docentes)->get();
-        $docentes->map(function ($docente) use ($semestre) {
-            $docente->NombreCompleto = utf8_encode($docente->NombreCompleto);
-            $docente->Nombre = utf8_encode($docente->Nombre);
-            $docente->ApellidoPaterno = utf8_encode($docente->ApellidoPaterno);
-            $docente->ApellidoMaterno = utf8_encode($docente->ApellidoMaterno);
-            $docente->Direccion = utf8_encode($docente->Direccion);
-            $docente->cursos = $docente->cursoprogramado($semestre)->get();
-            $docente->cursos->map(function ($curso) {
-                $curso->datos = $curso->datoscurso;
-                $curso->datos->Nombre = $curso->datoscurso->Nombre;
-                $curso->datos->Mascara = utf8_encode($curso->datoscurso->Mascara);
-                $curso->Nombre = utf8_encode($curso->Nombre);
-                $curso->datos->nombre_equipo_especializado = utf8_encode($curso->datoscurso->nombre_equipo_especializado);
-                $curso->revisado = $curso->checkIfFormulaRevisada();
-                $curso->completado = $curso->checkIfFormulaCorrecta();
-                $curso->silabo = Silabo::where([
-                    'escuela_id' => $curso->Escuela,
-                    'curricula' => $curso->Curricula,
-                    'curso' => trim($curso->Curso),
-                    'seccion' => $curso->Seccion,
-                    'semestre' => config('settings')->semestre
-                ])->first();
-                $curso->formula = Formula::where('curso_programado_id', $curso->CursoProgramado)->where('variable_id', '0')->get();
-                return $curso;
-            });
-            return $docente;
+        $cargas = DB::connection('sqlsrv')->select('EXEC sga.kw_departamento_silabo_index ?,?', [$semestre, $departamento->id]);
+        $cargas = $this->convierteConsultaAObjeto($cargas);
+
+        $cargas->map(function ($carga) {
+            $carga->silabo = Silabo::where([
+                'escuela_id' => $carga->escuela->id,
+                'curricula' => $carga->curso->curricula,
+                'curso' => trim($carga->curso->codigo),
+                'seccion' => $carga->seccion,
+                'semestre' => $carga->semestre
+            ])->first();
+            $carga->formula = Formula::where('curso_programado_id', $carga->id)->where('variable_id', '0')->get();
+            $revision = RevisionFormula::where('curso_programado_id', $carga->id)->orderBy('id', 'Desc')->first();
+            $carga->revisado = $revision ? $revision->revisado : false;
+            $carga->completado = $revision ? $revision->completado : false;
+            return $carga;
         });
+        $cargas = $cargas->groupBy('docente_codigo');
+
+        $docentes = collect();
+
+        foreach ($cargas as $carga) {
+            $docentes->push((array)$carga->first()->docente + ['cursos' => $carga]);
+        }
+
 
         $departamentos = user()->departamentos()->orderBy('nombre')->get();
         $semestres = Semestre::where('Semestre', '>=', '2016-1')->orderBy('Semestre', 'Desc')->get();
-
+        // dd($docentes);
         return view('app.departamento.revision_formula.index', compact('departamentos', 'departamento', 'docentes', 'semestre', 'semestres'));
         //  return view('pages.director_departamento.formula.index', compact('departamentos', 'departamentoacademico', 'docentes'));
     }
