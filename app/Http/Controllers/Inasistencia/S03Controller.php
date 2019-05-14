@@ -171,7 +171,7 @@ class S03Controller extends Controller
             ->where('Semestre',$semestre)->groupBy('clases.numero_semana')->orderBy('clases.numero_semana')->get();
 
         $alumnos=Rendimiento::select('Rendimiento.Rendimiento','Alumno.Alumno','Alumno.NombreCompleto')->where('Rendimiento.Semestre',$semestre)->where('Rendimiento.Curso',$curso)->where('Rendimiento.Seccion',$seccion)->
-        where('Rendimiento.Curricula',$curricula)->where('Rendimiento.Sede','01')->where('Rendimiento.Escuela',$escuela_id)->where('Rendimiento.grupo',$grupo)
+        where('Rendimiento.Curricula',$curricula)->where('Rendimiento.Sede','01')->where('Rendimiento.Escuela',$escuela_id)->where('Rendimiento.grupo',$grupo)->where('Rendimiento.TipoAprobado','M')
             ->join('alumno','rendimiento.alumno','=','alumno.alumno')->orderBy('Alumno.NombreCompleto','ASC')->get();
         $alumnos=collect($alumnos);
 
