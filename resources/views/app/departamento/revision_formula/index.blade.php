@@ -189,7 +189,8 @@
                 checkIfRevisado: function (cursos) {
                     var cont = 0;
                     for (i in cursos) {
-                        if (cursos[i].revisado) {
+                        if (cursos[i].revisado || cursos[i].tiene_competencias) {
+
                             cont++;
                         }
                     }
@@ -205,7 +206,7 @@
                 checkIfCompletado: function (cursos) {
                     var cont = 0;
                     for (i in cursos) {
-                        if (cursos[i].completado) {
+                        if (cursos[i].completado || cursos[i].tiene_competencias) {
                             cont++;
                         }
                     }
