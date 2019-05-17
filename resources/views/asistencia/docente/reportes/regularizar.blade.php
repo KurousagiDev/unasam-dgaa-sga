@@ -94,7 +94,7 @@
                                         @foreach($semanas as $clase)
 
                                             <td class="text-center">
-                                                @if(user()->administrador())
+                                             {{--   @if(user()->administrador())--}}
                                                     @unless(Carbon::parse($clase->fecha_inicio)->isFuture())
                                                         @if($clase->estado != 'pendiente')
                                                             <a href="{{route('asistencia.trabajador.clase.regularizar', [$trabajador->Trabajador, $clase->curso_programado->getId(),
@@ -118,7 +118,7 @@
                                                             </a>
                                                         @endif
                                                     @endunless
-                                                @else
+                                               {{-- @else
                                                     @if(
                                                Carbon::parse($clase->fecha_fin)< Carbon::now() && Carbon::now() < Carbon::parse($clase->fecha_fin)->addHour('24')
                                                 )
@@ -143,9 +143,8 @@
                                                                 Regularización pendiente
                                                             </a>
                                                         @endif
-
                                                     @endif
-                                                @endif
+                                                @endif--}}
 
                                             </td>
 
