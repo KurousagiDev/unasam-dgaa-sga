@@ -70,6 +70,7 @@ class ClaseController extends Controller
         if ($curso_programado_type == 'AppCursoProgramadoGrupo') {
             $curso_programado_type = 'App\CursoProgramadoGrupo';
         }
+
         $alumnos = DB::connection('sqlsrv')->select("exec asistencia.kv_Listar_alumnos_ahora ?,?,?,?",
             [$curso_programado_id, $curso_programado_type, $clase_id, $tipo]);
         $alumnos = collect($alumnos);
@@ -131,7 +132,8 @@ class ClaseController extends Controller
             $clase->update([
                 'justificacion' => $request->get('justificacion'),
                 'fecha_regularizacion' => $date,
-                'regularizado' => 1
+                'regularizado' => 1,
+                'num_regularizacion' => 2
             ]);
             return $clase->justificacion;
         }
