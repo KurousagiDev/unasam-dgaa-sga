@@ -109,11 +109,14 @@ class SilaboController extends Controller
     /**
      * Remove the specified resource from storage.
      *
-     * @param  int $id
+     * @param Trabajador $trabajador
+     * @param Silabo $silabo
      * @return \Illuminate\Http\Response
+     * @internal param int $id
      */
-    public function destroy($id)
+    public function destroy(Trabajador $trabajador, $silabo)
     {
-        //
+        $silabo = Silabo::find($silabo);
+        $silabo->delete();
     }
 }
