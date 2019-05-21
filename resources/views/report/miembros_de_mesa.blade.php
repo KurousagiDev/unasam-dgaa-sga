@@ -35,7 +35,7 @@
                         <div class="col-md-6">
                             <h4 class="text-thin">Miembros de mesa - ADMINISTRATIVOS</h4>
                             <div class="btn-group dropdown">
-                                <a href="/res/miembros_de_mesa/24. Miembros de MESA - ADMINISTRATIVOS" target="_blank"
+                                <a href="/res/miembros_de_mesa/24. Miembros de MESA - ADMINISTRATIVOS.pdf" target="_blank"
                                    class="btn btn-bordered-primary btn-hover-primary bord-no btn-labeled">
                                     DESCARGAR LISTA</a>
                             </div>
