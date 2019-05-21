@@ -15,18 +15,14 @@
     <div class="session-wrapper">
         <div class="session-carousel slide" data-ride="carousel" data-interval="3000">
             <div class="carousel-inner" role="listbox">
-                <a href="/res/ppt_publicidad_innovacion.pdf" class="item active"
-                     style="background-image:url(/images/bg/bg_publicidad_innovate.png);
+                <a href="/res/fotos_con_errores_carne_2019.pdf" class="item active"
+                   style="background-image:url(/images/bg/bg_foto_2019.jpg);
                 background-size:contain;background-repeat: no-repeat;background-position: 50% 50%;">
                 </a>
-                <div class="item"
-                     style="background-image:url(/images/bg/bg_bienvenida_20191.jpg);
+                <a href="/miembros_de_mesa" class="item"
+                     style="background-image:url(/images/bg/bg_miembros_mesa_2019.jpg);
                 background-size:contain;background-repeat: no-repeat;background-position: 50% 50%;">
-                </div>
-                <div class="item"
-                     style="background-image:url(/images/bg/bg_carnet_2019.png);
-                background-size:contain;background-repeat: no-repeat;background-position: 50% 50%;">
-                </div>
+                </a>
             </div>
             {{--
                 <div class="item" style="background-image:url(http://lorempixel.com/1200/800?3);background-size:cover;background-repeat: no-repeat;background-position: 50% 50%;">

@@ -45,6 +45,11 @@ class ReporteController extends Controller
         return response()->file('res/privacidad.pdf');
     }
 
+    public function miembrosDeMesa()
+    {
+        return view('report.miembros_de_mesa');
+    }
+
     public function desaprobadosGeneral()
     {
         $alumnos_en_riesgo = DB::connection('sqlsrv')->select('EXEC kw_alumnos_numero_veces_g ?', [4]);
