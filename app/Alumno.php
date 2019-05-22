@@ -144,6 +144,7 @@ class Alumno extends Authenticatable
         'tiene_dni_valido' => 'boolean',
         'reconsiderado' => 'boolean',
         'matricula_especial' => 'boolean',
+        'solicitoCarne' => 'boolean',
         'variable' => 'integer'
     ];
 

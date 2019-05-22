@@ -2,6 +2,40 @@
 {{--Titulo--}}
 {{--Contenido--}}
 @section('content')
+    @if(!$alumno->solicitoCarne)
+        <div class="col-md-12">
+            <div class="panel panel-bordered-primary">
+                <div class="panel-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <img src="/images/revision_carne.png" style="width: 100%" alt="">
+                        </div>
+                        <div class="col-md-6" style="vertical-align: middle">
+                            <div class="row">
+                                <div class="col-md-12  text-center">
+                                    <h3>PROCESO DE SOLICITUD DE CARNÉ UNIVERSITARIO</h3>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-12  text-center">
+                                    <h4>Estimados estudiantes santiaguinos, verifiquen que sus fotografías cumplan con
+                                        los
+                                        requisitos, en el siguiente aplicativo:</h4>
+                                </div>
+                            </div>
+                            <div class="row mar-top pad-top">
+                                <div class="col-md-12 text-center">
+                                    <p>
+                                        <a href="https://www.carneuniversitario.com.pe/Sunedu.Webapp/validarfoto.aspx"
+                                           class="btn btn-mint btn-lg">Ir a la validación de fotos de carné</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    @endif
     <div class="fixed-fluid">
         <div class="fixed-sm-200 fixed-lg-250 pull-sm-left">
             @include('app.alumno._show.perfil', ['alumno' => $alumno])
@@ -21,30 +55,6 @@
                     @include('app.alumno._show.estado', ['alumno' => $alumno])
                     --}}
                     {{--Cursos matrículados--}}
-                    <div class="panel panel-colorful-info">
-                        <div class="panel-heading">
-                            <h3 class="panel-title text-main">
-                                MATRICULA – 2019-1
-
-                            </h3>
-                        </div>
-                        <div class="panel-body">
-
-                            <h2 class="text-main">MATRÍCULA AL SEMESTRE 2019-1 <br>
-                            </h2>
-
-                            <h4 style="text-space: 10px">
-                                SE COMUNICA A TODOS LOS ESTUDIANTES QUE LA MATRÍCULA AL SEMESTRE 2019-1 ESTÁ ACTIVA</h4>
-                            <p class=text-right>
-                                DBU / USYP
-                            </p>
-
-                            <hr>
-
-                            <a href="{{route('alumno.matricula.create', [$alumno])}}"
-                               class="btn btn-primary btn-block">Ir a la matrícula</a>
-                        </div>
-                    </div>
                     @include('app.alumno._show.cursos', ['alumno' => $alumno])
                     @include('app.alumno._show.dnis', ['alumno' => $alumno])
                 </div>
