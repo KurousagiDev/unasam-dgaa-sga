@@ -2,7 +2,7 @@
 {{--Titulo--}}
 {{--Contenido--}}
 @section('content')
-    @if(!$alumno->solicitoCarne)
+    @if($alumno->solicitoCarne)
         <div class="col-md-12">
             <div class="panel panel-bordered-primary">
                 <div class="panel-body">
