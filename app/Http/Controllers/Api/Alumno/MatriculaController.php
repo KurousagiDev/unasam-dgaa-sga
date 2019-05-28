@@ -415,7 +415,7 @@ class MatriculaController extends Controller
 
     private function obtenPromediosAnteriores(Alumno $alumno, $semestre)
     {
-        $promedios = collect(DB::connection('sqlsrv')->select("exec sga.kw_alumno_promedio_semestre_anterior ?,?,?,?", [
+        $promedios = collect(DB::connection('sqlsrv')->select("EXEC sga.kw_alumno_promedio_semestre_anterior ?,?,?,?", [
             $alumno->alumno, $alumno->Escuela, $alumno->Curricula, $semestre
         ]))->first();
 

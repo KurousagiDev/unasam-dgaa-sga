@@ -64,6 +64,12 @@ class Alumno extends Authenticatable
         return $this->belongsTo(Escuela::class, 'Escuela', 'escuela_id');
     }
 
+    public function curricula()
+    {
+        return $this->belongsTo(Curricula::class, 'Curricula', 'Curricula')
+            ->where('Escuela', $this->Escuela);
+    }
+
     /**
      * Retorna las fichas del alumno
      *

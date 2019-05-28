@@ -32,6 +32,7 @@ Route::group(['middleware' => ['web', 'auth:admin,alumno','encuesta']], function
      * Reportes académicos
      */
     Route::get('alumno/{alumno}/rci', 'AlumnoController@rci')->name('alumno.rci.show');
+    Route::get('alumno/{alumno}/rci2', 'AlumnoController@rci2')->name('alumno.rci2.show');
     Route::get('alumno/{alumno}/cursos_faltantes', 'AlumnoController@cursosFaltantes')->name('alumno.cursos_faltantes.show');
     Route::get('alumno/{alumno}/veces_llevadas', 'AlumnoController@vecesLlevadas')->name('alumno.veces_llevadas.show');
     Route::get('alumno/{alumno}/boleta_notas/{semestre}', 'ReporteAlumnoController@boletaNotas')->name('alumno.boleta_notas.show');

@@ -4,21 +4,7 @@
 
 @section('content')
     <div class="container">
-        <div class="row">
-            <div class="col-xs-3">
-                <img src="{{ public_path() .'/images/logo_frase_md.png'}}"
-                     width="220px" height="60px" alt="Unasam">
-            </div>
-            <div class="col-xs-6">
-                <h4 class="text-center">Universidad Nacional Santiago Antúnez de Mayolo <br></h4>
-                <h5 class="text-center">Vicerrectorado Académico<br>
-                    Oficina General de Estudios</h5>
-            </div>
-            <div class="col-xs-3 text-right">
-                <img src="{{ public_path() .'/images/logo_ogevl_md.png'}}" width="180px" height="60px" alt="Unasam">
-            </div>
-        </div>
-        <hr>
+        @include('auth._header')
         <div class="row">
             <div class="col-xs-8">
                 @if($alumno->pago)
@@ -139,7 +125,8 @@
         @if(!$alumno->pago)
             <div class="row">
                 <div class="col-xs-12">
-                    <h3 class="text-bold">Documento de caracter informativo. La información contenidad en este documento es
+                    <h3 class="text-bold">Documento de caracter informativo. La información contenidad en este documento
+                        es
                         solamente de índole informativo y no tiene validez para trámites oficiales.</h3>
                 </div>
             </div>
@@ -150,11 +137,11 @@
             </div>
         @endif
         @if($alumno->pago)
-        <div class="row">
-            <div class="col-xs-4 col-xs-offset-8 text-right">
-                {!! QrCode::errorCorrection('M')->margin(0)->size(150)->generate(route('alumno.matricula.show', [$alumno, $semestre->Semestre])) !!}
+            <div class="row">
+                <div class="col-xs-4 col-xs-offset-8 text-right">
+                    {!! QrCode::errorCorrection('M')->margin(0)->size(150)->generate(route('alumno.matricula.show', [$alumno, $semestre->Semestre])) !!}
+                </div>
             </div>
-        </div>
         @endif
     </div>
 @endsection

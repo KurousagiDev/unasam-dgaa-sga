@@ -168,7 +168,7 @@ class AlumnoController extends Controller
         if (!$request->has('pago') && !$request->has('Activo')) {
             $this->validate($request, [
                 'Dni' => 'required|digits:8',
-              //  'Ubigeo' => 'required|digits:6',
+                //  'Ubigeo' => 'required|digits:6',
                 'Direccion' => 'required',
                 'FechaNacimiento' => 'required',
                 'Email' => 'required|email',
@@ -236,13 +236,33 @@ class AlumnoController extends Controller
     public function rci(Alumno $alumno, Request $request)
     {
         if (user()->esConsultas()) {
-        //    abort(403);
+            //    abort(403);
         }
         $cursos = DB::connection('sqlsrv')->select('spIT_CAReporteCurricularIntegral ?,?,?', [$alumno->getId(), $alumno->Escuela, $alumno->Curricula]);
         //$semestre = Semestre::findOrFail(config('settings')->semestre);
+        $cursos = $this->convierteConsultaAObjeto($cursos);
+        return PDF::loadView('pages.alumno.rci.show', compact('cursos', 'alumno'))->setOption('footer-center', 'P-[page]')->stream('RCI - ' . $alumno->getId() . '.pdf');
+    }
 
-        return PDF::loadView('pages.alumno.rci.show', compact('cursos', 'alumno', 'semestre'))->setOption('footer-center', 'P-[page]')->stream('RCI - ' . $alumno->getId() . '.pdf');
+    public function rci2(Alumno $alumno, Request $request)
+    {
+        $semestre = $this->inicializarSemestre($request);
 
+        $cursos = DB::connection('sqlsrv')->select('EXEC sga.kw_alumno_rci ?', [$alumno->getId()]);
+        $cursos = $this->convierteConsultaAObjeto($cursos);
+
+        $datos = collect(DB::connection('sqlsrv')->select("EXEC sga.kw_alumno_promedio_semestre_anterior ?,?,?,?", [
+            $alumno->alumno, $alumno->Escuela, $alumno->Curricula, $semestre
+        ]))->first();
+
+        /** Agrupa por ciclo */
+        $ciclos_group = $cursos->groupBy('ciclo.valor');
+        $ciclos = collect([]);
+        foreach ($ciclos_group as $ciclo_group) {
+            $ciclos->push((object)['datos' => $ciclo_group->first()->ciclo, 'cursos' => $ciclo_group]);
+        }
+
+        return PDF::loadView('app.alumno.rci.show', compact('ciclos', 'alumno', 'datos'))->setOption('footer-center', 'P-[page]')->stream('RCI - ' . $alumno->getId() . '.pdf');
     }
 
     public function cursosFaltantes(Alumno $alumno, Request $request)
@@ -276,25 +296,27 @@ class AlumnoController extends Controller
     {
         return view('pages.alumno.reportes_index', compact('alumno'));
     }
-    public function reporteInasistencias(Request $request, Alumno $alumno){
 
-        $semestre=$request->get('semestre');
-        $cursos= $alumno->rendimientosSinCurricula($semestre)->get();
+    public function reporteInasistencias(Request $request, Alumno $alumno)
+    {
 
-        $num_semana=Clases::select('clases.numero_semana')->join('asistencia.sesiones','clases.sesion_id','=','sesiones.id')
-            ->where('Semestre',$semestre)->groupBy('clases.numero_semana')->orderBy('clases.numero_semana')->get();
+        $semestre = $request->get('semestre');
+        $cursos = $alumno->rendimientosSinCurricula($semestre)->get();
 
-        $inasistencias=collect(DB::connection('sqlsrv')->select('exec asistencia.ck_inasistencia_por_estudiante_por_clase ?,?', [$alumno->id,$semestre]));
+        $num_semana = Clases::select('clases.numero_semana')->join('asistencia.sesiones', 'clases.sesion_id', '=', 'sesiones.id')
+            ->where('Semestre', $semestre)->groupBy('clases.numero_semana')->orderBy('clases.numero_semana')->get();
 
-        $cursos->map(function ($curso) use ($inasistencias,$num_semana){
-            $curso->sesiones=DB::connection('sqlsrv')->select('exec asistencia.ck_num_sesiones ?', [$curso->Rendimiento]);
-            $curso->clasesdictadas= $inasistencias->whereLoose('Rendimiento',$curso->Rendimiento)->whereInLoose('estado',['P','A'])->count();
-            $curso->totalclases=($num_semana->count())*(count($curso->sesiones));
+        $inasistencias = collect(DB::connection('sqlsrv')->select('exec asistencia.ck_inasistencia_por_estudiante_por_clase ?,?', [$alumno->id, $semestre]));
+
+        $cursos->map(function ($curso) use ($inasistencias, $num_semana) {
+            $curso->sesiones = DB::connection('sqlsrv')->select('exec asistencia.ck_num_sesiones ?', [$curso->Rendimiento]);
+            $curso->clasesdictadas = $inasistencias->whereLoose('Rendimiento', $curso->Rendimiento)->whereInLoose('estado', ['P', 'A'])->count();
+            $curso->totalclases = ($num_semana->count()) * (count($curso->sesiones));
             return $curso;
         });
 
 
-        return view('pages.alumno.Inasistencias.index', compact('alumno','cursos','num_semana','inasistencias'));
+        return view('pages.alumno.Inasistencias.index', compact('alumno', 'cursos', 'num_semana', 'inasistencias'));
     }
 
 }

@@ -6,6 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class Silabo extends Model
 {
+    protected $connection = 'mysql';
 
     protected $fillable = [
         'semestre', 'curricula', 'curso', 'nombre', 'slug', 'escuela_id', 'seccion'
