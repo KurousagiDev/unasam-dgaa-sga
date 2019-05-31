@@ -61,17 +61,15 @@ class EncuestaController extends Controller
     {
 
         if (!user()->administrador()) {
-            return response([
+           // return response([
              //   'message' => 'Fechas terminadas'
-            ], 403);
-
+           // ], 403);
         }
         $this->validate($request, [
             'preguntas.*.respuesta' => 'required|min:1|max:5|numeric'
         ]);
 
         $respuestas = $request->get('preguntas');
-        dd($request->get('curso'));
         $rendimiento = Rendimiento::findOrFail($request->get('curso'));
 
         if ($rendimiento->Encuesta) {
