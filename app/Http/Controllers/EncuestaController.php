@@ -59,7 +59,7 @@ class EncuestaController extends Controller
      */
     public function store(Alumno $alumno, EncuestaRequest $request)
     {
-        dd(1);
+
         if (!user()->administrador()) {
             return response([
              //   'message' => 'Fechas terminadas'
@@ -78,7 +78,7 @@ class EncuestaController extends Controller
                 'message' => 'No se pueden hacer cambios'
             ], 403);
         }
-
+dd(2);
         $respuestas = array_map(function ($respuesta) use ($rendimiento, $alumno) {
             $respuesta['Sede'] = $rendimiento->Sede;
             $respuesta['Escuela'] = $rendimiento->Escuela;
