@@ -72,13 +72,13 @@ class EncuestaController extends Controller
 
         $respuestas = $request->get('preguntas');
         $rendimiento = Rendimiento::findOrFail($request->get('curso'));
-
+        dd(2);
         if ($rendimiento->Encuesta) {
             return response([
                 'message' => 'No se pueden hacer cambios'
             ], 403);
         }
-dd(2);
+
         $respuestas = array_map(function ($respuesta) use ($rendimiento, $alumno) {
             $respuesta['Sede'] = $rendimiento->Sede;
             $respuesta['Escuela'] = $rendimiento->Escuela;
