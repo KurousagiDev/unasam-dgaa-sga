@@ -113,7 +113,7 @@ class FotoController extends Controller
         $storage = Storage::disk('fotos');
       //  $fotos = Foto::where('revisado', 0)->get();
         $semestre = $this->inicializarSemestre($request);
-        $fotos = Foto::where('foto_correcta', '10')->where('semestre', '!=', $semestre)->get();
+        $fotos = Foto::where('foto_correcta', '10')->get();
         $archivos = $storage->allFiles('new');
         $storage->delete($archivos);
 
