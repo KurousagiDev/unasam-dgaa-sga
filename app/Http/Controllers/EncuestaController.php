@@ -59,6 +59,7 @@ class EncuestaController extends Controller
      */
     public function store(Alumno $alumno, EncuestaRequest $request)
     {
+        dd(1);
         if (!user()->administrador()) {
             return response([
              //   'message' => 'Fechas terminadas'
