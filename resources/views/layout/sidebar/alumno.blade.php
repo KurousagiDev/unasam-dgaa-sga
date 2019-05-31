@@ -104,7 +104,7 @@ user()), 'icon' => 'ti-bar-chart', 'text' => 'Todos los reportes', 'is_title' =>
 <li>
     <a href="{{route('alumno.encuesta.index',[user()])}}">
         <i class="fa fa-check-circle-o"></i>
-        <span class="menu-title">Encuesta 2018-2</span>
+        <span class="menu-title">Encuesta 2019-1</span>
     </a>
 </li>
 
