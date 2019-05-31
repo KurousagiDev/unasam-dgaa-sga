@@ -71,8 +71,9 @@ class EncuestaController extends Controller
         ]);
 
         $respuestas = $request->get('preguntas');
+        dd($request->get('curso'));
         $rendimiento = Rendimiento::findOrFail($request->get('curso'));
-        dd(2);
+
         if ($rendimiento->Encuesta) {
             return response([
                 'message' => 'No se pueden hacer cambios'
