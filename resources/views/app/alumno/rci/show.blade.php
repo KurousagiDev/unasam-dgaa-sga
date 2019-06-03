@@ -83,7 +83,7 @@
                             </td>
                             <td colspan="2" class="text-right"><b>Promedio:</b></td>
                             <td colspan="2" class="text-right">
-                                {{sprintf('%.2f',$ciclo->cursos->where('aprobado', true)->sum('promedio_por_creditos')/$ciclo->cursos->where('aprobado', true)->sum('numero_creditos'))}}
+                                {{sprintf('%.2f',$ciclo->cursos->where('aprobado', true)->sum('promedio_por_creditos')/($ciclo->cursos->where('aprobado', true)->sum('numero_creditos') ? : 1))}}
                             </td>
                         </tr>
                     @endforeach

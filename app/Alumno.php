@@ -19,6 +19,7 @@ class Alumno extends Authenticatable
 
     protected $connection = 'sqlsrv';
     protected $primaryKey = 'alumno';
+
     public $timestamps = false;
 
     /**

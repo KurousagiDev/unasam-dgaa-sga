@@ -24,6 +24,7 @@ use App\Http\Requests;
 
 class ActaController extends Controller
 {
+    use App\Traits\AsignaVariables;
 
     /**
      * Create a new controller instance.
@@ -101,9 +102,13 @@ class ActaController extends Controller
      * @param  int $id
      * @return \Illuminate\Http\Response
      */
-    public function show($id)
+    public function show($curso_programado)
     {
-        return response([], 200);
+        $curso_programado = CursoProgramado::findOrFail($curso_programado);
+        $matriculas = DB::connection('sqlsrv')->select('EXEC sga.kw_actas_show ?', [$curso_programado->CursoProgramado]);
+        $matriculas = $this->convierteConsultaAObjeto($matriculas);
+        return PDF::loadView('app.actas.show', compact('curso_programado', 'matriculas'))
+            ->stream('Acta - ' . $curso_programado->datoscurso->Nombre . '.pdf');
     }
 
     /**
