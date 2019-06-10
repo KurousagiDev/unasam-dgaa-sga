@@ -131,3 +131,13 @@ Route::group(['middleware' => ['web', 'auth:admin']], function () {
     Route::get('chorario', 'CrearHorariosController@index');
     Route::post('chorario', 'CrearHorariosController@store');
 });
+
+
+/**
+ * Tutoria
+ */
+Route::group(['prefix' => 'tutoria', 'middleware' => ['web', 'auth:admin']], function () {
+    Route::get('/', 'HomeController@tutoria');
+    Route::resource('departamento.tutores', 'Web\Tutoria\Departamento\TutoresController');
+});
+

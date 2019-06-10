@@ -116,3 +116,13 @@ Route::group(['middleware' => ['administrador']], function () {
     Route::resource('trabajador.horario_disponible', 'Api\Trabajador\HorariosDisponiblesController');
 
 });
+
+
+
+/**
+ * Tutoria
+ */
+Route::group(['prefix' => 'tutoria', 'middleware' => ['web', 'auth:admin']], function () {
+    Route::resource('departamento.tutores', 'Api\Tutoria\Departamento\TutoresController');
+});
+
