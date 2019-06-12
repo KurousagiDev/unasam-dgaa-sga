@@ -74,6 +74,10 @@
                                                class="btn btn-default btn-labeled btn-xs btn-hover-mint" target="_blank">
                                                 <i class="btn-label pli-preview"></i> Ver sílabo validado
                                             </a>
+                                            <a href="{{route('escuela.validacion_silabo.edit', [$escuela->id, $silabo->id])}}"
+                                               class="btn btn-default btn-labeled btn-xs btn-hover-primary" target="_blank">
+                                                <i class="btn-label pli-wacom-tablet"></i> Modificar
+                                            </a>
                                         @else
                                             <a href="{{route('escuela.validacion_silabo.edit', [$escuela->id, $silabo->id])}}"
                                                class="btn btn-default btn-labeled btn-xs btn-hover-primary" target="_blank">
