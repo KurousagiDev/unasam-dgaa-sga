@@ -105,10 +105,10 @@ class Escuela extends Model
     public function cursos($curricula = null)
     {
         if (!$curricula) {
-            return $this->hasMany(Curso::class, 'Escuela');
+            return $this->hasMany(Curso::class, 'Escuela','escuela_id');
         }
 
-        return $this->hasMany(Curso::class, 'Escuela')
+        return $this->hasMany(Curso::class, 'Escuela','escuela_id')
             ->where('Curricula', $curricula);
     }
 

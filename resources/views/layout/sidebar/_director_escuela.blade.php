@@ -21,7 +21,20 @@ Asistencia
 
 --}}
 @include('layout.sidebar._sidebar_item', ['id' => 'escuela_silabo_validacion_index', 'url' => route('escuela.validacion_silabo.index', user()->escuelas->first()), 'icon' => 'pli-check','text' => 'Validación de sílabos', 'is_title' => true, 'new' => true])
-
+<li><a href="#">
+        <i class="fa fa-book"></i>
+        <span class="menu-title">Plan de estudios</span>
+        <i class="arrow"></i>
+    </a>
+    <ul class="collapse">
+        {{--Registrar plan de estudios--}}
+        @include('layout.sidebar._sidebar_item', ['id' => 'registrar_plan_estudios', 'url' => route('escuela.plan_estudios.index', user()->escuelas->first()), 'text' => 'Registar plan de estudios', 'is_title' => false])
+        {{--Editar plan de estudios--}}
+        @include('layout.sidebar._sidebar_item', ['id' => 'editar_plan_estudios', 'url' => route('escuela.matricula.sinpago.index', user()->escuelas->first()), 'text' => 'Editar plan de estudios', 'is_title' => false])
+        {{--Reporte de plan de estudios--}}
+        @include('layout.sidebar._sidebar_item', ['id' => 'ver_plan_estudios', 'url' => route('riesgo_academico.index'), 'text' => 'Ver plan de estudios', 'is_title' => false])
+    </ul>
+</li>
 <li class="list-header">Alumnos</li>
 @include('layout.sidebar._sidebar_item', ['id' => 'alumno_index', 'url' => route('alumno.index'), 'icon' => 'ti-search','text' => 'Búsqueda', 'is_title' => true])
 @include('layout.sidebar._sidebar_item', ['id' => 'matricula_index', 'url' => route('escuela.matricula.index', user()->escuelas()->first()), 'icon' => 'ti-search','text' => 'Ficha de matrícula en bloque', 'is_title' => true])

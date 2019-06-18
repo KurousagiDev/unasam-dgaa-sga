@@ -3,6 +3,9 @@
 namespace App;
 
 use App\Models\RequerimientoMateria;
+use App\Models\Sga\PlanCapacidad;
+use App\Models\Sga\PlanProblema;
+use App\Models\Sga\UnidadCompetencia;
 use Illuminate\Database\Eloquent\Model;
 
 class Curso extends Model
@@ -18,7 +21,11 @@ class Curso extends Model
         'Ciclo' => 'string',
         'Escuela' => 'string',
         'Curricula' => 'string',
-        'NumeroCreditos' => 'integer'
+        'NumeroCreditos' => 'integer',
+        'investigacion' =>'boolean',
+        'ciudadania' =>'boolean',
+        'responsabilidad' =>'boolean',
+        'experienciapre' =>'boolean',
     ];
 
     protected $guarded = [
@@ -124,4 +131,15 @@ class Curso extends Model
             ->where('Escuela',$this->Escuela)
             ->where('Curricula',$this->Curricula);
     }
+
+    public function capacidades(){
+        return $this->hasMany(PlanCapacidad::class,'curso_id','id');
+    }
+    public function problemas(){
+        return $this->hasMany(PlanProblema::class,'curso_id','id');
+    }
+    public function unidadescompetencias(){
+        return $this->belongsTo(UnidadCompetencia::class,'unidad_competencia_id','id');
+    }
+
 }

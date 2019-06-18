@@ -29,7 +29,8 @@ class Trabajador extends Authenticatable
         'Dedicacion' => 'string',
         'CargoAdministrativo' => 'string',
         'Condicion' => 'string',
-        'Categoria' => 'string'
+        'Categoria' => 'string',
+        'Grado' => 'string'
     ];
 
 
@@ -326,5 +327,10 @@ class Trabajador extends Authenticatable
     public function esDirectorEscuela()
     {
         return false;
+    }
+
+    public function grado()
+    {
+        return $this->belongsTo(Grado::class, 'Grado', 'Grado');
     }
 }
