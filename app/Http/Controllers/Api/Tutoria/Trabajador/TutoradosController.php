@@ -5,7 +5,7 @@ namespace App\Http\Controllers\Api\Tutoria\Trabajador;
 use App\Trabajador;
 use App\Http\Requests\TrabajadorRequest as Request;
 use App\Http\Controllers\Controller;
-use function foo\func;
+use DB;
 
 class TutoradosController extends Controller
 {
@@ -16,19 +16,12 @@ class TutoradosController extends Controller
      */
     public function index(Trabajador $trabajador, Request $request)
     {
-        dd($trabajador);
         $semestre = $this->inicializarSemestre($request);
         $semestres = $this->listarSemestres();
-        $tutor = $trabajador->designaciones_tutor()->where('semestre', $semestre)->firstOrFail();
-        $tutorados = collect();
-        if ($tutorados) {
-            $tutorados = $tutor->tutorados()->with('alumno')->get();
-        }
-        $t = collect();
-        foreach ($tutorados as $tutorado) {
-            $t->push(array_dot($tutorado->toArray()));
-        }
-        $tutorados = $this->convierteConsultaAObjeto($t);
+        $tutorados = DB::connection('sqlsrv')->select('EXEC tutoria.kw_trabajador_tutorados_index ?,?', [
+            $trabajador->id, $semestre
+        ]);
+        $tutorados = $this->convierteConsultaAObjeto($tutorados);
         return compact('semestre', 'semestres', 'tutorados');
     }
 

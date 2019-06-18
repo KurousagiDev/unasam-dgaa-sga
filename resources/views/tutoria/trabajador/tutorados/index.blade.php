@@ -27,7 +27,33 @@
                 <q-card-section>
                     <div class="row">
                         <div class="col-xs-12 col-md-12">
-                            <q-table :colums="columnas" :data="tutorados"></q-table>
+                            <q-table :columns="columnas" :data="tutorados" row-key="id"
+                                     flat bordered dense separator="vertical">
+                                <q-tr slot="body" slot-scope="props" :props="props">
+                                    <q-td key="codigo" :props="props">@{{ props.row.alumno.codigo }}</q-td>
+                                    <q-td key="nombre_completo"
+                                          :props="props">@{{ props.row.alumno.nombre_completo }}</q-td>
+                                    <q-td key="ficha" :props="props">
+                                        <q-btn type="a"
+                                               :href="'/tutoria/alumno/'+ props.row.alumno.codigo +'/ficha/'+props.row.ficha_id"
+                                               v-if="props.row.tiene_ficha" flat size="12px" target="_blank"
+                                               label="Ver ficha" color="positive"></q-btn>
+                                        <q-avatar color="negative" square text-color="white"
+                                                  size="20px" font-size="15px"
+                                                  v-else>
+                                            <i aria-hidden="true" class="material-icons q-icon" style="font-size: 15px">close</i>
+                                        </q-avatar>
+                                    </q-td>
+                                    <q-td key="seguimientos" :props="props">
+                                        <q-btn type="a" :href="'/tutoria/tutorado/'+ props.row.id +'/seguimientos'"
+                                               :label="props.row.seguimientos" color="primary" flat size="12px"></q-btn>
+                                    </q-td>
+                                    <q-td key="informes" :props="props">
+                                        <q-btn type="a" :href="'/tutoria/tutorado/'+ props.row.id +'/informes'"
+                                               :label="props.row.informes" color="teal" flat size="12px"></q-btn>
+                                    </q-td>
+                                </q-tr>
+                            </q-table>
                         </div>
                     </div>
                 </q-card-section>
@@ -46,26 +72,23 @@
                 semestres: [],
                 tutorados: [],
                 columnas: [
-                    {name: 'codigo', align: 'left', label: 'Código', field: 'codigo', sortable: true},
-                    {name: 'nombre_completo', align: 'left', label: 'Apellidos y nombres', field: 'alumno.NombreCompleto', sortable: true},
-                    {name: 'curricula', align: 'center', label: 'Currícula', field: 'curricula', sortable: true},
-                    {name: 'sexo', align: 'center', label: 'Sexo', field: 'sexo', sortable: true},
-                    {name: 'vez_maxima', align: 'right', label: 'Vez máxima', field: 'vez_maxima', sortable: true},
+                    {name: 'codigo', align: 'left', label: 'Código', field: 'alumno.codigo', sortable: true},
                     {
-                        name: 'cursos_matriculados',
-                        align: 'right',
-                        label: 'Cursos',
-                        field: 'cursos_matriculados',
+                        name: 'nombre_completo',
+                        align: 'left',
+                        label: 'Apellidos y nombres',
+                        field: 'alumno.nombre_completo',
                         sortable: true
                     },
+                    {name: 'ficha', align: 'center', label: 'Tiene ficha', field: 'ficha', sortable: true},
                     {
-                        name: 'creditos_matriculados',
+                        name: 'seguimientos',
                         align: 'right',
-                        label: 'Créditos',
-                        field: 'creditos_matriculados',
+                        label: 'Seguimientos',
+                        field: 'seguimientos',
                         sortable: true
                     },
-                    {name: 'tutor_id', align: 'center', label: 'Tutor', field: 'tutor_id', sortable: true}
+                    {name: 'informes', align: 'right', label: 'Informes', field: 'informes', sortable: true},
                 ]
             },
             created: function () {
