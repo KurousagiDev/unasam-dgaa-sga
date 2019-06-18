@@ -124,5 +124,8 @@ Route::group(['middleware' => ['administrador']], function () {
  */
 Route::group(['prefix' => 'tutoria', 'middleware' => ['web', 'auth:admin']], function () {
     Route::resource('departamento.tutores', 'Api\Tutoria\Departamento\TutoresController');
+    Route::resource('escuela.tutorados', 'Api\Tutoria\Escuela\TutoradosController');
+    Route::resource('alumno.ficha', 'Api\Tutoria\Alumno\FichaController');
+    Route::resource('trabajador.seguimientos', 'Api\Tutoria\Trabajador\SeguimientoController');
 });
 

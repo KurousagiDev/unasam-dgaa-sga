@@ -9,6 +9,9 @@ use App\Models\Audit\Alumno\RetiroMateria;
 use App\Models\Certificados\Solicitud;
 use App\Models\Evaluacion\Progreso;
 use App\Models\Sga\CompromisoAlumno;
+use App\Models\Tutoria\Tutor;
+use App\Models\Tutoria\Tutorado;
+
 use Carbon\Carbon;
 use Fenos\Notifynder\Notifable;
 use Illuminate\Foundation\Auth\User as Authenticatable;
@@ -152,6 +155,7 @@ class Alumno extends Authenticatable
         'reconsiderado' => 'boolean',
         'matricula_especial' => 'boolean',
         'solicitoCarne' => 'boolean',
+        'Varon' => 'integer',
         'variable' => 'integer'
     ];
 
@@ -164,6 +168,37 @@ class Alumno extends Authenticatable
     public function getDepartamento()
     {
         return $this->escuela->nombre;
+    }
+
+
+    /**
+     * Tutoría
+     */
+
+    protected function setPrimaryKey($key)
+    {
+        $this->primaryKey = $key;
+    }
+
+    public function designaciones_tutorado()
+    {
+        return $this->hasMany(Tutorado::class, 'alumno_id', 'id');
+    }
+
+    public function tutores()
+    {
+        $this->setPrimaryKey('id');
+        $relation = $this->belongsToMany(Tutor::class, 'tutoria.tutorados')->withPivot('id');
+        $this->setPrimaryKey('alumno');
+        return $relation;
+    }
+
+    public function fichas_tutoria()
+    {
+        $this->setPrimaryKey('id');
+        $relation = $this->hasManyThrough(\App\Models\Tutoria\Ficha::class, Tutorado::class);
+        $this->setPrimaryKey('alumno');
+        return $relation;
     }
 
     /**
@@ -388,16 +423,6 @@ class Alumno extends Authenticatable
         return $this->morphMany(Progreso::class, 'usuario');
     }
 
-
-    /**
-     * Fichas de tutoria
-     *
-     */
-
-    public function fichas_tutoria()
-    {
-        return $this->hasMany(\App\Models\Tutoria\Ficha::class);
-    }
 
     public function getTieneDniValidoAttribute()
     {

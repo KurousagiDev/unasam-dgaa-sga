@@ -67,7 +67,7 @@
                                 <td>
                                     <a v-if="!!curso.CursoProgramado.silabo_competencia"
                                        class="btn btn-labeled btn-xs btn-default btn-hover-mint fa fa-file-pdf-o"
-                                       :href="'/alumno/{{$alumno->id}}/silabo_competencias/'+curso.CursoProgramado.CursoProgramado">
+                                       :href="'/alumno/{{$alumno->getId()}}/silabo_competencias/'+curso.CursoProgramado.CursoProgramado">
                                         Ver sílabo
                                     </a>
 

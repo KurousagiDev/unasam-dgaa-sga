@@ -17,6 +17,6 @@ class Tutor extends Model
 
     public function trabajador()
     {
-        return $this->belongsTo(Trabajador::class);
+        return $this->belongsTo(Trabajador::class, 'trabajador_id', 'id');
     }
 }

@@ -243,7 +243,7 @@ class PreMatriculaController extends Controller
             abort(403);
         }
 
-        $cursos = Rendimiento::where('Alumno', $alumno->id)->where('Semestre', $semestre->Semestre)
+        $cursos = Rendimiento::where('Alumno', $alumno->getId())->where('Semestre', $semestre->Semestre)
             ->where('TipoAprobado', 'M')->get();
 
 

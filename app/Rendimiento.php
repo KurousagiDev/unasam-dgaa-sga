@@ -57,7 +57,7 @@ class Rendimiento extends Model
             $join->on('CursoProgramado.Curso', '=', 'Rendimiento.Curso');
             $join->on('CursoProgramado.Semestre', '=', 'Rendimiento.Semestre');
             $join->on('CursoProgramado.Seccion', '=', "Rendimiento.Seccion");
-        })->where('Rendimiento.Alumno', $alumno->id)->where('Rendimiento.Semestre', $semestre->Semestre)
+        })->where('Rendimiento.Alumno', $alumno->getId())->where('Rendimiento.Semestre', $semestre->Semestre)
             ->where('Rendimiento.Escuela', $alumno->Escuela)
             ->where('Rendimiento.TipoAprobado', 'M');
     }

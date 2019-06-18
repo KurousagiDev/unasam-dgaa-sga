@@ -21,10 +21,8 @@ class TutoresController extends Controller
         $semestre = $this->inicializarSemestre($request);
         $departamento = DepartamentoAcademico::findOrFail($departamento);
 
-        list($departamentos, $semestres) = $this->inicializarSelectorDepartamentos();
-
         return view('tutoria.departamento.tutores.index',
-            compact('departamento', 'semestre', 'departamentos', 'semestres'));
+            compact('departamento', 'semestre'));
     }
 
     /**

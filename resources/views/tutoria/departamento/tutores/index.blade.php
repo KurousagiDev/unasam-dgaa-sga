@@ -1,66 +1,80 @@
 @extends('layouts.tutoria.app')
 @section('title')
-    <h1 class="page-title">Designar docentes tutores</h1>
+    <div class="col-xs-7">
+        <q-toolbar-title>
+            Designar tutores
+            <div class="text-subtitle2 text-weight-light">
+                {{$departamento->nombre}}
+            </div>
+        </q-toolbar-title>
+    </div>
+    <q-space></q-space>
+    <q-toolbar-title class="text-right">
+        {{$semestre}}
+    </q-toolbar-title>
+    <q-btn icon="print" flat dense></q-btn>
 @endsection
 @section('content')
-    <div class="row" id="app">
+    <div class="row justify-left relative-position">
         <div class="col-md-12">
-            <div class="panel panel-bordered" :class="{'is-loading':loading}">
-                <div class="panel-body">
+            <q-card square>
+                <q-card-section>
+                    @include('tutoria.departamento._selector_departamentos', ['ruta' => "'/tutoria/departamento/'+departamento_id+'/tutores?semestre='+semestre"])
+                </q-card-section>
+                <q-separator inset></q-separator>
+                <q-card-section>
                     <input type="hidden" id="ruta_index"
                            value="{{route('api.tutoria.departamento.tutores.index', [$departamento])}}">
-                    @include('tutoria.departamento._selector_departamentos')
                     <div class="row">
                         <div class="col-md-12">
-                            <table class="table table-bordered">
-                                <thead>
-                                <tr>
-                                    <th>Código</th>
-                                    <th>Apellidos y nombres</th>
-                                    <th>Condición</th>
-                                    <th>Tiene carga</th>
-                                    <th>Es tutor</th>
-                                    <th>Designar</th>
-                                </tr>
-                                </thead>
-                                <tbody>
-                                <tr v-for="docente in docentes">
-                                    <td>@{{ docente.codigo }}</td>
-                                    <td>@{{ docente.nombre_completo }}</td>
-                                    <td>@{{ docente.condicion.nombre }}</td>
-                                    <td>
-                                        <span v-if="docente.tiene_carga" class="badge badge-success">Con carga</span>
-                                        <span v-else class="badge badge-danger">Sin carga</span>
-                                    </td>
-                                    <td>
-                                        <span v-if="docente.es_tutor" class="badge badge-success">Tutor</span>
-                                        <span v-else class="badge badge-danger">No es tutor</span>
-                                    </td>
-                                    <td>
-                                        <button type="button" @click="quitarDesignacion(docente)"
-                                                v-if="docente.es_tutor"
-                                                :disabled="docente.loading"
-                                                class="btn btn-sm btn-flat waves-red btn-danger">
-                                            <i class="icon md-close"></i>
-                                            Quitar designación
-                                        </button>
-                                        <button type="button" @click="designarDocente(docente)" v-else
-                                                :disabled="docente.loading"
-                                                class="btn btn-sm btn-flat waves-teal btn-info">
-                                            <i class="icon md-check"></i>
-                                            Designar como tutor
-                                        </button>
-                                    </td>
-                                </tr>
-                                </tbody>
-                            </table>
+                            <div class="q-markup-table q-table--flat q-table--bordered q-table__container
+                            q-table__card q-table--vertical-separator">
+                                <table class="q-table">
+                                    <thead>
+                                    <tr>
+                                        <th>Código</th>
+                                        <th>Apellidos y nombres</th>
+                                        <th>Condición</th>
+                                        <th>Tiene carga</th>
+                                        <th>Es tutor</th>
+                                        <th>Designar</th>
+                                    </tr>
+                                    </thead>
+                                    <tbody>
+                                    <tr v-for="docente in docentes">
+                                        <td>@{{ docente.codigo }}</td>
+                                        <td>@{{ docente.nombre_completo }}</td>
+                                        <td>@{{ docente.condicion.nombre }}</td>
+                                        <td class="text-center">
+                                            <q-badge v-if="docente.tiene_carga" color="positive"
+                                                     label="Con carga"></q-badge>
+                                            <q-badge v-else color="negative" label="Sin carga"></q-badge>
+                                        </td>
+                                        <td class="text-center">
+                                            <q-badge v-if="docente.es_tutor" color="positive" label="Tutor"></q-badge>
+                                            <q-badge v-else color="negative" label="No es tutor"></q-badge>
+                                        </td>
+                                        <td class="text-center">
+                                            <q-btn v-if="docente.es_tutor" label="Quitar designación"
+                                                   @click="quitarDesignacion(docente)" :loading="docente.loading"
+                                                   icon="close" flat size="sm" color="negative">
+                                            </q-btn>
+                                            <q-btn v-else label=" Designar como tutor"
+                                                   @click="designarDocente(docente)" :loading="docente.loading"
+                                                   icon="check" flat size="sm" color="secondary">
+                                            </q-btn>
+                                        </td>
+                                    </tr>
+                                    </tbody>
+                                </table>
+                            </div>
                         </div>
                     </div>
-                </div>
-                <div class="panel-loading" v-if="loading">
-                    <div class="loader loader-default"></div>
-                </div>
-            </div>
+                </q-card-section>
+                <q-inner-loading :showing="loading">
+                    <q-spinner size="50px" color="primary"></q-spinner>
+                </q-inner-loading>
+            </q-card>
         </div>
     </div>
 @endsection
@@ -71,7 +85,10 @@
             data: {
                 departamento_id: '{{$departamento->id}}',
                 semestre: '{{$semestre}}',
+                semestre_seleccionado: '{{$semestre}}',
                 loading: false,
+                departamentos: [],
+                semestres: [],
                 docentes: []
             },
             created: function () {
@@ -79,17 +96,28 @@
             },
             methods: {
                 obtenerDocentes: function () {
-                    let self = this;
-                    axios.get($("#ruta_index").val()).then(function (response) {
-                        self.docentes = response.data.docentes
+                    this.loading = true;
+                    this.$http.get($("#ruta_index").val(), {
+                        params: {
+                            semestre: this.semestre
+                        }
+                    }).then(function (response) {
+                        this.docentes = response.data.docentes;
+                        this.departamentos = response.data.departamentos;
+                        this.departamento_id = response.data.departamento;
+                        this.semestres = response.data.semestres;
+                        this.semestre = response.data.semestre;
+                        this.semestre_seleccionado = response.data.semestre;
+                        this.loading = false;
+                    }).catch(function (response) {
+                        this.loading = false;
                     });
                 },
                 designarDocente: function (docente) {
-                    let self = this;
                     docente.loading = true;
-                    axios.post($("#ruta_index").val(), {
+                    this.$http.post($("#ruta_index").val(), {
                         docente: docente.id,
-                        semestre: self.semestre
+                        semestre: this.semestre_seleccionado
                     }).then(function (response) {
                         docente.loading = false;
                         docente.es_tutor = response.data.es_tutor;
@@ -99,9 +127,8 @@
                     });
                 },
                 quitarDesignacion: function (docente) {
-                    let self = this;
                     docente.loading = true;
-                    axios.delete($("#ruta_index").val() + '/' + docente.tutor_id).then(function (response) {
+                    this.$http.delete($("#ruta_index").val() + '/' + docente.tutor_id).then(function (response) {
                         docente.loading = false;
                         docente.es_tutor = response.data.es_tutor;
                         docente.tutor_id = response.data.tutor_id;

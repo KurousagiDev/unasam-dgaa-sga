@@ -1,26 +1,18 @@
-<div class="row">
+<div class="row q-gutter-md">
     <div class="col-md-6">
-        <label class="form-control-label" for="departamento_id">Departamento académico</label>
-        <select name="departamento_id" id="departamento_id" v-model="departamento_id"
-                class="form-control">
-            @foreach($departamentos as $depa)
-                <option value="{{$depa->id}}">{{$depa->nombre}}</option>
-            @endforeach
-        </select>
+        <q-select label="Departamento académico" v-model="departamento_id"
+                  :options="departamentos" option-value="id" option-label="nombre" :options-dense="true"
+                  emit-value map-options outlined dense square>
+        </q-select>
     </div>
     <div class="col-md-2">
-        <label class="form-control-label" for="semestre">Semestre</label>
-        <select name="semestre" id="semestre" v-model="semestre"
-                class="form-control">
-            @foreach($semestres as $sem)
-                <option value="{{$sem->Semestre}}">{{$sem->Semestre}}</option>
-            @endforeach
-        </select>
+        <q-select label="Semestre" v-model="semestre"
+                  :options="semestres" option-value="Semestre" option-label="Semestre" :options-dense="true"
+                  emit-value outlined dense square>
+        </q-select>
     </div>
     <div class="col-md-2">
-        <label class="form-control-label">&nbsp;</label><br>
-        <a :href="'/tutoria/departamento/'+departamento_id+'/tutores?semestre='+semestre"
-           class="btn btn-primary btn-raised">Seleccionar</a>
+        <q-btn type="a" :href="{{$ruta}}" flat color="primary">Seleccionar</q-btn>
     </div>
 </div>
-<hr>
+

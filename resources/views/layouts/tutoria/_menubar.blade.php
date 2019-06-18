@@ -1,21 +1,25 @@
-<div class="site-menubar">
-    <div class="site-menubar-body">
-        <ul class="site-menu" data-plugin="menu">
-
-            <li class="site-menu-category">Procesos</li>
-            <li class="site-menu-item">
-                <a href="/" class=" waves-effect waves-classic">
-                    <i class="site-menu-icon md-view-dashboard" aria-hidden="true"></i>
-                    <span class="site-menu-title">Designar docentes</span>
-                </a>
-            </li>
-            <li class="site-menu-item">
-                <a href="/" class=" waves-effect waves-classic">
-                    <i class="site-menu-icon md-view-dashboard" aria-hidden="true"></i>
-                    <span class="site-menu-title">Asignar estudiantes</span>
-                </a>
-            </li>
-
-        </ul>
-    </div>
-</div>
+<q-drawer v-model="leftDrawerOpen" bordered :width="265">
+    <q-list>
+        <q-item-label header>Procesos</q-item-label>
+        <q-item href="{{route('tutoria.departamento.tutores.index', [user()->departamentos()->first()])}}"
+                clickable tag="a">
+            <q-item-section avatar>
+                <q-icon name="edit"></q-icon>
+            </q-item-section>
+            <q-item-section>
+                <q-item-label>Designar tutores</q-item-label>
+                <q-item-label caption></q-item-label>
+            </q-item-section>
+        </q-item>
+        <q-item href="{{route('tutoria.escuela.tutorados.index', [user()->escuelas()->first()])}}"
+                clickable tag="a">
+            <q-item-section avatar>
+                <q-icon name="edit"></q-icon>
+            </q-item-section>
+            <q-item-section>
+                <q-item-label>Asignar tutores</q-item-label>
+                <q-item-label caption></q-item-label>
+            </q-item-section>
+        </q-item>
+    </q-list>
+</q-drawer>

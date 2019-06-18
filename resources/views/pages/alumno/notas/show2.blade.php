@@ -1,7 +1,7 @@
 
 @extends('print.layout')
 
-@section('title',$alumno->id)
+@section('title',$alumno->getId())
 
 @section('content')
     <div class="container">
@@ -39,7 +39,7 @@
                     <p class="text-center"><strong>Alumno: </strong>{{$alumno->NombreCompleto}}</p>
                 </div>
                 <div class="col-xs-4">
-                    <p class="text-center"><strong>Código: </strong>{{$alumno->id}}</p>
+                    <p class="text-center"><strong>Código: </strong>{{$alumno->getId()}}</p>
                 </div>
                 <div class="col-xs-4">
                     <p class="text-center">

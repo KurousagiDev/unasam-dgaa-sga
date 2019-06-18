@@ -63,11 +63,42 @@ trait AsignaVariables
                     array_set($array, substr($key, 0, (strlen($key) - 8)), $valor);
                     continue;
                 }
+                if ($this->endsWith($key, '_int')) {
+                    array_set($array, substr($key, 0, (strlen($key) - 4)), (int)$value);
+                    continue;
+                }
+                if ($key == 'id') {
+                    array_set($array, $key, (int)$value);
+                    continue;
+                }
                 $valor = utf8_encode($value);
                 array_set($array, $key, $valor);
             }
             $items->push($array);
         }
+        return collect(json_decode(json_encode($items)));
+    }
+
+    public function convierteModeloAObjeto($collection)
+    {
+        $collection = (array)collect(array_dot($collection));
+
+        $items = collect([]);
+        foreach ($collection as $key => $campo) {
+            $array = [];
+            foreach ($campo as $key => $value) {
+                if ($this->endsWith($key, '_boolean')) {
+                    $valor = $value == 1;
+                    array_set($array, substr($key, 0, (strlen($key) - 8)), $valor);
+                    continue;
+                }
+                $valor = utf8_encode($value);
+                array_set($array, $key, $valor);
+            }
+            $items->push($array);
+        }
+        $items = $items->first();
+
         return collect(json_decode(json_encode($items)));
     }
 

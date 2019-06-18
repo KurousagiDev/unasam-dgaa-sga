@@ -23,8 +23,9 @@ class TutoresController extends Controller
 
         $docentes = DB::connection('sqlsrv')->select('EXEC tutoria.kw_departamento_tutores_index ?,?', [$departamento, $semestre]);
         $docentes = $this->convierteConsultaAObjeto($docentes);
-
-        return compact('docentes');
+        list($departamentos, $semestres) = $this->inicializarSelectorDepartamentos();
+        $departamento = (integer)$departamento;
+        return compact('docentes', 'semestre', 'departamentos', 'semestres', 'departamento', 'semestre');
     }
 
     /**

@@ -54,7 +54,7 @@
                         <input type="hidden" name="respuesta[0][semestre]"
                                value="2019-1">
                         <input type="hidden" name="respuesta[0][alumno_id]"
-                               value="{{$alumno->id}}">
+                               value="{{$alumno->getId()}}">
                     </div>
                 </div>
             </div>
@@ -73,7 +73,7 @@
                         <input type="hidden" name="respuesta[1][semestre]"
                                value="2017-1">
                         <input type="hidden" name="respuesta[1][alumno_id]"
-                               value="{{$alumno->id}}">
+                               value="{{$alumno->getId()}}">
                     </div>
                 </div>
             </div>
@@ -114,7 +114,7 @@
                                 <input type="hidden" name="respuesta[{{$pregunta->tipo + 1}}][semestre]"
                                        value="2019-1">
                                 <input type="hidden" name="respuesta[{{$pregunta->tipo + 1}}][alumno_id]"
-                                       value="{{$alumno->id}}">
+                                       value="{{$alumno->getId()}}">
                             </td>
                         </tr>
                     @endforeach

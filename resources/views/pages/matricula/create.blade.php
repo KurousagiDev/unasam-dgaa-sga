@@ -45,7 +45,7 @@
                 <div class="collapse-in panel-overlay-wrap">
                     <div class="panel-body">
                         <div class="row">
-                            <input type="hidden" value="{{$alumno->id}}" id="alumno">
+                            <input type="hidden" value="{{$alumno->getId()}}" id="alumno">
                             <input type="hidden" value="{{$semestres}}" id="semestres">
                             @unless (guard()=='alumno')
                                 @if ($alumno->Activo)
