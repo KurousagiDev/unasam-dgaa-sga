@@ -41,9 +41,10 @@ class LecturaController extends Controller
             dd($request->all());
         }
         if (guard() == 'alumno') {
-            user()->update([
+          /*  user()->update([
                 'ColegioProcedencia' => $request->get('ColegioProcedencia')
             ]);
+          */
         }
         Lectura::create([
             'anuncio_id' => $request->get('anuncio_id'),
