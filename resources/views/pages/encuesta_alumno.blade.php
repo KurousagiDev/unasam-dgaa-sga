@@ -56,8 +56,7 @@
                         --}}
                         <div class="row">
                             <div class="col-md-12">
-                                <iframe src="https://docs.google.com/forms/d/e/1FAIpQLScxQYGgEZdZVTlOXIz2VzbR3KPJec0J6OEQDisOLDRkk0ip6A/viewform?embedded=true" width="700" height="520" frameborder="0" marginheight="0" marginwidth="0">Cargando…</iframe>
-                            </div>
+                                <iframe src="https://docs.google.com/forms/d/e/1FAIpQLSdTLdRsBTFBJaopJhsXtOEdzekQbgpN72RmoSfkI5uiw9Vyng/viewform?embedded=true" width="640" height="747" frameborder="0" marginheight="0" marginwidth="0">Cargando…</iframe>                            </div>
                         </div>
                         <hr>
                         <div class="row">
