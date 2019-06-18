@@ -30,15 +30,15 @@
                         <div class="col-md-8 col-md-offset-2">
                             <h4 class="text-thin">
                                 Srs. Estudiantes Santiaguinos: <br>
-                                Se les solicita responder la siguiente pregunta con honestidad. Los datos recolectados
-                                serán utilizados para el proceso de licenciamiento universitario.
+                                Se les solicita responder la siguiente pregunta con honestidad.
                             </h4>
                         </div>
                     </div>
                     <hr>
                     <form action="{{route('lectura.store')}}" method="POST">
-                        <input type="hidden" name="anuncio_id" value="6">
+                        <input type="hidden" name="anuncio_id" value="7">
                         {{csrf_field()}}
+                        {{--}}
                         <div class="row">
                             <div class="col-md-6 col-md-offset-3">
                                 <div class="form-group">
@@ -51,6 +51,12 @@
                                         @endforeach
                                     </select>
                                 </div>
+                            </div>
+                        </div>
+                        --}}
+                        <div class="row">
+                            <div class="col-md-12">
+                                <iframe src="https://docs.google.com/forms/d/e/1FAIpQLScxQYGgEZdZVTlOXIz2VzbR3KPJec0J6OEQDisOLDRkk0ip6A/viewform?embedded=true" width="700" height="520" frameborder="0" marginheight="0" marginwidth="0">Cargando…</iframe>
                             </div>
                         </div>
                         <hr>
