@@ -95,12 +95,11 @@ class FichaController extends Controller
         $desarrollos = DesarrolloPersonal::get();
         $desarrollos = $this->convierteConsultaAObjeto($desarrollos->toArray());
 
-        $alumno = $ficha->alumno;
+        $alumno = $ficha->tutorado->alumno;
 
         return PDF::loadView('tutoria.alumno.ficha.show',
             compact('ficha', 'alumno', 'niveles', 'idiomas', 'apoyos', 'habitos', 'razones', 'riesgos', 'pasatiempos', 'desarrollos'))
             ->stream('Ficha de tutoria - ' . $alumno->getId() . '.pdf');
-
     }
 
     /**

@@ -2,9 +2,11 @@
 
 namespace App\Http\Controllers\Web\Tutoria\Tutorado;
 
+use App\Models\Tutoria\Seguimiento;
 use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
 use App\Models\Tutoria\Tutorado;
+use PDF;
 
 class SeguimientoController extends Controller
 {
@@ -28,7 +30,7 @@ class SeguimientoController extends Controller
     public function create(Tutorado $tutorado, Request $request)
     {
         $numero = $tutorado->seguimientos()->max('numero_sesion');
-        $numero = $numero ? $numero + 1 : 0;
+        $numero = $numero ? $numero + 1 : 1;
         return view('tutoria.tutorado.seguimientos.create', compact('tutorado', 'numero'));
     }
 
@@ -47,12 +49,16 @@ class SeguimientoController extends Controller
     /**
      * Display the specified resource.
      *
-     * @param  int $id
+     * @param Tutorado $tutorado
+     * @param Seguimiento $seguimiento
      * @return \Illuminate\Http\Response
+     * @internal param int $id
      */
-    public function show($id)
+    public function show(Tutorado $tutorado, $seguimiento)
     {
-        //
+        $seguimiento = Seguimiento::findOrFail($seguimiento);
+        return PDF::loadView('tutoria.tutorado.seguimientos.show', compact('tutorado', 'seguimiento'))
+            ->stream();
     }
 
     /**

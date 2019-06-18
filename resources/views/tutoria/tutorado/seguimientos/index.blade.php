@@ -65,7 +65,8 @@
                             @endif
                             <q-item-section top side>
                                 <div class="text-grey-8 q-gutter-xs">
-                                    <q-btn flat dense round icon="pageview">
+                                    <q-btn flat dense round icon="pageview" type="a"
+                                           href="/tutoria/tutorado/{{$tutorado->id}}/seguimientos/{{$seguimiento->id}}">
                                         <q-tooltip>Ver</q-tooltip>
                                     </q-btn>
                                     <q-btn flat dense round icon="edit">

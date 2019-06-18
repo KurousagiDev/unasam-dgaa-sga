@@ -2,30 +2,13 @@
 @section('title', 'Ficha')
 @section('content')
     <div class="container" id="app" data-target="#app">
-        <div class="row">
-            <div class="col-xs-4">
-                <img src="{{ public_path() .'/images/escudo_peru.png'}}"
-                     style="float: left;"
-                     width="75px" height="75px" alt="Unasam">
-            </div>
-            <div class="col-xs-4 text-center">
-                <h4>UNIVERSIDAD NACIONAL <br>SANTIAGO ANTÚNEZ DE MAYOLO <br>
-                <small>Una nueva universidad para el desarrollo</small></h4>
-                <h5>Dirección de Bienestar Universitario</h5>
-            </div>
-            <div class="col-xs-4 text-right">
-                <img src="{{ public_path() .'/images/unasam-logo2.png'}}"
-                     style="float: right;"
-                     width="65px" height="75px" alt="Unasam">
-            </div>
-
-        </div>
+        @include('layouts.tutoria.reportes._header')
         <div class="row">
             <div class="col-md-col-xs col-md-offset-col-xs text-center">
                 <h3>ANEXO N° 01</h3>
             </div>
             <div class="col-md-col-xs col-md-offset-col-xs text-center">
-                <hcol-xs>FICHA DE PERFIL DE ESTUDIANTE</hcol-xs>
+                <h4>FICHA DE PERFIL DE ESTUDIANTE</h4>
             </div>
         </div>
         <hr>

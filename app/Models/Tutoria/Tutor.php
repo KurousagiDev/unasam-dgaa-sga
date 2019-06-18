@@ -19,4 +19,11 @@ class Tutor extends Model
     {
         return $this->belongsTo(Trabajador::class, 'trabajador_id', 'id');
     }
+
+    public function tutorados()
+    {
+        return $this->hasMany(Tutorado::class);
+    }
+
+
 }

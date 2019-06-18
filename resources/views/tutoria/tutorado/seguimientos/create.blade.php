@@ -42,9 +42,13 @@
                 </div>
                 <div class="row q-gutter-md">
                     <div class="col-md-4">
-                        <q-input type="number" label="Número de sesión" readonly
-                                 value="{{$numero}}" name="numero_sesion">
-                        </q-input>
+                        <q-field label="Número de sesión" stack-label>
+                            <template v-slot:control>
+                                <div class="self-center full-width no-outline"
+                                     tabindex="0">{{$numero}}</div>
+                            </template>
+                        </q-field>
+                        <input type="hidden" value="{{$numero}}" name="numero_sesion">
                     </div>
                     <div class="col-md-4">
                         <q-input type="date" label="Fecha" readonly value="{{\Carbon\Carbon::now()->toDateString()}}">
