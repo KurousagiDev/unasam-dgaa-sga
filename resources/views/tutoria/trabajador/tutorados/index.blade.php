@@ -73,21 +73,9 @@
                 tutorados: [],
                 columnas: [
                     {name: 'codigo', align: 'left', label: 'Código', field: 'alumno.codigo', sortable: true},
-                    {
-                        name: 'nombre_completo',
-                        align: 'left',
-                        label: 'Apellidos y nombres',
-                        field: 'alumno.nombre_completo',
-                        sortable: true
-                    },
+                    {name: 'nombre_completo', align: 'left', label: 'Apellidos y nombres', field: 'alumno.nombre_completo', sortable: true},
                     {name: 'ficha', align: 'center', label: 'Tiene ficha', field: 'ficha', sortable: true},
-                    {
-                        name: 'seguimientos',
-                        align: 'right',
-                        label: 'Seguimientos',
-                        field: 'seguimientos',
-                        sortable: true
-                    },
+                    {name: 'seguimientos', align: 'right', label: 'Seguimientos', field: 'seguimientos', sortable: true},
                     {name: 'informes', align: 'right', label: 'Informes', field: 'informes', sortable: true},
                 ]
             },
