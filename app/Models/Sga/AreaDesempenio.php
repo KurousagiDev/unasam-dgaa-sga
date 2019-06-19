@@ -10,11 +10,11 @@ class AreaDesempenio extends Model
     protected $connection = 'sqlsrv';
 
     protected $hidden = [
-        'created_at','updated_at','plan_estudios_id'
+        'created_at','updated_at'
     ];
 
     protected $fillable = [
-        'descripcion'
+        'descripcion','plan_estudios_id'
     ];
 
     public function competenciasespecificas(){
