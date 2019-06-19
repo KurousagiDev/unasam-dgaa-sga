@@ -75,7 +75,7 @@
                         <div class="col-md-12 text-center">
                             <button type="submit"
                                     class="btn btn-bordered-primary btn-default btn-labeled fa fa-save">
-                                Declaro haber leído este comunicado.
+                                Declaro haber completado la encuesta.
                             </button>
                         </div>
                     </div>
