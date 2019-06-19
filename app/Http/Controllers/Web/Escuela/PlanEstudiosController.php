@@ -856,7 +856,6 @@ class PlanEstudiosController extends Controller
                         'calificacion' => ''
                     ];
                 }
-
             }
         };
         $plan->evaluacionescoherenciagenericas = $evaluacionescoherenciagenericas;
