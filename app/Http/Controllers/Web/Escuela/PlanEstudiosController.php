@@ -693,6 +693,7 @@ class PlanEstudiosController extends Controller
         });
         $plan->competenciasgenericas = CompetenciaGenerica::get();
         $plan->competenciasgenericas->map(function ($generica) {
+            $generica->descripcion = utf8_encode($generica->descripcion);
             $generica->codigo = utf8_encode($generica->codigo);
             return $generica;
         });
@@ -721,24 +722,14 @@ class PlanEstudiosController extends Controller
         ]];
 
         if ($plan->controldocumentos->count() > 0) {
-            $plan->controldocumentos->map(function ($control) {
-                $control->accion = utf8_encode($control->accion);
-                $control->cargo = utf8_encode($control->cargo);
-                $control->nombre = utf8_encode($control->nombre);
-                return $control;
-            });
+            $plan->load('controldocumentos');
         } else {
             foreach ($llenardocumentos as $llenardocumento) {
                 $plan->controldocumentos()->create([
                     'accion' => $llenardocumento['accion']
                 ]);
             };
-            $plan->controldocumentos->map(function ($control) {
-                $control->accion = utf8_encode($control->accion);
-                $control->cargo = utf8_encode($control->cargo);
-                $control->nombre = utf8_encode($control->nombre);
-                return $control;
-            });
+            $plan->load('controldocumentos');
         }
 
         $plan->areaformativa = CursoAreaFormativa::get();
