@@ -762,10 +762,12 @@ class PlanEstudiosController extends Controller
         $plan->docentesnombrados = Trabajador::with('grado')->where('Condicion', '01')->get();
         $plan->docentesnombrados->map(function ($docentenombrado){
            $docentenombrado->NombreCompleto=utf8_encode($docentenombrado->NombreCompleto);
+           return $docentenombrado;
         });
         $plan->docentescontratados = Trabajador::with('grado')->where('Condicion', '02')->get();
         $plan->docentescontratados->map(function ($docentecontratado){
             $docentecontratado->NombreCompleto=utf8_encode($docentecontratado->NombreCompleto);
+            return $docentecontratado;
         });
         $plan->nombrados = $plan->plandocentes()->where('Condicion', '01')->get();
         $plan->nombrados->map(function ($nombrado){
