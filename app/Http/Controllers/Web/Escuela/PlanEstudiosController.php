@@ -838,7 +838,7 @@ class PlanEstudiosController extends Controller
                         'competencia' => [
                             [
                                 'competencia_id' => $competenciagenerica->id,
-                                'competencia_type' => utf8_encode('App\Models\Sga\CompetenciaGenerica')
+                                'competencia_type' => 'App\Models\Sga\CompetenciaGenerica'
                             ]
                         ],
                         'calificacion' => $evaluacion->calificacion
@@ -850,7 +850,7 @@ class PlanEstudiosController extends Controller
                         'competencia' => [
                             [
                                 'competencia_id' => $competenciagenerica->id,
-                                'competencia_type' => utf8_encode('App\Models\Sga\CompetenciaGenerica')
+                                'competencia_type' => 'App\Models\Sga\CompetenciaGenerica'
                             ]
                         ],
                         'calificacion' => ''
@@ -873,7 +873,7 @@ class PlanEstudiosController extends Controller
                             'competencia' => [
                                 [
                                     'competencia_id' => $competenciaespecifica->id,
-                                    'competencia_type' => utf8_encode('App\Models\Sga\CompetenciaEspecifica')
+                                    'competencia_type' => 'App\Models\Sga\CompetenciaEspecifica'
                                 ]
                             ],
                             'calificacion' => $evaluacion->calificacion
@@ -886,7 +886,7 @@ class PlanEstudiosController extends Controller
                             'competencia' => [
                                 [
                                     'competencia_id' => $competenciaespecifica->id,
-                                    'competencia_type' => utf8_encode('App\Models\Sga\CompetenciaEspecifica')
+                                    'competencia_type' => 'App\Models\Sga\CompetenciaEspecifica'
                                 ]
                             ],
                             'calificacion' => ''
