@@ -30,7 +30,7 @@ class CheckIfEncuestaLlena
         //dd('docente');
         if (guard() == 'docente') {
             if (user()->cursoprogramado(config('settings.semestre'))->count() > 0) {
-                if (Lectura::where('usuario_id', user()->getId())->where('anuncio_id', 5)->get()->isEmpty()) {
+                if (Lectura::where('usuario_id', user()->getId())->where('anuncio_id', 7)->get()->isEmpty()) {
                     return redirect(route('encuesta.index'));
                 }
             }
