@@ -32,46 +32,21 @@
                 <hr>
                 <div class="row">
                     <div class="col-md-8 col-md-offset-2" style="text-align: justify">
-                        <form action="{{route('lectura.store')}}" method="POST">
-                            <input type="hidden" name="anuncio_id" value="7">
-                            {{csrf_field()}}
-                            {{--}}
-                            <div class="row">
-                                <div class="col-md-6 col-md-offset-3">
-                                    <div class="form-group">
-                                        <label for="ColegioProcedencia" class="control-label">Colegio de
-                                            procedencia: </label>
-                                        <select name="ColegioProcedencia" id="ColegioProcedencia" class="form-control">
-                                            @foreach($colegios as $colegio)
-                                                <option value="{{$colegio->ColegioProcedencia}}"
-                                                        {{$colegio->ColegioProcedencia == user()->ColegioProcedencia?'selected':''}}>{{utf8_encode($colegio->Descripcion)}}</option>
-                                            @endforeach
-                                        </select>
-                                    </div>
-                                </div>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <iframe src="https://docs.google.com/forms/d/e/1FAIpQLScxQYGgEZdZVTlOXIz2VzbR3KPJec0J6OEQDisOLDRkk0ip6A/viewform?embedded=true"
+                                        width="640" height="729" frameborder="0" marginheight="0" marginwidth="0">
+                                    Cargando…
+                                </iframe>
                             </div>
-                            --}}
-                            <div class="row">
-                                <div class="col-md-12">
-                                    <iframe src="https://docs.google.com/forms/d/e/1FAIpQLScxQYGgEZdZVTlOXIz2VzbR3KPJec0J6OEQDisOLDRkk0ip6A/viewform?embedded=true" width="640" height="729" frameborder="0" marginheight="0" marginwidth="0">Cargando…</iframe>                            </div>
                             <hr>
-                            <div class="row">
-                                <div class="col-md-6 col-md-offset-3">
-                                    <div class="form-group">
-                                        <button type="submit"
-                                                class="btn btn-block btn-rounded btn-hover-primary btn-bordered-primary btn-default btn-lg btn-labeled fa fa-save">
-                                            Guardar mi respuesta.
-                                        </button>
-                                    </div>
-                                </div>
-                            </div>
-                        </form>
+                        </div>
                     </div>
                 </div>
             </div>
             <div class="panel-footer">
                 <form action="{{route('lectura.store')}}" method="POST">
-                    <input type="hidden" name="anuncio_id" value="5">
+                    <input type="hidden" name="anuncio_id" value="7">
                 {{csrf_field()}}
                 <!--div class="row">
                           <div class="col-md-12">
