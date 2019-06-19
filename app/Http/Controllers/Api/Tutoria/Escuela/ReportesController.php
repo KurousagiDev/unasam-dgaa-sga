@@ -11,7 +11,7 @@ class ReportesController extends Controller
     public function consolidadoAlumnoCurso($escuela, Request $request)
     {
         $semestre = $this->inicializarSemestre($request);
-        $alumnos = DB::connection('sqlsrv')->select('EXEC tutoria.kw_escuela_consolidado_alumnos_cursos_aprobados ?,?', [$escuela, $semestre]);
+        $alumnos = DB::connection('sqlsrv')->select('EXEC tutoria.kw_reportes_escuela_consolidado_alumnos_cursos_aprobados ?,?', [$escuela, $semestre]);
         list($escuelas, $semestres) = $this->inicializarSelectorEscuelas();
 
         return compact('escuelas', 'semestres', 'escuela', 'semestre', 'alumnos');

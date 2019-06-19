@@ -10,7 +10,7 @@
     <div class="col-xs-8">
         <div class="form-group">
             <label for="modalidad_ingreso" class="control-label">Modalidad de ingreso:</label><br>
-            {{utf8_encode($alumno->modalidad_ingreso->Descripcion)}}
+            {{utf8_encode($alumno->modalidad_ingreso?$alumno->modalidad_ingreso->Descripcion:'--')}}
         </div>
     </div>
 </div>
