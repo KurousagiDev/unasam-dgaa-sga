@@ -2,7 +2,7 @@
 @section('title')
     <div class="col-xs-7">
         <q-toolbar-title>
-           Monitoreo de sesiones de tutoría
+            Monitoreo de sesiones de tutoría
             <div class="text-subtitle2 text-weight-light">
                 {{$escuela->nombre}}
             </div>
@@ -31,8 +31,10 @@
                                      flat bordered dense separator="vertical">
                                 <q-tr slot="body" slot-scope="props" :props="props">
                                     <q-td key="codigo" :props="props">@{{ props.row.alumno.codigo }}</q-td>
-                                    <q-td key="nombre_completo" :props="props">@{{ props.row.alumno.nombre_completo }}</q-td>
-                                    <q-td key="tutor" :props="props">@{{ props.row.tutor.docente.nombre_completo }}</q-td>
+                                    <q-td key="nombre_completo"
+                                          :props="props">@{{ props.row.alumno.nombre_completo }}</q-td>
+                                    <q-td key="tutor"
+                                          :props="props">@{{ props.row.tutor.docente.nombre_completo }}</q-td>
                                     <q-td key="ficha" :props="props">
                                         <q-btn type="a"
                                                :href="'/tutoria/alumno/'+ props.row.alumno.codigo +'/ficha/'+props.row.ficha_id"
@@ -47,6 +49,10 @@
                                     <q-td key="informes" :props="props">
                                         <q-btn type="a" :href="'/tutoria/tutorado/'+ props.row.id +'/informes'"
                                                :label="props.row.informes" color="teal" flat size="12px"></q-btn>
+                                    </q-td>
+                                    <q-td key="constancia" :props="props">
+                                        <q-btn v-if="props.row.seguimientos > 0" size="sm" label="Constancia" color="primary" flat type="a" target="_blank"
+                                               :href="'/tutoria/escuela/{{$escuela->id}}/constancia/'+ props.row.id"></q-btn>
                                     </q-td>
                                 </q-tr>
                             </q-table>
@@ -74,11 +80,30 @@
                 tutorados: [],
                 columnas: [
                     {name: 'codigo', align: 'left', label: 'Código', field: 'alumno.codigo', sortable: true},
-                    {name: 'nombre_completo', align: 'left', label: 'Alumno', field: 'alumno.nombre_completo', sortable: true},
-                    {name: 'tutor', align: 'left', label: 'Tutor', field: 'tutor.docente.nombre_completo', sortable: true},
+                    {
+                        name: 'nombre_completo',
+                        align: 'left',
+                        label: 'Alumno',
+                        field: 'alumno.nombre_completo',
+                        sortable: true
+                    },
+                    {
+                        name: 'tutor',
+                        align: 'left',
+                        label: 'Tutor',
+                        field: 'tutor.docente.nombre_completo',
+                        sortable: true
+                    },
                     {name: 'ficha', align: 'center', label: 'Tiene ficha', field: 'ficha', sortable: true},
-                    {name: 'seguimientos', align: 'right', label: 'Seguimientos', field: 'seguimientos', sortable: true},
+                    {
+                        name: 'seguimientos',
+                        align: 'right',
+                        label: 'Seguimientos',
+                        field: 'seguimientos',
+                        sortable: true
+                    },
                     {name: 'informes', align: 'right', label: 'Informes', field: 'informes', sortable: true},
+                    {name: 'constancia', align: 'right', label: 'Informes', field: 'informes', sortable: true}
                 ]
             },
             created: function () {
