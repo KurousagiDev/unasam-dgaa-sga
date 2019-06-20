@@ -1080,8 +1080,11 @@ class PlanEstudiosController extends Controller
             foreach ($plan->competenciasgenericas as $competenciagenerica) {
                 $evaluacion = EvaluacionCoherencia::where('curso_id', $curso->id)->where('competencia_id', $competenciagenerica->id)
                     ->where('competencia_type', 'App\Models\Sga\CompetenciaGenerica')->first();
-                if ($evaluacion->calificacion) {
-                    $calif++;
+                if ($evaluacion) {
+                    if ($evaluacion->calificacion) {
+                        $calif++;
+
+                    }
                 }
             }
         };
@@ -1098,8 +1101,10 @@ class PlanEstudiosController extends Controller
                 foreach ($area->competenciasespecificas as $competenciaespecifica) {
                     $evaluacion = EvaluacionCoherencia::where('curso_id', $curso->id)->where('competencia_id', $competenciaespecifica->id)
                         ->where('competencia_type', 'App\Models\Sga\CompetenciaEspecifica')->first();
-                    if ($evaluacion->calificacion) {
-                        $esp++;
+                    if ($evaluacion) {
+                        if ($evaluacion->calificacion) {
+                            $esp++;
+                        }
                     }
                 }
             }
