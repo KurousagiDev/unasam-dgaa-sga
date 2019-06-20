@@ -933,95 +933,188 @@ class PlanEstudiosController extends Controller
         }
         $plan->porcentaje = 0;
         if ($plan->denominacion) {
-            $plan->porcentaje = $plan->pocentaje + 1;
-        }
-        if ($plan->codigo) {
-            $plan->porcentaje = $plan->pocentaje + 1;
+            $plan->porcentaje = $plan->porcentaje + 0.2;
         }
         if ($plan->resoluciones) {
-            $plan->porcentaje = $plan->pocentaje + 1;
+            $plan->porcentaje = $plan->porcentaje + 0.5;
+        }
+        if ($plan->resolucion_aprobacion) {
+            $plan->porcentaje = $plan->porcentaje + 0.2;
         }
         if ($plan->controldocumentos) {
-            $plan->porcentaje = $plan->pocentaje + 2;
+            $plan->porcentaje = $plan->porcentaje + 1.2;
         }
         if ($plan->controlcambios) {
-            $plan->porcentaje = $plan->pocentaje + 1;
+            $plan->porcentaje = $plan->porcentaje + 1;
         }
         if ($plan->comisionactualizacion) {
-            $plan->porcentaje = $plan->pocentaje + 2;
+            $plan->porcentaje = $plan->porcentaje + 1;
         }
         if ($plan->baseslegales) {
-            $plan->porcentaje = $plan->pocentaje + 1;
+            $plan->porcentaje = $plan->porcentaje + 1;
         }
         if ($plan->mision) {
-            $plan->porcentaje = $plan->pocentaje + 1;
+            $plan->porcentaje = $plan->porcentaje + .2;
         }
         if ($plan->vision) {
-            $plan->porcentaje = $plan->pocentaje + 1;
+            $plan->porcentaje = $plan->porcentaje + .2;
         }
         if ($plan->justificacion) {
-            $plan->porcentaje = $plan->pocentaje + 1;
-        }
-        if ($plan->diagnosticocarrera) {
-            $plan->porcentaje = $plan->pocentaje + 3;
-        }
-        if ($plan->fundamentacion_carrera) {
-            $plan->porcentaje = $plan->pocentaje + 1;
+            $plan->porcentaje = $plan->porcentaje + 1;
         }
         if ($plan->objetivos) {
-            $plan->porcentaje = $plan->pocentaje + 1;
+            $plan->porcentaje = $plan->porcentaje + 1;
         }
+        if ($plan->fundamentacion_carrera) {
+            $plan->porcentaje = $plan->porcentaje + 1;
+        }
+
+        if ($plan->diagnosticocarrera) {
+            $plan->porcentaje = $plan->porcentaje + 4;
+        }
+
         if ($plan->competenciasacademicas) {
-            $plan->porcentaje = $plan->pocentaje + 2;
+            $plan->porcentaje = $plan->porcentaje + 2;
         }
         if ($plan->requisitos_ingreso) {
             $plan->porcentaje = $plan->porcentaje + 1;
         }
-        if ($plan->areasdesempenio) {
-            $plan->porcentaje = $plan->porcentaje + 13;
-        };
-
-        $dato = $plan->porcentaje;
-        $totalcursos=count($plan->cursos);
-        $plan->cursos->each(function ($curso) use ($dato,$totalcursos) {
-            if ($curso->curso_area_formativa_id && ($curso->investigacion || $curso->ciudadania || $curso->responsabilidad || $curso->experienciapre)) {
-                $dato=$dato+(count($totalcursos)/27);
-            }
-        });
-
-        $plan->porcentaje = $plan->porcentaje + $dato;
-
-        /*if ($plan->lineamientos_metodologicos) {
-            if ($plan->lineasinvestigacion) {
-                if ($plan->practicas_pre) {
-                    if ($plan->vinculo_ense_apren) {
-                        $plan->porcentaje = $plan->porcentaje + 10;
+        if (count($plan->areasdesempenio) > 0) {
+            $plan->porcentaje = $plan->porcentaje + 5.5;
+            /*foreach ($plan->areasdesempenio as $area) {
+                if (count($area->competenciasespecificas) > 0) {
+                    $plan->porcentaje = $plan->porcentaje + (2 * ((count($area->competenciasespecificas)) / (count($area->competenciasespecificas))));
+                    foreach ($area->competenciasespecificas as $especifica) {
+                        if (count($especifica->unidadescompetenciasespecificas) > 0) {
+                            $plan->porcentaje = $plan->porcentaje + (1.5 * ((count($especifica->unidadescompetenciasespecificas)) / (count($especifica->unidadescompetenciasespecificas))));
+                        }
                     }
                 }
-            }
+            }*/
         };
+        $numc = 0;
+        foreach ($plan->cursos as $curso) {
+            if ($curso->unidad_competencia_id) {
+                $numc++;
+            }
+        }
+        if ($numc == (count($plan->cursos))) {
+            $numc = 10;
+        } else {
+            $numc = ((10 * $numc) / (count($plan->cursos)));
+        }
+        $plan->porcentaje = $plan->porcentaje + $numc;
+        $numco = 0;
+        foreach ($plan->cursos as $curso) {
+            if ($curso->curso_area_formativa_id || $curso->investigacion || $curso->ciudadania || $curso->responsabilidad || $curso->experienciapre) {
+                $numco++;
+            }
+        }
+        if ($numco == (count($plan->cursos))) {
+            $numco = 6;
+        } else {
+            $numco = ((6 * $numco) / (count($plan->cursos)));
+        }
+        $plan->porcentaje = $plan->porcentaje + $numco;
+        $numcr = 0;
+        foreach ($plan->cursos as $curso) {
+            if ($curso->resumen) {
+                $numcr++;
+            }
+        }
+        if ($numcr == (count($plan->cursos))) {
+            $numcr = 15;
+        } else {
+            $numcr = ((15 * $numcr) / (count($plan->cursos)));
+        }
+        $plan->porcentaje = $plan->porcentaje + $numcr;
+
+        if (count($plan->perfildocente) > 0) {
+            $plan->porcentaje = $plan->porcentaje + 2;
+        }
+        if ($plan->lineamientos_metodologicos) {
+            $plan->porcentaje = $plan->porcentaje + 2;
+        }
+        if (count($plan->lineasinvestigacion) > 0) {
+            $plan->porcentaje = $plan->porcentaje + 4;
+        }
+        if ($plan->vinculo_ense_apren) {
+            $plan->porcentaje = $plan->porcentaje + 1;
+        }
+        if ($plan->practicas_pre) {
+            $plan->porcentaje = $plan->porcentaje + 1;
+        }
+        if ($plan->vinculo_formativo) {
+            $plan->porcentaje = $plan->porcentaje + 1;
+        }
         if ($plan->eval_fin_carrera) {
-            if ($plan->requisitos_egreso) {
-                if ($plan->requisitos_bachiller) {
-                    if ($plan->requisitos_titulo) {
-                        $plan->porcentaje = $plan->porcentaje + 5;
+            $plan->porcentaje = $plan->porcentaje + 1;
+        }
+        if ($plan->requisitos_egreso) {
+            $plan->porcentaje = $plan->porcentaje + 1;
+        }
+        if ($plan->requisitos_bachiller) {
+            $plan->porcentaje = $plan->porcentaje + 1;
+        }
+        if ($plan->requisitos_titulo) {
+            $plan->porcentaje = $plan->porcentaje + 1;
+        }
+
+        if (count($plan->personaldirectivo)) {
+            $plan->porcentaje = $plan->porcentaje + 2;
+        }
+        if (count($plan->plandocentes)) {
+            $plan->porcentaje = $plan->porcentaje + 6;
+        }
+        if ($plan->tipo_ambiente) {
+            $plan->porcentaje = $plan->porcentaje + 6;
+        }
+        if ($plan->recursosdidacticos) {
+            $plan->porcentaje = $plan->porcentaje + 4;
+        }
+        if (count($plan->certificacionprogresiva)) {
+            $plan->porcentaje = $plan->porcentaje + 3;
+        }
+        $calif = 0;
+        foreach ($plan->cursos as $curso) {
+            foreach ($plan->competenciasgenericas as $competenciagenerica) {
+                $evaluacion = EvaluacionCoherencia::where('curso_id', $curso->id)->where('competencia_id', $competenciagenerica->id)
+                    ->where('competencia_type', 'App\Models\Sga\CompetenciaGenerica')->first();
+                if ($evaluacion->calificacion) {
+                    $calif++;
+                }
+            }
+        };
+        if ($calif == (count($plan->cursos) * 6)) {
+            $calif = 7;
+        } else {
+            $calif = ((7 * $calif) / (count($plan->cursos) * 6));
+        }
+        $plan->porcentaje = $plan->porcentaje + $calif;
+
+        $esp = 0;
+        foreach ($plan->cursos as $curso) {
+            foreach ($plan->areasdesempenio as $area) {
+                foreach ($area->competenciasespecificas as $competenciaespecifica) {
+                    $evaluacion = EvaluacionCoherencia::where('curso_id', $curso->id)->where('competencia_id', $competenciaespecifica->id)
+                        ->where('competencia_type', 'App\Models\Sga\CompetenciaEspecifica')->first();
+                    if ($evaluacion->calificacion) {
+                        $esp++;
                     }
                 }
             }
         };
-        if ($plan->personaldirectivo) {
-            if ($plan->plandocentes) {
-                if ($plan->tipo_ambiente) {
-                    if ($plan->recursosdidacticos) {
-                        $plan->porcentaje = $plan->porcentaje + 10;
-                    }
-                }
+        foreach ($plan->areasdesempenio as $area) {
+            if ($esp == (count($plan->cursos) * (count($area->competenciasespecificas)))) {
+                $esp = 5;
+            } else {
+                $esp = ((5 * $esp) / (count($plan->cursos) * (count($area->competenciasespecificas))));
             }
         }
-        if ($plan->certificacionprogresiva) {
-            $plan->porcentaje = $plan->porcentaje + 10;
-        }
-*/
+
+        $plan->porcentaje = $plan->porcentaje + $esp;
+
+
         return [
             'plan' => $plan,
         ];
