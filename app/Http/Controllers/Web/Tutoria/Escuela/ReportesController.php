@@ -9,10 +9,10 @@ use DB;
 
 class ReportesController extends Controller
 {
-    public function consolidadoAlumnoCurso(Escuela $escuela, Request $request)
+    public function consolidados(Request $request)
     {
         $semestre = $this->inicializarSemestre($request);
 
-        return view('tutoria.escuela.reportes.consolidado_alumno_curso', compact('escuela', 'semestre'));
+        return view('tutoria.escuela.reportes.consolidados', compact('semestre'));
     }
 }

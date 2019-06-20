@@ -142,11 +142,16 @@ Route::group(['prefix' => 'tutoria', 'middleware' => ['web', 'auth:admin']], fun
     Route::resource('escuela.tutorados', 'Web\Tutoria\Escuela\TutoradosController');
     Route::resource('escuela.monitoreo', 'Web\Tutoria\Escuela\MonitoreoController');
     Route::resource('escuela.constancia', 'Web\Tutoria\Escuela\ConstanciaController');
-    Route::get('escuela/{escuela}/reportes/consolidado_alumno_curso', 'Web\Tutoria\Escuela\ReportesController@consolidadoAlumnoCurso')->name('tutoria.escuela.reportes.consolidado_alumno_curso');
     Route::resource('alumno.ficha', 'Web\Tutoria\Alumno\FichaController');
     Route::resource('trabajador.tutorados', 'Web\Tutoria\Trabajador\TutoradosController');
     Route::resource('tutorado.seguimientos', 'Web\Tutoria\Tutorado\SeguimientoController');
     Route::resource('tutorado.informes', 'Web\Tutoria\Tutorado\InformeController');
+
+    /**
+     * Reportes
+     */
+    Route::get('/escuela/reportes/consolidados', 'Web\Tutoria\Escuela\ReportesController@consolidados')->name('tutoria.escuela.reportes.consolidados');
+
 });
 
 Route::group(['prefix' => 'tutoria', 'middleware' => ['web', 'auth:admin,alumno']], function () {

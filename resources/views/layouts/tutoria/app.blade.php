@@ -30,8 +30,8 @@
         @include('layouts.tutoria._header')
         @include('layouts.tutoria._menubar')
 
-        <q-page-container class="bg-grey-1">
-            <q-page :padding="$q.screen.gt.sm" style="padding-top: 75px">
+        <q-page-container :class="$q.screen.gt.sm?'bg-grey-1':''">
+            <q-page :padding="$q.screen.gt.sm" :style="$q.screen.gt.sm?'padding-top: 75px':'padding-top: 56px'">
                 @yield('content')
                 <q-page-sticky expand position="top">
                     <q-toolbar class="bg-white text-black shadow-1">
@@ -55,6 +55,12 @@
         data: function () {
             return {
                 leftDrawerOpen: true
+            }
+        },
+        methods: {
+            formateaDecimales: function (numero, decimales) {
+                decimales = decimales || 2;
+                return parseFloat(numero).toFixed(decimales);
             }
         }
     })

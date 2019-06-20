@@ -16,7 +16,7 @@ class Semestre extends Model
     ];
 
     protected $visible = [
-        'Semestre'
+        'Semestre', 'nombre', 'id'
     ];
 
     public function scopeOrdenado($query)
