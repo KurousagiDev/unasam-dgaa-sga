@@ -12,7 +12,7 @@
     <q-toolbar-title class="text-right">
         {{$semestre}}
     </q-toolbar-title>
-    <q-btn icon="print" flat dense></q-btn>
+    <q-btn icon="print" flat dense @click="dialog = !dialog"></q-btn>
 @endsection
 @section('content')
     <div class="row justify-left relative-position">
@@ -49,8 +49,10 @@
                                     <q-td key="tutor_id" class="cursor-pointer">
                                         <q-btn size="12px" color="primary" flat>@{{ props.row.nombre_tutor }}</q-btn>
                                         <q-popup-edit v-model="props.row.tutor_id" buttons>
-                                            <q-select v-model="props.row.tutor_id" dense square outlined :options="tutores"
-                                                      option-value="id" option-label="nombre_completo" :options-dense="true"
+                                            <q-select v-model="props.row.tutor_id" dense square outlined
+                                                      :options="tutores"
+                                                      option-value="id" option-label="nombre_completo"
+                                                      :options-dense="true"
                                                       emit-value map-options outlined dense square>
                                             </q-select>
                                         </q-popup-edit>
@@ -65,6 +67,68 @@
                     <q-spinner size="50px" color="primary"></q-spinner>
                 </q-inner-loading>
             </q-card>
+            <q-dialog v-model="dialog" position="left">
+                <q-card>
+                    <q-card-section class="row items-center no-wrap">
+                        <div class="text-h6">Exportar datos</div>
+                    </q-card-section>
+                    <q-separator inset></q-separator>
+                    <q-card-section>
+                        <q-field label="Número de datos" stack-label>
+                            <template v-slot:control>
+                                <div class="self-center full-width no-outline" tabindex="0">
+                                    @{{alumnos.length}}
+                                </div>
+                            </template>
+                        </q-field>
+                        <q-list dense bordered class="q-mt-md">
+                            <q-item-label header>Columnas</q-item-label>
+                            <q-item v-for="columna in columnas" clickable v-ripple>
+                                <q-item-section avatar style="min-width: 10px">
+                                    <q-avatar color="primary" text-color="white" size="18px" icon="mdi-arrow-right-thick">
+                                    </q-avatar>
+                                </q-item-section>
+                                <q-item-section>
+                                    <q-item-label>@{{ columna.label }}</q-item-label>
+                                </q-item-section>
+                            </q-item>
+                        </q-list>
+                    </q-card-section>
+                    <q-card-actions align="justify">
+                        <q-btn color="primary" flat label="Excel" icon="mdi-file-excel" @click="exportaTablaExcel('tabla_exportar','Tutorados por escuela')"></q-btn>
+                        <q-btn color="primary" flat label="Pdf" icon="mdi-file-pdf"></q-btn>
+                        <q-btn color="primary" flat label="Copiar" icon="file_copy"></q-btn>
+                    </q-card-actions>
+                    <q-card-section style="display: none">
+                        <table id="tabla_exportar">
+                            <thead>
+                            <tr>
+                                <th>Código</th>
+                                <th>Alumno</th>
+                                <th>Currícula</th>
+                                <th>Sexo</th>
+                                <th>Vez máxima</th>
+                                <th>Cursos</th>
+                                <th>Créditos</th>
+                                <th>Tutor</th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            <tr v-for="alumno in alumnos">
+                                <td>@{{ alumno.codigo }}</td>
+                                <td>@{{ alumno.nombre_completo }}</td>
+                                <td>@{{ alumno.curricula }}</td>
+                                <td>@{{ alumno.sexo }}</td>
+                                <td>@{{ alumno.vez_maxima }}</td>
+                                <td>@{{ alumno.cursos_matriculados }}</td>
+                                <td>@{{ alumno.creditos_matriculados }}</td>
+                                <td>@{{ alumno.nombre_tutor }}</td>
+                            </tr>
+                            </tbody>
+                        </table>
+                    </q-card-section>
+                </q-card>
+            </q-dialog>
         </div>
     </div>
 @endsection
@@ -83,14 +147,33 @@
                 tutores: [],
                 columnas: [
                     {name: 'codigo', align: 'left', label: 'Código', field: 'codigo', sortable: true},
-                    {name: 'nombre_completo', align:'left', label: 'Apellidos y nombres', field: 'nombre_completo', sortable: true},
+                    {
+                        name: 'nombre_completo',
+                        align: 'left',
+                        label: 'Apellidos y nombres',
+                        field: 'nombre_completo',
+                        sortable: true
+                    },
                     {name: 'curricula', align: 'center', label: 'Currícula', field: 'curricula', sortable: true},
                     {name: 'sexo', align: 'center', label: 'Sexo', field: 'sexo', sortable: true},
                     {name: 'vez_maxima', align: 'right', label: 'Vez máxima', field: 'vez_maxima', sortable: true},
-                    {name: 'cursos_matriculados', align: 'right', label: 'Cursos', field: 'cursos_matriculados', sortable: true},
-                    {name: 'creditos_matriculados', align: 'right', label: 'Créditos', field: 'creditos_matriculados', sortable: true},
+                    {
+                        name: 'cursos_matriculados',
+                        align: 'right',
+                        label: 'Cursos',
+                        field: 'cursos_matriculados',
+                        sortable: true
+                    },
+                    {
+                        name: 'creditos_matriculados',
+                        align: 'right',
+                        label: 'Créditos',
+                        field: 'creditos_matriculados',
+                        sortable: true
+                    },
                     {name: 'tutor_id', align: 'center', label: 'Tutor', field: 'tutor_id', sortable: true}
-                ]
+                ],
+                dialog: true
             },
             created: function () {
                 this.obtenerAlumnos();

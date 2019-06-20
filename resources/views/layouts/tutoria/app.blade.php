@@ -19,7 +19,7 @@
 <!-- Fonts -->
     <link href="https://fonts.googleapis.com/css?family=Roboto:100,300,400,500,700,900|Material+Icons" rel="stylesheet"
           type="text/css">
-
+    <link rel="stylesheet" href="//cdn.materialdesignicons.com/3.6.95/css/materialdesignicons.min.css">
     <link rel="stylesheet" href="{{asset('fonts/material-design/material-design.min.css')}}">
     <link rel='stylesheet' href='http://fonts.googleapis.com/css?family=Roboto:300,400,500,300italic'>
 </head>
@@ -50,6 +50,7 @@
     Vue.http.headers.common['X-CSRF-TOKEN'] = document.head.querySelector('meta[name="csrf-token"]').content;
 </script>
 <script src="https://cdn.jsdelivr.net/npm/quasar@^1.0.0-beta.0/dist/quasar.umd.min.js"></script>
+<script src="https://unpkg.com/xlsx/dist/xlsx.full.min.js"></script>
 <script>
     Vue.mixin({
         data: function () {
@@ -61,6 +62,21 @@
             formateaDecimales: function (numero, decimales) {
                 decimales = decimales || 2;
                 return parseFloat(numero).toFixed(decimales);
+            },
+            exportaExcel: function (datos, title) {
+                title = title || 'Libro1';
+
+                var datos = XLSX.utils.json_to_sheet(datos)
+                var wb = XLSX.utils.book_new();
+                XLSX.utils.book_append_sheet(wb, datos, 'Hoja1');
+
+                XLSX.writeFile(wb, title + '.xlsx');
+            },
+            exportaTablaExcel: function (tabla, title) {
+                title = title || 'Libro1';
+                var tbl = document.getElementById(tabla);
+                var wb = XLSX.utils.table_to_book(tbl);
+                XLSX.writeFile(wb, title + '.xlsx');
             }
         }
     })

@@ -9,7 +9,7 @@
         </q-toolbar-title>
     </div>
     <q-space></q-space>
-    <q-btn icon="print" flat dense></q-btn>
+    <q-btn icon="print" flat dense @click="exportaExcel(alumnos, 'Alumnos')"></q-btn>
 @endsection
 @section('content')
     <div class="row justify-left relative-position">

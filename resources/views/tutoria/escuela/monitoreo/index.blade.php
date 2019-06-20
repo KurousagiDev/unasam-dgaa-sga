@@ -12,7 +12,7 @@
     <q-toolbar-title class="text-right">
         {{$semestre}}
     </q-toolbar-title>
-    <q-btn icon="print" flat dense></q-btn>
+    <q-btn icon="print" flat dense @click="exportaExcel(tutorados, 'Alumnos')"></q-btn>
 @endsection
 @section('content')
     <div class="row justify-left relative-position">
