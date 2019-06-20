@@ -34,7 +34,7 @@
                     <div class="col-md-8 col-md-offset-2" style="text-align: justify">
                         <div class="row">
                             <div class="col-md-12">
-                                <iframe src="https://docs.google.com/forms/d/e/1FAIpQLScxQYGgEZdZVTlOXIz2VzbR3KPJec0J6OEQDisOLDRkk0ip6A/viewform?embedded=true"
+                                <iframe src="https://docs.google.com/forms/d/e/1FAIpQLSfuM2zak3KGf-29UkdlOwRDBfIps7GD6XSxRBNH1UZiWfDzFQ/viewform?embedded=true"
                                         width="640" height="729" frameborder="0" marginheight="0" marginwidth="0">
                                     Cargando…
                                 </iframe>
@@ -46,7 +46,7 @@
             </div>
             <div class="panel-footer">
                 <form action="{{route('lectura.store')}}" method="POST">
-                    <input type="hidden" name="anuncio_id" value="7">
+                    <input type="hidden" name="anuncio_id" value="8">
                 {{csrf_field()}}
                 <!--div class="row">
                           <div class="col-md-12">
