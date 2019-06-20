@@ -11,7 +11,9 @@
             <div class="panel-body">
                 Porcentaje de ingreso del plan de estudios
                 <div class="progress progress-striped active">
-                    <div style="width: @{{ plan.porcentaje }}%;" class="progress-bar progress-bar-info">@{{ plan.porcentaje }}%</div>
+                    <div style="width: @{{ plan.porcentaje }}%;"
+                         class="progress-bar progress-bar-info">@{{ plan.porcentaje }}%
+                    </div>
                 </div>
             </div>
             <!-- Bubble Numbers Form Wizard -->
@@ -112,7 +114,6 @@
                 </div>
 
 
-
                 <!--Form-->
                 <form class="form-horizontal">
                     <input type="hidden" id="ruta_datos"
@@ -159,7 +160,7 @@
                                             </button>
                                         </div>
                                     </div>
-
+                                    <br>
                                     <label class="col-lg-2 control-label"><b>Resolución de Consejo de
                                             Facultad:</b></label>
                                     <div class="col-lg-6">
@@ -276,7 +277,7 @@
 
                                 <div class="form-group">
                                     <div class="row">
-                                        <label class="col-lg-2 control-label"><b>Bases legales:</b></label>
+                                        <label class="col-lg-2 control-label"><b>(1.2.) Bases legales:</b></label>
                                         <div class="col-lg-4">
                                             <button class="btn btn-xs btn-primary fa fa-plus"
                                                     v-on:click="agregarBaseLegal" type="button">
@@ -299,14 +300,14 @@
                                     </div>
                                 </div>
                                 <div class="form-group">
-                                    <label class="col-lg-2 control-label"><b>Misión de la facultad</b></label>
+                                    <label class="col-lg-2 control-label"><b>(1.4.) Misión de la facultad</b></label>
                                     <div class="col-lg-4">
                                         <textarea class="form-control z-depth-1"
                                                   v-model="plan.mision.descripcion_mision"
                                                   cols="20"
                                                   rows="5" required></textarea>
                                     </div>
-                                    <label class="col-lg-2 control-label"><b>Visión de la facultad</b></label>
+                                    <label class="col-lg-2 control-label"><b>(1.4.) Visión de la facultad</b></label>
                                     <div class="col-lg-4">
                                         <textarea class="form-control z-depth-1"
                                                   v-model="plan.vision.descripcion_vision"
@@ -316,14 +317,14 @@
                                 </div>
 
                                 <div class="form-group">
-                                    <label class="col-lg-2 control-label"><b>Justificación de actualización
+                                    <label class="col-lg-2 control-label"><b>(1.5.) Justificación de actualización
                                             del plan de estudios</b></label>
                                     <div class="col-lg-4">
                                         <textarea class="form-control z-depth-1" v-model="plan.justificacion"
                                                   cols="20"
                                                   rows="5" required></textarea>
                                     </div>
-                                    <label class="col-lg-2 control-label"><b>Fundamentacion de la
+                                    <label class="col-lg-2 control-label"><b>(3.3.) Fundamentacion de la
                                             Carrera</b></label>
                                     <div class="col-lg-4">
                                         <textarea class="form-control z-depth-1"
@@ -334,9 +335,8 @@
                                 </div>
                                 <div class="form-group">
                                     <div class="row">
-                                        <label class="col-lg-2 control-label"><b>Objetivos educacionales de la
-                                                formación
-                                                profesional :</b></label>
+                                        <label class="col-lg-2 control-label"><b>(3.4.) Objetivos educacionales de la
+                                                formación profesional :</b></label>
                                         <div class="col-lg-4">
                                             <button class="btn btn-xs btn-primary fa fa-plus"
                                                     v-on:click="agregarObjetivo" type="button">
@@ -359,7 +359,7 @@
                             </div>
                             <!--Second tab-->
                             <div id="demo-step-tab2" class="tab-pane fade">
-                                <b> Agregar diagnóstico de la carrera profesional</b>
+                                <b>(2.1.) Agregar diagnóstico de la carrera profesional</b>
                                 <button class="btn btn-xs btn-primary fa fa-plus"
                                         v-on:click="agregarFoda" type="button">
                                 </button>
@@ -421,7 +421,7 @@
                                 <br>
                                 <div class="form-group">
                                     <div class="row">
-                                        <label class="col-lg-3 control-label"><b>Competencias
+                                        <label class="col-lg-3 control-label"><b>(3.5.1.) Competencias
                                                 Académicas:</b></label>
                                         <div class="col-lg-4">
                                             <button class="btn btn-xs btn-primary fa fa-plus"
@@ -445,7 +445,7 @@
                                     </div>
                                     <br>
                                     <div class="row">
-                                        <label class="col-lg-3 control-label"><b>Requisitos de postulación e
+                                        <label class="col-lg-3 control-label"><b>(3.5.2.) Requisitos de postulación e
                                                 ingreso:</b></label>
                                         <div class="col-lg-6">
                                         <textarea class="form-control z-depth-1" v-model="plan.requisitos_ingreso"
@@ -459,7 +459,7 @@
                                     width: 85%;" align="center">
                                         <thead>
                                         <tr class="bg-gray">
-                                            <th>Áreas de Desempeño
+                                            <th>(6.) Áreas de Formación
                                                 <button class="btn btn-xs btn-primary fa fa-plus"
                                                         v-on:click="agregarArea" type="button">
                                                 </button>
@@ -469,25 +469,36 @@
                                         </tr>
                                         </thead>
                                         <tbody>
+
                                         <tr v-for="areadesempenio in plan.areasdesempenio">
                                             <td>
-                                                <input type="text" v-model="areadesempenio.descripcion"
-                                                       class="form-control"
-                                                       placeholder="Ingrese área de desempeño">
+                                                <div class="input-group mar-btm">
+                                                    <input type="text" v-model="areadesempenio.descripcion"
+                                                           class="form-control"
+                                                           placeholder="Ingrese área de formación">
+                                                    <span class="input-group-btn">
+                                                          <button class="btn btn-xs btn-danger btn-icon fa fa-remove"
+                                                                  v-on:click.prevent="plan.areasdesempenio.$remove(areadesempenio)">
+                                                    </button>
+                                                    </span>
+                                                </div>
                                             </td>
                                             <td>
                                                 <button class="btn btn-xs btn-primary fa fa-plus"
                                                         v-on:click="agregarEspecifica(areadesempenio)"
                                                         type="button">
                                                 </button>
-                                                <div v-for="(index,competenciaespecifica) in areadesempenio.competenciasespecificas">
+                                                <div class="input-group mar-btm"
+                                                     v-for="(index,competenciaespecifica) in areadesempenio.competenciasespecificas">
+
                                                     <textarea type="text" v-model="competenciaespecifica.descripcion"
                                                               class="form-control"
                                                               placeholder="Ingrese competencia específica"></textarea>
-
-                                                    <button class="btn btn-xs btn-danger btn-labeled fa fa-remove"
+                                                    <span class="input-group-btn">
+                                                    <button class="btn btn-xs btn-danger btn-icon fa fa-remove"
                                                             v-on:click.prevent="areadesempenio.competenciasespecificas.$remove(competenciaespecifica)">
                                                     </button>
+                                            </span>
                                                 </div>
                                             </td>
                                             <td>
@@ -497,19 +508,20 @@
                                                             type="button">
                                                     </button>
                                                     <div v-for="unidadcompetencia in competenciaespecifica.unidadescompetenciasespecificas">
-                                                        <div class="row">
+                                                        <div class="input-group mar-btm">
                                                             <input type="text" class="form-control"
                                                                    v-model="unidadcompetencia.codigo"
                                                                    placeholder="Ingrese código de la unidad de competencia">
-
+                                                            <textarea type="text"
+                                                                      placeholder="Ingrese unidad de competencia"
+                                                                      v-model="unidadcompetencia.descripcion"
+                                                                      class="form-control"></textarea>
+                                                            <span class="input-group-btn">
+                                                                <button class="btn btn-xs btn-danger btn-icon fa fa-remove"
+                                                                        v-on:click.prevent="competenciaespecifica.unidadescompetenciasespecificas.$remove(unidadcompetencia)">
+                                                            </button>
+                                                            </span>
                                                         </div>
-                                                        <textarea type="text"
-                                                                  placeholder="Ingrese unidad de competencia"
-                                                                  v-model="unidadcompetencia.descripcion"
-                                                                  class="form-control"></textarea>
-                                                        <button class="btn btn-xs btn-danger btn-labeled fa fa-remove"
-                                                                v-on:click.prevent="competenciaespecifica.unidadescompetenciasespecificas.$remove(unidadcompetencia)">
-                                                        </button>
                                                     </div>
                                                 </div>
                                             </td>
@@ -590,7 +602,7 @@
                             <!--Fourth tab-->
                             <div id="demo-step-tab4" class="tab-pane">
                                 <div class="row">
-                                    <div class="col-md-12 table-responsive">
+                                    <div class="col-md-12 table-responsive"><b>(7.2.)</b>
                                         <table class="table table-bordered">
                                             <thead>
                                             <tr class="bg-gray">
@@ -603,7 +615,7 @@
                                                 <th rowspan="2"><p style="transform: rotate(270deg);">Ciclo</p></th>
                                                 <th width="20%" rowspan="2"><p>Áreas de formación</p></th>
                                                 <th width="20%" colspan="4">Componente</th>
-                                                <th width="20%" colspan="1">Requisito</th>
+                                                <th width="20%" rowspan="2">Requisito</th>
 
                                             </tr>
                                             <tr class="bg-gray">
@@ -685,16 +697,29 @@
                                                 </td>
 
                                                 <td>
-                                                    <input type="checkbox" v-model="curso.investigacion">
+                                                    <input type="radio" :name="'curso'+curso.id"
+                                                           v-model="curso.componente"
+                                                           value="investigacion">
                                                 </td>
                                                 <td>
-                                                    <input type="checkbox" v-model="curso.ciudadania">
+                                                    <input type="radio" :name="'curso'+curso.id"
+                                                           v-model="curso.componente"
+                                                           value="ciudadania">
                                                 </td>
                                                 <td>
-                                                    <input type="checkbox" v-model="curso.responsabilidad">
+                                                    <input type="radio" :name="'curso'+curso.id"
+                                                           v-model="curso.componente"
+                                                           value="responsabilidad">
                                                 </td>
                                                 <td>
-                                                    <input type="checkbox" v-model="curso.experienciapre">
+                                                    <input type="radio" :name="'curso'+curso.id"
+                                                           v-model="curso.componente"
+                                                           value="experienciapre">
+                                                </td>
+                                                <td>
+                                                    <template v-for="prerequisito in curso.prerequisitos">
+                                                        @{{ prerequisito.CursoPre }}
+                                                    </template>
                                                 </td>
 
                                             </tr>
@@ -707,7 +732,7 @@
                             <!--five tab-->
                             <div id="demo-step-tab5" class="tab-pane">
                                 <div class="row">
-                                    <div class="col-md-12 table-responsive">
+                                    <div class="col-md-12 table-responsive"><b>(7.6.)</b>
                                         <table class="table table-bordered">
                                             <thead>
                                             <tr class="bg-gray">
@@ -751,7 +776,7 @@
                             <div id="demo-step-tab6" class="tab-pane">
                                 <div class="form-group">
                                     <div class="row">
-                                        <label class="col-lg-3 control-label"><b>Perfil docente:</b></label>
+                                        <label class="col-lg-3 control-label"><b>(8.) Perfil docente:</b></label>
                                         <div class="col-lg-4">
                                             <button class="btn btn-xs btn-primary fa fa-plus"
                                                     v-on:click="agregarPerfilDocente" type="button">
@@ -774,7 +799,7 @@
                                 </div>
                                 <div class="form-group">
                                     <div class="row">
-                                        <label class="col-lg-3 control-label"><b>Lineamientos metodológicos de
+                                        <label class="col-lg-3 control-label"><b>(10.1.) Lineamientos metodológicos de
                                                 enseñanza
                                                 y aprendizaje:</b></label>
                                         <div class="col-lg-7">
@@ -786,7 +811,7 @@
                                 </div>
                                 <div class="form-group">
                                     <div class="row">
-                                        <label class="col-lg-3 control-label"><b>Agregar Líneas de
+                                        <label class="col-lg-3 control-label"><b>(10.2.1.) Agregar Líneas de
                                                 Investigación:</b></label>
 
                                         <button class="btn btn-xs btn-info fa fa-plus"
@@ -838,7 +863,8 @@
                                 <div class="form-group">
                                     <div class="row">
                                         <label class="col-lg-3 control-label"><b>
-                                                Vínculo del proceso de enseñanza-aprendizaje con la investigación
+                                                (10.2.2.) Vínculo del proceso de enseñanza-aprendizaje con la
+                                                investigación
                                                 formativa:</b></label>
                                         <div class="col-lg-7">
                                         <textarea class="form-control z-depth-1"
@@ -850,7 +876,7 @@
                                 <div class="form-group">
                                     <div class="row">
                                         <label class="col-lg-3 control-label"><b>
-                                                Practicas por profesionales:</b></label>
+                                                (10.3.) Practicas pre profesionales:</b></label>
                                         <div class="col-lg-7">
                                         <textarea class="form-control z-depth-1" v-model="plan.practicas_pre"
                                                   cols="40" rows="15" required></textarea>
@@ -860,7 +886,7 @@
                                 <div class="form-group">
                                     <div class="row">
                                         <label class="col-lg-3 control-label"><b>
-                                                Vínculo del proceso de formativo con la responsabilidad
+                                                (10.4.) Vínculo del proceso de formativo con la responsabilidad
                                                 social:</b></label>
                                         <div class="col-lg-7">
                                         <textarea class="form-control z-depth-1"
@@ -869,12 +895,14 @@
                                         </div>
                                     </div>
                                 </div>
-
-                                <label class="col-lg-3 control-label"><b>Graduación y titulación</b></label>
+                                <hr>
+                                <div class="form-group">
+                                    <label class="col-lg-3 control-label"><b>(11.) Graduación y titulación</b></label>
+                                </div>
                                 <div class="form-group">
                                     <div class="row">
                                         <label class="col-lg-3 control-label"><b>
-                                                Evaluación de fin de carrera:</b></label>
+                                                (11.1.) Evaluación de fin de carrera:</b></label>
                                         <div class="col-lg-7">
                                         <textarea class="form-control z-depth-1"
                                                   v-model="plan.eval_fin_carrera"
@@ -885,7 +913,7 @@
                                 <div class="form-group">
                                     <div class="row">
                                         <label class="col-lg-3 control-label"><b>
-                                                Requisitos de egreso:</b></label>
+                                                (11.2.) Requisitos de egreso:</b></label>
                                         <div class="col-lg-7">
                                         <textarea class="form-control z-depth-1"
                                                   v-model="plan.requisitos_egreso"
@@ -896,7 +924,7 @@
                                 <div class="form-group">
                                     <div class="row">
                                         <label class="col-lg-3 control-label"><b>
-                                                Requisitos para obtener el grado de bachiller:</b></label>
+                                                (11.3.) Requisitos para obtener el grado de bachiller:</b></label>
                                         <div class="col-lg-7">
                                         <textarea class="form-control z-depth-1"
                                                   v-model="plan.requisitos_bachiller"
@@ -907,7 +935,7 @@
                                 <div class="form-group">
                                     <div class="row">
                                         <label class="col-lg-3 control-label"><b>
-                                                Requisitos para la titulación:</b></label>
+                                                (11.4.) Requisitos para la titulación:</b></label>
                                         <div class="col-lg-7">
                                         <textarea class="form-control z-depth-1"
                                                   v-model="plan.requisitos_titulo"
@@ -924,7 +952,7 @@
                                         <table class="table table-bordered">
                                             <thead>
                                             <tr class="bg-gray">
-                                                <th class="text-center" colspan="6">Personal directivo
+                                                <th class="text-center" colspan="6"><b>(12.1.) Personal directivo</b>
                                                     <button class="btn btn-xs btn-primary fa fa-plus"
                                                             v-on:click="agregarPersonalDirectivo" type="button">
                                                     </button>
@@ -993,7 +1021,7 @@
                                                     <thead>
                                                     <tr class="bg-gray">
                                                         <th class="text-center" colspan="5">
-                                                            Docentes Nombrados
+                                                            (12.1.2.) Docentes Nombrados
                                                             <button class="btn btn-xs btn-primary fa fa-plus"
                                                                     v-on:click="agregarDocentesNombrados"
                                                                     type="button">
@@ -1040,7 +1068,7 @@
                                                     <thead>
                                                     <tr class="bg-gray">
                                                         <th class="text-center" colspan="5">
-                                                            Docentes Contratados
+                                                            (12.1.2.) Docentes Contratados
                                                             <button class="btn btn-xs btn-primary fa fa-plus"
                                                                     v-on:click="agregarDocentesContratados"
                                                                     type="button">
@@ -1085,7 +1113,7 @@
                                         <div class="row">
                                             <div class="row">
                                                 <label class="col-lg-6 control-label"><b>
-                                                        AGREGAR INFRAESTRUCTURA:</b></label>
+                                                        (12.2.) AGREGAR INFRAESTRUCTURA:</b></label>
                                                 <button class="btn btn-xs btn-info fa fa-plus"
                                                         v-on:click="agregarTipoAmbiente" type="button">
                                                 </button>
@@ -1159,7 +1187,7 @@
                                                     <thead>
                                                     <tr class="bg-gray">
                                                         <th class="text-center" colspan="3">
-                                                            Recursos didácticos
+                                                            (12.2.6.) Recursos didácticos
                                                             <button class="btn btn-xs btn-primary fa fa-plus"
                                                                     v-on:click="agregarRecursoDidactico"
                                                                     type="button">
@@ -1204,7 +1232,7 @@
                                             <thead>
                                             <tr class="bg-gray">
                                                 <th class="text-center" colspan="6">
-                                                    Implementación de la Certificación progresiva
+                                                    (13.1.) Implementación de la Certificación progresiva
                                                     <button class="btn btn-xs btn-primary fa fa-plus"
                                                             v-on:click="agregarCertificacionProgresiva"
                                                             type="button">
@@ -1255,7 +1283,8 @@
                                                     <thead>
                                                     <tr class="bg-gray">
                                                         <th class="text-center" colspan="12">
-                                                            Evaluación de la Coherencia de competencias genéricas
+                                                            (14.1.) Evaluación de la Coherencia de competencias
+                                                            genéricas
                                                             y específicas con el plan de estudios
                                                         </th>
                                                     </tr>
@@ -1395,7 +1424,7 @@
                     vision: {id: 0, descripcion_vision: ''},
                     controldocumentos: [{cargo: '', nombre: '', fecha: ''}],
                     objetivos: [],
-                    porcentaje:''
+                    porcentaje: ''
                 },
             },
             ready: function () {

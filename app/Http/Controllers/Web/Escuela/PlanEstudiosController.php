@@ -339,15 +339,38 @@ class PlanEstudiosController extends Controller
         };
 
         foreach ($request->get('plan')['cursos'] as $curso) {
+            if (!isset($curso['componente'])) {
+                continue;
+            }
+            if ($curso['componente'] == 'investigacion') {
+                $investigacion = 1;
+            } else {
+                $investigacion = 0;
+            }
+            if ($curso['componente'] == 'ciudadania') {
+                $ciudadania = 1;
+            } else {
+                $ciudadania = 0;
+            }
+            if ($curso['componente'] == 'responsabilidad') {
+                $responsabilidad = 1;
+            } else {
+                $responsabilidad = 0;
+            }
+            if ($curso['componente'] == 'experienciapre') {
+                $experienciapre = 1;
+            } else {
+                $experienciapre = 0;
+            }
 
             $curso_plan = Curso::where('id', $curso['id'])->where('Curricula', $curricula->Curricula)->update([
                 'unidad_competencia_id' => $curso['unidad_competencia_id'],
                 'Ciclo' => $curso['Ciclo'],
                 'curso_area_formativa_id' => $curso['curso_area_formativa_id'],
-                'investigacion' => $curso['investigacion'],
-                'ciudadania' => $curso['ciudadania'],
-                'responsabilidad' => $curso['responsabilidad'],
-                'experienciapre' => $curso['experienciapre'],
+                'investigacion' => $investigacion,
+                'ciudadania' => $ciudadania,
+                'responsabilidad' => $responsabilidad,
+                'experienciapre' => $experienciapre,
                 'resumen' => $curso['resumen'],
                 'plan_estudios_id' => $plan->id
             ]);
@@ -689,6 +712,19 @@ class PlanEstudiosController extends Controller
             $curso->Nombre = utf8_encode($curso->Nombre);
             $curso->resumen = utf8_encode($curso->resumen);
             $curso->valorcompetencia = '';
+            $curso->load('prerequisitos');
+            if ($curso->investigacion) {
+                $curso->componente = 'investigacion';
+            }
+            if ($curso->ciudadania) {
+                $curso->componente = 'ciudadania';
+            }
+            if ($curso->responsabilidad) {
+                $curso->componente = 'responsabilidad';
+            }
+            if ($curso->experienciapre) {
+                $curso->componente = 'experienciapre';
+            }
             return $curso;
         });
         $plan->competenciasgenericas = CompetenciaGenerica::get();
@@ -743,12 +779,24 @@ class PlanEstudiosController extends Controller
         });
         $plan->load('areasdesempenio.competenciasespecificas.unidadescompetenciasespecificas', 'objetivos',
             'tipo_ambiente.infraestructura.mobiliario', 'tipo_ambiente.infraestructura.equipamiento',
-            'mision', 'vision', 'resoluciones', 'comisionactualizacion', 'diagnosticocarrera',
+            'resoluciones', 'comisionactualizacion', 'diagnosticocarrera',
             'baseslegales', 'competenciasacademicas', 'perfildocente', 'lineasinvestigacion', 'personaldirectivo');
         $plan->controlcambios->map(function ($cambio) {
             $cambio->version = utf8_encode($cambio->version);
             return $cambio;
         });
+        $mi = $plan->mision()->first();
+        if (is_null($mi)) {
+            $plan->mision = ['descripcion_mision' => ''];
+        } else {
+            $plan->mision;
+        }
+        $vi = $plan->vision()->first();
+        if (is_null($vi)) {
+            $plan->vision = ['descripcion_vision' => ''];
+        } else {
+            $plan->vision;
+        }
         $plan->docentes = Trabajador::get();
         $plan->docentes->map(function ($docente) {
             $docente->ApellidoPaterno = utf8_encode($docente->ApellidoPaterno);
@@ -890,13 +938,95 @@ class PlanEstudiosController extends Controller
         }
         $plan->porcentaje = 0;
         if ($plan->denominacion) {
-            if ($plan->codigo) {
-
-            }
+            $plan->porcentaje = $plan->pocentaje + 1;
+        }
+        if ($plan->codigo) {
+            $plan->porcentaje = $plan->pocentaje + 1;
+        }
+        if ($plan->resoluciones) {
+            $plan->porcentaje = $plan->pocentaje + 1;
+        }
+        if ($plan->controldocumentos) {
+            $plan->porcentaje = $plan->pocentaje + 2;
+        }
+        if ($plan->controlcambios) {
+            $plan->porcentaje = $plan->pocentaje + 1;
+        }
+        if ($plan->comisionactualizacion) {
+            $plan->porcentaje = $plan->pocentaje + 2;
+        }
+        if ($plan->baseslegales) {
+            $plan->porcentaje = $plan->pocentaje + 1;
+        }
+        if ($plan->mision) {
+            $plan->porcentaje = $plan->pocentaje + 1;
+        }
+        if ($plan->vision) {
+            $plan->porcentaje = $plan->pocentaje + 1;
+        }
+        if ($plan->justificacion) {
+            $plan->porcentaje = $plan->pocentaje + 1;
+        }
+        if ($plan->diagnosticocarrera) {
+            $plan->porcentaje = $plan->pocentaje + 3;
+        }
+        if ($plan->fundamentacion_carrera) {
+            $plan->porcentaje = $plan->pocentaje + 1;
+        }
+        if ($plan->objetivos) {
+            $plan->porcentaje = $plan->pocentaje + 1;
+        }
+        if ($plan->competenciasacademicas) {
+            $plan->porcentaje = $plan->pocentaje + 2;
+        }
+        if ($plan->requisitos_ingreso) {
             $plan->porcentaje = $plan->porcentaje + 1;
         }
+        if ($plan->areasdesempenio) {
+            $plan->porcentaje = $plan->porcentaje + 13;
+        };
 
+        $dato = $plan->porcentaje;
+        $totalcursos=count($plan->cursos);
+        $plan->cursos->each(function ($curso) use ($dato,$totalcursos) {
+            if ($curso->curso_area_formativa_id && ($curso->investigacion || $curso->ciudadania || $curso->responsabilidad || $curso->experienciapre)) {
+                $dato=$dato+(count($totalcursos)/27);
+            }
+        });
 
+        $plan->porcentaje = $plan->porcentaje + $dato;
+
+        /*if ($plan->lineamientos_metodologicos) {
+            if ($plan->lineasinvestigacion) {
+                if ($plan->practicas_pre) {
+                    if ($plan->vinculo_ense_apren) {
+                        $plan->porcentaje = $plan->porcentaje + 10;
+                    }
+                }
+            }
+        };
+        if ($plan->eval_fin_carrera) {
+            if ($plan->requisitos_egreso) {
+                if ($plan->requisitos_bachiller) {
+                    if ($plan->requisitos_titulo) {
+                        $plan->porcentaje = $plan->porcentaje + 5;
+                    }
+                }
+            }
+        };
+        if ($plan->personaldirectivo) {
+            if ($plan->plandocentes) {
+                if ($plan->tipo_ambiente) {
+                    if ($plan->recursosdidacticos) {
+                        $plan->porcentaje = $plan->porcentaje + 10;
+                    }
+                }
+            }
+        }
+        if ($plan->certificacionprogresiva) {
+            $plan->porcentaje = $plan->porcentaje + 10;
+        }
+*/
         return [
             'plan' => $plan,
         ];
