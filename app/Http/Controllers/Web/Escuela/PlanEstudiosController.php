@@ -775,8 +775,7 @@ class PlanEstudiosController extends Controller
         });
         $plan->load('areasdesempenio.competenciasespecificas.unidadescompetenciasespecificas', 'objetivos',
             'tipo_ambiente.infraestructura.mobiliario', 'tipo_ambiente.infraestructura.equipamiento',
-            'resoluciones', 'comisionactualizacion', 'diagnosticocarrera',
-            'baseslegales', 'competenciasacademicas', 'perfildocente', 'lineasinvestigacion', 'personaldirectivo');
+            'resoluciones', 'comisionactualizacion', 'diagnosticocarrera', 'baseslegales', 'competenciasacademicas', 'perfildocente', 'lineasinvestigacion', 'personaldirectivo');
         $plan->controlcambios->map(function ($cambio) {
             $cambio->version = utf8_encode($cambio->version);
             return $cambio;
