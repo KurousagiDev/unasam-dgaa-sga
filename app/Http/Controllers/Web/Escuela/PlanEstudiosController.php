@@ -935,45 +935,51 @@ class PlanEstudiosController extends Controller
         if ($plan->denominacion) {
             $plan->porcentaje = $plan->porcentaje + 0.2;
         }
-        if ($plan->resoluciones) {
+        if (count($plan->resoluciones)>0) {
             $plan->porcentaje = $plan->porcentaje + 0.5;
         }
+
         if ($plan->resolucion_aprobacion) {
             $plan->porcentaje = $plan->porcentaje + 0.2;
         }
-        if ($plan->controldocumentos) {
+        if (count($plan->controldocumentos)) {
             $plan->porcentaje = $plan->porcentaje + 1.2;
         }
-        if ($plan->controlcambios) {
+
+        if (count($plan->controlcambios)) {
             $plan->porcentaje = $plan->porcentaje + 1;
         }
-        if ($plan->comisionactualizacion) {
+
+        if (count($plan->comisionactualizacion)) {
             $plan->porcentaje = $plan->porcentaje + 1;
         }
-        if ($plan->baseslegales) {
+
+        if (count($plan->baseslegales)) {
             $plan->porcentaje = $plan->porcentaje + 1;
         }
+
         if ($plan->mision) {
             $plan->porcentaje = $plan->porcentaje + .2;
         }
         if ($plan->vision) {
             $plan->porcentaje = $plan->porcentaje + .2;
         }
+
         if ($plan->justificacion) {
             $plan->porcentaje = $plan->porcentaje + 1;
         }
-        if ($plan->objetivos) {
+        if (count($plan->objetivos)>0) {
             $plan->porcentaje = $plan->porcentaje + 1;
         }
         if ($plan->fundamentacion_carrera) {
             $plan->porcentaje = $plan->porcentaje + 1;
         }
 
-        if ($plan->diagnosticocarrera) {
+        if (count($plan->diagnosticocarrera)>0) {
             $plan->porcentaje = $plan->porcentaje + 4;
         }
 
-        if ($plan->competenciasacademicas) {
+        if (count($plan->competenciasacademicas)>0) {
             $plan->porcentaje = $plan->porcentaje + 2;
         }
         if ($plan->requisitos_ingreso) {
@@ -1003,7 +1009,9 @@ class PlanEstudiosController extends Controller
         } else {
             $numc = ((10 * $numc) / (count($plan->cursos)));
         }
+
         $plan->porcentaje = $plan->porcentaje + $numc;
+
         $numco = 0;
         foreach ($plan->cursos as $curso) {
             if ($curso->curso_area_formativa_id || $curso->investigacion || $curso->ciudadania || $curso->responsabilidad || $curso->experienciapre) {
@@ -1060,19 +1068,19 @@ class PlanEstudiosController extends Controller
             $plan->porcentaje = $plan->porcentaje + 1;
         }
 
-        if (count($plan->personaldirectivo)) {
+        if (count($plan->personaldirectivo)>0) {
             $plan->porcentaje = $plan->porcentaje + 2;
         }
-        if (count($plan->plandocentes)) {
+        if (count($plan->plandocentes)>0) {
             $plan->porcentaje = $plan->porcentaje + 6;
         }
-        if ($plan->tipo_ambiente) {
+        if (count($plan->tipo_ambiente)>0) {
             $plan->porcentaje = $plan->porcentaje + 6;
         }
-        if ($plan->recursosdidacticos) {
+        if (count($plan->recursosdidacticos)>0) {
             $plan->porcentaje = $plan->porcentaje + 4;
         }
-        if (count($plan->certificacionprogresiva)) {
+        if (count($plan->certificacionprogresiva)>0) {
             $plan->porcentaje = $plan->porcentaje + 3;
         }
         $calif = 0;
@@ -1081,9 +1089,8 @@ class PlanEstudiosController extends Controller
                 $evaluacion = EvaluacionCoherencia::where('curso_id', $curso->id)->where('competencia_id', $competenciagenerica->id)
                     ->where('competencia_type', 'App\Models\Sga\CompetenciaGenerica')->first();
                 if ($evaluacion) {
-                    if ($evaluacion->calificacion) {
+                    if ($evaluacion->calificacion !=0) {
                         $calif++;
-
                     }
                 }
             }
@@ -1102,7 +1109,7 @@ class PlanEstudiosController extends Controller
                     $evaluacion = EvaluacionCoherencia::where('curso_id', $curso->id)->where('competencia_id', $competenciaespecifica->id)
                         ->where('competencia_type', 'App\Models\Sga\CompetenciaEspecifica')->first();
                     if ($evaluacion) {
-                        if ($evaluacion->calificacion) {
+                        if ($evaluacion->calificacion!=0) {
                             $esp++;
                         }
                     }
@@ -1118,7 +1125,7 @@ class PlanEstudiosController extends Controller
         }
 
         $plan->porcentaje = $plan->porcentaje + $esp;
-
+        $plan->porcentaje=number_format($plan->porcentaje,2);
 
         return [
             'plan' => $plan,
