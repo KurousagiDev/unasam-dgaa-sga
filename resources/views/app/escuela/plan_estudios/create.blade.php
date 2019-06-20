@@ -126,13 +126,16 @@
 
                                 <div class="form-group">
                                     <label class="col-lg-2 control-label"><b>Denominación del plan:</b></label>
-                                    <div class="col-lg-4">
+                                    <div class="col-lg-3">
                                         <input class="form-control z-depth-1" v-model="plan.denominacion">
                                     </div>
                                     <label class="col-lg-1 control-label"><b>Código:</b></label>
-                                    <div class="col-lg-4">
+                                    <div class="col-lg-2">
                                         <input class="form-control z-depth-1" v-model="plan.codigo" cols="20"
                                                rows="5" disabled>
+                                    </div>
+                                    <div class="col-lg-4">
+                                        <input class="form-control z-depth-1" value="{{$escuela->nombre}}" disabled>
                                     </div>
                                 </div>
 
@@ -1424,7 +1427,8 @@
                     vision: {id: 0, descripcion_vision: ''},
                     controldocumentos: [{cargo: '', nombre: '', fecha: ''}],
                     objetivos: [],
-                    porcentaje: ''
+                    porcentaje: '',
+                    escuela:''
                 },
             },
             ready: function () {

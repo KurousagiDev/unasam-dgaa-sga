@@ -733,12 +733,8 @@ class PlanEstudiosController extends Controller
             $generica->codigo = utf8_encode($generica->codigo);
             return $generica;
         });
-        $codigo = explode(' ', $escuela->nombre);
-        $esc = "";
-        foreach ($codigo as $w) {
-            $esc .= substr($w, 0, 3);
-        };
-        $plan->codigo = utf8_encode($esc . '-' . $curricula->Curricula . '-2019');
+
+        $plan->codigo = utf8_encode($escuela->escuela_id . '-' . $curricula->Curricula . '-2019');
 
         $plan->competencias = [[
             'id' => 'g',
