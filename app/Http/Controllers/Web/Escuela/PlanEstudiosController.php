@@ -1141,6 +1141,7 @@ class PlanEstudiosController extends Controller
             $unidades = $plan->load('modelo_educativo.competenciasgenericas.unidadescompetenciasgenericas');
             foreach ($unidades->modelo_educativo->competenciasgenericas as $competenciasgenericas) {
                 foreach ($competenciasgenericas->unidadescompetenciasgenericas as $unidadescompetenciasgenericas) {
+                    $unidadescompetenciasgenericas->descripcion = utf8_encode($unidadescompetenciasgenericas->descripcion);
                     $unidadescompetenciasgenericas->competencia_type = utf8_encode($unidadescompetenciasgenericas->competencia_type);
                     $unidadescompetenciasgenericas->codigo = utf8_encode($unidadescompetenciasgenericas->codigo);
                     $unidadescompetencias->push($unidadescompetenciasgenericas);
@@ -1152,6 +1153,7 @@ class PlanEstudiosController extends Controller
             foreach ($unidades->areasdesempenio as $areadesempenio) {
                 foreach ($areadesempenio->competenciasespecificas as $competenciasespecificas) {
                     foreach ($competenciasespecificas->unidadescompetenciasespecificas as $unidadescompetenciasespecificas) {
+                        $unidadescompetenciasespecificas->descripcion = utf8_encode($unidadescompetenciasespecificas->descripcion);
                         $unidadescompetenciasespecificas->competencia_type = utf8_encode($unidadescompetenciasespecificas->competencia_type);
                         $unidadescompetenciasespecificas->codigo = utf8_encode($unidadescompetenciasespecificas->codigo);
                         $unidadescompetencias->push($unidadescompetenciasespecificas);
