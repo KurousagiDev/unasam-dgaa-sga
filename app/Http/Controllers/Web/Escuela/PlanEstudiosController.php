@@ -214,7 +214,7 @@ class PlanEstudiosController extends Controller
                 if (isset($areadesempenio['id'])) {
                     $area = $plan->areasdesempenio()->where('id', $areadesempenio['id'])->firstOrFail();
                     $area->update([
-                        'descripcion' => $areadesempenio['descripcion']
+                        'descripcion' => utf8_encode($areadesempenio['descripcion'])
                     ]);
                     if (count($areadesempenio['competenciasespecificas']) > 0) {
                         foreach ($areadesempenio['competenciasespecificas'] as $competenciaespecifica) {
@@ -251,7 +251,7 @@ class PlanEstudiosController extends Controller
                     }
                 } else {
                     $area = $plan->areasdesempenio()->create([
-                        'descripcion' => $areadesempenio['descripcion']
+                        'descripcion' => utf8_decode($areadesempenio['descripcion'])
                     ]);
                     if (count($areadesempenio['competenciasespecificas']) > 0) {
                         foreach ($areadesempenio['competenciasespecificas'] as $competenciaespecifica) {
@@ -780,6 +780,7 @@ class PlanEstudiosController extends Controller
             'tipo_ambiente.infraestructura.mobiliario', 'tipo_ambiente.infraestructura.equipamiento',
             'resoluciones', 'comisionactualizacion', 'diagnosticocarrera', 'baseslegales', 'competenciasacademicas', 'perfildocente', 'lineasinvestigacion', 'personaldirectivo');
         $plan->areasdesempenio->map(function ($area) {
+            $area->descripcion = utf8_encode($area->descripcion);
             $area->competenciasespecificas->map(function ($especifica) {
                 $especifica->descripcion = utf8_encode($especifica->descripcion);
                 $especifica->unidadescompetenciasespecificas->map(function ($unidad) {
