@@ -131,6 +131,8 @@ Route::group(['prefix' => 'tutoria', 'middleware' => ['web', 'auth:admin']], fun
 
 
     Route::resource('alumno.ficha', 'Api\Tutoria\Alumno\FichaController');
+    Route::resource('tutorado.satisfaccion', 'Api\Tutoria\Tutorado\SatisfaccionController');
+
     Route::resource('trabajador.tutorados', 'Api\Tutoria\Trabajador\TutoradosController');
     Route::resource('trabajador.seguimientos', 'Api\Tutoria\Trabajador\SeguimientoController');
 

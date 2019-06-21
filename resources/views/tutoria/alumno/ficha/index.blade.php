@@ -85,6 +85,4 @@
             font-weight: bold;
         }
     </style>
-    <link rel="stylesheet" href="{{asset('css/plugins/select2.css')}}">
-
 @endsection

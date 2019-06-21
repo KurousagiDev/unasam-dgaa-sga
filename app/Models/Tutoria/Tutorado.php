@@ -9,7 +9,6 @@ class Tutorado extends Model
     protected $table = 'tutoria.tutorados';
     protected $connection = 'sqlsrv';
 
-
     public function fichas()
     {
         return $this->hasMany(Ficha::class);
