@@ -781,7 +781,9 @@ class PlanEstudiosController extends Controller
             'resoluciones', 'comisionactualizacion', 'diagnosticocarrera', 'baseslegales', 'competenciasacademicas', 'perfildocente', 'lineasinvestigacion', 'personaldirectivo');
         $plan->areasdesempenio->map(function ($area) {
             $area->competenciasespecificas->map(function ($especifica) {
+                $especifica->descripcion = utf8_encode($especifica->descripcion);
                 $especifica->unidadescompetenciasespecificas->map(function ($unidad) {
+                    $unidad->descripcion = utf8_encode($unidad->descripcion);
                     $unidad->competencia_type = utf8_encode($unidad->competencia_type);
                     $unidad->codigo = utf8_encode($unidad->codigo);
                 });
