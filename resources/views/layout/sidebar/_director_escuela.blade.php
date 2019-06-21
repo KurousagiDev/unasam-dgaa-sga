@@ -30,10 +30,9 @@ Asistencia
         {{--Registrar plan de estudios--}}
         @include('layout.sidebar._sidebar_item', ['id' => 'registrar_plan_estudios', 'url' => route('escuela.plan_estudios.index', user()->escuelas->first()), 'text' => 'Registar plan de estudios', 'is_title' => false])
         {{--Editar plan de estudios--}}
-        @include('layout.sidebar._sidebar_item', ['id' => 'editar_plan_estudios', 'url' => route('escuela.matricula.sinpago.index', user()->escuelas->first()), 'text' => 'Editar plan de estudios', 'is_title' => false])
-        {{--Reporte de plan de estudios--}}
+        {{--Reporte de plan de estudios
         @include('layout.sidebar._sidebar_item', ['id' => 'ver_plan_estudios', 'url' => route('riesgo_academico.index'), 'text' => 'Ver plan de estudios', 'is_title' => false])
-    </ul>
+    --}}</ul>
 </li>
 <li class="list-header">Alumnos</li>
 @include('layout.sidebar._sidebar_item', ['id' => 'alumno_index', 'url' => route('alumno.index'), 'icon' => 'ti-search','text' => 'Búsqueda', 'is_title' => true])
