@@ -773,9 +773,20 @@ class PlanEstudiosController extends Controller
             $ambiente->descripcion = utf8_encode($ambiente->descripcion);
             return $ambiente;
         });
-        $plan->load('areasdesempenio.competenciasespecificas.unidadescompetenciasespecificas', 'objetivos',
+        $plan->load('objetivos',
             'tipo_ambiente.infraestructura.mobiliario', 'tipo_ambiente.infraestructura.equipamiento',
             'resoluciones', 'comisionactualizacion', 'diagnosticocarrera', 'baseslegales', 'competenciasacademicas', 'perfildocente', 'lineasinvestigacion', 'personaldirectivo');
+        $plan->areasdesempenio->map(function ($area) {
+            $area->descripcion = utf8_encode($area->descripcion);
+            $area->competenciasespecificas->map(function ($especifica) {
+                $especifica->descripcion = utf8_encode($especifica->descripcion);
+                $especifica->unidadescompetenciasespecificas->map(function ($unidad) {
+                    $unidad->descripcion = utf8_encode($unidad->descripcion);
+                    $unidad->competencia_type = utf8_encode($unidad->competencia_type);
+                    $unidad->codigo = utf8_encode($unidad->codigo);
+                });
+            });
+        });
         $plan->controlcambios->map(function ($cambio) {
             $cambio->version = utf8_encode($cambio->version);
             return $cambio;
@@ -935,7 +946,7 @@ class PlanEstudiosController extends Controller
         if ($plan->denominacion) {
             $plan->porcentaje = $plan->porcentaje + 0.2;
         }
-        if (count($plan->resoluciones)>0) {
+        if (count($plan->resoluciones) > 0) {
             $plan->porcentaje = $plan->porcentaje + 0.5;
         }
 
@@ -968,18 +979,18 @@ class PlanEstudiosController extends Controller
         if ($plan->justificacion) {
             $plan->porcentaje = $plan->porcentaje + 1;
         }
-        if (count($plan->objetivos)>0) {
+        if (count($plan->objetivos) > 0) {
             $plan->porcentaje = $plan->porcentaje + 1;
         }
         if ($plan->fundamentacion_carrera) {
             $plan->porcentaje = $plan->porcentaje + 1;
         }
 
-        if (count($plan->diagnosticocarrera)>0) {
+        if (count($plan->diagnosticocarrera) > 0) {
             $plan->porcentaje = $plan->porcentaje + 4;
         }
 
-        if (count($plan->competenciasacademicas)>0) {
+        if (count($plan->competenciasacademicas) > 0) {
             $plan->porcentaje = $plan->porcentaje + 2;
         }
         if ($plan->requisitos_ingreso) {
@@ -1068,19 +1079,19 @@ class PlanEstudiosController extends Controller
             $plan->porcentaje = $plan->porcentaje + 1;
         }
 
-        if (count($plan->personaldirectivo)>0) {
+        if (count($plan->personaldirectivo) > 0) {
             $plan->porcentaje = $plan->porcentaje + 2;
         }
-        if (count($plan->plandocentes)>0) {
+        if (count($plan->plandocentes) > 0) {
             $plan->porcentaje = $plan->porcentaje + 6;
         }
-        if (count($plan->tipo_ambiente)>0) {
+        if (count($plan->tipo_ambiente) > 0) {
             $plan->porcentaje = $plan->porcentaje + 6;
         }
-        if (count($plan->recursosdidacticos)>0) {
+        if (count($plan->recursosdidacticos) > 0) {
             $plan->porcentaje = $plan->porcentaje + 4;
         }
-        if (count($plan->certificacionprogresiva)>0) {
+        if (count($plan->certificacionprogresiva) > 0) {
             $plan->porcentaje = $plan->porcentaje + 3;
         }
         $calif = 0;
@@ -1089,7 +1100,7 @@ class PlanEstudiosController extends Controller
                 $evaluacion = EvaluacionCoherencia::where('curso_id', $curso->id)->where('competencia_id', $competenciagenerica->id)
                     ->where('competencia_type', 'App\Models\Sga\CompetenciaGenerica')->first();
                 if ($evaluacion) {
-                    if ($evaluacion->calificacion !=0) {
+                    if ($evaluacion->calificacion != 0) {
                         $calif++;
                     }
                 }
@@ -1109,7 +1120,7 @@ class PlanEstudiosController extends Controller
                     $evaluacion = EvaluacionCoherencia::where('curso_id', $curso->id)->where('competencia_id', $competenciaespecifica->id)
                         ->where('competencia_type', 'App\Models\Sga\CompetenciaEspecifica')->first();
                     if ($evaluacion) {
-                        if ($evaluacion->calificacion!=0) {
+                        if ($evaluacion->calificacion != 0) {
                             $esp++;
                         }
                     }
@@ -1125,7 +1136,7 @@ class PlanEstudiosController extends Controller
         }
 
         $plan->porcentaje = $plan->porcentaje + $esp;
-        $plan->porcentaje=number_format($plan->porcentaje,2);
+        $plan->porcentaje = number_format($plan->porcentaje, 2);
 
         return [
             'plan' => $plan,
