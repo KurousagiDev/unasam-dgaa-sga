@@ -32,13 +32,15 @@
                         <span class="label label-danger pull-right">{{$escuela->cursos()->count()}}</span>
                         Cursos
                     </a>
-                    <a class="list-group-item list-item-sm" href="{{route('escuela.asistencia.index', [$escuela->id])}}">
+                    <a class="list-group-item list-item-sm"
+                       href="{{route('escuela.asistencia.index', [$escuela->id])}}">
                         <span class="label label-success pull-right">{{$escuela->cursos()->count()}}</span>
                         Reportes de asistencia
                     </a>
                 </div>
             </div>
         </div>
+
 
         <div class="col-md-4">
             <div class="panel">
@@ -65,54 +67,54 @@
                 </div>
             </div>
             <div class="panel">
-                    <div class="panel-heading">
-                        <h3 class="panel-title">Procesos y reportes</h3>
-                    </div>
-                    <div class="list-group bg-trans">
-                        <a target="_blank"
-                           href="{{route('escuela.sva.show',[$escuela,$semestre])}}"
-                           class="list-group-item">
-                            <div class="media-left pos-rel">
-                                <div class="icon-wrap icon-wrap-sm icon-circle bg-warning">
-                                    <i class="pli pli-data-sharing"></i>
-                                </div>
+                <div class="panel-heading">
+                    <h3 class="panel-title">Procesos y reportes</h3>
+                </div>
+                <div class="list-group bg-trans">
+                    <a target="_blank"
+                       href="{{route('escuela.sva.show',[$escuela,$semestre])}}"
+                       class="list-group-item">
+                        <div class="media-left pos-rel">
+                            <div class="icon-wrap icon-wrap-sm icon-circle bg-warning">
+                                <i class="pli pli-data-sharing"></i>
                             </div>
-                            <div class="media-body">
-                                <p class="mar-no">Consultar el uso del SVA por materia</p>
-                                <small class="text-muted">Uso del Sistema Virtual de Aprendizaje por cada materia</small>
+                        </div>
+                        <div class="media-body">
+                            <p class="mar-no">Consultar el uso del SVA por materia</p>
+                            <small class="text-muted">Uso del Sistema Virtual de Aprendizaje por cada materia</small>
+                        </div>
+                    </a>
+                    <a target="_blank"
+                       href="{{route('app.escuela.horario.cruces.show',[$escuela,$semestre])}}"
+                       class="list-group-item">
+                        <div class="media-left pos-rel">
+                            <div class="icon-wrap icon-wrap-sm icon-circle bg-danger">
+                                <i class="pli pli-calendar"></i>
                             </div>
-                        </a>
-                        <a target="_blank"
-                           href="{{route('app.escuela.horario.cruces.show',[$escuela,$semestre])}}"
-                           class="list-group-item">
-                            <div class="media-left pos-rel">
-                                <div class="icon-wrap icon-wrap-sm icon-circle bg-danger">
-                                    <i class="pli pli-calendar"></i>
-                                </div>
+                        </div>
+                        <div class="media-body">
+                            <p class="mar-no">Consultar estudiantes con cruce de horario</p>
+                            <small class="text-muted">Lista de estuadiantes con cruce de horario en su escuela</small>
+                        </div>
+                    </a>
+                    <a target="_blank"
+                       {{--href="{{route('app.escuela.indicadores.gestion_horarios.show',[$escuela,$semestre])}}"--}}
+                       href="{{route('app.escuela.indicadores.gestion_horarios.index',[$escuela,$semestre])}}"
+                       class="list-group-item">
+                        <div class="media-left pos-rel">
+                            <div class="icon-wrap icon-wrap-sm icon-circle bg-primary">
+                                <i class="ti-bar-chart"></i>
                             </div>
-                            <div class="media-body">
-                                <p class="mar-no">Consultar estudiantes con cruce de horario</p>
-                                <small class="text-muted">Lista de estuadiantes con cruce de horario en su escuela</small>
-                            </div>
-                        </a>
-                        <a target="_blank"
-                          {{--href="{{route('app.escuela.indicadores.gestion_horarios.show',[$escuela,$semestre])}}"--}}
-                          href="{{route('app.escuela.indicadores.gestion_horarios.index',[$escuela,$semestre])}}"
-                           class="list-group-item">
-                            <div class="media-left pos-rel">
-                                <div class="icon-wrap icon-wrap-sm icon-circle bg-primary">
-                                    <i class="ti-bar-chart"></i>
-                                </div>
-                            </div>
-                            <div class="media-body">
-                                <p class="mar-no">Indicadores de gestión</p>
-                                <small class="text-muted">Indicadores de gestión del director de escuela</small>
-                            </div>
-                        </a>
-                    </div>
+                        </div>
+                        <div class="media-body">
+                            <p class="mar-no">Indicadores de gestión</p>
+                            <small class="text-muted">Indicadores de gestión del director de escuela</small>
+                        </div>
+                    </a>
+                </div>
             </div>
 
-            </div>
+        </div>
 
         <div class="col-md-3">
             <div class="panel panel-danger panel-colorful">
@@ -158,11 +160,11 @@
                 </div>
             </div>
             <div class="panel panel-bordered-{{$escuela->activo?'success':'danger'}}">
-                    <div class="text-center pad-top">
-                        <p class="text-lg text-bold">
-                            <i class="ti-check-box icon-fw icon-2x"></i><br>Escuela {{$escuela->activo?'activa':'no activa'}}
-                        </p>
-                    </div>
+                <div class="text-center pad-top">
+                    <p class="text-lg text-bold">
+                        <i class="ti-check-box icon-fw icon-2x"></i><br>Escuela {{$escuela->activo?'activa':'no activa'}}
+                    </p>
+                </div>
             </div>
 
             <!--===================================================-->

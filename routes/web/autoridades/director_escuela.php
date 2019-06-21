@@ -30,7 +30,7 @@ Route::group(['middleware' => ['web', 'director_escuela', 'encuesta']], function
 
     Route::resource('escuela.generador', 'Web\Escuela\GeneradorHorariosController');
     Route::resource('escuela.matricula', 'Web\Escuela\MatriculaController');
-   // Route::resource('escuela.matriculados_general', 'Web\Escuela\MatriculadosGeneralController');
+    // Route::resource('escuela.matriculados_general', 'Web\Escuela\MatriculadosGeneralController');
     Route::resource('escuela.reincorporacion', 'Web\Escuela\ReincorporacionController');
 
     Route::resource('user.escuela', 'Web\User\EscuelaController');
@@ -40,7 +40,7 @@ Route::group(['middleware' => ['web', 'director_escuela', 'encuesta']], function
     Route::get('escuela/{escuela}/reporte/{semestre}/consolidado', 'ReporteEscuelaController@reporteConsolidado')->name('escuela.reporte.consolidado.index');
 
 
-    Route::resource('escuela.validacion_silabo','Web\Escuela\ValidacionSilaboController');
+    Route::resource('escuela.validacion_silabo', 'Web\Escuela\ValidacionSilaboController');
 });
 
 
@@ -65,37 +65,42 @@ Route::group(['middleware' => ['web', 'auth:admin,alumno']], function () {
      * Inasistencias
      */
 
-    Route::get('escuela/{escuela}/asistencia','Web\Escuela\AsistenciaController@index')->name('escuela.asistencia.index');
-    Route::get('escuela/{escuela}/asistencia/{semestre}','Web\Escuela\AsistenciaController@show')->name('escuela.asistencia.show');
+    Route::get('escuela/{escuela}/asistencia', 'Web\Escuela\AsistenciaController@index')->name('escuela.asistencia.index');
+    Route::get('escuela/{escuela}/asistencia/{semestre}', 'Web\Escuela\AsistenciaController@show')->name('escuela.asistencia.show');
     /**
      * Suspensión de clases
      */
-    Route::get('suspension/{escuela}','Escuela\SuspensionController@show')->name('suspension.show');
-    Route::patch('suspension/{escuela}','Escuela\SuspensionController@update')->name('suspension.update');
+    Route::get('suspension/{escuela}', 'Escuela\SuspensionController@show')->name('suspension.show');
+    Route::patch('suspension/{escuela}', 'Escuela\SuspensionController@update')->name('suspension.update');
 
     /**
      *Reprogramación de clases
      */
-    Route::get('reprogramacion/{escuela}','Inasistencia\ReprogramacionController@verReprogramacion')->name('reprogramacion.verReprogramacion');
-    Route::patch('reprogramacion/{clase}','Inasistencia\ReprogramacionController@update')->name('reprogramacion.update');
+    Route::get('reprogramacion/{escuela}', 'Inasistencia\ReprogramacionController@verReprogramacion')->name('reprogramacion.verReprogramacion');
+    Route::patch('reprogramacion/{clase}', 'Inasistencia\ReprogramacionController@update')->name('reprogramacion.update');
 
 
     /**
      * Uso de sva por curso
      */
-    Route::get('escuela/{escuela}/sva/{semestre}','Web\Escuela\SvaController@show')->name('escuela.sva.show');
+    Route::get('escuela/{escuela}/sva/{semestre}', 'Web\Escuela\SvaController@show')->name('escuela.sva.show');
 
     /**
      * Número de horas con cruces de horario por estudiante
      */
-    Route::get('estudiante/{escuela}/cruces/{semestre}','Web\Escuela\CrucesHorarioController@show')->name('app.escuela.horario.cruces.show');
+    Route::get('estudiante/{escuela}/cruces/{semestre}', 'Web\Escuela\CrucesHorarioController@show')->name('app.escuela.horario.cruces.show');
 
-/**
+    /**
      * Indicadores
      */
-    Route::get('escuela/{escuela}/indicadores','Web\Escuela\IndicadoresController@show')->name('app.escuela.indicadores.gestion_horarios.show');
-    Route::get('escuela/{escuela}/indicadores/{semestre}','Web\Escuela\IndicadoresController@index')->name('app.escuela.indicadores.gestion_horarios.index');
+    Route::get('escuela/{escuela}/indicadores', 'Web\Escuela\IndicadoresController@show')->name('app.escuela.indicadores.gestion_horarios.show');
+    Route::get('escuela/{escuela}/indicadores/{semestre}', 'Web\Escuela\IndicadoresController@index')->name('app.escuela.indicadores.gestion_horarios.index');
 
-
+    /**
+     * plan de estudios
+     */
+    Route::resource('escuela.plan_estudios', 'Web\Escuela\PlanEstudiosController');
+    Route::get('escuela/{escuela}/cargarplan', 'Web\Escuela\PlanEstudiosController@cargarplan')->name('cargarplan');
+    Route::get('plan/{plan_id}/cargarunidades', 'Web\Escuela\PlanEstudiosController@cargarunidades')->name('cargarunidades');
 
 });
