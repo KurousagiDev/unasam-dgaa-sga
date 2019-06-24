@@ -55,7 +55,7 @@
                                           :props="props">@{{ props.row.creditos_matriculados }}</q-td>
                                     <q-td key="tutor_id" class="cursor-pointer">
                                         <q-btn size="12px" color="primary" flat>@{{ props.row.nombre_tutor }}</q-btn>
-                                        <q-popup-edit v-model="props.row"
+                                        <q-popup-edit v-model="props.row" persistent
                                                       buttons @save="asignarTutor">
                                             <q-select v-model="props.row.tutor_id" dense square outlined
                                                       :options="tutores"
