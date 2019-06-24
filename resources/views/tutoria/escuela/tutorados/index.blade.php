@@ -55,7 +55,7 @@
                                           :props="props">@{{ props.row.creditos_matriculados }}</q-td>
                                     <q-td key="tutor_id" class="cursor-pointer">
                                         <q-btn size="12px" color="primary" flat>@{{ props.row.nombre_tutor }}</q-btn>
-                                        <q-popup-edit v-model="props.row" persistent
+                                        <q-popup-edit v-model="props.row" persistent @cancel="cancelarDesignacion"
                                                       buttons @save="asignarTutor">
                                             <q-select v-model="props.row.tutor_id" dense square outlined
                                                       :options="tutores"
@@ -82,7 +82,7 @@
                     </q-card-section>
                     <q-separator inset></q-separator>
                     <q-card-section>
-                        <q-field label="Número de datos" stack-label>
+                        <q-field label="Número de datos a exportar" stack-label>
                             <template v-slot:control>
                                 <div class="self-center full-width no-outline" tabindex="0">
                                     @{{alumnos.length}}
@@ -91,7 +91,7 @@
                         </q-field>
                         <q-list dense bordered class="q-mt-md">
                             <q-item-label header>Columnas</q-item-label>
-                            <q-item v-for="columna in columnas" clickable v-ripple>
+                            <q-item v-for="columna in columnas" clickable v-ripple :key="columna.name">
                                 <q-item-section avatar style="min-width: 10px">
                                     <q-avatar color="primary" text-color="white" size="18px"
                                               icon="mdi-arrow-right-thick">
@@ -212,7 +212,7 @@
                 },
                 asignarTutor: function (docente) {
                     this.loading = true;
-                    this.$http.patch($("#ruta_index").val() +'/'+docente.id, {
+                    this.$http.patch($("#ruta_index").val() + '/' + docente.id, {
                         semestre: this.semestre_seleccionado,
                         tutor_id: docente.tutor_id
                     }).then(function (response) {
@@ -221,6 +221,9 @@
                     }).catch(function (response) {
                         this.loading = false;
                     });
+                },
+                cancelarDesignacion: function (docente, docente_inicial) {
+                    docente.tutor_id = 0;
                 }
             }
         });
