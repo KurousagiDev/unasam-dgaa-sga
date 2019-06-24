@@ -93,7 +93,7 @@
                 <q-btn color="primary" flat label="Copiar" icon="file_copy"></q-btn>
             </q-card-actions>
             <q-card-section v-show="ver_tabla_exportar">
-                <q-scroll-area style="height: 50px;">
+                <q-scroll-area style="height: 100px;">
                 <slot>
                     <table id="tabla_exportar">
                         <thead>
@@ -124,7 +124,7 @@
             columnas: {type: Array},
             ver_tabla_exportar: {type: Boolean, default: false},
             nombre_archivo: {type: String, default: 'Exportar'},
-            id_tabla: {type: String, default: 'ver_tabla_exportar'}
+            id_tabla: {type: String, default: 'tabla_exportar'}
         },
         template: "#usako_exportar"
     });

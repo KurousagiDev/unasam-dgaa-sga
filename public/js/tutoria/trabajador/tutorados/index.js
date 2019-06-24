@@ -8,7 +8,7 @@ new Vue({
         tutorados: [],
         filtro: '',
         exportar: false,
-        ver_tabla_exportar: true,
+        ver_tabla_exportar: false,
         columnas: [
             {name: 'codigo', align: 'left', label: 'Código', field: row => row.alumno.codigo, sortable: true, exportable: true},
             {
