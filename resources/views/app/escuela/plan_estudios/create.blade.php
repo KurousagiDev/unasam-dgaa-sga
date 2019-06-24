@@ -166,10 +166,15 @@
                                     <br>
                                     <label class="col-lg-2 control-label"><b>Resolución de Consejo de
                                             Facultad:</b></label>
-                                    <div class="col-lg-6">
+                                    <div class="col-lg-4">
                                         <input class="form-control z-depth-1" v-model="plan.resolucion_aprobacion"
                                                cols="20"
                                                rows="5">
+                                    </div>
+                                    <label class="col-lg-2 control-label"><b>Año de creación:</b></label>
+                                    <div class="col-lg-4">
+                                        <input type="number" class="form-control z-depth-1" v-model="plan.creacion"
+                                               cols="20" rows="5">
                                     </div>
                                 </div>
                                 <div class="form-group">
@@ -1428,7 +1433,8 @@
                     controldocumentos: [{cargo: '', nombre: '', fecha: ''}],
                     objetivos: [],
                     porcentaje: '',
-                    escuela:''
+                    escuela:'',
+                    creacion:''
                 },
             },
             ready: function () {

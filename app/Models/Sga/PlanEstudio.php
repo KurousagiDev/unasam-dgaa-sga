@@ -20,7 +20,7 @@ class PlanEstudio extends Model
         'fundamentacion_carrera', 'resoluciones_id', 'visionu_id', 'visionf_id',
         'denominacion', 'codigo', 'requisitos_ingreso', 'requisitos_bachiller', 'requisitos_titulo', 'resolucion_aprobacion',
         'lineamientos_metodologicos', 'vinculo_ense_apren', 'practicas_pre', 'vinculo_formativo', 'eval_fin_carrera',
-        'requisitos_egreso'
+        'requisitos_egreso','creacion'
     ];
 
     public function areasdesempenio()
@@ -42,8 +42,14 @@ class PlanEstudio extends Model
     public function mision(){
         return $this->belongsTo(Mision::class,'misionf_id','id');
     }
+    public function misionu(){
+        return $this->belongsTo(Mision::class,'misionu_id','id');
+    }
     public function vision(){
         return $this->belongsTo(Vision::class,'visionf_id','id');
+    }
+    public function visionu(){
+        return $this->belongsTo(Vision::class,'visionu_id','id');
     }
     public function controldocumentos(){
         return $this->hasMany(ControlDocumento::class,'plan_estudios_id','id');
