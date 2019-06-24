@@ -733,7 +733,6 @@ class PlanEstudiosController extends Controller
             $curso->Ciclo = utf8_encode(trim($curso->Ciclo));
             $curso->cicloinicial = utf8_encode($curso->Ciclo);
             $curso->Nombre = utf8_encode($curso->Nombre);
-            $curso->unidadescompetencias->descripcion = utf8_encode($curso->unidadescompetencias->descripcion);
             $curso->resumen = utf8_encode($curso->resumen);
             $curso->nombre_equipo_especializado = utf8_encode($curso->nombre_equipo_especializado);
             $curso->valorcompetencia = '';
