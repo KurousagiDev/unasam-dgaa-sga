@@ -118,6 +118,7 @@ class PlanEstudiosController extends Controller
             'vinculo_formativo' => $request->get('plan')['vinculo_formativo'],
             'eval_fin_carrera' => $request->get('plan')['eval_fin_carrera'],
             'requisitos_egreso' => $request->get('plan')['requisitos_egreso'],
+            'creacion' => $request->get('plan')['creacion']
         ]);
 
         if ($request->get('plan')['resoluciones']) {
@@ -780,24 +781,14 @@ class PlanEstudiosController extends Controller
         ]];
 
         if ($plan->controldocumentos->count() > 0) {
-            $plan->controldocumentos->map(function ($documento) {
-                $documento->accion = utf8_encode($documento->accion);
-                $documento->cargo = utf8_encode($documento->cargo);
-                $documento->nombre = utf8_encode($documento->nombre);
-                return $documento;
-            });
+            $plan->load('controldocumentos');
         } else {
             foreach ($llenardocumentos as $llenardocumento) {
                 $plan->controldocumentos()->create([
                     'accion' => $llenardocumento['accion']
                 ]);
             };
-            $plan->controldocumentos->map(function ($documento) {
-                $documento->accion = utf8_encode($documento->accion);
-                $documento->cargo = utf8_encode($documento->cargo);
-                $documento->nombre = utf8_encode($documento->nombre);
-                return $documento;
-            });
+            $plan->load('controldocumentos');
         }
 
         $plan->areaformativa = CursoAreaFormativa::get();
