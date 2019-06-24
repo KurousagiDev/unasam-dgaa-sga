@@ -103,7 +103,7 @@
                             </q-item>
                         </q-list>
                     </q-card-section>
-                    <q-card-actions align="justify">
+                    <q-card-actions align="between">
                         <q-btn color="primary" flat label="Excel" icon="mdi-file-excel"
                                @click="exportaTablaExcel('tabla_exportar','Tutorados por escuela')"></q-btn>
                         <q-btn color="primary" flat label="Pdf" icon="mdi-file-pdf"></q-btn>
