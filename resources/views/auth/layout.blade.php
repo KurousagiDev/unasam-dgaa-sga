@@ -5,12 +5,9 @@
     <title>SGA UNASAM</title>
     <meta name="description" content="">
     <meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1, maximum-scale=1">
-
     <link rel="icon" type="images/png" href="{{asset('images/icons/icon.png')}}">
 </head>
 <body>
-
-
 <div class="app signin v2 usersession">
     <div class="session-wrapper">
         <div class="session-carousel slide" data-ride="carousel" data-interval="3000">
