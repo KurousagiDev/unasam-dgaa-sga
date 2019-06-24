@@ -64,7 +64,7 @@ class HomeController extends Controller
             //return redirect(route('trabajador.show', user()));
             if (user()->cursoprogramado(config('settings.semestre'))->count() > 0) {
                 if (Lectura::where('usuario_id', user()->getId())->where('anuncio_id', 8)->get()->isEmpty()) {
-                    return redirect(route('encuesta.index'));
+                 //   return redirect(route('encuesta.index'));
                 }
             }
             return redirect(route('trabajador.show', user()));
