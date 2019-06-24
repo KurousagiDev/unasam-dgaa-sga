@@ -28,6 +28,7 @@ use Illuminate\Http\Request;
 
 use App\Http\Requests;
 use App\Http\Controllers\Controller;
+use PDF;
 
 class PlanEstudiosController extends Controller
 {
@@ -776,9 +777,16 @@ class PlanEstudiosController extends Controller
             $ambiente->descripcion = utf8_encode($ambiente->descripcion);
             return $ambiente;
         });
-        $plan->load('objetivos',
-            'tipo_ambiente.infraestructura.mobiliario', 'tipo_ambiente.infraestructura.equipamiento',
-            'resoluciones', 'comisionactualizacion', 'diagnosticocarrera', 'baseslegales', 'competenciasacademicas', 'perfildocente', 'lineasinvestigacion', 'personaldirectivo');
+        $plan->objetivos->map(function ($objetivo){
+           $objetivo->descripcion=utf8_encode($objetivo->descripcion);
+           return $objetivo;
+        });
+        $plan->baseslegales->map(function ($base){
+           $base->nombre=utf8_encode($base->nombre);
+           return $base;
+        });
+        $plan->load('tipo_ambiente.infraestructura.mobiliario', 'tipo_ambiente.infraestructura.equipamiento',
+            'resoluciones', 'comisionactualizacion', 'diagnosticocarrera', 'competenciasacademicas', 'perfildocente', 'lineasinvestigacion', 'personaldirectivo');
         $plan->areasdesempenio->map(function ($area) {
             $area->descripcion = utf8_encode($area->descripcion);
             $area->competenciasespecificas->map(function ($especifica) {
@@ -1182,5 +1190,17 @@ class PlanEstudiosController extends Controller
         return [
             'unidadescompetencias' => $unidadescompetencias,
         ];
+    }
+
+    public function verplan(Escuela $escuela){
+
+        $plan = PlanEstudio::where('escuela_id', $escuela->id)->first();
+
+        return PDF::loadView('app.escuela.plan_estudios.plan_print', compact('plan','escuela'))
+            ->setOption('enable-javascript', true)
+            ->setOption('javascript-delay', 2500)
+            ->setPaper('A4')
+            ->setOption('no-stop-slow-scripts', true)
+            ->stream('Plan de estudios.pdf');
     }
 }
