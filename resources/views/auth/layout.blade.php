@@ -15,16 +15,12 @@
     <div class="session-wrapper">
         <div class="session-carousel slide" data-ride="carousel" data-interval="3000">
             <div class="carousel-inner" role="listbox">
-                <div class="item active"
-                   style="background-image:url(/images/bg/bg_reposicion_sistema.png);
-                background-size:contain;background-repeat: no-repeat;background-position: 50% 50%;">
-                </div>
-                <a href="/res/fotos_con_errores_carne_2019.pdf" class="item"
-                   style="background-image:url(/images/bg/bg_foto_2019.jpg);
+                <a class="item active" href="/images/bg/bg_afiche_pronabec.jpg"
+                   style="background-image:url(/images/bg/bg_afiche_pronabec.jpg);
                 background-size:contain;background-repeat: no-repeat;background-position: 50% 50%;">
                 </a>
-                <a href="/miembros_de_mesa" class="item"
-                     style="background-image:url(/images/bg/bg_miembros_mesa_2019.jpg);
+                <a class="item" href="/images/bg/bg_post_redes_becario.jpg"
+                   style="background-image:url(/images/bg/bg_post_redes_becario.jpg);
                 background-size:contain;background-repeat: no-repeat;background-position: 50% 50%;">
                 </a>
             </div>
