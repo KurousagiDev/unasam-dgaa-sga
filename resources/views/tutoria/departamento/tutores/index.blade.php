@@ -4,18 +4,15 @@
         <q-toolbar-title>
             Designar tutores
             <div class="text-subtitle2 text-weight-light">
-                {{$departamento->nombre}}
+                {{$departamento->nombre}}, {{$semestre}}
             </div>
         </q-toolbar-title>
     </div>
     <q-space></q-space>
-    <q-toolbar-title class="text-right">
-        {{$semestre}}
-    </q-toolbar-title>
     <q-btn icon="print" flat dense></q-btn>
 @endsection
 @section('content')
-    <q-card square class="relative-position">
+    <q-card square class="relative-position" :flat="$q.screen.lt.md">
         <q-card-section>
             @include('tutoria.departamento._selector_departamentos', ['ruta' => "'/tutoria/departamento/'+departamento_id+'/tutores?semestre='+semestre"])
         </q-card-section>
@@ -28,7 +25,7 @@
             <div class="row">
                 <div class="col-md-12 col-xs-12">
                     <q-table :columns="columnas" :data="docentes" row-key="id" :filter="filtro"
-                             flat dense bordered separator="vertical" :pagination="pagination">
+                             flat dense bordered separator="vertical" :pagination.sync="pagination">
                         <template #top-right>
                             <q-input dense debounce="300" v-model="filtro" placeholder="Buscar">
                                 <template #append>
@@ -73,92 +70,5 @@
     </q-card>
 @endsection
 @section('js')
-    <script>
-        new Vue({
-            el: "#app",
-            data: {
-                departamento_id: '{{$departamento->id}}',
-                semestre: '{{$semestre}}',
-                semestre_seleccionado: '{{$semestre}}',
-                loading: false,
-                departamentos: [],
-                semestres: [],
-                docentes: [],
-                columnas: [
-                    {name: 'codigo', align: 'left', label: 'Código', field: 'codigo', sortable: true},
-                    {
-                        name: 'nombre_completo',
-                        align: 'left',
-                        label: 'Apellidos y Nombres',
-                        field: 'nombre_completo',
-                        sortable: true
-                    },
-                    {
-                        name: 'condicion',
-                        align: 'left',
-                        label: 'Condición',
-                        field: row => row.condicion.nombre,
-                        sortable: true
-                    },
-                    {name: 'tiene_carga', align: 'center', label: 'Tiene carga', field: 'tiene_carga', sortable: true},
-                    {name: 'es_tutor', align: 'center', label: 'Es tutor', field: 'es_tutor', sortable: true},
-                    {name: 'tutorados', align: 'right', label: 'Tutorados', field: 'tutorados', sortable: true},
-                    {name: 'designar', align: 'center', label: 'Designar', field: 'designar', sortable: true}
-                ],
-                filtro: '',
-                pagination: {rowsPerPage: 20}
-            },
-            created: function () {
-                this.departamento_id = $("#departamento_id").val();
-                this.semestre = $("#semestre").val();
-                this.semestre_seleccionado = $("#semestre").val();
-            },
-            mounted: function () {
-                this.obtenerDocentes();
-            },
-            methods: {
-                obtenerDocentes: function () {
-                    this.loading = true;
-                    this.$http.get($("#ruta_index").val(), {
-                        params: {
-                            semestre: this.semestre
-                        }
-                    }).then(function (response) {
-                        this.docentes = response.data.docentes;
-                        this.departamentos = response.data.departamentos;
-                        this.departamento_id = response.data.departamento;
-                        this.semestres = response.data.semestres;
-                        this.semestre = response.data.semestre;
-                        this.semestre_seleccionado = response.data.semestre;
-                        this.loading = false;
-                    }).catch(function (response) {
-                        this.loading = false;
-                    });
-                },
-                designarDocente: function (docente) {
-                    docente.loading = true;
-                    this.$http.post($("#ruta_index").val(), {
-                        docente: docente.id,
-                        semestre: this.semestre_seleccionado
-                    }).then(function (response) {
-                        docente.loading = false;
-                        docente.es_tutor = response.data.es_tutor;
-                        docente.tutor_id = response.data.tutor_id;
-                    }).catch(function (response) {
-                        docente.loading = false;
-                    });
-                },
-                quitarDesignacion: function (docente) {
-                    docente.loading = true;
-                    this.$http.delete($("#ruta_index").val() + '/' + docente.tutor_id).then(function (response) {
-                        docente.loading = false;
-                        docente.es_tutor = response.data.es_tutor;
-                        docente.tutor_id = response.data.tutor_id;
-                    }).catch(function (response) {
-                        docente.loading = false;
-                    });
-                }
-            }
-        });
-    </script>
+    <script src="{{asset('js/tutoria/departamento/tutores/index.js')}}"></script>
 @endsection
