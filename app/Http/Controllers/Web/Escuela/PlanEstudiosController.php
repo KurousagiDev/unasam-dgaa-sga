@@ -733,6 +733,10 @@ class PlanEstudiosController extends Controller
             $curso->Ciclo = utf8_encode(trim($curso->Ciclo));
             $curso->cicloinicial = utf8_encode($curso->Ciclo);
             $curso->Nombre = utf8_encode($curso->Nombre);
+
+            if ($curso->unidadescompetencias)
+                $curso->unidadescompetencias->descripcion = utf8_encode($curso->unidadescompetencias->descripcion);
+
             $curso->resumen = utf8_encode($curso->resumen);
             $curso->nombre_equipo_especializado = utf8_encode($curso->nombre_equipo_especializado);
             $curso->valorcompetencia = '';
@@ -872,13 +876,13 @@ class PlanEstudiosController extends Controller
         if (is_null($mi)) {
             $plan->mision = ['descripcion_mision' => ''];
         } else {
-            $plan->mision->descripcion_mision=utf8_encode($plan->mision->descripcion_mision);
+            $plan->mision->descripcion_mision = utf8_encode($plan->mision->descripcion_mision);
         }
         $vi = $plan->vision()->first();
         if (is_null($vi)) {
             $plan->vision = ['descripcion_vision' => ''];
         } else {
-            $plan->vision->descripcion_vision=utf8_encode($plan->vision->descripcion_vision);
+            $plan->vision->descripcion_vision = utf8_encode($plan->vision->descripcion_vision);
         }
         $plan->docentes = Trabajador::get();
         $plan->docentes->map(function ($docente) {
