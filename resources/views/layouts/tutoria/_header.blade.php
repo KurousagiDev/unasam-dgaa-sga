@@ -8,6 +8,7 @@
         <q-toolbar-title>
             Tutoría UNASAM
         </q-toolbar-title>
+        <q-btn flat label="Volver al sga" type="a" href="/"></q-btn>
         <q-btn flat round aria-label="Notificaciones" icon="notifications"></q-btn>
         <q-separator vertical inset spaced></q-separator>
         <q-btn flat round aria-label="Opciones" icon="account_circle">

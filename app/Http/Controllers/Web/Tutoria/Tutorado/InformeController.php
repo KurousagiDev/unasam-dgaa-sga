@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Web\Tutoria\Tutorado;
 
 use App\Models\Tutoria\Dificultad;
+use App\Models\Tutoria\Informe;
 use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
 use App\Models\Tutoria\Tutorado;
@@ -54,9 +55,16 @@ class InformeController extends Controller
      * @param  int $id
      * @return \Illuminate\Http\Response
      */
-    public function show($id)
+    public function show(Tutorado $tutorado, $informe, Request $request)
     {
-        //
+        $informe = Informe::findOrFail($informe);
+
+
+        if ($request->has('pdf'))
+            return PDF::loadView('tutoria.tutorado.informes.print', compact('tutorado', 'informe'))->stream();
+
+        return view('tutoria.tutorado.informes.show', compact('tutorado', 'informe'));
+
     }
 
     /**

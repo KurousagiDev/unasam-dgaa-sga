@@ -30,8 +30,16 @@
                         <q-tab-panel name="alumnos" class="q-pa-none">
                             <div class="row">
                                 <div class="col-md-12 col-xs-12">
-                                    <q-table :columns="columnas_alumnos" :data="alumnos" row-key="id"
-                                             flat bordered dense separator="vertical"></q-table>
+                                    <q-table :columns="columnas_alumnos" :data="alumnos" row-key="id" :filter="filtro"
+                                             flat bordered dense separator="vertical">
+                                        <template v-slot:top-right>
+                                            <q-input borderless dense debounce="300" v-model="filtro" placeholder="Search">
+                                                <template v-slot:append>
+                                                    <q-icon name="search"/>
+                                                </template>
+                                            </q-input>
+                                        </template>
+                                    </q-table>
                                 </div>
                             </div>
                         </q-tab-panel>
@@ -67,6 +75,7 @@
         new Vue({
             el: "#app",
             data: {
+                filtro: '',
                 escuelas: [],
                 escuela: {nombre: ''},
                 escuela_id: 0,

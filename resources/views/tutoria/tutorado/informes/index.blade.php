@@ -4,14 +4,11 @@
         <q-toolbar-title>
             Informes del docente tutor
             <div class="text-subtitle2 text-weight-light">
-                {{utf8_encode($tutorado->alumno->NombreCompleto)}}
+                {{utf8_encode($tutorado->alumno->NombreCompleto)}}, {{$tutorado->tutor->semestre}}
             </div>
         </q-toolbar-title>
     </div>
     <q-space></q-space>
-    <q-toolbar-title class="text-right">
-        {{$tutorado->tutor->semestre}}
-    </q-toolbar-title>
     <q-btn icon="print" flat dense></q-btn>
 @endsection
 @section('content')
@@ -36,7 +33,8 @@
                             </q-item-section>
                             <q-item-section top side>
                                 <div class="text-grey-8 q-gutter-xs">
-                                    <q-btn flat dense round icon="pageview">
+                                    <q-btn flat dense round icon="pageview" type="a"
+                                           href="/tutoria/tutorado/{{$tutorado->id}}/informes/{{$informe->id}}">
                                         <q-tooltip>Ver</q-tooltip>
                                     </q-btn>
                                     <q-btn flat dense round icon="edit">

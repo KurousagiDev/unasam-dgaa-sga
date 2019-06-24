@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Api\Tutoria\Escuela;
 
+use App\Alumno;
 use App\Escuela;
 use App\Http\Requests\EscuelaRequest as Request;
 use DB;
@@ -86,9 +87,25 @@ class TutoradosController extends Controller
      * @param  int $id
      * @return \Illuminate\Http\Response
      */
-    public function update(Request $request, $id)
+    public function update(Escuela $escuela, $alumno, Request $request)
     {
-        //
+        $this->validate($request, [
+            'tutor_id' => 'required'
+        ]);
+        $alumno = Alumno::where('id', $alumno)->firstOrFail();
+        $semestre = $this->inicializarSemestre($request);
+        $tutores = $alumno->tutores()->where('semestre', $semestre)->get();
+
+        if ($tutores->count() > 0)
+            $alumno->designaciones_tutorado()->where('id', $tutores->pluck('pivot.id')->toArray())->delete();
+
+        $alumno->designaciones_tutorado()->create([
+            'tutor_id' => $request->get('tutor_id')
+        ]);
+
+        $tutor = $alumno->tutores()->where('tutores.id', $request->get('tutor_id'))->first();
+        $tutor = utf8_encode($tutor->trabajador->NombreCompleto);
+        return compact('alumno', 'tutor');
     }
 
     /**

@@ -118,11 +118,10 @@ Route::group(['middleware' => ['administrador']], function () {
 });
 
 
-
 /**
  * Tutoria
  */
-Route::group(['prefix' => 'tutoria', 'middleware' => ['web', 'auth:admin']], function () {
+Route::group(['prefix' => 'tutoria', 'middleware' => ['web', 'auth:admin,docente,alumno']], function () {
     Route::resource('departamento.tutores', 'Api\Tutoria\Departamento\TutoresController');
 
     Route::resource('escuela.tutorados', 'Api\Tutoria\Escuela\TutoradosController');

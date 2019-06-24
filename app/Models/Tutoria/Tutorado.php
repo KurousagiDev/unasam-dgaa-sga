@@ -9,6 +9,10 @@ class Tutorado extends Model
     protected $table = 'tutoria.tutorados';
     protected $connection = 'sqlsrv';
 
+    protected $fillable = [
+        'tutor_id'
+    ];
+
     public function fichas()
     {
         return $this->hasMany(Ficha::class);
@@ -18,6 +22,7 @@ class Tutorado extends Model
     {
         return $this->hasMany(Seguimiento::class);
     }
+
     public function informes()
     {
         return $this->hasMany(Informe::class);

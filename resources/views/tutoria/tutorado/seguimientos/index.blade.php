@@ -4,14 +4,11 @@
         <q-toolbar-title>
             Ficha de seguimiento de tutoría por sesión
             <div class="text-subtitle2 text-weight-light">
-                {{utf8_encode($tutorado->alumno->NombreCompleto)}}
+                {{utf8_encode($tutorado->alumno->NombreCompleto)}}, {{$tutorado->tutor->semestre}}
             </div>
         </q-toolbar-title>
     </div>
     <q-space></q-space>
-    <q-toolbar-title class="text-right">
-        {{$tutorado->tutor->semestre}}
-    </q-toolbar-title>
     <q-btn icon="print" flat dense></q-btn>
 @endsection
 @section('content')
@@ -68,6 +65,10 @@
                                     <q-btn flat dense round icon="pageview" type="a"
                                            href="/tutoria/tutorado/{{$tutorado->id}}/seguimientos/{{$seguimiento->id}}">
                                         <q-tooltip>Ver</q-tooltip>
+                                    </q-btn>
+                                    <q-btn flat dense round icon="print" type="a"
+                                           href="/tutoria/tutorado/{{$tutorado->id}}/seguimientos/{{$seguimiento->id}}?pdf=1">
+                                        <q-tooltip>Imprimir</q-tooltip>
                                     </q-btn>
                                     <q-btn flat dense round icon="edit">
                                         <q-tooltip>Modificar</q-tooltip>

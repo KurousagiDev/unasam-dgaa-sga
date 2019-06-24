@@ -27,8 +27,15 @@
                            value="{{route('api.tutoria.escuela.tutorados.index', [$escuela])}}">
                     <div class="row">
                         <div class="col-md-12">
-                            <q-table :columns="columnas" row-key="id" :data="alumnos"
-                                     flat bordered dense separator="vertical">
+                            <q-table :columns="columnas" row-key="id" :data="alumnos" :pagination.sync="pagination"
+                                     :filter="filtro" flat bordered dense separator="vertical">
+                                <template #top-right>
+                                    <q-input dense debounce="300" v-model="filtro" placeholder="Buscar">
+                                        <template #append>
+                                            <q-icon name="search"></q-icon>
+                                        </template>
+                                    </q-input>
+                                </template>
                                 <q-tr slot="body" slot-scope="props" :props="props">
                                     <q-td key="codigo" :props="props">@{{ props.row.codigo }}</q-td>
                                     <q-td key="nombre_completo" :props="props">@{{ props.row.nombre_completo }}</q-td>
@@ -48,7 +55,8 @@
                                           :props="props">@{{ props.row.creditos_matriculados }}</q-td>
                                     <q-td key="tutor_id" class="cursor-pointer">
                                         <q-btn size="12px" color="primary" flat>@{{ props.row.nombre_tutor }}</q-btn>
-                                        <q-popup-edit v-model="props.row.tutor_id" buttons>
+                                        <q-popup-edit v-model="props.row"
+                                                      buttons @save="asignarTutor">
                                             <q-select v-model="props.row.tutor_id" dense square outlined
                                                       :options="tutores"
                                                       option-value="id" option-label="nombre_completo"
@@ -85,7 +93,8 @@
                             <q-item-label header>Columnas</q-item-label>
                             <q-item v-for="columna in columnas" clickable v-ripple>
                                 <q-item-section avatar style="min-width: 10px">
-                                    <q-avatar color="primary" text-color="white" size="18px" icon="mdi-arrow-right-thick">
+                                    <q-avatar color="primary" text-color="white" size="18px"
+                                              icon="mdi-arrow-right-thick">
                                     </q-avatar>
                                 </q-item-section>
                                 <q-item-section>
@@ -95,7 +104,8 @@
                         </q-list>
                     </q-card-section>
                     <q-card-actions align="justify">
-                        <q-btn color="primary" flat label="Excel" icon="mdi-file-excel" @click="exportaTablaExcel('tabla_exportar','Tutorados por escuela')"></q-btn>
+                        <q-btn color="primary" flat label="Excel" icon="mdi-file-excel"
+                               @click="exportaTablaExcel('tabla_exportar','Tutorados por escuela')"></q-btn>
                         <q-btn color="primary" flat label="Pdf" icon="mdi-file-pdf"></q-btn>
                         <q-btn color="primary" flat label="Copiar" icon="file_copy"></q-btn>
                     </q-card-actions>
@@ -140,6 +150,7 @@
                 escuela_id: '{{$escuela->id}}',
                 tutor_id: 0,
                 semestre: '{{$semestre}}',
+                semestre_seleccionado: '{{$semestre}}',
                 loading: false,
                 escuelas: [],
                 semestres: [],
@@ -173,7 +184,9 @@
                     },
                     {name: 'tutor_id', align: 'center', label: 'Tutor', field: 'tutor_id', sortable: true}
                 ],
-                dialog: true
+                dialog: false,
+                filtro: '',
+                pagination: {rowsPerPage: 25}
             },
             created: function () {
                 this.obtenerAlumnos();
@@ -197,29 +210,16 @@
                         this.loading = false;
                     });
                 },
-                designarDocente: function (docente) {
-                    let self = this;
-                    docente.loading = true;
-                    axios.post($("#ruta_index").val(), {
-                        docente: docente.id,
-                        semestre: self.semestre
+                asignarTutor: function (docente) {
+                    this.loading = true;
+                    this.$http.patch($("#ruta_index").val() +'/'+docente.id, {
+                        semestre: this.semestre_seleccionado,
+                        tutor_id: docente.tutor_id
                     }).then(function (response) {
-                        docente.loading = false;
-                        docente.es_tutor = response.data.es_tutor;
-                        docente.tutor_id = response.data.tutor_id;
+                        docente.nombre_tutor = response.data.tutor;
+                        this.loading = false;
                     }).catch(function (response) {
-                        docente.loading = false;
-                    });
-                },
-                quitarDesignacion: function (docente) {
-                    let self = this;
-                    docente.loading = true;
-                    axios.delete($("#ruta_index").val() + '/' + docente.tutor_id).then(function (response) {
-                        docente.loading = false;
-                        docente.es_tutor = response.data.es_tutor;
-                        docente.tutor_id = response.data.tutor_id;
-                    }).catch(function (response) {
-                        docente.loading = false;
+                        this.loading = false;
                     });
                 }
             }

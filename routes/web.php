@@ -136,8 +136,8 @@ Route::group(['middleware' => ['web', 'auth:admin']], function () {
 /**
  * Tutoria
  */
-Route::group(['prefix' => 'tutoria', 'middleware' => ['web', 'auth:admin']], function () {
-    Route::get('/', 'HomeController@tutoria');
+Route::group(['prefix' => 'tutoria', 'middleware' => ['web', 'auth:admin,docente,alumno']], function () {
+    Route::get('', 'HomeController@tutoria');
     Route::resource('departamento.tutores', 'Web\Tutoria\Departamento\TutoresController');
     Route::resource('escuela.tutorados', 'Web\Tutoria\Escuela\TutoradosController');
     Route::resource('escuela.monitoreo', 'Web\Tutoria\Escuela\MonitoreoController');

@@ -54,11 +54,16 @@ class SeguimientoController extends Controller
      * @return \Illuminate\Http\Response
      * @internal param int $id
      */
-    public function show(Tutorado $tutorado, $seguimiento)
+    public function show(Tutorado $tutorado, $seguimiento, Request $request)
     {
         $seguimiento = Seguimiento::findOrFail($seguimiento);
-        return PDF::loadView('tutoria.tutorado.seguimientos.show', compact('tutorado', 'seguimiento'))
-            ->stream();
+
+
+        if ($request->has('pdf'))
+            return PDF::loadView('tutoria.tutorado.seguimientos.print', compact('tutorado', 'seguimiento'))->stream();
+
+        return view('tutoria.tutorado.seguimientos.show', compact('tutorado', 'seguimiento'));
+
     }
 
     /**
