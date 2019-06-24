@@ -24,6 +24,7 @@ use App\Models\Sga\UnidadCompetencia;
 use App\Models\Sga\Vision;
 use App\Trabajador;
 use App\Traits\AsignaVariables;
+use function foo\func;
 use Illuminate\Http\Request;
 
 use App\Http\Requests;
@@ -879,13 +880,13 @@ class PlanEstudiosController extends Controller
         if (is_null($mi)) {
             $plan->mision = ['descripcion_mision' => ''];
         } else {
-            $plan->mision;
+            $plan->mision->descripcion_mision=utf8_encode($plan->mision->descripcion_mision);
         }
         $vi = $plan->vision()->first();
         if (is_null($vi)) {
             $plan->vision = ['descripcion_vision' => ''];
         } else {
-            $plan->vision;
+            $plan->vision->descripcion_vision=utf8_encode($plan->vision->descripcion_vision);
         }
         $plan->docentes = Trabajador::get();
         $plan->docentes->map(function ($docente) {
