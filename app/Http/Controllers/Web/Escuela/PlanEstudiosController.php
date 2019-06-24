@@ -710,6 +710,23 @@ class PlanEstudiosController extends Controller
         $plan->cursos = $escuela->cursos()->where('Curricula', $curricula->Curricula)->with('capacidades')->with('problemas')
             ->with('unidadescompetencias')
             ->OrderBy('curso.Ciclo')->get();
+        $plan->justificacion=utf8_encode($plan->justificacion);
+        $plan->fundamentacion_carrera=utf8_encode($plan->fundamentacion_carrera);
+        $plan->denominacion=utf8_encode($plan->denominacion);
+        $plan->codigo=utf8_encode($plan->codigo);
+        $plan->codigo=utf8_encode($plan->codigo);
+        $plan->codigo=utf8_encode($plan->codigo);
+        $plan->requisitos_ingreso=utf8_encode($plan->requisitos_ingreso);
+        $plan->requisitos_bachiller=utf8_encode($plan->requisitos_bachiller);
+        $plan->requisitos_titulo=utf8_encode($plan->requisitos_titulo);
+        $plan->resolucion_aprobacion=utf8_encode($plan->resolucion_aprobacion);
+        $plan->lineamientos_metodologicos=utf8_encode($plan->lineamientos_metodologicos);
+        $plan->vinculo_ense_apren=utf8_encode($plan->vinculo_ense_apren);
+        $plan->practicas_pre=utf8_encode($plan->practicas_pre);
+        $plan->vinculo_formativo=utf8_encode($plan->vinculo_formativo);
+        $plan->eval_fin_carrera=utf8_encode($plan->eval_fin_carrera);
+        $plan->requisitos_egreso=utf8_encode($plan->requisitos_egreso);
+
         $plan->cursos->map(function ($curso) {
             $curso->Ciclo = utf8_encode(trim($curso->Ciclo));
             $curso->cicloinicial = utf8_encode($curso->Ciclo);
