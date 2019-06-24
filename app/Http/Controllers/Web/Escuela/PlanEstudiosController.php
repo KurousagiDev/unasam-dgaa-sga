@@ -729,9 +729,9 @@ class PlanEstudiosController extends Controller
             if ($curso->experienciapre) {
                 $curso->componente = 'experienciapre';
             }
-            $curso->capacidades->map(function ($capacidad){
-                $capacidad->nombre=utf8_encode($capacidad->nombre);
-               return $capacidad;
+            $curso->capacidades->map(function ($capacidad) {
+                $capacidad->nombre = utf8_encode($capacidad->nombre);
+                return $capacidad;
             });
             return $curso;
         });
@@ -781,16 +781,16 @@ class PlanEstudiosController extends Controller
             $ambiente->descripcion = utf8_encode($ambiente->descripcion);
             return $ambiente;
         });
-        $plan->objetivos->map(function ($objetivo){
-           $objetivo->descripcion=utf8_encode($objetivo->descripcion);
-           return $objetivo;
+        $plan->objetivos->map(function ($objetivo) {
+            $objetivo->descripcion = utf8_encode($objetivo->descripcion);
+            return $objetivo;
         });
-        $plan->baseslegales->map(function ($base){
-           $base->nombre=utf8_encode($base->nombre);
-           return $base;
+        $plan->baseslegales->map(function ($base) {
+            $base->nombre = utf8_encode($base->nombre);
+            return $base;
         });
         $plan->load('tipo_ambiente.infraestructura.mobiliario', 'tipo_ambiente.infraestructura.equipamiento',
-            'resoluciones', 'comisionactualizacion', 'diagnosticocarrera', 'competenciasacademicas', 'perfildocente', 'lineasinvestigacion', 'personaldirectivo');
+            'resoluciones', 'comisionactualizacion', 'diagnosticocarrera', 'perfildocente', 'lineasinvestigacion', 'personaldirectivo');
         $plan->areasdesempenio->map(function ($area) {
             $area->descripcion = utf8_encode($area->descripcion);
             $area->competenciasespecificas->map(function ($especifica) {
@@ -801,6 +801,10 @@ class PlanEstudiosController extends Controller
                     $unidad->codigo = utf8_encode($unidad->codigo);
                 });
             });
+        });
+        $plan->competenciasacademicas->map(function ($competencia) {
+            $competencia->descripcion=utf8_encode($competencia->descripcion);
+            return $competencia;
         });
         $plan->controlcambios->map(function ($cambio) {
             $cambio->version = utf8_encode($cambio->version);
@@ -1199,11 +1203,12 @@ class PlanEstudiosController extends Controller
         ];
     }
 
-    public function verplan(Escuela $escuela){
+    public function verplan(Escuela $escuela)
+    {
 
         $plan = PlanEstudio::where('escuela_id', $escuela->id)->first();
 
-        return PDF::loadView('app.escuela.plan_estudios.plan_print', compact('plan','escuela'))
+        return PDF::loadView('app.escuela.plan_estudios.plan_print', compact('plan', 'escuela'))
             ->setOption('enable-javascript', true)
             ->setOption('javascript-delay', 2500)
             ->setPaper('A4')
