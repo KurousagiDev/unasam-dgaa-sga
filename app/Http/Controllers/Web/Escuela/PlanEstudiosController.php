@@ -942,13 +942,13 @@ class PlanEstudiosController extends Controller
             $docentecontratado->remember_token = utf8_encode($docentecontratado->remember_token);
             return $docentecontratado;
         });
-        $plan->nombrados = $plan->plandocentes()->where('Condicion', '01')->get();
+        $plan->nombrados = $plan->plandocentes()->select('Trabajador')->where('Condicion', '01')->get();
         $plan->nombrados->map(function ($nombrado) {
             $nombrado->titulo = utf8_encode($nombrado->titulo);
             $nombrado->especialidad = utf8_encode($nombrado->especialidad);
             return $nombrado;
         });
-        $plan->contratados = $plan->plandocentes()->where('Condicion', '02')->get();
+        $plan->contratados = $plan->plandocentes()->select('Trabajador')->where('Condicion', '02')->get();
 
         $plan->contratados->map(function ($contratado) {
             $contratado->titulo = utf8_encode($contratado->titulo);
