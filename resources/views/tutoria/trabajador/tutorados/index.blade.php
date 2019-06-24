@@ -71,61 +71,26 @@
             </q-card>
         </div>
     </div>
-    <q-dialog v-model="exportar" position="right">
-        <q-card>
-            <q-card-section class="row items-center no-wrap">
-                <div class="text-h6">Exportar datos</div>
-            </q-card-section>
-            <q-separator inset></q-separator>
-            <q-card-section>
-                <q-field label="Número de datos a exportar" stack-label>
-                    <template v-slot:control>
-                        <div class="self-center full-width no-outline" tabindex="0">
-                            @{{tutorados.length}}
-                        </div>
-                    </template>
-                </q-field>
-                <q-list dense bordered class="q-mt-md">
-                    <q-item-label header>Columnas exportables</q-item-label>
-                    <q-item v-for="columna in columnas" clickable v-ripple :key="columna.name">
-                        <q-item-section avatar style="min-width: 10px">
-                            <q-avatar color="primary" text-color="white" size="18px"
-                                      icon="mdi-arrow-right-thick">
-                            </q-avatar>
-                        </q-item-section>
-                        <q-item-section>
-                            <q-item-label>@{{ columna.label }}</q-item-label>
-                        </q-item-section>
-                    </q-item>
-                </q-list>
-            </q-card-section>
-            <q-card-actions align="between">
-                <q-btn color="primary" flat label="Excel" icon="mdi-file-excel"
-                       @click="exportaTablaExcel('tabla_exportar','Tutorados')"></q-btn>
-                <q-btn color="primary" flat label="Pdf" icon="mdi-file-pdf"></q-btn>
-                <q-btn color="primary" flat label="Copiar" icon="file_copy"></q-btn>
-            </q-card-actions>
-            <q-card-section>
-                <table id="tabla_exportar" class="q-table" v-show="ver_tabla_exportar">
-                    <thead>
-                    <tr>
-                        <th v-for="columna in columnas">@{{ columna.label }}</th>
-                    </tr>
-                    </thead>
-                    <tbody>
-                    <tr v-for="tutorado in tutorados">
-                        <td>@{{ tutorado.alumno.codigo }}</td>
-                        <td>@{{ tutorado.alumno.nombre_completo }}</td>
-                        <td>@{{ tutorado.alumno.sexo }}</td>
-                        <td>@{{ tutorado.tiene_ficha?'Sí':'No' }}</td>
-                        <td>@{{ tutorado.seguimientos }}</td>
-                        <td>@{{ tutorado.informes }}</td>
-                    </tr>
-                    </tbody>
-                </table>
-            </q-card-section>
-        </q-card>
-    </q-dialog>
+    <usako-exportar :columnas="columnas" :items="tutorados" :mostrar="exportar" :ver_tabla_exportar="ver_tabla_exportar">
+        <table id="tabla_exportar">
+            <thead>
+            <tr>
+                <th v-for="columna in columnas" v-if="columna.exportable">@{{ columna.label }}</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr v-for="tutorado in tutorados">
+                <td v-if="columnas[0].exportable">@{{ tutorado.alumno.codigo }}</td>
+                <td v-if="columnas[1].exportable">@{{ tutorado.alumno.nombre_completo }}</td>
+                <td v-if="columnas[2].exportable">@{{ tutorado.alumno.sexo }}</td>
+                <td v-if="columnas[3].exportable">@{{ tutorado.tiene_ficha?'Sí':'No' }}</td>
+                <td v-if="columnas[4].exportable">@{{ tutorado.seguimientos }}</td>
+                <td v-if="columnas[5].exportable">@{{ tutorado.informes }}</td>
+            </tr>
+            </tbody>
+        </table>
+    </usako-exportar>
+
 @endsection
 @section('js')
     <script src="{{asset('js/tutoria/trabajador/tutorados/index.js')}}"></script>

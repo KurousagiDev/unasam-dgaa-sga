@@ -52,8 +52,82 @@
 <script src="https://cdn.jsdelivr.net/npm/quasar@^1.0.0-beta.0/dist/quasar.umd.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/quasar@^1.0.0-beta.0/dist/lang/es.umd.min.js"></script>
 <script src="https://unpkg.com/xlsx/dist/xlsx.full.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lodash@4.17.11/lodash.min.js"></script>
+<script type="text/x-template" id="usako_exportar">
+    <q-dialog v-model="mostrar" position="right">
+        <q-card>
+            <q-card-section class="row items-center no-wrap">
+                <div class="text-h6">Exportar datos</div>
+            </q-card-section>
+            <q-separator inset></q-separator>
+            <q-card-section>
+                <q-field label="Número de datos a exportar" stack-label>
+                    <template v-slot:control>
+                        <div class="self-center full-width no-outline" tabindex="0">
+                            @{{items.length}}
+                        </div>
+                    </template>
+                </q-field>
+                <q-list dense bordered class="q-mt-md">
+                    <q-item-label header>Columnas</q-item-label>
+                    <q-item v-for="columna in columnas" clickable v-ripple :key="columna.name"
+                            @click="columna.exportable = !columna.exportable">
+                        <q-item-section avatar style="min-width: 10px">
+                            <q-avatar color="primary" text-color="white" size="18px"
+                                      icon="mdi-check" v-if="columna.exportable">
+                            </q-avatar>
+                            <q-avatar color="negative" text-color="white" size="18px"
+                                      icon="mdi-close" v-else>
+                            </q-avatar>
+                        </q-item-section>
+                        <q-item-section>
+                            <q-item-label>@{{ columna.label }}</q-item-label>
+                        </q-item-section>
+                    </q-item>
+                </q-list>
+            </q-card-section>
+            <q-card-actions align="between">
+                <q-btn color="primary" flat label="Excel" icon="mdi-file-excel"
+                       @click="exportaTablaExcel(id_tabla,nombre_archivo)"></q-btn>
+                <q-btn color="primary" flat label="Pdf" icon="mdi-file-pdf"></q-btn>
+                <q-btn color="primary" flat label="Copiar" icon="file_copy"></q-btn>
+            </q-card-actions>
+            <q-card-section v-show="ver_tabla_exportar">
+                <q-scroll-area style="height: 50px;">
+                <slot>
+                    <table id="tabla_exportar">
+                        <thead>
+                        <tr>
+                            <th v-for="columna in columnas" v-if="columna.exportable">@{{ columna.label }}</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr v-for="item in items">
+                            <td v-for="columna in columnas" v-if="columna.exportable">
+                                @{{ item[columna.field] }}
+                            </td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </slot>
+                </q-scroll-area>
+            </q-card-section>
+        </q-card>
+    </q-dialog>
+</script>
 <script>
     Quasar.lang.set(Quasar.lang.es);
+    Vue.component('usakoExportar', {
+        props: {
+            mostrar: {type: Boolean, default: false},
+            items: {type: Array},
+            columnas: {type: Array},
+            ver_tabla_exportar: {type: Boolean, default: false},
+            nombre_archivo: {type: String, default: 'Exportar'},
+            id_tabla: {type: String, default: 'ver_tabla_exportar'}
+        },
+        template: "#usako_exportar"
+    });
     Vue.mixin({
         data: function () {
             return {
@@ -79,6 +153,9 @@
                 var tbl = document.getElementById(tabla);
                 var wb = XLSX.utils.table_to_book(tbl);
                 XLSX.writeFile(wb, title + '.xlsx');
+            },
+            getIndexByString: function (items, string) {
+                return _.get(items, string);
             }
         }
     })

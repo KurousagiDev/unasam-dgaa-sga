@@ -8,26 +8,26 @@ new Vue({
         tutorados: [],
         filtro: '',
         exportar: false,
-        ver_tabla_exportar: false,
+        ver_tabla_exportar: true,
         columnas: [
-            {name: 'codigo', align: 'left', label: 'Código', field: row => row.alumno.codigo, sortable: true},
+            {name: 'codigo', align: 'left', label: 'Código', field: row => row.alumno.codigo, sortable: true, exportable: true},
             {
                 name: 'nombre_completo',
                 align: 'left',
                 label: 'Apellidos y nombres',
                 field: row => row.alumno.nombre_completo,
-                sortable: true
+                sortable: true, exportable: true
             },
-            {name: 'sexo', align: 'center', label: 'Sexo', field: 'sexo', sortable: true},
-            {name: 'ficha', align: 'center', label: 'Tiene ficha', field: 'ficha', sortable: true},
+            {name: 'sexo', align: 'center', label: 'Sexo', field: 'alumno.sexo', sortable: true, exportable: true},
+            {name: 'ficha', align: 'center', label: 'Tiene ficha', field: 'tiene_ficha', sortable: true, exportable: true},
             {
                 name: 'seguimientos',
                 align: 'center',
                 label: 'Seguimientos',
                 field: 'seguimientos',
-                sortable: true
+                sortable: true, exportable: true
             },
-            {name: 'informes', align: 'center', label: 'Informes', field: 'informes', sortable: true},
+            {name: 'informes', align: 'center', label: 'Informes', field: 'informes', sortable: true, exportable: true},
         ]
     },
     created: function () {
