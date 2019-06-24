@@ -74,7 +74,7 @@
                     <q-spinner size="50px" color="primary"></q-spinner>
                 </q-inner-loading>
             </q-card>
-            <usako-exportar :columnas="columnas" :items="alumnos" :mostrar="exportar" :ver_tabla_exportar="true"></usako-exportar>
+            <usako-exportar :columnas="columnas" :items="alumnos" :mostrar="exportar" :ver_tabla_exportar="ver_tabla_exportar"></usako-exportar>
         </div>
     </div>
 @endsection

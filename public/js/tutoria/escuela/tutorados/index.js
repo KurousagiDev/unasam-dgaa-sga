@@ -53,7 +53,7 @@ new Vue({
             {name: 'tutor_id', align: 'center', label: 'Tutor', field: 'nombre_tutor', sortable: true, exportable: true}
         ],
         exportar: false,
-        ver_tabla_exportar: true,
+        ver_tabla_exportar: false,
         filtro: '',
         pagination: {rowsPerPage: 25}
     },
