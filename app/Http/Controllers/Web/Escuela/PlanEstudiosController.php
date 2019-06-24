@@ -944,15 +944,15 @@ class PlanEstudiosController extends Controller
         });
         $plan->nombrados = $plan->plandocentes()->select('Trabajador.Trabajador')->where('Condicion', '01')->get();
         $plan->nombrados->map(function ($nombrado) {
-            $nombrado->titulo = utf8_encode($nombrado->titulo);
-            $nombrado->especialidad = utf8_encode($nombrado->especialidad);
+            $nombrado->pivot->titulo = utf8_encode($nombrado->pivot->titulo);
+            $nombrado->pivot->especialidad = utf8_encode($nombrado->pivot->especialidad);
             return $nombrado;
         });
         $plan->contratados = $plan->plandocentes()->select('Trabajador.Trabajador')->where('Condicion', '02')->get();
 
         $plan->contratados->map(function ($contratado) {
-            $contratado->titulo = utf8_encode($contratado->titulo);
-            $contratado->especialidad = utf8_encode($contratado->especialidad);
+            $contratado->pivot->titulo = utf8_encode($contratado->pivot->titulo);
+            $contratado->pivot->especialidad = utf8_encode($contratado->pivot->especialidad);
             return $contratado;
         });
         $plan->recursosdidacticos = $plan->recursos_didacticos()->get();
