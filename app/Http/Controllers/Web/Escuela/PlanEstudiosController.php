@@ -710,22 +710,22 @@ class PlanEstudiosController extends Controller
         $plan->cursos = $escuela->cursos()->where('Curricula', $curricula->Curricula)->with('capacidades')->with('problemas')
             ->with('unidadescompetencias')
             ->OrderBy('curso.Ciclo')->get();
-        $plan->justificacion=utf8_encode($plan->justificacion);
-        $plan->fundamentacion_carrera=utf8_encode($plan->fundamentacion_carrera);
-        $plan->denominacion=utf8_encode($plan->denominacion);
-        $plan->codigo=utf8_encode($plan->codigo);
-        $plan->codigo=utf8_encode($plan->codigo);
-        $plan->codigo=utf8_encode($plan->codigo);
-        $plan->requisitos_ingreso=utf8_encode($plan->requisitos_ingreso);
-        $plan->requisitos_bachiller=utf8_encode($plan->requisitos_bachiller);
-        $plan->requisitos_titulo=utf8_encode($plan->requisitos_titulo);
-        $plan->resolucion_aprobacion=utf8_encode($plan->resolucion_aprobacion);
-        $plan->lineamientos_metodologicos=utf8_encode($plan->lineamientos_metodologicos);
-        $plan->vinculo_ense_apren=utf8_encode($plan->vinculo_ense_apren);
-        $plan->practicas_pre=utf8_encode($plan->practicas_pre);
-        $plan->vinculo_formativo=utf8_encode($plan->vinculo_formativo);
-        $plan->eval_fin_carrera=utf8_encode($plan->eval_fin_carrera);
-        $plan->requisitos_egreso=utf8_encode($plan->requisitos_egreso);
+        $plan->justificacion = utf8_encode($plan->justificacion);
+        $plan->fundamentacion_carrera = utf8_encode($plan->fundamentacion_carrera);
+        $plan->denominacion = utf8_encode($plan->denominacion);
+        $plan->codigo = utf8_encode($plan->codigo);
+        $plan->codigo = utf8_encode($plan->codigo);
+        $plan->codigo = utf8_encode($plan->codigo);
+        $plan->requisitos_ingreso = utf8_encode($plan->requisitos_ingreso);
+        $plan->requisitos_bachiller = utf8_encode($plan->requisitos_bachiller);
+        $plan->requisitos_titulo = utf8_encode($plan->requisitos_titulo);
+        $plan->resolucion_aprobacion = utf8_encode($plan->resolucion_aprobacion);
+        $plan->lineamientos_metodologicos = utf8_encode($plan->lineamientos_metodologicos);
+        $plan->vinculo_ense_apren = utf8_encode($plan->vinculo_ense_apren);
+        $plan->practicas_pre = utf8_encode($plan->practicas_pre);
+        $plan->vinculo_formativo = utf8_encode($plan->vinculo_formativo);
+        $plan->eval_fin_carrera = utf8_encode($plan->eval_fin_carrera);
+        $plan->requisitos_egreso = utf8_encode($plan->requisitos_egreso);
 
         $plan->cursos->map(function ($curso) {
             $curso->Ciclo = utf8_encode(trim($curso->Ciclo));
@@ -779,14 +779,24 @@ class PlanEstudiosController extends Controller
         ]];
 
         if ($plan->controldocumentos->count() > 0) {
-            $plan->load('controldocumentos');
+            $plan->controldocumentos->map(function ($documento) {
+                $documento->accion = utf8_encode($documento->accion);
+                $documento->cargo = utf8_encode($documento->cargo);
+                $documento->nombre = utf8_encode($documento->nombre);
+                return $documento;
+            });
         } else {
             foreach ($llenardocumentos as $llenardocumento) {
                 $plan->controldocumentos()->create([
                     'accion' => $llenardocumento['accion']
                 ]);
             };
-            $plan->load('controldocumentos');
+            $plan->controldocumentos->map(function ($documento) {
+                $documento->accion = utf8_encode($documento->accion);
+                $documento->cargo = utf8_encode($documento->cargo);
+                $documento->nombre = utf8_encode($documento->nombre);
+                return $documento;
+            });
         }
 
         $plan->areaformativa = CursoAreaFormativa::get();
@@ -819,28 +829,28 @@ class PlanEstudiosController extends Controller
             $diagnostico->info_complementaria = utf8_encode($diagnostico->info_complementaria);
             return $diagnostico;
         });
-        $plan->comisionactualizacion->map(function ($comision){
-           $comision->cargo=utf8_encode($comision->cargo);
-           $comision->nombre=utf8_encode($comision->nombre);
-           $comision->vinculacion=utf8_encode($comision->vinculacion);
-           return $comision;
+        $plan->comisionactualizacion->map(function ($comision) {
+            $comision->cargo = utf8_encode($comision->cargo);
+            $comision->nombre = utf8_encode($comision->nombre);
+            $comision->vinculacion = utf8_encode($comision->vinculacion);
+            return $comision;
         });
-        $plan->personaldirectivo->map(function ($directivo){
-           $directivo->cargo=utf8_encode($directivo->cargo);
-           $directivo->nombre_completo=utf8_encode($directivo->nombre_completo);
-           $directivo->ultimo_grado=utf8_encode($directivo->ultimo_grado);
-           $directivo->condicion_cargo=utf8_encode($directivo->condicion_cargo);
-           return $directivo;
+        $plan->personaldirectivo->map(function ($directivo) {
+            $directivo->cargo = utf8_encode($directivo->cargo);
+            $directivo->nombre_completo = utf8_encode($directivo->nombre_completo);
+            $directivo->ultimo_grado = utf8_encode($directivo->ultimo_grado);
+            $directivo->condicion_cargo = utf8_encode($directivo->condicion_cargo);
+            return $directivo;
         });
-        $plan->perfildocente->map(function ($perfi){
-           $perfi->descripcion=utf8_encode($perfi->descripcion);
-           return $perfi;
+        $plan->perfildocente->map(function ($perfi) {
+            $perfi->descripcion = utf8_encode($perfi->descripcion);
+            return $perfi;
         });
-        $plan->lineasinvestigacion->map(function ($linea){
-           $linea->linea=utf8_encode($linea->linea);
-           $linea->definicion=utf8_encode($linea->definicion);
-           $linea->objetivos=utf8_encode($linea->objetivos);
-           return $linea;
+        $plan->lineasinvestigacion->map(function ($linea) {
+            $linea->linea = utf8_encode($linea->linea);
+            $linea->definicion = utf8_encode($linea->definicion);
+            $linea->objetivos = utf8_encode($linea->objetivos);
+            return $linea;
         });
         $plan->load('tipo_ambiente.infraestructura.mobiliario', 'tipo_ambiente.infraestructura.equipamiento');
         $plan->areasdesempenio->map(function ($area) {
