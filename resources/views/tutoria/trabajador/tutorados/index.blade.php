@@ -71,7 +71,7 @@
             </q-card>
         </div>
     </div>
-    <usako-exportar :columnas="columnas" :items="tutorados" :mostrar="exportar" :ver_tabla_exportar="ver_tabla_exportar">
+    <usako-exportar :columnas="columnas" :items="tutorados" :mostrar="exportar">
         <table id="tabla_exportar">
             <thead>
             <tr>
