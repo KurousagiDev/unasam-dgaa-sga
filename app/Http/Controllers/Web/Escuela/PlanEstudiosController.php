@@ -729,6 +729,10 @@ class PlanEstudiosController extends Controller
             if ($curso->experienciapre) {
                 $curso->componente = 'experienciapre';
             }
+            $curso->capacidades->map(function ($capacidad){
+                $capacidad->nombre=utf8_encode($capacidad->nombre);
+               return $capacidad;
+            });
             return $curso;
         });
         $plan->competenciasgenericas = CompetenciaGenerica::get();
@@ -800,6 +804,9 @@ class PlanEstudiosController extends Controller
         });
         $plan->controlcambios->map(function ($cambio) {
             $cambio->version = utf8_encode($cambio->version);
+            $cambio->aprobo = utf8_encode($cambio->aprobo);
+            $cambio->descripcion = utf8_encode($cambio->descripcion);
+            $cambio->instrumento = utf8_encode($cambio->instrumento);
             return $cambio;
         });
         $mi = $plan->mision()->first();
