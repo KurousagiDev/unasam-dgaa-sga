@@ -789,8 +789,43 @@ class PlanEstudiosController extends Controller
             $base->nombre = utf8_encode($base->nombre);
             return $base;
         });
-        $plan->load('tipo_ambiente.infraestructura.mobiliario', 'tipo_ambiente.infraestructura.equipamiento',
-            'resoluciones', 'comisionactualizacion', 'diagnosticocarrera', 'perfildocente', 'lineasinvestigacion', 'personaldirectivo');
+        $plan->resoluciones->map(function ($resolucion) {
+            $resolucion->descripcion = utf8_encode($resolucion->descripcion);
+            return $resolucion;
+        });
+        $plan->diagnosticocarrera->map(function ($diagnostico) {
+            $diagnostico->titulo = utf8_encode($diagnostico->titulo);
+            $diagnostico->fortalezas = utf8_encode($diagnostico->fortalezas);
+            $diagnostico->debilidades = utf8_encode($diagnostico->debilidades);
+            $diagnostico->oportunidades = utf8_encode($diagnostico->oportunidades);
+            $diagnostico->amenazas = utf8_encode($diagnostico->amenazas);
+            $diagnostico->info_complementaria = utf8_encode($diagnostico->info_complementaria);
+            return $diagnostico;
+        });
+        $plan->comisionactualizacion->map(function ($comision){
+           $comision->cargo=utf8_encode($comision->cargo);
+           $comision->nombre=utf8_encode($comision->nombre);
+           $comision->vinculacion=utf8_encode($comision->vinculacion);
+           return $comision;
+        });
+        $plan->personaldirectivo->map(function ($directivo){
+           $directivo->cargo=utf8_encode($directivo->cargo);
+           $directivo->nombre_completo=utf8_encode($directivo->nombre_completo);
+           $directivo->ultimo_grado=utf8_encode($directivo->ultimo_grado);
+           $directivo->condicion_cargo=utf8_encode($directivo->condicion_cargo);
+           return $directivo;
+        });
+        $plan->perfildocente->map(function ($perfi){
+           $perfi->descripcion=utf8_encode($perfi->descripcion);
+           return $perfi;
+        });
+        $plan->lineasinvestigacion->map(function ($linea){
+           $linea->linea=utf8_encode($linea->linea);
+           $linea->definicion=utf8_encode($linea->definicion);
+           $linea->objetivos=utf8_encode($linea->objetivos);
+           return $linea;
+        });
+        $plan->load('tipo_ambiente.infraestructura.mobiliario', 'tipo_ambiente.infraestructura.equipamiento');
         $plan->areasdesempenio->map(function ($area) {
             $area->descripcion = utf8_encode($area->descripcion);
             $area->competenciasespecificas->map(function ($especifica) {
@@ -803,7 +838,7 @@ class PlanEstudiosController extends Controller
             });
         });
         $plan->competenciasacademicas->map(function ($competencia) {
-            $competencia->descripcion=utf8_encode($competencia->descripcion);
+            $competencia->descripcion = utf8_encode($competencia->descripcion);
             return $competencia;
         });
         $plan->controlcambios->map(function ($cambio) {
