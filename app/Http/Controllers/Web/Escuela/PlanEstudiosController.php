@@ -945,14 +945,14 @@ class PlanEstudiosController extends Controller
         $plan->nombrados = $plan->plandocentes()->select('Trabajador.Trabajador')->where('Condicion', '01')->get();
         $plan->nombrados->map(function ($nombrado) {
             $nombrado->pivot->titulo = utf8_encode($nombrado->pivot->titulo);
-        //    $nombrado->pivot->especialidad = utf8_encode($nombrado->pivot->especialidad);
+            $nombrado->pivot->especialidad = utf8_encode($nombrado->pivot->especialidad);
             return $nombrado;
         });
         $plan->contratados = $plan->plandocentes()->select('Trabajador.Trabajador')->where('Condicion', '02')->get();
 
         $plan->contratados->map(function ($contratado) {
             $contratado->pivot->titulo = utf8_encode($contratado->pivot->titulo);
-         //   $contratado->pivot->especialidad = utf8_encode($contratado->pivot->especialidad);
+            $contratado->pivot->especialidad = utf8_encode($contratado->pivot->especialidad);
             return $contratado;
         });
         $plan->recursosdidacticos = $plan->recursos_didacticos()->get();
@@ -1169,7 +1169,7 @@ class PlanEstudiosController extends Controller
         if (count($plan->personaldirectivo) > 0) {
             $plan->porcentaje = $plan->porcentaje + 2;
         }
-        if (count($plan->plandocentes) > 0) {
+        if (count($plan->plandocentes()->get()) > 0) {
             $plan->porcentaje = $plan->porcentaje + 6;
         }
         if (count($plan->tipo_ambiente) > 0) {
