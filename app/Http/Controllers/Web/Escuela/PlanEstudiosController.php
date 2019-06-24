@@ -734,6 +734,7 @@ class PlanEstudiosController extends Controller
             $curso->cicloinicial = utf8_encode($curso->Ciclo);
             $curso->Nombre = utf8_encode($curso->Nombre);
             $curso->resumen = utf8_encode($curso->resumen);
+            $curso->nombre_equipo_especializado = utf8_encode($curso->nombre_equipo_especializado);
             $curso->valorcompetencia = '';
             $curso->load('prerequisitos');
             if ($curso->investigacion) {
