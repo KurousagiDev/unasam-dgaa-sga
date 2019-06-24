@@ -917,12 +917,14 @@ class PlanEstudiosController extends Controller
         $plan->nombrados = $plan->plandocentes()->where('Condicion', '01')->get();
         $plan->nombrados->map(function ($nombrado) {
             $nombrado->titulo = utf8_encode($nombrado->titulo);
+            $nombrado->especialidad = utf8_encode($nombrado->especialidad);
             return $nombrado;
         });
         $plan->contratados = $plan->plandocentes()->where('Condicion', '02')->get();
 
         $plan->contratados->map(function ($contratado) {
             $contratado->titulo = utf8_encode($contratado->titulo);
+            $contratado->especialidad = utf8_encode($contratado->especialidad);
             return $contratado;
         });
         $plan->recursosdidacticos = $plan->recursos_didacticos()->get();
