@@ -2,6 +2,7 @@
 
 namespace App\Models\Sga;
 
+use App\Curso;
 use Illuminate\Database\Eloquent\Model;
 
 class UnidadCompetencia extends Model
@@ -16,4 +17,7 @@ class UnidadCompetencia extends Model
     protected $fillable = [
         'descripcion', 'competencia_id','competencia_type','codigo'
     ];
+    public function curso(){
+        return $this->hasMany(Curso::class,'unidad_competencia_id','id');
+    }
 }
