@@ -9,7 +9,9 @@
         </q-toolbar-title>
     </div>
     <q-space></q-space>
-    <q-btn icon="print" flat dense @click="exportar = !exportar"></q-btn>
+    <q-btn icon="cloud_download" flat @click="exportar = !exportar">
+        <q-tooltip anchor="center left" self="center right">Exportar datos</q-tooltip>
+    </q-btn>
 @endsection
 @section('content')
     <div class="row justify-left relative-position">
@@ -74,9 +76,10 @@
                     <q-spinner size="50px" color="primary"></q-spinner>
                 </q-inner-loading>
             </q-card>
-            <usako-exportar :columnas="columnas" :items="alumnos" :mostrar="exportar"></usako-exportar>
         </div>
     </div>
+    <usako-exportar :columnas="columnas" :items="alumnos" :mostrar="exportar" @hide="exportar = false"
+                    nombre_archivo="Tutorados por escuela {{$escuela->nombre}}, {{$semestre}}"></usako-exportar>
 @endsection
 @section('js')
     <script src="{{asset('js/tutoria/escuela/tutorados/index.js')}}"></script>

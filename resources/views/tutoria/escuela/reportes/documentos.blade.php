@@ -23,20 +23,91 @@
                 </q-inner-loading>
             </q-card>
         </div>
-        <div class="col-md-4 col-xs-12">
-            <q-card square :flat="$q.screen.lt.md">
+        <div class="col-md-6 col-xs-12">
+            <q-card :flat="$q.screen.lt.md">
+                <q-table :columns="columnas" :data="alumnos" grid selection="single"
+                         :selected.sync="selected" row-key="id" square
+                         :loading="loading" title="Alumnos" :filter="filtro">
+                    <template #top-right>
+                        <q-input dense debounce="300" v-model="filtro" placeholder="Buscar">
+                            <template #append>
+                                <q-icon name="search"></q-icon>
+                            </template>
+                        </q-input>
+                    </template>
+                    <template #item="props">
+                        <div class="col-md-12 col-xs-12 grid-style-transition"
+                             :style="props.selected ? 'transform: scale(0.95);' : ''">
+                            <q-list :class="props.selected ? 'bg-grey-3' : ''">
+                                <q-item tag="label" v-ripple>
+                                    <q-item-section side top>
+                                        <q-checkbox v-model="props.selected"></q-checkbox>
+                                    </q-item-section>
+                                    <q-item-section>
+                                        <q-item-label lines="1">@{{ props.row.nombre_completo }}</q-item-label>
+                                        <q-item-label caption>@{{ props.row.codigo }}</q-item-label>
+                                    </q-item-section>
+                                    <q-item-section side>
+                                        <q-avatar color="blue" text-color="white" square size="24px"
+                                                  v-if="props.row.sexo == 'M'">M
+                                        </q-avatar>
+                                        <q-avatar color="pink" text-color="white" square size="24px"
+                                                  v-if="props.row.sexo == 'F'">F
+                                        </q-avatar>
+                                    </q-item-section>
+                                </q-item>
+                            </q-list>
+                        </div>
+                    </template>
+                </q-table>
+            </q-card>
+        </div>
+        <div class="col-md-6 col-xs-12" v-if="alumno">
+            <q-card :flat="$q.screen.lt.md">
                 <q-card-section>
-                    <div class="text-body1">Alumnos</div>
-                    <q-input v-model="filtro" label="Filtro"></q-input>
+                    <div class="text-h6 text-weight-regular">Reportes @{{ semestre_id }}</div>
+                    <div class="text-subtitle1">@{{ alumno.nombre_completo }}</div>
+                    <div class="text-subtitle1 text-caption">@{{ alumno.codigo }}</div>
                 </q-card-section>
                 <q-list>
-                    <q-item v-for="alumno in alumnos">
-                        @{{ alumno.nombre_completo }}
+                    <q-item tag="a" clickable v-ripple target="_blank"
+                            :href="'/alumno/'+alumno.codigo+'/consolidado_notas/'+semestre_id+'?tipo=historico'">
+                        <q-item-section avatar>
+                            <q-avatar color="teal" text-color="white" icon="mdi-notebook" size="36px"></q-avatar>
+                        </q-item-section>
+                        <q-item-section>
+                            <q-item-label>Consolidado de notas históricas</q-item-label>
+                        </q-item-section>
+                    </q-item>
+                    <q-item tag="a" clickable v-ripple target="_blank"
+                            :href="'/alumno/'+alumno.codigo+'/consolidado_notas/'+semestre_id+'?tipo=aprobados'">
+                        <q-item-section avatar>
+                            <q-avatar color="yellow" icon="mdi-notebook-multiple"
+                                      size="36px"></q-avatar>
+                        </q-item-section>
+                        <q-item-section>
+                            <q-item-label>Consolidado de notas aprobadas</q-item-label>
+                        </q-item-section>
+                    </q-item>
+                    <q-item tag="a" clickable v-ripple target="_blank"
+                            :href="'/alumno/'+alumno.codigo+'/rci'">
+                        <q-item-section avatar>
+                            <q-avatar color="blue" text-color="white" icon="mdi-account-badge" size="36px"></q-avatar>
+                        </q-item-section>
+                        <q-item-section>
+                            <q-item-label>Record Curricular Integral</q-item-label>
+                        </q-item-section>
+                    </q-item>
+                    <q-item tag="a" clickable v-ripple target="_blank"
+                            :href="'/alumno/'+alumno.codigo+'/inasistencias?semestre='+semestre_id">
+                        <q-item-section avatar>
+                            <q-avatar color="red" text-color="white" icon="mdi-check-circle" size="36px"></q-avatar>
+                        </q-item-section>
+                        <q-item-section>
+                            <q-item-label>Listado de asistencias</q-item-label>
+                        </q-item-section>
                     </q-item>
                 </q-list>
-                <q-inner-loading :showing="loading">
-                    <q-spinner size="50px" color="primary"></q-spinner>
-                </q-inner-loading>
             </q-card>
         </div>
     </div>
@@ -50,10 +121,16 @@
                 escuelas: [],
                 escuela: {nombre: ''},
                 escuela_id: 0,
+                selected: [],
                 semestres: [],
                 semestre: {nombre: ''},
                 semestre_id: '',
-                loading: false
+                loading: false,
+                columnas: [
+                    {name: 'codigo', field: 'codigo', label: 'Código', sortable: true, align: 'left'},
+                    {name: 'nombre_completo', field: 'nombre_completo', label: 'Nombre', sortable: true, align: 'left'},
+                ],
+                alumnos: []
             },
             created: function () {
                 this.iniciaSelectoresEscuela(this.obtenerAlumnos);
@@ -91,6 +168,9 @@
             computed: {
                 ruta_alumnos: function () {
                     return '/api/tutoria/escuela/' + this.escuela_id + '/reportes/alumnos';
+                },
+                alumno: function () {
+                    return this.selected[0];
                 }
             }
         });

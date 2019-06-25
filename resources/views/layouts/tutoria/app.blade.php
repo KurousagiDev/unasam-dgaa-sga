@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html class="no-js css-menubar" lang="{{ app()->getLocale() }}">
+<html class="no-js css-menubar" lang="{{ app()->getLocale() }}" xmlns:v-slot="http://www.w3.org/1999/XSL/Transform">
 <head>
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
@@ -54,10 +54,12 @@
 <script src="https://unpkg.com/xlsx/dist/xlsx.full.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/lodash@4.17.11/lodash.min.js"></script>
 <script type="text/x-template" id="usako_exportar">
-    <q-dialog v-model="mostrar" position="right">
+    <q-dialog v-model="mostrar" position="right" v-on:hide="hideDialog" persistent>
         <q-card>
             <q-card-section class="row items-center no-wrap">
                 <div class="text-h6">Exportar datos</div>
+                <q-space></q-space>
+                <q-btn icon="close" @click="hideDialog" flat dense></q-btn>
             </q-card-section>
             <q-separator inset></q-separator>
             <q-card-section>
@@ -94,22 +96,22 @@
             </q-card-actions>
             <q-card-section v-show="ver_tabla_exportar">
                 <q-scroll-area style="height: 100px;">
-                <slot>
-                    <table id="tabla_exportar">
-                        <thead>
-                        <tr>
-                            <th v-for="columna in columnas" v-if="columna.exportable">@{{ columna.label }}</th>
-                        </tr>
-                        </thead>
-                        <tbody>
-                        <tr v-for="item in items">
-                            <td v-for="columna in columnas" v-if="columna.exportable">
-                                @{{ item[columna.field] }}
-                            </td>
-                        </tr>
-                        </tbody>
-                    </table>
-                </slot>
+                    <slot>
+                        <table id="tabla_exportar">
+                            <thead>
+                            <tr>
+                                <th v-for="columna in columnas" v-if="columna.exportable">@{{ columna.label }}</th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            <tr v-for="item in items">
+                                <td v-for="columna in columnas" v-if="columna.exportable">
+                                    @{{ item[columna.field] }}
+                                </td>
+                            </tr>
+                            </tbody>
+                        </table>
+                    </slot>
                 </q-scroll-area>
             </q-card-section>
         </q-card>
@@ -126,7 +128,12 @@
             nombre_archivo: {type: String, default: 'Exportar'},
             id_tabla: {type: String, default: 'tabla_exportar'}
         },
-        template: "#usako_exportar"
+        template: "#usako_exportar",
+        methods: {
+            hideDialog: function () {
+                this.$emit('hide');
+            }
+        }
     });
     Vue.mixin({
         data: function () {

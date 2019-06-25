@@ -9,7 +9,9 @@
         </q-toolbar-title>
     </div>
     <q-space></q-space>
-    <q-btn icon="print" flat dense></q-btn>
+    <q-btn icon="cloud_download" flat @click="exportar = !exportar">
+        <q-tooltip anchor="center left" self="center right">Exportar datos</q-tooltip>
+    </q-btn>
 @endsection
 @section('content')
     <q-card square class="relative-position" :flat="$q.screen.lt.md">
@@ -24,7 +26,7 @@
                    value="{{route('api.tutoria.departamento.tutores.index', [$departamento])}}">
             <div class="row">
                 <div class="col-md-12 col-xs-12">
-                    <q-table :columns="columnas" :data="docentes" row-key="id" :filter="filtro"
+                    <q-table :columns="columnas" :data="docentes" row-key="id" :filter="filtro" title="Docentes"
                              flat dense bordered separator="vertical" :pagination.sync="pagination">
                         <template #top-right>
                             <q-input dense debounce="300" v-model="filtro" placeholder="Buscar">
@@ -68,6 +70,27 @@
             <q-spinner size="50px" color="primary"></q-spinner>
         </q-inner-loading>
     </q-card>
+    <usako-exportar :columnas="columnas" :items="docentes" :mostrar="exportar" @hide="exportar = false" persistent
+                    nombre_archivo="Tutores por departamento {{$departamento->nombre}}, {{$semestre}}">
+        <table id="tabla_exportar">
+            <thead>
+            <tr>
+                <th v-for="columna in columnas" v-if="columna.exportable">@{{ columna.label }}</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr v-for="docente in docentes">
+                <td v-if="columnas[0].exportable">@{{ docente.codigo }}</td>
+                <td v-if="columnas[1].exportable">@{{ docente.nombre_completo }}</td>
+                <td v-if="columnas[2].exportable">@{{ docente.condicion.nombre}}</td>
+                <td v-if="columnas[3].exportable">@{{ docente.tiene_carga?'Sí':'No' }}</td>
+                <td v-if="columnas[4].exportable">@{{ docente.es_tutor?'Sí':'No' }}</td>
+                <td v-if="columnas[5].exportable">@{{ docente.tutorados }}</td>
+                <td v-if="columnas[6].exportable">@{{ docente.designar }}</td>
+            </tr>
+            </tbody>
+        </table>
+    </usako-exportar>
 @endsection
 @section('js')
     <script src="{{asset('js/tutoria/departamento/tutores/index.js')}}"></script>

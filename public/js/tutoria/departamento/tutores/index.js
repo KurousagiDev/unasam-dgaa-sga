@@ -9,28 +9,30 @@ new Vue({
         semestres: [],
         docentes: [],
         columnas: [
-            {name: 'codigo', align: 'left', label: 'Código', field: 'codigo', sortable: true},
+            {name: 'codigo', align: 'left', label: 'Código', field: 'codigo', sortable: true, exportable: true},
             {
                 name: 'nombre_completo',
                 align: 'left',
                 label: 'Apellidos y Nombres',
                 field: 'nombre_completo',
-                sortable: true
+                sortable: true, exportable: true
             },
             {
                 name: 'condicion',
                 align: 'left',
                 label: 'Condición',
                 field: row => row.condicion.nombre,
-                sortable: true
+                sortable: true, exportable: true
             },
-            {name: 'tiene_carga', align: 'center', label: 'Tiene carga', field: 'tiene_carga', sortable: true},
-            {name: 'es_tutor', align: 'center', label: 'Es tutor', field: 'es_tutor', sortable: true},
-            {name: 'tutorados', align: 'right', label: 'Tutorados', field: 'tutorados', sortable: true},
-            {name: 'designar', align: 'center', label: 'Designar', field: 'designar', sortable: true}
+            {name: 'tiene_carga', align: 'center', label: 'Tiene carga', field: 'tiene_carga', sortable: true, exportable: true},
+            {name: 'es_tutor', align: 'center', label: 'Es tutor', field: 'es_tutor', sortable: true, exportable: true},
+            {name: 'tutorados', align: 'right', label: 'Tutorados', field: 'tutorados', sortable: true, exportable: true},
+            {name: 'designar', align: 'center', label: 'Designar', field: 'designar', sortable: true, exportable: false}
         ],
         filtro: '',
-        pagination: {rowsPerPage: 20}
+        pagination: {rowsPerPage: 20},
+        exportar: false,
+        ver_tabla_exportar: false
     },
     created: function () {
         this.departamento_id = $("#departamento_id").val();
