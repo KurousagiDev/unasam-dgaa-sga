@@ -720,6 +720,7 @@ class PlanEstudiosController extends Controller
 
             if ($curso->unidadescompetencias)
                 $curso->unidadescompetencias->descripcion = utf8_encode($curso->unidadescompetencias->descripcion);
+                $curso->unidadescompetencias->codigo = utf8_encode($curso->unidadescompetencias->codigo);
 
             $curso->resumen = utf8_encode($curso->resumen);
             $curso->nombre_equipo_especializado = utf8_encode($curso->nombre_equipo_especializado);
