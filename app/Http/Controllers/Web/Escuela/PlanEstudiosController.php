@@ -125,13 +125,13 @@ class PlanEstudiosController extends Controller
             $plan->resoluciones()->delete();
             foreach ($request->get('plan')['resoluciones'] as $resolucion) {
                 $plan->resoluciones()->create([
-                    'descripcion' => $resolucion['descripcion']
+                    'descripcion' => utf8_decode($resolucion['descripcion'])
                 ]);
             }
         } else {
             foreach ($request->get('plan')['resoluciones'] as $resolucion) {
                 $plan->resoluciones()->create([
-                    'descripcion' => $resolucion['descripcion']
+                    'descripcion' => utf8_decode($resolucion['descripcion'])
                 ]);
             }
         };
@@ -139,13 +139,13 @@ class PlanEstudiosController extends Controller
             $plan->competenciasacademicas()->delete();
             foreach ($request->get('plan')['competenciasacademicas'] as $competenciaacademica) {
                 $plan->competenciasacademicas()->create([
-                    'descripcion' => $competenciaacademica['descripcion'],
+                    'descripcion' => utf8_decode($competenciaacademica['descripcion']),
                 ]);
             }
         } else {
             foreach ($request->get('plan')['competenciasacademicas'] as $competenciaacademica) {
                 $plan->competenciasacademicas()->create([
-                    'descripcion' => $competenciaacademica['descripcion'],
+                    'descripcion' => utf8_decode($competenciaacademica['descripcion']),
                 ]);
             }
         };
@@ -153,21 +153,21 @@ class PlanEstudiosController extends Controller
             $plan->controlcambios()->delete();
             foreach ($request->get('plan')['controlcambios'] as $controlcambio) {
                 $plan->controlcambios()->create([
-                    'version' => $controlcambio['version'],
-                    'aprobo' => $controlcambio['aprobo'],
+                    'version' => utf8_decode($controlcambio['version']),
+                    'aprobo' => utf8_decode($controlcambio['aprobo']),
                     'fecha_aprobacion' => $controlcambio['fecha_aprobacion'],
-                    'descripcion' => $controlcambio['descripcion'],
-                    'instrumento' => $controlcambio['instrumento']
+                    'descripcion' => utf8_decode($controlcambio['descripcion']),
+                    'instrumento' => utf8_decode($controlcambio['instrumento'])
                 ]);
             }
         } else {
             foreach ($request->get('plan')['controlcambios'] as $controlcambio) {
                 $plan->controlcambios()->create([
-                    'version' => $controlcambio['version'],
-                    'aprobo' => $controlcambio['aprobo'],
+                    'version' => utf8_decode($controlcambio['version']),
+                    'aprobo' => utf8_decode($controlcambio['aprobo']),
                     'fecha_aprobacion' => $controlcambio['fecha_aprobacion'],
-                    'descripcion' => $controlcambio['descripcion'],
-                    'instrumentos' => $controlcambio['instrumento']
+                    'descripcion' => utf8_decode($controlcambio['descripcion']),
+                    'instrumentos' => utf8_decode($controlcambio['instrumento'])
                 ]);
             }
         };
@@ -175,13 +175,13 @@ class PlanEstudiosController extends Controller
             $plan->baseslegales()->delete();
             foreach ($request->get('plan')['baseslegales'] as $base) {
                 $plan->baseslegales()->create([
-                    'nombre' => $base['nombre']
+                    'nombre' => utf8_decode($base['nombre'])
                 ]);
             }
         } else {
             foreach ($request->get('plan')['baseslegales'] as $base) {
                 $plan->baseslegales()->create([
-                    'nombre' => $base['nombre']
+                    'nombre' => utf8_decode($base['nombre'])
                 ]);
             }
         }
@@ -189,7 +189,7 @@ class PlanEstudiosController extends Controller
         $plan->objetivos()->delete();
         foreach ($request->get('plan')['objetivos'] as $objetivo) {
             $plan->objetivos()->create([
-                'descripcion' => $objetivo['descripcion']
+                'descripcion' => utf8_decode($objetivo['descripcion'])
             ]);
         }
 
@@ -197,17 +197,17 @@ class PlanEstudiosController extends Controller
             $plan->comisionactualizacion()->delete();
             foreach ($request->get('plan')['comisionactualizacion'] as $comision) {
                 $plan->comisionactualizacion()->create([
-                    'cargo' => $comision['cargo'],
-                    'nombre' => $comision['nombre'],
-                    'vinculacion' => $comision['vinculacion']
+                    'cargo' => utf8_decode($comision['cargo']),
+                    'nombre' => utf8_decode($comision['nombre']),
+                    'vinculacion' => utf8_decode($comision['vinculacion'])
                 ]);
             }
         } else {
             foreach ($request->get('plan')['comisionactualizacion'] as $comision) {
                 $plan->comisionactualizacion()->create([
-                    'cargo' => $comision['cargo'],
-                    'nombre' => $comision['nombre'],
-                    'vinculacion' => $comision['vinculacion']
+                    'cargo' => utf8_decode($comision['cargo']),
+                    'nombre' => utf8_decode($comision['nombre']),
+                    'vinculacion' => utf8_decode($comision['vinculacion'])
                 ]);
             }
         };
@@ -283,11 +283,11 @@ class PlanEstudiosController extends Controller
             $plan->diagnosticocarrera()->delete();
             foreach ($request->get('plan')['diagnosticocarrera'] as $foda) {
                 $plan->diagnosticocarrera()->create(['titulo' => $foda['titulo'],
-                    'fortalezas' => $foda['fortalezas'],
-                    'debilidades' => $foda['debilidades'],
-                    'oportunidades' => $foda['oportunidades'],
-                    'amenazas' => $foda['amenazas'],
-                    'info_complementaria' => $foda['info_complementaria']
+                    'fortalezas' => utf8_decode($foda['fortalezas']),
+                    'debilidades' => utf8_decode($foda['debilidades']),
+                    'oportunidades' => utf8_decode($foda['oportunidades']),
+                    'amenazas' => utf8_decode($foda['amenazas']),
+                    'info_complementaria' => utf8_decode($foda['info_complementaria'])
                 ]);
             }
         } else {
@@ -310,7 +310,7 @@ class PlanEstudiosController extends Controller
                 'accion' => utf8_decode($controldocumento['accion']),
                 'cargo' => utf8_decode($controldocumento['cargo']),
                 'nombre' => utf8_decode($controldocumento['nombre']),
-                'fecha' => utf8_decode($controldocumento['fecha'])
+                'fecha' => $controldocumento['fecha']
             ]);
         }
 
