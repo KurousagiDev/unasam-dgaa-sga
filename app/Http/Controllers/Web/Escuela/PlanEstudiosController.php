@@ -376,7 +376,7 @@ class PlanEstudiosController extends Controller
                 'unidad_competencia_id' => $curso['unidad_competencia_id'],
                 'Ciclo' => $curso['Ciclo'],
                 'curso_area_formativa_id' => $curso['curso_area_formativa_id'],
-                'resumen' => $curso['resumen'],
+                'resumen' => utf8_decode($curso['resumen']),
                 'plan_estudios_id' => $plan->id
             ]);
             $curso_plan = Curso::where('id', $curso['id'])->where('Curricula', $curricula->Curricula)->first();
@@ -517,11 +517,11 @@ class PlanEstudiosController extends Controller
                                         if (isset($equi['id'])) {
                                             $eq = Equipamiento::where('id', $equi['id'])->first();
                                             $eq->update([
-                                                'descripcion' => $equi['descripcion'],
+                                                'descripcion' => utf8_decode($equi['descripcion']),
                                             ]);
                                         } else {
                                             Equipamiento::create([
-                                                'descripcion' => $equi['descripcion'],
+                                                'descripcion' => utf8_decode($equi['descripcion']),
                                                 'infraestructura_id' => $infra['id']
                                             ]);
                                         }
@@ -565,7 +565,7 @@ class PlanEstudiosController extends Controller
                             if (count($infra['equipamiento']) > 0) {
                                 foreach ($infra['equipamiento'] as $equi) {
                                     Equipamiento::create([
-                                        'descripcion' => $equi['descripcion'],
+                                        'descripcion' => utf8_decode($equi['descripcion']),
                                         'infraestructura_id' => $inf->id
                                     ]);
                                 }
@@ -573,7 +573,7 @@ class PlanEstudiosController extends Controller
                             if (count($infra['mobiliario']) > 0) {
                                 foreach ($infra['mobiliario'] as $mobi) {
                                     Mobiliario::create([
-                                        'descripcion' => $mobi['descripcion'],
+                                        'descripcion' => utf8_decode($mobi['descripcion']),
                                         'infraestructura_id' => $inf->id
                                     ]);
                                 }
@@ -588,7 +588,7 @@ class PlanEstudiosController extends Controller
         foreach ($request->get('plan')['recursosdidacticos'] as $recurso) {
             $plan->recursosdidacticos()->create([
                 'cantidad' => $recurso['cantidad'],
-                'descripcion' => $recurso['descripcion']
+                'descripcion' => utf8_decode($recurso['descripcion'])
             ]);
         }
         $plan->certificacionprogresiva()->delete();
