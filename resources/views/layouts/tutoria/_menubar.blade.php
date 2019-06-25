@@ -27,8 +27,15 @@
                 @include('layouts.tutoria.menubar.docentes')
             @endif
             @if (guard()=='admin')
-                @include('layouts.tutoria.menubar.administradores')
+                @if(user()->administrador())
+                    @include('layouts.tutoria.menubar._autoridades.admin')
+                @else
+                    @include('layouts.tutoria.menubar.autoridades')
+                @endif
             @endif
+            <q-item-label header>Acciones</q-item-label>
+            @include('layouts.tutoria.menubar._list_item', ['title' => 'Salir','icon' => 'logout', 'route' => '/logout'])
+
         </q-list>
     </q-scroll-area>
 </q-drawer>

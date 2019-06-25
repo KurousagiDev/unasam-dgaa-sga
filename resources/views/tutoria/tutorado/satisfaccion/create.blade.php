@@ -59,7 +59,9 @@
                 </div>
             </div>
         </q-card-section>
-        <q-card-actions></q-card-actions>
+        <q-card-actions align="center">
+            <q-btn color="primary" icon="save" label="Guardar encuesta" flat></q-btn>
+        </q-card-actions>
     </q-card>
 @endsection
 @section('js')

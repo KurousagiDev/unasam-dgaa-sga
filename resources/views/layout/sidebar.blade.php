@@ -81,7 +81,7 @@
                             @include('layout.sidebar.autoridad')
                         @endif
                     </ul>
-                    <div class="mainnav-widget">
+                    <!--div class="mainnav-widget">
 
                         <div id="demo-wg-server" class="hide-small mainnav-widget-content">
                             <ul class="list-group">
@@ -97,13 +97,15 @@
                                                        class="btn btn-success">Más detalles</a></li>
                             </ul>
                         </div>
-                    </div>
+                    </div-->
 
                     <ul id="mainnav-menu" class="list-group">
                         <li class="list-divider"></li>
                         <li class="list-header">Plataformas</li>
-                        @include('layout.sidebar._sidebar_item', ['id' => 'plan_index1', 'url' => '/sva',
+                        @include('layout.sidebar._sidebar_item', ['id' => 'plataforma_sva', 'url' => '/sva',
                   'icon' => 'ti-tablet', 'text' => 'Campus virtual UNASAM', 'is_title' => true, 'class'=> ''])
+                        @include('layout.sidebar._sidebar_item', ['id' => 'plataforma_tutoria', 'url' => '/tutoria',
+                  'icon' => 'pli-doctor', 'text' => 'Sistema de tutoría', 'is_title' => true, 'class'=> ''])
                         <li class="list-divider"></li>
                         <li class="list-header">Licenciamiento</li>
                         @include('layout.sidebar._sidebar_item', ['id' => 'plan_index1', 'url' => '/reportes',
