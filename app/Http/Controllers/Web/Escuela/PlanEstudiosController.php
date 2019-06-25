@@ -293,12 +293,12 @@ class PlanEstudiosController extends Controller
         } else {
             foreach ($request->get('plan')['diagnosticocarrera'] as $foda) {
                 $plan->diagnosticocarrera()->create([
-                    'titulo' => $foda['titulo'],
-                    'fortalezas' => $foda['fortalezas'],
-                    'debilidades' => $foda['debilidades'],
-                    'oportunidades' => $foda['oportunidades'],
-                    'amenazas' => $foda['amenazas'],
-                    'info_complementaria' => $foda['info_complementaria']
+                    'titulo' => utf8_decode($foda['titulo']),
+                    'fortalezas' => utf8_decode($foda['fortalezas']),
+                    'debilidades' => utf8_decode($foda['debilidades']),
+                    'oportunidades' => utf8_decode($foda['oportunidades']),
+                    'amenazas' => utf8_decode($foda['amenazas']),
+                    'info_complementaria' => utf8_decode($foda['info_complementaria'])
                 ]);
             }
         }
@@ -318,11 +318,11 @@ class PlanEstudiosController extends Controller
         if ($plan->misionf_id) {
             $mision = Mision::where('id', $plan->misionf_id)->first();
             $mision->update([
-                'descripcion_mision' => $request->get('plan')['mision']['descripcion_mision']
+                'descripcion_mision' => utf8_decode($request->get('plan')['mision']['descripcion_mision'])
             ]);
         } else {
             $misionf = Mision::create([
-                'descripcion_mision' => $request->get('plan')['mision']['descripcion_mision']
+                'descripcion_mision' => utf8_decode($request->get('plan')['mision']['descripcion_mision'])
             ]);
             $plan->update([
                 'misionf_id' => $misionf->id
@@ -331,11 +331,11 @@ class PlanEstudiosController extends Controller
         if ($plan->visionf_id) {
             $vision = Vision::where('id', $plan->visionf_id)->first();
             $vision->update([
-                'descripcion_vision' => $request->get('plan')['vision']['descripcion_vision']
+                'descripcion_vision' => utf8_decode($request->get('plan')['vision']['descripcion_vision'])
             ]);
         } else {
             $visionf = Vision::create([
-                'descripcion_vision' => $request->get('plan')['vision']['descripcion_vision']
+                'descripcion_vision' => utf8_decode($request->get('plan')['vision']['descripcion_vision'])
             ]);
             $plan->update([
                 'visionf_id' => $visionf->id
