@@ -307,8 +307,8 @@ class PlanEstudiosController extends Controller
         $plan->controldocumentos()->delete();
         foreach ($request->get('plan')['controldocumentos'] as $controldocumento) {
             $plan->controldocumentos()->create([
-                'accion' => $controldocumento['accion'],
-                'cargo' => $controldocumento['cargo'],
+                'accion' => utf8_encode($controldocumento['accion']),
+                'cargo' => utf8_decode($controldocumento['cargo']),
                 'nombre' => $controldocumento['nombre'],
                 'fecha' => $controldocumento['fecha']
             ]);
