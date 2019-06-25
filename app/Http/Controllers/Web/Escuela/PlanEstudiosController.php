@@ -386,11 +386,11 @@ class PlanEstudiosController extends Controller
                     if (isset($capacidad['id'])) {
                         $capa = PlanCapacidad::where('id', $capacidad['id'])->first();
                         $capa->update([
-                            'nombre' => $capacidad['nombre']
+                            'nombre' => utf8_decode($capacidad['nombre'])
                         ]);
                     } else {
                         $curso_plan->capacidades()->create([
-                            'nombre' => $capacidad['nombre']
+                            'nombre' => utf8_decode($capacidad['nombre'])
                         ]);
                     }
                 }
@@ -400,11 +400,11 @@ class PlanEstudiosController extends Controller
                     if (isset($problema['id'])) {
                         $proble = PlanProblema::where('id', $problema['id'])->first();
                         $proble->update([
-                            'descripcion' => $problema['descripcion']
+                            'descripcion' => utf8_decode($problema['descripcion'])
                         ]);
                     } else {
                         $curso_plan->problemas()->create([
-                            'descripcion' => $problema['descripcion']
+                            'descripcion' => utf8_decode($problema['descripcion'])
                         ]);
                     }
                 }
@@ -414,27 +414,27 @@ class PlanEstudiosController extends Controller
         $plan->perfildocente()->delete();
         foreach ($request->get('plan')['perfildocente'] as $perfil) {
             $plan->perfildocente()->create([
-                'descripcion' => $perfil['descripcion']
+                'descripcion' => utf8_decode($perfil['descripcion'])
             ]);
         }
 
         $plan->lineasinvestigacion()->delete();
         foreach ($request->get('plan')['lineasinvestigacion'] as $linea) {
             $plan->lineasinvestigacion()->create([
-                'linea' => $linea['linea'],
-                'definicion' => $linea['definicion'],
-                'objetivos' => $linea['objetivos']
+                'linea' => utf8_decode($linea['linea']),
+                'definicion' => utf8_decode($linea['definicion']),
+                'objetivos' => utf8_decode($linea['objetivos'])
             ]);
         }
         $plan->personaldirectivo()->delete();
         foreach ($request->get('plan')['personaldirectivo'] as $personal) {
             $plan->personaldirectivo()->create([
-                'cargo' => $personal['cargo'],
-                'nombre_completo' => $personal['nombre_completo'],
-                'ultimo_grado' => $personal['ultimo_grado'],
-                'condicion_cargo' => $personal['condicion_cargo'],
+                'cargo' => utf8_decode($personal['cargo']),
+                'nombre_completo' => utf8_decode($personal['nombre_completo']),
+                'ultimo_grado' => utf8_decode($personal['ultimo_grado']),
+                'condicion_cargo' => utf8_decode($personal['condicion_cargo']),
                 'fecha_inicio' => $personal['fecha_inicio'],
-                'fecha_termino' => $personal['fecha_termino'],
+                'fecha_termino' => $personal['fecha_termino']
             ]);
         }
         if ($request->get('plan')['nombrados']) {
@@ -444,22 +444,22 @@ class PlanEstudiosController extends Controller
                         $plan_docente = PlanDocentes::where('id', $nombrado['pivot']['id'])->first();
                         $plan_docente->update([
                             'Trabajador' => $nombrado['Trabajador'],
-                            'titulo' => $nombrado['pivot']['titulo'],
-                            'especialidad' => $nombrado['pivot']['especialidad']
+                            'titulo' => utf8_decode($nombrado['pivot']['titulo']),
+                            'especialidad' => utf8_decode($nombrado['pivot']['especialidad'])
                         ]);
 
                     } else {
                         PlanDocentes::create([
                             'Trabajador' => $nombrado['Trabajador'],
-                            'titulo' => $nombrado['pivot']['titulo'],
-                            'especialidad' => $nombrado['pivot']['especialidad']
+                            'titulo' => utf8_decode($nombrado['pivot']['titulo']),
+                            'especialidad' => utf8_decode($nombrado['pivot']['especialidad'])
                         ]);
                     }
                 } else {
                     PlanDocentes::create([
                         'Trabajador' => $nombrado['Trabajador'],
-                        'titulo' => $nombrado['pivot']['titulo'],
-                        'especialidad' => $nombrado['pivot']['especialidad'],
+                        'titulo' => utf8_decode($nombrado['pivot']['titulo']),
+                        'especialidad' => utf8_decode($nombrado['pivot']['especialidad']),
                         'plan_estudios_id' => $plan->id
                     ]);
                 }
@@ -474,22 +474,22 @@ class PlanEstudiosController extends Controller
                         $plan_docente = PlanDocentes::where('id', $contratado['pivot']['id'])->first();
                         $plan_docente->update([
                             'Trabajador' => $contratado['Trabajador'],
-                            'titulo' => $contratado['pivot']['titulo'],
-                            'especialidad' => $contratado['pivot']['especialidad']
+                            'titulo' => utf8_decode($contratado['pivot']['titulo']),
+                            'especialidad' => utf8_decode($contratado['pivot']['especialidad'])
                         ]);
 
                     } else {
                         PlanDocentes::create([
                             'Trabajador' => $contratado['Trabajador'],
-                            'titulo' => $contratado['pivot']['titulo'],
-                            'especialidad' => $contratado['pivot']['especialidad']
+                            'titulo' => utf8_decode($contratado['pivot']['titulo']),
+                            'especialidad' => utf8_decode($contratado['pivot']['especialidad'])
                         ]);
                     }
                 } else {
                     PlanDocentes::create([
                         'Trabajador' => $contratado['Trabajador'],
-                        'titulo' => $contratado['pivot']['titulo'],
-                        'especialidad' => $contratado['pivot']['especialidad'],
+                        'titulo' => utf8_decode($contratado['pivot']['titulo']),
+                        'especialidad' => utf8_decode($contratado['pivot']['especialidad']),
                         'plan_estudios_id' => $plan->id
                     ]);
                 }
@@ -502,7 +502,7 @@ class PlanEstudiosController extends Controller
                 if (isset($ambiente['id'])) {
                     $tipoambiente = $plan->tipo_ambiente()->where('id', $ambiente['id'])->firstOrFail();
                     $tipoambiente->update([
-                        'descripcion' => $ambiente['descripcion']
+                        'descripcion' => utf8_decode($ambiente['descripcion'])
                     ]);
                     if (count($ambiente['infraestructura']) > 0) {
                         foreach ($ambiente['infraestructura'] as $infra) {
