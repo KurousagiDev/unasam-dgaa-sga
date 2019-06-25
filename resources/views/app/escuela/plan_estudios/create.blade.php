@@ -1603,7 +1603,7 @@
                         debilidades: '',
                         oportunidades: '',
                         amenazas: '',
-                        infocomplementaria: ''
+                        info_complementaria: ''
                     });
                 }
                 ,
