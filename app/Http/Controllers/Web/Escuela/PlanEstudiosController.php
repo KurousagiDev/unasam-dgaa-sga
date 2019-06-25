@@ -946,6 +946,10 @@ class PlanEstudiosController extends Controller
             return $contratado;
         });
         $plan->recursosdidacticos = $plan->recursos_didacticos()->get();
+        $plan->recursosdidacticos->map(function ($recurso) {
+            $recurso->descripcion = utf8_encode($recurso->descripcion);
+            return $recurso;
+        });
         $plan->certificaciones = $plan->certificacionprogresiva()->get();
         $evaluacionescoherenciagenericas = [];
 
