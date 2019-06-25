@@ -14,18 +14,8 @@ class CreateDificultadsTable extends Migration
     {
         Schema::connection('sqlsrv')->create('tutoria.dificultades', function (Blueprint $table) {
             $table->increments('id');
-            $table->integer('tutorado_id');
-            $table->integer('numero_sesion');
-            $table->string('problemas_academicos', 1000);
-            $table->string('problemas_personales', 1000);
-            $table->string('soluciones_academicos', 1000);
-            $table->string('soluciones_personales', 1000);
-            $table->string('observaciones_academicos', 1000);
-            $table->string('observaciones_personales', 1000);
-            $table->boolean('derivado_bienestar')->default(false);
-            $table->boolean('derivado_director_escuela')->default(false);
+            $table->string('nombre');
             $table->timestamps();
-            $table->foreign('tutorado_id')->references('id')->on('tutoria.tutorados');
         });
     }
 

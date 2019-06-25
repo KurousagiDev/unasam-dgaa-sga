@@ -15,4 +15,10 @@ class ReportesController extends Controller
 
         return view('tutoria.escuela.reportes.consolidados', compact('semestre'));
     }
+
+    public function documentos (Request $request)
+    {
+        return view('tutoria.escuela.reportes.documentos', compact('semestre'));
+
+    }
 }

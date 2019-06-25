@@ -139,6 +139,8 @@ Route::group(['prefix' => 'tutoria', 'middleware' => ['web', 'auth:admin,docente
      * Reportes
      */
     Route::get('escuela/{escuela}/reportes/consolidados', 'Api\Tutoria\Escuela\ReportesController@consolidados')->name('api.tutoria.escuela.reportes.consolidados');
+    Route::get('escuela/{escuela}/reportes/alumnos', 'Api\Tutoria\Escuela\ReportesController@alumnos')->name('api.tutoria.escuela.reportes.alumnos');
+    Route::get('escuela/{escuela}/reportes/documentos', 'Api\Tutoria\Escuela\ReportesController@documentos')->name('api.tutoria.escuela.reportes.documentos');
     Route::get('escuela/selectores', 'Api\Tutoria\Escuela\SelectoresController@selectores')->name('api.tutoria.escuela.selectores');
 });
 

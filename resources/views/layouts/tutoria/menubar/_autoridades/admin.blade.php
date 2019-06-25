@@ -6,3 +6,4 @@
 
 <q-item-label header>Otros</q-item-label>
 @include('layouts.tutoria.menubar._list_item', ['title' => 'Reportes','icon' => 'mdi-notebook-multiple', 'route' => route('tutoria.escuela.reportes.consolidados', [user()->escuelas()->first()])])
+@include('layouts.tutoria.menubar._list_item', ['title' => 'Monitoreo de sesiones','icon' => 'edit', 'route' => route('tutoria.escuela.monitoreo.index', [user()->escuelas()->first()])])
