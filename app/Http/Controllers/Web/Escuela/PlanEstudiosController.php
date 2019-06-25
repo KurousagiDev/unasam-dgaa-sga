@@ -217,26 +217,26 @@ class PlanEstudiosController extends Controller
                 if (isset($areadesempenio['id'])) {
                     $area = $plan->areasdesempenio()->where('id', $areadesempenio['id'])->firstOrFail();
                     $area->update([
-                        'descripcion' => utf8_encode($areadesempenio['descripcion'])
+                        'descripcion' => utf8_decode($areadesempenio['descripcion'])
                     ]);
                     if (count($areadesempenio['competenciasespecificas']) > 0) {
                         foreach ($areadesempenio['competenciasespecificas'] as $competenciaespecifica) {
                             if (isset($competenciaespecifica['id'])) {
                                 $especifica = CompetenciaEspecifica::where('id', $competenciaespecifica['id'])->first();
                                 $especifica->update([
-                                    'descripcion' => $competenciaespecifica['descripcion']
+                                    'descripcion' => utf8_decode($competenciaespecifica['descripcion'])
                                 ]);
                                 if (count($competenciaespecifica['unidadescompetenciasespecificas']) > 0) {
                                     foreach ($competenciaespecifica['unidadescompetenciasespecificas'] as $unidadcompetenciaespecifica) {
                                         if (isset($unidadcompetenciaespecifica['id'])) {
                                             $unidad = UnidadCompetencia::where('id', $unidadcompetenciaespecifica['id'])->first();
                                             $unidad->update([
-                                                'descripcion' => $unidadcompetenciaespecifica['descripcion'],
+                                                'descripcion' => utf8_decode($unidadcompetenciaespecifica['descripcion']),
                                                 'codigo' => $unidadcompetenciaespecifica['codigo']
                                             ]);
                                         } else {
                                             UnidadCompetencia::create([
-                                                'descripcion' => $unidadcompetenciaespecifica['descripcion'],
+                                                'descripcion' => utf8_decode($unidadcompetenciaespecifica['descripcion']),
                                                 'codigo' => $unidadcompetenciaespecifica['codigo'],
                                                 'competencia_type' => 'App\Models\Sga\CompetenciaEspecifica',
                                                 'competencia_id' => $competenciaespecifica['id']
@@ -246,7 +246,7 @@ class PlanEstudiosController extends Controller
                                 }
                             } else {
                                 CompetenciaEspecifica::create([
-                                    'descripcion' => $competenciaespecifica['descripcion'],
+                                    'descripcion' => utf8_decode($competenciaespecifica['descripcion']),
                                     'area_desempenio_id' => $areadesempenio['id']
                                 ]);
                             }
@@ -259,13 +259,13 @@ class PlanEstudiosController extends Controller
                     if (count($areadesempenio['competenciasespecificas']) > 0) {
                         foreach ($areadesempenio['competenciasespecificas'] as $competenciaespecifica) {
                             $competencia = CompetenciaEspecifica::create([
-                                'descripcion' => $competenciaespecifica['descripcion'],
+                                'descripcion' => utf8_decode($competenciaespecifica['descripcion']),
                                 'area_desempenio_id' => $area->id
                             ]);
                             if (count($competenciaespecifica['unidadescompetenciasespecificas']) > 0) {
                                 foreach ($competenciaespecifica['unidadescompetenciasespecificas'] as $unidadcompetenciaespecifica) {
                                     UnidadCompetencia::create([
-                                        'descripcion' => $unidadcompetenciaespecifica['descripcion'],
+                                        'descripcion' => utf8_decode($unidadcompetenciaespecifica['descripcion']),
                                         'codigo' => $unidadcompetenciaespecifica['codigo'],
                                         'competencia_type' => 'App\Models\Sga\CompetenciaEspecifica',
                                         'competencia_id' => $competencia->id
@@ -307,10 +307,10 @@ class PlanEstudiosController extends Controller
         $plan->controldocumentos()->delete();
         foreach ($request->get('plan')['controldocumentos'] as $controldocumento) {
             $plan->controldocumentos()->create([
-                'accion' => utf8_encode($controldocumento['accion']),
+                'accion' => utf8_decode($controldocumento['accion']),
                 'cargo' => utf8_decode($controldocumento['cargo']),
-                'nombre' => $controldocumento['nombre'],
-                'fecha' => $controldocumento['fecha']
+                'nombre' => utf8_decode($controldocumento['nombre']),
+                'fecha' => utf8_decode($controldocumento['fecha'])
             ]);
         }
 
