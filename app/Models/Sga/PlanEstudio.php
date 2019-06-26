@@ -20,7 +20,7 @@ class PlanEstudio extends Model
         'fundamentacion_carrera', 'resoluciones_id', 'visionu_id', 'visionf_id',
         'denominacion', 'codigo', 'requisitos_ingreso', 'requisitos_bachiller', 'requisitos_titulo', 'resolucion_aprobacion',
         'lineamientos_metodologicos', 'vinculo_ense_apren', 'practicas_pre', 'vinculo_formativo', 'eval_fin_carrera',
-        'requisitos_egreso','creacion'
+        'requisitos_egreso','creacion','porcentaje'
     ];
 
     public function areasdesempenio()
