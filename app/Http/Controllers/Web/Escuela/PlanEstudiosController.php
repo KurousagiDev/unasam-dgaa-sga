@@ -118,7 +118,8 @@ class PlanEstudiosController extends Controller
             'vinculo_formativo' => $request->get('plan')['vinculo_formativo'],
             'eval_fin_carrera' => $request->get('plan')['eval_fin_carrera'],
             'requisitos_egreso' => $request->get('plan')['requisitos_egreso'],
-            'creacion' => $request->get('plan')['creacion']
+            'creacion' => $request->get('plan')['creacion'],
+            'porcentaje' => $request->get('plan')['porcentaje']f
         ]);
 
         if ($request->get('plan')['resoluciones']) {
