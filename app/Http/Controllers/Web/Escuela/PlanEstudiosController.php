@@ -714,6 +714,10 @@ class PlanEstudiosController extends Controller
             ->OrderBy('curso.Ciclo')->get();
 
         $plan->cursos->map(function ($curso) {
+            $curso->problemas->map(function($problema){
+                $problema->descripcion = utf8_encode($problema->descripcion);
+                return $problema;
+            });
             $curso->Ciclo = utf8_encode(trim($curso->Ciclo));
             $curso->cicloinicial = utf8_encode($curso->Ciclo);
             $curso->Nombre = utf8_encode($curso->Nombre);
