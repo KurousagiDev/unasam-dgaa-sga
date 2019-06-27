@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Web\Escuela;
 
+use App\Ciclo;
 use App\Curricula;
 use App\Curso;
 use App\Escuela;
@@ -511,7 +512,7 @@ class PlanEstudiosController extends Controller
                                 $especifica = Infraestructura::where('id', $infra['id'])->first();
                                 $especifica->update([
                                     'cantidad' => $infra['cantidad'],
-                                    'capacidad' => $infra['capacidad']
+                                    'capacidad' => utf8_decode($infra['capacidad'])
                                 ]);
                                 if (count($infra['equipamiento']) > 0) {
                                     foreach ($infra['equipamiento'] as $equi) {
@@ -533,11 +534,11 @@ class PlanEstudiosController extends Controller
                                         if (isset($mobi['id'])) {
                                             $mob = Mobiliario::where('id', $mobi['id'])->first();
                                             $mob->update([
-                                                'descripcion' => $mobi['descripcion'],
+                                                'descripcion' => utf8_decode($mobi['descripcion']),
                                             ]);
                                         } else {
                                             Mobiliario::create([
-                                                'descripcion' => $mobi['descripcion'],
+                                                'descripcion' => utf8_decode($mobi['descripcion']),
                                                 'infraestructura_id' => $infra['id']
                                             ]);
                                         }
@@ -546,7 +547,7 @@ class PlanEstudiosController extends Controller
                             } else {
                                 Infraestructura::create([
                                     'cantidad' => $infra['cantidad'],
-                                    'capacidad' => $infra['capacidad'],
+                                    'capacidad' => utf8_decode($infra['capacidad']),
                                     'tipo_ambiente_id' => $ambiente['id']
                                 ]);
                             }
@@ -554,13 +555,13 @@ class PlanEstudiosController extends Controller
                     }
                 } else {
                     $tipoambiente = $plan->tipo_ambiente()->create([
-                        'descripcion' => $ambiente['descripcion']
+                        'descripcion' => utf8_decode($ambiente['descripcion'])
                     ]);
                     if (count($ambiente['infraestructura']) > 0) {
                         foreach (($ambiente['infraestructura']) as $infra) {
                             $inf = Infraestructura::create([
                                 'cantidad' => $infra['cantidad'],
-                                'capacidad' => $infra['capacidad'],
+                                'capacidad' => utf8_decode($infra['capacidad']),
                                 'tipo_ambiente_id' => $tipoambiente->id
                             ]);
                             if (count($infra['equipamiento']) > 0) {
@@ -723,7 +724,7 @@ class PlanEstudiosController extends Controller
             $curso->cicloinicial = utf8_encode($curso->Ciclo);
             $curso->Nombre = utf8_encode($curso->Nombre);
 
-            if ($curso->unidadescompetencias){
+            if ($curso->unidadescompetencias) {
                 $curso->unidadescompetencias->descripcion = utf8_encode($curso->unidadescompetencias->descripcion);
                 $curso->unidadescompetencias->codigo = utf8_encode($curso->unidadescompetencias->codigo);
             }
@@ -850,7 +851,30 @@ class PlanEstudiosController extends Controller
             $linea->objetivos = utf8_encode($linea->objetivos);
             return $linea;
         });
-        $plan->load('tipo_ambiente.infraestructura.mobiliario', 'tipo_ambiente.infraestructura.equipamiento');
+        $plan->tipo_ambiente->map(function ($ambiente) {
+            $ambiente->descripcion = utf8_encode($ambiente->descripcion);
+            $ambiente->infraestructura->map(function ($infra) {
+                $infra->capacidad = utf8_encode($infra->capacidad);
+                $infra->mobiliario->map(function ($mobi) {
+                    $mobi->descripcion = utf8_encode($mobi->descripcion);
+                    return $mobi;
+                });
+                return $infra;
+            });
+            return $ambiente;
+        });
+        $plan->tipo_ambiente->map(function ($ambiente) {
+            $ambiente->descripcion = utf8_encode($ambiente->descripcion);
+            $ambiente->infraestructura->map(function ($infra) {
+                $infra->capacidad = utf8_encode($infra->capacidad);
+                $infra->equipamiento->map(function ($equi) {
+                    $equi->descripcion = utf8_encode($equi->descripcion);
+                    return $equi;
+                });
+                return $infra;
+            });
+            return $ambiente;
+        });
         $plan->areasdesempenio->map(function ($area) {
             $area->descripcion = utf8_encode($area->descripcion);
             $area->competenciasespecificas->map(function ($especifica) {
@@ -1271,10 +1295,12 @@ class PlanEstudiosController extends Controller
 
     public function verplan(Escuela $escuela)
     {
-
+        $curricula = Curricula::where('Escuela', $escuela->escuela_id)->orderBy('Curricula', 'Desc')->firstOrFail();
+        $ciclo = Ciclo::OrderBy('Numero', 'ASC')->get();
         $plan = PlanEstudio::where('escuela_id', $escuela->id)->first();
+        $horas = 0;
 
-        return PDF::loadView('app.escuela.plan_estudios.plan_print', compact('plan', 'escuela'))
+        return PDF::loadView('app.escuela.plan_estudios.plan_print', compact('plan', 'escuela', 'curricula', 'ciclo', 'horas'))
             ->setOption('enable-javascript', true)
             ->setOption('javascript-delay', 2500)
             ->setPaper('A4')
