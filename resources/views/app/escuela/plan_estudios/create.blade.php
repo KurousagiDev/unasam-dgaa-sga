@@ -1434,7 +1434,8 @@
                     objetivos: [],
                     porcentaje: '',
                     escuela:'',
-                    creacion:''
+                    creacion:'',
+                    porcentaje:'',
                 },
             },
             ready: function () {
