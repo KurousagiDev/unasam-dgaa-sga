@@ -6,6 +6,7 @@ use App\Ciclo;
 use App\Curricula;
 use App\Curso;
 use App\Escuela;
+use App\Grado;
 use App\Models\Sga\AreaDesempenio;
 use App\Models\Sga\CompetenciaEspecifica;
 use App\Models\Sga\CompetenciaGenerica;
@@ -284,7 +285,8 @@ class PlanEstudiosController extends Controller
         if ($request->get('plan')['diagnosticocarrera']) {
             $plan->diagnosticocarrera()->delete();
             foreach ($request->get('plan')['diagnosticocarrera'] as $foda) {
-                $plan->diagnosticocarrera()->create(['titulo' => $foda['titulo'],
+                $plan->diagnosticocarrera()->create([
+                    'titulo' => utf8_decode($foda['titulo']),
                     'fortalezas' => utf8_decode($foda['fortalezas']),
                     'debilidades' => utf8_decode($foda['debilidades']),
                     'oportunidades' => utf8_decode($foda['oportunidades']),
@@ -1298,9 +1300,32 @@ class PlanEstudiosController extends Controller
         $curricula = Curricula::where('Escuela', $escuela->escuela_id)->orderBy('Curricula', 'Desc')->firstOrFail();
         $ciclo = Ciclo::OrderBy('Numero', 'ASC')->get();
         $plan = PlanEstudio::where('escuela_id', $escuela->id)->first();
-        $horas = 0;
+        $plan->cursos->map(function ($curso) {
+            if ($curso->unidadescompetencias) {
+                if ($curso->unidadescompetencias->competencia_type == 'App\Models\Sga\CompetenciaGenerica') {
+                    $curso->competencia = CompetenciaGenerica::findOrFail($curso->unidadescompetencias->competencia_id);
+                } else {
+                    $curso->competencia = CompetenciaEspecifica::findOrFail($curso->unidadescompetencias->competencia_id);
+                }
+            }
+            return $curso;
+        });
 
-        return PDF::loadView('app.escuela.plan_estudios.plan_print', compact('plan', 'escuela', 'curricula', 'ciclo', 'horas'))
+        $plan->nombrados = $plan->plandocentes()->select('Trabajador.NombreCompleto','Trabajador.Grado')->where('Condicion', '01')->get();
+        $plan->nombrados->map(function ($nombrado) {
+            $nombrado->grado=Grado::findOrFail($nombrado->Grado);
+            return $nombrado;
+        });
+
+        $plan->contratados = $plan->plandocentes()->select('Trabajador.NombreCompleto','Trabajador.Grado')->where('Condicion', '02')->get();
+
+        $plan->contratados->map(function ($contratado) {
+            $contratado->grado=Grado::findOrFail($contratado->Grado);
+            return $contratado;
+        });
+        //$plan->personaldirectivo=$plan->personaldirectivo()->orderBy('cargo')->get();
+
+        return PDF::loadView('app.escuela.plan_estudios.plan_print', compact('plan', 'escuela', 'curricula', 'ciclo'))
             ->setOption('enable-javascript', true)
             ->setOption('javascript-delay', 2500)
             ->setPaper('A4')
