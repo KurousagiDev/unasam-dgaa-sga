@@ -55,6 +55,10 @@ trait AsignaVariables
                     array_set($array, substr($key, 0, (strlen($key) - 8)), $valor);
                     continue;
                 }
+                if ($this->endsWith($key, '_int')) {
+                    array_set($array, substr($key, 0, (strlen($key) - 4)), (int)$value);
+                    continue;
+                }
                 $valor = utf8_encode($value);
                 array_set($array, $key, $valor);
             }

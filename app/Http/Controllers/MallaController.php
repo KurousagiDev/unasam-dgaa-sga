@@ -9,12 +9,14 @@ use App\Escuela;
 use App\Malla;
 use App\Resolucion;
 use Illuminate\Http\Request;
+use App\Traits\AsignaVariables;
 
 use App\Http\Requests;
 use DB;
 
 class MallaController extends Controller
 {
+    use AsignaVariables;
     /**
      * Display a listing of the resource.
      *
@@ -64,9 +66,21 @@ class MallaController extends Controller
      * @param  int $id
      * @return \Illuminate\Http\Response
      */
-    public function show($id)
+    public function show(Escuela $escuela, $malla)
     {
-        //
+        $curricula = sprintf('%02d', $malla);
+        $cursos = DB::connection('sqlsrv')->select('EXEC plan_curricular.kw_escuela_cursos_listar ?,?', [$escuela->id, $curricula]);
+        $cursos = $this->convierteConsultaAObjeto($cursos); 
+
+        $ciclos = DB::connection('sqlsrv')->select('EXEC plan_curricular.kw_escuela_cursos_ciclos ?,?', [$escuela->id, $curricula]);
+        $ciclos = $this->convierteConsultaAObjeto($ciclos);
+
+        $cursos = $cursos->merge($ciclos->toArray());
+
+        $prerequisitos = DB::connection('sqlsrv')->select('EXEC plan_curricular.kw_escuela_cursos_prerequisitos ?,?', [$escuela->id, $curricula]);
+        $prerequisitos = $this->convierteConsultaAObjeto($prerequisitos);
+       // dd($cursos);
+        return view('app.escuela.malla.show', compact('escuela','curricula','cursos','prerequisitos'));
     }
 
     /**
