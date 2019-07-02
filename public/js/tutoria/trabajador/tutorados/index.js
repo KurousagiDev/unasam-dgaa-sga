@@ -10,6 +10,7 @@ new Vue({
         exportar: false,
         ver_tabla_exportar: false,
         columnas: [
+            {name: 'foto', align: 'left', label: 'Foto', field: 'foto', sortable: false, exportable: false},
             {name: 'codigo', align: 'left', label: 'Código', field: row => row.alumno.codigo, sortable: true, exportable: true},
             {
                 name: 'nombre_completo',

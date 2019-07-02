@@ -20,7 +20,9 @@
             </q-card-actions>
         </q-card>
         <q-list>
-            @if (guard()=='alumno')
+            @include('layouts.tutoria.menubar._list_item', ['title' => 'Inicio','icon' => 'home', 'route' => '/tutoria'])
+
+        @if (guard()=='alumno')
                 @include('layouts.tutoria.menubar.alumnos')
             @endif
             @if (guard()=='docente')

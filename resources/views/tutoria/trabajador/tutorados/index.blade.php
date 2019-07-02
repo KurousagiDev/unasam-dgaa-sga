@@ -28,7 +28,7 @@
                     <div class="row">
                         <div class="col-xs-12 col-md-12">
                             <q-table :columns="columnas" :data="tutorados" row-key="id" :filter="filtro"
-                                     flat bordered dense separator="vertical">
+                                     flat bordered separator="vertical">
                                 <template #top-right>
                                     <q-input dense debounce="300" v-model="filtro" placeholder="Buscar">
                                         <template #append>
@@ -37,6 +37,17 @@
                                     </q-input>
                                 </template>
                                 <q-tr slot="body" slot-scope="props" :props="props">
+                                    <q-td key="foto" :props="props">
+                                        <q-avatar>
+                                            <q-img :src="'/res/fotos/'+props.row.alumno.codigo+'.jpg'"
+                                                   class="fit">
+                                                <template v-slot:error>
+                                                    <q-img src="/images/av3.png" v-if="props.row.alumno.sexo == 'M'"></q-img>
+                                                    <q-img src="/images/av6.png" v-if="props.row.alumno.sexo == 'F'"></q-img>
+                                                </template>
+                                            </q-img>
+                                        </q-avatar>
+                                    </q-td>
                                     <q-td key="codigo" :props="props">@{{ props.row.alumno.codigo }}</q-td>
                                     <q-td key="nombre_completo"
                                           :props="props">@{{ props.row.alumno.nombre_completo }}</q-td>
@@ -81,11 +92,12 @@
             <tbody>
             <tr v-for="tutorado in tutorados">
                 <td v-if="columnas[0].exportable">@{{ tutorado.alumno.codigo }}</td>
-                <td v-if="columnas[1].exportable">@{{ tutorado.alumno.nombre_completo }}</td>
-                <td v-if="columnas[2].exportable">@{{ tutorado.alumno.sexo }}</td>
-                <td v-if="columnas[3].exportable">@{{ tutorado.tiene_ficha?'Sí':'No' }}</td>
-                <td v-if="columnas[4].exportable">@{{ tutorado.seguimientos }}</td>
-                <td v-if="columnas[5].exportable">@{{ tutorado.informes }}</td>
+                <td v-if="columnas[1].exportable">@{{ tutorado.alumno.codigo }}</td>
+                <td v-if="columnas[2].exportable">@{{ tutorado.alumno.nombre_completo }}</td>
+                <td v-if="columnas[3].exportable">@{{ tutorado.alumno.sexo }}</td>
+                <td v-if="columnas[4].exportable">@{{ tutorado.tiene_ficha?'Sí':'No' }}</td>
+                <td v-if="columnas[5].exportable">@{{ tutorado.seguimientos }}</td>
+                <td v-if="columnas[6].exportable">@{{ tutorado.informes }}</td>
             </tr>
             </tbody>
         </table>

@@ -5,6 +5,9 @@
     <div class="col-xs-4">
         <p><b>Escuela: </b><br>{{ $alumno->escuela->nombre }}</p>
     </div>
+    <div class="col-xs-4 text-right">
+        <img src="{{ public_path() .'/res/fotos/'.$alumno->alumno.'.jpg'}}" style="height: 150px;">
+    </div>
 </div>
 <div class="row">
     <div class="col-xs-8">

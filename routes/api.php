@@ -135,6 +135,10 @@ Route::group(['prefix' => 'tutoria', 'middleware' => ['web', 'auth:admin,docente
     Route::resource('trabajador.tutorados', 'Api\Tutoria\Trabajador\TutoradosController');
     Route::resource('trabajador.seguimientos', 'Api\Tutoria\Trabajador\SeguimientoController');
 
+
+    Route::get('bienestar/derivaciones', 'Api\Tutoria\Bienestar\DerivacionesController@index')->name('api.tutoria.bienestar.derivaciones.index');
+
+
     /**
      * Reportes
      */
