@@ -36,6 +36,7 @@ use PDF;
 
 class PlanEstudiosController extends Controller
 {
+    use AsignaVariables;
     /**
      * Display a listing of the resource.
      *
@@ -1263,9 +1264,10 @@ class PlanEstudiosController extends Controller
         $unidadescompetencias = collect();
         $coleccion = collect();
         if ($request->get('competencia') == 'g') {
-            if (trim($plan->escuela_id) == '10') {
+            if (trim($plan->escuela_id) == '2') {
                 $unidadesnuevas = DB::connection('sqlsrv')->select("exec plan_curricular.UnidadesAdicionales ?",
                     [$plan->escuela_id]);
+                $unidadesnuevas=$this->convierteConsultaAObjeto($unidadesnuevas);
                 foreach ($unidadesnuevas as $uni) {
                     $unidadescompetencias->push($uni);
                 }
