@@ -17,6 +17,7 @@ use DB;
 class MallaController extends Controller
 {
     use AsignaVariables;
+
     /**
      * Display a listing of the resource.
      *
@@ -66,11 +67,21 @@ class MallaController extends Controller
      * @param  int $id
      * @return \Illuminate\Http\Response
      */
+    public function show2(Escuela $escuela, $malla)
+    {
+        $curricula = sprintf('%02d', $malla);
+        $cursos = DB::connection('sqlsrv')->select('EXEC plan_curricular.kw_escuela_cursos_listar ?,?', [$escuela->id, $curricula]);
+        $cursos = $this->convierteConsultaAObjeto($cursos);
+        $prerequisitos = DB::connection('sqlsrv')->select('EXEC plan_curricular.kw_escuela_cursos_prerequisitos ?,?', [$escuela->id, $curricula]);
+        $prerequisitos = $this->convierteConsultaAObjeto($prerequisitos);
+        return view('app.escuela.malla.show2', compact('escuela', 'cursos', 'prerequisitos'));
+    }
+
     public function show(Escuela $escuela, $malla)
     {
         $curricula = sprintf('%02d', $malla);
         $cursos = DB::connection('sqlsrv')->select('EXEC plan_curricular.kw_escuela_cursos_listar ?,?', [$escuela->id, $curricula]);
-        $cursos = $this->convierteConsultaAObjeto($cursos); 
+        $cursos = $this->convierteConsultaAObjeto($cursos);
 
         $ciclos = DB::connection('sqlsrv')->select('EXEC plan_curricular.kw_escuela_cursos_ciclos ?,?', [$escuela->id, $curricula]);
         $ciclos = $this->convierteConsultaAObjeto($ciclos);
@@ -79,8 +90,8 @@ class MallaController extends Controller
 
         $prerequisitos = DB::connection('sqlsrv')->select('EXEC plan_curricular.kw_escuela_cursos_prerequisitos ?,?', [$escuela->id, $curricula]);
         $prerequisitos = $this->convierteConsultaAObjeto($prerequisitos);
-       // dd($cursos);
-        return view('app.escuela.malla.show', compact('escuela','curricula','cursos','prerequisitos'));
+        // dd($cursos);
+        return view('app.escuela.malla.show', compact('escuela', 'curricula', 'cursos', 'prerequisitos'));
     }
 
     /**
