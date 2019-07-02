@@ -5,14 +5,14 @@ BEGIN
 SET NOCOUNT ON
 
 SELECT
-	A.id AS ''alumno_id'',
-	tutorado.id AS ''tutorado_id'',
-	A.Alumno AS ''alumno.codigo'',
-	A.NombreCompleto AS ''alumno.nombre_completo'',
-	T.id AS ''tutor.docente.id'',
-	tutor.id AS ''tutor.id'',
-	T.Trabajador AS ''tutor.docente.codigo'',
-	T.NombreCompleto AS ''tutor.docente.nombre_completo'',
+	A.id AS 'alumno_id',
+	tutorado.id AS 'tutorado_id',
+	A.Alumno AS 'alumno.codigo',
+	A.NombreCompleto AS 'alumno.nombre_completo',
+	T.id AS 'tutor.docente.id',
+	tutor.id AS 'tutor.id',
+	T.Trabajador AS 'tutor.docente.codigo',
+	T.NombreCompleto AS 'tutor.docente.nombre_completo',
 	seguimiento.numero_sesion,
 	seguimiento.id
 FROM

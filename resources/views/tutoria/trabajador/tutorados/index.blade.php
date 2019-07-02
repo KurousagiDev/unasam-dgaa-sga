@@ -42,8 +42,10 @@
                                             <q-img :src="'/res/fotos/'+props.row.alumno.codigo+'.jpg'"
                                                    class="fit">
                                                 <template v-slot:error>
-                                                    <q-img src="/images/av3.png" v-if="props.row.alumno.sexo == 'M'"></q-img>
-                                                    <q-img src="/images/av6.png" v-if="props.row.alumno.sexo == 'F'"></q-img>
+                                                    <q-img src="/images/av3.png"
+                                                           v-if="props.row.alumno.sexo == 'M'"></q-img>
+                                                    <q-img src="/images/av6.png"
+                                                           v-if="props.row.alumno.sexo == 'F'"></q-img>
                                                 </template>
                                             </q-img>
                                         </q-avatar>
@@ -82,25 +84,25 @@
             </q-card>
         </div>
     </div>
-    <usako-exportar :columnas="columnas" :items="tutorados" :mostrar="exportar">
-        <table id="tabla_exportar">
-            <thead>
-            <tr>
-                <th v-for="columna in columnas" v-if="columna.exportable">@{{ columna.label }}</th>
-            </tr>
-            </thead>
-            <tbody>
-            <tr v-for="tutorado in tutorados">
-                <td v-if="columnas[0].exportable">@{{ tutorado.alumno.codigo }}</td>
-                <td v-if="columnas[1].exportable">@{{ tutorado.alumno.codigo }}</td>
-                <td v-if="columnas[2].exportable">@{{ tutorado.alumno.nombre_completo }}</td>
-                <td v-if="columnas[3].exportable">@{{ tutorado.alumno.sexo }}</td>
-                <td v-if="columnas[4].exportable">@{{ tutorado.tiene_ficha?'Sí':'No' }}</td>
-                <td v-if="columnas[5].exportable">@{{ tutorado.seguimientos }}</td>
-                <td v-if="columnas[6].exportable">@{{ tutorado.informes }}</td>
-            </tr>
-            </tbody>
-        </table>
+    <usako-exportar :columnas="columnas" :items="tutorados" :mostrar="exportar" @hide="exportar = false">
+    <table id="tabla_exportar">
+        <thead>
+        <tr>
+            <th v-for="columna in columnas" v-if="columna.exportable">@{{ columna.label }}</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr v-for="tutorado in tutorados">
+            <td v-if="columnas[0].exportable">@{{ tutorado.alumno.codigo }}</td>
+            <td v-if="columnas[1].exportable">@{{ tutorado.alumno.codigo }}</td>
+            <td v-if="columnas[2].exportable">@{{ tutorado.alumno.nombre_completo }}</td>
+            <td v-if="columnas[3].exportable">@{{ tutorado.alumno.sexo }}</td>
+            <td v-if="columnas[4].exportable">@{{ tutorado.tiene_ficha?'Sí':'No' }}</td>
+            <td v-if="columnas[5].exportable">@{{ tutorado.seguimientos }}</td>
+            <td v-if="columnas[6].exportable">@{{ tutorado.informes }}</td>
+        </tr>
+        </tbody>
+    </table>
     </usako-exportar>
 
 @endsection
