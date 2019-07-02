@@ -31,6 +31,7 @@ use Illuminate\Http\Request;
 
 use App\Http\Requests;
 use App\Http\Controllers\Controller;
+use Illuminate\Support\Facades\DB;
 use PDF;
 
 class PlanEstudiosController extends Controller
@@ -506,7 +507,7 @@ class PlanEstudiosController extends Controller
                 if (isset($ambiente['id'])) {
                     $tipoambiente = $plan->tipo_ambiente()->where('id', $ambiente['id'])->firstOrFail();
                     $tipoambiente->update([
-                        'descripcion' => utf8_decode($ambiente['descripcion'])
+                        'descripcion' => $ambiente['descripcion']
                     ]);
                     if (count($ambiente['infraestructura']) > 0) {
                         foreach ($ambiente['infraestructura'] as $infra) {
@@ -557,7 +558,7 @@ class PlanEstudiosController extends Controller
                     }
                 } else {
                     $tipoambiente = $plan->tipo_ambiente()->create([
-                        'descripcion' => utf8_decode($ambiente['descripcion'])
+                        'descripcion' => $ambiente['descripcion']
                     ]);
                     if (count($ambiente['infraestructura']) > 0) {
                         foreach (($ambiente['infraestructura']) as $infra) {
@@ -670,22 +671,20 @@ class PlanEstudiosController extends Controller
         if ($request->get('plan')['evaluacionescoherenciaespecificas']) {
             foreach ($request->get('plan')['evaluacionescoherenciaespecificas'] as $curso_id => $especifica) {
                 foreach ($especifica as $competencia_id => $competenciae) {
-                    foreach ($especifica as $competencia_id => $competenciae) {
-                        foreach ($competenciae['competencia'] as $compe) {
-                            if ($competenciae['evaluacion_coherencia_id'] != 0) {
-                                $evaluacion = EvaluacionCoherencia::findOrFail($competenciae['evaluacion_coherencia_id']);
-                                $evaluacion->update(['curso_id' => $curso_id,
-                                    'calificacion' => $competenciae['calificacion'],
-                                    'competencia_id' => $compe['competencia_id'],
-                                    'competencia_type' => $compe['competencia_type']]);
-                            } else {
-                                EvaluacionCoherencia::create([
-                                    'curso_id' => $curso_id,
-                                    'calificacion' => $competenciae['calificacion'],
-                                    'competencia_id' => $compe['competencia_id'],
-                                    'competencia_type' => $compe['competencia_type']
-                                ]);
-                            }
+                    foreach ($competenciae['competencia'] as $compe) {
+                        if ($competenciae['evaluacion_coherencia_id'] != 0) {
+                            $evaluacion = EvaluacionCoherencia::findOrFail($competenciae['evaluacion_coherencia_id']);
+                            $evaluacion->update(['curso_id' => $curso_id,
+                                'calificacion' => $competenciae['calificacion'],
+                                'competencia_id' => $compe['competencia_id'],
+                                'competencia_type' => $compe['competencia_type']]);
+                        } else {
+                            EvaluacionCoherencia::create([
+                                'curso_id' => $curso_id,
+                                'calificacion' => $competenciae['calificacion'],
+                                'competencia_id' => $compe['competencia_id'],
+                                'competencia_type' => $compe['competencia_type']
+                            ]);
                         }
                     }
                 }
@@ -725,6 +724,7 @@ class PlanEstudiosController extends Controller
             if ($curso->unidadescompetencias) {
                 $curso->unidadescompetencias->descripcion = utf8_encode($curso->unidadescompetencias->descripcion);
                 $curso->unidadescompetencias->codigo = utf8_encode($curso->unidadescompetencias->codigo);
+                $curso->unidadescompetencias->escuela_id = utf8_encode($curso->unidadescompetencias->escuela_id);
             }
 
             $curso->resumen = utf8_encode($curso->resumen);
@@ -1261,14 +1261,26 @@ class PlanEstudiosController extends Controller
     {
         $plan = PlanEstudio::findOrFail($plan_id);
         $unidadescompetencias = collect();
+        $coleccion = collect();
         if ($request->get('competencia') == 'g') {
-            $unidades = $plan->load('modelo_educativo.competenciasgenericas.unidadescompetenciasgenericas');
-            foreach ($unidades->modelo_educativo->competenciasgenericas as $competenciasgenericas) {
-                foreach ($competenciasgenericas->unidadescompetenciasgenericas as $unidadescompetenciasgenericas) {
-                    $unidadescompetenciasgenericas->descripcion = utf8_encode($unidadescompetenciasgenericas->descripcion);
-                    $unidadescompetenciasgenericas->competencia_type = utf8_encode($unidadescompetenciasgenericas->competencia_type);
-                    $unidadescompetenciasgenericas->codigo = utf8_encode($unidadescompetenciasgenericas->codigo);
-                    $unidadescompetencias->push($unidadescompetenciasgenericas);
+            if (trim($plan->escuela_id) == '10') {
+                $unidadesnuevas = DB::connection('sqlsrv')->select("exec plan_curricular.UnidadesAdicionales ?",
+                    [$plan->escuela_id]);
+                foreach ($unidadesnuevas as $uni) {
+                    $unidadescompetencias->push($uni);
+                }
+            } else {
+                $unidades = $plan->load('modelo_educativo.competenciasgenericas.unidadescompetenciasgenericas');
+                foreach ($unidades->modelo_educativo->competenciasgenericas as $competenciasgenericas) {
+                    foreach ($competenciasgenericas->unidadescompetenciasgenericas as $unidadescompetenciasgenericas) {
+                        if (!$unidadescompetenciasgenericas->escuela_id) {
+                            $unidadescompetenciasgenericas->descripcion = utf8_encode($unidadescompetenciasgenericas->descripcion);
+                            $unidadescompetenciasgenericas->competencia_type = utf8_encode($unidadescompetenciasgenericas->competencia_type);
+                            $unidadescompetenciasgenericas->codigo = utf8_encode($unidadescompetenciasgenericas->codigo);
+                            $unidadescompetenciasgenericas->escuela_id = utf8_encode($unidadescompetenciasgenericas->escuela_id);
+                            $unidadescompetencias->push($unidadescompetenciasgenericas);
+                        }
+                    }
                 }
             }
 
@@ -1280,6 +1292,7 @@ class PlanEstudiosController extends Controller
                         $unidadescompetenciasespecificas->descripcion = utf8_encode($unidadescompetenciasespecificas->descripcion);
                         $unidadescompetenciasespecificas->competencia_type = utf8_encode($unidadescompetenciasespecificas->competencia_type);
                         $unidadescompetenciasespecificas->codigo = utf8_encode($unidadescompetenciasespecificas->codigo);
+                        $unidadescompetenciasespecificas->escuela_id = utf8_encode($unidadescompetenciasespecificas->escuela_id);
                         $unidadescompetencias->push($unidadescompetenciasespecificas);
                     }
                 }
@@ -1307,21 +1320,74 @@ class PlanEstudiosController extends Controller
             return $curso;
         });
 
-        $plan->nombrados = $plan->plandocentes()->select('Trabajador.NombreCompleto','Trabajador.Grado')->where('Condicion', '01')->get();
+        $plan->nombrados = $plan->plandocentes()->select('Trabajador.NombreCompleto', 'Trabajador.Grado')->where('Condicion', '01')->get();
         $plan->nombrados->map(function ($nombrado) {
-            $nombrado->grado=Grado::findOrFail($nombrado->Grado);
+            $nombrado->grado = Grado::findOrFail($nombrado->Grado);
             return $nombrado;
         });
 
-        $plan->contratados = $plan->plandocentes()->select('Trabajador.NombreCompleto','Trabajador.Grado')->where('Condicion', '02')->get();
+        $plan->contratados = $plan->plandocentes()->select('Trabajador.NombreCompleto', 'Trabajador.Grado')->where('Condicion', '02')->get();
 
         $plan->contratados->map(function ($contratado) {
-            $contratado->grado=Grado::findOrFail($contratado->Grado);
+            $contratado->grado = Grado::findOrFail($contratado->Grado);
             return $contratado;
         });
+        $plan->competenciasgenericas = CompetenciaGenerica::get();
+
+        $numespec = 0;
+        $espec = 1;
+        foreach ($plan->areasdesempenio as $numarea => $area) {
+            foreach ($area->competenciasespecificas as $numcompetencia => $especifica) {
+                $numespec++;
+            }
+        }
+        $evaluacionescoherenciagenericas = [];
+
+        foreach ($plan->cursos as $curso) {
+            foreach ($plan->competenciasgenericas as $competenciagenerica) {
+                $evaluacion = EvaluacionCoherencia::where('curso_id', $curso->id)->where('competencia_id', $competenciagenerica->id)
+                    ->where('competencia_type', 'App\Models\Sga\CompetenciaGenerica')->first();
+                $evaluacionescoherenciagenericas[$curso->id][$competenciagenerica->id] = [
+                    'curso_id' => $curso->id,
+                    'evaluacion_coherencia_id' => $evaluacion->id,
+                    'competencia' => [
+                        [
+                            'competencia_id' => $competenciagenerica->id,
+                            'competencia_type' => 'App\Models\Sga\CompetenciaGenerica'
+                        ]
+                    ],
+                    'calificacion' => $evaluacion->calificacion
+                ];
+            }
+        };
+        $plan->evaluacionescoherenciagenericas = $evaluacionescoherenciagenericas;
+
+        $evaluacionescoherenciaespecificas = [];
+        foreach ($plan->cursos as $curso) {
+            foreach ($plan->areasdesempenio as $area) {
+                foreach ($area->competenciasespecificas as $competenciaespecifica) {
+                    $evaluacion = EvaluacionCoherencia::where('curso_id', $curso->id)->where('competencia_id', $competenciaespecifica->id)
+                        ->where('competencia_type', 'App\Models\Sga\CompetenciaEspecifica')->first();
+                    $evaluacionescoherenciaespecificas[$curso->id][$competenciaespecifica->id] = [
+                        'curso_id' => $curso->id,
+                        'evaluacion_coherencia_id' => $evaluacion->id,
+
+                        'competencia' => [
+                            [
+                                'competencia_id' => $competenciaespecifica->id,
+                                'competencia_type' => 'App\Models\Sga\CompetenciaEspecifica'
+                            ]
+                        ],
+                        'calificacion' => $evaluacion->calificacion
+                    ];
+                }
+            }
+        }
+        $plan->evaluacionescoherenciaespecificas = $evaluacionescoherenciaespecificas;
+
         //$plan->personaldirectivo=$plan->personaldirectivo()->orderBy('cargo')->get();
 
-        return PDF::loadView('app.escuela.plan_estudios.plan_print', compact('plan', 'escuela', 'curricula', 'ciclo'))
+        return PDF::loadView('app.escuela.plan_estudios.plan_print', compact('plan', 'escuela', 'curricula', 'ciclo', 'numespec', 'espec'))
             ->setOption('enable-javascript', true)
             ->setOption('javascript-delay', 2500)
             ->setPaper('A4')

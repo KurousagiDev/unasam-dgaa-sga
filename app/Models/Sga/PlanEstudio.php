@@ -2,6 +2,7 @@
 
 namespace App\Models\Sga;
 
+use App\Curso;
 use App\Resolucion;
 use App\Trabajador;
 use Illuminate\Database\Eloquent\Model;
@@ -90,5 +91,8 @@ class PlanEstudio extends Model
     }
     public function objetivos(){
         return $this->hasMany(PlanObjetivo::class,'plan_estudios_id','id');
+    }
+    public function cursos(){
+        return $this->hasMany(Curso::class,'plan_estudios_id','id');
     }
 }

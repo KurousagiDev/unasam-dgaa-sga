@@ -15,7 +15,7 @@ class UnidadCompetencia extends Model
     ];
 
     protected $fillable = [
-        'descripcion', 'competencia_id','competencia_type','codigo'
+        'descripcion', 'competencia_id','competencia_type','codigo','escuela_id'
     ];
     public function curso(){
         return $this->hasMany(Curso::class,'unidad_competencia_id','id');
