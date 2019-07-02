@@ -17,7 +17,7 @@
 				</span>
                 <input type="text" name="q" class="form-control input-lg" placeholder="Buscar..." minlength="4"
                        value="{{$criterio}}">
-            <span class="input-group-btn">
+                <span class="input-group-btn">
 			<button type="submit" class="btn btn-default btn-lg btn-labeled fa fa-search" type="button">Buscar</button>
 			</span>
             </div>
