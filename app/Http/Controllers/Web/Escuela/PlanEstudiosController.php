@@ -36,6 +36,7 @@ use PDF;
 
 class PlanEstudiosController extends Controller
 {
+    use AsignaVariables;
     /**
      * Display a listing of the resource.
      *
@@ -507,7 +508,7 @@ class PlanEstudiosController extends Controller
                 if (isset($ambiente['id'])) {
                     $tipoambiente = $plan->tipo_ambiente()->where('id', $ambiente['id'])->firstOrFail();
                     $tipoambiente->update([
-                        'descripcion' => $ambiente['descripcion']
+                        'descripcion' => utf8_decode($ambiente['descripcion'])
                     ]);
                     if (count($ambiente['infraestructura']) > 0) {
                         foreach ($ambiente['infraestructura'] as $infra) {
@@ -558,7 +559,7 @@ class PlanEstudiosController extends Controller
                     }
                 } else {
                     $tipoambiente = $plan->tipo_ambiente()->create([
-                        'descripcion' => $ambiente['descripcion']
+                        'descripcion' => utf8_decode($ambiente['descripcion'])
                     ]);
                     if (count($ambiente['infraestructura']) > 0) {
                         foreach (($ambiente['infraestructura']) as $infra) {
@@ -1270,9 +1271,8 @@ class PlanEstudiosController extends Controller
             if (trim($plan->escuela_id) == '10') {
                 $unidadesnuevas = DB::connection('sqlsrv')->select("exec plan_curricular.UnidadesAdicionales ?",
                     [$plan->escuela_id]);
-                foreach ($unidadesnuevas as $uni) {
-                    $unidadescompetencias->push($uni);
-                }
+                $unidadescompetencias=$this->convierteConsultaAObjeto($unidadesnuevas);
+
             } else {
                 $unidades = $plan->load('modelo_educativo.competenciasgenericas.unidadescompetenciasgenericas');
                 foreach ($unidades->modelo_educativo->competenciasgenericas as $competenciasgenericas) {
