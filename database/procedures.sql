@@ -1,19 +1,20 @@
-CREATE PROCEDURE [tutoria].[kw_bienestar_derivaciones_index]
+ALTER PROCEDURE [tutoria].[kw_bienestar_derivaciones_index]
 @semestre VARCHAR(255)
 AS
 BEGIN
 SET NOCOUNT ON
 
 SELECT
-	A.id AS 'alumno_id',
-	tutorado.id AS 'tutorado_id',
-	A.Alumno AS 'alumno.codigo',
-	A.NombreCompleto AS 'alumno.nombre_completo',
-	T.id AS 'tutor.docente.id',
-	tutor.id AS 'tutor.id',
-	T.Trabajador AS 'tutor.docente.codigo',
-	T.NombreCompleto AS 'tutor.docente.nombre_completo',
-	seguimiento.numero_sesion
+	A.id AS ''alumno_id'',
+	tutorado.id AS ''tutorado_id'',
+	A.Alumno AS ''alumno.codigo'',
+	A.NombreCompleto AS ''alumno.nombre_completo'',
+	T.id AS ''tutor.docente.id'',
+	tutor.id AS ''tutor.id'',
+	T.Trabajador AS ''tutor.docente.codigo'',
+	T.NombreCompleto AS ''tutor.docente.nombre_completo'',
+	seguimiento.numero_sesion,
+	seguimiento.id
 FROM
 	tutoria.seguimientos seguimiento
 INNER JOIN
