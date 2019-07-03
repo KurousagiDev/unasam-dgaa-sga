@@ -1449,10 +1449,12 @@
         </div>
         <br>
         {{-- MALLA CURRICULAR --}}
-        <div class="row mar-lft" style="page-break-after: always !important">
+        <div class="row">
             <div class="col-xs-12">
                 <p><b>7.5. Malla curricular</b></p>
             </div>
+        </div>
+        <div class="row mar-lft" style="page-break-after: always !important">
             <div class="col-xs-12" style="page-break-inside: avoid">
                 <img class="rotate2" src="{{ public_path() .'/res/mallas/' .$escuela->id. '.png'}}" alt="" style="height: 100%">
             </div>
