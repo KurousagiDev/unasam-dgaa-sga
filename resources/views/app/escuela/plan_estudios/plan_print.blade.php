@@ -3,7 +3,7 @@
     <div class="container identificador"><br><br><br>
         @if(user()->administrador())
         <div class="row" style="page-break-after: always">
-            <div class="col-xs-12">
+            <div class="col-xs-12" style="margin-bottom: 50px">
                 <p><b>MALLA CURRICULAR</b></p>
             </div>
             <div class="col-xs-12">
