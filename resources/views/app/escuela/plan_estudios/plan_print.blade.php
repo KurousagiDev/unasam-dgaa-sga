@@ -354,16 +354,16 @@
                                                     </tr>
                                                     </thead>
                                                     <tr>
-                                                        <td>{{ utf8_encode($diagnostico->fortalezas) }}</td>
-                                                        <td>{{utf8_encode($diagnostico->debilidades)}}</td>
+                                                        <td>{!! utf8_encode(nl2br($diagnostico->fortalezas)) !!}</td>
+                                                        <td>{!! utf8_encode(nl2br($diagnostico->debilidades)) !!}</td>
                                                     </tr>
                                                     <tr>
                                                         <td><b>OPORTUNIDADES</b></td>
                                                         <td><b>AMENAZAS</b></td>
                                                     </tr>
                                                     <tr>
-                                                        <td>{{utf8_encode($diagnostico->oportunidades)}}</td>
-                                                        <td>{{utf8_encode($diagnostico->amenazas)}}</td>
+                                                        <td>{!! utf8_encode(nl2br($diagnostico->oportunidades)) !!}</td>
+                                                        <td>{!! utf8_encode(nl2br($diagnostico->amenazas)) !!}</td>
                                                     </tr>
                                                     <tbody>
                                                     </tbody>
@@ -863,7 +863,7 @@
                                     <div class="col-xs-12" style="padding-top-top: 10px">
                                         <p><b>3.5.2. Requisitos de postulación e ingreso</b></p>
                                         <div class="row mar-lft">
-                                            <p>{{$plan->requisitos_ingreso}}</p>
+                                            <p>{!!  nl2br($plan->requisitos_ingreso) !!}</p>
                                         </div>
                                     </div>
                                 </div>
