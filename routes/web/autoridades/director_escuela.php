@@ -102,5 +102,6 @@ Route::group(['middleware' => ['web', 'auth:admin,alumno']], function () {
     Route::resource('escuela.plan_estudios', 'Web\Escuela\PlanEstudiosController');
     Route::get('escuela/{escuela}/cargarplan', 'Web\Escuela\PlanEstudiosController@cargarplan')->name('cargarplan');
     Route::get('plan/{plan_id}/cargarunidades', 'Web\Escuela\PlanEstudiosController@cargarunidades')->name('cargarunidades');
+    Route::get('escuela/{escuela}/verplan','Web\Escuela\PlanEstudiosController@verplan')->name('verplan');
 
 });

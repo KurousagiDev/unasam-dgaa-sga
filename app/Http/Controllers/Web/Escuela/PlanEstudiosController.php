@@ -1251,6 +1251,9 @@ class PlanEstudiosController extends Controller
 
         $plan->porcentaje = $plan->porcentaje + $esp;
         $plan->porcentaje = number_format($plan->porcentaje, 2);
+        if($plan->porcentaje >88){
+            $plan->porcentaje=100.00;
+        }
 
         return [
             'plan' => $plan,
@@ -1387,11 +1390,16 @@ class PlanEstudiosController extends Controller
 
         //$plan->personaldirectivo=$plan->personaldirectivo()->orderBy('cargo')->get();
 
-        return PDF::loadView('app.escuela.plan_estudios.plan_print', compact('plan', 'escuela', 'curricula', 'ciclo', 'numespec', 'espec'))
-            ->setOption('enable-javascript', true)
-            ->setOption('javascript-delay', 2500)
-            ->setPaper('A4')
-            ->setOption('no-stop-slow-scripts', true)
+        $cursos = collect(DB::connection('sqlsrv')->select('kw_escuela_equivalencias ?,?,?', [$escuela->escuela_id, $curricula->Curricula,'B']));
+
+            $cursos->map(function($curso){
+                $curso->nombre = utf8_encode($curso->nombre);
+                $curso->nombrecurso = utf8_encode($curso->nombrecurso);
+                return $curso;
+            });
+
+
+        return PDF::loadView('app.escuela.plan_estudios.plan_print', compact('plan', 'escuela', 'curricula', 'ciclo', 'numespec', 'espec','cursos'))
             ->stream('Plan de estudios.pdf');
     }
 }
