@@ -2,8 +2,10 @@
 @section('content')
     <div class="container identificador"><br><br><br>
         @if(user()->administrador())
-        <div class="row">
-            <img src="{{ public_path() .'/res/mallas/' .$escuela->id. '.png'}}" alt="">
+        <div class="row" style="page-break-inside: avoid">
+            <div class="col-xs-12">
+                <img src="{{ public_path() .'/res/mallas/' .$escuela->id. '.png'}}" alt="">
+            </div>
         </div>
         @endif
         <div class="row">
