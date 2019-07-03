@@ -1456,7 +1456,7 @@
         </div>
         <div class="row mar-lft" style="page-break-after: always !important">
             <div class="col-xs-12" style="page-break-inside: avoid">
-                <img class="rotate2" src="{{ public_path() .'/res/mallas/' .$escuela->id. '.png'}}" alt="" style="width: 2000px">
+                <img  src="{{ public_path() .'/res/mallas/' .$escuela->id. '.png'}}" alt="">
             </div>
         </div>
         {{--FIN MALLA CURRICULAR--}}
