@@ -1321,7 +1321,7 @@ class PlanEstudiosController extends Controller
                 if ($curso->unidadescompetencias->competencia_type == 'App\Models\Sga\CompetenciaGenerica') {
                     $curso->competencia = CompetenciaGenerica::findOrFail($curso->unidadescompetencias->competencia_id);
                 } else {
-                    $curso->competencia = CompetenciaEspecifica::findOrFail($curso->unidadescompetencias->competencia_id);
+                    $curso->competencia = CompetenciaEspecifica::find($curso->unidadescompetencias->competencia_id);
                 }
             }
             return $curso;
@@ -1402,6 +1402,7 @@ class PlanEstudiosController extends Controller
                 return $curso;
             });
 
+        return view('app.escuela.plan_estudios.plan_print', compact('plan', 'escuela', 'curricula', 'ciclo', 'numespec', 'espec','cursos'));
 
         return PDF::loadView('app.escuela.plan_estudios.plan_print', compact('plan', 'escuela', 'curricula', 'ciclo', 'numespec', 'espec','cursos'))
             ->stream('Plan de estudios.pdf');
