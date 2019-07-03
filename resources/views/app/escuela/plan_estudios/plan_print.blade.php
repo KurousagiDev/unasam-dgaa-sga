@@ -161,7 +161,7 @@
                 <tbody>
                 @foreach($plan->controldocumentos as $control)
                     <tr>
-                        <td class="text-center">{{$control->accion}}</td>
+                        <td class="text-center">{{utf8_encode($control->accion)}}</td>
                         <td class="text-center">{{utf8_encode($control->cargo)}}</td>
                         <td class="text-center">{{utf8_encode($control->nombre)}}</td>
                         <td class="text-center">{{$control->fecha}}</td>
@@ -2612,7 +2612,7 @@
                                     <td>{{$key+1}}</td>
                                     <td>{{utf8_encode($nombrado->NombreCompleto)}}</td>
                                     <td>{{$nombrado->grado->Descripcion}}</td>
-                                    <td>{utf8_encode({$nombrado->pivot->titulo)}}</td>
+                                    <td>{{utf8_encode($nombrado->pivot->titulo)}}</td>
                                     <td>{{utf8_encode($nombrado->pivot->especialidad)}}</td>
                                 </tr>
                             @endforeach
@@ -2754,7 +2754,7 @@
                             @foreach($plan->certificacionprogresiva as $key=>$certificacion)
                                 <tr>
                                     <td>{{$key+1}}</td>
-                                    <td>{{utf8_encode($certificacion->requisitos)}}</td>
+                                    <td>{{$certificacion->requisitos}}</td>
                                     <td>{{$certificacion->denominacioncertificado}}</td>
                                     <td>{{$certificacion->periodoevaluacion}}</td>
                                     <td>{{$certificacion->unidadresponsable}}</td>
