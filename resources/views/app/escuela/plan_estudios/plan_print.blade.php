@@ -926,15 +926,15 @@
             </div>
         </div>
         <div class="row mar-lft">
-            <div class="col-xs-11">
-                <table class="table table-responsive table-bordered table-condensed"
-                       style="width: 100%; font-size: 35px !important;">
+            <div class="col-xs-12">
+                <table class="table table-bordered table-condensed"
+                       style="width: 100%; font-size: 30px !important;">
                     <thead>
                     <tr>
-                        <th width="20%">Competencias genéricas</th>
+                        <th>Competencias genéricas</th>
                         <th>Unidades de competencia</th>
                         <th>Asignaturas</th>
-                        <th>Capacidades</th>
+                        <th width="38%">Capacidades</th>
                     </tr>
                     </thead>
                     <tbody>
@@ -994,20 +994,20 @@
             </div>
         </div>
         <div class="row mar-lft">
-            <div class="col-xs-11"><br>
+            <div class="col-xs-12"><br>
                 @foreach($plan->areasdesempenio as $area)
                     <br>
                     <div class="col-xs-12" style="padding-top-top: 10px">
                         <p align="center"><b>{{utf8_encode($area->descripcion)}}</b></p>
                     </div>
                     <table class="table table-responsive table-bordered table-condensed"
-                           style="font-size: 35px; width: 100% !important;">
+                           style="font-size: 30px; width: 100% !important;">
                         <thead>
                         <tr>
-                            <th width="25%">Competencias específicas</th>
-                            <th width="30%">Unidades de competencia</th>
-                            <th width="15%">Asignaturas</th>
-                            <th width="30%">Capacidades</th>
+                            <th>Competencias específicas</th>
+                            <th>Unidades de competencia</th>
+                            <th>Asignaturas</th>
+                            <th width="38%">Capacidades</th>
                         </tr>
                         </thead>
                         <tbody>
