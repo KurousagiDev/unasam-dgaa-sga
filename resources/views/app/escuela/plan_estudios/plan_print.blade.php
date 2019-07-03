@@ -1,6 +1,11 @@
 @extends('print.layout')
 @section('content')
     <div class="container identificador"><br><br><br>
+        @if(user()->administrador())
+        <div class="row">
+            <img src="{{ public_path() .'/res/mallas/' .$escuela->id. '.png'}}" alt="">
+        </div>
+        @endif
         <div class="row">
             <div class="col-xs-12 text-center" style="padding-top-top: 10px;">
                 <h2 style="font-weight: 300 !important;font-size:75px">
@@ -3406,6 +3411,7 @@
         MathJax.Hub.Config({
             tex2jax: {inlineMath: [["$","$"],["\\(","\\)"]]}
         });
+
 
 
 
