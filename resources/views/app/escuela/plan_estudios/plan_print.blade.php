@@ -7,7 +7,7 @@
                 <p><b>MALLA CURRICULAR</b></p>
             </div>
             <div class="col-xs-12">
-                <img src="{{ public_path() .'/res/mallas/' .$escuela->id. '.png'}}" alt="" style="width: 110%">
+                <img class="rotate" src="{{ public_path() .'/res/mallas/' .$escuela->id. '.png'}}" alt="" style="width: 110%">
             </div>
         </div>
         @endif
