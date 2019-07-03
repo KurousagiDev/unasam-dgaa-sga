@@ -1453,7 +1453,7 @@
             <div class="col-xs-12" style="margin-bottom: 100px">
                 <p><b>7.5. Malla curricular</b></p>
             </div>
-            <div class="col-xs-12">
+            <div class="col-xs-12" style="page-break-inside: avoid">
                 <img class="rotate2" src="{{ public_path() .'/res/mallas/' .$escuela->id. '.png'}}" alt="">
             </div>
         </div>
