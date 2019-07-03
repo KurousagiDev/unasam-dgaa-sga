@@ -7,7 +7,7 @@
                 <p><b>MALLA CURRICULAR</b></p>
             </div>
             <div class="col-xs-12">
-                <img class="rotate" src="{{ public_path() .'/res/mallas/' .$escuela->id. '.png'}}" alt="" style="width: 110%">
+                <img class="rotate2" src="{{ public_path() .'/res/mallas/' .$escuela->id. '.png'}}" alt="" style="width: 110%">
             </div>
         </div>
         @endif
@@ -3465,6 +3465,25 @@
 
             /* Opera */
             -o-transform: rotate(-90deg);
+
+            /* Internet Explorer */
+            filter: progid:DXImageTransform.Microsoft.BasicImage(rotation=3);
+
+        }
+
+        .rotate2 {
+
+            /* Safari */
+            -webkit-transform: rotate(90deg);
+
+            /* Firefox */
+            -moz-transform: rotate(90deg);
+
+            /* IE */
+            -ms-transform: rotate(90deg);
+
+            /* Opera */
+            -o-transform: rotate(90deg);
 
             /* Internet Explorer */
             filter: progid:DXImageTransform.Microsoft.BasicImage(rotation=3);
