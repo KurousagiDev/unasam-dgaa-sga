@@ -1446,7 +1446,7 @@
                 </div>
                 <br>
                 {{-- MALLA CURRICULAR --}}
-                <div class="row mar-lft" style="page-break-after: always">
+                <div class="row mar-lft" style="page-break-after: always !important">
                     <div class="col-xs-12" style="margin-bottom: 100px">
                         <p><b>7.5. Malla curricular</b></p>
                     </div>
