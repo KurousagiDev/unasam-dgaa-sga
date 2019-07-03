@@ -1,16 +1,6 @@
 @extends('print.layout')
 @section('content')
     <div class="container identificador"><br><br><br>
-        @if(user()->administrador())
-        <div class="row" style="page-break-after: always">
-            <div class="col-xs-12" style="margin-bottom: 100px">
-                <p><b>MALLA CURRICULAR</b></p>
-            </div>
-            <div class="col-xs-12">
-                <img class="rotate2" src="{{ public_path() .'/res/mallas/' .$escuela->id. '.png'}}" alt="" style="width: 110%">
-            </div>
-        </div>
-        @endif
         <div class="row">
             <div class="col-xs-12 text-center" style="padding-top-top: 10px;">
                 <h2 style="font-weight: 300 !important;font-size:75px">
@@ -1455,11 +1445,17 @@
                     </div>
                 </div>
                 <br>
-                <div class="row mar-lft">
-                    <p><b>7.5. Malla curricular</b></p>
-                    <div class="row">
+                {{-- MALLA CURRICULAR --}}
+                <div class="row mar-lft" style="page-break-after: always">
+                    <div class="col-xs-12" style="margin-bottom: 100px">
+                        <p><b>7.5. Malla curricular</b></p>
+                    </div>
+                    <div class="col-xs-12">
+                        <img class="rotate2" src="{{ public_path() .'/res/mallas/' .$escuela->id. '.png'}}" alt="" style="width: 110%">
                     </div>
                 </div>
+                {{--FIN MALLA CURRICULAR--}}
+
                 <br>
                 <div class="row mar-lft">
                     <p><b>7.6. Sumillas de las asignaturas</b></p>
@@ -1615,6 +1611,7 @@
                 </div>
             </div>
         </div>
+
         <br><br>
         <div class="row mar-lft">
             <div class="col-xs-12">
