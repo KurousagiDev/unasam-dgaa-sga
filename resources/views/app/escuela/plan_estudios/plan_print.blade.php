@@ -1450,7 +1450,7 @@
         <br>
         {{-- MALLA CURRICULAR --}}
         <div class="row">
-            <div class="col-xs-12">
+            <div class="col-xs-12" style="margin-bottom: 100px">
                 <p><b>7.5. Malla curricular</b></p>
             </div>
         </div>
