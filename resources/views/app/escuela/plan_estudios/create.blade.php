@@ -555,7 +555,7 @@
                                                 </tr>
                                                 </thead>
                                                 <tbody>
-                                                <tr v-for="curso in plan.cursos">
+                                                <tr v-for="curso in plan.cursos | orderBy 'ciclo.Numero'">
                                                     <td>
                                                         <div class="form-group">
                                                             <select v-model="curso.valorcompetencia" id=""
@@ -650,7 +650,7 @@
                                             </tr>
                                             </thead>
                                             <tbody>
-                                            <tr v-for="curso in plan.cursos">
+                                            <tr v-for="curso in plan.cursos  | orderBy 'ciclo.Numero'">
                                                 <td>
                                                     @{{ curso.Curso }}
                                                 </td>
@@ -751,7 +751,7 @@
                                             </tr>
                                             </thead>
                                             <tbody>
-                                            <tr v-for="curso in plan.cursos">
+                                            <tr v-for="curso in plan.cursos | orderBy 'ciclo.Numero'">
                                                 <td>@{{ curso.Curso }}</td>
                                                 <td>@{{ curso.Nombre }}</td>
                                                 <td>
@@ -1323,7 +1323,7 @@
                                                     </tr>
                                                     </thead>
                                                     <tbody>
-                                                    <tr v-for="(numcurso,curso) in plan.cursos">
+                                                    <tr v-for="(numcurso,curso) in plan.cursos | orderBy 'ciclo.Numero'">
                                                         <td>@{{ curso.Ciclo }}</td>
                                                         <td>@{{ curso.Nombre }}</td>
                                                         <td v-for="(index,generica) in plan.competenciasgenericas">

@@ -354,16 +354,16 @@
                                                     </tr>
                                                     </thead>
                                                     <tr>
-                                                        <td>{{ utf8_encode($diagnostico->fortalezas) }}</td>
-                                                        <td>{{utf8_encode($diagnostico->debilidades)}}</td>
+                                                        <td>{!! utf8_encode(nl2br($diagnostico->fortalezas)) !!}</td>
+                                                        <td>{!! utf8_encode(nl2br($diagnostico->debilidades)) !!}</td>
                                                     </tr>
                                                     <tr>
                                                         <td><b>OPORTUNIDADES</b></td>
                                                         <td><b>AMENAZAS</b></td>
                                                     </tr>
                                                     <tr>
-                                                        <td>{{utf8_encode($diagnostico->oportunidades)}}</td>
-                                                        <td>{{utf8_encode($diagnostico->amenazas)}}</td>
+                                                        <td>{!! utf8_encode(nl2br($diagnostico->oportunidades)) !!}</td>
+                                                        <td>{!! utf8_encode(nl2br($diagnostico->amenazas)) !!}</td>
                                                     </tr>
                                                     <tbody>
                                                     </tbody>
@@ -863,7 +863,7 @@
                                     <div class="col-xs-12" style="padding-top-top: 10px">
                                         <p><b>3.5.2. Requisitos de postulación e ingreso</b></p>
                                         <div class="row mar-lft">
-                                            <p>{{$plan->requisitos_ingreso}}</p>
+                                            <p>{!!  nl2br($plan->requisitos_ingreso) !!}</p>
                                         </div>
                                     </div>
                                 </div>
@@ -1929,7 +1929,7 @@
                     </div>
                     <div class="row mar-lft">
                         <div class="col-xs-12">
-                            <p>{{$plan->vinculo_ense_apren}}</p><br>
+                            <p>{!! nl2br($plan->vinculo_ense_apren)!!}</p><br>
                         </div>
                     </div>
                 </div>
@@ -1979,7 +1979,7 @@
                                                 </div>
                                                 <div class="row mar-lft">
                                                     <div class="col-xs-12">
-                                                        <p>{{utf8_encode($linea->objetivos)}}</p>
+                                                        <p>{!! utf8_encode(nl2br($linea->objetivos))!!}</p>
                                                     </div>
                                                 </div>
                                             </div>
@@ -2002,7 +2002,7 @@
                                         <div class="row mar-lft">
                                             <div class="row mar-lft">
                                                 <div class="row mar-lft">
-                                                    <p>{{$plan->vinculo_ense_apren}}</p>
+                                                    <p>{!! nl2br($plan->vinculo_ense_apren)!!}</p>
                                                 </div>
                                             </div>
                                         </div>
@@ -2023,7 +2023,7 @@
                                 <div class="row mar-lft">
                                     <div class="row mar-lft">
                                         <div class="row mar-lft">
-                                            <p>{{$plan->practicas_pre}}</p>
+                                            <p>{!! nl2br($plan->practicas_pre)!!}</p>
                                         </div>
                                     </div>
                                 </div>
@@ -2043,7 +2043,7 @@
                                 <div class="row mar-lft">
                                     <div class="row mar-lft">
                                         <div class="row mar-lft">
-                                            <p>{{$plan->vinculo_formativo}}</p>
+                                            <p>{!! nl2br($plan->vinculo_formativo)!!}</p>
                                         </div>
                                     </div>
                                 </div>
@@ -3413,19 +3413,6 @@
         MathJax.Hub.Config({
             tex2jax: {inlineMath: [["$","$"],["\\(","\\)"]]}
         });
-
-
-
-
-
-
-
-
-
-
-
-
-
 
     </script>
     <script src="{{public_path()}}/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>

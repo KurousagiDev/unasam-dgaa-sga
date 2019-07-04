@@ -17,7 +17,7 @@ class Ciclo extends Model
     ];
 
     protected $visible = [
-        'Valor', 'Ciclo','Escuela'
+        'Valor', 'Ciclo','Escuela','Numero'
     ];
 
 }
