@@ -714,8 +714,7 @@ class PlanEstudiosController extends Controller
 
         $plan = PlanEstudio::where('escuela_id', $escuela->id)->first();
         $plan->cursos = $escuela->cursos()->where('Curricula', $curricula->Curricula)->with('capacidades')->with('problemas')
-            ->with('unidadescompetencias')
-            ->OrderBy('curso.Ciclo')->get();
+            ->with('unidadescompetencias')->with('ciclo')->get()->sortBy('ciclo.Numero');
 
         $plan->cursos->map(function ($curso) {
             $curso->problemas->map(function($problema){
@@ -754,6 +753,7 @@ class PlanEstudiosController extends Controller
             });
             return $curso;
         });
+
         $plan->competenciasgenericas = CompetenciaGenerica::get();
         $plan->competenciasgenericas->map(function ($generica) {
             $generica->descripcion = utf8_encode($generica->descripcion);
