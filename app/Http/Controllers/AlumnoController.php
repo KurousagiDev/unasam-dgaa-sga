@@ -125,7 +125,8 @@ class AlumnoController extends Controller
         $resultados=OrdenMerito::select('alumno', 'Escuela', 'ciclo_actual','ponderado', 'total_ciclos','orden_merito','sede')
             ->where('alumno', $alumno->alumno)
             ->get()->first();
-        if ($resultados->orden_merito=='Décimo Superior' ||$resultados->orden_merito=='Medio Superior'  ){
+        if(!$resultados){
+        if ($resultados->orden_merito=='Decimo Superior' ||$resultados->orden_merito=='Medio Superior'  ){
             $titulo='BECA PERMANENCIA ACADÉMICA: Usted se encuentra en el '.$resultados->orden_merito.', debe presentar su solicitud
              en la Oficina general de estudios pidiendo la expedición de su constancia de rendimiento académico.';
         }
@@ -135,8 +136,8 @@ class AlumnoController extends Controller
              a la escuela profesional de '.$resultados->Escuela.' pidiendo la expedición de su constancia de rendimiento académico.';
         }
         if ($resultados->orden_merito=='Debajo del medio superior'){
-            $titulo='...';
-        }
+            $titulo='';
+        }}
 
         $estado_alumno = [
             'estado' => $promedios->creditosaprobados >= 12 ? ($promedios->promediosemestreanterior >= 13 ? 'Regular destacado' : 'Regular') : 'Irregular',
@@ -344,7 +345,7 @@ class AlumnoController extends Controller
         $nombre=$alumno->NombreCompleto;
         $dni=$alumno->Dni;
 
-        if ($resultados->orden_merito=='Décimo Superior' ||$resultados->orden_merito=='Medio Superior'  ){
+        if ($resultados->orden_merito=='Decimo Superior' ||$resultados->orden_merito=='Medio Superior'  ){
            $titulo='Oficina general de estudios';
         }
         if ($resultados->orden_merito=='Quinto superior' ||$resultados->orden_merito=='Tercio Superior'
