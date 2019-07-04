@@ -115,7 +115,7 @@
                                         </div>
                                     </td>
                                     <td width="5%" class="text-left no-bord-lft">
-                                        <a :href="'/trabajador/'+docente.Trabajador+'/silabo/create'"
+                                        <a :href="'/trabajador/'+docente.Trabajador+'/silabo'"
                                            v-if="docente.silabo.silabos == docente.silabo.total"
                                            data-toggle="tooltip" data-original-title="Ver sílabos"
                                            class="btn btn-xs btn-hover-info btn-icon add-tooltip">

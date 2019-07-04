@@ -248,11 +248,11 @@ class MatriculaController extends Controller
           }
         */
         if (!user()->administrador()) {
-
+/*
             return response([
                 'msg' => 'No se puede modificar'
             ], 401);
-
+*/
         }
 
         $rendimiento_audit = $rendimiento->toArray();
@@ -265,9 +265,10 @@ class MatriculaController extends Controller
 
             $materias_eliminadas = $alumno->retiros_materia()->count();
             if ($materias_eliminadas > 0) {
-                return response([
+             /*   return response([
                     'msg' => 'Solo se puede retirar de una materia'
                 ], 401);
+             */
             }
         }
 
@@ -306,20 +307,30 @@ class MatriculaController extends Controller
         }
         $rendimiento_audit = RendimientoEliminado::create($rendimiento_audit);
 
-        $rendimiento->delete();
+        //$rendimiento->delete();
 
         $alumno->retiros_materia()->create([
             'retirador_id' => user()->getId(),
             'retirador_type' => get_class(user()),
             'semestre' => $rendimiento_audit->Semestre,
             'rendimiento_eliminado_id' => $rendimiento_audit->Rendimiento,
-            'motivo' => 'Retiro de materias, 4ta semana.'
+            'motivo' => 'Retiro de materias, 10ma semana.'
         ]);
 
-        /*  if ($rendimiento->Vez >= 3) {
+          if ($rendimiento->Vez >= 3) {
               $rendimiento->delete();
+              return response([
+                  'message' => 'Eliminado.',
+                  'minimo' => $minimo,
+                  'matriculados' => $matriculados
+              ], 200);
           }
-         */
+        return response([
+            'message' => 'No se puede eliminar, no está en riesgo académico.',
+            'minimo' => $minimo,
+            'matriculados' => $matriculados
+        ], 401);
+
     }
 
     private function checkIfMatriculaHabilitada($alumno)

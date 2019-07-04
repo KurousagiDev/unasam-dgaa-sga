@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Curso;
+use App\Traits\AsignaVariables;
 use Chumper\Zipper\Facades\Zipper;
 use App\Escuela;
 use App\Semestre;
@@ -16,6 +17,7 @@ use League\Flysystem\Exception;
 
 class SilaboController extends Controller
 {
+    use AsignaVariables;
 
     public function __construct()
     {
@@ -269,7 +271,7 @@ class SilaboController extends Controller
 
     public function export_index(Request $request)
     {
-
-        return view('app.departamento.silabo');
+        $semestres = Semestre::where('Semestre','>=','2016-2')->orderBy('Semestre','Desc')->get();
+        return view('app.departamento.silabo', compact('semestres'));
     }
 }

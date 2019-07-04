@@ -1445,13 +1445,32 @@
             methods: {
 
                 obtenerPlan: function () {
+                    $("#app").niftyOverlay('show');
+                    this.cargando = true;
                     this.$http.get('/escuela/{{$escuela->id}}/cargarplan')
                         .then(function (response) {
                             this.plan = response.data.plan;
                             $("#app").niftyOverlay('hide');
+                            this.cargando = false;
                             this.notify('success', 'Se cargaron los datos correctamente', '');
                         }).catch(function (response) {
                         this.notify('danger', 'No se cargó el plan', '');
+                        $("#app").niftyOverlay('hide');
+                    });
+                },
+                guardarPlan: function () {
+                    var ruta = $("#ruta_datos").val();
+                    $("#app").niftyOverlay('show');
+                    this.cargando = true;
+                    this.$http.patch(ruta, {
+                        plan: this.plan
+                    }).then(function (response) {
+                        $("#app").niftyOverlay('hide');
+                        this.cargando = false;
+                        this.notify('success', 'Completado', '');
+                        this.obtenerPlan();
+                    }).catch(function (response) {
+                        this.notify('danger', response.data.mensaje, '');
                         $("#app").niftyOverlay('hide');
                     });
                 },
@@ -1650,23 +1669,6 @@
                     return c;
                 },
 
-                guardarPlan: function () {
-                    var ruta = $("#ruta_datos").val();
-                    $("#app").niftyOverlay('show');
-                    this.cargando = true;
-                    this.$http.patch(ruta, {
-                        plan: this.plan
-                    }).then(function (response) {
-                        $("#app").niftyOverlay('hide');
-                        this.cargando = false;
-                        this.notify('success', 'Completado', '');
-                        this.obtenerPlan();
-                    }).catch(function (response) {
-                        this.notify('danger', response.data.mensaje, '');
-                        $("#app").niftyOverlay('hide');
-                    });
-                }
-                ,
                 obtenerNumero: function (numarea, numcompetencia) {
                     let c = 1;
 
