@@ -1,6 +1,6 @@
 @extends('layout.principal')
 {{--Titulo--}}
-@section('pagetitle','Reporte del Uso del sistema de Registro de Asistencia')
+@section('pagetitle','Reporte Rendimiento academico')
 {{--Contenido--}}
 
 @section('content')
@@ -54,7 +54,7 @@
         <div class="col-md-9">
             <div class="panel panel-bordered-primary" id="panel_docentes">
                 <div class="panel-heading">
-                    <h3 class="panel-title text-center">Orden de merito de la escuela de {{$escuela->nombre}}</h3>
+                    <h3 class="panel-title text-center">Orden de merito de la escuela profesional de {{$escuela->nombre}}</h3>
                 </div>
                 <div class="panel-body">
                     <div class="row">
