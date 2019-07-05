@@ -129,13 +129,14 @@ class AlumnoController extends Controller
         if ($resultados) {
             if ($resultados->orden_merito == 'Decimo Superior' || $resultados->orden_merito == 'Medio Superior') {
                 $titulo = 'BECA PERMANENCIA ACADÉMICA: Usted se encuentra en el ' . $resultados->orden_merito . ', debe presentar su solicitud
-             en la Oficina general de estudios pidiendo la expedición de su constancia de rendimiento académico.';
+             dirigida al Ms. Flores Chacón Erick Giovanny Director de la Oficina general de estudios solicitando
+              la expedición de su constancia de rendimiento académico.';
             }
             if ($resultados->orden_merito == 'Quinto superior' || $resultados->orden_merito == 'Tercio Superior'
                 || $resultados->orden_merito == 'Primer puesto' || $resultados->orden_merito == 'Segundo puesto'
             ) {
                 $titulo = 'BECA PERMANENCIA ACADÉMICA: Usted se encuentra en el ' . $resultados->orden_merito . ', debe presentar su solicitud
-             a la escuela profesional de ' .utf8_encode($resultados->Escuela) . ' pidiendo la expedición de su constancia de rendimiento académico.';
+             en su escuela profesional, solicitando la expedición de su constancia de rendimiento académico.';
             }
             if ($resultados->orden_merito == 'Debajo del medio superior') {
                 $titulo = '';
