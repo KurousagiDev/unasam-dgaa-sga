@@ -125,7 +125,7 @@ class AlumnoController extends Controller
         $resultados = OrdenMerito::select('alumno', 'Escuela', 'ciclo_actual', 'ponderado', 'total_ciclos', 'orden_merito', 'sede')
             ->where('alumno', $alumno->alumno)
             ->get()->first();
-        $titulo = ' ';
+        $titulo = '';
         if ($resultados) {
             if ($resultados->orden_merito == 'Decimo Superior' || $resultados->orden_merito == 'Medio Superior') {
                 $titulo = 'BECA PERMANENCIA ACADÉMICA: Usted se encuentra en el ' . $resultados->orden_merito . ', debe presentar su solicitud
@@ -135,7 +135,7 @@ class AlumnoController extends Controller
                 || $resultados->orden_merito == 'Primer puesto' || $resultados->orden_merito == 'Segundo puesto'
             ) {
                 $titulo = 'BECA PERMANENCIA ACADÉMICA: Usted se encuentra en el ' . $resultados->orden_merito . ', debe presentar su solicitud
-             a la escuela profesional de ' . $resultados->Escuela . ' pidiendo la expedición de su constancia de rendimiento académico.';
+             a la escuela profesional de ' .utf8_encode($resultados->Escuela) . ' pidiendo la expedición de su constancia de rendimiento académico.';
             }
             if ($resultados->orden_merito == 'Debajo del medio superior') {
                 $titulo = '';
@@ -356,7 +356,7 @@ class AlumnoController extends Controller
         if ($resultados->orden_merito == 'Quinto superior' || $resultados->orden_merito == 'Tercio Superior'
             || $resultados->orden_merito == 'Primer puesto' || $resultados->orden_merito == 'Segundo puesto'
         ) {
-            $titulo = 'escuela profesional de ' . $resultados->Escuela;
+            $titulo = 'escuela profesional de ' . utf8_encode($resultados->Escuela);
         }
 
         if ($request->has('pdf')) {

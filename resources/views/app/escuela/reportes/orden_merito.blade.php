@@ -24,6 +24,7 @@
                                         <option value="{{$escuela->id}}">{{$escuela->nombre}}</option>
                                     @endforeach
                                 </select>
+
                             </div>
                         </div>
                         <div class="row">
