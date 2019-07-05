@@ -85,7 +85,7 @@
                                             <div class="btn-group">
                                                 @if(user()->esDirectorEscuela())
                                                      @if($resultado->orden_merito=='Decimo Superior' ||$resultado->orden_merito=='Medio Superior')
-                                                     <a >Solicitar en Oge</a>
+                                                     <a >Solicitar en OGE</a>
                                                      @else
                                                     <a href="/alumno/{{$resultado->Alumno}}/constancia/?pdf=1"
                                                        class="btn btn-info btn-xs btn-labeled fa fa-print"
