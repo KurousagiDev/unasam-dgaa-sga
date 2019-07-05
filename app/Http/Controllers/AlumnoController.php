@@ -125,7 +125,7 @@ class AlumnoController extends Controller
         $resultados = OrdenMerito::select('alumno', 'Escuela', 'ciclo_actual', 'ponderado', 'total_ciclos', 'orden_merito', 'sede')
             ->where('alumno', $alumno->alumno)
             ->get()->first();
-        $titulo = '';
+        $titulo = ' ';
         if ($resultados) {
             if ($resultados->orden_merito == 'Decimo Superior' || $resultados->orden_merito == 'Medio Superior') {
                 $titulo = 'BECA PERMANENCIA ACADÉMICA: Usted se encuentra en el ' . $resultados->orden_merito . ', debe presentar su solicitud
