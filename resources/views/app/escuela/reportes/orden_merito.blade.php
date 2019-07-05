@@ -83,8 +83,14 @@
                                         <td class="text-center">{{$resultado->orden_merito}}</td>
                                         <td class="text-center">
                                             <div class="btn-group">
-                                            @if($resultado->orden_merito=='Decimo Superior' ||$resultado->orden_merito=='Medio Superior')
-                                                <a >Solicitar en Oge</a>
+                                                @if(user()->esDirectorEscuela())
+                                                     @if($resultado->orden_merito=='Decimo Superior' ||$resultado->orden_merito=='Medio Superior')
+                                                     <a >Solicitar en Oge</a>
+                                                     @else
+                                                    <a href="/alumno/{{$resultado->Alumno}}/constancia/?pdf=1"
+                                                       class="btn btn-info btn-xs btn-labeled fa fa-print"
+                                                       id="btn_verh">Constancia</a>
+                                                      @endif
                                                 @else
                                                     <a href="/alumno/{{$resultado->Alumno}}/constancia/?pdf=1"
                                                        class="btn btn-info btn-xs btn-labeled fa fa-print"
