@@ -47,7 +47,7 @@ class CheckIfEncuestaLlena
                   return redirect(route('alumno.sondeo.create', user()->getId()));
               }
             */
-            if (Lectura::where('usuario_id', user()->getId())->where('anuncio_id', 7)->get()->isEmpty()) {
+            if (Lectura::where('usuario_id', user()->getId())->where('anuncio_id', 8)->get()->isEmpty()) {
                 return redirect(route('encuesta.index'));
             }
         }

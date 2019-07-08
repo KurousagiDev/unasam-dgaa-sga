@@ -36,7 +36,7 @@
                     </div>
                     <hr>
                     <form action="{{route('lectura.store')}}" method="POST">
-                        <input type="hidden" name="anuncio_id" value="7">
+                        <input type="hidden" name="anuncio_id" value="8">
                         {{csrf_field()}}
                         {{--}}
                         <div class="row">
@@ -56,7 +56,7 @@
                         --}}
                         <div class="row">
                             <div class="col-md-12">
-                                <iframe src="https://docs.google.com/forms/d/e/1FAIpQLSdTLdRsBTFBJaopJhsXtOEdzekQbgpN72RmoSfkI5uiw9Vyng/viewform?embedded=true" width="640" height="747" frameborder="0" marginheight="0" marginwidth="0">Cargando…</iframe>                            </div>
+                                <iframe src="https://docs.google.com/forms/d/e/1FAIpQLSd3uOjUq5WlhKIZn2ekFelyIldOJCpT8LD693vzm2gmK-X4Kw/viewform?embedded=true" width="640" height="747" frameborder="0" marginheight="0" marginwidth="0">Cargando…</iframe>                            </div>
                         </div>
                         <hr>
                         <div class="row">
@@ -64,7 +64,7 @@
                                 <div class="form-group">
                                     <button type="submit"
                                             class="btn btn-block btn-rounded btn-hover-primary btn-bordered-primary btn-default btn-lg btn-labeled fa fa-save">
-                                        Guardar mi respuesta.
+                                        Declaro haber completado la encuesta.
                                     </button>
                                 </div>
                             </div>
