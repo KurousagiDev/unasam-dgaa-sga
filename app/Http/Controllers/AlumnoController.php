@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Foto;
 use App\Http\Requests\MatriculaRequest AS Request;
+use App\Models\Alumno\OrdenMerito;
 use App\Models\Asistencia\Clase;
 use App\Models\Asistencia\Clases;
 use App\Traits\AsignaVariables;
@@ -121,12 +122,33 @@ class AlumnoController extends Controller
                 ->where('Semestre', '!=', '2018-0')
                 ->count();
         });
+        $resultados = OrdenMerito::select('alumno', 'Escuela', 'ciclo_actual', 'ponderado', 'total_ciclos', 'orden_merito', 'sede')
+            ->where('alumno', $alumno->alumno)
+            ->get()->first();
+        $titulo = '';
+        if ($resultados) {
+            if ($resultados->orden_merito == 'Decimo Superior' || $resultados->orden_merito == 'Medio Superior') {
+                $titulo = 'BECA PERMANENCIA ACADÉMICA: Usted se encuentra en el ' . $resultados->orden_merito . ', debe presentar su solicitud
+             dirigida al Ms. Flores Chacón Erick Giovanny Director de la Oficina general de estudios solicitando
+              la expedición de su constancia de rendimiento académico.';
+            }
+            if ($resultados->orden_merito == 'Quinto superior' || $resultados->orden_merito == 'Tercio Superior'
+                || $resultados->orden_merito == 'Primer puesto' || $resultados->orden_merito == 'Segundo puesto'
+            ) {
+                $titulo = 'BECA PERMANENCIA ACADÉMICA: Usted se encuentra en el ' . $resultados->orden_merito . ', debe presentar su solicitud
+             en su escuela profesional, solicitando la expedición de su constancia de rendimiento académico.';
+            }
+            if ($resultados->orden_merito == 'Debajo del medio superior') {
+                $titulo = '';
+            }
+        }
+
         $estado_alumno = [
             'estado' => $promedios->creditosaprobados >= 12 ? ($promedios->promediosemestreanterior >= 13 ? 'Regular destacado' : 'Regular') : 'Irregular',
             'creditos' => $promedios->creditosaprobados >= 12 ? ($promedios->promediosemestreanterior >= 13 ? 25 : 24) : 11];
 
 
-        return view('app.alumno.show', compact('alumno', 'promedios', 'cursos', 'estado_alumno'));
+        return view('app.alumno.show', compact('alumno', 'promedios', 'cursos', 'estado_alumno', 'titulo'));
     }
 
     /**
@@ -317,6 +339,31 @@ class AlumnoController extends Controller
 
 
         return view('pages.alumno.Inasistencias.index', compact('alumno', 'cursos', 'num_semana', 'inasistencias'));
+    }
+
+    public function constancia(Request $request, Alumno $alumno)
+    {
+        $resultados = OrdenMerito::select('alumno', 'Escuela', 'ciclo_actual', 'ponderado', 'total_ciclos', 'orden_merito', 'sede')
+            ->where('alumno', $alumno->alumno)
+            ->get()->first();
+
+        $codigo = $alumno->alumno;
+        $nombre = $alumno->NombreCompleto;
+        $dni = $alumno->Dni;
+
+        if ($resultados->orden_merito == 'Decimo Superior' || $resultados->orden_merito == 'Medio Superior') {
+            $titulo = 'Oficina general de estudios';
+        }
+        if ($resultados->orden_merito == 'Quinto superior' || $resultados->orden_merito == 'Tercio Superior'
+            || $resultados->orden_merito == 'Primer puesto' || $resultados->orden_merito == 'Segundo puesto'
+        ) {
+            $titulo = 'escuela profesional de ' . utf8_encode($resultados->Escuela);
+        }
+
+        if ($request->has('pdf')) {
+            return PDF::loadView('pages.alumno.print_constancia', compact('resultados', 'nombre', 'dni', 'codigo', 'Escuela', 'titulo'))->stream('constancia - ' . $alumno->getId() . '.pdf');
+        }
+        return view('pages.alumno.constancia', compact('resultados', 'nombre', 'dni', 'codigo', 'Escuela', 'titulo'));
     }
 
 }

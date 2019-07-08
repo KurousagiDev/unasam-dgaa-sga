@@ -38,7 +38,7 @@ user()), 'icon' => 'ti-bar-chart', 'text' => 'Todos los reportes', 'is_title' =>
     </a>
 
     <ul class="collapse">
-        <li>
+            <li>
             <a href="{{route('alumno.matricula.index', [user()->id])}}">Ficha
                 de Matricula</a></li>
         <li><a href="{{route('alumno.nota.index', user())}}">Avance de Notas</a></li>
@@ -67,11 +67,12 @@ user()), 'icon' => 'ti-bar-chart', 'text' => 'Todos los reportes', 'is_title' =>
 {{--Sílabos--}}
 
 <li>
-    <a href="{{route('alumno.silabo.index',[user()])}}">
+    <a href="{{route('alumno.silabo.index',[user()->id])}}">
         <i class="fa fa-file-pdf-o"></i>
         <span class="menu-title">Sílabos</span>
     </a>
 </li>
+
 
 
 <li class="list-header">Procesos</li>

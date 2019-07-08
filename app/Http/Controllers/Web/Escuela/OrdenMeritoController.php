@@ -1,0 +1,27 @@
+<?php
+
+namespace App\Http\Controllers\web\Escuela;
+
+use App\Models\Alumno\OrdenMerito;
+use App\Traits\AsignaVariables;
+use Illuminate\Http\Request;
+
+use App\Http\Requests;
+use App\Http\Controllers\Controller;
+use PhpParser\Node\Stmt\Return_;
+
+class OrdenMeritoController extends Controller
+{
+    Use AsignaVariables;
+    public function index($Escuela)
+    {
+        $resultados=OrdenMerito::select('Alumno', 'Escuela', 'ciclo_actual','ponderado', 'total_ciclos','orden_merito','sede')
+            ->where('escuela_id', $Escuela)
+            ->where('orden_merito', '!=', 'Debajo del medio superior')
+            ->get();
+
+        $escuelas = user()->escuelas;
+        $escuela = user()->escuelas()->findOrFail($Escuela);
+        return view('app.escuela.reportes.orden_merito', compact('resultados','escuelas','escuela'));
+    }
+}

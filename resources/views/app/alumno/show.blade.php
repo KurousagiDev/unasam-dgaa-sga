@@ -2,40 +2,15 @@
 {{--Titulo--}}
 {{--Contenido--}}
 @section('content')
-    @if($alumno->solicitoCarne)
+
+    <div class="fixed-fluid">
         <div class="col-md-12">
-            <div class="panel panel-bordered-primary">
-                <div class="panel-body">
-                    <div class="row">
-                        <div class="col-md-6">
-                            <img src="/images/revision_carne.png" style="width: 100%" alt="">
-                        </div>
-                        <div class="col-md-6" style="vertical-align: middle">
-                            <div class="row">
-                                <div class="col-md-12  text-center">
-                                    <h3>PROCESO DE SOLICITUD DE CARNÉ UNIVERSITARIO</h3>
-                                </div>
-                            </div>
-                            <div class="row">
-                                <div class="col-md-12  text-center">
-                                    <h4>Estimados estudiantes santiaguinos, verifiquen que sus fotografías cumplan con
-                                        los
-                                        requisitos, en el siguiente aplicativo:</h4>
-                                </div>
-                            </div>
-                            <div class="row mar-top pad-top">
-                                <div class="col-md-12 text-center">
-                                    <p>
-                                        <a href="https://www.carneuniversitario.com.pe/Sunedu.Webapp/validarfoto.aspx"
-                                           class="btn btn-mint btn-lg">Ir a la validación de fotos de carné</a>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
+            <h3 class="text-bold text-center" style="color: #f5f8fa">
+                {{$titulo}}
+            </h3>
         </div>
-    @endif
+
+    </div>
     <div class="fixed-fluid">
         <div class="fixed-sm-200 fixed-lg-250 pull-sm-left">
             @include('app.alumno._show.perfil', ['alumno' => $alumno])
