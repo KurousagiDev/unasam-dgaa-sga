@@ -23,7 +23,7 @@
         <h1 class="panel-title text-center text-bold" style="font-size: 26px">CONSTANCIA DE RENDIMIENTO ACADÉMICO</h1>
     </div>
     <div class="row">
-        <div class="panel panel-bordered-primary panel-primary" id="app">
+        <div class="panel panel-bordered-primary panel-primary text-right" id="app">
 
             <div class="panel-body">
                 <div class="col-xs-12">
@@ -92,7 +92,7 @@
             </div>
             <div class="panel-body">
                 <div class="col-xs-4">
-                    <h4 class="text-bold text">Orden de mérito de rendimiento académico <br>acumulado al 2018-II:</h4>
+                    <h4 class="text-bold text">Orden de mérito de rendimiento <br> académico acumulado al 2018-II:</h4>
                 </div>
                 <div class="col-xs-8">
                     <h4 class="text-center">{{$resultados->orden_merito}}</h4>
@@ -111,6 +111,8 @@
                 </div>
 
             </div>
+            <br>
+            <br>
             <br>
             <br>
             <br>
