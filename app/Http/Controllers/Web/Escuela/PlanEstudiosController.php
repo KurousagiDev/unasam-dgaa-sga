@@ -37,6 +37,7 @@ use PDF;
 class PlanEstudiosController extends Controller
 {
     use AsignaVariables;
+
     /**
      * Display a listing of the resource.
      *
@@ -508,7 +509,7 @@ class PlanEstudiosController extends Controller
                 if (isset($ambiente['id'])) {
                     $tipoambiente = $plan->tipo_ambiente()->where('id', $ambiente['id'])->firstOrFail();
                     $tipoambiente->update([
-                        'descripcion' => utf8_decode($ambiente['descripcion'])
+                        'descripcion' => $ambiente['descripcion']
                     ]);
                     if (count($ambiente['infraestructura']) > 0) {
                         foreach ($ambiente['infraestructura'] as $infra) {
@@ -559,7 +560,7 @@ class PlanEstudiosController extends Controller
                     }
                 } else {
                     $tipoambiente = $plan->tipo_ambiente()->create([
-                        'descripcion' => utf8_decode($ambiente['descripcion'])
+                        'descripcion' => $ambiente['descripcion']
                     ]);
                     if (count($ambiente['infraestructura']) > 0) {
                         foreach (($ambiente['infraestructura']) as $infra) {
@@ -717,7 +718,7 @@ class PlanEstudiosController extends Controller
             ->with('unidadescompetencias')->with('ciclo')->get()->sortBy('ciclo.Numero');
 
         $plan->cursos->map(function ($curso) {
-            $curso->problemas->map(function($problema){
+            $curso->problemas->map(function ($problema) {
                 $problema->descripcion = utf8_encode($problema->descripcion);
                 return $problema;
             });
@@ -1255,8 +1256,8 @@ class PlanEstudiosController extends Controller
 
         $plan->porcentaje = $plan->porcentaje + $esp;
         $plan->porcentaje = number_format($plan->porcentaje, 2);
-        if($plan->porcentaje >88){
-            $plan->porcentaje=100.00;
+        if ($plan->porcentaje > 88) {
+            $plan->porcentaje = 100.00;
         }
 
         return [
@@ -1271,22 +1272,15 @@ class PlanEstudiosController extends Controller
         $unidadescompetencias = collect();
         $coleccion = collect();
         if ($request->get('competencia') == 'g') {
-            if (trim($plan->escuela_id) == '10') {
-                $unidadesnuevas = DB::connection('sqlsrv')->select("exec plan_curricular.UnidadesAdicionales ?",
-                    [$plan->escuela_id]);
-                $unidadescompetencias=$this->convierteConsultaAObjeto($unidadesnuevas);
-
-            } else {
-                $unidades = $plan->load('modelo_educativo.competenciasgenericas.unidadescompetenciasgenericas');
-                foreach ($unidades->modelo_educativo->competenciasgenericas as $competenciasgenericas) {
-                    foreach ($competenciasgenericas->unidadescompetenciasgenericas as $unidadescompetenciasgenericas) {
-                        if (!$unidadescompetenciasgenericas->escuela_id) {
-                            $unidadescompetenciasgenericas->descripcion = utf8_encode($unidadescompetenciasgenericas->descripcion);
-                            $unidadescompetenciasgenericas->competencia_type = utf8_encode($unidadescompetenciasgenericas->competencia_type);
-                            $unidadescompetenciasgenericas->codigo = utf8_encode($unidadescompetenciasgenericas->codigo);
-                            $unidadescompetenciasgenericas->escuela_id = utf8_encode($unidadescompetenciasgenericas->escuela_id);
-                            $unidadescompetencias->push($unidadescompetenciasgenericas);
-                        }
+            $unidades = $plan->load('modelo_educativo.competenciasgenericas.unidadescompetenciasgenericas');
+            foreach ($unidades->modelo_educativo->competenciasgenericas as $competenciasgenericas) {
+                foreach ($competenciasgenericas->unidadescompetenciasgenericas as $unidadescompetenciasgenericas) {
+                    if ($plan->escuela_id==(int)($unidadescompetenciasgenericas->escuela_id)) {
+                        $unidadescompetenciasgenericas->descripcion = utf8_encode($unidadescompetenciasgenericas->descripcion);
+                        $unidadescompetenciasgenericas->competencia_type = utf8_encode($unidadescompetenciasgenericas->competencia_type);
+                        $unidadescompetenciasgenericas->codigo = utf8_encode($unidadescompetenciasgenericas->codigo);
+                        $unidadescompetenciasgenericas->escuela_id = utf8_encode($unidadescompetenciasgenericas->escuela_id);
+                        $unidadescompetencias->push($unidadescompetenciasgenericas);
                     }
                 }
             }
@@ -1394,17 +1388,17 @@ class PlanEstudiosController extends Controller
 
         //$plan->personaldirectivo=$plan->personaldirectivo()->orderBy('cargo')->get();
 
-        $cursos = collect(DB::connection('sqlsrv')->select('kw_escuela_equivalencias ?,?,?', [$escuela->escuela_id, $curricula->Curricula,'B']));
+        $cursos = collect(DB::connection('sqlsrv')->select('kw_escuela_equivalencias ?,?,?', [$escuela->escuela_id, $curricula->Curricula, 'B']));
 
-            $cursos->map(function($curso){
-                $curso->nombre = utf8_encode($curso->nombre);
-                $curso->nombrecurso = utf8_encode($curso->nombrecurso);
-                return $curso;
-            });
+        $cursos->map(function ($curso) {
+            $curso->nombre = utf8_encode($curso->nombre);
+            $curso->nombrecurso = utf8_encode($curso->nombrecurso);
+            return $curso;
+        });
 
         //return view('app.escuela.plan_estudios.plan_print', compact('plan', 'escuela', 'curricula', 'ciclo', 'numespec', 'espec','cursos'));
 
-        return PDF::loadView('app.escuela.plan_estudios.plan_print', compact('plan', 'escuela', 'curricula', 'ciclo', 'numespec', 'espec','cursos'))
+        return PDF::loadView('app.escuela.plan_estudios.plan_print', compact('plan', 'escuela', 'curricula', 'ciclo', 'numespec', 'espec', 'cursos'))
             ->stream('Plan de estudios.pdf');
     }
 }
