@@ -84,7 +84,7 @@ class CumplimientoSGAController extends Controller
                 $curso->silabo = !!$silabo || !!$silabo_competencias;
                 $curso->tiene_competencias = !!$silabo_competencias;
                 $curso->formula = Formula::where('curso_programado_id', $curso->CursoProgramado)->where('variable_id', '0')->where('created_at', '<=', $fecha_fin)->first() ? true : false;
-                $curso->notas = Formula::where('curso_programado_id', $curso->CursoProgramado)->where('variable_id', '0')->where('modificado', 1)->first() ? true : false;
+                $curso->notas = Formula::where('curso_programado_id', $curso->CursoProgramado)->where('variable_id', '0')->where('modificado', 1)->where('created_at', '<=', $fecha_fin)->first() ? true : false;
                 return $curso;
             });
             $trabajador->silabo = collect([
