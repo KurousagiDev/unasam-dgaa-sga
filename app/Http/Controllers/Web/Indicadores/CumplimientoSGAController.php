@@ -82,20 +82,20 @@ class CumplimientoSGAController extends Controller
                 ])->select('slug', 'id')->first();
                 $silabo_competencias = $curso->silaboCompetencia;
                 $curso->silabo = !!$silabo || !!$silabo_competencias;
-                $curso->formula = Formula::where('curso_programado_id', $curso->CursoProgramado)->where('variable_id', '0')->where('created_at','<=',$fecha_fin)->first();
-                $curso->notas = Formula::where('curso_programado_id', $curso->CursoProgramado)->where('variable_id', '0')->where('modificado', 1)->where('created_at','<=',$fecha_fin)->first();
+                $curso->formula = Formula::where('curso_programado_id', $curso->CursoProgramado)->where('variable_id', '0')->where('created_at','<=',$fecha_fin)->first() ? true : false;
+                $curso->notas = Formula::where('curso_programado_id', $curso->CursoProgramado)->where('variable_id', '0')->where('modificado', 1)->where('created_at','<=',$fecha_fin)->first() ? true : false;
                 return $curso;
             });
             $trabajador->silabo = collect([
                 'total' => $trabajador->cursoprogramado($semestre)->count(),
                 'formulas' => $trabajador->cursos->filter(function ($curso) {
-                    return !is_null($curso->formula);
+                    return $curso->formula == true;
                 })->count(),
                 'notas' => $trabajador->cursos->filter(function ($curso) {
-                    return !is_null($curso->notas);
+                    return $curso->nota == true;
                 })->count(),
                 'silabos' => $trabajador->cursos->filter(function ($curso) {
-                    return !is_null($curso->silabo);
+                    return $curso->silabo == true;
                 })->count()
             ]);
             return $trabajador;
