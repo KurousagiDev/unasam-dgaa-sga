@@ -73,13 +73,15 @@ class CumplimientoSGAController extends Controller
                 ->select('CursoProgramado.CursoProgramado', 'CursoProgramado.Escuela', 'CursoProgramado.Curricula', 'CursoProgramado.Curso', 'CursoProgramado.Seccion', 'CursoProgramado.Semestre')
                 ->get();
             $trabajador->cursos->map(function ($curso) use ($semestre, $fecha_fin) {
-                $curso->silabo = Silabo::where([
+                $silabo = Silabo::where([
                     'escuela_id' => $curso->Escuela,
                     'curricula' => $curso->Curricula,
                     'curso' => trim($curso->Curso),
                     'seccion' => $curso->Seccion,
                     'semestre' => $semestre
                 ])->select('slug', 'id')->where('created_at','<=',$fecha_fin)->first();
+                $silabo_competencias = $curso->silaboCompetencia;
+                $curso->silabo = !!$silabo || !!$silabo_competencias;
                 $curso->formula = Formula::where('curso_programado_id', $curso->CursoProgramado)->where('variable_id', '0')->where('created_at','<=',$fecha_fin)->first();
                 $curso->notas = Formula::where('curso_programado_id', $curso->CursoProgramado)->where('variable_id', '0')->where('modificado', 1)->where('created_at','<=',$fecha_fin)->first();
                 return $curso;
