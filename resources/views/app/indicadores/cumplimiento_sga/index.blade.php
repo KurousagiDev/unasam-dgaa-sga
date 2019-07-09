@@ -94,6 +94,7 @@
                                     <th>Código</th>
                                     <th>Apellidos y nombres</th>
                                     <th>Departamento Académico</th>
+                                    <th width="6%">Comp.</th>
                                     <th width="6%">Sílabo</th>
                                     <th width="6%">Fórmula</th>
                                     <th width="6%">Nota</th>
@@ -108,6 +109,7 @@
                                     <td>@{{ docente.codigo }}</td>
                                     <td>@{{ docente.NombreCompleto }}</td>
                                     <td>@{{ docente.departamento.nombre }}</td>
+                                    <td>@{{ docente.silabo.competencias }}</td>
                                     <td>@{{ docente.silabo.silabos }}/@{{ docente.silabo.total }}</td>
                                     <td>@{{ docente.silabo.formulas }}/@{{ docente.silabo.total }}</td>
                                     <td>@{{ docente.silabo.notas }}/@{{ docente.silabo.total }}</td>
@@ -120,7 +122,7 @@
                                         <span v-else class="badge badge-danger">No</span>
                                     </td>
                                     <td>
-                                            @{{ getResumen(docente) }}
+                                        @{{ getResumen(docente) }}
                                     </td>
                                     <td>
                                         <div :id="docente.codigo.trim()">
@@ -177,7 +179,7 @@
             methods: {
                 consultaCumplimiento: function () {
                     $("#table_reporte").DataTable().destroy();
-var self = this;
+                    var self = this;
                     $("#panel_cumplimiento").niftyOverlay('show');
                     this.$http.get('/indicadores/cumplimiento_sga/' + this.semestre, {
                         fecha_fin: this.fecha_fin,
@@ -210,13 +212,14 @@ var self = this;
 
                 },
                 getResumen: function (docente) {
+                    var competencias = docente.silabo.tiene_competencias > 0 ? 1 : 0;
                     var silabos = docente.silabo.silabos / docente.silabo.total;
                     var formulas = docente.silabo.formulas / docente.silabo.total;
                     var notas = docente.silabo.notas / docente.silabo.total;
                     var legajo = docente.legajo ? 1 : 0;
                     var actividad_semestral = docente.actividad_semestral ? 1 : 0;
 
-                    return silabos + formulas + notas + legajo + actividad_semestral;
+                    return silabos + formulas + notas + legajo + actividad_semestral + competencias;
                 },
                 iniciarDataTable2: function (tabla, contenedor, length) {
                     $('[data-toggle="tooltip"]').tooltip();

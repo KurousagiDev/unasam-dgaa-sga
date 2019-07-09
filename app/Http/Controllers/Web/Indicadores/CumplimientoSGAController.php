@@ -57,18 +57,18 @@ class CumplimientoSGAController extends Controller
      */
     public function show($semestre, Request $request)
     {
-        $cantidad = $this->asignarVariable('cantidad',50,$request);
+        $cantidad = $this->asignarVariable('cantidad', 50, $request);
         $trabajadores = Trabajador::conCarga($semestre)
-            ->select('Trabajador.DepartamentoAcademico','Trabajador.Trabajador',
+            ->select('Trabajador.DepartamentoAcademico', 'Trabajador.Trabajador',
                 'Trabajador.Trabajador as codigo', 'Trabajador.NombreCompleto')
             ->where('DepartamentoAcademico', $request->get('departamento'))
             ->distinct()->get()->take($cantidad);
         $fecha_fin = $this->asignarVariable('fecha_fin', Carbon::now(), $request);
         $trabajadores->map(function ($trabajador) use ($semestre, $fecha_fin) {
-            $trabajador->NombreCompleto =utf8_encode($trabajador->NombreCompleto);
-            $trabajador->departamento = $trabajador->departamento?$trabajador->departamento->nombre:'--No encontrado--';
-            $trabajador->legajo = $trabajador->docente($semestre)->select('id')->where('created_at','<=',$fecha_fin)->first();
-            $trabajador->actividad_semestral = $trabajador->actividad_semestral($semestre)->withTrashed()->select('id')->where('created_at','<=',$fecha_fin)->first();
+            $trabajador->NombreCompleto = utf8_encode($trabajador->NombreCompleto);
+            $trabajador->departamento = $trabajador->departamento ? $trabajador->departamento->nombre : '--No encontrado--';
+            $trabajador->legajo = $trabajador->docente($semestre)->select('id')->where('created_at', '<=', $fecha_fin)->first();
+            $trabajador->actividad_semestral = $trabajador->actividad_semestral($semestre)->withTrashed()->select('id')->where('created_at', '<=', $fecha_fin)->first();
             $trabajador->cursos = $trabajador->cursoprogramado($semestre)
                 ->select('CursoProgramado.CursoProgramado', 'CursoProgramado.Escuela', 'CursoProgramado.Curricula', 'CursoProgramado.Curso', 'CursoProgramado.Seccion', 'CursoProgramado.Semestre')
                 ->get();
@@ -80,10 +80,11 @@ class CumplimientoSGAController extends Controller
                     'seccion' => $curso->Seccion,
                     'semestre' => $semestre
                 ])->select('slug', 'id')->first();
-                $silabo_competencias = $curso->silaboCompetencia;
+                $silabo_competencias = $curso->silaboCompetencia()->first() ? true : false;
                 $curso->silabo = !!$silabo || !!$silabo_competencias;
-                $curso->formula = Formula::where('curso_programado_id', $curso->CursoProgramado)->where('variable_id', '0')->where('created_at','<=',$fecha_fin)->first() ? true : false;
-                $curso->notas = Formula::where('curso_programado_id', $curso->CursoProgramado)->where('variable_id', '0')->where('modificado', 1)->where('created_at','<=',$fecha_fin)->first() ? true : false;
+                $curso->tiene_competencias = !!$silabo_competencias;
+                $curso->formula = Formula::where('curso_programado_id', $curso->CursoProgramado)->where('variable_id', '0')->where('created_at', '<=', $fecha_fin)->first() ? true : false;
+                $curso->notas = Formula::where('curso_programado_id', $curso->CursoProgramado)->where('variable_id', '0')->where('modificado', 1)->first() ? true : false;
                 return $curso;
             });
             $trabajador->silabo = collect([
@@ -96,7 +97,10 @@ class CumplimientoSGAController extends Controller
                 })->count(),
                 'silabos' => $trabajador->cursos->filter(function ($curso) {
                     return $curso->silabo == true;
-                })->count()
+                })->count(),
+                'competencias' => $trabajador->cursos->filter(function ($curso) {
+                    return $curso->tiene_competencias == true;
+                })->count(),
             ]);
             return $trabajador;
         });
