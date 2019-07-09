@@ -79,7 +79,7 @@ class CumplimientoSGAController extends Controller
                     'curso' => trim($curso->Curso),
                     'seccion' => $curso->Seccion,
                     'semestre' => $semestre
-                ])->select('slug', 'id')->where('created_at','<=',$fecha_fin)->first();
+                ])->select('slug', 'id')->first();
                 $silabo_competencias = $curso->silaboCompetencia;
                 $curso->silabo = !!$silabo || !!$silabo_competencias;
                 $curso->formula = Formula::where('curso_programado_id', $curso->CursoProgramado)->where('variable_id', '0')->where('created_at','<=',$fecha_fin)->first();
