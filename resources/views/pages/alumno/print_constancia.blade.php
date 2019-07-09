@@ -20,92 +20,92 @@
         </div>
         <br>
         <br>
-        <h1 class="panel-title text-center text-bold" style="font-size: 26px">CONSTANCIA DE RENDIMIENTO ACADÉMICO</h1>
+        <h1 class="panel-title text-center text-bold" style="font-size: 36px">CONSTANCIA DE RENDIMIENTO ACADÉMICO</h1>
     </div>
     <div class="row">
         <div class="panel panel-bordered-primary panel-primary text-right" id="app">
 
             <div class="panel-body">
                 <div class="col-xs-12">
-                    <h4 class="text-bold text-center">
+                    <h2 class="text-bold text-center">
                         El/La director(a) de la {{$titulo}} , <br>
                         deja constancia de la condición académica del estudiante según el siguiente detalle:
-                    </h4>
+                    </h2>
                 </div>
 
             </div>
             <div class="panel-body">
                 <div class="col-xs-4">
-                    <h4 class="text-bold text">Apellidos y Nombres:</h4>
+                    <h3 class="text-bold text">Apellidos y Nombres:</h3>
                 </div>
                 <div class="col-xs-8">
-                    <h4 class="text-center">{{$nombre}}</h4>
+                    <h3 class="text-center">{{$nombre}}</h3>
                 </div>
             </div>
             <div class="panel-body">
                 <div class="col-xs-4">
-                    <h4 class="text-bold text">DNI:</h4>
+                    <h3 class="text-bold text">DNI:</h3>
                 </div>
                 <div class="col-xs-8">
-                    <h4 class="text-center">{{$dni}}</h4>
+                    <h3 class="text-center">{{$dni}}</h3>
                 </div>
             </div>
             <div class="panel-body">
                 <div class="col-xs-4">
-                    <h4 class="text-bold text">Codigo de Estudiante:</h4>
+                    <h3 class="text-bold text">Codigo de Estudiante:</h3>
                 </div>
                 <div class="col-xs-8">
-                    <h4 class="text-center">{{$codigo}}</h4>
+                    <h3 class="text-center">{{$codigo}}</h3>
                 </div>
             </div>
             <div class="panel-body">
                 <div class="col-xs-4">
-                    <h4 class="text-bold text">Escuela Profesional:</h4>
+                    <h3 class="text-bold text">Escuela Profesional:</h3>
                 </div>
                 <div class="col-xs-8">
-                    <h4 class="text-center">{{utf8_encode($resultados->Escuela)}}</h4>
+                    <h3 class="text-center">{{utf8_encode($resultados->Escuela)}}</h3>
                 </div>
             </div>
             <div class="panel-body">
                 <div class="col-xs-4">
-                    <h4 class="text-bold text">Sede:</h4>
+                    <h3 class="text-bold text">Sede:</h3>
                 </div>
                 <div class="col-xs-8">
-                    <h4 class="text-center">{{$resultados->sede}}</h4>
+                    <h3 class="text-center">{{$resultados->sede}}</h3>
                 </div>
             </div>
             <div class="panel-body">
                 <div class="col-xs-4">
-                    <h4 class="text-bold text">Ciclo académico matriculado <br> en el semestre 2019-I:</h4>
+                    <h3 class="text-bold text">Ciclo académico matriculado <br> en el semestre 2019-I:</h3>
                 </div>
                 <div class="col-xs-8">
-                    <h4 class="text-center">{{$resultados->ciclo_actual}}° ciclo  </h4>
+                    <h3 class="text-center">{{$resultados->ciclo_actual}}° ciclo  </h3>
                 </div>
             </div>
             <div class="panel-body">
                 <div class="col-xs-4">
-                    <h4 class="text-bold text">Total de ciclos académicos <br> de la carrera:</h4>
+                    <h3 class="text-bold text">Total de ciclos académicos <br> de la carrera:</h3>
                 </div>
                 <div class="col-xs-8">
-                    <h4 class="text-center">{{$resultados->total_ciclos}}</h4>
+                    <h3 class="text-center">{{$resultados->total_ciclos}}</h3>
                 </div>
             </div>
             <div class="panel-body">
                 <div class="col-xs-4">
-                    <h4 class="text-bold text">Orden de mérito de rendimiento <br> académico acumulado al 2018-II:</h4>
+                    <h3 class="text-bold text">Orden de mérito de rendimiento <br> académico acumulado al 2018-II:</h3>
                 </div>
                 <div class="col-xs-8">
-                    <h4 class="text-center">{{$resultados->orden_merito}}</h4>
+                    <h3 class="text-center">{{$resultados->orden_merito}}</h3>
                 </div>
             </div>
             <div class="panel-body">
                 <div class="col-xs-12">
                     <div class="panel-body">
                         <div class="col-xs-12">
-                            <h4 class="text-bold text-center">
+                            <h2 class="text-bold text-center">
                                 La mencionada constancia es válida para el “Concurso Beca de Permanencia de
                                 Estudios  <br> Nacional Convocatoria 2019”; RDE N° 131-2019-MINEDU/VMGI-PRONABEC
-                            </h4>
+                            </h2>
                         </div>
                     </div>
                 </div>
@@ -122,10 +122,10 @@
                     <p class="text-bold">
                     <div class="panel-body">
                         <div class="col-md-12">
-                            <h4 class="text-bold text-center">
+                            <h3 class="text-bold text-center">
                                 ------------------------------------------------------<br>
                                 Firma y sello
-                            </h4>
+                            </h3>
                         </div>
 
                     </div>
