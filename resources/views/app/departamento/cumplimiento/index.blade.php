@@ -58,6 +58,9 @@
                         <div class="col-md-8">
                             <h4>Cursos</h4>
                         </div>
+                        <div class="col-md-4 text-right">
+                            <button class="btn btn-default" @click="iniciarTabla">Opciones de exportación</button>
+                        </div>
                     </div>
                     <div class="row">
                         <input type="hidden" id="api_url"
@@ -301,6 +304,9 @@
                         respuesta = respuesta + nuevo_texto;
                     }
                     return respuesta;
+                },
+                iniciarTabla: function () {
+                    $("#docentes_table").DataTable();
                 }
             }
         });
