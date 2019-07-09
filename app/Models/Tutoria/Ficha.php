@@ -10,7 +10,7 @@ class Ficha extends Model
     protected $table = 'tutoria.fichas';
 
     protected $fillable = [
-        'tutor_id', 'semestre', 'persona_contacto', 'telefono_contacto', 'hermanos', 'lugar_nacimiento', 'observaciones'
+        'tutorado_id', 'persona_contacto', 'telefono_contacto', 'hermanos', 'lugar_nacimiento', 'observaciones'
     ];
 
     public function familiares()
@@ -49,8 +49,8 @@ class Ficha extends Model
         return $this->belongsToMany(RiesgoAprendizaje::class, 'tutoria.ficha_riesgo_aprendizaje', 'ficha_id', 'riesgo_aprendizaje_id');
     }
 
-    public function alumno()
+    public function tutorado()
     {
-        return $this->belongsTo(\App\Alumno::class);
+        return $this->belongsTo(Tutorado::class);
     }
 }

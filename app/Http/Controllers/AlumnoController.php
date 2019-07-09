@@ -328,7 +328,7 @@ class AlumnoController extends Controller
         $num_semana = Clases::select('clases.numero_semana')->join('asistencia.sesiones', 'clases.sesion_id', '=', 'sesiones.id')
             ->where('Semestre', $semestre)->groupBy('clases.numero_semana')->orderBy('clases.numero_semana')->get();
 
-        $inasistencias = collect(DB::connection('sqlsrv')->select('exec asistencia.ck_inasistencia_por_estudiante_por_clase ?,?', [$alumno->id, $semestre]));
+        $inasistencias = collect(DB::connection('sqlsrv')->select('exec asistencia.ck_inasistencia_por_estudiante_por_clase ?,?', [$alumno->getId(), $semestre]));
 
         $cursos->map(function ($curso) use ($inasistencias, $num_semana) {
             $curso->sesiones = DB::connection('sqlsrv')->select('exec asistencia.ck_num_sesiones ?', [$curso->Rendimiento]);

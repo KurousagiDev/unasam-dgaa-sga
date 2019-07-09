@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests\Alumno;
 
+use App\Alumno;
 use App\Http\Requests\Request;
 
 class AlumnoRequest extends Request

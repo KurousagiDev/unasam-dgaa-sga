@@ -5,22 +5,19 @@
     <title>SGA UNASAM</title>
     <meta name="description" content="">
     <meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1, maximum-scale=1">
-
     <link rel="icon" type="images/png" href="{{asset('images/icons/icon.png')}}">
 </head>
 <body>
-
-
 <div class="app signin v2 usersession">
     <div class="session-wrapper">
         <div class="session-carousel slide" data-ride="carousel" data-interval="3000">
             <div class="carousel-inner" role="listbox">
-                <a class="item active" href="/images/bg/bg_afiche_pronabec.jpg"
-                   style="background-image:url(/images/bg/bg_afiche_pronabec.jpg);
+                <div class="item active"
+                     style="background-image:url(/images/bg/bg_reposicion_sistema.png);
                 background-size:contain;background-repeat: no-repeat;background-position: 50% 50%;">
-                </a>
-                <a class="item" href="/images/bg/bg_post_redes_becario.jpg"
-                   style="background-image:url(/images/bg/bg_post_redes_becario.jpg);
+                </div>
+                <a href="/res/fotos_con_errores_carne_2019.pdf" class="item"
+                   style="background-image:url(/images/bg/bg_foto_2019.jpg);
                 background-size:contain;background-repeat: no-repeat;background-position: 50% 50%;">
                 </a>
             </div>

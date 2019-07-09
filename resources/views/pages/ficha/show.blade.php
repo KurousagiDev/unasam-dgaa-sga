@@ -91,7 +91,7 @@
                 </div>
                 <div class="col-xs-4">
                     <p>
-                        <span class="text-bold">Código: </span> {{$alumno->id}}
+                        <span class="text-bold">Código: </span> {{$alumno->getId()}}
                     </p>
                 </div>
             </div>

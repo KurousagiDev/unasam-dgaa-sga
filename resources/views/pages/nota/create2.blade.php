@@ -35,7 +35,7 @@
                         <tr>
                             <td>
                                 {{$alumno->NombreCompleto}}
-                                <input type="hidden" value="{{$alumno->id}}" name="notas[{{$key}}][alumno]">
+                                <input type="hidden" value="{{$alumno->getId()}}" name="notas[{{$key}}][alumno]">
                             </td>
                             @foreach($variables as $key2=>$variable)
                                 <td>

@@ -108,4 +108,10 @@ class HomeController extends Controller
         }
         return view('pages.inicio');
     }
+
+
+    public function tutoria ()
+    {
+        return view('tutoria.home');
+    }
 }

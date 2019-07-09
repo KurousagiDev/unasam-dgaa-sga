@@ -123,7 +123,7 @@
                                                     {{method_field('DELETE')}}
                                                     <div class="btn-group">
                                                         @if(guard()!='alumno')
-                                                            <a href="/certificados/alumno/{{$alumno->id}}/solicitudes/{{$solicitud->id}}/edit"
+                                                            <a href="/certificados/alumno/{{$alumno->getId()}}/solicitudes/{{$solicitud->id}}/edit"
                                                                data-toggle="tooltip"
                                                                data-original-title="Modificar detalles"
                                                                class="add-tooltip btn btn-sm btn-icon btn-default btn-hover-mint pli-pen"></a>

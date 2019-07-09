@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta id="token" name="token" value="{{csrf_token()}}">
+
+    <title>@yield('title','Impresión')</title>
+    {{--<link href="{{public_path() . '/css/main.css'}}" rel="stylesheet">--}}
+    <link rel="stylesheet" href="{{public_path()}}/css/tutoria/bootstrap.min.css">
+
+    <style>
+        thead {display: table-header-group}
+        tfoot {display: table-row-group}
+        td, th, tr {
+            page-break-inside: avoid !important;
+        }
+        body {
+            margin: 0;
+            font-family: 'Lato', sans-serif;
+        }
+    </style>
+    @yield('css')
+
+</head>
+<body>
+@yield('content')
+@yield('js')
+</body>
+</html>

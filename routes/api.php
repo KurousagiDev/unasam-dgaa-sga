@@ -116,3 +116,35 @@ Route::group(['middleware' => ['administrador']], function () {
     Route::resource('trabajador.horario_disponible', 'Api\Trabajador\HorariosDisponiblesController');
 
 });
+
+
+/**
+ * Tutoria
+ */
+Route::group(['prefix' => 'tutoria', 'middleware' => ['web', 'auth:admin,docente,alumno']], function () {
+    Route::resource('departamento.tutores', 'Api\Tutoria\Departamento\TutoresController');
+
+    Route::resource('escuela.tutorados', 'Api\Tutoria\Escuela\TutoradosController');
+    Route::resource('escuela.monitoreo', 'Api\Tutoria\Escuela\MonitoreoController');
+    Route::get('escuela/{escuela}/reportes/consolidado_alumno_curso', 'Api\Tutoria\Escuela\ReportesController@consolidadoAlumnoCurso')->name('api.tutoria.escuela.reportes.consolidado_alumno_curso');
+
+
+    Route::resource('alumno.ficha', 'Api\Tutoria\Alumno\FichaController');
+    Route::resource('tutorado.satisfaccion', 'Api\Tutoria\Tutorado\SatisfaccionController');
+
+    Route::resource('trabajador.tutorados', 'Api\Tutoria\Trabajador\TutoradosController');
+    Route::resource('trabajador.seguimientos', 'Api\Tutoria\Trabajador\SeguimientoController');
+
+
+    Route::get('bienestar/derivaciones', 'Api\Tutoria\Bienestar\DerivacionesController@index')->name('api.tutoria.bienestar.derivaciones.index');
+
+
+    /**
+     * Reportes
+     */
+    Route::get('escuela/{escuela}/reportes/consolidados', 'Api\Tutoria\Escuela\ReportesController@consolidados')->name('api.tutoria.escuela.reportes.consolidados');
+    Route::get('escuela/{escuela}/reportes/alumnos', 'Api\Tutoria\Escuela\ReportesController@alumnos')->name('api.tutoria.escuela.reportes.alumnos');
+    Route::get('escuela/{escuela}/reportes/documentos', 'Api\Tutoria\Escuela\ReportesController@documentos')->name('api.tutoria.escuela.reportes.documentos');
+    Route::get('escuela/selectores', 'Api\Tutoria\Escuela\SelectoresController@selectores')->name('api.tutoria.escuela.selectores');
+});
+

@@ -8,18 +8,18 @@ use App\Semestre;
 trait AsignaVariables
 {
 
-    private function asignarVariable($nombre, $valor_por_defecto = 1, $request)
+    public function asignarVariable($nombre, $valor_por_defecto = 1, $request)
     {
         return $request->has($nombre) ? $request->get($nombre) : $valor_por_defecto;
     }
 
 
-    private function inicializarSemestre($request)
+    public function inicializarSemestre($request)
     {
         return $this->asignarVariable('semestre', config('settings.semestre'), $request);
     }
 
-    private function inicializarSelectorEscuelas($semestre_inicial = '2016-1')
+    public function inicializarSelectorEscuelas($semestre_inicial = '2016-1')
     {
         $escuelas = user()->escuelas()->orderBy('nombre', 'Asc')->get();
         $semestres = Semestre::where('Semestre', '>=', $semestre_inicial)->orderBy('Semestre', 'Desc')->get();
@@ -27,25 +27,62 @@ trait AsignaVariables
         return [$escuelas, $semestres];
     }
 
-    private function listarSemestres($semestre_inicial = '2016-1')
+    public function inicializarSelectorDepartamentos($semestre_inicial = '2016-1')
+    {
+        $departamentos = user()->departamentos()->orderBy('nombre')->get();
+        $semestres = $this->listarSemestres($semestre_inicial);
+
+        return [$departamentos, $semestres];
+    }
+
+    public function listarSemestres($semestre_inicial = '2016-1')
     {
         $semestres = Semestre::where('Semestre', '>=', $semestre_inicial)->orderBy('Semestre', 'Desc')->get();
 
         return $semestres;
     }
 
-    private function inicializarSede($request)
+    public function inicializarSede($request)
     {
         return $this->asignarVariable('sede', '01', $request);
     }
 
-    private function recolectarParametros($request)
+    public function recolectarParametros($request)
     {
         return [$this->inicializarSemestre($request), $this->inicializarSede($request)];
     }
 
-    private function convierteConsultaAObjeto($collection)
+    public function convierteConsultaAObjeto($collection)
     {
+        $items = collect([]);
+        foreach ($collection as $key => $campo) {
+            $array = [];
+            foreach ($campo as $key => $value) {
+                if ($this->endsWith($key, '_boolean')) {
+                    $valor = $value == 1;
+                    array_set($array, substr($key, 0, (strlen($key) - 8)), $valor);
+                    continue;
+                }
+                if ($this->endsWith($key, '_int')) {
+                    array_set($array, substr($key, 0, (strlen($key) - 4)), (int)$value);
+                    continue;
+                }
+                if ($key == 'id') {
+                    array_set($array, $key, (int)$value);
+                    continue;
+                }
+                $valor = utf8_encode($value);
+                array_set($array, $key, $valor);
+            }
+            $items->push($array);
+        }
+        return collect(json_decode(json_encode($items)));
+    }
+
+    public function convierteModeloAObjeto($collection)
+    {
+        $collection = (array)collect(array_dot($collection));
+
         $items = collect([]);
         foreach ($collection as $key => $campo) {
             $array = [];
@@ -64,10 +101,12 @@ trait AsignaVariables
             }
             $items->push($array);
         }
+        $items = $items->first();
+
         return collect(json_decode(json_encode($items)));
     }
 
-    private function convierteConsultaAObjetoSinUTF($collection)
+    public function convierteConsultaAObjetoSinUTF($collection)
     {
 
         $items = collect([]);
@@ -88,7 +127,7 @@ trait AsignaVariables
         return collect(json_decode(json_encode($items)));
     }
 
-    private function codificaUtf($collection)
+    public function codificaUtf($collection)
     {
         $items = collect([]);
         foreach ($collection as $key => $campo) {
@@ -107,7 +146,7 @@ trait AsignaVariables
         return collect(json_decode(json_encode($items)));
     }
 
-    private function endsWith($haystack, $needle)
+    public function endsWith($haystack, $needle)
     {
         $length = strlen($needle);
         if ($length == 0) {

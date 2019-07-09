@@ -6,6 +6,7 @@ use App\Models\Asistencia\Sesiones;
 use App\Models\Evaluacion\Progreso;
 use App\Models\Sga\Departamento\NotificacionIncumplimiento;
 use App\Models\Trabajador\HorarioProhibido;
+use App\Models\Tutoria\Tutor;
 use Carbon\Carbon;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 
@@ -213,6 +214,11 @@ class Trabajador extends Authenticatable
     public function categoria()
     {
         return $this->belongsTo(Categoria::class, 'Categoria', 'Categoria');
+    }
+
+    public function designaciones_tutor()
+    {
+        return $this->hasMany(Tutor::class, 'trabajador_id', 'id');
     }
 
     /**

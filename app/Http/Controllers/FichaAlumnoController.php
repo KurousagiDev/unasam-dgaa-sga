@@ -86,19 +86,19 @@ class FichaAlumnoController extends Controller
 
         $semestreAnterior = DB::connection('sqlsrv')->select("SELECT DISTINCT TOP 1 Semestre
 FROM Rendimiento WHERE Semestre < ?  AND Semestre NOT LIKE ? AND Alumno = ? AND Curricula = ? AND Escuela = ? ORDER BY Semestre DESC",
-            [config('settings')->semestre, '%-0', $alumno->id, $alumno->Curricula, $alumno->Escuela]);
+            [config('settings')->semestre, '%-0', $alumno->getId(), $alumno->Curricula, $alumno->Escuela]);
 
         $semestreAnterior = isset($semestreAnterior[0]->Semestre) ? $semestreAnterior[0]->Semestre : config('settings')->semestre;
 
         $creditosMatriculados = DB::connection('sqlsrv')->select("SELECT SUM(C.Numerocreditos) AS 'suma'
 FROM Rendimiento R INNER JOIN Curso C ON R.Curso = C.Curso AND R.Escuela = C.Escuela AND R.Curricula = C.Curricula
 WHERE R.Semestre = ? AND R.Alumno = ?
-AND R.Escuela = ? AND R.Curricula = ? AND R.Promedio >= ?", [config('settings')->semestre, $alumno->id, $alumno->Escuela, $alumno->Curricula, 0]);
+AND R.Escuela = ? AND R.Curricula = ? AND R.Promedio >= ?", [config('settings')->semestre, $alumno->getId(), $alumno->Escuela, $alumno->Curricula, 0]);
 
         $creditosAprobadosAnterior = DB::connection('sqlsrv')->select("SELECT SUM(C.Numerocreditos) AS 'suma'
 FROM Rendimiento R INNER JOIN Curso C ON R.Curso = C.Curso AND R.Escuela = C.Escuela AND R.Curricula = C.Curricula
 WHERE R.Semestre = ? AND R.Alumno = ?
-AND R.Escuela = ? AND R.Curricula = ? AND R.Promedio >= ?", [$semestreAnterior, $alumno->id, $alumno->Escuela, $alumno->Curricula, 11]);
+AND R.Escuela = ? AND R.Curricula = ? AND R.Promedio >= ?", [$semestreAnterior, $alumno->getId(), $alumno->Escuela, $alumno->Curricula, 11]);
 
         $matriculados1 = isset($creditosMatriculados[0]->suma) ? $creditosMatriculados[0]->suma : 0;
         $aprobados1 = isset($creditosAprobadosAnterior[0]->suma) ? $creditosAprobadosAnterior[0]->suma : 0;

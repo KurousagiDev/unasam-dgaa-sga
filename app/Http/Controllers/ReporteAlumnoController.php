@@ -137,22 +137,22 @@ class ReporteAlumnoController extends Controller
             $curso->promedio = ($peso != 0) ? ($suma / $peso) : 'No calculable';
 
             $curso->variables = $variables;
-            $curso->sustitutorio = Aplazado::where('alumno', $alumno->id)->where('curso_programado_id', $curso->CursoProgramado)->first();
+            $curso->sustitutorio = Aplazado::where('alumno', $alumno->getId())->where('curso_programado_id', $curso->CursoProgramado)->first();
             return $curso;
         });
 
         $formulas = Formula::whereIn('curso_programado_id', $cursos_programados)->where('tipo', '1')->get();
-        $notas = Nota::whereIn('formula_id', $formulas->pluck('id'))->where('alumno', $alumno->id)->get();
+        $notas = Nota::whereIn('formula_id', $formulas->pluck('id'))->where('alumno', $alumno->getId())->get();
 
         $formulas->map(function ($formula) use ($notas, $alumno) {
-            $nota_bd = $notas->whereLoose('alumno', $alumno->id)->whereLoose('formula_id', $formula->id)->first();
+            $nota_bd = $notas->whereLoose('alumno', $alumno->getId())->whereLoose('formula_id', $formula->id)->first();
             $formula->valor = $nota_bd ? $nota_bd->valor : 21;
             $formula->nota = $formula->valor * $formula->peso;
         });
 
         return PDF::loadView('pages.alumno.notas.show2', compact('notas', 'semestre', 'alumno', 'cursos', 'formulas'))
             ->setPaper('a4')
-            ->stream('Boleta de notas - ' . $alumno->id);
+            ->stream('Boleta de notas - ' . $alumno->getId());
     }
 
     public function  boletaNotas(Alumno $alumno, Semestre $semestre, MatriculaRequest $request)
@@ -162,7 +162,7 @@ class ReporteAlumnoController extends Controller
         }
 
         $detalle = $this->boletaDeNotasDetalle('01', $alumno->Escuela, $semestre->Semestre, $alumno->getId());
-        return PDF::loadView('pages.alumno.boleta_notas.show', compact('detalle', 'alumno', 'semestre'))->stream('Boleta de notas - ' . $alumno->id . ' - ' . $semestre->Semestre . '.pdf');
+        return PDF::loadView('pages.alumno.boleta_notas.show', compact('detalle', 'alumno', 'semestre'))->stream('Boleta de notas - ' . $alumno->getId() . ' - ' . $semestre->Semestre . '.pdf');
     }
 
     public function consolidado_notas(Alumno $alumno, Semestre $semestre, MatriculaRequest $request)
@@ -261,11 +261,11 @@ class ReporteAlumnoController extends Controller
     {
         $notas = [];
         $nota = [];
-        $nota['alumno'] = $alumno->id;
+        $nota['alumno'] = $alumno->getId();
         $nota['nombre_alumno'] = $alumno->NombreCompleto;
         $nota['variables'] = [];
         if ($curso) {
-            $aplazado = Aplazado::where('alumno', $alumno->id)->where('curso_programado_id', $curso->CursoProgramado)->first();
+            $aplazado = Aplazado::where('alumno', $alumno->getId())->where('curso_programado_id', $curso->CursoProgramado)->first();
             $nota['sustitutorio'] = $aplazado ? $aplazado->sustitutorio : '--';
             $nota['nota_id'] = $aplazado ? $aplazado->nota_id : '0';
             $nota['variable_sustituida'] = $aplazado ? $aplazado->variable : '--';

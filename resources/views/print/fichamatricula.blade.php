@@ -1,6 +1,6 @@
 @extends('print.layout')
 
-@section('title',$alumno->id)
+@section('title',$alumno->getId())
 
 @section('content')
     <div class="container">

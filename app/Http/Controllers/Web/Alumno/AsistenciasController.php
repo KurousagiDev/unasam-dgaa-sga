@@ -58,13 +58,13 @@ class AsistenciasController extends Controller
             ->select('Rendimiento.Alumno', 'CursoProgramado.CursoProgramado', 'CursoProgramado.TrabajadorTeoria', 'Rendimiento.Escuela', 'Rendimiento.Curricula', 'Rendimiento.Curso', 'Rendimiento.Encuesta')
             ->distinct()->get();
         $cursos = CursoProgramado::joinRendimientos()
-            ->where('Rendimiento.Alumno', $alumno->id)->where('Rendimiento.Semestre', $semestre->Semestre)
+            ->where('Rendimiento.Alumno', $alumno->getId())->where('Rendimiento.Semestre', $semestre->Semestre)
             ->where('Rendimiento.Escuela', $alumno->Escuela)
             ->where('Rendimiento.TipoAprobado', 'M')->get();
 
         foreach ($cursos as $curso){
             $cronogramas =  $curso->cronogramas()->with(['clases.asistencias' => function ($query) use ($alumno) {
-                return $query->where('alumno', $alumno->id);
+                return $query->where('alumno', $alumno->getId());
             }])->get();
             $curso->clases = collect();
 
