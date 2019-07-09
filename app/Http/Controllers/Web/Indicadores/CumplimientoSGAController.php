@@ -93,7 +93,7 @@ class CumplimientoSGAController extends Controller
                     return $curso->formula == true;
                 })->count(),
                 'notas' => $trabajador->cursos->filter(function ($curso) {
-                    return $curso->nota == true;
+                    return $curso->notas == true;
                 })->count(),
                 'silabos' => $trabajador->cursos->filter(function ($curso) {
                     return $curso->silabo == true;
