@@ -50,7 +50,7 @@
         <div class="row">
             <div class="col-xs-12 text-center" style="padding-top-top: 10px;">
                 <h4 style="font-weight: 300 !important;font-size:50px;">
-                    <b>TÍTULO PROFESIONAL: {{utf8_encode($escuela->nombre_titulo_varon)}}</b>
+                    <b>TÍTULO PROFESIONAL: {{$escuela->nombre_titulo_varon}}</b>
                 </h4>
             </div>
         </div>
@@ -944,8 +944,9 @@
                                 <tr>
                                     <td rowspan="{{count($generica->unidadescompetenciasgenericas)}}">
                                         <b>CG{{$num+1}}. </b>{{utf8_encode($generica->descripcion)}}</td>
-                                    @if(!$unigenerica->escuela_id)
-                                        <td><b>{{$unigenerica->codigo}}.</b> {{utf8_encode($unigenerica->descripcion)}}</td>
+                                    @if($plan->escuela_id==(int)($unigenerica->escuela_id))
+                                        <td><b>{{$unigenerica->codigo}}
+                                                .</b> {{utf8_encode($unigenerica->descripcion)}}</td>
                                         <td>@foreach($unigenerica->curso->whereLoose('Escuela',$escuela->escuela_id)->whereLoose('Curricula',$curricula->Curricula) as $numc=>$curso)
                                                 {{$curso->Nombre}}
                                             @endforeach
@@ -961,8 +962,9 @@
                                 </tr>
                             @else
                                 <tr>
-                                    @if(!$unigenerica->escuela_id)
-                                        <td><b>{{$unigenerica->codigo}}.</b> {{utf8_encode($unigenerica->descripcion)}}</td>
+                                    @if($plan->escuela_id==(int)($unigenerica->escuela_id))
+                                        <td><b>{{$unigenerica->codigo}}
+                                                .</b> {{utf8_encode($unigenerica->descripcion)}}</td>
                                         <td>@foreach($unigenerica->curso->whereLoose('Escuela',$escuela->escuela_id)->whereLoose('Curricula',$curricula->Curricula) as $numc=>$curso)
                                                 {{$curso->Nombre}}
                                             @endforeach</td>
@@ -1016,7 +1018,8 @@
                                 @if($key==0)
                                     <tr>
                                         <td rowspan="{{count($especifica->unidadescompetenciasespecificas)}}">{{utf8_encode($especifica->descripcion)}}</td>
-                                        <td>{{utf8_encode($uniespecifica->descripcion)}}</td>
+                                        <td><b>{{$uniespecifica->codigo}}
+                                                .</b> {{utf8_encode($uniespecifica->descripcion)}}</td>
                                         <td>@foreach($uniespecifica->curso->whereLoose('Escuela',$escuela->escuela_id)->whereLoose('Curricula',$curricula->Curricula) as $numc=>$curso)
                                                 {{$curso->Nombre}}
                                             @endforeach
@@ -1031,7 +1034,8 @@
                                     </tr>
                                 @else
                                     <tr>
-                                        <td>{{utf8_encode($uniespecifica->descripcion)}}</td>
+                                        <td><b>{{$uniespecifica->codigo}}
+                                                .</b> {{utf8_encode($uniespecifica->descripcion)}}</td>
                                         <td>@foreach($uniespecifica->curso->whereLoose('Escuela',$escuela->escuela_id)->whereLoose('Curricula',$curricula->Curricula) as $numc=>$curso)
                                                 {{$curso->Nombre}}
                                             @endforeach
@@ -1403,7 +1407,7 @@
                 <br>
                 <div class="row mar-lft">
                     <p><b>7.4. Tabla de equivalencias</b></p>
-                    <div class="row" style="page-break-after: always"><br>
+                    <div class="row"><br>
                         <table class="table table-bordered table-condensed" style="font-size: 20px; width: 100%">
                             @if($cursos->count()>0)
                                 <thead>
@@ -1430,7 +1434,7 @@
                                         <td class="text-right">{{$curso->numerocreditos}}</td>
                                         <td class="centerText"> ></td>
                                         <td style="white-space: nowrap">{{$curso->curriculaequivalente.' '.$curso->cursitoequivalente}}</td>
-                                        <td>{{utf8_encode($curso->nombrecurso)}}</td>
+                                        <td>{{$curso->nombrecurso}}</td>
                                         <td class="text-center">{{$curso->numerocreditosequivalentes}}</td>
                                     </tr>
                                 @endforeach
@@ -1453,7 +1457,8 @@
                 </div>
                 <div class="row mar-lft" style="page-break-after: always !important">
                     <div class="col-xs-12 text-center" style="page-break-inside: avoid">
-                        <img  src="{{ public_path() .'/res/mallas/' .$escuela->id. '.png'}}" alt="" style="height: 1900px">
+                        <img src="{{ public_path() .'/res/mallas/' .$escuela->id. '.png'}}" alt=""
+                             style="height: 1900px">
                     </div>
                 </div>
                 {{--FIN MALLA CURRICULAR--}}
@@ -1574,7 +1579,10 @@
                                     </div>
                                     <div class="row mar-lft">
                                         <div class="col-xs-12">
-                                            <p>{{$curso->unidadescompetencias?utf8_encode($curso->unidadescompetencias->descripcion):''}} </p>
+                                            <p>
+                                                <b>{{$curso->unidadescompetencias?$curso->unidadescompetencias->codigo:''}}
+                                                    .</b> {{$curso->unidadescompetencias?utf8_encode($curso->unidadescompetencias->descripcion):''}}
+                                            </p>
                                         </div>
                                     </div>
                                 </div>
@@ -1599,7 +1607,7 @@
                                         <p><b>V. PROBLEMAS QUE RESUELVEN</b></p>
                                     </div>
                                 </div>
-                                <div class="row mar-lft">
+                                <div class="row page mar-lft">
                                     <div class="col-xs-12">
                                         @foreach($curso->problemas as $problema)
                                             <p><b>-</b> {{utf8_encode($problema->descripcion)}} <br></p>
@@ -2498,7 +2506,7 @@
                         <div class="row mar-lft">
                             <div class="row mar-lft">
                                 <div class="col-xs-12">
-                                    <p>{{$plan->requisitos_egreso}}</p><br>
+                                    <p>{!! nl2br($plan->requisitos_egreso) !!}</p><br>
                                 </div>
                             </div>
                         </div>
@@ -2512,7 +2520,7 @@
                         <div class="row mar-lft">
                             <div class="row mar-lft">
                                 <div class="col-xs-12">
-                                    <p>{{$plan->requisitos_bachiller}}</p><br>
+                                    <p>{!! nl2br($plan->requisitos_bachiller) !!}</p><br>
                                 </div>
                             </div>
                         </div>
@@ -2526,7 +2534,7 @@
                         <div class="row mar-lft">
                             <div class="row mar-lft">
                                 <div class="col-xs-12">
-                                    <p>{{$plan->requisitos_titulo}}</p><br>
+                                    <p>{!! nl2br($plan->requisitos_titulo) !!}</p><br>
                                 </div>
                             </div>
                         </div>
@@ -2794,7 +2802,7 @@
                     <tr class="bg-gray">
                         @foreach($plan->areasdesempenio as $area)
                             <th colspan="{{count($area->competenciasespecificas)}}">
-                                {{ $area->descripcion }}
+                                {{ utf8_encode($area->descripcion) }}
                             </th>
                         @endforeach
                     </tr>
@@ -3414,6 +3422,12 @@
             tex2jax: {inlineMath: [["$","$"],["\\(","\\)"]]}
         });
 
+
+
+
+
+
+
     </script>
     <script src="{{public_path()}}/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
 @endsection
@@ -3431,9 +3445,9 @@
             font-size: 35px !important;
         }
 
-        .row, thead {
-            page-break-inside: avoid !important;
-        }
+        /* .row, thead {
+             page-break-inside: avoid !important;
+         }*/
 
         .rotate {
 
