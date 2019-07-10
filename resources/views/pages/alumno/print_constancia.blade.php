@@ -21,6 +21,8 @@
         <br>
         <br>
         <h1 class="panel-title text-center text-bold" style="font-size: 36px">CONSTANCIA DE RENDIMIENTO ACADÉMICO</h1>
+        <br>
+        <br>
     </div>
     <div class="row">
         <div class="panel panel-bordered-primary panel-primary text-right" id="app">
@@ -29,7 +31,7 @@
                 <div class="col-xs-12">
                     <h2 class="text-bold text-center">
                         El/La director(a) de la {{$titulo}} , <br>
-                        deja constancia de la condición académica del estudiante según, el siguiente detalle:
+                        deja constancia de la condición académica del estudiante, según el siguiente detalle:
                     </h2>
                 </div>
 
