@@ -509,7 +509,7 @@ class PlanEstudiosController extends Controller
                 if (isset($ambiente['id'])) {
                     $tipoambiente = $plan->tipo_ambiente()->where('id', $ambiente['id'])->firstOrFail();
                     $tipoambiente->update([
-                        'descripcion' => $ambiente['descripcion']
+                        'descripcion' => utf8_decode($ambiente['descripcion'])
                     ]);
                     if (count($ambiente['infraestructura']) > 0) {
                         foreach ($ambiente['infraestructura'] as $infra) {
@@ -560,7 +560,7 @@ class PlanEstudiosController extends Controller
                     }
                 } else {
                     $tipoambiente = $plan->tipo_ambiente()->create([
-                        'descripcion' => $ambiente['descripcion']
+                        'descripcion' => utf8_decode($ambiente['descripcion'])
                     ]);
                     if (count($ambiente['infraestructura']) > 0) {
                         foreach (($ambiente['infraestructura']) as $infra) {
@@ -807,10 +807,10 @@ class PlanEstudiosController extends Controller
             $area->nombre = utf8_encode($area->nombre);
             return $area;
         });
-        $plan->tipo_ambiente->map(function ($ambiente) {
+       /* $plan->tipo_ambiente->map(function ($ambiente) {
             $ambiente->descripcion = utf8_encode($ambiente->descripcion);
             return $ambiente;
-        });
+        });*/
         $plan->objetivos->map(function ($objetivo) {
             $objetivo->descripcion = utf8_encode($objetivo->descripcion);
             return $objetivo;
