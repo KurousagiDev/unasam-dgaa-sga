@@ -29,7 +29,7 @@
                 <div class="col-xs-12">
                     <h2 class="text-bold text-center">
                         El/La director(a) de la {{$titulo}} , <br>
-                        deja constancia de la condición académica del estudiante según el siguiente detalle:
+                        deja constancia de la condición académica del estudiante según, el siguiente detalle:
                     </h2>
                 </div>
 
