@@ -49,7 +49,7 @@ class HomeController extends Controller
               }
             */
             if (Lectura::where('usuario_id', user()->getId())->where('anuncio_id', 8)->get()->isEmpty()) {
-                return redirect(route('encuesta.index'));
+          //      return redirect(route('encuesta.index'));
             }
             /*
             $respuestas = Respuesta::where('alumno_id', user()->getId())->where('semestre', '2019-1')->count();
