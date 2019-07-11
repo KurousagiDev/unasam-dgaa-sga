@@ -48,7 +48,7 @@ class CheckIfEncuestaLlena
               }
             */
             if (Lectura::where('usuario_id', user()->getId())->where('anuncio_id', 8)->get()->isEmpty()) {
-                return redirect(route('encuesta.index'));
+             //   return redirect(route('encuesta.index'));
             }
         }
         return $next($request);
