@@ -1,6 +1,6 @@
 @extends('print.layout')
 @section('content')
-    <div class="container identificador"><br><br><br>
+    <div class="container identificador"><br><br>
         <div class="row">
             <div class="col-xs-12 text-center" style="padding-top-top: 10px;">
                 <h2 style="font-weight: 300 !important;font-size:65px">
@@ -346,25 +346,23 @@
                                             <div class="col-xs-12">
                                                 <p><b>- {{utf8_encode($diagnostico->titulo)}}</b></p><br>
                                                 <table class="table table-responsive table-bordered table-condensed"
-                                                       style="border-radius: 50px; !important; width: 100%; font-size: 32px"
+                                                       style="border-radius: 50px; !important; width: 100%; font-size: 32px;"
                                                        align="center">
-                                                    <thead>
                                                     <tr>
-                                                        <th width="50%"><b>FORTALEZAS</b></th>
-                                                        <th><b>DEBILIDADES</b></th>
+                                                        <td width="50%"><b>FORTALEZAS</b></td>
+                                                        <td><b>DEBILIDADES</b></td>
                                                     </tr>
-                                                    </thead>
                                                     <tr>
-                                                        <td>{!! utf8_encode(nl2br($diagnostico->fortalezas)) !!}</td>
-                                                        <td>{!! utf8_encode(nl2br($diagnostico->debilidades)) !!}</td>
+                                                        <td><p>{!! utf8_encode(nl2br($diagnostico->fortalezas)) !!}</p></td>
+                                                        <td><p>{!! utf8_encode(nl2br($diagnostico->debilidades)) !!}</p></td>
                                                     </tr>
                                                     <tr>
                                                         <td><b>OPORTUNIDADES</b></td>
                                                         <td><b>AMENAZAS</b></td>
                                                     </tr>
                                                     <tr>
-                                                        <td>{!! utf8_encode(nl2br($diagnostico->oportunidades)) !!}</td>
-                                                        <td>{!! utf8_encode(nl2br($diagnostico->amenazas)) !!}</td>
+                                                        <td><p>{!! utf8_encode(nl2br($diagnostico->oportunidades)) !!}</p></td>
+                                                        <td><p>{!! utf8_encode(nl2br($diagnostico->amenazas)) !!}</p></td>
                                                     </tr>
                                                     <tbody>
                                                     </tbody>
@@ -2824,6 +2822,7 @@
                             @endforeach
                         @endforeach
                     </tr>
+
                     </thead>
                     <tbody>
                     @foreach($ciclo as $c)
