@@ -3,14 +3,14 @@
     <div class="container identificador"><br><br><br>
         <div class="row">
             <div class="col-xs-12 text-center" style="padding-top-top: 10px;">
-                <h2 style="font-weight: 300 !important;font-size:70px">
+                <h2 style="font-weight: 300 !important;font-size:65px">
                     <b>UNIVERSIDAD NACIONAL</b>
                 </h2>
             </div>
         </div>
         <div class="row">
             <div class="col-xs-12 text-center" style="padding-top-top: 10px">
-                <h2 style="font-weight: 300 !important;font-size:70px">
+                <h2 style="font-weight: 300 !important;font-size:65px">
                     <b>"SANTIAGO ANTÚNEZ DE MAYOLO"</b>
                 </h2>
             </div>
@@ -19,13 +19,13 @@
         <div class="row">
             <div class="col-xs-12 text-center" style="padding-top-top: 10px">
                 <img src="{{ public_path() .'/images/ESCUDO_OFICIAL_UNASAM.png'}}"
-                     width="440px" height="525px" alt="Unasam">
+                     width="420px" height="505px" alt="Unasam">
             </div>
         </div>
         <br><br><br>
         <div class="row">
             <div class="col-xs-12 text-center" style="padding-top-top: 10px">
-                <h3 style="font-weight: 300 !important; font-size:50px">
+                <h3 style="font-weight: 300 !important; font-size:45px">
                     <b>FACULTAD DE {{$escuela->facultad->nombre}}</b>
                 </h3>
             </div>
@@ -33,7 +33,7 @@
         <br><br><br>
         <div class="row">
             <div class="col-xs-12 text-center" style="padding-top-top: 10px">
-                <h3 style="font-weight: 300 !important; font-size:50px">
+                <h3 style="font-weight: 300 !important; font-size:45px">
                     <b>CARRERA PROFESIONAL DE {{$escuela->nombre}}</b>
                 </h3>
             </div>
@@ -41,7 +41,7 @@
         <br><br><br><br>
         <div class="row">
             <div class="col-xs-12 text-center" style="padding-top-top: 10px">
-                <h4 style="font-weight: 300 !important; font-size:45px">
+                <h4 style="font-weight: 300 !important; font-size:40px">
                     <b>GRADO ACADÉMICO: {{$escuela->nombre_grado}}</b>
                 </h4>
             </div>
@@ -49,7 +49,7 @@
         <br><br>
         <div class="row">
             <div class="col-xs-12 text-center" style="padding-top-top: 10px;">
-                <h4 style="font-weight: 300 !important;font-size:45px;">
+                <h4 style="font-weight: 300 !important;font-size:40px;">
                     <b>TÍTULO PROFESIONAL: {{$escuela->nombre_titulo_varon}}</b>
                 </h4>
             </div>
@@ -57,7 +57,7 @@
         <br><br><br><br>
         <div class="row">
             <div class="col-xs-12 text-center" style="padding-top-top: 10px">
-                <h2 style="font-weight: 300 !important; font-size:55px">
+                <h2 style="font-weight: 300 !important; font-size:50px">
                     <b>ACTUALIZACIÓN DE PLAN DE ESTUDIOS</b>
                     <br><br><br><b>2019</b>
                 </h2>
@@ -66,7 +66,7 @@
         <br><br><br>
         <div class="row page">
             <div class="col-xs-12 text-center" style="padding-top-top: 10px">
-                <h5 style="font-weight: 300 !important;font-size:45px">
+                <h5 style="font-weight: 300 !important;font-size:40px">
                     <b>Huaraz - Perú</b>
                 </h5>
             </div>
@@ -74,7 +74,7 @@
         <br><br>
         <div class="row">
             <div class="col-xs-12 text-center" style="padding-top-top: 10px">
-                <h3 style="font-weight: 300 !important; font-size:50px;">
+                <h3 style="font-weight: 300 !important; font-size:45px;">
                     <b>DATOS GENERALES</b>
                 </h3>
             </div>
@@ -323,7 +323,7 @@
                         <p><b>1.5. Justificación de la Actualización del Plan de Estudios </b></p>
                         <div class="row mar-lft">
                             <div class="col-xs-12">
-                                <p>{{$plan->justificacion}}</p>
+                                <p>{!! nl2br($plan->justificacion) !!}</p>
                             </div>
                         </div>
                     </div>
@@ -346,7 +346,7 @@
                                             <div class="col-xs-12">
                                                 <p><b>- {{utf8_encode($diagnostico->titulo)}}</b></p><br>
                                                 <table class="table table-responsive table-bordered table-condensed"
-                                                       style="border-radius: 50px; !important; width: 100%; font-size: 35px"
+                                                       style="border-radius: 50px; !important; width: 100%; font-size: 32px"
                                                        align="center">
                                                     <thead>
                                                     <tr>
@@ -825,7 +825,7 @@
                                 <p><b>3.3. Fundamentación de la carrera profesional</b></p>
                                 <div class="row mar-lft">
                                     <div class="col-xs-12" style="padding-top-top: 10px">
-                                        <p>{{$plan->fundamentacion_carrera}}</p>
+                                        <p>{!! nl2br($plan->fundamentacion_carrera) !!}</p>
                                     </div>
                                 </div>
                             </div>
@@ -926,7 +926,7 @@
                 </div>
             </div>
         </div>
-        <div class="row mar-lft">
+        <div class="row mar-lft page">
             <div class="col-xs-12">
                 <table class="table table-bordered table-condensed"
                        style="width: 100%; font-size: 30px !important;">
@@ -996,7 +996,7 @@
                 </div>
             </div>
         </div>
-        <div class="row mar-lft">
+        <div class="row mar-lft page">
             <div class="col-xs-12"><br>
                 @foreach($plan->areasdesempenio as $area)
                     <br>
@@ -1196,7 +1196,7 @@
                         <p><b>7.2. Organización del Plan de Estudios por áreas formativas</b></p><br>
                         <div class="row">
                             <table class="table table-bordered table-condensed"
-                                   style="font-size: 21px; width: 100%">
+                                   style="font-size: 20px; width: 100%; height: 2200px">
                                 <thead>
                                 <tr class="bg-gray">
                                     <th width="10%" rowspan="2"
@@ -1453,15 +1453,15 @@
                 </div>
                 <br>
                 {{-- MALLA CURRICULAR --}}
-                <div class="row">
+                <div class="row page">
                     <div class="col-xs-12">
-                        <p><b>7.5. Malla curricular</b></p>
-                    </div>
-                </div>
-                <div class="row mar-lft" style="page-break-after: always !important">
-                    <div class="col-xs-12 text-center" style="page-break-inside: avoid">
-                        <img src="{{ public_path() .'/res/mallas/' .$escuela->id. '.png'}}" alt=""
-                             style="height: 1900px">
+                        <p><b>7.5. Malla curricular</b></p><br>
+                        <div class="row">
+                            <div class="col-xs-12 text-center">
+                                <img src="{{ public_path() .'/res/mallas/' .$escuela->id. '.png'}}" alt=""
+                                     style="height: 2000px">
+                            </div>
+                        </div>
                     </div>
                 </div>
                 {{--FIN MALLA CURRICULAR--}}
@@ -1567,7 +1567,7 @@
                                 <br>
                                 <div class="row mar-lft">
                                     <div class="col-xs-12">
-                                        <p><b>3.1. Competencia genérica o específica</b></p>
+                                        <p><b>3.1. Competencia {{$curso->unidadescompetencias?($curso->unidadescompetencias->competencia_type=='App\Models\Sga\CompetenciaGenerica'?'Genérica':'Específica'):''}}</b></p>
                                     </div>
                                     <div class="row mar-lft">
                                         <div class="col-xs-12">
@@ -2008,11 +2008,11 @@
                                         investigación formativa</b></p><br>
                             </div>
                             <div class="row mar-lft">
-                                <div class="row mar-lft">
-                                    <div class="row mar-lft">
-                                        <div class="row mar-lft">
-                                            <div class="row mar-lft">
-                                                <div class="row mar-lft">
+                                <div class="mar-lft">
+                                    <div class="mar-lft">
+                                        <div class="mar-lft">
+                                            <div class="mar-lft">
+                                                <div class="mar-lft">
                                                     <p>{!! nl2br($plan->vinculo_ense_apren)!!}</p>
                                                 </div>
                                             </div>
@@ -2029,11 +2029,11 @@
                         <p><b>10.3. Prácticas pre profesionales</b></p><br>
                     </div>
                     <div class="row mar-lft">
-                        <div class="row mar-lft">
-                            <div class="row mar-lft">
-                                <div class="row mar-lft">
-                                    <div class="row mar-lft">
-                                        <div class="row mar-lft">
+                        <div class="mar-lft">
+                            <div class="mar-lft">
+                                <div class="mar-lft">
+                                    <div class="mar-lft">
+                                        <div class="mar-lft">
                                             <p>{!! nl2br($plan->practicas_pre)!!}</p>
                                         </div>
                                     </div>
@@ -2049,11 +2049,11 @@
                         </p><br>
                     </div>
                     <div class="row mar-lft">
-                        <div class="row mar-lft">
-                            <div class="row mar-lft">
-                                <div class="row mar-lft">
-                                    <div class="row mar-lft">
-                                        <div class="row mar-lft">
+                        <div class="mar-lft">
+                            <div class="mar-lft">
+                                <div class="mar-lft">
+                                    <div class="mar-lft">
+                                        <div class="mar-lft">
                                             <p>{!! nl2br($plan->vinculo_formativo)!!}</p>
                                         </div>
                                     </div>
@@ -2068,11 +2068,11 @@
                         <p><b>10.5. Sistema de evaluación</b></p><br>
                     </div>
                     <div class="row mar-lft">
-                        <div class="row mar-lft">
-                            <div class="row mar-lft">
-                                <div class="row mar-lft">
-                                    <div class="row mar-lft">
-                                        <div class="row mar-lft">
+                        <div class="mar-lft">
+                            <div class="mar-lft">
+                                <div class="mar-lft">
+                                    <div class="mar-lft">
+                                        <div class="mar-lft">
                                             <p>La implementación del sistema de valuación por
                                                 competencias implica adoptar las bases teóricas y
                                                 metodológicas de la evaluación auténtica, basada en los
@@ -2495,7 +2495,7 @@
                         <div class="row mar-lft">
                             <div class="row mar-lft">
                                 <div class="col-xs-12">
-                                    <p>{{$plan->eval_fin_carrera}}</p><br>
+                                    <p>{!! nl2br($plan->eval_fin_carrera) !!}</p><br>
                                 </div>
                             </div>
                         </div>
@@ -2792,7 +2792,7 @@
         <div class="row mar-lft">
             <div class="col-xs-12">
                 <table class="table table-responsive table-bordered table-condensed"
-                       style="font-size: 25px; width:100% !important;">
+                       style="font-size: 22px; width:100% !important;">
                     <thead>
                     <tr class="bg-gray">
                         <th rowspan="3">Ciclo</th>
@@ -3424,6 +3424,8 @@
         MathJax.Hub.Config({
             tex2jax: {inlineMath: [["$","$"],["\\(","\\)"]]}
         });
+
+
 
 
 
