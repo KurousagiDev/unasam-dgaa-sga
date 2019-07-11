@@ -2824,7 +2824,6 @@
                             @endforeach
                         @endforeach
                     </tr>
-
                     </thead>
                     <tbody>
                     @foreach($ciclo as $c)
