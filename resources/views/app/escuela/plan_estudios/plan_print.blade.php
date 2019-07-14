@@ -1200,10 +1200,10 @@
                     </div>
                 </div>
                 <br>
-                <div class="row">
+                <div class="col-xs-12">
                     <table class="table table-bordered table-condensed" align="left"
-                           style="font-size: 20px; width: 100%; height: 2200px" cellspacing="0">
-                        <thead>
+                           style="font-size: 20px; width: 100%;">
+                        <thead class="margen">
                         <tr class="bg-gray">
                             <th width="10%" rowspan="2"
                                 style="vertical-align: middle!important;">
@@ -3430,17 +3430,6 @@
             tex2jax: {inlineMath: [["$","$"],["\\(","\\)"]]}
         });
 
-
-
-
-
-
-
-
-
-
-
-
     </script>
     <script src="{{public_path()}}/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
 @endsection
@@ -3458,12 +3447,7 @@
             font-size: 35px !important;
         }
 
-        /* .row, thead {
-             page-break-inside: avoid !important;
-         }*/
-
         .rotate {
-
             /* Safari */
             -webkit-transform: rotate(-90deg);
 
@@ -3478,7 +3462,6 @@
 
             /* Internet Explorer */
             filter: progid:DXImageTransform.Microsoft.BasicImage(rotation=3);
-
         }
 
         .page {
@@ -3489,6 +3472,10 @@
         .identificador {
             width: 82%;
             margin-right: auto;
+        }
+        .margen{
+         margin-left: 1px;
+            margin-right: 1px;
         }
 
     </style>
