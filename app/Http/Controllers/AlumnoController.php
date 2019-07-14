@@ -360,6 +360,7 @@ class AlumnoController extends Controller
         if ($resultados->orden_merito == 'Quinto superior' || $resultados->orden_merito == 'Tercio Superior'
             || $resultados->orden_merito == 'Primer puesto' || $resultados->orden_merito == 'Segundo puesto'
         ) {
+
             $titulo =$resultados->descrip_escuela.' Profesional de ' . utf8_encode($resultados->Escuela);
         }
 

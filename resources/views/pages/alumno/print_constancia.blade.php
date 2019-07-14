@@ -62,7 +62,7 @@
             </div>
             <div class="panel-body">
                 <div class="col-xs-4">
-                    <h3 class="text-bold text">Escuela Profesional:</h3>
+                    <h3 class="text-bold text">{{$resultados->descrip_escuela}} Profesional:</h3>
                 </div>
                 <div class="col-xs-8">
                     <h3 class="text-center">{{utf8_encode($resultados->Escuela)}}</h3>
