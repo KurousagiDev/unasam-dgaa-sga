@@ -1202,7 +1202,7 @@
             </div>
         </div>
         <br>
-        <div class="col-xs-12">
+        <div class="row">
             <table class="table table-bordered table-condensed" align="left"
                    style="font-size: 20px; width: 100%;">
                 <thead>
@@ -1329,8 +1329,9 @@
         </div>
         <br>
         <div class="row mar-lft">
-            <div class="row mar-lft">
+            <div class="col-xs-12">
                 <div class="row mar-lft">
+                    <div class="col-xs-12">
                     <p><b>7.3. Resumen de créditos por área formativa</b></p><br>
                     <div class="row">
                         <table class="table table-bordered table-condensed"
@@ -1414,6 +1415,7 @@
                             </tbody>
                         </table>
                     </div>
+                </div>
                 </div>
                 <br>
                 <div class="row mar-lft">
