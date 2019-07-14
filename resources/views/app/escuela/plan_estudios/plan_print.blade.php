@@ -953,7 +953,7 @@
                                         <td>
                                             @foreach($unigenerica->curso->whereLoose('Escuela',$escuela->escuela_id)->whereLoose('Curricula',$curricula->Curricula) as $curso)
                                                 @foreach($curso->capacidades as $cap=>$capacidad)
-                                                    <b>{{$cap+1}}. </b>{{utf8_encode($capacidad->nombre)}} <br>
+                                                    <p><b>{{$cap+1}}. </b>{{utf8_encode($capacidad->nombre)}}</p> <br>
                                                 @endforeach
                                             @endforeach
                                         </td>
@@ -970,7 +970,7 @@
                                         <td>
                                             @foreach($unigenerica->curso->whereLoose('Escuela',$escuela->escuela_id)->whereLoose('Curricula',$curricula->Curricula) as $curso)
                                                 @foreach($curso->capacidades as $cap=>$capacidad)
-                                                    <b>{{$cap+1}}. </b>{{utf8_encode($capacidad->nombre)}} <br>
+                                                    <p><b>{{$cap+1}}. </b>{{utf8_encode($capacidad->nombre)}} <br></p>
                                                 @endforeach
                                             @endforeach
                                         </td>
@@ -1026,7 +1026,7 @@
                                         <td>
                                             @foreach($uniespecifica->curso->whereLoose('Escuela',$escuela->escuela_id)->whereLoose('Curricula',$curricula->Curricula) as $curso)
                                                 @foreach($curso->capacidades as $cap=>$capacidad)
-                                                    <b>{{$cap+1}}. </b>{{utf8_encode($capacidad->nombre)}} <br>
+                                                   <p><b>{{$cap+1}}. </b>{{utf8_encode($capacidad->nombre)}} <br></p>
                                                 @endforeach
                                             @endforeach
                                         </td>
@@ -1042,7 +1042,7 @@
                                         <td>
                                             @foreach($uniespecifica->curso->whereLoose('Escuela',$escuela->escuela_id)->whereLoose('Curricula',$curricula->Curricula) as $curso)
                                                 @foreach($curso->capacidades as $cap=>$capacidad)
-                                                    <b>{{$cap+1}}. </b>{{utf8_encode($capacidad->nombre)}} <br>
+                                                   <p><b>{{$cap+1}}. </b>{{utf8_encode($capacidad->nombre)}} <br></p>
                                                 @endforeach
                                             @endforeach
                                         </td>
@@ -1193,7 +1193,7 @@
                     <div class="col-xs-12">
                         <p><b>7.2. Organización del Plan de Estudios por áreas formativas</b></p><br>
                         <div class="row">
-                            <table class="table table-bordered table-condensed"
+                            <table class="table table-bordered table-condensed" align="left"
                                    style="font-size: 20px; width: 100%; height: 2200px">
                                 <thead>
                                 <tr class="bg-gray">
@@ -1207,49 +1207,49 @@
                                     </th>
                                     <th width="2%" rowspan="2"
                                         style="vertical-align: middle!important;">
-                                        <div class="rotate" style="position: relative;">Créditos</div>
+                                        <div class="rotate" style="position: relative; width: 50px !important;">Créditos</div>
                                     </th>
                                     <th rowspan="2"
                                         style="height: 150px; vertical-align: middle!important;">
                                         <div class="rotate" style="position: relative;">Tipo</div>
                                     </th>
                                     <th width="20%" colspan="4">Horas</th>
-                                    <th width="20%" colspan="3">Áreas de formación</th>
+                                    <th width="15%" colspan="3">Áreas de formación</th>
                                     <th width="20%" colspan="4">Componente</th>
-                                    <th width="20%" rowspan="2"
+                                    <th width="15%" rowspan="2"
                                         style="vertical-align: middle!important;">
                                         <div class="rotate" style="position: relative;">Requisito</div>
                                     </th>
                                 </tr>
                                 <tr class="bg-gray">
-                                    <th width="2%" style="vertical-align: middle!important;">
+                                    <th style="vertical-align: middle!important;">
                                         <div class="rotate" style="vertical-align: middle; !important;">
                                             Teoría
                                         </div>
                                     </th>
-                                    <th style="height: 150px; vertical-align: middle!important;">
+                                    <th style="vertical-align: middle!important;">
                                         <div class="rotate" style="vertical-align: middle; !important;">
                                             Práctica
                                         </div>
                                     </th>
-                                    <th style="height: 150px; vertical-align: middle!important;">
+                                    <th style="vertical-align: middle!important;">
                                         <div class="rotate" style="vertical-align: middle; !important;">
                                             Virtual
                                         </div>
                                     </th>
                                     <th style="vertical-align: middle!important;">
-                                        <div class="rotate">
+                                        <div class="rotate"  style="width: 55px !important;">
                                             Total Horas
                                         </div>
                                     </th>
                                     <th style="vertical-align: middle!important;">
-                                        <div class="rotate">General</div>
+                                        <div class="rotate" style="width: 50px !important;">General</div>
                                     </th>
                                     <th style="vertical-align: middle!important;">
                                         <div class="rotate">Específico</div>
                                     </th>
                                     <th style="vertical-align: middle!important;">
-                                        <div class="rotate">Especialidad</div>
+                                        <div class="rotate" style="width: 93px !important;">Especialidad</div>
                                     </th>
                                     <th style="vertical-align: middle !important;">
                                         <div class="rotate">Investigación</div>
@@ -1257,11 +1257,11 @@
                                     <th style="vertical-align: middle !important;">
                                         <div class="rotate">Ciudadanía</div>
                                     </th>
-                                    <th style="vertical-align: middle !important;">
-                                        <div class="rotate">Responsabilidad social</div>
+                                    <th style="height: 150px; vertical-align: middle !important;">
+                                        <div class="rotate" style="width: 139px !important;">Responsabilidad social</div>
                                     </th>
                                     <th style="vertical-align: middle !important;">
-                                        <div class="rotate">Experiencia pre profesional</div>
+                                        <div class="rotate"  style="width: 115px !important;">Experiencia preprofesional</div>
                                     </th>
                                 </tr>
                                 </thead>
@@ -1869,7 +1869,7 @@
                             <div class="row mar-lft">
                                 <div class="col-xs-12">
                                     <table class="table table-responsive table-bordered table-condensed"
-                                           style="font-size: 25px; width: 85% !important;">
+                                           style="font-size: 35px; width: 85% !important;">
                                         <thead>
                                         <tr>
                                             <th>Unidad didáctica</th>
@@ -2024,7 +2024,7 @@
                 <br>
                 <div class="row mar-lft">
                     <div class="col-xs-12">
-                        <p><b>10.3. Prácticas pre profesionales</b></p><br>
+                        <p><b>10.3. Prácticas preprofesionales</b></p><br>
                     </div>
                     <div class="row mar-lft">
                         <div class="mar-lft">
