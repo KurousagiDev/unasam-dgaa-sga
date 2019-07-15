@@ -1,6 +1,6 @@
 @extends('print.layout')
 @section('content')
-    <div class="container identificador"><br><br>
+    <div class="container identificador"><br>
         <div class="row">
             <div class="col-xs-12 text-center" style="padding-top-top: 10px;">
                 <h2 style="font-weight: 300 !important;font-size:65px">
@@ -30,7 +30,7 @@
                 </h3>
             </div>
         </div>
-        <br><br><br>
+        <br><br>
         <div class="row">
             <div class="col-xs-12 text-center" style="padding-top-top: 10px">
                 <h3 style="font-weight: 300 !important; font-size:45px">
@@ -54,7 +54,7 @@
                 </h4>
             </div>
         </div>
-        <br><br><br><br>
+        <br><br><br>
         <div class="row">
             <div class="col-xs-12 text-center" style="padding-top-top: 10px">
                 <h2 style="font-weight: 300 !important; font-size:50px">
@@ -1317,7 +1317,7 @@
                             <td>{{$curso->experienciapre?'X':''}}</td>
                             <td>
                                 @foreach($curso->prerequisitos as $requi)
-                                    - {{$requi->CursoPre}}<br>
+                                    {{$requi->CursoPre}}<br>
                                 @endforeach
                             </td>
 
