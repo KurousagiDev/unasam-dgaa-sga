@@ -3,14 +3,14 @@
     <div class="container identificador"><br>
         <div class="row">
             <div class="col-xs-12 text-center" style="padding-top-top: 10px;">
-                <h2 style="font-weight: 300 !important;font-size:65px">
+                <h2 style="font-weight: 300 !important;font-size:60px">
                     <b>UNIVERSIDAD NACIONAL</b>
                 </h2>
             </div>
         </div>
         <div class="row">
             <div class="col-xs-12 text-center" style="padding-top-top: 10px">
-                <h2 style="font-weight: 300 !important;font-size:65px">
+                <h2 style="font-weight: 300 !important;font-size:60px">
                     <b>"SANTIAGO ANTÚNEZ DE MAYOLO"</b>
                 </h2>
             </div>
@@ -19,10 +19,10 @@
         <div class="row">
             <div class="col-xs-12 text-center" style="padding-top-top: 10px">
                 <img src="{{ public_path() .'/images/ESCUDO_OFICIAL_UNASAM.png'}}"
-                     width="420px" height="505px" alt="Unasam">
+                     width="410px" height="495px" alt="Unasam">
             </div>
         </div>
-        <br><br><br>
+        <br><br>
         <div class="row">
             <div class="col-xs-12 text-center" style="padding-top-top: 10px">
                 <h3 style="font-weight: 300 !important; font-size:45px">
