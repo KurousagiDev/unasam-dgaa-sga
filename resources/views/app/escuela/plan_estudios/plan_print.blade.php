@@ -1212,15 +1212,15 @@
                         <div class="rotate">Código</div>
                     </th>
                     <th width="10%" rowspan="2"
-                        style="vertical-align: middle!important;">
+                        style="vertical-align: middle!important;" class="reducir">
                         Asignatura
                     </th>
                     <th width="2%" rowspan="2"
-                        style="vertical-align: middle!important;">
+                        style="vertical-align: middle!important;" class="reducir">
                         <div class="rotate" style="position: relative; width: 50px !important;">Créditos</div>
                     </th>
                     <th rowspan="2"
-                        style="height: 150px; vertical-align: middle!important;">
+                        style="height: 150px; vertical-align: middle!important;" class="reducir">
                         <div class="rotate" style="position: relative;">Tipo</div>
                     </th>
                     <th width="20%" colspan="4">Horas</th>
@@ -1232,45 +1232,45 @@
                     </th>
                 </tr>
                 <tr class="bg-gray">
-                    <th style="vertical-align: middle!important;">
+                    <th style="vertical-align: middle!important;" class="reducir">
                         <div class="rotate" style="vertical-align: middle; !important;">
                             Teoría
                         </div>
                     </th>
-                    <th style="vertical-align: middle!important;">
+                    <th style="vertical-align: middle!important;"  class="reducir">
                         <div class="rotate" style="vertical-align: middle; !important;">
                             Práctica
                         </div>
                     </th>
-                    <th style="vertical-align: middle!important;">
+                    <th style="vertical-align: middle!important;" class="reducir">
                         <div class="rotate" style="vertical-align: middle; !important;">
                             Virtual
                         </div>
                     </th>
-                    <th style="vertical-align: middle!important;">
+                    <th style="vertical-align: middle!important;" class="reducir">
                         <div class="rotate" style="width: 55px !important;">
                             Total Horas
                         </div>
                     </th>
-                    <th style="vertical-align: middle!important;">
+                    <th style="vertical-align: middle!important;" class="reducir">
                         <div class="rotate" style="width: 50px !important;">General</div>
                     </th>
-                    <th style="vertical-align: middle!important;">
+                    <th style="vertical-align: middle!important;" class="reducir">
                         <div class="rotate">Específico</div>
                     </th>
-                    <th style="vertical-align: middle!important;">
+                    <th style="vertical-align: middle!important;" class="reducir">
                         <div class="rotate" style="width: 93px !important;">Especialidad</div>
                     </th>
-                    <th style="vertical-align: middle !important;">
+                    <th style="vertical-align: middle !important;" class="reducir">
                         <div class="rotate">Investigación</div>
                     </th>
-                    <th style="vertical-align: middle !important;">
+                    <th style="vertical-align: middle !important;" class="reducir">
                         <div class="rotate">Ciudadanía</div>
                     </th>
-                    <th style="height: 150px; vertical-align: middle !important;">
+                    <th style="height: 150px; vertical-align: middle !important;" class="reducir">
                         <div class="rotate">Responsabilidad social</div>
                     </th>
-                    <th style="vertical-align: middle !important;">
+                    <th style="vertical-align: middle !important;" class="reducir">
                         <div class="rotate" style="width: 115px !important;">Experiencia preprofesional</div>
                     </th>
                 </tr>
@@ -3479,6 +3479,10 @@
         .identificador {
             width: 82%;
             margin-right: auto;
+        }
+        .reducir{
+            padding-right: 0px !important;
+            padding-left: 0px !important;;
         }
 
     </style>
