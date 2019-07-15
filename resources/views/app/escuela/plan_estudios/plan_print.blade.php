@@ -15,7 +15,7 @@
                 </h2>
             </div>
         </div>
-        <br><br><br>
+        <br><br>
         <div class="row">
             <div class="col-xs-12 text-center" style="padding-top-top: 10px">
                 <img src="{{ public_path() .'/images/ESCUDO_OFICIAL_UNASAM.png'}}"
@@ -38,7 +38,7 @@
                 </h3>
             </div>
         </div>
-        <br><br><br>
+        <br><br>
         <div class="row">
             <div class="col-xs-12 text-center" style="padding-top-top: 10px">
                 <h4 style="font-weight: 300 !important; font-size:40px">
@@ -54,7 +54,7 @@
                 </h4>
             </div>
         </div>
-        <br><br><br>
+        <br><br>
         <div class="row">
             <div class="col-xs-12 text-center" style="padding-top-top: 10px">
                 <h2 style="font-weight: 300 !important; font-size:50px">
@@ -1208,7 +1208,7 @@
                 <thead>
                 <tr class="bg-gray">
                     <th width="10%" rowspan="2"
-                        style="vertical-align: middle!important;">
+                        style="vertical-align: middle!important;" class="reducir">
                         <div class="rotate">Código</div>
                     </th>
                     <th width="10%" rowspan="2"
@@ -1223,11 +1223,11 @@
                         style="height: 150px; vertical-align: middle!important;" class="reducir">
                         <div class="rotate" style="position: relative;">Tipo</div>
                     </th>
-                    <th width="20%" colspan="4">Horas</th>
-                    <th width="15%" colspan="3">Áreas de formación</th>
-                    <th width="20%" colspan="4">Componente</th>
+                    <th width="20%" colspan="4" class="reducir">Horas</th>
+                    <th width="15%" colspan="3" class="reducir">Áreas de formación</th>
+                    <th width="20%" colspan="4" class="reducir">Componente</th>
                     <th width="15%" rowspan="2"
-                        style="vertical-align: middle!important;">
+                        style="vertical-align: middle!important;" class="reducir">
                         <div class="rotate" style="position: relative;">Requisito</div>
                     </th>
                 </tr>
@@ -1265,7 +1265,7 @@
                         <div class="rotate">Investigación</div>
                     </th>
                     <th style="vertical-align: middle !important;" class="reducir">
-                        <div class="rotate">Ciudadanía</div>
+                        <div class="rotate" style="width: 93px !important;">Ciudadanía</div>
                     </th>
                     <th style="height: 150px; vertical-align: middle !important;" class="reducir">
                         <div class="rotate">Responsabilidad social</div>
