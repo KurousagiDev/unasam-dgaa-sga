@@ -1781,7 +1781,7 @@
                     <p><b>12.2.{{$key+1}}. {{utf8_encode($ambiente->descripcion)}}</b></p><br>
                 </div>
             </div>
-            <div class="row mar-lft break-after">
+            <div class="row mar-lft no-break">
                 <div class="col-xs-12">
                     <table class="table table-bordered table-condensed"
                            style="font-size: 35px;">
