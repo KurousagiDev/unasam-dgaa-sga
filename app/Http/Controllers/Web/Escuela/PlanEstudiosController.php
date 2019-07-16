@@ -1397,7 +1397,10 @@ class PlanEstudiosController extends Controller
         });
 
         //return view('app.escuela.plan_estudios.plan_print', compact('plan', 'escuela', 'curricula', 'ciclo', 'numespec', 'espec','cursos'));
-
+if(user()->administrador() && user()->id == 49){
+    return PDF::loadView('app.escuela.plan_estudios.plan_print_admin', compact('plan', 'escuela', 'curricula', 'ciclo', 'numespec', 'espec', 'cursos'))
+        ->stream('Plan de estudios.pdf');
+}
         return PDF::loadView('app.escuela.plan_estudios.plan_print', compact('plan', 'escuela', 'curricula', 'ciclo', 'numespec', 'espec', 'cursos'))
             ->stream('Plan de estudios.pdf');
     }
