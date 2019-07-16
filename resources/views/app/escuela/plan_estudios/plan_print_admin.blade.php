@@ -1776,7 +1776,7 @@
             </div>
         </div>
         @foreach($plan->tipo_ambiente as $key=>$ambiente)
-            <div class="row mar-lft no-break break-before">
+            <div class="row mar-lft no-break break-after">
                 <div class="col-xs-12">
                     <p><b>12.2.{{$key+1}}. {{utf8_encode($ambiente->descripcion)}}</b></p><br>
                 </div>
@@ -1785,15 +1785,15 @@
                            style="font-size: 35px;">
                         <tbody>
                         <tr class="bg-gray">
-                            <th class="text-center"><b>Cantidad</b></th>
-                            <th class="text-center"><b>Capacidad</b></th>
+                            <th class="text-center" style="font-size: 14px"><b>Cantidad</b></th>
+                            <th class="text-center" style="font-size: 14px"><b>Capacidad</b></th>
                             <th class="text-center"><b>Mobiliario</b></th>
                             <th class="text-center"><b>Equipamiento</b></th>
                         </tr>
                         @foreach($ambiente->infraestructura as $infra)
                             <tr>
-                                <td>{{$infra->cantidad}}</td>
-                                <td>{{$infra->capacidad}}</td>
+                                <td class="text-center">{{$infra->cantidad}}</td>
+                                <td class="text-center">{{$infra->capacidad}}</td>
                                 <td>
                                     <ul>
                                     @foreach($infra->mobiliario as $mobi)
