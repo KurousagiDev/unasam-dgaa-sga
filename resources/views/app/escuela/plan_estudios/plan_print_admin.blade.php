@@ -433,311 +433,308 @@
         <br>
         <div class="row mar-lft">
             <div class="col-xs-12">
-                <div class="row mar-lft">
-                    <div class="col-xs-12">
-                        <p><b>7.3. Resumen de créditos por área formativa</b></p><br>
-                        <div class="row">
-                            <table class="table table-bordered table-condensed"
-                                   style="font-size: 35px; width: 100%">
-                                <thead>
-                                <tr>
-                                    <th style="height: 100px; width: 50px; vertical-align: middle!important;"
-                                        rowspan="6">
-                                        <div class="rotate">Asignaturas por Ciclo</div>
-                                    </th>
-                                    <th style="height: 250px; width: 50px; vertical-align: middle!important;">
-                                        <div class="rotate">Ciclo</div>
-                                    </th>
-                                    <th style="height: 250px; width: 50px; vertical-align: middle!important;">
-                                        <div class="rotate">Formación General</div>
-                                    </th>
-                                    <th style="height: 250px; width: 50px; vertical-align: middle!important;">
-                                        <div class="rotate">Formación Específica</div>
-                                    </th>
-                                    <th style="height: 250px; width: 50px; vertical-align: middle!important;">
-                                        <div class="rotate">Formación Especializada</div>
-                                    </th>
-                                    <th style="height: 250px; width: 50px; vertical-align: middle!important;">
-                                        <div class="rotate">Electivo Específico</div>
-                                    </th>
-                                    <th style="height: 250px; width: 50px; vertical-align: middle!important;">
-                                        <div class="rotate">Electivo Especialidad</div>
-                                    </th>
-                                    <th style="height: 100px; width: 50px; vertical-align: middle!important;">
-                                        <div class="rotate">Total</div>
-                                    </th>
-                                </tr>
-                                </thead>
-                                <tbody>
-                                @foreach($ciclo as $ci)
-                                    <tr align="center">
-                                        <td></td>
-                                        <td>{{$ci->Ciclo}}</td>
-                                        <td>
-                                            {{$plan->cursos->whereLoose('Ciclo',$ci->Ciclo)->whereLoose('curso_area_formativa_id','1')->whereLoose('TipoCurso','O')->sum('NumeroCreditos')}}
-                                        </td>
-                                        <td>
-                                            {{$plan->cursos->whereLoose('Ciclo',$ci->Ciclo)->whereLoose('curso_area_formativa_id','2')->whereLoose('TipoCurso','O')->sum('NumeroCreditos')}}
-                                        </td>
-                                        <td>
-                                            {{$plan->cursos->whereLoose('Ciclo',$ci->Ciclo)->whereLoose('curso_area_formativa_id','3')->whereLoose('TipoCurso','O')->sum('NumeroCreditos')}}
-                                        </td>
-                                        <td>
-                                            {{$plan->cursos->whereLoose('Ciclo',$ci->Ciclo)->whereLoose('curso_area_formativa_id','2')->whereLoose('TipoCurso','E')->sum('NumeroCreditos')}}
-                                        </td>
-                                        <td>
-                                            {{$plan->cursos->whereLoose('Ciclo',$ci->Ciclo)->whereLoose('curso_area_formativa_id','3')->whereLoose('TipoCurso','E')->sum('NumeroCreditos')}}
-                                        </td>
-                                        <td>
-                                            {{$plan->cursos->whereLoose('Ciclo',$ci->Ciclo)->sum('NumeroCreditos')}}
-                                        </td>
-                                    </tr>
-                                @endforeach
-                                <tr align="center">
-                                    <td></td>
-                                    <td>Total</td>
-                                    <td>
-                                        {{$plan->cursos->whereLoose('curso_area_formativa_id','1')->whereLoose('TipoCurso','O')->sum('NumeroCreditos')}}
-                                    </td>
-                                    <td>
-                                        {{$plan->cursos->whereLoose('curso_area_formativa_id','2')->whereLoose('TipoCurso','O')->sum('NumeroCreditos')}}
-                                    </td>
-                                    <td>
-                                        {{$plan->cursos->whereLoose('curso_area_formativa_id','3')->whereLoose('TipoCurso','O')->sum('NumeroCreditos')}}
-                                    </td>
-                                    <td>
-                                        {{$plan->cursos->whereLoose('curso_area_formativa_id','2')->whereLoose('TipoCurso','E')->sum('NumeroCreditos')}}
-                                    </td>
-                                    <td>
-                                        {{$plan->cursos->whereLoose('curso_area_formativa_id','3')->whereLoose('TipoCurso','E')->sum('NumeroCreditos')}}
-                                    </td>
-                                    <td>
-                                        {{$plan->cursos->sum('NumeroCreditos')}}
-                                    </td>
-                                </tr>
-                                </tbody>
-                            </table>
-                        </div>
-                    </div>
-                </div>
-                <br>
-                <div class="row mar-lft">
-                    <p><b>7.4. Tabla de equivalencias</b></p>
-                    <div class="row"><br>
-                        <table class="table table-bordered table-condensed" style="font-size: 20px; width: 100%">
-                            @if($cursos->count()>0)
-                                <thead>
-                                <tr class="bg-gray">
-                                    <th colspan="3" class="text-center">Currículo actual (Actualizado)</th>
-                                    <th></th>
-                                    <th colspan="3">Currículo anterior (Adecuado)</th>
-                                </tr>
-                                <tr class="bg-gray">
-                                    <th class="leftText" style='width:60px'>Código</th>
-                                    <th class='leftText'>Curso</th>
-                                    <th style='width:30px'>Cred</th>
-                                    <th style='width:10px'>></th>
-                                    <th class="leftText" style='width:70px'>Código</th>
-                                    <th class='leftText'>Curso</th>
-                                    <th style='width:30px'>Cred</th>
-                                </tr>
-                                </thead>
-                                <tbody>
-                                @foreach ($cursos as $k=>$curso)
-                                    <tr>
-                                        <td style="white-space: nowrap">{{$curso->curricula.' '.$curso->cursito}}</td>
-                                        <td>{{$curso->nombre}}</td>
-                                        <td class="text-right">{{$curso->numerocreditos}}</td>
-                                        <td class="centerText"> ></td>
-                                        <td style="white-space: nowrap">{{$curso->curriculaequivalente.' '.$curso->cursitoequivalente}}</td>
-                                        <td>{{$curso->nombrecurso}}</td>
-                                        <td class="text-center">{{$curso->numerocreditosequivalentes}}</td>
-                                    </tr>
-                                @endforeach
-                                </tbody>
-                            @else
-                                <div class="alert alert-info">
-                                    No hay cursos en esta currícula que sean equivalencias
-                                </div>
-                            @endif
-
-                        </table>
-                    </div>
-                </div>
-                <br>
-                {{-- MALLA CURRICULAR --}}
-                <div class="row page">
-                    <div class="col-xs-12">
-                        <p><b>7.5. Malla curricular</b></p><br>
-                        <div class="row">
-                            <div class="col-xs-12 text-center">
-                                <img src="{{ public_path() .'/res/mallas/' .$escuela->id. '.png'}}" alt=""
-                                     style="height: 2000px">
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                {{--FIN MALLA CURRICULAR--}}
-                <br>
-                <div class="row mar-lft">
-                    <p><b>7.6. Sumillas de las asignaturas</b></p>
-                    @foreach($ciclo as $c)
-                        @foreach($plan->cursos->whereLoose('Ciclo',$c->Ciclo) as $curso)
-                            <br><br>
-                            <div class="row">
-                                <div class="col-xs-12 text-center" style="padding-top-top: 10px">
-                                    <h3 style="font-weight: 300; font-size: 35px !important;">
-                                        <b>SUMILLA DE {{$curso->Nombre}}</b>
-                                    </h3>
-                                </div>
-                            </div><br>
-                            <div class="row mar-lft">
-                                <div class="row" style="margin-top: 20px">
-                                    <div class="col-xs-12">
-                                        <p><b>I. DATOS GENERALES</b></p>
-                                    </div>
-                                </div>
-                                <br>
-                                <div class="row mar-lft">
-                                    <div class="col-xs-4">
-                                        <p>NOMBRE DEL CURSO:</p>
-                                    </div>
-                                    <div class="col-xs-6">
-                                        <p>{{$curso->Nombre}}</p>
-                                    </div>
-                                </div>
-                                <div class="row mar-lft">
-                                    <div class="col-xs-4">
-                                        <p>CÓDIGO:</p>
-                                    </div>
-                                    <div class="col-xs-6">
-                                        <p>{{$curso->Curso}}</p>
-                                    </div>
-                                </div>
-                                <div class="row mar-lft">
-                                    <div class="col-xs-4">
-                                        <p>N° DE CRÉDITOS:</p>
-                                    </div>
-                                    <div class="col-xs-6">
-                                        <p>{{$curso->NumeroCreditos}}</p>
-                                    </div>
-                                </div>
-                                <div class="row mar-lft">
-                                    <div class="col-xs-4">
-                                        <p>N° DE HORAS:</p>
-                                    </div>
-                                    <div class="col-xs-6">
-                                        <p>Teóricas: {{$curso->HorasTeoria}} /
-                                            Prácticas: {{$curso->HorasPractica}},
-                                            Total: {{$curso->HorasReales}}</p>
-                                    </div>
-                                </div>
-                                <div class="row mar-lft">
-                                    <div class="col-xs-4">
-                                        <p>ÁREA CURRICULAR:</p>
-                                    </div>
-                                    <div class="col-xs-6">
-                                        <p>{{$curso->area_formativa?utf8_encode($curso->area_formativa->nombre):''}}</p>
-                                    </div>
-                                </div>
-                                <div class="row mar-lft">
-                                    <div class="col-xs-4">
-                                        <p>CICLO:</p>
-                                    </div>
-                                    <div class="col-xs-6">
-                                        <p>{{$curso->Ciclo}}</p>
-                                    </div>
-                                </div>
-                                <div class="row mar-lft">
-                                    <div class="col-xs-4">
-                                        <p>REQUISITO(S):</p>
-                                    </div>
-                                    <div class="col-xs-6">
-                                        <p> {{implode($curso->prerequisitos->pluck('CursoPre')->toArray(), ', ')}}</p>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="row mar-lft">
-                                <div class="row" style="margin-top: 20px">
-                                    <div class="col-xs-12">
-                                        <p><b>II. RESUMEN</b></p>
-                                    </div>
-                                </div>
-                                <div class="row mar-lft">
-                                    <div class="row" style="margin-top: 20px">
-                                        <div class="col-xs-12">
-                                            <p>{{$curso->resumen?utf8_encode($curso->resumen):''}}</p>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div><br>
-                            <div class="row mar-lft">
-                                <div class="row" style="margin-top: 20px">
-                                    <div class="col-xs-12">
-                                        <p><b>III. RELACIÓN CON EL PERFIL DEL EGRESADO</b></p>
-                                    </div>
-                                </div>
-                                <br>
-                                <div class="row mar-lft">
-                                    <div class="col-xs-12">
-                                        <p><b>3.1.
-                                                Competencia {{$curso->unidadescompetencias?($curso->unidadescompetencias->competencia_type=='App\Models\Sga\CompetenciaGenerica'?'Genérica':'Específica'):''}}</b>
-                                        </p>
-                                    </div>
-                                    <div class="row mar-lft">
-                                        <div class="col-xs-12">
-                                            <p>{{$curso->competencia?utf8_encode($curso->competencia->descripcion):''}} </p>
-                                        </div>
-                                    </div>
-                                </div>
-                                <br>
-                                <div class="row mar-lft">
-                                    <div class="col-xs-12">
-                                        <p><b>3.2. Unidad de Competencia</b></p>
-                                    </div>
-                                    <div class="row mar-lft">
-                                        <div class="col-xs-12">
-                                            <p>
-                                                <b>{{$curso->unidadescompetencias?$curso->unidadescompetencias->codigo:''}}
-                                                    .</b> {{$curso->unidadescompetencias?utf8_encode($curso->unidadescompetencias->descripcion):''}}
-                                            </p>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div><br>
-                            <div class="row mar-lft">
-                                <div class="row" style="margin-top: 20px">
-                                    <div class="col-xs-12">
-                                        <p><b>IV. CAPACIDADES</b></p>
-                                    </div>
-                                </div>
-                                <div class="row mar-lft">
-                                    <div class="col-xs-12">
-                                        @foreach($curso->capacidades as $capacidad)
-                                            <p><b>-</b> {{utf8_encode($capacidad->nombre)}} <br></p>
-                                        @endforeach
-                                    </div>
-                                </div>
-                            </div><br>
-                            <div class="row mar-lft">
-                                <div class="row" style="margin-top: 20px">
-                                    <div class="col-xs-12">
-                                        <p><b>V. PROBLEMAS QUE RESUELVEN</b></p>
-                                    </div>
-                                </div>
-                                <div class="row page mar-lft">
-                                    <div class="col-xs-12">
-                                        @foreach($curso->problemas as $problema)
-                                            <p><b>-</b> {{utf8_encode($problema->descripcion)}} <br></p>
-                                        @endforeach
-                                    </div>
-                                </div>
-                            </div>
+                <p><b>7.3. Resumen de créditos por área formativa</b></p><br>
+                <div class="row">
+                    <table class="table table-bordered table-condensed"
+                           style="font-size: 35px; width: 100%">
+                        <thead>
+                        <tr>
+                            <th style="height: 100px; width: 50px; vertical-align: middle!important;"
+                                rowspan="6">
+                                <div class="rotate">Asignaturas por Ciclo</div>
+                            </th>
+                            <th style="height: 250px; width: 50px; vertical-align: middle!important;">
+                                <div class="rotate">Ciclo</div>
+                            </th>
+                            <th style="height: 250px; width: 50px; vertical-align: middle!important;">
+                                <div class="rotate">Formación General</div>
+                            </th>
+                            <th style="height: 250px; width: 50px; vertical-align: middle!important;">
+                                <div class="rotate">Formación Específica</div>
+                            </th>
+                            <th style="height: 250px; width: 50px; vertical-align: middle!important;">
+                                <div class="rotate">Formación Especializada</div>
+                            </th>
+                            <th style="height: 250px; width: 50px; vertical-align: middle!important;">
+                                <div class="rotate">Electivo Específico</div>
+                            </th>
+                            <th style="height: 250px; width: 50px; vertical-align: middle!important;">
+                                <div class="rotate">Electivo Especialidad</div>
+                            </th>
+                            <th style="height: 100px; width: 50px; vertical-align: middle!important;">
+                                <div class="rotate">Total</div>
+                            </th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        @foreach($ciclo as $ci)
+                            <tr align="center">
+                                <td></td>
+                                <td>{{$ci->Ciclo}}</td>
+                                <td>
+                                    {{$plan->cursos->whereLoose('Ciclo',$ci->Ciclo)->whereLoose('curso_area_formativa_id','1')->whereLoose('TipoCurso','O')->sum('NumeroCreditos')}}
+                                </td>
+                                <td>
+                                    {{$plan->cursos->whereLoose('Ciclo',$ci->Ciclo)->whereLoose('curso_area_formativa_id','2')->whereLoose('TipoCurso','O')->sum('NumeroCreditos')}}
+                                </td>
+                                <td>
+                                    {{$plan->cursos->whereLoose('Ciclo',$ci->Ciclo)->whereLoose('curso_area_formativa_id','3')->whereLoose('TipoCurso','O')->sum('NumeroCreditos')}}
+                                </td>
+                                <td>
+                                    {{$plan->cursos->whereLoose('Ciclo',$ci->Ciclo)->whereLoose('curso_area_formativa_id','2')->whereLoose('TipoCurso','E')->sum('NumeroCreditos')}}
+                                </td>
+                                <td>
+                                    {{$plan->cursos->whereLoose('Ciclo',$ci->Ciclo)->whereLoose('curso_area_formativa_id','3')->whereLoose('TipoCurso','E')->sum('NumeroCreditos')}}
+                                </td>
+                                <td>
+                                    {{$plan->cursos->whereLoose('Ciclo',$ci->Ciclo)->sum('NumeroCreditos')}}
+                                </td>
+                            </tr>
                         @endforeach
-                    @endforeach
+                        <tr align="center">
+                            <td></td>
+                            <td>Total</td>
+                            <td>
+                                {{$plan->cursos->whereLoose('curso_area_formativa_id','1')->whereLoose('TipoCurso','O')->sum('NumeroCreditos')}}
+                            </td>
+                            <td>
+                                {{$plan->cursos->whereLoose('curso_area_formativa_id','2')->whereLoose('TipoCurso','O')->sum('NumeroCreditos')}}
+                            </td>
+                            <td>
+                                {{$plan->cursos->whereLoose('curso_area_formativa_id','3')->whereLoose('TipoCurso','O')->sum('NumeroCreditos')}}
+                            </td>
+                            <td>
+                                {{$plan->cursos->whereLoose('curso_area_formativa_id','2')->whereLoose('TipoCurso','E')->sum('NumeroCreditos')}}
+                            </td>
+                            <td>
+                                {{$plan->cursos->whereLoose('curso_area_formativa_id','3')->whereLoose('TipoCurso','E')->sum('NumeroCreditos')}}
+                            </td>
+                            <td>
+                                {{$plan->cursos->sum('NumeroCreditos')}}
+                            </td>
+                        </tr>
+                        </tbody>
+                    </table>
                 </div>
             </div>
         </div>
+        <br>
+        <div class="row mar-lft">
+            <p><b>7.4. Tabla de equivalencias</b></p>
+            <div class="row"><br>
+                <table class="table table-bordered table-condensed" style="font-size: 20px; width: 100%">
+                    @if($cursos->count()>0)
+                        <thead>
+                        <tr class="bg-gray">
+                            <th colspan="3" class="text-center">Currículo actual (Actualizado)</th>
+                            <th></th>
+                            <th colspan="3">Currículo anterior (Adecuado)</th>
+                        </tr>
+                        <tr class="bg-gray">
+                            <th class="leftText" style='width:60px'>Código</th>
+                            <th class='leftText'>Curso</th>
+                            <th style='width:30px'>Cred</th>
+                            <th style='width:10px'>></th>
+                            <th class="leftText" style='width:70px'>Código</th>
+                            <th class='leftText'>Curso</th>
+                            <th style='width:30px'>Cred</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        @foreach ($cursos as $k=>$curso)
+                            <tr>
+                                <td style="white-space: nowrap">{{$curso->curricula.' '.$curso->cursito}}</td>
+                                <td>{{$curso->nombre}}</td>
+                                <td class="text-right">{{$curso->numerocreditos}}</td>
+                                <td class="centerText"> ></td>
+                                <td style="white-space: nowrap">{{$curso->curriculaequivalente.' '.$curso->cursitoequivalente}}</td>
+                                <td>{{$curso->nombrecurso}}</td>
+                                <td class="text-center">{{$curso->numerocreditosequivalentes}}</td>
+                            </tr>
+                        @endforeach
+                        </tbody>
+                    @else
+                        <div class="alert alert-info">
+                            No hay cursos en esta currícula que sean equivalencias
+                        </div>
+                    @endif
+
+                </table>
+            </div>
+        </div>
+        <br>
+        {{-- MALLA CURRICULAR --}}
+        <div class="row page break-after">
+            <div class="col-xs-12">
+                <p><b>7.5. Malla curricular</b></p><br>
+                <div class="row">
+                    <div class="col-xs-12 text-center">
+                        <img src="{{ public_path() .'/res/mallas/' .$escuela->id. '.png'}}" alt=""
+                             style="height: 2000px">
+                    </div>
+                </div>
+            </div>
+        </div>
+        {{--FIN MALLA CURRICULAR--}}
+        <br>
+        <div class="row">
+            <div class="col-xs-12">
+                <p><b>7.6. Sumillas de las asignaturas</b></p>
+            </div>
+        </div>
+        @foreach($ciclo as $c)
+            @foreach($plan->cursos->whereLoose('Ciclo',$c->Ciclo) as $curso)
+                <div class="row">
+                    <div class="col-xs-12 text-center" style="padding-top-top: 10px">
+                        <h3 style="font-weight: 300; font-size: 35px !important;">
+                            <b>SUMILLA DE {{$curso->Nombre}}</b>
+                        </h3>
+                    </div>
+                </div><br>
+                <div class="row no-break mar-lft">
+                    <div class="row" style="margin-top: 20px">
+                        <div class="col-xs-12">
+                            <p><b>I. DATOS GENERALES</b></p>
+                        </div>
+                    </div>
+                    <br>
+                    <div class="row mar-lft">
+                        <div class="col-xs-4">
+                            <p>NOMBRE DEL CURSO:</p>
+                        </div>
+                        <div class="col-xs-6">
+                            <p>{{$curso->Nombre}}</p>
+                        </div>
+                    </div>
+                    <div class="row mar-lft">
+                        <div class="col-xs-4">
+                            <p>CÓDIGO:</p>
+                        </div>
+                        <div class="col-xs-6">
+                            <p>{{$curso->Curso}}</p>
+                        </div>
+                    </div>
+                    <div class="row mar-lft">
+                        <div class="col-xs-4">
+                            <p>N° DE CRÉDITOS:</p>
+                        </div>
+                        <div class="col-xs-6">
+                            <p>{{$curso->NumeroCreditos}}</p>
+                        </div>
+                    </div>
+                    <div class="row mar-lft">
+                        <div class="col-xs-4">
+                            <p>N° DE HORAS:</p>
+                        </div>
+                        <div class="col-xs-6">
+                            <p>Teóricas: {{$curso->HorasTeoria}} /
+                                Prácticas: {{$curso->HorasPractica}},
+                                Total: {{$curso->HorasReales}}</p>
+                        </div>
+                    </div>
+                    <div class="row mar-lft">
+                        <div class="col-xs-4">
+                            <p>ÁREA CURRICULAR:</p>
+                        </div>
+                        <div class="col-xs-6">
+                            <p>{{$curso->area_formativa?utf8_encode($curso->area_formativa->nombre):''}}</p>
+                        </div>
+                    </div>
+                    <div class="row mar-lft">
+                        <div class="col-xs-4">
+                            <p>CICLO:</p>
+                        </div>
+                        <div class="col-xs-6">
+                            <p>{{$curso->Ciclo}}</p>
+                        </div>
+                    </div>
+                    <div class="row mar-lft">
+                        <div class="col-xs-4">
+                            <p>REQUISITO(S):</p>
+                        </div>
+                        <div class="col-xs-6">
+                            <p> {{implode($curso->prerequisitos->pluck('CursoPre')->toArray(), ', ')}}</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="row no-break mar-lft">
+                    <div class="row" style="margin-top: 20px">
+                        <div class="col-xs-12">
+                            <p><b>II. RESUMEN</b></p>
+                        </div>
+                    </div>
+                    <div class="row mar-lft">
+                        <div class="row" style="margin-top: 20px">
+                            <div class="col-xs-12">
+                                <p>{{$curso->resumen?utf8_encode($curso->resumen):''}}</p>
+                            </div>
+                        </div>
+                    </div>
+                </div><br>
+                <div class="row no-break mar-lft">
+                    <div class="row" style="margin-top: 20px">
+                        <div class="col-xs-12">
+                            <p><b>III. RELACIÓN CON EL PERFIL DEL EGRESADO</b></p>
+                        </div>
+                    </div>
+                    <br>
+                    <div class="row mar-lft">
+                        <div class="col-xs-12">
+                            <p><b>3.1.
+                                    Competencia {{$curso->unidadescompetencias?($curso->unidadescompetencias->competencia_type=='App\Models\Sga\CompetenciaGenerica'?'Genérica':'Específica'):''}}</b>
+                            </p>
+                        </div>
+                        <div class="row mar-lft">
+                            <div class="col-xs-12">
+                                <p>{{$curso->competencia?utf8_encode($curso->competencia->descripcion):''}} </p>
+                            </div>
+                        </div>
+                    </div>
+                    <br>
+                    <div class="row mar-lft">
+                        <div class="col-xs-12">
+                            <p><b>3.2. Unidad de Competencia</b></p>
+                        </div>
+                        <div class="row mar-lft">
+                            <div class="col-xs-12">
+                                <p>
+                                    <b>{{$curso->unidadescompetencias?$curso->unidadescompetencias->codigo:''}}
+                                        .</b> {{$curso->unidadescompetencias?utf8_encode($curso->unidadescompetencias->descripcion):''}}
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div><br>
+                <div class="row no-break mar-lft">
+                    <div class="row" style="margin-top: 20px">
+                        <div class="col-xs-12">
+                            <p><b>IV. CAPACIDADES</b></p>
+                        </div>
+                    </div>
+                    <div class="row mar-lft">
+                        <div class="col-xs-12">
+                            @foreach($curso->capacidades as $capacidad)
+                                <p><b>-</b> {{utf8_encode($capacidad->nombre)}} <br></p>
+                            @endforeach
+                        </div>
+                    </div>
+                </div><br>
+                <div class="row no-break mar-lft break-after">
+                    <div class="row" style="margin-top: 20px">
+                        <div class="col-xs-12">
+                            <p><b>V. PROBLEMAS QUE RESUELVEN</b></p>
+                        </div>
+                    </div>
+                    <div class="row mar-lft">
+                        <div class="col-xs-12">
+                            @foreach($curso->problemas as $problema)
+                                <p><b>-</b> {{utf8_encode($problema->descripcion)}} <br></p>
+                            @endforeach
+                        </div>
+                    </div>
+                </div>
+            @endforeach
+        @endforeach
         <br><br>
         <div class="row mar-lft">
             <div class="col-xs-12">
@@ -1793,14 +1790,14 @@
                             <div class="col-xs-12">
                                 <table class="table table-responsive table-bordered table-condensed"
                                        style="font-size: 35px; width: 100%; !important;">
-                                    <thead>
+                                    <tbody>
                                     <tr class="bg-gray">
                                         <th class="text-center"><b>Cantidad</b></th>
                                         <th class="text-center"><b>Capacidad</b></th>
                                         <th class="text-center"><b>Mobiliario</b></th>
                                         <th class="text-center"><b>Equipamiento</b></th>
                                     </tr>
-                                    </thead>
+                                    </tbody>
                                     <tbody>
                                     @foreach($ambiente->infraestructura as $infra)
                                         <tr>
@@ -2579,6 +2576,9 @@
 
         .break-before {
             page-break-before: always !important;
+        }
+        .break-after {
+            page-break-after: always !important;
         }
         .no-break {
             page-break-inside: avoid !important;
