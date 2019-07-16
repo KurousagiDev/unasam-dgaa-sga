@@ -226,8 +226,9 @@ class Escuela extends Model
         if (is_null($semestre)) {
             $semestre = config('settings')->semestre;
         }
-        return $this->lista_alumnos()->joinRendimiento()->select(DB::raw('COUNT(DISTINCT Rendimiento.Alumno) as numero'))
-            ->where('Rendimiento.Semestre', $semestre)->distinct()->where('pago', $pago)->first()->numero;
+        $numero = $this->lista_alumnos()->joinRendimiento()->select(DB::raw('COUNT(DISTINCT Rendimiento.Alumno) as numero'))
+            ->where('Rendimiento.Semestre', $semestre)->distinct()->where('pago', $pago)->first();
+        return $numero?$numero->numero:0;
     }
 
     public function reprogramaciones(){
