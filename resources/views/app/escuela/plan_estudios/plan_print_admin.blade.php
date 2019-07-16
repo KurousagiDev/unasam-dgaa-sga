@@ -1776,7 +1776,7 @@
             </div>
         </div>
         @foreach($plan->tipo_ambiente as $key=>$ambiente)
-            <div class="row mar-lft no-break {{$ambiente->infraestructura->count('equipamiento')>7?'break-before':''}}">
+            <div class="row mar-lft no-break break-before">
                 <div class="col-xs-12">
                     <p><b>12.2.{{$key+1}}. {{utf8_encode($ambiente->descripcion)}}</b></p><br>
                 </div>
