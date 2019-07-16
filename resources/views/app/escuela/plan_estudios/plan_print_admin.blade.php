@@ -1778,74 +1778,70 @@
                     <div class="col-xs-12">
                         <p><b>12.2. Infraestructura y equipamiento</b></p><br>
                     </div>
-                    @foreach($plan->tipo_ambiente as $key=>$ambiente)
-                        <div class="row mar-lft">
-                            <div class="row mar-lft">
-                                <div class="col-xs-12">
-                                    <p><b>12.2.{{$key+1}}. {{utf8_encode($ambiente->descripcion)}}</b></p><br>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="row mar-lft">
-                            <div class="col-xs-12">
-                                <table class="table table-responsive table-bordered table-condensed"
-                                       style="font-size: 35px; width: 100%; !important;">
-                                    <tbody>
-                                    <tr class="bg-gray">
-                                        <th class="text-center"><b>Cantidad</b></th>
-                                        <th class="text-center"><b>Capacidad</b></th>
-                                        <th class="text-center"><b>Mobiliario</b></th>
-                                        <th class="text-center"><b>Equipamiento</b></th>
-                                    </tr>
-                                    </tbody>
-                                    <tbody>
-                                    @foreach($ambiente->infraestructura as $infra)
-                                        <tr>
-                                            <td>{{$infra->cantidad}}</td>
-                                            <td>{{$infra->capacidad}}</td>
-                                            <td>@foreach($infra->mobiliario as $mobi)
-                                                    - {{utf8_encode($mobi->descripcion)}}<br>
-                                                @endforeach</td>
-                                            <td>
-                                                @foreach($infra->equipamiento as $equi)
-                                                    - {{utf8_encode($equi->descripcion)}}<br>
-                                                @endforeach
-                                            </td>
-                                        </tr>
-                                    @endforeach
-                                    </tbody>
-                                </table>
-                                <br>
-                            </div>
-                        </div>
-                    @endforeach
+                </div>
+                @foreach($plan->tipo_ambiente as $key=>$ambiente)
                     <div class="row mar-lft">
-                        <div class="row mar-lft">
-                            <div class="col-xs-12">
-                                <p><b>12.2.{{count($plan->tipo_ambiente)+1}}. Medios y recursos didácticos</b></p><br>
-                            </div>
+                        <div class="col-xs-12">
+                            <p><b>12.2.{{$key+1}}. {{utf8_encode($ambiente->descripcion)}}</b></p><br>
                         </div>
-                        <div class="row mar-lft">
-                            <div class="col-xs-12">
-                                <table class="table table-responsive table-bordered table-condensed"
-                                       style="font-size: 35px; width:100% !important;">
-                                    <thead>
-                                    <tr class="bg-gray">
-                                        <th class="text-center"><b>Cantidad</b></th>
-                                        <th class="text-center"><b>Descripción</b></th>
+                    </div>
+                    <div class="row mar-lft">
+                        <div class="col-xs-12">
+                            <table class="table table-bordered table-condensed"
+                                   style="font-size: 35px;">
+                                <tbody>
+                                <tr class="bg-gray">
+                                    <th class="text-center"><b>Cantidad</b></th>
+                                    <th class="text-center"><b>Capacidad</b></th>
+                                    <th class="text-center"><b>Mobiliario</b></th>
+                                    <th class="text-center"><b>Equipamiento</b></th>
+                                </tr>
+                                </tbody>
+                                <tbody>
+                                @foreach($ambiente->infraestructura as $infra)
+                                    <tr>
+                                        <td>{{$infra->cantidad}}</td>
+                                        <td>{{$infra->capacidad}}</td>
+                                        <td>@foreach($infra->mobiliario as $mobi)
+                                                - {{utf8_encode($mobi->descripcion)}}<br>
+                                            @endforeach</td>
+                                        <td>
+                                            @foreach($infra->equipamiento as $equi)
+                                                - {{utf8_encode($equi->descripcion)}}<br>
+                                            @endforeach
+                                        </td>
                                     </tr>
-                                    </thead>
-                                    <tbody>
-                                    @foreach($plan->recursosdidacticos as $recurso)
-                                        <tr align="center">
-                                            <td>{{$recurso->cantidad}}</td>
-                                            <td>{{utf8_encode($recurso->descripcion)}}</td>
-                                        </tr>
-                                    @endforeach
-                                    </tbody>
-                                </table>
-                            </div>
+                                @endforeach
+                                </tbody>
+                            </table>
+                            <br>
                         </div>
+                    </div>
+                @endforeach
+                <div class="row mar-lft">
+                    <div class="col-xs-12">
+                        <p><b>12.2.{{count($plan->tipo_ambiente)+1}}. Medios y recursos didácticos</b></p><br>
+                    </div>
+                </div>
+                <div class="row mar-lft">
+                    <div class="col-xs-12">
+                        <table class="table table-bordered table-condensed"
+                               style="font-size: 35px">
+                            <thead>
+                            <tr class="bg-gray">
+                                <th class="text-center"><b>Cantidad</b></th>
+                                <th class="text-center"><b>Descripción</b></th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            @foreach($plan->recursosdidacticos as $recurso)
+                                <tr align="center">
+                                    <td>{{$recurso->cantidad}}</td>
+                                    <td>{{utf8_encode($recurso->descripcion)}}</td>
+                                </tr>
+                            @endforeach
+                            </tbody>
+                        </table>
                     </div>
                 </div>
             </div>
