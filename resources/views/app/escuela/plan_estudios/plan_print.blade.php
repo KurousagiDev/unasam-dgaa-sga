@@ -1003,7 +1003,7 @@
             <div class="col-xs-12"><br>
                 @foreach($plan->areasdesempenio as $area)
                     <br>
-                    <div class="col-xs-12" style="padding-top-top: 10px">
+                    <div class="col-xs-12" style="padding-top: 10px; page-break-before: always !important">
                         <p align="center"><b>{{utf8_encode($area->descripcion)}}</b></p>
                     </div>
                     <table class="table table-responsive table-bordered table-condensed"
