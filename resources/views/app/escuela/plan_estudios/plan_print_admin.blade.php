@@ -1794,14 +1794,14 @@
                             <tr>
                                 <td class="text-center">{{$infra->cantidad}}</td>
                                 <td class="text-center">{{$infra->capacidad}}</td>
-                                <td>
+                                <td style="font-size: 25px">
                                     <ul>
                                     @foreach($infra->mobiliario as $mobi)
                                         <li>{{utf8_encode($mobi->descripcion)}}</li>
                                     @endforeach
                                     </ul>
                                 </td>
-                                <td>
+                                <td style="font-size: 25px">
                                     <ul>
                                         @foreach($infra->equipamiento as $equi)
                                             <li>{{utf8_encode($equi->descripcion)}}</li>
