@@ -306,129 +306,131 @@
         </div>
         <br>
         <div class="row">
-            <table class="table table-bordered table-condensed" align="left"
-                   style="font-size: 20px; width: 100%;">
-                <thead>
-                <tr class="bg-gray">
-                    <th width="10%" rowspan="2"
-                        style="vertical-align: middle!important;" class="reducir">
-                        <div class="rotate">Código</div>
-                    </th>
-                    <th width="10%" rowspan="2"
-                        style="vertical-align: middle!important;" class="reducir">
-                        Asignatura
-                    </th>
-                    <th width="2%" rowspan="2"
-                        style="vertical-align: middle!important;" class="reducir">
-                        <div class="rotate" style="position: relative; width: 50px !important;">Créditos</div>
-                    </th>
-                    <th rowspan="2"
-                        style="height: 150px; vertical-align: middle!important;" class="reducir">
-                        <div class="rotate" style="position: relative;">Tipo</div>
-                    </th>
-                    <th width="20%" colspan="4" class="reducir">Horas</th>
-                    <th width="15%" colspan="3" class="reducir">Áreas de formación</th>
-                    <th width="20%" colspan="4" class="reducir">Componente</th>
-                    <th width="15%" rowspan="2"
-                        style="vertical-align: middle!important;" class="reducir">
-                        <div class="rotate" style="position: relative;">Requisito</div>
-                    </th>
-                </tr>
-                <tr class="bg-gray">
-                    <th style="vertical-align: middle!important;" class="reducir">
-                        <div class="rotate" style="vertical-align: middle; !important;">
-                            Teoría
-                        </div>
-                    </th>
-                    <th style="vertical-align: middle!important;" class="reducir">
-                        <div class="rotate" style="vertical-align: middle; !important;">
-                            Práctica
-                        </div>
-                    </th>
-                    <th style="vertical-align: middle!important;" class="reducir">
-                        <div class="rotate" style="vertical-align: middle; !important;">
-                            Virtual
-                        </div>
-                    </th>
-                    <th style="vertical-align: middle!important;" class="reducir">
-                        <div class="rotate" style="width: 55px !important;">
-                            Total Horas
-                        </div>
-                    </th>
-                    <th style="vertical-align: middle!important;" class="reducir">
-                        <div class="rotate" style="width: 50px !important;">General</div>
-                    </th>
-                    <th style="vertical-align: middle!important;" class="reducir">
-                        <div class="rotate">Específico</div>
-                    </th>
-                    <th style="vertical-align: middle!important;" class="reducir">
-                        <div class="rotate" style="width: 93px !important;">Especialidad</div>
-                    </th>
-                    <th style="vertical-align: middle !important;" class="reducir">
-                        <div class="rotate">Investigación</div>
-                    </th>
-                    <th style="vertical-align: middle !important;" class="reducir">
-                        <div class="rotate" style="width: 93px !important;">Ciudadanía</div>
-                    </th>
-                    <th style="height: 150px; vertical-align: middle !important;" class="reducir">
-                        <div class="rotate">Responsabilidad social</div>
-                    </th>
-                    <th style="vertical-align: middle !important;" class="reducir">
-                        <div class="rotate" style="width: 115px !important;">Experiencia preprofesional</div>
-                    </th>
-                </tr>
-                </thead>
-                <tbody>
-                @foreach($ciclo as $c)
-                    <tr align="center">
-                        <td colspan="16"><b>{{$c->Ciclo}} Ciclo</b></td>
+            <div class="col-xs-12 text-center">
+                <table class="table table-bordered table-condensed" style="font-size: 20px">
+                    <tbody>
+                    <tr class="bg-gray">
+                        <th width="10%" rowspan="2" class="rotate reducir"
+                            style="vertical-align: middle!important;" class="">
+                            <div>Código</div>
+                        </th>
+                        <th width="30%" rowspan="2" class="text-center"
+                            style="vertical-align: middle!important;">
+                            Asignatura
+                        </th>
+                        <th width="2%" rowspan="2" class="rotate reducir"
+                            style="vertical-align: middle!important;">
+                            <div style="position: relative; width: 50px !important;">Créditos</div>
+                        </th>
+                        <th rowspan="2" width="2%"
+                            style="height: 150px; vertical-align: middle!important;" class="rotate reducir">
+                            <div>Tipo</div>
+                        </th>
+                        <th colspan="4" class="reducir text-center">Horas</th>
+                        <th colspan="3" class="reducir text-center">Áreas de formación</th>
+                        <th colspan="4" class="reducir text-center">Componente</th>
+                        <th rowspan="2"
+                            style="vertical-align: middle!important;" class="reducir">
+                            <div class="rotate" style="position: relative;">Requisito</div>
+                        </th>
                     </tr>
-                    @foreach($plan->cursos->whereLoose('Ciclo',$c->Ciclo) as $curso)
+                    <tr class="bg-gray">
+                        <th style="vertical-align: middle!important;" class="rotate reducir">
+                            <div style="vertical-align: middle; !important;">
+                                Teoría
+                            </div>
+                        </th>
+                        <th style="vertical-align: middle!important;" class="rotate reducir">
+                            <div style="vertical-align: middle; !important;">
+                                Práctica
+                            </div>
+                        </th>
+                        <th style="vertical-align: middle!important;" class="rotate reducir">
+                            <div style="vertical-align: middle; !important;">
+                                Virtual
+                            </div>
+                        </th>
+                        <th style="vertical-align: middle!important;" class="rotate reducir">
+                            <div>
+                                Total Horas
+                            </div>
+                        </th>
+                        <th style="vertical-align: middle!important;" class="rotate reducir">
+                            <div>General</div>
+                        </th>
+                        <th style="vertical-align: middle!important;" class="reducir rotate">
+                            <div><span>Específico</span></div>
+                        </th>
+                        <th style="vertical-align: middle!important;" class="rotate reducir">
+                            <div>Especialidad</div>
+                        </th>
+                        <th style="vertical-align: middle !important;" class="rotate reducir">
+                            <div>Investigación</div>
+                        </th>
+                        <th style="vertical-align: middle !important;" class="rotate reducir">
+                            <div>Ciudadanía</div>
+                        </th>
+                        <th style="height: 150px; vertical-align: middle !important;" class="rotate reducir">
+                            <div>Responsabilidad social</div>
+                        </th>
+                        <th style="vertical-align: middle !important;" class="rotate reducir">
+                            <div>Experiencia preprofesional</div>
+                        </th>
+                    </tr>
+                    </tbody>
+                    <tbody>
+                    @foreach($ciclo as $c)
                         <tr align="center">
-                            <td>{{$curso->Curso}}</td>
-                            <td>{{$curso->Nombre}}</td>
-                            <td>{{$curso->NumeroCreditos}}</td>
-                            <td>{{$curso->TipoCurso}}</td>
-                            <td>{{$curso->HorasTeoria}}</td>
-                            <td>{{$curso->HorasPractica}}</td>
-                            <td>0</td>
-                            <td>{{$curso->HorasReales}}</td>
-                            @if($curso->curso_area_formativa_id)
-                                @if($curso->area_formativa->id=='1')
-                                    <td>X</td>
-                                    <td></td>
-                                    <td></td>
-                                @endif
-                                @if($curso->area_formativa->id=='2')
-                                    <td></td>
-                                    <td>X</td>
-                                    <td></td>
-                                @endif
-                                @if($curso->area_formativa->id=='3')
-                                    <td></td>
-                                    <td></td>
-                                    <td>X</td>
-                                @endif
-                            @else
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                            @endif
-                            <td>{{$curso->investigacion?'X':''}}</td>
-                            <td>{{$curso->ciudadania?'X':''}}</td>
-                            <td>{{$curso->responsabilidad?'X':''}}</td>
-                            <td>{{$curso->experienciapre?'X':''}}</td>
-                            <td>
-                                @foreach($curso->prerequisitos as $requi)
-                                    {{$requi->CursoPre}}<br>
-                                @endforeach
-                            </td>
-
+                            <td colspan="16"><b>{{$c->Ciclo}} Ciclo</b></td>
                         </tr>
+                        @foreach($plan->cursos->whereLoose('Ciclo',$c->Ciclo) as $curso)
+                            <tr>
+                                <td>{{$curso->Curso}}</td>
+                                <td class="text-left">{{$curso->Nombre}}</td>
+                                <td>{{$curso->NumeroCreditos}}</td>
+                                <td>{{$curso->TipoCurso}}</td>
+                                <td>{{$curso->HorasTeoria}}</td>
+                                <td>{{$curso->HorasPractica}}</td>
+                                <td>0</td>
+                                <td>{{$curso->HorasReales}}</td>
+                                @if($curso->curso_area_formativa_id)
+                                    @if($curso->area_formativa->id=='1')
+                                        <td>X</td>
+                                        <td></td>
+                                        <td></td>
+                                    @endif
+                                    @if($curso->area_formativa->id=='2')
+                                        <td></td>
+                                        <td>X</td>
+                                        <td></td>
+                                    @endif
+                                    @if($curso->area_formativa->id=='3')
+                                        <td></td>
+                                        <td></td>
+                                        <td>X</td>
+                                    @endif
+                                @else
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                @endif
+                                <td>{{$curso->investigacion?'X':''}}</td>
+                                <td>{{$curso->ciudadania?'X':''}}</td>
+                                <td>{{$curso->responsabilidad?'X':''}}</td>
+                                <td>{{$curso->experienciapre?'X':''}}</td>
+                                <td>
+                                    @foreach($curso->prerequisitos as $requi)
+                                        {{$requi->CursoPre}}<br>
+                                    @endforeach
+                                </td>
+
+                            </tr>
+                        @endforeach
                     @endforeach
-                @endforeach
-                </tbody>
-            </table>
+                    </tbody>
+                </table>
+            </div>
+
         </div>
         <br>
         <div class="row mar-lft">
@@ -436,40 +438,44 @@
                 <p><b>7.3. Resumen de créditos por área formativa</b></p><br>
                 <div class="row">
                     <table class="table table-bordered table-condensed"
-                           style="font-size: 35px; width: 100%">
+                           style="font-size: 30px; width: 100%">
                         <thead>
                         <tr>
-                            <th style="height: 100px; width: 50px; vertical-align: middle!important;"
+                            <th style="vertical-align: middle !important;"
                                 rowspan="6">
-                                <div class="rotate">Asignaturas por Ciclo</div>
+
                             </th>
-                            <th style="height: 250px; width: 50px; vertical-align: middle!important;">
+                            <th style="vertical-align: middle !important;" >
                                 <div class="rotate">Ciclo</div>
                             </th>
-                            <th style="height: 250px; width: 50px; vertical-align: middle!important;">
-                                <div class="rotate">Formación General</div>
+                            <th style="vertical-align: middle !important;"  class="reducir">
+                                <div class="rotate2">Formación General</div>
                             </th>
-                            <th style="height: 250px; width: 50px; vertical-align: middle!important;">
-                                <div class="rotate">Formación Específica</div>
+                            <th style="vertical-align: middle !important;"  class="reducir">
+                                <div class="rotate2">Formación Específica</div>
                             </th>
-                            <th style="height: 250px; width: 50px; vertical-align: middle!important;">
-                                <div class="rotate">Formación Especializada</div>
+                            <th style="vertical-align: middle !important;"  class="reducir">
+                                <div class="rotate2">Formación Especializada</div>
                             </th>
-                            <th style="height: 250px; width: 50px; vertical-align: middle!important;">
-                                <div class="rotate">Electivo Específico</div>
+                            <th style="vertical-align: middle!important;"  class="reducir">
+                                <div class="rotate2">Electivo Específico</div>
                             </th>
-                            <th style="height: 250px; width: 50px; vertical-align: middle!important;">
-                                <div class="rotate">Electivo Especialidad</div>
+                            <th style="vertical-align: middle!important;"  class="reducir">
+                                <div class="rotate2">Electivo Especialidad</div>
                             </th>
-                            <th style="height: 100px; width: 50px; vertical-align: middle!important;">
-                                <div class="rotate">Total</div>
+                            <th style="vertical-align: middle!important;" class="reducir">
+                                <div class="rotate2">Total</div>
                             </th>
                         </tr>
                         </thead>
                         <tbody>
-                        @foreach($ciclo as $ci)
+                        @foreach($ciclo as $key=>$ci)
                             <tr align="center">
-                                <td></td>
+                                @if($key == 0)
+                                <th rowspan="15" style="vertical-align: middle!important; width: 150px !important;">
+                                    <div class="rotate2 reducir">Asignaturas por ciclo</div>
+                                </th>
+                                @endif
                                 <td>{{$ci->Ciclo}}</td>
                                 <td>
                                     {{$plan->cursos->whereLoose('Ciclo',$ci->Ciclo)->whereLoose('curso_area_formativa_id','1')->whereLoose('TipoCurso','O')->sum('NumeroCreditos')}}
@@ -1796,9 +1802,9 @@
                                 <td class="text-center">{{$infra->capacidad}}</td>
                                 <td>
                                     <ul>
-                                    @foreach($infra->mobiliario as $mobi)
-                                        <li>{{utf8_encode($mobi->descripcion)}}</li>
-                                    @endforeach
+                                        @foreach($infra->mobiliario as $mobi)
+                                            <li>{{utf8_encode($mobi->descripcion)}}</li>
+                                        @endforeach
                                     </ul>
                                 </td>
                                 <td>
@@ -2521,6 +2527,9 @@
     </div>
 
 @endsection
+@section('js')
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js"></script>
+@endsection
 @section('css')
     <style>
         p {
@@ -2531,7 +2540,7 @@
             font-size: 35px;
         }
 
-        .rotate {
+        .rotate2 {
             /* Safari */
             -webkit-transform: rotate(-90deg);
 
@@ -2575,6 +2584,41 @@
 
         .no-break {
             page-break-inside: avoid !important;
+        }
+
+
+
+        th.rotate {
+            /* Something you can count on */
+            height: 240px;
+
+        }
+
+        th.rotate > div {
+            transform:
+                /* Magic Numbers */
+                    translate(0, 50px)
+                        /* 45 is really 360 - 45 */
+                    rotate(-90deg);
+            /* Safari */
+            -webkit-transform:  translate(0, 50px) rotate(-90deg);
+
+            /* Firefox */
+            -moz-transform: translate(0, 50px)  rotate(-90deg);
+
+            /* IE */
+            -ms-transform: translate(0, 50px)  rotate(-90deg);
+
+            /* Opera */
+            -o-transform: translate(0, 50px)  rotate(-90deg);
+
+            /* Internet Explorer */
+            filter: progid:DXImageTransform.Microsoft.BasicImage(rotation=3);
+            width: 45px;
+        }
+        th.rotate > div > span {
+           /* border-bottom: 1px solid #ccc;*/
+            /*padding: 5px 10px;*/
         }
     </style>
 @endsection
