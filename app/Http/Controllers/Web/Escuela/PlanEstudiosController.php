@@ -1396,7 +1396,7 @@ class PlanEstudiosController extends Controller
             return $curso;
         });
 
-        if (user()->administrador() && user()->id == 49) {
+        if (user()->administrador()) {
             return PDF::loadView('app.escuela.plan_estudios.plan_print_admin', compact('plan', 'escuela', 'curricula', 'ciclo', 'numespec', 'espec', 'cursos'))
                 ->stream('Plan de estudios.pdf');
         }
