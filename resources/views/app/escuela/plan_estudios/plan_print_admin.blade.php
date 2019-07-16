@@ -1784,7 +1784,7 @@
                 </div>
                 <div class="row mar-lft">
                     <div class="col-xs-12">
-                        <table class="table table-bordered table-condensed"
+                        <table class="table table-bordered table-condensed  no-break"
                                style="font-size: 35px;">
                             <tbody>
                             <tr class="bg-gray">
@@ -1793,8 +1793,6 @@
                                 <th class="text-center"><b>Mobiliario</b></th>
                                 <th class="text-center"><b>Equipamiento</b></th>
                             </tr>
-                            </tbody>
-                            <tbody>
                             @foreach($ambiente->infraestructura as $infra)
                                 <tr>
                                     <td>{{$infra->cantidad}}</td>
