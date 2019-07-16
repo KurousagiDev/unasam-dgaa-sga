@@ -88,11 +88,11 @@
                     </q-item>
                 </q-list>
             </q-card-section>
-            <q-card-actions align="between">
+            <q-card-actions align="center">
                 <q-btn color="primary" flat label="Excel" icon="mdi-file-excel"
                        @click="exportaTablaExcel(id_tabla,nombre_archivo)"></q-btn>
-                <q-btn color="primary" flat label="Pdf" icon="mdi-file-pdf"></q-btn>
-                <q-btn color="primary" flat label="Copiar" icon="file_copy"></q-btn>
+                <!--q-btn color="primary" flat label="Pdf" icon="mdi-file-pdf"></q-btn>
+                <q-btn color="primary" flat label="Copiar" icon="file_copy"></q-btn-->
             </q-card-actions>
             <q-card-section v-show="ver_tabla_exportar">
                 <q-scroll-area style="height: 100px;">

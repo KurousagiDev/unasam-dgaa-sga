@@ -5,6 +5,8 @@ namespace App\Http\Controllers\Web\Tutoria\Escuela;
 use App\Escuela;
 use App\Http\Requests\EscuelaRequest as Request;
 use App\Http\Controllers\Controller;
+use DB;
+use PDF;
 
 class TutoradosController extends Controller
 {
@@ -49,9 +51,17 @@ class TutoradosController extends Controller
      * @param  int $id
      * @return \Illuminate\Http\Response
      */
-    public function show($id)
+    public function show(Escuela $escuela, $semestre, Request $request)
     {
-        //
+        $alumnos = DB::connection('sqlsrv')->select('EXEC tutoria.kw_escuela_tutorados_index_listar_alumnos ?,?', [
+            $escuela->id, $semestre
+        ]);
+
+        $alumnos = $this->convierteConsultaAObjeto($alumnos);
+
+        return PDF::loadView('tutoria.escuela.tutorados.show', compact('alumnos', 'escuela', 'semestre'))
+            ->stream('Tutorados - ' . $escuela->nombre . ', ' . $semestre);
+
     }
 
     /**

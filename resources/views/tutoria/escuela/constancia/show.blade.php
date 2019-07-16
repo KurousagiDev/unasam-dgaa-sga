@@ -53,7 +53,7 @@
     <style>
         p {
             font-size: 22px;
-            font-weight: 100 !important;
+            font-weight: 300 !important;
             text-align: justify;
         }
 

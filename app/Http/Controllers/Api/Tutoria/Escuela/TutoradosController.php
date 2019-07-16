@@ -92,7 +92,8 @@ class TutoradosController extends Controller
         $this->validate($request, [
             'tutor_id' => 'required'
         ]);
-        $alumno = Alumno::where('id', $alumno)->firstOrFail();
+        $alumno = Alumno::select('id','alumno','NombreCompleto','Escuela','Curricula')->where('id', $alumno)->firstOrFail();
+        $alumno->NombreCompleto = $alumno->NombreCompleto;
         $semestre = $this->inicializarSemestre($request);
         $tutores = $alumno->tutores()->where('semestre', $semestre)->get();
 

@@ -15,10 +15,12 @@
 @endsection
 @section('content')
     <div class="row justify-left relative-position">
-        <div class="col-md-12">
+        <div class="col-12">
             <q-card square>
                 <q-card-section>
-                    @include('tutoria.escuela._selector_escuelas', ["ruta" => "'/tutoria/escuela/'+escuela_id+'/tutorados?semestre='+semestre"])
+                    @include('tutoria.escuela._selector_escuelas', [
+                    "ruta" => "'/tutoria/escuela/'+escuela_id+'/tutorados?semestre='+semestre", "printable" => true
+                    ])
                 </q-card-section>
                 <q-separator inset></q-separator>
                 <q-card-section>
@@ -27,9 +29,9 @@
                     <input type="hidden" id="ruta_index"
                            value="{{route('api.tutoria.escuela.tutorados.index', [$escuela])}}">
                     <div class="row">
-                        <div class="col-md-12">
+                        <div class="col-12">
                             <q-table :columns="columnas" row-key="id" :data="alumnos" :pagination.sync="pagination"
-                                     :filter="filtro" flat bordered dense separator="vertical">
+                                     :filter="filtro" flat bordered dense separator="vertical" :visible-columns="visibleColumns">
                                 <template #top-right>
                                     <q-input dense debounce="300" v-model="filtro" placeholder="Buscar">
                                         <template #append>

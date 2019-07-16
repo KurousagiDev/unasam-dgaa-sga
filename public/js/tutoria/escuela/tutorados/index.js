@@ -17,7 +17,8 @@ new Vue({
                 align: 'left',
                 label: 'Apellidos y nombres',
                 field: 'nombre_completo',
-                sortable: true, exportable: true
+                sortable: true,
+                exportable: true
             },
             {
                 name: 'curricula',
@@ -41,14 +42,16 @@ new Vue({
                 align: 'right',
                 label: 'Cursos',
                 field: 'cursos_matriculados',
-                sortable: true, exportable: true
+                sortable: true,
+                exportable: true
             },
             {
                 name: 'creditos_matriculados',
                 align: 'right',
                 label: 'Créditos',
                 field: 'creditos_matriculados',
-                sortable: true, exportable: true
+                sortable: true,
+                exportable: true
             },
             {name: 'tutor_id', align: 'center', label: 'Tutor', field: 'nombre_tutor', sortable: true, exportable: true}
         ],
@@ -98,6 +101,15 @@ new Vue({
         },
         cancelarDesignacion: function (docente, docente_inicial) {
             docente.tutor_id = 0;
+        }
+    },
+    computed: {
+        visibleColumns: function () {
+            let columns = ['codigo', 'nombre_completo', 'curricula', 'sexo', 'vez_maxima', 'cursos_matriculados', 'creditos_matriculados', 'tutor_id'];
+            if (!this.$q.screen.gt.xs) {
+                columns = ['nombre_completo', 'tutor_id'];
+            }
+            return columns;
         }
     }
 });

@@ -84,5 +84,14 @@ new Vue({
                 docente.loading = false;
             });
         }
+    },
+    computed: {
+        visibleColumns: function(){
+            let columns = ['codigo','nombre_completo','condicion','tiene_carga','es_tutor','tutorados','designar'];
+            if(!this.$q.screen.gt.xs){
+                columns = ['nombre_completo','designar'];
+            }
+            return columns;
+        }
     }
 });

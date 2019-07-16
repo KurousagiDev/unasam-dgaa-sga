@@ -32,7 +32,7 @@
                             <q-item-section>
                                 <q-item-label>Fecha de creación</q-item-label>
                                 <q-item-label
-                                        caption>{{\Carbon\Carbon::parse($seguimiento->created_at)->format('d/m/Y')}}</q-item-label>
+                                        caption>{{--\Carbon\Carbon::parse($seguimiento->created_at)->format('d/m/Y')--}}</q-item-label>
                             </q-item-section>
                             @if($seguimiento->derivado_bienestar)
                                 <q-item-section side>

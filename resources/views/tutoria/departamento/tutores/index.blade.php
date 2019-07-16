@@ -16,7 +16,9 @@
 @section('content')
     <q-card square class="relative-position" :flat="$q.screen.lt.md">
         <q-card-section>
-            @include('tutoria.departamento._selector_departamentos', ['ruta' => "'/tutoria/departamento/'+departamento_id+'/tutores?semestre='+semestre"])
+            @include('tutoria.departamento._selector_departamentos', [
+            'ruta' => "'/tutoria/departamento/'+departamento_id+'/tutores?semestre='+semestre", 'printable' => true
+            ])
         </q-card-section>
         <q-separator inset></q-separator>
         <q-card-section>
@@ -27,7 +29,7 @@
             <div class="row">
                 <div class="col-md-12 col-xs-12">
                     <q-table :columns="columnas" :data="docentes" row-key="id" :filter="filtro" title="Docentes"
-                             flat dense bordered separator="vertical" :pagination.sync="pagination">
+                             flat dense bordered separator="vertical" :pagination.sync="pagination" :visible-columns="visibleColumns">
                         <template #top-right>
                             <q-input dense debounce="300" v-model="filtro" placeholder="Buscar">
                                 <template #append>
@@ -52,11 +54,11 @@
                                 @{{ props.row.tutorados }}
                             </q-td>
                             <q-td key="designar" :props="props">
-                                <q-btn v-if="props.row.es_tutor" label="Quitar designación"
+                                <q-btn v-if="props.row.es_tutor" :label="$q.screen.gt.xs?'Quitar designación':'Quitar'"
                                        @click="quitarDesignacion(props.row)" :loading="props.row.loading"
                                        icon="close" flat size="sm" color="negative">
                                 </q-btn>
-                                <q-btn v-else label=" Designar como tutor"
+                                <q-btn v-else :label="$q.screen.gt.xs?'Designar como tutor':'Designar'" no-wrap
                                        @click="designarDocente(props.row)" :loading="props.row.loading"
                                        icon="check" flat size="sm" color="secondary">
                                 </q-btn>
