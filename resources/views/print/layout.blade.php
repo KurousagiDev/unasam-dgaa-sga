@@ -25,6 +25,9 @@
         .mar-lft {
             margin-left: 10px;
         }
+        .mar-2-lft {
+            margin-left: 20px;
+        }
     </style>
     @yield('css')
 

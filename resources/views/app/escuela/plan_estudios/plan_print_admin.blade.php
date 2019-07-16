@@ -1660,190 +1660,184 @@
         <div class="row mar-lft">
             <div class="col-xs-12">
                 <p><b>12. Recursos</b></p><br>
-                <div class="row mar-lft">
-                    <div class="col-xs-12">
-                        <p><b>12.1. Recursos humanos</b></p><br>
-                    </div>
-                    <div class="row mar-lft">
-                        <div class="row mar-lft">
-                            <div class="col-xs-12">
-                                <p><b>12.1.1. Personal directivo</b></p><br>
-                            </div>
-                        </div>
-                    </div>
+            </div>
+        </div>
+        <div class="row mar-2-lft">
+            <div class="col-xs-12">
+                <p><b>12.1. Recursos humanos</b></p><br>
+            </div>
+        </div>
+        <div class="row mar-2-lft">
+            <div class="col-xs-12">
+                <p><b>12.1.1. Personal directivo</b></p><br>
+            </div>
+        </div>
+        <div class="row mar-2-lft">
+            <div class="col-xs-12">
+                <table class="table table-responsive table-bordered table-condensed"
+                       style="font-size: 32px; width: 100% !important;">
+                    <thead>
+                    <tr class="bg-gray">
+                        <th class="text-center"><b>Cargo</b>
+                        </th>
+                        <th class="text-center"><b>Nombres y Apellidos</b></th>
+                        <th class="text-center"><b>Último Grado</b></th>
+                        <th class="text-center"><b>Condición en el cargo</b></th>
+                        <th width="25%" class="text-center"><b>Período de vigencia</b></th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    @foreach($plan->personaldirectivo as $personal)
+                        <tr>
+                            <td>{{utf8_encode($personal->cargo)}}</td>
+                            <td>{{utf8_encode($personal->nombre_completo)}}</td>
+                            <td>{{$personal->ultimo_grado}}</td>
+                            <td>{{$personal->condicion_cargo}}</td>
+                            <td>F.I.: {{$personal->fecha_inicio}}<br>
+                                F.T.: {{$personal->fecha_termino}}</td>
+                        </tr>
+                    @endforeach
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        <br>
+        <div class="row mar-2-lft">
+            <div class="col-xs-12">
+                <p><b>12.1.2. Plana docente</b></p><br>
+            </div>
+        </div>
+        <br>
+        <div class="row mar-2-lft">
+            <p><b>Docentes nombrados</b></p>
+        </div>
+        <div class="row">
+            <div class="col-xs-12">
+                <table class="table table-responsive table-bordered table-condensed"
+                       style="font-size: 32px; width: 100% !important;">
+                    <thead>
+                    <tr class="bg-gray">
+                        <th class="text-center"><b>N°</b></th>
+                        <th class="text-center"><b>Nombres y Apellidos</b></th>
+                        <th class="text-center"><b>Grado Académico</b></th>
+                        <th class="text-center"><b>Título profesional</b></th>
+                        <th width="25%" class="text-center"><b>Especialidad</b></th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    @foreach($plan->nombrados as $key=>$nombrado)
+                        <tr>
+                            <td>{{$key+1}}</td>
+                            <td>{{utf8_encode($nombrado->NombreCompleto)}}</td>
+                            <td>{{$nombrado->grado->Descripcion}}</td>
+                            <td>{{utf8_encode($nombrado->pivot->titulo)}}</td>
+                            <td>{{utf8_encode($nombrado->pivot->especialidad)}}</td>
+                        </tr>
+                    @endforeach
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        <br>
+        <div class="row mar-2-lft">
+            <p><b>Docentes contratados</b></p>
+        </div>
+        <div class="row">
+            <div class="col-xs-12">
+                <table class="table table-responsive table-bordered table-condensed"
+                       style="font-size: 35px; width: 100% !important;">
+                    <thead>
+                    <tr class="bg-gray">
+                        <th class="text-center"><b>N°</b></th>
+                        <th class="text-center"><b>Nombres y Apellidos</b></th>
+                        <th class="text-center"><b>Grado Académico</b></th>
+                        <th class="text-center"><b>Título profesional</b></th>
+                        <th width="25%" class="text-center"><b>Especialidad</b></th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    @foreach($plan->contratados as $key=>$contratados)
+                        <tr>
+                            <td>{{$key+1}}</td>
+                            <td>{{utf8_encode($contratados->NombreCompleto)}}</td>
+                            <td>{{$contratados->grado->Descripcion}}</td>
+                            <td>{{utf8_encode($contratados->pivot->titulo)}}</td>
+                            <td>{{utf8_encode($contratados->pivot->especialidad)}}</td>
+                        </tr>
+                    @endforeach
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        <br>
+        <div class="row mar-lft">
+            <div class="col-xs-12">
+                <p><b>12.2. Infraestructura y equipamiento</b></p><br>
+            </div>
+        </div>
+        @foreach($plan->tipo_ambiente as $key=>$ambiente)
+            <div class="row mar-lft">
+                <div class="col-xs-12">
+                    <p><b>12.2.{{$key+1}}. {{utf8_encode($ambiente->descripcion)}}</b></p><br>
                 </div>
-                <div class="row mar-lft">
-                    <div class="col-xs-12">
-                        <table class="table table-responsive table-bordered table-condensed"
-                               style="font-size: 32px; width: 100% !important;">
-                            <thead>
-                            <tr class="bg-gray">
-                                <th class="text-center"><b>Cargo</b>
-                                </th>
-                                <th class="text-center"><b>Nombres y Apellidos</b></th>
-                                <th class="text-center"><b>Último Grado</b></th>
-                                <th class="text-center"><b>Condición en el cargo</b></th>
-                                <th width="25%" class="text-center"><b>Período de vigencia</b></th>
+            </div>
+            <div class="row mar-lft break-after">
+                <div class="col-xs-12">
+                    <table class="table table-bordered table-condensed"
+                           style="font-size: 35px;">
+                        <tbody>
+                        <tr class="bg-gray">
+                            <th class="text-center"><b>Cantidad</b></th>
+                            <th class="text-center"><b>Capacidad</b></th>
+                            <th class="text-center"><b>Mobiliario</b></th>
+                            <th class="text-center"><b>Equipamiento</b></th>
+                        </tr>
+                        </tbody>
+                        <tbody>
+                        @foreach($ambiente->infraestructura as $infra)
+                            <tr>
+                                <td>{{$infra->cantidad}}</td>
+                                <td>{{$infra->capacidad}}</td>
+                                <td>@foreach($infra->mobiliario as $mobi)
+                                        - {{utf8_encode($mobi->descripcion)}}<br>
+                                    @endforeach</td>
+                                <td>
+                                    @foreach($infra->equipamiento as $equi)
+                                        - {{utf8_encode($equi->descripcion)}}<br>
+                                    @endforeach
+                                </td>
                             </tr>
-                            </thead>
-                            <tbody>
-                            @foreach($plan->personaldirectivo as $personal)
-                                <tr>
-                                    <td>{{utf8_encode($personal->cargo)}}</td>
-                                    <td>{{utf8_encode($personal->nombre_completo)}}</td>
-                                    <td>{{$personal->ultimo_grado}}</td>
-                                    <td>{{$personal->condicion_cargo}}</td>
-                                    <td>F.I.: {{$personal->fecha_inicio}}<br>
-                                        F.T.: {{$personal->fecha_termino}}</td>
-                                </tr>
-                            @endforeach
-                            </tbody>
-                        </table>
-                    </div>
+                        @endforeach
+                        </tbody>
+                    </table>
+                    <br>
                 </div>
-                <br>
-                <div class="row mar-lft">
-                    <div class="row mar-lft">
-                        <div class="row mar-lft">
-                            <div class="col-xs-12">
-                                <p><b>12.1.2. Plana docente</b></p><br>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <br>
-                <div class="row mar-lft">
-                    <div class="row mar-lft">
-                        <p><b>Docentes nombrados</b></p>
-                    </div>
-                    <div class="col-xs-12">
-                        <table class="table table-responsive table-bordered table-condensed"
-                               style="font-size: 32px; width: 100% !important;">
-                            <thead>
-                            <tr class="bg-gray">
-                                <th class="text-center"><b>N°</b></th>
-                                <th class="text-center"><b>Nombres y Apellidos</b></th>
-                                <th class="text-center"><b>Grado Académico</b></th>
-                                <th class="text-center"><b>Título profesional</b></th>
-                                <th width="25%" class="text-center"><b>Especialidad</b></th>
-                            </tr>
-                            </thead>
-                            <tbody>
-                            @foreach($plan->nombrados as $key=>$nombrado)
-                                <tr>
-                                    <td>{{$key+1}}</td>
-                                    <td>{{utf8_encode($nombrado->NombreCompleto)}}</td>
-                                    <td>{{$nombrado->grado->Descripcion}}</td>
-                                    <td>{{utf8_encode($nombrado->pivot->titulo)}}</td>
-                                    <td>{{utf8_encode($nombrado->pivot->especialidad)}}</td>
-                                </tr>
-                            @endforeach
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
-                <br>
-                <div class="row mar-lft">
-                    <div class="row mar-lft">
-                        <p><b>Docentes contratados</b></p>
-                    </div>
-                    <div class="col-xs-12">
-                        <table class="table table-responsive table-bordered table-condensed"
-                               style="font-size: 35px; width: 100% !important;">
-                            <thead>
-                            <tr class="bg-gray">
-                                <th class="text-center"><b>N°</b></th>
-                                <th class="text-center"><b>Nombres y Apellidos</b></th>
-                                <th class="text-center"><b>Grado Académico</b></th>
-                                <th class="text-center"><b>Título profesional</b></th>
-                                <th width="25%" class="text-center"><b>Especialidad</b></th>
-                            </tr>
-                            </thead>
-                            <tbody>
-                            @foreach($plan->contratados as $key=>$contratados)
-                                <tr>
-                                    <td>{{$key+1}}</td>
-                                    <td>{{utf8_encode($contratados->NombreCompleto)}}</td>
-                                    <td>{{$contratados->grado->Descripcion}}</td>
-                                    <td>{{utf8_encode($contratados->pivot->titulo)}}</td>
-                                    <td>{{utf8_encode($contratados->pivot->especialidad)}}</td>
-                                </tr>
-                            @endforeach
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
-                <br>
-                <div class="row mar-lft">
-                    <div class="col-xs-12">
-                        <p><b>12.2. Infraestructura y equipamiento</b></p><br>
-                    </div>
-                </div>
-                @foreach($plan->tipo_ambiente as $key=>$ambiente)
-                    <div class="row mar-lft">
-                        <div class="col-xs-12">
-                            <p><b>12.2.{{$key+1}}. {{utf8_encode($ambiente->descripcion)}}</b></p><br>
-                        </div>
-                    </div>
-                    <div class="row mar-lft break-after">
-                        <div class="col-xs-12">
-                            <table class="table table-bordered table-condensed"
-                                   style="font-size: 35px;">
-                                <tbody>
-                                <tr class="bg-gray">
-                                    <th class="text-center"><b>Cantidad</b></th>
-                                    <th class="text-center"><b>Capacidad</b></th>
-                                    <th class="text-center"><b>Mobiliario</b></th>
-                                    <th class="text-center"><b>Equipamiento</b></th>
-                                </tr>
-                                </tbody>
-                                <tbody>
-                                @foreach($ambiente->infraestructura as $infra)
-                                    <tr>
-                                        <td>{{$infra->cantidad}}</td>
-                                        <td>{{$infra->capacidad}}</td>
-                                        <td>@foreach($infra->mobiliario as $mobi)
-                                                - {{utf8_encode($mobi->descripcion)}}<br>
-                                            @endforeach</td>
-                                        <td>
-                                            @foreach($infra->equipamiento as $equi)
-                                                - {{utf8_encode($equi->descripcion)}}<br>
-                                            @endforeach
-                                        </td>
-                                    </tr>
-                                @endforeach
-                                </tbody>
-                            </table>
-                            <br>
-                        </div>
-                    </div>
-                @endforeach
-                <div class="row mar-lft">
-                    <div class="col-xs-12">
-                        <p><b>12.2.{{count($plan->tipo_ambiente)+1}}. Medios y recursos didácticos</b></p><br>
-                    </div>
-                </div>
-                <div class="row mar-lft">
-                    <div class="col-xs-12">
-                        <table class="table table-bordered table-condensed"
-                               style="font-size: 35px">
-                            <thead>
-                            <tr class="bg-gray">
-                                <th class="text-center"><b>Cantidad</b></th>
-                                <th class="text-center"><b>Descripción</b></th>
-                            </tr>
-                            </thead>
-                            <tbody>
-                            @foreach($plan->recursosdidacticos as $recurso)
-                                <tr align="center">
-                                    <td>{{$recurso->cantidad}}</td>
-                                    <td>{{utf8_encode($recurso->descripcion)}}</td>
-                                </tr>
-                            @endforeach
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
+            </div>
+        @endforeach
+        <div class="row mar-lft">
+            <div class="col-xs-12">
+                <p><b>12.2.{{count($plan->tipo_ambiente)+1}}. Medios y recursos didácticos</b></p><br>
+            </div>
+        </div>
+        <div class="row mar-lft">
+            <div class="col-xs-12">
+                <table class="table table-bordered table-condensed"
+                       style="font-size: 35px">
+                    <thead>
+                    <tr class="bg-gray">
+                        <th class="text-center"><b>Cantidad</b></th>
+                        <th class="text-center"><b>Descripción</b></th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    @foreach($plan->recursosdidacticos as $recurso)
+                        <tr align="center">
+                            <td>{{$recurso->cantidad}}</td>
+                            <td>{{utf8_encode($recurso->descripcion)}}</td>
+                        </tr>
+                    @endforeach
+                    </tbody>
+                </table>
             </div>
         </div>
         <br>
@@ -2559,8 +2553,8 @@
         }
 
         .identificador {
-           /* padding-left: 60px;
-            margin-right: 60px;*/
+            /* padding-left: 60px;
+             margin-right: 60px;*/
             width: 85%;
             margin-right: auto;
         }
@@ -2573,9 +2567,11 @@
         .break-before {
             page-break-before: always !important;
         }
+
         .break-after {
             page-break-after: always !important;
         }
+
         .no-break {
             page-break-inside: avoid !important;
         }
