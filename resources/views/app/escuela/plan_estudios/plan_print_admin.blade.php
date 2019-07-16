@@ -1775,14 +1775,11 @@
                 <p><b>12.2. Infraestructura y equipamiento</b></p><br>
             </div>
         </div>
-        <div class="no-break">
         @foreach($plan->tipo_ambiente as $key=>$ambiente)
-            <div class="row mar-lft">
+            <div class="row mar-lft no-break">
                 <div class="col-xs-12">
                     <p><b>12.2.{{$key+1}}. {{utf8_encode($ambiente->descripcion)}}</b></p><br>
                 </div>
-            </div>
-            <div class="row mar-lft">
                 <div class="col-xs-12">
                     <table class="table table-bordered table-condensed"
                            style="font-size: 35px;">
@@ -1809,11 +1806,9 @@
                         @endforeach
                         </tbody>
                     </table>
-                    <br>
                 </div>
             </div>
         @endforeach
-        </div>
         <div class="row mar-lft">
             <div class="col-xs-12">
                 <p><b>12.2.{{count($plan->tipo_ambiente)+1}}. Medios y recursos didácticos</b></p><br>
