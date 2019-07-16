@@ -5,7 +5,7 @@
         @include('layouts.tutoria.reportes._header')
         <div class="row">
             <div class="col-xs-8">
-                <h1>Listado de tutores
+                <h1>Listado de tutores {{$semestre}}
                 </h1>
             </div>
             <div class="col-xs-4 pull-right">
