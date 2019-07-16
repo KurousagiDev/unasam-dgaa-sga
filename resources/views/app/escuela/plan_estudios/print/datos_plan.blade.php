@@ -49,10 +49,10 @@
                             cambios</b></h4></td>
             </tr>
             <tr>
-                <td width="15%" class="text-center"><b>Versión</b></td>
+                <td width="5%" class="text-center"><b>Versión</b></td>
                 <td width="20%" class="text-center"><b>Aprobó</b></td>
                 <td width="10%" class="text-center"><b>Fecha de Aprobación</b></td>
-                <td width="15%" class="text-center"><b>Descripción del cambio</b></td>
+                <td width="25%" class="text-center"><b>Descripción del cambio</b></td>
                 <td width="15%" class="text-center"><b>Instrumento Aprobatorio</b></td>
             </tr>
             @foreach($plan->controlcambios as $cambio)
