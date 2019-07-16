@@ -1775,45 +1775,45 @@
                 <p><b>12.2. Infraestructura y equipamiento</b></p><br>
             </div>
         </div>
+        <div class="no-break">
         @foreach($plan->tipo_ambiente as $key=>$ambiente)
-            <div class="col-xs-12 no-break">
-                <div class="row mar-lft">
-                    <div class="col-xs-12">
-                        <p><b>12.2.{{$key+1}}. {{utf8_encode($ambiente->descripcion)}}</b></p><br>
-                    </div>
+            <div class="row mar-lft">
+                <div class="col-xs-12">
+                    <p><b>12.2.{{$key+1}}. {{utf8_encode($ambiente->descripcion)}}</b></p><br>
                 </div>
-                <div class="row mar-lft">
-                    <div class="col-xs-12">
-                        <table class="table table-bordered table-condensed  no-break"
-                               style="font-size: 35px;">
-                            <tbody>
-                            <tr class="bg-gray">
-                                <th class="text-center"><b>Cantidad</b></th>
-                                <th class="text-center"><b>Capacidad</b></th>
-                                <th class="text-center"><b>Mobiliario</b></th>
-                                <th class="text-center"><b>Equipamiento</b></th>
+            </div>
+            <div class="row mar-lft">
+                <div class="col-xs-12">
+                    <table class="table table-bordered table-condensed"
+                           style="font-size: 35px;">
+                        <tbody>
+                        <tr class="bg-gray">
+                            <th class="text-center"><b>Cantidad</b></th>
+                            <th class="text-center"><b>Capacidad</b></th>
+                            <th class="text-center"><b>Mobiliario</b></th>
+                            <th class="text-center"><b>Equipamiento</b></th>
+                        </tr>
+                        @foreach($ambiente->infraestructura as $infra)
+                            <tr>
+                                <td>{{$infra->cantidad}}</td>
+                                <td>{{$infra->capacidad}}</td>
+                                <td>@foreach($infra->mobiliario as $mobi)
+                                        - {{utf8_encode($mobi->descripcion)}}<br>
+                                    @endforeach</td>
+                                <td>
+                                    @foreach($infra->equipamiento as $equi)
+                                        - {{utf8_encode($equi->descripcion)}}<br>
+                                    @endforeach
+                                </td>
                             </tr>
-                            @foreach($ambiente->infraestructura as $infra)
-                                <tr>
-                                    <td>{{$infra->cantidad}}</td>
-                                    <td>{{$infra->capacidad}}</td>
-                                    <td>@foreach($infra->mobiliario as $mobi)
-                                            - {{utf8_encode($mobi->descripcion)}}<br>
-                                        @endforeach</td>
-                                    <td>
-                                        @foreach($infra->equipamiento as $equi)
-                                            - {{utf8_encode($equi->descripcion)}}<br>
-                                        @endforeach
-                                    </td>
-                                </tr>
-                            @endforeach
-                            </tbody>
-                        </table>
-                        <br>
-                    </div>
+                        @endforeach
+                        </tbody>
+                    </table>
+                    <br>
                 </div>
             </div>
         @endforeach
+        </div>
         <div class="row mar-lft">
             <div class="col-xs-12">
                 <p><b>12.2.{{count($plan->tipo_ambiente)+1}}. Medios y recursos didácticos</b></p><br>
