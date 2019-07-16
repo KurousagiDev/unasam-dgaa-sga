@@ -1794,13 +1794,19 @@
                             <tr>
                                 <td>{{$infra->cantidad}}</td>
                                 <td>{{$infra->capacidad}}</td>
-                                <td>@foreach($infra->mobiliario as $mobi)
-                                        - {{utf8_encode($mobi->descripcion)}}<br>
-                                    @endforeach</td>
                                 <td>
-                                    @foreach($infra->equipamiento as $equi)
-                                        - {{utf8_encode($equi->descripcion)}}<br>
+                                    <ul>
+                                    @foreach($infra->mobiliario as $mobi)
+                                        <li>{{utf8_encode($mobi->descripcion)}}</li>
                                     @endforeach
+                                    </ul>
+                                </td>
+                                <td>
+                                    <ul>
+                                        @foreach($infra->equipamiento as $equi)
+                                            <li>{{utf8_encode($equi->descripcion)}}</li>
+                                        @endforeach
+                                    </ul>
                                 </td>
                             </tr>
                         @endforeach
