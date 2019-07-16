@@ -807,10 +807,10 @@ class PlanEstudiosController extends Controller
             $area->nombre = utf8_encode($area->nombre);
             return $area;
         });
-       /* $plan->tipo_ambiente->map(function ($ambiente) {
-            $ambiente->descripcion = utf8_encode($ambiente->descripcion);
-            return $ambiente;
-        });*/
+        /* $plan->tipo_ambiente->map(function ($ambiente) {
+             $ambiente->descripcion = utf8_encode($ambiente->descripcion);
+             return $ambiente;
+         });*/
         $plan->objetivos->map(function ($objetivo) {
             $objetivo->descripcion = utf8_encode($objetivo->descripcion);
             return $objetivo;
@@ -1275,7 +1275,7 @@ class PlanEstudiosController extends Controller
             $unidades = $plan->load('modelo_educativo.competenciasgenericas.unidadescompetenciasgenericas');
             foreach ($unidades->modelo_educativo->competenciasgenericas as $competenciasgenericas) {
                 foreach ($competenciasgenericas->unidadescompetenciasgenericas as $unidadescompetenciasgenericas) {
-                    if ($plan->escuela_id==(int)($unidadescompetenciasgenericas->escuela_id)) {
+                    if ($plan->escuela_id == (int)($unidadescompetenciasgenericas->escuela_id)) {
                         $unidadescompetenciasgenericas->descripcion = utf8_encode($unidadescompetenciasgenericas->descripcion);
                         $unidadescompetenciasgenericas->competencia_type = utf8_encode($unidadescompetenciasgenericas->competencia_type);
                         $unidadescompetenciasgenericas->codigo = utf8_encode($unidadescompetenciasgenericas->codigo);
@@ -1397,10 +1397,10 @@ class PlanEstudiosController extends Controller
         });
 
         //return view('app.escuela.plan_estudios.plan_print', compact('plan', 'escuela', 'curricula', 'ciclo', 'numespec', 'espec','cursos'));
-if(user()->administrador() && user()->id == 49){
-    return PDF::loadView('app.escuela.plan_estudios.plan_print_admin', compact('plan', 'escuela', 'curricula', 'ciclo', 'numespec', 'espec', 'cursos'))
-        ->stream('Plan de estudios.pdf');
-}
+        if (user()->administrador() && user()->id == 49) {
+            return PDF::loadView('app.escuela.plan_estudios.plan_print_admin', compact('plan', 'escuela', 'curricula', 'ciclo', 'numespec', 'espec', 'cursos'))
+                ->stream('Plan de estudios.pdf');
+        }
         return PDF::loadView('app.escuela.plan_estudios.plan_print', compact('plan', 'escuela', 'curricula', 'ciclo', 'numespec', 'espec', 'cursos'))
             ->stream('Plan de estudios.pdf');
     }
