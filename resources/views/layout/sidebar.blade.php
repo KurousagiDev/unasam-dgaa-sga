@@ -104,8 +104,8 @@
                         <li class="list-header">Plataformas</li>
                         @include('layout.sidebar._sidebar_item', ['id' => 'plataforma_sva', 'url' => '/sva',
                   'icon' => 'ti-tablet', 'text' => 'Campus virtual UNASAM', 'is_title' => true, 'class'=> ''])
-                        {{--}}@include('layout.sidebar._sidebar_item', ['id' => 'plataforma_tutoria', 'url' => '/tutoria',
-                  'icon' => 'pli-doctor', 'text' => 'Sistema de tutoría', 'is_title' => true, 'class'=> ''])--}}
+                        @include('layout.sidebar._sidebar_item', ['id' => 'plataforma_tutoria', 'url' => '/tutoria',
+                  'icon' => 'pli-doctor', 'text' => 'Sistema de tutoría', 'is_title' => true, 'class'=> ''])
                         <li class="list-divider"></li>
                         <li class="list-header">Licenciamiento</li>
                         @include('layout.sidebar._sidebar_item', ['id' => 'plan_index1', 'url' => '/reportes',

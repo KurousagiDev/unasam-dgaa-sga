@@ -6,6 +6,7 @@ use App\DepartamentoAcademico;
 
 use App\Http\Requests\DepartamentoRequest as Request;
 use DB;
+use PDF;
 
 use App\Http\Controllers\Controller;
 
@@ -21,8 +22,7 @@ class TutoresController extends Controller
         $semestre = $this->inicializarSemestre($request);
         $departamento = DepartamentoAcademico::findOrFail($departamento);
 
-        return view('tutoria.departamento.tutores.index',
-            compact('departamento', 'semestre'));
+        return view('tutoria.departamento.tutores.index', compact('departamento', 'semestre'));
     }
 
     /**
@@ -52,9 +52,15 @@ class TutoresController extends Controller
      * @param  int $id
      * @return \Illuminate\Http\Response
      */
-    public function show($id)
+    public function show($departamento, $semestre, Request $request)
     {
-        //
+
+        $docentes = DB::connection('sqlsrv')->select('EXEC tutoria.kw_departamento_tutores_index ?,?', [$departamento, $semestre]);
+        $docentes = $this->convierteConsultaAObjeto($docentes);
+        $docentes = $docentes->whereLoose('es_tutor', true);
+        $departamento = DepartamentoAcademico::findOrFail($departamento);
+        return PDF::loadView('tutoria.departamento.tutores.show', compact('docentes', 'departamento', 'semestre'))
+            ->stream('Tutores - ' . $departamento->nombre . ', ' . $semestre);
     }
 
     /**

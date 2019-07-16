@@ -22,7 +22,7 @@
         <q-list>
             @include('layouts.tutoria.menubar._list_item', ['title' => 'Inicio','icon' => 'home', 'route' => '/tutoria'])
 
-        @if (guard()=='alumno')
+            @if (guard()=='alumno')
                 @include('layouts.tutoria.menubar.alumnos')
             @endif
             @if (guard()=='docente')
@@ -31,6 +31,10 @@
             @if (guard()=='admin')
                 @if(user()->administrador())
                     @include('layouts.tutoria.menubar._autoridades.admin')
+                @elseif(user()->esDirectorDepartamento())
+                    @include('layouts.tutoria.menubar._autoridades.director_departamento')
+                @elseif(user()->esDirectorEscuela())
+                    @include('layouts.tutoria.menubar._autoridades.director_escuela')
                 @else
                     @include('layouts.tutoria.menubar.autoridades')
                 @endif
