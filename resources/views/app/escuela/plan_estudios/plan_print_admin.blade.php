@@ -1781,12 +1781,12 @@
                     <p><b>12.2.{{$key+1}}. {{utf8_encode($ambiente->descripcion)}}</b></p><br>
                 </div>
                 <div class="col-xs-12">
-                    <table class="table table-bordered table-condensed"
+                    <table class="table table-bordered table-condensed no-break"
                            style="font-size: 35px;">
                         <tbody>
                         <tr class="bg-gray">
-                            <th class="text-center" style="font-size: 14px"><b>Cantidad</b></th>
-                            <th class="text-center" style="font-size: 14px"><b>Capacidad</b></th>
+                            <th class="text-center"><b>Cant.</b></th>
+                            <th class="text-center"><b>Cap.</b></th>
                             <th class="text-center"><b>Mobiliario</b></th>
                             <th class="text-center"><b>Equipamiento</b></th>
                         </tr>
@@ -2523,7 +2523,7 @@
 @endsection
 @section('css')
     <style>
-        p, li {
+        p {
             text-align: justify !important;
         }
 
