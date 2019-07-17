@@ -37,13 +37,7 @@
             <div class="col-xs-12">
                 @foreach($generica->unidadescompetenciasgenericas as $key=>$unigenerica)
                     @if(user()->administrador())
-                        @if(!$unigenerica->where('escuela_id', $plan->escuela_id)->get()->isEmpty())
-                            @if($key==0)
-                                <b>CG{{$num+1}}. </b>{{utf8_encode($generica->descripcion)}}
-                            @else
-                                {{json_encode($unigenerica)}}
-                            @endif
-                        @endif
+                       {{$unigenerica->where('escuela_id', $plan->escuela_id)->get()->count()}}
                     @endif
                 @endforeach
                 <table class="table table-bordered table-condensed"
