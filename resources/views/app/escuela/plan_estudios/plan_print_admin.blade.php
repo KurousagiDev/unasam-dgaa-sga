@@ -41,7 +41,7 @@
                             @if($key==0)
                                 <b>CG{{$num+1}}. </b>{{utf8_encode($generica->descripcion)}}
                             @else
-                                {{$unigenerica}}
+                                {{json_encode($unigenerica)}}
                             @endif
                         @endif
                     @endif
