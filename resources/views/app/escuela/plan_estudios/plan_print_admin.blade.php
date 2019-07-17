@@ -1237,7 +1237,7 @@
                                    instrumentos son: </p>
                            </div>
                            <br>
-                           <div class="row">
+                           <div class="row no-break">
                                <div class="col-xs-12">
                                    <table class="table table-responsive table-bordered table-condensed"
                                           style="font-size: 35px; width: 100% !important;">
