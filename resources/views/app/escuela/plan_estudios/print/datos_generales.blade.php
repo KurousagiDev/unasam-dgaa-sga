@@ -50,10 +50,10 @@
     </div>
 </div>
 <div class="row break-after">
-    <div class="col-xs-2">
+    <div class="col-xs-1">
         
     </div>
-    <div class="col-xs-10">
+    <div class="col-xs-11">
         <ul>
             @foreach($plan->resoluciones as $resolucion)
                 <li>{{utf8_encode($resolucion->descripcion)}}</li>
