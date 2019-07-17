@@ -297,15 +297,16 @@
                     </div>
                 </div>
                 <br><br>
-                <div class="row mar-lft">
-                    <div class="col-xs-12">
-                        <p><b>7.2. Organización del Plan de Estudios por áreas formativas</b></p>
-                    </div>
-                </div>
+
             </div>
         </div>
         <br>
-        <div class="row">
+        <div class="row mar-lft">
+            <div class="col-xs-12">
+                <p><b>7.2. Organización del Plan de Estudios por áreas formativas</b></p>
+            </div>
+        </div>
+        <div class="row break-after">
             <div class="col-xs-12 text-center">
                 <table class="table table-bordered table-condensed" style="font-size: 20px">
                     <tbody>
@@ -430,10 +431,9 @@
                     </tbody>
                 </table>
             </div>
-
         </div>
         <br>
-        <div class="row mar-lft">
+        <div class="row mar-lft break-after">
             <div class="col-xs-12">
                 <p><b>7.3. Resumen de créditos por área formativa</b></p><br>
                 <div class="row">
