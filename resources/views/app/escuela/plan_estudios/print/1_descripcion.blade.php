@@ -84,7 +84,7 @@
                 </div>
             </div>
             <br><br>
-            <div class="col-xs-12">
+            <div class="col-xs-12 no-break">
                 <p><b>1.5. Justificación de la Actualización del Plan de Estudios </b></p>
                 <div class="row mar-lft">
                     <div class="col-xs-12">
