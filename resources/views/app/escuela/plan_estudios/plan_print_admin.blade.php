@@ -35,7 +35,7 @@
         <div class="row mar-lft page">
             <div class="col-xs-12">
                 <table class="table table-bordered table-condensed"
-                       style="font-size: 30px !important;">
+                       style="font-size: 28px !important;">
                     <thead>
                     <tr>
                         <th>Competencias genéricas</th>
