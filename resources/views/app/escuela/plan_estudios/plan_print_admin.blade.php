@@ -1512,7 +1512,7 @@
                     </div>
                 </div>
                 <br>
-                <div class="row">
+                <div class="row break-after">
                     <div class="col-xs-12">
                         <p><b>Ejemplo de procedimientos de evaluación:</b></p>
                         <table class="table table-responsive table-bordered table-condensed"
