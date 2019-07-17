@@ -1562,12 +1562,8 @@
                     <p><b>11.1. Evaluación de fin de carrera</b></p><br>
                 </div>
                 <div class="row mar-lft">
-                    <div class="row mar-lft">
-                        <div class="row mar-lft">
-                            <div class="col-xs-12">
-                                <p>{!! nl2br($plan->eval_fin_carrera) !!}</p><br>
-                            </div>
-                        </div>
+                    <div class="col-xs-12 mar-2-lft">
+                        <p>{!! nl2br($plan->eval_fin_carrera) !!}</p><br>
                     </div>
                 </div>
             </div>
@@ -1576,12 +1572,8 @@
                     <p><b>11.2. Requisitos de egreso</b></p><br>
                 </div>
                 <div class="row mar-lft">
-                    <div class="row mar-lft">
-                        <div class="row mar-lft">
-                            <div class="col-xs-12">
-                                <p>{!! nl2br($plan->requisitos_egreso) !!}</p><br>
-                            </div>
-                        </div>
+                    <div class="col-xs-12 mar-2-lft">
+                        <p>{!! nl2br($plan->requisitos_egreso) !!}</p><br>
                     </div>
                 </div>
             </div>
@@ -1590,12 +1582,8 @@
                     <p><b>11.3. Requisitos para obtener el grado de bachiller</b></p><br>
                 </div>
                 <div class="row mar-lft">
-                    <div class="row mar-lft">
-                        <div class="row mar-lft">
-                            <div class="col-xs-12">
-                                <p>{!! nl2br($plan->requisitos_bachiller) !!}</p><br>
-                            </div>
-                        </div>
+                    <div class="col-xs-12 mar-2-lft">
+                        <p>{!! nl2br($plan->requisitos_bachiller) !!}</p><br>
                     </div>
                 </div>
             </div>
@@ -1604,12 +1592,8 @@
                     <p><b>11.4. Requisitos para la titulación</b></p><br>
                 </div>
                 <div class="row mar-lft">
-                    <div class="row mar-lft">
-                        <div class="row mar-lft">
-                            <div class="col-xs-12">
-                                <p>{!! nl2br($plan->requisitos_titulo) !!}</p><br>
-                            </div>
-                        </div>
+                    <div class="col-xs-12 mar-2-lft">
+                        <p>{!! nl2br($plan->requisitos_titulo) !!}</p><br>
                     </div>
                 </div>
             </div>
