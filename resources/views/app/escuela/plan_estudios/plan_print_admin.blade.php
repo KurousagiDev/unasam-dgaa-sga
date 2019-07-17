@@ -35,7 +35,17 @@
         @foreach($plan->modelo_educativo->competenciasgenericas as $num=>$generica)
         <div class="row mar-lft break-after">
             <div class="col-xs-12">
-
+                @foreach($generica->unidadescompetenciasgenericas as $key=>$unigenerica)
+                    @if(user()->administrador())
+                        @if(!$unigenerica->where('escuela_id', $plan->escuela_id)->get()->empty())
+                            @if($key==0)
+                                <b>CG{{$num+1}}. </b>{{utf8_encode($generica->descripcion)}}
+                            @else
+                                OTRO
+                            @endif
+                        @endif
+                    @endif
+                @endforeach
                 <table class="table table-bordered table-condensed"
                        style="font-size: 28px !important;">
                     <thead>
@@ -86,7 +96,6 @@
                                     @endif
                                 </tr>
                             @endif
-
                         @endforeach
                         </tbody>
                 </table>
