@@ -1106,7 +1106,7 @@
                     </div>
                 </div>
                 <br>
-                <div class="row mar-lft">
+                <div class="row mar-lft no-break">
                     <div class="col-xs-12">
                         <p><b>10.2.2. Vínculo del proceso de enseñanza-aprendizaje con la
                                 investigación formativa</b></p><br>
@@ -1299,7 +1299,7 @@
                                    concretos a presentar). </p>
                            </div>
                            <br>
-                           <div class="row">
+                           <div class="row break-after">
                                <div class="col-xs-12">
                                    <table class="table table-responsive table-bordered table-condensed"
                                           style="font-size: 32px; width: 100% !important;">
@@ -1440,7 +1440,7 @@
                                </p>
                            </div>
                            <br>
-                           <div class="row">
+                           <div class="row break-after">
                                <div class="col-xs-12">
                                    <table class="table table-responsive table-bordered table-condensed"
                                           style="font-size: 32px; width: 100% !important;">
