@@ -32,7 +32,7 @@
                 </div>
             </div>
         </div>
-        <div class="row mar-lft page">
+        <div class="row mar-lft">
             <div class="col-xs-12">
                 <table class="table table-bordered table-condensed"
                        style="font-size: 28px !important;">
@@ -44,8 +44,9 @@
                         <th width="38%">Capacidades</th>
                     </tr>
                     </thead>
-                    <tbody>
+
                     @foreach($plan->modelo_educativo->competenciasgenericas as $num=>$generica)
+                        <tbody class="no-break">
                         @foreach($generica->unidadescompetenciasgenericas as $key=>$unigenerica)
                             @if($key==0)
                                 <tr>
@@ -86,8 +87,9 @@
                                 </tr>
                             @endif
                         @endforeach
+                        </tbody>
                     @endforeach
-                    </tbody>
+
                 </table>
             </div>
         </div>
