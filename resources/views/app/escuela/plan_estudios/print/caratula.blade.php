@@ -1,6 +1,6 @@
 <div class="row">
     <div class="col-xs-12 text-center" style="padding-top-top: 10px;">
-        <h2 style="font-weight: 300 !important;font-size:60px">
+        <h2 style="font-weight: 300 !important;font-size:55px">
             <b>UNIVERSIDAD NACIONAL</b>
         </h2>
     </div>
@@ -16,7 +16,7 @@
 <div class="row">
     <div class="col-xs-12 text-center" style="padding-top-top: 10px">
         <img src="{{ public_path() .'/images/ESCUDO_OFICIAL_UNASAM.png'}}"
-             width="400px" height="485px" alt="Unasam">
+             width="390px" height="475px" alt="Unasam">
     </div>
 </div>
 <br><br>
