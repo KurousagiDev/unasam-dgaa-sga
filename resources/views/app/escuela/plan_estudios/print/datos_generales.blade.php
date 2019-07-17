@@ -46,9 +46,11 @@
     <div class="col-xs-12 text-center" style="padding-top-top: 10px">
         <h4 style="font-weight: 300 !important;font-size:45px;">
             <b>Resoluciones de aprobación:</b>
-            @foreach($plan->resoluciones as $resolucion)
-                <br><br>- {{utf8_encode($resolucion->descripcion)}}
-            @endforeach
         </h4>
+        <ul>
+            @foreach($plan->resoluciones as $resolucion)
+                <li>{{utf8_encode($resolucion->descripcion)}}</li>
+            @endforeach
+        </ul>
     </div>
 </div>
