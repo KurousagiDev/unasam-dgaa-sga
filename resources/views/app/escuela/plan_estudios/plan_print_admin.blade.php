@@ -1686,7 +1686,7 @@
         <div class="row mar-2-lft">
             <p><b>Docentes contratados</b></p>
         </div>
-        <div class="row">
+        <div class="row break-after">
             <div class="col-xs-12">
                 <table class="table table-responsive table-bordered table-condensed"
                        style="font-size: 35px; width: 100% !important;">
@@ -1834,7 +1834,7 @@
                 </div>
             </div>
         </div>
-        <div class="row mar-lft">
+        <div class="row mar-lft break-after">
             <div class="col-xs-12">
                 <table class="table table-responsive table-bordered table-condensed"
                        style="font-size: 22px; width:100% !important;">
