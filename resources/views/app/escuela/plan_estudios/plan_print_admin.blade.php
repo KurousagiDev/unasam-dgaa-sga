@@ -1555,7 +1555,7 @@
             </div>
         </div>
         <br>
-        <div class="row mar-lft">
+        <div class="row mar-lft break-after">
             <div class="col-xs-12">
                 <p><b>11. Graduación y titulación</b></p><br>
                 <div class="row mar-lft">
