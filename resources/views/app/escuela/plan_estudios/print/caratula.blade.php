@@ -27,7 +27,7 @@
         </h3>
     </div>
 </div>
-<br><br>
+<br>
 <div class="row">
     <div class="col-xs-12 text-center" style="padding-top-top: 10px">
         <h3 style="font-weight: 300 !important; font-size:43px">
@@ -60,7 +60,7 @@
         </h2>
     </div>
 </div>
-<br><br><br>
+<br><br>
 <div class="row page">
     <div class="col-xs-12 text-center" style="padding-top-top: 10px">
         <h5 style="font-weight: 300 !important;font-size:40px">

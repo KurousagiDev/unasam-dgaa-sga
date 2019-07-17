@@ -35,13 +35,13 @@
         <div class="row mar-lft page">
             <div class="col-xs-12">
                 <table class="table table-bordered table-condensed"
-                       style="font-size: 28px !important;">
+                       style="font-size: 30px !important;">
                     <thead>
                     <tr>
-                        <th width="20%">Competencias genéricas</th>
-                        <th width="35%">Unidades de competencia</th>
-                        <th width="15%">Asignaturas</th>
-                        <th width="35%">Capacidades</th>
+                        <th>Competencias genéricas</th>
+                        <th>Unidades de competencia</th>
+                        <th>Asignaturas</th>
+                        <th width="38%">Capacidades</th>
                     </tr>
                     </thead>
                     <tbody>
