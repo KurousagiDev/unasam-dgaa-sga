@@ -1402,7 +1402,7 @@ class PlanEstudiosController extends Controller
                 ->stream('Plan de estudios.pdf');
         }
 */
-        return PDF::loadView('app.escuela.plan_estudios.plan_print', compact('plan', 'escuela', 'curricula', 'ciclo', 'numespec', 'espec', 'cursos'))
+        return PDF::loadView('app.escuela.plan_estudios.plan_print_admin', compact('plan', 'escuela', 'curricula', 'ciclo', 'numespec', 'espec', 'cursos'))
             ->stream('Plan de estudios.pdf');
     }
 }
