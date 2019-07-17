@@ -1784,7 +1784,7 @@
             </div>
         </div>
         <br>
-        <div class="row mar-lft">
+        <div class="row mar-lft break-after">
             <div class="col-xs-12">
                 <p><b>13. Plan de implementación.</b></p><br>
                 <div class="row mar-lft">
@@ -1821,7 +1821,6 @@
                 </div>
             </div>
         </div>
-        <br>
         <div class="row mar-lft">
             <div class="col-xs-12">
                 <p><b>14. Evaluación del currículo</b></p><br>
