@@ -102,13 +102,12 @@
                 </div>
             </div>
         </div>
-        <div class="row mar-lft page">
-            <div class="col-xs-12"><br>
-                @foreach($plan->areasdesempenio as $area)
-                    <br>
-                    <div class="col-xs-12" style="padding-top: 10px; page-break-before: always !important">
-                        <p align="center"><b>{{utf8_encode($area->descripcion)}}</b></p>
-                    </div>
+        @foreach($plan->areasdesempenio as $area)
+            <div class="row mar-lft page break-after">
+                <div class="col-xs-12" style="padding-top: 10px; page-break-before: always !important">
+                    <p align="center"><b>{{utf8_encode($area->descripcion)}}</b></p>
+                </div>
+                <div class="col-xs-12"><br>
                     <table class="table table-responsive table-bordered table-condensed"
                            style="font-size: 30px; width: 100% !important;">
                         <thead>
@@ -160,9 +159,11 @@
                         @endforeach
                         </tbody>
                     </table>
-                @endforeach
+                </div>
             </div>
-        </div>
+        @endforeach
+
+
         <br><br>
         <div class="row mar-lft break-after">
             <div class="col-xs-12">
@@ -445,22 +446,22 @@
                                 rowspan="6">
 
                             </th>
-                            <th style="vertical-align: middle !important; height: 200px" >
+                            <th style="vertical-align: middle !important; height: 200px">
                                 <div class="rotate">Ciclo</div>
                             </th>
-                            <th style="vertical-align: middle !important;"  class="reducir">
+                            <th style="vertical-align: middle !important;" class="reducir">
                                 <div class="rotate2">Formación General</div>
                             </th>
-                            <th style="vertical-align: middle !important;"  class="reducir">
+                            <th style="vertical-align: middle !important;" class="reducir">
                                 <div class="rotate2">Formación Específica</div>
                             </th>
-                            <th style="vertical-align: middle !important;"  class="reducir">
+                            <th style="vertical-align: middle !important;" class="reducir">
                                 <div class="rotate2">Formación Especializada</div>
                             </th>
-                            <th style="vertical-align: middle!important;"  class="reducir">
+                            <th style="vertical-align: middle!important;" class="reducir">
                                 <div class="rotate2">Electivo Específico</div>
                             </th>
-                            <th style="vertical-align: middle!important;"  class="reducir">
+                            <th style="vertical-align: middle!important;" class="reducir">
                                 <div class="rotate2">Electivo Especialidad</div>
                             </th>
                             <th style="vertical-align: middle!important;" class="reducir">
@@ -472,9 +473,9 @@
                         @foreach($ciclo as $key=>$ci)
                             <tr align="center">
                                 @if($key == 0)
-                                <th rowspan="15" style="vertical-align: middle!important; width: 150px !important;">
-                                    <div class="rotate2 reducir">Asignaturas por ciclo</div>
-                                </th>
+                                    <th rowspan="15" style="vertical-align: middle!important; width: 150px !important;">
+                                        <div class="rotate2 reducir">Asignaturas por ciclo</div>
+                                    </th>
                                 @endif
                                 <td>{{$ci->Ciclo}}</td>
                                 <td>
@@ -2586,8 +2587,6 @@
             page-break-inside: avoid !important;
         }
 
-
-
         th.rotate {
             /* Something you can count on */
             height: 240px;
@@ -2595,29 +2594,26 @@
         }
 
         th.rotate > div {
-            transform:
-                /* Magic Numbers */
-                    translate(0, 50px)
-                        /* 45 is really 360 - 45 */
-                    rotate(-90deg);
+            transform: /* Magic Numbers */ translate(0, 50px) /* 45 is really 360 - 45 */ rotate(-90deg);
             /* Safari */
-            -webkit-transform:  translate(0, 50px) rotate(-90deg);
+            -webkit-transform: translate(0, 50px) rotate(-90deg);
 
             /* Firefox */
-            -moz-transform: translate(0, 50px)  rotate(-90deg);
+            -moz-transform: translate(0, 50px) rotate(-90deg);
 
             /* IE */
-            -ms-transform: translate(0, 50px)  rotate(-90deg);
+            -ms-transform: translate(0, 50px) rotate(-90deg);
 
             /* Opera */
-            -o-transform: translate(0, 50px)  rotate(-90deg);
+            -o-transform: translate(0, 50px) rotate(-90deg);
 
             /* Internet Explorer */
             filter: progid:DXImageTransform.Microsoft.BasicImage(rotation=3);
             width: 45px;
         }
+
         th.rotate > div > span {
-           /* border-bottom: 1px solid #ccc;*/
+            /* border-bottom: 1px solid #ccc;*/
             /*padding: 5px 10px;*/
         }
     </style>
