@@ -48,6 +48,7 @@
                     </thead>
                         <tbody class="no-break">
                         @foreach($generica->unidadescompetenciasgenericas as $key=>$unigenerica)
+                            @if(!$unigenerica->whereLoose('escuela_id', $plan->escuela_id)->get()->empty())
                             @if($key==0)
                                 <tr>
                                     <td rowspan="{{count($generica->unidadescompetenciasgenericas)}}">
@@ -85,6 +86,7 @@
                                         </td>
                                     @endif
                                 </tr>
+                            @endif
                             @endif
                         @endforeach
                         </tbody>
