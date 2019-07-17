@@ -37,7 +37,7 @@
             <div class="col-xs-12">
                 @foreach($generica->unidadescompetenciasgenericas as $key=>$unigenerica)
                     @if(user()->administrador())
-                       {{$generica->unidadescompetenciasgenericas()->where('escuela_id', $plan->escuela_id)->get()->count()}}
+                       {{$generica->unidadescompetenciasgenericas()->select('escuela_id')->get()}}
                     @endif
                 @endforeach
                 <table class="table table-bordered table-condensed"
