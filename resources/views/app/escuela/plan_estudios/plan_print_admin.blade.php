@@ -110,15 +110,13 @@
                 <div class="col-xs-12"><br>
                     <table class="table table-responsive table-bordered table-condensed"
                            style="font-size: 30px; width: 100% !important;">
-                        <thead>
+                        <tbody>
                         <tr>
                             <th>Competencias específicas</th>
                             <th>Unidades de competencia</th>
                             <th>Asignaturas</th>
                             <th width="38%">Capacidades</th>
                         </tr>
-                        </thead>
-                        <tbody>
                         @foreach($area->competenciasespecificas as $especifica)
                             @foreach($especifica->unidadescompetenciasespecificas as $key=>$uniespecifica)
                                 @if($key==0)
