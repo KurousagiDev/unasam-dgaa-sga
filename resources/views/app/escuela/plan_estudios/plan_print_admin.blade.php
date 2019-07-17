@@ -2537,7 +2537,7 @@
         }
 
         body {
-            font-size: 35px;
+            font-size: 30px;
         }
 
         .rotate2 {
