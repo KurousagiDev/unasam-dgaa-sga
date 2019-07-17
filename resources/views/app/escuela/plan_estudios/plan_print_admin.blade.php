@@ -1089,17 +1089,11 @@
                                 </div>
                                 <br>
                                 <div class="row mar-lft">
-                                    <div class="row mar-lft">
-                                        <div class="row mar-lft">
-                                            <div class="col-xs-12">
-                                                <p><b>B. Objetivo(s)</b></p>
-                                            </div>
-                                            <div class="row mar-lft">
-                                                <div class="col-xs-12">
-                                                    <p>{!! utf8_encode(nl2br($linea->objetivos))!!}</p>
-                                                </div>
-                                            </div>
-                                        </div>
+                                    <div class="col-xs-12">
+                                        <p><b>B. Objetivo(s)</b></p>
+                                    </div>
+                                    <div class="col-xs-12">
+                                        <p>{!! utf8_encode(nl2br($linea->objetivos))!!}</p>
                                     </div>
                                 </div>
                         </div>
