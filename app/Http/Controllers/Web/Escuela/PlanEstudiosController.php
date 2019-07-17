@@ -1398,6 +1398,7 @@ class PlanEstudiosController extends Controller
 
         if (user()->administrador()) {
             return PDF::loadView('app.escuela.plan_estudios.plan_print_admin', compact('plan', 'escuela', 'curricula', 'ciclo', 'numespec', 'espec', 'cursos'))
+                ->setPaper('A3')
                 ->stream('Plan de estudios.pdf');
         }
         return PDF::loadView('app.escuela.plan_estudios.plan_print', compact('plan', 'escuela', 'curricula', 'ciclo', 'numespec', 'espec', 'cursos'))
