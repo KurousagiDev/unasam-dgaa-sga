@@ -1073,30 +1073,30 @@
                             </div>
                             @foreach($plan->lineasinvestigacion as $linea)
                                 <div class="no-break">
-                                <br>
-                                <div class="row mar-lft">
-                                    <div class="col-xs-12">
-                                        <p><b>{{utf8_encode($linea->linea)}}</b></p>
+                                    <br>
+                                    <div class="row mar-lft">
+                                        <div class="col-xs-12">
+                                            <p><b>{{utf8_encode($linea->linea)}}</b></p>
+                                        </div>
                                     </div>
-                                </div>
-                                <br>
-                                <div class="row mar-lft">
-                                    <div class="col-xs-12">
-                                        <p><b>A. Definición</b></p>
+                                    <br>
+                                    <div class="row mar-lft">
+                                        <div class="col-xs-12">
+                                            <p><b>A. Definición</b></p>
+                                        </div>
+                                        <div class="col-xs-12">
+                                            <p>{{utf8_encode($linea->definicion)}}</p>
+                                        </div>
                                     </div>
-                                    <div class="col-xs-12">
-                                        <p>{{utf8_encode($linea->definicion)}}</p>
+                                    <br>
+                                    <div class="row mar-lft">
+                                        <div class="col-xs-12">
+                                            <p><b>B. Objetivo(s)</b></p>
+                                        </div>
+                                        <div class="col-xs-12">
+                                            <p>{!! utf8_encode(nl2br($linea->objetivos))!!}</p>
+                                        </div>
                                     </div>
-                                </div>
-                                <br>
-                                <div class="row mar-lft">
-                                    <div class="col-xs-12">
-                                        <p><b>B. Objetivo(s)</b></p>
-                                    </div>
-                                    <div class="col-xs-12">
-                                        <p>{!! utf8_encode(nl2br($linea->objetivos))!!}</p>
-                                    </div>
-                                </div>
                                 </div>
                             @endforeach
                         </div>
@@ -1110,19 +1110,8 @@
                                 investigación formativa</b></p><br>
                     </div>
                     <div class="row mar-lft">
-
-                        <div class="row mar-lft">
-                            <div class="mar-lft">
-                                <div class="mar-lft">
-                                    <div class="mar-lft">
-                                        <div class="mar-lft">
-                                            <div class="mar-lft">
-                                                <p>{!! nl2br($plan->vinculo_ense_apren)!!}</p>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
+                        <div class="col-xs-12">
+                            <p>{!! nl2br($plan->vinculo_ense_apren)!!}</p>
                         </div>
                     </div>
                 </div>
