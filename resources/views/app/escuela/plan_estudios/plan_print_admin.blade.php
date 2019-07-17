@@ -1146,7 +1146,7 @@
                 <div class="col-xs-12">
                     <p><b>10.5. Sistema de evaluación</b></p><br>
                 </div>
-                <div class="row mar-lft">
+                <div class="row mar-lft break-after">
                    <div class="col-xs-12">
                        <div class="mar-2-lft">
                            <p>La implementación del sistema de valuación por
@@ -1361,196 +1361,196 @@
                                </div>
                            </div>
                            <br>
-                           <div class="row">
-                               <div class="col-xs-12">
-                                   <p><b>Ejemplos de evidencias</b></p>
-                                   <table class="table table-responsive table-bordered table-condensed"
-                                          style="font-size: 32px; width: 100% !important;">
-                                       <thead>
-                                       <tr class="bg-gray">
-                                           <th class="text-center"><b>Evidencias de saber</b></th>
-                                           <th class="text-center"><b>Evidencias del hacer</b></th>
-                                           <th class="text-center"><b>Evidencias de Actitud</b></th>
-                                           <th class="text-center"><b>Evidencias de producto</b></th>
-                                       </tr>
-                                       </thead>
-                                       <tbody>
-                                       <tr>
-                                           <td><p>Textos escritos: ensayo, cuestionarios resueltos,
-                                                   análisis de casos, Informes,
-                                                   Organizadores de conocimiento: mapas conceptuales,
-                                                   mapas mentales, heurísticos V, cuadros de doble
-                                                   entrada.
-                                               </p>
-                                           </td>
-                                           <td>
-                                               <p>
-                                                   Manipular instrumental, herramientas, aparatos o
-                                                   materiales de laboratorio o taller.
-                                                   Tocar instrumentos musicales.
-                                                   Practicar técnicas deportivas, recreativas o
-                                                   competitivas.
-                                                   Elaborar trabajos manuales o plásticos.
-                                                   Exponer ideas o temas en forma oral.
-                                                   Resolver problemas.
-                                                   Dar masajes.
-                                               </p>
-                                           </td>
-                                           <td>
-                                               <p>
-                                                   Registro de participación en clase con preguntas y
-                                                   comentarios.
-                                                   Documentos escritos sobre las reflexiones cotidianas
-                                                   en torno a la motivación por el aprendizaje.
-                                                   Documentos escritos con el análisis en el cambio
-                                                   actitudinal.
-                                                   Diario de clase.
-                                                   Fichas de meta cognición
-                                               </p>
-                                           </td>
-                                           <td>
-                                               <p>
-                                                   Portafolios.
-                                                   Reporte de experimentos.
-                                                   Proyectos.
-                                                   Resolución de casos.
-                                                   Creaciones artísticas, plásticas, musicales,
-                                                   literarias.
-                                                   Elaboración de perfiles.
-                                                   Diseño de sesiones de aprendizaje.
-                                                   Maquetas.
-                                               </p>
-                                           </td>
-                                       </tr>
-                                       </tbody>
-                                   </table>
-                               </div>
-                           </div>
-                           <br>
-                           <p><b>• Proceso de evaluación.</b></p>
-                           <div class="row mar-lft">
-                               <p>
-                                   Es la descripción de los recursos y las tareas y actividades que
-                                   debe desarrollar el participante para lograr culminar con éxito el
-                                   desarrollo de la evidencia del saber hacer o actitud o la evidencia
-                                   de producto.
-                                   Los procesos de evaluación deben considerar como mínimo: los
-                                   indicadores de evaluación, los instrumentos, los procedimientos y
-                                   las evidencias.
-                               </p>
-                           </div>
-                           <br>
-                           <div class="row break-after">
-                               <div class="col-xs-12">
-                                   <table class="table table-responsive table-bordered table-condensed"
-                                          style="font-size: 32px; width: 100% !important;">
-                                       <thead>
-                                       <tr class="bg-gray">
-                                           <th class="text-center"><b>Indicadores de evaluación</b>
-                                           </th>
-                                           <th class="text-center"><b>Instrumentos</b></th>
-                                           <th class="text-center"><b>Procedimientos</b></th>
-                                           <th class="text-center"><b>Evidencia o producto</b></th>
-                                       </tr>
-                                       </thead>
-                                       <tbody>
-                                       <tr>
-                                           <td><p>
-                                                   Son criterios que dan cuenta de la idoneidad con la
-                                                   cual se llevar a cabo la unidad de competencia y de
-                                                   manera específica cada elemento de competencia. Se
-                                                   sugiere que cada indicador se acompañe de niveles de
-                                                   logro para orientar la formación y evaluación del
-                                                   desempeño de manera progresiva.
-                                                   Son criterios que dan cuenta de la idoneidad con la
-                                                   cual se llevan a cabo la unidad de competencia y de
-                                                   manera específica cada elemento de competencia.
-
-                                               </p></td>
-                                           <td>
-                                               <p>Guía de observación
-                                                   Mapas conceptuales
-                                                   Escala de actitud
-                                                   Prueba mixta
-                                                   Prueba tipo ensayo
-                                                   Prueba objetiva
-                                                   Cuestionario
-                                                   Rúbrica de evaluación
-                                                   Registro anecdótico
-                                                   Lista de cotejo
-                                                   Guía de evaluación de proyectos
-                                                   Guía de observación
-                                                   Exposiciones orales
-                                                   Escala de estimación
-                                                   Coevaluación
-                                                   Autoevaluación
-                                               </p>
-                                           </td>
-                                           <td>
-                                               <p>Es la descripción de los recursos y las tareas y
-                                                   actividades que debe desarrollar el participante
-                                                   para lograr culminar con éxito el desarrollo de la
-                                                   evidencia del saber hacer o actitud o la evidencia
-                                                   de producto.</p>
-                                           </td>
-                                           <td><p>
-                                                   Son las pruebas más importantes que debe presentar
-                                                   el estudiante para demostrar el dominio de la unidad
-                                                   de competencia y cada uno de sus elementos. Las
-                                                   evidencias son de cuatro tipos:
-                                                   Evidencias del saber
-                                                   Evidencias del ser
-                                                   Evidencias del hacer
-                                                   Evidencias de productos
-                                               </p></td>
-                                       </tr>
-                                       </tbody>
-                                   </table>
-                               </div>
-                           </div>
-                           <br>
-                           <div class="row">
-                               <div class="col-xs-12">
-                                   <p><b>Ejemplo de procedimientos de evaluación:</b></p>
-                                   <table class="table table-responsive table-bordered table-condensed"
-                                          style="font-size: 35px; width: 100% !important;">
-                                       <thead>
-                                       <tr class="bg-gray">
-                                           <th class="text-center"><b>Indicadores de evaluación</b>
-                                           </th>
-                                           <th class="text-center"><b>Instrumentos</b></th>
-                                           <th class="text-center"><b>Procedimientos</b></th>
-                                           <th class="text-center"><b>Evidencia o producto</b></th>
-                                       </tr>
-                                       </thead>
-                                       <tbody>
-                                       <tr>
-                                           <td><p>
-                                                   Identifica los criterios para delimitar la realidad
-                                                   problemática
-                                                   Formula el problema de investigación.
-                                               </p></td>
-                                           <td>
-                                               <p>Rúbrica</p>
-                                           </td>
-                                           <td>
-                                               <p>Leer en forma comprensiva (Hernández et al. 2014 Pp.
-                                                   34-42)
-                                                   Elabora un glosario (mínimo 10 conceptos).
-                                                   Elabora un mapa conceptual.
-                                                   Plantean el problema de investigación (2 páginas).
-                                                   Formulan los problemas en términos de pregunta.
-                                                   Presentar en documento y sustentarlo.
-                                               </p>
-                                           </td>
-                                           <td><p>Problema de investigación formulado.</p></td>
-                                       </tr>
-                                       </tbody>
-                                   </table>
-                               </div>
-                           </div>
                        </div>
                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-xs-12">
+                        <p><b>Ejemplos de evidencias</b></p>
+                        <table class="table table-responsive table-bordered table-condensed"
+                               style="font-size: 32px; width: 100% !important;">
+                            <thead>
+                            <tr class="bg-gray">
+                                <th class="text-center"><b>Evidencias de saber</b></th>
+                                <th class="text-center"><b>Evidencias del hacer</b></th>
+                                <th class="text-center"><b>Evidencias de Actitud</b></th>
+                                <th class="text-center"><b>Evidencias de producto</b></th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            <tr>
+                                <td><p>Textos escritos: ensayo, cuestionarios resueltos,
+                                        análisis de casos, Informes,
+                                        Organizadores de conocimiento: mapas conceptuales,
+                                        mapas mentales, heurísticos V, cuadros de doble
+                                        entrada.
+                                    </p>
+                                </td>
+                                <td>
+                                    <p>
+                                        Manipular instrumental, herramientas, aparatos o
+                                        materiales de laboratorio o taller.
+                                        Tocar instrumentos musicales.
+                                        Practicar técnicas deportivas, recreativas o
+                                        competitivas.
+                                        Elaborar trabajos manuales o plásticos.
+                                        Exponer ideas o temas en forma oral.
+                                        Resolver problemas.
+                                        Dar masajes.
+                                    </p>
+                                </td>
+                                <td>
+                                    <p>
+                                        Registro de participación en clase con preguntas y
+                                        comentarios.
+                                        Documentos escritos sobre las reflexiones cotidianas
+                                        en torno a la motivación por el aprendizaje.
+                                        Documentos escritos con el análisis en el cambio
+                                        actitudinal.
+                                        Diario de clase.
+                                        Fichas de meta cognición
+                                    </p>
+                                </td>
+                                <td>
+                                    <p>
+                                        Portafolios.
+                                        Reporte de experimentos.
+                                        Proyectos.
+                                        Resolución de casos.
+                                        Creaciones artísticas, plásticas, musicales,
+                                        literarias.
+                                        Elaboración de perfiles.
+                                        Diseño de sesiones de aprendizaje.
+                                        Maquetas.
+                                    </p>
+                                </td>
+                            </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <br>
+                <p><b>• Proceso de evaluación.</b></p>
+                <div class="row mar-lft">
+                    <p>
+                        Es la descripción de los recursos y las tareas y actividades que
+                        debe desarrollar el participante para lograr culminar con éxito el
+                        desarrollo de la evidencia del saber hacer o actitud o la evidencia
+                        de producto.
+                        Los procesos de evaluación deben considerar como mínimo: los
+                        indicadores de evaluación, los instrumentos, los procedimientos y
+                        las evidencias.
+                    </p>
+                </div>
+                <br>
+                <div class="row">
+                    <div class="col-xs-12">
+                        <table class="table table-responsive table-bordered table-condensed"
+                               style="font-size: 32px; width: 100% !important;">
+                            <thead>
+                            <tr class="bg-gray">
+                                <th class="text-center"><b>Indicadores de evaluación</b>
+                                </th>
+                                <th class="text-center"><b>Instrumentos</b></th>
+                                <th class="text-center"><b>Procedimientos</b></th>
+                                <th class="text-center"><b>Evidencia o producto</b></th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            <tr>
+                                <td><p>
+                                        Son criterios que dan cuenta de la idoneidad con la
+                                        cual se llevar a cabo la unidad de competencia y de
+                                        manera específica cada elemento de competencia. Se
+                                        sugiere que cada indicador se acompañe de niveles de
+                                        logro para orientar la formación y evaluación del
+                                        desempeño de manera progresiva.
+                                        Son criterios que dan cuenta de la idoneidad con la
+                                        cual se llevan a cabo la unidad de competencia y de
+                                        manera específica cada elemento de competencia.
+
+                                    </p></td>
+                                <td>
+                                    <p>Guía de observación
+                                        Mapas conceptuales
+                                        Escala de actitud
+                                        Prueba mixta
+                                        Prueba tipo ensayo
+                                        Prueba objetiva
+                                        Cuestionario
+                                        Rúbrica de evaluación
+                                        Registro anecdótico
+                                        Lista de cotejo
+                                        Guía de evaluación de proyectos
+                                        Guía de observación
+                                        Exposiciones orales
+                                        Escala de estimación
+                                        Coevaluación
+                                        Autoevaluación
+                                    </p>
+                                </td>
+                                <td>
+                                    <p>Es la descripción de los recursos y las tareas y
+                                        actividades que debe desarrollar el participante
+                                        para lograr culminar con éxito el desarrollo de la
+                                        evidencia del saber hacer o actitud o la evidencia
+                                        de producto.</p>
+                                </td>
+                                <td><p>
+                                        Son las pruebas más importantes que debe presentar
+                                        el estudiante para demostrar el dominio de la unidad
+                                        de competencia y cada uno de sus elementos. Las
+                                        evidencias son de cuatro tipos:
+                                        Evidencias del saber
+                                        Evidencias del ser
+                                        Evidencias del hacer
+                                        Evidencias de productos
+                                    </p></td>
+                            </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <br>
+                <div class="row">
+                    <div class="col-xs-12">
+                        <p><b>Ejemplo de procedimientos de evaluación:</b></p>
+                        <table class="table table-responsive table-bordered table-condensed"
+                               style="font-size: 35px; width: 100% !important;">
+                            <thead>
+                            <tr class="bg-gray">
+                                <th class="text-center"><b>Indicadores de evaluación</b>
+                                </th>
+                                <th class="text-center"><b>Instrumentos</b></th>
+                                <th class="text-center"><b>Procedimientos</b></th>
+                                <th class="text-center"><b>Evidencia o producto</b></th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            <tr>
+                                <td><p>
+                                        Identifica los criterios para delimitar la realidad
+                                        problemática
+                                        Formula el problema de investigación.
+                                    </p></td>
+                                <td>
+                                    <p>Rúbrica</p>
+                                </td>
+                                <td>
+                                    <p>Leer en forma comprensiva (Hernández et al. 2014 Pp.
+                                        34-42)
+                                        Elabora un glosario (mínimo 10 conceptos).
+                                        Elabora un mapa conceptual.
+                                        Plantean el problema de investigación (2 páginas).
+                                        Formulan los problemas en términos de pregunta.
+                                        Presentar en documento y sustentarlo.
+                                    </p>
+                                </td>
+                                <td><p>Problema de investigación formulado.</p></td>
+                            </tr>
+                            </tbody>
+                        </table>
+                    </div>
                 </div>
             </div>
         </div>
