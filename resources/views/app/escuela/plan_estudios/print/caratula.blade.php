@@ -7,7 +7,7 @@
 </div>
 <div class="row">
     <div class="col-xs-12 text-center" style="padding-top-top: 10px">
-        <h2 style="font-weight: 300 !important;font-size:60px">
+        <h2 style="font-weight: 300 !important;font-size:55px">
             <b>"SANTIAGO ANTÚNEZ DE MAYOLO"</b>
         </h2>
     </div>
@@ -16,13 +16,13 @@
 <div class="row">
     <div class="col-xs-12 text-center" style="padding-top-top: 10px">
         <img src="{{ public_path() .'/images/ESCUDO_OFICIAL_UNASAM.png'}}"
-             width="390px" height="475px" alt="Unasam">
+             width="370px" height="455px" alt="Unasam">
     </div>
 </div>
 <br><br>
 <div class="row">
     <div class="col-xs-12 text-center" style="padding-top-top: 10px">
-        <h3 style="font-weight: 300 !important; font-size:45px">
+        <h3 style="font-weight: 300 !important; font-size:43px">
             <b>FACULTAD DE {{$escuela->facultad->nombre}}</b>
         </h3>
     </div>
@@ -30,7 +30,7 @@
 <br><br>
 <div class="row">
     <div class="col-xs-12 text-center" style="padding-top-top: 10px">
-        <h3 style="font-weight: 300 !important; font-size:45px">
+        <h3 style="font-weight: 300 !important; font-size:43px">
             <b>CARRERA PROFESIONAL DE {{$escuela->nombre}}</b>
         </h3>
     </div>
