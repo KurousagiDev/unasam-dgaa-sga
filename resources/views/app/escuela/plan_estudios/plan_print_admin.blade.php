@@ -1096,8 +1096,9 @@
                                         <p>{!! utf8_encode(nl2br($linea->objetivos))!!}</p>
                                     </div>
                                 </div>
+                            @endforeach
                         </div>
-                        @endforeach
+
                     </div>
                 </div>
                 <br>
