@@ -1110,7 +1110,7 @@
                                 investigación formativa</b></p><br>
                     </div>
                     <div class="row mar-lft">
-                        <div class="col-xs-12">
+                        <div class="col-xs-12  mar-2-lft">
                             <p>{!! nl2br($plan->vinculo_ense_apren)!!}</p>
                         </div>
                     </div>
