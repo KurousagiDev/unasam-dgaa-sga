@@ -2,6 +2,30 @@
         <p><b>1. Descripción de la carrera</b></p><br>
         <div class="row mar-lft">
             <p><b>1.1. Datos generales de la carrera</b></p><br>
+            <div class="row mar-lft">
+                <div class="col-xs-6">
+                    <p><b>A.</b> Facultad</p>
+                </div>
+                <div class="col-xs-6">
+                    <p>: {{$escuela->facultad->nombre}}</p>
+                </div>
+            </div>
+            <div class="row mar-lft">
+                <div class="col-xs-6">
+                    <p><b>B.</b> Escuela Académico Profesional</p>
+                </div>
+                <div class="col-xs-6">
+                    <p>: {{$escuela->nombre}}</p>
+                </div>
+            </div>
+            <div class="row mar-lft">
+                <div class="col-xs-6">
+                    <p><b>C.</b> Año de creación</p>
+                </div>
+                <div class="col-xs-6">
+                    <p>: {{$plan->creacion}}</p>
+                </div>
+            </div>
             <br>
             <div class="col-xs-12">
                 <p><b>1.2. Bases legales</b></p>

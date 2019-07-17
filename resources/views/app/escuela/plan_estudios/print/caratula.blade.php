@@ -16,7 +16,7 @@
 <div class="row">
     <div class="col-xs-12 text-center" style="padding-top-top: 10px">
         <img src="{{ public_path() .'/images/ESCUDO_OFICIAL_UNASAM.png'}}"
-             width="410px" height="495px" alt="Unasam">
+             width="400px" height="485px" alt="Unasam">
     </div>
 </div>
 <br><br>
@@ -54,7 +54,7 @@
 <br><br>
 <div class="row">
     <div class="col-xs-12 text-center" style="padding-top-top: 10px">
-        <h2 style="font-weight: 300 !important; font-size:50px">
+        <h2 style="font-weight: 300 !important; font-size:45px">
             <b>ACTUALIZACIÓN DE PLAN DE ESTUDIOS</b>
             <br><br><br><b>2019</b>
         </h2>
