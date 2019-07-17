@@ -49,7 +49,7 @@
         </h4>
     </div>
 </div>
-<div class="row break-after" style="margin-top: 10px">
+<div class="row break-after" style="margin-top: 25px">
     <div class="col-xs-1">
         
     </div>
