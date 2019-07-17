@@ -11,7 +11,7 @@
             <div class="col-xs-12">
                 <p><b>- {{utf8_encode($diagnostico->titulo)}}</b></p><br>
                 <table class="table table-responsive table-bordered table-condensed"
-                       style="border-radius: 50px; !important; width: 100%; font-size: 32px;"
+                       style="border-radius: 50px; !important; width: 100%; font-size: 30px;"
                        align="center">
                     <tbody>
                     <tr>
