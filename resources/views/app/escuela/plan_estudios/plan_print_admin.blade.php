@@ -164,7 +164,7 @@
             </div>
         </div>
         <br><br>
-        <div class="row mar-lft">
+        <div class="row mar-lft break-after">
             <div class="col-xs-12">
                 <p><b>7. Plan de estudios</b></p><br>
                 <div class="row mar-lft">
@@ -445,7 +445,7 @@
                                 rowspan="6">
 
                             </th>
-                            <th style="vertical-align: middle !important;" >
+                            <th style="vertical-align: middle !important; height: 200px" >
                                 <div class="rotate">Ciclo</div>
                             </th>
                             <th style="vertical-align: middle !important;"  class="reducir">
