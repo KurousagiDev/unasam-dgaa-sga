@@ -1072,6 +1072,7 @@
                                 <p><b>10.2.1. Líneas de investigación</b></p><br>
                             </div>
                             @foreach($plan->lineasinvestigacion as $linea)
+                                <div class="no-break">
                                 <br>
                                 <div class="row mar-lft">
                                     <div class="col-xs-12">
@@ -1095,6 +1096,7 @@
                                     <div class="col-xs-12">
                                         <p>{!! utf8_encode(nl2br($linea->objetivos))!!}</p>
                                     </div>
+                                </div>
                                 </div>
                             @endforeach
                         </div>
