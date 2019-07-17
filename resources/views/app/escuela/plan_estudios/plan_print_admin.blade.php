@@ -33,7 +33,7 @@
             </div>
         </div>
         @foreach($plan->modelo_educativo->competenciasgenericas as $num=>$generica)
-            @if($generica->unidadescompetenciasgenericas()->select('escuela_id', $plan->escuela_id)->get()->count() > 0)
+            @if($generica->unidadescompetenciasgenericas()->where('escuela_id', $plan->escuela_id)->count() > 0)
                 <div class="row mar-lft break-after">
                     <div class="col-xs-12">
                         <table class="table table-bordered table-condensed"
