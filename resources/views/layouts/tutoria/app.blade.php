@@ -8,7 +8,7 @@
     <meta name="author" content="Jorge Carbajulca">
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
-    <title>{{ config('app.name', 'Laravel') }}</title>
+    <title>{{ config('app.name', 'Tutoría UNASAM') }}</title>
 
     <link rel="shortcut icon" href="{{asset('images/favicon.ico')}}">
 

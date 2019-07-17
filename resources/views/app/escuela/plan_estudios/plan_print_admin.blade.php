@@ -525,7 +525,7 @@
             </div>
         </div>
         <br>
-        <div class="row mar-lft">
+        <div class="row mar-lft break-after">
             <p><b>7.4. Tabla de equivalencias</b></p>
             <div class="row"><br>
                 <table class="table table-bordered table-condensed" style="font-size: 20px; width: 100%">
