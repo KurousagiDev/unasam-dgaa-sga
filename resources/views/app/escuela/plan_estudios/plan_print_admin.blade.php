@@ -1102,11 +1102,12 @@
                 </div>
                 <br>
                 <div class="row mar-lft">
+                    <div class="col-xs-12">
+                        <p><b>10.2.2. Vínculo del proceso de enseñanza-aprendizaje con la
+                                investigación formativa</b></p><br>
+                    </div>
                     <div class="row mar-lft">
-                        <div class="col-xs-12">
-                            <p><b>10.2.2. Vínculo del proceso de enseñanza-aprendizaje con la
-                                    investigación formativa</b></p><br>
-                        </div>
+
                         <div class="row mar-lft">
                             <div class="mar-lft">
                                 <div class="mar-lft">
