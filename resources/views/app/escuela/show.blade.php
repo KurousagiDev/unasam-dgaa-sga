@@ -71,6 +71,7 @@
                     <h3 class="panel-title">Procesos y reportes</h3>
                 </div>
                 <div class="list-group bg-trans">
+                    @if(!user()->esDecano())
                     <a target="_blank"
                        href="{{route('app.escuela.reportes.orden_merito',[$escuela])}}"
                        class="list-group-item">
@@ -84,6 +85,7 @@
                             <small class="text-muted">Orden de mérito de rendimiento académico acumulado al 2018-II </small>
                         </div>
                     </a>
+                    @endif
                     <a target="_blank"
                        href="{{route('escuela.sva.show',[$escuela,$semestre])}}"
                        class="list-group-item">

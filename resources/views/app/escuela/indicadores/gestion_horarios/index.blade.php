@@ -49,7 +49,7 @@
                         </div>
                     </a>
                     <a target="_blank"
-                      {{--href="{{route('app.escuela.horario.cruces.show',[$escuela,$semestre])}}"--}}
+                      href="{{route('app.escuela.indicadores.matriculas.show',[$escuela])}}"
                        class="list-group-item">
                         <div class="media-left pos-rel">
                             <div class="icon-wrap icon-wrap-sm icon-circle bg-danger">

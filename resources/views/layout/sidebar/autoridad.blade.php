@@ -50,7 +50,8 @@
     @include('layout.sidebar._director_departamento')
 @endif
 @if (user()->esDecano())
-    <li id="tercera">
+    @include('layout.sidebar._decano')
+   {{-- <li id="tercera">
         <a href="{{route('director_departamento.formula', user()->departamentos->first())}}">
             <i class="fa fa-briefcase"></i>
            <span class="menu-title">
@@ -65,5 +66,5 @@
               <strong>Alternativas docentes</strong>
            </span>
         </a>
-    </li>
+    </li>--}}
 @endif
