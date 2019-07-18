@@ -579,7 +579,7 @@
                 <div class="row">
                     <div class="col-xs-12 text-center">
                         <img src="{{ public_path() .'/res/mallas/' .$escuela->id. '.png'}}" alt=""
-                             style="height: 1650px">
+                             style="height: 1650px; max-width: 1320px">
                     </div>
                 </div>
             </div>
