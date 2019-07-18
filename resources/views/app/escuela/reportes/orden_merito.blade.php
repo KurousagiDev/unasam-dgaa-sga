@@ -55,7 +55,8 @@
         <div class="col-md-9">
             <div class="panel panel-bordered-primary" id="panel_docentes">
                 <div class="panel-heading">
-                    <h3 class="panel-title text-center">Orden de merito de la escuela profesional de {{$escuela->nombre}}</h3>
+                    <h3 class="panel-title text-center">Orden de merito de la escuela profesional
+                        de {{$escuela->nombre}}</h3>
                 </div>
                 <div class="panel-body">
                     <div class="row">
@@ -85,13 +86,13 @@
                                         <td class="text-center">
                                             <div class="btn-group">
                                                 @if(user()->esDirectorEscuela())
-                                                     @if($resultado->orden_merito=='Decimo Superior' ||$resultado->orden_merito=='Medio Superior')
-                                                     <a >Solicitar en OGE</a>
-                                                     @else
-                                                    <a href="/alumno/{{$resultado->Alumno}}/constancia/?pdf=1"
-                                                       class="btn btn-info btn-xs btn-labeled fa fa-print"
-                                                       id="btn_verh">Constancia</a>
-                                                      @endif
+                                                    @if($resultado->orden_merito=='Decimo Superior' ||$resultado->orden_merito=='Medio Superior')
+                                                        <a>Solicitar en OGE</a>
+                                                    @else
+                                                        <a href="/alumno/{{$resultado->Alumno}}/constancia/?pdf=1"
+                                                           class="btn btn-info btn-xs btn-labeled fa fa-print"
+                                                           id="btn_verh">Constancia</a>
+                                                    @endif
                                                 @else
                                                     <a href="/alumno/{{$resultado->Alumno}}/constancia/?pdf=1"
                                                        class="btn btn-info btn-xs btn-labeled fa fa-print"
@@ -109,7 +110,6 @@
             </div>
 
         </div>
-
 
 
     </div>
