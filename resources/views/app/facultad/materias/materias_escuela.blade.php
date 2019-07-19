@@ -77,14 +77,13 @@
 
                 <div class="panel">
                     <div class="panel-heading">
-                        <h3 class="panel-title"><font style="vertical-align: inherit;"><font
-                                        style="vertical-align: inherit;">{{$e+1}}) {{$escuela->nombre}}</font></font>
+                        <h3 class="panel-title text-bold">{{$e+1}}) {{$escuela->nombre}}
                         </h3>
                     </div>
                     <!-- Foo Table - Row Toggler -->
                     <!--===================================================-->
                     <div class="panel-body">
-                        <table id="table" class="table table-bordered table-responsive">
+                        <table id="table" class="table table-bordered table-responsive" style="border: groove">
                             <thead>
                             <tr>
                                 <th class="text-center">N°</th>
@@ -116,8 +115,7 @@
 
                             </tbody>
                         </table>
-
-                        <table id="table" class="table table-bordered table-responsive">
+                        <table id="table" class="table table-bordered table-responsive" style="border: groove">
                             <thead>
                             <tr>
                                 <th class="text-center" colspan="3">Resumen de materias solicitadas y aperturadas</th>

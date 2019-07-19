@@ -29,6 +29,9 @@
 @include('layout.sidebar._sidebar_item', ['id' => 'plan_index', 'url' => route('app.facultad.plan.index',[user()->facultades->first()]),
  'icon' => 'fa fa-file-archive-o','text' => 'Ver planes de estudios', 'is_title' => false])
 <li class="list-header">Departamentos Académicos</li>
+@include('layout.sidebar._sidebar_item', ['id' => 'materias_aperturadas', 'url' => route('app.facultad.materias.materias_departamento',['semestre' => '2019-1',user()->facultades->first()]),
+'icon' => 'fa fa-file', 'text' => 'Materias aperturadas', 'is_title' => true])
+
 @include('layout.sidebar._sidebar_item', ['id' => 'resolucion_index', 'url' => route('resolucion.index'),
 'icon' => 'fa fa-address-book-o', 'text' => 'Carga académica', 'is_title' => true])
 @include('layout.sidebar._sidebar_item', ['id' => 'resolucion_create', 'url' => route('resolucion.create', ['semestre' => '2019-1']),
@@ -37,6 +40,8 @@
 'icon' => 'fa fa-check-square', 'text' => 'Uso del sistema de registro de asistencia', 'is_title' => true])
 @include('layout.sidebar._sidebar_item', ['id' => 'sva_show', 'url' => route('departamento.sva.show',[user()->departamentos->first(),'semestre'=>'2019-1']),
 'icon' => 'fa fa-university', 'text' => 'Uso del campus digital de aprendizaje', 'is_title' => true])
+
+
 <li class="list-header">Secretario de consejo de facultad</li>
 @include('layout.sidebar._sidebar_item', ['id' => 'resolucion_index', 'url' => route('resolucion.index'),
 'icon' => 'fa fa-file-pdf-o', 'text' => 'Resoluciones ingresadas', 'is_title' => true])

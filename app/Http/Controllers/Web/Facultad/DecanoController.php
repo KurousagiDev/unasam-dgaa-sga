@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers\web\Facultad;
 
+use App\Departamento;
+use App\DepartamentoAcademico;
 use App\Escuela;
 use App\Semestre;
 use Illuminate\Http\Request;
@@ -24,14 +26,20 @@ class DecanoController extends Controller
     {
         $requeridos = DB::connection('sqlsrv')->select('sga.kv_materias_requeridas ? ,?', [$semestre, $facultad]);
         $requeridos = $this->convierteConsultaAObjeto($requeridos);
-        $escuelas = Escuela::where('facultad_id', $facultad)->get();
+        $escuelas = Escuela::where('facultad_id')->get();
         $facultades = user()->facultades;
         $semestres = Semestre::all();
         return view('app.facultad.materias.materias_escuela', compact('requeridos', 'escuelas', 'facultades', 'semestres'));
 
     }
-    public function aperturados($facultad,$semestre)
+    public function aperturadas($facultad,$semestre)
     {
+        $requeridos = DB::connection('sqlsrv')->select('sga.kv_materias_solicitadas ? ,?', [$semestre, $facultad]);
+        $requeridos = $this->convierteConsultaAObjeto($requeridos);
+        $departamentos = DepartamentoAcademico::where('facultad_id', $facultad)->where('activo',1)->get();
+        $facultades = user()->facultades;
+        $semestres = Semestre::all();
+        return view('app.facultad.materias.materias_departamento', compact('requeridos', 'departamentos', 'facultades', 'semestres'));
 
     }
 }
