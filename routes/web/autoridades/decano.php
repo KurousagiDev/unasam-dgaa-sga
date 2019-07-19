@@ -8,7 +8,7 @@ Route::group(['middleware' => ['web', 'auth:admin']], function () {
     /**
      * Materias solicitadas
      */
-    Route::get('facultad/{facultad}/materias/{semestre}', 'Web\Facultad\DecanoController@requeridos')->name('app.facultad.materias');
+    Route::get('facultad/{facultad}/materias/{semestre}', 'Web\Facultad\DecanoController@requeridos')->name('app.facultad.materias.materias_escuela');
 
 });
 

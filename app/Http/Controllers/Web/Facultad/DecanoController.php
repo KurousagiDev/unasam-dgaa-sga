@@ -27,7 +27,11 @@ class DecanoController extends Controller
         $escuelas = Escuela::where('facultad_id', $facultad)->get();
         $facultades = user()->facultades;
         $semestres = Semestre::all();
-        return view('app.facultad.materias', compact('requeridos', 'escuelas', 'facultades', 'semestres'));
+        return view('app.facultad.materias.materias_escuela', compact('requeridos', 'escuelas', 'facultades', 'semestres'));
+
+    }
+    public function aperturados($facultad,$semestre)
+    {
 
     }
 }

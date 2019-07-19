@@ -5,7 +5,7 @@
     <div class="fixed-fluid">
         <div class="col-md-12">
             <h3 class="text-bold text-center" style="color: #f5f8fa">
-                Resumen de materias solicitadas por escuela profesional
+                Resumen de materias aperturadas y solicitadas por escuela profesional
             </h3>
         </div>
 
@@ -70,42 +70,75 @@
 
         </div>
         <div class="col-md-9">
-
+            @php($sum=0)
+            @php($sum1=0)
+            @php($sum2=0)
             @foreach($escuelas as $e=>$escuela)
+
                 <div class="panel">
                     <div class="panel-heading">
                         <h3 class="panel-title"><font style="vertical-align: inherit;"><font
                                         style="vertical-align: inherit;">{{$e+1}}) {{$escuela->nombre}}</font></font>
                         </h3>
                     </div>
-
                     <!-- Foo Table - Row Toggler -->
                     <!--===================================================-->
                     <div class="panel-body">
-                        <table id="demo-foo-row-toggler"
-                               class="table toggle-circle tablet breakpoint no-paging footable-loaded footable">
+                        <table id="table" class="table table-bordered table-responsive">
                             <thead>
                             <tr>
-                                <th>N°</th>
-                                <th> Departamento Académico</th>
-                                <th>Número de materias solicitadas</th>
+                                <th class="text-center">N°</th>
+                                <th class="text-center">Departamento Académico al que se solicita</th>
+                                <th class="text-center">Número de materias solicitadas</th>
+                                <th class="text-center">Número de materias aperturadas</th>
+                                <th class="text-center">Número de secciones aperturadas</th>
                             </tr>
                             </thead>
                             <tbody>
-
-                            @foreach($requeridos as $k=>$re)
+                            @php($k=0)
+                            @foreach($requeridos as $re)
                                 @if($re->escuela_id==$escuela->escuela_id)
+                                    @php($k++)
+
                                     <tr style="" class="footable-even ">
-                                        <td>{{$k+1}}</td>
+                                        <td>{{$k}}</td>
                                         <td>{{$re->Departamento}}</td>
                                         <td class="text-center">{{$re->Num_requeridos}}</td>
+                                        <td class="text-center">{{$re->MateriasA}}</td>
+                                        <td class="text-center">{{$re->SeccionesA}}</td>
                                     </tr>
+                                    @php($sum +=$re->Num_requeridos)
+                                    @php($sum1 +=$re->MateriasA)
+                                    @php($sum2 +=$re->SeccionesA)
                                 @endif
-
                             @endforeach
                             @php($k=0)
+
                             </tbody>
                         </table>
+
+                        <table id="table" class="table table-bordered table-responsive">
+                            <thead>
+                            <tr>
+                                <th class="text-center" colspan="3">Resumen de materias solicitadas y aperturadas</th>
+                            </tr>
+                            <tr>
+                                <th>Total de materias solicitadas:</th>
+                                <th>Total de materias aperturadas:</th>
+                                <th>Total de secciones aperturadas</th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            <tr style="" class="footable-even ">
+                                <td class="text-center">{{$sum}}</td>
+                                <td class="text-center">{{$sum1}}</td>
+                                <td class="text-center">{{$sum2}}</td>
+                            </tr>
+                            </tbody>
+                        </table>
+                        @php($sum=0)
+                        @php($sum1=0)
+                        @php($sum2=0)
                     </div>
                     <!--===================================================-->
                     <!-- End Foo Table - Row Toggler -->
@@ -113,6 +146,7 @@
                 </div>
 
             @endforeach
+
         </div>
     </div>
 

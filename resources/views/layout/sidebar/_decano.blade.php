@@ -3,10 +3,24 @@
 <li class="list-divider"></li>
 
 <li class="list-header">Escuelas Profesionales</li>
-@include('layout.sidebar._sidebar_item', ['id' => 'materias_solicitadas', 'url' => route('app.facultad.materias',['semestre' => '2019-1',user()->facultades->first()]),
+@include('layout.sidebar._sidebar_item', ['id' => 'materias_solicitadas', 'url' => route('app.facultad.materias.materias_escuela',['semestre' => '2019-1',user()->facultades->first()]),
 'icon' => 'fa fa-file', 'text' => 'Materias solicitadas', 'is_title' => true])
-@include('layout.sidebar._sidebar_item', ['id' => 'resolucion_create', 'url' => route('resolucion.create', ['semestre' => '2019-1']),
-'icon' => 'fa fa-calendar', 'text' => 'Horarios', 'is_title' => true])
+
+<li><a href="#">
+        <i class="fa fa-calendar"></i>
+        <span class="menu-title">Horarios</span>
+        <i class="arrow"></i>
+    </a>
+    <ul class="collapse">
+        {{--Registrar plan de estudios--}}
+        @include('layout.sidebar._sidebar_item', ['id' => 'distribucion_horas', 'url' => route('escuela.plan_estudios.index', user()->escuelas->first()), 'text' => 'Distribución de horas', 'is_title' => false])
+        {{--Editar plan de estudios--}}
+        {{--Reporte de plan de estudios--}}
+        @include('layout.sidebar._sidebar_item', ['id' => 'cruces_horario', 'url' => route('verplan',user()->escuelas->first()), 'text' => 'Cruces de horario', 'is_title' => false])
+    </ul>
+</li>
+
+
 @include('layout.sidebar._sidebar_item', ['id' => 'resolucion_create', 'url' => route('resolucion.create', ['semestre' => '2019-1']),
 'icon' => 'fa fa-check-square-o', 'text' => 'Matrícula', 'is_title' => true])
 @include('layout.sidebar._sidebar_item', ['id' => 'resolucion_create', 'url' => route('resolucion.create', ['semestre' => '2019-1']),
