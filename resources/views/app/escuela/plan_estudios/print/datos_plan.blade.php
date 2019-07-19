@@ -4,13 +4,12 @@
                style="font-size: 40px !important;">
             <thead>
             <tr>
-                <th><h4 align="center" style="font-size: 30px"><b>Aprobado por Resolución de Consejo de
+                <th><h4 align="center" style="font-size: 35px"><b>Aprobado por Resolución de Consejo de
                             Facultad: {{$plan->resolucion_aprobacion}}</b></h4></th>
             </tr>
             </thead>
         </table>
     </div>
-
 </div>
 <div class="row page">
     <div class="col-xs-12 text-center">
@@ -18,7 +17,7 @@
                style="font-size: 30px">
             <thead>
             <tr>
-                <th colspan="5"><h4 align="center" style="font-size: 40px"><b>Control del Documento</b></h4></th>
+                <th colspan="5"><h4 align="center" style="font-size: 35px"><b>Control del Documento</b></h4></th>
             </tr>
             <tr>
                 <th class="text-center">Denominación</th>
@@ -45,7 +44,7 @@
                 </tr>
             @endforeach
             <tr>
-                <td colspan="5" style="height: 8%"><h4 align="center" style="font-size: 30px"><b>Control de
+                <td colspan="5" style="height: 8%"><h4 align="center" style="font-size: 35px"><b>Control de
                             cambios</b></h4></td>
             </tr>
             <tr>
@@ -71,12 +70,12 @@
 </div>
 <div class="row">
     <div class="col-xs-12 text-center" style="padding-top-top: 10px">
-        <h4 style="font-weight: 300 !important; font-size: 45px">
+        <h4 style="font-weight: 300 !important; font-size: 40px">
             <b>COMISIÓN DE PLAN DE ESTUDIOS ACTUALIZADO DE LA ESCUELA PROFESIONAL DE
                 {{$escuela->nombre}}</b>
         </h4>
         <br>
-        <h5 style="font-weight: 300 !important; font-size: 45px">
+        <h5 style="font-weight: 300 !important; font-size: 40px">
             Miembros de la Comisión de Plan de Estudios Actualizado de la Escuela Profesional de
             {{$escuela->nombre}} de la Universidad Nacional Santiago Antúnez de Mayolo
         </h5>
