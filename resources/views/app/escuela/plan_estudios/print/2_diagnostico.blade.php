@@ -6,14 +6,14 @@
             <p><b>2.1. Análisis situacional - FODA</b></p><br>
         </div>
     </div>
-    <div class="row mar-lft">
-        @foreach($plan->diagnosticocarrera as $diagnostico)
+    @foreach($plan->diagnosticocarrera as $diagnostico)
+    <div class="row mar-lft no-break">
             <div class="col-xs-12">
                 <p><b>- {{utf8_encode($diagnostico->titulo)}}</b></p><br>
                 <table class="table table-responsive table-bordered table-condensed"
-                       style="border-radius: 50px; !important; width: 100%; font-size: 32px;"
+                       style="border-radius: 50px; !important; width: 100%; font-size: 30px;"
                        align="center">
-                    <tbody class="no-break">
+                    <tbody>
                     <tr>
                         <td width="50%"><b>FORTALEZAS</b></td>
                         <td><b>DEBILIDADES</b></td>
@@ -41,6 +41,6 @@
                 </table>
                 <br><br>
             </div>
-        @endforeach
     </div>
+    @endforeach
 </div>

@@ -42,13 +42,22 @@
     </div>
 </div>
 <br><br><br>
-<div class="row page">
+<div class="row">
     <div class="col-xs-12 text-center" style="padding-top-top: 10px">
         <h4 style="font-weight: 300 !important;font-size:45px;">
             <b>Resoluciones de aprobación:</b>
-            @foreach($plan->resoluciones as $resolucion)
-                <br><br>- {{utf8_encode($resolucion->descripcion)}}
-            @endforeach
         </h4>
+    </div>
+</div>
+<div class="row break-after" style="margin-top: 25px">
+    <div class="col-xs-1">
+        
+    </div>
+    <div class="col-xs-11">
+        <ul>
+            @foreach($plan->resoluciones as $resolucion)
+                <li>{{utf8_encode($resolucion->descripcion)}}</li>
+            @endforeach
+        </ul>
     </div>
 </div>

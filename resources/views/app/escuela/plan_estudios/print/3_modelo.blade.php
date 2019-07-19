@@ -436,7 +436,7 @@
                 </div>
             </div>
             <br>
-            <div class="row mar-lft">
+            <div class="row mar-lft no-break">
                 <div class="col-xs-12">
                     <p><b>3.3. Fundamentación de la carrera profesional</b></p>
                     <div class="row mar-lft">
@@ -447,7 +447,7 @@
                 </div>
             </div>
             <br>
-            <div class="row mar-lft">
+            <div class="row mar-lft no-break">
                 <div class="col-xs-12">
                     <p><b>3.4. Objetivos educacionales de la formación profesional</b></p><br>
                     @foreach($plan->objetivos as $objetivo)
@@ -462,7 +462,7 @@
                 </div>
             </div>
             <br>
-            <div class="row mar-lft">
+            <div class="row mar-lft no-break">
                 <div class="col-xs-12">
                     <p><b>3.5. Perfil del ingresante</b></p><br>
                     <div class="row mar-lft">

@@ -32,65 +32,69 @@
                 </div>
             </div>
         </div>
-        <div class="row mar-lft page">
-            <div class="col-xs-12">
-                <table class="table table-bordered table-condensed"
-                       style="font-size: 30px !important;">
-                    <thead>
-                    <tr>
-                        <th>Competencias genéricas</th>
-                        <th>Unidades de competencia</th>
-                        <th>Asignaturas</th>
-                        <th width="38%">Capacidades</th>
-                    </tr>
-                    </thead>
-                    <tbody>
-                    @foreach($plan->modelo_educativo->competenciasgenericas as $num=>$generica)
-                        @foreach($generica->unidadescompetenciasgenericas as $key=>$unigenerica)
-                            @if($key==0)
-                                <tr>
-                                    <td rowspan="{{count($generica->unidadescompetenciasgenericas)}}">
-                                        <b>CG{{$num+1}}. </b>{{utf8_encode($generica->descripcion)}}</td>
-                                    @if($plan->escuela_id==(int)($unigenerica->escuela_id))
-                                        <td><b>{{$unigenerica->codigo}}
-                                                .</b> {{utf8_encode($unigenerica->descripcion)}}</td>
-                                        <td>@foreach($unigenerica->curso->whereLoose('Escuela',$escuela->escuela_id)->whereLoose('Curricula',$curricula->Curricula) as $numc=>$curso)
-                                                {{$curso->Nombre}}
-                                            @endforeach
-                                        </td>
-                                        <td>
-                                            @foreach($unigenerica->curso->whereLoose('Escuela',$escuela->escuela_id)->whereLoose('Curricula',$curricula->Curricula) as $curso)
-                                                @foreach($curso->capacidades as $cap=>$capacidad)
-                                                    <p><b>{{$cap+1}}. </b>{{utf8_encode($capacidad->nombre)}}</p> <br>
+        @foreach($plan->modelo_educativo->competenciasgenericas as $num=>$generica)
+            @if($generica->unidadescompetenciasgenericas()->where('escuela_id', sprintf('%02d',$plan->escuela_id))->count() > 0)
+                <div class="row mar-lft break-after">
+                    <div class="col-xs-12">
+                        <table class="table table-bordered table-condensed"
+                               style="font-size: 28px !important;">
+                            <thead>
+                            <tr>
+                                <th>Competencias genéricas</th>
+                                <th>Unidades de competencia</th>
+                                <th>Asignaturas</th>
+                                <th width="38%">Capacidades</th>
+                            </tr>
+                            </thead>
+                            <tbody class="no-break">
+                            @foreach($generica->unidadescompetenciasgenericas as $key=>$unigenerica)
+                                @if($key==0)
+                                    <tr>
+                                        <td rowspan="{{count($generica->unidadescompetenciasgenericas)}}">
+                                            <b>CG{{$num+1}}. </b>{{utf8_encode($generica->descripcion)}}</td>
+                                        @if($plan->escuela_id==(int)($unigenerica->escuela_id))
+                                            <td><b>{{$unigenerica->codigo}}
+                                                    .</b> {{utf8_encode($unigenerica->descripcion)}}</td>
+                                            <td>@foreach($unigenerica->curso->whereLoose('Escuela',$escuela->escuela_id)->whereLoose('Curricula',$curricula->Curricula) as $numc=>$curso)
+                                                    {{$curso->Nombre}}
                                                 @endforeach
-                                            @endforeach
-                                        </td>
-                                    @endif
-                                </tr>
-                            @else
-                                <tr>
-                                    @if($plan->escuela_id==(int)($unigenerica->escuela_id))
-                                        <td><b>{{$unigenerica->codigo}}
-                                                .</b> {{utf8_encode($unigenerica->descripcion)}}</td>
-                                        <td>@foreach($unigenerica->curso->whereLoose('Escuela',$escuela->escuela_id)->whereLoose('Curricula',$curricula->Curricula) as $numc=>$curso)
-                                                {{$curso->Nombre}}
-                                            @endforeach</td>
-                                        <td>
-                                            @foreach($unigenerica->curso->whereLoose('Escuela',$escuela->escuela_id)->whereLoose('Curricula',$curricula->Curricula) as $curso)
-                                                @foreach($curso->capacidades as $cap=>$capacidad)
-                                                    <p><b>{{$cap+1}}. </b>{{utf8_encode($capacidad->nombre)}} <br></p>
+                                            </td>
+                                            <td>
+                                                @foreach($unigenerica->curso->whereLoose('Escuela',$escuela->escuela_id)->whereLoose('Curricula',$curricula->Curricula) as $curso)
+                                                    @foreach($curso->capacidades as $cap=>$capacidad)
+                                                        <p><b>{{$cap+1}}. </b>{{utf8_encode($capacidad->nombre)}}</p>
+                                                        <br>
+                                                    @endforeach
                                                 @endforeach
-                                            @endforeach
-                                        </td>
-                                    @endif
-                                </tr>
-                            @endif
-                        @endforeach
-                    @endforeach
-                    </tbody>
-                </table>
-            </div>
-        </div>
+                                            </td>
+                                        @endif
+                                    </tr>
+                                @else
+                                    <tr>
+                                        @if($plan->escuela_id==(int)($unigenerica->escuela_id))
+                                            <td><b>{{$unigenerica->codigo}}
+                                                    .</b> {{utf8_encode($unigenerica->descripcion)}}</td>
+                                            <td>@foreach($unigenerica->curso->whereLoose('Escuela',$escuela->escuela_id)->whereLoose('Curricula',$curricula->Curricula) as $numc=>$curso)
+                                                    {{$curso->Nombre}}
+                                                @endforeach</td>
+                                            <td>
+                                                @foreach($unigenerica->curso->whereLoose('Escuela',$escuela->escuela_id)->whereLoose('Curricula',$curricula->Curricula) as $curso)
+                                                    @foreach($curso->capacidades as $cap=>$capacidad)
+                                                        <p><b>{{$cap+1}}. </b>{{utf8_encode($capacidad->nombre)}} <br>
+                                                        </p>
+                                                    @endforeach
+                                                @endforeach
+                                            </td>
+                                        @endif
+                                    </tr>
+                                @endif
+                            @endforeach
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            @endif
+        @endforeach
         <br>
         <div class="row mar-lft">
             <div class="col-xs-12">
@@ -102,24 +106,21 @@
                 </div>
             </div>
         </div>
-        <div class="row mar-lft page">
-            <div class="col-xs-12"><br>
-                @foreach($plan->areasdesempenio as $area)
-                    <br>
-                    <div class="col-xs-12" style="padding-top: 10px; page-break-before: always !important">
-                        <p align="center"><b>{{utf8_encode($area->descripcion)}}</b></p>
-                    </div>
+        @foreach($plan->areasdesempenio as $area)
+            <div class="row mar-lft page break-after">
+                <div class="col-xs-12" style="padding-top: 10px; page-break-before: always !important">
+                    <p align="center"><b>{{utf8_encode($area->descripcion)}}</b></p>
+                </div>
+                <div class="col-xs-12"><br>
                     <table class="table table-responsive table-bordered table-condensed"
                            style="font-size: 30px; width: 100% !important;">
-                        <thead>
+                        <tbody>
                         <tr>
                             <th>Competencias específicas</th>
                             <th>Unidades de competencia</th>
                             <th>Asignaturas</th>
                             <th width="38%">Capacidades</th>
                         </tr>
-                        </thead>
-                        <tbody>
                         @foreach($area->competenciasespecificas as $especifica)
                             @foreach($especifica->unidadescompetenciasespecificas as $key=>$uniespecifica)
                                 @if($key==0)
@@ -160,11 +161,13 @@
                         @endforeach
                         </tbody>
                     </table>
-                @endforeach
+                </div>
             </div>
-        </div>
+        @endforeach
+
+
         <br><br>
-        <div class="row mar-lft">
+        <div class="row mar-lft break-after">
             <div class="col-xs-12">
                 <p><b>7. Plan de estudios</b></p><br>
                 <div class="row mar-lft">
@@ -297,15 +300,16 @@
                     </div>
                 </div>
                 <br><br>
-                <div class="row mar-lft">
-                    <div class="col-xs-12">
-                        <p><b>7.2. Organización del Plan de Estudios por áreas formativas</b></p>
-                    </div>
-                </div>
+
             </div>
         </div>
         <br>
-        <div class="row">
+        <div class="row mar-lft">
+            <div class="col-xs-12">
+                <p><b>7.2. Organización del Plan de Estudios por áreas formativas</b></p>
+            </div>
+        </div>
+        <div class="row break-after">
             <div class="col-xs-12 text-center">
                 <table class="table table-bordered table-condensed" style="font-size: 20px">
                     <tbody>
@@ -430,10 +434,9 @@
                     </tbody>
                 </table>
             </div>
-
         </div>
         <br>
-        <div class="row mar-lft">
+        <div class="row mar-lft break-after">
             <div class="col-xs-12">
                 <p><b>7.3. Resumen de créditos por área formativa</b></p><br>
                 <div class="row">
@@ -445,22 +448,22 @@
                                 rowspan="6">
 
                             </th>
-                            <th style="vertical-align: middle !important;" >
+                            <th style="vertical-align: middle !important; height: 200px">
                                 <div class="rotate">Ciclo</div>
                             </th>
-                            <th style="vertical-align: middle !important;"  class="reducir">
+                            <th style="vertical-align: middle !important;" class="reducir">
                                 <div class="rotate2">Formación General</div>
                             </th>
-                            <th style="vertical-align: middle !important;"  class="reducir">
+                            <th style="vertical-align: middle !important;" class="reducir">
                                 <div class="rotate2">Formación Específica</div>
                             </th>
-                            <th style="vertical-align: middle !important;"  class="reducir">
+                            <th style="vertical-align: middle !important;" class="reducir">
                                 <div class="rotate2">Formación Especializada</div>
                             </th>
-                            <th style="vertical-align: middle!important;"  class="reducir">
+                            <th style="vertical-align: middle!important;" class="reducir">
                                 <div class="rotate2">Electivo Específico</div>
                             </th>
-                            <th style="vertical-align: middle!important;"  class="reducir">
+                            <th style="vertical-align: middle!important;" class="reducir">
                                 <div class="rotate2">Electivo Especialidad</div>
                             </th>
                             <th style="vertical-align: middle!important;" class="reducir">
@@ -472,9 +475,9 @@
                         @foreach($ciclo as $key=>$ci)
                             <tr align="center">
                                 @if($key == 0)
-                                <th rowspan="15" style="vertical-align: middle!important; width: 150px !important;">
-                                    <div class="rotate2 reducir">Asignaturas por ciclo</div>
-                                </th>
+                                    <th rowspan="15" style="vertical-align: middle!important; width: 150px !important;">
+                                        <div class="rotate2 reducir">Asignaturas por ciclo</div>
+                                    </th>
                                 @endif
                                 <td>{{$ci->Ciclo}}</td>
                                 <td>
@@ -525,7 +528,7 @@
             </div>
         </div>
         <br>
-        <div class="row mar-lft">
+        <div class="row mar-lft break-after">
             <p><b>7.4. Tabla de equivalencias</b></p>
             <div class="row"><br>
                 <table class="table table-bordered table-condensed" style="font-size: 20px; width: 100%">
@@ -576,7 +579,7 @@
                 <div class="row">
                     <div class="col-xs-12 text-center">
                         <img src="{{ public_path() .'/res/mallas/' .$escuela->id. '.png'}}" alt=""
-                             style="height: 2000px">
+                             style="height: 1650px">
                     </div>
                 </div>
             </div>
@@ -1073,535 +1076,488 @@
                                 <p><b>10.2.1. Líneas de investigación</b></p><br>
                             </div>
                             @foreach($plan->lineasinvestigacion as $linea)
-                                <br>
-                                <div class="row mar-lft">
+                                <div class="no-break">
+                                    <br>
                                     <div class="row mar-lft">
-                                        <div class="row mar-lft">
-                                            <div class="row mar-lft">
-                                                <div class="col-xs-12">
-                                                    <p><b>{{utf8_encode($linea->linea)}}</b></p>
-                                                </div>
-                                            </div>
+                                        <div class="col-xs-12">
+                                            <p><b>{{utf8_encode($linea->linea)}}</b></p>
                                         </div>
                                     </div>
                                     <br>
                                     <div class="row mar-lft">
-                                        <div class="row mar-lft">
-                                            <div class="row mar-lft">
-                                                <div class="col-xs-12">
-                                                    <p><b>A. Definición</b></p>
-                                                </div>
-                                                <div class="row mar-lft">
-                                                    <div class="col-xs-12">
-                                                        <p>{{utf8_encode($linea->definicion)}}</p>
-                                                    </div>
-                                                </div>
-                                            </div>
+                                        <div class="col-xs-12">
+                                            <p><b>A. Definición</b></p>
+                                        </div>
+                                        <div class="col-xs-12">
+                                            <p>{{utf8_encode($linea->definicion)}}</p>
                                         </div>
                                     </div>
                                     <br>
                                     <div class="row mar-lft">
-                                        <div class="row mar-lft">
-                                            <div class="row mar-lft">
-                                                <div class="col-xs-12">
-                                                    <p><b>B. Objetivo(s)</b></p>
-                                                </div>
-                                                <div class="row mar-lft">
-                                                    <div class="col-xs-12">
-                                                        <p>{!! utf8_encode(nl2br($linea->objetivos))!!}</p>
-                                                    </div>
-                                                </div>
-                                            </div>
+                                        <div class="col-xs-12">
+                                            <p><b>B. Objetivo(s)</b></p>
+                                        </div>
+                                        <div class="col-xs-12">
+                                            <p>{!! utf8_encode(nl2br($linea->objetivos))!!}</p>
                                         </div>
                                     </div>
                                 </div>
                             @endforeach
                         </div>
+
                     </div>
-                    <br>
+                </div>
+                <br>
+                <div class="row mar-lft no-break">
+                    <div class="col-xs-12">
+                        <p><b>10.2.2. Vínculo del proceso de enseñanza-aprendizaje con la
+                                investigación formativa</b></p><br>
+                    </div>
                     <div class="row mar-lft">
-                        <div class="row mar-lft">
-                            <div class="col-xs-12">
-                                <p><b>10.2.2. Vínculo del proceso de enseñanza-aprendizaje con la
-                                        investigación formativa</b></p><br>
-                            </div>
+                        <div class="col-xs-12  mar-2-lft">
+                            <p>{!! nl2br($plan->vinculo_ense_apren)!!}</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <br>
+            <div class="row mar-lft">
+                <div class="col-xs-12">
+                    <p><b>10.3. Prácticas preprofesionales</b></p><br>
+                </div>
+                <div class="row mar-lft">
+                    <div class="col-xs-12  mar-2-lft">
+                        <p>{!! nl2br($plan->practicas_pre)!!}</p>
+                    </div>
+                </div>
+            </div>
+            <br>
+            <div class="row mar-lft">
+                <div class="col-xs-12">
+                    <p><b>10.4. Vínculo del proceso formativo con la responsabilidad social</b>
+                    </p><br>
+                </div>
+                <div class="row mar-lft">
+                    <div class="col-xs-12  mar-2-lft">
+                        <p>{!! nl2br($plan->vinculo_formativo)!!}</p>
+                    </div>
+                </div>
+            </div>
+            <br>
+            <div class="row mar-lft">
+                <div class="col-xs-12">
+                    <p><b>10.5. Sistema de evaluación</b></p><br>
+                </div>
+                <div class="row mar-lft break-after">
+                    <div class="col-xs-12">
+                        <div class="mar-2-lft">
+                            <p>La implementación del sistema de valuación por
+                                competencias implica adoptar las bases teóricas y
+                                metodológicas de la evaluación auténtica, basada en los
+                                siguientes aspectos:</p>
+                            <p><b>• Evaluación auténtica.</b></p>
                             <div class="row mar-lft">
-                                <div class="mar-lft">
-                                    <div class="mar-lft">
-                                        <div class="mar-lft">
-                                            <div class="mar-lft">
-                                                <div class="mar-lft">
-                                                    <p>{!! nl2br($plan->vinculo_ense_apren)!!}</p>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
+                                <p>
+                                    La evaluación auténtica o
+                                    alternativa, es una respuesta al cambio de paradigma
+                                    del
+                                    tradicional, cognoscitivista hacia uno centrado en
+                                    desempeños contextualizados y el desarrollo de
+                                    competencias; al centrarse en un estudiante real,
+                                    tomando en cuenta sus diferencias, su contexto y las
+                                    diferentes situaciones de aprendizaje significativas
+                                    y
+                                    complejas que enfrenta, tanto a nivel individual
+                                    como
+                                    grupal. </p>
+                                <p>Díaz Barriga (2010) añade que la evaluación auténtica
+                                    se caracteriza por demandar que los aprendices
+                                    resuelvan activamente tareas complejas y auténticas
+                                    mientras usan sus conocimientos previos, el
+                                    aprendizaje reciente y las habilidades relevantes
+                                    para la solución de problemas reales.</p>
                             </div>
-                        </div>
-                    </div>
-                </div>
-                <br>
-                <div class="row mar-lft">
-                    <div class="col-xs-12">
-                        <p><b>10.3. Prácticas preprofesionales</b></p><br>
-                    </div>
-                    <div class="row mar-lft">
-                        <div class="mar-lft">
-                            <div class="mar-lft">
-                                <div class="mar-lft">
-                                    <div class="mar-lft">
-                                        <div class="mar-lft">
-                                            <p>{!! nl2br($plan->practicas_pre)!!}</p>
-                                        </div>
-                                    </div>
-                                </div>
+                            <p><b>• Indicadores de desempeños.</b></p>
+                            <div class="row mar-lft">
+                                <p>
+                                    Son criterios que dan cuenta de la idoneidad con la
+                                    cual se llevar a cabo la unidad de competencia y de
+                                    manera específica cada elemento de competencia. Se
+                                    sugiere que cada indicador se acompañe de niveles de
+                                    logro para orientar la formación y evaluación del
+                                    desempeño de manera progresiva. </p>
                             </div>
-                        </div>
-                    </div>
-                </div>
-                <br>
-                <div class="row mar-lft">
-                    <div class="col-xs-12">
-                        <p><b>10.4. Vínculo del proceso formativo con la responsabilidad social</b>
-                        </p><br>
-                    </div>
-                    <div class="row mar-lft">
-                        <div class="mar-lft">
-                            <div class="mar-lft">
-                                <div class="mar-lft">
-                                    <div class="mar-lft">
-                                        <div class="mar-lft">
-                                            <p>{!! nl2br($plan->vinculo_formativo)!!}</p>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <br>
-                <div class="row mar-lft">
-                    <div class="col-xs-12">
-                        <p><b>10.5. Sistema de evaluación</b></p><br>
-                    </div>
-                    <div class="row mar-lft">
-                        <div class="mar-lft">
-                            <div class="mar-lft">
-                                <div class="mar-lft">
-                                    <div class="mar-lft">
-                                        <div class="mar-lft">
-                                            <p>La implementación del sistema de valuación por
-                                                competencias implica adoptar las bases teóricas y
-                                                metodológicas de la evaluación auténtica, basada en los
-                                                siguientes aspectos:</p>
-                                            <p><b>• Evaluación auténtica.</b></p>
-                                            <div class="row mar-lft">
-                                                <p>
-                                                    La evaluación auténtica o
-                                                    alternativa, es una respuesta al cambio de paradigma
-                                                    del
-                                                    tradicional, cognoscitivista hacia uno centrado en
-                                                    desempeños contextualizados y el desarrollo de
-                                                    competencias; al centrarse en un estudiante real,
-                                                    tomando en cuenta sus diferencias, su contexto y las
-                                                    diferentes situaciones de aprendizaje significativas
-                                                    y
-                                                    complejas que enfrenta, tanto a nivel individual
-                                                    como
-                                                    grupal. </p>
-                                                <p>Díaz Barriga (2010) añade que la evaluación auténtica
-                                                    se caracteriza por demandar que los aprendices
-                                                    resuelvan activamente tareas complejas y auténticas
-                                                    mientras usan sus conocimientos previos, el
-                                                    aprendizaje reciente y las habilidades relevantes
-                                                    para la solución de problemas reales.</p>
-                                            </div>
-                                            <p><b>• Indicadores de desempeños.</b></p>
-                                            <div class="row mar-lft">
-                                                <p>
-                                                    Son criterios que dan cuenta de la idoneidad con la
-                                                    cual se llevar a cabo la unidad de competencia y de
-                                                    manera específica cada elemento de competencia. Se
-                                                    sugiere que cada indicador se acompañe de niveles de
-                                                    logro para orientar la formación y evaluación del
-                                                    desempeño de manera progresiva. </p>
-                                            </div>
-                                            <p><b>• Niveles de logro de aprendizaje</b></p>
-                                            <div class="row mar-lft">
-                                                <p>
-                                                    Criterio de clasificación de los resultados de
-                                                    aprendizaje; sirve para ubicar las unidades de
-                                                    competencia de cada uno de los componentes
-                                                    formativos en cada uno de los ciclos académicos. En
-                                                    esta matriz de niveles de logro se pude discriminar
-                                                    para los elementos de competencia o capacidades para
-                                                    cada unidad didáctica de cada asignatura, esta tarea
-                                                    puede ser realizar guía se sugieren tres niveles, en
-                                                    función de su complejidad y de su relación
-                                                    jerárquica: básico, intermedio y avanzado. </p>
+                            <p><b>• Niveles de logro de aprendizaje</b></p>
+                            <div class="row mar-lft">
+                                <p>
+                                    Criterio de clasificación de los resultados de
+                                    aprendizaje; sirve para ubicar las unidades de
+                                    competencia de cada uno de los componentes
+                                    formativos en cada uno de los ciclos académicos. En
+                                    esta matriz de niveles de logro se pude discriminar
+                                    para los elementos de competencia o capacidades para
+                                    cada unidad didáctica de cada asignatura, esta tarea
+                                    puede ser realizar guía se sugieren tres niveles, en
+                                    función de su complejidad y de su relación
+                                    jerárquica: básico, intermedio y avanzado. </p>
 
-                                                <div class="row mar-lft">
-                                                    <p><b>- Nivel básico.</b>
-                                                        Cimiento sobre el cual se
-                                                        construirán los demás conocimientos, habilidades
-                                                        y actitudes. En este nivel se espera que los
-                                                        alumnos se familiaricen con los aprendizajes,
-                                                        aunque todavía no se apliquen sistemáticamente o
-                                                        se apliquen en entornos diseñados para logros
-                                                        sencillos. </p>
-                                                </div>
-                                                <div class="row mar-lft">
-                                                    <p><b>- Nivel intermedio.</b>
-                                                        Estadio en el que se
-                                                        consolidan los aprendizajes del nivel básico,
-                                                        aplicándolos sistemáticamente en contextos más
-                                                        complejos, menos controlados, pero aún con
-                                                        asistencia del profesor. </p>
-                                                </div>
-                                                <div class="row mar-lft">
-                                                    <p><b>- Nivel avanzado</b>
-                                                        Grado de la formación en el
-                                                        cual los alumnos actúan autónomamente y
-                                                        evidencian sus aprendizajes empleándolos en
-                                                        escenarios muy similares a las situaciones
-                                                        profesionales o académicas reales; se produce
-                                                        transferencia de saberes, de situaciones tipo a
-                                                        situaciones desconocidas. </p>
-                                                </div>
-                                            </div>
-                                            <p><b> • Instrumentos de evaluación.</b></p>
-                                            <div class="row mar-lft">
+                                <div class="row mar-lft">
+                                    <p><b>- Nivel básico.</b>
+                                        Cimiento sobre el cual se
+                                        construirán los demás conocimientos, habilidades
+                                        y actitudes. En este nivel se espera que los
+                                        alumnos se familiaricen con los aprendizajes,
+                                        aunque todavía no se apliquen sistemáticamente o
+                                        se apliquen en entornos diseñados para logros
+                                        sencillos. </p>
+                                </div>
+                                <div class="row mar-lft">
+                                    <p><b>- Nivel intermedio.</b>
+                                        Estadio en el que se
+                                        consolidan los aprendizajes del nivel básico,
+                                        aplicándolos sistemáticamente en contextos más
+                                        complejos, menos controlados, pero aún con
+                                        asistencia del profesor. </p>
+                                </div>
+                                <div class="row mar-lft">
+                                    <p><b>- Nivel avanzado</b>
+                                        Grado de la formación en el
+                                        cual los alumnos actúan autónomamente y
+                                        evidencian sus aprendizajes empleándolos en
+                                        escenarios muy similares a las situaciones
+                                        profesionales o académicas reales; se produce
+                                        transferencia de saberes, de situaciones tipo a
+                                        situaciones desconocidas. </p>
+                                </div>
+                            </div>
+                            <p><b> • Instrumentos de evaluación.</b></p>
+                            <div class="row mar-lft">
+                                <p>
+                                    Son las técnicas e instrumentos
+                                    orientados a la evaluación de desempeños que pueden organizarse por
+                                    tipo de procedimiento o tipos de saberes. Los principales
+                                    instrumentos son: </p>
+                            </div>
+                            <br>
+                            <div class="row no-break">
+                                <div class="col-xs-12">
+                                    <table class="table table-responsive table-bordered table-condensed"
+                                           style="font-size: 35px; width: 100% !important;">
+                                        <thead>
+                                        <tr class="bg-gray">
+                                            <th class="text-center"><b>SABER</b></th>
+                                            <th class="text-center"><b>HACER</b></th>
+                                            <th class="text-center"><b>SER</b></th>
+                                        </tr>
+                                        </thead>
+                                        <tbody>
+                                        <tr align="center">
+                                            <td>
+                                                <p>- Organizadores de la información</p>
+                                                <p>- Práctica calificada</p>
+                                                <p>- Mapas conceptuales</p>
+                                                <p>- Escala de actitud</p>
+                                                <p>- Prueba mixta</p>
+                                                <p>- Prueba tipo ensayo</p>
+                                                <p>- Prueba objetiva</p>
+                                                <p>- Cuestionario</p>
+                                                <p>- Exposiciones orales</p>
+                                            </td>
+                                            <td>
+                                                <p>- Guía der observación de la práctica</p>
+                                                <p>- Guía de calificación de exposiciones</p>
+                                                <p>- Fichas grupales</p>
+                                                <p>- Apreciación de resultados</p>
+                                                <p>- Plan de seguimiento</p>
+                                                <p>- Rúbrica de evaluación</p>
+                                                <p>- Diario de aprendizaje</p>
+                                                <p>- Guía de evaluación de proyectos</p>
+                                                <p>- Guía de observación</p>
+                                                <p>- Plan de desarrollo</p>
+                                            </td>
+                                            <td>
+                                                <p>- Registro anecdótico</p>
+                                                <p>- Registro descriptico</p>
+                                                <p>- Lista de control</p>
+                                                <p>- Lista de cotejo</p>
+                                                <p>- Escala de estimación</p>
+                                                <p>- Coevaluación</p>
+                                                <p>- Autoevaluación</p>
+                                            </td>
+                                        </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                            <br>
+                            <p><b>• Evidencias o productos.</b></p>
+                            <div class="row mar-lft">
+                                <p>
+                                    Son las pruebas más importantes que debe
+                                    presentar el estudiante para demostrar el dominio de la unidad de
+                                    competencia y cada uno de sus elementos. Las evidencias son de
+                                    cuatro tipos: evidencias de conocimiento, evidencias de actitud,
+                                    evidencia de hacer y evidencias de productos (se indican productos
+                                    concretos a presentar). </p>
+                            </div>
+                            <br>
+                            <div class="row break-after">
+                                <div class="col-xs-12">
+                                    <table class="table table-responsive table-bordered table-condensed"
+                                           style="font-size: 32px; width: 100% !important;">
+                                        <thead>
+                                        <tr class="bg-gray">
+                                            <th class="text-center"><b>Evidencias de saber</b></th>
+                                            <th class="text-center"><b>Evidencias del hacer</b></th>
+                                            <th class="text-center"><b>Evidencias de Actitud</b></th>
+                                            <th class="text-center"><b>Evidencias de producto</b></th>
+                                        </tr>
+                                        </thead>
+                                        <tbody>
+                                        <tr>
+                                            <td><p>Son pruebas que buscan determinar dos aspectos, por
+                                                    un
+                                                    lado, la forma cómo interpreta, argumenta y propone
+                                                    el
+                                                    estudiante frente a determinados problemas o
+                                                    actividades, y por otro el conocimiento y
+                                                    comprensión de
+                                                    conceptos, teorías, procedimientos y técnicas.</p>
+                                            </td>
+                                            <td>
                                                 <p>
-                                                    Son las técnicas e instrumentos
-                                                    orientados a la evaluación de desempeños que pueden organizarse por
-                                                    tipo de procedimiento o tipos de saberes. Los principales
-                                                    instrumentos son: </p>
-                                            </div>
-                                            <br>
-                                            <div class="row">
-                                                <div class="col-xs-12">
-                                                    <table class="table table-responsive table-bordered table-condensed"
-                                                           style="font-size: 35px; width: 100% !important;">
-                                                        <thead>
-                                                        <tr class="bg-gray">
-                                                            <th class="text-center"><b>SABER</b></th>
-                                                            <th class="text-center"><b>HACER</b></th>
-                                                            <th class="text-center"><b>SER</b></th>
-                                                        </tr>
-                                                        </thead>
-                                                        <tbody>
-                                                        <tr align="center">
-                                                            <td>
-                                                                <p>- Organizadores de la información</p>
-                                                                <p>- Práctica calificada</p>
-                                                                <p>- Mapas conceptuales</p>
-                                                                <p>- Escala de actitud</p>
-                                                                <p>- Prueba mixta</p>
-                                                                <p>- Prueba tipo ensayo</p>
-                                                                <p>- Prueba objetiva</p>
-                                                                <p>- Cuestionario</p>
-                                                                <p>- Exposiciones orales</p>
-                                                            </td>
-                                                            <td>
-                                                                <p>- Guía der observación de la práctica</p>
-                                                                <p>- Guía de calificación de exposiciones</p>
-                                                                <p>- Fichas grupales</p>
-                                                                <p>- Apreciación de resultados</p>
-                                                                <p>- Plan de seguimiento</p>
-                                                                <p>- Rúbrica de evaluación</p>
-                                                                <p>- Diario de aprendizaje</p>
-                                                                <p>- Guía de evaluación de proyectos</p>
-                                                                <p>- Guía de observación</p>
-                                                                <p>- Plan de desarrollo</p>
-                                                            </td>
-                                                            <td>
-                                                                <p>- Registro anecdótico</p>
-                                                                <p>- Registro descriptico</p>
-                                                                <p>- Lista de control</p>
-                                                                <p>- Lista de cotejo</p>
-                                                                <p>- Escala de estimación</p>
-                                                                <p>- Coevaluación</p>
-                                                                <p>- Autoevaluación</p>
-                                                            </td>
-                                                        </tr>
-                                                        </tbody>
-                                                    </table>
-                                                </div>
-                                            </div>
-                                            <br>
-                                            <p><b>• Evidencias o productos.</b></p>
-                                            <div class="row mar-lft">
-                                                <p>
-                                                    Son las pruebas más importantes que debe
-                                                    presentar el estudiante para demostrar el dominio de la unidad de
-                                                    competencia y cada uno de sus elementos. Las evidencias son de
-                                                    cuatro tipos: evidencias de conocimiento, evidencias de actitud,
-                                                    evidencia de hacer y evidencias de productos (se indican productos
-                                                    concretos a presentar). </p>
-                                            </div>
-                                            <br>
-                                            <div class="row">
-                                                <div class="col-xs-12">
-                                                    <table class="table table-responsive table-bordered table-condensed"
-                                                           style="font-size: 32px; width: 100% !important;">
-                                                        <thead>
-                                                        <tr class="bg-gray">
-                                                            <th class="text-center"><b>Evidencias de saber</b></th>
-                                                            <th class="text-center"><b>Evidencias del hacer</b></th>
-                                                            <th class="text-center"><b>Evidencias de Actitud</b></th>
-                                                            <th class="text-center"><b>Evidencias de producto</b></th>
-                                                        </tr>
-                                                        </thead>
-                                                        <tbody>
-                                                        <tr>
-                                                            <td><p>Son pruebas que buscan determinar dos aspectos, por
-                                                                    un
-                                                                    lado, la forma cómo interpreta, argumenta y propone
-                                                                    el
-                                                                    estudiante frente a determinados problemas o
-                                                                    actividades, y por otro el conocimiento y
-                                                                    comprensión de
-                                                                    conceptos, teorías, procedimientos y técnicas.</p>
-                                                            </td>
-                                                            <td>
-                                                                <p>
-                                                                    Son pruebas de la manera de ejecutar determinados
-                                                                    procedimientos y técnicas para realizar una
-                                                                    actividad o tarea. Se evalúan generalmente mediante
-                                                                    la observación sistemática, la entrevista y videos.
-                                                                    En general, todo registro riguroso de la forma como
-                                                                    una persona lleva a cabo una actividad es una
-                                                                    evidencia del hacer.
-                                                                </p>
-                                                            </td>
-                                                            <td>
-                                                                <p>
-                                                                    Son comportamientos o manifestaciones que evidencian
-                                                                    la presencia o el grado de interiorización de
-                                                                    valores, normas. Estas pruebas pueden ser
-                                                                    indirectas, con frecuencia las evidencias de
-                                                                    producto o del hacer dan cuenta de forma implícita
-                                                                    de las actitudes de base.
-                                                                </p>
-                                                            </td>
-                                                            <td>
-                                                                <p>
-                                                                    Son pruebas en las cuales se presentan productos de
-                                                                    proceso o uno final, dan cuenta de los avances de
-                                                                    los estudiantes en el logro de sus aprendizajes,
-                                                                    vinculados a los criterios de desempeño, dentro de
-                                                                    un marco de significación profesional. Este tipo de
-                                                                    evidencias requiere conocer muy bien los
-                                                                    requerimientos de calidad establecidos para los
-                                                                    productos.
-                                                                </p>
-                                                            </td>
-                                                        </tr>
-                                                        </tbody>
-                                                    </table>
-                                                </div>
-                                            </div>
-                                            <br>
-                                            <div class="row">
-                                                <div class="col-xs-12">
-                                                    <p><b>Ejemplos de evidencias</b></p>
-                                                    <table class="table table-responsive table-bordered table-condensed"
-                                                           style="font-size: 32px; width: 100% !important;">
-                                                        <thead>
-                                                        <tr class="bg-gray">
-                                                            <th class="text-center"><b>Evidencias de saber</b></th>
-                                                            <th class="text-center"><b>Evidencias del hacer</b></th>
-                                                            <th class="text-center"><b>Evidencias de Actitud</b></th>
-                                                            <th class="text-center"><b>Evidencias de producto</b></th>
-                                                        </tr>
-                                                        </thead>
-                                                        <tbody>
-                                                        <tr>
-                                                            <td><p>Textos escritos: ensayo, cuestionarios resueltos,
-                                                                    análisis de casos, Informes,
-                                                                    Organizadores de conocimiento: mapas conceptuales,
-                                                                    mapas mentales, heurísticos V, cuadros de doble
-                                                                    entrada.
-                                                                </p>
-                                                            </td>
-                                                            <td>
-                                                                <p>
-                                                                    Manipular instrumental, herramientas, aparatos o
-                                                                    materiales de laboratorio o taller.
-                                                                    Tocar instrumentos musicales.
-                                                                    Practicar técnicas deportivas, recreativas o
-                                                                    competitivas.
-                                                                    Elaborar trabajos manuales o plásticos.
-                                                                    Exponer ideas o temas en forma oral.
-                                                                    Resolver problemas.
-                                                                    Dar masajes.
-                                                                </p>
-                                                            </td>
-                                                            <td>
-                                                                <p>
-                                                                    Registro de participación en clase con preguntas y
-                                                                    comentarios.
-                                                                    Documentos escritos sobre las reflexiones cotidianas
-                                                                    en torno a la motivación por el aprendizaje.
-                                                                    Documentos escritos con el análisis en el cambio
-                                                                    actitudinal.
-                                                                    Diario de clase.
-                                                                    Fichas de meta cognición
-                                                                </p>
-                                                            </td>
-                                                            <td>
-                                                                <p>
-                                                                    Portafolios.
-                                                                    Reporte de experimentos.
-                                                                    Proyectos.
-                                                                    Resolución de casos.
-                                                                    Creaciones artísticas, plásticas, musicales,
-                                                                    literarias.
-                                                                    Elaboración de perfiles.
-                                                                    Diseño de sesiones de aprendizaje.
-                                                                    Maquetas.
-                                                                </p>
-                                                            </td>
-                                                        </tr>
-                                                        </tbody>
-                                                    </table>
-                                                </div>
-                                            </div>
-                                            <br>
-                                            <p><b>• Proceso de evaluación.</b></p>
-                                            <div class="row mar-lft">
-                                                <p>
-                                                    Es la descripción de los recursos y las tareas y actividades que
-                                                    debe desarrollar el participante para lograr culminar con éxito el
-                                                    desarrollo de la evidencia del saber hacer o actitud o la evidencia
-                                                    de producto.
-                                                    Los procesos de evaluación deben considerar como mínimo: los
-                                                    indicadores de evaluación, los instrumentos, los procedimientos y
-                                                    las evidencias.
+                                                    Son pruebas de la manera de ejecutar determinados
+                                                    procedimientos y técnicas para realizar una
+                                                    actividad o tarea. Se evalúan generalmente mediante
+                                                    la observación sistemática, la entrevista y videos.
+                                                    En general, todo registro riguroso de la forma como
+                                                    una persona lleva a cabo una actividad es una
+                                                    evidencia del hacer.
                                                 </p>
-                                            </div>
-                                            <br>
-                                            <div class="row">
-                                                <div class="col-xs-12">
-                                                    <table class="table table-responsive table-bordered table-condensed"
-                                                           style="font-size: 32px; width: 100% !important;">
-                                                        <thead>
-                                                        <tr class="bg-gray">
-                                                            <th class="text-center"><b>Indicadores de evaluación</b>
-                                                            </th>
-                                                            <th class="text-center"><b>Instrumentos</b></th>
-                                                            <th class="text-center"><b>Procedimientos</b></th>
-                                                            <th class="text-center"><b>Evidencia o producto</b></th>
-                                                        </tr>
-                                                        </thead>
-                                                        <tbody>
-                                                        <tr>
-                                                            <td><p>
-                                                                    Son criterios que dan cuenta de la idoneidad con la
-                                                                    cual se llevar a cabo la unidad de competencia y de
-                                                                    manera específica cada elemento de competencia. Se
-                                                                    sugiere que cada indicador se acompañe de niveles de
-                                                                    logro para orientar la formación y evaluación del
-                                                                    desempeño de manera progresiva.
-                                                                    Son criterios que dan cuenta de la idoneidad con la
-                                                                    cual se llevan a cabo la unidad de competencia y de
-                                                                    manera específica cada elemento de competencia.
-
-                                                                </p></td>
-                                                            <td>
-                                                                <p>Guía de observación
-                                                                    Mapas conceptuales
-                                                                    Escala de actitud
-                                                                    Prueba mixta
-                                                                    Prueba tipo ensayo
-                                                                    Prueba objetiva
-                                                                    Cuestionario
-                                                                    Rúbrica de evaluación
-                                                                    Registro anecdótico
-                                                                    Lista de cotejo
-                                                                    Guía de evaluación de proyectos
-                                                                    Guía de observación
-                                                                    Exposiciones orales
-                                                                    Escala de estimación
-                                                                    Coevaluación
-                                                                    Autoevaluación
-                                                                </p>
-                                                            </td>
-                                                            <td>
-                                                                <p>Es la descripción de los recursos y las tareas y
-                                                                    actividades que debe desarrollar el participante
-                                                                    para lograr culminar con éxito el desarrollo de la
-                                                                    evidencia del saber hacer o actitud o la evidencia
-                                                                    de producto.</p>
-                                                            </td>
-                                                            <td><p>
-                                                                    Son las pruebas más importantes que debe presentar
-                                                                    el estudiante para demostrar el dominio de la unidad
-                                                                    de competencia y cada uno de sus elementos. Las
-                                                                    evidencias son de cuatro tipos:
-                                                                    Evidencias del saber
-                                                                    Evidencias del ser
-                                                                    Evidencias del hacer
-                                                                    Evidencias de productos
-                                                                </p></td>
-                                                        </tr>
-                                                        </tbody>
-                                                    </table>
-                                                </div>
-                                            </div>
-                                            <br>
-                                            <div class="row">
-                                                <div class="col-xs-12">
-                                                    <p><b>Ejemplo de procedimientos de evaluación:</b></p>
-                                                    <table class="table table-responsive table-bordered table-condensed"
-                                                           style="font-size: 35px; width: 100% !important;">
-                                                        <thead>
-                                                        <tr class="bg-gray">
-                                                            <th class="text-center"><b>Indicadores de evaluación</b>
-                                                            </th>
-                                                            <th class="text-center"><b>Instrumentos</b></th>
-                                                            <th class="text-center"><b>Procedimientos</b></th>
-                                                            <th class="text-center"><b>Evidencia o producto</b></th>
-                                                        </tr>
-                                                        </thead>
-                                                        <tbody>
-                                                        <tr>
-                                                            <td><p>
-                                                                    Identifica los criterios para delimitar la realidad
-                                                                    problemática
-                                                                    Formula el problema de investigación.
-                                                                </p></td>
-                                                            <td>
-                                                                <p>Rúbrica</p>
-                                                            </td>
-                                                            <td>
-                                                                <p>Leer en forma comprensiva (Hernández et al. 2014 Pp.
-                                                                    34-42)
-                                                                    Elabora un glosario (mínimo 10 conceptos).
-                                                                    Elabora un mapa conceptual.
-                                                                    Plantean el problema de investigación (2 páginas).
-                                                                    Formulan los problemas en términos de pregunta.
-                                                                    Presentar en documento y sustentarlo.
-                                                                </p>
-                                                            </td>
-                                                            <td><p>Problema de investigación formulado.</p></td>
-                                                        </tr>
-                                                        </tbody>
-                                                    </table>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
+                                            </td>
+                                            <td>
+                                                <p>
+                                                    Son comportamientos o manifestaciones que evidencian
+                                                    la presencia o el grado de interiorización de
+                                                    valores, normas. Estas pruebas pueden ser
+                                                    indirectas, con frecuencia las evidencias de
+                                                    producto o del hacer dan cuenta de forma implícita
+                                                    de las actitudes de base.
+                                                </p>
+                                            </td>
+                                            <td>
+                                                <p>
+                                                    Son pruebas en las cuales se presentan productos de
+                                                    proceso o uno final, dan cuenta de los avances de
+                                                    los estudiantes en el logro de sus aprendizajes,
+                                                    vinculados a los criterios de desempeño, dentro de
+                                                    un marco de significación profesional. Este tipo de
+                                                    evidencias requiere conocer muy bien los
+                                                    requerimientos de calidad establecidos para los
+                                                    productos.
+                                                </p>
+                                            </td>
+                                        </tr>
+                                        </tbody>
+                                    </table>
                                 </div>
                             </div>
+                            <br>
                         </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-xs-12">
+                        <p><b>Ejemplos de evidencias</b></p>
+                        <table class="table table-responsive table-bordered table-condensed"
+                               style="font-size: 32px; width: 100% !important;">
+                            <thead>
+                            <tr class="bg-gray">
+                                <th class="text-center"><b>Evidencias de saber</b></th>
+                                <th class="text-center"><b>Evidencias del hacer</b></th>
+                                <th class="text-center"><b>Evidencias de Actitud</b></th>
+                                <th class="text-center"><b>Evidencias de producto</b></th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            <tr>
+                                <td><p>Textos escritos: ensayo, cuestionarios resueltos,
+                                        análisis de casos, Informes,
+                                        Organizadores de conocimiento: mapas conceptuales,
+                                        mapas mentales, heurísticos V, cuadros de doble
+                                        entrada.
+                                    </p>
+                                </td>
+                                <td>
+                                    <p>
+                                        Manipular instrumental, herramientas, aparatos o
+                                        materiales de laboratorio o taller.
+                                        Tocar instrumentos musicales.
+                                        Practicar técnicas deportivas, recreativas o
+                                        competitivas.
+                                        Elaborar trabajos manuales o plásticos.
+                                        Exponer ideas o temas en forma oral.
+                                        Resolver problemas.
+                                        Dar masajes.
+                                    </p>
+                                </td>
+                                <td>
+                                    <p>
+                                        Registro de participación en clase con preguntas y
+                                        comentarios.
+                                        Documentos escritos sobre las reflexiones cotidianas
+                                        en torno a la motivación por el aprendizaje.
+                                        Documentos escritos con el análisis en el cambio
+                                        actitudinal.
+                                        Diario de clase.
+                                        Fichas de meta cognición
+                                    </p>
+                                </td>
+                                <td>
+                                    <p>
+                                        Portafolios.
+                                        Reporte de experimentos.
+                                        Proyectos.
+                                        Resolución de casos.
+                                        Creaciones artísticas, plásticas, musicales,
+                                        literarias.
+                                        Elaboración de perfiles.
+                                        Diseño de sesiones de aprendizaje.
+                                        Maquetas.
+                                    </p>
+                                </td>
+                            </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <br>
+                <p><b>• Proceso de evaluación.</b></p>
+                <div class="row mar-lft">
+                    <p>
+                        Es la descripción de los recursos y las tareas y actividades que
+                        debe desarrollar el participante para lograr culminar con éxito el
+                        desarrollo de la evidencia del saber hacer o actitud o la evidencia
+                        de producto.
+                        Los procesos de evaluación deben considerar como mínimo: los
+                        indicadores de evaluación, los instrumentos, los procedimientos y
+                        las evidencias.
+                    </p>
+                </div>
+                <br>
+                <div class="row break-after">
+                    <div class="col-xs-12">
+                        <table class="table table-responsive table-bordered table-condensed"
+                               style="font-size: 32px; width: 100% !important;">
+                            <thead>
+                            <tr class="bg-gray">
+                                <th class="text-center"><b>Indicadores de evaluación</b>
+                                </th>
+                                <th class="text-center"><b>Instrumentos</b></th>
+                                <th class="text-center"><b>Procedimientos</b></th>
+                                <th class="text-center"><b>Evidencia o producto</b></th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            <tr>
+                                <td><p>
+                                        Son criterios que dan cuenta de la idoneidad con la
+                                        cual se llevar a cabo la unidad de competencia y de
+                                        manera específica cada elemento de competencia. Se
+                                        sugiere que cada indicador se acompañe de niveles de
+                                        logro para orientar la formación y evaluación del
+                                        desempeño de manera progresiva.
+                                        Son criterios que dan cuenta de la idoneidad con la
+                                        cual se llevan a cabo la unidad de competencia y de
+                                        manera específica cada elemento de competencia.
+
+                                    </p></td>
+                                <td>
+                                    <p>Guía de observación
+                                        Mapas conceptuales
+                                        Escala de actitud
+                                        Prueba mixta
+                                        Prueba tipo ensayo
+                                        Prueba objetiva
+                                        Cuestionario
+                                        Rúbrica de evaluación
+                                        Registro anecdótico
+                                        Lista de cotejo
+                                        Guía de evaluación de proyectos
+                                        Guía de observación
+                                        Exposiciones orales
+                                        Escala de estimación
+                                        Coevaluación
+                                        Autoevaluación
+                                    </p>
+                                </td>
+                                <td>
+                                    <p>Es la descripción de los recursos y las tareas y
+                                        actividades que debe desarrollar el participante
+                                        para lograr culminar con éxito el desarrollo de la
+                                        evidencia del saber hacer o actitud o la evidencia
+                                        de producto.</p>
+                                </td>
+                                <td><p>
+                                        Son las pruebas más importantes que debe presentar
+                                        el estudiante para demostrar el dominio de la unidad
+                                        de competencia y cada uno de sus elementos. Las
+                                        evidencias son de cuatro tipos:
+                                        Evidencias del saber
+                                        Evidencias del ser
+                                        Evidencias del hacer
+                                        Evidencias de productos
+                                    </p></td>
+                            </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <br>
+                <div class="row no-break">
+                    <div class="col-xs-12">
+                        <p><b>Ejemplo de procedimientos de evaluación:</b></p>
+                        <table class="table table-responsive table-bordered table-condensed"
+                               style="font-size: 35px; width: 100% !important;">
+                            <thead>
+                            <tr class="bg-gray">
+                                <th class="text-center"><b>Indicadores de evaluación</b>
+                                </th>
+                                <th class="text-center"><b>Instrumentos</b></th>
+                                <th class="text-center"><b>Procedimientos</b></th>
+                                <th class="text-center"><b>Evidencia o producto</b></th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            <tr>
+                                <td><p>
+                                        Identifica los criterios para delimitar la realidad
+                                        problemática
+                                        Formula el problema de investigación.
+                                    </p></td>
+                                <td>
+                                    <p>Rúbrica</p>
+                                </td>
+                                <td>
+                                    <p>Leer en forma comprensiva (Hernández et al. 2014 Pp.
+                                        34-42)
+                                        Elabora un glosario (mínimo 10 conceptos).
+                                        Elabora un mapa conceptual.
+                                        Plantean el problema de investigación (2 páginas).
+                                        Formulan los problemas en términos de pregunta.
+                                        Presentar en documento y sustentarlo.
+                                    </p>
+                                </td>
+                                <td><p>Problema de investigación formulado.</p></td>
+                            </tr>
+                            </tbody>
+                        </table>
                     </div>
                 </div>
             </div>
         </div>
         <br>
-        <div class="row mar-lft">
+        <div class="row mar-lft break-after">
             <div class="col-xs-12">
                 <p><b>11. Graduación y titulación</b></p><br>
                 <div class="row mar-lft">
@@ -1609,12 +1565,8 @@
                         <p><b>11.1. Evaluación de fin de carrera</b></p><br>
                     </div>
                     <div class="row mar-lft">
-                        <div class="row mar-lft">
-                            <div class="row mar-lft">
-                                <div class="col-xs-12">
-                                    <p>{!! nl2br($plan->eval_fin_carrera) !!}</p><br>
-                                </div>
-                            </div>
+                        <div class="col-xs-12 mar-2-lft">
+                            <p>{!! nl2br($plan->eval_fin_carrera) !!}</p><br>
                         </div>
                     </div>
                 </div>
@@ -1623,12 +1575,8 @@
                         <p><b>11.2. Requisitos de egreso</b></p><br>
                     </div>
                     <div class="row mar-lft">
-                        <div class="row mar-lft">
-                            <div class="row mar-lft">
-                                <div class="col-xs-12">
-                                    <p>{!! nl2br($plan->requisitos_egreso) !!}</p><br>
-                                </div>
-                            </div>
+                        <div class="col-xs-12 mar-2-lft">
+                            <p>{!! nl2br($plan->requisitos_egreso) !!}</p><br>
                         </div>
                     </div>
                 </div>
@@ -1637,12 +1585,8 @@
                         <p><b>11.3. Requisitos para obtener el grado de bachiller</b></p><br>
                     </div>
                     <div class="row mar-lft">
-                        <div class="row mar-lft">
-                            <div class="row mar-lft">
-                                <div class="col-xs-12">
-                                    <p>{!! nl2br($plan->requisitos_bachiller) !!}</p><br>
-                                </div>
-                            </div>
+                        <div class="col-xs-12 mar-2-lft">
+                            <p>{!! nl2br($plan->requisitos_bachiller) !!}</p><br>
                         </div>
                     </div>
                 </div>
@@ -1651,12 +1595,8 @@
                         <p><b>11.4. Requisitos para la titulación</b></p><br>
                     </div>
                     <div class="row mar-lft">
-                        <div class="row mar-lft">
-                            <div class="row mar-lft">
-                                <div class="col-xs-12">
-                                    <p>{!! nl2br($plan->requisitos_titulo) !!}</p><br>
-                                </div>
-                            </div>
+                        <div class="col-xs-12 mar-2-lft">
+                            <p>{!! nl2br($plan->requisitos_titulo) !!}</p><br>
                         </div>
                     </div>
                 </div>
@@ -1720,7 +1660,7 @@
         <div class="row">
             <div class="col-xs-12">
                 <table class="table table-responsive table-bordered table-condensed"
-                       style="font-size: 32px; width: 100% !important;">
+                       style="font-size: 30px; width: 100% !important;">
                     <thead>
                     <tr class="bg-gray">
                         <th class="text-center"><b>N°</b></th>
@@ -1748,10 +1688,10 @@
         <div class="row mar-2-lft">
             <p><b>Docentes contratados</b></p>
         </div>
-        <div class="row">
+        <div class="row break-after">
             <div class="col-xs-12">
                 <table class="table table-responsive table-bordered table-condensed"
-                       style="font-size: 35px; width: 100% !important;">
+                       style="font-size: 30px; width: 100% !important;">
                     <thead>
                     <tr class="bg-gray">
                         <th class="text-center"><b>N°</b></th>
@@ -1848,7 +1788,7 @@
             </div>
         </div>
         <br>
-        <div class="row mar-lft">
+        <div class="row mar-lft break-after">
             <div class="col-xs-12">
                 <p><b>13. Plan de implementación.</b></p><br>
                 <div class="row mar-lft">
@@ -1885,7 +1825,6 @@
                 </div>
             </div>
         </div>
-        <br>
         <div class="row mar-lft">
             <div class="col-xs-12">
                 <p><b>14. Evaluación del currículo</b></p><br>
@@ -1897,7 +1836,7 @@
                 </div>
             </div>
         </div>
-        <div class="row mar-lft">
+        <div class="row mar-lft break-after">
             <div class="col-xs-12">
                 <table class="table table-responsive table-bordered table-condensed"
                        style="font-size: 22px; width:100% !important;">
@@ -1912,7 +1851,7 @@
                     </tr>
                     <tr class="bg-gray">
                         @foreach($plan->areasdesempenio as $area)
-                            <th colspan="{{count($area->competenciasespecificas)}}">
+                            <th style="font-size:16px" colspan="{{count($area->competenciasespecificas)}}">
                                 {{ utf8_encode($area->descripcion) }}
                             </th>
                         @endforeach
@@ -2524,7 +2463,9 @@
                 </div>
             </div>
         </div>
+
     </div>
+
 
 @endsection
 @section('js')
@@ -2537,7 +2478,7 @@
         }
 
         body {
-            font-size: 35px;
+            font-size: 30px;
         }
 
         .rotate2 {
@@ -2586,8 +2527,6 @@
             page-break-inside: avoid !important;
         }
 
-
-
         th.rotate {
             /* Something you can count on */
             height: 240px;
@@ -2595,29 +2534,26 @@
         }
 
         th.rotate > div {
-            transform:
-                /* Magic Numbers */
-                    translate(0, 50px)
-                        /* 45 is really 360 - 45 */
-                    rotate(-90deg);
+            transform: /* Magic Numbers */ translate(0, 50px) /* 45 is really 360 - 45 */ rotate(-90deg);
             /* Safari */
-            -webkit-transform:  translate(0, 50px) rotate(-90deg);
+            -webkit-transform: translate(0, 50px) rotate(-90deg);
 
             /* Firefox */
-            -moz-transform: translate(0, 50px)  rotate(-90deg);
+            -moz-transform: translate(0, 50px) rotate(-90deg);
 
             /* IE */
-            -ms-transform: translate(0, 50px)  rotate(-90deg);
+            -ms-transform: translate(0, 50px) rotate(-90deg);
 
             /* Opera */
-            -o-transform: translate(0, 50px)  rotate(-90deg);
+            -o-transform: translate(0, 50px) rotate(-90deg);
 
             /* Internet Explorer */
             filter: progid:DXImageTransform.Microsoft.BasicImage(rotation=3);
             width: 45px;
         }
+
         th.rotate > div > span {
-           /* border-bottom: 1px solid #ccc;*/
+            /* border-bottom: 1px solid #ccc;*/
             /*padding: 5px 10px;*/
         }
     </style>

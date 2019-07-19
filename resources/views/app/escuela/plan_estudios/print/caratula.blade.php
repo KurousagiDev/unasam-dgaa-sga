@@ -16,7 +16,7 @@
 <div class="row">
     <div class="col-xs-12 text-center" style="padding-top-top: 10px">
         <img src="{{ public_path() .'/images/ESCUDO_OFICIAL_UNASAM.png'}}"
-             width="370px" height="455px" alt="Unasam">
+             width="350px" height="425px" alt="Unasam">
     </div>
 </div>
 <br><br>
@@ -56,12 +56,12 @@
     <div class="col-xs-12 text-center" style="padding-top-top: 10px">
         <h2 style="font-weight: 300 !important; font-size:45px">
             <b>ACTUALIZACIÓN DE PLAN DE ESTUDIOS</b>
-            <br><br><br><b>2019</b>
+            <br><br><b>2019</b>
         </h2>
     </div>
 </div>
-<br><br>
-<div class="row page">
+<br>
+<div class="row break-after">
     <div class="col-xs-12 text-center" style="padding-top-top: 10px">
         <h5 style="font-weight: 300 !important;font-size:40px">
             <b>Huaraz - Perú</b>
