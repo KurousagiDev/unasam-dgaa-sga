@@ -1,10 +1,10 @@
 <div class="row">
     <div class="col-xs-12 text-center">
         <table class="table table-responsive table-bordered table-condensed"
-               style="font-size: 50px !important;">
+               style="font-size: 40px !important;">
             <thead>
             <tr>
-                <th><h4 align="center" style="font-size: 35px"><b>Aprobado por Resolución de Consejo de
+                <th><h4 align="center" style="font-size: 30px"><b>Aprobado por Resolución de Consejo de
                             Facultad: {{$plan->resolucion_aprobacion}}</b></h4></th>
             </tr>
             </thead>
@@ -15,7 +15,7 @@
 <div class="row page">
     <div class="col-xs-12 text-center">
         <table class="table table-bordered table-condensed"
-               style="font-size: 32px">
+               style="font-size: 30px">
             <thead>
             <tr>
                 <th colspan="5"><h4 align="center" style="font-size: 40px"><b>Control del Documento</b></h4></th>
@@ -45,7 +45,7 @@
                 </tr>
             @endforeach
             <tr>
-                <td colspan="5" style="height: 8%"><h4 align="center" style="font-size: 40px"><b>Control de
+                <td colspan="5" style="height: 8%"><h4 align="center" style="font-size: 30px"><b>Control de
                             cambios</b></h4></td>
             </tr>
             <tr>
