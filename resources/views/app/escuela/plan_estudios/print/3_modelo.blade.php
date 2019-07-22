@@ -435,54 +435,54 @@
                     </div>
                 </div>
             </div>
-            <br>
-            <div class="row mar-lft no-break">
-                <div class="col-xs-12">
-                    <p><b>3.3. Fundamentación de la carrera profesional</b></p>
+        </div>
+    </div>
+    <br>
+    <div class="row mar-lft no-break">
+        <div class="col-xs-12">
+            <p><b>3.3. Fundamentación de la carrera profesional</b></p>
+            <div class="row mar-lft">
+                <div class="col-xs-12" style="padding-top-top: 10px">
+                    <p>{!! nl2br($plan->fundamentacion_carrera) !!}</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <br>
+    <div class="row mar-lft no-break">
+        <div class="col-xs-12">
+            <p><b>3.4. Objetivos educacionales de la formación profesional</b></p><br>
+            @foreach($plan->objetivos as $objetivo)
+                <div class="row mar-lft">
                     <div class="row mar-lft">
                         <div class="col-xs-12" style="padding-top-top: 10px">
-                            <p>{!! nl2br($plan->fundamentacion_carrera) !!}</p>
+                            <p>- {{utf8_encode($objetivo->descripcion)}}</p>
                         </div>
                     </div>
                 </div>
-            </div>
-            <br>
-            <div class="row mar-lft no-break">
-                <div class="col-xs-12">
-                    <p><b>3.4. Objetivos educacionales de la formación profesional</b></p><br>
-                    @foreach($plan->objetivos as $objetivo)
+            @endforeach
+        </div>
+    </div>
+    <br>
+    <div class="row mar-lft no-break">
+        <div class="col-xs-12">
+            <p><b>3.5. Perfil del ingresante</b></p><br>
+            <div class="row mar-lft">
+                <div class="col-xs-12" style="padding-top-top: 10px">
+                    <p><b>3.5.1. Competencias académicas</b></p><br>
+                    @foreach($plan->competenciasacademicas as $compe)
                         <div class="row mar-lft">
-                            <div class="row mar-lft">
-                                <div class="col-xs-12" style="padding-top-top: 10px">
-                                    <p>- {{utf8_encode($objetivo->descripcion)}}</p>
-                                </div>
-                            </div>
+                            <p><b>- </b>{{utf8_encode($compe->descripcion)}}</p>
                         </div>
                     @endforeach
                 </div>
             </div>
             <br>
-            <div class="row mar-lft no-break">
-                <div class="col-xs-12">
-                    <p><b>3.5. Perfil del ingresante</b></p><br>
+            <div class="row mar-lft">
+                <div class="col-xs-12" style="padding-top-top: 10px">
+                    <p><b>3.5.2. Requisitos de postulación e ingreso</b></p>
                     <div class="row mar-lft">
-                        <div class="col-xs-12" style="padding-top-top: 10px">
-                            <p><b>3.5.1. Competencias académicas</b></p><br>
-                            @foreach($plan->competenciasacademicas as $compe)
-                                <div class="row mar-lft">
-                                    <p><b>- </b>{{utf8_encode($compe->descripcion)}}</p>
-                                </div>
-                            @endforeach
-                        </div>
-                    </div>
-                    <br>
-                    <div class="row mar-lft">
-                        <div class="col-xs-12" style="padding-top-top: 10px">
-                            <p><b>3.5.2. Requisitos de postulación e ingreso</b></p>
-                            <div class="row mar-lft">
-                                <p>{!!  nl2br($plan->requisitos_ingreso) !!}</p>
-                            </div>
-                        </div>
+                        <p>{!!  nl2br($plan->requisitos_ingreso) !!}</p>
                     </div>
                 </div>
             </div>

@@ -1055,7 +1055,7 @@
         <div class="row mar-lft">
             <div class="col-xs-12">
                 <p><b>10. Implementación del currículo</b></p><br>
-                <div class="row mar-lft">
+                <div class="row mar-lft break-after">
                     <div class="col-xs-12">
                         <p><b>10.1. Lineamientos metodológicos de enseñanza y aprendizaje</b></p><br>
                     </div>
@@ -1766,7 +1766,7 @@
                 <p><b>12.2.{{count($plan->tipo_ambiente)+1}}. Medios y recursos didácticos</b></p><br>
             </div>
         </div>
-        <div class="row mar-lft">
+        <div class="row mar-lft break-after">
             <div class="col-xs-12">
                 <table class="table table-bordered table-condensed"
                        style="font-size: 35px">
