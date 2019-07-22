@@ -113,7 +113,7 @@
                 </div>
                 <div class="col-xs-12"><br>
                     <table class="table table-responsive table-bordered table-condensed"
-                           style="font-size: 30px; width: 100% !important;">
+                           style="font-size: 28px; width: 100% !important;">
                         <tbody>
                         <tr>
                             <th>Competencias específicas</th>
@@ -1061,7 +1061,7 @@
                     </div>
                     <div class="row mar-lft">
                         <div class="col-xs-12">
-                            <p>{!! nl2br($plan->vinculo_ense_apren)!!}</p><br>
+                            <p>{!! nl2br($plan->lineamientos_metodologicos)!!}</p><br>
                         </div>
                     </div>
                 </div>
