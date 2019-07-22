@@ -23,7 +23,7 @@ class SvaController extends Controller
         $departamentos = user()->departamentos;
         $departamento = user()->departamentos()->findOrFail($departamento);
         $tdocentes = $sva->count();
-        $semestres=Semestre::all();
+        $semestres = Semestre::all();
         if($tdocentes==0){
         $tdocentes=1;
         }

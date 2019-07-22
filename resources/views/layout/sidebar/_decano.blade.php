@@ -13,7 +13,7 @@
     </a>
     <ul class="collapse">
         {{--Registrar plan de estudios--}}
-        @include('layout.sidebar._sidebar_item', ['id' => 'distribucion_horas', 'url' => route('escuela.plan_estudios.index', user()->escuelas->first()), 'text' => 'Distribución de horas', 'is_title' => false])
+        @include('layout.sidebar._sidebar_item', ['id' => 'distribucion_horas', 'url' => route('app.facultad.horarios.distribucion', user()->facultades->first()), 'text' => 'Distribución de horas', 'is_title' => false])
         {{--Editar plan de estudios--}}
         {{--Reporte de plan de estudios--}}
         @include('layout.sidebar._sidebar_item', ['id' => 'cruces_horario', 'url' => route('verplan',user()->escuelas->first()), 'text' => 'Cruces de horario', 'is_title' => false])
@@ -23,11 +23,15 @@
 
 @include('layout.sidebar._sidebar_item', ['id' => 'resolucion_create', 'url' => route('resolucion.create', ['semestre' => '2019-1']),
 'icon' => 'fa fa-check-square-o', 'text' => 'Matrícula', 'is_title' => true])
+
 @include('layout.sidebar._sidebar_item', ['id' => 'resolucion_create', 'url' => route('resolucion.create', ['semestre' => '2019-1']),
 'icon' => 'fa fa-check-circle', 'text' => 'Sílabos validados', 'is_title' => true])
+
 @include('layout.sidebar._sidebar_item', ['id' => 'alumno_index', 'url' => route('alumno.index'), 'icon' => 'fa fa-id-badge','text' => 'Alumnos', 'is_title' => false])
+
 @include('layout.sidebar._sidebar_item', ['id' => 'plan_index', 'url' => route('app.facultad.plan.index',[user()->facultades->first()]),
  'icon' => 'fa fa-file-archive-o','text' => 'Ver planes de estudios', 'is_title' => false])
+
 <li class="list-header">Departamentos Académicos</li>
 @include('layout.sidebar._sidebar_item', ['id' => 'materias_aperturadas', 'url' => route('app.facultad.materias.materias_departamento',['semestre' => '2019-1',user()->facultades->first()]),
 'icon' => 'fa fa-file', 'text' => 'Materias aperturadas', 'is_title' => true])

@@ -32,14 +32,18 @@ class DecanoController extends Controller
         return view('app.facultad.materias.materias_escuela', compact('requeridos', 'escuelas', 'facultades', 'semestres'));
 
     }
-    public function aperturadas($facultad,$semestre)
+
+    public function aperturadas($facultad, $semestre)
     {
         $requeridos = DB::connection('sqlsrv')->select('sga.kv_materias_solicitadas ? ,?', [$semestre, $facultad]);
         $requeridos = $this->convierteConsultaAObjeto($requeridos);
-        $departamentos = DepartamentoAcademico::where('facultad_id', $facultad)->where('activo',1)->get();
+        $departamentos = DepartamentoAcademico::where('facultad_id', $facultad)->where('activo', 1)->get();
         $facultades = user()->facultades;
         $semestres = Semestre::all();
         return view('app.facultad.materias.materias_departamento', compact('requeridos', 'departamentos', 'facultades', 'semestres'));
-
+    }
+    public function distribucion($facultad)
+    {
+        return view('app.facultad.horarios.distribucion',compact('facultad'));
     }
 }

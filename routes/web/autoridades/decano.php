@@ -13,6 +13,9 @@ Route::group(['middleware' => ['web', 'auth:admin']], function () {
      * Materias aperturadas
      */
     Route::get('facultad/{facultad}/materias/{semestre}/aperturadas', 'Web\Facultad\DecanoController@aperturadas')->name('app.facultad.materias.materias_departamento');
-
+    /**
+     * Distribucion semanal de horas
+     */
+    Route::get('facultad/{facultad}/distribucion', 'Web\Facultad\DecanoController@distribucion')->name('app.facultad.horarios.distribucion');
 });
 
