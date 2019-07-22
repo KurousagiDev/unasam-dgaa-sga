@@ -449,7 +449,7 @@
         </div>
     </div>
     <br>
-    <div class="row mar-lft no-break">
+    <div class="row mar-lft no-break break-after">
         <div class="col-xs-12">
             <p><b>3.4. Objetivos educacionales de la formación profesional</b></p><br>
             @foreach($plan->objetivos as $objetivo)
