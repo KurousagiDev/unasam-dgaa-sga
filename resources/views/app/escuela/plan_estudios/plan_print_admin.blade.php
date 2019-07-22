@@ -14,9 +14,7 @@
             @include('app.escuela.plan_estudios.print.2_diagnostico')
         </div>
         <br>
-        <div class="row mar-lft break-before">
             @include('app.escuela.plan_estudios.print.3_modelo')
-        </div>
         <br>
         <div class="row mar-lft break-before">
             @include('app.escuela.plan_estudios.print.4_perfil')
