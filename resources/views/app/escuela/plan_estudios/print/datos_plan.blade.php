@@ -14,23 +14,23 @@
 <div class="row page">
     <div class="col-xs-12 text-center">
         <table class="table table-bordered table-condensed"
-               style="font-size: 30px">
+               style="font-size: 28px">
             <thead>
             <tr>
-                <th colspan="5"><h4 align="center" style="font-size: 35px"><b>Control del Documento</b></h4></th>
+                <th colspan="5"><h4 align="center" style="font-size: 32px"><b>Control del Documento</b></h4></th>
             </tr>
             <tr>
                 <th class="text-center">Denominación</th>
                 <th colspan="2" class="text-center">{{$plan->denominacion}}</th>
-                <th class="text-center">Código</th>
+                <th width="10%" class="text-center">Código</th>
                 <th class="text-center">{{$plan->codigo}}</th>
             </tr>
             <tr>
-                <th width="15%" class="text-center">Acción</th>
-                <th width="20%" class="text-center">Cargo</th>
-                <th width="20%" class="text-center">Nombre</th>
-                <th width="15%" class="text-center">Fecha</th>
-                <th width="15%%" class="text-center">Firma y sello</th>
+                <th class="text-center">Acción</th>
+                <th class="text-center">Cargo</th>
+                <th class="text-center">Nombre</th>
+                <th class="text-center">Fecha</th>
+                <th class="text-center">Firma y sello</th>
             </tr>
             </thead>
             <tbody>
@@ -44,7 +44,7 @@
                 </tr>
             @endforeach
             <tr>
-                <td colspan="5" style="height: 8%"><h4 align="center" style="font-size: 35px"><b>Control de
+                <td colspan="5" style="height: 8%"><h4 align="center" style="font-size: 32px"><b>Control de
                             cambios</b></h4></td>
             </tr>
             <tr>
