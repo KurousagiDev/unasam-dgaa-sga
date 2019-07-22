@@ -102,10 +102,10 @@
                                             <span class="label label-primary">{{$escuela->numero_alumnos($semestre)}}</span>
                                         </td>
                                         <td class="text-center">
-                                            <span class="label label-success">{{$escuela->numero_alumnos_validados($semestre, true)}}</span>
+                                            <span class="label label-success">{{--$escuela->numero_alumnos_validados($semestre, true)--}}</span>
                                         </td>
                                         <td class="text-center">
-                                            <span class="label label-danger">{{$escuela->numero_alumnos_validados($semestre, false)}}</span>
+                                            <span class="label label-danger">{{--$escuela->numero_alumnos_validados($semestre, false)--}}</span>
                                         </td>
 
                                     </tr>

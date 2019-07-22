@@ -3,7 +3,7 @@
 <li class="list-divider"></li>
 
 <li class="list-header">Escuelas Profesionales</li>
-@include('layout.sidebar._sidebar_item', ['id' => 'materias_solicitadas', 'url' => route('app.facultad.materias.materias_escuela',['semestre' => '2019-1',user()->facultades->first()]),
+@include('layout.sidebar._sidebar_item', ['id' => 'materias_solicitadas', 'url' => route('app.facultad.materias.materias_escuela',[user()->facultades->first(),'semestre' => config('settings.semestre')]),
 'icon' => 'fa fa-file', 'text' => 'Materias solicitadas', 'is_title' => true])
 
 <li><a href="#">
@@ -12,10 +12,9 @@
         <i class="arrow"></i>
     </a>
     <ul class="collapse">
-        {{--Registrar plan de estudios--}}
-        @include('layout.sidebar._sidebar_item', ['id' => 'distribucion_horas', 'url' => route('app.facultad.horarios.distribucion', user()->facultades->first()), 'text' => 'Distribución de horas', 'is_title' => false])
-        {{--Editar plan de estudios--}}
-        {{--Reporte de plan de estudios--}}
+        {{--distribucion de horarios--}}
+        @include('layout.sidebar._sidebar_item', ['id' => 'distribucion_horas', 'url' => route('app.facultad.horarios.distribucion', [user()->facultades->first(),'semestre' => config('settings.semestre')]), 'text' => 'Distribución de horas', 'is_title' => false])
+        {{--Cruces de horario--}}
         @include('layout.sidebar._sidebar_item', ['id' => 'cruces_horario', 'url' => route('verplan',user()->escuelas->first()), 'text' => 'Cruces de horario', 'is_title' => false])
     </ul>
 </li>
@@ -33,16 +32,16 @@
  'icon' => 'fa fa-file-archive-o','text' => 'Ver planes de estudios', 'is_title' => false])
 
 <li class="list-header">Departamentos Académicos</li>
-@include('layout.sidebar._sidebar_item', ['id' => 'materias_aperturadas', 'url' => route('app.facultad.materias.materias_departamento',['semestre' => '2019-1',user()->facultades->first()]),
+@include('layout.sidebar._sidebar_item', ['id' => 'materias_aperturadas', 'url' => route('app.facultad.materias.materias_departamento',['semestre' => config('settings.semestre'),user()->facultades->first()]),
 'icon' => 'fa fa-file', 'text' => 'Materias aperturadas', 'is_title' => true])
 
 @include('layout.sidebar._sidebar_item', ['id' => 'resolucion_index', 'url' => route('resolucion.index'),
 'icon' => 'fa fa-address-book-o', 'text' => 'Carga académica', 'is_title' => true])
 @include('layout.sidebar._sidebar_item', ['id' => 'resolucion_create', 'url' => route('resolucion.create', ['semestre' => '2019-1']),
 'icon' => 'fa fa-list-ul', 'text' => 'Cumplimiento de ingreso de recursos al SGA', 'is_title' => true])
-@include('layout.sidebar._sidebar_item', ['id' => 'asistencia_show', 'url' => route('departamento.asistencia.show',[user()->departamentos->first(),'semestre'>'2019-1']),
+@include('layout.sidebar._sidebar_item', ['id' => 'asistencia_show', 'url' => route('departamento.asistencia.show',[user()->departamentos->first(),'semestre' => config('settings.semestre')]),
 'icon' => 'fa fa-check-square', 'text' => 'Uso del sistema de registro de asistencia', 'is_title' => true])
-@include('layout.sidebar._sidebar_item', ['id' => 'sva_show', 'url' => route('departamento.sva.show',[user()->departamentos->first(),'semestre'=>'2019-1']),
+@include('layout.sidebar._sidebar_item', ['id' => 'sva_show', 'url' => route('departamento.sva.show',[user()->departamentos->first(),'semestre' => config('settings.semestre')]),
 'icon' => 'fa fa-university', 'text' => 'Uso del campus digital de aprendizaje', 'is_title' => true])
 
 

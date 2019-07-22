@@ -26,7 +26,7 @@ class DecanoController extends Controller
     {
         $requeridos = DB::connection('sqlsrv')->select('sga.kv_materias_requeridas ? ,?', [$semestre, $facultad]);
         $requeridos = $this->convierteConsultaAObjeto($requeridos);
-        $escuelas = Escuela::where('facultad_id')->get();
+        $escuelas = Escuela::where('facultad_id', $facultad)->get();
         $facultades = user()->facultades;
         $semestres = Semestre::all();
         return view('app.facultad.materias.materias_escuela', compact('requeridos', 'escuelas', 'facultades', 'semestres'));
@@ -42,8 +42,20 @@ class DecanoController extends Controller
         $semestres = Semestre::all();
         return view('app.facultad.materias.materias_departamento', compact('requeridos', 'departamentos', 'facultades', 'semestres'));
     }
-    public function distribucion($facultad)
+
+    public function distribucion($facultad, $semestre)
     {
-        return view('app.facultad.horarios.distribucion',compact('facultad'));
+        $dist = DB::connection('sqlsrv')->select('sga.kv_distribucion_horarios ? ,?', [$semestre, $facultad]);
+        $dist = $this->convierteConsultaAObjeto($dist);
+        $escuelas = Escuela::where('facultad_id', $facultad)->get();
+        $total = 0;
+        $totale=[];
+        $escuela=$dist->groupBy('escuela_id');
+        foreach ($dist as $d) {
+            $total += $d->horas_registradas;
+        }
+
+        dd($totale);
+        return view('app.facultad.horarios.distribucion', compact('facultad', 'escuelas', 'total'));
     }
 }
