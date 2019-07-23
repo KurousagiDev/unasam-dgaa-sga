@@ -48,14 +48,41 @@ class DecanoController extends Controller
         $dist = DB::connection('sqlsrv')->select('sga.kv_distribucion_horarios ? ,?', [$semestre, $facultad]);
         $dist = $this->convierteConsultaAObjeto($dist);
         $escuelas = Escuela::where('facultad_id', $facultad)->get();
-        $total = 0;
-        $totale=[];
-        $escuela=$dist->groupBy('escuela_id');
+        $totalM = 0;
+        $totalT = 0;
+        $totalLU = 0;
+        $totalMA = 0;
+        $totalMI= 0;
+        $totalJU = 0;
+        $totalVI= 0;
+        $totalSA= 0;
+        $total=$dist->sum('horas_registradas');
         foreach ($dist as $d) {
-            $total += $d->horas_registradas;
+            if ($d->turno == 'M') {
+                $totalM += $d->horas_registradas;
+            }
+            if ($d->turno == 'T') {
+                $totalT += $d->horas_registradas;
+            }
+            if ($d->dia=='LU'){
+                $totalLU += $d->horas_registradas;
+            }
+            if ($d->dia=='MA'){
+                $totalMA += $d->horas_registradas;
+            }
+            if ($d->dia=='MI'){
+                $totalMI += $d->horas_registradas;
+            }
+            if ($d->dia=='JU'){
+                $totalJU += $d->horas_registradas;
+            }
+            if ($d->dia=='VI'){
+                $totalVI += $d->horas_registradas;
+            }
+            if ($d->dia=='SA'){
+                $totalSA += $d->horas_registradas;
+            }
         }
-
-        dd($totale);
-        return view('app.facultad.horarios.distribucion', compact('facultad', 'escuelas', 'total'));
+        return view('app.facultad.horarios.distribucion', compact('facultad','dist', 'escuelas', 'total', 'totalM', 'totalT','totalLU','totalMA','totalMI','totalJU','totalVI','totalSA'));
     }
 }
