@@ -48,6 +48,8 @@ class DecanoController extends Controller
         $dist = DB::connection('sqlsrv')->select('sga.kv_distribucion_horarios ? ,?', [$semestre, $facultad]);
         $dist = $this->convierteConsultaAObjeto($dist);
         $escuelas = Escuela::where('facultad_id', $facultad)->get();
+        $facultades = user()->facultades;
+        $semestres = Semestre::all();
         $totalM = 0;
         $totalT = 0;
         $totalLU = 0;
@@ -56,6 +58,7 @@ class DecanoController extends Controller
         $totalJU = 0;
         $totalVI= 0;
         $totalSA= 0;
+        $num_ambientes=$dist->first()->num_ambientes;
         $total=$dist->sum('horas_registradas');
         foreach ($dist as $d) {
             if ($d->turno == 'M') {
@@ -83,6 +86,9 @@ class DecanoController extends Controller
                 $totalSA += $d->horas_registradas;
             }
         }
-        return view('app.facultad.horarios.distribucion', compact('facultad','dist', 'escuelas', 'total', 'totalM', 'totalT','totalLU','totalMA','totalMI','totalJU','totalVI','totalSA'));
+        return view('app.facultad.horarios.distribucion', compact('facultad','facultades','semestres','dist', 'escuelas','num_ambientes', 'total', 'totalM', 'totalT','totalLU','totalMA','totalMI','totalJU','totalVI','totalSA'));
+    }
+    public function modificacion($facultad, $semestre){
+
     }
 }

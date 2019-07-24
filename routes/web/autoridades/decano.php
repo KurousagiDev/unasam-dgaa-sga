@@ -17,5 +17,10 @@ Route::group(['middleware' => ['web', 'auth:admin']], function () {
      * Distribucion semanal de horas
      */
     Route::get('facultad/{facultad}/distribucion/{semestre}', 'Web\Facultad\DecanoController@distribucion')->name('app.facultad.horarios.distribucion');
+    /**
+     * Modificaciones de horarios
+     */
+    Route::get('facultad/{facultad}/modificaciones/{semestre}', 'Web\Facultad\DecanoController@modificacion')->name('app.facultad.horarios.modificaciones');
+
 });
 

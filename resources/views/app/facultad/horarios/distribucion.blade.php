@@ -29,8 +29,7 @@
                         <p class="text-4x mar-no text-semibold"><font style="vertical-align: inherit;"><font
                                         style="vertical-align: inherit;">{{$totalM}}</font></font></p>
                         <p class="mar-no text-center"><font style="vertical-align: inherit;"><font
-                                        style="vertical-align: inherit;">Horas registradas en el turno
-                                    "Mañana"</font></font></p>
+                                        style="vertical-align: inherit;">Horas registradas en el turno "Mañana"</font></font></p>
                     </div>
                 </div>
             </div>
@@ -45,8 +44,7 @@
                         <p class="text-5x mar-no text-semibold"><font style="vertical-align: inherit;"><font
                                         style="vertical-align: inherit;">{{$totalT}}</font></font></p>
                         <p class="mar-no text-center"><font style="vertical-align: inherit;"><font
-                                        style="vertical-align: inherit;">Horas registradas en el turno
-                                    "Tarde"</font></font></p>
+                                        style="vertical-align: inherit;">Horas registradas en el turno "Tarde"</font></font></p>
                     </div>
                 </div>
             </div>
@@ -76,17 +74,43 @@
                                     @endforeach
                                 </ul>
                             </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="panel panel-primary panel-bordered-primary" id="app">
+                <div class="collapse-in panel-overlay-wrap">
+                    <div class="panel-body">
+                        <div class="row">
+                            <div class="col-md-12">
+                                <div class="panel panel-info panel-colorful full middle pad-all">
+                                    <div class="media-left">
+                                        <div class="pad-hor">
+                                            <i class="ti-layout-grid3-alt icon-5x"></i>
+                                        </div>
+                                    </div>
+                                    <div class="media-right">
+                                        <p class="text-4x mar-no text-semibold"><font style="vertical-align: inherit;"><font
+                                                        style="vertical-align: inherit;">{{$num_ambientes}}</font></font></p>
+                                        <p class="mar-no text-center"><font style="vertical-align: inherit;"><font
+                                                        style="vertical-align: inherit;"> Ambientes utilizados
+                                                    <br>(aulas y centros de cómputo)</font></font></p>
+                                    </div>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>
             </div>
         </div>
         <div class="col-md-7">
-            <div class="panel panel-primary panel-bordered-primary" id="app">
+            <div class="panel panel-primary panel-bordered-primary" >
                 <div class="collapse-in panel-overlay-wrap">
                     <div class="panel-body">
                         <div class="row">
                             <div class="col-md-12 table-responsive">
+                                <h4 class="text-center">Cuadro resumen de horas registradas en el semestre: @{{semestre}} </h4>
                                 <table class="table table-condensed table-hover" style="font-size: 14px" id="tab">
                                     <thead>
                                     <tr>
@@ -200,6 +224,72 @@
                     </div>
                 </div>
             </div>
+            <div class="panel panel-primary panel-bordered-primary">
+                <div class="collapse-in panel-overlay-wrap">
+                    <div class="panel-body">
+                        <div class="row">
+                            <div id="columnchart_material" style="width: 550px; height: 300px;"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </div>
     </div>
+
+
+@endsection
+@section('js')
+    <script type="text/javascript" src="https://www.gstatic.com/charts/loader.js"></script>
+    <script type="text/javascript">
+        new Vue({
+            el: "#app",
+            data: {
+
+                facultad: 0,
+                semestre: '{{config('settings.semestre')}}'
+
+            },
+            ready: function () {
+
+                $('#btn_seleccionar').niftyOverlay({
+                    title: 'Cargando...',
+                    desc: 'Por favor espere un momento.'
+                });
+
+            },
+            methods: {},
+            computed: {
+                link: function () {
+                    return '/facultad/' + this.facultad + '/distribucion/' + this.semestre
+                }
+            }
+        });
+        google.charts.load('current', {'packages': ['bar']});
+        google.charts.setOnLoadCallback(drawChart);
+
+        function drawChart() {
+            var data = google.visualization.arrayToDataTable([
+                ['Dia', '% de horas'],
+                ['Lunes', {{$totalLU/$total*100}}],
+                ['Martes', {{$totalMA/$total*100}}],
+                ['Miercoles', {{$totalMI/$total*100}}],
+                ['Jueves',  {{$totalJU/$total*100}}],
+                ['Viernes',  {{$totalVI/$total*100}}],
+                ['Sabado',  {{$totalSA/$total*100}}]
+            ]);
+
+            var options = {
+                chart: {
+                    title: 'Gráfico resumen',
+                    subtitle: 'Horas registradas en el semestre: ' + '{{config('settings.semestre')}}',
+                }
+            };
+
+            var chart = new google.charts.Bar(document.getElementById('columnchart_material'));
+
+            chart.draw(data, google.charts.Bar.convertOptions(options));
+        }
+    </script>
+
+
 @endsection

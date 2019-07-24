@@ -16,6 +16,8 @@
         @include('layout.sidebar._sidebar_item', ['id' => 'distribucion_horas', 'url' => route('app.facultad.horarios.distribucion', [user()->facultades->first(),'semestre' => config('settings.semestre')]), 'text' => 'Distribución de horas', 'is_title' => false])
         {{--Cruces de horario--}}
         @include('layout.sidebar._sidebar_item', ['id' => 'cruces_horario', 'url' => route('verplan',user()->escuelas->first()), 'text' => 'Cruces de horario', 'is_title' => false])
+        {{--Modificaciones de horario--}}
+        @include('layout.sidebar._sidebar_item', ['id' => 'modificaciones_horario', 'url' => route('app.facultad.horarios.modificaciones', [user()->facultades->first(),'semestre' => config('settings.semestre')]), 'text' => 'Modificaciones de horario', 'is_title' => false])
     </ul>
 </li>
 
