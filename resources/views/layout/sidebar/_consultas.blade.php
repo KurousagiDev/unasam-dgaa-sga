@@ -77,6 +77,17 @@
         'icon' => 'ti-check-box', 'text' => 'Cumplimiento SGA', 'is_title' => true])
     </ul>
 </li>
+<li>
+    <a href="#">
+        <i class="ti-bookmark-alt"></i>
+        <span class="menu-title">Ver planes</span>
+        <i class="arrow"></i>
+    </a>
+    <ul class="collapse">
+        {{--planes de estudios actualizados--}}
+        @include('layout.sidebar._sidebar_item', ['id' => 'plan_calidad', 'url' => route('plan_calidad'), 'text' => 'planes de estudio', 'is_title' => false])
+    </ul>
+</li>
 
 <li class="list-divider"></li>
 <li class="list-header">Supervisiones</li>
