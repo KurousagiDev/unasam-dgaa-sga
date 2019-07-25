@@ -29,7 +29,8 @@
                         <p class="text-4x mar-no text-semibold"><font style="vertical-align: inherit;"><font
                                         style="vertical-align: inherit;">{{$totalM}}</font></font></p>
                         <p class="mar-no text-center"><font style="vertical-align: inherit;"><font
-                                        style="vertical-align: inherit;">Horas registradas en el turno "Mañana"</font></font></p>
+                                        style="vertical-align: inherit;">Horas registradas en el turno
+                                    "Mañana"</font></font></p>
                     </div>
                 </div>
             </div>
@@ -44,32 +45,76 @@
                         <p class="text-5x mar-no text-semibold"><font style="vertical-align: inherit;"><font
                                         style="vertical-align: inherit;">{{$totalT}}</font></font></p>
                         <p class="mar-no text-center"><font style="vertical-align: inherit;"><font
-                                        style="vertical-align: inherit;">Horas registradas en el turno "Tarde"</font></font></p>
+                                        style="vertical-align: inherit;">Horas registradas en el turno
+                                    "Tarde"</font></font></p>
                     </div>
                 </div>
             </div>
+
         </div>
-        <div class="col-md-5">
+
+        <div class="col-md-4">
             <div class="panel panel-primary panel-bordered-primary" id="app">
                 <div class="collapse-in panel-overlay-wrap">
                     <div class="panel-body">
                         <div class="row">
                             <div class="col-md-12">
+                                <h4 class="text-center text-bold">{{$num_ambientes}} Ambientes utilizados (aulas y
+                                    centros de cómputo)</h4>
+                            </div>
+                            <div class="col-md-12">
                                 <h4>Horas registradas por escuela profesional</h4>
                                 <ul class="pagination mar-no">
+                                    @php($suma=0)
+                                    @php($k=0)
                                     @foreach ($escuelas as $escuela)
-                                        <div class="panel-body">
-                                            <div class="pad-btm">
-                                                <p class="text-semibold text-main">{{$escuela->nombre}}</p>
-                                                <div class="progress progress-md">
-                                                    <div class="progress-bar progress-bar-purple" aria-valuenow="15"
-                                                         aria-valuemin="0" aria-valuemax="100" style="width: 15%;"
-                                                         role="progressbar">
-                                                        <span class="sr-only">15%</span>
-                                                    </div>
+                                        @php($k++)
+
+                                        <div class="pad-btm">
+                                            <p class="text-semibold text-main">{{$k.') '}}{{$escuela->nombre}}</p>
+                                            @php($suma=$dist->where('escuela_id',$escuela->escuela_id)->sum('horas_registradas'))
+                                            {{sprintf('%0.2f',$suma/$total*100)}}
+                                            %
+                                            @if($suma==0)
+                                                @php($suma=1)
+                                            @endif
+                                            <div class="progress progress-sm">
+                                                <div style="width:{{$suma/$total*100}}%"
+                                                     class="progress-bar {{$suma/$total*100<=50?'progress-bar-info':'progress-bar-success'}}">
+                                                    {{sprintf('%0.2f',$suma/$total*100)}}
+                                                    %
                                                 </div>
-                                                <small>15% Completed</small>
                                             </div>
+                                            <small>{{$suma}} horas registradas</small>
+
+                                        </div>
+                                        <div class="pad-btm">
+                                            @php($sumaM=$dist->where('escuela_id',$escuela->escuela_id)->where('turno','M')->sum('horas_registradas'))
+                                            {{sprintf('%0.2f',$sumaM/$suma*100)}}
+                                            %
+                                            <div class="progress progress-sm">
+                                                <div style="width:{{$sumaM/$suma*100}}%"
+                                                     class="progress-bar {{$sumaM/$suma*100<=50?'progress-bar-warning':'progress-bar-warning'}}">
+                                                    {{sprintf('%0.2f',$sumaM/$suma*100)}}
+                                                    %
+                                                </div>
+                                            </div>
+                                            <small>{{$sumaM}} Horas registradas en el turno "Mañana"</small>
+
+                                        </div>
+                                        <div class="pad-btm">
+                                            @php($sumaT=$dist->where('escuela_id',$escuela->escuela_id)->where('turno','T')->sum('horas_registradas'))
+                                            {{sprintf('%0.2f',$sumaT/$suma*100)}}
+                                            %
+                                            <div class="progress progress-sm">
+                                                <div style="width:{{$sumaT/$suma*100}}%"
+                                                     class="progress-bar {{$sumaT/$suma*100<=50?'progress-bar-success':'progress-bar-success'}}">
+                                                    {{sprintf('%0.2f',$sumaT/$suma*100)}}
+                                                    %
+                                                </div>
+                                            </div>
+                                            <small>{{$sumaT}} Horas registradas en el turno "Tarde"</small>
+
                                         </div>
                                     @endforeach
                                 </ul>
@@ -79,38 +124,16 @@
                     </div>
                 </div>
             </div>
-            <div class="panel panel-primary panel-bordered-primary" id="app">
-                <div class="collapse-in panel-overlay-wrap">
-                    <div class="panel-body">
-                        <div class="row">
-                            <div class="col-md-12">
-                                <div class="panel panel-info panel-colorful full middle pad-all">
-                                    <div class="media-left">
-                                        <div class="pad-hor">
-                                            <i class="ti-layout-grid3-alt icon-5x"></i>
-                                        </div>
-                                    </div>
-                                    <div class="media-right">
-                                        <p class="text-4x mar-no text-semibold"><font style="vertical-align: inherit;"><font
-                                                        style="vertical-align: inherit;">{{$num_ambientes}}</font></font></p>
-                                        <p class="mar-no text-center"><font style="vertical-align: inherit;"><font
-                                                        style="vertical-align: inherit;"> Ambientes utilizados
-                                                    <br>(aulas y centros de cómputo)</font></font></p>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
+
         </div>
-        <div class="col-md-7">
-            <div class="panel panel-primary panel-bordered-primary" >
+        <div class="col-md-8">
+            <div class="panel panel-primary panel-bordered-primary">
                 <div class="collapse-in panel-overlay-wrap">
                     <div class="panel-body">
                         <div class="row">
                             <div class="col-md-12 table-responsive">
-                                <h4 class="text-center">Cuadro resumen de horas registradas en el semestre: @{{semestre}} </h4>
+                                <h4 class="text-center">Cuadro resumen de horas registradas en el
+                                    semestre: @{{semestre}} </h4>
                                 <table class="table table-condensed table-hover" style="font-size: 14px" id="tab">
                                     <thead>
                                     <tr>
@@ -130,7 +153,7 @@
                                             %
                                             <div class="progress progress-sm">
                                                 <div style="width:{{$totalLU/$total*100}}%"
-                                                     class="progress-bar {{$totalLU/$total*100<=50?'progress-bar-warning':'progress-bar-success'}}">
+                                                     class="progress-bar {{'progress-bar-purple'}}">
                                                     {{sprintf('%0.2f',$totalLU/$total*100)}}
                                                     %
                                                 </div>
@@ -146,7 +169,7 @@
                                             %
                                             <div class="progress progress-sm">
                                                 <div style="width:{{$totalMA/$total*100}}%"
-                                                     class="progress-bar {{$totalMA/$total*100<=50?'progress-bar-warning':'progress-bar-success'}}">
+                                                     class="progress-bar {{'progress-bar-purple'}}">
                                                     {{sprintf('%0.2f',$totalMA/$total*100)}}
                                                     %
                                                 </div>
@@ -162,7 +185,7 @@
                                             %
                                             <div class="progress progress-sm">
                                                 <div style="width:{{$totalMI/$total*100}}%"
-                                                     class="progress-bar {{$totalMI/$total*100<=50?'progress-bar-warning':'progress-bar-success'}}">
+                                                     class="progress-bar {{'progress-bar-purple'}}">
                                                     {{sprintf('%0.2f',$totalMI/$total*100)}}
                                                     %
                                                 </div>
@@ -178,7 +201,7 @@
                                             %
                                             <div class="progress progress-sm">
                                                 <div style="width:{{$totalJU/$total*100}}%"
-                                                     class="progress-bar {{$totalJU/$total*100<=50?'progress-bar-warning':'progress-bar-success' }}">
+                                                     class="progress-bar {{'progress-bar-purple' }}">
                                                     {{sprintf('%0.2f',$totalJU/$total*100)}}
                                                     %
                                                 </div>
@@ -194,7 +217,7 @@
                                             %
                                             <div class="progress progress-sm">
                                                 <div style="width:{{$totalVI/$total*100}}%"
-                                                     class="progress-bar {{$totalVI/$total*100<=50?'progress-bar-warning':'progress-bar-success'}}">
+                                                     class="progress-bar {{'progress-bar-purple'}}">
                                                     {{sprintf('%0.2f',$totalVI/$total*100)}}
                                                     %
                                                 </div>
@@ -210,7 +233,7 @@
                                             %
                                             <div class="progress progress-sm">
                                                 <div style="width:{{$totalSA/$total*100}}%"
-                                                     class="progress-bar {{$totalSA/$total*100<=50?'progress-bar-warning':'progress-bar-success'}}">
+                                                     class="progress-bar {{'progress-bar-purple'}}">
                                                     {{sprintf('%0.2f',$totalSA/$total*100)}}
                                                     %
                                                 </div>
@@ -228,7 +251,7 @@
                 <div class="collapse-in panel-overlay-wrap">
                     <div class="panel-body">
                         <div class="row">
-                            <div id="columnchart_material" style="width: 550px; height: 300px;"></div>
+                            <div id="columnchart_material" style="width: 700px; height: 350px;"></div>
                         </div>
                     </div>
                 </div>

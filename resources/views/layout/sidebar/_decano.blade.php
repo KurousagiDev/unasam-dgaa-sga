@@ -6,6 +6,9 @@
 @include('layout.sidebar._sidebar_item', ['id' => 'materias_solicitadas', 'url' => route('app.facultad.materias.materias_escuela',[user()->facultades->first(),'semestre' => config('settings.semestre')]),
 'icon' => 'fa fa-file', 'text' => 'Materias solicitadas', 'is_title' => true])
 
+@include('layout.sidebar._sidebar_item', ['id' => 'horarios', 'url' => route('app.facultad.horarios.index'),
+'icon' => 'fa fa-calendar', 'text' => 'Horarios', 'is_title' => true])
+
 <li><a href="#">
         <i class="fa fa-calendar"></i>
         <span class="menu-title">Horarios</span>

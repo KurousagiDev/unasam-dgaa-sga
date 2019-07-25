@@ -54,12 +54,17 @@ class DecanoController extends Controller
         $totalT = 0;
         $totalLU = 0;
         $totalMA = 0;
-        $totalMI= 0;
+        $totalMI = 0;
         $totalJU = 0;
-        $totalVI= 0;
-        $totalSA= 0;
-        $num_ambientes=$dist->first()->num_ambientes;
-        $total=$dist->sum('horas_registradas');
+        $totalVI = 0;
+        $totalSA = 0;
+
+        $num_ambientes = $dist->first()->num_ambientes;
+
+        $total = $dist->sum('horas_registradas');
+        if ($total==0){
+            $total=1;
+        }
         foreach ($dist as $d) {
             if ($d->turno == 'M') {
                 $totalM += $d->horas_registradas;
@@ -67,28 +72,37 @@ class DecanoController extends Controller
             if ($d->turno == 'T') {
                 $totalT += $d->horas_registradas;
             }
-            if ($d->dia=='LU'){
+            if ($d->dia == 'LU') {
                 $totalLU += $d->horas_registradas;
             }
-            if ($d->dia=='MA'){
+            if ($d->dia == 'MA') {
                 $totalMA += $d->horas_registradas;
             }
-            if ($d->dia=='MI'){
+            if ($d->dia == 'MI') {
                 $totalMI += $d->horas_registradas;
             }
-            if ($d->dia=='JU'){
+            if ($d->dia == 'JU') {
                 $totalJU += $d->horas_registradas;
             }
-            if ($d->dia=='VI'){
+            if ($d->dia == 'VI') {
                 $totalVI += $d->horas_registradas;
             }
-            if ($d->dia=='SA'){
+            if ($d->dia == 'SA') {
                 $totalSA += $d->horas_registradas;
             }
         }
-        return view('app.facultad.horarios.distribucion', compact('facultad','facultades','semestres','dist', 'escuelas','num_ambientes', 'total', 'totalM', 'totalT','totalLU','totalMA','totalMI','totalJU','totalVI','totalSA'));
+        return view('app.facultad.horarios.distribucion', compact('facultad', 'facultades','dist', 'semestres', 'dist', 'escuelas', 'num_ambientes', 'total', 'totalM', 'totalT', 'totalLU', 'totalMA', 'totalMI', 'totalJU', 'totalVI', 'totalSA'));
     }
-    public function modificacion($facultad, $semestre){
 
+    public function modificacion($facultad, $semestre)
+    {
+
+    }
+
+    public function horario()
+    {
+        $facultades = user()->facultades;
+        $semestres = Semestre::all();
+        return view('app.facultad.horarios.index', compact('semestres', 'facultades'));
     }
 }
