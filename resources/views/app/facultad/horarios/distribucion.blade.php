@@ -144,102 +144,27 @@
                                     </tr>
                                     </thead>
                                     <tbody>
+
+                                    @foreach($dia as $n=>$d)
+                                        @php($sum=$dist->where('dia',$d->cod)->sum('horas_registradas'))
                                     <tr>
-                                        <td class="text-center">01</td>
-                                        <td class="text-center">Lunes</td>
-                                        <td class="text-center">{{$totalLU}}</td>
+                                        <td class="text-center">0{{$n+1}}</td>
+                                        <td class="text-center">{{utf8_decode($d->dia)}}</td>
+                                        <td class="text-center">{{$sum}}</td>
                                         <td class="no-bord-rgt text-center">
-                                            {{sprintf('%0.2f',$totalLU/$total*100)}}
+                                            {{sprintf('%0.2f',$sum/$total*100)}}
                                             %
                                             <div class="progress progress-sm">
-                                                <div style="width:{{$totalLU/$total*100}}%"
+                                                <div style="width:{{$sum/$total*100}}%"
                                                      class="progress-bar {{'progress-bar-purple'}}">
-                                                    {{sprintf('%0.2f',$totalLU/$total*100)}}
+                                                    {{sprintf('%0.2f',$sum/$total*100)}}
                                                     %
                                                 </div>
                                             </div>
                                         </td>
                                     </tr>
-                                    <tr>
-                                        <td class="text-center">02</td>
-                                        <td class="text-center">Martes</td>
-                                        <td class="text-center">{{$totalMA}}</td>
-                                        <td class="no-bord-rgt text-center">
-                                            {{sprintf('%0.2f',$totalMA/$total*100)}}
-                                            %
-                                            <div class="progress progress-sm">
-                                                <div style="width:{{$totalMA/$total*100}}%"
-                                                     class="progress-bar {{'progress-bar-purple'}}">
-                                                    {{sprintf('%0.2f',$totalMA/$total*100)}}
-                                                    %
-                                                </div>
-                                            </div>
-                                        </td>
-                                    </tr>
-                                    <tr>
-                                        <td class="text-center">03</td>
-                                        <td class="text-center">Miercoles</td>
-                                        <td class="text-center">{{$totalMI}}</td>
-                                        <td class="no-bord-rgt text-center">
-                                            {{sprintf('%0.2f',$totalMI/$total*100)}}
-                                            %
-                                            <div class="progress progress-sm">
-                                                <div style="width:{{$totalMI/$total*100}}%"
-                                                     class="progress-bar {{'progress-bar-purple'}}">
-                                                    {{sprintf('%0.2f',$totalMI/$total*100)}}
-                                                    %
-                                                </div>
-                                            </div>
-                                        </td>
-                                    </tr>
-                                    <tr>
-                                        <td class="text-center">04</td>
-                                        <td class="text-center">Jueves</td>
-                                        <td class="text-center">{{$totalJU}}</td>
-                                        <td class="no-bord-rgt text-center">
-                                            {{sprintf('%0.2f',$totalJU/$total*100)}}
-                                            %
-                                            <div class="progress progress-sm">
-                                                <div style="width:{{$totalJU/$total*100}}%"
-                                                     class="progress-bar {{'progress-bar-purple' }}">
-                                                    {{sprintf('%0.2f',$totalJU/$total*100)}}
-                                                    %
-                                                </div>
-                                            </div>
-                                        </td>
-                                    </tr>
-                                    <tr>
-                                        <td class="text-center">05</td>
-                                        <td class="text-center">Viernes</td>
-                                        <td class="text-center">{{$totalVI}}</td>
-                                        <td class="no-bord-rgt text-center">
-                                            {{sprintf('%0.2f',$totalVI/$total*100)}}
-                                            %
-                                            <div class="progress progress-sm">
-                                                <div style="width:{{$totalVI/$total*100}}%"
-                                                     class="progress-bar {{'progress-bar-purple'}}">
-                                                    {{sprintf('%0.2f',$totalVI/$total*100)}}
-                                                    %
-                                                </div>
-                                            </div>
-                                        </td>
-                                    </tr>
-                                    <tr>
-                                        <td class="text-center">06</td>
-                                        <td class="text-center">Sabado</td>
-                                        <td class="text-center">{{$totalSA}}</td>
-                                        <td class="no-bord-rgt text-center">
-                                            {{sprintf('%0.2f',$totalSA/$total*100)}}
-                                            %
-                                            <div class="progress progress-sm">
-                                                <div style="width:{{$totalSA/$total*100}}%"
-                                                     class="progress-bar {{'progress-bar-purple'}}">
-                                                    {{sprintf('%0.2f',$totalSA/$total*100)}}
-                                                    %
-                                                </div>
-                                            </div>
-                                        </td>
-                                    </tr>
+                                    @endforeach
+
                                     </tbody>
                                 </table>
                             </div>
