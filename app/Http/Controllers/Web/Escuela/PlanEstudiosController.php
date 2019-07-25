@@ -1415,7 +1415,7 @@ class PlanEstudiosController extends Controller
     }
     public function mostrar_escuelas(){
         $escuelas=collect(DB::connection('sqlsrv')->select("exec plan_curricular.cr_listar_escuelas_plan_estudios"));
-
+        $escuelas=$this->convierteConsultaAObjeto($escuelas);
         return [
             'escuelas' => $escuelas,
         ];
@@ -1454,6 +1454,11 @@ class PlanEstudiosController extends Controller
 
     public function cargar_observaciones($plan_id){
         $observaciones=ObservacionCalidad::where('plan_id',$plan_id)->get();
+        $observaciones->map(function ($obs){
+            $obs->observacion=utf8_encode($obs->observacion);
+            $obs->nombre=utf8_encode($obs->nombre);
+           return $obs;
+        });
         return[
             'observaciones'=>$observaciones
         ];
