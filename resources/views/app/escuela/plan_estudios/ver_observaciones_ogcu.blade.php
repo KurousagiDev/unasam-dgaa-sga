@@ -15,7 +15,7 @@
                         <div class="col-md-12">
                             <div class="list-group">
                                 @foreach($observaciones as $observacion)
-                                    <label for="">{{$observacion->observacion}}</label>
+                                    <p>{{$observacion->observacion}}</p>
                                 @endforeach
                             </div>
                         </div>
