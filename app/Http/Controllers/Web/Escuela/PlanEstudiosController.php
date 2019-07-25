@@ -1405,9 +1405,7 @@ class PlanEstudiosController extends Controller
         }
 */
         return PDF::loadView('app.escuela.plan_estudios.plan_print_admin', compact('plan', 'escuela', 'curricula', 'ciclo', 'numespec', 'espec', 'cursos'))
-            -> setOption ( 'footer-font-size' ,  10 )
-            ->setOption('footer-center', '[page]')
-            ->stream('Plan de estudios.pdf');
+            ->stream('Plan de estudios'.$escuela->nombre.'.pdf');
     }
     public function ver_plan_calidad(Escuela $escuela, Request $request){
 
