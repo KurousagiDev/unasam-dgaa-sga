@@ -103,6 +103,17 @@ Route::group(['middleware' => ['web', 'auth:admin,alumno']], function () {
     Route::get('escuela/{escuela}/cargarplan', 'Web\Escuela\PlanEstudiosController@cargarplan')->name('cargarplan');
     Route::get('plan/{plan_id}/cargarunidades', 'Web\Escuela\PlanEstudiosController@cargarunidades')->name('cargarunidades');
     Route::get('escuela/{escuela}/verplan','Web\Escuela\PlanEstudiosController@verplan')->name('verplan');
+    Route::get('escuela/{escuela}/verobservaciones','Web\Escuela\PlanEstudiosController@ver_Observaciones')->name('verobservaciones');
+
+    /**
+     * plan de estudios-Oficina de calidad
+     */
+    Route::get('plan_actualizado', 'Web\Escuela\PlanEstudiosController@ver_plan_calidad')->name('plan_calidad');
+    Route::get('ver_escuelas', 'Web\Escuela\PlanEstudiosController@mostrar_escuelas')->name('mostrar_escuelas');
+    Route::patch('guardar_observacion/{plan_id}', 'Web\Escuela\PlanEstudiosController@guardar_observacion')->name('guardar_observacion');
+    Route::patch('validar_plan/{plan_id}/{validacion}', 'Web\Escuela\PlanEstudiosController@validar_plan')->name('validar_plan');
+    Route::get('cargar_observaciones/{plan_id}', 'Web\Escuela\PlanEstudiosController@cargar_observaciones')->name('cargar_observaciones');
+
     /**
      * Orden Merito
      */

@@ -17,6 +17,7 @@ use App\Models\Sga\EvaluacionCoherencia;
 use App\Models\Sga\Infraestructura;
 use App\Models\Sga\Mision;
 use App\Models\Sga\Mobiliario;
+use App\Models\Sga\ObservacionCalidad;
 use App\Models\Sga\PlanCapacidad;
 use App\Models\Sga\PlanDocentes;
 use App\Models\Sga\PlanEstudio;
@@ -26,6 +27,7 @@ use App\Models\Sga\UnidadCompetencia;
 use App\Models\Sga\Vision;
 use App\Trabajador;
 use App\Traits\AsignaVariables;
+use Carbon\Carbon;
 use function foo\func;
 use Illuminate\Http\Request;
 
@@ -807,10 +809,10 @@ class PlanEstudiosController extends Controller
             $area->nombre = utf8_encode($area->nombre);
             return $area;
         });
-        /* $plan->tipo_ambiente->map(function ($ambiente) {
-             $ambiente->descripcion = utf8_encode($ambiente->descripcion);
-             return $ambiente;
-         });*/
+       /* $plan->tipo_ambiente->map(function ($ambiente) {
+            $ambiente->descripcion = utf8_encode($ambiente->descripcion);
+            return $ambiente;
+        });*/
         $plan->objetivos->map(function ($objetivo) {
             $objetivo->descripcion = utf8_encode($objetivo->descripcion);
             return $objetivo;
@@ -1275,7 +1277,7 @@ class PlanEstudiosController extends Controller
             $unidades = $plan->load('modelo_educativo.competenciasgenericas.unidadescompetenciasgenericas');
             foreach ($unidades->modelo_educativo->competenciasgenericas as $competenciasgenericas) {
                 foreach ($competenciasgenericas->unidadescompetenciasgenericas as $unidadescompetenciasgenericas) {
-                    if ($plan->escuela_id == (int)($unidadescompetenciasgenericas->escuela_id)) {
+                    if ($plan->escuela_id==(int)($unidadescompetenciasgenericas->escuela_id)) {
                         $unidadescompetenciasgenericas->descripcion = utf8_encode($unidadescompetenciasgenericas->descripcion);
                         $unidadescompetenciasgenericas->competencia_type = utf8_encode($unidadescompetenciasgenericas->competencia_type);
                         $unidadescompetenciasgenericas->codigo = utf8_encode($unidadescompetenciasgenericas->codigo);
@@ -1403,6 +1405,57 @@ class PlanEstudiosController extends Controller
         }
 */
         return PDF::loadView('app.escuela.plan_estudios.plan_print_admin', compact('plan', 'escuela', 'curricula', 'ciclo', 'numespec', 'espec', 'cursos'))
+            -> setOption ( 'footer-font-size' ,  10 )
+            ->setOption('footer-center', '[page]')
             ->stream('Plan de estudios.pdf');
+    }
+    public function ver_plan_calidad(Escuela $escuela, Request $request){
+
+        return view('app.escuela.plan_estudios.plan_calidad', compact('escuelas'));
+    }
+    public function mostrar_escuelas(){
+        $escuelas=collect(DB::connection('sqlsrv')->select("exec plan_curricular.cr_listar_escuelas_plan_estudios"));
+
+        return [
+            'escuelas' => $escuelas,
+        ];
+    }
+    public function guardar_observacion(Request $request){
+        $plan_id=$request->get('escuela')['plan_id'];
+        $observacion=$request->get('escuela')['observacion'];
+        ObservacionCalidad::create([
+            'plan_id'=>$plan_id,
+            'observacion'=>$observacion,
+            'nombre'=>$request->get('escuela')['nombre'],
+            'fecha_observacion'=>Carbon::now()
+        ]);
+    }
+    public function validar_plan($plan_id, $validacion){
+
+        $plan=PlanEstudio::findOrFail($plan_id);
+        if($validacion == 1){
+            $plan->update([
+                'validacion_calidad'=>0
+            ]);
+        }else{
+            $plan->update([
+                'validacion_calidad'=>1
+            ]);
+        }
+    }
+    public function ver_Observaciones(Escuela $escuela){
+        $escuela_id=(int)$escuela->id;
+
+        $plan=PlanEstudio::where('escuela_id',$escuela_id)->first();
+        $observaciones=ObservacionCalidad::where('plan_id',$plan->id)->get();
+
+        return view('app.escuela.plan_estudios.ver_observaciones_ogcu',compact('escuela','observaciones'));
+    }
+
+    public function cargar_observaciones($plan_id){
+        $observaciones=ObservacionCalidad::where('plan_id',$plan_id)->get();
+        return[
+            'observaciones'=>$observaciones
+        ];
     }
 }
