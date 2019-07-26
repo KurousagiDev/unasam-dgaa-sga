@@ -62,9 +62,7 @@ class DecanoController extends Controller
         $totalJU = 0;
         $totalVI = 0;
         $totalSA = 0;
-
         $num_ambientes = $dist->first()->num_ambientes;
-
         $total = $dist->sum('horas_registradas');
         if ($total==0){
             $total=1;

@@ -144,7 +144,6 @@
                                     </tr>
                                     </thead>
                                     <tbody>
-
                                     @foreach($dia as $n=>$d)
                                         @php($sum=$dist->where('dia',$d->cod)->sum('horas_registradas'))
                                     <tr>
