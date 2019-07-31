@@ -104,7 +104,7 @@
                         <li class="list-header">Plataformas</li>
                         @include('layout.sidebar._sidebar_item', ['id' => 'plataforma_sva', 'url' => '/sva',
                   'icon' => 'ti-tablet', 'text' => 'Campus virtual UNASAM', 'is_title' => true, 'class'=> ''])
-                        @if(guard()=='admin')
+                        @if(guard() != 'alumno')
                             @include('layout.sidebar._sidebar_item', ['id' => 'plataforma_tutoria', 'url' => '/tutoria',
                       'icon' => 'pli-doctor', 'text' => 'Sistema de tutoría', 'is_title' => true, 'class'=> ''])
                         @endif

@@ -153,6 +153,7 @@ Route::group(['prefix' => 'tutoria', 'middleware' => ['web', 'auth:admin,docente
      * Dashboard
      */
     Route::get('/dashboard/administrador', 'Web\Tutoria\DashboardController@administrador')->name('tutoria.dashboard.administrador');
+    Route::get('/dashboard/trabajador/{trabajador}', 'Web\Tutoria\DashboardController@docente')->name('tutoria.dashboard.administrador');
     /**
      * Reportes
      */

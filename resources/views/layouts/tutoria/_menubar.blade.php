@@ -20,7 +20,16 @@
             </q-card-actions>
         </q-card>
         <q-list>
-            @include('layouts.tutoria.menubar._list_item', ['title' => 'Inicio','icon' => 'home', 'route' => '/tutoria'])
+
+            @if (guard()=='alumno')
+                @include('layouts.tutoria.menubar._list_item', ['title' => 'Inicio','icon' => 'home', 'route' => '/tutoria'])
+            @endif
+            @if (guard()=='docente')
+                @include('layouts.tutoria.menubar._list_item', ['title' => 'Inicio','icon' => 'home', 'route' => '/tutoria/dashboard/trabajador/'.user()->getId()])
+            @endif
+            @if (guard()=='admin')
+                @include('layouts.tutoria.menubar._list_item', ['title' => 'Inicio','icon' => 'home', 'route' => '/tutoria'])
+            @endif
 
             @if (guard()=='alumno')
                 @include('layouts.tutoria.menubar.alumnos')

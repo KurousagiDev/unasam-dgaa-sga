@@ -112,6 +112,9 @@ class HomeController extends Controller
 
     public function tutoria ()
     {
+        if (guard() == 'docente'){
+            return redirect('/tutoria/dashboard/trabajador/'.user()->getId());
+        }
         return view('tutoria.home');
     }
 }
