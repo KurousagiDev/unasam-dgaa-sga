@@ -67,6 +67,7 @@ class DecanoController extends Controller
         if ($total==0){
             $total=1;
         }
+
         foreach ($dist as $d) {
             if ($d->dia == 'LU') {
                 $totalLU += $d->horas_registradas;
