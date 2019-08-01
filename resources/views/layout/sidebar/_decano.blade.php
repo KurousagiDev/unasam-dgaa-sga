@@ -6,9 +6,6 @@
 @include('layout.sidebar._sidebar_item', ['id' => 'materias_solicitadas', 'url' => route('app.facultad.materias.materias_escuela',[user()->facultades->first(),'semestre' => config('settings.semestre')]),
 'icon' => 'fa fa-file', 'text' => 'Materias solicitadas', 'is_title' => true])
 
-@include('layout.sidebar._sidebar_item', ['id' => 'horarios', 'url' => route('app.facultad.horarios.index'),
-'icon' => 'fa fa-calendar', 'text' => 'Horarios', 'is_title' => true])
-
 <li><a href="#">
         <i class="fa fa-calendar"></i>
         <span class="menu-title">Horarios</span>
@@ -18,7 +15,7 @@
         {{--distribucion de horarios--}}
         @include('layout.sidebar._sidebar_item', ['id' => 'distribucion_horas', 'url' => route('app.facultad.horarios.distribucion', [user()->facultades->first(),'semestre' => config('settings.semestre')]), 'text' => 'Distribución de horas', 'is_title' => false])
         {{--Cruces de horario--}}
-        @include('layout.sidebar._sidebar_item', ['id' => 'cruces_horario', 'url' => route('verplan',user()->escuelas->first()), 'text' => 'Cruces de horario', 'is_title' => false])
+        @include('layout.sidebar._sidebar_item', ['id' => 'cruces_horario', 'url' => route('app.escuela.horario.cruces.show',[user()->escuelas->first(),'semestre' => config('settings.semestre')]), 'text' => 'Cruces de horario', 'is_title' => false])
         {{--Modificaciones de horario--}}
         @include('layout.sidebar._sidebar_item', ['id' => 'modificaciones_horario', 'url' => route('app.facultad.horarios.modificaciones', [user()->facultades->first(),'semestre' => config('settings.semestre')]), 'text' => 'Modificaciones de horario', 'is_title' => false])
     </ul>

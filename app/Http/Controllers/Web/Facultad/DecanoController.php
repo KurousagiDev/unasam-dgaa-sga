@@ -93,6 +93,13 @@ class DecanoController extends Controller
 
     public function modificacion($facultad, $semestre)
     {
+        $modi = DB::connection('sqlsrv')->select('inteligencia.kv_horarios_modificados ? ,?', [$facultad, $semestre]);
+        $modi = $this->convierteConsultaAObjeto($modi);
+        $facultades = user()->facultades;
+        $semestres = Semestre::all();
+        $total=$modi->sum('total');
+        $totalmodi=$modi->sum('cantidad');
+        return view('app.facultad.horarios.modificaciones', compact('facultad', 'facultades','modi', 'semestres','total','totalmodi'));
 
     }
 

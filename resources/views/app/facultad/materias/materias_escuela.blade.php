@@ -83,7 +83,7 @@
                     <!-- Foo Table - Row Toggler -->
                     <!--===================================================-->
                     <div class="panel-body">
-                        <table id="table" class="table table-bordered table-responsive" style="border: groove">
+                        <table id="table" class="table table-bordered table-responsive">
                             <thead>
                             <tr>
                                 <th class="text-center">N°</th>
@@ -115,7 +115,7 @@
 
                             </tbody>
                         </table>
-                        <table id="table" class="table table-bordered table-responsive" style="border: groove">
+                        <table id="table" class="table table-bordered table-responsive">
                             <thead>
                             <tr>
                                 <th class="text-center" colspan="3">Resumen de materias solicitadas y aperturadas</th>
