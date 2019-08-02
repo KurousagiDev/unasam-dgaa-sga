@@ -72,19 +72,21 @@
                 </div>
                 <div class="list-group bg-trans">
                     @if(!user()->esDecano())
-                    <a target="_blank"
-                       href="{{route('app.escuela.reportes.orden_merito',[$escuela])}}"
-                       class="list-group-item">
-                        <div class="media-left pos-rel">
-                            <div class="icon-wrap icon-wrap-sm icon-circle bg-info">
-                                <i class="pli pli-diploma-2"></i>
+                        <a target="_blank"
+                           href="{{route('app.escuela.reportes.orden_merito',[$escuela])}}"
+                           class="list-group-item">
+                            <div class="media-left pos-rel">
+                                <div class="icon-wrap icon-wrap-sm icon-circle bg-info">
+                                    <i class="pli pli-diploma-2"></i>
+                                </div>
                             </div>
-                        </div>
-                        <div class="media-body">
-                            <p class="mar-no">Constancia de Rendimiento Académico</p>
-                            <small class="text-muted">Orden de mérito de rendimiento académico acumulado al 2018-II </small>
-                        </div>
-                    </a>
+                            <div class="media-body">
+                                <p class="mar-no">Constancia de Rendimiento Académico</p>
+                                <small class="text-muted">Orden de mérito de rendimiento académico acumulado al
+                                    2018-II
+                                </small>
+                            </div>
+                        </a>
                     @endif
                     <a target="_blank"
                        href="{{route('escuela.sva.show',[$escuela,$semestre])}}"
