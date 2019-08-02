@@ -50,12 +50,12 @@ class DecanoController extends Controller
         $escuelas = Escuela::where('facultad_id', $facultad)->get();
         $facultades = user()->facultades;
         $semestres = Semestre::all();
-        $totalM = $dist->where('turno','M')->sum('horas_registradas');
-        $totalT = $dist->where('turno','T')->sum('horas_registradas');
-        $dia= array(['cod' => 'LU','dia'=>'Lunes'],['cod' => 'MA','dia'=>'Martes'],
-                    ['cod' => 'MI','dia'=>'Miércoles'],['cod' => 'JU','dia'=>'Jueves'],
-                    ['cod' => 'VI','dia'=>'Viernes'],['cod' => 'SA','dia'=>'Sábado']);
-        $dia=$this->convierteConsultaAObjeto($dia);
+        $totalM = $dist->where('turno', 'M')->sum('horas_registradas');
+        $totalT = $dist->where('turno', 'T')->sum('horas_registradas');
+        $dia = array(['cod' => 'LU', 'dia' => 'Lunes'], ['cod' => 'MA', 'dia' => 'Martes'],
+            ['cod' => 'MI', 'dia' => 'Miércoles'], ['cod' => 'JU', 'dia' => 'Jueves'],
+            ['cod' => 'VI', 'dia' => 'Viernes'], ['cod' => 'SA', 'dia' => 'Sábado']);
+        $dia = $this->convierteConsultaAObjeto($dia);
         $totalLU = 0;
         $totalMA = 0;
         $totalMI = 0;
@@ -64,8 +64,8 @@ class DecanoController extends Controller
         $totalSA = 0;
         $num_ambientes = $dist->first()->num_ambientes;
         $total = $dist->sum('horas_registradas');
-        if ($total==0){
-            $total=1;
+        if ($total == 0) {
+            $total = 1;
         }
 
         foreach ($dist as $d) {
@@ -88,7 +88,7 @@ class DecanoController extends Controller
                 $totalSA += $d->horas_registradas;
             }
         }
-        return view('app.facultad.horarios.distribucion', compact('facultad', 'facultades','dist', 'semestres', 'dist', 'escuelas', 'num_ambientes', 'total', 'totalM', 'totalT', 'totalLU', 'totalMA', 'totalMI', 'totalJU', 'totalVI', 'totalSA','dia'));
+        return view('app.facultad.horarios.distribucion', compact('facultad', 'facultades', 'dist', 'semestres', 'dist', 'escuelas', 'num_ambientes', 'total', 'totalM', 'totalT', 'totalLU', 'totalMA', 'totalMI', 'totalJU', 'totalVI', 'totalSA', 'dia'));
     }
 
     public function modificacion($facultad, $semestre)
@@ -97,16 +97,27 @@ class DecanoController extends Controller
         $modi = $this->convierteConsultaAObjeto($modi);
         $facultades = user()->facultades;
         $semestres = Semestre::all();
-        $total=$modi->sum('total');
-        $totalmodi=$modi->sum('cantidad');
-        return view('app.facultad.horarios.modificaciones', compact('facultad', 'facultades','modi', 'semestres','total','totalmodi'));
+        $total = $modi->sum('total');
+        $totalmodi = $modi->sum('cantidad');
+        return view('app.facultad.horarios.modificaciones', compact('facultad', 'facultades', 'modi', 'semestres', 'total', 'totalmodi'));
 
     }
 
-    public function horario()
+    public function silabosE($facultad,$semestre)
     {
+        $nums=DB::connection('sqlsrv')->select('sga.kv_silabos_escuela ? ,?', [$semestre, $facultad]);
+        $nums=$this->convierteConsultaAObjeto($nums);
+        $totali=$nums->sum('total_ingresado');
+        $totalv=$nums>sum('total_validado');
+        $totalnov=$nums->sum('total_no_validado');
         $facultades = user()->facultades;
         $semestres = Semestre::all();
-        return view('app.facultad.horarios.index', compact('semestres', 'facultades'));
+
+        return view('app.facultad.silabos.escuela', compact('facultad', 'facultades', 'modi', 'semestres', 'totali', 'totalv','totalnov'));
+    }
+
+    public function silabosD()
+    {
+
     }
 }

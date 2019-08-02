@@ -18,13 +18,13 @@ Route::group(['middleware' => ['web', 'auth:admin']], function () {
      */
     Route::get('facultad/{facultad}/distribucion/{semestre}', 'Web\Facultad\DecanoController@distribucion')->name('app.facultad.horarios.distribucion');
     /**
-     * Horarios
-     */
-    Route::get('facultad/horarios', 'Web\Facultad\DecanoController@horario')->name('app.facultad.horarios.index');
-    /**
      * Modificaciones de horarios
      */
     Route::get('facultad/{facultad}/modificaciones/{semestre}', 'Web\Facultad\DecanoController@modificacion')->name('app.facultad.horarios.modificaciones');
+    /**
+     * Silabos escuela
+     */
+    Route::get('facultad/{facultad}/silabo/{semestre}/escuelas', 'Web\Facultad\DecanoController@silabosE')->name('app.facultad.silabos.escuela');
 
 });
 

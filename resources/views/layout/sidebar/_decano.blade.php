@@ -25,7 +25,7 @@
 @include('layout.sidebar._sidebar_item', ['id' => 'resolucion_create', 'url' => route('resolucion.create', ['semestre' => '2019-1']),
 'icon' => 'fa fa-check-square-o', 'text' => 'Matrícula', 'is_title' => true])
 
-@include('layout.sidebar._sidebar_item', ['id' => 'resolucion_create', 'url' => route('resolucion.create', ['semestre' => '2019-1']),
+@include('layout.sidebar._sidebar_item', ['id' => 'silabosE', 'url' => route('app.facultad.silabos.escuela', [user()->facultades->first(),'semestre' => config('settings.semestre')]),
 'icon' => 'fa fa-check-circle', 'text' => 'Sílabos validados', 'is_title' => true])
 
 @include('layout.sidebar._sidebar_item', ['id' => 'alumno_index', 'url' => route('alumno.index'), 'icon' => 'fa fa-id-badge','text' => 'Alumnos', 'is_title' => false])
