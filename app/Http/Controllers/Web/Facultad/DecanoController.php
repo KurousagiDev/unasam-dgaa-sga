@@ -108,12 +108,12 @@ class DecanoController extends Controller
         $nums=DB::connection('sqlsrv')->select('sga.kv_silabos_escuela ? ,?', [$semestre, $facultad]);
         $nums=$this->convierteConsultaAObjeto($nums);
         $totali=$nums->sum('total_ingresado');
-        $totalv=$nums>sum('total_validado');
+        $totalv=$nums->sum('total_validado');
         $totalnov=$nums->sum('total_no_validado');
         $facultades = user()->facultades;
         $semestres = Semestre::all();
 
-        return view('app.facultad.silabos.escuela', compact('facultad', 'facultades', 'modi', 'semestres', 'totali', 'totalv','totalnov'));
+        return view('app.facultad.silabos.escuela', compact('facultad', 'facultades', 'nums', 'semestres', 'totali', 'totalv','totalnov'));
     }
 
     public function silabosD()

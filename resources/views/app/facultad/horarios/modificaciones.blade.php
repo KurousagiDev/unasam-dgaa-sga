@@ -55,7 +55,7 @@
                 </div>
                 <div class="panel panel-bordered-primary">
                     <div class="panel-title">
-                        <p class="text-bold">Resumen Estadístico - Facultad de {{$facultad->nombre}}</p>
+                        <p class="text-bold">Resumen Estadístico (Modificaciones de horario luego de ser publicados) - Facultad de {{$facultad->nombre}}</p>
                     </div>
                     <div class="panel-body">
                         <div class="col-md-4">
