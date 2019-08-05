@@ -63,7 +63,7 @@
                     </div>
                     <div class="panel panel-body">
                         <div class="col-md-5">
-                            <div class="panel panel-default panel-colorful">
+                            <div class="panel panel-default panel-bordered-mint panel-colorful">
                                 <p class="text-semibold text-uppercase text-default text-center">Resumen de materias y
                                     secciones aperturadas en la facultad</p>
                                 <div class="row">

@@ -57,14 +57,14 @@
                 </div>
                 <div class="panel panel-bordered-primary">
                     <div class="panel-title">
-                        <p class="text-bold">Resumen Estadístico (Sílabos por competencias registrados y validados) -
+                        <p class="text-bold">Resumen Estadístico (Sílabos por objetivos ingresados al SGA -
                             Facultad
                             de {{$facultad->nombre}}</p>
                     </div>
                     <div class="panel panel-body">
                         <div class="col-md-5">
-                            <div class="panel panel-default panel-colorful">
-                                <p class="text-semibold text-uppercase text-default text-center">Resumen de materias y
+                            <div class="panel panel-default panel-bordered-mint panel-colorful">
+                                <p class="text-semibold text-uppercase text-primary text-center">Resumen de materias y
                                     secciones aperturadas en la facultad</p>
                                 <div class="row">
                                     <div class="col-md-4">
@@ -95,20 +95,22 @@
                                 <div class="pad-lft">
                                     <div class="mar-all">
                                         <div class="panel-text">
-                                            <p class="text-semibold">Se ingresaron en total <b
+                                            <p class="text-semibold text-center">Se ingresaron en total <b
                                                         class="text-2x text-dark"> {{$totali}} </b> sílabos por
                                                 objetivos de <b class="text-2x text-dark">{{$totals}} </b>
                                                 posibles.</p>
                                         </div>
+
                                         <div class="progress progress-lg">
                                             <div class="progress-bar progress-bar-{{round(100*$totali / ($totals>0?$totals:1),2)<=25?'danger':(round(100*$totali / ($totals>0?$totals:1),2)<=50?'warning':'info')}}"
                                                  style="width: {{round(100*$totali / ($totals>0?$totals:1),2)}}%;">
-                                                            <span class="sr-only">{{round(100*$totali / ($totals>0?$totals:1),2)}}
-                                                                %</span>
+                                                <span class="sr-only">{{round(100*$totali / ($totals>0?$totals:1),2)}}
+                                                    %</span>
+                                                <p class="text-center text-purple text-bold mar-no">{{round(100*$totali / ($totals>0?$totals:1),2)}}
+                                                    %</p>
                                             </div>
-                                            <p class="text-center text-bold text-primary mar-no">{{round(100*$totali / ($totals>0?$totals:1),2)}}
-                                                %</p>
                                         </div>
+
                                         <br>
                                     </div>
                                 </div>
@@ -131,15 +133,16 @@
                                                         <p class="mar-no text-dark text-bold text-2x">Sílabos
                                                             ingresados de {{$nu->num_secciones}} posibles</p>
                                                     </div>
+                                                    <p class="text-center text-bold text-success text-2x mar-no">{{round(100*$nu->num_sr / ($nu->num_secciones>0?$nu->num_secciones:1),2)}}
+                                                        %</p>
                                                     <div class="progress progress-lg">
                                                         <div class="progress-bar progress-bar-{{round(100*$nu->num_sr / ($nu->num_secciones>0?$nu->num_secciones:1),2)<=25?'danger':(round(100*$nu->num_sr / ($nu->num_secciones>0?$nu->num_secciones:1),2)<=50?'warning':'info')}}"
                                                              style="width: {{round(100*$nu->num_sr / ($nu->num_secciones>0?$nu->num_secciones:1),2)}}%;">
                                                             <span class="sr-only">{{round(100*$nu->num_sr / ($nu->num_secciones>0?$nu->num_secciones:1),2)}}
                                                                 %</span>
                                                         </div>
-                                                        <p class="text-center text-semibold text-mint mar-no">{{round(100*$nu->num_sr / ($nu->num_secciones>0?$nu->num_secciones:1),2)}}
-                                                            %</p>
                                                     </div>
+
                                                 </div>
                                             </li>
                                         </ul>
