@@ -59,7 +59,7 @@ class SilaboController extends Controller
 
         $nombre = str_slug($curso_programado->datoscurso->NombreCompleto);
         if ($curso_programado->silabo) {
-            $curso_programado->silabo()->delete();
+            $curso_programado->silabo()->where('seccion', $curso_programado->Seccion)->delete();
         }
         $silabo = [
             'semestre' => $curso_programado->Semestre,
