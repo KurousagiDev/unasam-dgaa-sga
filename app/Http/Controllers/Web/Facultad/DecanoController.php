@@ -2,10 +2,12 @@
 
 namespace App\Http\Controllers\web\Facultad;
 
+use App\CursoProgramado;
 use App\Departamento;
 use App\DepartamentoAcademico;
 use App\Escuela;
 use App\Semestre;
+use App\Silabo;
 use Illuminate\Http\Request;
 
 use App\Http\Requests;
@@ -110,14 +112,40 @@ class DecanoController extends Controller
         $totali=$nums->sum('total_ingresado');
         $totalv=$nums->sum('total_validado');
         $totalnov=$nums->sum('total_no_validado');
+        $totalc=$nums->sum('num_cursos');
+        $totals=$nums->sum('num_secciones');
         $facultades = user()->facultades;
         $semestres = Semestre::all();
 
-        return view('app.facultad.silabos.escuela', compact('facultad', 'facultades', 'nums', 'semestres', 'totali', 'totalv','totalnov'));
+        return view('app.facultad.silabos.escuela', compact('facultad', 'facultades', 'nums', 'semestres','totalc','totals', 'totali', 'totalv','totalnov'));
     }
 
-    public function silabosD()
+    public function silabosD($facultad,$semestre)
     {
-
+        $silabosD=array();
+        $escuelas = Escuela::where('facultad_id', $facultad)->get();
+        foreach ($escuelas as $esc){
+            array_push($silabosD,['escuela_id' => $esc->escuela_id, 'escuela' => $esc->nombre,
+                'num_sr'=>Silabo::select('escuela_id','curso','seccion')
+                ->where('semestre',$semestre)
+                ->where('escuela_id',$esc->escuela_id)
+                ->count('seccion'),
+                'num_secciones'=>CursoProgramado::select('Escuela','Curso','Seccion')
+                    ->where('Semestre',$semestre)
+                    ->where('Escuela',$esc->escuela_id)
+                    ->count('Seccion'),
+                'num_cursos'=>CursoProgramado::select('Escuela','Curso','Seccion')
+                    ->where('Semestre',$semestre)
+                    ->where('Escuela',$esc->escuela_id)
+                    ->distinct()
+                    ->count('Curso')]);
+        }
+        $silabosD=$this->convierteConsultaAObjeto($silabosD);
+        $totalc=$silabosD->sum('num_cursos');
+        $totals=$silabosD->sum('num_secciones');
+        $totali=$silabosD->sum('num_sr');
+        $facultades = user()->facultades;
+        $semestres = Semestre::all();
+        return view('app.facultad.silabos.departamento', compact('facultad', 'facultades', 'silabosD', 'semestres','totalc','totals', 'totali'));
     }
 }

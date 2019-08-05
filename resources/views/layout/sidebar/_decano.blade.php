@@ -39,8 +39,24 @@
 
 @include('layout.sidebar._sidebar_item', ['id' => 'resolucion_index', 'url' => route('resolucion.index'),
 'icon' => 'fa fa-address-book-o', 'text' => 'Carga académica', 'is_title' => true])
-@include('layout.sidebar._sidebar_item', ['id' => 'resolucion_create', 'url' => route('resolucion.create', ['semestre' => '2019-1']),
-'icon' => 'fa fa-list-ul', 'text' => 'Cumplimiento de ingreso de recursos al SGA', 'is_title' => true])
+
+<li><a href="#">
+        <i class="fa fa-list-ul"></i>
+        <span class="menu-title">Cumplimiento de ingreso de recursos al SGA</span>
+        <i class="arrow"></i>
+    </a>
+    <ul class="collapse">
+        {{--Ingreso de sílabos--}}
+        @include('layout.sidebar._sidebar_item', ['id' => 'ingreso_silabos', 'url' => route('app.facultad.silabos.departamento', [user()->facultades->first(),'semestre' => config('settings.semestre')]), 'text' => 'Ingreso de sílabos', 'is_title' => false])
+        {{--Ingreso de fórmulas--}}
+        @include('layout.sidebar._sidebar_item', ['id' => 'ingreso_formulas', 'url' => route('app.escuela.horario.cruces.show',[user()->escuelas->first(),'semestre' => config('settings.semestre')]), 'text' => 'Ingreso de formulas', 'is_title' => false])
+        {{--Ingreso de notas--}}
+        @include('layout.sidebar._sidebar_item', ['id' => 'ingreso_notas', 'url' => route('app.facultad.horarios.modificaciones', [user()->facultades->first(),'semestre' => config('settings.semestre')]), 'text' => 'Ingreso de notas', 'is_title' => false])
+        {{--Ingreso de notas--}}
+        @include('layout.sidebar._sidebar_item', ['id' => 'ingreso_plan_accion', 'url' => route('app.facultad.horarios.modificaciones', [user()->facultades->first(),'semestre' => config('settings.semestre')]), 'text' => 'Ingreso del plan de acción semanal', 'is_title' => false])
+    </ul>
+
+
 @include('layout.sidebar._sidebar_item', ['id' => 'asistencia_show', 'url' => route('departamento.asistencia.show',[user()->departamentos->first(),'semestre' => config('settings.semestre')]),
 'icon' => 'fa fa-check-square', 'text' => 'Uso del sistema de registro de asistencia', 'is_title' => true])
 @include('layout.sidebar._sidebar_item', ['id' => 'sva_show', 'url' => route('departamento.sva.show',[user()->departamentos->first(),'semestre' => config('settings.semestre')]),

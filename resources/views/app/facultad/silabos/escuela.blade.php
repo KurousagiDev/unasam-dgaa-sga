@@ -57,17 +57,69 @@
                 </div>
                 <div class="panel panel-bordered-primary">
                     <div class="panel-title">
-                        <p class="text-bold">Resumen Estadístico (Sílabos por competencias validados) - Facultad
+                        <p class="text-bold">Resumen Estadístico (Sílabos por competencias registrados y validados) -
+                            Facultad
                             de {{$facultad->nombre}}</p>
                     </div>
                     <div class="panel panel-body">
-                        <div class="col-md-4">
+                        <div class="col-md-5">
+                            <div class="panel panel-default panel-colorful">
+                                <p class="text-semibold text-uppercase text-default text-center">Resumen de materias y
+                                    secciones aperturadas en la facultad</p>
+                                <div class="row">
+                                    <div class="col-md-4">
+                                        <div class="media">
+                                            <div class="mar-all">
+                                                <span class="text-4x  text-danger text-bold text-center">{{$totalc}}</span>
+                                                <p class="mar-no text-center">Materias aperturadas</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-2">
+                                        <div class="media">
+                                            <div class="mar-all">
+                                                <span class="text-3x  text-dark text-bold text-center">y</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="media">
+                                            <div class="mar-all">
+                                                <span class="text-4x  text-danger text-bold text-center">{{$totals}}</span>
+                                                <p class="mar-no text-center">Secciones aperturadas</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <hr>
+                                <div class="pad-lft">
+                                    <div class="mar-all">
+                                        <div class="panel-text">
+                                            <p class="text-semibold">Se registraron en total <b
+                                                        class="text-2x text-dark"> {{$totali}} </b> sílabos por
+                                                competencias de <b class="text-2x text-dark">{{$totals}} </b>
+                                                posibles.</p>
+                                        </div>
+                                        <div class="progress progress-lg">
+                                            <div class="progress-bar progress-bar-{{round(100*$totali / ($totals>0?$totals:1),2)<=25?'danger':(round(100*$totali / ($totals>0?$totals:1),2)<=50?'warning':'info')}}"
+                                                 style="width: {{round(100*$totali / ($totals>0?$totals:1),2)}}%;">
+                                                            <span class="sr-only">{{round(100*$totali / ($totals>0?$totals:1),2)}}
+                                                                %</span>
+                                            </div>
+                                            <p class="text-center text-bold text-primary mar-no">{{round(100*$totali / ($totals>0?$totals:1),2)}}
+                                                %</p>
+                                        </div>
+                                        <br>
+                                    </div>
+                                </div>
+                            </div>
                             <div class="panel panel-primary panel-colorful">
-                                <p class="text-semibold text-uppercase text-default text-center">Resumen de la Facultad</p>
+                                <p class="text-semibold text-uppercase text-default text-center">Resumen de la
+                                    Facultad</p>
                                 <div class="row">
                                     <div class="col-md-5">
                                         <div class="media">
-                                            <div class="media-body">
+                                            <div class="media-right">
                                                 <span class="text-4x  text-danger text-bold text-center">{{$totali}}</span>
                                                 <p class="mar-no text-center">Sílabos registrados</p>
                                             </div>
@@ -100,53 +152,74 @@
                                 <hr>
                                 <div class="pad-lft">
                                     <p class="text-bold text-uppercase text-warning"> Nota:</p>
-                                    <p class="text-muted tex-x2 mar-top text-center">Los sílabos por competencia son revisados y validados
+                                    <p class="text-muted tex-x2 mar-top text-center">Los sílabos por competencia son
+                                        revisados y validados
                                         por los directores de escuela profesional</p>
+                                    <br>
                                 </div>
                             </div>
                         </div>
-                        <div class="col-md-8">
+                        <div class="col-md-7">
                             @foreach($nums as $n=>$nu)
 
-                            <div class="panel panel-bordered-primary">
-                                <div class="mar-all">
-                                <p class="text-uppercase text-semibold text-main text-center">{{$n+1}}) Resumen escuela de {{$nu->escuela}}</p>
-                                <ul class="list-unstyled">
-                                    <li>
-                                        <div class="media pad-btm">
-                                            <div class="media-left">
-                                                <span class="text-4x tex-mint text-thin text-main">{{$nu->total_ingresado}}</span>
-                                            </div>
-                                            <div class="media-body">
-                                                <p class="mar-no">Sílabos registrados</p>
-                                            </div>
-                                        </div>
-                                    </li>
-                                    <li class="pad-btm">
-                                        <div class="clearfix">
-                                            <p class="pull-left mar-no">Sílabos validados: <p class="text-bold">{{$nu->total_validado}}</p></p>
-                                            <p class="pull-right mar-no">{{round(100*$nu->total_validado / ($nu->total_ingresado>0?$nu->total_ingresado:1),2)}}%</p>
-                                        </div>
-                                        <div class="progress progress-sm">
-                                            <div class="progress-bar progress-bar-info" style="width: {{round(100*$nu->total_validado / ($nu->total_ingresado>0?$nu->total_ingresado:1),2)}}%;">
-                                                <span class="sr-only">{{round(100*$nu->total_validado / ($nu->total_ingresado>0?$nu->total_ingresado:1),2)}}%</span>
-                                            </div>
-                                        </div>
-                                    </li>
-                                    <li>
-                                        <div class="clearfix">
-                                            <p class="pull-left mar-no">Sílabos no validados: <p class="text-bold">{{$nu->total_no_validado}}</p></p>
-                                            <p class="pull-right mar-no">{{round(100*$nu->total_no_validado / ($nu->total_ingresado>0?$nu->total_ingresado:1),2)}}%</p>
-                                        </div>
-                                        <div class="progress progress-sm">
-                                            <div class="progress-bar progress-bar-primary" style="width: {{round(100*$nu->total_no_validado / ($nu->total_ingresado>0?$nu->total_ingresado:1),2)}}%;">
-                                                <span class="sr-only">{{round(100*$nu->total_no_validado / ($nu->total_ingresado>0?$nu->total_ingresado:1),2)}}%</span>
-                                            </div>
-                                        </div>
-                                    </li>
-                                </ul>
+                                <div class="panel panel-bordered-primary">
+                                    <div class="mar-all">
+                                        <p class="text-uppercase text-bold text-main text-center">{{$n+1}}) Resumen
+                                            escuela profesional de {{$nu->escuela}}</p>
+                                        <ul class="list-unstyled">
+                                            <li>
+                                                <div class="media pad-btm">
+                                                    <div class="media-left">
+                                                        <span class="text-5x tex-mint text-thin text-main text-bold">{{$nu->total_ingresado}}</span>
+                                                    </div>
+                                                    <div class="media-body">
+                                                        <p class="mar-no text-dark text-bold text-2x">Sílabos
+                                                            registrados de {{$nu->num_secciones}} posibles</p>
+                                                    </div>
+                                                    <div class="progress progress-lg">
+                                                        <div class="progress-bar progress-bar-{{round(100*$nu->total_ingresado / ($nu->num_secciones>0?$nu->num_secciones:1),2)<=25?'danger':(round(100*$nu->total_ingresado / ($nu->num_secciones>0?$nu->num_secciones:1),2)<=50?'warning':'info')}}"
+                                                             style="width: {{round(100*$nu->total_ingresado / ($nu->num_secciones>0?$nu->num_secciones:1),2)}}%;">
+                                                            <span class="sr-only">{{round(100*$nu->total_ingresado / ($nu->num_secciones>0?$nu->num_secciones:1),2)}}
+                                                                %</span>
+                                                        </div>
+                                                        <p class="text-center text-semibold text-mint mar-no">{{round(100*$nu->total_ingresado / ($nu->num_secciones>0?$nu->num_secciones:1),2)}}
+                                                            %</p>
+                                                    </div>
+                                                </div>
+                                            </li>
+                                            <li class="pad-btm">
+                                                <div class="clearfix">
+                                                    <p class="pull-left mar-no text-bold text-primary">
+                                                        <b>{{$nu->total_validado}}</b> sílabos validados</p>
+                                                    <p class="text-center text-2x text-mint mar-no">{{round(100*$nu->total_validado / ($nu->total_ingresado>0?$nu->total_ingresado:1),2)}}
+                                                        %</p>
+                                                </div>
+                                                <div class="progress progress">
+                                                    <div class="progress-bar progress-bar-success"
+                                                         style="width: {{round(100*$nu->total_validado / ($nu->total_ingresado>0?$nu->total_ingresado:1),2)}}%;">
+                                                        <span class="sr-only">{{round(100*$nu->total_validado / ($nu->total_ingresado>0?$nu->total_ingresado:1),2)}}
+                                                            %</span>
+                                                    </div>
+                                                </div>
+                                            </li>
+                                            <li>
+                                                <div class="clearfix">
+                                                    <p class="pull-left mar-no text-danger text-bold">
+                                                        <b>{{$nu->total_no_validado}}</b> sílabos no validados</p>
+                                                    <p class="text-center  text-2x text-warning mar-no">{{round(100*$nu->total_no_validado / ($nu->total_ingresado>0?$nu->total_ingresado:1),2)}}
+                                                        %</p>
+                                                </div>
+                                                <div class="progress progress">
+                                                    <div class="progress-bar progress-bar-danger"
+                                                         style="width: {{round(100*$nu->total_no_validado / ($nu->total_ingresado>0?$nu->total_ingresado:1),2)}}%;">
+                                                        <span class="sr-only">{{round(100*$nu->total_no_validado / ($nu->total_ingresado>0?$nu->total_ingresado:1),2)}}
+                                                            %</span>
+                                                    </div>
+                                                </div>
+                                            </li>
+                                        </ul>
+                                    </div>
                                 </div>
-                            </div>
                             @endforeach
                         </div>
                     </div>

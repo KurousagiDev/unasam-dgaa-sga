@@ -25,6 +25,10 @@ Route::group(['middleware' => ['web', 'auth:admin']], function () {
      * Silabos escuela
      */
     Route::get('facultad/{facultad}/silabo/{semestre}/escuelas', 'Web\Facultad\DecanoController@silabosE')->name('app.facultad.silabos.escuela');
+    /**
+     * Silabos escuela
+     */
+    Route::get('facultad/{facultad}/silabo/{semestre}/departamentos', 'Web\Facultad\DecanoController@silabosD')->name('app.facultad.silabos.departamento');
 
 });
 
