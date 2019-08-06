@@ -63,7 +63,7 @@
                     </div>
                     <div class="panel panel-body">
                         <div class="col-md-5">
-                            <div class="panel panel-default pane-bordered-mint panel-colorful">
+                            <div class="panel panel-default panel-bordered-mint panel-colorful">
                                 <p class="text-semibold text-uppercase text-default text-center">Resumen de materias y
                                     secciones aperturadas en la facultad</p>
                                 <div class="row">
@@ -182,7 +182,7 @@
                                                             <span class="sr-only">{{round(100*$nu->total_ingresado / ($nu->num_secciones>0?$nu->num_secciones:1),2)}}
                                                                 %</span>
                                                         </div>
-                                                        <p class="text-center text-semibold text-mint mar-no">{{round(100*$nu->total_ingresado / ($nu->num_secciones>0?$nu->num_secciones:1),2)}}
+                                                        <p class="text-center text-bold text-dark mar-no">{{round(100*$nu->total_ingresado / ($nu->num_secciones>0?$nu->num_secciones:1),2)}}
                                                             %</p>
                                                     </div>
                                                 </div>

@@ -148,4 +148,9 @@ class DecanoController extends Controller
         $semestres = Semestre::all();
         return view('app.facultad.silabos.departamento', compact('facultad', 'facultades', 'silabosD', 'semestres','totalc','totals', 'totali'));
     }
+    public function formulas($facultad,$semestre){
+        $facultades=user()->facultades;
+        $semestres=Semestre::all();
+        return view('app.facultad.recursos.formulas', compact('facultad', 'facultades', 'semestres'));
+    }
 }
