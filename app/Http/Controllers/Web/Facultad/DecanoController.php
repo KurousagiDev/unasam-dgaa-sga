@@ -106,7 +106,7 @@ class DecanoController extends Controller
 
     }
 
-    public function silabosE($facultad, $semestre)
+    public function silabosC($facultad, $semestre)
     {
         $nums = DB::connection('sqlsrv')->select('sga.kv_silabos_escuela ? ,?', [$semestre, $facultad]);
         $nums = $this->convierteConsultaAObjeto($nums);
@@ -121,7 +121,7 @@ class DecanoController extends Controller
         return view('app.facultad.silabos.escuela', compact('facultad', 'facultades', 'nums', 'semestres', 'totalc', 'totals', 'totali', 'totalv', 'totalnov'));
     }
 
-    public function silabosD($facultad, $semestre)
+    public function silabosO($facultad, $semestre)
     {
         $silabosD = array();
         $escuelas = Escuela::where('facultad_id', $facultad)->get();
@@ -154,16 +154,46 @@ class DecanoController extends Controller
     {
         $facultades = user()->facultades;
         $semestres = Semestre::all();
+        $cargas = array();
+
+        $escuelas = Escuela::where('facultad_id', $facultad)->get();
+        foreach ($escuelas as $esc) {
+            array_push($cargas, ['escuela_id' => $esc->escuela_id, 'escuela' => $esc->nombre,
+                'num_fr' => CursoProgramado::where('semestre', $semestre)
+                    ->where('Escuela', $esc->escuela_id)
+                    ->withCount('formulas')
+                    ->distinct()
+                    ->count('CursoProgramado'),
+                'num_secciones' => CursoProgramado::select('Escuela', 'Curso', 'Seccion')
+                    ->where('Semestre', $semestre)
+                    ->where('Escuela', $esc->escuela_id)
+                    ->count('Seccion'),
+                'num_cursos' => CursoProgramado::select('Escuela', 'Curso', 'Seccion')
+                    ->where('Semestre', $semestre)
+                    ->where('Escuela', $esc->escuela_id)
+                    ->distinct()
+                    ->count('Curso')]);
+        }
+        dd($cargas);
+        dd(CursoProgramado::withCount(['formulas'])
+            ->where('Semestre', $semestre)
+            ->where('escuela','25')
+            ->count());
+
         return view('app.facultad.recursos.formulas', compact('facultad', 'facultades', 'semestres'));
     }
 
     public function notas()
     {
-
+        $facultades = user()->facultades;
+        $semestres = Semestre::all();
+        return view('app.facultad.recursos.notas', compact('facultad', 'facultades', 'semestres'));
     }
 
     public function plan_semanal()
     {
-
+        $facultades = user()->facultades;
+        $semestres = Semestre::all();
+        return view('app.facultad.recursos.plan_accion', compact('facultad', 'facultades', 'semestres'));
     }
 }

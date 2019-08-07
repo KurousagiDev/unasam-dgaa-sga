@@ -121,7 +121,7 @@
                                         <div class="media">
                                             <div class="media-right">
                                                 <span class="text-4x  text-danger text-bold text-center">{{$totali}}</span>
-                                                <p class="mar-no text-center">Sílabos registrados</p>
+                                                <p class="mar-no text-center">Sílabos por competencia registrados</p>
                                             </div>
                                         </div>
                                     </div>

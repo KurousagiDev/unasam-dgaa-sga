@@ -25,10 +25,21 @@
 @include('layout.sidebar._sidebar_item', ['id' => 'resolucion_create', 'url' => route('resolucion.create', ['semestre' => '2019-1']),
 'icon' => 'fa fa-check-square-o', 'text' => 'Matrícula', 'is_title' => true])
 
-@include('layout.sidebar._sidebar_item', ['id' => 'silabosE', 'url' => route('app.facultad.silabos.escuela', [user()->facultades->first(),'semestre' => config('settings.semestre')]),
-'icon' => 'fa fa-check-circle', 'text' => 'Sílabos validados', 'is_title' => true])
 
-@include('layout.sidebar._sidebar_item', ['id' => 'alumno_index', 'url' => route('alumno.index'), 'icon' => 'fa fa-id-badge','text' => 'Alumnos', 'is_title' => false])
+<li><a href="#">
+        <i class="fa fa-check-circle"></i>
+        <span class="menu-title">Sílabos</span>
+        <i class="arrow"></i>
+    </a>
+    <ul class="collapse">
+        {{--Ingreso de sílabos--}}
+        @include('layout.sidebar._sidebar_item', ['id' => 'ingreso_silabos', 'url' => route('app.facultad.silabos.departamento', [user()->facultades->first(),'semestre' => config('settings.semestre')]), 'text' => 'Sílabos por objetivos', 'is_title' => false])
+        {{--Cruces de horario--}}
+        @include('layout.sidebar._sidebar_item', ['id' => 'silabosE', 'url' => route('app.facultad.silabos.escuela', [user()->facultades->first(),'semestre' => config('settings.semestre')]),
+    'text' => 'Sílabos por competencias', 'is_title' => true])</ul>
+</li>
+
+@include('layout.sidebar._sidebar_item', ['id' => ' alumno_index', 'url' => route('alumno.index'), 'icon' => 'fa fa-id-badge','text' => 'Alumnos', 'is_title' => false])
 
 @include('layout.sidebar._sidebar_item', ['id' => 'plan_index', 'url' => route('app.facultad.plan.index',[user()->facultades->first()]),
  'icon' => 'fa fa-file-archive-o','text' => 'Ver planes de estudios', 'is_title' => false])
@@ -46,8 +57,17 @@
         <i class="arrow"></i>
     </a>
     <ul class="collapse">
-        {{--Ingreso de sílabos--}}
-        @include('layout.sidebar._sidebar_item', ['id' => 'ingreso_silabos', 'url' => route('app.facultad.silabos.departamento', [user()->facultades->first(),'semestre' => config('settings.semestre')]), 'text' => 'Sílabos ingresados', 'is_title' => false])
+        <li><a href="#">
+                <span class="menu-title">Sílabos</span>
+                <i class="arrow"></i>
+            </a>
+            <ul class="collapse">
+                {{--Ingreso de sílabos--}}
+                @include('layout.sidebar._sidebar_item', ['id' => 'ingreso_silabos', 'url' => route('app.facultad.silabos.departamento', [user()->facultades->first(),'semestre' => config('settings.semestre')]), 'text' => 'Sílabos por objetivos', 'is_title' => false])
+                {{--Cruces de horario--}}
+                @include('layout.sidebar._sidebar_item', ['id' => 'silabosE', 'url' => route('app.facultad.silabos.escuela', [user()->facultades->first(),'semestre' => config('settings.semestre')]),
+            'text' => 'Sílabos por competencias', 'is_title' => true])</ul>
+        </li>
         {{--Ingreso de fórmulas--}}
         @include('layout.sidebar._sidebar_item', ['id' => 'ingreso_formulas', 'url' => route('app.facultad.recursos.formulas',[user()->facultades->first(),'semestre' => config('settings.semestre')]), 'text' => 'Resumen de formulas ingresadas', 'is_title' => false])
         {{--Ingreso de notas--}}
