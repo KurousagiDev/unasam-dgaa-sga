@@ -47,13 +47,13 @@
     </a>
     <ul class="collapse">
         {{--Ingreso de sílabos--}}
-        @include('layout.sidebar._sidebar_item', ['id' => 'ingreso_silabos', 'url' => route('app.facultad.silabos.departamento', [user()->facultades->first(),'semestre' => config('settings.semestre')]), 'text' => 'Ingreso de sílabos', 'is_title' => false])
+        @include('layout.sidebar._sidebar_item', ['id' => 'ingreso_silabos', 'url' => route('app.facultad.silabos.departamento', [user()->facultades->first(),'semestre' => config('settings.semestre')]), 'text' => 'Sílabos ingresados', 'is_title' => false])
         {{--Ingreso de fórmulas--}}
-        @include('layout.sidebar._sidebar_item', ['id' => 'ingreso_formulas', 'url' => route('app.escuela.horario.cruces.show',[user()->escuelas->first(),'semestre' => config('settings.semestre')]), 'text' => 'Ingreso de formulas', 'is_title' => false])
+        @include('layout.sidebar._sidebar_item', ['id' => 'ingreso_formulas', 'url' => route('app.facultad.recursos.formulas',[user()->facultades->first(),'semestre' => config('settings.semestre')]), 'text' => 'Resumen de formulas ingresadas', 'is_title' => false])
         {{--Ingreso de notas--}}
-        @include('layout.sidebar._sidebar_item', ['id' => 'ingreso_notas', 'url' => route('app.facultad.horarios.modificaciones', [user()->facultades->first(),'semestre' => config('settings.semestre')]), 'text' => 'Ingreso de notas', 'is_title' => false])
-        {{--Ingreso de notas--}}
-        @include('layout.sidebar._sidebar_item', ['id' => 'ingreso_plan_accion', 'url' => route('app.facultad.horarios.modificaciones', [user()->facultades->first(),'semestre' => config('settings.semestre')]), 'text' => 'Ingreso del plan de acción semanal', 'is_title' => false])
+        @include('layout.sidebar._sidebar_item', ['id' => 'ingreso_notas', 'url' => route('app.facultad.recursos.notas', [user()->facultades->first(),'semestre' => config('settings.semestre')]), 'text' => 'Resumen de notas ingresadas', 'is_title' => false])
+        {{--Ingreso de plan de accion--}}
+        @include('layout.sidebar._sidebar_item', ['id' => 'ingreso_plan_accion', 'url' => route('app.facultad.recursos.plan_semanal', [user()->facultades->first(),'semestre' => config('settings.semestre')]), 'text' => 'Resumen de planes de acción ingresados', 'is_title' => false])
     </ul>
 
 

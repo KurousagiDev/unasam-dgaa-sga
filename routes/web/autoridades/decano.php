@@ -26,9 +26,21 @@ Route::group(['middleware' => ['web', 'auth:admin']], function () {
      */
     Route::get('facultad/{facultad}/silabo/{semestre}/escuelas', 'Web\Facultad\DecanoController@silabosE')->name('app.facultad.silabos.escuela');
     /**
-     * Silabos escuela
+     * Silabos departamento
      */
     Route::get('facultad/{facultad}/silabo/{semestre}/departamentos', 'Web\Facultad\DecanoController@silabosD')->name('app.facultad.silabos.departamento');
+    /**
+     * Formulas
+     */
+    Route::get('facultad/{facultad}/formulas/{semestre}', 'Web\Facultad\DecanoController@formulas')->name('app.facultad.recursos.formulas');
+    /**
+     * notas
+     */
+    Route::get('facultad/{facultad}/notas/{semestre}', 'Web\Facultad\DecanoController@notas')->name('app.facultad.recursos.notas');
 
+    /**
+     * plan_semanal
+     */
+    Route::get('facultad/{facultad}/plan_accion/{semestre}', 'Web\Facultad\DecanoController@plan_semanal')->name('app.facultad.recursos.plan_semanal');
 });
 
