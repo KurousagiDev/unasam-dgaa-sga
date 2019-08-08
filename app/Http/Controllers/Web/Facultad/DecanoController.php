@@ -118,7 +118,7 @@ class DecanoController extends Controller
         $facultades = user()->facultades;
         $semestres = Semestre::all();
 
-        return view('app.facultad.silabos.escuela', compact('facultad', 'facultades', 'nums', 'semestres', 'totalc', 'totals', 'totali', 'totalv', 'totalnov'));
+        return view('app.facultad.silabos_escuela.competencias', compact('facultad', 'facultades', 'nums', 'semestres', 'totalc', 'totals', 'totali', 'totalv', 'totalnov'));
     }
 
     public function silabosO($facultad, $semestre)
@@ -147,9 +147,11 @@ class DecanoController extends Controller
         $totali = $silabosD->sum('num_sr');
         $facultades = user()->facultades;
         $semestres = Semestre::all();
-        return view('app.facultad.silabos.departamento', compact('facultad', 'facultades', 'silabosD', 'semestres', 'totalc', 'totals', 'totali'));
+        return view('app.facultad.silabos_escuela.objetivos', compact('facultad', 'facultades', 'silabosD', 'semestres', 'totalc', 'totals', 'totali'));
     }
+    public function silabosDC(){
 
+    }
     public function formulas($facultad, $semestre)
     {
         $facultades = user()->facultades;
@@ -174,10 +176,9 @@ class DecanoController extends Controller
                     ->distinct()
                     ->count('Curso')]);
         }
-        dd($cargas);
         dd(CursoProgramado::withCount(['formulas'])
             ->where('Semestre', $semestre)
-            ->where('escuela','25')
+            ->where('escuela', '25')
             ->count());
 
         return view('app.facultad.recursos.formulas', compact('facultad', 'facultades', 'semestres'));

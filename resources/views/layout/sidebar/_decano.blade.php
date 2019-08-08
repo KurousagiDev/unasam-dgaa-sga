@@ -33,9 +33,9 @@
     </a>
     <ul class="collapse">
         {{--Ingreso de sílabos--}}
-        @include('layout.sidebar._sidebar_item', ['id' => 'ingreso_silabos', 'url' => route('app.facultad.silabos.departamento', [user()->facultades->first(),'semestre' => config('settings.semestre')]), 'text' => 'Sílabos por objetivos', 'is_title' => false])
+        @include('layout.sidebar._sidebar_item', ['id' => 'ingreso_silabos', 'url' => route('app.facultad.silabos_escuela.objetivos', [user()->facultades->first(),'semestre' => config('settings.semestre')]), 'text' => 'Sílabos por objetivos', 'is_title' => false])
         {{--Cruces de horario--}}
-        @include('layout.sidebar._sidebar_item', ['id' => 'silabosE', 'url' => route('app.facultad.silabos.escuela', [user()->facultades->first(),'semestre' => config('settings.semestre')]),
+        @include('layout.sidebar._sidebar_item', ['id' => 'silabosE', 'url' => route('app.facultad.silabos_escuela.competencias', [user()->facultades->first(),'semestre' => config('settings.semestre')]),
     'text' => 'Sílabos por competencias', 'is_title' => true])</ul>
 </li>
 
@@ -63,9 +63,9 @@
             </a>
             <ul class="collapse">
                 {{--Ingreso de sílabos--}}
-                @include('layout.sidebar._sidebar_item', ['id' => 'ingreso_silabos', 'url' => route('app.facultad.silabos.departamento', [user()->facultades->first(),'semestre' => config('settings.semestre')]), 'text' => 'Sílabos por objetivos', 'is_title' => false])
+                @include('layout.sidebar._sidebar_item', ['id' => 'ingreso_silabos', 'url' => route('app.facultad.silabos_escuela.objetivos', [user()->facultades->first(),'semestre' => config('settings.semestre')]), 'text' => 'Sílabos por objetivos', 'is_title' => false])
                 {{--Cruces de horario--}}
-                @include('layout.sidebar._sidebar_item', ['id' => 'silabosE', 'url' => route('app.facultad.silabos.escuela', [user()->facultades->first(),'semestre' => config('settings.semestre')]),
+                @include('layout.sidebar._sidebar_item', ['id' => 'silabosE', 'url' => route('app.facultad.silabos_escuela.competencias', [user()->facultades->first(),'semestre' => config('settings.semestre')]),
             'text' => 'Sílabos por competencias', 'is_title' => true])</ul>
         </li>
         {{--Ingreso de fórmulas--}}

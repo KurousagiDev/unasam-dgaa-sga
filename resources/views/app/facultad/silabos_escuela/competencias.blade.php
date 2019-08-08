@@ -1,6 +1,6 @@
 @extends('layout.principal')
 {{--Titulo--}}
-@section('pagetitle','silabos escuela')
+@section('pagetitle','silabos_escuela')
 @section('content')
     <div class="row" id="app" data-target="#app">
         <div class="col-md-12">
@@ -279,7 +279,7 @@
             },
             computed: {
                 link: function () {
-                    return '/facultad/' + this.facultad + '/silabo/' + this.semestre + '/escuelas'
+                    return '/facultad/' + this.facultad + '/silabo/' + this.semestre + '/escuelac'
                 }
             }
         });
