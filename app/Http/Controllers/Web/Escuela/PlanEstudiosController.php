@@ -1421,12 +1421,22 @@ class PlanEstudiosController extends Controller
     public function guardar_observacion(Request $request){
         $plan_id=$request->get('escuela')['plan_id'];
         $observacion=$request->get('escuela')['observacion'];
-        ObservacionCalidad::create([
-            'plan_id'=>$plan_id,
-            'observacion'=>$observacion,
-            'nombre'=>$request->get('escuela')['nombre'],
-            'fecha_observacion'=>Carbon::now()
-        ]);
+        if(user()->administrador()){
+            ObservacionCalidad::create([
+                'plan_id'=>$plan_id,
+                'observacion'=>$observacion,
+                'fecha_observacion'=>Carbon::now(),
+                'user_id'=>user()->id
+            ]);
+        }else{
+            ObservacionCalidad::create([
+                'plan_id'=>$plan_id,
+                'observacion'=>$observacion,
+                'nombre'=>$request->get('escuela')['nombre'],
+                'fecha_observacion'=>Carbon::now(),
+                'user_id'=>user()->id
+            ]);
+        }
     }
     public function validar_plan($plan_id, $validacion){
 

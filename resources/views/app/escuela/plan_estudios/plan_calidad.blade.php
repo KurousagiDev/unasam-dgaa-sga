@@ -78,6 +78,7 @@
                                 </div>
                             </div>
                             <hr>
+                            @if(!user()->administrador())
                             <div class="row">
                                 <div class="col-md-12">
                                     <table class="table table-bordered" style="font-size: 10px">
@@ -89,7 +90,7 @@
                                         </tr>
                                         </thead>
                                         <tbody>
-                                        <tr v-for="observacion in observaciones">
+                                        <tr v-for="observacion in observaciones" v-if="observacion.user_id==53">
                                             <td>@{{ observacion.observacion }}</td>
                                             <td>@{{ observacion.nombre }}</td>
                                             <td>@{{ observacion.fecha_observacion }}</td>
@@ -104,6 +105,9 @@
                                     <input type="text" v-model="escuela.nombre" class="form-control"
                                            style="width: 350px;">
                                 </div>
+                            </div>
+                            @endif
+                            <div class="row">
                                 <div class="col-md-12">
                                     <h5 class="text-thin">Observaciones: </h5>
                                     <textarea v-model="escuela.observacion" cols="65" rows="10"></textarea>

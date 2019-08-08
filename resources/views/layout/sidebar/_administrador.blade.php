@@ -84,6 +84,9 @@
         @include('layout.sidebar._sidebar_item', ['id' => 'escuela_index', 'url' => route('escuela.index'), 'text' => 'Índice', 'is_title' => false])
         {{--Plan Curricular--}}
         @include('layout.sidebar._sidebar_item', ['id' => 'plan_index', 'url' => route('escuela.plancurricular.index', user()->escuelas->first()), 'text' => 'Plan curricular', 'is_title' => false])
+        {{--planes de estudios actualizados--}}
+        @include('layout.sidebar._sidebar_item', ['id' => 'plan_calidad', 'url' => route('plan_calidad'), 'text' => 'Ver planes', 'is_title' => false])
+
         {{--Horarios--}}
         @include('layout.sidebar._sidebar_item', ['id' => 'horario_index', 'url' => route('escuela.horario.index', user()->escuelas->first()), 'text' => 'Horarios', 'is_title' => false])
         @include('layout.sidebar._sidebar_item', ['id' => 'escuela_convalidacion_interna_index', 'url' => route('escuela.convalidacion_interna.index', user()->escuelas->first()), 'text' => 'Convalidaciones internas', 'is_title' => true])
@@ -188,5 +191,3 @@
 @include('layout.sidebar._sidebar_item', ['id' => 'role_index', 'url' => route('rol.index'), 'icon' => 'ti-id-badge', 'text' => 'Roles', 'is_title' => true])
 {{--Permisos--}}
 @include('layout.sidebar._sidebar_item', ['id' => 'permiso_index', 'url' => route('permiso.index'), 'icon' => 'ti-layout-grid2-thumb', 'text' => 'Permisos', 'is_title' => true])
-
-
