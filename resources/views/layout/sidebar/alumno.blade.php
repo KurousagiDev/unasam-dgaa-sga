@@ -67,7 +67,7 @@ user()), 'icon' => 'ti-bar-chart', 'text' => 'Todos los reportes', 'is_title' =>
 {{--Sílabos--}}
 
 <li>
-    <a href="{{route('alumno.silabo.index',[user()->id])}}">
+    <a href="{{route('alumno.silabo.index',[user()->getId()])}}">
         <i class="fa fa-file-pdf-o"></i>
         <span class="menu-title">Sílabos</span>
     </a>
