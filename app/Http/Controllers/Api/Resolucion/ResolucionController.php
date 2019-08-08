@@ -13,10 +13,10 @@ class ResolucionController extends Controller
     public function index(Request $request)
     {
         $escuelas = user()->escuelas()->pluck('escuelas.escuela_id');
-        $alumnos = Alumno::whereIn('Escuela', $escuelas)->select('id', 'NombreCompleto as nombre_completo', 'Activo as activo')->get();
+        $alumnos = Alumno::whereIn('Escuela', $escuelas)->select('alumno as id', 'NombreCompleto as nombre_completo', 'Activo as activo')->get();
 
         if ($request->has('escuela')) {
-            $alumnos = Alumno::where('Escuela', sprintf('%02d', $request->get('escuela')))->select('id', 'NombreCompleto as nombre_completo', 'Activo as activo')->get();
+            $alumnos = Alumno::where('Escuela', sprintf('%02d', $request->get('escuela')))->select('alumno as id', 'NombreCompleto as nombre_completo', 'Activo as activo')->get();
         }
 
         $alumnos->map(function ($alumno) {
