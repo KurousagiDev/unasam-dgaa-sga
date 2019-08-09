@@ -149,10 +149,7 @@ class DecanoController extends Controller
         $semestres = Semestre::all();
         return view('app.facultad.silabos_escuela.objetivos', compact('facultad', 'facultades', 'silabosD', 'semestres', 'totalc', 'totals', 'totali'));
     }
-    public function silabosDC(){
-
-    }
-    public function silabosDO($semestre,$facultad){
+    public function silabosDC($facultad, $semestre){
         $nums = DB::connection('sqlsrv')->select('sga.kv_silabos_competencia_departamento ? ,?', [$semestre, $facultad]);
         $nums = $this->convierteConsultaAObjeto($nums);
         $totalr = $nums->sum('total_registrado');
@@ -160,8 +157,13 @@ class DecanoController extends Controller
         $totals = $nums->sum('total_secciones');
         $facultades = user()->facultades;
         $semestres = Semestre::all();
-
         return view('app.facultad.silabos_departamento.competencias', compact('facultad', 'facultades', 'nums', 'semestres', 'totalc', 'totals', 'totalr'));
+
+    }
+    public function silabosDO($semestre,$facultad){
+
+
+        return view('app.facultad.silabos_departamento.objetivos', compact('facultad', 'facultades', 'nums', 'semestres', 'totalc', 'totals', 'totalr'));
 
     }
     public function formulas($facultad, $semestre)

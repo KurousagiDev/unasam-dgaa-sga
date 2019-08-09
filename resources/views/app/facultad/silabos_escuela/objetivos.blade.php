@@ -1,6 +1,6 @@
 @extends('layout.principal')
 {{--Titulo--}}
-@section('pagetitle','silabos_escuela')
+@section('pagetitle','silabos escuelao')
 @section('content')
     <div class="row" id="app" data-target="#app">
         <div class="col-md-12">

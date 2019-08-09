@@ -29,8 +29,8 @@ Route::group(['middleware' => ['web', 'auth:admin']], function () {
     /**
      * Silabos departamento
      */
-    Route::get('facultad/{facultad}/silabo/{semestre}/escuelao', 'Web\Facultad\DecanoController@silabosDC')->name('app.facultad.silabos_departamento.competencias');
-    Route::get('facultad/{facultad}/silabo/{semestre}/escuelao', 'Web\Facultad\DecanoController@silabosDO')->name('app.facultad.silabos_departamento.objetivos');
+    Route::get('facultad/{facultad}/silabo/{semestre}/departamentoc', 'Web\Facultad\DecanoController@silabosDC')->name('app.facultad.silabos_departamento.competencias');
+    Route::get('facultad/{facultad}/silabo/{semestre}/departamento', 'Web\Facultad\DecanoController@silabosDO')->name('app.facultad.silabos_departamento.objetivos');
     /**
      * Formulas
      */
