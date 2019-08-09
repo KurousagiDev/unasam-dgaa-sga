@@ -152,6 +152,18 @@ class DecanoController extends Controller
     public function silabosDC(){
 
     }
+    public function silabosDO($semestre,$facultad){
+        $nums = DB::connection('sqlsrv')->select('sga.kv_silabos_competencia_departamento ? ,?', [$semestre, $facultad]);
+        $nums = $this->convierteConsultaAObjeto($nums);
+        $totalr = $nums->sum('total_registrado');
+        $totalc = $nums->sum('total_cursos');
+        $totals = $nums->sum('total_secciones');
+        $facultades = user()->facultades;
+        $semestres = Semestre::all();
+
+        return view('app.facultad.silabos_departamento.competencias', compact('facultad', 'facultades', 'nums', 'semestres', 'totalc', 'totals', 'totalr'));
+
+    }
     public function formulas($facultad, $semestre)
     {
         $facultades = user()->facultades;

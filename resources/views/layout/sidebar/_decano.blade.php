@@ -32,9 +32,9 @@
         <i class="arrow"></i>
     </a>
     <ul class="collapse">
-        {{--Ingreso de sílabos--}}
-        @include('layout.sidebar._sidebar_item', ['id' => 'ingreso_silabos', 'url' => route('app.facultad.silabos_escuela.objetivos', [user()->facultades->first(),'semestre' => config('settings.semestre')]), 'text' => 'Sílabos por objetivos', 'is_title' => false])
-        {{--Cruces de horario--}}
+        {{--Ingreso de sílabos
+        @include('layout.sidebar._sidebar_item', ['id' => 'ingresoobj', 'url' => route('app.facultad.silabos_escuela.objetivos', [user()->facultades->first(),'semestre' => config('settings.semestre')]), 'text' => 'Sílabos por objetivos', 'is_title' => false])
+        Cruces de horario--}}
         @include('layout.sidebar._sidebar_item', ['id' => 'silabosE', 'url' => route('app.facultad.silabos_escuela.competencias', [user()->facultades->first(),'semestre' => config('settings.semestre')]),
     'text' => 'Sílabos por competencias', 'is_title' => true])</ul>
 </li>
@@ -63,10 +63,10 @@
             </a>
             <ul class="collapse">
                 {{--Ingreso de sílabos--}}
-                @include('layout.sidebar._sidebar_item', ['id' => 'ingreso_silabos', 'url' => route('app.facultad.silabos_escuela.objetivos', [user()->facultades->first(),'semestre' => config('settings.semestre')]), 'text' => 'Sílabos por objetivos', 'is_title' => false])
-                {{--Cruces de horario--}}
-                @include('layout.sidebar._sidebar_item', ['id' => 'silabosE', 'url' => route('app.facultad.silabos_escuela.competencias', [user()->facultades->first(),'semestre' => config('settings.semestre')]),
-            'text' => 'Sílabos por competencias', 'is_title' => true])</ul>
+                @include('layout.sidebar._sidebar_item', ['id' => 'ingreso_silabos', 'url' => route('app.facultad.silabos_departamento.objetivos', [user()->facultades->first(),'semestre' => config('settings.semestre')]), 'text' => 'Sílabos por objetivos', 'is_title' => false])
+                {{--Cruces de horario
+                @include('layout.sidebar._sidebar_item', ['id' => 'silaboscom', 'url' => route('app.facultad.silabos_departamento.competencias', [user()->facultades->first(),'semestre' => config('settings.semestre')]),
+            'text' => 'Sílabos por competencias', 'is_title' => true])</ul>--}}
         </li>
         {{--Ingreso de fórmulas--}}
         @include('layout.sidebar._sidebar_item', ['id' => 'ingreso_formulas', 'url' => route('app.facultad.recursos.formulas',[user()->facultades->first(),'semestre' => config('settings.semestre')]), 'text' => 'Resumen de formulas ingresadas', 'is_title' => false])
