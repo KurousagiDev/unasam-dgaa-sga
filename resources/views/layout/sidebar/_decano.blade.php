@@ -22,7 +22,7 @@
 </li>
 
 
-@include('layout.sidebar._sidebar_item', ['id' => 'resolucion_create', 'url' => route('resolucion.create', ['semestre' => '2019-1']),
+@include('layout.sidebar._sidebar_item', ['id' => 'matricula_index', 'url' => route('app.facultad.matriculas.index', [user()->facultades->first(),'semestre' => config('settings.semestre')]),
 'icon' => 'fa fa-check-square-o', 'text' => 'Matrícula', 'is_title' => true])
 
 
@@ -39,37 +39,37 @@
         @include('layout.sidebar._sidebar_item', ['id' => 'silabosE', 'url' => route('app.facultad.silabos_escuela.competencias', [user()->facultades->first(),'semestre' => config('settings.semestre')]),
         'text' => 'Sílabos por competencias', 'is_title' => false])</ul>
 </li>
-
-@include('layout.sidebar._sidebar_item', ['id' => ' alumno_index', 'url' => route('alumno.index'), 'icon' => 'fa fa-id-badge','text' => 'Alumnos', 'is_title' => false])
-
+{{--Ingreso de sílabos
+@include('layout.sidebar._sidebar_item', ['id' => ' alumno_index', 'url' => route('alumno.index'), 'icon' => 'fa fa-id-badge','text' => 'Estudiantes', 'is_title' => false])
+--}}
 @include('layout.sidebar._sidebar_item', ['id' => 'plan_index', 'url' => route('app.facultad.plan.index',[user()->facultades->first()]),
  'icon' => 'fa fa-file-archive-o','text' => 'Ver planes de estudios', 'is_title' => false])
 
 <li class="list-header">Departamentos Académicos</li>
 @include('layout.sidebar._sidebar_item', ['id' => 'materias_aperturadas', 'url' => route('app.facultad.materias.materias_departamento',['semestre' => config('settings.semestre'),user()->facultades->first()]),
-'icon' => 'fa fa-file', 'text' => 'Materias aperturadas', 'is_title' => true])
+'icon' => 'fa fa-archive', 'text' => 'Materias aperturadas', 'is_title' => true])
 
 @include('layout.sidebar._sidebar_item', ['id' => 'resolucion_index', 'url' => route('resolucion.index'),
 'icon' => 'fa fa-address-book-o', 'text' => 'Carga académica', 'is_title' => true])
-
+<li>
+    <a href="#">
+        <i class="fa fa-file"></i>
+        <span class="menu-title">Sílabos</span>
+        <i class="arrow"></i>
+    </a>
+    <ul class="collapse">
+        {{--Ingreso de sílabos--}}
+        @include('layout.sidebar._sidebar_item', ['id' => 'ingreso_silabos', 'url' => route('app.facultad.silabos_departamento.objetivos', [user()->facultades->first(),'semestre' => config('settings.semestre')]), 'text' => 'Sílabos por objetivos', 'is_title' => false])
+        {{--Cruces de horario--}}
+        @include('layout.sidebar._sidebar_item', ['id' => 'silaboscom', 'url' => route('app.facultad.silabos_departamento.competencias', [user()->facultades->first(),'semestre' => config('settings.semestre')]),
+    'text' => 'Sílabos por competencias', 'is_title' => false])</ul>
+</li>
 <li><a href="#">
         <i class="fa fa-list-ul"></i>
         <span class="menu-title">Cumplimiento de ingreso de recursos al SGA</span>
         <i class="arrow"></i>
     </a>
     <ul class="collapse">
-        <li><a href="#">
-                <span class="menu-title">Sílabos</span>
-                <i class="arrow"></i>
-            </a>
-            <ul class="collapse">
-                {{--Ingreso de sílabos--}}
-                @include('layout.sidebar._sidebar_item', ['id' => 'ingreso_silabos', 'url' => route('app.facultad.silabos_departamento.objetivos', [user()->facultades->first(),'semestre' => config('settings.semestre')]), 'text' => 'Sílabos por objetivos', 'is_title' => false])
-                {{--Cruces de horario--}}
-                @include('layout.sidebar._sidebar_item', ['id' => 'silaboscom', 'url' => route('app.facultad.silabos_departamento.competencias', [user()->facultades->first(),'semestre' => config('settings.semestre')]),
-            'text' => 'Sílabos por competencias', 'is_title' => false])</ul>
-                </li>
-
                 {{--Ingreso de fórmulas--}}
                 @include('layout.sidebar._sidebar_item', ['id' => 'ingreso_formulas', 'url' => route('app.facultad.recursos.formulas',[user()->facultades->first(),'semestre' => config('settings.semestre')]), 'text' => 'Resumen de formulas ingresadas', 'is_title' => false])
                 {{--Ingreso de notas--}}
