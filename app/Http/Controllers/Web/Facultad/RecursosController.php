@@ -3,8 +3,13 @@
 namespace App\Http\Controllers\Web\Facultad;
 
 use App\CursoProgramado;
+use App\DepartamentoAcademico;
 use App\Escuela;
+use App\Formula;
 use App\Semestre;
+use App\Silabo;
+use App\Trabajador;
+use Carbon\Carbon;
 use Illuminate\Http\Request;
 
 use App\Http\Requests;
@@ -52,10 +57,40 @@ class RecursosController extends Controller
         return view('app.facultad.recursos.notas', compact('facultad', 'facultades', 'semestres'));
     }
 
-    public function plan_semanal()
+    public function plan_semanal($facultad,$semestre, Request $request)
     {
-        $facultades = user()->facultades;
-        $semestres = Semestre::all();
-        return view('app.facultad.recursos.plan_accion', compact('facultad', 'facultades', 'semestres'));
+        $departamentos=DepartamentoAcademico::where('facultad_id', $facultad)->get();
+        $cantidad = $this->asignarVariable('cantidad', 50, $request);
+        foreach ($departamentos as $dep){}
+        $trabajadores = Trabajador::conCarga($semestre)
+            ->select('Trabajador.DepartamentoAcademico', 'Trabajador.Trabajador',
+                'Trabajador.Trabajador as codigo', 'Trabajador.NombreCompleto')
+            ->where('DepartamentoAcademico', $dep->id)
+            ->distinct()->get()->take($cantidad);
+        $fecha_fin = $this->asignarVariable('fecha_fin', Carbon::now(), $request);
+        $trabajadores->map(function ($trabajador) use ($semestre, $fecha_fin) {
+            $trabajador->departamento = $trabajador->departamento ? $trabajador->departamento->nombre : '--No encontrado--';
+            $trabajador->legajo = $trabajador->docente($semestre)->select('id')->where('created_at', '<=', $fecha_fin)->count();
+            $trabajador->actividad_semestral = $trabajador->actividad_semestral($semestre)->withTrashed()->select('id')->where('created_at', '<=', $fecha_fin)->count();
+            $trabajador->cursos = $trabajador->cursoprogramado($semestre)
+                ->select('CursoProgramado.CursoProgramado', 'CursoProgramado.Escuela', 'CursoProgramado.Curricula', 'CursoProgramado.Curso', 'CursoProgramado.Seccion', 'CursoProgramado.Semestre')
+                ->get();
+            $trabajador->silabo = collect([
+                'total' => $trabajador->cursoprogramado($semestre)->count(),
+                'formulas' => $trabajador->cursos->filter(function ($curso) {
+                    return $curso->formula == true;
+                })->count(),
+                'notas' => $trabajador->cursos->filter(function ($curso) {
+                    return $curso->notas == true;
+                })->count(),
+                'silabos' => $trabajador->cursos->filter(function ($curso) {
+                    return $curso->silabo == true;
+                })->count(),
+            ]);
+            return $trabajador;
+        });
+
+        dd($trabajadores->count('silabo'));
+        return $trabajadores;
     }
 }
