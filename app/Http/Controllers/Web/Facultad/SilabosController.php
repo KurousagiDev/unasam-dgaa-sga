@@ -2,7 +2,9 @@
 
 namespace App\Http\Controllers\Web\Facultad;
 
+use App\Curso;
 use App\CursoProgramado;
+use App\DepartamentoAcademico;
 use App\Escuela;
 use App\Semestre;
 use App\Silabo;
@@ -24,7 +26,7 @@ class SilabosController extends Controller
         $totalc = $nums->sum('num_cursos');
         $totals = $nums->sum('num_secciones');
         $facultades = user()->facultades;
-        $semestres = Semestre::where('Semestre', '>=', '2016-1')->orderBy('Semestre', 'Desc')->get();
+        $semestres = Semestre::where('Semestre', '>=', '2019-1')->orderBy('Semestre', 'Desc')->get();
 
         return view('app.facultad.silabos_escuela.competencias', compact('facultad', 'facultades', 'nums', 'semestres', 'totalc', 'totals', 'totali', 'totalv', 'totalnov'));
     }
@@ -63,13 +65,28 @@ class SilabosController extends Controller
         $totalc = $nums->sum('total_cursos');
         $totals = $nums->sum('total_secciones');
         $facultades = user()->facultades;
-        $semestres = Semestre::where('Semestre', '>=', '2016-1')->orderBy('Semestre', 'Desc')->get();
+        $semestres = Semestre::where('Semestre', '>=', '2019-0')->orderBy('Semestre', 'Desc')->get();
         return view('app.facultad.silabos_departamento.competencias', compact('facultad', 'facultades', 'nums', 'semestres', 'totalc', 'totals', 'totalr'));
 
     }
     public function silabosDO($semestre,$facultad){
-
-
+        $departamentos=DepartamentoAcademico::where('facultad_id', $facultad)->get();
+        $silabos=array();
+        foreach ($departamentos as $dep) {
+            $cursos = Curso::Programados($semestre)
+                ->select('Curso.DepartamentoAcademico as DepartamentoAcademico','Curso.Curso','CursoProgramado.Seccion', 'CursoProgramado.CursoProgramado as CursoProgramado')
+                ->where('DepartamentoAcademico', $dep->id)
+                ->distinct()->get();
+            foreach ($cursos as $cu){
+                array_push($silabos,['departamento_id'=>$dep->id,'departamento'=>$dep->nombre,
+                    'curso_programado_id'=>$cu->CursoProgramado,
+                    'c_silabo'=>Silabo::where('curso',$cu->Curso)
+                        ->where('seccion',$cu->Seccion)
+                        ->count()]);
+            }
+        }
+        $silabos=$this->convierteConsultaAObjeto($silabos);
+        dd($departamentos);
         return view('app.facultad.silabos_departamento.objetivos', compact('facultad', 'facultades', 'nums', 'semestres', 'totalc', 'totals', 'totalr'));
     }
 }

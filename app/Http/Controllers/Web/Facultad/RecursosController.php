@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Web\Facultad;
 
+use App\Curso;
 use App\CursoProgramado;
 use App\DepartamentoAcademico;
 use App\Escuela;
@@ -41,11 +42,8 @@ class RecursosController extends Controller
                     ->distinct()
                     ->count('Curso')]);
         }
+        $cargas=$this->convierteConsultaAObjeto($cargas);
         dd($cargas);
-        dd(CursoProgramado::withCount(['formulas'])
-            ->where('Semestre', $semestre)
-            ->where('escuela', '25')
-            ->count());
 
         return view('app.facultad.recursos.formulas', compact('facultad', 'facultades', 'semestres'));
     }
@@ -57,40 +55,30 @@ class RecursosController extends Controller
         return view('app.facultad.recursos.notas', compact('facultad', 'facultades', 'semestres'));
     }
 
-    public function plan_semanal($facultad,$semestre, Request $request)
+    public function plan_semanal($facultad,$semestre)
     {
         $departamentos=DepartamentoAcademico::where('facultad_id', $facultad)->get();
-        $cantidad = $this->asignarVariable('cantidad', 50, $request);
-        foreach ($departamentos as $dep){}
-        $trabajadores = Trabajador::conCarga($semestre)
-            ->select('Trabajador.DepartamentoAcademico', 'Trabajador.Trabajador',
-                'Trabajador.Trabajador as codigo', 'Trabajador.NombreCompleto')
-            ->where('DepartamentoAcademico', $dep->id)
-            ->distinct()->get()->take($cantidad);
-        $fecha_fin = $this->asignarVariable('fecha_fin', Carbon::now(), $request);
-        $trabajadores->map(function ($trabajador) use ($semestre, $fecha_fin) {
-            $trabajador->departamento = $trabajador->departamento ? $trabajador->departamento->nombre : '--No encontrado--';
-            $trabajador->legajo = $trabajador->docente($semestre)->select('id')->where('created_at', '<=', $fecha_fin)->count();
-            $trabajador->actividad_semestral = $trabajador->actividad_semestral($semestre)->withTrashed()->select('id')->where('created_at', '<=', $fecha_fin)->count();
-            $trabajador->cursos = $trabajador->cursoprogramado($semestre)
-                ->select('CursoProgramado.CursoProgramado', 'CursoProgramado.Escuela', 'CursoProgramado.Curricula', 'CursoProgramado.Curso', 'CursoProgramado.Seccion', 'CursoProgramado.Semestre')
-                ->get();
-            $trabajador->silabo = collect([
-                'total' => $trabajador->cursoprogramado($semestre)->count(),
-                'formulas' => $trabajador->cursos->filter(function ($curso) {
-                    return $curso->formula == true;
-                })->count(),
-                'notas' => $trabajador->cursos->filter(function ($curso) {
-                    return $curso->notas == true;
-                })->count(),
-                'silabos' => $trabajador->cursos->filter(function ($curso) {
-                    return $curso->silabo == true;
-                })->count(),
-            ]);
-            return $trabajador;
-        });
+        $formulas=array();
+        foreach ($departamentos as $dep) {
+            $cursos = Curso::Programados($semestre)
+                ->select('Curso.DepartamentoAcademico as DepartamentoAcademico','Curso.Curso','CursoProgramado.Seccion', 'CursoProgramado.CursoProgramado as CursoProgramado')
+                ->where('DepartamentoAcademico', $dep->id)
+                ->distinct()->get();
+            foreach ($cursos as $cu){
+                array_push($formulas,['departamento_id'=>$dep->id,'departamento'=>$dep->nombre,
+                    'curso_programado_id'=>$cu->CursoProgramado,
+                    'c_formulas'=>Formula::where('curso_programado_id',$cu->CursoProgramado)
+                        ->count(),
+                    'c-notas'=>Formula::where('curso_programado_id',$cu->CursoProgramado)
+                        ->where('modificado', 1)
+                        ->count()]);
+            }
+        }
+        $formulas=$this->convierteConsultaAObjeto($formulas);
+        $total_secciones=$formulas->count();
+        $total_formulas_ingresadas=$formulas->count()-$formulas->where('c_formulas','0')->count();
+        dd($formulas);
+        return view('app.facultad.recursos.notas', compact('facultad', 'facultades', 'semestres'));
 
-        dd($trabajadores->count('silabo'));
-        return $trabajadores;
     }
 }
