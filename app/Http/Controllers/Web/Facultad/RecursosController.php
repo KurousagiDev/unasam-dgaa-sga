@@ -57,7 +57,8 @@ class RecursosController extends Controller
 
     public function plan_semanal($facultad,$semestre)
     {
-        $departamentos=DepartamentoAcademico::where('facultad_id', $facultad)->get();
+        $departamentos=DepartamentoAcademico::select('id','nombre')
+        ->where('facultad_id', $facultad)->where('activo',1)->get();
         $formulas=array();
         foreach ($departamentos as $dep) {
             $cursos = Curso::Programados($semestre)
@@ -75,6 +76,11 @@ class RecursosController extends Controller
             }
         }
         $formulas=$this->convierteConsultaAObjeto($formulas);
+        $resultados=array();
+        foreach ($departamentos as $dep){
+            array_push($resultados,['departamento_id'=>$dep->id,'departamento'=>$dep->nombre,
+               'cant_formulas'=>$formulas->where('departamento_id',$dep->id)->count() ]);
+        }
         $total_secciones=$formulas->count();
         $total_formulas_ingresadas=$formulas->count()-$formulas->where('c_formulas','0')->count();
         dd($formulas);
