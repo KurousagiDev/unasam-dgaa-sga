@@ -1,6 +1,6 @@
 @extends('layout.principal')
 {{--Titulo--}}
-@section('pagetitle','notas')
+@section('pagetitle','plan semanal')
 @section('content')
     <div class="row" id="app" data-target="#app">
         <div class="col-md-12">
@@ -109,7 +109,7 @@
             },
             computed: {
                 link: function () {
-                    return '/facultad/' + this.facultad + '/notas/' + this.semestre
+                    return '/facultad/' + this.facultad + '/recursos/' + this.semestre
                 }
             }
         });
