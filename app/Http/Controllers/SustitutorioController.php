@@ -58,7 +58,7 @@ class SustitutorioController extends Controller
                 $alumno->aplazado = $sustiturio->aplazado;
                 $alumno->sustitutorio = $sustiturio->sustitutorio;
                 $alumno->variable = $sustiturio->nota->formula->id;
-                $alumno->getId() = $sustiturio->id;
+                $alumno->id = $sustiturio->id;
                 $alumno->nota_id = $sustiturio->nota_id;
             }
             $alumno->notas = $this->getNotas($alumno, $variables, $notas_bd);
@@ -136,7 +136,7 @@ class SustitutorioController extends Controller
                 $alumno->aplazado = $sustiturio->aplazado;
                 $alumno->sustitutorio = $sustiturio->sustitutorio;
                 $alumno->variable = $sustiturio->nota->formula->id;
-                $alumno->getId() = $sustiturio->id;
+                $alumno->id = $sustiturio->id;
                 $alumno->nota_id = $sustiturio->nota_id;
             }
             $alumno->notas = $this->getNotas($alumno, $variables, $notas_bd);
