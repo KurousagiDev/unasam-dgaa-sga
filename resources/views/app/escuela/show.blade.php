@@ -71,7 +71,7 @@
                     <h3 class="panel-title">Procesos y reportes</h3>
                 </div>
                 <div class="list-group bg-trans">
-                    <a target="_blank"
+                   {{-- <a target="_blank"
                        href="{{route('app.escuela.reportes.orden_merito',[$escuela])}}"
                        class="list-group-item">
                         <div class="media-left pos-rel">
@@ -83,7 +83,7 @@
                             <p class="mar-no">Constancia de Rendimiento Académico</p>
                             <small class="text-muted">Orden de mérito de rendimiento académico acumulado al 2018-II </small>
                         </div>
-                    </a>
+                    </a>--}}
                     <a target="_blank"
                        href="{{route('escuela.sva.show',[$escuela,$semestre])}}"
                        class="list-group-item">

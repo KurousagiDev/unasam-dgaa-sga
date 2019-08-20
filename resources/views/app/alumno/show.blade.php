@@ -3,14 +3,14 @@
 {{--Contenido--}}
 @section('content')
 
-    <div class="fixed-fluid">
+    {{--}}<div class="fixed-fluid">
         <div class="col-md-12">
             <h3 class="text-bold text-center" style="color: #f5f8fa">
                 {{$titulo}}
             </h3>
         </div>
 
-    </div>
+    </div>--}}
     <div class="fixed-fluid">
         <div class="fixed-sm-200 fixed-lg-250 pull-sm-left">
             @include('app.alumno._show.perfil', ['alumno' => $alumno])
