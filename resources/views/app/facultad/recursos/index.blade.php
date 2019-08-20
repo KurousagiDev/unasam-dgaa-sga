@@ -55,6 +55,99 @@
                         </div>
                     </div>
                 </div>
+                <div class="panel panel-bordered-primary">
+                    <div class="panel-title">
+                        <p class="text-bold">Resumen Estadístico (Matrículas) -
+                            Facultad
+                            de {{$facultad->nombre}}</p>
+                    </div>
+                    <div class="panel panel-body">
+                        <div class="col-md-4">
+                            <p class="text-uppercase text-bold text-main ">Resumen general:</p>
+                            <div class="panel panel-primary panel-colorful">
+                                <p class="text-semibold text-uppercase text-default text-center">Docentes</p>
+                                <div class="row">
+                                    <div class="col-md-4">
+                                        <div class="media">
+                                            <div class="media-right">
+                                                <span class="text-4x  text-danger text-bold text-center">{{$total_docentes}}</span>
+                                                <p class="mar-no text-center">Docentes con carga académica</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-8">
+                                        <div class="table-responsive">
+                                            <table>
+                                                <tbody>
+                                                <tr>
+                                                    <td width="50%">
+                                                        <p>
+                                                            <span>Docentes que ingresaron su legajo</span>
+                                                        </p>
+                                                    </td>
+                                                    <td width="50%">
+                                                        <p>
+                                                             <span class="pad-lft text-semibold">
+                                                                 <span class="text-lg">{{$total_legajos}}</span>
+                                                                 <span class="labellabel-success mar-lft">
+                                                                     <i class="pci-caret-up text-success"></i>
+                                                                     <smal>{{round(100*$total_legajos/($total_docentes>0?$total_docentes:1))}}
+                                                                         %</smal>
+                                                                 </span>
+                                                             </span>
+                                                        </p>
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <td>
+                                                        <p>
+                                                            <span>Formulas Ingresadas</span>
+                                                        </p>
+                                                    </td>
+                                                    <td>
+                                                        <p>
+                                                            <span class="pad-lft text-semibold">
+                                                                <span class="text-lg">{{$total_formulas_ingresadas}}</span>
+                                                                <span class="labellabel-danger mar-lft">
+                                                                    <i class="pci-caret-down text-danger"></i>
+                                                                    <smal>{{round(100*$total_formulas_ingresadas/($total_secciones>0?$total_secciones:1))}}
+                                                                        %</smal>
+                                                                </span>
+                                                            </span>
+                                                        </p>
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <td>
+                                                        <p>
+                                                            <span>Formulas Ingresadas</span>
+                                                        </p>
+                                                    </td>
+                                                    <td>
+                                                        <p>
+                                                            <span class="pad-lft text-semibold">
+                                                                <span class="text-lg">{{$total_formulas_ingresadas}}</span>
+                                                                <span class="labellabel-danger mar-lft">
+                                                                    <i class="pci-caret-down text-danger"></i>
+                                                                    <smal>{{round(100*$total_formulas_ingresadas/($total_secciones>0?$total_secciones:1))}}
+                                                                        %</smal>
+                                                                </span>
+                                                            </span>
+                                                        </p>
+                                                    </td>
+                                                </tr>
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
             </div>
         </div>
 

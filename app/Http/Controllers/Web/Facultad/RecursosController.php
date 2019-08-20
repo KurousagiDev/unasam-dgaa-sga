@@ -90,7 +90,6 @@ class RecursosController extends Controller
                 ->distinct('CursoProgramado.TrabajadorTeoria')->count('CursoProgramado.TrabajadorTeoria')
             ]);
         }
-        dd($legajos);
         $formulas=$this->convierteConsultaAObjeto($formulas);
         $total_secciones=$formulas->count();
         $total_formulas_ingresadas=$formulas->count()-$formulas->where('c_formulas','0')->count();
@@ -102,8 +101,11 @@ class RecursosController extends Controller
             $formula->notasnoi=$formula->where('c_notas','0')->count();
             return $formula;
         });
+        $legajos=$this->convierteConsultaAObjeto($legajos);
+        $total_legajos=$legajos->sum('c_legajo');
+        $total_docentes=$legajos->sum('c_docentes');
 
-        return view('app.facultad.recursos.index', compact('facultad','legajos','total_formulas_ingresadas','total_secciones','departamentos', 'facultades', 'semestres','formulas'));
+        return view('app.facultad.recursos.index', compact('facultad','legajos','total_legajos','total_docentes','total_formulas_ingresadas','total_secciones','departamentos', 'facultades', 'semestres','formulas'));
 
     }
 }
