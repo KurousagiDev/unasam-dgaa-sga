@@ -1,6 +1,6 @@
 @extends('layout.principal')
 {{--Titulo--}}
-@section('pagetitle','plan semanal')
+@section('pagetitle','Recursos')
 @section('content')
     <div class="row" id="app" data-target="#app">
         <div class="col-md-12">
@@ -65,7 +65,7 @@
                         <div class="col-md-4">
                             <p class="text-uppercase text-bold text-main ">Resumen general:</p>
                             <div class="panel panel-primary panel-colorful">
-                                <p class="text-semibold text-uppercase text-default text-center">Docentes</p>
+                                <p class="text-semibold text-uppercase text-default text-center">Resumen legajo</p>
                                 <div class="row">
                                     <div class="col-md-4">
                                         <div class="media">
@@ -101,15 +101,55 @@
                                                 <tr>
                                                     <td>
                                                         <p>
-                                                            <span>Formulas Ingresadas</span>
+                                                            <span>Docentes que no ingresaron su legajo</span>
                                                         </p>
                                                     </td>
                                                     <td>
                                                         <p>
                                                             <span class="pad-lft text-semibold">
-                                                                <span class="text-lg">{{$total_formulas_ingresadas}}</span>
+                                                                <span class="text-lg">{{$total_docentes-$total_legajos}}</span>
                                                                 <span class="labellabel-danger mar-lft">
                                                                     <i class="pci-caret-down text-danger"></i>
+                                                                    <smal>{{round(100*($total_docentes-$total_legajos)/($total_docentes>0?$total_docentes:1))}}
+                                                                        %</smal>
+                                                                </span>
+                                                            </span>
+                                                        </p>
+                                                    </td>
+                                                </tr>
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="panel panel-default panel-colorful">
+                                <p class="text-semibold text-uppercase text-default text-center">Resumen formulas y notas</p>
+                                <div class="row">
+                                    <div class="col-md-4">
+                                        <div class="media">
+                                            <div class="media-right">
+                                                <span class="text-4x  text-danger text-bold text-center">{{$total_secciones}}</span>
+                                                <p class="mar-no text-center">Secciones aperturadas</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-8">
+                                        <div class="table-responsive">
+                                            <table>
+                                                <tbody>
+                                                <tr>
+                                                    <td width="35%">
+                                                        <p>
+                                                            <span>Materias con formulas ingresadas</span>
+                                                        </p>
+                                                    </td>
+                                                    <td width="65%">
+                                                        <p>
+                                                            <span class="pad-lft text-semibold">
+                                                                <span class="text-xl">{{$total_formulas_ingresadas}} de {{$total_secciones}}</span>
+                                                                <span class="labellabel-danger mar-lft">
+                                                                    <i class="pli-calculator text-danger"></i>
                                                                     <smal>{{round(100*$total_formulas_ingresadas/($total_secciones>0?$total_secciones:1))}}
                                                                         %</smal>
                                                                 </span>
@@ -120,16 +160,16 @@
                                                 <tr>
                                                     <td>
                                                         <p>
-                                                            <span>Formulas Ingresadas</span>
+                                                            <span>Materias con notas ingresadas</span>
                                                         </p>
                                                     </td>
                                                     <td>
                                                         <p>
                                                             <span class="pad-lft text-semibold">
-                                                                <span class="text-lg">{{$total_formulas_ingresadas}}</span>
+                                                                <span class="text-xl">{{$total_notas_ingresadas}} de {{$total_secciones}}</span>
                                                                 <span class="labellabel-danger mar-lft">
-                                                                    <i class="pci-caret-down text-danger"></i>
-                                                                    <smal>{{round(100*$total_formulas_ingresadas/($total_secciones>0?$total_secciones:1))}}
+                                                                    <i class="pli-file-clipboard-file-text text-warning"></i>
+                                                                    <smal>{{round(100*$total_notas_ingresadas/($total_secciones>0?$total_secciones:1))}}
                                                                         %</smal>
                                                                 </span>
                                                             </span>
@@ -144,7 +184,40 @@
                             </div>
 
                         </div>
+                        <div class="col-md-8">
+                            @foreach($formulas as $n=>$fo)
 
+                                <div class="panel panel-bordered-primary">
+                                    <div class="mar-all">
+                                        <p class="text-uppercase text-bold text-main text-center">{{$n+1}}) Resumen
+                                            departamento académico de {{$fo->dep_nombre}}</p>
+                                        <ul class="list-unstyled">
+                                            <li>
+                                                <div class="media pad-btm">
+                                                    <div class="media-left">
+                                                        <span class="text-5x tex-mint text-thin text-main text-bold">{{$fo->formulas_dep-$fo->formulasni_dep}}</span>
+                                                    </div>
+                                                    <div class="media-body">
+                                                        <p class="mar-no text-dark text-bold text-2x">Fórmulas
+                                                            registrados de {{$fo->formulas_dep}} posibles</p>
+                                                    </div>
+                                                    <div class="progress progress-lg">
+                                                        <div class="progress-bar progress-bar-{{round(100*($fo->formulas_dep-$fo->formulasni_dep) / ($fo->formulas_dep>0?$fo->formulas_dep:1),2)<=25?'danger':(round(100*($fo->formulas_dep-$fo->formulasni_dep) / ($fo->formulas_dep>0?$fo->formulas_dep:1),2)<=50?'warning':'info')}}"
+                                                             style="width: {{round(100*($fo->formulas_dep-$fo->formulasni_dep) / ($fo->formulas_dep>0?$fo->formulas_dep:1),2)}}%;">
+                                                            <span class="sr-only">{{round(100*($fo->formulas_dep-$fo->formulasni_dep) / ($fo->formulas_dep>0?$fo->formulas_dep:1),2)}}
+                                                                %</span>
+                                                        </div>
+                                                        <p class="text-center text-bold text-dark mar-no">{{round(100*($fo->formulas_dep-$fo->formulasni_dep) / ($fo->formulas_dep>0?$fo->formulas_dep:1),2)}}
+                                                            %</p>
+                                                    </div>
+                                                </div>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                @endforeach
+
+                        </div>
                     </div>
 
                 </div>

@@ -93,6 +93,7 @@ class RecursosController extends Controller
         $formulas=$this->convierteConsultaAObjeto($formulas);
         $total_secciones=$formulas->count();
         $total_formulas_ingresadas=$formulas->count()-$formulas->where('c_formulas','0')->count();
+        $total_notas_ingresadas=$formulas->count()-$formulas->where('c_notas','0')->count();
         $formulas=$formulas->groupBy('departamento_id');
         $formulas=collect($formulas);
         $formulas->map(function ($formula){
@@ -101,11 +102,12 @@ class RecursosController extends Controller
             $formula->notasnoi=$formula->where('c_notas','0')->count();
             return $formula;
         });
+        dd($formulas);
         $legajos=$this->convierteConsultaAObjeto($legajos);
         $total_legajos=$legajos->sum('c_legajo');
         $total_docentes=$legajos->sum('c_docentes');
 
-        return view('app.facultad.recursos.index', compact('facultad','legajos','total_legajos','total_docentes','total_formulas_ingresadas','total_secciones','departamentos', 'facultades', 'semestres','formulas'));
+        return view('app.facultad.recursos.index', compact('facultad','total_notas_ingresadas','legajos','total_legajos','total_docentes','total_formulas_ingresadas','total_secciones','departamentos', 'facultades', 'semestres','formulas'));
 
     }
 }
