@@ -57,7 +57,7 @@
                 </div>
                 <div class="panel panel-bordered-primary">
                     <div class="panel-title">
-                        <p class="text-bold">Resumen Estadístico (Matrículas) -
+                        <p class="text-bold">Resumen Estadístico (Ingreso de recursos al SGA) -
                             Facultad
                             de {{$facultad->nombre}}</p>
                     </div>
@@ -124,7 +124,8 @@
                                 </div>
                             </div>
                             <div class="panel panel-default panel-colorful">
-                                <p class="text-semibold text-uppercase text-default text-center">Resumen formulas y notas</p>
+                                <p class="text-semibold text-uppercase text-default text-center">Resumen formulas y
+                                    notas</p>
                                 <div class="row">
                                     <div class="col-md-4">
                                         <div class="media">
@@ -147,7 +148,8 @@
                                                     <td width="65%">
                                                         <p>
                                                             <span class="pad-lft text-semibold">
-                                                                <span class="text-xl">{{$total_formulas_ingresadas}} de {{$total_secciones}}</span>
+                                                                <span class="text-xl">{{$total_formulas_ingresadas}}
+                                                                    de {{$total_secciones}}</span>
                                                                 <span class="labellabel-danger mar-lft">
                                                                     <i class="pli-calculator text-danger"></i>
                                                                     <smal>{{round(100*$total_formulas_ingresadas/($total_secciones>0?$total_secciones:1))}}
@@ -166,7 +168,8 @@
                                                     <td>
                                                         <p>
                                                             <span class="pad-lft text-semibold">
-                                                                <span class="text-xl">{{$total_notas_ingresadas}} de {{$total_secciones}}</span>
+                                                                <span class="text-xl">{{$total_notas_ingresadas}}
+                                                                    de {{$total_secciones}}</span>
                                                                 <span class="labellabel-danger mar-lft">
                                                                     <i class="pli-file-clipboard-file-text text-warning"></i>
                                                                     <smal>{{round(100*$total_notas_ingresadas/($total_secciones>0?$total_secciones:1))}}
@@ -182,24 +185,56 @@
                                     </div>
                                 </div>
                             </div>
-
+                            <p class="text-uppercase text-bold text-main ">Legajos ingresados:</p>
+                            @foreach($legajos as $nl=>$le)
+                                <div class="panel panel-bordered-info">
+                                <div class="mar-all">
+                                    <p class="text-uppercase text-bold text-main text-center">{{$nl+1}}) Resumen
+                                        departamento académico de {{$le->departamento}}</p>
+                                    <ul class="list-unstyled">
+                                        <li>
+                                            <div class="media pad-btm">
+                                                <div class="media-left">
+                                                    <span class="text-5x tex-mint text-thin text-main text-bold">{{$le->c_legajo}}</span>
+                                                </div>
+                                                <div class="media-body">
+                                                    <p class="mar-no text-dark text-bold ">legajos ingresados de  {{$le->c_docentes}} posibles</p>
+                                                </div>
+                                                <div class="progress progress-lg">
+                                                    <div class="progress-bar progress-bar-{{round(100*($le->c_legajo) / ($le->c_docentes>0?$le->c_docentes:1),2)<=25?'danger':(round(100*($le->c_legajo) / ($le->c_docentes>0?$le->c_docentes:1),2)<=50?'warning':'info')}}"
+                                                         style="width: {{round(100*($le->c_legajo) / ($le->c_docentes>0?$le->c_docentes:1),2)}}%;">
+                                                            <span class="sr-only">{{round(100*($le->c_legajo) / ($le->c_docentes>0?$le->c_docentes:1),2)}}
+                                                                %</span>
+                                                    </div>
+                                                    <p class="text-center text-bold text-dark mar-no">{{round(100*($le->c_legajo) / ($le->c_docentes>0?$le->c_docentes:1),2)}}
+                                                        %</p>
+                                                </div>
+                                            </div>
+                                        </li>
+                                    </ul>
+                                </div>
+                                </div>
+                            @endforeach
                         </div>
                         <div class="col-md-8">
+                            @php($nf=0)
                             @foreach($formulas as $n=>$fo)
-
+                                @php($nf=$nf+1)
                                 <div class="panel panel-bordered-primary">
                                     <div class="mar-all">
-                                        <p class="text-uppercase text-bold text-main text-center">{{$n+1}}) Resumen
-                                            departamento académico de {{$fo->dep_nombre}}</p>
+                                        <p class="text-uppercase text-bold text-main text-center">{{$nf}})
+                                            Resumen
+                                            departamento académico de {{$departamentos->find($n)->nombre}}</p>
                                         <ul class="list-unstyled">
                                             <li>
                                                 <div class="media pad-btm">
                                                     <div class="media-left">
-                                                        <span class="text-5x tex-mint text-thin text-main text-bold">{{$fo->formulas_dep-$fo->formulasni_dep}}</span>
+                                                        <span class="text-3x tex-mint text-thin text-main text-bold">{{$fo->formulas_dep-$fo->formulasni_dep}}</span>
                                                     </div>
                                                     <div class="media-body">
-                                                        <p class="mar-no text-dark text-bold text-2x">Fórmulas
-                                                            registrados de {{$fo->formulas_dep}} posibles</p>
+                                                        <p class="mar-no text-dark text-bold ">Fórmulas
+                                                            registrados de {{$fo->formulas_dep}}
+                                                            posibles</p>
                                                     </div>
                                                     <div class="progress progress-lg">
                                                         <div class="progress-bar progress-bar-{{round(100*($fo->formulas_dep-$fo->formulasni_dep) / ($fo->formulas_dep>0?$fo->formulas_dep:1),2)<=25?'danger':(round(100*($fo->formulas_dep-$fo->formulasni_dep) / ($fo->formulas_dep>0?$fo->formulas_dep:1),2)<=50?'warning':'info')}}"
@@ -211,11 +246,30 @@
                                                             %</p>
                                                     </div>
                                                 </div>
+                                                <div class="media pad-btm">
+                                                    <div class="media-left">
+                                                        <span class="text-5x tex-mint text-thin text-main text-bold">{{$fo->formulas_dep-$fo->notasnoi}}</span>
+                                                    </div>
+                                                    <div class="media-body">
+                                                        <p class="mar-no text-dark text-bold ">materias
+                                                            tienen notas registradas,
+                                                            de {{$fo->formulas_dep}} posibles</p>
+                                                    </div>
+                                                    <div class="progress progress-lg">
+                                                        <div class="progress-bar progress-bar-{{round(100*($fo->formulas_dep-$fo->notasnoi) / ($fo->formulas_dep>0?$fo->formulas_dep:1),2)<=25?'danger':(round(100*($fo->formulas_dep-$fo->formulasni_dep) / ($fo->formulas_dep>0?$fo->formulas_dep:1),2)<=50?'warning':'info')}}"
+                                                             style="width: {{round(100*($fo->formulas_dep-$fo->notasnoi) / ($fo->formulas_dep>0?$fo->formulas_dep:1),2)}}%;">
+                                                            <span class="sr-only">{{round(100*($fo->formulas_dep-$fo->notasnoi) / ($fo->formulas_dep>0?$fo->formulas_dep:1),2)}}
+                                                                %</span>
+                                                        </div>
+                                                        <p class="text-center text-bold text-dark mar-no">{{round(100*($fo->formulas_dep-$fo->notasnoi) / ($fo->formulas_dep>0?$fo->formulas_dep:1),2)}}
+                                                            %</p>
+                                                    </div>
+                                                </div>
                                             </li>
                                         </ul>
                                     </div>
                                 </div>
-                                @endforeach
+                            @endforeach
 
                         </div>
                     </div>
