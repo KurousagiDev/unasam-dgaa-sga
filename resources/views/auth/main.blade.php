@@ -18,7 +18,7 @@
         <div class="cls-brand">
             <a class="box-inline" href="{{url("/")}}">
                 <img alt="Nifty Admin" src='{{asset("images/logo.png")}}' class="brand-icon">
-                <span class="brand-title" style="color: rgba(212, 212, 212, 0.8)">UNASAM <span class="text-thin">SIGA</span></span>
+                <span class="brand-title" style="color: rgba(212, 212, 212, 0.8)">UNASAM <span class="text-thin">SGA</span></span>
             </a>
         </div>
     </div>
