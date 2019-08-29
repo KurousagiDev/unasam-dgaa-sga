@@ -39,7 +39,7 @@ user()), 'icon' => 'ti-bar-chart', 'text' => 'Todos los reportes', 'is_title' =>
 
     <ul class="collapse">
             <li>
-            <a href="{{route('alumno.matricula.index', [user()->id])}}">Ficha
+            <a href="{{route('alumno.matricula.index', [user()->getId()])}}">Ficha
                 de Matricula</a></li>
         <li><a href="{{route('alumno.nota.index', user())}}">Avance de Notas</a></li>
         <li>
@@ -82,9 +82,9 @@ user()), 'icon' => 'ti-bar-chart', 'text' => 'Todos los reportes', 'is_title' =>
         <i class="fa fa-newspaper-o"></i>
         <span class="menu-title">Matrícula 2019-1</span>
     </a>
-</li>
---}}
+</li>--}}
 {{--Prematricula--}}
+
 <li>
     <a href="{{route('alumno.prematricula.create', user())}}">
         <i class="fa fa-newspaper-o"></i>
@@ -94,14 +94,14 @@ user()), 'icon' => 'ti-bar-chart', 'text' => 'Todos los reportes', 'is_title' =>
 
 {{--Sílabos--}}
 
-{{--Horarios--}}
+{{--Horarios
 <li>
-    <a href="{{route('alumno.matricula.index', [user()->id])}}">
+    <a href="{{route('alumno.matricula.index', [user()->getId()])}}">
         <i class="fa fa-calendar"></i>
         <span class="menu-title">Horarios</span>
     </a>
 </li>
-
+--}}
 {{--Encuesta--}}
 <li>
     <a href="{{route('alumno.encuesta.index',[user()])}}">
