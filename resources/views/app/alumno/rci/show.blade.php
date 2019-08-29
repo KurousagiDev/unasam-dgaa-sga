@@ -70,7 +70,19 @@
                                     class="pad-hor text-center">{{$curso->promedio?'A':($curso->llevable?'[P]':'')}}</td>
                                 <td width="3%" class="pad-hor text-right">{{$curso->numero_creditos}}</td>
                                 <td width="5%" class="pad-hor text-center">{{$curso->semestre}}</td>
-                                <td width="3%" class="pad-hor text-right">{{$curso->aprobado?$curso->veces + 1:''}}</td>
+                            <!--td width="3%" class="pad-hor text-right">{{$curso->aprobado?$curso->veces + 1:''}}</td-->
+                                <td width="3%" class="pad-hor text-right text-black">
+                                    @if(!$curso->aprobado)
+                                        @if($curso->veces == 2)
+                                            <i class="fa fa-exclamation-circle text-warning"></i>
+                                        @elseif($curso->veces == 3)
+                                            <i class="fa fa-warning text-danger"></i>
+                                        @elseif($curso->veces >= 4)
+                                            <i class="fa fa-close text-danger"></i>
+                                        @endif
+                                    @endif
+                                        {{$curso->aprobado?$curso->veces + 1:$curso->veces}}
+                                </td>
                                 <td width="3%" class="pad-hor text-right">{{$curso->promedio}}</td>
                                 <td width="3%" class="pad-hor text-center">{{$curso->tipo_aprobacion}}</td>
                             </tr>
