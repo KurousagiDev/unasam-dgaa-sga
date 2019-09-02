@@ -28,7 +28,16 @@
                 <div class="fluid">
                     {{--Estado
                     @include('app.alumno._show.estado', ['alumno' => $alumno])
-                    --}}
+
+                    <div class="panel">
+                        <div class="panel-body">
+                            <h2>La prematrícula del semestre 2018-2 se encuentra habilitada</h2>
+                            <a href="{{route('alumno.prematricula.create', $alumno)}}" class="btn btn-sm btn-primary pull-right" type="submit"><i
+                                        class="psi-right-4 icon-fw"></i> Ir a prematrícula
+                            </a>
+                        </div>
+                    </div>
+                     --}}
                     {{--Cursos matrículados--}}
                     @include('app.alumno._show.cursos', ['alumno' => $alumno])
                     @include('app.alumno._show.dnis', ['alumno' => $alumno])

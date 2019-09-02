@@ -25,7 +25,7 @@
                                 @if(user()->administrador())
                                     <div class="btn-file-toolbar">
                                         <a class="btn btn-icon add-tooltip"
-                                           href="{{route('alumno.prematricula.index', [$alumno->getId()])}}"
+                                           href="{{route('alumno.matricula.index', [$alumno->getId()])}}"
                                            data-original-title="Índice" data-toggle="tooltip">
                                             <i class="icon-2x pli-home"></i>
                                         </a>
@@ -50,14 +50,14 @@
                                            data-toggle="tooltip"><i class="icon-2x pli-full-view"></i> No revisar
                                             capacidad</a>
                                     @endif
-                                    @if(user()->administrador())
-                                        <a class="btn btn-icon add-tooltip"
-                                           @click="mostrar_especiales = !mostrar_especiales"
-                                           :class="{'btn-info': mostrar_especiales}"
-                                           href="#" data-original-title="Ver todos los cursos"
-                                           data-toggle="tooltip "><i class="icon-2x pli-numbering-list"></i> Ver
-                                            todo</a>
-                                    @endif
+
+                                    <a class="btn btn-icon add-tooltip"
+                                       @click="mostrar_especiales = !mostrar_especiales"
+                                       :class="{'btn-info': mostrar_especiales}"
+                                       href="#" data-original-title="Ver todos los cursos"
+                                       data-toggle="tooltip "><i class="icon-2x pli-numbering-list"></i> Ver
+                                        todo</a>
+
 
                                 </div>
                                 @if(user()->administrador())
@@ -67,7 +67,7 @@
                                            data-original-title="Modificar estado del alumno"
                                            data-toggle="tooltip"><i class="icon-2x pli-profile"></i></a>
                                         <a class="btn btn-icon add-tooltip"
-                                           href="{{route('alumno.prematricula.edit', [$alumno->getId(), $semestre])}}"
+                                           href="{{route('alumno.matricula.edit', [$alumno->getId(), $semestre])}}"
                                            data-original-title="Editar cursos"
                                            data-toggle="tooltip"><i class="icon-2x pli-file-edit"></i></a>
                                     </div>
@@ -81,11 +81,11 @@
                             <h4>Estimado estudiante
                             </h4>
                             <p>Se le recomienda priorizar la matrícula en materias
-                                correspondientes a ciclos <b>impares</b> <br>
-                                Para el caso de los ciclos pares (materias críticas), la programación de la materia y su
+                                correspondientes a ciclos <b>pares</b> <br>
+                                Para el caso de los ciclos impares (materias críticas), la programación de la materia y su
                                 matrícula será atendida de acuerdo a la oferta académica disponible(docentes, ambientes
                                 y horarios) y que no afecta la programación y ejecución de actividades del semetre
-                                2019-I.</p>
+                                2019-2.</p>
                         </div>
                     </div>
                     <div class="row mar-top">
@@ -123,7 +123,7 @@
                                 cambios.
                             </div>
                             <hr>
-                            <div class="row">
+                            <!--div class="row">
                                 <div class="alert alert-danger">
                                     <h4>Aviso: Cualquier matrícula con <b>CRUCE DE HORARIOS u OTRA INCONSISTENCIA</b>
                                         será
@@ -132,7 +132,7 @@
                                     <p>Verifique la consistencia de su matrícula para no tener problemas
                                         posteriores.</p>
                                 </div>
-                            </div>
+                            </div-->
                         </div>
                     </div>
                 </div>
