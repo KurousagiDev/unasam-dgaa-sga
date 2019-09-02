@@ -62,7 +62,7 @@ class RequerimientoMateriaController extends Controller
     {
         if (!user()->administrador()) {
             $mensaje = 'El periodo de solicitudes ha terminado';
-            return compact('mensaje');
+           // return compact('mensaje');
         }
 
         $curso = Curso::where('id', $request->get('id'))->firstOrFail();
@@ -138,7 +138,7 @@ class RequerimientoMateriaController extends Controller
     {
         if (!user()->administrador()) {
             $mensaje = 'El periodo de solicitudes ha terminado';
-            return compact('mensaje');
+         //   return compact('mensaje');
         }
 
         $requerimiento = RequerimientoMateria::findOrFail($requerimiento);

@@ -28,7 +28,7 @@
                 <div class="fluid">
                     {{--Estado
                     @include('app.alumno._show.estado', ['alumno' => $alumno])
-                    --}}
+
                     <div class="panel">
                         <div class="panel-body">
                             <h2>La prematrícula del semestre 2018-2 se encuentra habilitada</h2>
@@ -37,6 +37,7 @@
                             </a>
                         </div>
                     </div>
+                     --}}
                     {{--Cursos matrículados--}}
                     @include('app.alumno._show.cursos', ['alumno' => $alumno])
                     @include('app.alumno._show.dnis', ['alumno' => $alumno])

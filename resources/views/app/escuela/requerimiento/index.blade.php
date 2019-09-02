@@ -178,7 +178,7 @@
                 escuela_id: '{{$escuela->escuela_id}}',
                 semestre_id: '{{$semestre}}',
                 dictable: true,
-                porcentaje_minimo_dictable: 72
+                porcentaje_minimo_dictable: -1
             },
             created: function () {
                 $("#panel_cursos").niftyOverlay();
