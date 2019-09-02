@@ -84,6 +84,8 @@
         @include('layout.sidebar._sidebar_item', ['id' => 'escuela_index', 'url' => route('escuela.index'), 'text' => 'Índice', 'is_title' => false])
         {{--Plan Curricular--}}
         @include('layout.sidebar._sidebar_item', ['id' => 'plan_index', 'url' => route('escuela.plancurricular.index', user()->escuelas->first()), 'text' => 'Plan curricular', 'is_title' => false])
+        @include('layout.sidebar._sidebar_item', ['id' => 'escuela_alumno_index', 'url' => route('escuela.reporte.consolidado.index', [user()->escuelas->first(),'semestre'=>'2019-1']),'icon' => 'ti-id-badge', 'text' => 'Reporte consolidado', 'is_title' => true])
+
         {{--planes de estudios actualizados--}}
         @include('layout.sidebar._sidebar_item', ['id' => 'plan_calidad', 'url' => route('plan_calidad'), 'text' => 'Ver planes', 'is_title' => false])
 
