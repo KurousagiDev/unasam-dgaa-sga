@@ -24,7 +24,7 @@ class TrabajadorNotaController extends Controller
      *
      * @return \Illuminate\Http\Response
      */
-    public function index(Trabajador $trabajador)
+    public function index(Trabajador $trabajador, $var = 0)
     {
 
         if (guard() == 'docente') {
@@ -36,7 +36,7 @@ class TrabajadorNotaController extends Controller
             abort(403);
         }
 
-        if (request()->ajax()) {
+        if (request()->ajax() || $var == 1) {
             $cursos = $trabajador->cursoprogramado(request()->get('semestre'))->get();
             $cursos->map(function ($curso, $key) {
                 return [
