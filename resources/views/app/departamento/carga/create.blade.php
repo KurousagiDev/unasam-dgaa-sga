@@ -80,24 +80,24 @@
                     </div>
                     <div class="row">
                         <div class="col-md-12">
-                            <h4>Cursos de ciclos impares</h4>
+                            <h4>Cursos normales</h4>
                         </div>
                     </div>
                     <div class="row">
-                        @include('app.departamento.carga.create.tabla', ['cursos' => 'cursos_impares'])
+                        @include('app.departamento.carga.create.tabla', ['cursos' => 'cursos_pares'])
                     </div>
                     <div class="row">
                         <div class="col-md-12">
-                            <h4>Cursos críticos</h4>
+                            <h4>Cursos de ciencias básicas</h4>
                         </div>
                     </div>
-                    <div class="row" v-show="suficientes_cursos_impares_programados">
-                        @include('app.departamento.carga.create.tabla', ['cursos' => 'cursos_pares'])
+                    <div class="row" v-show="true">
+                        @include('app.departamento.carga.create.tabla', ['cursos' => 'cursos_impares'])
                     </div>
                     <div class="row" v-else>
                         <div class="col-md-12">
                             <div class="alert alert-info">
-                                Debe asignar primero la carga de los ciclos <b>impares</b> para poder asignar la carga de los cursos críticos.
+                                Debe asignar primero la carga de los ciclos <b>pares</b> para poder asignar la carga de los cursos críticos.
                             </div>
                         </div>
                     </div>
@@ -170,7 +170,7 @@
                     disponibles: [],
                     total_padre: {}
                 },
-                porcentaje_dictable: 15
+                porcentaje_dictable: -1
             },
             ready: function () {
 
@@ -450,12 +450,12 @@
                 },
                 cursos_pares: function () {
                     return _.filter(this.cursos, function (curso) {
-                        return parseInt(curso.Valor) % 2 === 0 && curso.Valor <= 8;
+                        return parseInt(curso.Valor) % 2 === 0 || curso.Valor > 8;
                     });
                 },
                 cursos_impares: function () {
                     return _.filter(this.cursos, function (curso) {
-                        return parseInt(curso.Valor) % 2 !== 0 || curso.Valor >= 8;
+                        return parseInt(curso.Valor) % 2 !== 0 && curso.Valor <= 8;
                     });
                 },
                 cursos_impares_programados: function () {
@@ -472,7 +472,7 @@
                     });
                 },
                 suficientes_cursos_pares_programados: function () {
-                    return 100 * this.cursos_pares_programados.length / this.cursos_pares.length > this.porcentaje_dictable;
+                    return (100 * this.cursos_pares_programados.length / this.cursos_pares.length) > this.porcentaje_dictable;
                 }
             },
             watch: {
