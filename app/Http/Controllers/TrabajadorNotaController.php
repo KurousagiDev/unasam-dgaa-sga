@@ -24,7 +24,7 @@ class TrabajadorNotaController extends Controller
      *
      * @return \Illuminate\Http\Response
      */
-    public function index(Trabajador $trabajador, $var = 0)
+    public function index(Trabajador $trabajador)
     {
 
         if (guard() == 'docente') {
@@ -36,14 +36,14 @@ class TrabajadorNotaController extends Controller
             abort(403);
         }
 
-        if (request()->ajax() || $var == 1) {
+        if (request()->ajax()) {
             $cursos = $trabajador->cursoprogramado(request()->get('semestre'))->get();
             $cursos->map(function ($curso, $key) {
                 return [
                     $curso->escuela_id = $curso->Escuela,
                     $curso->nombre_docente = utf8_encode($curso->Nombredocente),
                     $curso->nombre_escuela = $curso->escuela->nombre,
-                    $curso->datoscurso()->select('Nombre','Mascara')->get(),
+                    $curso->datoscurso = $curso->datoscurso()->select('Nombre','Mascara')->first(),
                     $curso->nombre_curso = $curso->datoscurso->Nombre,
                     $curso->datoscurso->Nombre = utf8_encode($curso->datoscurso->Nombre),
                     $curso->datoscurso->Mascara = utf8_encode($curso->datoscurso->Mascara),
@@ -68,7 +68,7 @@ class TrabajadorNotaController extends Controller
                 $curso->escuela_id = $curso->Escuela,
                 $curso->nombre_docente = utf8_encode($curso->Nombredocente),
                 $curso->nombre_escuela = $curso->escuela->nombre,
-                $curso->datoscurso()->select('Nombre','Mascara')->get(),
+                $curso->datoscurso = $curso->datoscurso()->select('Nombre','Mascara')->first(),
                 $curso->nombre_curso = $curso->datoscurso->Nombre,
                 $curso->datoscurso->Nombre = utf8_encode($curso->datoscurso->Nombre),
                 $curso->datoscurso->Mascara = utf8_encode($curso->datoscurso->Mascara),
