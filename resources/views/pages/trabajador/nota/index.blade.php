@@ -21,7 +21,9 @@
                                     v-on:change="showCursos(semestre)">
                                 <option value="{{config('settings.semestre')}}" selected>{{config('settings.semestre')}}</option>
                                 @foreach($semestres as $key => $semestre)
-                                    <option value="{{$semestre}}">{{$semestre}}</option>
+                                    @if(config('settings.semestre') != $semestre)
+                                     <option value="{{$semestre}}">{{$semestre}}</option>
+                                    @endif
                                 @endforeach
                             </select>
                         </div>
