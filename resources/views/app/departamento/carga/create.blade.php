@@ -80,21 +80,21 @@
                     </div>
                     <div class="row">
                         <div class="col-md-12">
-                            <h4>Cursos normales</h4>
+                            <h4>Cursos de ciclos pares</h4>
                         </div>
                     </div>
                     <div class="row">
                         @include('app.departamento.carga.create.tabla', ['cursos' => 'cursos_pares'])
                     </div>
-                    <div class="row">
+                    <div class="row" v-if="cursos_impares.length > 0">
                         <div class="col-md-12">
-                            <h4>Cursos de ciencias básicas</h4>
+                            <h4>Cursos de ciclos impares</h4>
                         </div>
                     </div>
-                    <div class="row" v-show="true">
+                    <div class="row" v-show="cursos_impares.length > 0">
                         @include('app.departamento.carga.create.tabla', ['cursos' => 'cursos_impares'])
                     </div>
-                    <div class="row" v-else>
+                    <div class="row" v-show="false">
                         <div class="col-md-12">
                             <div class="alert alert-info">
                                 Debe asignar primero la carga de los ciclos <b>pares</b> para poder asignar la carga de los cursos críticos.
