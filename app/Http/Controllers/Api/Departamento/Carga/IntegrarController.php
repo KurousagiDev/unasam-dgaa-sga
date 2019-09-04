@@ -96,6 +96,7 @@ class IntegrarController extends Controller
         array_map(function ($curso) {
             $curso->nombre = utf8_encode($curso->nombre);
             $curso->nombredocente = utf8_encode($curso->nombredocente);
+            $curso->mascara = utf8_encode($curso->mascara);
         }, $para_integrar);
         return compact('para_integrar');
     }
