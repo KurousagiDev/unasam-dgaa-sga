@@ -108,11 +108,48 @@
                             </div>
                             @endif
                             <div class="row">
-                                <div class="col-md-12">
-                                    <h5 class="text-thin">Observaciones: </h5>
-                                    <textarea v-model="escuela.observacion" cols="65" rows="10"></textarea>
+                                <div class="col-md-6">
                                     <div class="row">
-                                        <div class="col-md-10">
+                                        <div class="col-md-12">
+                                            <h5 class="text-thin">Como pdf: </h5>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-md-12">
+                                            <form action="{{route('guardar_observaciones_pdf')}}"
+                                                  id="observacion_dropzone" method="POST" enctype="multipart/form-data"
+                                                  class="dropzone dz-clickable">
+                                                {{csrf_field()}}
+                                                <input type="hidden" :value="escuela.plan_id" name="plan_id">
+                                                <div class="dz-default dz-message">
+                                                    <div class="dz-icon">
+                                                        <i class="ti-cloud-up icon-5x"></i>
+                                                    </div>
+                                                    <div>
+                                                        <span class="dz-text">Arrastra los archivos para subir</span>
+
+                                                        <p class="text-sm text-muted">o haz click para seleccionarlos
+                                                            manualmente</p>
+                                                    </div>
+                                                </div>
+                                            </form>
+
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="row">
+                                        <div class="col-md-12">
+                                            <h5 class="text-thin">Como texto: </h5>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-md-12">
+                                            <textarea v-model="escuela.observacion" rows="10" style="width: 100%"></textarea>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-md-12">
                                             <a href="#"
                                                class="btn btn-info btn-block" @click="guardarObservacion">Enviar
                                                 observaciones</a>
@@ -168,6 +205,17 @@
                             $("#app").niftyOverlay('hide');
                             this.cargando = false;
                             this.notify('success', 'Se cargaron los datos correctamente', '');
+                            Vue.nextTick(function () {
+                                var myDropzone = new Dropzone("#observacion_dropzone");
+                                myDropzone.on("success", function (file) {
+                                    swal('Agregado', 'Observación registrada', 'success');
+                                    location.reload()
+                                });
+                                myDropzone.on("error", function (file) {
+                                    myDropzone.removeAllFiles();
+                                    swal('Error', 'No se pudo subir, asegurese que sea un archivo pdf y el peso sea menor a 1.5Mb', 'error');
+                                });
+                            })
                         }).catch(function (response) {
                         this.notify('danger', 'No se cargó el plan', '');
                         $("#app").niftyOverlay('hide');

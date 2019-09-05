@@ -457,6 +457,7 @@ class Alumno extends Authenticatable
         return $query->join('Escuela', 'Escuela.Escuela', '=', 'alumnos.Escuela');
     }
 
+
     public function esConsultas()
     {
         return false;

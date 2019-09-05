@@ -20,4 +20,8 @@ class ObservacionCalidad extends Model
         'plan_id','observacion','nombre','fecha_observacion','user_id'
     ];
 
+    protected $casts = [
+        'pdf' => 'boolean'
+    ];
+
 }

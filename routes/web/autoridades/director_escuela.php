@@ -56,7 +56,11 @@ Route::group(['middleware' => ['web', 'director_escuela']], function () {
 Route::group(['middleware' => ['web', 'auth:admin,alumno']], function () {
     Route::get('escuela/{escuela}/horario/todos', 'Web\Escuela\HorarioController@showAll');
 
+    Route::get('escuela/{escuela}/horario/inconsistencias', 'Web\Escuela\Horario\InconsistenciasController@index')->name('escuela.horario.inconsistencias');
+    Route::get('escuela/{escuela}/horario/inconsistencias/consistencia_horas', 'Web\Escuela\Horario\InconsistenciasController@consistenciaHoras')->name('escuela.horario.inconsistencias.consistencia_horas');
+
     Route::resource('escuela.horario', 'Web\Escuela\Horario2Controller');
+
     Route::get('escuela/{escuela}/horario/{semestre}/generar', 'Web\Escuela\HorarioController@generarHorario');
     Route::post('escuela/{escuela}/horario/{semestre}/generar', 'Web\Escuela\HorarioController@guardarHorarioGenerado');
     Route::resource('escuela.validacion_horario', 'Web\Escuela\ValidacionHorarioController');
@@ -109,6 +113,7 @@ Route::group(['middleware' => ['web', 'auth:admin,alumno']], function () {
      * plan de estudios-Oficina de calidad
      */
     Route::get('plan_actualizado', 'Web\Escuela\PlanEstudiosController@ver_plan_calidad')->name('plan_calidad');
+    Route::post('plan_actualizado', 'Web\Escuela\PlanEstudiosController@guardar_observacion_pdf')->name('guardar_observaciones_pdf');
     Route::get('ver_escuelas', 'Web\Escuela\PlanEstudiosController@mostrar_escuelas')->name('mostrar_escuelas');
     Route::patch('guardar_observacion/{plan_id}', 'Web\Escuela\PlanEstudiosController@guardar_observacion')->name('guardar_observacion');
     Route::patch('validar_plan/{plan_id}/{validacion}', 'Web\Escuela\PlanEstudiosController@validar_plan')->name('validar_plan');

@@ -1438,6 +1438,27 @@ class PlanEstudiosController extends Controller
             ]);
         }
     }
+    public function guardar_observacion_pdf(Request $request){
+
+        $this->validate($request, [
+            'file' => 'required|mimes:pdf',
+            'plan_id' => 'required'
+        ]);
+
+        $plan_id=$request->get('plan_id');
+        $random_number = random_int(0, 20000);
+        $slug = "observacion-plan-{$plan_id}-{$random_number}";
+        ObservacionCalidad::create([
+            'plan_id'=>$plan_id,
+            'observacion'=>$slug,
+            'fecha_observacion'=>Carbon::now(),
+            'user_id'=>user()->id
+        ]);
+        $request->file->move('res/observaciones_plan', $slug);
+
+
+
+    }
     public function validar_plan($plan_id, $validacion){
 
         $plan=PlanEstudio::findOrFail($plan_id);
@@ -1461,7 +1482,7 @@ class PlanEstudiosController extends Controller
     }
 
     public function cargar_observaciones($plan_id){
-        $observaciones=ObservacionCalidad::where('plan_id',$plan_id)->get();
+        $observaciones=ObservacionCalidad::where('plan_id',$plan_id)->where('pdf', false)->get();
         $observaciones->map(function ($obs){
             $obs->observacion=utf8_encode($obs->observacion);
             $obs->nombre=utf8_encode($obs->nombre);
