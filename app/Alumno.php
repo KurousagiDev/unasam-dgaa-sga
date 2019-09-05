@@ -443,7 +443,7 @@ class Alumno extends Authenticatable
      */
     public function scopeJoinRendimiento($query)
     {
-        return $query->join('Rendimiento', 'Rendimiento.Alumno', '=', 'alumnos.id');
+        return $query->join('Rendimiento', 'Rendimiento.Alumno', '=', 'alumnos.alumno');
     }
 
     /**

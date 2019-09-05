@@ -74,7 +74,7 @@
                         <table class="table table-bordered table-condensed">
                             <thead>
                             <tr>
-                                <th class="text-center" v-on:click="hora_12 = !hora_12">Hora</th>
+                                <th class="text-center" @click="hora_12 = !hora_12">Hora</th>
                                 <th class="text-center">Lunes</th>
                                 <th class="text-center">Martes</th>
                                 <th class="text-center">Miércoles</th>
@@ -84,13 +84,13 @@
                             </tr>
                             </thead>
                             <tbody v-show="selecciones.seccion.integrado != 'H'">
-                            <tr v-for="i in 6">
+                            <tr v-for="i in 7">
                                 @include('app.escuela.horario._edit.horario')
                             </tr>
                             <tr>
                                 <td class="text-bold text-center" colspan="7">Cambio de turno</td>
                             </tr>
-                            <tr v-for="i in 15" v-if="i>=6">
+                            <tr v-for="i in 15" v-if="i>=7">
                                 @include('app.escuela.horario._edit.horario')
                             </tr>
                             </tbody>
