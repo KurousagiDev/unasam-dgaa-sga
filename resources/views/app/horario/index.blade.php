@@ -98,6 +98,25 @@
                             </div>
                             <hr>
                         @endunless
+                        @if(user()->administrador())
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <h4>Inconsistencias de horarios</h4>
+
+                                    <p>Aquí puede ver las inconsistencias que se han presentado en la generación de sus horarios.</p>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-4 col-md-offset-1 text-center">
+                                    <a :href="'/escuela/{{$escuela->id}}/horario/inconsistencias'"
+                                       target="_blank"
+                                       class="btn btn-hover-primary btn-bordered-primary btn-block btn-rounded">
+                                        VER INCONSISTENCIAS
+                                    </a>
+                                </div>
+                            </div>
+                            <hr>
+                        @endif
 
                         <div class="row">
                             <div class="col-md-12">
