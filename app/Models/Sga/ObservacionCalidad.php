@@ -17,7 +17,7 @@ class ObservacionCalidad extends Model
     ];
 
     protected $fillable = [
-        'plan_id','observacion','nombre','fecha_observacion','user_id'
+        'plan_id','observacion','nombre','fecha_observacion','user_id','pdf'
     ];
 
     protected $casts = [

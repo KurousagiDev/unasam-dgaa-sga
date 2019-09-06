@@ -809,10 +809,10 @@ class PlanEstudiosController extends Controller
             $area->nombre = utf8_encode($area->nombre);
             return $area;
         });
-       /* $plan->tipo_ambiente->map(function ($ambiente) {
-            $ambiente->descripcion = utf8_encode($ambiente->descripcion);
-            return $ambiente;
-        });*/
+        /* $plan->tipo_ambiente->map(function ($ambiente) {
+             $ambiente->descripcion = utf8_encode($ambiente->descripcion);
+             return $ambiente;
+         });*/
         $plan->objetivos->map(function ($objetivo) {
             $objetivo->descripcion = utf8_encode($objetivo->descripcion);
             return $objetivo;
@@ -1277,7 +1277,7 @@ class PlanEstudiosController extends Controller
             $unidades = $plan->load('modelo_educativo.competenciasgenericas.unidadescompetenciasgenericas');
             foreach ($unidades->modelo_educativo->competenciasgenericas as $competenciasgenericas) {
                 foreach ($competenciasgenericas->unidadescompetenciasgenericas as $unidadescompetenciasgenericas) {
-                    if ($plan->escuela_id==(int)($unidadescompetenciasgenericas->escuela_id)) {
+                    if ($plan->escuela_id == (int)($unidadescompetenciasgenericas->escuela_id)) {
                         $unidadescompetenciasgenericas->descripcion = utf8_encode($unidadescompetenciasgenericas->descripcion);
                         $unidadescompetenciasgenericas->competencia_type = utf8_encode($unidadescompetenciasgenericas->competencia_type);
                         $unidadescompetenciasgenericas->codigo = utf8_encode($unidadescompetenciasgenericas->codigo);
@@ -1397,99 +1397,112 @@ class PlanEstudiosController extends Controller
             $curso->nombrecurso = utf8_encode($curso->nombrecurso);
             return $curso;
         });
-/*
-        if (user()->administrador()) {
-            return PDF::loadView('app.escuela.plan_estudios.plan_print_admin', compact('plan', 'escuela', 'curricula', 'ciclo', 'numespec', 'espec', 'cursos'))
-                ->setPaper('A3')
-                ->stream('Plan de estudios.pdf');
-        }
-*/
+        /*
+                if (user()->administrador()) {
+                    return PDF::loadView('app.escuela.plan_estudios.plan_print_admin', compact('plan', 'escuela', 'curricula', 'ciclo', 'numespec', 'espec', 'cursos'))
+                        ->setPaper('A3')
+                        ->stream('Plan de estudios.pdf');
+                }
+        */
         return PDF::loadView('app.escuela.plan_estudios.plan_print_admin', compact('plan', 'escuela', 'curricula', 'ciclo', 'numespec', 'espec', 'cursos'))
-            ->stream('Plan de estudios'.$escuela->nombre.'.pdf');
+            ->stream('Plan de estudios' . $escuela->nombre . '.pdf');
     }
-    public function ver_plan_calidad(Escuela $escuela, Request $request){
+
+    public function ver_plan_calidad(Escuela $escuela, Request $request)
+    {
 
         return view('app.escuela.plan_estudios.plan_calidad', compact('escuelas'));
     }
-    public function mostrar_escuelas(){
-        $escuelas=collect(DB::connection('sqlsrv')->select("exec plan_curricular.cr_listar_escuelas_plan_estudios"));
-        $escuelas=$this->convierteConsultaAObjeto($escuelas);
+
+    public function mostrar_escuelas()
+    {
+        $escuelas = collect(DB::connection('sqlsrv')->select("exec plan_curricular.cr_listar_escuelas_plan_estudios"));
+        $escuelas = $this->convierteConsultaAObjeto($escuelas);
         return [
             'escuelas' => $escuelas,
         ];
     }
-    public function guardar_observacion(Request $request){
-        $plan_id=$request->get('escuela')['plan_id'];
-        $observacion=$request->get('escuela')['observacion'];
-        if(user()->administrador()){
+
+    public function guardar_observacion(Request $request)
+    {
+        $plan_id = $request->get('escuela')['plan_id'];
+        $observacion = $request->get('escuela')['observacion'];
+        if (user()->administrador()) {
             ObservacionCalidad::create([
-                'plan_id'=>$plan_id,
-                'observacion'=>$observacion,
-                'fecha_observacion'=>Carbon::now(),
-                'user_id'=>user()->id
+                'plan_id' => $plan_id,
+                'observacion' => $observacion,
+                'fecha_observacion' => Carbon::now(),
+                'user_id' => user()->id
             ]);
-        }else{
+        } else {
             ObservacionCalidad::create([
-                'plan_id'=>$plan_id,
-                'observacion'=>$observacion,
-                'nombre'=>$request->get('escuela')['nombre'],
-                'fecha_observacion'=>Carbon::now(),
-                'user_id'=>user()->id
+                'plan_id' => $plan_id,
+                'observacion' => $observacion,
+                'nombre' => $request->get('escuela')['nombre'],
+                'fecha_observacion' => Carbon::now(),
+                'user_id' => user()->id
             ]);
         }
     }
-    public function guardar_observacion_pdf(Request $request){
+
+    public function guardar_observacion_pdf(Request $request)
+    {
 
         $this->validate($request, [
             'file' => 'required|mimes:pdf',
             'plan_id' => 'required'
         ]);
 
-        $plan_id=$request->get('plan_id');
-        $random_number = random_int(0, 20000);
+        $plan_id = $request->get('plan_id');
+        $random_number = Carbon::now()->timestamp;
         $slug = "observacion-plan-{$plan_id}-{$random_number}";
         ObservacionCalidad::create([
-            'plan_id'=>$plan_id,
-            'observacion'=>$slug,
-            'fecha_observacion'=>Carbon::now(),
-            'user_id'=>user()->id
+            'plan_id' => $plan_id,
+            'observacion' => $slug,
+            'fecha_observacion' => Carbon::now(),
+            'user_id' => user()->id,
+            'pdf' => true
         ]);
         $request->file->move('res/observaciones_plan', $slug);
 
 
-
     }
-    public function validar_plan($plan_id, $validacion){
 
-        $plan=PlanEstudio::findOrFail($plan_id);
-        if($validacion == 1){
+    public function validar_plan($plan_id, $validacion)
+    {
+
+        $plan = PlanEstudio::findOrFail($plan_id);
+        if ($validacion == 1) {
             $plan->update([
-                'validacion_calidad'=>0
+                'validacion_calidad' => 0
             ]);
-        }else{
+        } else {
             $plan->update([
-                'validacion_calidad'=>1
+                'validacion_calidad' => 1
             ]);
         }
     }
-    public function ver_Observaciones(Escuela $escuela){
-        $escuela_id=(int)$escuela->id;
 
-        $plan=PlanEstudio::where('escuela_id',$escuela_id)->first();
-        $observaciones=ObservacionCalidad::where('plan_id',$plan->id)->get();
+    public function ver_Observaciones(Escuela $escuela)
+    {
+        $escuela_id = (int)$escuela->id;
 
-        return view('app.escuela.plan_estudios.ver_observaciones_ogcu',compact('escuela','observaciones'));
+        $plan = PlanEstudio::where('escuela_id', $escuela_id)->first();
+        $observaciones = ObservacionCalidad::where('plan_id', $plan->id)->get();
+
+        return view('app.escuela.plan_estudios.ver_observaciones_ogcu', compact('escuela', 'observaciones'));
     }
 
-    public function cargar_observaciones($plan_id){
-        $observaciones=ObservacionCalidad::where('plan_id',$plan_id)->where('pdf', false)->get();
-        $observaciones->map(function ($obs){
-            $obs->observacion=utf8_encode($obs->observacion);
-            $obs->nombre=utf8_encode($obs->nombre);
-           return $obs;
+    public function cargar_observaciones($plan_id)
+    {
+        $observaciones = ObservacionCalidad::where('plan_id', $plan_id)->where('pdf', false)->get();
+        $observaciones->map(function ($obs) {
+            $obs->observacion = utf8_encode($obs->observacion);
+            $obs->nombre = utf8_encode($obs->nombre);
+            return $obs;
         });
-        return[
-            'observaciones'=>$observaciones
+        return [
+            'observaciones' => $observaciones
         ];
     }
 }
