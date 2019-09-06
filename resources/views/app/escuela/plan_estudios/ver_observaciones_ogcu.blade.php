@@ -14,13 +14,31 @@
                     <div class="row">
                         <div class="col-md-12">
                             <div class="list-group">
+
                                 @foreach($observaciones as $observacion)
                                     @if($observacion->pdf)
-                                        <button class="btn-link"
-                                                @click="mostrarPdf('{{$observacion->observacion}}')">Observacion en pdf {{$observacion->fecha_observacion}}</button>
+                                        <a class="list-group-item" href="#"
+                                           @click="mostrarPdf('{{$observacion->observacion}}')">
+                                            <span class="btn-link">
+                                                Observacion en pdf {{$observacion->fecha_observacion}}</span>
+                                            <span class="badge badge-success">PDF</span>
+                                        </a>
                                     @else
-                                        <p>{{$observacion->observacion}}</p>
+                                        @if(strlen($observacion->observacion) > 4)
+                                            <a class="list-group-item" href="#"
+                                               @click="mostrarObs('{{$observacion->observacion}}')">
+                                                <span class="btn-link">
+                                                    {{substr($observacion->observacion, 0, 50)}}
+                                                </span>
+                                            </a>
+                                        @else
+                                            <div class="list-group-item">
+                                                <span>{{$observacion->observacion}}</span>
+                                            </div>
+                                        @endif
                                     @endif
+
+
                                 @endforeach
                             </div>
                         </div>
@@ -31,7 +49,7 @@
         <div class="col-md-6" v-if="mostrando">
             <div class="panel panel-bordered">
                 <div class="panel-heading">
-                    <h3 class="panel-title">Observación de pdf</h3>
+                    <h3 class="panel-title">Observación en pdf</h3>
                 </div>
                 <div class="panel-body">
                     <object id="silabo-container"
@@ -43,6 +61,16 @@
                 </div>
             </div>
         </div>
+        <div class="col-md-6" v-if="mostrando_obs">
+            <div class="panel panel-bordered">
+                <div class="panel-heading">
+                    <h3 class="panel-title">Observación</h3>
+                </div>
+                <div class="panel-body">
+                    @{{ observacion }}
+                </div>
+            </div>
+        </div>
     </div>
 @endsection
 @section('js')
@@ -51,12 +79,20 @@
             el: "#app",
             data: {
                 mostrando: false,
-                pdf: ''
+                mostrando_obs: false,
+                pdf: '',
+                observacion: ''
             },
             methods: {
                 mostrarPdf: function (e) {
+                    this.mostrando_obs = false;
                     this.mostrando = true;
                     this.pdf = e;
+                },
+                mostrarObs: function (e) {
+                    this.mostrando_obs = true;
+                    this.mostrando = false;
+                    this.observacion = e;
                 }
             }
         });
