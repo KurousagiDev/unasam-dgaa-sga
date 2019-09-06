@@ -24,11 +24,11 @@
                                             <span class="badge badge-success">PDF</span>
                                         </a>
                                     @else
-                                        @if(strlen($observacion->observacion) > 4)
+                                        @if(strlen($observacion->observacion) > 49)
                                             <a class="list-group-item" href="#"
                                                @click="mostrarObs('{{$observacion->observacion}}')">
                                                 <span class="btn-link">
-                                                    {{substr($observacion->observacion, 0, 50)}}
+                                                    {{substr($observacion->observacion, 0, 50)}} (...)
                                                 </span>
                                             </a>
                                         @else
