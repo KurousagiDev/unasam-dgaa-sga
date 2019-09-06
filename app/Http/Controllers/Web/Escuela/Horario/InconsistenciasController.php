@@ -22,8 +22,17 @@ class InconsistenciasController extends Controller
     public function consistenciaHoras(Escuela $escuela, Request $request)
     {
         $semestre = $this->inicializarSemestre($request);
+        $filtrado = $this->asignarVariable('filtrado', 1, $request);
+        $semestre_inicial = $this->asignarVariable('semestre_inicial', '2014-1', $request);
 
+        $cursos = DB::connection('sqlsrv')->select('EXEC sga.kw_escuela_horario_inconsistencias_consistencia_horas ?,?,?', [
+            $semestre, $escuela->id, $filtrado
+        ]);
+        $cursos = $this->convierteConsultaAObjeto($cursos);
 
-        return view('app.escuela.horario.inconsistencias.consistencia_horas', compact('escuela', 'semestre'));
+        list($escuelas, $semestres) = $this->inicializarSelectorEscuelas($semestre_inicial);
+
+        return view('app.escuela.horario.inconsistencias.consistencia_horas',
+                    compact('escuelas', 'escuela', 'semestres', 'semestre', 'cursos', 'filtrado'));
     }
 }
