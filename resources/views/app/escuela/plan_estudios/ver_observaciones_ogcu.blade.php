@@ -17,7 +17,7 @@
                                 @foreach($observaciones as $observacion)
                                     @if($observacion->pdf)
                                         <button class="btn-link"
-                                                @click="mostrarPdf('{{$observacion->observacion}}')">Observacion en pdf {{$observacion->created_at}}</button>
+                                                @click="mostrarPdf('{{$observacion->observacion}}')">Observacion en pdf {{$observacion->fecha_observacion}}</button>
                                     @else
                                         <p>{{$observacion->observacion}}</p>
                                     @endif
