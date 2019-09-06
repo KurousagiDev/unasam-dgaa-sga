@@ -67,7 +67,7 @@
                     <h3 class="panel-title">Observación</h3>
                 </div>
                 <div class="panel-body">
-                    @{{ observacion }}
+                    <span v-html="observacion"></span>
                 </div>
             </div>
         </div>
