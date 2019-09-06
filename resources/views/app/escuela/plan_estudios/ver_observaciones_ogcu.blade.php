@@ -26,7 +26,7 @@
                                     @else
                                         @if(strlen($observacion->observacion) > 49)
                                             <a class="list-group-item" href="#"
-                                               @click="mostrarObs('{{$observacion->observacion}}')">
+                                               @click="mostrarObs('{!! nl2br($observacion->observacion) !!}')">
                                                 <span class="btn-link">
                                                     {{substr($observacion->observacion, 0, 50)}} (...)
                                                 </span>
