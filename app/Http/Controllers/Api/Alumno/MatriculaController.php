@@ -375,7 +375,7 @@ class MatriculaController extends Controller
             if ($curso->veces >= 3) {
                 if (!$alumno->reconsiderado) {
                     $alumno->update([
-                        'razon_desactivado' => '2019-1. Situación académica en proceso de normalización. (' . $curso->veces . ')',
+                        'razon_desactivado' => '2019-2. Situación académica en proceso de normalización. (' . $curso->veces . ')',
                         'matricula_especial' => 1
                     ]);
                 }
@@ -419,7 +419,7 @@ class MatriculaController extends Controller
         }
 
 
-        return compact('ciclo_estudiante','ciclo_maximo','ciclo_maximo_consecutivo','semestreoriginalEstudiante','semestre');
+        //return compact('ciclo_estudiante','ciclo_maximo','ciclo_maximo_consecutivo','semestreoriginalEstudiante','semestre');
 
         return $ciclo_maximo < $ciclo_maximo_consecutivo ? $ciclo_maximo : $ciclo_maximo_consecutivo;
     }
