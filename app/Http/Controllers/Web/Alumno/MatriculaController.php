@@ -26,7 +26,7 @@ class MatriculaController extends Controller
 
     public function __construct()
     {
-        $this->middleware('matricula_habilitada', ['only' => ['store', 'destroy', 'update']]);
+        $this->middleware('matricula_habilitada', ['only' => ['create', 'store', 'destroy', 'update']]);
     }
 
     /**
@@ -137,7 +137,7 @@ class MatriculaController extends Controller
         }
         if ($semestre == '2019-2') {
             if (!user()->administrador()) {
-                abort(403, 'No se puede imprimir una ficha para la prematrícula');
+              //  abort(403, 'No se puede imprimir una ficha para la prematrícula');
             }
         }
         $semestre = Semestre::findOrFail($semestre);
