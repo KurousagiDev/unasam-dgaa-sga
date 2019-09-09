@@ -419,7 +419,7 @@ class MatriculaController extends Controller
         }
 
 
-        return compact('ciclo_maximo','ciclo_maximo_consecutivo','semestreoriginalEstudiante','semestre');
+        return compact('ciclo_estudiante','ciclo_maximo','ciclo_maximo_consecutivo','semestreoriginalEstudiante','semestre');
 
         return $ciclo_maximo < $ciclo_maximo_consecutivo ? $ciclo_maximo : $ciclo_maximo_consecutivo;
     }
