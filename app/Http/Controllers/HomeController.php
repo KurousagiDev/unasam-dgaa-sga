@@ -51,11 +51,11 @@ class HomeController extends Controller
             if (Lectura::where('usuario_id', user()->getId())->where('anuncio_id', 8)->get()->isEmpty()) {
           //      return redirect(route('encuesta.index'));
             }
-            /*
-            $respuestas = Respuesta::where('alumno_id', user()->getId())->where('semestre', '2019-1')->count();
+
+            $respuestas = Respuesta::where('alumno_id', user()->getId())->where('semestre', '2019-2')->count();
             if ($respuestas < 1 && user()->escuela->id == 9) {
                 return redirect(route('alumno.sondeo.create', user()->getId()));
-            }*/
+            }
             return redirect(route('alumno.show', user()->getId()));
 
         }

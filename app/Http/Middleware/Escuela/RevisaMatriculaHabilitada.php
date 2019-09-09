@@ -16,11 +16,6 @@ class RevisaMatriculaHabilitada
     public function handle($request, Closure $next)
     {
 
-        if (!user()->administrador()) {
-            //return $next($request);
-            return abort(403);
-
-        }
         if (user()->administrador()) {
             return $next($request);
         }

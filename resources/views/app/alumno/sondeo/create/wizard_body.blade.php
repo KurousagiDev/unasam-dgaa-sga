@@ -52,7 +52,7 @@
                                value="0">
                         <input type="hidden" name="respuesta[0][pregunta_id]" value="1">
                         <input type="hidden" name="respuesta[0][semestre]"
-                               value="2019-1">
+                               value="2019-2">
                         <input type="hidden" name="respuesta[0][alumno_id]"
                                value="{{$alumno->getId()}}">
                     </div>
@@ -71,7 +71,7 @@
                     <div class="form-group">
                         <input type="number" class="form-control" name="respuesta[1][respuesta]" value="0">
                         <input type="hidden" name="respuesta[1][semestre]"
-                               value="2017-1">
+                               value="2019-2">
                         <input type="hidden" name="respuesta[1][alumno_id]"
                                value="{{$alumno->getId()}}">
                     </div>
@@ -112,7 +112,7 @@
                                 <input type="hidden" name="respuesta[{{$pregunta->tipo + 1}}][pregunta_id]"
                                        value="{{$pregunta->id}}">
                                 <input type="hidden" name="respuesta[{{$pregunta->tipo + 1}}][semestre]"
-                                       value="2019-1">
+                                       value="2019-2">
                                 <input type="hidden" name="respuesta[{{$pregunta->tipo + 1}}][alumno_id]"
                                        value="{{$alumno->getId()}}">
                             </td>
