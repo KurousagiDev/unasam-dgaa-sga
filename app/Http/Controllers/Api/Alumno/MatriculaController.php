@@ -99,7 +99,7 @@ class MatriculaController extends Controller
          * No revisar la capacidad para estos alumnos
          */
         if ($estado_alumno->estado_id == '34') {
-            $sin_restricciones_capacidad = true;
+          //  $sin_restricciones_capacidad = true;
         }
         if (!user()->administrador()) {
             if ($alumno->pago) {
@@ -176,7 +176,7 @@ class MatriculaController extends Controller
             'UsuarioRegistro' => user()->getId(),
             'Aplazado' => 'NP',
             'EsAplazado' => 0,
-            'Observaciones' => $request->has('motivo') ? $request->get('motivo') : 'Matrícula 2019-1',
+            'Observaciones' => $request->has('motivo') ? $request->get('motivo') : 'Matrícula 2019-2',
             'modificable' => true,
             'adicional' => 0
         ]);
