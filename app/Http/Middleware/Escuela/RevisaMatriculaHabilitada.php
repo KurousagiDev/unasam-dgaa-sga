@@ -19,6 +19,9 @@ class RevisaMatriculaHabilitada
         if (user()->administrador()) {
             return $next($request);
         }
+        if (!user()->administrador()) {
+            return abort(403);
+        }
         if (user()->esConsultas()) {
             return abort(403);
         }
