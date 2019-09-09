@@ -177,7 +177,7 @@ class MatriculaController extends Controller
             'Aplazado' => 'NP',
             'EsAplazado' => 0,
             'Observaciones' => $request->has('motivo') ? $request->get('motivo') : 'Matrícula 2019-1',
-            'modificable' => 1,
+            'modificable' => true,
             'adicional' => 0
         ]);
 
