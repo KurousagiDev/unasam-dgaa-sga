@@ -120,6 +120,7 @@ class AlumnoController extends Controller
                 ->where('Curso', $curso->Curso)->where('Semestre', '>=', '2015-1')
                 ->where('Semestre', '!=', '2017-0')
                 ->where('Semestre', '!=', '2018-0')
+                ->where('Semestre', '!=', '2019-0')
                 ->count();
         });
         $resultados = OrdenMerito::select('alumno', 'Escuela', 'ciclo_actual', 'ponderado', 'total_ciclos', 'orden_merito', 'sede')

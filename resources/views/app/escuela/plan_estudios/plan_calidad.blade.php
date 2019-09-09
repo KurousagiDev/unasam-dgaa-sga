@@ -205,17 +205,6 @@
                             $("#app").niftyOverlay('hide');
                             this.cargando = false;
                             this.notify('success', 'Se cargaron los datos correctamente', '');
-                            Vue.nextTick(function () {
-                                var myDropzone = new Dropzone("#observacion_dropzone");
-                                myDropzone.on("success", function (file) {
-                                    swal('Agregado', 'Observación registrada', 'success');
-                                    location.reload()
-                                });
-                                myDropzone.on("error", function (file) {
-                                    myDropzone.removeAllFiles();
-                                    swal('Error', 'No se pudo subir, asegurese que sea un archivo pdf y el peso sea menor a 1.5Mb', 'error');
-                                });
-                            })
                         }).catch(function (response) {
                         this.notify('danger', 'No se cargó el plan', '');
                         $("#app").niftyOverlay('hide');
@@ -260,6 +249,17 @@
                             this.observaciones = response.data.observaciones;
                             $("#app").niftyOverlay('hide');
                             this.notify('success', 'Se cargaron las observaciones', '');
+                            Vue.nextTick(function () {
+                                var myDropzone = new Dropzone("#observacion_dropzone");
+                                myDropzone.on("success", function (file) {
+                                    swal('Agregado', 'Observación registrada', 'success');
+                                    location.reload()
+                                });
+                                myDropzone.on("error", function (file) {
+                                    myDropzone.removeAllFiles();
+                                    swal('Error', 'No se pudo subir, asegurese que sea un archivo pdf y el peso sea menor a 1.5Mb', 'error');
+                                });
+                            })
                         }).catch(function (response) {
                         this.notify('danger', 'No se cargó el plan', '');
                         $("#app").niftyOverlay('hide');
