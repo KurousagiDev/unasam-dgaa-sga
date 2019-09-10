@@ -18,12 +18,16 @@
                             </div>
                             <div class="row">
                                 <div class="col-md-12  text-center">
-                                    <h4>Se convova a los estudiantes que obtuvieron la Beca Permanencia para el día 11
-                                        de setiembre en el auditorio Cesar Carranza Saravía del local central de la UNASAM (Telemática), a partir de las 10:00am hasta la 01:00pm</h4>
-                                    <h4>Verifica tu resultado en:</h4>
+                                    <p>Se convova a los estudiantes que obtuvieron la Beca Permanencia para el día 11
+                                        de setiembre en el auditorio Cesar Carranza Saravía del local central de la UNASAM (Telemática), a partir de las 10:00am hasta la 01:00pm</p>
+                                    <p>Verifica tu resultado en:</p>
                                     <a class="btn-link" href="http://www.pronabec.gob.pe/beca-permanencia-academica/">http://www.pronabec.gob.pe/beca-permanencia-academica/</a>
-
-                                    #UNASAM #OGRSU #RSU #Pronabec
+                                    <ul class="list-inline">
+                                        <li class="tag tag-sm">#UNASAM</li>
+                                        <li class="tag tag-sm">#OGRSU</li>
+                                        <li class="tag tag-sm">#RSU</li>
+                                        <li class="tag tag-sm">#Pronabec</li>
+                                    </ul>
                                 </div>
                             </div>
                         </div>
