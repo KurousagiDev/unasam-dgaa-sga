@@ -190,6 +190,7 @@ class MatriculaController extends Controller
         ], 200);
     }
 
+
     /**
      * Display the specified resource.
      *
@@ -463,6 +464,10 @@ class MatriculaController extends Controller
         if ($alumno->forzar_regular == 6) {
             $condicion = 'Irregular';
             $creditos_posibles = 24;
+        }
+        if ($alumno->forzar_regular == 7) {
+            $condicion = 'Regular';
+            $creditos_posibles = 27;
         }
 
         $promedios->condicion = $condicion;
