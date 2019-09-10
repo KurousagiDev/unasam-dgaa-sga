@@ -26,50 +26,6 @@
                                     #UNASAM #OGRSU #RSU #Pronabec
                                 </div>
                             </div>
-                            <div class="row">
-                                <div class="col-md-12  text-center">
-                                    <h2>Comunicado</h2>
-                                    <h3>Por motivos de fuerza mayor el inicio del Taller de mentoring y
-                                        acompañamiento 2019-1 ha sido reprogramado a las siguientes fechas: <br>
-                                        11, 12 de abril, fecha del último día por decidirse.</h3>
-                                    <h3>Esperamos su comprensión.</h3>
-                                </div>
-                            </div>
-                            <div class="row">
-                                <div class="col-md-12" style="font-size: 15px">
-                                    <!--ul>
-                                        <li>El control de asistencia se realizará en forma digital</li>
-                                        <li>Para la certificación se considerará la asistencia en su totalidad de
-                                            los días <b>03, 04 y 05 de abril</b> (mañana y tarde) y la presentación
-                                            del producto
-                                            requerido en el taller.
-                                        </li>
-                                        <li>Se recomienda portar laptop para los talleres.</li>
-                                    </ul-->
-                                </div>
-                            </div>
-                            <div class="row">
-                            <!--div class="col-md-12 text-right">
-                                        Quedan {{120-$inscritos}} cupo(s).
-
-                                    </div-->
-                            </div>
-                            <hr>
-                            <!--div class="row" v-if="inscrito == 0">
-                                <div class="col-md-12  text-center">
-                                    <button class="btn btn-info btn-lg" @click="inscribirse">Inscribirse</button>
-                                </div>
-                            </div>
-                            <div class="row" v-if="inscrito == 1">
-                                <div class="col-md-12  text-center">
-                                    <h4 class="text-success">Ya está inscrito</h4>
-                                </div>
-                            </div-->
-                            <div class="row">
-                                <div class="col-md-12  text-center">
-                                    <h4 class="text-danger">Cupos agotados</h4>
-                                </div>
-                            </div>
                         </div>
                     </div>
                 </div>
