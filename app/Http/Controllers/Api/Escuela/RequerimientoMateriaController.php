@@ -61,7 +61,7 @@ class RequerimientoMateriaController extends Controller
     public function store(Escuela $escuela, Request $request)
     {
         if (!user()->administrador()) {
-            $mensaje = 'El periodo de solicitudes ha terminado';
+       //     $mensaje = 'El periodo de solicitudes ha terminado';
             return response(compact('mensaje'), 403);
         }
 
