@@ -361,12 +361,12 @@ class CargaController extends Controller
             $curso = CursoProgramado::findOrFail($id);
 
             if (!user()->administrador()) {
-            /*    if (!$curso->modificable) {
+               if (!$curso->modificable) {
                     return response([
                         'mensaje' => 'No puede eliminar o modificar la carga ya programada'
                     ], 403);
                 }
-            */
+
             }
 
             if(user()->id == 49){
@@ -393,11 +393,11 @@ class CargaController extends Controller
             $curso = CursoProgramadoGrupo::findOrFail($id);
 
             if (!user()->administrador()) {
-               /* if (!$curso->modificable) {
+                if (!$curso->modificable) {
                     return response([
                         'mensaje' => 'No puede eliminar o modificar la carga ya programada'
                     ], 403);
-                }*/
+                }
             }
             /*      Rendimiento::where('Curso', $curso->Curso)->where('Escuela', $curso->Escuela)->where('Curricula', $curso->Curricula)
                       ->where('Seccion', $curso->Seccion)->where('Grupo', $curso->Grupo)->where('Semestre', $curso->Semestre)->where('Sede', '01')->delete();
@@ -440,7 +440,9 @@ class CargaController extends Controller
                 ->where('Escuela', $curso->Escuela)->where('Curricula', $curso->Curricula)
                 ->get();
             $curso->secciones->transform(function ($seccion) use ($curso, $semestre) {
-
+                if (user()->administrador()) {
+                    $seccion->modificable = true;
+                }
                 $grupos = CursoProgramadoGrupo::where('Semestre', $semestre)->where('Curso', $curso->Curso)
                     ->where('Escuela', $curso->Escuela)->where('Curricula', $curso->Curricula)
                     ->where('Seccion', $seccion->Seccion)
