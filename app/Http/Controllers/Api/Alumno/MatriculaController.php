@@ -383,7 +383,7 @@ class MatriculaController extends Controller
             }
 
             $curso->grupos = collect([]);
-            if ($curso->llevable) {
+            if ($curso->llevable || user()->administrador()) {
                 $curso->grupos = $this->convierteConsultaAObjeto(DB::connection('sqlsrv')->select('EXEC sga.kw_alumno_matricula_create_obtener_grupos ?,?',
                     [$curso->curso->id, $semestre]));
                 if ($curso->grupos->count() == 0) {

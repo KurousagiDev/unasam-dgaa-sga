@@ -14,7 +14,7 @@
     </thead>
     <tbody>
     <tr v-for="curso in cursos | orderBy n" :class="{'bg-gray':curso.matriculado}"
-        v-if="((curso.llevable || curso.matriculado) && !mostrar_especiales) || mostrar_especiales">
+        v-if="((curso.llevable {{user()->administrador()?'|| curso.matriculado':''}}) && !mostrar_especiales) || mostrar_especiales">
         <td>
             <span class="label label-success" v-if="curso.matriculado"><i class="psi-quill-3"></i> Matriculado</span>
         </td>
@@ -61,7 +61,26 @@
         <td v-else colspan="2">
                 <span class="label label-default" v-for="motivo in curso.motivos" style="display: block"
                       v-if="motivo != ''">@{{ motivo }}</span><br>
-
+            @if(user()->administrador())
+                <div class="input-group" v-if="curso.grupos.length > 0">
+                    <select title="Seccion - Grupo" v-model="curso.rendimiento.seccion"
+                            class="form-control pad-no">
+                        <option v-for="grupo in curso.grupos"
+                                :value="grupo.seccion + '-' + grupo.grupo">@{{ grupo.seccion + '-' + grupo.grupo }}
+                            (@{{ grupo.alumnos_teoria + (grupo.alumnos_practica==grupo.alumnos_teoria?'':(' - ' + grupo.alumnos_practica)) }}
+                            ) @{{ grupo.docente }}
+                        </option>
+                    </select>
+                    <div class="input-group-btn">
+                        <button @click.prevent="agregaMatricula(curso)" style="display: inline"
+                                v-if="curso.grupos.length > 0{{--&& curso.curso.ciclo.valor != 1--}}"
+                                class="btn btn-success">
+                            <i class="psi-pen-3"></i>
+                        </button>
+                    </div>
+                </div>
+                <span v-else class="label label-danger">Sin grupos</span>
+            @endif
         </td>
     </tr>
     </tbody>
