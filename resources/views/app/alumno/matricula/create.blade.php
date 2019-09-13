@@ -49,6 +49,11 @@
                                            href="#" data-original-title="No revisar capacidad"
                                            data-toggle="tooltip"><i class="icon-2x pli-full-view"></i> No revisar
                                             capacidad</a>
+                                        <a class="btn btn-icon add-tooltip"
+                                           @click="matricula_excepcional = !matricula_excepcional"
+                                           :class="{'btn-info': matricula_excepcional}"
+                                           href="#" data-original-title="Matricula excepcional"
+                                           data-toggle="tooltip"><i class="icon-2x pli-add"></i> Excepcional</a>
                                     @endif
 
                                     <a class="btn btn-icon add-tooltip"
@@ -348,6 +353,7 @@
                 mostrar_especiales: false,
                 sin_restricciones_horario: false,
                 sin_restricciones_capacidad: false,
+                matricula_excepcional: false,
                 ciclo_maximo: 1,
                 estado_alumno: {
                     empadronado: false

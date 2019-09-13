@@ -62,6 +62,7 @@
                 <span class="label label-default" v-for="motivo in curso.motivos" style="display: block"
                       v-if="motivo != ''">@{{ motivo }}</span><br>
             @if(user()->administrador())
+                <div v-if="matricula_excepcional">
                 <div class="input-group" v-if="curso.grupos.length > 0">
                     <select title="Seccion - Grupo" v-model="curso.rendimiento.seccion"
                             class="form-control pad-no">
@@ -80,6 +81,7 @@
                     </div>
                 </div>
                 <span v-else class="label label-danger">Sin grupos</span>
+                </div>
             @endif
         </td>
     </tr>
