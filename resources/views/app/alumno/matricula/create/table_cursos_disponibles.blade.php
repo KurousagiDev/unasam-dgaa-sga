@@ -60,7 +60,7 @@
         </td>
         <td v-else colspan="2">
                 <span class="label label-default" v-for="motivo in curso.motivos" style="display: block"
-                      v-if="motivo != ''">@{{ motivo }}</span><br>
+                      v-if="motivo != '' && !matricula_excepcional">@{{ motivo }}</span><br>
             @if(user()->administrador())
                 <div v-if="matricula_excepcional">
                 <div class="input-group" v-if="curso.grupos.length > 0">
