@@ -39,7 +39,7 @@
             <span v-else class="label label-danger">Sin grupos</span>
         </td>
         <td v-if="curso.llevable || curso.matriculado">
-            <button v-if="curso.matriculado == 1"
+            <button v-if="curso.matriculado == 1 && curso.llevable"
                     @click.prevent="quitarMatricula(curso)"
                     @if(guard()=='alumno')
                     :disabled="!curso.modificable"
@@ -53,7 +53,7 @@
                 No permitido
             </div-->
             <button @click.prevent="agregaMatricula(curso)"
-                    v-if="curso.matriculado == 0 && curso.grupos.length > 0{{--&& curso.curso.ciclo.valor != 1--}}"
+                    v-if="curso.llevable && curso.matriculado == 0 && curso.grupos.length > 0{{--&& curso.curso.ciclo.valor != 1--}}"
                     class="btn btn-success btn-xs">
                 <i class="psi-pen-3"></i> Inscribirse
             </button>
