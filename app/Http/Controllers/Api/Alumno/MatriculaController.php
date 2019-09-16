@@ -52,9 +52,7 @@ class MatriculaController extends Controller
     public function create(Alumno $alumno, MatriculaRequest $request)
     {
 
-        if(!user()->administrador()){
-            return abort(403, 'La matrícula en esta escuela no está en las fechas permitidas');
-        }
+
         $semestre = $this->inicializarSemestre($request);
         list($ciclo_maximo, $cursos) = $this->obtenCursosDisponibles($alumno, $semestre);
 
@@ -250,6 +248,11 @@ class MatriculaController extends Controller
                 'msg' => 'No se puede modificar'
             ], 401);
         }
+
+        if(!user()->administrador()){
+            return abort(403, 'La matrícula en esta escuela no está en las fechas permitidas');
+        }
+
         $rendimiento = Rendimiento::findOrFail($id);
         /*  if ($alumno->pago == 1) {
               return response([
