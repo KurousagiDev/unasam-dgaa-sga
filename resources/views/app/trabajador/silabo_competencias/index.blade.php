@@ -148,7 +148,7 @@
                            value="{{route('trabajador.silabo_competencias.store', [$trabajador->Trabajador,'cursoprogramado'=>$cursoprogramado,'duracion'=>$duracion->id])}}">
                     <div class="panel-body">
                         <div class="tab-content">
-                            <input type="hidden" id="silabo" value="{{$cursoprogramado}}">
+                            <input type="hidden" id="silabo" value="{{$cursoprogramado2}}">
 
                             <!--First tab-->
                             <div id="demo-step-tab1" class="tab-pane active in">
@@ -193,7 +193,7 @@
                                         <label class="col-lg-3 control-label"><b>Capacidades</b></label>
                                         <div class="col-lg-4">
                                             <button class="btn btn-xs btn-primary btn-labeled fa fa-plus"
-                                                    v-on:click="agregarCapacidad" type="button" disabled>
+                                                    @click="agregarCapacidad" type="button" disabled>
                                             </button>
                                         </div>
                                     </div>
@@ -204,7 +204,7 @@
                                         </div>
                                         <div class="col-md-4">
                                             <button class="btn btn-xs btn-danger btn-labeled fa fa-remove"
-                                                    v-on:click.prevent="silabo.capacidades.$remove(capacidad)" disabled>Eliminar
+                                                    @click.prevent="silabo.capacidades.$remove(capacidad)" disabled>Eliminar
                                             </button>
                                         </div>
                                     </div>
@@ -615,6 +615,11 @@
             },
             ready: function () {
                 this.silabo = JSON.parse($('#silabo').val());
+                /*this.silabo2 = JSON.parse($('#silabo2').val());
+                this.silabo.capacidades=this.silabo2.capacidades;
+                this.silabo.problemas=this.silabo2.problemas;
+                this.silabo.unidades=this.silabo2.unidades;
+                */
                 $("#app").niftyOverlay();
             },
             methods: {
@@ -647,7 +652,6 @@
                     for (let u in this.silabo.unidades) {
                         console.log(this.silabo.unidades[u].semanas);
                         for (let semana in this.silabo.unidades[u].semanas) {
-
                             c++;
                         }
                     }
