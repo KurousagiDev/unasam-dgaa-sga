@@ -147,7 +147,6 @@ class CambioGruposController extends Controller
             return response([
                 'message' => 'No se puede cambiar grupos',
                 'seccion_seleccionada' => $rendimiento->Seccion . '-' . $rendimiento->Grupo
-
             ], 403);
         }
         /**
