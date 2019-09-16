@@ -88,7 +88,7 @@ class MatriculaController extends Controller
 
         if(!user()->administrador()){
             return response([
-                'msg' => 'La matrícula en esta escuela no está en las fechas permitidas'
+                'message' => 'La matrícula en esta escuela no está en las fechas permitidas'
             ], 403);
         }
 
@@ -247,13 +247,13 @@ class MatriculaController extends Controller
     {
         if (user()->esConsultas()) {
             return response([
-                'msg' => 'No se puede modificar'
-            ], 401);
+                'message' => 'No se puede modificar'
+            ], 403);
         }
 
         if(!user()->administrador()){
             return response([
-                'msg' => 'La matrícula en esta escuela no está en las fechas permitidas'
+                'message' => 'La matrícula en esta escuela no está en las fechas permitidas'
             ], 403);
         }
 
