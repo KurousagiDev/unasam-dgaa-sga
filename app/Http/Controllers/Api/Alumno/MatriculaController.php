@@ -51,6 +51,10 @@ class MatriculaController extends Controller
      */
     public function create(Alumno $alumno, MatriculaRequest $request)
     {
+
+        if(!user()->administrador()){
+            return abort(403, 'La matrícula en esta escuela no está en las fechas permitidas');
+        }
         $semestre = $this->inicializarSemestre($request);
         list($ciclo_maximo, $cursos) = $this->obtenCursosDisponibles($alumno, $semestre);
 
@@ -83,6 +87,11 @@ class MatriculaController extends Controller
      */
     public function store(Alumno $alumno, MatriculaRequest $request)
     {
+
+        if(!user()->administrador()){
+            return abort(403, 'La matrícula en esta escuela no está en las fechas permitidas');
+        }
+
         $sin_restricciones_horario = false;
         $sin_restricciones_capacidad = false;
         if (user()->administrador()) {
