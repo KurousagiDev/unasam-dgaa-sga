@@ -276,6 +276,10 @@ class TrabajadorSilaboCompetenciasController extends Controller
             $cursoprogramado->competencia=utf8_encode($competencia->descripcion);
         }
         $cursoprogramado->unidadcompetencia=utf8_encode($cursoprogramado->datoscurso->unidadescompetencias->descripcion);
+
+        $cursoprogramado2=$this->convierteModeloAObjeto($cursoprogramado->toArray());
+
+
         $cursoprogramado->capacidades=$cursoprogramado->datoscurso->capacidades;
         $cursoprogramado->capacidades->map(function ($capacidad){
             $capacidad->capacidad=utf8_encode($capacidad->nombre);
@@ -299,15 +303,20 @@ class TrabajadorSilaboCompetenciasController extends Controller
             $unidad->peso='1';
             return $unidad;
         });
-        $cursoprogramado->libros=[];
-        $cursoprogramado->paginas=[];
-        $cursoprogramado->consejeria='';
-        $cursoprogramado->investigacion='';
-        $cursoprogramado->responsabilidad='';
+
         $duracion = Duracion::where('Semestre', $cursoprogramado->Semestre)->first();
         $tipocompetencia = TipoCompetencia::all();
 
-        return view('app.trabajador.silabo_competencias.index', compact('cursoprogramado', 'trabajador', 'duracion',
+        $cursoprogramado2['capacidades'] = $cursoprogramado->capacidades;
+        $cursoprogramado2['problemas'] = $cursoprogramado->problemas;
+        $cursoprogramado2['unidades'] = $cursoprogramado->unidades;
+        $cursoprogramado2['libros'] = [];
+        $cursoprogramado2['paginas'] = [];
+        $cursoprogramado2['consejeria'] = '';
+        $cursoprogramado2['investigacion'] = '';
+        $cursoprogramado2['responsabilidad'] = '';
+
+        return view('app.trabajador.silabo_competencias.index', compact('cursoprogramado','cursoprogramado2', 'trabajador', 'duracion',
             'tipocompetencia'));
     }
 
