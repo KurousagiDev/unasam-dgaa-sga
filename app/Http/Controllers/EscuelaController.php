@@ -30,7 +30,7 @@ INNER JOIN Facultad F ON F.Facultad = E.Facultad
 WHERE R.Semestre = ? AND R.TipoAprobado = ?
 GROUP BY F.Descripcion, E.Descripcion ORDER BY F.Descripcion, E.Descripcion", [$semestre, 'M']);
 
-            $escuelas = $this->convierteConsultaAObjeto($escuelas);
+        $escuelas = $this->convierteConsultaAObjeto($escuelas);
         return PDF::loadView('pages.escuela.index', compact('escuelas', 'semestre', 'egresados'))->stream('Lista de alumnos por escuela.pdf');
 
     }

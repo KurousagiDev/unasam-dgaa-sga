@@ -30,7 +30,7 @@
             <div class="panel-body">
                 <div class="col-xs-12">
                     <h2 class="text-bold text-center">
-                        El/La director(a) de la {{$titulo}} , <br>
+                        El/La director(a) de la {{utf8_decode($titulo)}} , <br>
                         deja constancia de la condición académica del estudiante, según el siguiente detalle:
                     </h2>
                 </div>
@@ -41,7 +41,7 @@
                     <h3 class="text-bold text">Apellidos y Nombres:</h3>
                 </div>
                 <div class="col-xs-8">
-                    <h3 class="text-center">{{$nombre}}</h3>
+                    <h3 class="text-center">{{utf8_decode($nombre)}}</h3>
                 </div>
             </div>
             <div class="panel-body">
@@ -65,7 +65,7 @@
                     <h3 class="text-bold text">{{$resultados->descrip_escuela}} Profesional:</h3>
                 </div>
                 <div class="col-xs-8">
-                    <h3 class="text-center">{{utf8_encode($resultados->Escuela)}}</h3>
+                    <h3 class="text-center">{{$resultados->Escuela}}</h3>
                 </div>
             </div>
             <div class="panel-body">

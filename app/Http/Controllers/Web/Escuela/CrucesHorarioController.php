@@ -62,11 +62,23 @@ class CrucesHorarioController extends Controller
         $escuelas = user()->escuelas;
         $escuela = user()->escuelas()->findOrFail($escuela);
         $testudiantes = $scruces->count();
+        $num = array();
+        foreach ($escuelas as $esc) {
+            array_push($num, ['escuela_id' => $esc->escuela_id, 'escuela' => $esc->nombre,
+                'num_m' => DB::connection('sqlsrv')->table('Rendimiento')
+                    ->distinct()
+                    ->where('TipoAprobado', 'M')
+                    ->where('Semestre', $semestre)
+                    ->where('Escuela', $esc->escuela_id)
+                    ->count('Alumno')]);
+        }
 
+        $num = $this->convierteConsultaAObjeto($num);
+        $totalesc=$num->where('escuela_id',$escuela->escuela_id)->sum('num_m');
         if ($request->has('pdf')) {
             return PDF::loadView('app.escuela.horario.cruces.show_print', compact('semestre', 'scruces', 'semestres', 'escuelas', 'escuela', 'testudiantes'))->stream();
         }
-        return view('app.escuela.horario.cruces.show', compact('semestre', 'scruces', 'semestres', 'escuelas', 'testudiantes'));
+        return view('app.escuela.horario.cruces.show', compact('semestre','totalesc', 'num', 'scruces', 'semestres', 'escuelas', 'testudiantes'));
 
 
     }

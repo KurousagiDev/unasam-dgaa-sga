@@ -41,6 +41,11 @@ Route::group(['prefix' => 'supervision', 'middleware' => ['web', 'auth:admin']],
  */
 require 'autoridades/director_departamento.php';
 
+/**
+ * Decanos
+ */
+require 'autoridades/decano.php';
+
 
 /**
  * Secretarios de facultad

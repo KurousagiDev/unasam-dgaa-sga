@@ -19,6 +19,13 @@ class IndicadoresController extends Controller
 
         return view('app.escuela.indicadores.gestion_horarios.show', compact('escuelas','semestre','semestres','escuela'));
     }
+    public function matriculas($escuela){
+        $semestres=Semestre::all();
+        $escuelas = user()->escuelas;
+        $escuela = user()->escuelas()->findOrFail($escuela);
+
+        return view('app.escuela.indicadores.matriculas.show', compact('escuelas','semestre','semestres','escuela'));
+    }
 
     public function index($escuela,$semestre){
         $semestres=Semestre::all();

@@ -10,7 +10,9 @@ class Facultad extends Model
     protected $casts = [
         'id' => 'string'
     ];
-
+    protected $fillable = [
+        'nombre', 'abreviatura', 'activo', 'id'
+    ];
     public function escuelas()
     {
         return $this->hasMany(Escuela::class);

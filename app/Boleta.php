@@ -12,4 +12,8 @@ class Boleta extends Model
     protected $fillable = [
         'alumno', 'semestre', 'numero', 'monto', 'tipo'
     ];
+    public function Alumno()
+    {
+        return $this->belongsTo(\App\Alumno::class, 'alumno', 'Alumno');
+    }
 }

@@ -78,6 +78,15 @@ class User extends Authenticatable
     {
         return $this->belongsToMany(DepartamentoAcademico::class, 'departamento_academico_user');
     }
+    /**
+     * Retorna los departamentos académicos del usuario
+     *
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsToMany
+     */
+    public function facultades()
+    {
+        return $this->belongsToMany(Facultad::class, 'facultad_user');
+    }
 
     /**
      * Retorna las registradas por el usuario
@@ -158,7 +167,7 @@ class User extends Authenticatable
      */
     public function esDecano()
     {
-        return $this->roles->contains('codigo', 'DECANO');
+        return $this->roles->contains('id', '105');
     }
 
 
