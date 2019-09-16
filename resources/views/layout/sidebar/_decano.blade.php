@@ -1,3 +1,4 @@
+<li class="list-header text-center">By Bach. Kevin rivera vergaray</li>
 @include('layout.sidebar._sidebar_item', ['id' => 'inicio', 'url' => route('user.show', user()),
 'icon' => 'fa fa-home', 'text' => 'Inicio', 'is_title' => false])
 <li class="list-divider"></li>
@@ -75,4 +76,5 @@
         <li class="list-header">Secretario de consejo de facultad</li>
         @include('layout.sidebar._sidebar_item', ['id' => 'resolucion_index', 'url' => route('resolucion.index'),
          'icon' => 'fa fa-file-pdf-o', 'text' => 'Resoluciones ingresadas', 'is_title' => true])
+
 

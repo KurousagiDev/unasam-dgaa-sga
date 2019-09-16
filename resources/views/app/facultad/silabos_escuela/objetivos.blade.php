@@ -65,7 +65,7 @@
                         <div class="col-md-5">
                             <div class="panel panel-default panel-bordered-mint panel-colorful">
                                 <p class="text-semibold text-uppercase text-primary text-center">Resumen de materias y
-                                    secciones aperturadas en la facultad</p>
+                                    secciones aperturadas en las escuelas profesionales de la facultad</p>
                                 <div class="row">
                                     <div class="col-md-4">
                                         <div class="media">
