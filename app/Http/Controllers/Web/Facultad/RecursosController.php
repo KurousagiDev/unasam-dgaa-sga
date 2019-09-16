@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Web\Facultad;
 
 use App\Curso;
+use Illuminate\Support\Collection as Collection;
 use App\CursoProgramado;
 use App\DepartamentoAcademico;
 use App\Docente;
@@ -19,43 +20,6 @@ use App\Http\Controllers\Controller;
 
 class RecursosController extends Controller
 {
-    public function formulas($facultad, $semestre)
-    {
-        $facultades = user()->facultades;
-        $semestres =Semestre::where('Semestre', '>=', '2016-1')->orderBy('Semestre', 'Desc')->get();
-        $cargas = array();
-
-        $escuelas = Escuela::where('facultad_id', $facultad)->get();
-        foreach ($escuelas as $esc) {
-            array_push($cargas, ['escuela_id' => $esc->escuela_id, 'escuela' => $esc->nombre,
-                'num_fr' => CursoProgramado::where('semestre', $semestre)
-                    ->where('Escuela', $esc->escuela_id)
-                    ->with('formulas')
-                    ->distinct()
-                    ->count(),
-                'num_secciones' => CursoProgramado::select('Escuela', 'Curso', 'Seccion')
-                    ->where('Semestre', $semestre)
-                    ->where('Escuela', $esc->escuela_id)
-                    ->count('Seccion'),
-                'num_cursos' => CursoProgramado::select('Escuela', 'Curso', 'Seccion')
-                    ->where('Semestre', $semestre)
-                    ->where('Escuela', $esc->escuela_id)
-                    ->distinct()
-                    ->count('Curso')]);
-        }
-        $cargas=$this->convierteConsultaAObjeto($cargas);
-        dd($cargas);
-
-        return view('app.facultad.recursos.formulas', compact('facultad', 'facultades', 'semestres'));
-    }
-
-    public function notas()
-    {
-        $facultades = user()->facultades;
-        $semestres = Semestre::all();
-        return view('app.facultad.recursos.notas', compact('facultad', 'facultades', 'semestres'));
-    }
-
     public function index($facultad,$semestre)
     {
         $departamentos=DepartamentoAcademico::select('id','nombre')
@@ -102,11 +66,9 @@ class RecursosController extends Controller
             $formula->notasnoi=$formula->where('c_notas','0')->count();
             return $formula;
         });
-        dd($formulas);
         $legajos=$this->convierteConsultaAObjeto($legajos);
         $total_legajos=$legajos->sum('c_legajo');
         $total_docentes=$legajos->sum('c_docentes');
-
         return view('app.facultad.recursos.index', compact('facultad','total_notas_ingresadas','legajos','total_legajos','total_docentes','total_formulas_ingresadas','total_secciones','departamentos', 'facultades', 'semestres','formulas'));
 
     }

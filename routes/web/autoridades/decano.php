@@ -28,7 +28,7 @@ Route::group(['middleware' => ['web', 'auth:admin']], function () {
     /**
      * Recursos
      */
-   Route::get('facultad/{facultad}/plan_accion/{semestre}', 'Web\Facultad\RecursosController@index')->name('app.facultad.recursos.index');
+   Route::get('facultad/{facultad}/recursos/{semestre}', 'Web\Facultad\RecursosController@index')->name('app.facultad.recursos.index');
     /**
      * Matriculas
      */
