@@ -87,7 +87,9 @@ class MatriculaController extends Controller
     {
 
         if(!user()->administrador()){
-            return abort(403, 'La matrícula en esta escuela no está en las fechas permitidas');
+            return response([
+                'msg' => 'La matrícula en esta escuela no está en las fechas permitidas'
+            ], 403);
         }
 
         $sin_restricciones_horario = false;
@@ -250,7 +252,9 @@ class MatriculaController extends Controller
         }
 
         if(!user()->administrador()){
-            return abort(403, 'La matrícula en esta escuela no está en las fechas permitidas');
+            return response([
+                'msg' => 'La matrícula en esta escuela no está en las fechas permitidas'
+            ], 403);
         }
 
         $rendimiento = Rendimiento::findOrFail($id);
