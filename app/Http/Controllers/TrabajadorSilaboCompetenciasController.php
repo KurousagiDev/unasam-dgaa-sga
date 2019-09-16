@@ -2,10 +2,13 @@
 
 namespace App\Http\Controllers;
 
+use App\Curso;
 use App\CursoProgramado;
 use App\Escuela;
 use App\Formula;
 use App\Models\Sga\Bibliografia;
+use App\Models\Sga\CompetenciaEspecifica;
+use App\Models\Sga\CompetenciaGenerica;
 use App\Models\Sga\Duracion;
 use App\Models\Sga\Sumilla;
 use App\Models\Sga\SumillaCapacidad;
@@ -223,6 +226,16 @@ class TrabajadorSilaboCompetenciasController extends Controller
     public function show(Trabajador $trabajador, $cursoprogramado, Request $request)
     {
         $cursoprogramado = CursoProgramado::findOrFail($cursoprogramado);
+        //Igualar escuela, curricula, y curso para sacar datos del curso sale del cursoprogramado
+
+
+        if($cursoprogramado->datoscurso->unidadescompetencias->competencia_type=='App\Models\Sga\CompetenciaGenerica'){
+            $cursoprogramado->competencia=CompetenciaGenerica::findOrFail($cursoprogramado->datoscurso->unidadescompetencias->competencia_id);
+        }else{
+            $cursoprogramado->competencia=CompetenciaEspecifica::findOrFail($cursoprogramado->datoscurso->unidadescompetencias->competencia_id);
+        }
+
+
         $duracion = Duracion::where('semestre', $cursoprogramado->Semestre)->first();
         $formulas = Formula::where('curso_programado_id', $cursoprogramado->CursoProgramado)->where('variable_id', 0)->get();
         $formulas->map(function ($formula) {
@@ -251,11 +264,51 @@ class TrabajadorSilaboCompetenciasController extends Controller
      */
     public function edit(Trabajador $trabajador, $cursoprogramado)
     {
-
         $cursoprogramado = CursoProgramado::findOrFail($cursoprogramado);
+        $cursoprogramado->resumen=utf8_encode($cursoprogramado->datoscurso->resumen);
+        if($cursoprogramado->datoscurso->unidadescompetencias->competencia_type=='App\Models\Sga\CompetenciaGenerica'){
+            $cursoprogramado->tipocompetencia='1';
+            $competencia=CompetenciaGenerica::findOrFail($cursoprogramado->datoscurso->unidadescompetencias->competencia_id);
+            $cursoprogramado->competencia=utf8_encode($competencia->descripcion);
+        }else{
+            $cursoprogramado->tipocompetencia='2';
+            $competencia=CompetenciaEspecifica::findOrFail($cursoprogramado->datoscurso->unidadescompetencias->competencia_id);
+            $cursoprogramado->competencia=utf8_encode($competencia->descripcion);
+        }
+        $cursoprogramado->unidadcompetencia=utf8_encode($cursoprogramado->datoscurso->unidadescompetencias->descripcion);
+        $cursoprogramado->capacidades=$cursoprogramado->datoscurso->capacidades;
+        $cursoprogramado->capacidades->map(function ($capacidad){
+            $capacidad->capacidad=utf8_encode($capacidad->nombre);
+            return $capacidad;
+        });
+        $cursoprogramado->problemas=$cursoprogramado->datoscurso->problemas;
+        $cursoprogramado->problemas->map(function ($problema){
+            $problema->problema=utf8_encode($problema->descripcion);
+            return $problema;
+        });
+        $cursoprogramado->unidades=$cursoprogramado->datoscurso->capacidades;
+        $cursoprogramado->unidades->map(function ($unidad){
+            $unidad->nombre=utf8_encode($unidad->nombre);
+            $unidad->semanas=[];
+            $unidad->unidad='';
+            $unidad->numero='';
+            $unidad->indicador='';
+            $unidad->procedimiento='';
+            $unidad->instrumento='';
+            $unidad->evidencia='';
+            $unidad->peso='1';
+            return $unidad;
+        });
+        $cursoprogramado->libros=[];
+        $cursoprogramado->paginas=[];
+        $cursoprogramado->consejeria='';
+        $cursoprogramado->investigacion='';
+        $cursoprogramado->responsabilidad='';
         $duracion = Duracion::where('Semestre', $cursoprogramado->Semestre)->first();
         $tipocompetencia = TipoCompetencia::all();
-        return view('app.trabajador.silabo_competencias.index', compact('cursoprogramado', 'trabajador', 'duracion', 'tipocompetencia'));
+
+        return view('app.trabajador.silabo_competencias.index', compact('cursoprogramado', 'trabajador', 'duracion',
+            'tipocompetencia'));
     }
 
     /**
@@ -440,6 +493,7 @@ class TrabajadorSilaboCompetenciasController extends Controller
         $cursoprogramado = CursoProgramado::findOrFail($cursoprogramado);
         $duracion = Duracion::where('Semestre', $cursoprogramado->Semestre)->first();
         $tipocompetencia = TipoCompetencia::all();
+
 
         return view('app.trabajador.silabo_competencias.edit', compact('cursoprogramado', 'trabajador', 'duracion',
             'tipocompetencia'));
