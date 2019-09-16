@@ -62,7 +62,7 @@ class FormulaController extends Controller
             return $cursos;
         }
         if(user()->administrador()){
-            return $cursos;
+            dd($cursos);
         }
         $cursos->map(function ($curso, $key) {
             $curso->escuela_id = $curso->Escuela;
