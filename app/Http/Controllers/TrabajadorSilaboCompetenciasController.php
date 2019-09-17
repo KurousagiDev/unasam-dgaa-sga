@@ -265,17 +265,17 @@ class TrabajadorSilaboCompetenciasController extends Controller
     public function edit(Trabajador $trabajador, $cursoprogramado)
     {
         $cursoprogramado = CursoProgramado::findOrFail($cursoprogramado);
-        $cursoprogramado->resumen=utf8_decode($cursoprogramado->datoscurso->resumen);
+        $cursoprogramado->resumen=$cursoprogramado->datoscurso->resumen;
         if($cursoprogramado->datoscurso->unidadescompetencias->competencia_type=='App\Models\Sga\CompetenciaGenerica'){
             $cursoprogramado->tipocompetencia='1';
             $competencia=CompetenciaGenerica::findOrFail($cursoprogramado->datoscurso->unidadescompetencias->competencia_id);
-            $cursoprogramado->competencia=utf8_decode($competencia->descripcion);
+            $cursoprogramado->competencia=$competencia->descripcion;
         }else{
             $cursoprogramado->tipocompetencia='2';
             $competencia=CompetenciaEspecifica::findOrFail($cursoprogramado->datoscurso->unidadescompetencias->competencia_id);
-            $cursoprogramado->competencia=utf8_decode($competencia->descripcion);
+            $cursoprogramado->competencia=$competencia->descripcion;
         }
-        $cursoprogramado->unidadcompetencia=utf8_decode($cursoprogramado->datoscurso->unidadescompetencias->descripcion);
+        $cursoprogramado->unidadcompetencia=$cursoprogramado->datoscurso->unidadescompetencias->descripcion;
 
         $cursoprogramado2=$this->convierteModeloAObjeto($cursoprogramado->toArray());
 
