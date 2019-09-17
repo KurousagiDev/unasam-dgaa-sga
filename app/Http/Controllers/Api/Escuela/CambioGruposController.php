@@ -5,9 +5,11 @@ namespace App\Http\Controllers\Api\Escuela;
 use App\CursoProgramado;
 use App\CursoProgramadoGrupo;
 use App\Escuela;
+use App\Models\Audit\Alumno\CambioGrupo;
 use App\Rendimiento;
 use App\Trabajador;
 use App\Traits\AsignaVariables;
+use Carbon\Carbon;
 use DB;
 
 use App\Http\Requests\EscuelaRequest as Request;
@@ -140,7 +142,6 @@ class CambioGruposController extends Controller
             return response([
                 'message' => 'Tiene un cruce de horarios con: ' . implode(', ', array_column($cruces, 'Nombre')),
                 'seccion_seleccionada' => $rendimiento->Seccion . '-' . $rendimiento->Grupo
-
             ], 403);
         }
         if (!user()->administrador()) {
@@ -154,7 +155,16 @@ class CambioGruposController extends Controller
         /**
          * Actualiza el rendimiento
          */
-
+        CambioGrupo::create([
+            'rendimiento_id' => $rendimiento->Rendimiento,
+            'seccion_inicial' => $rendimiento->Seccion,
+            'grupo_inicial' => $rendimiento->Grupo,
+            'seccion_nueva' => $seccion,
+            'grupo_nueva' => $grupo,
+            'modificador_id' => user()->getId(),
+            'modificador_type' => get_class(user()),
+            'fecha_modificacion' => Carbon::now()->toDateTimeString()
+        ]);
         $rendimiento->update([
             'Seccion' => $seccion,
             'Grupo' => $grupo
