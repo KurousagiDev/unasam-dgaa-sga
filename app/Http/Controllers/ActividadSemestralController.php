@@ -81,7 +81,7 @@ class ActividadSemestralController extends Controller
         ActividadSemestral::where('trabajador_id', $trabajador->getId())->delete();
         ActividadSemestral::create([
             'trabajador_id' => $trabajador->getId(),
-            'semestre' => '2019-1',
+            'semestre' => '2019-2',
             'contenido' => json_encode($request->all()),
         ]);
 
@@ -100,7 +100,7 @@ class ActividadSemestralController extends Controller
         $actividad_semestre = ActividadSemestral::where('trabajador_id', $trabajador->getId())->firstOrFail();
 
         $cursos = collect(DB::connection('sqlsrv')->select('kw_docente_carga ?,?,?,?,?,?', array('01', $trabajador->DepartamentoAcademico,
-            '2019-1', 'C', $trabajador->Trabajador, 'N')));
+            '2019-2', 'C', $trabajador->Trabajador, 'N')));
         //dd($cursos);
         $cargas = CursoProgramado::where('TrabajadorTeoria', $trabajador->Trabajador)->where('Semestre', config('settings')->semestre)
             ->whereIn('tipo', ['N', 'P'])
