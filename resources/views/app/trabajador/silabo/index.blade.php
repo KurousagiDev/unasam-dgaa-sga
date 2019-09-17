@@ -238,7 +238,7 @@
                         </div>
                     </div>
                     <div class="row" v-if="!carga.tiene_silabo && !carga.tiene_competencias">
-                        <div class="col-md-6 col-sm-6">
+                        {{--<div class="col-md-6 col-sm-6">
                             <div class="row">
                                 <div class="col-md-12">
                                     <h5>Por objetivos</h5>
@@ -271,7 +271,7 @@
                                     <small>Peso máximo 1.5 Mb. Formatos permitidos: .pdf</small>
                                 </div>
                             </div>
-                        </div>
+                        </div>--}}
                         <div class="col-md-6 col-sm-6">
                             <div class="row">
                                 <div class="col-md-12">
@@ -286,6 +286,14 @@
                                        class="btn btn-primary btn-block">Registrar sílabo</a>
                                 </div>
                             </div>
+                            {{--
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <a :href="'/trabajador/{{$trabajador->Trabajador}}/rubrica/'+carga.curso_programado_id"
+                                       class="btn btn-success btn-block">Registrar rúbrica</a>
+                                </div>
+                            </div>
+                            --}}
                         </div>
                     </div>
                 </div>
