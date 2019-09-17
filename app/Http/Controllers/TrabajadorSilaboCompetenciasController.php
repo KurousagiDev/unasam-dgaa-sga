@@ -228,14 +228,6 @@ class TrabajadorSilaboCompetenciasController extends Controller
         $cursoprogramado = CursoProgramado::findOrFail($cursoprogramado);
         //Igualar escuela, curricula, y curso para sacar datos del curso sale del cursoprogramado
 
-
-        if($cursoprogramado->datoscurso->unidadescompetencias->competencia_type=='App\Models\Sga\CompetenciaGenerica'){
-            $cursoprogramado->competencia=CompetenciaGenerica::findOrFail($cursoprogramado->datoscurso->unidadescompetencias->competencia_id);
-        }else{
-            $cursoprogramado->competencia=CompetenciaEspecifica::findOrFail($cursoprogramado->datoscurso->unidadescompetencias->competencia_id);
-        }
-
-
         $duracion = Duracion::where('semestre', $cursoprogramado->Semestre)->first();
         $formulas = Formula::where('curso_programado_id', $cursoprogramado->CursoProgramado)->where('variable_id', 0)->get();
         $formulas->map(function ($formula) {
