@@ -12,7 +12,7 @@ class RendimientoEliminado extends Model
 
     public $timestamps = false;
 
-    protected $guarded = ['Rendimiento'];
+    protected $guarded = ['id'];
 
     public function datos_alumno()
     {
