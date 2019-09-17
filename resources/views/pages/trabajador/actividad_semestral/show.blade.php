@@ -33,7 +33,7 @@
         <div class="row">
             <div class="col-xs-12">
                 <h3>Declaración de Actividad Semestral
-                    <small>2019-1</small>
+                    <small>{{$semestre}}</small>
                 </h3>
             </div>
         </div>
