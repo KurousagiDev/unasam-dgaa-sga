@@ -288,6 +288,7 @@ class TrabajadorSilaboCompetenciasController extends Controller
         $cursoprogramado->problemas=$cursoprogramado->datoscurso->problemas;
         $cursoprogramado->problemas->map(function ($problema){
             $problema->problema=utf8_encode($problema->descripcion);
+            $problema->descripcion=utf8_encode($problema->descripcion);
             return $problema;
         });
         $cursoprogramado->unidades=$cursoprogramado->datoscurso->capacidades;

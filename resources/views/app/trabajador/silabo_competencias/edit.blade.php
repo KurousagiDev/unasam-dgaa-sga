@@ -192,18 +192,18 @@
                                         <label class="col-lg-3 control-label"><b>Capacidades</b></label>
                                         <div class="col-lg-4">
                                             <button class="btn btn-xs btn-primary btn-labeled fa fa-plus"
-                                                    v-on:click="agregarCapacidad" type="button" disabled>
+                                                    v-on:click="agregarCapacidad" type="button">
                                             </button>
                                         </div>
                                     </div>
                                     <div class="row" v-for="capacidad in silabo.capacidades" style="padding-top: 5px">
                                         <div class="col-md-5 col-md-offset-3">
                                             <input type="text" placeholder="capacidad" v-model="capacidad.capacidad"
-                                                   class="form-control" disabled>
+                                                   class="form-control">
                                         </div>
                                         <div class="col-md-4">
                                             <button class="btn btn-xs btn-danger btn-labeled fa fa-remove"
-                                                    v-on:click.prevent="silabo.capacidades.$remove(capacidad)" disabled>Eliminar
+                                                    v-on:click.prevent="silabo.capacidades.$remove(capacidad)">Eliminar
                                             </button>
                                         </div>
                                     </div>
@@ -214,18 +214,18 @@
                                         <label class="col-lg-3 control-label"><b>Problemas que resuelve</b></label>
                                         <div class="col-lg-4">
                                             <button class="btn btn-xs btn-primary btn-labeled fa fa-plus"
-                                                    v-on:click="agregarProblema" type="button" disabled>
+                                                    v-on:click="agregarProblema" type="button">
                                             </button>
                                         </div>
                                     </div>
                                     <div class="row" v-for="problema in silabo.problemas" style="padding-top: 5px">
                                         <div class="col-md-5 col-md-offset-3">
                                             <input type="text" placeholder="problema" v-model="problema.problema"
-                                                   class="form-control" disabled>
+                                                   class="form-control">
                                         </div>
                                         <div class="col-md-4">
                                             <button class="btn btn-xs btn-danger btn-labeled fa fa-remove"
-                                                    v-on:click.prevent="silabo.problemas.$remove(problema)" disabled>Eliminar
+                                                    v-on:click.prevent="silabo.problemas.$remove(problema)">Eliminar
                                             </button>
                                         </div>
                                     </div>
@@ -239,7 +239,7 @@
 
                                     <div class="col-md-4">
                                         <button class="btn btn-xs btn-info btn-labeled fa fa-plus"
-                                                v-on:click.prevent="agregarUnidad()" disabled>Agregar
+                                                v-on:click.prevent="agregarUnidad()">Agregar
                                         </button>
                                     </div>
 
@@ -252,7 +252,7 @@
                                                            v-model="unidad.nombreUnidad"
                                                            placeholder="Nombre de Unidad" required>
                                                     <button class="btn btn-xs btn-danger btn-labeled fa fa-remove"
-                                                            v-on:click.prevent="eliminarUnidad(unidad)" disabled>
+                                                            v-on:click.prevent="eliminarUnidad(unidad)">
                                                         Eliminar
                                                         Unidad
                                                     </button>
