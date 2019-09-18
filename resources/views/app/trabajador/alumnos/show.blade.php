@@ -1,5 +1,5 @@
 @extends('layout.principal')
-@section('pagetitle', 'Lista de matriculados')
+@section('pagetitle', 'Lista de matriculados - '.$escuela->nombre. ' - ' . $curso_programado->Seccion . ' - '. $curso_programado->datoscurso->Nombre . ' - ' . $curso_programado->Semestre)
 @section('title')
     <h1 class="page-header text-overflow">Lista de matriculados - {{$curso_programado->datoscurso->Nombre}}
         - {{$curso_programado->Semestre}}<br>
@@ -89,4 +89,9 @@
     </style>
 @endsection
 @section('js')
+    <script>
+        $(document).ready(function () {
+            $("#docentes_table").DataTable();
+        });
+    </script>
 @endsection
