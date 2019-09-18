@@ -5,6 +5,7 @@
 
 @section('content')
     <div class="row" id="app">
+        @if(user()->esDecano())
         <div class="cold-md-12">
             @foreach($num as $n=>$nu)
             @php($n+1)
@@ -26,6 +27,7 @@
                 </div>
             @endforeach
         </div>
+        @endif
         <div class="col-md-12">
             <div class="col-md-4">
                 <div class="row">

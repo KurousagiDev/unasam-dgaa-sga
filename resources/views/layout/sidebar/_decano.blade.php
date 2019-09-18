@@ -1,4 +1,4 @@
-<li class="list-header text-center">By Bach. Kevin rivera vergaray</li>
+
 @include('layout.sidebar._sidebar_item', ['id' => 'inicio', 'url' => route('user.show', user()),
 'icon' => 'fa fa-home', 'text' => 'Inicio', 'is_title' => false])
 <li class="list-divider"></li>
