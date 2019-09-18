@@ -63,6 +63,7 @@ class CrucesHorarioController extends Controller
         $escuela = user()->escuelas()->findOrFail($escuela);
         $testudiantes = $scruces->count();
         $num = array();
+        if(user()->esDecano()){
         foreach ($escuelas as $esc) {
             array_push($num, ['escuela_id' => $esc->escuela_id, 'escuela' => $esc->nombre,
                 'num_m' => DB::connection('sqlsrv')->table('Rendimiento')
@@ -71,7 +72,7 @@ class CrucesHorarioController extends Controller
                     ->where('Semestre', $semestre)
                     ->where('Escuela', $esc->escuela_id)
                     ->count('Alumno')]);
-        }
+        }}
 
         $num = $this->convierteConsultaAObjeto($num);
         $totalesc=$num->where('escuela_id',$escuela->escuela_id)->sum('num_m');
