@@ -145,7 +145,7 @@ class CambioGruposController extends Controller
             ], 403);
         }
         if (!user()->administrador()) {
-            if(user()->id != 30 || user()->id != 17 || user()->id != 23){
+            if(user()->id != 30 || user()->id != 17 || user()->id != 23 || user()->id != 8){
                 return response([
                     'message' => 'No se puede cambiar grupos',
                     'seccion_seleccionada' => $rendimiento->Seccion . '-' . $rendimiento->Grupo
