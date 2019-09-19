@@ -29,7 +29,6 @@ class ReincorporacionController extends Controller
         $reincorporaciones = DB::connection('sqlsrv')->select('EXEC sga.kw_escuela_alumnos_por_estado ?,?,?', [
             $semestre, $escuela->escuela_id, $estado
         ]);
-        dd($reincorporaciones);
         $reincorporaciones = $this->convierteConsultaAObjeto($reincorporaciones);
 
         $escuelas = user()->escuelas()->orderBy('nombre', 'Asc')->get();
