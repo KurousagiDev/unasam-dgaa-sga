@@ -242,11 +242,6 @@ class MatriculaController extends Controller
             ], 403);
         }
 
-        if(!user()->administrador()){
-            return response([
-                'message' => 'La matrícula en esta escuela no está en las fechas permitidas'
-            ], 403);
-        }
 
         if ($alumno->pago == 1) {
             return response([
@@ -258,7 +253,7 @@ class MatriculaController extends Controller
         if (!user()->administrador()) {
             if (!$rendimiento->modificable) {
                 return response([
-                    'msg' => 'No se puede modificar'
+                    'message' => 'No se puede modificar, matriculas anteriores'
                 ], 401);
             }
             //    abort(403);

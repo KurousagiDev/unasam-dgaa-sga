@@ -86,11 +86,7 @@ class MatriculaController extends Controller
     public function store(Alumno $alumno, MatriculaRequest $request)
     {
 
-        if(!user()->administrador()){
-            return response([
-                'message' => 'La matrícula en esta escuela no está en las fechas permitidas'
-            ], 403);
-        }
+
 
         $sin_restricciones_horario = false;
         $sin_restricciones_capacidad = false;
@@ -103,6 +99,13 @@ class MatriculaController extends Controller
         $estado_alumno = $alumno->estado()->where('semestre', $semestre)->first();
         if (!$estado_alumno->puede_matricularse) {
             return response(['message' => 'Alumno Desactivado'], 403);
+        }
+        if(!user()->administrador()){
+            if($estado_alumno->id != 42){
+                return response([
+                    'message' => 'La matrícula en esta escuela no está en las fechas permitidas'
+                ], 403);
+            }
         }
         /**
          * No revisar la capacidad para estos alumnos
