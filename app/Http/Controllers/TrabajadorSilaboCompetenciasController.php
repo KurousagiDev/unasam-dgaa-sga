@@ -10,6 +10,7 @@ use App\Models\Sga\Bibliografia;
 use App\Models\Sga\CompetenciaEspecifica;
 use App\Models\Sga\CompetenciaGenerica;
 use App\Models\Sga\Duracion;
+use App\Models\Sga\RecomendacionSilabo;
 use App\Models\Sga\Sumilla;
 use App\Models\Sga\SumillaCapacidad;
 use App\Models\Sga\SumillaProblema;
@@ -236,7 +237,7 @@ class TrabajadorSilaboCompetenciasController extends Controller
         });
 
         if ($request->has('pdf')) {
-         //   return view('app.trabajador.silabo_competencias.print', compact('trabajador', 'cursoprogramado', 'duracion', 'formulas'));
+            //   return view('app.trabajador.silabo_competencias.print', compact('trabajador', 'cursoprogramado', 'duracion', 'formulas'));
             return PDF::loadView('app.trabajador.silabo_competencias.print', compact('trabajador', 'cursoprogramado', 'duracion', 'formulas'))
                 ->setOption('enable-javascript', true)
                 ->setOption('javascript-delay', 2500)
@@ -244,7 +245,6 @@ class TrabajadorSilaboCompetenciasController extends Controller
                 ->setOption('no-stop-slow-scripts', true)
                 ->stream('Silabo.pdf');
         }
-
         return view('app.trabajador.silabo_competencias.reporte', compact('trabajador', 'cursoprogramado', 'duracion', 'formulas'));
     }
 
@@ -257,43 +257,43 @@ class TrabajadorSilaboCompetenciasController extends Controller
     public function edit(Trabajador $trabajador, $cursoprogramado)
     {
         $cursoprogramado = CursoProgramado::findOrFail($cursoprogramado);
-        $cursoprogramado->resumen=$cursoprogramado->datoscurso->resumen;
-        if($cursoprogramado->datoscurso->unidadescompetencias->competencia_type=='App\Models\Sga\CompetenciaGenerica'){
-            $cursoprogramado->tipocompetencia='1';
-            $competencia=CompetenciaGenerica::findOrFail($cursoprogramado->datoscurso->unidadescompetencias->competencia_id);
-            $cursoprogramado->competencia=$competencia->descripcion;
-        }else{
-            $cursoprogramado->tipocompetencia='2';
-            $competencia=CompetenciaEspecifica::findOrFail($cursoprogramado->datoscurso->unidadescompetencias->competencia_id);
-            $cursoprogramado->competencia=$competencia->descripcion;
+        $cursoprogramado->resumen = $cursoprogramado->datoscurso->resumen;
+        if ($cursoprogramado->datoscurso->unidadescompetencias->competencia_type == 'App\Models\Sga\CompetenciaGenerica') {
+            $cursoprogramado->tipocompetencia = '1';
+            $competencia = CompetenciaGenerica::findOrFail($cursoprogramado->datoscurso->unidadescompetencias->competencia_id);
+            $cursoprogramado->competencia = $competencia->descripcion;
+        } else {
+            $cursoprogramado->tipocompetencia = '2';
+            $competencia = CompetenciaEspecifica::findOrFail($cursoprogramado->datoscurso->unidadescompetencias->competencia_id);
+            $cursoprogramado->competencia = $competencia->descripcion;
         }
-        $cursoprogramado->unidadcompetencia=$cursoprogramado->datoscurso->unidadescompetencias->descripcion;
+        $cursoprogramado->unidadcompetencia = $cursoprogramado->datoscurso->unidadescompetencias->descripcion;
 
-        $cursoprogramado2=$this->convierteModeloAObjeto($cursoprogramado->toArray());
+        $cursoprogramado2 = $this->convierteModeloAObjeto($cursoprogramado->toArray());
 
 
-        $cursoprogramado->capacidades=$cursoprogramado->datoscurso->capacidades;
-        $cursoprogramado->capacidades->map(function ($capacidad){
-            $capacidad->capacidad=utf8_encode($capacidad->nombre);
+        $cursoprogramado->capacidades = $cursoprogramado->datoscurso->capacidades;
+        $cursoprogramado->capacidades->map(function ($capacidad) {
+            $capacidad->capacidad = utf8_encode($capacidad->nombre);
             return $capacidad;
         });
-        $cursoprogramado->problemas=$cursoprogramado->datoscurso->problemas;
-        $cursoprogramado->problemas->map(function ($problema){
-            $problema->problema=utf8_encode($problema->descripcion);
-            $problema->descripcion=utf8_encode($problema->descripcion);
+        $cursoprogramado->problemas = $cursoprogramado->datoscurso->problemas;
+        $cursoprogramado->problemas->map(function ($problema) {
+            $problema->problema = utf8_encode($problema->descripcion);
+            $problema->descripcion = utf8_encode($problema->descripcion);
             return $problema;
         });
-        $cursoprogramado->unidades=$cursoprogramado->datoscurso->capacidades;
-        $cursoprogramado->unidades->map(function ($unidad){
-            $unidad->nombre=utf8_encode($unidad->nombre);
-            $unidad->semanas=[];
-            $unidad->unidad='';
-            $unidad->numero='';
-            $unidad->indicador='';
-            $unidad->procedimiento='';
-            $unidad->instrumento='';
-            $unidad->evidencia='';
-            $unidad->peso='1';
+        $cursoprogramado->unidades = $cursoprogramado->datoscurso->capacidades;
+        $cursoprogramado->unidades->map(function ($unidad) {
+            $unidad->nombre = utf8_encode($unidad->nombre);
+            $unidad->semanas = [];
+            $unidad->unidad = '';
+            $unidad->numero = '';
+            $unidad->indicador = '';
+            $unidad->procedimiento = '';
+            $unidad->instrumento = '';
+            $unidad->evidencia = '';
+            $unidad->peso = '1';
             return $unidad;
         });
 
@@ -309,7 +309,7 @@ class TrabajadorSilaboCompetenciasController extends Controller
         $cursoprogramado2['investigacion'] = '';
         $cursoprogramado2['responsabilidad'] = '';
 
-        return view('app.trabajador.silabo_competencias.index', compact('cursoprogramado','cursoprogramado2', 'trabajador', 'duracion',
+        return view('app.trabajador.silabo_competencias.index', compact('cursoprogramado', 'cursoprogramado2', 'trabajador', 'duracion',
             'tipocompetencia'));
     }
 
@@ -342,8 +342,8 @@ class TrabajadorSilaboCompetenciasController extends Controller
         $unidades = $request->get('silabo')['unidades'];
         $libros = $request->get('silabo')['libros'];
         $paginas = $request->get('silabo')['paginas'];
-       // $unidades_eliminadas = $request->get('unidades_eliminadas');
-       // $semanas_eliminadas = $request->get('semanas_eliminadas');
+        // $unidades_eliminadas = $request->get('unidades_eliminadas');
+        // $semanas_eliminadas = $request->get('semanas_eliminadas');
 
         /* foreach ($unidades_eliminadas as $eliminada){
             $unidad=Unidad::findOrFail($eliminada['id']);
@@ -475,14 +475,18 @@ class TrabajadorSilaboCompetenciasController extends Controller
     public function destroy(Trabajador $trabajador, $cursoprogramado, Request $request)
     {
         $silabo = \App\Models\Sga\Silabo::where('CursoProgramado', $cursoprogramado)->first();
+
         $sumilla_id = $silabo->sumilla->id;
+
         $silabo->sumilla->sumilla_problemas()->delete();
         $silabo->sumilla->sumilla_capacidades()->delete();
-
-        foreach ($silabo->unidades as $unidad) {
-            $unidad->semanas()->delete();
-            $unidad->delete();
+        if ($silabo->unidades) {
+            foreach ($silabo->unidades as $unidad) {
+                $unidad->semanas()->delete();
+                $unidad->delete();
+            }
         }
+
         $silabo->libros()->delete();
         $silabo->paginas()->delete();
         $silabo->delete();
@@ -566,5 +570,17 @@ class TrabajadorSilaboCompetenciasController extends Controller
         return [
             'silabo' => $silabo,
         ];
+    }
+
+    public function recomendacion(Trabajador $trabajador, $cursoprogramado, Request $request)
+    {
+        RecomendacionSilabo::where('CursoProgramado',$cursoprogramado)->delete();
+        RecomendacionSilabo::create([
+            'problema' => $request->get('problema'),
+            'solucion' => $request->get('solucion'),
+            'CursoProgramado' => $cursoprogramado,
+            'usuario_id'=>user()->getId(),
+            'usuario_type'=>get_class(user())
+        ]);
     }
 }

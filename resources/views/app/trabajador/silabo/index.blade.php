@@ -104,6 +104,7 @@
                                             <div class="label label-danger" v-else>No revisado</div>
                                         </div>
                                     </div>
+
                                     <div class="row" v-if="carga.competencias.revisado">
                                         <div class="col-md-12">
                                             <h5 class="text-thin">Estado de la validación</h5>
@@ -116,8 +117,8 @@
                                                 Sílabo observado
                                             </div>
                                         </div>
-
                                     </div>
+
                                 </div>
                                 <div class="col-md-6">
                                     <div class="row">
@@ -296,6 +297,44 @@
                             --}}
                         </div>
                     </div>
+
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <h5>Recomendación</h5><h6>(opcional)</h6>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="row">
+                                    <div class="col-md-12">
+                                        <h5 class="text-thin">¿Tuvo inconvenientes con la sumilla del curso?</h5>
+                                        <textarea v-model="carga.recomendacion.problema" id="" cols="35" rows="10"></textarea>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="row">
+                                    <div class="col-md-12">
+                                        <h5 class="text-thin">Puede registrar algunas posibles soluciones</h5>
+                                        <textarea v-model="carga.recomendacion.solucion" id="" cols="35" rows="10"></textarea>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-12">
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <button type="button" @click="guardarRecomendacion"
+                                            class="btn btn-info">
+                                        Registrar recomendación
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
                 </div>
                 <div class="panel-body" v-else>
                     <div class="row">
@@ -322,8 +361,9 @@
                 semestre: 0,
                 cargas: [],
                 carga: {
-                    id: 0
-                }
+                    id: 0,
+                    recomendacion: {'problema':'','solucion':''}
+                },
             },
             ready: function () {
                 Dropzone.autoDiscover = false;
@@ -337,6 +377,18 @@
                         this.cargas = response.data.cargas;
                     }).catch(function (response) {
                         this.notify('danger', 'Error', 'No se pudo cargar');
+                    });
+                },
+                guardarRecomendacion: function () {
+                    this.$http.get('/trabajador/{{$trabajador->Trabajador}}/silabo_competencias/' + this.carga.curso_programado_id + '/recomendacion', {
+                        problema: this.carga.recomendacion.problema,
+                        solucion: this.carga.recomendacion.solucion
+                    }).then(function (response) {
+                        $("#app").niftyOverlay('hide');
+                        this.notify('success', 'Se grabó la recomendación', '');
+                    }).catch(function (response) {
+                        this.notify('danger', 'No se guardó la recomendación', '');
+                        $("#app").niftyOverlay('hide');
                     });
                 },
                 seleccionar: function (carga) {
