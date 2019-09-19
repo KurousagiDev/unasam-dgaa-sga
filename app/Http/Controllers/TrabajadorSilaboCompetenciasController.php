@@ -576,8 +576,8 @@ class TrabajadorSilaboCompetenciasController extends Controller
     {
         RecomendacionSilabo::where('CursoProgramado',$cursoprogramado)->delete();
         RecomendacionSilabo::create([
-            'problema' => $request->get('problema'),
-            'solucion' => $request->get('solucion'),
+            'problema' => utf8_decode($request->get('problema')),
+            'solucion' => utf8_decode($request->get('solucion')),
             'CursoProgramado' => $cursoprogramado,
             'usuario_id'=>user()->getId(),
             'usuario_type'=>get_class(user())
