@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Api\Trabajador;
 
 use App\Models\Sga\Departamento\NotificacionIncumplimiento;
+use App\Models\Sga\RecomendacionSilabo;
 use App\Silabo;
 use App\Trabajador;
 use App\Traits\AsignaVariables;
@@ -45,6 +46,18 @@ class SilaboController extends Controller
                 $notificacion->mensaje = utf8_encode($notificacion->mensaje);
                 return $notificacion;
             });
+            $carga->recomendacion=RecomendacionSilabo::select('id','problema','solucion')->where('CursoProgramado',$carga->curso_programado_id)
+                ->first();
+            if($carga->recomendacion){
+                $carga->recomendacion->problema= utf8_encode($carga->recomendacion->problema);
+                $carga->recomendacion->solucion= utf8_encode($carga->recomendacion->solucion);
+            }else{
+                $carga->recomendacion=(object)[
+                    'problema'=>'',
+                    'solucion'=>''
+                ];
+            }
+
             return $carga;
         });
 
