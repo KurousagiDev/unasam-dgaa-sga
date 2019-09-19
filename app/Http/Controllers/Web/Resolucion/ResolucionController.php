@@ -50,12 +50,12 @@ class ResolucionController extends Controller
            // return abort(403, 'El proceso de registro de resoluciones ha terminado');
 
             Alumno::whereIn('alumno', $datos['alumno'])->update(['Activo' => true, 'Observaciones' => 'Reincorporación ' . $datos['semestre']]);
-           /*
+
            Estado::where('semestre', $datos['semestre'])->whereIn('alumno_id', $datos['alumno'])->update([
                 'puede_matricularse' => true,
-                'estado_id' => '34'
+                'estado_id' => 42
             ]);
-           */
+
         }
         if ($datos['motivo'] == 'reserva') {
             if (!user()->administrador()) {
