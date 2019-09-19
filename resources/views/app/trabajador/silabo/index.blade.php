@@ -423,7 +423,7 @@
                             confirmButtonText: 'Sí, eliminar',
                             showLoaderOnConfirm: true
                         }, function () {
-                            self.$http.delete('/trabajador/{{$trabajador->Trabajador}}/competencias/' + cursoprogramado, {}).then(function (response) {
+                            self.$http.delete('/trabajador/{{$trabajador->Trabajador}}/silabo_competencias/' + cursoprogramado, {}).then(function (response) {
                                 swal('Correcto', 'Silabo eliminado', 'success');
                                 location.reload();
                             }).catch(function (response) {
