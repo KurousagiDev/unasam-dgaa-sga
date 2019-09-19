@@ -42,7 +42,7 @@ Route::group(['middleware' => ['auth:admin,docente', 'fichadocente']], function 
     /**
      * Silabos
      */
-   // Route::resource('trabajador.silabo', 'TrabajadorSilaboController');
+    // Route::resource('trabajador.silabo', 'TrabajadorSilaboController');
     Route::resource('trabajador.silabo', 'Web\Trabajador\SilaboController');
     Route::resource('silabo', 'SilaboController');
     /**
@@ -51,6 +51,7 @@ Route::group(['middleware' => ['auth:admin,docente', 'fichadocente']], function 
     Route::resource('trabajador.silabo_competencias', 'TrabajadorSilaboCompetenciasController');
     Route::get('trabajador/{trabajador}/silabo_competencias/{cursoprogramado}/mostrarSilabo', 'TrabajadorSilaboCompetenciasController@mostrarSilabo')->name('mostrarSilabo');
     Route::get('trabajador/{trabajador}/silabo_competencias/{cursoprogramado}/mandarSilabo', 'TrabajadorSilaboCompetenciasController@mandarSilabo')->name('mandarSilabo');
+    Route::put('trabajador/{trabajador}/silabo_competencias/{cursoprogramado}/recomendacion', 'TrabajadorSilaboCompetenciasController@recomendacion')->name('recomendacion');
     /*Route::resource('silabo_competencias', 'SilaboCompetenciasController');
 
     /**
@@ -105,7 +106,7 @@ Route::group(['prefix' => 'asistencia', 'middleware' => ['auth:admin,docente']],
 
     Route::get('trabajador/{trabajador}/regularizar', 'Inasistencia\ReporteController@regularizar')->name('asistencia.trabajador.reporte.regularizar');
 
-    Route::get('reprogramacion/{curso_programado}/{clase}','Inasistencia\ReprogramacionController@mostrarReprogramacion')->name('asistencia.curso.reprogramacion.mostrarReprogramacion');
+    Route::get('reprogramacion/{curso_programado}/{clase}', 'Inasistencia\ReprogramacionController@mostrarReprogramacion')->name('asistencia.curso.reprogramacion.mostrarReprogramacion');
 
     Route::resource('curso.reprogramacion', 'Inasistencia\ReprogramacionController');
     Route::resource('curso.s01', 'Inasistencia\S01Controller');
@@ -123,5 +124,10 @@ Route::group(['prefix' => 'asistencia', 'middleware' => ['auth:admin,docente']],
 
     Route::resource('consolidado', 'Inasistencia\ConsolidadoController');
     Route::resource('asistencia', 'Inasistencia\AsistenciaController');
+
 });
+/**
+ * Rúbrica
+ */
+Route::resource('trabajador.rubrica', 'RubricaController');
 

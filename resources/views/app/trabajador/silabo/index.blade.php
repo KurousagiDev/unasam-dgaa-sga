@@ -380,7 +380,7 @@
                     });
                 },
                 guardarRecomendacion: function () {
-                    this.$http.get('/trabajador/{{$trabajador->Trabajador}}/silabo_competencias/' + this.carga.curso_programado_id + '/recomendacion', {
+                    this.$http.put('/trabajador/{{$trabajador->Trabajador}}/silabo_competencias/' + this.carga.curso_programado_id + '/recomendacion', {
                         problema: this.carga.recomendacion.problema,
                         solucion: this.carga.recomendacion.solucion
                     }).then(function (response) {
