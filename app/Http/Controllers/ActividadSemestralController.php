@@ -98,9 +98,9 @@ class ActividadSemestralController extends Controller
     public function show(Request $request, Trabajador $trabajador, $id)
     {
         $actividad_semestre = ActividadSemestral::where('trabajador_id', $trabajador->getId())->firstOrFail();
-
+        $semestre = $actividad_semestre->semestre;
         $cursos = collect(DB::connection('sqlsrv')->select('kw_docente_carga ?,?,?,?,?,?', array('01', $trabajador->DepartamentoAcademico,
-            '2019-2', 'C', $trabajador->Trabajador, 'N')));
+            $semestre, 'C', $trabajador->Trabajador, 'N')));
         //dd($cursos);
         $cargas = CursoProgramado::where('TrabajadorTeoria', $trabajador->Trabajador)->where('Semestre', config('settings')->semestre)
             ->whereIn('tipo', ['N', 'P'])
@@ -124,7 +124,7 @@ class ActividadSemestralController extends Controller
             return ActividadSemestral::findOrFail($id);
         }
         //return view('pages.trabajador.actividad_semestral.show', compact('trabajador', 'cursos', 'actividades', 'cargas', 'horas', 'actividad_semestre'));
-        return PDF::loadView('pages.trabajador.actividad_semestral.show', compact('trabajador', 'cursos', 'actividades', 'cargas', 'horas', 'actividad_semestre'))->setPaper('a3')->setOrientation('portrait')->stream();
+        return PDF::loadView('pages.trabajador.actividad_semestral.show', compact('semestre', 'trabajador', 'cursos', 'actividades', 'cargas', 'horas', 'actividad_semestre'))->setPaper('a3')->setOrientation('portrait')->stream();
     }
 
     public function showAll(Request $request, Semestre $semestre)
