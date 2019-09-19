@@ -24,11 +24,12 @@ class ReincorporacionController extends Controller
     public function index(Escuela $escuela, Request $request)
     {
         $semestre = $this->inicializarSemestre($request);
-        $estado = $this->asignarVariable('estado', 34, $request);
+        $estado = $this->asignarVariable('estado', 42, $request);
 
         $reincorporaciones = DB::connection('sqlsrv')->select('EXEC sga.kw_escuela_alumnos_por_estado ?,?,?', [
             $semestre, $escuela->escuela_id, $estado
         ]);
+        dd($reincorporaciones);
         $reincorporaciones = $this->convierteConsultaAObjeto($reincorporaciones);
 
         $escuelas = user()->escuelas()->orderBy('nombre', 'Asc')->get();
