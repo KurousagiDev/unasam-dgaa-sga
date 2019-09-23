@@ -48,6 +48,8 @@ class RiesgoAcademicoController extends Controller
 
         $alumnos = collect(DB::connection('sqlsrv')->select('EXEC kw_escuela_riesgo_academico ?,?,?,?,?', ['2015-1', $semestre, $escuelas, $veces, $tipo]));
         $alumnos = $this->convierteConsultaAObjeto($alumnos->toArray());
+
+
         return $alumnos;
     }
 
