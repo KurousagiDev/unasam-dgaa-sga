@@ -191,6 +191,8 @@ class FormulaController extends Controller
       //      return back();
         }
         $curso->escuela_id = $curso->Escuela;
+        $curso->datoscurso = $curso->datoscurso()->select('Nombre','Mascara','Escuela','Curricula','Curso','NumeroCreditos','HorasPractica','HorasTeoria','Tipo')->first();
+
         $curso->nombre_docente = utf8_encode($curso->Nombredocente);
         $curso->nombre_escuela = $curso->escuela->nombre;
         $curso->nombre_curso = $curso->datoscurso->Nombre;
@@ -198,7 +200,6 @@ class FormulaController extends Controller
         $curso->curso = trim($curso->Curso);
         $curso->datoscurso->Nombre = utf8_encode($curso->datoscurso->Nombre);
         $curso->datoscurso->Mascara = utf8_encode($curso->datoscurso->Mascara);
-        $curso->datoscurso->nombre_equipo_especializado = utf8_encode($curso->datoscurso->nombre_equipo_especializado);
 
         $curso->docente = $curso->Trabajador;
         $curso->seccion = $curso->Seccion;
