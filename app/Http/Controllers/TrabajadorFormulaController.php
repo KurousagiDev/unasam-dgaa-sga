@@ -209,7 +209,6 @@ class TrabajadorFormulaController extends Controller
             $variable->visible = 0;
         });
 
-
         return view('pages.trabajador.formula.edit', compact('curso'));
     }
 
