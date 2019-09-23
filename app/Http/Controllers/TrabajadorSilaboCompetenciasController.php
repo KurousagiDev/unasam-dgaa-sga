@@ -475,6 +475,8 @@ class TrabajadorSilaboCompetenciasController extends Controller
     public function destroy(Trabajador $trabajador, $cursoprogramado, Request $request)
     {
         $silabo = \App\Models\Sga\Silabo::where('CursoProgramado', $cursoprogramado)->first();
+        $formula=Formula::where('curso_programado_id', $cursoprogramado)->delete();
+
 
         $sumilla_id = $silabo->sumilla->id;
 
@@ -576,7 +578,7 @@ class TrabajadorSilaboCompetenciasController extends Controller
     {
         RecomendacionSilabo::where('CursoProgramado',$cursoprogramado)->delete();
         RecomendacionSilabo::create([
-            'problema' => utf8_decode($request->get('problema')),
+            'problema' => utf8_decode($request->get('problema')),//Se debe de sacar la decodificación cuando se usa en el local para que sirva, en la nube se guardará con decodoficación
             'solucion' => utf8_decode($request->get('solucion')),
             'CursoProgramado' => $cursoprogramado,
             'usuario_id'=>user()->getId(),

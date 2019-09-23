@@ -415,7 +415,8 @@
                     var self = this;
                     swal({
                             title: "Eliminar silabo",
-                            text: "¿Está seguro de que desea eliminar este silabo? Una vez que elimine el silabo, no podrá recuperar los datos eliminados.",
+                            text: "¿Está seguro de que desea eliminar este silabo? Una vez que elimine el silabo por competencias," +
+                            " no podrá recuperar los datos eliminados. TAMBIEN SE ELIMINARÁN LAS FÓRMULAS INGRESADAS.",
                             type: "warning",
                             showCancelButton: true,
                             closeOnConfirm: false,
