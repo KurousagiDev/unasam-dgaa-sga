@@ -192,6 +192,7 @@ class TrabajadorFormulaController extends Controller
         }
 
         $curso->escuela_id = $curso->Escuela;
+        $curso->datoscurso = $curso->datoscurso()->select('Nombre','Mascara','Escuela','Curricula','Curso','NumeroCreditos','HorasPractica','HorasTeoria','Tipo')->first();
         $curso->nombre_docente = utf8_encode($curso->Nombredocente);
         $curso->nombre_escuela = $curso->escuela->nombre;
         $curso->nombre_curso = $curso->datoscurso->Nombre;

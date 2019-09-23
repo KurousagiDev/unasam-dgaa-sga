@@ -20,6 +20,7 @@ use App\Http\Controllers\Controller;
 class CambioGruposController extends Controller
 {
     use AsignaVariables;
+
     /**
      * Display a listing of the resource.
      *
@@ -145,7 +146,9 @@ class CambioGruposController extends Controller
             ], 403);
         }
         if (!user()->administrador()) {
-
+            return response([
+                'message' => 'Periodo de cambio de grupos terminado'
+            ], 403);
         }
         /**
          * Actualiza el rendimiento
