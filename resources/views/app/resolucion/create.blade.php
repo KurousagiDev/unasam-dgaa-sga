@@ -3,31 +3,39 @@
 
 {{--Content--}}
 @section('content')
-    <div class="panel panel-bordered-primary" id="app">
+    <div class="panel pane-default panel-bordered-primary" id="app">
         <div class="panel-heading">
-            <div class="col-md-8">
-                <h3 class="panel-title">
-                    Registro de resoluciones
-                </h3>
-            </div>
-            @if(user()->administrador())
-                <div class="col-md-4">
-                    <form action="/resolucion/create" id="form_escuela">
-                        <select v-model="escuela" id="escuela" class="form-control" v-on:change="obtenerAlumnos()">
-                            @foreach(user()->escuelas as $escuela)
-                                <option value="{{$escuela->escuela_id}}">
-                                    {{$escuela->nombre}}
-                                </option>
-                            @endforeach
-                        </select>
-                    </form>
+            <div class="row">
+                <div class="col-md-8">
+                    <h3 class="panel-title">
+                        Registro de resoluciones
+                    </h3>
                 </div>
-            @endif
+            </div>
         </div>
         <div class="panel-body" id="panel_resolucion" data-target="#panel_resolucion">
-            <div class="row">
+            @if(user()->administrador())
                 <div class="row">
-                    <h4>Datos</h4>
+                    <div class="col-md-4">
+                        <label class="control-label text-bold">Escuela:</label>
+
+                        <form action="/resolucion/create" id="form_escuela">
+                            <select v-model="escuela" id="escuela" class="form-control" v-on:change="obtenerAlumnos()">
+                                @foreach(user()->escuelas as $escuela)
+                                    <option value="{{$escuela->escuela_id}}">
+                                        {{$escuela->nombre}}
+                                    </option>
+                                @endforeach
+                            </select>
+                        </form>
+                    </div>
+                </div>
+                <hr>
+            @endif
+                <div class="row">
+                   <div class="col-md-4">
+                       <h4>Datos</h4>
+                   </div>
                 </div>
                 <div class="row">
                     <div class="col-md-4">
@@ -70,10 +78,10 @@
                     <div class="col-md-6">
                         <label for="descripcion" class="control-label">Descripcion</label>
                         <textarea name="descripcion" class="form-control" id="descripcion" cols="30" name="descripcion"
-                                  rows="2" v-model="descripcion"></textarea>
+                                  rows="4" v-model="descripcion"></textarea>
                     </div>
                 </div>
-                <div class="row">
+                <div class="row" v-show="false">
                     <div class="col-md-3">
                         <input type="checkbox" name="ejecutado" v-model="ejecutado" class="labelauty"
                                data-labelauty="Posponer ejecución|Ejecutar inmediatamente">
@@ -87,18 +95,18 @@
                         </div>
                     </div>
                 </div>
-                <hr>
-                <div class="row">
-                    <div class="col-md-4">
-                        <div class="form-group">
-                            <button class="btn btn-default btn-hover-info btn-labeled btn-block"
-                                    v-on:click="save()">
-                                Guardar
-                            </button>
-                        </div>
+        </div>
+        <div class="panel-footer">
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="form-group">
+                        <button class="btn btn-info btn-labeled"
+                                v-on:click="save()">
+                            Guardar
+                        </button>
                     </div>
-
                 </div>
+
             </div>
         </div>
     </div>
@@ -128,7 +136,7 @@
             ready: function () {
                 $("#panel_resolucion").niftyOverlay();
                 @if(!user()->administrador())
-                   this.obtenerAlumnos();
+                    this.obtenerAlumnos();
                 @endif
 
             },
@@ -137,7 +145,7 @@
                     $("#panel_resolucion").niftyOverlay('show');
                     this.$http.get('/api/resolucion', {
                         @if(user()->administrador())
-                          escuela: this.escuela
+                        escuela: this.escuela
                         @endif
 
                     }).then(function (response) {

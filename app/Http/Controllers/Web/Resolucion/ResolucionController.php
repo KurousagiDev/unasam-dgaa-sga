@@ -22,9 +22,17 @@ class ResolucionController extends Controller
     public function index(Request $request)
     {
         $semestre = $this->inicializarSemestre($request);
-        $resoluciones = user()->resoluciones()->where('semestre', $semestre)->get();
+        $ver_todo = $request->has('ver_todo') ? $request->get('ver_todo') == 'true' : false;
+        if (!user()->administrador()) {
+            $ver_todo = false;
+        }
+        $resoluciones = user()->resoluciones()->where('semestre', $semestre)->with('user')->get();
+        if ($ver_todo) {
+            $resoluciones = Resolucion::where('semestre', $semestre)->with('user')->get();
+        }
+
         $semestres = Semestre::select('Semestre')->orderBy('Semestre', 'Desc')->get();
-        return view('app.resolucion.index', compact('resoluciones', 'semestre', 'semestres'));
+        return view('app.resolucion.index', compact('resoluciones', 'semestre', 'semestres', 'ver_todo'));
     }
 
     public function create()
@@ -47,19 +55,19 @@ class ResolucionController extends Controller
 
 
         if ($datos['motivo'] == 'reincorporacion') {
-           // return abort(403, 'El proceso de registro de resoluciones ha terminado');
+            return abort(403, 'El proceso de registro de resoluciones ha terminado');
 
             Alumno::whereIn('alumno', $datos['alumno'])->update(['Activo' => true, 'Observaciones' => 'Reincorporación ' . $datos['semestre']]);
-
-           Estado::where('semestre', $datos['semestre'])->whereIn('alumno_id', $datos['alumno'])->update([
-                'puede_matricularse' => true,
-                'estado_id' => 42
-            ]);
-
+            /*
+                Estado::where('semestre', $datos['semestre'])->whereIn('alumno_id', $datos['alumno'])->update([
+                    'puede_matricularse' => true,
+                    'estado_id' => 42
+                ]);
+            */
         }
         if ($datos['motivo'] == 'reserva') {
             if (!user()->administrador()) {
-                return abort(403, 'El proceso de registro de resoluciones ha terminado');
+                //  return abort(403, 'El proceso de registro de resoluciones ha terminado');
             }
             Alumno::whereIn('alumno', $datos['alumno'])->update(['Activo' => false, 'Observaciones' => 'Reserva ' . $datos['semestre']]);
             $rendimientos = Rendimiento::whereIn('alumno', $datos['alumno'])->where('TipoAprobado', 'M')->where('Semestre', $datos['semestre'])->get();
@@ -98,6 +106,19 @@ class ResolucionController extends Controller
 
         user()->resoluciones()->create($datos);
         dd($datos['motivo']);
+    }
+
+    public function show(Resolucion $resolucion)
+    {
+        $alumnos = collect();
+        $resolucion->alumnos->each(function ($a) use ($alumnos) {
+            $datos_alumno = Alumno::where('alumno', $a)->first();
+            $alumnos->push([
+                'codigo' => $a,
+                'nombre_completo' => $datos_alumno ? $datos_alumno->NombreCompleto : ' - No encontrado - '
+            ]);
+        });
+        return view('app.resolucion.show', compact('resolucion', 'alumnos'));
     }
 
     public function destroy(Resolucion $resolucion, Request $request)

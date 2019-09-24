@@ -22,4 +22,9 @@ class Resolucion extends Model
     {
         return collect(json_decode($value));
     }
+
+    public function user()
+    {
+        return $this->belongsTo(User::class);
+    }
 }
