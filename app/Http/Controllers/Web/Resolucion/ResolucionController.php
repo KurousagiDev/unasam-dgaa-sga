@@ -35,9 +35,11 @@ class ResolucionController extends Controller
         return view('app.resolucion.index', compact('resoluciones', 'semestre', 'semestres', 'ver_todo'));
     }
 
-    public function create()
+    public function create(Request $request)
     {
-        return view('app.resolucion.create');
+        $semestres = Semestre::select('Semestre')->orderBy('Semestre', 'Desc')->get();
+        $semestre = $this->inicializarSemestre($request);
+        return view('app.resolucion.create', compact('semestres', 'semestre'));
     }
 
     public function store(Request $request)
@@ -91,7 +93,7 @@ class ResolucionController extends Controller
 
             $rendimientos->each(function ($rendimiento) {
                 $rendimiento_audit = $rendimiento->toArray();
-                unset($rendimiento_audit['Rendimiento']);
+               // unset($rendimiento_audit['Rendimiento']);
                 $rendimiento_audit['razon_eliminacion'] = utf8_decode('Eliminado por retiro de matrícula');
                 $rendimiento_audit['usuario'] = user()->getName();
                 $rendimiento_audit['fecha_eliminacion'] = Carbon::now()->toDateTimeString();
