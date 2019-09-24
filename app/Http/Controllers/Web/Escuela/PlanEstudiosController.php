@@ -1411,7 +1411,7 @@ class PlanEstudiosController extends Controller
     public function ver_plan_calidad(Escuela $escuela, Request $request)
     {
 
-        return view('app.escuela.plan_estudios.plan_calidad', compact('escuelas'));
+        return view('app.escuela.plan_estudios.plan_calidad');
     }
 
     public function mostrar_escuelas()
@@ -1445,29 +1445,6 @@ class PlanEstudiosController extends Controller
         }
     }
 
-    public function guardar_observacion_pdf(Request $request)
-    {
-
-        $this->validate($request, [
-            'file' => 'required|mimes:pdf',
-            'plan_id' => 'required'
-        ]);
-
-        $plan_id = $request->get('plan_id');
-        $random_number = Carbon::now()->timestamp;
-        $slug = "observacion-plan-{$plan_id}-{$random_number}";
-        ObservacionCalidad::create([
-            'plan_id' => $plan_id,
-            'observacion' => $slug,
-            'fecha_observacion' => Carbon::now(),
-            'user_id' => user()->id,
-            'pdf' => true
-        ]);
-        $request->file->move('res/observaciones_plan', $slug);
-
-
-    }
-
     public function validar_plan($plan_id, $validacion)
     {
 
@@ -1493,12 +1470,18 @@ class PlanEstudiosController extends Controller
         return view('app.escuela.plan_estudios.ver_observaciones_ogcu', compact('escuela', 'observaciones'));
     }
 
+    public function ver_escuelas()
+    {
+        return view('app.escuela.plan_estudios.ver_escuela',compact(user()->escuelas));
+    }
+
     public function cargar_observaciones($plan_id)
     {
-        $observaciones = ObservacionCalidad::where('plan_id', $plan_id)->where('pdf', false)->get();
+        $observaciones = ObservacionCalidad::where('plan_id', $plan_id)->get();
         $observaciones->map(function ($obs) {
             $obs->observacion = utf8_encode($obs->observacion);
             $obs->nombre = utf8_encode($obs->nombre);
+            $obs->usuario_actual = user()->id;
             return $obs;
         });
         return [
