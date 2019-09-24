@@ -32,7 +32,7 @@ Asistencia
         {{--Reporte de plan de estudios--}}
         @include('layout.sidebar._sidebar_item', ['id' => 'ver_plan_estudios', 'url' => route('verplan',user()->escuelas->first()), 'text' => 'Ver plan de estudios', 'is_title' => false])
         {{--Ver observacione de OGCU--}}
-        @include('layout.sidebar._sidebar_item', ['id' => 'observaciones_ogcu', 'url' => route('verobservaciones',user()->escuelas->first()), 'text' => 'Ver observaciones', 'is_title' => false])
+        @include('layout.sidebar._sidebar_item', ['id' => 'observaciones_ogcu', 'url' => route('verescuelas'), 'text' => 'Ver observaciones', 'is_title' => false])
     </ul>
 </li>
 <li class="list-header">Alumnos</li>

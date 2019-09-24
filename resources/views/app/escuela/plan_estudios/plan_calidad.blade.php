@@ -78,7 +78,6 @@
                                 </div>
                             </div>
                             <hr>
-                            @if(!user()->administrador())
                             <div class="row">
                                 <div class="col-md-12">
                                     <table class="table table-bordered" style="font-size: 10px">
@@ -90,7 +89,7 @@
                                         </tr>
                                         </thead>
                                         <tbody>
-                                        <tr v-for="observacion in observaciones" v-if="observacion.user_id==53">
+                                        <tr v-for="observacion in observaciones" v-if="observacion.user_id==observacion.usuario_actual">
                                             <td>@{{ observacion.observacion }}</td>
                                             <td>@{{ observacion.nombre }}</td>
                                             <td>@{{ observacion.fecha_observacion }}</td>
@@ -99,6 +98,7 @@
                                     </table>
                                 </div>
                             </div>
+                            @if(!user()->administrador())
                             <div class="row">
                                 <div class="col-md-12">
                                     <h5 class="text-thin">¿Quién revisó el plan de estudios?: </h5>
