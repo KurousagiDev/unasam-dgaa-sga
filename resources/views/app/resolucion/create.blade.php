@@ -29,6 +29,15 @@
                             </select>
                         </form>
                     </div>
+                    <div class="col-md-4">
+                        <label class="control-label text-bold">Semestre:</label>
+                        <select name="semestre" v-model="semestre" class="form-control">
+                            @foreach($semestres as $s)
+                                <option value="{{ $s->Semestre }}">{{ $s->Semestre }}</option>
+                            @endforeach
+                        </select>
+                        <input type="hidden" id="semestre" value="{{$semestre}}">
+                    </div>
                 </div>
                 <hr>
             @endif
@@ -128,12 +137,14 @@
                 alumno: {},
                 descripcion: '',
                 fecha_resolucion: '',
-                numero_resoulcion: '',
+                numero_resolucion: '',
                 ejecutado: true,
-                escuela: '01'
-
+                escuela: '01',
+                semestre: ''
             },
             ready: function () {
+                this.semestre = $("#semestre").val();
+
                 $("#panel_resolucion").niftyOverlay();
                 @if(!user()->administrador())
                     this.obtenerAlumnos();
@@ -165,7 +176,7 @@
                         // window.location = '/resolucion';
                     }).catch(function (response) {
                         $("#panel_resolucion").niftyOverlay('hide');
-                        swal('Error', 'No se pudo guardar, compruebe su conexión a internet e inteéntelo nuevamente', 'error');
+                        swal('Error', 'No se pudo guardar, compruebe su conexión a internet e inténtelo nuevamente', 'error');
                     });
                 }
             }
