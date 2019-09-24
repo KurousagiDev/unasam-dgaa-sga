@@ -2,8 +2,10 @@
 
 namespace App\Http\Controllers\Web\Escuela;
 
+use App\CursoProgramado;
 use App\Escuela;
 use App\Formula;
+use App\Models\Sga\RecomendacionSilabo;
 use App\Models\Sga\Silabo;
 use App\Traits\AsignaVariables;
 use App\Http\Requests\EscuelaRequest as Request;
@@ -141,5 +143,10 @@ class ValidacionSilaboController extends Controller
     public function destroy($id)
     {
         //
+    }
+    public function ver_recomendacion(Escuela $escuela, Request $request){
+        $recomendacion=RecomendacionSilabo::where('CursoProgramado',$request->get('cursoprogramado'))->first();
+        $cursoprogramado=CursoProgramado::where('CursoProgramado',$request->get('cursoprogramado'))->first();
+        return view('app.escuela.silabo.recomendacion',compact('recomendacion','escuela','cursoprogramado'));
     }
 }

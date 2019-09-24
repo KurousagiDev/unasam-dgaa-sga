@@ -38,6 +38,7 @@
                                 <th>Docente</th>
                                 <th>Revisado</th>
                                 <th>Estado</th>
+                                <th>Recom.</th>
                                 <!--th>Departamento</th-->
                                 <th></th>
                             </tr>
@@ -69,18 +70,26 @@
                                     </td>
                                 <!--td>{{$silabo->departamento->nombre}}</td-->
                                     <td>
+                                        <a href="{{route('escuela.ver_recomendacion', [$escuela->id,'cursoprogramado'=>$silabo->CursoProgramado])}}"
+                                           class="btn btn-default btn-labeled btn-xs btn-mint" target="_blank">Ver recomendación
+                                        </a>
+                                    </td>
+                                    <td>
                                         @if($silabo->valido)
                                             <a href="{{route('escuela.validacion_silabo.show', [$escuela->id, $silabo->id])}}"
-                                               class="btn btn-default btn-labeled btn-xs btn-hover-mint" target="_blank">
+                                               class="btn btn-default btn-labeled btn-xs btn-hover-mint"
+                                               target="_blank">
                                                 <i class="btn-label pli-preview"></i> Ver sílabo validado
                                             </a>
                                             <a href="{{route('escuela.validacion_silabo.edit', [$escuela->id, $silabo->id])}}"
-                                               class="btn btn-default btn-labeled btn-xs btn-hover-primary" target="_blank">
+                                               class="btn btn-default btn-labeled btn-xs btn-hover-primary"
+                                               target="_blank">
                                                 <i class="btn-label pli-wacom-tablet"></i> Modificar
                                             </a>
                                         @else
                                             <a href="{{route('escuela.validacion_silabo.edit', [$escuela->id, $silabo->id])}}"
-                                               class="btn btn-default btn-labeled btn-xs btn-hover-primary" target="_blank">
+                                               class="btn btn-default btn-labeled btn-xs btn-hover-primary"
+                                               target="_blank">
                                                 <i class="btn-label pli-wacom-tablet"></i> Ir a validación
                                             </a>
                                         @endif
