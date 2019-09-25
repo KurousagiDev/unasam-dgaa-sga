@@ -20,7 +20,15 @@
             </div>
             <div class="row mar-lft">
                 <div class="col-xs-6">
-                    <p><b>C.</b> Año de creación</p>
+                    <p><b>C.</b> Carrera profesional</p>
+                </div>
+                <div class="col-xs-6">
+                    <p>: {{$escuela->nombre}}</p>
+                </div>
+            </div>
+            <div class="row mar-lft">
+                <div class="col-xs-6">
+                    <p><b>D.</b> Año de creación</p>
                 </div>
                 <div class="col-xs-6">
                     <p>: {{$plan->creacion}}</p>

@@ -1488,4 +1488,7 @@ class PlanEstudiosController extends Controller
             'observaciones' => $observaciones
         ];
     }
+    public function escuelas(){
+        return view('app.escuela.plan_estudios.ver_escuelas',compact(user()->escuelas));
+    }
 }

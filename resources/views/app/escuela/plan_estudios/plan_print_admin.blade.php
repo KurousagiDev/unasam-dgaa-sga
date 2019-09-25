@@ -14,7 +14,7 @@
             @include('app.escuela.plan_estudios.print.2_diagnostico')
         </div>
         <br>
-            @include('app.escuela.plan_estudios.print.3_modelo')
+        @include('app.escuela.plan_estudios.print.3_modelo')
         <br>
         <div class="row mar-lft break-before">
             @include('app.escuela.plan_estudios.print.4_perfil')
@@ -180,7 +180,8 @@
                                     <tr align="center">
                                         <th width="20%">Código</th>
                                         <th width="60%">Asignatura</th>
-                                        <th width="20%">Créditos</th>
+                                        <th width="10%">Ciclo</th>
+                                        <th width="10%">Créditos</th>
                                     </tr>
                                     </thead>
                                     <tbody>
@@ -188,9 +189,16 @@
                                         <tr align="center">
                                             <td>{{$curso->Curso}}</td>
                                             <td>{{$curso->Nombre}}</td>
+                                            <td>{{$curso->Ciclo}}</td>
                                             <td>{{$curso->NumeroCreditos}}</td>
                                         </tr>
                                     @endforeach
+                                    <tr>
+                                        <td colspan="3" align="center"><b>TOTAL DE CRÉDITOS</b></td>
+                                        <td align="center">
+                                            {{$plan->cursos->whereLoose('TipoCurso','O')->whereLoose('curso_area_formativa_id','1')->sum('NumeroCreditos')}}
+                                        </td>
+                                    </tr>
                                     </tbody>
                                 </table>
                             </div>
@@ -205,7 +213,8 @@
                                     <tr align="center">
                                         <th width="20%">Código</th>
                                         <th width="60%">Asignatura</th>
-                                        <th width="20%">Créditos</th>
+                                        <th width="10%">Ciclo</th>
+                                        <th width="10%">Créditos</th>
                                     </tr>
                                     </thead>
                                     <tbody>
@@ -213,9 +222,16 @@
                                         <tr align="center">
                                             <td>{{$curso->Curso}}</td>
                                             <td>{{$curso->Nombre}}</td>
+                                            <td>{{$curso->Ciclo}}</td>
                                             <td>{{$curso->NumeroCreditos}}</td>
                                         </tr>
                                     @endforeach
+                                    <tr>
+                                        <td colspan="3" align="center"><b>TOTAL DE CRÉDITOS</b></td>
+                                        <td align="center">
+                                            {{$plan->cursos->whereLoose('TipoCurso','O')->whereLoose('curso_area_formativa_id','2')->sum('NumeroCreditos')}}
+                                        </td>
+                                    </tr>
                                     </tbody>
                                 </table>
                             </div>
@@ -230,7 +246,8 @@
                                     <tr align="center">
                                         <th width="20%">Código</th>
                                         <th width="60%">Asignatura</th>
-                                        <th width="20%">Créditos</th>
+                                        <th width="10%">Ciclo</th>
+                                        <th width="10%">Créditos</th>
                                     </tr>
                                     </thead>
                                     <tbody>
@@ -238,9 +255,16 @@
                                         <tr align="center">
                                             <td>{{$curso->Curso}}</td>
                                             <td>{{$curso->Nombre}}</td>
+                                            <td>{{$curso->Ciclo}}</td>
                                             <td>{{$curso->NumeroCreditos}}</td>
                                         </tr>
                                     @endforeach
+                                    <tr>
+                                        <td colspan="3" align="center"><b>TOTAL DE CRÉDITOS</b></td>
+                                        <td align="center">
+                                            {{$plan->cursos->whereLoose('TipoCurso','O')->whereLoose('curso_area_formativa_id','3')->sum('NumeroCreditos')}}
+                                        </td>
+                                    </tr>
                                     </tbody>
                                 </table>
                             </div>
@@ -255,7 +279,8 @@
                                     <tr align="center">
                                         <th width="20%">Código</th>
                                         <th width="60%">Asignatura</th>
-                                        <th width="20%">Créditos</th>
+                                        <th width="10%">Ciclo</th>
+                                        <th width="10%">Créditos</th>
                                     </tr>
                                     </thead>
                                     <tbody>
@@ -263,9 +288,16 @@
                                         <tr align="center">
                                             <td>{{$curso->Curso}}</td>
                                             <td>{{$curso->Nombre}}</td>
+                                            <td>{{$curso->Ciclo}}</td>
                                             <td>{{$curso->NumeroCreditos}}</td>
                                         </tr>
                                     @endforeach
+                                    <tr>
+                                        <td colspan="3" align="center"><b>TOTAL DE CRÉDITOS</b></td>
+                                        <td align="center">
+                                            {{$plan->cursos->whereLoose('TipoCurso','E')->whereLoose('curso_area_formativa_id','2')->sum('NumeroCreditos')}}
+                                        </td>
+                                    </tr>
                                     </tbody>
                                 </table>
                             </div>
@@ -280,7 +312,8 @@
                                     <tr align="center">
                                         <th width="20%">Código</th>
                                         <th width="60%">Asignatura</th>
-                                        <th width="20%">Créditos</th>
+                                        <th width="10%">Ciclo</th>
+                                        <th width="10%">Créditos</th>
                                     </tr>
                                     </thead>
                                     <tbody>
@@ -288,9 +321,16 @@
                                         <tr align="center">
                                             <td>{{$curso->Curso}}</td>
                                             <td>{{$curso->Nombre}}</td>
+                                            <td>{{$curso->Ciclo}}</td>
                                             <td>{{$curso->NumeroCreditos}}</td>
                                         </tr>
                                     @endforeach
+                                    <tr>
+                                        <td colspan="3" align="center"><b>TOTAL DE CRÉDITOS</b></td>
+                                        <td align="center">
+                                            {{$plan->cursos->whereLoose('TipoCurso','E')->whereLoose('curso_area_formativa_id','3')->sum('NumeroCreditos')}}
+                                        </td>
+                                    </tr>
                                     </tbody>
                                 </table>
                             </div>
