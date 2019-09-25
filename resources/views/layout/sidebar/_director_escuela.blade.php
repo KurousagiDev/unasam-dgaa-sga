@@ -28,7 +28,7 @@ Asistencia
     </a>
     <ul class="collapse">
         {{--Registrar plan de estudios--}}
-        @include('layout.sidebar._sidebar_item', ['id' => 'registrar_plan_estudios', 'url' => route('escuela.plan_estudios.index', user()->escuelas->first()), 'text' => 'Registar plan de estudios', 'is_title' => false])
+        @include('layout.sidebar._sidebar_item', ['id' => 'registrar_plan_estudios', 'url' => route('verespecialidad'), 'text' => 'Registar plan de estudios', 'is_title' => false])
         {{--Reporte de plan de estudios--}}
         @include('layout.sidebar._sidebar_item', ['id' => 'ver_plan_estudios', 'url' => route('verplan',user()->escuelas->first()), 'text' => 'Ver plan de estudios', 'is_title' => false])
         {{--Ver observacione de OGCU--}}

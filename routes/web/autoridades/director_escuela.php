@@ -107,6 +107,7 @@ Route::group(['middleware' => ['web', 'auth:admin,alumno']], function () {
     Route::get('escuela/{escuela}/verplan','Web\Escuela\PlanEstudiosController@verplan')->name('verplan');
     Route::get('escuela/{escuela}/verobservaciones','Web\Escuela\PlanEstudiosController@ver_Observaciones')->name('verobservaciones');
     Route::get('escuela/verescuelas','Web\Escuela\PlanEstudiosController@ver_escuelas')->name('verescuelas');
+    Route::get('escuela/verespecialidad','Web\Escuela\PlanEstudiosController@escuelas')->name('verespecialidad');
 
     /**
      * plan de estudios-Oficina de calidad
