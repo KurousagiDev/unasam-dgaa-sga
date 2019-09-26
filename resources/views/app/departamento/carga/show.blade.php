@@ -98,13 +98,15 @@
                                     <tr>
                                         <td colspan="8" class="text-right text-bold"></td>
                                         <td class="text-center">{{$cursos->flatten()->sum('horasteoria')}}</td>
-                                        <td class="text-center">{{$cursos->flatten()->sum('horaspractica')}}</td>
+                                        <td class="text-center">({{$cursos->flatten()->sum('horaspractica')}}){{$cursos->flatten()->sum('horasreales')}}</td>
+                                        <td></td>
                                     </tr>
                                     <tr>
                                         <td colspan="8" class="text-right text-bold">Total de horas asignadas:</td>
                                         <td colspan="2" class="text-center">
                                             {{$cursos->flatten()->sum('horasteoria') + $cursos->flatten()->sum('horasreales')}}
                                         </td>
+                                        <td></td>
                                     </tr>
                                     </tbody>
                                 </table>
