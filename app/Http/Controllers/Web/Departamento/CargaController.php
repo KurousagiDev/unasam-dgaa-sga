@@ -135,13 +135,13 @@ class CargaController extends Controller
         $departamento = DepartamentoAcademico::findOrFail($departamento);
         $filtro = $request->get('filtro');
         $semestre = $request->has('semestre') ? $request->get('semestre') : config('settings')->semestre;
-        $docentes = collect(DB::connection('sqlsrv')->select('kw_docente_carga ?,?,?,?,?,?,?', ['01', $departamento->id,
+        $docentes = collect(DB::connection('sqlsrv')->select('kw_reporte_carga_siga ?,?,?,?,?,?,?', ['01', $departamento->id,
             $semestre, 'A', '', 'N', $filtro]))->groupBy('trabajador');
-
 
         $docentes->transform(function ($docente) {
             return $docente->groupBy('codigo');
         });
+
         if ($request->has('pdf')) {
             return PDF::loadView('app.departamento.carga.print', compact('docentes', 'departamento', 'semestre'))
                 ->stream('Carga académica - ' . $departamento->nombre . ' - ' . $semestre . '.pdf');

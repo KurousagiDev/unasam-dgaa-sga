@@ -72,6 +72,7 @@
                                         <th width="5%">Grup.</th>
                                         <th width="4%">HT</th>
                                         <th width="4%">HP</th>
+                                        <th width="4%">Total</th>
                                     </tr>
                                     @foreach($cursos as $curso)
                                         @foreach($curso as $key=>$hora)
@@ -89,8 +90,8 @@
                                                 <td class="text-center">{{$hora->seccion?:'--'}}</td>
                                                 <td class="text-center">{{$hora->grupo?:'--'}}</td>
                                                 <td class="text-center">{{$hora->horasteoria?:'--'}}</td>
-                                                <td class="text-center">{{$hora->horaspractica?:'--'}}</td>
-                                            </tr>
+                                                <td class="text-center" style="white-space: nowrap">{{$hora->horaspractica?:'--'}} ({{$hora->horasreales?:'--'}})</td>
+                                                <td class="text-center">{{$hora->horasteoria + $hora->horasreales}}</td>                                            </tr>
                                         @endforeach
                                     @endforeach
 
@@ -102,7 +103,7 @@
                                     <tr>
                                         <td colspan="8" class="text-right text-bold">Total de horas asignadas:</td>
                                         <td colspan="2" class="text-center">
-                                            {{$cursos->flatten()->sum('horasteoria') + $cursos->flatten()->sum('horaspractica')}}
+                                            {{$cursos->flatten()->sum('horasteoria') + $cursos->flatten()->sum('horasreales')}}
                                         </td>
                                     </tr>
                                     </tbody>
