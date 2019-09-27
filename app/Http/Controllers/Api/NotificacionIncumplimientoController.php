@@ -58,7 +58,7 @@ class NotificacionIncumplimientoController extends Controller
         $notificacion->mensaje = utf8_decode($request->get('mensaje'));
 
         $notificacion->save();
-
+        $notificacion->mensaje = utf8_encode($notificacion->mensaje);
         return compact('notificacion');
     }
 
