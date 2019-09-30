@@ -31,15 +31,22 @@ class FichaSocioeconomicaController extends Controller
      */
     public function index(Request $request)
     {
+        $semestre = $this->inicializarSemestre($request);
+
         if ($request->ajax()) {
-            //dd(Ficha::with('alumno')->where('semestre', $request->get('semestre'))->first());
+            $fichas = Ficha::with(['alumno' => function($q){
+                return $q->select('NombreCompleto');
+            }])->where('semestre', $semestre)->get();
+
+            $fichas->map(function($ficha){
+                return $ficha->alumno->NombreCompleto = $ficha->alumno->NombreCompleto;
+            });
             return response([
-                'fichas' => Ficha::with('alumno')->where('semestre', $request->get('semestre'))->take(2)
+                'fichas' =>  $fichas
             ], 200);
         }
-        $semestre = $this->inicializarSemestre($request);
         $fichas = Ficha::where('semestre', $semestre)->get();
-
+/*
         $fichas->map(function ($ficha) {
             $resumen = [
                 'procedencia' => $this->puntajeProcedencia($ficha),
@@ -87,7 +94,8 @@ AND R.Escuela = ? AND R.Curricula = ? AND R.Promedio >= ?", [$semestreAnterior, 
             $ficha->clase = $clase;
             $ficha->total = $total;
         });
-        return view('pages.ficha.adminindex')->withFichas($fichas);
+        */
+        return view('pages.ficha.admin_index')->withFichas($fichas);
     }
 
     /**

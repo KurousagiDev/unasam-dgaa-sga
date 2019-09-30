@@ -20,15 +20,15 @@
                 <div class="panel-body">
                     <div class="row">
                         <div class="col-md-3">
-                            {{--   <div class="form-group">
+                              <div class="form-group">
                                    <label for="semestre" class="control-label">Semestre</label>
                                    <select class="form-control" id="semestre" v-model="semestre_activo"
-                                           v-on:change="changeSemestre(semestre_activo)">
+                                           @change="changeSemestre(semestre_activo)">
                                        <option v-for="semestre in semestres | orderBy 'Semestre' -1"
                                                :value="semestre.Semestre">@{{ semestre.Semestre }}
                                        </option>
                                    </select>
-                               </div>--}}
+                               </div>
                         </div>
                     </div>
                     <div class="row">
