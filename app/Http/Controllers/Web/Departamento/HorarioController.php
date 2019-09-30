@@ -72,7 +72,7 @@ class HorarioController extends Controller
 
             $docentes->map(function ($docente) use ($semestre, $filtro) {
                 $cargas = collect(DB::connection('sqlsrv')->select('kw_reporte_carga_siga ?,?,?,?,?,?,?', array('01', $docente->departamento_academico,
-                    $semestre, 'A', $docente->codigo, 'N', $filtro)))->groupBy('codigo_agrupacion');
+                    $semestre, 'C', $docente->codigo, 'NO', $filtro)))->groupBy('codigo_agrupacion');
                 $cabecera = collect(DB::connection('sqlsrv')->select("kw_departamento_horario_cabecera ?,?", array($docente->codigo, $semestre)));
 
                 $cargas_codificadas = collect();
