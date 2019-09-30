@@ -35,7 +35,7 @@ class FichaSocioeconomicaController extends Controller
 
         if ($request->ajax()) {
             $fichas = Ficha::with(['alumno' => function($q){
-                return $q->select('NombreCompleto');
+                return $q->select('NombreCompleto','alumno','id');
             }])->where('semestre', $semestre)->get();
 
             $fichas->map(function($ficha){
