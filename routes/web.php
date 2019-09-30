@@ -90,7 +90,7 @@ Route::group(['middleware' => ['web', 'auth:admin']], function () {
 Route::group(['middleware' => ['web', 'auth:admin']], function () {
 
     //Solo Semestre->No mover ^
-    //  Route::resource('semestre', 'SemestreController');
+      Route::resource('semestre', 'SemestreController');
 
     Route::get('padron/general', 'PadronController@general');
     Route::get('padron/especifico', 'PadronController@especifico');
