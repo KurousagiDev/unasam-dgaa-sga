@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Alumno;
 use App\Ficha;
 use App\Http\Traits\Bienestar\CalculaFichaSocioeconomica;
+use App\Traits\AsignaVariables;
 use DB;
 use App\Modalidad;
 use Illuminate\Http\Request;
@@ -14,6 +15,7 @@ use App\Http\Requests;
 class FichaSocioeconomicaController extends Controller
 {
     use CalculaFichaSocioeconomica;
+    use AsignaVariables;
 
     public function __construct()
     {
@@ -35,7 +37,8 @@ class FichaSocioeconomicaController extends Controller
                 'fichas' => Ficha::with('alumno')->where('semestre', $request->get('semestre'))->take(2)
             ], 200);
         }
-        $fichas = Ficha::where('semestre', '2017-1')->get();
+        $semestre = $this->inicializarSemestre($request);
+        $fichas = Ficha::where('semestre', $semestre)->get();
 
         $fichas->map(function ($ficha) {
             $resumen = [
