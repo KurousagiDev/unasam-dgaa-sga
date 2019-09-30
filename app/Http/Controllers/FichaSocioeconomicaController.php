@@ -39,7 +39,7 @@ class FichaSocioeconomicaController extends Controller
             }])->where('semestre', $semestre)->get();
 
             $fichas->map(function($ficha){
-                return $ficha->alumno->NombreCompleto = $ficha->alumno->NombreCompleto;
+                return $ficha->alumno->NombreCompleto = $ficha->alumno?$ficha->alumno->NombreCompleto:'--';
             });
             return response([
                 'fichas' =>  $fichas
