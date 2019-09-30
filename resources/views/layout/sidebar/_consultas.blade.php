@@ -1,4 +1,16 @@
 <li class="list-divider"></li>
+<li class="list-header">Fichas socioeconómicas</li>
+
+<li id="ficha_index">
+    <a href="{{route('ficha.index')}}">
+        <i class="fa fa-search"></i>
+        <span class="menu-title">
+              <strong>Ver fichas registradas</strong>
+           </span>
+    </a>
+</li>
+<li class="list-divider"></li>
+
 <li class="list-header">Alumnos</li>
 @include('layout.sidebar._sidebar_item', ['id' => 'alumno_index', 'url' => route('alumno.index'), 'icon' => 'ti-search','text' => 'Búsqueda', 'is_title' => true])
 <li>

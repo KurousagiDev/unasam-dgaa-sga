@@ -18,10 +18,13 @@ class EsPersonalBienestar
         if (user()->administrador()) {
             return $next($request);
         }
-        if (!user()->roles->contains('id', '1')) {
-            return abort(403);
+        if (user()->roles->contains('id', '1')) {
+            return $next($request);
+        }
+        if (user()->roles->contains('id', '106')) {
+            return $next($request);
         }
 
-        return $next($request);
+        return abort(403);
     }
 }
