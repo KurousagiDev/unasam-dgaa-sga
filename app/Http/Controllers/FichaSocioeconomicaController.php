@@ -45,7 +45,7 @@ class FichaSocioeconomicaController extends Controller
                 'fichas' =>  $fichas
             ], 200);
         }
-        $fichas = Ficha::where('semestre', $semestre)->get();
+        $fichas = Ficha::where('semestre', $semestre)->take(1);
 /*
         $fichas->map(function ($ficha) {
             $resumen = [
