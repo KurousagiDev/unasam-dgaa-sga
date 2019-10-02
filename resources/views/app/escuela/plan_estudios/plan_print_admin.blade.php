@@ -421,11 +421,13 @@
                     </tr>
                     </tbody>
                     <tbody>
-                    @foreach($ciclo as $c)
-                        <tr align="center">
-                            <td colspan="16"><b>{{$c->Ciclo}} Ciclo</b></td>
-                        </tr>
-                        @foreach($plan->cursos->whereLoose('Ciclo',$c->Ciclo) as $curso)
+                    @foreach($ciclo as $key=>$c)
+                        @if(($key+1)<= (int)($escuela->duracion_semestres))
+                            <tr align="center">
+                                <td colspan="16"><b>{{$c->Ciclo}} Ciclo</b></td>
+                            </tr>
+                        @endif
+                        @foreach($plan->cursos->whereLoose('Ciclo',$c->Ciclo) as $num=>$curso)
                             <tr>
                                 <td>{{$curso->Curso}}</td>
                                 <td class="text-left">{{$curso->Nombre}}</td>
@@ -465,9 +467,105 @@
                                         {{$requi->CursoPre}}<br>
                                     @endforeach
                                 </td>
-
                             </tr>
                         @endforeach
+                        @if(($key+1)<= (int)($escuela->duracion_semestres))
+                            <tr>
+                                <td colspan="2">Total de créditos</td>
+                                <td>{{$plan->cursos->whereLoose('Ciclo',$c->Ciclo)->sum('NumeroCreditos')}}</td>
+                            </tr>
+                        @endif
+                    @endforeach
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        <br>
+        <div class="row mar-lft">
+            <div class="col-xs-12">
+                <p><b>7.3. Organización del Plan de Estudios por horas semestrales</b></p>
+            </div>
+        </div>
+        <div class="row break-after">
+            <div class="col-xs-12 text-center">
+                <table class="table table-bordered table-condensed" style="font-size: 20px">
+                    <tbody>
+                    <tr class="bg-gray">
+                        <th width="10%" rowspan="2" class="text-center"
+                            style="vertical-align: middle!important;">
+                            <div>Código</div>
+                        </th>
+                        <th width="30%" rowspan="2" class="text-center"
+                            style="vertical-align: middle!important;">
+                            Asignatura
+                        </th>
+                        <th rowspan="2" class="text-center"
+                            style="vertical-align: middle!important;">
+                            <div>Créditos</div>
+                        </th>
+                        <th rowspan="2" class="text-center"
+                            style="height: 150px; vertical-align: middle!important;">
+                            <div>Tipo</div>
+                        </th>
+                        <th colspan="4" class="text-center">Horas</th>
+                        <th rowspan="2" class="text-center"
+                            style="vertical-align: middle!important;">
+                            <div style="position: relative;">Requisito</div>
+                        </th>
+                    </tr>
+                    <tr class="bg-gray">
+                        <th style="vertical-align: middle!important;" class="text-center">
+                            <div style="vertical-align: middle; !important;">
+                                Teoría
+                            </div>
+                        </th>
+                        <th style="vertical-align: middle!important;" class="text-center">
+                            <div style="vertical-align: middle; !important;">
+                                Práctica
+                            </div>
+                        </th>
+                        <th style="vertical-align: middle!important;" class="text-center">
+                            <div style="vertical-align: middle; !important;">
+                                Virtual
+                            </div>
+                        </th>
+                        <th style="vertical-align: middle!important;" class="text-center">
+                            <div>
+                                Total
+                            </div>
+                        </th>
+                    </tr>
+                    </tbody>
+                    <tbody>
+                    @foreach($ciclo as $key=>$c)
+                        @if(($key+1)<= (int)($escuela->duracion_semestres))
+                            <tr align="center">
+                                <td colspan="16"><b>{{$c->Ciclo}} Ciclo</b></td>
+                            </tr>
+                        @endif
+                        @foreach($plan->cursos->whereLoose('Ciclo',$c->Ciclo) as $num=>$curso)
+                            <tr>
+                                <td>{{$curso->Curso}}</td>
+                                <td class="text-left">{{$curso->Nombre}}</td>
+                                <td>{{$curso->NumeroCreditos}}</td>
+                                <td>{{$curso->TipoCurso}}</td>
+                                <td>{{$curso->HorasTeoria*16}}</td>
+                                <td>{{$curso->HorasPractica*16}}</td>
+                                <td>0</td>
+                                <td>{{$curso->HorasReales*16}}</td>
+                                <td>
+                                    @foreach($curso->prerequisitos as $requi)
+                                        {{$requi->CursoPre}}<br>
+                                    @endforeach
+                                </td>
+                            </tr>
+                        @endforeach
+                        @if(($key+1)<= (int)($escuela->duracion_semestres))
+                            <tr>
+                                <td colspan="2">Total de créditos</td>
+                                <td>{{$plan->cursos->whereLoose('Ciclo',$c->Ciclo)->sum('NumeroCreditos')}}</td>
+                            </tr>
+                        @endif
                     @endforeach
                     </tbody>
                 </table>
@@ -476,7 +574,7 @@
         <br>
         <div class="row mar-lft break-after">
             <div class="col-xs-12">
-                <p><b>7.3. Resumen de créditos por área formativa</b></p><br>
+                <p><b>7.4. Resumen de créditos por área formativa</b></p><br>
                 <div class="row">
                     <table class="table table-bordered table-condensed"
                            style="font-size: 30px; width: 100%">
@@ -486,7 +584,7 @@
                                 rowspan="6">
 
                             </th>
-                            <th style="vertical-align: middle !important; height: 200px">
+                            <th style="vertical-align: middle !important; height: 300px">
                                 <div class="rotate">Ciclo</div>
                             </th>
                             <th style="vertical-align: middle !important;" class="reducir">
@@ -557,17 +655,22 @@
                                 {{$plan->cursos->whereLoose('curso_area_formativa_id','3')->whereLoose('TipoCurso','E')->sum('NumeroCreditos')}}
                             </td>
                             <td>
-                                {{$plan->cursos->sum('NumeroCreditos')}}
+                                {{$curricula->CreditosMinimosObligatorios + $curricula->CreditosMinimosElectivos}}
                             </td>
                         </tr>
                         </tbody>
                     </table>
                 </div>
+                <div class="row">
+                    Para egresar de la carrera profesional de {{$escuela->nombre}}
+                    se requiere que los estudiantes aprueben {{$curricula->CreditosMinimosObligatorios + $curricula->CreditosMinimosElectivos}}
+                    créditos como mínimo entre asignaturas obligatorias y electivas.
+                </div>
             </div>
         </div>
         <br>
         <div class="row mar-lft break-after">
-            <p><b>7.4. Tabla de equivalencias</b></p>
+            <p><b>7.5. Tabla de equivalencias</b></p>
             <div class="row"><br>
                 <table class="table table-bordered table-condensed" style="font-size: 20px; width: 100%">
                     @if($cursos->count()>0)
@@ -613,7 +716,7 @@
         {{-- MALLA CURRICULAR --}}
         <div class="row page break-after">
             <div class="col-xs-12">
-                <p><b>7.5. Malla curricular</b></p><br>
+                <p><b>7.6. Malla curricular</b></p><br>
                 <div class="row">
                     <div class="col-xs-12 text-center">
                         <img src="{{ public_path() .'/res/mallas/' .$escuela->id. '.png'}}" alt=""
@@ -626,7 +729,7 @@
         <br>
         <div class="row">
             <div class="col-xs-12">
-                <p><b>7.6. Sumillas de las asignaturas</b></p>
+                <p><b>7.7. Sumillas de las asignaturas</b></p>
             </div>
         </div>
         @foreach($ciclo as $c)
@@ -1111,7 +1214,7 @@
                     <div class="row mar-lft">
                         <div class="row mar-lft">
                             <div class="col-xs-12">
-                                <p><b>10.2.1. Líneas de investigación</b></p><br>
+                                <p><b>10.2.1. Áreas OCDE</b></p><br>
                             </div>
                             @foreach($plan->lineasinvestigacion as $linea)
                                 <div class="no-break">
@@ -1124,7 +1227,7 @@
                                     <br>
                                     <div class="row mar-lft">
                                         <div class="col-xs-12">
-                                            <p><b>A. Definición</b></p>
+                                            <p><b>A. Líneas de investigación</b></p>
                                         </div>
                                         <div class="col-xs-12">
                                             <p>{{utf8_encode($linea->definicion)}}</p>
@@ -1133,7 +1236,7 @@
                                     <br>
                                     <div class="row mar-lft">
                                         <div class="col-xs-12">
-                                            <p><b>B. Objetivo(s)</b></p>
+                                            <p><b>B. Sublíneas de Investigación</b></p>
                                         </div>
                                         <div class="col-xs-12">
                                             <p>{!! utf8_encode(nl2br($linea->objetivos))!!}</p>
