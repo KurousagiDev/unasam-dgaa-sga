@@ -724,7 +724,8 @@
                 copiarSilabo: function () {
                     var ruta = $("#ruta_datos").val();
                     $("#app").niftyOverlay('show');
-                    this.$http.post('/trabajador/{{$trabajador->Trabajador}}/silabo_competencias?cursoprogramado=' + this.cursoprogramado_copíar + '&duracion={{$duracion->id}}', {
+                    var self = this;
+                    this.$http.post('/trabajador/{{$trabajador->Trabajador}}/silabo_competencias?cursoprogramado=' + self.cursoprogramado_copíar + '&duracion={{$duracion->id}}', {
                         silabo: this.silabo,
                         //unidades_eliminadas: this.unidades_eliminadas,
                         //semanas_eliminadas: this.semanas_eliminadas,
