@@ -631,7 +631,7 @@
                             this.silabo = response.data.silabo;
                             this.silabo.tipocompetencia = response.data.silabo.tipoCompetencia;
                             for(let i in this.silabo.unidades){
-                                this.silabo.unidades[i].nombre = this.silabo.unidades[i].nombreUnidad
+                                this.silabo.unidades[i].nombre = this.silabo.unidades[i].nombreUnidad;
                             }
                             $("#app").niftyOverlay('hide');
                             this.notify('success', 'Se cargaron los datos correctamente', '');
@@ -721,7 +721,7 @@
                         $("#app").niftyOverlay('hide');
                     });
                 },
-                copiar: function () {
+                copiarSilabo: function () {
                     var ruta = $("#ruta_datos").val();
                     $("#app").niftyOverlay('show');
                     this.$http.post('/trabajador/{{$trabajador->Trabajador}}/silabo_competencias?cursoprogramado=' + this.cursoprogramado_copíar + '&duracion={{$duracion->id}}', {
