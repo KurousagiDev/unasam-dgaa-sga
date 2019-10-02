@@ -203,7 +203,8 @@
                                         </div>
                                         <div class="col-md-4">
                                             <button class="btn btn-xs btn-danger btn-labeled fa fa-remove"
-                                                    v-on:click.prevent="silabo.capacidades.$remove(capacidad)" disabled>Eliminar
+                                                    v-on:click.prevent="silabo.capacidades.$remove(capacidad)" disabled>
+                                                Eliminar
                                             </button>
                                         </div>
                                     </div>
@@ -580,6 +581,12 @@
                 <button type="button" @click="guardarSilabo" class="finish btn btn-success">
                     Editar Silabo
                 </button>
+                @if(user()->administrador())
+                    <input type="text" class="form-control" v-model="cursoprogramado_copíar">
+                    <button type="button" @click="copiarSilabo" class="finish btn btn-success">
+                        Editar Silabo
+                    </button>
+                @endif
             </div>
         </div>
     </div>
@@ -595,6 +602,7 @@
                 silabo: {
                     resumen: '',
                     tipoCompetencia: '',
+                    tipocompetencia: '',
                     competencia: '',
                     unidadcompetencia: '',
                     consejeria: '',
@@ -608,7 +616,7 @@
                 },
                 // unidades_eliminadas: [],
                 // semanas_eliminadas: [],
-
+                cursoprogramado_copíar: '',
                 c: 0
             },
             ready: function () {
@@ -621,6 +629,10 @@
                     this.$http.get('/trabajador/{{$trabajador->Trabajador}}/silabo_competencias/{{$cursoprogramado->CursoProgramado}}/mandarSilabo')
                         .then(function (response) {
                             this.silabo = response.data.silabo;
+                            this.silabo.tipocompetencia = response.data.silabo.tipoCompetencia;
+                            for(let i in this.silabo.unidades){
+                                this.silabo.unidades[i].nombre = this.silabo.unidades[i].nombreUnidad
+                            }
                             $("#app").niftyOverlay('hide');
                             this.notify('success', 'Se cargaron los datos correctamente', '');
                             //this.unidades_eliminadas=[];
@@ -696,6 +708,23 @@
                     var ruta = $("#ruta_datos").val();
                     $("#app").niftyOverlay('show');
                     this.$http.patch(ruta, {
+                        silabo: this.silabo,
+                        //unidades_eliminadas: this.unidades_eliminadas,
+                        //semanas_eliminadas: this.semanas_eliminadas,
+                    }).then(function (response) {
+                        $("#app").niftyOverlay('hide');
+                        this.notify('success', 'Silabo editado', '');
+                        this.obtenerSilabo();
+
+                    }).catch(function (response) {
+                        this.notify('danger', 'No se editó', '');
+                        $("#app").niftyOverlay('hide');
+                    });
+                },
+                copiar: function () {
+                    var ruta = $("#ruta_datos").val();
+                    $("#app").niftyOverlay('show');
+                    this.$http.post('/trabajador/{{$trabajador->Trabajador}}/silabo_competencias?cursoprogramado=' + this.cursoprogramado_copíar + '&duracion={{$duracion->id}}', {
                         silabo: this.silabo,
                         //unidades_eliminadas: this.unidades_eliminadas,
                         //semanas_eliminadas: this.semanas_eliminadas,
