@@ -819,8 +819,7 @@
                                 </div>
                                 <div class="form-group">
                                     <div class="row">
-                                        <label class="col-lg-3 control-label"><b>(10.2.1.) Agregar Líneas de
-                                                Investigación:</b></label>
+                                        <label class="col-lg-3 control-label"><b>(10.2.1.) Agregar áreas OCDE:</b></label>
 
                                         <button class="btn btn-xs btn-info fa fa-plus"
                                                 v-on:click="agregarLineaInvestigacion" type="button">
@@ -832,9 +831,9 @@
                                         <table class="table table-bordered">
                                             <thead>
                                             <tr class="bg-gray">
-                                                <th>Línea</th>
-                                                <th>Definición</th>
-                                                <th>Objetivos</th>
+                                                <th>Área OCDE</th>
+                                                <th>Línea de investigación</th>
+                                                <th>Sublíneas de investigación</th>
                                                 <th>Eliminar</th>
                                             </tr>
                                             </thead>
@@ -844,7 +843,7 @@
                                                     <input class="form-control z-depth-1" cols="20" type="text"
                                                            rows="5"
                                                            v-model="lineainvestigacion.linea"
-                                                           placeholder="Ingrese linea de investigación">
+                                                           placeholder="Ingrese Área OCDE">
                                                 </td>
                                                 <td>
                                             <textarea class="form-control z-depth-1" cols="20" type="text" rows="5"
