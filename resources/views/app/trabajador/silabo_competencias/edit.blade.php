@@ -582,6 +582,7 @@
                     Editar Silabo
                 </button>
                 @if(user()->administrador())
+                    <input type="text" class="form-control" v-model="cursoprogramadoCopíar">
                     <button type="button" @click="copiarSilabo" class="finish btn btn-success">
                         Copiar Silabo
                     </button>
@@ -615,7 +616,7 @@
                 },
                 // unidades_eliminadas: [],
                 // semanas_eliminadas: [],
-                cursoprogramado_copíar: '',
+                cursoprogramadoCopíar: '',
                 c: 0
             },
             ready: function () {
@@ -724,7 +725,7 @@
                     var ruta = $("#ruta_datos").val();
                     $("#app").niftyOverlay('show');
                     var self = this;
-                    this.$http.post('/trabajador/{{$trabajador->Trabajador}}/silabo_competencias?cursoprogramado=' + self.cursoprogramado_copíar + '&duracion={{$duracion->id}}', {
+                    this.$http.post('/trabajador/{{$trabajador->Trabajador}}/silabo_competencias?cursoprogramado=' + self.cursoprogramadoCopíar + '&duracion={{$duracion->id}}', {
                         silabo: this.silabo,
                         //unidades_eliminadas: this.unidades_eliminadas,
                         //semanas_eliminadas: this.semanas_eliminadas,
