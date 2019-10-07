@@ -285,12 +285,12 @@ class MatriculaController extends Controller
 
         if (!user()->administrador()) {
 
-            $materias_eliminadas = $alumno->retiros_materia()->count();
+            $materias_eliminadas = $alumno->retiros_materia()->where('semestre', $rendimiento->Semestre)->count();
             if ($materias_eliminadas > 0) {
-             /*   return response([
+                return response([
                     'msg' => 'Solo se puede retirar de una materia'
                 ], 401);
-             */
+
             }
         }
 
@@ -336,22 +336,26 @@ class MatriculaController extends Controller
             'retirador_type' => get_class(user()),
             'semestre' => $rendimiento_audit->Semestre,
             'rendimiento_eliminado_id' => $rendimiento_audit->Rendimiento,
-            'motivo' => 'Retiro de materias, 10ma semana.'
+            'motivo' => 'Retiro de materias, 4ta semana.'
         ]);
 
+        $rendimiento->delete();
+        return response([
+            'message' => 'Eliminado.',
+            'minimo' => $minimo,
+            'matriculados' => $matriculados
+        ], 200);
+
+        /*
           if ($rendimiento->Vez >= 3) {
-              $rendimiento->delete();
-              return response([
-                  'message' => 'Eliminado.',
-                  'minimo' => $minimo,
-                  'matriculados' => $matriculados
-              ], 200);
+
           }
         return response([
             'message' => 'No se puede eliminar, no está en riesgo académico.',
             'minimo' => $minimo,
             'matriculados' => $matriculados
         ], 401);
+        */
 
     }
 
