@@ -12,10 +12,10 @@ class RecomendacionSilabo extends Model
     protected $connection = 'sqlsrv';
 
     protected $hidden = [
-        'created_at', 'updated_at','deleted_at'
+        'created_at', 'updated_at', 'deleted_at'
     ];
 
     protected $fillable = [
-        'problema', 'solucion','CursoProgramado','usuario_id','usuario_type'
+        'problema', 'solucion', 'CursoProgramado', 'usuario_id', 'usuario_type'
     ];
 }

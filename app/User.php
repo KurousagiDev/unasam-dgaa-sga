@@ -107,6 +107,10 @@ class User extends Authenticatable
     {
         return $this->roles->contains('id', '100');
     }
+    public function administrador_general()
+    {
+        return $this->id === 49;
+    }
 
     /**
      * Retorna si el modelo es personal de bienestar

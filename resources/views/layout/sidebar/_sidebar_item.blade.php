@@ -7,7 +7,11 @@
             <span class="menu-title">
                 <!--strong-->
             @endif
-            {{$text}}
+            @if(isset($strong) && $strong)
+                <strong>{{$text}}</strong>
+            @else
+                {{$text}}
+            @endif
             @if($is_title)
                 <!--/strong-->
                     @if(isset($new) && $new)

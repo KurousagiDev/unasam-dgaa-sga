@@ -150,6 +150,21 @@
         @include('layout.sidebar._sidebar_item', ['id' => 'actas_create', 'url' => route('actas.create'), 'text' => 'Validación de preactas', 'is_title' => false])
     </ul>
 </li>
+@if(user()->administrador_general())
+    @include('layout.sidebar._sidebar_item', ['id' => 'semestre_index', 'icon'=> 'pli-tactic', 'url' => route('semestres.index'), 'text' => 'Auditorías', 'is_title' => true, 'strong' => true])
+
+    <li>
+        <a href="#">
+            <i class="pli-tactic"></i>
+            <span class="menu-title">Auditorías</span>
+            <i class="arrow"></i>
+        </a>
+        <ul class="collapse">
+            <li class="list-divider"></li>
+            @include('layout.sidebar._sidebar_item', ['id' => 'actas_create', 'url' => route('actas.create'), 'text' => 'Validación de preactas', 'is_title' => false])
+        </ul>
+    </li>
+@endif
 <li>
     <a href="#">
         <i class="ti-layout-accordion-list"></i>

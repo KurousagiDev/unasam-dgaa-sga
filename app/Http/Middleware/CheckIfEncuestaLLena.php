@@ -42,16 +42,22 @@ class CheckIfEncuestaLlena
             }
         }
         if (guard() == 'alumno') {
+            /*
             $respuestas = Respuesta::where('alumno_id', user()->getId())->where('semestre', '2019-2')->count();
             if ($respuestas < 1 && user()->escuela->id == 9) {
                 return redirect(route('alumno.sondeo.create', user()->getId()));
             }
-
+*/
             /*  $respuestas = Respuesta::where('alumno_id', user()->getId())->where('semestre', '2019-1')->count();
               if ($respuestas < 1 && user()->escuela->id == 9) {
                   return redirect(route('alumno.sondeo.create', user()->getId()));
               }
             */
+
+            if(user()->dnis()->where('revisado', false)->orWhere('validado', true)->count() > 0){
+                return $next($request);
+            }
+            return redirect(route('alumno.edit', user()->getId()));
             if (Lectura::where('usuario_id', user()->getId())->where('anuncio_id', 8)->get()->isEmpty()) {
              //   return redirect(route('encuesta.index'));
             }

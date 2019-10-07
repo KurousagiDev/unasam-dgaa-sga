@@ -104,8 +104,7 @@
 
                 <tr>
                     <td colspan="10" class="text-right text-bold">Total de horas asignadas:</td>
-                    <td class="text-center">{{$x}}
-                    </td>
+                    <td class="text-center">{{$x}}</td>
                 </tr>
                 </tbody>
             </table>

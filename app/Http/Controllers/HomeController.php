@@ -47,7 +47,7 @@ class HomeController extends Controller
                       return redirect(route('tutoria.alumno.ficha.create', user()->getId()));
                   }
               }
-            */
+
             if (Lectura::where('usuario_id', user()->getId())->where('anuncio_id', 8)->get()->isEmpty()) {
           //      return redirect(route('encuesta.index'));
             }
@@ -57,7 +57,12 @@ class HomeController extends Controller
                 return redirect(route('alumno.sondeo.create', user()->getId()));
             }
             return redirect(route('alumno.show', user()->getId()));
+            */
 
+            if(user()->dnis()->count() === 0){
+                return redirect(route('alumno.edit', user()->getId()));
+            }
+            return redirect(route('alumno.show', user()->getId()));
         }
 
         if (guard() == 'docente') {
