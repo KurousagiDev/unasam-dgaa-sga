@@ -279,7 +279,7 @@ class MatriculaController extends Controller
 
         $rendimiento_audit = $rendimiento->toArray();
       //  unset($rendimiento_audit['Rendimiento']);
-        $rendimiento_audit['razon_eliminacion'] = utf8_decode('Eliminado normalmente');
+        $rendimiento_audit['razon_eliminacion'] = utf8_decode('Retiro de materias 4ta semana');
         $rendimiento_audit['usuario'] = user()->getName();
         $rendimiento_audit['fecha_eliminacion'] = Carbon::now()->toDateTimeString();
 
