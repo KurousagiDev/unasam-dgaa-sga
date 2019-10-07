@@ -95,13 +95,12 @@
                                     </h4>
                                     <p class="text-semibold">Puede llevar hasta el @{{ ciclo_maximo_romano }} ciclo</p>
                                 </div>
-                                {{--
                                 <div class="col-md-6 text-center">
                                     <a class="btn btn-pink btn-lg btn-labeled"
                                        href="{{route('alumno.matricula.edit', [$alumno->getId(), $semestre])}}">
                                         <i class="psi-pen-5 btn-label"></i> Ir al retiro de materia
                                     </a>
-                                </div>--}}
+                                </div>
                             </div>
                             <hr>
                             <div class="row">
@@ -259,8 +258,7 @@
                                 <tr v-if="boleta_matricula">
                                     <td class="mar-no">
                                         <input type="text" class="form-control" id="boleta_matricula1"
-                                               name="boleta_matricula"
-                                               v-model="boleta_matricula.numero">
+                                               name="boleta_matricula" v-model="boleta_matricula.numero">
                                     </td>
                                     <td class="mar-no">
                                         <input type="number" class="form-control" id="boleta_matricula2"
