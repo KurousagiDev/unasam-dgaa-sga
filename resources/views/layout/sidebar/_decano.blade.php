@@ -50,7 +50,7 @@
 @include('layout.sidebar._sidebar_item', ['id' => 'materias_aperturadas', 'url' => route('app.facultad.materias.materias_departamento',['semestre' => config('settings.semestre'),user()->facultades->first()]),
 'icon' => 'fa fa-archive', 'text' => 'Materias aperturadas', 'is_title' => true])
 
-@include('layout.sidebar._sidebar_item', ['id' => 'resolucion_index', 'url' => route('resolucion.index'),
+@include('layout.sidebar._sidebar_item', ['id' => 'resolucion_index', 'url' => route('departamento.carga.index', [user()->departamentos()->first()]),
 'icon' => 'fa fa-address-book-o', 'text' => 'Carga académica', 'is_title' => true])
 <li>
     <a href="#">

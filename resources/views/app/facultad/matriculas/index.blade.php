@@ -196,7 +196,7 @@
                                                         </p>
                                                     </td>
                                                 </tr>
-                                                <tr>
+                                                <!--tr>
                                                     <td>
                                                         <p>
                                                             <span>Se registro como recaudado</span>
@@ -209,7 +209,7 @@
                                                             </span>
                                                         </p>
                                                     </td>
-                                                </tr>
+                                                </tr-->
                                                 </tbody>
                                             </table>
                                         </div>
@@ -346,10 +346,10 @@
                                                         <span class="pull-right text-bold">S/. {{$result->debe_recaudar}}</span>-
                                                         Se debió recaudar:</p>
                                                     <br>
-                                                    <p class="mar-no">
+                                                    <!--p class="mar-no">
                                                         <span class="pull-right text-bold">S/. {{$result->debe_recaudar}}</span>-
                                                         Se registro como recaudado:
-                                                    </p>
+                                                    </p-->
                                                 </div>
                                             </div>
                                         </div>
