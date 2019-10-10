@@ -37,7 +37,7 @@
                 <p><b>1.1. Escuela Profesional:</b></p>
             </div>
             <div class="col-xs-6">
-                {{utf8_encode($cursoprogramado->escuela->nombre)}}
+                {{$cursoprogramado->escuela->nombre}}
             </div>
         </div>
         <div class="row mar-lft">
