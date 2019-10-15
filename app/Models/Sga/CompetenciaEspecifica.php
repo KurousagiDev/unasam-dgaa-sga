@@ -21,4 +21,9 @@ class CompetenciaEspecifica extends Model
         return $this->hasMany(UnidadCompetencia::class,'competencia_id','id')
             ->where('competencia_type','App\Models\Sga\CompetenciaEspecifica');
     }
+
+    public function evaluaciones()
+    {
+        return $this->morphMany(EvaluacionCoherencia::class, 'competencia');
+    }
 }

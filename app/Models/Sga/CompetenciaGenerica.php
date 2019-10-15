@@ -14,10 +14,17 @@ class CompetenciaGenerica extends Model
     ];
 
     protected $fillable = [
-        'descripcion', 'modelo_educativo_id','codigo'
+        'descripcion', 'modelo_educativo_id', 'codigo'
     ];
-    public function unidadescompetenciasgenericas(){
-        return $this->hasMany(UnidadCompetencia::class,'competencia_id','id')
-            ->where('competencia_type','App\Models\Sga\CompetenciaGenerica');
+
+    public function unidadescompetenciasgenericas()
+    {
+        return $this->hasMany(UnidadCompetencia::class, 'competencia_id', 'id')
+            ->where('competencia_type', 'App\Models\Sga\CompetenciaGenerica');
+    }
+
+    public function evaluaciones()
+    {
+        return $this->morphMany(EvaluacionCoherencia::class, 'competencia');
     }
 }

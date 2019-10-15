@@ -28,7 +28,6 @@ use App\Models\Sga\Vision;
 use App\Trabajador;
 use App\Traits\AsignaVariables;
 use Carbon\Carbon;
-use function foo\func;
 use Illuminate\Http\Request;
 
 use App\Http\Requests;
@@ -710,8 +709,7 @@ class PlanEstudiosController extends Controller
         //
     }
 
-    public
-    function cargarplan(Escuela $escuela)
+    public function cargarplan(Escuela $escuela)
     {
         $curricula = Curricula::where('Escuela', $escuela->escuela_id)->orderBy('Curricula', 'Desc')->firstOrFail();
 
@@ -1267,8 +1265,7 @@ class PlanEstudiosController extends Controller
         ];
     }
 
-    public
-    function cargarunidades($plan_id, Request $request)
+    public function cargarunidades($plan_id, Request $request)
     {
         $plan = PlanEstudio::findOrFail($plan_id);
         $unidadescompetencias = collect();
@@ -1309,6 +1306,8 @@ class PlanEstudiosController extends Controller
 
     public function verplan(Escuela $escuela)
     {
+
+
         $curricula = Curricula::where('Escuela', $escuela->escuela_id)->orderBy('Curricula', 'Desc')->firstOrFail();
         $ciclo = Ciclo::OrderBy('Numero', 'ASC')->get();
         $plan = PlanEstudio::where('escuela_id', $escuela->id)->first();
@@ -1345,6 +1344,8 @@ class PlanEstudiosController extends Controller
             }
         }
         $evaluacionescoherenciagenericas = [];
+        DB::connection('sqlsrv')->enableQueryLog();
+        $start = microtime(true);
 
         foreach ($plan->cursos as $curso) {
             foreach ($plan->competenciasgenericas as $competenciagenerica) {
@@ -1364,6 +1365,10 @@ class PlanEstudiosController extends Controller
             }
         };
         $plan->evaluacionescoherenciagenericas = $evaluacionescoherenciagenericas;
+
+        $time = microtime(true) - $start;
+        dd($time);
+        dd(DB::connection('sqlsrv')->getQueryLog());
 
         $evaluacionescoherenciaespecificas = [];
         foreach ($plan->cursos as $curso) {
@@ -1387,6 +1392,108 @@ class PlanEstudiosController extends Controller
             }
         }
         $plan->evaluacionescoherenciaespecificas = $evaluacionescoherenciaespecificas;
+
+        //$plan->personaldirectivo=$plan->personaldirectivo()->orderBy('cargo')->get();
+
+        $cursos = collect(DB::connection('sqlsrv')->select('kw_escuela_equivalencias ?,?,?', [$escuela->escuela_id, $curricula->Curricula, 'B']));
+
+        $cursos->map(function ($curso) {
+            $curso->nombre = utf8_encode($curso->nombre);
+            $curso->nombrecurso = utf8_encode($curso->nombrecurso);
+            return $curso;
+        });
+        /*
+                if (user()->administrador()) {
+                    return PDF::loadView('app.escuela.plan_estudios.plan_print_admin', compact('plan', 'escuela', 'curricula', 'ciclo', 'numespec', 'espec', 'cursos'))
+                        ->setPaper('A3')
+                        ->stream('Plan de estudios.pdf');
+                }
+        */
+        $time = microtime(true) - $start;
+        //dd($time);
+        dd(DB::connection('sqlsrv')->getQueryLog());
+        return PDF::loadView('app.escuela.plan_estudios.plan_print_admin', compact('plan', 'escuela', 'curricula', 'ciclo', 'numespec', 'espec', 'cursos'))
+            ->stream('Plan de estudios' . $escuela->nombre . '.pdf');
+    }
+
+    public function verplan_usako(Escuela $escuela)
+    {
+        $curricula = Curricula::where('Escuela', $escuela->escuela_id)->orderBy('Curricula', 'Desc')->firstOrFail();
+        $ciclo = Ciclo::OrderBy('Numero', 'ASC')->get();
+        $plan = PlanEstudio::where('escuela_id', $escuela->id)->first();
+        $plan->cursos = $plan->cursos()->with('unidadescompetencias.competencia')->get();
+        $plan->cursos->each(function ($curso) {
+            return $curso->competencia = $curso->unidadescompetencias->competencia;
+        });
+        $plan->plandocentes = $plan->plandocentes()->select('Trabajador.NombreCompleto', 'Trabajador.Grado', 'Trabajador.Condicion')->with('grado')->get();
+        $plan->nombrados = $plan->plandocentes->whereLoose('Condicion', '01');
+        $plan->contratados = $plan->plandocentes->whereLoose('Condicion', '02');
+
+        /*
+     $time = microtime(true) - $start;
+     dd(DB::connection('sqlsrv')->getQueryLog());
+     dd($time);
+        */
+        $numespec = 0;
+        $espec = 1;
+        foreach ($plan->areasdesempenio as $numarea => $area) {
+            foreach ($area->competenciasespecificas as $numcompetencia => $especifica) {
+                $numespec++;
+            }
+        }
+        $evaluacionescoherenciagenericas = [];
+
+        $plan->competenciasgenericas = CompetenciaGenerica::get();
+        $plan->competenciasgenericas->load(['evaluaciones' => function ($query) use ($plan) {
+            return $query->whereIn('curso_id', $plan->cursos->pluck('id')->toArray());
+        }]);
+        foreach ($plan->cursos as $curso) {
+            foreach ($plan->competenciasgenericas as $competenciagenerica) {
+                $evaluacion = $competenciagenerica->evaluaciones->whereLoose('curso_id', $curso->id)->first();
+                $evaluacionescoherenciagenericas[$curso->id][$competenciagenerica->id] = [
+                    'curso_id' => $curso->id,
+                    'evaluacion_coherencia_id' => $evaluacion->id,
+                    'competencia' => [
+                        [
+                            'competencia_id' => $competenciagenerica->id,
+                            'competencia_type' => 'App\Models\Sga\CompetenciaGenerica'
+                        ]
+                    ],
+                    'calificacion' => $evaluacion->calificacion
+                ];
+            }
+        };
+
+        $plan->evaluacionescoherenciagenericas = $evaluacionescoherenciagenericas;
+        DB::connection('sqlsrv')->enableQueryLog();
+
+        $evaluacionescoherenciaespecificas = [];
+        $plan->load(['areasdesempenio.competenciasespecificas.evaluaciones' => function ($query) use ($plan) {
+            return $query->whereIn('curso_id', $plan->cursos->pluck('id')->toArray());
+        }]);
+
+        foreach ($plan->cursos as $curso) {
+            foreach ($plan->areasdesempenio as $area) {
+                foreach ($area->competenciasespecificas as $competenciaespecifica) {
+                    $evaluacion = $competenciaespecifica->evaluaciones->whereLoose('curso_id', $curso->id);
+                    dd( $competenciaespecifica);
+                    $evaluacionescoherenciaespecificas[$curso->id][$competenciaespecifica->id] = [
+                        'curso_id' => $curso->id,
+                        'evaluacion_coherencia_id' => $evaluacion->id,
+
+                        'competencia' => [
+                            [
+                                'competencia_id' => $competenciaespecifica->id,
+                                'competencia_type' => 'App\Models\Sga\CompetenciaEspecifica'
+                            ]
+                        ],
+                        'calificacion' => $evaluacion->calificacion
+                    ];
+                }
+            }
+        }
+        $plan->evaluacionescoherenciaespecificas = $evaluacionescoherenciaespecificas;
+        dd(DB::connection('sqlsrv')->getQueryLog());
 
         //$plan->personaldirectivo=$plan->personaldirectivo()->orderBy('cargo')->get();
 
@@ -1472,7 +1579,7 @@ class PlanEstudiosController extends Controller
 
     public function ver_escuelas()
     {
-        return view('app.escuela.plan_estudios.ver_escuela',compact(user()->escuelas));
+        return view('app.escuela.plan_estudios.ver_escuela', compact(user()->escuelas));
     }
 
     public function cargar_observaciones($plan_id)
@@ -1488,7 +1595,9 @@ class PlanEstudiosController extends Controller
             'observaciones' => $observaciones
         ];
     }
-    public function escuelas(){
-        return view('app.escuela.plan_estudios.ver_escuelas',compact(user()->escuelas));
+
+    public function escuelas()
+    {
+        return view('app.escuela.plan_estudios.ver_escuelas', compact(user()->escuelas));
     }
 }

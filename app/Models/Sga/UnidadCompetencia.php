@@ -20,4 +20,9 @@ class UnidadCompetencia extends Model
     public function curso(){
         return $this->hasMany(Curso::class,'unidad_competencia_id','id');
     }
+
+    public function competencia()
+    {
+        return $this->morphTo();
+    }
 }

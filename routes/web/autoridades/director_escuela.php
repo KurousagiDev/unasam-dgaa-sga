@@ -109,6 +109,7 @@ Route::group(['middleware' => ['web', 'auth:admin,alumno']], function () {
     Route::get('escuela/{escuela}/cargarplan', 'Web\Escuela\PlanEstudiosController@cargarplan')->name('cargarplan');
     Route::get('plan/{plan_id}/cargarunidades', 'Web\Escuela\PlanEstudiosController@cargarunidades')->name('cargarunidades');
     Route::get('escuela/{escuela}/verplan','Web\Escuela\PlanEstudiosController@verplan')->name('verplan');
+    Route::get('escuela/{escuela}/verplan_usako','Web\Escuela\PlanEstudiosController@verplan_usako')->name('verplan_usako');
     Route::get('escuela/{escuela}/verobservaciones','Web\Escuela\PlanEstudiosController@ver_Observaciones')->name('verobservaciones');
     Route::get('escuela/verescuelas','Web\Escuela\PlanEstudiosController@ver_escuelas')->name('verescuelas');
     Route::get('escuela/verespecialidad','Web\Escuela\PlanEstudiosController@escuelas')->name('verespecialidad');

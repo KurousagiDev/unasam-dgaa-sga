@@ -1968,7 +1968,7 @@
                     <div class="row mar-lft">
                         <div class="row mar-lft">
                             <div class="col-xs-12">
-                                <p><b>10.2.1. Líneas de investigación</b></p><br>
+                                <p><b>10.2.1. Líneas y sublineas de investigación</b></p><br>
                             </div>
                             @foreach($plan->lineasinvestigacion as $linea)
                                 <br>
