@@ -1475,8 +1475,7 @@ class PlanEstudiosController extends Controller
         foreach ($plan->cursos as $curso) {
             foreach ($plan->areasdesempenio as $area) {
                 foreach ($area->competenciasespecificas as $competenciaespecifica) {
-                    $evaluacion = $competenciaespecifica->evaluaciones->whereLoose('curso_id', $curso->id);
-                    dd( $competenciaespecifica);
+                    $evaluacion = $competenciaespecifica->evaluaciones->whereLoose('curso_id', $curso->id)->first();
                     $evaluacionescoherenciaespecificas[$curso->id][$competenciaespecifica->id] = [
                         'curso_id' => $curso->id,
                         'evaluacion_coherencia_id' => $evaluacion->id,
@@ -1493,7 +1492,7 @@ class PlanEstudiosController extends Controller
             }
         }
         $plan->evaluacionescoherenciaespecificas = $evaluacionescoherenciaespecificas;
-        dd(DB::connection('sqlsrv')->getQueryLog());
+      //  dd(DB::connection('sqlsrv')->getQueryLog());
 
         //$plan->personaldirectivo=$plan->personaldirectivo()->orderBy('cargo')->get();
 
@@ -1504,6 +1503,9 @@ class PlanEstudiosController extends Controller
             $curso->nombrecurso = utf8_encode($curso->nombrecurso);
             return $curso;
         });
+
+        $plan->load('cursos_electivos.ciclo');
+
         /*
                 if (user()->administrador()) {
                     return PDF::loadView('app.escuela.plan_estudios.plan_print_admin', compact('plan', 'escuela', 'curricula', 'ciclo', 'numespec', 'espec', 'cursos'))
@@ -1512,7 +1514,7 @@ class PlanEstudiosController extends Controller
                 }
         */
         return PDF::loadView('app.escuela.plan_estudios.plan_print_admin', compact('plan', 'escuela', 'curricula', 'ciclo', 'numespec', 'espec', 'cursos'))
-            ->stream('Plan de estudios' . $escuela->nombre . '.pdf');
+            ->stream('Plan de estudios ' . $escuela->nombre . '.pdf');
     }
 
     public function ver_plan_calidad(Escuela $escuela, Request $request)

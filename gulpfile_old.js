@@ -12,6 +12,8 @@ require('laravel-elixir-vueify');
  */
 
 elixir(function (mix) {
+    mix.scripts(['jquery.min.js', 'fastclick.min.js', 'bootstrap.min.js', 'nifty.min.js', 'vue.js', 'vue-resource.js', 'vue-validator.js', 'pages/general.js'], 'public/js/main.js')
+        .styles(['fonts.css', 'bootstrap.min.css', 'nifty.css','plugins/labelauty.css'], 'public/css/main.css');
 
 });
 

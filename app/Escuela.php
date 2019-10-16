@@ -132,6 +132,11 @@ class Escuela extends Model
     {
         return $this->hasMany(Curricula::class, 'Escuela', 'escuela_id');
     }
+    public function curricula_vigente()
+    {
+        return $this->hasOne(Curricula::class, 'Escuela', 'escuela_id')
+            ->where('Vigente', '1')->where('antiguo', '0');
+    }
 
     /*
      * Retorna los cursos programados (Teoria) en la secuela

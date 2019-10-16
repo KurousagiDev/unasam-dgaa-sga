@@ -161,3 +161,12 @@ Route::group(['prefix' => 'tutoria', 'middleware' => ['web', 'auth:admin,docente
     Route::get('/escuela/reportes/documentos', 'Web\Tutoria\Escuela\ReportesController@documentos')->name('tutoria.escuela.reportes.documentos');
 
 });
+
+
+/**
+ * Tutoria
+ */
+Route::group(['prefix' => 'plan_estudios', 'middleware' => ['web', 'auth:admin,docente,alumno']], function () {
+    Route::resource('escuela', 'Web\PlanEstudios\EscuelasController');
+
+});

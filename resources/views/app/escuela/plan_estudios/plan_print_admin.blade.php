@@ -543,7 +543,7 @@
                                 <td colspan="16"><b>{{$c->Ciclo}} Ciclo</b></td>
                             </tr>
                         @endif
-                        @foreach($plan->cursos->whereLoose('Ciclo',$c->Ciclo) as $num=>$curso)
+                        @foreach($plan->cursos->whereLoose('Ciclo',$c->Ciclo)->whereLoose('TipoCurso','O') as $num=>$curso)
                             <tr>
                                 <td>{{$curso->Curso}}</td>
                                 <td class="text-left">{{$curso->Nombre}}</td>
@@ -560,10 +560,31 @@
                                 </td>
                             </tr>
                         @endforeach
+                        @foreach($plan->cursos_electivos->whereLoose('ciclo.Ciclo',$c->Ciclo) as $key=>$curso_electivo)
+                            @for($i = 0; $i < $curso_electivo->cantidad; $i++)
+                                <tr>
+                                    <td></td>
+                                    <td class="text-left">Electivo {{$curso_electivo->numero + $i}}
+                                        ({{$curso_electivo->denominacion}})
+                                    </td>
+                                    <td>{{$curso_electivo->numero_creditos}}</td>
+                                    <td>{{$curso_electivo->tipo_curso}}</td>
+                                    <td>{{$curso_electivo->horas_teoria*16}}</td>
+                                    <td>{{$curso_electivo->horas_practica*16}}</td>
+                                    <td>{{$curso_electivo->horas_virtuales*16}}</td>
+                                    <td>{{($curso_electivo->horas_teoria + $curso_electivo->horas_practica + $curso_electivo->horas_virtuales)*16}}</td>
+                                    <td></td>
+                                </tr>
+                            @endfor
+                        @endforeach
                         @if(($key+1)<= (int)($escuela->duracion_semestres))
                             <tr>
                                 <td colspan="2">Total de créditos</td>
-                                <td>{{$plan->cursos->whereLoose('Ciclo',$c->Ciclo)->sum('NumeroCreditos')}}</td>
+                                <td>{{$plan->cursos->whereLoose('Ciclo',$c->Ciclo)->whereLoose('TipoCurso','O')->sum('NumeroCreditos') + $plan->cursos_electivos->whereLoose('ciclo.Ciclo',$c->Ciclo)->sum('total_creditos')}}</td>
+                                <td colspan="6">
+                                    {{$plan->cursos->whereLoose('Ciclo',$c->Ciclo)->whereLoose('TipoCurso','O')->sum('NumeroCreditos')}} Obligatorios,
+                                    {{$plan->cursos_electivos->whereLoose('ciclo.Ciclo',$c->Ciclo)->sum('total_creditos')}} Electivos
+                                </td>
                             </tr>
                         @endif
                     @endforeach
@@ -610,32 +631,33 @@
                         <tbody>
                         @foreach($ciclo as $key=>$ci)
                             @if($plan->cursos->whereLoose('Ciclo',$ci->Ciclo)->count() > 0)
-                            <tr align="center">
-                                @if($key == 0)
-                                    <th rowspan="15" style="vertical-align: middle!important; width: 150px !important;">
-                                        <div class="rotate2 reducir">Asignaturas por ciclo</div>
-                                    </th>
-                                @endif
-                                <td>{{$ci->Ciclo}}</td>
-                                <td>
-                                    {{$plan->cursos->whereLoose('Ciclo',$ci->Ciclo)->whereLoose('curso_area_formativa_id','1')->whereLoose('TipoCurso','O')->sum('NumeroCreditos')}}
-                                </td>
-                                <td>
-                                    {{$plan->cursos->whereLoose('Ciclo',$ci->Ciclo)->whereLoose('curso_area_formativa_id','2')->whereLoose('TipoCurso','O')->sum('NumeroCreditos')}}
-                                </td>
-                                <td>
-                                    {{$plan->cursos->whereLoose('Ciclo',$ci->Ciclo)->whereLoose('curso_area_formativa_id','3')->whereLoose('TipoCurso','O')->sum('NumeroCreditos')}}
-                                </td>
-                                <td>
-                                    {{$plan->cursos->whereLoose('Ciclo',$ci->Ciclo)->whereLoose('curso_area_formativa_id','2')->whereLoose('TipoCurso','E')->sum('NumeroCreditos')}}
-                                </td>
-                                <td>
-                                    {{$plan->cursos->whereLoose('Ciclo',$ci->Ciclo)->whereLoose('curso_area_formativa_id','3')->whereLoose('TipoCurso','E')->sum('NumeroCreditos')}}
-                                </td>
-                                <td>
-                                    {{$plan->cursos->whereLoose('Ciclo',$ci->Ciclo)->sum('NumeroCreditos')}}
-                                </td>
-                            </tr>
+                                <tr align="center">
+                                    @if($key == 0)
+                                        <th rowspan="15"
+                                            style="vertical-align: middle!important; width: 150px !important;">
+                                            <div class="rotate2 reducir">Asignaturas por ciclo</div>
+                                        </th>
+                                    @endif
+                                    <td>{{$ci->Ciclo}}</td>
+                                    <td>
+                                        {{$plan->cursos->whereLoose('Ciclo',$ci->Ciclo)->whereLoose('curso_area_formativa_id','1')->whereLoose('TipoCurso','O')->sum('NumeroCreditos')}}
+                                    </td>
+                                    <td>
+                                        {{$plan->cursos->whereLoose('Ciclo',$ci->Ciclo)->whereLoose('curso_area_formativa_id','2')->whereLoose('TipoCurso','O')->sum('NumeroCreditos')}}
+                                    </td>
+                                    <td>
+                                        {{$plan->cursos->whereLoose('Ciclo',$ci->Ciclo)->whereLoose('curso_area_formativa_id','3')->whereLoose('TipoCurso','O')->sum('NumeroCreditos')}}
+                                    </td>
+                                    <td>
+                                        {{$plan->cursos->whereLoose('Ciclo',$ci->Ciclo)->whereLoose('curso_area_formativa_id','2')->whereLoose('TipoCurso','E')->sum('NumeroCreditos')}}
+                                    </td>
+                                    <td>
+                                        {{$plan->cursos->whereLoose('Ciclo',$ci->Ciclo)->whereLoose('curso_area_formativa_id','3')->whereLoose('TipoCurso','E')->sum('NumeroCreditos')}}
+                                    </td>
+                                    <td>
+                                        {{$plan->cursos->whereLoose('Ciclo',$ci->Ciclo)->sum('NumeroCreditos')}}
+                                    </td>
+                                </tr>
                             @endif
                         @endforeach
                         <tr align="center">
@@ -665,7 +687,8 @@
                 </div>
                 <div class="row">
                     Para egresar de la carrera profesional de {{$escuela->nombre}}
-                    se requiere que los estudiantes aprueben {{$curricula->CreditosMinimosObligatorios + $curricula->CreditosMinimosElectivos}}
+                    se requiere que los estudiantes
+                    aprueben {{$curricula->CreditosMinimosObligatorios + $curricula->CreditosMinimosElectivos}}
                     créditos como mínimo entre asignaturas obligatorias y electivas.
                 </div>
             </div>
