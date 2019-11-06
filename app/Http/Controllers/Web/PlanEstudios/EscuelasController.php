@@ -50,8 +50,15 @@ class EscuelasController extends Controller
      */
     public function show(Escuela $escuela)
     {
-        $escuela->load('curricula_vigente');
-        return view('plan_estudios.escuelas.show', compact('escuela'));
+        $escuela->load('curricula_vigente', 'plan_estudio');
+
+        $datos = (object)[
+            'datos_generales' => [
+                'datos_generales' => $this->calcularCumplimiento($escuela)
+            ]
+        ];
+        dd($datos);
+        return view('plan_estudios.escuelas.show', compact('escuela', 'datos'));
     }
 
     /**
@@ -86,5 +93,23 @@ class EscuelasController extends Controller
     public function destroy($id)
     {
         //
+    }
+
+    /**
+     * @param Escuela $escuela
+     */
+    private function calcularCumplimiento(Escuela $escuela)
+    {
+        $cumplidos = 0;
+        $detalle = collect([]);
+        !!$escuela->plan_estudio->denominacion ? $cumplidos++ : $detalle->push('Denominación');
+        count($escuela->plan_estudio->resoluciones) > 0 ? $cumplidos++ : $detalle->push('Resoluciones de aprobación');
+        !!$escuela->plan_estudio->resolucion_aprobacion ? $cumplidos++ : $detalle->push('Resolución de consejo de facultad');
+        count($escuela->plan_estudio->controldocumentos) > 0 ? $cumplidos++ : $detalle->push('Control de documentos');
+        count($escuela->plan_estudio->controlcambios) > 0 ? $cumplidos++ : $detalle->push('Control de cambios');
+        count($escuela->plan_estudio->comisionactualizacion) > 0 ? $cumplidos++ : $detalle->push('Comisión de Plan de Estudios Actualizado');
+
+        $datos = compact('cumplidos', 'detalle');
+        return $datos;
     }
 }

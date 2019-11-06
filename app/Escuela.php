@@ -7,6 +7,7 @@ use App\Models\Asistencia\ClaseReprogramada;
 use App\Models\Sga\EscuelaCiclo;
 use App\Models\Sga\Horario;
 use App\Models\Sga\MinimoCicloAlumno;
+use App\Models\Sga\PlanEstudio;
 use App\Models\Sga\Proceso;
 use DB;
 use Illuminate\Database\Eloquent\Model;
@@ -105,10 +106,10 @@ class Escuela extends Model
     public function cursos($curricula = null)
     {
         if (!$curricula) {
-            return $this->hasMany(Curso::class, 'Escuela','escuela_id');
+            return $this->hasMany(Curso::class, 'Escuela', 'escuela_id');
         }
 
-        return $this->hasMany(Curso::class, 'Escuela','escuela_id')
+        return $this->hasMany(Curso::class, 'Escuela', 'escuela_id')
             ->where('Curricula', $curricula);
     }
 
@@ -132,6 +133,7 @@ class Escuela extends Model
     {
         return $this->hasMany(Curricula::class, 'Escuela', 'escuela_id');
     }
+
     public function curricula_vigente()
     {
         return $this->hasOne(Curricula::class, 'Escuela', 'escuela_id')
@@ -233,11 +235,21 @@ class Escuela extends Model
         }
         $numero = $this->lista_alumnos()->joinRendimiento()->select(DB::raw('COUNT(DISTINCT Rendimiento.Alumno) as numero'))
             ->where('Rendimiento.Semestre', $semestre)->distinct()->where('pago', $pago)->first();
-        return $numero?$numero->numero:0;
+        return $numero ? $numero->numero : 0;
     }
 
-    public function reprogramaciones(){
+    public function reprogramaciones()
+    {
 
         return $this->hasMany(ClaseReprogramada::class);
+    }
+
+    public function planes_estudio()
+    {
+        return $this->hasMany(PlanEstudio::class);
+    }
+    public function plan_estudio()
+    {
+        return $this->hasOne(PlanEstudio::class);
     }
 }
