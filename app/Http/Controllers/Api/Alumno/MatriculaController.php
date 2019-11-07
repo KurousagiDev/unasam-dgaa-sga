@@ -271,7 +271,7 @@ class MatriculaController extends Controller
         */
         if (!user()->administrador()) {
             return response([
-                'msg' => 'No se puede modificar'
+             //   'msg' => 'No se puede modificar'
             ], 401);
         }
 
