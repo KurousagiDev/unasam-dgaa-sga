@@ -15,8 +15,11 @@ class AuthServiceProvider extends ServiceProvider
     protected $policies = [
         'App\Model' => 'App\Policies\ModelPolicy',
         'App\Alumno' => 'App\Policies\AlumnoPolicy',
+        'App\Escuela' => 'App\Policies\EscuelaPolicy',
         'App\Silabo' => 'App\Policies\SilaboPolicy',
-        'App\Docente' => 'App\Policies\DocentePolicy'
+        'App\Docente' => 'App\Policies\DocentePolicy',
+        /* Plan estudios */
+        'App\Models\Sga\PlanEstudio' => 'App\Policies\PlanEstudios\PlanPolicy'
     ];
 
     /**

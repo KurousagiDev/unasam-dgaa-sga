@@ -1,17 +1,20 @@
 @extends('layouts.plan_estudios.app')
+@section('title')
+    <h1 class="page-header text-overflow">Plan de estudios</h1>
+@endsection
+@section('breadcrumb')
+    <li>{{$plan->escuela->nombre}}</li>
+@endsection
 @section('content')
     <div class="row" id="app">
         <div class="col-md-12">
             <div class="panel panel-bordered-default">
-                <div class="panel-heading">
-                    <h3 class="panel-title">Módulos del plan de estudios</h3>
-                </div>
                 <div class="panel-body" id="panel_carga" data-target="#panel_carga">
-                    @include('plan_estudios.escuelas.show.datos_generales')
+                    @include('plan_estudios.planes.show.datos_generales')
                     <hr>
-                    @include('plan_estudios.escuelas.show.diagnostico_competencias')
+                    @include('plan_estudios.planes.show.diagnostico_competencias')
                     <hr>
-                    @include('plan_estudios.escuelas.show.areas_formacion')
+                    @include('plan_estudios.planes.show.areas_formacion')
                 </div>
             </div>
         </div>

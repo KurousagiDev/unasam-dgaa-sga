@@ -167,6 +167,6 @@ Route::group(['prefix' => 'tutoria', 'middleware' => ['web', 'auth:admin,docente
  * Tutoria
  */
 Route::group(['prefix' => 'plan_estudios', 'middleware' => ['web', 'auth:admin,docente,alumno']], function () {
-    Route::resource('escuela', 'Web\PlanEstudios\EscuelasController');
-
+    Route::resource('plan', 'Web\PlanEstudios\PlanesController');
+    Route::get('plan/{plan}/datos_generales', 'Web\PlanEstudios\PlanesController@datos_generales')->name('plan_estudios.plan.datos_generales');
 });

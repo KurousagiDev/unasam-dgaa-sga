@@ -3,6 +3,7 @@
 namespace App\Models\Sga;
 
 use App\Curso;
+use App\Escuela;
 use App\Resolucion;
 use App\Trabajador;
 use Illuminate\Database\Eloquent\Model;
@@ -143,6 +144,11 @@ class PlanEstudio extends Model
 
     public function cursos_electivos()
     {
-        return $this->hasMany(CicloElectivo::class, 'plan_estudios_id', 'id' );
+        return $this->hasMany(CicloElectivo::class, 'plan_estudios_id', 'id');
+    }
+
+    public function escuela()
+    {
+        return $this->belongsTo(Escuela::class);
     }
 }
