@@ -1411,7 +1411,7 @@ class PlanEstudiosController extends Controller
         */
         $time = microtime(true) - $start;
         //dd($time);
-        dd(DB::connection('sqlsrv')->getQueryLog());
+      //  dd(DB::connection('sqlsrv')->getQueryLog());
         return PDF::loadView('app.escuela.plan_estudios.plan_print_admin', compact('plan', 'escuela', 'curricula', 'ciclo', 'numespec', 'espec', 'cursos'))
             ->stream('Plan de estudios' . $escuela->nombre . '.pdf');
     }
