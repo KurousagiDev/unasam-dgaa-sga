@@ -4,39 +4,14 @@
         <div class="col-md-12">
             <div class="panel panel-bordered-default">
                 <div class="panel-heading">
-                    <h3 class="panel-title">Listado de cursos en su departamento académico</h3>
+                    <h3 class="panel-title">Módulos del plan de estudios</h3>
                 </div>
                 <div class="panel-body" id="panel_carga" data-target="#panel_carga">
-                    <div class="row">
-                        <div class="col-md-6">
-                            <div class="row">
-                                <div class="col-md-2 text-center">
-                                    <div class="icon-wrap icon-circle bg-primary mar-ver">
-                                        <div class="icon-txt text-bold">1</div>
-                                    </div>
-                                </div>
-                                <div class="col-md-10">
-                                    <h5>Datos y aspectos generales</h5>
-                                    <ui-progress-linear color="primary" type="determinate"
-                                                        progress="75"></ui-progress-linear>
-                                    <p style="font-size: 10px" class="text-thin text-muted">Completado al 75%</p>
-                                    <ul class="list-group">
-                                        <li class="list-group-item list-item-sm">Datos generales <span class="badge badge-success">11</span></li>
-                                        <li class="list-group-item list-item-sm">1.2 Bases legales</li>
-                                        <li class="list-group-item list-item-sm">1.4 Misión de la facultad</li>
-                                        <li class="list-group-item list-item-sm">
-                                            1.5 Justificación de actualización del plan de estudios
-                                        </li>
-                                        <li class="list-group-item list-item-sm">
-                                            3.4 Objetivos educacionales de la formación profesional
-                                        </li>
-                                    </ul>
-                                    <ui-button color="primary" icon="edit">Modificar</ui-button>
-                                </div>
-                            </div>
-                            <hr>
-                        </div>
-                    </div>
+                    @include('plan_estudios.escuelas.show.datos_generales')
+                    <hr>
+                    @include('plan_estudios.escuelas.show.diagnostico_competencias')
+                    <hr>
+                    @include('plan_estudios.escuelas.show.areas_formacion')
                 </div>
             </div>
         </div>
@@ -125,7 +100,7 @@
                             <p style="font-size: 10px" class="text-thin">Completado al 75%</p>
                         </div>
                         <div class="col-md-12">
-                            {{$datos->nombre}}
+
                         </div>
                     </div>
                 </div>
