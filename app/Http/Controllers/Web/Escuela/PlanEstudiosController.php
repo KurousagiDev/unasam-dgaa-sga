@@ -1367,8 +1367,8 @@ class PlanEstudiosController extends Controller
         $plan->evaluacionescoherenciagenericas = $evaluacionescoherenciagenericas;
 
         $time = microtime(true) - $start;
-        dd($time);
-        dd(DB::connection('sqlsrv')->getQueryLog());
+      //  dd($time);
+      //  dd(DB::connection('sqlsrv')->getQueryLog());
 
         $evaluacionescoherenciaespecificas = [];
         foreach ($plan->cursos as $curso) {
