@@ -3,13 +3,16 @@
 namespace App\Http\Controllers\Web\PlanEstudios;
 
 use App\Escuela;
+use App\Traits\AsignaVariables;
 use Illuminate\Http\Request;
 
-use App\Http\Requests;
+use DB;
 use App\Http\Controllers\Controller;
 
 class EscuelasController extends Controller
 {
+    use AsignaVariables;
+
     /**
      * Display a listing of the resource.
      *
@@ -33,7 +36,7 @@ class EscuelasController extends Controller
     /**
      * Store a newly created resource in storage.
      *
-     * @param  \Illuminate\Http\Request $request
+     * @param \Illuminate\Http\Request $request
      * @return \Illuminate\Http\Response
      */
     public function store(Request $request)
@@ -50,21 +53,25 @@ class EscuelasController extends Controller
      */
     public function show(Escuela $escuela)
     {
-        $escuela->load('curricula_vigente', 'plan_estudio');
+        $plan_estudio_id = $escuela->plan_estudio->id;
 
-        $datos = (object)[
-            'datos_generales' => [
-                'datos_generales' => $this->calcularCumplimiento($escuela)
-            ]
-        ];
-        dd($datos);
+//        $datos = (object)[
+//            'nombre' => '',
+//            'datos_generales' => [
+//                'datos_generales' => $this->calcularCumplimiento($escuela)
+//            ]
+//        ];
+//
+        $datos = DB::connection('sqlsrv')->select('EXEC plan_curricular.kw_plan_estudios_escuela_obtener_estadisticas ?', [$plan_estudio_id]);
+        $datos = $this->convierteConsultaAObjeto($datos)->first();
+
         return view('plan_estudios.escuelas.show', compact('escuela', 'datos'));
     }
 
     /**
      * Show the form for editing the specified resource.
      *
-     * @param  int $id
+     * @param int $id
      * @return \Illuminate\Http\Response
      */
     public function edit($id)
@@ -75,8 +82,8 @@ class EscuelasController extends Controller
     /**
      * Update the specified resource in storage.
      *
-     * @param  \Illuminate\Http\Request $request
-     * @param  int $id
+     * @param \Illuminate\Http\Request $request
+     * @param int $id
      * @return \Illuminate\Http\Response
      */
     public function update(Request $request, $id)
@@ -87,7 +94,7 @@ class EscuelasController extends Controller
     /**
      * Remove the specified resource from storage.
      *
-     * @param  int $id
+     * @param int $id
      * @return \Illuminate\Http\Response
      */
     public function destroy($id)

@@ -12,7 +12,7 @@
 
     <link href="{{asset('css/plan_estudios/bootstrap.css')}}" rel="stylesheet" type="text/css">
 
-    <link rel="stylesheet" href="{{asset('css/nifty.min.css')}}">
+    <link rel="stylesheet" href="{{asset('css/plan_estudios/nifty.css')}}">
     <link rel="stylesheet" href="{{asset('icons/premium-line-icons.css')}}">
     <link rel="stylesheet" href="{{asset('icons/premium-solid-icons.css')}}">
     <link rel="stylesheet" href="{{asset('css/font/css/font-awesome.min.css')}}">
@@ -21,7 +21,7 @@
 
     @yield('css')
 
-    <link id="theme" href="{{asset('css/themes/type-b/theme-ocean.min.css')}}" rel="stylesheet">
+    <link id="theme" href="{{asset('css/themes/type-c/theme-ocean.min.css')}}" rel="stylesheet">
     {{--Pace--}}
     <link href="{{asset('css/pace.min.css')}}" rel="stylesheet">
     <script src="{{asset('js/pace.min.js')}}"></script>

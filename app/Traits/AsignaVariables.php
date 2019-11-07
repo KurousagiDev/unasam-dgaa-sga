@@ -67,6 +67,10 @@ trait AsignaVariables
                     array_set($array, substr($key, 0, (strlen($key) - 4)), (int)$value);
                     continue;
                 }
+                if ($this->endsWith($key, '_noencode')) {
+                    array_set($array, substr($key, 0, (strlen($key) - 9)), $value);
+                    continue;
+                }
                 if ($key == 'id') {
                     array_set($array, $key, (int)$value);
                     continue;
