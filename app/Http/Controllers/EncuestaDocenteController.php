@@ -18,8 +18,8 @@ class EncuestaDocenteController extends Controller
     public function index()
     {
         if (guard() == 'alumno') {
-            $colegios = Colegio::where('activo', 1)->orderBy('ColegioProcedencia', 'Desc')->get();
-            return view('pages.encuesta_alumno', compact('colegios'));
+        //    $colegios = Colegio::where('activo', 1)->orderBy('ColegioProcedencia', 'Desc')->get();
+            return view('pages.encuesta_alumno');
         }
         if (guard() == 'admin') {
             return view('pages.encuesta_admin');
