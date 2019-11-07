@@ -11,7 +11,7 @@
             </div>
         </div>
         <div class="col-md-12 text-center">
-            <ui-button color="primary" icon="edit" size="large">Modificar</ui-button>
+            <ui-button color="accent" type="secondary" icon="edit" size="large">Modificar</ui-button>
         </div>
     </div>
     <div class="col-md-5">
