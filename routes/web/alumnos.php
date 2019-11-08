@@ -12,7 +12,7 @@ Route::resource('lectura', 'LecturaController');
 /**
  * Rutas accesibles exclusivamente para alumnos y administradores, 'encuesta'
  */
-Route::group(['middleware' => ['web', 'auth:admin,alumno','encuesta']], function () {
+Route::group(['middleware' => ['web', 'auth:admin,alumno']], function () {
     /**
      * Perfil alumno
      */

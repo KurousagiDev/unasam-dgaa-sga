@@ -1603,4 +1603,8 @@ class PlanEstudiosController extends Controller
     {
         return view('app.escuela.plan_estudios.ver_escuelas', compact(user()->escuelas));
     }
+    public function verplanes()
+    {
+        return view('app.escuela.plan_estudios.ver_planes', compact(user()->escuelas));
+    }
 }
