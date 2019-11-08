@@ -1086,7 +1086,7 @@
                                     <tbody>
                                     @foreach($plan->cursos->whereLoose('TipoCurso','O')->whereLoose('curso_area_formativa_id','1') as $curso)
                                         <tr align="center">
-                                            <td>{{$curso->Curso}}</td>
+                                            <td>{{$curso->codigo}}</td>
                                             <td>{{$curso->Nombre}}</td>
                                             <td>{{$curso->NumeroCreditos}}</td>
                                         </tr>
@@ -1111,7 +1111,7 @@
                                     <tbody>
                                     @foreach($plan->cursos->whereLoose('TipoCurso','O')->whereLoose('curso_area_formativa_id','2') as $curso)
                                         <tr align="center">
-                                            <td>{{$curso->Curso}}</td>
+                                            <td>{{$curso->codigo}}</td>
                                             <td>{{$curso->Nombre}}</td>
                                             <td>{{$curso->NumeroCreditos}}</td>
                                         </tr>
@@ -1136,7 +1136,7 @@
                                     <tbody>
                                     @foreach($plan->cursos->whereLoose('TipoCurso','O')->whereLoose('curso_area_formativa_id','3') as $curso)
                                         <tr align="center">
-                                            <td>{{$curso->Curso}}</td>
+                                            <td>{{$curso->codigo}}</td>
                                             <td>{{$curso->Nombre}}</td>
                                             <td>{{$curso->NumeroCreditos}}</td>
                                         </tr>
@@ -1161,7 +1161,7 @@
                                     <tbody>
                                     @foreach($plan->cursos->whereLoose('TipoCurso','E')->whereLoose('curso_area_formativa_id','2') as $curso)
                                         <tr align="center">
-                                            <td>{{$curso->Curso}}</td>
+                                            <td>{{$curso->codigo}}</td>
                                             <td>{{$curso->Nombre}}</td>
                                             <td>{{$curso->NumeroCreditos}}</td>
                                         </tr>
@@ -1186,7 +1186,7 @@
                                     <tbody>
                                     @foreach($plan->cursos->whereLoose('TipoCurso','E')->whereLoose('curso_area_formativa_id','3') as $curso)
                                         <tr align="center">
-                                            <td>{{$curso->Curso}}</td>
+                                            <td>{{$curso->codigo}}</td>
                                             <td>{{$curso->Nombre}}</td>
                                             <td>{{$curso->NumeroCreditos}}</td>
                                         </tr>
@@ -1286,7 +1286,7 @@
                     </tr>
                     @foreach($plan->cursos->whereLoose('Ciclo',$c->Ciclo) as $curso)
                         <tr align="center">
-                            <td>{{$curso->Curso}}</td>
+                            <td>{{$curso->codigo}}</td>
                             <td>{{$curso->Nombre}}</td>
                             <td>{{$curso->NumeroCreditos}}</td>
                             <td>{{$curso->TipoCurso}}</td>
@@ -1512,7 +1512,7 @@
                                         <p>CÓDIGO:</p>
                                     </div>
                                     <div class="col-xs-6">
-                                        <p>{{$curso->Curso}}</p>
+                                        <p>{{$curso->codigo}}</p>
                                     </div>
                                 </div>
                                 <div class="row mar-lft">
