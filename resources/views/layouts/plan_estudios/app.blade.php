@@ -88,6 +88,8 @@
 
     ga('create', 'UA-87942645-1', 'auto');
     ga('send', 'pageview');
+
+    Vue.config.devtools = true
 </script>
 @yield('js')
 </body>

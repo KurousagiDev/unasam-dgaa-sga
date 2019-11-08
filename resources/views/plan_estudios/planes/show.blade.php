@@ -3,7 +3,7 @@
     <h1 class="page-header text-overflow">Plan de estudios</h1>
 @endsection
 @section('breadcrumb')
-    <li>{{$plan->escuela->nombre}}</li>
+    <li>{{$plan->escuela->abreviatura}}</li>
 @endsection
 @section('content')
     <div class="row" id="app">

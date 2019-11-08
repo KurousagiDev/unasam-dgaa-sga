@@ -104,6 +104,6 @@ class PlanesController extends Controller
         $plan = PlanEstudio::findOrFail($plan);
         $this->authorizeForUser(user(),'show', $plan);
 
-        return view('plan_estudios.planes.datos_generales', compact('escuela', 'datos'));
+        return view('plan_estudios.planes.datos_generales', compact('plan', 'datos'));
     }
 }
