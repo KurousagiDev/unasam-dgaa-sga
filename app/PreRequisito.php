@@ -16,7 +16,15 @@ class PreRequisito extends Model
 
     public function curso()
     {
-        return $this->hasMany(Curso::class, 'Curso');
+        return $this->hasMany(Curso::class, 'Curso')
+            ->where('Escuela',$this->Escuela)
+            ->where('Curricula',$this->Curricula);
+    }
+    public function curso_pre()
+    {
+        return $this->belongsTo(Curso::class, 'CursoPre', 'Curso')
+            ->where('Escuela',$this->Escuela)
+            ->where('Curricula',$this->Curricula);
     }
 
 }

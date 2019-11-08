@@ -464,7 +464,7 @@
                                 <td>{{$curso->experienciapre?'X':''}}</td>
                                 <td>
                                     @foreach($curso->prerequisitos as $requi)
-                                        {{$requi->CursoPre}}<br>
+                                        {{$requi->curso_pre?$requi->curso_pre->codigo:''}}<br>
                                     @endforeach
                                 </td>
                             </tr>
@@ -555,7 +555,7 @@
                                 <td>{{$curso->HorasReales*16}}</td>
                                 <td>
                                     @foreach($curso->prerequisitos as $requi)
-                                        {{$requi->CursoPre}}<br>
+                                        {{$requi->curso_pre?$requi->curso_pre->codigo:''}}<br>
                                     @endforeach
                                 </td>
                             </tr>
@@ -693,11 +693,11 @@
                         <tbody>
                         @foreach ($cursos as $k=>$curso)
                             <tr>
-                                <td style="white-space: nowrap">{{$curso->curricula.' '.$curso->cursito}}</td>
+                                <td style="white-space: nowrap">{{$curso->curricula.' '. $curso->codigo_equivalente}}</td>
                                 <td>{{$curso->nombre}}</td>
                                 <td class="text-right">{{$curso->numerocreditos}}</td>
                                 <td class="centerText"> ></td>
-                                <td style="white-space: nowrap">{{$curso->curriculaequivalente.' '.$curso->cursitoequivalente}}</td>
+                                <td style="white-space: nowrap">{{$curso->curriculaequivalente.' '.$curso->codigo}}</td>
                                 <td>{{$curso->nombrecurso}}</td>
                                 <td class="text-center">{{$curso->numerocreditosequivalentes}}</td>
                             </tr>
@@ -803,7 +803,7 @@
                             <p>REQUISITO(S):</p>
                         </div>
                         <div class="col-xs-6">
-                            <p> {{implode($curso->prerequisitos->pluck('CursoPre')->toArray(), ', ')}}</p>
+                            <p> {{implode($curso->prerequisitos->pluck('curso_pre.codigo')->toArray(), ', ')}}</p>
                         </div>
                     </div>
                 </div>

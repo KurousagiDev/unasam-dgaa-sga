@@ -735,7 +735,8 @@ class PlanEstudiosController extends Controller
             $curso->resumen = utf8_encode($curso->resumen);
             $curso->nombre_equipo_especializado = utf8_encode($curso->nombre_equipo_especializado);
             $curso->valorcompetencia = '';
-            $curso->load('prerequisitos');
+            $curso->load('prerequisitos.curso_pre');
+
             if ($curso->investigacion) {
                 $curso->componente = 'investigacion';
             }
@@ -1379,7 +1380,6 @@ class PlanEstudiosController extends Controller
                     $evaluacionescoherenciaespecificas[$curso->id][$competenciaespecifica->id] = [
                         'curso_id' => $curso->id,
                         'evaluacion_coherencia_id' => $evaluacion->id,
-
                         'competencia' => [
                             [
                                 'competencia_id' => $competenciaespecifica->id,
@@ -1412,8 +1412,9 @@ class PlanEstudiosController extends Controller
         $time = microtime(true) - $start;
         //dd($time);
       //  dd(DB::connection('sqlsrv')->getQueryLog());
+       // return view('app.escuela.plan_estudios.plan_print_admin', compact('plan', 'escuela', 'curricula', 'ciclo', 'numespec', 'espec', 'cursos'));
         return PDF::loadView('app.escuela.plan_estudios.plan_print_admin', compact('plan', 'escuela', 'curricula', 'ciclo', 'numespec', 'espec', 'cursos'))
-            ->stream('Plan de estudios' . $escuela->nombre . '.pdf');
+            ->stream('Plan de estudios - ' . $escuela->nombre . ' - ' . Carbon::now()->toDateTimeString() . '.pdf');
     }
 
     public function verplan_usako(Escuela $escuela)
