@@ -1,6 +1,6 @@
 @extends('layout.principal')
 @section('title')
-    <h1 class="page-header text-overflow">Seleccione la escuela para ver la(s) observacion(es) de la OGCU</h1>
+    <h1 class="page-header text-overflow">Seleccione la escuela para ver el plan de estudios actualizado</h1>
 @endsection
 
 @section('content')
