@@ -109,6 +109,41 @@ trait AsignaVariables
 
         return collect(json_decode(json_encode($items)));
     }
+    public function convierteModelosAObjeto($collection)
+    {
+        if(is_null($collection)){
+            return $collection;
+        }
+        $collection = $collection->toArray();
+        $items = collect([]);
+        foreach ($collection as $key => $campo) {
+            $array = [];
+            foreach ($campo as $key => $value) {
+                if ($this->endsWith($key, '_boolean')) {
+                    $valor = $value == 1;
+                    array_set($array, substr($key, 0, (strlen($key) - 8)), $valor);
+                    continue;
+                }
+                if ($this->endsWith($key, '_int')) {
+                    array_set($array, substr($key, 0, (strlen($key) - 4)), (int)$value);
+                    continue;
+                }
+                if ($this->endsWith($key, '_noencode')) {
+                    array_set($array, substr($key, 0, (strlen($key) - 9)), $value);
+                    continue;
+                }
+                if ($key == 'id') {
+                    array_set($array, $key, (int)$value);
+                    continue;
+                }
+                $valor = utf8_encode($value);
+                array_set($array, $key, $valor);
+            }
+            $items->push($array);
+        }
+
+        return collect(json_decode(json_encode($items)));
+    }
 
     public function convierteConsultaAObjetoSinUTF($collection)
     {

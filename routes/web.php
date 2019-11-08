@@ -164,7 +164,7 @@ Route::group(['prefix' => 'tutoria', 'middleware' => ['web', 'auth:admin,docente
 
 
 /**
- * Tutoria
+ * Planes de estudio
  */
 Route::group(['prefix' => 'plan_estudios', 'middleware' => ['web', 'auth:admin,docente,alumno']], function () {
     Route::resource('plan', 'Web\PlanEstudios\PlanesController');

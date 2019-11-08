@@ -148,3 +148,6 @@ Route::group(['prefix' => 'tutoria', 'middleware' => ['web', 'auth:admin,docente
     Route::get('escuela/selectores', 'Api\Tutoria\Escuela\SelectoresController@selectores')->name('api.tutoria.escuela.selectores');
 });
 
+Route::group(['prefix' => 'plan_estudios', 'middleware' => ['web', 'auth:admin,docente,alumno']], function () {
+    Route::get('plan/{plan}/datos_generales', 'Api\PlanEstudios\PlanesController@datos_generales')->name('plan_estudios.plan.datos_generales');
+});
