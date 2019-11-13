@@ -1413,8 +1413,12 @@ class PlanEstudiosController extends Controller
         //dd($time);
       //  dd(DB::connection('sqlsrv')->getQueryLog());
        // return view('app.escuela.plan_estudios.plan_print_admin', compact('plan', 'escuela', 'curricula', 'ciclo', 'numespec', 'espec', 'cursos'));
-        return PDF::loadView('app.escuela.plan_estudios.plan_print_admin', compact('plan', 'escuela', 'curricula', 'ciclo', 'numespec', 'espec', 'cursos'))
-            ->stream('Plan de estudios - ' . $escuela->nombre . ' - ' . Carbon::now()->toDateTimeString() . '.pdf');
+        if(request()->has('plan1') || $escuela->id == '14'){
+            return PDF::loadView('app.escuela.plan_estudios.plan_print_admin', compact('plan', 'escuela', 'curricula', 'ciclo', 'numespec', 'espec', 'cursos'))
+                ->stream('Plan de estudios1 ' . $escuela->nombre . '.pdf');
+        }
+        return PDF::loadView('app.escuela.plan_estudios.plan_print_admin2', compact('plan', 'escuela', 'curricula', 'ciclo', 'numespec', 'espec', 'cursos'))
+            ->stream('Plan de estudios2 - ' . $escuela->nombre . ' - ' . Carbon::now()->toDateTimeString() . '.pdf');
     }
 
     public function verplan_usako(Escuela $escuela)
@@ -1514,7 +1518,12 @@ class PlanEstudiosController extends Controller
                         ->stream('Plan de estudios.pdf');
                 }
         */
-        return PDF::loadView('app.escuela.plan_estudios.plan_print_admin', compact('plan', 'escuela', 'curricula', 'ciclo', 'numespec', 'espec', 'cursos'))
+        if(request()->has('plan1')){
+dd('A');
+            return PDF::loadView('app.escuela.plan_estudios.plan_print_admin', compact('plan', 'escuela', 'curricula', 'ciclo', 'numespec', 'espec', 'cursos'))
+                ->stream('Plan de estudios ' . $escuela->nombre . '.pdf');
+        }
+        return PDF::loadView('app.escuela.plan_estudios.plan_print_admin2', compact('plan', 'escuela', 'curricula', 'ciclo', 'numespec', 'espec', 'cursos'))
             ->stream('Plan de estudios ' . $escuela->nombre . '.pdf');
     }
 

@@ -609,6 +609,7 @@
                         </thead>
                         <tbody>
                         @foreach($ciclo as $key=>$ci)
+                            @if($plan->cursos->whereLoose('Ciclo',$ci->Ciclo)->count() > 0)
                             <tr align="center">
                                 @if($key == 0)
                                     <th rowspan="15" style="vertical-align: middle!important; width: 150px !important;">
@@ -635,6 +636,7 @@
                                     {{$plan->cursos->whereLoose('Ciclo',$ci->Ciclo)->sum('NumeroCreditos')}}
                                 </td>
                             </tr>
+                            @endif
                         @endforeach
                         <tr align="center">
                             <td></td>
