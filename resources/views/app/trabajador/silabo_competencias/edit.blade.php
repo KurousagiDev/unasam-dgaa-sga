@@ -11,9 +11,14 @@
                 <div class="col-md-2">
                     <img src="/images/unasam-logo2.png" style="height: 95px">
                 </div>
-                <div class="col-md-10">
+                <div class="col-md-8">
                     <p><b>SILABO DE {{utf8_encode($cursoprogramado->datoscurso->Nombre)}}</b></p>
                 </div>
+                @if(user()->administrador())
+                <div class="col-md-2">
+                    <input type="checkbox" v-model="modificable" id="modificable" class="magic-checkbox">
+                </div>
+                @endif
                 <div class="row">
                     <div class="col-md-8">
                         <p><b>Facultad</b>: {{$cursoprogramado->escuela->facultad->nombre}}</p>
@@ -155,7 +160,7 @@
                                     <label class="col-lg-2 control-label"><b>Resumen</b></label>
                                     <div class="col-lg-6">
                                         <textarea class="form-control z-depth-1" v-model="silabo.resumen" cols="20"
-                                                  rows="5" disabled></textarea>
+                                                  rows="5" :disabled="modificable"></textarea>
                                     </div>
                                 </div>
                                 <div class="form-group">
@@ -163,7 +168,7 @@
                                             egresado: </b></label>
                                     <label class="col-lg-2 control-label"><b>Tipo de competencia</b></label>
                                     <div class="col-lg-2">
-                                        <select class="form-control" v-model="silabo.tipoCompetencia" disabled>
+                                        <select class="form-control" v-model="silabo.tipoCompetencia" :disabled="modificable">
                                             <option value="0" selected>Seleccione...</option>
                                             @foreach($tipocompetencia as $tipo)
                                                 <option value="{{$tipo->id}}">{{utf8_encode($tipo->descripcion)}}</option>
@@ -174,7 +179,7 @@
                                     <div class="col-lg-4">
                                         <textarea class="form-control z-depth-1" v-model="silabo.competencia"
                                                   cols="20"
-                                                  rows="5" disabled></textarea>
+                                                  rows="5" :disabled="modificable"></textarea>
                                     </div>
                                 </div>
 
@@ -183,7 +188,7 @@
                                     <div class="col-lg-4">
                                         <textarea class="form-control z-depth-1" v-model="silabo.unidadcompetencia"
                                                   cols="20"
-                                                  rows="5" disabled></textarea>
+                                                  rows="5" :disabled="modificable"></textarea>
                                     </div>
                                 </div>
 
@@ -192,18 +197,18 @@
                                         <label class="col-lg-3 control-label"><b>Capacidades</b></label>
                                         <div class="col-lg-4">
                                             <button class="btn btn-xs btn-primary btn-labeled fa fa-plus"
-                                                    v-on:click="agregarCapacidad" type="button" disabled>
+                                                    @click="agregarCapacidad" type="button" :disabled="modificable">
                                             </button>
                                         </div>
                                     </div>
                                     <div class="row" v-for="capacidad in silabo.capacidades" style="padding-top: 5px">
                                         <div class="col-md-5 col-md-offset-3">
                                             <input type="text" placeholder="capacidad" v-model="capacidad.capacidad"
-                                                   class="form-control" disabled>
+                                                   class="form-control" :disabled="modificable">
                                         </div>
                                         <div class="col-md-4">
                                             <button class="btn btn-xs btn-danger btn-labeled fa fa-remove"
-                                                    v-on:click.prevent="silabo.capacidades.$remove(capacidad)" disabled>
+                                                    @click.prevent="silabo.capacidades.$remove(capacidad)" :disabled="modificable">
                                                 Eliminar
                                             </button>
                                         </div>
@@ -215,7 +220,7 @@
                                         <label class="col-lg-3 control-label"><b>Problemas que resuelve</b></label>
                                         <div class="col-lg-4">
                                             <button class="btn btn-xs btn-primary btn-labeled fa fa-plus"
-                                                    v-on:click="agregarProblema" type="button">
+                                                    @click="agregarProblema" type="button">
                                             </button>
                                         </div>
                                     </div>
@@ -226,7 +231,7 @@
                                         </div>
                                         <div class="col-md-4">
                                             <button class="btn btn-xs btn-danger btn-labeled fa fa-remove"
-                                                    v-on:click.prevent="silabo.problemas.$remove(problema)">Eliminar
+                                                    @click.prevent="silabo.problemas.$remove(problema)">Eliminar
                                             </button>
                                         </div>
                                     </div>
@@ -240,7 +245,7 @@
 
                                     <div class="col-md-4">
                                         <button class="btn btn-xs btn-info btn-labeled fa fa-plus"
-                                                v-on:click.prevent="agregarUnidad()" disabled>Agregar
+                                                @click.prevent="agregarUnidad()" :disabled="modificable">Agregar
                                         </button>
                                     </div>
 
@@ -253,7 +258,7 @@
                                                            v-model="unidad.nombreUnidad"
                                                            placeholder="Nombre de Unidad" required>
                                                     <button class="btn btn-xs btn-danger btn-labeled fa fa-remove"
-                                                            v-on:click.prevent="eliminarUnidad(unidad)" disabled>
+                                                            @click.prevent="eliminarUnidad(unidad)" :disabled="modificable">
                                                         Eliminar
                                                         Unidad
                                                     </button>
@@ -261,7 +266,7 @@
                                                 <tr>
                                                     <th width="10%">Semana
                                                         <button class="btn btn-xs btn-info btn-labeled fa fa-plus"
-                                                                v-on:click.prevent="agregarSemana(unidad)">Agregar
+                                                                @click.prevent="agregarSemana(unidad)">Agregar
                                                         </button>
                                                     </th>
                                                     <th width="15%">Saber</th>
@@ -279,7 +284,7 @@
                                                             <input type="text" class="form-control"
                                                                    v-model="semana.semana"
                                                                    :value="obtenerNumero(numunidad,index)"
-                                                                   disabled="true" required>
+                                                                   :disabled="modificable" required>
                                                         </div>
                                                     </td>
                                                     <td>
@@ -323,7 +328,7 @@
                                                     </td>
                                                     <td>
                                                         <button class="btn btn-xs btn-danger btn-labeled fa fa-remove"
-                                                                v-on:click.prevent="eliminarSemanas(unidad,semana)">
+                                                                @click.prevent="eliminarSemanas(unidad,semana)">
                                                             Eliminar Semana
                                                         </button>
                                                     </td>
@@ -357,7 +362,7 @@
                                                         <div class="form-group">
                                                             <input type="text" class="form-control"
                                                                    v-model="unidad.numero"
-                                                                   :value="index+1" required disabled="true">
+                                                                   :value="index+1" required :disabled="modificable">
                                                         </div>
                                                     </td>
                                                     <td>
@@ -441,14 +446,14 @@
                                     <label class="col-lg-2 control-label"><b>Referencia bibliográfica</b></label>
                                     <div class="col-md-2">
                                         <button class="btn btn-xs btn-info btn-labeled fa fa-plus"
-                                                v-on:click.prevent="agregarLibro()">Agregar
+                                                @click.prevent="agregarLibro()">Agregar
                                         </button>
                                     </div>
                                     <label class="col-lg-2 control-label"><b>Referencia electrónica</b></label>
 
                                     <div class="col-md-3">
                                         <button class="btn btn-xs btn-info btn-labeled fa fa-plus"
-                                                v-on:click.prevent="agregarPagina()">Agregar
+                                                @click.prevent="agregarPagina()">Agregar
                                         </button>
                                     </div>
 
@@ -465,7 +470,7 @@
                                             </div>
                                             <div class="col-lg-2">
                                                 <button class="btn btn-xs btn-danger btn-labeled fa fa-remove"
-                                                        v-on:click.prevent="silabo.libros.$remove(libro)">
+                                                        @click.prevent="silabo.libros.$remove(libro)">
                                                     Eliminar referencia
                                                 </button>
                                             </div>
@@ -500,7 +505,7 @@
                                             </div>
                                             <div class="col-lg-2">
                                                 <button class="btn btn-xs btn-danger btn-labeled fa fa-remove"
-                                                        v-on:click.prevent="silabo.libros.$remove(libro)">
+                                                        @click.prevent="silabo.libros.$remove(libro)">
                                                     Eliminar referencia
                                                 </button>
                                             </div>
@@ -520,7 +525,7 @@
 
                                             <div class="col-lg-2">
                                                 <button class="btn btn-xs btn-danger btn-labeled fa fa-remove"
-                                                        v-on:click.prevent="silabo.paginas.$remove(pagina)">
+                                                        @click.prevent="silabo.paginas.$remove(pagina)">
                                                     Eliminar referencia
                                                 </button>
                                             </div>
@@ -548,7 +553,7 @@
                                             </div>
                                             <div class="col-lg-2">
                                                 <button class="btn btn-xs btn-danger btn-labeled fa fa-remove"
-                                                        v-on:click.prevent="silabo.paginas.$remove(pagina)">
+                                                        @click.prevent="silabo.paginas.$remove(pagina)">
                                                     Eliminar página
                                                 </button>
                                             </div>
@@ -564,9 +569,9 @@
                         <!--Footer button-->
                         <div class="panel-footer text-right">
                             <div class="box-inline">
-                                <button type="button" class="previous btn btn-info disabled">Anterior</button>
+                                <button type="button" class="previous btn btn-info" :disabled="modificable">Anterior</button>
                                 <button type="button" class="next btn btn-info">Siguiente</button>
-                                <button type="button" @click="guardarSilabo" class="finish btn btn-info" disabled=""
+                                <button type="button" @click="guardarSilabo" class="finish btn btn-info" :disabled="modificable"
                                         style="display: none;">
                                     Editar Silabo
                                 </button>
@@ -612,7 +617,8 @@
                     problemas: [],
                     unidades: [],
                     libros: [],
-                    paginas: []
+                    paginas: [],
+                    modificable: false
                 },
                 // unidades_eliminadas: [],
                 // semanas_eliminadas: [],
