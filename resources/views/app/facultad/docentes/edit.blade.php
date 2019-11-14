@@ -31,7 +31,7 @@
                                 </tr>
                                 </thead>
                                 <tbody>
-                                <tr v-for="docente in docentes | filterBy busqueda in 'nombre_completo' | filterBy busqueda in 'codigo'">
+                                <tr v-for="docente in docentes | filterBy busqueda in 'nombre_completo' 'codigo'">
                                     <td>@{{ docente.codigo }}</td>
                                     <td>@{{ docente.nombre_completo }}</td>
                                     <td>
@@ -56,7 +56,7 @@
 @section('js')
     <script>
         new Vue({
-            el: "#app",
+            el: "#container",
             data: {
                 docentes: [],
                 categorias: [],
