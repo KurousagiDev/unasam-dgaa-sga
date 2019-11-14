@@ -70,6 +70,7 @@ class DocentesController extends Controller
         $docentes = DB::connection('sqlsrv')->select('EXEC sga.kw_facultad_docentes_index ?,?,?', [$facultad->id, $semestre, $tipo]);
         $docentes = $this->convierteConsultaAObjeto($docentes);
         $categorias = Categoria::get();
+        $categorias = $this->convierteModelosAObjeto($categorias);
         return view('app.facultad.docentes.edit', compact('facultad', 'semestre', 'docentes', 'categorias'));
     }
 
