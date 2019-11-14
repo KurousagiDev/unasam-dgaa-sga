@@ -16,7 +16,11 @@
                 </div>
                 @if(user()->administrador())
                 <div class="col-md-2">
-                    <input type="checkbox" v-model="modificable" id="modificable" class="magic-checkbox">
+
+                    <div class="checkbox">
+                        <input type="checkbox" v-model="modificable" id="modificable" class="magic-checkbox">
+                        <label for="modificable">Modificar</label>
+                    </div>
                 </div>
                 @endif
                 <div class="row">
@@ -617,13 +621,13 @@
                     problemas: [],
                     unidades: [],
                     libros: [],
-                    paginas: [],
-                    modificable: true
+                    paginas: []
                 },
                 // unidades_eliminadas: [],
                 // semanas_eliminadas: [],
                 cursoprogramadoCopíar: '',
-                c: 0
+                c: 0,
+                modificable: true
             },
             ready: function () {
                 this.obtenerSilabo();
