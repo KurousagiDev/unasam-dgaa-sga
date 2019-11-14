@@ -21,6 +21,8 @@ Route::group(['middleware' => ['administrador'], 'prefix' => 'indicadores'], fun
     Route::resource('cumplimiento_sga', 'Web\Indicadores\CumplimientoSGAController');
     Route::get('docentes', 'Web\Indicadores\DocenteController@index')->name('indicadores.docentes.index');
     Route::get('docentes/{semestre_inicio}/{semestre_fin}', 'Web\Indicadores\DocenteController@show')->name('indicadores.docentes.show');
+
+
 });
 
 Route::group(['middleware' => ['administrador'], 'prefix' => 'minedu'], function () {
@@ -52,3 +54,8 @@ Route::group(['middleware' => ['permisos'],  'prefix' => 'supervision'], functio
     Route::resource('asistencia','Web\Supervision\AsistenciaController');
 });
 
+
+
+
+Route::get('facultad/{facultad}/docentes/{semestre}/edit', 'Web\Facultad\DocentesController@edit');
+Route::patch('facultad/{facultad}/docentes/{semestre}', 'Web\Facultad\DocentesController@update');
