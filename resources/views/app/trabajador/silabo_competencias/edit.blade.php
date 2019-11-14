@@ -618,7 +618,7 @@
                     unidades: [],
                     libros: [],
                     paginas: [],
-                    modificable: false
+                    modificable: true
                 },
                 // unidades_eliminadas: [],
                 // semanas_eliminadas: [],
