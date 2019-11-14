@@ -3,95 +3,96 @@
 
 {{--Cabecera--}}
 @section('title')
-
-    <h1 class="page-header text-overflow">Editar silabo</h1>
-    <div class="panel panel-bordered-primary">
-        <div class="panel-body">
-            <div class="row">
-                <div class="col-md-2">
-                    <img src="/images/unasam-logo2.png" style="height: 95px">
-                </div>
-                <div class="col-md-8">
-                    <p><b>SILABO DE {{utf8_encode($cursoprogramado->datoscurso->Nombre)}}</b></p>
-                </div>
-                @if(user()->administrador())
-                <div class="col-md-2">
-
-                    <div class="checkbox">
-                        <input type="checkbox" v-model="modificable" id="modificable" class="magic-checkbox">
-                        <label for="modificable">Modificar</label>
-                    </div>
-                </div>
-                @endif
+<div class="row" id="app" data-target="#app">
+    <div class="col-md-12">
+        <h1 class="page-header text-overflow">Editar silabo</h1>
+        <div class="panel panel-bordered-primary">
+            <div class="panel-body">
                 <div class="row">
+                    <div class="col-md-2">
+                        <img src="/images/unasam-logo2.png" style="height: 95px">
+                    </div>
                     <div class="col-md-8">
-                        <p><b>Facultad</b>: {{$cursoprogramado->escuela->facultad->nombre}}</p>
+                        <p><b>SILABO DE {{utf8_encode($cursoprogramado->datoscurso->Nombre)}}</b></p>
                     </div>
+                    @if(user()->administrador())
+                        <div class="col-md-2">
 
+                            <div class="checkbox">
+                                <input type="checkbox" v-model="modificable" id="modificable" class="magic-checkbox">
+                                <label for="modificable">Modificar</label>
+                            </div>
+                        </div>
+                    @endif
+                    <div class="row">
+                        <div class="col-md-8">
+                            <p><b>Facultad</b>: {{$cursoprogramado->escuela->facultad->nombre}}</p>
+                        </div>
+
+                        <div class="col-md-6">
+                            <p><b>Carrera Profesional:</b> {{strtoupper($cursoprogramado->escuela->nombre)}}</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-3">
+                        <p><b>Semestre Académico:</b> {{$cursoprogramado->Semestre}}</p>
+                    </div>
                     <div class="col-md-6">
-                        <p><b>Carrera Profesional:</b> {{strtoupper($cursoprogramado->escuela->nombre)}}</p>
+                        <p><b>Duración:</b> Fecha de inicio: {{$duracion->fecha_inicio}}
+                            Fecha de término: {{$duracion->fecha_fin}}</p>
+                    </div>
+                    <div class="col-md-2">
+                        <p><b>Ciclo Académico:</b> {{$cursoprogramado->datoscurso->ciclo->Ciclo}}</p>
                     </div>
                 </div>
-            </div>
-            <div class="row">
-                <div class="col-md-3">
-                    <p><b>Semestre Académico:</b> {{$cursoprogramado->Semestre}}</p>
+                <div class="row">
+                    <div class="col-md-3">
+                        <p><b>Código de curso:</b> {{$cursoprogramado->datoscurso->Curso}}</p>
+                    </div>
+                    <div class="col-md-3">
+                        <p><b>Crédito(s):</b> {{$cursoprogramado->datoscurso->NumeroCreditos}}</p>
+                    </div>
+                    <div class="col-md-5">
+                        <p>
+                            <b>Requisitos:</b> {{implode($cursoprogramado->datoscurso->prerequisitos->pluck('CursoPre')->toArray(), ', ')}}
+                        </p>
+                    </div>
                 </div>
-                <div class="col-md-6">
-                    <p><b>Duración:</b> Fecha de inicio: {{$duracion->fecha_inicio}}
-                        Fecha de término: {{$duracion->fecha_fin}}</p>
-                </div>
-                <div class="col-md-2">
-                    <p><b>Ciclo Académico:</b> {{$cursoprogramado->datoscurso->ciclo->Ciclo}}</p>
-                </div>
-            </div>
-            <div class="row">
-                <div class="col-md-3">
-                    <p><b>Código de curso:</b> {{$cursoprogramado->datoscurso->Curso}}</p>
-                </div>
-                <div class="col-md-3">
-                    <p><b>Crédito(s):</b> {{$cursoprogramado->datoscurso->NumeroCreditos}}</p>
-                </div>
-                <div class="col-md-5">
-                    <p>
-                        <b>Requisitos:</b> {{implode($cursoprogramado->datoscurso->prerequisitos->pluck('CursoPre')->toArray(), ', ')}}
-                    </p>
-                </div>
-            </div>
-            <div class="row">
-                <div class="col-md-3">
-                    <p><b>Sección:</b> {{$cursoprogramado->Seccion}}</p>
-                </div>
-                <div class="col-md-4">
-                    <p><b>Extensión horaria:</b> Teoría : {{$cursoprogramado->datoscurso->HorasTeoria}}
-                        Practica: {{$cursoprogramado->datoscurso->HorasPractica}}</p>
-                </div>
-            </div>
-
-            <div class="row">
-                <div class="col-md-5">
-                    <p><b>Docente:</b> {{utf8_encode($trabajador->NombreCompleto)}}</p>
-                </div>
-                <div class="col-md-2">
-                    <p><b>Condición:</b> {{$trabajador->condicion->Descripcion}}</p>
-                </div>
-                <div class="col-md-2">
-                    <p><b>Categoría:</b> {{$trabajador->categoria->Descripcion}}</p>
-                </div>
-                <div class="col-md-2">
-                    <p><b>Dedicación:</b> {{$trabajador->dedicacion->Descripcion}}</p>
-                </div>
-            </div>
-            <div class="row">
-                <div class="col-md-4">
-                    <p><b>Email:</b> {{$trabajador->Email}}</p>
+                <div class="row">
+                    <div class="col-md-3">
+                        <p><b>Sección:</b> {{$cursoprogramado->Seccion}}</p>
+                    </div>
+                    <div class="col-md-4">
+                        <p><b>Extensión horaria:</b> Teoría : {{$cursoprogramado->datoscurso->HorasTeoria}}
+                            Practica: {{$cursoprogramado->datoscurso->HorasPractica}}</p>
+                    </div>
                 </div>
 
+                <div class="row">
+                    <div class="col-md-5">
+                        <p><b>Docente:</b> {{utf8_encode($trabajador->NombreCompleto)}}</p>
+                    </div>
+                    <div class="col-md-2">
+                        <p><b>Condición:</b> {{$trabajador->condicion->Descripcion}}</p>
+                    </div>
+                    <div class="col-md-2">
+                        <p><b>Categoría:</b> {{$trabajador->categoria->Descripcion}}</p>
+                    </div>
+                    <div class="col-md-2">
+                        <p><b>Dedicación:</b> {{$trabajador->dedicacion->Descripcion}}</p>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-4">
+                        <p><b>Email:</b> {{$trabajador->Email}}</p>
+                    </div>
+
+                </div>
             </div>
         </div>
     </div>
-
-    <div class="col-lg-12" id="app" data-target="#app">
+    <div class="col-md-12" >
         <div class="panel">
             <!-- Bubble Numbers Form Wizard -->
             <div id="demo-step-wz">
@@ -599,6 +600,9 @@
             </div>
         </div>
     </div>
+
+</div>
+
 
 
 @endsection
