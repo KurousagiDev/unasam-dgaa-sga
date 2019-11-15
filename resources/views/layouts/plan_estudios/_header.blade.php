@@ -23,7 +23,7 @@
                 <!--Navigation toogle button-->
                 <!--~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~-->
                 <li class="tgl-menu-btn">
-                    <a class="mainnav-toggle" href="#">
+                    <a class="mainnav-toggle" href="javascript:void(0)">
                         <i class="pli-list-view"></i>
                     </a>
                 </li>
@@ -58,7 +58,7 @@
                 <!--Notification dropdown-->
                 <!--~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~-->
                 <li class="dropdown">
-                    <a href="#" data-toggle="dropdown" class="dropdown-toggle">
+                    <a href="javascript:void(0)" data-toggle="dropdown" class="dropdown-toggle">
                         <i class="pli-bell"></i>
                         <span class="badge badge-header badge-danger"></span>
                     </a>
@@ -95,7 +95,7 @@
 
                         <!--Dropdown footer-->
                         <div class="pad-all bord-top">
-                            <a href="#" class="btn-link text-main box-block">
+                            <a href="javascript:void(0)" class="btn-link text-main box-block">
                                 <i class="pci-chevron chevron-right pull-right"></i>Ver todas las notificaciones
                             </a>
                         </div>
@@ -108,7 +108,7 @@
                 <!--User dropdown-->
                 <!--~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~-->
                 <li id="dropdown-user" class="dropdown">
-                    <a href="#" data-toggle="dropdown" class="dropdown-toggle text-right">
+                    <a href="javascript:void(0)" data-toggle="dropdown" class="dropdown-toggle text-right">
                                 <span class="ic-user pull-right">
                                     <!--~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~-->
                                     <!--You can use an image instead of an icon.-->
@@ -135,7 +135,7 @@
                 <!--End user dropdown-->
 
                 <li>
-                    <a href="#" class="aside-toggle">
+                    <a href="javascript:void(0)" class="aside-toggle">
                         <i class="pli-dot-vertical"></i>
                     </a>
                 </li>

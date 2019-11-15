@@ -413,7 +413,7 @@
             scroll-behavior: smooth;
         }
 
-        #aside-container, #navbar {
+        #aside-container, #navbar, #mainnav-container {
             position: fixed !important;
         }
 
