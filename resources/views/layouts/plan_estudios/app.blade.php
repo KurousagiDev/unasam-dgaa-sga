@@ -28,6 +28,7 @@
     <style>
         body, #content-container {
             color: #444;
+            background-color: #f1f1f1;
         }
     </style>
 </head>
@@ -36,7 +37,7 @@
     {{--Navegacion--}}
     @include('layouts.plan_estudios._header')
 
-    <div class="boxed">
+    <div class="boxed" id="main_app">
         <div id="content-container">
             {{--Titulo de la Pagina--}}
             <div id="page-head">
@@ -69,6 +70,7 @@
 {{--Scripts--}}
 <script src="{{asset('js/jquery.min.js')}}"></script>
 <script src="{{asset('js/bootstrap.min.js')}}"></script>
+<script src="{{asset('js/plan_estudios/nifty.js')}}"></script>
 <script src="{{asset('js/plan_estudios/vue.js')}}"></script>
 <script src="{{asset('js/plan_estudios/vue-resource.js')}}"></script>
 <script src="{{asset('js/plan_estudios/keen.js')}}"></script>

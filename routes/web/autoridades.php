@@ -89,7 +89,7 @@ Route::group(['middleware' => ['web', 'auth:admin']], function () {
     Route::resource('cursos', 'Maestros\CursoController');
     Route::resource('ambiente.horario', 'Web\Ambiente\HorarioController');
 
-
+    Route::get('departamento/{departamento}/categoria_docente/{semestre}/edit', 'Web\Departamento\CategoriaDocenteController@edit');
     //Route::resource('modulo', 'Maestros\ModuloController');
 });
 

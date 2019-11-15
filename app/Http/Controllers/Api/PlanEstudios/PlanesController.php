@@ -15,10 +15,10 @@ class PlanesController extends Controller
 
     public function datos_generales($plan)
     {
+       // DB::connection('sqlsrv')->enableQueryLog();
         $plan = PlanEstudio::with('controldocumentos', 'controlcambios', 'comisionactualizacion')->findOrFail($plan);
 
         $this->authorizeForUser(user(), 'show', $plan);
-
         $plan = [
             'denominacion' => $plan->denominacion,
             'codigo' => $plan->codigo,
@@ -26,10 +26,15 @@ class PlanesController extends Controller
             'creacion' => $plan->creacion,
             'resoluciones_aprobacion' => $this->convierteModelosAObjeto($plan->resoluciones),
             'control_documentos' => $this->convierteModelosAObjeto($plan->controldocumentos),
-            'control_cambios' => $this->convierteModelosAObjeto($plan->control_cambios),
+            'control_cambios' => $this->convierteModelosAObjeto($plan->controlcambios),
             'comision_actualizacion' => $this->convierteModelosAObjeto($plan->comisionactualizacion),
+            'bases_legales' => $this->convierteModelosAObjeto($plan->baseslegales),
+            'mision' => $this->convierteModeloAObjeto(collect($plan->mision)),
+            'vision' => $this->convierteModeloAObjeto(collect($plan->vision)),
+            'justificacion' => $plan->justificacion,
+            'fundamentacion_carrera' => $plan->fundamentacion_carrera
         ];
-
+        //dd(DB::connection('sqlsrv')->getQueryLog());
         return compact('plan');
     }
 }

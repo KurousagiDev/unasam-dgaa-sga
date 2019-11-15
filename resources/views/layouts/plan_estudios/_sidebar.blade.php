@@ -2,7 +2,7 @@
     <div id="mainnav">
         <div id="mainnav-menu-wrap">
             <div class="nano has-scrollbar">
-                <div class="nano-content" tabindex="0" style="right: -17px;">
+                <div class="nano-content" tabindex="0" style="right: -17px">
                     <div id="mainnav-profile" class="mainnav-profile">
                         <div class="profile-wrap text-center">
                             <div class="pad-btm">
