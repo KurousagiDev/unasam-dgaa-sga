@@ -9,6 +9,10 @@ class Pregunta extends Model
     protected $connection = 'sqlsrv';
     protected $table = 'tutoria.preguntas';
 
+    protected $hidden = [
+        'created_at','updated_at'
+    ];
+
     public function encuestas()
     {
         return $this->belongsToMany(Encuesta::class, 'tutoria.encuesta_pregunta');
