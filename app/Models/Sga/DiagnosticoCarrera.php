@@ -16,4 +16,16 @@ class DiagnosticoCarrera extends Model
     protected $fillable = [
         'titulo','fortalezas','debilidades','oportunidades','amenazas','tipo_foda','plan_estudios_id','info_complementaria'
     ];
+
+    protected $casts = [
+        'expandido' => 'boolean'
+    ];
+    protected $appends = [
+        'expandido'
+    ];
+
+    public function getExpandidoAttribute()
+    {
+        return false;
+    }
 }

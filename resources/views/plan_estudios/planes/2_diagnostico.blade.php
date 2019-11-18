@@ -48,8 +48,7 @@
                 <div class="anchor" id="diagnostico_carrera"></div>
                 <div class="panel-heading">
                     <div class="panel-control">
-                        <button class="btn btn-default" data-panel="minmax" data-target="#panel_diagnosticos_carrera"
-                                data-toggle="collapse" aria-expanded="true"><i class="psi-chevron-up"></i></button>
+                        <button class="btn btn-primary" @click="expandir_todo">Expandir todo</button>
                     </div>
                     <h3 class="panel-title">2.1 Diagnóstico de la carrera profesional</h3>
                 </div>
@@ -57,13 +56,18 @@
                     <div class="panel-body">
                         <template v-for="(diagnostico, index) in plan.diagnosticos_carrera">
                             <div class="row">
-                                <div class="col-md-12">
+                                <div class="col-md-8">
                                     <div class="form-group">
                                         <input type="text" id="titulo" class="form-control square" style="font-size: 1.2rem !important; font-weight: 500" v-model="diagnostico.titulo" required>
                                     </div>
                                 </div>
+                                <div class="col-md-3">
+                                    <ui-button :type="diagnostico.expandido?'primary':'secondary'" color="primary" @click="diagnostico.expandido = !diagnostico.expandido">
+                                        @{{ diagnostico.expandido?'Ocultar detalles':'Mostrar detalles' }}
+                                    </ui-button>
+                                </div>
                             </div>
-                            <div class="row">
+                            <div class="row" v-if="diagnostico.expandido">
                                 <div class="col-md-12">
                                     <table class="table table-condensed table-bordered">
                                         <thead>
@@ -105,7 +109,7 @@
                                     </table>
                                 </div>
                             </div>
-                            <div class="row">
+                            <div class="row" v-if="diagnostico.expandido">
                                 <div class="col-md-12">
                                     <label for="info_complementaria">Información complementaria</label>
                                     <textarea v-model="diagnostico.info_complementaria" id="info_complementaria" required
@@ -166,6 +170,11 @@
                                 timer: 500
                             });
                         });
+                },
+                expandir_todo: function(){
+                    this.plan.diagnosticos_carrera.forEach(function (diagnostico) {
+                        diagnostico.expandido = true;
+                    });
                 }
             }
         });
