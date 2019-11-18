@@ -486,7 +486,7 @@
                                     <td>{{$curso_electivo->horas_teoria}}</td>
                                     <td>{{$curso_electivo->horas_practica}}</td>
                                     <td>{{$curso_electivo->horas_virtuales}}</td>
-                                    <td>{{($curso_electivo->horas_teoria + $curso_electivo->horas_practica + $curso_electivo->horas_virtuales)*16}}</td>
+                                    <td>{{($curso_electivo->horas_teoria + $curso_electivo->horas_practica + $curso_electivo->horas_virtuales)}}</td>
                                     <td></td>
                                     <td>{{$curso_electivo->especialidad?'':'X'}}</td>
                                     <td>{{$curso_electivo->especialidad?'X':''}}</td>
