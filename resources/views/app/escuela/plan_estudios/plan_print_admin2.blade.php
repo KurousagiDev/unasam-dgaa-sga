@@ -427,7 +427,7 @@
                                 <td colspan="16"><b>{{$c->Ciclo}} Ciclo</b></td>
                             </tr>
                         @endif
-                        @foreach($plan->cursos->whereLoose('Ciclo',$c->Ciclo) as $num=>$curso)
+                        @foreach($plan->cursos->whereLoose('Ciclo',$c->Ciclo)->whereLoose('TipoCurso','O') as $num=>$curso)
                             <tr>
                                 <td>{{$curso->codigo}}</td>
                                 <td class="text-left">{{$curso->Nombre}}</td>
@@ -469,10 +469,43 @@
                                 </td>
                             </tr>
                         @endforeach
+                        @foreach($plan->cursos_electivos->whereLoose('ciclo.Ciclo',$c->Ciclo) as $key=>$curso_electivo)
+                            @for($i = 0; $i < $curso_electivo->cantidad; $i++)
+                                <tr>
+                                    <td></td>
+                                    <td class="text-left">
+                                        @if(!$curso_electivo->numerar)
+                                            {{$curso_electivo->denominacion}}
+                                        @else
+                                            ELECTIVO {{$curso_electivo->numero + $i}}
+                                            {{$curso_electivo->denominacion?'('.$curso_electivo->denominacion.')':''}}
+                                        @endif
+                                    </td>
+                                    <td>{{$curso_electivo->numero_creditos}}</td>
+                                    <td>{{$curso_electivo->tipo_curso}}</td>
+                                    <td>{{$curso_electivo->horas_teoria}}</td>
+                                    <td>{{$curso_electivo->horas_practica}}</td>
+                                    <td>{{$curso_electivo->horas_virtuales}}</td>
+                                    <td>{{($curso_electivo->horas_teoria + $curso_electivo->horas_practica + $curso_electivo->horas_virtuales)*16}}</td>
+                                    <td></td>
+                                    <td>{{$curso_electivo->especialidad?'':'X'}}</td>
+                                    <td>{{$curso_electivo->especialidad?'X':''}}</td>
+                                    <td>{{$curso_electivo->componente === 'investigacion'?'X':''}}</td>
+                                    <td>{{$curso_electivo->componente === 'ciudadania'?'X':''}}</td>
+                                    <td>{{$curso_electivo->componente === 'responsabilidad'?'X':''}}</td>
+                                    <td>{{$curso_electivo->componente === 'experiencia'?'X':''}}</td>
+                                    <td>{{$curso_electivo->requisitos}}</td>
+                                </tr>
+                            @endfor
+                        @endforeach
                         @if(($key+1)<= (int)($escuela->duracion_semestres))
                             <tr>
                                 <td colspan="2">Total de créditos</td>
-                                <td>{{$plan->cursos->whereLoose('Ciclo',$c->Ciclo)->sum('NumeroCreditos')}}</td>
+                                <td>{{$plan->cursos->whereLoose('Ciclo',$c->Ciclo)->whereLoose('TipoCurso','O')->sum('NumeroCreditos') + $plan->cursos_electivos->whereLoose('ciclo.Ciclo',$c->Ciclo)->sum('total_creditos')}}</td>
+                                <td colspan="13">
+                                    {{$plan->cursos->whereLoose('Ciclo',$c->Ciclo)->whereLoose('TipoCurso','O')->sum('NumeroCreditos')}} Obligatorios,
+                                    {{$plan->cursos_electivos->whereLoose('ciclo.Ciclo',$c->Ciclo)->sum('total_creditos')}} Electivos
+                                </td>
                             </tr>
                         @endif
                     @endforeach
