@@ -13,12 +13,23 @@ class PlanesController extends Controller
 {
     use AsignaVariables;
 
-    public function datos_generales($plan)
+    /**
+     * DATOS GENERALES
+     */
+
+    /**
+     * Obtiene datos generales
+     *
+     * @param $plan
+     * @return array
+     * @throws \Illuminate\Auth\Access\AuthorizationException
+     */
+    public function obtenerDatosGenerales($plan)
     {
-       // DB::connection('sqlsrv')->enableQueryLog();
+        // DB::connection('sqlsrv')->enableQueryLog();
         $plan = PlanEstudio::with('controldocumentos', 'controlcambios', 'comisionactualizacion')->findOrFail($plan);
 
-        $this->authorizeForUser(user(), 'show', $plan);
+        $this->authorizeForUser(user(), 'edit', $plan);
         $plan = [
             'denominacion' => $plan->denominacion,
             'codigo' => $plan->codigo,
@@ -32,9 +43,118 @@ class PlanesController extends Controller
             'mision' => $this->convierteModeloAObjeto(collect($plan->mision)),
             'vision' => $this->convierteModeloAObjeto(collect($plan->vision)),
             'justificacion' => $plan->justificacion,
-            'fundamentacion_carrera' => $plan->fundamentacion_carrera
+            'fundamentacion_carrera' => $plan->fundamentacion_carrera,
+            'objetivos_educacionales' => $this->convierteModelosAObjeto($plan->objetivos)
         ];
         //dd(DB::connection('sqlsrv')->getQueryLog());
         return compact('plan');
+    }
+    public function guardarDatosGenerales($plan, Request $request)
+    {
+        $plan = PlanEstudio::findOrFail($plan);
+        $this->authorizeForUser(user(), 'update', $plan);
+        $data = $request->all();
+        $plan->update($request->only(['denominacion', 'resolucion_aprobacion', 'creacion', 'justificacion', 'fundamentacion_carrera']));
+        $this->guardarDetallesRelacionados($plan, $data, 'resoluciones', 'resoluciones_aprobacion', ['descripcion']);
+        $this->guardarDetallesRelacionados($plan, $data, 'controldocumentos', 'control_documentos', ['accion', 'cargo', 'nombre', 'fecha']);
+        $this->guardarDetallesRelacionados($plan, $data, 'controlcambios', 'control_cambios', ['version', 'aprobo', 'fecha_aprobacion', 'descripcion', 'instrumento']);
+        $this->guardarDetallesRelacionados($plan, $data, 'comisionactualizacion', 'comision_actualizacion', ['cargo', 'nombre', 'vinculacion']);
+        $this->guardarDetallesRelacionados($plan, $data, 'baseslegales', 'bases_legales', ['nombre']);
+        $this->guardarDetallesRelacionados($plan, $data, 'objetivos', 'objetivos_educacionales', ['descripcion']);
+
+        dd($data['resoluciones_aprobacion']);
+
+        $plan->resoluciones()->delete();
+        foreach ($data['resoluciones_aprobacion'] as $resolucion) {
+            $plan->resoluciones()->create([
+                'descripcion' => utf8_decode($resolucion['descripcion'])
+            ]);
+        }
+
+        $plan->controlcambios()->delete();
+        foreach ($data['control_cambios'] as $controlcambio) {
+            $plan->controlcambios()->create([
+                'version' => utf8_decode($controlcambio['version']),
+                'aprobo' => utf8_decode($controlcambio['aprobo']),
+                'fecha_aprobacion' => $controlcambio['fecha_aprobacion'],
+                'descripcion' => utf8_decode($controlcambio['descripcion']),
+                'instrumento' => utf8_decode($controlcambio['instrumento'])
+            ]);
+        }
+
+        $plan->denominacion = $data['denominacion'];
+        $plan = [
+            'denominacion' => $plan->denominacion,
+            'codigo' => $plan->codigo,
+            'resolucion_aprobacion' => $plan->resolucion_aprobacion,
+            'creacion' => $plan->creacion,
+            'resoluciones_aprobacion' => $this->convierteModelosAObjeto($plan->resoluciones),
+            'control_documentos' => $this->convierteModelosAObjeto($plan->controldocumentos),
+            'control_cambios' => $this->convierteModelosAObjeto($plan->controlcambios),
+            'comision_actualizacion' => $this->convierteModelosAObjeto($plan->comisionactualizacion),
+            'bases_legales' => $this->convierteModelosAObjeto($plan->baseslegales),
+            'mision' => $this->convierteModeloAObjeto(collect($plan->mision)),
+            'vision' => $this->convierteModeloAObjeto(collect($plan->vision)),
+            'justificacion' => $plan->justificacion,
+            'fundamentacion_carrera' => $plan->fundamentacion_carrera,
+            'objetivos_educacionales' => $this->convierteModelosAObjeto($plan->objetivos)
+        ];
+        return;
+    }
+
+    /**
+     * DIAGNÓSTICOS Y COMPETENCIAS
+     */
+    /**
+     * Obtiene diagnósticos y competencias
+     *
+     * @param $plan
+     * @return array
+     * @throws \Illuminate\Auth\Access\AuthorizationException
+     */
+    public function obtenerDiagnostico($plan)
+    {
+        // DB::connection('sqlsrv')->enableQueryLog();
+        $plan = PlanEstudio::with('diagnosticocarrera', 'competenciasacademicas', 'comisionactualizacion')->findOrFail($plan);
+
+        $this->authorizeForUser(user(), 'edit', $plan);
+        function utf8_encode_deep(&$input) {
+            if (is_string($input)) {
+                $input = utf8_encode($input);
+            } else if (is_array($input)) {
+                foreach ($input as &$value) {
+                    utf8_encode_deep($value);
+                }
+
+                unset($value);
+            } else if (is_object($input)) {
+                $vars = array_keys(get_object_vars($input));
+
+                foreach ($vars as $var) {
+                    utf8_encode_deep($input->$var);
+                }
+            }
+        }
+
+        $plan = [
+            'diagnosticos_carrera' =>  $this->convierteModelosAObjeto($plan->diagnosticocarrera),
+            'competencias_academicas' =>  $this->convierteModelosAObjeto($plan->competenciasacademicas),
+            'requisitos_ingreso' => $plan->requisitos_ingreso,
+            'resolucion_aprobacion' => $plan->resolucion_aprobacion,
+            'areas_desempenio' => $plan->areasdesempenio()->with('competenciasespecificas.unidadescompetenciasespecificas')->get()
+        ];
+        //dd(DB::connection('sqlsrv')->getQueryLog());
+        return compact('plan');
+    }
+    public function guardarDetallesRelacionados($plan, $data, $relacion, $arreglo, $columnas)
+    {
+        $plan->$relacion()->delete();
+        foreach ($data[$arreglo] as $item) {
+            $columnas_procesadas = collect();
+            foreach ($columnas as $key => $columna) {
+                $columnas_procesadas[$columna] = utf8_decode($item[$columna]);
+            }
+            $plan->$relacion()->create($columnas_procesadas->toArray());
+        }
     }
 }

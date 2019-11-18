@@ -3,9 +3,11 @@
 namespace App\Models\Sga;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 class PlanResolucion extends Model
 {
+    use SoftDeletes;
     protected $table = 'plan_curricular.resoluciones';
     protected $connection = 'sqlsrv';
 
@@ -14,6 +16,6 @@ class PlanResolucion extends Model
     ];
 
     protected $fillable = [
-        'descripcion', 'plan_estudios_id'
+        'descripcion'
     ];
 }

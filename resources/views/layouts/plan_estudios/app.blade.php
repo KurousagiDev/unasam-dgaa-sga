@@ -5,7 +5,8 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="icon" type="images/png" href="{{asset('images/icons/icon.png')}}">
-    <meta id="token" name="token" value="{{csrf_token()}}">
+    <meta name="author" content="Jorge Carbajulca">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>@yield('pagetitle','SGA Unasam')</title>
 
     {{--CSS--}}
@@ -73,6 +74,9 @@
 <script src="{{asset('js/plan_estudios/nifty.js')}}"></script>
 <script src="{{asset('js/plan_estudios/vue.js')}}"></script>
 <script src="{{asset('js/plan_estudios/vue-resource.js')}}"></script>
+<script>
+    Vue.http.headers.common['X-CSRF-TOKEN'] = document.head.querySelector('meta[name="csrf-token"]').content;
+</script>
 <script src="{{asset('js/plan_estudios/keen.js')}}"></script>
 <!--script src="{{asset('js/plan_estudios/quasar-es.js')}}"></script-->
 <script>
@@ -91,7 +95,7 @@
     ga('create', 'UA-87942645-1', 'auto');
     ga('send', 'pageview');
 
-    Vue.config.devtools = true
+    Vue.config.devtools = true;
 </script>
 @yield('js')
 </body>

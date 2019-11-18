@@ -29,6 +29,26 @@ class PlanPolicy
         }
         return false;
     }
+    public function edit($usuario, PlanEstudio $plan, $guard = null)
+    {
+        if (is_null($guard)) {
+            $guard = guard();
+        }
+        if ($guard === 'admin') {
+            return $usuario->escuelas->contains('id', $plan->escuela_id);
+        }
+        return false;
+    }
+    public function update($usuario, PlanEstudio $plan, $guard = null)
+    {
+        if (is_null($guard)) {
+            $guard = guard();
+        }
+        if ($guard === 'admin') {
+            return $usuario->escuelas->contains('id', $plan->escuela_id);
+        }
+        return false;
+    }
 
     public function before($user, $ability)
     {

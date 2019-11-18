@@ -109,16 +109,22 @@ trait AsignaVariables
 
         return collect(json_decode(json_encode($items)));
     }
+
     public function convierteModelosAObjeto($collection)
     {
-        if(is_null($collection)){
+        if (is_null($collection)) {
             return $collection;
         }
+
         $collection = $collection->toArray();
         $items = collect([]);
         foreach ($collection as $key => $campo) {
             $array = [];
             foreach ($campo as $key => $value) {
+                if (is_array($value)) {
+                    array_set($array, $key, $this->convierteModelosAObjeto(collect($value)));
+                    continue;
+                }
                 if ($this->endsWith($key, '_boolean')) {
                     $valor = $value == 1;
                     array_set($array, substr($key, 0, (strlen($key) - 8)), $valor);

@@ -99,11 +99,19 @@ class PlanesController extends Controller
         //
     }
 
-    public function datos_generales($plan)
+    public function datosGenerales($plan)
     {
         $plan = PlanEstudio::findOrFail($plan);
         $this->authorizeForUser(user(),'show', $plan);
 
-        return view('plan_estudios.planes.datos_generales', compact('plan', 'datos'));
+        return view('plan_estudios.planes.1_datos_generales', compact('plan'));
+    }
+
+    public function diagnostico($plan)
+    {
+        $plan = PlanEstudio::findOrFail($plan);
+        $this->authorizeForUser(user(),'show', $plan);
+
+        return view('plan_estudios.planes.2_diagnostico', compact('plan'));
     }
 }
