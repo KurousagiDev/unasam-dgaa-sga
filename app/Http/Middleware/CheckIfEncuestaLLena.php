@@ -29,8 +29,9 @@ class CheckIfEncuestaLlena
     {
         //dd('docente');
         if (guard() == 'docente') {
+            return $next($request);
             if (user()->cursoprogramado(config('settings.semestre'))->count() > 0) {
-                if (Lectura::where('usuario_id', user()->getId())->where('anuncio_id', 9)->get()->isEmpty()) {
+                if (Lectura::where('usuario_id', user()->getId())->where('anuncio_id', 10)->get()->isEmpty()) {
                     return redirect(route('encuesta.index'));
                 }
             }
@@ -58,7 +59,7 @@ class CheckIfEncuestaLlena
                 return $next($request);
             }
             return redirect(route('alumno.edit', user()->getId()));*/
-            if (Lectura::where('usuario_id', user()->getId())->where('anuncio_id', 9)->get()->isEmpty()) {
+            if (Lectura::where('usuario_id', user()->getId())->where('anuncio_id', 10)->get()->isEmpty()) {
                 return redirect(route('encuesta.index'));
             }
         }

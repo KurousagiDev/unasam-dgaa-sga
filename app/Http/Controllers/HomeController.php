@@ -58,8 +58,8 @@ class HomeController extends Controller
             }
             return redirect(route('alumno.show', user()->getId()));
             */
-            if (Lectura::where('usuario_id', user()->getId())->where('anuncio_id', 9)->get()->isEmpty()) {
-              //  return redirect(route('encuesta.index'));
+            if (Lectura::where('usuario_id', user()->getId())->where('anuncio_id', 10)->get()->isEmpty()) {
+                return redirect(route('encuesta.index'));
             }
             if(user()->dnis()->count() === 0){
               //  return redirect(route('alumno.edit', user()->getId()));
