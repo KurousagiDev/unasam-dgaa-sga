@@ -118,30 +118,13 @@ class PlanesController extends Controller
         $plan = PlanEstudio::with('diagnosticocarrera', 'competenciasacademicas', 'comisionactualizacion')->findOrFail($plan);
 
         $this->authorizeForUser(user(), 'edit', $plan);
-        function utf8_encode_deep(&$input) {
-            if (is_string($input)) {
-                $input = utf8_encode($input);
-            } else if (is_array($input)) {
-                foreach ($input as &$value) {
-                    utf8_encode_deep($value);
-                }
-
-                unset($value);
-            } else if (is_object($input)) {
-                $vars = array_keys(get_object_vars($input));
-
-                foreach ($vars as $var) {
-                    utf8_encode_deep($input->$var);
-                }
-            }
-        }
 
         $plan = [
             'diagnosticos_carrera' =>  $this->convierteModelosAObjeto($plan->diagnosticocarrera),
             'competencias_academicas' =>  $this->convierteModelosAObjeto($plan->competenciasacademicas),
             'requisitos_ingreso' => $plan->requisitos_ingreso,
             'resolucion_aprobacion' => $plan->resolucion_aprobacion,
-            'areas_desempenio' => $plan->areasdesempenio()->with('competenciasespecificas.unidadescompetenciasespecificas')->get()
+            'areas_desempenio' => $this->convierteModelosAObjeto($plan->areasdesempenio()->with('competenciasespecificas.unidadescompetenciasespecificas')->get())
         ];
         //dd(DB::connection('sqlsrv')->getQueryLog());
         return compact('plan');
