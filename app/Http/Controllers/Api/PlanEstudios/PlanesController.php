@@ -123,7 +123,6 @@ class PlanesController extends Controller
             'diagnosticos_carrera' =>  $this->convierteModelosAObjeto($plan->diagnosticocarrera),
             'competencias_academicas' =>  $this->convierteModelosAObjeto($plan->competenciasacademicas),
             'requisitos_ingreso' => $plan->requisitos_ingreso,
-            'resolucion_aprobacion' => $plan->resolucion_aprobacion,
             'areas_desempenio' => $this->convierteModelosAObjeto($plan->areasdesempenio()->with('competenciasespecificas.unidadescompetenciasespecificas')->get())
         ];
         //dd(DB::connection('sqlsrv')->getQueryLog());
