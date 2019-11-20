@@ -17,6 +17,15 @@ class AreaDesempenio extends Model
         'descripcion','plan_estudios_id'
     ];
 
+    protected $appends = [
+        'eliminar'
+    ];
+
+    public function getEliminarAttribute()
+    {
+        return false;
+    }
+
     public function competenciasespecificas(){
         return $this->hasMany(CompetenciaEspecifica::class,'area_desempenio_id','id');
     }

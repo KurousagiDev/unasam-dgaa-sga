@@ -26,9 +26,7 @@ class PlanesController extends Controller
      */
     public function obtenerDatosGenerales($plan)
     {
-        // DB::connection('sqlsrv')->enableQueryLog();
         $plan = PlanEstudio::with('controldocumentos', 'controlcambios', 'comisionactualizacion')->findOrFail($plan);
-
         $this->authorizeForUser(user(), 'edit', $plan);
         $plan = [
             'denominacion' => $plan->denominacion,
@@ -46,9 +44,15 @@ class PlanesController extends Controller
             'fundamentacion_carrera' => $plan->fundamentacion_carrera,
             'objetivos_educacionales' => $this->convierteModelosAObjeto($plan->objetivos)
         ];
-        //dd(DB::connection('sqlsrv')->getQueryLog());
         return compact('plan');
     }
+    /**
+     * Guarda datos generales
+     *
+     * @param $plan
+     * @return array
+     * @throws \Illuminate\Auth\Access\AuthorizationException
+     */
     public function guardarDatosGenerales($plan, Request $request)
     {
         $plan = PlanEstudio::findOrFail($plan);
@@ -114,18 +118,21 @@ class PlanesController extends Controller
      */
     public function obtenerDiagnostico($plan)
     {
-        // DB::connection('sqlsrv')->enableQueryLog();
         $plan = PlanEstudio::with('diagnosticocarrera', 'competenciasacademicas', 'comisionactualizacion')->findOrFail($plan);
-
         $this->authorizeForUser(user(), 'edit', $plan);
-
+        $areas = $plan->areasdesempenio()->withCount('competenciasespecificas')
+            ->with(['competenciasespecificas' => function($q){
+                return $q->withCount('unidadescompetenciasespecificas');
+            }, 'competenciasespecificas.unidadescompetenciasespecificas'])->get();
+        $areas->each(function($area){
+            return $area->longitud = $area->competenciasespecificas->sum('unidadescompetenciasespecificas_count');
+        });
         $plan = [
             'diagnosticos_carrera' =>  $this->convierteModelosAObjeto($plan->diagnosticocarrera),
             'competencias_academicas' =>  $this->convierteModelosAObjeto($plan->competenciasacademicas),
             'requisitos_ingreso' => $plan->requisitos_ingreso,
-            'areas_desempenio' => $this->convierteModelosAObjeto($plan->areasdesempenio()->with('competenciasespecificas.unidadescompetenciasespecificas')->get())
+            'areas_desempenio' => $this->convierteModelosAObjeto($areas)
         ];
-        //dd(DB::connection('sqlsrv')->getQueryLog());
         return compact('plan');
     }
     public function guardarDetallesRelacionados($plan, $data, $relacion, $arreglo, $columnas)

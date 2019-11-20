@@ -17,6 +17,15 @@ class CompetenciaEspecifica extends Model
         'descripcion', 'area_desempenio_id'
     ];
 
+    protected $appends = [
+        'eliminar'
+    ];
+
+    public function getEliminarAttribute()
+    {
+        return false;
+    }
+
     public function unidadescompetenciasespecificas(){
         return $this->hasMany(UnidadCompetencia::class,'competencia_id','id')
             ->where('competencia_type','App\Models\Sga\CompetenciaEspecifica');

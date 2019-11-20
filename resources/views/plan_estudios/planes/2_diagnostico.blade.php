@@ -46,6 +46,10 @@
                 <span class="badge badge-primary badge-icon badge-fw pull-left"></span>
                 3.5.2 Requisitos de postulación
             </a>
+            <a href="#areas_desempenio" class="list-group-item list-item-sm">
+                <span class="badge badge-primary badge-icon badge-fw pull-left"></span>
+                6 Áreas de formación
+            </a>
         </div>
 
     </div>
@@ -59,20 +63,31 @@
                     <div class="panel-control">
                         <button class="btn btn-primary" @click="expandir_todo">Expandir todo</button>
                     </div>
-                    <h3 class="panel-title">2.1 Diagnóstico de la carrera profesional</h3>
+                    <h3 class="panel-title">
+                        2.1 Diagnóstico de la carrera profesional
+                        <ui-button color="primary" type="secondary" icon="add"
+                                   @click="agregar('diagnosticos_carrera')">
+                            Agregar
+                        </ui-button>
+                    </h3>
                 </div>
                 <div class="panel-body">
                     <template v-for="(diagnostico, index) in plan.diagnosticos_carrera">
                         <div class="row" style="margin-top: 5px; background-color: #DDD; vertical-align: middle;  padding: 5px 0 5px 0">
-                            <div class="col-md-8">
+                            <div class="col-md-7">
                                 <input type="text" id="titulo" class="form-control square"
-                                       style="font-size: 1.2rem !important; font-weight: 500"
-                                       v-model="diagnostico.titulo" required>
+                                       style="font-size: 1.2rem !important; font-weight: 500" v-model="diagnostico.titulo" required>
                             </div>
                             <div class="col-md-3">
                                 <ui-button :type="diagnostico.expandido?'primary':'secondary'" color="primary"
                                            @click="diagnostico.expandido = !diagnostico.expandido">
                                     @{{ diagnostico.expandido?'Ocultar detalles':'Mostrar detalles' }}
+                                </ui-button>
+                            </div>
+                            <div class="col-md-2">
+                                <ui-button color="red" type="secondary" icon="remove"
+                                           @click="quitar('diagnosticos_carrera', index)">
+                                    Eliminar
                                 </ui-button>
                             </div>
                         </div>
@@ -167,9 +182,70 @@
                         </div>
                     </div>
                 </div>
+
+                <div class="anchor" id="areas_desempenio"></div>
+                <div class="panel-heading">
+                    <h3 class="panel-title">6 Áreas de formación</h3>
+                </div>
+                <div class="panel-body">
+                    <div class="row">
+                        <div class="col-md-12">
+                           <table class="table table-condensed table-bordered">
+                               <thead>
+                               <tr>
+                                   <th rowspan="2" class="text-center">
+                                       Área de formación
+                                       <ui-button color="primary" type="primary" @click="agregar('areas_desempenio', {competenciasespecificas: [{unidadescompetenciasespecificas: [],  descripcion: ''}], descripcion: ''})">
+                                           Agregar
+                                           <ui-tooltip>Agregar área de formación</ui-tooltip>
+                                       </ui-button>
+                                   </th>
+                                   <th rowspan="2" width="35%" class="text-center">Competencias específicas</th>
+                                   <th colspan="2" width="50%" class="text-center">Unidades de competencia</th>
+                               </tr>
+                               <tr>
+                                   <th width="5%" class="text-center">Código</th>
+                                   <th class="text-center">Descripción</th>
+                               </tr>
+                               </thead>
+                               <tbody>
+                               <template v-for="(area, index) in plan.areas_desempenio">
+                                   <template v-for="(competencia, index2) in area.competenciasespecificas">
+                                       <tr v-for="(unidad, index3) in competencia.unidadescompetenciasespecificas">
+                                           <td class="pad-no" :rowspan="obtenerLongitudArea(area)" v-if="index2 === 0 && index3 === 0">
+                                               <textarea class="form-control square" v-model="area.descripcion" rows="5"
+                                                         :class="{'text-deleted': area.eliminar}"></textarea>
+                                               @{{ obtenerLongitudArea(area) }}
+                                               @include('plan_estudios.planes.show._boton_marcar_eliminacion',
+                                                ['arreglo' => 'plan.areas_desempenio', 'indice' => 'index', 'condicion' => 'area.eliminar'])
+                                           </td>
+                                           <td class="pad-no" :rowspan="competencia.unidadescompetenciasespecificas.length" v-if="index3 === 0">
+                                               <textarea class="form-control square" v-model="competencia.descripcion" rows="15"
+                                                         :class="{'text-deleted': competencia.eliminar || area.eliminar}"></textarea>
+                                               @include('plan_estudios.planes.show._boton_marcar_eliminacion',
+                                               ['arreglo' => 'area.competenciasespecificas', 'indice' => 'index2', 'condicion' => 'competencia.eliminar'])
+                                           </td>
+                                           <td class="pad-no" >
+                                               <ui-textbox v-model="unidad.codigo" class="p-y-5 mar-no"
+                                                           :class="{'text-deleted': unidad.eliminar || competencia.eliminar || area.eliminar}"></ui-textbox>
+                                               @include('plan_estudios.planes.show._boton_marcar_eliminacion',
+                                               ['arreglo' => 'competencia.unidadescompetenciasespecificas', 'indice' => 'index3', 'condicion' => 'unidad.eliminar'])
+                                           </td>
+                                           <td class="pad-no" :class="{'text-deleted': unidad.eliminar || competencia.eliminar || area.eliminar}">
+                                               <textarea class="form-control square" v-model="unidad.descripcion" rows="5"></textarea>
+                                           </td>
+                                       </tr>
+                                   </template>
+                               </template>
+                               </tbody>
+                           </table>
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
     </div>
+
 @endsection
 @section('js')
     <script>
@@ -189,16 +265,32 @@
                 this.obtenerDatos();
             },
             methods: {
-                obtenerDatos: function () {
+
+
                     this.$http.get('/api/plan_estudios/plan/' + '{{$plan->id}}' + '/diagnostico').then(function (response) {
                         this.plan = response.data.plan;
                     });
                 },
-                agregar: function (arreglo) {
-                    this.plan[arreglo].push({});
+                obtenerLongitudArea: function(area){
+                    let c = 0;
+                    for (let i in area.competenciasespecificas){
+                        let competencia = area.competenciasespecificas[i];
+                        for (let j in competencia.unidadescompetenciasespecificas){
+                            c++;
+                        }
+                    }
+                    return c;
+                },
+                agregar: function (arreglo, elementos) {
+                    let e = elementos || {};
+                    this.plan[arreglo].push(e);
                 },
                 quitar: function (arreglo, index) {
                     this.plan[arreglo].splice(index, 1);
+                },
+                marcarEliminacion: function (arreglo, index, state) {
+                   // arreglo.splice(index, 1);
+                    arreglo[index].eliminar = state;
                 },
                 guardar: function () {
                     this.loading = true;
@@ -225,47 +317,5 @@
     </script>
 @endsection
 @section('css')
-    <style>
-        .table-control {
-            border-radius: 0;
-            border-color: rgba(0, 0, 0, 0);
-            resize: vertical;
-        }
-
-        .mar-btm-xs {
-            margin-bottom: 3px;
-        }
-
-        .text-middle {
-            vertical-align: middle !important;
-        }
-
-        .panel-title {
-            font-weight: 500;
-        }
-
-        .anchor {
-            display: block;
-            height: 92px;
-            margin-top: -92px;
-            visibility: hidden;
-        }
-
-        html {
-            scroll-behavior: smooth;
-        }
-
-        #aside-container, #navbar, #mainnav-container {
-            position: fixed !important;
-        }
-
-        textarea {
-            overflow: auto !important;
-
-        }
-
-        .square {
-            border-radius: 0;
-        }
-    </style>
+    <link rel="stylesheet" href="{{asset('css/plan_estudios/extras.css')}}">
 @endsection

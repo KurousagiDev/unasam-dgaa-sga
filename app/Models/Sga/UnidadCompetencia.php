@@ -17,6 +17,16 @@ class UnidadCompetencia extends Model
     protected $fillable = [
         'descripcion', 'competencia_id','competencia_type','codigo','escuela_id'
     ];
+
+    protected $appends = [
+        'eliminar'
+    ];
+
+    public function getEliminarAttribute()
+    {
+        return false;
+    }
+
     public function curso(){
         return $this->hasMany(Curso::class,'unidad_competencia_id','id');
     }
