@@ -265,8 +265,7 @@
                 this.obtenerDatos();
             },
             methods: {
-
-
+                obtenerDatos: function () {
                     this.$http.get('/api/plan_estudios/plan/' + '{{$plan->id}}' + '/diagnostico').then(function (response) {
                         this.plan = response.data.plan;
                     });
