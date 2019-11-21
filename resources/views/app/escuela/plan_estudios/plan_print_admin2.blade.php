@@ -645,7 +645,7 @@
                         @if(($key+1)<= (int)($escuela->duracion_semestres))
                             <tr>
                                 <td colspan="2">Total de créditos</td>
-                                <td>{{$plan->cursos->whereLoose('Ciclo',$c->Ciclo)->whereLoose('TipoCurso','E')->sum('NumeroCreditos') + $plan->cursos_electivos->whereLoose('ciclo.Ciclo',$c->Ciclo)->sum('total_creditos')}}</td>
+                                <td>{{$plan->cursos->whereLoose('Ciclo',$c->Ciclo)->whereLoose('TipoCurso','E')->sum('NumeroCreditos')}}</td>
                                 <td colspan="13">
                                 </td>
                             </tr>
