@@ -513,6 +513,149 @@
                 </table>
             </div>
         </div>
+
+        <div class="row mar-lft">
+            <div class="col-xs-12">
+                <p><b>7.2.1 Cursos Electivos</b></p>
+            </div>
+        </div>
+        <div class="row break-after">
+            <div class="col-xs-12 text-center">
+                <table class="table table-bordered table-condensed" style="font-size: 20px">
+                    <tbody>
+                    <tr class="bg-gray">
+                        <th width="10%" rowspan="2" class="rotate reducir"
+                            style="vertical-align: middle!important;" class="">
+                            <div>Código</div>
+                        </th>
+                        <th width="30%" rowspan="2" class="text-center"
+                            style="vertical-align: middle!important;">
+                            Asignatura
+                        </th>
+                        <th width="2%" rowspan="2" class="rotate reducir"
+                            style="vertical-align: middle!important;">
+                            <div style="position: relative; width: 50px !important;">Créditos</div>
+                        </th>
+                        <th rowspan="2" width="2%"
+                            style="height: 150px; vertical-align: middle!important;" class="rotate reducir">
+                            <div>Tipo</div>
+                        </th>
+                        <th colspan="4" class="reducir text-center">Horas</th>
+                        <th colspan="3" class="reducir text-center">Áreas de formación</th>
+                        <th colspan="4" class="reducir text-center">Componente</th>
+                        <th rowspan="2"
+                            style="vertical-align: middle!important;" class="reducir">
+                            <div class="rotate" style="position: relative;">Requisito</div>
+                        </th>
+                    </tr>
+                    <tr class="bg-gray">
+                        <th style="vertical-align: middle!important;" class="rotate reducir">
+                            <div style="vertical-align: middle; !important;">
+                                Teoría
+                            </div>
+                        </th>
+                        <th style="vertical-align: middle!important;" class="rotate reducir">
+                            <div style="vertical-align: middle; !important;">
+                                Práctica
+                            </div>
+                        </th>
+                        <th style="vertical-align: middle!important;" class="rotate reducir">
+                            <div style="vertical-align: middle; !important;">
+                                Virtual
+                            </div>
+                        </th>
+                        <th style="vertical-align: middle!important;" class="rotate reducir">
+                            <div>
+                                Total Horas
+                            </div>
+                        </th>
+                        <th style="vertical-align: middle!important;" class="rotate reducir">
+                            <div>General</div>
+                        </th>
+                        <th style="vertical-align: middle!important;" class="reducir rotate">
+                            <div><span>Específico</span></div>
+                        </th>
+                        <th style="vertical-align: middle!important;" class="rotate reducir">
+                            <div>Especialidad</div>
+                        </th>
+                        <th style="vertical-align: middle !important;" class="rotate reducir">
+                            <div>Investigación</div>
+                        </th>
+                        <th style="vertical-align: middle !important;" class="rotate reducir">
+                            <div>Ciudadanía</div>
+                        </th>
+                        <th style="height: 150px; vertical-align: middle !important;" class="rotate reducir">
+                            <div>Responsabilidad social</div>
+                        </th>
+                        <th style="vertical-align: middle !important;" class="rotate reducir">
+                            <div>Experiencia preprofesional</div>
+                        </th>
+                    </tr>
+                    </tbody>
+                    <tbody>
+                    @foreach($ciclo as $key=>$c)
+                        @if($plan->cursos->whereLoose('Ciclo',$c->Ciclo)->whereLoose('TipoCurso','E')->count()>0)
+                        @if(($key+1)<= (int)($escuela->duracion_semestres))
+                            <tr align="center">
+                                <td colspan="16"><b>{{$c->Ciclo}} Ciclo</b></td>
+                            </tr>
+                        @endif
+                        @foreach($plan->cursos->whereLoose('Ciclo',$c->Ciclo)->whereLoose('TipoCurso','E') as $num=>$curso)
+                            <tr>
+                                <td>{{$curso->codigo}}</td>
+                                <td class="text-left">{{$curso->Nombre}}</td>
+                                <td>{{$curso->NumeroCreditos}}</td>
+                                <td>{{$curso->TipoCurso}}</td>
+                                <td>{{$curso->HorasTeoria}}</td>
+                                <td>{{$curso->HorasPractica}}</td>
+                                <td>0</td>
+                                <td>{{$curso->HorasReales}}</td>
+                                @if($curso->curso_area_formativa_id)
+                                    @if($curso->area_formativa->id=='1')
+                                        <td>X</td>
+                                        <td></td>
+                                        <td></td>
+                                    @endif
+                                    @if($curso->area_formativa->id=='2')
+                                        <td></td>
+                                        <td>X</td>
+                                        <td></td>
+                                    @endif
+                                    @if($curso->area_formativa->id=='3')
+                                        <td></td>
+                                        <td></td>
+                                        <td>X</td>
+                                    @endif
+                                @else
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                @endif
+                                <td>{{$curso->investigacion?'X':''}}</td>
+                                <td>{{$curso->ciudadania?'X':''}}</td>
+                                <td>{{$curso->responsabilidad?'X':''}}</td>
+                                <td>{{$curso->experienciapre?'X':''}}</td>
+                                <td>
+                                    @foreach($curso->prerequisitos as $requi)
+                                        {{$requi->curso_pre?$requi->curso_pre->codigo:''}}<br>
+                                    @endforeach
+                                </td>
+                            </tr>
+                        @endforeach
+                        @if(($key+1)<= (int)($escuela->duracion_semestres))
+                            <tr>
+                                <td colspan="2">Total de créditos</td>
+                                <td>{{$plan->cursos->whereLoose('Ciclo',$c->Ciclo)->whereLoose('TipoCurso','E')->sum('NumeroCreditos') + $plan->cursos_electivos->whereLoose('ciclo.Ciclo',$c->Ciclo)->sum('total_creditos')}}</td>
+                                <td colspan="13">
+                                </td>
+                            </tr>
+                        @endif
+                        @endif
+                    @endforeach
+                    </tbody>
+                </table>
+            </div>
+        </div>
         <br>
         <div class="row mar-lft">
             <div class="col-xs-12">
