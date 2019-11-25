@@ -40,6 +40,13 @@
 @section('js')
     <script src="https://unpkg.com/gojs/release/go.js"></script>
     <script>
+        /*
+        document.getElementById("imag").appendChild(myDiagram.makeImage({
+  scale: 0.9,
+}))
+         */
+    </script>
+    <script>
         var MINLENGTH = 200;  // this controls the minimum length of any swimlane
         var MINBREADTH = 100;  // this controls the minimum breadth of any non-collapsed swimlane
 
@@ -227,7 +234,17 @@
             // but use the default Link template, by not setting Diagram.linkTemplate
 
             // create the model data that will be represented by Nodes and Links
-            myDiagram.model = new go.GraphLinksModel({!!$cursos!!},{!!$prerequisitos!!});
+            var items = [];
+            cursos = {!!$cursos!!};
+            for (var i in cursos) {
+                var a = cursos[i].text;
+                cursos[i].text = a.replace("<br>", "\n");
+                var a = cursos[i].text;
+                cursos[i].text = a.replace("<br>", "\n");
+                items.push(cursos[i]);
+            }
+
+            myDiagram.model = new go.GraphLinksModel(items,{!!$prerequisitos!!});
         }
 
         $(document).ready(function () {
