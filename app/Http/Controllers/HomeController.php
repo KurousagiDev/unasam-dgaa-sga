@@ -130,4 +130,9 @@ class HomeController extends Controller
         }
         return view('tutoria.home');
     }
+
+    public function mejora_competencias()
+    {
+        return view('mejora_competencias');
+    }
 }

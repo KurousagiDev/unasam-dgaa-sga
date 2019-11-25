@@ -130,5 +130,8 @@ Route::group(['middleware' => ['web', 'auth:admin,alumno']], function () {
      */
     Route::get('escuela/{escuela}/merito', 'Web\Escuela\OrdenMeritoController@index')->name('app.escuela.reportes.orden_merito');
 
-
+    /**
+     * Archivos
+     */
+    Route::get('mejora_competencias','HomeController@mejora_competencias');
 });

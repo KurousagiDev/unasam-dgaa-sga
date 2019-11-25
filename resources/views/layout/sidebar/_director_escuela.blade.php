@@ -1,7 +1,9 @@
 <li class="list-header">Mi cuenta</li>
 @include('layout.sidebar._sidebar_item', ['id' => 'alumno_index', 'url' => route('user.show', user()->id), 'icon' => 'ti-user','text' => 'Mis datos', 'is_title' => true])
 @include('layout.sidebar._sidebar_item', ['id' => 'alumno_index', 'url' => route('user.escuela.index', user()->id), 'icon' => 'ti-layout-grid4','text' => 'Escuelas', 'is_title' => true])
-
+<li class="list-header">Archivos</li>
+@include('layout.sidebar._sidebar_item', ['id' => 'mejora_competencias', 'url' => '/mejora_competencias',
+'icon' => 'pli-doctor', 'text' => 'Mejora continua de planes de estudio', 'is_title' => true, 'class'=> 'bg-warning', 'new' => true])
 <li class="list-header">Procesos</li>
 @include('layout.sidebar._sidebar_item', ['id' => 'escuela_requerimientos_index', 'url' => route('escuela.requerimientos.index', [user()->escuelas->first(),'semestre'=> config('settings.semestre')]),'icon' => 'ti-file', 'text' => 'Solicitar apertura de cursos', 'is_title' => true])
 @include('layout.sidebar._sidebar_item', ['id' => 'escuela_horario_index', 'url' => route('escuela.horario.index', user()->escuelas->first()), 'icon' => 'ti-calendar','text' => 'Elaboración de horarios', 'is_title' => true])
@@ -20,7 +22,7 @@ Asistencia
 @include('layout.sidebar._sidebar_item', ['id' => 'asistencia_dir_escuela_index', 'url' => route('reprogramacion.verReprogramacion', user()->escuelas->first()), 'icon' => 'fa fa-calendar-times-o','text' => 'Clases reprogramadas', 'is_title' => true])
 
 --}}
-@include('layout.sidebar._sidebar_item', ['id' => 'escuela_silabo_validacion_index', 'url' => route('escuela.validacion_silabo.index', user()->escuelas->first()), 'icon' => 'pli-check','text' => 'Validación de sílabos', 'is_title' => true, 'new' => true])
+@include('layout.sidebar._sidebar_item', ['id' => 'escuela_silabo_validacion_index', 'url' => route('escuela.validacion_silabo.index', user()->escuelas->first()), 'icon' => 'pli-check','text' => 'Validación de sílabos', 'is_title' => true])
 <li><a href="#">
         <i class="fa fa-book"></i>
         <span class="menu-title">Plan de estudios</span>

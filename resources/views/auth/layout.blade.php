@@ -12,10 +12,10 @@
     <div class="session-wrapper">
         <div class="session-carousel slide" data-ride="carousel" data-interval="3000">
             <div class="carousel-inner" role="listbox">
-                <a href="/images/bg/bg_retiro_detalle.png" class="item active"
-                     style="background-image:url(/images/bg/bg_retiro_materia_2019.png);
+                <div class="item active"
+                     style="background-image:url(/images/bg/bg_mejora_competencias.png);
                 background-size:contain;background-repeat: no-repeat;background-position: 50% 50%;">
-                </a>
+                </div>
             </div>
             {{--
                 <div class="item" style="background-image:url(http://lorempixel.com/1200/800?3);background-size:cover;background-repeat: no-repeat;background-position: 50% 50%;">
