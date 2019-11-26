@@ -59,3 +59,10 @@ Route::group(['middleware' => ['permisos'],  'prefix' => 'supervision'], functio
 
 Route::get('facultad/{facultad}/docentes/{semestre}/edit', 'Web\Facultad\DocentesController@edit');
 Route::patch('facultad/{facultad}/docentes/{semestre}', 'Web\Facultad\DocentesController@update');
+
+/*
+ * Reportes
+ */
+
+Route::get('reportes/rci','Reportes\RciController@index');
+Route::post('reportes/rci','Reportes\RciController@printRci')->name('reportes.rci');
