@@ -10,6 +10,7 @@
     </a>
     <ul class="collapse">
         {{--Contraseñas--}}
+        @include('layout.sidebar._sidebar_item', ['id' => 'rci_bloque_index', 'url' => route('reportes.rci'), 'text' => 'RCI en bloque', 'is_title' => false])
         @include('layout.sidebar._sidebar_item', ['id' => 'password_alumno_index', 'url' => route('escuela.alumno.password.index', user()->escuelas->first()), 'text' => 'Contraseñas', 'is_title' => false])
         {{--Matriculados sin pago--}}
         @include('layout.sidebar._sidebar_item', ['id' => 'sinpago_index', 'url' => route('escuela.matricula.sinpago.index', user()->escuelas->first()), 'text' => 'Matriculados sin pago', 'is_title' => false])
