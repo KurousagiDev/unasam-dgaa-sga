@@ -1413,7 +1413,7 @@ class PlanEstudiosController extends Controller
         //dd($time);
       //  dd(DB::connection('sqlsrv')->getQueryLog());
        // return view('app.escuela.plan_estudios.plan_print_admin', compact('plan', 'escuela', 'curricula', 'ciclo', 'numespec', 'espec', 'cursos'));
-        if(request()->has('plan1') || $escuela->id == '14'){
+        if(request()->has('plan1')){
             return PDF::loadView('app.escuela.plan_estudios.plan_print_admin', compact('plan', 'escuela', 'curricula', 'ciclo', 'numespec', 'espec', 'cursos'))
                 ->stream('Plan de estudios1 ' . $escuela->nombre . '.pdf');
         }
