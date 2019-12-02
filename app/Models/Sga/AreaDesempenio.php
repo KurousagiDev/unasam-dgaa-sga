@@ -18,10 +18,14 @@ class AreaDesempenio extends Model
     ];
 
     protected $appends = [
-        'eliminar'
+        'eliminar', 'nuevo'
     ];
 
     public function getEliminarAttribute()
+    {
+        return false;
+    }
+    public function getNuevoAttribute()
     {
         return false;
     }

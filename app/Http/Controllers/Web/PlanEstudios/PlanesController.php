@@ -114,4 +114,12 @@ class PlanesController extends Controller
 
         return view('plan_estudios.planes.2_diagnostico', compact('plan'));
     }
+
+    public function areasFormacion($plan)
+    {
+        $plan = PlanEstudio::findOrFail($plan);
+        $this->authorizeForUser(user(),'show', $plan);
+
+        return view('plan_estudios.planes.3_areas_formacion', compact('plan'));
+    }
 }

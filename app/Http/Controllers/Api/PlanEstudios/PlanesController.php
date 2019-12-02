@@ -135,6 +135,29 @@ class PlanesController extends Controller
         ];
         return compact('plan');
     }
+
+    /**
+     * AREAS DE FORMACIÓN
+     */
+    /**
+     * Obtiene areas de formación
+     *
+     * @param $plan
+     * @return array
+     * @throws \Illuminate\Auth\Access\AuthorizationException
+     */
+    public function obtenerAreasFormacion($plan)
+    {
+        $plan = PlanEstudio::with(['cursos' => function($q) {
+            $q->select('id','Nombre','codigo','Curso','Ciclo','plan_estudios_id');
+        },'cursos.ciclo','cursos.capacidades'])->findOrFail($plan);
+        $this->authorizeForUser(user(), 'edit', $plan);
+        $plan = [
+            'cursos' =>  $this->convierteModelosAObjeto($plan->cursos)
+        ];
+        return compact('plan');
+    }
+
     public function guardarDetallesRelacionados($plan, $data, $relacion, $arreglo, $columnas)
     {
         $plan->$relacion()->delete();
