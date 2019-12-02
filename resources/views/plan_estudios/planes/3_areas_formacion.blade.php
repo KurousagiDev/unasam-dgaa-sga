@@ -58,27 +58,44 @@
     <div class="row" id="app">
         <div class="col-md-12">
             <div class="panel panel-bordered-default">
-                <div class="anchor" id="diagnostico_carrera"></div>
-                <div class="panel-heading">
-                    <div class="panel-control">
-                        <button class="btn btn-primary">Expandir todo</button>
-                    </div>
-                    <h3 class="panel-title">
-                        2.1 Diagnóstico de la carrera profesional
-                        <ui-button color="primary" type="secondary" icon="add"
-                                   @click="agregar('diagnosticos_carrera')">
-                            Agregar
-                        </ui-button>
-                    </h3>
-                </div>
-                <div class="panel-body">
-                    <div class="row">
-                        <div class="col-md-12">
-                        @{{plan.cursos}}
-                        </div>
-                    </div>
-
-                </div>
+                <table class="table table-bordered table-condensed">
+                    <thead>
+                    <tr>
+                        <th class="text-center">Competencia</th>
+                        <th class="text-center">Unidad de competencia</th>
+                        <th class="text-center">Asignatura</th>
+                        <th class="text-center">Ciclo</th>
+                        <th class="text-center" width="40%">Capacidades</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <template v-for="(curso, index) in plan.cursos">
+                        <tr v-for="(capacidad, index2) in curso.capacidades">
+                            <td class="text-center" v-if="index2 == 0" :rowspan="curso.capacidades.length"></td>
+                            <td class="text-center" v-if="index2 == 0" :rowspan="curso.capacidades.length">@{{ curso.unidad_competencia_id }}</td>
+                            <td v-if="index2 == 0" :rowspan="curso.capacidades.length">
+                                @{{ curso.nombre }} <br><small class="text-muted">@{{ curso.codigo }}</small>
+                                <br>
+                                <b>Capacidades:</b> @{{curso.capacidades.length}}
+                                <br>
+                                <ui-button color="primary" class="mar-top" icon="add">Agregar capacidad</ui-button>
+                            </td>
+                            <td class="text-center" v-if="index2 == 0" :rowspan="curso.capacidades.length">@{{ curso.ciclo.Ciclo }}</td>
+                            <td class="pad-no">
+                                <div class="input-group">
+                                    <span class="input-group-addon table-control" style="padding: 3px; min-width: 20px">
+                                       <b>@{{ index2 + 1 }}</b> <br>
+                                        <button class=" btn btn-flat-danger btn-hover-danger btn-xs square">
+                                                <i class="fa fa-remove"></i>
+                                        </button>
+                                    </span>
+                                    <textarea v-model="capacidad.nombre" class="form-control table-control" rows="3"></textarea>
+                                </div>
+                            </td>
+                        </tr>
+                    </template>
+                    </tbody>
+                </table>
             </div>
         </div>
     </div>

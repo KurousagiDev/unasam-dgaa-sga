@@ -149,15 +149,31 @@ class PlanesController extends Controller
     public function obtenerAreasFormacion($plan)
     {
         $plan = PlanEstudio::with(['cursos' => function($q) {
-            $q->select('id','Nombre','codigo','Curso','Ciclo','plan_estudios_id');
+            $q->select('id','Nombre as nombre','codigo','Curso as codigo_original','Ciclo','plan_estudios_id','unidad_competencia_id');
         },'cursos.ciclo','cursos.capacidades'])->findOrFail($plan);
+        $plan->cursos->sortBy('ciclo.Numero');
         $this->authorizeForUser(user(), 'edit', $plan);
+        dd($plan->modelo_educativo->competenciasgenericas);
         $plan = [
             'cursos' =>  $this->convierteModelosAObjeto($plan->cursos)
         ];
+
         return compact('plan');
     }
 
+
+    /**
+     * OTROS
+     */
+    /**
+     * Guarda relaciones
+     *
+     * @param $plan
+     * @param $data
+     * @param $relacion
+     * @param $arreglo
+     * @param $columnas
+     */
     public function guardarDetallesRelacionados($plan, $data, $relacion, $arreglo, $columnas)
     {
         $plan->$relacion()->delete();

@@ -16,4 +16,18 @@ class PlanCapacidad extends Model
     protected $fillable = [
         'nombre', 'curso_id'
     ];
+
+    protected $appends = [
+        'eliminar', 'nuevo'
+    ];
+
+    public function getEliminarAttribute()
+    {
+        return false;
+    }
+    public function getNuevoAttribute()
+    {
+        return false;
+    }
+
 }

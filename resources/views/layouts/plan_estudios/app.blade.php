@@ -14,6 +14,7 @@
     <link href="{{asset('css/plan_estudios/bootstrap.css')}}" rel="stylesheet" type="text/css">
 
     <link rel="stylesheet" href="{{asset('css/plan_estudios/nifty.css')}}">
+    <link rel="stylesheet" href="{{asset('css/plan_estudios/addons.css')}}">
     <link rel="stylesheet" href="{{asset('icons/premium-line-icons.css')}}">
     <link rel="stylesheet" href="{{asset('icons/premium-solid-icons.css')}}">
     <link rel="stylesheet" href="{{asset('css/font/css/font-awesome.min.css')}}">
