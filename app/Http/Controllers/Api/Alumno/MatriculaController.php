@@ -277,7 +277,7 @@ class MatriculaController extends Controller
 
         $rendimiento_audit = $rendimiento->toArray();
       //  unset($rendimiento_audit['Rendimiento']);
-        $rendimiento_audit['razon_eliminacion'] = utf8_decode('Retiro de materias 4ta semana');
+        $rendimiento_audit['razon_eliminacion'] = utf8_decode('Retiro de materias 10ma semana');
         $rendimiento_audit['usuario'] = user()->getName();
         $rendimiento_audit['fecha_eliminacion'] = Carbon::now()->toDateTimeString();
 
@@ -334,7 +334,7 @@ class MatriculaController extends Controller
             'retirador_type' => get_class(user()),
             'semestre' => $rendimiento_audit->Semestre,
             'rendimiento_eliminado_id' => $rendimiento_audit->Rendimiento,
-            'motivo' => 'Retiro de materias, 4ta semana.'
+            'motivo' => 'Retiro de materias, 10ma semana.'
         ]);
 
         $rendimiento->delete();
