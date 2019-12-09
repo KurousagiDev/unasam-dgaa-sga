@@ -171,4 +171,6 @@ Route::group(['prefix' => 'plan_estudios', 'middleware' => ['web', 'auth:admin,d
     Route::get('plan/{plan}/datos_generales', 'Web\PlanEstudios\PlanesController@datosGenerales')->name('plan_estudios.plan.datos_generales');
     Route::get('plan/{plan}/diagnostico', 'Web\PlanEstudios\PlanesController@diagnostico')->name('plan_estudios.plan.diagnostico');
     Route::get('plan/{plan}/areas_formacion', 'Web\PlanEstudios\PlanesController@areasFormacion')->name('plan_estudios.plan.areas_formacion');
+    Route::get('plan/{plan}/organizacion', 'Web\PlanEstudios\PlanesController@organizacion')->name('plan_estudios.plan.organizacion');
+    Route::get('plan/{plan}/sumillas', 'Web\PlanEstudios\PlanesController@sumillas')->name('plan_estudios.plan.sumillas');
 });

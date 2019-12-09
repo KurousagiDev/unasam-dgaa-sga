@@ -61,8 +61,7 @@
                 <table class="table table-bordered table-condensed">
                     <thead>
                     <tr>
-                        <th class="text-center">Competencia</th>
-                        <th class="text-center">Unidad de competencia</th>
+                        <th width="25%" class="text-center">Unidad de competencia</th>
                         <th class="text-center">Asignatura</th>
                         <th class="text-center">Ciclo</th>
                         <th class="text-center" width="40%">Capacidades</th>
@@ -71,8 +70,13 @@
                     <tbody>
                     <template v-for="(curso, index) in plan.cursos">
                         <tr v-for="(capacidad, index2) in curso.capacidades">
-                            <td class="text-center" v-if="index2 == 0" :rowspan="curso.capacidades.length"></td>
-                            <td class="text-center" v-if="index2 == 0" :rowspan="curso.capacidades.length">@{{ curso.unidad_competencia_id }}</td>
+                            <td class="text-justify" v-if="index2 == 0" :rowspan="curso.capacidades.length">
+                                <select class="form-control" v-model="curso.unidad_competencia_id">
+                                    <option :value="comp.unidad.id" v-for="comp in competencias">@{{ comp.abreviacion }} - @{{ comp.unidad.codigo }}</option>
+                                </select>
+                               <h5>Tipo: </h5> @{{ obtenerUnidad(curso.unidad_competencia_id).tipo }}
+                               <h6>Competencia: </h6> @{{ obtenerUnidad(curso.unidad_competencia_id).unidad.descripcion }}
+                            </td>
                             <td v-if="index2 == 0" :rowspan="curso.capacidades.length">
                                 @{{ curso.nombre }} <br><small class="text-muted">@{{ curso.codigo }}</small>
                                 <br>
@@ -108,6 +112,8 @@
                 plan: {
                     cursos: []
                 },
+                competencias: [],
+                competencia: {},
                 loading: false,
                 filtro: '',
             },
@@ -118,7 +124,18 @@
                 obtenerDatos: function () {
                     this.$http.get('/api/plan_estudios/plan/' + '{{$plan->id}}' + '/areas_formacion').then(function (response) {
                         this.plan = response.data.plan;
+                        this.competencias = response.data.competencias;
                     });
+                },
+                obtenerUnidad: function(u){
+                    if(!u){
+                        return '';
+                    }
+                    let competencia = this.competencias.find(function(c){
+                        return c.unidad.id == u;
+                    });
+
+                    return competencia;
                 },
                 agregar: function (arreglo, elementos) {
                     let e = elementos || {};

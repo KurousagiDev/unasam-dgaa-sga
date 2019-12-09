@@ -157,4 +157,10 @@ Route::group(['prefix' => 'plan_estudios', 'middleware' => ['web', 'auth:admin,d
 
     Route::get('plan/{plan}/areas_formacion', 'Api\PlanEstudios\PlanesController@obtenerAreasFormacion')->name('plan_estudios.plan.areas_formacion');
     Route::post('plan/{plan}/areas_formacion', 'Api\PlanEstudios\PlanesController@guardarAreasFormacion')->name('plan_estudios.plan.areas_formacion.store');
+
+    Route::get('plan/{plan}/organizacion', 'Api\PlanEstudios\PlanesController@obtenerOrganizacion')->name('plan_estudios.plan.organizacion');
+    Route::post('plan/{plan}/organizacion', 'Api\PlanEstudios\PlanesController@guardarOrganizacion')->name('plan_estudios.plan.organizacion.store');
+
+    Route::get('plan/{plan}/sumillas', 'Api\PlanEstudios\PlanesController@obtenerSumillas')->name('plan_estudios.plan.sumillas');
+    Route::post('plan/{plan}/sumillas', 'Api\PlanEstudios\PlanesController@guardarSumillas')->name('plan_estudios.plan.sumillas.store');
 });

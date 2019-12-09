@@ -1284,8 +1284,8 @@ class PlanEstudiosController extends Controller
                     }
                 }
             }
-
-        } else {
+        }
+        else {
             $unidades = $plan->load('areasdesempenio.competenciasespecificas.unidadescompetenciasespecificas');
             foreach ($unidades->areasdesempenio as $areadesempenio) {
                 foreach ($areadesempenio->competenciasespecificas as $competenciasespecificas) {

@@ -33,6 +33,24 @@ class Curso extends Model
         'Curso', 'valor', 'ciclo', 'Mascara', 'Nombre'
     ];
 
+    public function getComponenteAttribute ()
+    {
+        $componente = '';
+        if ($this->investigacion) {
+            $componente = 'investigacion';
+        }
+        if ($this->ciudadania) {
+            $componente = 'ciudadania';
+        }
+        if ($this->responsabilidad) {
+            $componente = 'responsabilidad';
+        }
+        if ($this->experienciapre) {
+            $componente = 'experienciapre';
+        }
+        return $componente;
+    }
+
     public function ciclo()
     {
         return $this->hasOne(Ciclo::class, 'Ciclo', 'Ciclo');
@@ -129,8 +147,8 @@ class Curso extends Model
 
     public function prerequisitos(){
         return $this->hasMany(PreRequisito::class,'Curso','Curso')
-            ->where('Escuela',$this->Escuela)
-            ->where('Curricula',$this->Curricula);
+            ->where('Curricula', $this->Curricula)
+            ->where('Escuela', $this->Escuela);
     }
 
     public function capacidades(){

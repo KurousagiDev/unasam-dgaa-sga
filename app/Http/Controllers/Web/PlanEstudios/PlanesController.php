@@ -122,4 +122,20 @@ class PlanesController extends Controller
 
         return view('plan_estudios.planes.3_areas_formacion', compact('plan'));
     }
+
+    public function organizacion($plan)
+    {
+        $plan = PlanEstudio::findOrFail($plan);
+        $this->authorizeForUser(user(),'show', $plan);
+
+        return view('plan_estudios.planes.4_organizacion', compact('plan'));
+    }
+
+    public function sumillas($plan)
+    {
+        $plan = PlanEstudio::findOrFail($plan);
+        $this->authorizeForUser(user(),'show', $plan);
+
+        return view('plan_estudios.planes.5_sumillas', compact('plan'));
+    }
 }

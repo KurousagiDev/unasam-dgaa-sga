@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Api\PlanEstudios;
 
+use App\Models\Sga\CursoAreaFormativa;
 use App\Models\Sga\PlanEstudio;
 use App\Traits\AsignaVariables;
 use Illuminate\Http\Request;
@@ -46,6 +47,7 @@ class PlanesController extends Controller
         ];
         return compact('plan');
     }
+
     /**
      * Guarda datos generales
      *
@@ -121,15 +123,15 @@ class PlanesController extends Controller
         $plan = PlanEstudio::with('diagnosticocarrera', 'competenciasacademicas', 'comisionactualizacion')->findOrFail($plan);
         $this->authorizeForUser(user(), 'edit', $plan);
         $areas = $plan->areasdesempenio()->withCount('competenciasespecificas')
-            ->with(['competenciasespecificas' => function($q){
+            ->with(['competenciasespecificas' => function ($q) {
                 return $q->withCount('unidadescompetenciasespecificas');
             }, 'competenciasespecificas.unidadescompetenciasespecificas'])->get();
-        $areas->each(function($area){
+        $areas->each(function ($area) {
             return $area->longitud = $area->competenciasespecificas->sum('unidadescompetenciasespecificas_count');
         });
         $plan = [
-            'diagnosticos_carrera' =>  $this->convierteModelosAObjeto($plan->diagnosticocarrera),
-            'competencias_academicas' =>  $this->convierteModelosAObjeto($plan->competenciasacademicas),
+            'diagnosticos_carrera' => $this->convierteModelosAObjeto($plan->diagnosticocarrera),
+            'competencias_academicas' => $this->convierteModelosAObjeto($plan->competenciasacademicas),
             'requisitos_ingreso' => $plan->requisitos_ingreso,
             'areas_desempenio' => $this->convierteModelosAObjeto($areas)
         ];
@@ -148,14 +150,70 @@ class PlanesController extends Controller
      */
     public function obtenerAreasFormacion($plan)
     {
-        $plan = PlanEstudio::with(['cursos' => function($q) {
-            $q->select('id','Nombre as nombre','codigo','Curso as codigo_original','Ciclo','plan_estudios_id','unidad_competencia_id');
-        },'cursos.ciclo','cursos.capacidades'])->findOrFail($plan);
-        $plan->cursos->sortBy('ciclo.Numero');
+        $plan = PlanEstudio::with(['cursos' => function ($q) {
+            $q->select('id', 'Nombre as nombre', 'codigo', 'Curso as codigo_original', 'Ciclo', 'plan_estudios_id', 'unidad_competencia_id');
+        }, 'cursos.ciclo', 'cursos.capacidades'])->findOrFail($plan);
+
         $this->authorizeForUser(user(), 'edit', $plan);
-        dd($plan->modelo_educativo->competenciasgenericas);
+
+        $plan->cursos->sortBy('ciclo.Numero');
+        $plan->cursos->map(function($curso){
+            $curso->competencia = '';
+            return $curso;
+        });
+        $competencias = DB::connection('sqlsrv')->select('EXEC plan_curricular.kw_plan_estudios_escuela_obtener_competencias ?', [$plan->id]);
+        $competencias = $this->convierteConsultaAObjeto($competencias);
+
         $plan = [
-            'cursos' =>  $this->convierteModelosAObjeto($plan->cursos)
+            'cursos' => $this->convierteModelosAObjeto($plan->cursos)
+        ];
+
+        return compact('plan', 'competencias');
+    }
+
+    /**
+     * ORGANIZACIÓN DEL PLAN DE ESTUDIOS
+     */
+    /**
+     * Obtiene organizacion del plan de estudios
+     *
+     * @param $plan
+     * @return array
+     * @throws \Illuminate\Auth\Access\AuthorizationException
+     */
+    public function obtenerOrganizacion($plan)
+    {
+        $plan = PlanEstudio::findOrFail($plan);
+        $this->authorizeForUser(user(), 'edit', $plan);
+        $plan->cursos = DB::connection('sqlsrv')->select('EXEC plan_curricular.kw_plan_estudios_escuela_listar_cursos ?', [$plan->id]);
+        $plan = [
+            'cursos' => $this->convierteConsultaAObjeto($plan->cursos)
+        ];
+        $areas = CursoAreaFormativa::get();
+        $areas = $this->convierteModelosAObjeto($areas);
+
+        return compact('plan','areas');
+    }
+
+    /**
+     * SUMILLAS
+     */
+    /**
+     * Obtiene sumillas
+     *
+     * @param $plan
+     * @return array
+     * @throws \Illuminate\Auth\Access\AuthorizationException
+     */
+    public function obtenerSumillas($plan)
+    {
+        $plan = PlanEstudio::with(['cursos' => function ($q) {
+            $q->select('id', 'Nombre as nombre', 'codigo', 'Curso as codigo_original', 'Ciclo', 'plan_estudios_id', 'unidad_competencia_id', 'resumen');
+        }, 'cursos.problemas'])->findOrFail($plan);
+
+        $this->authorizeForUser(user(), 'edit', $plan);
+        $plan = [
+            'cursos' => $this->convierteModelosAObjeto($plan->cursos)
         ];
 
         return compact('plan');

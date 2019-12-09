@@ -20,6 +20,7 @@
     <link rel="stylesheet" href="{{asset('css/font/css/font-awesome.min.css')}}">
     <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
     <link href="{{asset('css/plan_estudios/keen.css')}}" rel="stylesheet" type="text/css">
+    <link rel="stylesheet" href="{{asset('css/plan_estudios/extras.css')}}">
 
     @yield('css')
 

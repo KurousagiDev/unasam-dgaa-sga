@@ -10,11 +10,15 @@
         <div class="col-md-12">
             <div class="panel panel-bordered-default">
                 <div class="panel-body" id="panel_carga" data-target="#panel_carga">
-                    @include('plan_estudios.planes.show.datos_generales')
+                    @include('plan_estudios.planes.show.1_datos_generales')
                     <hr>
-                    @include('plan_estudios.planes.show.diagnostico_competencias')
+                    @include('plan_estudios.planes.show.2_diagnostico_competencias')
                     <hr>
-                    @include('plan_estudios.planes.show.areas_formacion')
+                    @include('plan_estudios.planes.show.3_areas_formacion')
+                    <hr>
+                    @include('plan_estudios.planes.show.4_organizacion')
+                    <hr>
+                    @include('plan_estudios.planes.show.5_sumillas')
                 </div>
             </div>
         </div>

@@ -48,6 +48,14 @@ textarea {
     text-decoration: line-through;
 }
 
+.table-small {
+    font-size: 11px;
+}
+
+.nowrap {
+    white-space: nowrap;
+}
+
 /**Bordes**/
 .border-first {
     border-top: 2px solid !important;
