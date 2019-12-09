@@ -84,7 +84,7 @@
                                 <div class="input-group">
                                     <span class="input-group-addon table-control" style="padding: 3px; min-width: 20px">
                                         <b>@{{ index2 + 1 }}</b> <br>
-                                        <button class=" btn btn-flat-danger btn-hover-danger btn-xs square">
+                                        <button class=" btn btn-flat-danger btn-hover-danger btn-xs square" @click="curso.problemas.splice(index2, 1)">
                                         <i class="fa fa-remove"></i>
                                         </button>
                                     </span>
