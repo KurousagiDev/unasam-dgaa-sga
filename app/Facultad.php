@@ -18,6 +18,11 @@ class Facultad extends Model
         return $this->hasMany(Escuela::class);
     }
 
+    public function departamentos()
+    {
+        return $this->hasMany(DepartamentoAcademico::class);
+    }
+
 
     public function numero_alumnos($semestre = null)
     {

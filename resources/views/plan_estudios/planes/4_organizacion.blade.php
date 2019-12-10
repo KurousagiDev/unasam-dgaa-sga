@@ -6,7 +6,7 @@
     <li>
         <a href="{{route('plan_estudios.plan.show', ['plan'=>$plan->id])}}">{{$plan->escuela->abreviatura}}</a>
     </li>
-    <li class="active">Áreas de formación</li>
+    <li class="active">Organización del Plan de Estudios</li>
 @endsection
 @section('containerclass','aside-in aside-bright')
 @section('aside')

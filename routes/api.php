@@ -163,4 +163,14 @@ Route::group(['prefix' => 'plan_estudios', 'middleware' => ['web', 'auth:admin,d
 
     Route::get('plan/{plan}/sumillas', 'Api\PlanEstudios\PlanesController@obtenerSumillas')->name('plan_estudios.plan.sumillas');
     Route::post('plan/{plan}/sumillas', 'Api\PlanEstudios\PlanesController@guardarSumillas')->name('plan_estudios.plan.sumillas.store');
+
+    Route::get('plan/{plan}/perfil_docente', 'Api\PlanEstudios\PlanesController@obtenerPerfilDocente')->name('plan_estudios.plan.perfil_docente');
+    Route::post('plan/{plan}/perfil_docente', 'Api\PlanEstudios\PlanesController@guardarSumillas')->name('plan_estudios.plan.perfil_docente.store');
+
+    Route::get('plan/{plan}/graduacion', 'Api\PlanEstudios\PlanesController@obtenerGraduacion')->name('plan_estudios.plan.graduacion');
+    Route::post('plan/{plan}/graduacion', 'Api\PlanEstudios\PlanesController@guardarGraduacion')->name('plan_estudios.plan.graduacion.store');
+
+    Route::get('plan/{plan}/recursos', 'Api\PlanEstudios\PlanesController@obtenerRecursos')->name('plan_estudios.plan.recursos');
+    Route::post('plan/{plan}/recursos', 'Api\PlanEstudios\PlanesController@guardarRecursos')->name('plan_estudios.plan.recursos.store');
+
 });

@@ -157,7 +157,7 @@ class PlanesController extends Controller
         $this->authorizeForUser(user(), 'edit', $plan);
 
         $plan->cursos->sortBy('ciclo.Numero');
-        $plan->cursos->map(function($curso){
+        $plan->cursos->map(function ($curso) {
             $curso->competencia = '';
             return $curso;
         });
@@ -192,7 +192,7 @@ class PlanesController extends Controller
         $areas = CursoAreaFormativa::get();
         $areas = $this->convierteModelosAObjeto($areas);
 
-        return compact('plan','areas');
+        return compact('plan', 'areas');
     }
 
     /**
@@ -217,6 +217,102 @@ class PlanesController extends Controller
         ];
 
         return compact('plan');
+    }
+
+
+    /**
+     * 6. PERFIL DOCENTE
+     */
+    /**
+     * Obtiene perfil docente
+     *
+     * @param $plan
+     * @return array
+     * @throws \Illuminate\Auth\Access\AuthorizationException
+     */
+    public function obtenerPerfilDocente($plan)
+    {
+        $plan = PlanEstudio::with('perfildocente', 'lineasinvestigacion')->findOrFail($plan);
+
+        $this->authorizeForUser(user(), 'edit', $plan);
+
+        $plan = [
+            'perfil_docente' => $this->convierteModelosAObjeto($plan->perfildocente),
+            'lineamientos_metodologicos' => $plan->lineamientos_metodologicos,
+            'lineas_investigacion' => $this->convierteModelosAObjeto($plan->lineasinvestigacion),
+        ];
+
+        return compact('plan');
+    }
+
+    /**
+     * 7. GRADUACION Y TITULACIÓN
+     */
+    /**
+     * Obtiene graduación y titulación
+     *
+     * @param $plan
+     * @return array
+     * @throws \Illuminate\Auth\Access\AuthorizationException
+     */
+    public function obtenerGraduacion($plan)
+    {
+        $plan = PlanEstudio::findOrFail($plan);
+
+        $this->authorizeForUser(user(), 'edit', $plan);
+
+        $plan = [
+            'vinculo_ense_apren' => $plan->vinculo_ense_apren,
+            'practicas_pre' => $plan->practicas_pre,
+            'vinculo_formativo' => $plan->vinculo_formativo,
+            'eval_fin_carrera' => $plan->eval_fin_carrera,
+            'requisitos_egreso' => $plan->requisitos_egreso,
+            'requisitos_bachiller' => $plan->requisitos_bachiller,
+            'requisitos_titulo' => $plan->requisitos_titulo
+        ];
+
+        return compact('plan');
+    }
+
+    /**
+     * 8. RECURSOS
+     */
+    /**
+     * Obtiene recursos
+     *
+     * @param $plan
+     * @return array
+     * @throws \Illuminate\Auth\Access\AuthorizationException
+     */
+    public function obtenerRecursos($plan)
+    {
+        $plan = PlanEstudio::with('personaldirectivo')->findOrFail($plan);
+
+        $this->authorizeForUser(user(), 'edit', $plan);
+
+        $plan->plandocentes = $plan->plandocentes()->select('Trabajador.NombreCompleto', 'Trabajador.Grado', 'Trabajador.Condicion')->with('grado')->get();
+        $plan->nombrados = $plan->plandocentes->whereLoose('Condicion', '01');
+        $plan->contratados = $plan->plandocentes->whereLoose('Condicion', '02');
+
+        $cargos = collect(['DECANO', 'DIRECTOR DE DEPARTAMENTO ACADÉMICO', 'DIRECTOR DE ESCUELA']);
+        $cargos = $this->convierteModeloAObjeto($cargos);
+
+        $grados = collect(['BACHILLER', 'MAGISTER', 'DOCTOR']);
+        $grados = $this->convierteModeloAObjeto($grados);
+
+        $condiciones = collect(['TITULAR','ENCARGADO']);
+        $condiciones = $this->convierteModeloAObjeto($condiciones);
+
+        $docentes = DB::connection('sqlsrv')->select('EXEC plan_curricular.kw_escuela_listar_docentes ?', [$plan->escuela_id]);
+        $docentes = $this->convierteConsultaAObjeto($docentes);
+
+        $plan = [
+            'personal_directivo' => $this->convierteModelosAObjeto($plan->personaldirectivo),
+            'nombrados' => $this->convierteModelosAObjeto($plan->nombrados),
+            'contratados' => $this->convierteModelosAObjeto($plan->contratados)
+        ];
+
+        return compact('plan', 'cargos', 'grados', 'condiciones', 'docentes');
     }
 
 

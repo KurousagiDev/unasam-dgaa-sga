@@ -19,6 +19,12 @@
                     @include('plan_estudios.planes.show.4_organizacion')
                     <hr>
                     @include('plan_estudios.planes.show.5_sumillas')
+                    <hr>
+                    @include('plan_estudios.planes.show.6_perfil_docente')
+                    <hr>
+                    @include('plan_estudios.planes.show.7_graduacion')
+                    <hr>
+                    @include('plan_estudios.planes.show.8_recursos')
                 </div>
             </div>
         </div>

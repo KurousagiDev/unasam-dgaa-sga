@@ -138,4 +138,28 @@ class PlanesController extends Controller
 
         return view('plan_estudios.planes.5_sumillas', compact('plan'));
     }
+
+    public function perfilDocente($plan)
+    {
+        $plan = PlanEstudio::findOrFail($plan);
+        $this->authorizeForUser(user(),'show', $plan);
+
+        return view('plan_estudios.planes.6_perfil_docente', compact('plan'));
+    }
+
+    public function graduacion($plan)
+    {
+        $plan = PlanEstudio::findOrFail($plan);
+        $this->authorizeForUser(user(),'show', $plan);
+
+        return view('plan_estudios.planes.7_graduacion', compact('plan'));
+    }
+
+    public function recursos($plan)
+    {
+        $plan = PlanEstudio::findOrFail($plan);
+        $this->authorizeForUser(user(),'show', $plan);
+
+        return view('plan_estudios.planes.8_recursos', compact('plan'));
+    }
 }
