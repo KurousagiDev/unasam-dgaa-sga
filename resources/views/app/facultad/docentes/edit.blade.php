@@ -2,7 +2,7 @@
 @section('title')
     <div class="row">
         <div class="col-md-9">
-            <h1 class="page-header text-overflow">Docentes</h1>
+            <h1 class="page-header text-overflow">Categorías docentes</h1>
         </div>
         <div class="col-md-3">
             <input type="text" v-model="busqueda" class="form-control">
@@ -22,7 +22,7 @@
                 <div class="panel-body">
                     <div class="row">
                         <div class="col-md-12">
-                            <table class="table table-condensed" style="font-size: 12px !important;">
+                            <table class="table table-hover table-condensed table-bordered" style="font-size: 12px !important;">
                                 <thead>
                                 <tr>
                                     <th>Codigo</th>
@@ -52,6 +52,13 @@
             </div>
         </div>
     </div>
+@endsection
+@section('css')
+    <style>
+        td {
+            vertical-align: middle !important;
+        }
+    </style>
 @endsection
 @section('js')
     <script>

@@ -600,11 +600,7 @@
             </div>
         </div>
     </div>
-
 </div>
-
-
-
 @endsection
 @section('js')
     <script src="/js/plugins/wizard_components.js"></script>

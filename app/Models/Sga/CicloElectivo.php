@@ -13,6 +13,11 @@ class CicloElectivo extends Model
     protected $table = 'sga.ciclo_electivos';
     protected $connection = 'sqlsrv';
 
+    protected $casts = [
+        'numerar' => 'boolean',
+        'especialidad' => 'boolean'
+    ];
+
     protected $hidden = [
         'created_at', 'updated_at'
     ];
