@@ -45,7 +45,7 @@
                                         <i class="btn-label pli-calendar-4"></i>Registrar indicadores</a>
                                 </div>
                                 <div class="col-md-6 text-center">
-                                    <a :href="'/evaluacion_competencias/carga/'+carga.id+'/indicadores'"
+                                    <a :href="'/evaluacion_competencias/carga/'+carga.id+'/notas'"
                                        class="btn btn-primary btn-labeled">
                                         <i class="btn-label pli-calculator-2"></i>Registrar notas</a>
                                 </div>

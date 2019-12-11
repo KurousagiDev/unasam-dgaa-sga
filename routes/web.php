@@ -184,4 +184,5 @@ Route::group(['prefix' => 'plan_estudios', 'middleware' => ['web', 'auth:admin,d
 Route::group(['prefix' => 'evaluacion_competencias', 'middleware' => ['web', 'auth:admin,docente,alumno']], function () {
     Route::resource('trabajador.curso', 'Web\EvaluacionCompetencias\CursosController');
     Route::resource('carga.indicadores', 'Web\EvaluacionCompetencias\IndicadoresController');
+    Route::resource('carga.notas', 'Web\EvaluacionCompetencias\NotasController');
  });

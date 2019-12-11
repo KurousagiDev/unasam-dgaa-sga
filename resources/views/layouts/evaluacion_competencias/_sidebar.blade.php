@@ -71,32 +71,28 @@
 
                     {{--Links--}}
                     <ul id="mainnav-menu" class="list-group">
-                        @include('layout.sidebar._sidebar_item', ['id' => 'evaluacion_competencias_cursos_index',
-                        'url' => route('evaluacion_competencias.trabajador.curso.index', ['ACL002']), 'text' => 'Lista de cursos', 'is_title' => false])
+                        <li class="list-divider"></li>
+                        <li class="list-header">Procesos</li>
+                        @include('layout.sidebar._sidebar_item', ['id' => 'evaluacion_competencias_cursos_index', 'icon' => 'pli-notepad',
+                        'url' => route('evaluacion_competencias.trabajador.curso.index', ['ACL002']), 'text' => 'Lista de cursos', 'is_title' => true])
                     </ul>
-                    <!--div class="mainnav-widget">
+                    <ul id="mainnav-menu" class="list-group">
+                        <li class="list-divider"></li>
+                        <li class="list-header">Reportes</li>
+                        @include('layout.sidebar._sidebar_item', ['id' => 'evaluacion_competencias_cursos_reportes_index', 'icon' => 'pli-diploma',
+                        'url' => route('evaluacion_competencias.trabajador.curso.index', ['ACL002']), 'text' => 'Niveles de logro', 'is_title' => true])
+                        @include('layout.sidebar._sidebar_item', ['id' => 'evaluacion_competencias_cursos_reportes_index', 'icon' => 'pli-diploma',
+                           'url' => route('evaluacion_competencias.trabajador.curso.index', ['ACL002']), 'text' => 'Reporte de cursos', 'is_title' => true])
 
-                        <div id="demo-wg-server" class="hide-small mainnav-widget-content">
-                            <ul class="list-group">
-                                <li class="list-divider mar-no"></li>
-                                <li class="list-header pad-no mar-ver" style="margin-top: 10px !important">Programa innóvate Perú</li>
-                                <li class="mar-btm">
-                                    <p>Concurso de innovación y absorción tecnológica</p>
-                                </li>
-                                <li>
-                                    <img src="/images/logo_onnovate.png" alt="">
-                                </li>
-                                <li class="pad-ver"><a href="/res/ppt_publicidad_innovacion.pdf"
-                                                       class="btn btn-success">Más detalles</a></li>
-                            </ul>
-                        </div>
-                    </div-->
+                    </ul>
 
                     <ul id="mainnav-menu" class="list-group">
                         <li class="list-divider"></li>
                         <li class="list-header">Plataformas</li>
                         @include('layout.sidebar._sidebar_item', ['id' => 'plataforma_sva', 'url' => '/sva',
-                  'icon' => 'ti-tablet', 'text' => 'Campus virtual UNASAM', 'is_title' => true, 'class'=> ''])
+                  'icon' => 'pli-tablet', 'text' => 'Campus virtual UNASAM', 'is_title' => true, 'class'=> ''])
+                        @include('layout.sidebar._sidebar_item', ['id' => 'plataforma_sva', 'url' => '/',
+                  'icon' => 'pli-tablet-2', 'text' => 'SGA UNASAM', 'is_title' => true, 'class'=> ''])
                         @include('layout.sidebar._sidebar_item', ['id' => 'plataforma_tutoria', 'url' => '/tutoria',
                     'icon' => 'pli-doctor', 'text' => 'Sistema de tutoría', 'is_title' => true, 'class'=> ''])
                         <li class="list-divider"></li>
