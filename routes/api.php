@@ -174,3 +174,10 @@ Route::group(['prefix' => 'plan_estudios', 'middleware' => ['web', 'auth:admin,d
     Route::post('plan/{plan}/recursos', 'Api\PlanEstudios\PlanesController@guardarRecursos')->name('plan_estudios.plan.recursos.store');
 
 });
+
+Route::group(['prefix' => 'evaluacion_competencias', 'middleware' => ['web', 'auth:admin,docente,alumno']], function () {
+    Route::resource('trabajador.curso', 'Api\EvaluacionCompetencias\CursosController');
+    Route::resource('carga.indicadores', 'Api\EvaluacionCompetencias\Carga\IndicadoresController');
+    Route::resource('indicadores', 'Api\EvaluacionCompetencias\IndicadoresController');
+    Route::resource('niveles', 'Api\EvaluacionCompetencias\NivelesController');
+});

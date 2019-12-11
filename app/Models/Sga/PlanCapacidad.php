@@ -2,6 +2,8 @@
 
 namespace App\Models\Sga;
 
+use App\Models\EvaluacionCompetencias\Indicador;
+use App\Models\EvaluacionCompetencias\Nivel;
 use Illuminate\Database\Eloquent\Model;
 
 class PlanCapacidad extends Model
@@ -18,7 +20,7 @@ class PlanCapacidad extends Model
     ];
 
     protected $appends = [
-        'eliminar', 'nuevo'
+        'eliminar', 'nuevo', 'seleccionado'
     ];
 
     public function getEliminarAttribute()
@@ -28,6 +30,19 @@ class PlanCapacidad extends Model
     public function getNuevoAttribute()
     {
         return false;
+    }
+    public function getSeleccionadoAttribute()
+    {
+        return false;
+    }
+
+    public function indicadores()
+    {
+        return $this->hasMany(Indicador::class, 'capacidad_id');
+    }
+    public function niveles()
+    {
+        return $this->hasMany(Nivel::class,'capacidad_id');
     }
 
 }

@@ -177,3 +177,11 @@ Route::group(['prefix' => 'plan_estudios', 'middleware' => ['web', 'auth:admin,d
     Route::get('plan/{plan}/graduacion', 'Web\PlanEstudios\PlanesController@graduacion')->name('plan_estudios.plan.graduacion');
     Route::get('plan/{plan}/recursos', 'Web\PlanEstudios\PlanesController@recursos')->name('plan_estudios.plan.recursos');
 });
+
+/**
+ * Evaluacion del logro de competencias
+ */
+Route::group(['prefix' => 'evaluacion_competencias', 'middleware' => ['web', 'auth:admin,docente,alumno']], function () {
+    Route::resource('trabajador.curso', 'Web\EvaluacionCompetencias\CursosController');
+    Route::resource('carga.indicadores', 'Web\EvaluacionCompetencias\IndicadoresController');
+ });

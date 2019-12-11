@@ -63,8 +63,9 @@ class CursoProgramado extends Model
             ->where('curricula', $this->Curricula);
     }
 
-    public function silaboCompetencia(){
-        return $this->hasOne(\App\Models\Sga\Silabo::class,'CursoProgramado','CursoProgramado');
+    public function silaboCompetencia()
+    {
+        return $this->hasOne(\App\Models\Sga\Silabo::class, 'CursoProgramado', 'CursoProgramado');
     }
 
     public function getCursoAttribute($value)
@@ -143,6 +144,7 @@ class CursoProgramado extends Model
         return $new_query;
     }
 
+
     /**
      * Scopes para joins
      */
@@ -163,14 +165,17 @@ class CursoProgramado extends Model
             $join->on('CursoProgramado.Seccion', '=', "Rendimiento.Seccion");
         });
     }
+
     public function scopeJoinAlumno($query)
     {
         return $query->join('Alumno', 'Rendimiento.Alumno', ' = ', 'Alumno.Alumno');
     }
+
     public function scopeFiltrarCursoProgramado($query)
     {
         return $query->where('CursoProgramado', $this->CursoProgramado);
     }
+
     /**
      * Join a la tabla cursos
      *
@@ -201,20 +206,24 @@ class CursoProgramado extends Model
             $join->on('CursoProgramado.TrabajadorTeoria', '=', "CursoProgramadoGrupo.Trabajador");
         });
     }
-    public function getId(){
+
+    public function getId()
+    {
         return $this->CursoProgramado;
     }
-    public function matriculados($query,$semestre){
 
-        $new_query=$query->select('Rendimiento.Alumno')->join('Rendimiento', function ($join) {
+    public function matriculados($query, $semestre)
+    {
+
+        $new_query = $query->select('Rendimiento.Alumno')->join('Rendimiento', function ($join) {
             $join->on('CursoProgramado.Sede', '=', 'Rendimiento.Sede');
             $join->on('CursoProgramado.Escuela', '=', 'Rendimiento.Escuela');
             $join->on('CursoProgramado.Curricula', '=', 'Rendimiento.Curricula');
             $join->on('CursoProgramado.Curso', '=', 'Rendimiento.Curso');
             $join->on('CursoProgramado.Semestre', '=', 'Rendimiento.Semestre');
             $join->on('CursoProgramado.Seccion', '=', "Rendimiento.Seccion");
-        })->where('Rendimiento.Semestre','=',$semestre)
-            ->where('CursoProgramado.CursoProgramado','=',$this->CursoProgramado);
+        })->where('Rendimiento.Semestre', '=', $semestre)
+            ->where('CursoProgramado.CursoProgramado', '=', $this->CursoProgramado);
         return ($new_query);
 
     }
