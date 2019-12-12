@@ -12,4 +12,8 @@ class Indicador extends Model
     protected $fillable = [
         'nombre'
     ];
+
+    protected $hidden = [
+        'created_at', 'updated_at'
+    ];
 }

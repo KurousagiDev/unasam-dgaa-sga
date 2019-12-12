@@ -12,6 +12,9 @@ class Indicador extends Model
     protected $casts = [
         'calculable' => 'boolean'
     ];
+    protected $hidden = [
+        'created_at', 'updated_at'
+    ];
 
     public function variables ()
     {

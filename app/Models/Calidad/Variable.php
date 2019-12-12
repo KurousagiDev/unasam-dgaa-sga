@@ -12,4 +12,7 @@ class Variable extends Model
     protected $casts = [
         'numerador' => 'boolean'
     ];
+    protected $hidden = [
+        'created_at', 'updated_at'
+    ];
 }
