@@ -181,7 +181,7 @@ Route::group(['prefix' => 'plan_estudios', 'middleware' => ['web', 'auth:admin,d
 /**
  * Evaluacion del logro de competencias
  */
-Route::group(['prefix' => 'evaluacion_competencias', 'middleware' => ['web', 'auth:admin,docente,alumno']], function () {
+Route::group(['prefix' => 'evaluacion_competencias', 'middleware' => ['web', 'administrador']], function () {
     Route::resource('trabajador.curso', 'Web\EvaluacionCompetencias\CursosController');
     Route::resource('trabajador.notas', 'Web\EvaluacionCompetencias\Cursos\NotasController');
     Route::resource('carga.indicadores', 'Web\EvaluacionCompetencias\IndicadoresController');
@@ -195,7 +195,7 @@ Route::group(['prefix' => 'evaluacion_competencias', 'middleware' => ['web', 'au
 /**
  * Indicadores de calidad
  */
-Route::group(['prefix' => 'calidad', 'middleware' => ['web', 'auth:admin,docente,alumno']], function () {
+Route::group(['prefix' => 'calidad', 'middleware' => ['web', 'administrador']], function () {
     Route::resource('proceso', 'Web\Calidad\ProcesosController');
     Route::resource('proceso.indicador', 'Web\Calidad\Procesos\IndicadoresController');
 });
