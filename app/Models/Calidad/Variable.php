@@ -1,0 +1,15 @@
+<?php
+
+namespace App\Models\Calidad;
+
+use Illuminate\Database\Eloquent\Model;
+
+class Variable extends Model
+{
+    protected $connection = 'sqlsrv';
+    protected $table = 'calidad.variables';
+
+    protected $casts = [
+        'numerador' => 'boolean'
+    ];
+}

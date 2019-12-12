@@ -181,3 +181,11 @@ Route::group(['prefix' => 'evaluacion_competencias', 'middleware' => ['web', 'au
     Route::resource('indicadores', 'Api\EvaluacionCompetencias\IndicadoresController');
     Route::resource('niveles', 'Api\EvaluacionCompetencias\NivelesController');
 });
+
+/**
+ * Indicadores de calidad
+ */
+Route::group(['prefix' => 'calidad', 'middleware' => ['web', 'auth:admin,docente,alumno']], function () {
+    Route::resource('proceso', 'Api\Calidad\ProcesosController');
+    Route::resource('proceso.indicador', 'Api\Calidad\Procesos\IndicadoresController');
+});

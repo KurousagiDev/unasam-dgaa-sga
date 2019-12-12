@@ -74,16 +74,15 @@
                         <li class="list-divider"></li>
                         <li class="list-header">Procesos</li>
                         @include('layout.sidebar._sidebar_item', ['id' => 'evaluacion_competencias_cursos_index', 'icon' => 'pli-notepad',
-                        'url' => route('evaluacion_competencias.trabajador.curso.index', ['ACL002']), 'text' => 'Lista de cursos', 'is_title' => true])
+                        'url' => route('evaluacion_competencias.trabajador.curso.index', ['ACL002']), 'text' => 'Indicadores', 'is_title' => true])
+                        @include('layout.sidebar._sidebar_item', ['id' => 'evaluacion_competencias_cursos_notas', 'icon' => 'pli-numbering-list',
+                        'url' => route('evaluacion_competencias.trabajador.notas.index', ['ACL002']), 'text' => 'Ingreso de notas', 'is_title' => true])
                     </ul>
                     <ul id="mainnav-menu" class="list-group">
                         <li class="list-divider"></li>
                         <li class="list-header">Reportes</li>
-                        @include('layout.sidebar._sidebar_item', ['id' => 'evaluacion_competencias_cursos_reportes_index', 'icon' => 'pli-diploma',
-                        'url' => route('evaluacion_competencias.trabajador.curso.index', ['ACL002']), 'text' => 'Niveles de logro', 'is_title' => true])
-                        @include('layout.sidebar._sidebar_item', ['id' => 'evaluacion_competencias_cursos_reportes_index', 'icon' => 'pli-diploma',
-                           'url' => route('evaluacion_competencias.trabajador.curso.index', ['ACL002']), 'text' => 'Reporte de cursos', 'is_title' => true])
-
+                        @include('layout.sidebar._sidebar_item', ['id' => 'evaluacion_competencias_reportes_notas', 'icon' => 'pli-diploma',
+                        'url' => route('evaluacion_competencias.reportes.notas.general', ['ACL002']), 'text' => 'Niveles de logro', 'is_title' => true])
                     </ul>
 
                     <ul id="mainnav-menu" class="list-group">

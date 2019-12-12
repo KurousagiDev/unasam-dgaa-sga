@@ -107,11 +107,11 @@
                     <div class="row">
                         <div class="col-md-6">
                             <input type="text" class="form-control" id="peso" name="peso" required
-                                   placeholder="Peso" v-model="nivel.peso">
+                                   placeholder="Desde" v-model="nivel.peso">
                         </div>
                         <div class="col-md-6">
                             <input type="text" class="form-control" id="valor" name="valor" required
-                                   placeholder="Valor" v-model="nivel.valor">
+                                   placeholder="Hasta" v-model="nivel.valor">
                         </div>
                     </div>
                     <div class="row">
@@ -153,8 +153,8 @@
                 },
                 nivel: {
                     nombre: '',
-                    peso: 1,
-                    valor: 1
+                    peso: 0,
+                    valor: 5
                 }
             },
             created: function () {

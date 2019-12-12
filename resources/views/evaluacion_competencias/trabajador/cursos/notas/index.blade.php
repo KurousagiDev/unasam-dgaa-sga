@@ -12,7 +12,7 @@
         <div class="col-md-12">
             <div class="panel panel-bordered-default">
                 <div class="panel-heading">
-                    <h3 class="panel-title">Capacidades</h3>
+                    <h3 class="panel-title">{{$carga->datoscurso->Nombre}}, Seccion: {{$carga->Seccion}}</h3>
                 </div>
                 <div class="panel-body">
                     @foreach($carga->datoscurso->capacidades as $capacidad)
@@ -21,7 +21,7 @@
                                 <table class="table table-bordered table-condensed">
                                     <thead>
                                     <tr>
-                                        <th width="25%" class="text-middle">Capacidad\Indicador</th>
+                                        <th width="25%" class="text-middle">Capacidad</th>
                                         @foreach($capacidad->indicadores as $indicador)
                                             <th>{{$indicador->nombre}}</th>
                                         @endforeach
@@ -31,12 +31,12 @@
                                     <tr>
                                         <td class="text-middle">{{$capacidad->nombre}}</td>
                                         @foreach($capacidad->indicadores as $indicador)
-                                            <td class="text-middle text-center">
-                                                <select class="form-control table-control" @change="guardar">
-                                                    @foreach($capacidad->niveles as $nivel)
-                                                        <option value="{{$nivel->id}}">{{$nivel->nombre}}</option>
-                                                    @endforeach
-                                                </select>
+                                            <td class="text-middle">
+                                                <ul>
+                                                @foreach($capacidad->niveles as $key=>$nivel)
+                                                  <li>{{$nivel->nombre}}, Desde {{$key*5}}, Hasta {{$key*5 + 5}}</li>
+                                                @endforeach
+                                                </ul>
                                             </td>
                                         @endforeach
                                     </tr>
@@ -73,7 +73,7 @@
             },
             created: function () {
                 this.obtenerDatos();
-                $("#evaluacion_competencias_cursos_index").addClass('active-sub active')
+                $("#evaluacion_competencias_cursos_notas").addClass('active-sub active')
             },
             methods: {
                 obtenerDatos: function () {

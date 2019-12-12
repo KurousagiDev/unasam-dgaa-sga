@@ -1,0 +1,24 @@
+<?php
+
+namespace App\Models\Calidad;
+
+use Illuminate\Database\Eloquent\Model;
+
+class Indicador extends Model
+{
+    protected $connection = 'sqlsrv';
+    protected $table = 'calidad.indicadores';
+
+    protected $casts = [
+        'calculable' => 'boolean'
+    ];
+
+    public function variables ()
+    {
+        return $this->hasMany(Variable::class);
+    }
+    public function periodos ()
+    {
+        return $this->hasMany(Periodo::class);
+    }
+}

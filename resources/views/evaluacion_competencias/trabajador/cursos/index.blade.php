@@ -39,15 +39,13 @@
                         </div>
                         <div class="panel-footer">
                             <div class="row">
-                                <div class="col-md-6 text-center">
+                                <div class="col-md-12 text-right">
+                                    <a :href="'/evaluacion_competencias/carga/'+carga.id+'/pesos'"
+                                       class="btn btn-flat-danger btn-hover-danger btn-labeled text-uppercase">
+                                        <i class="btn-label pli-weight-lift"></i>Registrar pesos</a><br>
                                     <a :href="'/evaluacion_competencias/carga/'+carga.id+'/indicadores'"
-                                       class="btn btn-primary btn-labeled">
-                                        <i class="btn-label pli-calendar-4"></i>Registrar indicadores</a>
-                                </div>
-                                <div class="col-md-6 text-center">
-                                    <a :href="'/evaluacion_competencias/carga/'+carga.id+'/notas'"
-                                       class="btn btn-primary btn-labeled">
-                                        <i class="btn-label pli-calculator-2"></i>Registrar notas</a>
+                                       class="btn btn-flat-danger btn-hover-danger btn-labeled text-uppercase mar-top">
+                                        <i class="btn-label pli-calendar-4"></i>Registrar indicadores</a><br>
                                 </div>
                             </div>
                         </div>
