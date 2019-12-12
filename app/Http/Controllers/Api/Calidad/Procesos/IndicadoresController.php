@@ -25,7 +25,9 @@ class IndicadoresController extends Controller
             $indicador->denominador = implode(' + ' , $indicador->variables->whereLoose('numerador', false)->pluck('nombre')->toArray());
             return $indicador;
         });
-        $proceso = $this->convierteModeloAObjeto($proceso);
+        $procesos = collect();
+        $procesos->push($proceso);
+        $proceso = $procesos->first();
         return compact('proceso');
     }
 

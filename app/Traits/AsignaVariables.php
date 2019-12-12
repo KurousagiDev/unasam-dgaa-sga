@@ -92,7 +92,11 @@ trait AsignaVariables
             $array = [];
             foreach ($campo as $key => $value) {
                 if (is_array($value)) {
-                    array_set($array, $key, $this->convierteModelosAObjeto(collect($value)));
+                    if(is_array(collect($value)->first())){
+                        array_set($array, $key, $this->convierteModelosAObjeto(collect($value)));
+                        continue;
+                    }
+                    array_set($array, $key, $this->convierteModeloAObjeto(collect($value)));
                     continue;
                 }
                 if ($this->endsWith($key, '_boolean')) {
