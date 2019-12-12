@@ -22,7 +22,7 @@ class IndicadoresController extends Controller
     {
         $carga = CursoProgramado::findOrFail($carga);
         $capacidades = $this->convierteModelosAObjeto($carga->datoscurso->capacidades()->with('indicadores','niveles')->get());
-        return compact('capacidades','carga');
+        return compact('capacidades');
     }
 
     /**
