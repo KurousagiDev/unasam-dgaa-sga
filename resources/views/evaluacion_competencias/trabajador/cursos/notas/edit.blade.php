@@ -1,9 +1,9 @@
-@extends('layouts.evaluacion_competencias.app')
+@extends('layout.principal2')
 @section('pagetitle', $curso->datoscurso->Nombre . ' - Ingreso de notas')
 
 {{--Cabecera--}}
 @section('title')
-    <h1 class="page-header text-overflow">Registro de notas</h1>
+    <h1 class="page-header text-overflow">Registro de notas 2</h1>
 @endsection
 @section('breadcrumb')
     <li>{{$curso->trabajadorteoria->NombreCompleto}}</li>
@@ -101,7 +101,7 @@
                                     <td class="pad-no" v-for="detalle in variable.detalles">
                                         <div class="form-group mar-no pad-no" v-if="detalle.tipo == 1">
                                             <input type="number" class="form-control pad-no" v-model="detalle.valor"
-                                                   @change="revisarValor(detalle)"
+                                                   :value="detalle.valor >= 21?'':detalle.valor"
                                                    :disabled="fechaPasada(detalle)"
                                                    style="text-align: right;" width="45px"
                                                    min="0" step="0.01" max="20"
