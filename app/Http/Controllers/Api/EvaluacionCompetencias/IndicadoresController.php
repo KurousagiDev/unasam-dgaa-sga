@@ -46,7 +46,7 @@ class IndicadoresController extends Controller
         $data = $request->get('indicador');
         $data['nombre'] = utf8_decode($data['nombre']);
         $indicador = $capacidad->indicadores()->create($data);
-
+        $indicador->nombre = utf8_encode($indicador->nombre);
         return $indicador;
     }
 
