@@ -19,9 +19,10 @@
                         <div class="col-md-12">
                             <div class="list-group">
                                 <a href="#" class="list-group-item"
-                                   :class="{'list-group-item-primary' : capacidad.seleccionado}"
-                                   v-for="capacidad in capacidades" @click="seleccionar(capacidad)">
-                                    @{{ capacidad.nombre }}
+                                   :class="{'active' : capacidad.seleccionado}"
+                                   v-for="(capacidad, index) in capacidades" @click="seleccionar(capacidad, index+1)">
+                                    <h5 class="list-group-item-heading">Unidad didáctica @{{ index + 1 }}</h5>
+                                    <p>@{{ capacidad.nombre }}</p>
                                 </a>
                             </div>
                         </div>

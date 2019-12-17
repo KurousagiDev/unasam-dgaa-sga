@@ -43,8 +43,9 @@ class IndicadoresController extends Controller
     {
         $carga = CursoProgramado::findOrFail($request->get('carga_id'));
         $capacidad = $carga->datoscurso->capacidades()->findOrFail($request->get('capacidad_id'));
-
-        $indicador = $capacidad->indicadores()->create($request->get('indicador'));
+        $data = $request->get('indicador');
+        $data['nombre'] = utf8_decode($data['nombre']);
+        $indicador = $capacidad->indicadores()->create($data);
 
         return $indicador;
     }
