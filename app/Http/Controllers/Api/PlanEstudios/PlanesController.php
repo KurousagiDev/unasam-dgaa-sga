@@ -184,6 +184,15 @@ class PlanesController extends Controller
     public function obtenerOrganizacion($plan)
     {
         $plan = PlanEstudio::findOrFail($plan);
+
+        $handle = DB::connection('sqlsrv')->getPdo();
+        $handle->exec('SET QUOTED_IDENTIFIER ON');
+        $handle->exec('SET ANSI_WARNINGS ON');
+        $handle->exec('SET ANSI_PADDING ON');
+        $handle->exec('SET ANSI_NULLS ON');
+        $handle->exec('SET CONCAT_NULL_YIELDS_NULL ON');
+
+
         $this->authorizeForUser(user(), 'edit', $plan);
         $plan->cursos = DB::connection('sqlsrv')->select('EXEC plan_curricular.kw_plan_estudios_escuela_listar_cursos ?', [$plan->id]);
         $plan = [
