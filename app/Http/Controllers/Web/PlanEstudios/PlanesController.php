@@ -15,7 +15,7 @@ class PlanesController extends Controller
 
     public function __construct()
     {
-      //  $this->middleware('can:manage,escuela');
+        //  $this->middleware('can:manage,escuela');
     }
 
     /**
@@ -41,7 +41,7 @@ class PlanesController extends Controller
     /**
      * Store a newly created resource in storage.
      *
-     * @param  \Illuminate\Http\Request $request
+     * @param \Illuminate\Http\Request $request
      * @return \Illuminate\Http\Response
      */
     public function store(Request $request)
@@ -52,40 +52,56 @@ class PlanesController extends Controller
     /**
      * Display the specified resource.
      *
-     * @param  int $id
+     * @param int $id
      * @return \Illuminate\Http\Response
      */
     public function show($plan)
     {
         $plan = PlanEstudio::findOrFail($plan);
-        $this->authorizeForUser(user(),'show', $plan);
+        $this->authorizeForUser(user(), 'show', $plan);
         $datos = DB::connection('sqlsrv')->select('EXEC plan_curricular.kw_plan_estudios_escuela_obtener_estadisticas ?', [$plan->id]);
         $datos = $this->convierteConsultaAObjeto($datos)->first();
-
-        return view('plan_estudios.planes.show', compact('plan', 'datos'));
+        $escuelas = Escuela::where('activo', true)->get();
+        $escuelas->map(function ($escuela) use ($plan) {
+            $escuela->porcentaje = random_int(0, 100);
+            if($escuela->id === $plan->escuela_id){
+                $escuela->porcentaje = 89;
+            }
+            return $escuela;
+        });
+        $escuelas = $escuelas->sortByDesc('porcentaje');
+        return view('plan_estudios.planes.show', compact('plan', 'datos', 'escuelas'));
     }
 
     /**
      * Show the form for editing the specified resource.
      *
-     * @param  int $id
+     * @param int $id
      * @return \Illuminate\Http\Response
      */
     public function edit($plan)
     {
         $plan = PlanEstudio::findOrFail($plan);
-        $this->authorizeForUser(user(),'show', $plan);
+        $this->authorizeForUser(user(), 'show', $plan);
         $datos = DB::connection('sqlsrv')->select('EXEC plan_curricular.kw_plan_estudios_escuela_obtener_estadisticas_edit ?', [$plan->id]);
         $datos = $this->convierteConsultaAObjeto($datos)->first();
-
-        return view('plan_estudios.planes.edit', compact('plan', 'datos'));
+        $escuelas = Escuela::where('activo', true)->get();
+        $escuelas->map(function ($escuela) use ($plan) {
+            $escuela->porcentaje = random_int(0, 100);
+            if($escuela->id === $plan->escuela_id){
+                $escuela->porcentaje = 89;
+            }
+            return $escuela;
+        });
+        $escuelas = $escuelas->sortByDesc('porcentaje');
+        return view('plan_estudios.planes.edit', compact('plan', 'datos', 'escuelas'));
     }
 
     /**
      * Update the specified resource in storage.
      *
-     * @param  \Illuminate\Http\Request $request
-     * @param  int $id
+     * @param \Illuminate\Http\Request $request
+     * @param int $id
      * @return \Illuminate\Http\Response
      */
     public function update(Request $request, $id)
@@ -96,7 +112,7 @@ class PlanesController extends Controller
     /**
      * Remove the specified resource from storage.
      *
-     * @param  int $id
+     * @param int $id
      * @return \Illuminate\Http\Response
      */
     public function destroy($id)
@@ -107,7 +123,7 @@ class PlanesController extends Controller
     public function datosGenerales($plan)
     {
         $plan = PlanEstudio::findOrFail($plan);
-        $this->authorizeForUser(user(),'show', $plan);
+        $this->authorizeForUser(user(), 'show', $plan);
 
         return view('plan_estudios.planes.1_datos_generales', compact('plan'));
     }
@@ -115,7 +131,7 @@ class PlanesController extends Controller
     public function diagnostico($plan)
     {
         $plan = PlanEstudio::findOrFail($plan);
-        $this->authorizeForUser(user(),'show', $plan);
+        $this->authorizeForUser(user(), 'show', $plan);
 
         return view('plan_estudios.planes.2_diagnostico', compact('plan'));
     }
@@ -123,7 +139,7 @@ class PlanesController extends Controller
     public function areasFormacion($plan)
     {
         $plan = PlanEstudio::findOrFail($plan);
-        $this->authorizeForUser(user(),'show', $plan);
+        $this->authorizeForUser(user(), 'show', $plan);
 
         return view('plan_estudios.planes.3_areas_formacion', compact('plan'));
     }
@@ -131,7 +147,7 @@ class PlanesController extends Controller
     public function organizacion($plan)
     {
         $plan = PlanEstudio::findOrFail($plan);
-        $this->authorizeForUser(user(),'show', $plan);
+        $this->authorizeForUser(user(), 'show', $plan);
 
         return view('plan_estudios.planes.4_organizacion', compact('plan'));
     }
@@ -139,7 +155,7 @@ class PlanesController extends Controller
     public function sumillas($plan)
     {
         $plan = PlanEstudio::findOrFail($plan);
-        $this->authorizeForUser(user(),'show', $plan);
+        $this->authorizeForUser(user(), 'show', $plan);
 
         return view('plan_estudios.planes.5_sumillas', compact('plan'));
     }
@@ -147,7 +163,7 @@ class PlanesController extends Controller
     public function perfilDocente($plan)
     {
         $plan = PlanEstudio::findOrFail($plan);
-        $this->authorizeForUser(user(),'show', $plan);
+        $this->authorizeForUser(user(), 'show', $plan);
 
         return view('plan_estudios.planes.6_perfil_docente', compact('plan'));
     }
@@ -155,7 +171,7 @@ class PlanesController extends Controller
     public function graduacion($plan)
     {
         $plan = PlanEstudio::findOrFail($plan);
-        $this->authorizeForUser(user(),'show', $plan);
+        $this->authorizeForUser(user(), 'show', $plan);
 
         return view('plan_estudios.planes.7_graduacion', compact('plan'));
     }
@@ -163,7 +179,7 @@ class PlanesController extends Controller
     public function recursos($plan)
     {
         $plan = PlanEstudio::findOrFail($plan);
-        $this->authorizeForUser(user(),'show', $plan);
+        $this->authorizeForUser(user(), 'show', $plan);
 
         return view('plan_estudios.planes.8_recursos', compact('plan'));
     }
