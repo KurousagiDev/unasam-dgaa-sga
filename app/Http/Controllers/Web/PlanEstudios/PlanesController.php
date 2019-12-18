@@ -120,6 +120,14 @@ class PlanesController extends Controller
         //
     }
 
+    public function reunion ($plan)
+    {
+        $plan = PlanEstudio::findOrFail($plan);
+        $this->authorizeForUser(user(), 'show', $plan);
+
+        return view('plan_estudios.planes.reunion', compact('plan'));
+    }
+
     public function datosGenerales($plan)
     {
         $plan = PlanEstudio::findOrFail($plan);
