@@ -1,0 +1,63 @@
+@extends('layouts.plan_estudios.app')
+@section('title')
+    <div class="row">
+        <div class="col-md-8">
+            <h1 class="page-header text-overflow">Plan de estudios</h1>
+
+        </div>
+        <div class="col-md-4 text-right">
+            <div class="checkbox">
+                <input id="detallado" class="magic-checkbox" type="checkbox" v-model="detallado">
+                <label for="detallado">Detallado</label>
+            </div>
+        </div>
+    </div>
+@endsection
+@section('breadcrumb')
+    <li>{{$plan->escuela->abreviatura}}</li>
+@endsection
+
+@section('containerclass','aside-in aside-bright')
+@section('aside')
+    <p class="pad-hor mar-top text-semibold text-main">
+        <span class="pull-right badge badge-warning">{{$escuelas->count()}}</span>Escuelas
+    </p>
+    <!--Family-->
+    <div class="list-group">
+        @foreach($escuelas as $esc)
+            <a class="list-group-item list-item-sm {{$esc->id === $plan->escuela_id?'active':''}}">
+                <span class="badge {{$esc->id === $plan->escuela_id?'badge-default':'badge-info'}}">{{$esc->porcentaje}}%</span>
+                <p class="list-group-item-text">{{$esc->abreviatura}}</p>
+                <small class="text-muted">{{$esc->facultad->abreviatura}}</small>
+            </a>
+        @endforeach
+    </div>
+@endsection
+@section('content')
+    <div class="row" id="app">
+        <div class="col-md-12">
+            <div class="panel panel-bordered-default">
+                <div class="panel-body" id="panel_carga" data-target="#panel_carga">
+                    @include('plan_estudios.planes.edit.0_datos_generales')
+                    <hr>
+                    @include('plan_estudios.planes.edit.1_descripcion_carrera')
+                    <hr>
+                    @include('plan_estudios.planes.edit.2_estudio_demanda')
+                    <hr>
+                    @include('plan_estudios.planes.edit.3_modelo_educativo')
+
+                </div>
+            </div>
+        </div>
+    </div>
+@endsection
+@section('js')
+    <script>
+        new Vue({
+            el: "#main_app",
+            data: {
+                detallado: true
+            }
+        });
+    </script>
+@endsection
