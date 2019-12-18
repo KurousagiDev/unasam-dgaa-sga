@@ -79,7 +79,7 @@
                         @endif
                         @if (guard()=='admin')
                                 @include('layout.sidebar._sidebar_item', ['id' => 'alumno_index', 'url' => route('plan_estudios.plan.edit', 21), 'icon' => 'pli-book','text' => 'Planes de estudios', 'is_title' => true])
-                                @include('layout.sidebar._sidebar_item', ['id' => 'alumno2_index', 'url' => route('plan_estudios.plan.edit', 21), 'icon' => 'pli-pie-chart-2','text' => 'Porcentaje de avanze', 'is_title' => true])
+                                @include('layout.sidebar._sidebar_item', ['id' => 'alumno2_index', 'url' => route('plan_estudios.plan.show', 21), 'icon' => 'pli-pie-chart-2','text' => 'Porcentaje de avanze', 'is_title' => true])
                             @endif
                     </ul>
                     <!--div class="mainnav-widget">
