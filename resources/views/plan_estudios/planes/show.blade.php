@@ -9,121 +9,37 @@
     <div class="row" id="app">
         <div class="col-md-12">
             <div class="panel panel-bordered-default">
-                <div class="panel-body" id="panel_carga" data-target="#panel_carga">
-                    @include('plan_estudios.planes.show.1_datos_generales')
-                    <hr>
-                    @include('plan_estudios.planes.show.2_diagnostico_competencias')
-                    <hr>
-                    @include('plan_estudios.planes.show.3_areas_formacion')
-                    <hr>
-                    @include('plan_estudios.planes.show.4_organizacion')
-                    <hr>
-                    @include('plan_estudios.planes.show.5_sumillas')
-                    <hr>
-                    @include('plan_estudios.planes.show.6_perfil_docente')
-                    <hr>
-                    @include('plan_estudios.planes.show.7_graduacion')
-                    <hr>
-                    @include('plan_estudios.planes.show.8_recursos')
-                </div>
-            </div>
-        </div>
-        <div class="col-md-12">
-            <div class="panel panel-bordered-default">
-                <div class="panel-heading">
-                    <h3 class="panel-title">Listado de cursos en su departamento académico</h3>
-                </div>
-                <div class="panel-body" id="panel_carga" data-target="#panel_carga">
-                    <div class="row">
-                        <div class="col-md-6">
-                            <div class="list-group">
-                                <div class="list-group-item">
-                                    <div class="row">
-                                        <div class="col-md-2 text-center">
-                                            <div class="icon-wrap icon-circle bg-primary mar-ver">
-                                                <div class="icon-txt text-bold">1</div>
-                                            </div>
-                                        </div>
-                                        <div class="col-md-10">
-                                            <h5>Datos y aspectos generales</h5>
-                                            <ui-progress-linear color="primary" type="determinate"
-                                                                progress="75"></ui-progress-linear>
-                                            <p style="font-size: 10px" class="text-thin">Completado al 75%</p>
-                                            <ul>
-                                                <li>Datos generales <span class="badge badge-success">11</span></li>
-                                                <li>1.2 Bases legales</li>
-                                                <li>1.4 Misión de la facultad</li>
-                                                <li>1.5 Justificación de actualización del plan de estudios</li>
-                                                <li>3.4 Objetivos educacionales de la formación profesional</li>
-                                            </ul>
-                                            <ui-button color="primary" icon="edit">Modificar</ui-button>
-                                        </div>
-                                    </div>
-
-                                </div>
-                                <div class="list-group-item">
-                                    <div class="row">
-                                        <div class="col-md-2 text-center">
-                                            <div class="icon-wrap icon-circle bg-primary mar-ver">
-                                                <div class="icon-txt text-bold">2</div>
-                                            </div>
-                                        </div>
-                                        <div class="col-md-10">
-                                            <h5>Diagnóstico y competencias</h5>
-                                            <ui-progress-linear color="primary" type="determinate"
-                                                                progress="55"></ui-progress-linear>
-                                            <p style="font-size: 10px" class="text-thin">Completado al 55%</p>
-                                            <ui-button color="primary" icon="edit">Modificar</ui-button>
-                                        </div>
-                                    </div>
-
-                                </div>
-                            </div>
-                        </div>
-
-                    </div>
-                    <div class="row">
-                        <div class="col-md-12">
-                            <ui-alert v-show="true">
-                                Hi everybody! This is the default alert.
-                            </ui-alert>
-
-                            <ui-button color="primary">Normal</ui-button>
-                            <ui-button color="primary" raised>Raised</ui-button>
-                            <ui-button color="primary" loading="true">Loading</ui-button>
-                            <ui-button color="primary" disabled>Disabled</ui-button>
-                            <ui-button color="primary" icon="add" :size="'large'">With Icon</ui-button>
-                            <button class="btn btn-primary">Hello</button>
-                        </div>
-                    </div>
-
-
-                </div>
-            </div>
-        </div>
-        <div class="col-md-4">
-            <div class="panel panel-bordered-default">
-                <div class="panel-heading">
-                    <h3 class="panel-title">Datos generales</h3>
-                </div>
-                <div class="panel-body">
-                    <div class="row">
-                        <div class="col-md-12">
-                            <ui-progress-linear color="primary" type="determinate" progress="75"></ui-progress-linear>
-                            <p style="font-size: 10px" class="text-thin">Completado al 75%</p>
-                        </div>
-                        <div class="col-md-12">
-
-                        </div>
-                    </div>
-                </div>
-                <div class="panel-footer">
-                    <div class="row">
-                        <div class="col-md-12 text-right">
-                            <ui-button color="green" icon="edit">Modificar</ui-button>
-                        </div>
-                    </div>
-                </div>
+                <table class="table table-condensed table-bordered-2">
+                    <thead>
+                    <tr>
+                        <th class="text-center" width="30%" rowspan="2">Sección</th>
+                        <th class="text-center" width="10%" rowspan="2">Sistema</th>
+                        <th class="text-center" colspan="2">Tiene</th>
+                        <th class="text-center" rowspan="2">Observaciones</th>
+                    </tr>
+                    <tr>
+                        <th class="text-center">Sí</th>
+                        <th class="text-center">No</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    @include('plan_estudios.planes.show.0_datos_generales')
+                    @include('plan_estudios.planes.show.1_descripcion_carrera')
+                    @include('plan_estudios.planes.show.2_estudio_demanda')
+                    @include('plan_estudios.planes.show.3_modelo_educativo')
+                    @include('plan_estudios.planes.show.4_perfil_egreso')
+                    @include('plan_estudios.planes.show.5_areas_formacion_general')
+                    @include('plan_estudios.planes.show.6_area_formacion_especifica')
+                    @include('plan_estudios.planes.show.7_plan_estudios')
+                    @include('plan_estudios.planes.show.8_perfil_docente')
+                    @include('plan_estudios.planes.show.9_silabo')
+                    @include('plan_estudios.planes.show.10_implementacion_curriculo')
+                    @include('plan_estudios.planes.show.11_graduacion_titulacion')
+                    @include('plan_estudios.planes.show.12_recursos')
+                    @include('plan_estudios.planes.show.13_evaluacion_curriculo')
+                    @include('plan_estudios.planes.show.14_totales')
+                    </tbody>
+                </table>
             </div>
         </div>
     </div>
@@ -134,4 +50,12 @@
             el: "#app"
         });
     </script>
+@endsection
+@section('css')
+    <link rel="stylesheet" href="{{asset('css/plan_estudios/extras.css')}}">
+    <style>
+        td{
+            vertical-align: middle !important;
+        }
+    </style>
 @endsection

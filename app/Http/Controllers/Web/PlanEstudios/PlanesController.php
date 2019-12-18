@@ -71,9 +71,14 @@ class PlanesController extends Controller
      * @param  int $id
      * @return \Illuminate\Http\Response
      */
-    public function edit($id)
+    public function edit($plan)
     {
-        //
+        $plan = PlanEstudio::findOrFail($plan);
+        $this->authorizeForUser(user(),'show', $plan);
+        $datos = DB::connection('sqlsrv')->select('EXEC plan_curricular.kw_plan_estudios_escuela_obtener_estadisticas_edit ?', [$plan->id]);
+        $datos = $this->convierteConsultaAObjeto($datos)->first();
+
+        return view('plan_estudios.planes.edit', compact('plan', 'datos'));
     }
 
     /**
