@@ -19,6 +19,17 @@ class EscuelaPolicy
         //
     }
 
+    public function viewAll($usuario, $model, $guard = null)
+    {
+        if (is_null($guard)) {
+            $guard = guard();
+        }
+        if ($guard === 'admin') {
+            return true;
+        }
+        return false;
+    }
+
     public function manage($usuario, Escuela $escuela, $guard = null)
     {
         $guard = guard();
@@ -31,7 +42,7 @@ class EscuelaPolicy
     public function before($user, $ability)
     {
         if ($user->administrador_general()) {
-            return true;
+           // return true;
         }
     }
 }
