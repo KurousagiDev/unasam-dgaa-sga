@@ -49,8 +49,26 @@ class AlumnosController extends Controller
     {
         $this->authorizeForUser(user(), 'viewAll', Escuela::class);
 
-        $libros = collect(DB::connection('biblioteca')->select('CALL kw_libros'));
-        return view('biblioteca.libros.index', compact('libros'));
+        $escuelas = user()->escuelas()->orderBy('nombre', 'Asc')->get();
+        $escuela = false;
+        $libros = collect([]);
+        $total = 1;
+        if ($request->has('escuela_id')) {
+            $escuela = user()->escuelas()->findOrFail($request->get('escuela_id'));
+            $libros = collect(DB::connection('biblioteca')->select('CALL kw_libros (?)', [$escuela->id]));
+            $total = $escuela->alumnos()->count();
+            $total = $total == 0 ? 1 : $total;
+        }
+
+        return view('biblioteca.libros.index', compact('escuelas', 'escuela', 'libros', 'total'));
+    }
+
+    public function librosAll(Request $request)
+    {
+        $this->authorizeForUser(user(), 'viewAll', Escuela::class);
+
+        $libros = collect(DB::connection('biblioteca')->select('CALL kw_libros_todos'));
+        return view('biblioteca.libros.todos', compact('libros'));
     }
 
     /**
