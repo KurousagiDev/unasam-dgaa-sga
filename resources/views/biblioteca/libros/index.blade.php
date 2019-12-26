@@ -66,7 +66,7 @@
                                  {{sprintf('%0.2f',$libros->count()/$total*100)}}
                                             %
                                             <div class="progress progress-sm">
-                                                <div style="width:{{$alumnos->count()/$total*100}}%"
+                                                <div style="width:{{$libros->count()/$total*100}}%"
                                                      class="progress-bar {{$libros->count()/$total*100<=25?'progress-bar-danger':
                                                 ($libros->count()/$total*100<=50?'progress-bar-warning':'progress-bar-success') }}">
                                                     {{sprintf('%0.2f',$libros->count()/$total*100)}}%
