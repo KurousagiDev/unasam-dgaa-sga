@@ -137,6 +137,23 @@
         'text' => 'Programación de carga', 'is_title' => true])
     </ul>
 </li>
+<li>
+    <a href="#">
+        <i class="fa fa-building-o"></i>
+        <span class="menu-title">Biblioteca</span>
+        <i class="arrow"></i>
+    </a>
+    <ul class="collapse">
+        {{--Encuesta Académica--}}
+
+        @include('layout.sidebar._sidebar_item', ['id' => 'biblioteca_alumnos_todos', 'url' => route('biblioteca.escuela.todos'),
+         'text' => 'Alumnos', 'icon' => 'fa fa-user', 'is_title' => false])
+        @include('layout.sidebar._sidebar_item', ['id' => 'biblioteca_alumnos', 'url' => route('biblioteca.escuela'),
+        'icon' => 'ti-calendar', 'text' => 'Por escuela', 'is_title' => false])
+        @include('layout.sidebar._sidebar_item', ['id' => 'biblioteca_libros', 'url' => route('biblioteca.libros'),
+        'icon' => 'ti-book', 'text' => 'Materiales', 'is_title' => false])
+    </ul>
+</li>
 
 <li class="list-divider"></li>
 <li class="list-header">Administración</li>

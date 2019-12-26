@@ -65,6 +65,19 @@ return [
             'strict' => false,
             'engine' => null,
         ],
+        'biblioteca' => [
+            'driver' => 'mysql',
+            'host' => env('DB_HOST_BIBLIOTECA', 'localhost'),
+            'database' => env('DB_DATABASE_BIBLIOTECA', 'forge'),
+            'port' => env('DB_PORT_BIBLIOTECA', '3306'),
+            'username' => env('DB_USERNAME_BIBLIOTECA', 'forge'),
+            'password' => env('DB_PASSWORD_BIBLIOTECA', ''),
+            'charset' => 'utf8',
+            'collation' => 'utf8_unicode_ci',
+            'prefix' => '',
+            'strict' => false,
+            'engine' => null,
+        ],
 
         'pgsql' => [
             'driver' => 'pgsql',
