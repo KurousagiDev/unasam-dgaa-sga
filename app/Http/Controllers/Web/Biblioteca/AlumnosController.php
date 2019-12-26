@@ -56,7 +56,7 @@ class AlumnosController extends Controller
         if ($request->has('escuela_id')) {
             $escuela = user()->escuelas()->findOrFail($request->get('escuela_id'));
             $libros = collect(DB::connection('biblioteca')->select('CALL kw_libros (?)', [$escuela->id]));
-            $total = $escuela->alumnos()->count();
+            $total = $libros->count();
             $total = $total == 0 ? 1 : $total;
         }
 

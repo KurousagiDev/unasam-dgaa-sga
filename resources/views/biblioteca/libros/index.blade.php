@@ -52,7 +52,7 @@
                                 <div class="list-group bg-trans pad-btm">
                                     <a class="list-group-item">
                                         <i class="pli-students icon-lg icon-fw"></i>
-                                        <span class="pull-right text-bold">{{$alumnos->count()}}</span>
+                                        <span class="pull-right text-bold">{{$libros->count()}}</span>
                                         Total de alumnos usuarios
                                     </a>
                                     <a class="list-group-item">
@@ -63,13 +63,13 @@
                                     <a class="list-group-item">
                                         <i class="ti-stats-up icon-lg icon-fw"></i>
                                         <span class="pull-right text-bold">
-                                 {{sprintf('%0.2f',$alumnos->count()/$total*100)}}
+                                 {{sprintf('%0.2f',$libros->count()/$total*100)}}
                                             %
                                             <div class="progress progress-sm">
                                                 <div style="width:{{$alumnos->count()/$total*100}}%"
-                                                     class="progress-bar {{$alumnos->count()/$total*100<=25?'progress-bar-danger':
-                                                ($alumnos->count()/$total*100<=50?'progress-bar-warning':'progress-bar-success') }}">
-                                                    {{sprintf('%0.2f',$alumnos->count()/$total*100)}}%
+                                                     class="progress-bar {{$libros->count()/$total*100<=25?'progress-bar-danger':
+                                                ($libros->count()/$total*100<=50?'progress-bar-warning':'progress-bar-success') }}">
+                                                    {{sprintf('%0.2f',$libros->count()/$total*100)}}%
                                                 </div>
                                             </div>
                                 </span>
@@ -86,7 +86,7 @@
             <div class="col-md-9">
                 <div class="panel panel-bordered-default">
                     <div class="panel-heading">
-                        <h3 class="panel-title">Alumnos</h3>
+                        <h3 class="panel-title">Materiales bibliográficos</h3>
                     </div>
                     <div class="panel-body">
                         <div class="row">
@@ -94,25 +94,17 @@
                                 <table class="table table-condensed" id="tabla" style="font-size: 11px">
                                     <thead>
                                     <tr>
-                                        <th>Código</th>
-                                        <th>Apellidos y nombres</th>
-                                        <!--th>DNI</th-->
                                         <th>Libro</th>
                                         <th>Autor</th>
-                                        <th>Fecha préstamo</th>
-                                        <th>Fecha devolución</th>
+                                        <th>Préstamos</th>
                                     </tr>
                                     </thead>
                                     <tbody>
-                                    @foreach($alumnos as $alumno)
+                                    @foreach($libros as $libro)
                                         <tr>
-                                            <td>{{$alumno->codigo}}</td>
-                                            <td>{{$alumno->apellidos}} {{$alumno->nombres}}</td>
-                                        <!--td>{{$alumno->dni}}</td-->
-                                            <td>{{$alumno->titulo}}</td>
-                                            <td>{{$alumno->autor}}</td>
-                                            <td>{{$alumno->fecha_prestamo}}</td>
-                                            <td>{{$alumno->fecha_devolucion}}</td>
+                                            <td>{{$libro->titulo}}</td>
+                                            <td>{{$libro->autor}}</td>
+                                            <td>{{$libro->veces}}</td>
                                         </tr>
                                     @endforeach
                                     </tbody>
