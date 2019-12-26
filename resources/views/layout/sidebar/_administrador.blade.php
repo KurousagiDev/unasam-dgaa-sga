@@ -149,9 +149,11 @@
         @include('layout.sidebar._sidebar_item', ['id' => 'biblioteca_alumnos_todos', 'url' => route('biblioteca.escuela.todos'),
          'text' => 'Alumnos', 'icon' => 'fa fa-user', 'is_title' => false])
         @include('layout.sidebar._sidebar_item', ['id' => 'biblioteca_alumnos', 'url' => route('biblioteca.escuela'),
-        'icon' => 'ti-calendar', 'text' => 'Por escuela', 'is_title' => false])
+        'icon' => 'ti-calendar', 'text' => 'Alumnos por escuela', 'is_title' => false])
         @include('layout.sidebar._sidebar_item', ['id' => 'biblioteca_libros', 'url' => route('biblioteca.libros'),
         'icon' => 'ti-book', 'text' => 'Materiales', 'is_title' => false])
+        @include('layout.sidebar._sidebar_item', ['id' => 'biblioteca_libros_todos', 'url' => route('biblioteca.libros.todos'),
+        'icon' => 'ti-book', 'text' => 'Materiales por escuela', 'is_title' => false])
     </ul>
 </li>
 

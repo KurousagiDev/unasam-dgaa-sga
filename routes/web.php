@@ -208,4 +208,5 @@ Route::group(['prefix' => 'biblioteca', 'middleware' => ['web', 'director_escuel
     Route::get('escuela', 'Web\Biblioteca\AlumnosController@escuela')->name('biblioteca.escuela');
     Route::get('escuela/todas', 'Web\Biblioteca\AlumnosController@escuelaAll')->name('biblioteca.escuela.todos');
     Route::get('libros', 'Web\Biblioteca\AlumnosController@libros')->name('biblioteca.libros');
+    Route::get('libros/todos', 'Web\Biblioteca\AlumnosController@librosAll')->name('biblioteca.libros.todos');
 });
