@@ -54,6 +54,7 @@
         </div>
 @endsection
 @section('js')
+    <script src="{{asset('js/plugins/match-height.js')}}"></script>
     <script>
         new Vue({
             el: "#main_app",
@@ -98,5 +99,4 @@
             }
         });
     </script>
-    <script src="{{asset('js/plugins/match-height.js')}}"></script>
 @endsection

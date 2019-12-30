@@ -1,0 +1,96 @@
+.table-control {
+    border-radius: 0;
+    border-color: rgba(0, 0, 0, 0);
+    resize: vertical;
+}
+
+.mar-btm-xs {
+    margin-bottom: 3px;
+}
+
+.text-middle {
+    vertical-align: middle !important;
+}
+
+.panel-title {
+    font-weight: 500;
+}
+
+.anchor {
+    display: block;
+    height: 92px;
+    margin-top: -92px;
+    visibility: hidden;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+#aside-container, #navbar, #mainnav-container {
+    position: fixed !important;
+}
+
+textarea {
+    overflow: auto !important;
+
+}
+
+.square {
+    border-radius: 0;
+}
+
+.p-y-5 {
+    padding: 5px 0 !important;
+}
+
+.text-deleted {
+    text-decoration: line-through;
+}
+
+.table-small {
+    font-size: 11px;
+}
+
+.nowrap {
+    white-space: nowrap;
+}
+
+/**Bordes**/
+.border-first {
+    border-top: 2px solid !important;
+    border-right: 2px solid !important;
+    border-left: 2px solid !important;
+}
+
+.border-middle {
+    border-right: 2px solid !important;
+    border-left: 2px solid !important;
+}
+
+.border-last {
+    border-bottom: 2px solid !important;
+    border-right: 2px solid !important;
+    border-left: 2px solid !important;
+}
+
+.border-all {
+    border: 2px solid !important;
+}
+
+.border-start {
+    border-top: 2px solid !important;
+    border-left: 2px solid !important;
+    border-bottom: 2px solid !important;
+}
+
+.border-center {
+    border-top: 2px solid !important;
+    border-bottom: 2px solid !important;
+}
+
+.border-end {
+    border-bottom: 2px solid !important;
+    border-top: 2px solid !important;
+    border-right: 2px solid !important;
+}

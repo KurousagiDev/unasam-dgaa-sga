@@ -21,7 +21,9 @@ Route::group(['middleware' => ['administrador'], 'prefix' => 'indicadores'], fun
     Route::resource('cumplimiento_sga', 'Web\Indicadores\CumplimientoSGAController');
     Route::get('docentes', 'Web\Indicadores\DocenteController@index')->name('indicadores.docentes.index');
     Route::get('docentes/{semestre_inicio}/{semestre_fin}', 'Web\Indicadores\DocenteController@show')->name('indicadores.docentes.show');
-
+});
+Route::group(['middleware' => ['web'], 'prefix' => 'indicadores'], function () {
+    Route::resource('encuestas_academicas', 'Web\Indicadores\EncuestasAcademicasController');
 
 });
 

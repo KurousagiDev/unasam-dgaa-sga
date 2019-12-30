@@ -69,4 +69,6 @@ class IndicadorController extends Controller
         return view('report.indicadores.silabos.ingresados_por_fecha', compact('escuelas', 'data_escuelas', 'data_fechas', 'data_silabos'));
         return PDF::loadView('report.indicadores.silabos.ingresados_por_fecha')->stream('Silabos ingresados por fecha - ' . $semestre->Semestre . '.pdf');
     }
+
+
 }
