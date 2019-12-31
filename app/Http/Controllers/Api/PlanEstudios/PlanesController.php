@@ -3,7 +3,9 @@
 namespace App\Http\Controllers\Api\PlanEstudios;
 
 use App\Models\Sga\CursoAreaFormativa;
+use App\Models\Sga\Mision;
 use App\Models\Sga\PlanEstudio;
+use App\Models\Sga\Vision;
 use App\Traits\AsignaVariables;
 use Illuminate\Http\Request;
 use DB;
@@ -38,12 +40,14 @@ class PlanesController extends Controller
             'control_documentos' => $this->convierteModelosAObjeto($plan->controldocumentos),
             'control_cambios' => $this->convierteModelosAObjeto($plan->controlcambios),
             'comision_actualizacion' => $this->convierteModelosAObjeto($plan->comisionactualizacion),
-            'bases_legales' => $this->convierteModelosAObjeto($plan->baseslegales),
-            'mision' => $this->convierteModeloAObjeto(collect($plan->mision)),
-            'vision' => $this->convierteModeloAObjeto(collect($plan->vision)),
-            'justificacion' => $plan->justificacion,
-            'fundamentacion_carrera' => $plan->fundamentacion_carrera,
-            'objetivos_educacionales' => $this->convierteModelosAObjeto($plan->objetivos)
+            /**
+             * 'bases_legales' => $this->convierteModelosAObjeto($plan->baseslegales),
+             * 'mision' => $this->convierteModeloAObjeto(collect($plan->mision)),
+             * 'vision' => $this->convierteModeloAObjeto(collect($plan->vision)),
+             * 'justificacion' => $plan->justificacion,
+             * 'fundamentacion_carrera' => $plan->fundamentacion_carrera,
+             * 'objetivos_educacionales' => $this->convierteModelosAObjeto($plan->objetivos)
+             * **/
         ];
         return compact('plan');
     }
@@ -60,52 +64,99 @@ class PlanesController extends Controller
         $plan = PlanEstudio::findOrFail($plan);
         $this->authorizeForUser(user(), 'update', $plan);
         $data = $request->all();
-        $plan->update($request->only(['denominacion', 'resolucion_aprobacion', 'creacion', 'justificacion', 'fundamentacion_carrera']));
+        $plan->update($request->only(['denominacion', 'resolucion_aprobacion', 'creacion']));
         $this->guardarDetallesRelacionados($plan, $data, 'resoluciones', 'resoluciones_aprobacion', ['descripcion']);
         $this->guardarDetallesRelacionados($plan, $data, 'controldocumentos', 'control_documentos', ['accion', 'cargo', 'nombre', 'fecha']);
         $this->guardarDetallesRelacionados($plan, $data, 'controlcambios', 'control_cambios', ['version', 'aprobo', 'fecha_aprobacion', 'descripcion', 'instrumento']);
         $this->guardarDetallesRelacionados($plan, $data, 'comisionactualizacion', 'comision_actualizacion', ['cargo', 'nombre', 'vinculacion']);
-        $this->guardarDetallesRelacionados($plan, $data, 'baseslegales', 'bases_legales', ['nombre']);
-        $this->guardarDetallesRelacionados($plan, $data, 'objetivos', 'objetivos_educacionales', ['descripcion']);
+    }
 
-        dd($data['resoluciones_aprobacion']);
+    /**
+     * DESCRIPCION DE LA CARRERA
+     */
 
-        $plan->resoluciones()->delete();
-        foreach ($data['resoluciones_aprobacion'] as $resolucion) {
-            $plan->resoluciones()->create([
-                'descripcion' => utf8_decode($resolucion['descripcion'])
-            ]);
-        }
-
-        $plan->controlcambios()->delete();
-        foreach ($data['control_cambios'] as $controlcambio) {
-            $plan->controlcambios()->create([
-                'version' => utf8_decode($controlcambio['version']),
-                'aprobo' => utf8_decode($controlcambio['aprobo']),
-                'fecha_aprobacion' => $controlcambio['fecha_aprobacion'],
-                'descripcion' => utf8_decode($controlcambio['descripcion']),
-                'instrumento' => utf8_decode($controlcambio['instrumento'])
-            ]);
-        }
-
-        $plan->denominacion = $data['denominacion'];
+    /**
+     * Obtiene descripcion de la carrera
+     *
+     * @param $plan
+     * @return array
+     * @throws \Illuminate\Auth\Access\AuthorizationException
+     */
+    public function obtenerDescripcionCarrera($plan)
+    {
+        $plan = PlanEstudio::with('baseslegales', 'mision', 'vision')->findOrFail($plan);
+        $this->authorizeForUser(user(), 'edit', $plan);
         $plan = [
-            'denominacion' => $plan->denominacion,
-            'codigo' => $plan->codigo,
-            'resolucion_aprobacion' => $plan->resolucion_aprobacion,
-            'creacion' => $plan->creacion,
-            'resoluciones_aprobacion' => $this->convierteModelosAObjeto($plan->resoluciones),
-            'control_documentos' => $this->convierteModelosAObjeto($plan->controldocumentos),
-            'control_cambios' => $this->convierteModelosAObjeto($plan->controlcambios),
-            'comision_actualizacion' => $this->convierteModelosAObjeto($plan->comisionactualizacion),
             'bases_legales' => $this->convierteModelosAObjeto($plan->baseslegales),
             'mision' => $this->convierteModeloAObjeto(collect($plan->mision)),
             'vision' => $this->convierteModeloAObjeto(collect($plan->vision)),
-            'justificacion' => $plan->justificacion,
-            'fundamentacion_carrera' => $plan->fundamentacion_carrera,
-            'objetivos_educacionales' => $this->convierteModelosAObjeto($plan->objetivos)
+            'justificacion' => $plan->justificacion
         ];
-        return;
+        return compact('plan');
+    }
+
+    /**
+     * Guarda descripcion de la carrera
+     *
+     * @param $plan
+     * @return array
+     * @throws \Illuminate\Auth\Access\AuthorizationException
+     */
+    public function guardarDescripcionCarrera($plan, Request $request)
+    {
+        $plan = PlanEstudio::findOrFail($plan);
+        $this->authorizeForUser(user(), 'update', $plan);
+
+        $this->guardarDetallesRelacionados($plan, $request->all(), 'baseslegales', 'bases_legales', ['nombre']);
+        $mision_original = $plan->mision;
+        $vision_original = $plan->vision;
+
+        $mision = Mision::create($request->get('mision'));
+        $vision = Vision::create($request->get('vision'));
+
+        $data = $request->only(['justificacion']);
+        $data['misionf_id'] = $mision->id;
+        $data['visionf_id'] = $vision->id;
+        $plan->update($data);
+
+        $mision_original->delete();
+        $vision_original->delete();
+    }
+
+    /**
+     * ESTUDIO DE LA DEMANDA SOCIAL
+     */
+
+    /**
+     * Obtiene demanda social
+     *
+     * @param $plan
+     * @return array
+     * @throws \Illuminate\Auth\Access\AuthorizationException
+     */
+    public function obtenerEstudioDemanda($plan)
+    {
+        $plan = PlanEstudio::with('estudio_demanda')->findOrFail($plan);
+        $this->authorizeForUser(user(), 'edit', $plan);
+        $plan = [
+            'estudio_demanda' => $this->convierteModeloAObjeto(collect($plan->estudio_demanda)),
+        ];
+        return compact('plan');
+    }
+
+    /**
+     * Guarda datos generales
+     *
+     * @param $plan
+     * @return array
+     * @throws \Illuminate\Auth\Access\AuthorizationException
+     */
+    public function guardarEstudioDemanda($plan, Request $request)
+    {
+        $plan = PlanEstudio::findOrFail($plan);
+        $this->authorizeForUser(user(), 'update', $plan);
+        $plan->estudio_demanda()->delete();
+        $plan->estudio_demanda()->create($request->get('estudio_demanda'));
     }
 
     /**
@@ -309,7 +360,7 @@ class PlanesController extends Controller
         $grados = collect(['BACHILLER', 'MAGISTER', 'DOCTOR']);
         $grados = $this->convierteModeloAObjeto($grados);
 
-        $condiciones = collect(['TITULAR','ENCARGADO']);
+        $condiciones = collect(['TITULAR', 'ENCARGADO']);
         $condiciones = $this->convierteModeloAObjeto($condiciones);
 
         $docentes = DB::connection('sqlsrv')->select('EXEC plan_curricular.kw_escuela_listar_docentes ?', [$plan->escuela_id]);

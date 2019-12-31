@@ -149,9 +149,17 @@ Route::group(['prefix' => 'tutoria', 'middleware' => ['web', 'auth:admin,docente
 });
 
 Route::group(['prefix' => 'plan_estudios', 'middleware' => ['web', 'auth:admin,docente,alumno']], function () {
+    /**Finales*/
     Route::get('plan/{plan}/datos_generales', 'Api\PlanEstudios\PlanesController@obtenerDatosGenerales')->name('plan_estudios.plan.datos_generales');
     Route::post('plan/{plan}/datos_generales', 'Api\PlanEstudios\PlanesController@guardarDatosGenerales')->name('plan_estudios.plan.datos_generales.store');
 
+    Route::get('plan/{plan}/descripcion_carrera', 'Api\PlanEstudios\PlanesController@obtenerDescripcionCarrera')->name('plan_estudios.plan.descripcion_carrera');
+    Route::post('plan/{plan}/descripcion_carrera', 'Api\PlanEstudios\PlanesController@guardarDescripcionCarrera')->name('plan_estudios.plan.descripcion_carrera.store');
+
+    Route::get('plan/{plan}/estudio_demanda', 'Api\PlanEstudios\PlanesController@obtenerEstudioDemanda')->name('plan_estudios.plan.estudio_demanda');
+    Route::post('plan/{plan}/estudio_demanda', 'Api\PlanEstudios\PlanesController@guardarEstudioDemanda')->name('plan_estudios.plan.estudio_demanda.store');
+
+    /**Temporales*/
     Route::get('plan/{plan}/diagnostico', 'Api\PlanEstudios\PlanesController@obtenerDiagnostico')->name('plan_estudios.plan.diagnostico');
     Route::post('plan/{plan}/diagnostico', 'Api\PlanEstudios\PlanesController@guardarDatosGenerales')->name('plan_estudios.plan.datos_generales.store');
 

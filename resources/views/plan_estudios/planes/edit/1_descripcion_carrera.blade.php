@@ -1,64 +1,189 @@
-<div class="row">
-    <div class="col-md-1 text-center">
-        @include('plan_estudios.planes.edit._numero_modulo', ['numero' => 1, 'porcentaje' => round($datos->dg1*100/4)])
-    </div>
-    <div class="col-md-5">
-        <div class="row">
-            <div class="col-md-12">
-                <h5>Descripción de la carrera</h5>
-                @include('plan_estudios.planes.edit._porcentaje_complimiento', ['porcentaje' => round($datos->dg1*100/4)])
-                <!--p>Datos y conceptos generales del plan de estudios</p-->
+@extends('layouts.plan_estudios.app')
+@section('title')
+    <h1 class="page-header text-overflow">Plan de estudios</h1>
+@endsection
+@section('breadcrumb')
+    <li>
+        <a href="{{route('plan_estudios.plan.edit', ['plan'=>$plan->id])}}">{{$plan->escuela->abreviatura}}</a>
+    </li>
+    <li class="active">Descripción de la carrera</li>
+@endsection
+
+@section('content')
+    <div class="row" id="app">
+        <div class="col-md-12">
+            <div class="panel panel-bordered-default">
+                <div class="anchor" id="bases_legales"></div>
+                <div class="panel-heading">
+                    <h3 class="panel-title">1.2 Bases legales
+                        <ui-button color="primary" type="secondary" icon="add"
+                                   @click="agregar('bases_legales')">
+                            Agregar
+                        </ui-button>
+                    </h3>
+                </div>
+                <div class="panel-body">
+                    <div class="row" v-for="(base, index) in plan.bases_legales">
+                        <div class="col-md-12">
+                            <div class="input-group mar-btm-xs">
+                                <input type="text" class="form-control" required
+                                       v-model="base.nombre" placeholder="Base legal">
+                                <div class="input-group-btn">
+                                    <ui-button color="red" type="secondary" icon="remove"
+                                               @click="quitar('bases_legales', index)">
+                                        Eliminar
+                                    </ui-button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="anchor" id="mision_vision"></div>
+                <div class="panel-heading">
+                    <h3 class="panel-title">1.4 Misión y visión de la facultad
+                    </h3>
+                </div>
+                <div class="panel-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <ui-textbox floating-label label="Misión de la facultad" multi-line :rows="5" required
+                                        v-model="plan.mision.descripcion_mision"></ui-textbox>
+                        </div>
+                        <div class="col-md-6">
+                            <ui-textbox floating-label label="Visión de la facultad" multi-line :rows="5" required
+                                        v-model="plan.vision.descripcion_vision"></ui-textbox>
+                        </div>
+                    </div>
+                </div>
+                <div class="anchor" id="justificacion"></div>
+                <div class="panel-heading">
+                    <h3 class="panel-title">1.5 Justificación de actualización del plan de estudios
+                    </h3>
+                </div>
+                <div class="panel-body">
+                    <div class="row">
+                        <div class="col-md-12">
+                            <ui-textbox floating-label label="Justificación" multi-line :rows="10" required
+                                        v-model="plan.justificacion"></ui-textbox>
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
-       <div class="row">
-           <div class="col-md-8">
-               <h6 style="margin-bottom: 0">{{$datos->dg1}}/4 item(s) completado(s) </h6>
-           </div>
-           <div class="col-md-4">
-               <ui-button color="green" v-if="detallado" type="primary" icon="edit" href="{{route('plan_estudios.plan.datos_generales', [$plan])}}">Modificar</ui-button>
-               <ui-button color="green" v-else type="primary" icon="edit" href="{{route('plan_estudios.plan.datos_generales', [$plan])}}">Modificar</ui-button>
-           </div>
-       </div>
     </div>
-    <div class="col-md-5" v-if="detallado">
-        <ul class="list-group">
-            <li class="list-group-item list-item-sm text-muted">
-                1.1 Datos generales de la carrera
-                <div class="badge badge-default">Sí</div>
-            </li>
-            <li class="list-group-item list-item-sm">
-                1.2 Bases legales
-                @if($datos->bases_legales === 0)
-                    <div class="badge badge-danger"><i class="fa fa-close"></i></div>
-                @else
-                    <div class="badge badge-success"><i class="fa fa-check"></i></div>
-                @endif
-                <ui-tooltip position="top-end" animation="shift-away">
-                    {{$datos->bases_legales}} registradas
-                </ui-tooltip>
-            </li>
-            <li class="list-group-item list-item-sm text-muted">
-                1.3 Misión y visión de la universidad
-                <div class="badge badge-default">Sí</div>
-            </li>
-            <li class="list-group-item list-item-sm">
-                1.4 Misión y visión de la facultad
-                <div class="badge badge-{{$datos->dg1_3<1?'danger':($datos->dg1_3<2?'warning':'success')}}">
-                    {{$datos->dg1_3}}/2
-                </div>
-                <ui-tooltip position="top-end" animation="shift-away">
-                    Misión: {{$datos->mision?'Sí':'No'}} <br>
-                    Visión: {{$datos->vision?'Sí':'No'}}
-                </ui-tooltip>
-            </li>
-            <li class="list-group-item list-item-sm">
-                1.5 Justificación
-                @if(!$datos->justificacion)
-                    <div class="badge badge-danger"><i class="fa fa-close"></i></div>
-                @else
-                    <div class="badge badge-success"><i class="fa fa-check"></i></div>
-                @endif
-            </li>
-        </ul>
+@endsection
+@section('containerclass','aside-in aside-bright')
+@section('aside')
+    <div class="pad-all text-center">
+        <ui-button style="width: 100%; height: 4rem; font-size: 1.2rem;" size="large" :loading="loading" color="primary"
+                   @click="guardar">Guardar
+        </ui-button>
     </div>
-</div>
+    <hr>
+    <h5 class="pad-all text-main text-uppercase text-bold">Navegación</h5>
+    <div class="list-group bg-trans">
+        <div class="list-group-item list-item-sm">
+            <h6 class="text-uppercase">
+                <div class="badge badge-success badge-icon badge-fw pull-left">1</div>
+                Datos y aspectos generales
+            </h6>
+        </div>
+        <div class="list-group bg-trans">
+            <a href="#bases_legales" class="list-group-item list-item-sm">
+                <div class="badge badge-primary badge-icon badge-fw pull-left"></div>
+                Bases legales
+            </a>
+            <a href="#mision_vision" class="list-group-item list-item-sm">
+                <div class="badge badge-primary badge-icon badge-fw pull-left"></div>
+                Misión y visión
+            </a>
+            <a href="#justificacion" class="list-group-item list-item-sm">
+                <div class="badge badge-primary badge-icon badge-fw pull-left"></div>
+                Justificación
+            </a>
+        </div>
+    </div>
+@endsection
+@section('js')
+    <script>
+        new Vue({
+            el: "#main_app",
+            data: {
+                plan: {
+                    bases_legales: [],
+                    mision: {},
+                    vision: {},
+                    justificacion: ''
+                },
+                loading: false,
+                filtro: ''
+            },
+            created: function () {
+                this.obtenerDatos();
+            },
+            methods: {
+                obtenerDatos: function () {
+                    this.$http.get('/api/plan_estudios/plan/' + '{{$plan->id}}' + '/descripcion_carrera').then(function (response) {
+                        this.plan = response.data.plan;
+                    });
+                },
+                agregar: function (arreglo) {
+                    this.plan[arreglo].push({});
+                },
+                quitar: function (arreglo, index) {
+                    this.plan[arreglo].splice(index, 1);
+                },
+                guardar: function () {
+                    this.loading = true;
+                    this.$http.post('/api/plan_estudios/plan/' + '{{$plan->id}}' + '/descripcion_carrera', this.plan)
+                        .then(function (response) {
+                            this.loading = false;
+                            $.niftyNoty({type: 'success', container: "floating", title: 'Completado', message: 'Datos guardados', closeBtn: true, timer: 500});
+                        }).catch(function (response) {
+                            this.loading = false;
+                            $.niftyNoty({type: 'danger', container: "floating", title: 'Error', message: 'No guardado', closeBtn: true, timer: 500});
+                        });
+                }
+            }
+        });
+    </script>
+@endsection
+@section('css')
+    <style>
+        .table-control {
+            border-radius: 0;
+            border-color: rgba(0, 0, 0, 0);
+        }
+
+        .mar-btm-xs {
+            margin-bottom: 3px;
+        }
+
+        .text-middle {
+            vertical-align: middle !important;
+        }
+
+        .panel-title {
+            font-weight: 500;
+        }
+
+        .anchor {
+            display: block;
+            height: 92px;
+            margin-top: -92px;
+            visibility: hidden;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        #aside-container, #navbar, #mainnav-container {
+            position: fixed !important;
+        }
+
+        textarea {
+            overflow: auto !important;
+        }
+    </style>
+@endsection

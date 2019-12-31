@@ -1,47 +1,222 @@
-<div class="row">
-    <div class="col-md-1 text-center">
-        @include('plan_estudios.planes.edit._numero_modulo', ['numero' => 2, 'porcentaje' => round($datos->dg2*100/5)])
-    </div>
-    <div class="col-md-5">
-        <div class="row">
-            <div class="col-md-12">
-                <h5>Estudio de la demanda social</h5>
-                @include('plan_estudios.planes.edit._porcentaje_complimiento', ['porcentaje' => round($datos->dg2*100/5)])
-                <!--p>Datos y conceptos generales del plan de estudios</p-->
+@extends('layouts.plan_estudios.app')
+@section('title')
+    <h1 class="page-header text-overflow">Plan de estudios</h1>
+@endsection
+@section('breadcrumb')
+    <li>
+        <a href="{{route('plan_estudios.plan.edit', ['plan'=>$plan->id])}}">{{$plan->escuela->abreviatura}}</a>
+    </li>
+    <li class="active">Estudio de la demanda social</li>
+@endsection
+
+@section('content')
+    <div class="row" id="app">
+        <div class="col-md-12">
+            <div class="panel panel-bordered-default" id="panel" data-target="#panel">
+                <div class="anchor" id="demanda_ocupacional"></div>
+                <div class="panel-heading">
+                    <h3 class="panel-title">2.1 Estudio de la demanda ocupacional
+                    </h3>
+                </div>
+                <div class="panel-body">
+                    <div class="row">
+                        <div class="col-md-12">
+                            <ui-textbox floating-label label="Demanda ocupacional" multi-line :rows="5" required
+                                        v-model="plan.estudio_demanda.demanda_ocupacional"></ui-textbox>
+                        </div>
+                    </div>
+                </div>
+                <div class="anchor" id="oferta_formativa"></div>
+                <div class="panel-heading">
+                    <h3 class="panel-title">2.2 Estudio de la oferta formativa
+                    </h3>
+                </div>
+                <div class="panel-body">
+                    <div class="row">
+                        <div class="col-md-12">
+                            <ui-textbox floating-label label="Oferta formativa" multi-line :rows="5" required
+                                        v-model="plan.estudio_demanda.oferta_formativa"></ui-textbox>
+                        </div>
+                    </div>
+                </div>
+                <div class="anchor" id="balance"></div>
+                <div class="panel-heading">
+                    <h3 class="panel-title">2.3 Balance oferta y demanda
+                    </h3>
+                </div>
+                <div class="panel-body">
+                    <div class="row">
+                        <div class="col-md-12">
+                            <ui-textbox floating-label label="Balance" multi-line :rows="5" required
+                                        v-model="plan.estudio_demanda.balance"></ui-textbox>
+                        </div>
+                    </div>
+                </div>
+                <div class="anchor" id="demanda_social"></div>
+                <div class="panel-heading">
+                    <h3 class="panel-title">2.4 Demanda social de la carrera en la UNASAM
+                    </h3>
+                </div>
+                <div class="panel-body">
+                    <div class="row">
+                        <div class="col-md-12">
+                            <ui-textbox floating-label label="Demanda social" multi-line :rows="5" required
+                                        v-model="plan.estudio_demanda.demanda_social"></ui-textbox>
+                        </div>
+                    </div>
+                </div>
+                <div class="anchor" id="evaluacion_objetivos"></div>
+                <div class="panel-heading">
+                    <h3 class="panel-title">2.5 Evaluación de los objetivos educacionales
+                    </h3>
+                </div>
+                <div class="panel-body">
+                    <div class="row">
+                        <div class="col-md-12">
+                            <ui-textbox floating-label label="Evaluación de los objetivos" multi-line :rows="5" required
+                                        v-model="plan.estudio_demanda.evaluacion_objetivos"></ui-textbox>
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
-       <div class="row">
-           <div class="col-md-8">
-               <h6 style="margin-bottom: 0">{{$datos->dg2}}/5 item(s) completado(s) </h6>
-           </div>
-           <div class="col-md-4">
-               <ui-button color="green" v-if="detallado" type="primary" icon="edit" href="{{route('plan_estudios.plan.datos_generales', [$plan])}}">Modificar</ui-button>
-               <ui-button color="green" v-else type="primary" icon="edit" href="{{route('plan_estudios.plan.datos_generales', [$plan])}}">Modificar</ui-button>
-           </div>
-       </div>
     </div>
-    <div class="col-md-5" v-if="detallado">
-        <ul class="list-group">
-            <li class="list-group-item list-item-sm">
-                2.1 Estudio de la demanda ocupacional
-                <div class="badge badge-danger">No</div>
-            </li>
-            <li class="list-group-item list-item-sm">
-                2.2 Estudio de la oferta formativa
-                <div class="badge badge-danger">No</div>
-            </li>
-            <li class="list-group-item list-item-sm">
-                2.3 Balances oferta y demanda
-                <div class="badge badge-danger">No</div>
-            </li>
-            <li class="list-group-item list-item-sm">
-                2.4 Demanda social
-                <div class="badge badge-danger">No</div>
-            </li>
-            <li class="list-group-item list-item-sm">
-                2.5 Evaluación de los obj. educa.
-                <div class="badge badge-danger">No</div>
-            </li>
-        </ul>
+@endsection
+@section('containerclass','aside-in aside-bright')
+@section('aside')
+    <div class="pad-all text-center">
+        <ui-button style="width: 100%; height: 4rem; font-size: 1.2rem;" size="large" :loading="loading" color="primary"
+                   @click="guardar">Guardar
+        </ui-button>
     </div>
-</div>
+    <hr>
+    <h5 class="pad-all text-main text-uppercase text-bold">Navegación</h5>
+    <div class="list-group bg-trans">
+        <div class="list-group-item list-item-sm">
+            <h6 class="text-uppercase">
+                <div class="badge badge-success badge-icon badge-fw pull-left">2</div>
+                Estudio de la demanda social
+            </h6>
+        </div>
+        <div class="list-group bg-trans">
+            <a href="#demanda_ocupacional" class="list-group-item list-item-sm">
+                <div class="badge badge-primary badge-icon badge-fw pull-left"></div>
+                Estudio de la demanda ocupacional
+            </a>
+            <a href="#oferta_formativa" class="list-group-item list-item-sm">
+                <div class="badge badge-primary badge-icon badge-fw pull-left"></div>
+                Estudio de la oferta formativa
+            </a>
+            <a href="#balance" class="list-group-item list-item-sm">
+                <div class="badge badge-primary badge-icon badge-fw pull-left"></div>
+                Balance oferta y demanda
+            </a>
+            <a href="#demanda_social" class="list-group-item list-item-sm">
+                <div class="badge badge-primary badge-icon badge-fw pull-left"></div>
+                Demanda social de la carrera en la UNASAM
+            </a>
+            <a href="#evaluacion_objetivos" class="list-group-item list-item-sm">
+                <div class="badge badge-primary badge-icon badge-fw pull-left"></div>
+                Evaluación de los objetivos educacionales
+            </a>
+        </div>
+    </div>
+@endsection
+@section('js')
+    <script>
+        new Vue({
+            el: "#main_app",
+            data: {
+                plan: {
+                    estudio_demanda: {
+                        demanda_ocupacional: '',
+                        oferta_formativa: '',
+                        balance: '',
+                        demanda_social: '',
+                        evaluacion_objetivos: ''
+                    }
+                },
+                loading: false,
+                filtro: ''
+            },
+            mounted: function(){
+                $("#panel").niftyOverlay();
+                this.obtenerDatos();
+            },
+            methods: {
+                obtenerDatos: function () {
+                    $("#panel").niftyOverlay('show');
+                    this.$http.get('/api/plan_estudios/plan/' + '{{$plan->id}}' + '/estudio_demanda').then(function (response) {
+                        this.plan = response.data.plan;
+                        $("#panel").niftyOverlay('hide');
+                    });
+                },
+                agregar: function (arreglo) {
+                    this.plan[arreglo].push({});
+                },
+                quitar: function (arreglo, index) {
+                    this.plan[arreglo].splice(index, 1);
+                },
+                guardar: function () {
+                    this.loading = true;
+                    $("#panel").niftyOverlay('show');
+                    this.$http.post('/api/plan_estudios/plan/' + '{{$plan->id}}' + '/estudio_demanda', this.plan).then(function (response) {
+                        this.loading = false;
+                        $("#panel").niftyOverlay('hide');
+                        this.obtenerDatos();
+                        $.niftyNoty({
+                            type: 'success', container: "floating", title: 'Completado',
+                            message: 'Datos guardados', closeBtn: true, timer: 500
+                        });
+                    }).catch(function (response) {
+                        this.loading = false;
+                        $("#panel").niftyOverlay('hide');
+                        $.niftyNoty({
+                            type: 'danger', container: "floating", title: 'Error',
+                            message: 'No guardado', closeBtn: true, timer: 500
+                        });
+                    });
+                }
+            }
+        });
+    </script>
+@endsection
+@section('css')
+    <style>
+        .table-control {
+            border-radius: 0;
+            border-color: rgba(0, 0, 0, 0);
+        }
+
+        .mar-btm-xs {
+            margin-bottom: 3px;
+        }
+
+        .text-middle {
+            vertical-align: middle !important;
+        }
+
+        .panel-title {
+            font-weight: 500;
+        }
+
+        .anchor {
+            display: block;
+            height: 92px;
+            margin-top: -92px;
+            visibility: hidden;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        #aside-container, #navbar, #mainnav-container {
+            position: fixed !important;
+        }
+
+        textarea {
+            overflow: auto !important;
+        }
+    </style>
+@endsection

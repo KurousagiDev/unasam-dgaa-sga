@@ -51,6 +51,11 @@ class PlanEstudio extends Model
         return $this->hasMany(PlanResolucion::class, 'plan_estudios_id', 'id');
     }
 
+    public function estudio_demanda()
+    {
+        return $this->hasOne(EstudioDemanda::class, 'plan_estudios_id', 'id');
+    }
+
     public function mision()
     {
         return $this->belongsTo(Mision::class, 'misionf_id', 'id');

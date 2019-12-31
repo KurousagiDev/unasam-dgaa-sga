@@ -38,11 +38,11 @@
         <div class="col-md-12">
             <div class="panel panel-bordered-default">
                 <div class="panel-body" id="panel_carga" data-target="#panel_carga">
-                    @include('plan_estudios.planes.edit.0_datos_generales')
+                    @include('plan_estudios.planes.edit.widgets.0_datos_generales')
                     <hr>
-                    @include('plan_estudios.planes.edit.1_descripcion_carrera')
+                    @include('plan_estudios.planes.edit.widgets.1_descripcion_carrera')
                     <hr>
-                    @include('plan_estudios.planes.edit.2_estudio_demanda')
+                    @include('plan_estudios.planes.edit.widgets.2_estudio_demanda')
                     <hr>
                     @include('plan_estudios.planes.edit.3_modelo_educativo')
 

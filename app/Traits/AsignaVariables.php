@@ -89,6 +89,10 @@ trait AsignaVariables
 
     public function convierteModeloAObjeto($collection)
     {
+        if (is_null($collection) || $collection->isEmpty()) {
+            return collect(['id' => 0]);
+        }
+
         $collection = (array)collect(array_dot($collection));
 
         $items = collect([]);
