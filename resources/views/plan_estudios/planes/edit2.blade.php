@@ -44,7 +44,7 @@
                     <hr>
                     @include('plan_estudios.planes.edit.widgets.2_estudio_demanda')
                     <hr>
-                    @include('plan_estudios.planes.edit.3_modelo_educativo')
+                    @include('plan_estudios.planes.edit.widgets.3_modelo_educativo')
 
                 </div>
             </div>

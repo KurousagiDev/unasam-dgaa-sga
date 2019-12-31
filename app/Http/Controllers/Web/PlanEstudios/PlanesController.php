@@ -169,6 +169,14 @@ class PlanesController extends Controller
         return view('plan_estudios.planes.edit.2_estudio_demanda', compact('plan'));
     }
 
+    public function modeloEducativo($plan)
+    {
+        $plan = PlanEstudio::findOrFail($plan);
+        $this->authorizeForUser(user(), 'show', $plan);
+
+        return view('plan_estudios.planes.edit.3_modelo_educativo', compact('plan'));
+    }
+
     public function diagnostico($plan)
     {
         $plan = PlanEstudio::findOrFail($plan);
