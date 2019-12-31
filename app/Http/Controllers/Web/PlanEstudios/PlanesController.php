@@ -96,6 +96,23 @@ class PlanesController extends Controller
         $escuelas = $escuelas->sortByDesc('porcentaje');
         return view('plan_estudios.planes.edit', compact('plan', 'datos', 'escuelas'));
     }
+    public function edit2($plan)
+    {
+        $plan = PlanEstudio::findOrFail($plan);
+        $this->authorizeForUser(user(), 'show', $plan);
+        $datos = DB::connection('sqlsrv')->select('EXEC plan_curricular.kw_plan_estudios_escuela_obtener_estadisticas2 ?', [$plan->id]);
+        $datos = $this->convierteConsultaAObjeto($datos)->first();
+        $escuelas = Escuela::where('activo', true)->get();
+        $escuelas->map(function ($escuela) use ($plan) {
+            $escuela->porcentaje = random_int(0, 100);
+            if($escuela->id === $plan->escuela_id){
+                $escuela->porcentaje = 89;
+            }
+            return $escuela;
+        });
+        $escuelas = $escuelas->sortByDesc('porcentaje');
+        return view('plan_estudios.planes.edit2', compact('plan', 'datos', 'escuelas'));
+    }
 
     /**
      * Update the specified resource in storage.
