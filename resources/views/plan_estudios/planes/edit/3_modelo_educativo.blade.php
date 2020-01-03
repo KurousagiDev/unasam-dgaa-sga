@@ -135,11 +135,10 @@
             data: {
                 plan: {
                     estudio_demanda: {
-                        demanda_ocupacional: '',
-                        oferta_formativa: '',
-                        balance: '',
-                        demanda_social: '',
-                        evaluacion_objetivos: ''
+                        fundamentacion_carrera: '',
+                        objetivos_educacionales: '',
+                        competencias_academicas: '',
+                        requisitos_ingreso: ''
                     }
                 },
                 loading: false,

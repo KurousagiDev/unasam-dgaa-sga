@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Api\PlanEstudios;
 
 use App\Models\Sga\CursoAreaFormativa;
 use App\Models\Sga\Mision;
+use App\Models\Sga\PlanCapacidad;
 use App\Models\Sga\PlanEstudio;
 use App\Models\Sga\Vision;
 use App\Traits\AsignaVariables;
@@ -145,7 +146,7 @@ class PlanesController extends Controller
     }
 
     /**
-     * Guarda datos generales
+     * Guarda demanda social
      *
      * @param $plan
      * @return array
@@ -158,6 +159,234 @@ class PlanesController extends Controller
         $plan->estudio_demanda()->delete();
         $plan->estudio_demanda()->create($request->get('estudio_demanda'));
     }
+
+    /**
+     * Modelo educativo
+     */
+
+    /**
+     * Obtiene demanda social
+     *
+     * @param $plan
+     * @return array
+     * @throws \Illuminate\Auth\Access\AuthorizationException
+     */
+    public function obtenerModeloEducativo($plan)
+    {
+        $plan = PlanEstudio::with('competenciasacademicas', 'objetivos')->findOrFail($plan);
+        $this->authorizeForUser(user(), 'edit', $plan);
+        $plan = [
+            'fundamentacion_carrera' => $plan->fundamentacion_carrera,
+            'objetivos_educacionales' => $this->convierteModelosAObjeto($plan->objetivos),
+            'competencias_academicas' => $this->convierteModelosAObjeto($plan->competenciasacademicas),
+            'requisitos_ingreso' => $plan->requisitos_ingreso,
+        ];
+        return compact('plan');
+    }
+
+    /**
+     * Guarda modelo educativo
+     *
+     * @param $plan
+     * @return array
+     * @throws \Illuminate\Auth\Access\AuthorizationException
+     */
+    public function guardarModeloEducativo($plan, Request $request)
+    {
+        $plan = PlanEstudio::findOrFail($plan);
+        $this->authorizeForUser(user(), 'update', $plan);
+        $plan->update($request->only(['fundamentacion_carrera', 'requisitos_ingreso']));
+        $this->guardarDetallesRelacionados($plan, $request->all(), 'competenciasacademicas', 'competencias_academicas', ['descripcion']);
+        $this->guardarDetallesRelacionados($plan, $request->all(), 'objetivos', 'objetivos_educacionales', ['descripcion']);
+
+    }
+    /**
+     * Perfil de egreso
+     */
+
+    /**
+     * Obtiene perfil de egreso
+     *
+     * @param $plan
+     * @return array
+     * @throws \Illuminate\Auth\Access\AuthorizationException
+     */
+    public function obtenerPerfilEgreso($plan)
+    {
+        $plan = PlanEstudio::with('competenciasacademicas', 'objetivos')->findOrFail($plan);
+        $this->authorizeForUser(user(), 'edit', $plan);
+        $areas = $plan->areasdesempenio()->with('competenciasespecificas', 'competenciasespecificas.unidadescompetenciasespecificas')->get();
+        $areas = $this->convierteModelosAObjeto($areas);
+        $areas->map(function ($a) {
+            if (!is_array($a->competenciasespecificas)) {
+                $a->competenciasespecificas = [];
+                return;
+            }
+            collect($a->competenciasespecificas)->map(function ($c) {
+                if (!is_array($c->unidadescompetenciasespecificas)) {
+                    $c->unidadescompetenciasespecificas = [];
+                }
+            });
+        });
+        $plan = [
+            'areas_desempenio' => $areas
+        ];
+        return compact('plan');
+    }
+
+    /**
+     * Guarda perfil de egreso
+     *
+     * @param $plan
+     * @return array
+     * @throws \Illuminate\Auth\Access\AuthorizationException
+     */
+    public function guardarPerfilEgreso($plan, Request $request)
+    {
+        $plan = PlanEstudio::findOrFail($plan);
+        $this->authorizeForUser(user(), 'update', $plan);
+        $areas = $request->get('areas_desempenio');
+
+        $this->guardarAreas($plan, $areas);
+    }
+
+
+    /**
+     * CURSOS
+     */
+
+    /**
+     * Obtiene perfil de egreso
+     *
+     * @param $plan
+     * @return array
+     * @throws \Illuminate\Auth\Access\AuthorizationException
+     */
+    public function obtenerCursos($plan)
+    {
+        $plan = PlanEstudio::findOrFail($plan);
+        $this->authorizeForUser(user(), 'edit', $plan);
+
+        $handle = DB::connection('sqlsrv')->getPdo();
+        $handle->exec('SET QUOTED_IDENTIFIER ON');
+        $handle->exec('SET ANSI_WARNINGS ON');
+        $handle->exec('SET ANSI_PADDING ON');
+        $handle->exec('SET ANSI_NULLS ON');
+        $handle->exec('SET CONCAT_NULL_YIELDS_NULL ON');
+
+        $plan->cursos = DB::connection('sqlsrv')->select('EXEC plan_curricular.kw_plan_estudios_escuela_listar_cursos ?', [$plan->id]);
+        $plan = [
+            'cursos' => $this->convierteConsultaAObjeto($plan->cursos)
+        ];
+        return compact('plan');
+    }
+
+    /**
+     * Guarda perfil de egreso
+     *
+     * @param $plan
+     * @return array
+     * @throws \Illuminate\Auth\Access\AuthorizationException
+     */
+    public function guardarCurso($plan, Request $request)
+    {
+        $plan = PlanEstudio::findOrFail($plan);
+        $this->authorizeForUser(user(), 'update', $plan);
+        $curso = $request->all();
+        $plan->cursos()->create([
+            'Escuela' => $plan->escuela->escuela_id,
+            'Curricula' => $plan->curricula,
+            'Curso' => $curso['codigo'],
+            'Nombre' => $curso['nombre'],
+            'TipoCurso' => $curso['tipo'],
+            'Ciclo' => $curso['ciclo'],
+            'DepartamentoAcademico' => $curso['departamento_academico'],
+            'NumeroCreditos' => $curso['horas_teoria'] + round($curso['horas_practica'] / 2),
+            'HorasTeoria' => $curso['horas_teoria'],
+            'HorasPractica' => $curso['horas_practica'],
+            'HorasLaboratorio' => $curso['horas_laboratorio']
+        ]);
+    }
+
+
+    /**
+     * AREAS DE FORMACION GENERAL
+     */
+
+    /**
+     * Obtiene perfil de egreso
+     *
+     * @param $plan
+     * @return array
+     * @throws \Illuminate\Auth\Access\AuthorizationException
+     */
+    public function obtenerAreaGeneral($plan)
+    {
+        $plan = PlanEstudio::with(['cursos' => function ($q) {
+            $q->select('id', 'Nombre as nombre', 'codigo', 'Curso as codigo_original', 'Ciclo', 'plan_estudios_id', 'unidad_competencia_id');
+        }, 'cursos.ciclo', 'cursos.capacidades'])->findOrFail($plan);
+
+        $this->authorizeForUser(user(), 'edit', $plan);
+
+        $plan->cursos->sortBy('ciclo.Numero');
+        $plan->cursos->map(function ($curso) {
+            $curso->competencia = '';
+            return $curso;
+        });
+        $competencias = DB::connection('sqlsrv')->select('EXEC plan_curricular.kw_plan_estudios_escuela_obtener_competencias ?', [$plan->id]);
+        $competencias = $this->convierteConsultaAObjeto($competencias);
+
+        $plan = [
+            'cursos' => $this->convierteModelosAObjeto($plan->cursos)
+        ];
+
+        return compact('plan', 'competencias');
+    }
+
+    /**
+     * Guarda perfil de egreso
+     *
+     * @param $plan
+     * @return array
+     * @throws \Illuminate\Auth\Access\AuthorizationException
+     */
+    public function guardarAreaGeneral($plan, Request $request)
+    {
+        $plan = PlanEstudio::with('cursos')->findOrFail($plan);
+        $this->authorizeForUser(user(), 'update', $plan);
+        $cursos = $request->get('cursos');
+        foreach ($cursos as $c) {
+            $curso = $plan->cursos->whereLoose('id', $c['id'])->first();
+            $curso->update([
+                'unidad_competencia_id' => $c['unidad_competencia_id']
+            ]);
+            foreach ($c['capacidades'] as $capacidad) {
+                if (isset($capacidad['id'])) {
+                    $capa = PlanCapacidad::where('id', $capacidad['id'])->first();
+                    if ($capacidad['eliminar']) {
+                        $capa->delete();
+                        continue;
+                    }
+
+                    $capa->update([
+                        'nombre' => utf8_decode($capacidad['nombre'])
+                    ]);
+                } else {
+                    $curso->capacidades()->create([
+                        'nombre' => utf8_decode($capacidad['nombre'])
+                    ]);
+                }
+            }
+        }
+    }
+
+
+
+
+
+
+
+
 
     /**
      * DIAGNÓSTICOS Y COMPETENCIAS
@@ -397,6 +626,56 @@ class PlanesController extends Controller
                 $columnas_procesadas[$columna] = utf8_decode($item[$columna]);
             }
             $plan->$relacion()->create($columnas_procesadas->toArray());
+        }
+    }
+
+    /**
+     * @param $plan
+     * @param $areas
+     */
+    private function guardarAreas($plan, $areas)
+    {
+        foreach ($areas as $a) {
+            if ($a['nuevo']) {
+                $area = $plan->areasdesempenio()->create($a);
+            }
+            if (!$a['nuevo']) {
+                $area = $plan->areasdesempenio()->where('id', $a['id'])->firstOrFail();
+                $area->update($a);
+                if ($a['eliminar']) {
+                    $area->delete();
+                }
+            }
+            if (isset($a['competenciasespecificas'])) {
+                foreach ($a['competenciasespecificas'] as $c) {
+                    if (isset($c['nuevo']) && $c['nuevo']) {
+                        $competencia = $area->competenciasespecificas()->create($c);
+                    }
+                    if (isset($c['nuevo']) && !$c['nuevo']) {
+                        $competencia = $area->competenciasespecificas()->findOrFail($c['id']);
+                        $competencia->update($c);
+                        if ($c['eliminar']) {
+                            $competencia->delete();
+                        }
+                    }
+                    if (isset($c['unidadescompetenciasespecificas'])) {
+                        foreach ($c['unidadescompetenciasespecificas'] as $u) {
+                            if (isset($u['nuevo']) && $u['nuevo']) {
+                                $u['competencia_type'] = 'App\Models\Sga\CompetenciaEspecifica';
+                                $unidad = $competencia->unidadescompetenciasespecificas()->create($u);
+                            }
+                            if (isset($u['nuevo']) && !$u['nuevo']) {
+                                $unidad = $competencia->unidadescompetenciasespecificas()->findOrFail($u['id']);
+                                $unidad->update($u);
+                                if ($u['eliminar']) {
+                                    $unidad->delete();
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+
         }
     }
 }

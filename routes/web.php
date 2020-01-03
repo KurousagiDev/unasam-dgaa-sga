@@ -175,6 +175,9 @@ Route::group(['prefix' => 'plan_estudios', 'middleware' => ['web', 'auth:admin,d
     Route::get('plan/{plan}/descripcion_carrera', 'Web\PlanEstudios\PlanesController@descripcionCarrera')->name('plan_estudios.plan.descripcion_carrera');
     Route::get('plan/{plan}/estudio_demanda', 'Web\PlanEstudios\PlanesController@estudioDemanda')->name('plan_estudios.plan.estudio_demanda');
     Route::get('plan/{plan}/modelo_educativo', 'Web\PlanEstudios\PlanesController@modeloEducativo')->name('plan_estudios.plan.modelo_educativo');
+    Route::get('plan/{plan}/perfil_egreso', 'Web\PlanEstudios\PlanesController@perfilEgreso')->name('plan_estudios.plan.perfil_egreso');
+    Route::get('plan/{plan}/cursos', 'Web\PlanEstudios\PlanesController@cursos')->name('plan_estudios.plan.cursos');
+    Route::get('plan/{plan}/area_general', 'Web\PlanEstudios\PlanesController@areaGeneral')->name('plan_estudios.plan.area_general');
 
     /**Temporales**/
     Route::get('plan/{plan}/diagnostico', 'Web\PlanEstudios\PlanesController@diagnostico')->name('plan_estudios.plan.diagnostico');

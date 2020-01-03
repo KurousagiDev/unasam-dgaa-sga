@@ -30,7 +30,7 @@ class Curso extends Model
     ];
 
     protected $guarded = [
-        'Curso', 'valor', 'ciclo', 'Mascara', 'Nombre'
+      //  'Curso', 'valor', 'ciclo', 'Mascara', 'Nombre'
     ];
 
     public function getComponenteAttribute ()

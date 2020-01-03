@@ -18,6 +18,18 @@
     color: #ee4a47;
 }
 
+.btn-flat-warning {
+    background-color: #fff;
+    color: #d58512;
+}
+
+
+.btn-bordered-warning {
+    background-color: #fff;
+    border-color: #c47c0e !important;
+    color: #d58512;
+}
+
 .btn-bordered-primary {
     background-color: #fff;
     border-color: #42a5f5 !important;

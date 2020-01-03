@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers\Web\PlanEstudios;
 
+use App\Ciclo;
+use App\DepartamentoAcademico;
 use App\Escuela;
 use App\Models\Sga\PlanEstudio;
 use App\Traits\AsignaVariables;
@@ -64,7 +66,7 @@ class PlanesController extends Controller
         $escuelas = Escuela::where('activo', true)->get();
         $escuelas->map(function ($escuela) use ($plan) {
             $escuela->porcentaje = random_int(0, 100);
-            if($escuela->id === $plan->escuela_id){
+            if ($escuela->id === $plan->escuela_id) {
                 $escuela->porcentaje = 89;
             }
             return $escuela;
@@ -88,7 +90,7 @@ class PlanesController extends Controller
         $escuelas = Escuela::where('activo', true)->get();
         $escuelas->map(function ($escuela) use ($plan) {
             $escuela->porcentaje = random_int(0, 100);
-            if($escuela->id === $plan->escuela_id){
+            if ($escuela->id === $plan->escuela_id) {
                 $escuela->porcentaje = 89;
             }
             return $escuela;
@@ -96,6 +98,7 @@ class PlanesController extends Controller
         $escuelas = $escuelas->sortByDesc('porcentaje');
         return view('plan_estudios.planes.edit', compact('plan', 'datos', 'escuelas'));
     }
+
     public function edit2($plan)
     {
         $plan = PlanEstudio::findOrFail($plan);
@@ -105,7 +108,7 @@ class PlanesController extends Controller
         $escuelas = Escuela::where('activo', true)->get();
         $escuelas->map(function ($escuela) use ($plan) {
             $escuela->porcentaje = random_int(0, 100);
-            if($escuela->id === $plan->escuela_id){
+            if ($escuela->id === $plan->escuela_id) {
                 $escuela->porcentaje = 89;
             }
             return $escuela;
@@ -137,7 +140,7 @@ class PlanesController extends Controller
         //
     }
 
-    public function reunion ($plan)
+    public function reunion($plan)
     {
         $plan = PlanEstudio::findOrFail($plan);
         $this->authorizeForUser(user(), 'show', $plan);
@@ -175,6 +178,31 @@ class PlanesController extends Controller
         $this->authorizeForUser(user(), 'show', $plan);
 
         return view('plan_estudios.planes.edit.3_modelo_educativo', compact('plan'));
+    }
+
+    public function perfilEgreso($plan)
+    {
+        $plan = PlanEstudio::findOrFail($plan);
+        $this->authorizeForUser(user(), 'show', $plan);
+
+        return view('plan_estudios.planes.edit.4_perfil_egreso', compact('plan'));
+    }
+
+    public function cursos($plan)
+    {
+        $plan = PlanEstudio::findOrFail($plan);
+        $this->authorizeForUser(user(), 'show', $plan);
+        $ciclos = Ciclo::orderBy('Numero')->get();
+        $departamentos = DepartamentoAcademico::orderBy('nombre')->get();
+        return view('plan_estudios.planes.edit.4_5_cursos', compact('plan', 'ciclos', 'departamentos'));
+    }
+
+    public function areaGeneral($plan)
+    {
+        $plan = PlanEstudio::findOrFail($plan);
+        $this->authorizeForUser(user(), 'show', $plan);
+
+        return view('plan_estudios.planes.edit.5_area_general', compact('plan'));
     }
 
     public function diagnostico($plan)

@@ -13,3 +13,5 @@ CREATE TABLE [plan_curricular].[estudio_demanda] (
 WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON),
   FOREIGN KEY ([plan_estudios_id]) REFERENCES [plan_curricular].[planes_estudios] ([id]) ON DELETE NO ACTION ON UPDATE NO ACTION
 )
+
+ALTER TABLE [plan_curricular].[planes_estudios] ADD [curricula] varchar(255) NULL
