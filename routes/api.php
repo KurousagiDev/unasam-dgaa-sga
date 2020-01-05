@@ -171,6 +171,19 @@ Route::group(['prefix' => 'plan_estudios', 'middleware' => ['web', 'auth:admin,d
     Route::get('plan/{plan}/area_general', 'Api\PlanEstudios\PlanesController@obtenerAreaGeneral')->name('plan_estudios.plan.area_general');
     Route::post('plan/{plan}/area_general', 'Api\PlanEstudios\PlanesController@guardarAreaGeneral')->name('plan_estudios.plan.area_general.store');
 
+    Route::get('plan/{plan}/plan_estudios', 'Api\PlanEstudios\PlanesController@obtenerPlanEstudios')->name('plan_estudios.plan.plan_estudios');
+    Route::post('plan/{plan}/plan_estudios', 'Api\PlanEstudios\PlanesController@guardarPlanEstudios')->name('plan_estudios.plan.plan_estudios.store');
+
+    Route::get('plan/{plan}/perfil_docente', 'Api\PlanEstudios\PlanesController@obtenerPerfilDocente')->name('plan_estudios.plan.perfil_docente');
+    Route::post('plan/{plan}/perfil_docente', 'Api\PlanEstudios\PlanesController@guardarPerfilDocente')->name('plan_estudios.plan.perfil_docente.store');
+
+    Route::get('plan/{plan}/implementacion_curriculo', 'Api\PlanEstudios\PlanesController@obtenerImplementacionCurriculo')->name('plan_estudios.plan.implementacion_curriculo');
+    Route::post('plan/{plan}/implementacion_curriculo', 'Api\PlanEstudios\PlanesController@guardarImplementacionCurriculo')->name('plan_estudios.plan.implementacion_curriculo.store');
+
+    Route::get('plan/{plan}/graduacion', 'Api\PlanEstudios\PlanesController@obtenerGraduacion')->name('plan_estudios.plan.graduacion');
+    Route::post('plan/{plan}/graduacion', 'Api\PlanEstudios\PlanesController@guardarGraduacion')->name('plan_estudios.plan.graduacion.store');
+
+
     /**Temporales*/
     Route::get('plan/{plan}/diagnostico', 'Api\PlanEstudios\PlanesController@obtenerDiagnostico')->name('plan_estudios.plan.diagnostico');
     Route::post('plan/{plan}/diagnostico', 'Api\PlanEstudios\PlanesController@guardarDatosGenerales')->name('plan_estudios.plan.datos_generales.store');
@@ -184,8 +197,8 @@ Route::group(['prefix' => 'plan_estudios', 'middleware' => ['web', 'auth:admin,d
     Route::get('plan/{plan}/sumillas', 'Api\PlanEstudios\PlanesController@obtenerSumillas')->name('plan_estudios.plan.sumillas');
     Route::post('plan/{plan}/sumillas', 'Api\PlanEstudios\PlanesController@guardarSumillas')->name('plan_estudios.plan.sumillas.store');
 
-    Route::get('plan/{plan}/perfil_docente', 'Api\PlanEstudios\PlanesController@obtenerPerfilDocente')->name('plan_estudios.plan.perfil_docente');
-    Route::post('plan/{plan}/perfil_docente', 'Api\PlanEstudios\PlanesController@guardarSumillas')->name('plan_estudios.plan.perfil_docente.store');
+    // Route::get('plan/{plan}/perfil_docente', 'Api\PlanEstudios\PlanesController@obtenerPerfilDocente')->name('plan_estudios.plan.perfil_docente');
+    //Route::post('plan/{plan}/perfil_docente', 'Api\PlanEstudios\PlanesController@guardarSumillas')->name('plan_estudios.plan.perfil_docente.store');
 
     Route::get('plan/{plan}/graduacion', 'Api\PlanEstudios\PlanesController@obtenerGraduacion')->name('plan_estudios.plan.graduacion');
     Route::post('plan/{plan}/graduacion', 'Api\PlanEstudios\PlanesController@guardarGraduacion')->name('plan_estudios.plan.graduacion.store');

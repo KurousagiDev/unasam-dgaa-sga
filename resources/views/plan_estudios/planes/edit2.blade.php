@@ -47,6 +47,18 @@
                     @include('plan_estudios.planes.edit.widgets.3_modelo_educativo')
                     <hr>
                     @include('plan_estudios.planes.edit.widgets.4_perfil_egreso')
+                    <hr>
+                    @include('plan_estudios.planes.edit.widgets.4_5_cursos')
+                    <hr>
+                    @include('plan_estudios.planes.edit.widgets.5_area_general')
+                    <hr>
+                    @include('plan_estudios.planes.edit.widgets.7_plan_estudios')
+                    <hr>
+                    @include('plan_estudios.planes.edit.widgets.8_perfil_docente')
+                    <hr>
+                    @include('plan_estudios.planes.edit.widgets.10_implementacion_curriculo')
+                    <hr>
+                    @include('plan_estudios.planes.edit.widgets.11_graduacion')
 
                 </div>
             </div>

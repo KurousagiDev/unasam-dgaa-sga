@@ -380,8 +380,194 @@ class PlanesController extends Controller
         }
     }
 
+    /**
+     * AREAS DE FORMACION GENERAL
+     */
+
+    /**
+     * Obtiene perfil de egreso
+     *
+     * @param $plan
+     * @return array
+     * @throws \Illuminate\Auth\Access\AuthorizationException
+     */
+    public function obtenerPlanEstudios($plan)
+    {
+        $plan = PlanEstudio::findOrFail($plan);
+
+        $handle = DB::connection('sqlsrv')->getPdo();
+        $handle->exec('SET QUOTED_IDENTIFIER ON');
+        $handle->exec('SET ANSI_WARNINGS ON');
+        $handle->exec('SET ANSI_PADDING ON');
+        $handle->exec('SET ANSI_NULLS ON');
+        $handle->exec('SET CONCAT_NULL_YIELDS_NULL ON');
 
 
+        $this->authorizeForUser(user(), 'edit', $plan);
+        $plan->cursos = DB::connection('sqlsrv')->select('EXEC plan_curricular.kw_plan_estudios_escuela_listar_cursos ?', [$plan->id]);
+        $plan = [
+            'cursos' => $this->convierteConsultaAObjeto($plan->cursos)
+        ];
+        $areas = CursoAreaFormativa::get();
+        $areas = $this->convierteModelosAObjeto($areas);
+
+        return compact('plan', 'areas');
+    }
+
+    /**
+     * Guarda perfil de egreso
+     *
+     * @param $plan
+     * @return array
+     * @throws \Illuminate\Auth\Access\AuthorizationException
+     */
+    public function guardarPlanEstudios($plan, Request $request)
+    {
+        $plan = PlanEstudio::with('cursos')->findOrFail($plan);
+        $this->authorizeForUser(user(), 'update', $plan);
+        $cursos = $request->get('cursos');
+        foreach ($cursos as $c) {
+            $curso = $plan->cursos->whereLoose('id', $c['id'])->first();
+            $curso->update([
+                'unidad_competencia_id' => $c['unidad_competencia_id']
+            ]);
+            foreach ($c['capacidades'] as $capacidad) {
+                if (isset($capacidad['id'])) {
+                    $capa = PlanCapacidad::where('id', $capacidad['id'])->first();
+                    if ($capacidad['eliminar']) {
+                        $capa->delete();
+                        continue;
+                    }
+
+                    $capa->update([
+                        'nombre' => utf8_decode($capacidad['nombre'])
+                    ]);
+                } else {
+                    $curso->capacidades()->create([
+                        'nombre' => utf8_decode($capacidad['nombre'])
+                    ]);
+                }
+            }
+        }
+    }
+
+    /**
+     * PERFIL DOCENTE
+     */
+
+    /**
+     * Obtiene perfil docente
+     *
+     * @param $plan
+     * @return array
+     * @throws \Illuminate\Auth\Access\AuthorizationException
+     */
+    public function obtenerPerfilDocente($plan)
+    {
+        $plan = PlanEstudio::with('perfildocente')->findOrFail($plan);
+
+        $this->authorizeForUser(user(), 'edit', $plan);
+
+        $plan = [
+            'perfil_docente' => $this->convierteModelosAObjeto($plan->perfildocente)
+        ];
+
+        return compact('plan');
+    }
+
+    /**
+     * Guarda perfil de egreso
+     *
+     * @param $plan
+     * @return array
+     * @throws \Illuminate\Auth\Access\AuthorizationException
+     */
+    public function guardarPerfilDocente($plan, Request $request)
+    {
+        $plan = PlanEstudio::with('cursos')->findOrFail($plan);
+        $this->authorizeForUser(user(), 'update', $plan);
+
+        $this->guardarDetallesRelacionados($plan, $request->all(), 'perfildocente', 'perfil_docente', ['descripcion']);
+
+    }
+    /**
+     * IMPLEMENTACION CURRICULO
+     */
+
+    /**
+     * Obtiene implemetnacion
+     *
+     * @param $plan
+     * @return array
+     * @throws \Illuminate\Auth\Access\AuthorizationException
+     */
+    public function obtenerImplementacionCurriculo($plan)
+    {
+        $plan = PlanEstudio::with('certificacionprogresiva', 'lineasinvestigacion')->findOrFail($plan);
+
+        $this->authorizeForUser(user(), 'edit', $plan);
+
+        $plan = [
+            'practicas_pre' => $plan->practicas_pre,
+            'lineamientos_metodologicos' => $plan->lineamientos_metodologicos,
+            'lineas_investigacion' => $this->convierteModelosAObjeto($plan->lineasinvestigacion),
+            'certificaciones' => $this->convierteModelosAObjeto($plan->certificacionprogresiva),
+        ];
+
+        return compact('plan');
+    }
+
+    /**
+     * Guarda perfil de egreso
+     *
+     * @param $plan
+     * @return array
+     * @throws \Illuminate\Auth\Access\AuthorizationException
+     */
+    public function guardarImplementacionCurriculo($plan, Request $request)
+    {
+        $plan = PlanEstudio::with('cursos')->findOrFail($plan);
+        $this->authorizeForUser(user(), 'update', $plan);
+
+        $plan->update($request->only(['practicas_pre', 'lineamientos_metodologicos']));
+        $this->guardarDetallesRelacionados($plan, $request->all(), 'lineasinvestigacion', 'lineas_investigacion', ['linea', 'definicion', 'objetivos']);
+        $this->guardarDetallesRelacionados($plan, $request->all(), 'certificacionprogresiva', 'certificaciones', ['requisitos', 'denominacioncertificado', 'periodoevaluacion', 'unidadresponsable']);
+
+    }
+
+    /**
+     * 11. GRADUACION Y TITULACIÓN
+     */
+    /**
+     * Obtiene graduación y titulación
+     *
+     * @param $plan
+     * @return array
+     * @throws \Illuminate\Auth\Access\AuthorizationException
+     */
+    public function obtenerGraduacion($plan)
+    {
+        $plan = PlanEstudio::findOrFail($plan);
+
+        $this->authorizeForUser(user(), 'edit', $plan);
+
+        $plan = [
+            'eval_fin_carrera' => $plan->eval_fin_carrera,
+            'requisitos_egreso' => $plan->requisitos_egreso,
+            'requisitos_bachiller' => $plan->requisitos_bachiller,
+            'requisitos_titulo' => $plan->requisitos_titulo
+        ];
+
+        return compact('plan');
+    }
+
+    public function guardarGraduacion($plan, Request $request)
+    {
+        $plan = PlanEstudio::with('cursos')->findOrFail($plan);
+        $this->authorizeForUser(user(), 'update', $plan);
+
+        $plan->update($request->only(['eval_fin_carrera', 'requisitos_egreso', 'requisitos_bachiller', 'requisitos_titulo']));
+    }
 
 
 
@@ -519,7 +705,7 @@ class PlanesController extends Controller
      * @return array
      * @throws \Illuminate\Auth\Access\AuthorizationException
      */
-    public function obtenerPerfilDocente($plan)
+    public function obtenerPerfilDocente2($plan)
     {
         $plan = PlanEstudio::with('perfildocente', 'lineasinvestigacion')->findOrFail($plan);
 
@@ -535,7 +721,7 @@ class PlanesController extends Controller
     }
 
     /**
-     * 7. GRADUACION Y TITULACIÓN
+     * 11. GRADUACION Y TITULACIÓN
      */
     /**
      * Obtiene graduación y titulación
@@ -544,7 +730,7 @@ class PlanesController extends Controller
      * @return array
      * @throws \Illuminate\Auth\Access\AuthorizationException
      */
-    public function obtenerGraduacion($plan)
+    public function obtenerGradu2acion($plan)
     {
         $plan = PlanEstudio::findOrFail($plan);
 

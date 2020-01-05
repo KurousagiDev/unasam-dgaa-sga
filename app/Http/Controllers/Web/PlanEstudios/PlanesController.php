@@ -205,6 +205,35 @@ class PlanesController extends Controller
         return view('plan_estudios.planes.edit.5_area_general', compact('plan'));
     }
 
+    public function planEstudios($plan)
+    {
+        $plan = PlanEstudio::findOrFail($plan);
+        $this->authorizeForUser(user(), 'show', $plan);
+
+        return view('plan_estudios.planes.edit.7_plan_estudios', compact('plan'));
+    }
+
+    public function perfilDocente($plan)
+    {
+        $plan = PlanEstudio::findOrFail($plan);
+        $this->authorizeForUser(user(), 'show', $plan);
+
+        return view('plan_estudios.planes.edit.8_perfil_docente', compact('plan'));
+    }
+    public function implementacionCurriculo($plan)
+    {
+        $plan = PlanEstudio::findOrFail($plan);
+        $this->authorizeForUser(user(), 'show', $plan);
+
+        return view('plan_estudios.planes.edit.10_implementacion_curriculo', compact('plan'));
+    }public function graduacion($plan)
+    {
+        $plan = PlanEstudio::findOrFail($plan);
+        $this->authorizeForUser(user(), 'show', $plan);
+
+        return view('plan_estudios.planes.edit.11_graduacion', compact('plan'));
+    }
+
     public function diagnostico($plan)
     {
         $plan = PlanEstudio::findOrFail($plan);
@@ -237,7 +266,7 @@ class PlanesController extends Controller
         return view('plan_estudios.planes.5_sumillas', compact('plan'));
     }
 
-    public function perfilDocente($plan)
+    public function perfilDocente2($plan)
     {
         $plan = PlanEstudio::findOrFail($plan);
         $this->authorizeForUser(user(), 'show', $plan);
@@ -245,7 +274,7 @@ class PlanesController extends Controller
         return view('plan_estudios.planes.6_perfil_docente', compact('plan'));
     }
 
-    public function graduacion($plan)
+    public function graduacio2n($plan)
     {
         $plan = PlanEstudio::findOrFail($plan);
         $this->authorizeForUser(user(), 'show', $plan);
