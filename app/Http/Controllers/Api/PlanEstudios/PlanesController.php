@@ -120,7 +120,9 @@ class PlanesController extends Controller
         $data['visionf_id'] = $vision->id;
         $plan->update($data);
 
+        if($mision_original)
         $mision_original->delete();
+        if($vision_original)
         $vision_original->delete();
     }
 
