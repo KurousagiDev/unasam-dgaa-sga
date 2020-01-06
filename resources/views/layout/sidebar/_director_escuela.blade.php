@@ -29,15 +29,15 @@ Asistencia
         <i class="arrow"></i>
     </a>
     <ul class="collapse">
-        @include('layout.sidebar._sidebar_item', ['id' => 'alumno_index', 'url' => route('plan_estudios.plan.index'), 'icon' => 'pli-book','text' => 'Planes de estudios', 'is_title' => true, 'new' => true])
-
-        {{--Registrar plan de estudios}
+      {{--}}  @include('layout.sidebar._sidebar_item', ['id' => 'alumno_index', 'url' => route('plan_estudios.plan.index'), 'icon' => 'pli-book','text' => 'Planes de estudios', 'is_title' => true, 'new' => true])
+--}}
+        {{--Registrar plan de estudios  --}}
         @include('layout.sidebar._sidebar_item', ['id' => 'registrar_plan_estudios', 'url' => route('verespecialidad'), 'text' => 'Registar plan de estudios', 'is_title' => false])
-        {{--Reporte de plan de estudios
+        {{--Reporte de plan de estudios  --}}
         @include('layout.sidebar._sidebar_item', ['id' => 'ver_plan_estudios', 'url' => route(''), 'text' => 'Ver plan de estudios', 'is_title' => false])
-        {{--Ver observacione de OGCU
+        {{--Ver observacione de OGCU  --}}
         @include('layout.sidebar._sidebar_item', ['id' => 'observaciones_ogcu', 'url' => route('verescuelas'), 'text' => 'Ver observaciones', 'is_title' => false])
-        --}}   </ul>
+        </ul>
 </li>
 <li class="list-header">Alumnos</li>
 @include('layout.sidebar._sidebar_item', ['id' => 'alumno_index', 'url' => route('alumno.index'), 'icon' => 'ti-search','text' => 'Búsqueda', 'is_title' => true])
