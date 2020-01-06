@@ -859,8 +859,8 @@ class PlanesController extends Controller
                         }
                     }
                     if (isset($c['unidadescompetenciasespecificas'])) {
-                        $u['descripcion'] = utf8_decode($u['descripcion']);
                         foreach ($c['unidadescompetenciasespecificas'] as $u) {
+                            $u['descripcion'] = utf8_decode($u['descripcion']);
                             if (isset($u['nuevo']) && $u['nuevo']) {
                                 $u['competencia_type'] = 'App\Models\Sga\CompetenciaEspecifica';
                                 $unidad = $competencia->unidadescompetenciasespecificas()->create($u);
