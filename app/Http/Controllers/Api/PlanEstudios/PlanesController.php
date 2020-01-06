@@ -447,7 +447,7 @@ class PlanesController extends Controller
         foreach ($cursos as $c) {
             $curso = $plan->cursos->whereLoose('id', $c['id'])->first();
             $curso->update([
-                'curso_area_formativa_id' => isset($c['curso_area_formativa_id'])?$c['curso_area_formativa_id']:null,
+                'curso_area_formativa_id' => !!$c['curso_area_formativa_id']?$c['curso_area_formativa_id']:null,
                 'investigacion' => $c['componente'] == 'investigacion'?1:0,
                 'ciudadania' => $c['componente'] == 'ciudadania'?1:0,
                 'responsabilidad' => $c['componente'] == 'responsabilidad'?1:0,
