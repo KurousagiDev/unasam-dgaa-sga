@@ -118,13 +118,16 @@
                 loading: false,
                 filtro: ''
             },
-            created: function () {
+            mounted: function(){
+                $("#panel").niftyOverlay();
                 this.obtenerDatos();
             },
             methods: {
                 obtenerDatos: function () {
+                    $("#panel").niftyOverlay('show');
                     this.$http.get('/api/plan_estudios/plan/' + '{{$plan->id}}' + '/descripcion_carrera').then(function (response) {
                         this.plan = response.data.plan;
+                        $("#panel").niftyOverlay('hide');
                     });
                 },
                 agregar: function (arreglo) {
@@ -135,12 +138,16 @@
                 },
                 guardar: function () {
                     this.loading = true;
+                    $("#panel").niftyOverlay('show');
                     this.$http.post('/api/plan_estudios/plan/' + '{{$plan->id}}' + '/descripcion_carrera', this.plan)
                         .then(function (response) {
                             this.loading = false;
+                            $("#panel").niftyOverlay('hide');
+                            this.obtenerDatos();
                             $.niftyNoty({type: 'success', container: "floating", title: 'Completado', message: 'Datos guardados', closeBtn: true, timer: 500});
                         }).catch(function (response) {
                             this.loading = false;
+                            $("#panel").niftyOverlay('hide');
                             $.niftyNoty({type: 'danger', container: "floating", title: 'Error', message: 'No guardado', closeBtn: true, timer: 500});
                         });
                 }
