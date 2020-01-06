@@ -87,7 +87,6 @@
 
                             @elseif(user()->esPlanesEstudios())
                                 @include('layout.sidebar._sidebar_item', ['id' => 'alumno_index', 'url' => route('plan_estudios.plan.index'), 'icon' => 'pli-book','text' => 'Planes de estudios', 'is_title' => true])
-                                @include('layout.sidebar._sidebar_item', ['id' => 'alumno_index', 'url' => route('plan_estudios.plan.observaciones'), 'icon' => 'pli-pie-chart-2','text' => 'Observaciones', 'is_title' => true])
                             @endif
                         @endif
                     </ul>
