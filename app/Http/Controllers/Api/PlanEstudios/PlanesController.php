@@ -164,7 +164,12 @@ class PlanesController extends Controller
         $plan = PlanEstudio::findOrFail($plan);
         $this->authorizeForUser(user(), 'update', $plan);
         $plan->estudio_demanda()->delete();
-        $plan->estudio_demanda()->create($request->get('estudio_demanda'));
+
+        $data = $request->get('estudio_demanda');
+        foreach ($data as $key => $columna) {
+            $data[$columna] = utf8_decode($data[$columna]);
+        }
+        $plan->estudio_demanda()->create($data);
     }
 
     /**
