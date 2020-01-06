@@ -308,8 +308,8 @@ class PlanesController extends Controller
         $plan->cursos()->create([
             'Escuela' => $plan->escuela->escuela_id,
             'Curricula' => $plan->curricula,
-            'Curso' => $curso['codigo'],
-            'Nombre' => $curso['nombre'],
+            'Curso' => $plan->escuela->escuela_id.$plan->curricula.$curso['codigo'],
+            'Nombre' => utf8_decode($curso['nombre']),
             'TipoCurso' => $curso['tipo'],
             'Ciclo' => $curso['ciclo'],
             'DepartamentoAcademico' => $curso['departamento_academico'],
