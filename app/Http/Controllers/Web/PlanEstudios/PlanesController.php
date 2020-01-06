@@ -27,7 +27,7 @@ class PlanesController extends Controller
      */
     public function index()
     {
-        $planes = PlanEstudio::select('id', 'escuela_id', 'curricula', 'codigo', 'denominacion')->whereIn('escuela_id', user()->escuelas()->pluck('escuelas.escuela_id')->toArray())
+        $planes = PlanEstudio::select('id', 'escuela_id', 'curricula', 'codigo', 'denominacion')->whereIn('escuela_id', user()->escuelas()->pluck('escuelas.id')->toArray())
             ->with('escuela')->where('editable', true)->get();
         $planes = $planes->sortBy('escuela.nombre')->values();
         return view('plan_estudios.planes.index', compact('planes'));
