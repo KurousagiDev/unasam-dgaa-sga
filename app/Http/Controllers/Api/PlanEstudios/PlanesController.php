@@ -112,8 +112,13 @@ class PlanesController extends Controller
         $mision_original = $plan->mision;
         $vision_original = $plan->vision;
 
-        $mision = Mision::create($request->get('mision'));
-        $vision = Vision::create($request->get('vision'));
+        $data_mision = $request->get('mision');
+        $data_mision['descripcion_mision'] = utf8_decode($data_mision['descripcion_mision']);
+        $mision = Mision::create($data_mision);
+
+        $data_vision = $request->get('vision');
+        $data_vision['descripcion_vision'] = utf8_decode($data_vision['descripcion_vision']);
+        $vision = Vision::create($data_vision);
 
         $data = $request->only(['justificacion']);
         $data['misionf_id'] = $mision->id;
