@@ -12,7 +12,7 @@
 @section('content')
     <div class="row" id="app">
         <div class="col-md-12">
-            <div class="panel panel-bordered-default">
+            <div class="panel panel-bordered-default" id="panel" data-target="#panel">
                 <div class="anchor" id="bases_legales"></div>
                 <div class="panel-heading">
                     <h3 class="panel-title">1.2 Bases legales
