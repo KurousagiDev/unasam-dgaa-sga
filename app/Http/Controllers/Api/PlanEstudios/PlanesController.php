@@ -469,7 +469,7 @@ class PlanesController extends Controller
                 }
             }
             $curso->update([
-                'curso_area_formativa_id' => $c['curso_area_formativa_id'],
+                'curso_area_formativa_id' => isset($c['curso_area_formativa_id'])?$c['curso_area_formativa_id']:null,
                 'investigacion' => $investigacion,
                 'ciudadania' => $ciudadania,
                 'responsabilidad' => $responsabilidad,
