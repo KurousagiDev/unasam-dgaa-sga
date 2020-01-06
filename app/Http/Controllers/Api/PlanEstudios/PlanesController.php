@@ -834,6 +834,7 @@ class PlanesController extends Controller
     private function guardarAreas($plan, $areas)
     {
         foreach ($areas as $a) {
+            $a['descripcion'] = utf8_decode($a['descripcion']);
             if ($a['nuevo']) {
                 $area = $plan->areasdesempenio()->create($a);
             }
@@ -846,6 +847,7 @@ class PlanesController extends Controller
             }
             if (isset($a['competenciasespecificas'])) {
                 foreach ($a['competenciasespecificas'] as $c) {
+                    $c['descripcion'] = utf8_decode($c['descripcion']);
                     if (isset($c['nuevo']) && $c['nuevo']) {
                         $competencia = $area->competenciasespecificas()->create($c);
                     }
@@ -857,6 +859,7 @@ class PlanesController extends Controller
                         }
                     }
                     if (isset($c['unidadescompetenciasespecificas'])) {
+                        $u['descripcion'] = utf8_decode($u['descripcion']);
                         foreach ($c['unidadescompetenciasespecificas'] as $u) {
                             if (isset($u['nuevo']) && $u['nuevo']) {
                                 $u['competencia_type'] = 'App\Models\Sga\CompetenciaEspecifica';
