@@ -81,7 +81,7 @@ class PlanesController extends Controller
      * @param int $id
      * @return \Illuminate\Http\Response
      */
-    public function edit($plan)
+    public function edit2($plan)
     {
         $plan = PlanEstudio::findOrFail($plan);
         $this->authorizeForUser(user(), 'show', $plan);
@@ -99,7 +99,7 @@ class PlanesController extends Controller
         return view('plan_estudios.planes.edit', compact('plan', 'datos', 'escuelas'));
     }
 
-    public function edit2($plan)
+    public function edit($plan)
     {
         $plan = PlanEstudio::findOrFail($plan);
         $this->authorizeForUser(user(), 'show', $plan);
