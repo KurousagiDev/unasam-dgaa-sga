@@ -12,7 +12,7 @@
         </div>
        <div class="row">
            <div class="col-md-8">
-               <h6 style="margin-bottom: 0">{{$datos->dg3}}/1 item(s) completado(s) </h6>
+               <h6 style="margin-bottom: 0">{{$datos->dg7}}/1 item(s) completado(s) </h6>
            </div>
            <div class="col-md-4">
                <ui-button color="green" v-if="detallado" type="primary" icon="edit" href="{{route('plan_estudios.plan.plan_estudios', [$plan])}}">Modificar</ui-button>
