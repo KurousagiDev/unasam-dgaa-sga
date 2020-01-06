@@ -446,34 +446,12 @@ class PlanesController extends Controller
         $cursos = $request->get('cursos');
         foreach ($cursos as $c) {
             $curso = $plan->cursos->whereLoose('id', $c['id'])->first();
-            if (isset($c['componente'])) {
-                if ($c['componente'] == 'investigacion') {
-                    $investigacion = 1;
-                } else {
-                    $investigacion = 0;
-                }
-                if ($c['componente'] == 'ciudadania') {
-                    $ciudadania = 1;
-                } else {
-                    $ciudadania = 0;
-                }
-                if ($c['componente'] == 'responsabilidad') {
-                    $responsabilidad = 1;
-                } else {
-                    $responsabilidad = 0;
-                }
-                if ($c['componente'] == 'experienciapre') {
-                    $experienciapre = 1;
-                } else {
-                    $experienciapre = 0;
-                }
-            }
             $curso->update([
                 'curso_area_formativa_id' => isset($c['curso_area_formativa_id'])?$c['curso_area_formativa_id']:null,
-                'investigacion' => $investigacion,
-                'ciudadania' => $ciudadania,
-                'responsabilidad' => $responsabilidad,
-                'experienciapre' => $experienciapre,
+                'investigacion' => $c['componente'] == 'investigacion'?1:0,
+                'ciudadania' => $c['componente'] == 'ciudadania'?1:0,
+                'responsabilidad' => $c['componente'] == 'responsabilidad'?1:0,
+                'experienciapre' => $c['componente'] == 'experienciapre'?1:0
             ]);
         }
     }
