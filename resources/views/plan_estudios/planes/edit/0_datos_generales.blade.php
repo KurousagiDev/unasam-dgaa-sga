@@ -20,8 +20,7 @@
                 <div class="panel-body">
                     <div class="row">
                         <div class="col-md-6">
-                            <ui-textbox floating-label label="Denominación del plan"
-                                        v-model="plan.denominacion" required></ui-textbox>
+                            <ui-textbox floating-label label="Denominación del plan" v-model="plan.denominacion" required></ui-textbox>
                         </div>
                         <div class="col-md-6">
                             <ui-textbox floating-label label="Código" disabled v-model="plan.codigo"></ui-textbox>
@@ -42,7 +41,7 @@
                 <div class="panel-heading">
                     <h3 class="panel-title">Resoluciones de aprobación
                         <ui-button color="primary" type="secondary" icon="add"
-                                   @click="agregar('resoluciones_aprobacion')">
+                                   @click="agregar('resoluciones_aprobacion', {descripcion: ''})">
                             Agregar
                         </ui-button>
                     </h3>
@@ -69,7 +68,7 @@
                     <h3 class="panel-title">Control de documentos
                         @if(user()->administrador())
                             <ui-button color="primary" type="secondary" icon="add"
-                                       @click="agregar('control_documentos')">
+                                       @click="agregar('control_documentos', {accion: '', cargo: '', nombre: '', fecha: ''})">
                                 Agregar
                             </ui-button>
                         @endif
@@ -94,8 +93,7 @@
                                 <tr v-for="(documento, index) in plan.control_documentos">
                                     <td class="pad-no text-middle text-center">
                                         @if(user()->administrador())
-                                            <input type="text" class="form-control table-control" required
-                                                   v-model="documento.accion">
+                                            <input type="text" class="form-control table-control" required v-model="documento.accion">
                                         @else
                                             @{{ documento.accion }}
                                         @endif
@@ -130,7 +128,7 @@
                 <div class="panel-heading">
                     <h3 class="panel-title">Control de cambios
                         <ui-button color="primary" type="secondary" icon="add"
-                                   @click="agregar('control_cambios')">
+                                   @click="agregar('control_cambios', {version: '', aprobo: '', fecha_aprobacion: '', descripcion: '', instrumento: ''})">
                             Agregar
                         </ui-button>
                     </h3>
@@ -188,7 +186,7 @@
                     <h3 class="panel-title">
                         Comisión de Plan de Estudios Actualizado
                         <ui-button color="primary" type="secondary" icon="add"
-                                   @click="agregar('comision_actualizacion')">
+                                   @click="agregar('comision_actualizacion', {cargo: '', nombre: '', vinculacion: ''})">
                             Agregar
                         </ui-button>
                     </h3>
@@ -293,35 +291,45 @@
                 loading: false,
                 filtro: ''
             },
-            created: function () {
+            mounted: function(){
+                $("#panel").niftyOverlay();
                 this.obtenerDatos();
             },
             methods: {
                 obtenerDatos: function () {
+                    $("#panel").niftyOverlay('show');
                     this.$http.get('/api/plan_estudios/plan/' + '{{$plan->id}}' + '/datos_generales').then(function (response) {
                         this.plan = response.data.plan;
+                        $("#panel").niftyOverlay('hide');
                     });
                 },
-                agregar: function (arreglo) {
-                    this.plan[arreglo].push({});
+                agregar: function (arreglo, item) {
+                    let i = item || {};
+                    this.plan[arreglo].push(i);
                 },
                 quitar: function (arreglo, index) {
                     this.plan[arreglo].splice(index, 1);
                 },
                 guardar: function () {
                     this.loading = true;
+                    $("#panel").niftyOverlay('show');
                     this.$http.post('/api/plan_estudios/plan/' + '{{$plan->id}}' + '/datos_generales', this.plan)
                         .then(function (response) {
+                            $("#panel").niftyOverlay('hide');
                             this.loading = false;
+                            this.obtenerDatos();
                             $.niftyNoty({
-                                type: 'success',
-                                container: "floating",
-                                title: 'Completado',
-                                message: 'Datos guardados',
-                                closeBtn: true,
-                                timer: 500
+                                type: 'success', container: "floating", title: 'Completado',
+                                message: 'Datos guardados', closeBtn: true, timer: 500
                             });
+                        }).catch(function (response) {
+                        this.loading = false;
+                        $("#panel").niftyOverlay('hide');
+                        $.niftyNoty({
+                            type: 'danger', container: "floating", title: 'Error',
+                            message: 'No guardado', closeBtn: true, timer: 500
                         });
+                    });
                 }
             }
         });
