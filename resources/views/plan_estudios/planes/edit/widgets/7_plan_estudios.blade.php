@@ -23,11 +23,7 @@
     <div class="col-md-5" v-if="detallado">
         <ul class="list-group">
             <li class="list-group-item list-item-sm">
-                4.1 Competencias genéricas
-                <div class="badge badge-default">Sí</div>
-            </li>
-            <li class="list-group-item list-item-sm">
-                4.2 Competencias específicas
+                Distribución de asignaturas según áreas formativas
                 <div class="badge badge-default">Sí</div>
             </li>
         </ul>

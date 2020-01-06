@@ -13,9 +13,9 @@
     <div class="row" id="app">
         <div class="col-md-12">
             <div class="panel panel-bordered-default" id="panel" data-target="#panel">
-                <div class="anchor" id="areas_desempenio"></div>
+                <div class="anchor" id="distribucion"></div>
                 <div class="panel-heading">
-                    <h3 class="panel-title">4.1 Competencias específicas</h3>
+                    <h3 class="panel-title">7.1 Distribución de asignaturas según áreas formativas</h3>
                 </div>
                 <div class="panel-body">
                     <div class="row">
@@ -103,13 +103,9 @@
             </h6>
         </div>
         <div class="list-group bg-trans">
-            <a href="#competencias_academicas" class="list-group-item list-item-sm">
+            <a href="#distribucion" class="list-group-item list-item-sm">
                 <span class="badge badge-primary badge-icon badge-fw pull-left"></span>
-                4.1 Competencias genéricas
-            </a>
-            <a href="#requisitos_ingreso" class="list-group-item list-item-sm">
-                <span class="badge badge-primary badge-icon badge-fw pull-left"></span>
-                4.2 Competencias específicas
+                Distribución de asignaturas según áreas formativas
             </a>
         </div>
     </div>

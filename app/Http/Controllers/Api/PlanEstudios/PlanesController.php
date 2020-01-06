@@ -399,11 +399,11 @@ class PlanesController extends Controller
     }
 
     /**
-     * AREAS DE FORMACION GENERAL
+     * PLAN DE ESTUDIOS
      */
 
     /**
-     * Obtiene perfil de egreso
+     * Obtiene plan de estudios
      *
      * @param $plan
      * @return array
@@ -433,7 +433,7 @@ class PlanesController extends Controller
     }
 
     /**
-     * Guarda perfil de egreso
+     * Guarda plan de estudios
      *
      * @param $plan
      * @return array
@@ -446,26 +446,35 @@ class PlanesController extends Controller
         $cursos = $request->get('cursos');
         foreach ($cursos as $c) {
             $curso = $plan->cursos->whereLoose('id', $c['id'])->first();
-            $curso->update([
-                'unidad_competencia_id' => $c['unidad_competencia_id']
-            ]);
-            foreach ($c['capacidades'] as $capacidad) {
-                if (isset($capacidad['id'])) {
-                    $capa = PlanCapacidad::where('id', $capacidad['id'])->first();
-                    if ($capacidad['eliminar']) {
-                        $capa->delete();
-                        continue;
-                    }
-
-                    $capa->update([
-                        'nombre' => utf8_decode($capacidad['nombre'])
-                    ]);
+            if (isset($c['componente'])) {
+                if ($c['componente'] == 'investigacion') {
+                    $investigacion = 1;
                 } else {
-                    $curso->capacidades()->create([
-                        'nombre' => utf8_decode($capacidad['nombre'])
-                    ]);
+                    $investigacion = 0;
+                }
+                if ($c['componente'] == 'ciudadania') {
+                    $ciudadania = 1;
+                } else {
+                    $ciudadania = 0;
+                }
+                if ($c['componente'] == 'responsabilidad') {
+                    $responsabilidad = 1;
+                } else {
+                    $responsabilidad = 0;
+                }
+                if ($c['componente'] == 'experienciapre') {
+                    $experienciapre = 1;
+                } else {
+                    $experienciapre = 0;
                 }
             }
+            $curso->update([
+                'curso_area_formativa_id' => $c['curso_area_formativa_id'],
+                'investigacion' => $investigacion,
+                'ciudadania' => $ciudadania,
+                'responsabilidad' => $responsabilidad,
+                'experienciapre' => $experienciapre,
+            ]);
         }
     }
 

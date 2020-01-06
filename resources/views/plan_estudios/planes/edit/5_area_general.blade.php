@@ -6,7 +6,7 @@
     <li>
         <a href="{{route('plan_estudios.plan.edit', ['plan'=>$plan->id])}}">{{$plan->escuela->abreviatura}}</a>
     </li>
-    <li class="active">Perfil de egreso</li>
+    <li class="active">Áres de formación general y específica</li>
 @endsection
 
 @section('content')
@@ -124,8 +124,8 @@
     <div class="list-group bg-trans">
         <div class="list-group-item list-item-sm">
             <h6 class="text-uppercase">
-                <div class="badge badge-success badge-icon badge-fw pull-left">4</div>
-                Perfil de egreso
+                <div class="badge badge-success badge-icon badge-fw pull-left">5</div>
+                Áres de formación
             </h6>
         </div>
         <div class="list-group bg-trans">
