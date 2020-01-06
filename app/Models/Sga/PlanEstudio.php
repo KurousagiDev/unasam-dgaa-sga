@@ -26,6 +26,10 @@ class PlanEstudio extends Model
         'fecha_observacion', 'nombre_revisor'
     ];
 
+    protected $casts = [
+        'editable' => 'boolean'
+    ];
+
     public function areasdesempenio()
     {
         return $this->hasMany(AreaDesempenio::class, 'plan_estudios_id', 'id');

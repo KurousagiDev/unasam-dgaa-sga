@@ -122,6 +122,15 @@ class User extends Authenticatable
         return $this->roles->contains('id', '1');
 
     }
+    /**
+     * Retorna si el modelo es para planes curriculares
+     *
+     * @return mixed
+     */
+    public function esPlanesEstudios()
+    {
+        return $this->roles->contains('codigo', 'planes');
+    }
 
 
     /**

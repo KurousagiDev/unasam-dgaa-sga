@@ -6,7 +6,7 @@
     <li>{{$plan->escuela->abreviatura}}</li>
 @endsection
 
-@section('containerclass','aside-in aside-bright')
+@section('containerclass','aside-bright')
 @section('aside')
     <p class="pad-hor mar-top text-semibold text-main">
         <span class="pull-right badge badge-warning">{{$escuelas->count()}}</span>Escuelas
@@ -23,6 +23,7 @@
     </div>
 @endsection
 @section('content')
+    @if($plan->porcentaje > 75)
     <div class="row" id="app">
         <div class="col-md-12">
             <div class="panel panel-bordered-default">
@@ -60,6 +61,15 @@
             </div>
         </div>
     </div>
+    @else
+        <div class="row">
+            <div class="col-md-12">
+                <div class="alert alert-info">
+                    El resumen estará disponible cuando ingrese más datos en su plan curricular.
+                </div>
+            </div>
+        </div>
+    @endif
 @endsection
 @section('js')
     <script>

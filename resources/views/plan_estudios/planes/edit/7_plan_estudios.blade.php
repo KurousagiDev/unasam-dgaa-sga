@@ -6,7 +6,7 @@
     <li>
         <a href="{{route('plan_estudios.plan.edit', ['plan'=>$plan->id])}}">{{$plan->escuela->abreviatura}}</a>
     </li>
-    <li class="active">Perfil de egreso</li>
+    <li class="active">Plan de estudios</li>
 @endsection
 
 @section('content')

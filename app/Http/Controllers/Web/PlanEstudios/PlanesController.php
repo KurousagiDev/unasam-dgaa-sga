@@ -23,15 +23,18 @@ class PlanesController extends Controller
     /**
      * Display a listing of the resource.
      *
-     * @return \Illuminate\Http\Response
+     * @return \Illuminate\Contracts\View\Factory|\Illuminate\View\View
      */
     public function index()
     {
-        //
+        $planes = PlanEstudio::select('id', 'escuela_id', 'curricula', 'codigo', 'denominacion')->whereIn('escuela_id', user()->escuelas()->pluck('escuelas.escuela_id')->toArray())
+            ->with('escuela')->where('editable', true)->get();
+        $planes = $planes->sortBy('escuela.nombre')->values();
+        return view('plan_estudios.planes.index', compact('planes'));
     }
 
     /**
-     * Show the form for creating a new resource.
+     * Show the form for creating   a new resource.
      *
      * @return \Illuminate\Http\Response
      */
@@ -73,6 +76,23 @@ class PlanesController extends Controller
         });
         $escuelas = $escuelas->sortByDesc('porcentaje');
         return view('plan_estudios.planes.show', compact('plan', 'datos', 'escuelas'));
+    }
+    public function observaciones($plan)
+    {
+        $plan = PlanEstudio::findOrFail($plan);
+        $this->authorizeForUser(user(), 'show', $plan);
+        $datos = DB::connection('sqlsrv')->select('EXEC plan_curricular.kw_plan_estudios_escuela_obtener_estadisticas ?', [$plan->id]);
+        $datos = $this->convierteConsultaAObjeto($datos)->first();
+        $escuelas = Escuela::where('activo', true)->get();
+        $escuelas->map(function ($escuela) use ($plan) {
+            $escuela->porcentaje = random_int(0, 100);
+            if ($escuela->id === $plan->escuela_id) {
+                $escuela->porcentaje = 89;
+            }
+            return $escuela;
+        });
+        $escuelas = $escuelas->sortByDesc('porcentaje');
+        return view('plan_estudios.planes.observaciones', compact('plan', 'datos', 'escuelas'));
     }
 
     /**
@@ -220,13 +240,16 @@ class PlanesController extends Controller
 
         return view('plan_estudios.planes.edit.8_perfil_docente', compact('plan'));
     }
+
     public function implementacionCurriculo($plan)
     {
         $plan = PlanEstudio::findOrFail($plan);
         $this->authorizeForUser(user(), 'show', $plan);
 
         return view('plan_estudios.planes.edit.10_implementacion_curriculo', compact('plan'));
-    }public function graduacion($plan)
+    }
+
+    public function graduacion($plan)
     {
         $plan = PlanEstudio::findOrFail($plan);
         $this->authorizeForUser(user(), 'show', $plan);

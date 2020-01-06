@@ -6,7 +6,7 @@
     <li>{{$plan->escuela->abreviatura}}</li>
 @endsection
 
-@section('containerclass','aside-in aside-bright')
+@section('containerclass','aside-bright')
 @section('aside')
     <p class="pad-hor mar-top text-semibold text-main">
         <span class="pull-right badge badge-warning">{{$escuelas->count()}}</span>Escuelas
