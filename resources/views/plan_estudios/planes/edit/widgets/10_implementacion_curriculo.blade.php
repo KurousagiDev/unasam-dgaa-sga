@@ -15,8 +15,8 @@
                <h6 style="margin-bottom: 0">{{$datos->dg3}}/1 item(s) completado(s) </h6>
            </div>
            <div class="col-md-4">
-               <ui-button color="green" v-if="detallado" type="primary" icon="edit" href="{{route('plan_estudios.plan.perfil_docente', [$plan])}}">Modificar</ui-button>
-               <ui-button color="green" v-else type="primary" icon="edit" href="{{route('plan_estudios.plan.perfil_docente', [$plan])}}">Modificar</ui-button>
+               <ui-button color="green" v-if="detallado" type="primary" icon="edit" href="{{route('plan_estudios.plan.implementacion_curriculo', [$plan])}}">Modificar</ui-button>
+               <ui-button color="green" v-else type="primary" icon="edit" href="{{route('plan_estudios.plan.implementacion_curriculo', [$plan])}}">Modificar</ui-button>
            </div>
        </div>
     </div>

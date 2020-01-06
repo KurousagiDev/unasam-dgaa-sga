@@ -347,9 +347,15 @@ class PlanesController extends Controller
         });
         $competencias = DB::connection('sqlsrv')->select('EXEC plan_curricular.kw_plan_estudios_escuela_obtener_competencias ?', [$plan->id]);
         $competencias = $this->convierteConsultaAObjeto($competencias);
-
+        $cursos = $this->convierteModelosAObjeto($plan->cursos);
+        $cursos->map(function($curso){
+            if (!is_array($curso->capacidades)) {
+                $curso->capacidades = [];
+                return $curso;
+            }
+        });
         $plan = [
-            'cursos' => $this->convierteModelosAObjeto($plan->cursos)
+            'cursos' => $cursos
         ];
 
         return compact('plan', 'competencias');

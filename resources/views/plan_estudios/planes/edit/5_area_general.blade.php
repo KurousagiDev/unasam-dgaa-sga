@@ -13,9 +13,9 @@
     <div class="row" id="app">
         <div class="col-md-12">
             <div class="panel panel-bordered-default" id="panel" data-target="#panel">
-                <div class="anchor" id="areas_desempenio"></div>
+                <div class="anchor" id="competencias_academicas"></div>
                 <div class="panel-heading">
-                    <h3 class="panel-title">4.1 Competencias específicas</h3>
+                    <h3 class="panel-title">5 Mapa de competencias</h3>
                 </div>
                 <div class="panel-body">
                     <div class="row">
@@ -93,7 +93,7 @@
                                         <br>
                                         <b>Capacidades:</b> @{{curso.capacidades.length}}
                                         <br>
-                                        <ui-button color="primary" class="mar-top" icon="add">Agregar capacidad
+                                        <ui-button color="primary" class="mar-top" icon="add" @click="agregarCapacidad(curso)">Agregar capacidad
                                         </ui-button>
                                     </td>
                                     <td class="text-center" >
@@ -131,11 +131,7 @@
         <div class="list-group bg-trans">
             <a href="#competencias_academicas" class="list-group-item list-item-sm">
                 <span class="badge badge-primary badge-icon badge-fw pull-left"></span>
-                4.1 Competencias genéricas
-            </a>
-            <a href="#requisitos_ingreso" class="list-group-item list-item-sm">
-                <span class="badge badge-primary badge-icon badge-fw pull-left"></span>
-                4.2 Competencias específicas
+                5 Mapa de competencias
             </a>
         </div>
     </div>
