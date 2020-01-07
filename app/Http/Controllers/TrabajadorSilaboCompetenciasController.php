@@ -269,7 +269,7 @@ class TrabajadorSilaboCompetenciasController extends Controller
         }
         $cursoprogramado->unidadcompetencia = $cursoprogramado->datoscurso->unidadescompetencias->descripcion;
 
-        $cursoprogramado2 = $this->convierteModeloAObjeto($cursoprogramado->toArray());
+        $cursoprogramado2 = $this->convierteModeloAObjeto($cursoprogramado);
 
 
         $cursoprogramado->capacidades = $cursoprogramado->datoscurso->capacidades;
