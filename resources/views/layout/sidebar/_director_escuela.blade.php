@@ -34,8 +34,8 @@ Asistencia
         {{--Registrar plan de estudios  --}}
         @include('layout.sidebar._sidebar_item', ['id' => 'registrar_plan_estudios', 'url' => route('verespecialidad'), 'text' => 'Registar plan de estudios', 'is_title' => false])
         {{--Reporte de plan de estudios  --}}
-        @include('layout.sidebar._sidebar_item', ['id' => 'ver_plan_estudios', 'url' => route(''), 'text' => 'Ver plan de estudios', 'is_title' => false])
-        {{--Ver observacione de OGCU  --}}
+        @include('layout.sidebar._sidebar_item', ['id' => 'ver_plan_estudios', 'url' => route('verplanes'), 'text' => 'Ver plan de estudios', 'is_title' => false])
+        {{--Ver observacione de OGCU  s --}}
         @include('layout.sidebar._sidebar_item', ['id' => 'observaciones_ogcu', 'url' => route('verescuelas'), 'text' => 'Ver observaciones', 'is_title' => false])
         </ul>
 </li>
