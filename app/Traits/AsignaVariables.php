@@ -89,7 +89,7 @@ trait AsignaVariables
 
     public function convierteModeloAObjeto($collection)
     {
-        if (is_null($collection) || $collection->isEmpty()) {
+        if (is_null($collection) /*|| $collection->isEmpty()*/) {
             return collect(['id' => 0]);
         }
 
