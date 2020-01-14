@@ -12,7 +12,7 @@
                     <div class="panel-body">
                         <div class="row">
                             <div class="col-md-12">
-                                <img src="{{asset('images/bg/bg_mejora_competencias.png')}}" style="width: 100%" alt="">
+                                <iframe width="560" height="315" src="https://www.youtube.com/embed/pj0BIfSZ4QI" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
                             </div>
                         </div>
                         <div class="row mar-top">
