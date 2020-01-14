@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Api\PlanEstudios;
 
+use App\Ciclo;
 use App\Models\Sga\CursoAreaFormativa;
 use App\Models\Sga\Mision;
 use App\Models\Sga\PlanCapacidad;
@@ -290,7 +291,8 @@ class PlanesController extends Controller
         $plan = [
             'cursos' => $this->convierteConsultaAObjeto($plan->cursos)
         ];
-        return compact('plan');
+        $codigo = 1;
+        return compact('plan','codigo');
     }
 
     /**
@@ -305,10 +307,12 @@ class PlanesController extends Controller
         $plan = PlanEstudio::findOrFail($plan);
         $this->authorizeForUser(user(), 'update', $plan);
         $curso = $request->all();
+        $ciclo = Ciclo::where('Ciclo', trim($curso['ciclo']))->firstOrFail();
         $plan->cursos()->create([
             'Escuela' => $plan->escuela->escuela_id,
             'Curricula' => $plan->curricula,
             'Curso' => $plan->escuela->escuela_id.$plan->curricula.$curso['codigo'],
+            'Mascara' => $ciclo['codigo'],
             'Nombre' => utf8_decode($curso['nombre']),
             'TipoCurso' => $curso['tipo'],
             'Ciclo' => $curso['ciclo'],

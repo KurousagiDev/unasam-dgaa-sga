@@ -22,7 +22,7 @@
                         <div class="col-md-2">
                             <div class="form-group">
                                 <label for="codigo" class="control-label">Número</label>
-                                <input type="text" class="form-control" id="codigo" name="codigo" maxlength="2"
+                                <input type="text" class="form-control" id="codigo" name="codigo" maxlength="1"
                                        v-model="curso.codigo">
                             </div>
                         </div>
