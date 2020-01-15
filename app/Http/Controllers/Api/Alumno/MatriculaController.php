@@ -343,14 +343,14 @@ class MatriculaController extends Controller
           if ($rendimiento->Vez >= 3) {
               $rendimiento->delete();
               return response([
-                  'message' => 'Eliminado.',
+                  'msg' => 'Eliminado.',
                   'minimo' => $minimo,
                   'matriculados' => $matriculados
               ], 200);
 
           }
         return response([
-            'message' => 'No se puede eliminar, no está en riesgo académico.',
+            'msg' => 'No se puede eliminar, no está en riesgo académico.',
             'minimo' => $minimo,
             'matriculados' => $matriculados
         ], 401);
