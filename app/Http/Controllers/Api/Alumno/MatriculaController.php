@@ -337,15 +337,15 @@ class MatriculaController extends Controller
             'motivo' => 'Retiro de materias, 10ma semana.'
         ]);
 
-        $rendimiento->delete();
-        return response([
-            'message' => 'Eliminado.',
-            'minimo' => $minimo,
-            'matriculados' => $matriculados
-        ], 200);
 
-        /*
+
           if ($rendimiento->Vez >= 3) {
+              $rendimiento->delete();
+              return response([
+                  'message' => 'Eliminado.',
+                  'minimo' => $minimo,
+                  'matriculados' => $matriculados
+              ], 200);
 
           }
         return response([
@@ -353,7 +353,7 @@ class MatriculaController extends Controller
             'minimo' => $minimo,
             'matriculados' => $matriculados
         ], 401);
-        */
+
 
     }
 
