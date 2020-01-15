@@ -270,9 +270,10 @@ class MatriculaController extends Controller
           }
         */
         if (!user()->administrador()) {
-            return response([
+          /*  return response([
                 'msg' => 'No se puede modificar'
             ], 401);
+          */
         }
 
         $rendimiento_audit = $rendimiento->toArray();
