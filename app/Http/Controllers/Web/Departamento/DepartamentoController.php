@@ -60,6 +60,7 @@ class DepartamentoController extends Controller
      */
     public function show($departamento)
     {
+
         $departamento = DepartamentoAcademico::findOrFail($departamento);
         $cursos = $departamento->cursos()->programados(config('settings')->semestre)->count() ?: 1;
         $silabos = $departamento->cursos()->programados(config('settings')->semestre)->get()->filter(function ($curso) {
