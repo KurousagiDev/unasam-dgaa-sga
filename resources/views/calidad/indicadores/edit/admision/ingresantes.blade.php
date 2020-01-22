@@ -128,7 +128,6 @@
                     minimo: 0,
                     satisfactorio: 0,
                     sobresaliente: 0,
-                    minimo: 0,
                     periodos: [],
                     variables: []
                 },

@@ -1,16 +1,16 @@
 @extends('layouts.calidad.app')
 @section('title')
-    <div class="col-xs-12 text-center">
+    <div class="col-8">
         <q-toolbar-title>
             {{utf8_encode($proceso->nombre)}}
         </q-toolbar-title>
     </div>
+    <div class="col-4 text-right">
+        <q-btn target="_blank" label="Consolidado" icon="view_carousel" type="a" href="/calidad/Proceso{{$proceso->id}}.xlsx" color="primary" flat></q-btn>
+    </div>
 @endsection
 @section('content')
     <div class="row q-col-gutter-sm">
-        <div class="col-12">
-            BOTONES DE CONTROL ACA
-        </div>
         <div class="col-6" v-for="indicador in proceso.indicadores">
             <q-card square>
                 <q-card-section>
@@ -65,8 +65,12 @@
                 <q-card-actions align="around">
                     <!--q-btn flat label="Ver reporte" type="a" icon="table"
                            :href="'/calidad/proceso/'+proceso.id+'/indicador/'+indicador.id"></q-btn-->
+
+                    <q-btn target="_blank" label="Descargar" icon="arrow_downward" type="a"
+                           :href="'/calidad/'+indicador.proceso_id+indicador.orden+'.xlsx'" color="primary" flat></q-btn>
                     <q-btn flat label="Ingreso de datos" :color="proceso.color" type="a" icon="edit"
                            :href="'/calidad/proceso/'+proceso.id+'/indicador/'+indicador.id+'/edit'"></q-btn>
+
                 </q-card-actions>
 
             </q-card>

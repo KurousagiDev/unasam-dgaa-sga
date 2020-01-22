@@ -21,7 +21,9 @@
                         <div class="col-12">
                             <div class="row q-col-gutter-sm">
                                 <div class="col-12">
-                                    <div class="text-h6 text-weight-thin">Datos</div>
+                                    <div class="text-h6 text-weight-thin">Datos
+                                        <q-btn flat icon="edit" color="primary" dense @click="editando = true"></q-btn>
+                                    </div>
                                 </div>
                                 <div class="col-12">
                                     <div class="text-body2">Mínimo: @{{ indicador.minimo }}</div>
@@ -43,10 +45,10 @@
                     </div>
                 </q-card-section>
                 <q-separator></q-separator>
-                <q-card-actions align="right">
+                <q-card-actions align="right" vertical>
                     <q-btn label="Guardar" icon="save" @click="guardar" color="primary" flat></q-btn>
+                    <q-btn target="_blank" label="Descargar" icon="arrow_downward" type="a" :href="'/calidad/'+indicador.proceso_id+indicador.orden+'.xlsx'" color="primary" flat></q-btn>
                 </q-card-actions>
-
             </q-card>
         </div>
         <div class="col-8">
@@ -90,6 +92,7 @@
             </div>
         </div>
     </div>
+    @include('calidad.indicadores._selector_cantidades')
 @endsection
 @section('js')
     <script src="{{asset('js/plugins/lodash.js')}}"></script>
@@ -98,9 +101,13 @@
         new Vue({
             el: "#app",
             data: {
+                editando: false,
                 indicador: {
                     periodos: [],
-                    variables: []
+                    variables: [],
+                    minimo: 0,
+                    satisfactorio: 0,
+                    sobresaliente: 0,
                 },
                 valores: []
             },
