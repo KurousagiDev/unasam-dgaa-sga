@@ -9,7 +9,7 @@
 @section('content')
     <div class="row q-col-gutter-sm">
         <div class="col-4">
-            <q-card square>
+            <q-card square flat bordered>
                 <q-card-section>
                     <div class="row q-col-gutter-sm">
                         <div class="col-12">
@@ -42,6 +42,7 @@
                         </div>
                     </div>
                 </q-card-section>
+                <q-separator></q-separator>
                 <q-card-actions align="right">
                     <q-btn label="Guardar" icon="save" @click="guardar" color="primary" flat></q-btn>
                 </q-card-actions>

@@ -221,4 +221,5 @@ Route::group(['prefix' => 'evaluacion_competencias', 'middleware' => ['web', 'au
 Route::group(['prefix' => 'calidad', 'middleware' => ['web', 'auth:admin,docente,alumno']], function () {
     Route::resource('proceso', 'Api\Calidad\ProcesosController');
     Route::resource('proceso.indicador', 'Api\Calidad\Procesos\IndicadoresController');
+    Route::get('proceso/{proceso}/indicador/{indicador}/admision/ingresantes', 'Api\Calidad\Procesos\Indicadores\AdmisionController@ingresantes');
 });

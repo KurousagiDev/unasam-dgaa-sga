@@ -142,6 +142,17 @@
             }
         },
         methods: {
+            obtenerEscuelas: function () {
+                this.loading = true;
+                this.$http.get('/api/escuela').then(function (response) {
+                    this.escuelas = response.data.escuelas;
+                    this.escuela_id = response.data.escuela;
+                    this.loading = false;
+                }).catch(function (error) {
+                    console.log(error);
+                    this.loading = false;
+                });
+            },
             formateaDecimales: function (numero, decimales) {
                 decimales = decimales || 2;
                 return parseFloat(numero).toFixed(decimales);
@@ -168,6 +179,9 @@
     })
 </script>
 <!-- Page -->
+<script src="{{asset('js/plugins/lodash.js')}}"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/2.7.1/Chart.min.js"></script>
+<script src="https://unpkg.com/vue-chartjs/dist/vue-chartjs.min.js"></script>
 @yield('js')
 </body>
 </html>

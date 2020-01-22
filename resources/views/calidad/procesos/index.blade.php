@@ -7,25 +7,41 @@
     </div>
 @endsection
 @section('content')
-    <div class="row q-col-gutter-sm">
-       <div class="col-4" v-for="proceso in procesos">
-           <q-card square :class="'text-white bg-'+proceso.color">
-               <q-card-section>
-                   <div class="text-h5">@{{ proceso.nombre }}</div>
-               </q-card-section>
-               <q-separator inset></q-separator>
-               <q-card-section>
-                  <div class="row q-col-gutter-sm">
-                      <div class="col-12">
-                          <div class="text-body1"><b>Indicadores: </b>@{{ proceso.indicadores_count }}</div>
-                      </div>
-                  </div>
-               </q-card-section>
-               <q-card-actions align="right">
-                   <q-btn flat label="Ver indicadores" type="a" :href="'/calidad/proceso/'+proceso.id+'/indicador'"></q-btn>
-               </q-card-actions>
-           </q-card>
-       </div>
+    <div class="row q-col-gutter-sm justify-center">
+        <div class="col-8">
+            <q-card>
+                <q-card-section>
+                    <div class="row">
+                        <div class="col-12">
+                            <div class="q-markup-table q-table--flat q-table--bordered q-table__container q-table--dense q-table--horizontal-separator">
+                                <table class="q-table">
+                                    <thead>
+                                    <tr>
+                                        <th>N°</th>
+                                        <th>Nombre</th>
+                                        <th>Indicadores</th>
+                                        <th>Acciones</th>
+                                    </tr>
+                                    </thead>
+                                    <tbody>
+                                    <tr v-for="(proceso, index) in procesos">
+                                        <td>@{{ index + 1 }}</td>
+                                        <td>@{{ proceso.nombre }}</td>
+                                        <td class="text-center">@{{ proceso.indicadores_count }}</td>
+                                        <td class="text-center">
+                                            <q-btn flat label="Ver indicadores" type="a" color="primary"
+                                                   :href="'/calidad/proceso/'+proceso.id+'/indicador'"></q-btn>
+                                        </td>
+                                    </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </q-card-section>
+            </q-card>
+
+        </div>
     </div>
 @endsection
 @section('js')

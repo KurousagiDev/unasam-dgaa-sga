@@ -63,6 +63,9 @@ class IndicadoresController extends Controller
      */
     public function edit(Proceso $proceso, Indicador $indicador)
     {
+        if($indicador->calculable){
+            return view("calidad.indicadores.edit.{$indicador->vista}", compact('proceso','indicador'));
+        }
         return view('calidad.indicadores.edit', compact('proceso','indicador'));
     }
 

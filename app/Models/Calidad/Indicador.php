@@ -9,6 +9,9 @@ class Indicador extends Model
     protected $connection = 'sqlsrv';
     protected $table = 'calidad.indicadores';
 
+    protected $fillable = [
+        'minimo','satisfactorio','sobresaliente'
+    ];
     protected $casts = [
         'calculable' => 'boolean'
     ];

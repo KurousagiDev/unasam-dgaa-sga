@@ -8,6 +8,9 @@
 @endsection
 @section('content')
     <div class="row q-col-gutter-sm">
+        <div class="col-12">
+            BOTONES DE CONTROL ACA
+        </div>
         <div class="col-6" v-for="indicador in proceso.indicadores">
             <q-card square>
                 <q-card-section>
