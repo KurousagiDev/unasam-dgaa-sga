@@ -1309,7 +1309,7 @@ class PlanEstudiosController extends Controller
     {
 
 
-        $curricula = Curricula::where('Escuela', $escuela->escuela_id)->orderBy('Curricula', 'Desc')->firstOrFail();
+        $curricula = Curricula::where('Escuela', $escuela->escuela_id)->where('Vigente',1)->orderBy('Curricula', 'Desc')->firstOrFail();
         $ciclo = Ciclo::OrderBy('Numero', 'ASC')->get();
         $plan = PlanEstudio::where('escuela_id', $escuela->id)->first();
         $plan->cursos->map(function ($curso) {
