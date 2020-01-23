@@ -13,6 +13,8 @@
  * Legajos docentes
  */
 Route::group(['middleware' => ['auth:admin,docente']], function () {
+    Route::resource('trabajador.notificaciones', 'Trabajador\NotificacionesController');
+
     Route::get('trabajador/{trabajador}/docente/{docente}/copy', 'TrabajadorDocenteController@copy')->name('trabajador.docente.copy');
     Route::resource('trabajador.docente', 'TrabajadorDocenteController');
     Route::resource('trabajador.actividad_semestral', 'ActividadSemestralController');

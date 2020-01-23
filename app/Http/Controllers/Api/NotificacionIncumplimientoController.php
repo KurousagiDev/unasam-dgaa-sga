@@ -55,7 +55,13 @@ class NotificacionIncumplimientoController extends Controller
         $notificacion->semestre = $semestre;
         $notificacion->motivo_notificacion = $request->get('motivo_notificacion');
         $notificacion->notificado = $notificado;
+        $notificacion->notificador_id = user()->getId();
+        $notificacion->notificador_type = get_class(user());
         $notificacion->mensaje = utf8_decode($request->get('mensaje'));
+        $notificacion->url = utf8_decode($request->get('url'));
+        $notificacion->corregido = 0;
+        $notificacion->curso_programado_id = utf8_decode($request->get('curso_programado_id'));
+        $notificacion->color = utf8_decode($request->get('color'));
 
         $notificacion->save();
         $notificacion->mensaje = utf8_encode($notificacion->mensaje);

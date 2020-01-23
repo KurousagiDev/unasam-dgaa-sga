@@ -97,7 +97,7 @@
                                            class="btn btn-xs btn-hover-info btn-icon add-tooltip">
                                             <i class="fa fa-file"></i>
                                         </a>
-                                        <button v-else @click="notificarDocente(docente, 'legajo')"
+                                        <button v-else @click="notificarDocente(docente, 'legajo', 'Falta completar su legajo del semestre ' + semestre.Semestre, '/trabajador/' + docente.Trabajador + '/docente', 'warning')"
                                                 data-toggle="tooltip"
                                                 :data-original-title="textoNotificacion(docente, 'legajo')"
                                                 class="btn btn-xs btn-hover-danger btn-icon add-tooltip bord-no"
@@ -124,7 +124,7 @@
                                            class="btn btn-xs btn-hover-info btn-icon add-tooltip">
                                             <i class="fa fa-file"></i>
                                         </a>
-                                        <button v-else @click="notificarDocente(docente, 'silabo')"
+                                        <button v-else @click="notificarDocente(docente, 'silabo', 'Falta completar sus silabos ' + semestre.Semestre + '. ' + '('+docente.silabo.silabos +'/'+ docente.silabo.total+')', '/trabajador/' + docente.Trabajador + '/silabo', 'info')"
                                                 data-toggle="tooltip"
                                                 :data-original-title="textoNotificacion(docente, 'silabo')"
                                                 class="btn btn-xs btn-hover-danger btn-icon add-tooltip bord-no"
@@ -151,7 +151,7 @@
                                            class="btn btn-xs btn-hover-info btn-icon add-tooltip">
                                             <i class="fa fa-file"></i>
                                         </a>
-                                        <button v-else @click="notificarDocente(docente, 'formulas')"
+                                        <button v-else @click="notificarDocente(docente, 'formulas', 'Falta completar sus fórmulas ' + semestre.Semestre + '. ' + '('+docente.silabo.formulas +'/'+ docente.silabo.total+')', '/trabajador/' + docente.Trabajador + '/formula/create', 'danger')"
                                                 data-toggle="tooltip"
                                                 :data-original-title="textoNotificacion(docente, 'formulas')"
                                                 class="btn btn-xs btn-hover-danger btn-icon add-tooltip bord-no"
@@ -178,7 +178,7 @@
                                            class="btn btn-xs btn-hover-info btn-icon add-tooltip">
                                             <i class="fa fa-file"></i>
                                         </a>
-                                        <button v-else @click="notificarDocente(docente, 'notas')"
+                                        <button v-else @click="notificarDocente(docente, 'notas', 'Falta ingresar sus notas ' + semestre.Semestre + '. ' + '('+docente.silabo.notas +'/'+ docente.silabo.total+')', '/trabajador/' + docente.Trabajador + '/nota', 'success')"
                                                 data-toggle="tooltip"
                                                 :data-original-title="textoNotificacion(docente, 'notas')"
                                                 class="btn btn-xs btn-hover-danger btn-icon add-tooltip bord-no"
@@ -197,7 +197,7 @@
                                            class="btn btn-xs btn-hover-info btn-icon add-tooltip">
                                             <i class="fa fa-file"></i>
                                         </a>
-                                        <button v-else @click="notificarDocente(docente, 'plan_actividad')"
+                                        <button v-else @click="notificarDocente(docente, 'plan_actividad', 'Falta completar su plan de actividades semestrales ' + semestre.Semestre, '/trabajador/' + docente.Trabajador + '/actividad_semestral/create','purple')"
                                                 data-toggle="tooltip"
                                                 :data-original-title="textoNotificacion(docente, 'plan_actividad')"
                                                 class="btn btn-xs btn-hover-danger btn-icon add-tooltip bord-no"
@@ -273,11 +273,14 @@
                     }
                     return 'progress-bar-pink'
                 },
-                notificarDocente: function (docente, motivo) {
+                notificarDocente: function (docente, motivo, mensaje, url, color) {
                     $('#btn_cumplimiento_docente').niftyOverlay('show');
                     this.$http.post($("#api_url").val(), {
                         motivo: motivo,
-                        docente: docente
+                        docente: docente,
+                        mensaje: mensaje,
+                        url: url,
+                        color: color,
                     }).then(function (response) {
                         docente.notificaciones_incumplimiento.push(response.data);
                         $('#btn_cumplimiento_docente').niftyOverlay('hide');

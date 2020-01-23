@@ -11,6 +11,7 @@
     {{--CSS--}}
 
     <link rel="stylesheet" href="{{elixir('css/main.css')}}">
+    <link rel="stylesheet" href="{{asset('css/extras.css')}}">
     <link rel="stylesheet" href="{{asset('css/plugins/datatables.css')}}">
     <link rel="stylesheet" href="{{asset('icons/themify/themify-icons.css')}}">
     <link rel="stylesheet" href="{{asset('icons/premium-line-icons.css')}}">
@@ -30,56 +31,8 @@
             color: #444;
         }
     </style>
-    <!--style>
-        .chatbot {
-            position: fixed;
-            z-index: 5;
-            margin-left: calc(100% - 350px);
-        }
-
-        .chatbot .chat {
-            margin-top: calc(100vh - 430px);
-        }
-
-        .chatbot .control {
-            margin-top: 30px;
-            position: absolute;
-            padding-left: calc(100% - 60px);
-        }
-
-        .chatbot .panel {
-            width: 350px;
-            height: 100px;
-            margin-top: calc(100vh - 100px);
-        }
-    </style-->
 </head>
 <body class="nifty-ready">
-@if(guard() == 'alumno' && user()->getId() == '141.2502.126')
-    <!--div class="chatbot pull-right" id="chatbot">
-        <div class="chat">
-            <div class="control" v-if="mostrando" @click="mostrando = !mostrando">
-                <button class="btn btn-icon btn-md">
-                    <i class="pli-list-view icon-2x"></i>
-                </button>
-            </div>
-            <iframe allow="microphone;" v-if="mostrando"
-                    width="350"
-                    height="430"
-                    src="https://console.dialogflow.com/api-client/demo/embedded/OgeBot1Unasam">
-            </iframe>
-        </div>
-
-         <div class="panel panel-heading bg-primary" v-if="!mostrando" @click="mostrando = !mostrando">
-                <div class="panel-control">
-                    <button class="btn btn-icon btn-md">
-                        <i class="pli-list-view icon-2x"></i>
-                    </button>
-                </div>
-                <h3 class="panel-title bg-primary">Consultas</h3>
-            </div>
-    </div-->
-@endif
 <div id="container" class="effect @yield('containerclass','') mainnav-lg">
     {{--Navegacion--}}
     @include('layout.header')
@@ -137,14 +90,6 @@
     ga('create', 'UA-87942645-1', 'auto');
     ga('send', 'pageview');
 </script>
-<!--script>
-    new Vue({
-        el: "#chatbot",
-        data: {
-            mostrando: false
-        }
-    })
-</script-->
 <script>
     $.extend(true, $.fn.dataTable.defaults, {
         dom: 'lBfrtip',
@@ -214,18 +159,20 @@
 </script>
 @yield('js')
 <script>
-    @if(Notifynder::entity(get_class(user()))->countNotRead(user()->getId())>0)
-    @foreach (notifications(2) as $noti)
-    $.niftyNoty({
-        type: '{{$noti->extra->type}}',
+    @if(guard()=='docente')
+    {{user()->notificaciones_incumplimiento()->pendientes()->recientes()->count()}}
+    @if(user()->notificaciones_incumplimiento()->pendientes()->recientes()->count() > 0)
+        $.niftyNoty({
+        type: 'warning',
         container: "page",
-        title: '{{$noti->extra->title}}',
-        message: '{{$noti->extra->message}}',
+        html: '<h4 class="alert-title">Notificaciones pendientes</h4><p class="alert-message">Tiene {{user()->notificaciones_incumplimiento()->pendientes()->recientes()->count()}} {{user()->notificaciones_incumplimiento()->pendientes()->recientes()->count()===1?' notificación pendiente.':'notificaciones pendientes.'}} <br><a href="/trabajador/{{}}/notificaciones" class="alert-link text-bold">Ver notificaciones</a></p>',
+        message: '',
         closeBtn: true,
         timer: 30000
     });
-    @endforeach
     @endif
+    @endif
+
 </script>
 </body>
 </html>

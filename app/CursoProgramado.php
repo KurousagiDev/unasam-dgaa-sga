@@ -3,6 +3,7 @@
 namespace App;
 
 use App\Models\Asistencia\Sesiones;
+use App\Models\Sga\Departamento\NotificacionIncumplimiento;
 use Illuminate\Database\Eloquent\Model;
 
 class CursoProgramado extends Model
@@ -81,6 +82,16 @@ class CursoProgramado extends Model
     public function trabajador()
     {
         return $this->belongsTo(Trabajador::class, 'TrabajadorTeoria', 'Trabajador');
+    }
+
+    /**
+     * Retorna las notificaiones por incumplimiento de ingreso de recursos al sga del docente
+     *
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany
+     */
+    public function notificaciones_incumplimiento()
+    {
+        return $this->hasMany(NotificacionIncumplimiento::class, 'curso_programado_id', 'CursoProgramado');
     }
 
     public function checkIfFormulaCorrecta()

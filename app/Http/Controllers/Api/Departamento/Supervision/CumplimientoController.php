@@ -103,7 +103,13 @@ class CumplimientoController extends Controller
         $notificacion = NotificacionIncumplimiento::create([
             'trabajador_id' => $request->get('docente')['Trabajador'],
             'semestre' => $request->get('semestre'),
-            'motivo_notificacion' => $request->get('motivo')
+            'motivo_notificacion' => $request->get('motivo'),
+            'notificador_id' => user()->getId(),
+            'notificador_type' => get_class(user()),
+            'mensaje' => $request->get('mensaje'),
+            'color' => $request->get('color'),
+            'corregido' => 0,
+            'url' => $request->get('url')
         ]);
         return $notificacion;
     }
