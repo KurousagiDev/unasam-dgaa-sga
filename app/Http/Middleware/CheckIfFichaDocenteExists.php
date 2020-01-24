@@ -25,7 +25,7 @@ class CheckIfFichaDocenteExists
         }
         if (guard() == 'admin') {
             if (!user()->administrador() && !user()->esCoordinadorNivelacion()) {
-                abort(403, 'No puede acceder a este módulo');
+                //abort(403, 'No puede acceder a este módulo');
             }
         }
         return $next($request);

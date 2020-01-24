@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\CursoProgramado;
 use App\Models\Sga\Inscripcion;
 use App\Semestre;
+use App\Silabo;
 use App\Trabajador;
 use App\Traits\AsignaVariables;
 use DB;
@@ -260,6 +261,20 @@ class TrabajadorController extends Controller
 
     public function carpeta(Trabajador $trabajador, Semestre $semestre)
     {
-        return view('app.trabajador.carpeta', compact('trabajador', 'semestre'));
+        $silabos = DB::connection('sqlsrv')->select('EXEC sga.kw_trabajador_silabo_index ?,?', [
+            $semestre->Semestre, $trabajador->Trabajador
+        ]);
+        $silabos = $this->convierteConsultaAObjeto($silabos);
+        $silabos->map(function($silabo) use ($semestre){
+            $silabo->silabo = Silabo::where([
+                'escuela_id' => $silabo->curso->escuela->id,
+                'curricula' => $silabo->curso->curricula,
+                'curso' => trim($silabo->curso->codigo),
+                'seccion' => $silabo->seccion,
+                'semestre' => $semestre->Semestre
+            ])->select('slug', 'id')->first();
+            return $silabo->tiene_silabo = !!$silabo->silabo;
+        });
+        return view('app.trabajador.carpeta', compact('trabajador', 'semestre', 'silabos'));
     }
 }

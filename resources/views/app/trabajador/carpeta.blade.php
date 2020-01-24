@@ -78,7 +78,44 @@
                             <a href="{{route('trabajador.actividad_semestral.show', [$trabajador->Trabajador, 'actividad_semestral' => $trabajador->actividad_semestral()->first()->id])}}"
                                class="btn btn-bordered-primary btn-hover-primary bord-no">PLAN DE ACCIÓN SEMANAL</a>
                         </div>
-
+                    </div>
+                    <hr>
+                    <div class="row">
+                        <div class="col-md-12 text-center">
+                            <h4>Sílabos</h4>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-8 col-md-offset-2">
+                            <div class="list-group">
+                                @foreach($silabos as $silabo)
+                                    <a href="{{$silabo->tiene_competencias?'/trabajador/'.$trabajador->Trabajador.'/silabo_competencias/'.$silabo->curso_programado_id:'#'}}" class="list-group-item">
+                                        @if($silabo->tiene_competencias)
+                                            <div class="badge badge-success">
+                                                <i class="fa fa-check"></i> Competencias
+                                            </div>
+                                        @endif
+                                        @if($silabo->tiene_silabo && !$silabo->tiene_competencias)
+                                            <div class="badge badge-info">
+                                                <i class="fa fa-check"></i> Objetivos
+                                            </div>
+                                        @endif
+                                        @if(!$silabo->tiene_silabo && !$silabo->tiene_competencias)
+                                            <div class="badge badge-danger">
+                                                <i class="fa fa-remove"></i> No registrado
+                                            </div>
+                                        @endif
+                                            <h5 class="text-normal mar-no">
+                                                {{$silabo->curso->nombre}}
+                                            </h5>
+                                            <h6 class="text-thin">
+                                                {{ $silabo->curso->escuela->nombre }}
+                                            </h6>
+                                            Seccion: {{ $silabo->seccion }}
+                                    </a>
+                          @endforeach
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
