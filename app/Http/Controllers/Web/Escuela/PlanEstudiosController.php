@@ -1615,6 +1615,15 @@ class PlanEstudiosController extends Controller
 
     public function verplanes()
     {
+        $escuelas = user()->escuelas;
+        $curriculas = Curricula::where('actualizado', 1)->whereIn('Escuela', user()->escuelas()->pluck('escuelas.escuela_id')->toArray())->get();
+
+        $escuelas->map(function($e) use($curriculas){
+            $e->curricula = $curriculas->whereLoose('Escuela', $e->escuela_id)->first()?$curriculas->whereLoose('Escuela', $e->escuela_id)->first()->Curricula:'- No definido -';
+            $e->curricula_nombre = $curriculas->whereLoose('Escuela', $e->escuela_id)->first()?$curriculas->whereLoose('Escuela', $e->escuela_id)->first()->Descripcion:'- No definido -';
+            return $e;
+        });
+
         return view('app.escuela.plan_estudios.ver_planes', compact(user()->escuelas));
     }
 }
