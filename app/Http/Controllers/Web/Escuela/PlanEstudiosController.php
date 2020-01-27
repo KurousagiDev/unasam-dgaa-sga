@@ -1624,6 +1624,8 @@ class PlanEstudiosController extends Controller
             return $e;
         });
 
+        $escuelas = $escuelas->sortByDesc('curricula');
+
         return view('app.escuela.plan_estudios.ver_planes', compact(user()->escuelas));
     }
 }
