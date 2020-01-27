@@ -711,10 +711,10 @@ class PlanEstudiosController extends Controller
 
     public function cargarplan(Escuela $escuela)
     {
-        $curricula = Curricula::where('Escuela', $escuela->escuela_id)->where('Activo', 1)->where('Vigente', 1)
+        $curricula = Curricula::where('Escuela', $escuela->escuela_id)->where('actualizacion', 1)
             ->orderBy('Curricula', 'Desc')->firstOrFail();
 
-        $plan = PlanEstudio::where('escuela_id', $escuela->id)->first();
+        $plan = PlanEstudio::where('escuela_id', $escuela->id)->where('curricula', $curricula->Curricula)->first();
         $plan->cursos = $escuela->cursos()->where('Curricula', $curricula->Curricula)->with('capacidades')->with('problemas')
             ->with('unidadescompetencias')->with('ciclo')->get()->sortBy('ciclo.Numero');
 
