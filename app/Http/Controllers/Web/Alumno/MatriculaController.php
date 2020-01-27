@@ -209,15 +209,16 @@ class MatriculaController extends Controller
         $cursos->map(function ($curso) use ($alumno) {
             $curso->nombre = utf8_encode($curso->nombre);
             $curso->veces = $alumno->rendimientosSinCurricula()
-                ->where('Curso', $curso->Curso)->where('Semestre', '>=', '2015-1')
+                ->where('Curso', $curso->curso)->where('Semestre', '>=', '2015-1')
                 ->where('Semestre', '!=', '2017-0')
                 ->where('Semestre', '!=', '2018-0')
                 ->where('Semestre', '!=', '2019-0')
                 ->count();
             return $curso;
-        });
+        });$retiros
 
-        return view('app.alumno.matricula.edit', compact('cursos', 'alumno', 'semestre'));
+         = $alumno->retiros_materia()->get();
+        return view('app.alumno.matricula.edit', compact('cursos', 'alumno', 'semestre', 'retiros'));
 
     }
 
