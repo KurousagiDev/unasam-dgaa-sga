@@ -107,7 +107,7 @@ class PlanEstudiosController extends Controller
     public function update(Escuela $escuela, PlanEstudio $plan, Request $request)
     {
         $plan = PlanEstudio::findOrFail($request->get('plan')['id']);
-        $curricula = Curricula::where('Escuela', $escuela->escuela_id)->orderBy('Curricula', 'Desc')->firstOrFail();
+        $curricula = Curricula::where('Escuela', $escuela->escuela_id)->where('actualizacion', 1)->orderBy('Curricula', 'Desc')->firstOrFail();
 
         $plan->update([
             'justificacion' => $request->get('plan')['justificacion'],
@@ -387,6 +387,7 @@ class PlanEstudiosController extends Controller
                 'resumen' => utf8_decode($curso['resumen']),
                 'plan_estudios_id' => $plan->id
             ]);
+
             $curso_plan = Curso::where('id', $curso['id'])->where('Curricula', $curricula->Curricula)->first();
 
             if (count($curso['capacidades']) > 0) {
