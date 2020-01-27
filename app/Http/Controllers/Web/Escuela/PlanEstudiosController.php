@@ -711,7 +711,8 @@ class PlanEstudiosController extends Controller
 
     public function cargarplan(Escuela $escuela)
     {
-        $curricula = Curricula::where('Escuela', $escuela->escuela_id)->orderBy('Curricula', 'Desc')->firstOrFail();
+        $curricula = Curricula::where('Escuela', $escuela->escuela_id)->where('Activo', 1)->where('Vigente', 1)
+            ->orderBy('Curricula', 'Desc')->firstOrFail();
 
         $plan = PlanEstudio::where('escuela_id', $escuela->id)->first();
         $plan->cursos = $escuela->cursos()->where('Curricula', $curricula->Curricula)->with('capacidades')->with('problemas')
@@ -1284,8 +1285,7 @@ class PlanEstudiosController extends Controller
                     }
                 }
             }
-        }
-        else {
+        } else {
             $unidades = $plan->load('areasdesempenio.competenciasespecificas.unidadescompetenciasespecificas');
             foreach ($unidades->areasdesempenio as $areadesempenio) {
                 foreach ($areadesempenio->competenciasespecificas as $competenciasespecificas) {
@@ -1309,7 +1309,7 @@ class PlanEstudiosController extends Controller
     {
 
 
-        $curricula = Curricula::where('Escuela', $escuela->escuela_id)->where('Vigente',1)->orderBy('Curricula', 'Desc')->firstOrFail();
+        $curricula = Curricula::where('Escuela', $escuela->escuela_id)->where('Vigente', 1)->orderBy('Curricula', 'Desc')->firstOrFail();
         $ciclo = Ciclo::OrderBy('Numero', 'ASC')->get();
         $plan = PlanEstudio::where('escuela_id', $escuela->id)->first();
         $plan->cursos->map(function ($curso) {
@@ -1368,8 +1368,8 @@ class PlanEstudiosController extends Controller
         $plan->evaluacionescoherenciagenericas = $evaluacionescoherenciagenericas;
 
         $time = microtime(true) - $start;
-      //  dd($time);
-      //  dd(DB::connection('sqlsrv')->getQueryLog());
+        //  dd($time);
+        //  dd(DB::connection('sqlsrv')->getQueryLog());
 
         $evaluacionescoherenciaespecificas = [];
         foreach ($plan->cursos as $curso) {
@@ -1411,9 +1411,9 @@ class PlanEstudiosController extends Controller
         */
         $time = microtime(true) - $start;
         //dd($time);
-      //  dd(DB::connection('sqlsrv')->getQueryLog());
-       // return view('app.escuela.plan_estudios.plan_print_admin', compact('plan', 'escuela', 'curricula', 'ciclo', 'numespec', 'espec', 'cursos'));
-        if(request()->has('plan1')){
+        //  dd(DB::connection('sqlsrv')->getQueryLog());
+        // return view('app.escuela.plan_estudios.plan_print_admin', compact('plan', 'escuela', 'curricula', 'ciclo', 'numespec', 'espec', 'cursos'));
+        if (request()->has('plan1')) {
             return PDF::loadView('app.escuela.plan_estudios.plan_print_admin', compact('plan', 'escuela', 'curricula', 'ciclo', 'numespec', 'espec', 'cursos'))
                 ->stream('Plan de estudios1 ' . $escuela->nombre . '.pdf');
         }
@@ -1497,7 +1497,7 @@ class PlanEstudiosController extends Controller
             }
         }
         $plan->evaluacionescoherenciaespecificas = $evaluacionescoherenciaespecificas;
-      //  dd(DB::connection('sqlsrv')->getQueryLog());
+        //  dd(DB::connection('sqlsrv')->getQueryLog());
 
         //$plan->personaldirectivo=$plan->personaldirectivo()->orderBy('cargo')->get();
 
@@ -1518,8 +1518,8 @@ class PlanEstudiosController extends Controller
                         ->stream('Plan de estudios.pdf');
                 }
         */
-        if(request()->has('plan1')){
-dd('A');
+        if (request()->has('plan1')) {
+            dd('A');
             return PDF::loadView('app.escuela.plan_estudios.plan_print_admin', compact('plan', 'escuela', 'curricula', 'ciclo', 'numespec', 'espec', 'cursos'))
                 ->stream('Plan de estudios ' . $escuela->nombre . '.pdf');
         }
@@ -1612,6 +1612,7 @@ dd('A');
     {
         return view('app.escuela.plan_estudios.ver_escuelas', compact(user()->escuelas));
     }
+
     public function verplanes()
     {
         return view('app.escuela.plan_estudios.ver_planes', compact(user()->escuelas));
