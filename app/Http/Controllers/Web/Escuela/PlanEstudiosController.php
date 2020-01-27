@@ -1615,7 +1615,7 @@ class PlanEstudiosController extends Controller
 
     public function verplanes()
     {
-        $escuelas = user()->escuelas()->where('activo',1)->get();
+        $escuelas = user()->escuelas;
         $curriculas = Curricula::where('actualizacion', 1)->whereIn('Escuela', user()->escuelas()->pluck('escuelas.escuela_id')->toArray())->get();
 
         $escuelas->map(function($e) use($curriculas){
