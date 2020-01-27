@@ -5,7 +5,7 @@
 
 @section('content')
     <div class="row" id="app">
-        @foreach(user()->escuelas as $escuela)
+        @foreach($escuelas as $escuela)
             <div class="col-sm-4 col-md-4">
                 <div class="panel pos-rel panel-bordered-primary">
                     <div class="panel-heading">

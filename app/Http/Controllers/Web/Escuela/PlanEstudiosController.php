@@ -1615,7 +1615,7 @@ class PlanEstudiosController extends Controller
 
     public function verplanes()
     {
-        $escuelas = user()->escuelas;
+        $escuelas = user()->escuelas()->where('activo', 1)->get();
         $curriculas = Curricula::where('actualizacion', 1)->whereIn('Escuela', user()->escuelas()->pluck('escuelas.escuela_id')->toArray())->get();
 
         $escuelas->map(function($e) use($curriculas){
@@ -1626,6 +1626,6 @@ class PlanEstudiosController extends Controller
 
         $escuelas = $escuelas->sortBy('curricula');
 
-        return view('app.escuela.plan_estudios.ver_planes', compact(user()->escuelas));
+        return view('app.escuela.plan_estudios.ver_planes', compact('escuelas'));
     }
 }
