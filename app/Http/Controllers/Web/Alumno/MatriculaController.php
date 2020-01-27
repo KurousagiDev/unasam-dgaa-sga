@@ -206,8 +206,14 @@ class MatriculaController extends Controller
             $alumno->getId(), $alumno->Escuela, $semestre
         ]));;
 
-        $cursos->map(function ($curso) {
+        $cursos->map(function ($curso) use ($alumno) {
             $curso->nombre = utf8_encode($curso->nombre);
+            $curso->veces = $alumno->rendimientosSinCurricula()
+                ->where('Curso', $curso->Curso)->where('Semestre', '>=', '2015-1')
+                ->where('Semestre', '!=', '2017-0')
+                ->where('Semestre', '!=', '2018-0')
+                ->where('Semestre', '!=', '2019-0')
+                ->count();
             return $curso;
         });
 
