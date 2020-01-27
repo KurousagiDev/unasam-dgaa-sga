@@ -330,8 +330,15 @@ class MatriculaController extends Controller
 
         //$rendimiento->delete();
 
+        $curso->veces = $alumno->rendimientosSinCurricula()
+            ->where('Curso', $curso->Curso)->where('Semestre', '>=', '2015-1')
+            ->where('Semestre', '!=', '2017-0')
+            ->where('Semestre', '!=', '2018-0')
+            ->where('Semestre', '!=', '2019-0')
+            ->count();
 
-        if ($rendimiento->Vez >= 3) {
+
+        if ($curso->veces >= 3) {
             $rendimiento->delete();
 
             $alumno->retiros_materia()->create([
