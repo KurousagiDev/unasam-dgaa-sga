@@ -87,7 +87,7 @@
                                 <th>Semestre</th>
                                 <th>Motivo</th>
                                 <th>Usuario</th>
-                                <th>Fecha</th>
+                                <!--th>Fecha</th-->
                             </tr>
                             </thead>
                             <tbody>
@@ -97,7 +97,7 @@
                                 <td>{{$retiro->semestre}}</td>
                                 <td>{{$retiro->motivo}}</td>
                                 <td>{{$retiro->retirador_id}}</td>
-                                <td>{{$retiro->created_at}}</td>
+
                             </tr>
                                 @endforeach
                             </tbody>
