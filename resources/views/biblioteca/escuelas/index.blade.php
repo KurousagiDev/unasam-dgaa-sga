@@ -169,7 +169,7 @@
                 series: [
                     {
                         name: 'Horas',
-                        type: 'pie',
+                        type: 'funnel',
                         radius: [30, 110],
                         //  center: ['75%', 200],
                         roseType: 'area',

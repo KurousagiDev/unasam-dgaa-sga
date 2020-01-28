@@ -222,6 +222,8 @@ Route::group(['prefix' => 'calidad', 'middleware' => ['web', 'administrador']], 
  * Biblioteca
  */
 Route::group(['prefix' => 'biblioteca', 'middleware' => ['web', 'director_escuela']], function () {
+    Route::get('departamento', 'Web\Biblioteca\DocentesController@escuela')->name('biblioteca.departamento');
+    Route::get('departamento/todas', 'Web\Biblioteca\DocentesController@escuelaAll')->name('biblioteca.departamento.todos');
     Route::get('escuela', 'Web\Biblioteca\AlumnosController@escuela')->name('biblioteca.escuela');
     Route::get('escuela/todas', 'Web\Biblioteca\AlumnosController@escuelaAll')->name('biblioteca.escuela.todos');
     Route::get('libros', 'Web\Biblioteca\AlumnosController@libros')->name('biblioteca.libros');

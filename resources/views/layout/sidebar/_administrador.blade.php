@@ -140,13 +140,17 @@
 </li>
 <li>
     <a href="#">
-        <i class="fa fa-building-o"></i>
+        <i class="fa fa-book"></i>
         <span class="menu-title">Biblioteca</span>
         <i class="arrow"></i>
     </a>
     <ul class="collapse">
         {{--Encuesta Académica--}}
 
+        @include('layout.sidebar._sidebar_item', ['id' => 'biblioteca_docentes_todos', 'url' => route('biblioteca.departamento.todos'),
+         'text' => 'Alumnos', 'icon' => 'pli-graduation-cap', 'is_title' => false])
+        @include('layout.sidebar._sidebar_item', ['id' => 'biblioteca_docentes', 'url' => route('biblioteca.departamento'),
+        'icon' => 'ti-calendar', 'text' => 'Alumnos por escuela', 'is_title' => false])
         @include('layout.sidebar._sidebar_item', ['id' => 'biblioteca_alumnos_todos', 'url' => route('biblioteca.escuela.todos'),
          'text' => 'Alumnos', 'icon' => 'fa fa-user', 'is_title' => false])
         @include('layout.sidebar._sidebar_item', ['id' => 'biblioteca_alumnos', 'url' => route('biblioteca.escuela'),

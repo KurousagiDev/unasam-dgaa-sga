@@ -76,6 +76,8 @@
                                         % que usa
                                     </a>
                                 </div>
+                                <hr>
+                                <div class="row" id="grafico_actividad_semestral" style="width: 100%; height:500px"></div>
                             </div>
                         </div>
                     </div>
@@ -119,9 +121,62 @@
     </div>
 @endsection
 @section('js')
+    <script src="{{asset('js/plugins/echarts/dist/echarts-all-english-v2.js')}}"></script>
+
     <script>
         $(document).ready(function () {
             $("#tabla").DataTable();
+
+            var chart_actividad_semestral = echarts.init(document.getElementById('grafico_actividad_semestral'));
+
+            var option = {
+                title: {
+                    text: 'Alumnos',
+                    //  subtext: '2017-1',
+                    x: 'left'
+                },
+                tooltip: {
+                    trigger: 'item',
+                    formatter: "{a} <br/>{b} : {c} ({d}%)"
+                },
+                legend: {
+                    x: 'center',
+                    orientation: 'vertical',
+                    y: 'bottom',
+                    data: ['Usa', 'No usa']
+                },
+                toolbox: {
+                    show: true,
+                    feature: {
+                        dataView: {show: true, readOnly: false},
+                        magicType: {
+                            show: true,
+                            type: ['pie', 'funnel']
+                        },
+                        restore: {show: true},
+                        saveAsImage: {show: true}
+                    }
+                },
+                calculable: true,
+                series: [
+                    {
+                        name: 'Horas',
+                        type: 'funnel',
+                        radius: [30, 110],
+                        //  center: ['75%', 200],
+                        roseType: 'area',
+                        //x: '50%',               // for funnel
+                        max: 40,                // for funnel
+                        sort: 'ascending',     // for funnel
+                        data: [
+                            {value: '{{$alumnos->count()}}', name: 'Usa'},
+                            {value: '{{$total}}', name: 'No usa'},
+                        ]
+                    }
+                ]
+            };
+
+            chart_actividad_semestral.setOption(option);
         });
     </script>
 @endsection
