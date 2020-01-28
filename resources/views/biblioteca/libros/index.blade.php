@@ -169,7 +169,7 @@
                         max: 40,                // for funnel
                         sort: 'ascending',     // for funnel
                         data: [
-                            {value: '{{$alumnos->count()}}', name: 'Usa'},
+                            {value: '{{$libros->count()}}', name: 'Usa'},
                             {value: '{{$total}}', name: 'No usa'},
                         ]
                     }
