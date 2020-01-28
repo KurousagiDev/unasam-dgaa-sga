@@ -148,13 +148,13 @@
         {{--Encuesta Académica--}}
 
         @include('layout.sidebar._sidebar_item', ['id' => 'biblioteca_docentes_todos', 'url' => route('biblioteca.departamento.todos'),
-         'text' => 'Docentes', 'icon' => 'pli-graduation-cap', 'is_title' => false])
+         'text' => 'Docentes', 'icon' => 'pli-teacher', 'is_title' => false])
         @include('layout.sidebar._sidebar_item', ['id' => 'biblioteca_docentes', 'url' => route('biblioteca.departamento'),
-        'icon' => 'ti-calendar', 'text' => 'Docentes por departamento', 'is_title' => false])
+        'icon' => 'pli-teacher', 'text' => 'Docentes por departamento', 'is_title' => false])
         @include('layout.sidebar._sidebar_item', ['id' => 'biblioteca_alumnos_todos', 'url' => route('biblioteca.escuela.todos'),
          'text' => 'Alumnos', 'icon' => 'fa fa-user', 'is_title' => false])
         @include('layout.sidebar._sidebar_item', ['id' => 'biblioteca_alumnos', 'url' => route('biblioteca.escuela'),
-        'icon' => 'ti-calendar', 'text' => 'Alumnos por escuela', 'is_title' => false])
+        'icon' => 'pli-student-male', 'text' => 'Alumnos por escuela', 'is_title' => false])
         @include('layout.sidebar._sidebar_item', ['id' => 'biblioteca_libros', 'url' => route('biblioteca.libros'),
         'icon' => 'ti-book', 'text' => 'Materiales', 'is_title' => false])
         @include('layout.sidebar._sidebar_item', ['id' => 'biblioteca_libros_todos', 'url' => route('biblioteca.libros.todos'),
