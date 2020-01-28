@@ -16,5 +16,9 @@
                 </div>
             </div>
         </q-card-section>
+        <q-separator></q-separator>
+        <q-card-actions>
+            <q-btn label="Guardar" icon="save" @click="actualizar" color="primary" flat></q-btn>
+        </q-card-actions>
     </q-card>
 </q-dialog>

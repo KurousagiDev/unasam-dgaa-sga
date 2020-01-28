@@ -71,6 +71,10 @@ trait AsignaVariables
                     array_set($array, substr($key, 0, (strlen($key) - 6)), number_format((float)$value, 2));
                     continue;
                 }
+                if ($this->endsWith($key, '_double')) {
+                    array_set($array, substr($key, 0, (strlen($key) - 7)), (float)$value);
+                    continue;
+                }
                 if ($this->endsWith($key, '_noencode')) {
                     array_set($array, substr($key, 0, (strlen($key) - 9)), $value);
                     continue;

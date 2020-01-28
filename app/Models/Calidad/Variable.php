@@ -15,4 +15,9 @@ class Variable extends Model
     protected $hidden = [
         'created_at', 'updated_at'
     ];
+
+    public function valores ()
+    {
+        return $this->hasMany(Valor::class);
+    }
 }

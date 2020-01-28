@@ -4,7 +4,9 @@ namespace App\Http\Controllers\Api\Calidad\Procesos;
 
 use App\Models\Calidad\Indicador;
 use App\Models\Calidad\Proceso;
+use App\Models\Calidad\Valor;
 use Illuminate\Http\Request;
+use DB;
 
 use App\Http\Requests;
 use App\Http\Controllers\Controller;
@@ -17,12 +19,12 @@ class IndicadoresController extends Controller
      * @param Proceso $proceso
      * @return \Illuminate\Http\Response
      */
-    public function index(Proceso $proceso )
+    public function index(Proceso $proceso)
     {
-        $proceso->load('indicadores.periodos','indicadores.variables');
-        $proceso->indicadores->map(function ($indicador){
-            $indicador->numerador = implode(' + ' , $indicador->variables->whereLoose('numerador', true)->pluck('nombre')->toArray());
-            $indicador->denominador = implode(' + ' , $indicador->variables->whereLoose('numerador', false)->pluck('nombre')->toArray());
+        $proceso->load('indicadores.periodos', 'indicadores.variables');
+        $proceso->indicadores->map(function ($indicador) {
+            $indicador->numerador = implode(' + ', $indicador->variables->whereLoose('numerador', true)->pluck('nombre')->toArray());
+            $indicador->denominador = implode(' + ', $indicador->variables->whereLoose('numerador', false)->pluck('nombre')->toArray());
             return $indicador;
         });
 
@@ -77,7 +79,7 @@ class IndicadoresController extends Controller
      */
     public function edit(Proceso $proceso, Indicador $indicador)
     {
-      //  $indicador->load('periodos','variables');
+        //  $indicador->load('periodos','variables');
         $indicador->numerador = implode(' + ', $indicador->variables()->where('numerador', true)->pluck('nombre')->toArray());
         $indicador->denominador = implode(' + ', $indicador->variables()->where('numerador', false)->pluck('nombre')->toArray());
 
@@ -90,7 +92,21 @@ class IndicadoresController extends Controller
         $indicador->denominador = utf8_encode($indicador->denominador);
         $proceso->nombre = utf8_encode($proceso->nombre);
 
-        return compact('proceso','indicador');
+        $v = $this->convierteConsultaAObjeto(DB::connection('sqlsrv')->select('EXEC calidad.kw_indicador_valores ?', [$indicador->id]));
+
+        $valores = collect();
+        foreach ($indicador->periodos as $periodo) {
+            foreach ($indicador->variables as $variable) {
+                $valor_encontrado = $v->whereLoose('periodo_id', $periodo->id)->whereLoose('variable_id', $variable->id)->first();
+                $valores[$periodo->id.'-'.$variable->id] = [
+                    'periodo_id' => $periodo->id,
+                    'variable_id' => $variable->id,
+                    'valor' => $valor_encontrado?$valor_encontrado->valor:'',
+                ];
+            }
+        }
+
+        return compact('proceso', 'indicador', 'valores');
     }
 
     /**
@@ -100,9 +116,31 @@ class IndicadoresController extends Controller
      * @param int $id
      * @return \Illuminate\Http\Response
      */
-    public function update(Request $request, $id)
+    public function update(Request $request, Proceso $proceso, Indicador $indicador)
     {
-        //
+        $indicador->update($request->all());
+
+        return compact('indicador');
+    }
+
+    public function valores(Request $request, Proceso $proceso, Indicador $indicador)
+    {
+        $valores = $request->get('valores');
+        foreach ($indicador->periodos as $periodo){
+            $periodo->valores()->delete();
+        }
+        foreach ($indicador->variables as $variable){
+            $variable->valores()->delete();
+        }
+
+        foreach($valores as $valor){
+            if(!$valor['valor']){
+                continue;
+            }
+            Valor::create($valor);
+        }
+
+        return compact('valores');
     }
 
     /**

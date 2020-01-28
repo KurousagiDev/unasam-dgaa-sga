@@ -92,14 +92,13 @@
                             </thead>
                             <tbody>
                             @foreach($retiros as $retiro)
-                            <tr>
-                                <td>{{$retiro->rendimiento->curso->Nombre}}</td>
-                                <td>{{$retiro->semestre}}</td>
-                                <td>{{$retiro->motivo}}</td>
-                                <td>{{$retiro->retirador_id}}</td>
-
-                            </tr>
-                                @endforeach
+                                <tr>
+                                    <td>{{$retiro->rendimiento->curso->Nombre}}</td>
+                                    <td>{{$retiro->semestre}}</td>
+                                    <td>{{$retiro->motivo}}</td>
+                                    <td>{{$retiro->retirador_id}}</td>
+                                </tr>
+                            @endforeach
                             </tbody>
                         </table>
                     </div>

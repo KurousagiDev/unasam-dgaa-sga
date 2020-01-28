@@ -9,7 +9,7 @@
 @section('content')
     <div class="row q-col-gutter-sm">
         <div class="col-4">
-            <q-card square flat bordered>
+            <q-card square flat bordered class="relative-position">
                 <q-card-section>
                     <div class="row q-col-gutter-sm">
                         <div class="col-12">
@@ -45,10 +45,11 @@
                     </div>
                 </q-card-section>
                 <q-separator></q-separator>
-                <q-card-actions align="right" vertical>
-                    <q-btn label="Guardar" icon="save" @click="guardar" color="primary" flat></q-btn>
+                <q-card-actions align="around">
                     <q-btn target="_blank" label="Descargar" icon="arrow_downward" type="a" :href="'/calidad/'+indicador.proceso_id+indicador.orden+'.xlsx'" color="primary" flat></q-btn>
+                    <q-btn label="Guardar" icon="save" @click="guardar" color="primary" flat></q-btn>
                 </q-card-actions>
+                <q-inner-loading :showing="loading"></q-inner-loading>
             </q-card>
         </div>
         <div class="col-8">
@@ -67,6 +68,7 @@
                         <th>Periodo</th>
                         <th v-for="variable in indicador.variables">@{{ variable.nombre }}</th>
                         <th>Resultado</th>
+                        <th>Porcentaje</th>
                         <th>Rango</th>
                     </tr>
                     </thead>
@@ -74,16 +76,21 @@
                     <tr v-for="periodo in indicador.periodos">
                         <td>@{{ periodo.nombre }}</td>
                         <td v-for="variable in indicador.variables">
-                            <q-input dense outlined square type="text" v-model="valores[periodo.id +'-'+variable.id]"></q-input>
+                            <q-input type="number" dense outlined square type="text" v-model="valores[periodo.id +'-'+variable.id].valor"></q-input>
                         </td>
                         <td>
-                            @{{ calcular(periodo) }}
+                            @{{ calcular(periodo)?calcular(periodo).resultado:'' }}
                         </td>
                         <td>
-                            <q-badge color="black" v-if="calcular(periodo) < indicador.minimo ">No aceptable</q-badge>
-                            <q-badge color="negative" v-else-if="calcular(periodo) >= indicador.minimo && calcular(periodo) < indicador.satisfactorio">Mínimo</q-badge>
-                            <q-badge color="warning" v-else-if="calcular(periodo) >= indicador.satisfactorio && calcular(periodo) < indicador.sobresaliente">Satisfactorio</q-badge>
-                            <q-badge color="positive" v-else-if="calcular(periodo) >= indicador.sobresaliente">Sobresaliente</q-badge>
+                            @{{ calcular(periodo)?calcular(periodo).porcentaje_texto:'' }}
+                        </td>
+                        <td v-if="calcular(periodo).calculado">
+                            <q-badge color="black" v-if="calcular(periodo).porcentaje < indicador.minimo ">No aceptable</q-badge>
+                            <q-badge color="negative" v-else-if="calcular(periodo).porcentaje >= indicador.minimo && calcular(periodo).porcentaje < indicador.satisfactorio">Mínimo</q-badge>
+                            <q-badge color="warning" v-else-if="calcular(periodo).porcentaje >= indicador.satisfactorio && calcular(periodo).porcentaje < indicador.sobresaliente">Satisfactorio</q-badge>
+                            <q-badge color="positive" v-else-if="calcular(periodo).porcentaje >= indicador.sobresaliente">Sobresaliente</q-badge>
+                        </td>
+                        <td v-else>
                         </td>
                     </tr>
                     </tbody>
@@ -101,6 +108,7 @@
         new Vue({
             el: "#app",
             data: {
+                loading: false,
                 editando: false,
                 indicador: {
                     periodos: [],
@@ -112,24 +120,17 @@
                 valores: []
             },
             created: function () {
-                this.obtenerProcesos();
+                this.obtenerIndicador();
             },
             methods: {
-                obtenerProcesos: function () {
+                obtenerIndicador: function () {
+                    this.loading = true;
                     this.$http.get('/api/calidad/proceso/{{$proceso->id}}/indicador/{{$indicador->id}}/edit').then(function (response) {
+                        this.loading = false;
                         this.indicador = response.data.indicador;
-
-                        if(this.indicador.calculable){
-                          for(let i in this.indicador.periodos){
-                              let periodo = this.indicador.periodos[i];
-                              for (let j in this.indicador.variables) {
-                                  let variable = this.indicador.variables[j];
-                                  this.valores[periodo.id + '-' + variable.id] = this.random(this.indicador.minimo/2, this.indicador.sobresaliente*1.3);
-                              }
-                          }
-                        }
+                        this.valores = response.data.valores;
                     }).catch(function (error) {
-                        console.log(error);
+                        this.loading = false;
                     });
                 },
                 random: function (min, max) {
@@ -139,23 +140,66 @@
                     let numeradores = this.indicador.variables.filter(function(v){
                         return v.numerador;
                     });
+
                     let denominadores = this.indicador.variables.filter(function(v){
                         return !v.numerador;
                     });
 
+
                     let valor_numerador = 0;
                     for(let i in numeradores){
-                        valor_numerador = valor_numerador + this.valores[periodo.id + '-' + numeradores[i].id];
+                        valor_numerador = valor_numerador + this.valores[periodo.id + '-' + numeradores[i].id].valor;
                     }
                     let valor_denominador = 0;
                     for(let i in denominadores){
-                        valor_denominador = valor_denominador + this.valores[periodo.id + '-' + denominadores[i].id];
+                        valor_denominador = valor_denominador + this.valores[periodo.id + '-' + denominadores[i].id].valor;
+                    }
+                    let resultado = valor_numerador/(valor_denominador===0?1:valor_denominador);
+                    let porcentaje = 100*valor_numerador/(valor_denominador===0?1:valor_denominador);
+
+                    if(valor_denominador == 0){
+                        return {
+                            calculado: false,
+                            resultado: '--',
+                            porcentaje: '--',
+                            porcentaje_texto: '--',
+                        };
                     }
 
-                    let resultado = valor_numerador/(valor_denominador===0?1:valor_denominador);
-                    return Math.round(resultado*100)/100;
+                    return {
+                        calculado: true,
+                        resultado: Math.round(resultado*100)/100,
+                        porcentaje: Math.round(porcentaje*100)/100,
+                        porcentaje_texto: Math.round(porcentaje*100)/100 + '%'
+                    };
                 },
-                guardar: function(){}
+                guardar: function(){
+                    this.loading = true;
+                    this.$http.post('/api/calidad/proceso/{{$proceso->id}}/indicador/{{$indicador->id}}/valores',{
+                        valores: this.valores
+                    }).then(function (response) {
+                        this.loading = false;
+                        this.valores = response.data.valores;
+                    }).catch(function (error) {
+                        this.loading = false;
+                    });
+                },
+                actualizar: function(){
+                    this.loading = true;
+                    this.$http.patch('/api/calidad/proceso/{{$proceso->id}}/indicador/{{$indicador->id}}/', {
+                        minimo: this.indicador.minimo,
+                        satisfactorio: this.indicador.satisfactorio,
+                        sobresaliente: this.indicador.sobresaliente,
+                    }).then(function (response) {
+                        this.loading = false;
+                        this.editando = false;
+                        this.indicador.minimo = response.data.indicador.minimo;
+                        this.indicador.satisfactorio = response.data.indicador.satisfactorio;
+                        this.indicador.sobresaliente = response.data.indicador.sobresaliente;
+                    }).catch(function (error) {
+                        this.loading = false;
+                    });
+                },
             }
         });
     </script>
