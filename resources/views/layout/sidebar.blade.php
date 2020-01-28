@@ -106,6 +106,30 @@
                   'icon' => 'ti-tablet', 'text' => 'Campus virtual UNASAM', 'is_title' => true, 'class'=> ''])
                         @include('layout.sidebar._sidebar_item', ['id' => 'plataforma_tutoria', 'url' => '/tutoria',
                     'icon' => 'pli-doctor', 'text' => 'Sistema de tutoría', 'is_title' => true, 'class'=> ''])
+
+                        <li>
+                            <a href="#">
+                                <i class="fa fa-book"></i>
+                                <span class="menu-title">Biblioteca</span>
+                                <i class="arrow"></i>
+                            </a>
+                            <ul class="collapse">
+                                {{--Encuesta Académica--}}
+
+                                @include('layout.sidebar._sidebar_item', ['id' => 'biblioteca_docentes_todos', 'url' => route('biblioteca.departamento.todos'),
+                                 'text' => 'Docentes', 'icon' => 'pli-teacher', 'is_title' => false])
+                                @include('layout.sidebar._sidebar_item', ['id' => 'biblioteca_docentes', 'url' => route('biblioteca.departamento'),
+                                'icon' => 'pli-teacher', 'text' => 'Docentes por departamento', 'is_title' => false])
+                                @include('layout.sidebar._sidebar_item', ['id' => 'biblioteca_alumnos_todos', 'url' => route('biblioteca.escuela.todos'),
+                                 'text' => 'Alumnos', 'icon' => 'fa fa-user', 'is_title' => false])
+                                @include('layout.sidebar._sidebar_item', ['id' => 'biblioteca_alumnos', 'url' => route('biblioteca.escuela'),
+                                'icon' => 'pli-student-male', 'text' => 'Alumnos por escuela', 'is_title' => false])
+                                @include('layout.sidebar._sidebar_item', ['id' => 'biblioteca_libros', 'url' => route('biblioteca.libros'),
+                                'icon' => 'ti-book', 'text' => 'Materiales', 'is_title' => false])
+                                @include('layout.sidebar._sidebar_item', ['id' => 'biblioteca_libros_todos', 'url' => route('biblioteca.libros.todos'),
+                                'icon' => 'ti-book', 'text' => 'Materiales por escuela', 'is_title' => false])
+                            </ul>
+                        </li>
                         <li class="list-divider"></li>
                         <li class="list-header">Licenciamiento</li>
                         @include('layout.sidebar._sidebar_item', ['id' => 'plan_index1', 'url' => '/reportes',
