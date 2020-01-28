@@ -43,9 +43,12 @@
                                     <a :href="'/evaluacion_competencias/carga/'+carga.id+'/pesos'"
                                        class="btn btn-flat-danger btn-hover-danger btn-labeled text-uppercase">
                                         <i class="btn-label pli-weight-lift"></i>Registrar pesos</a><br>
-                                    <a :href="'/evaluacion_competencias/carga/'+carga.id+'/indicadores'"
+                                    <a :href="'/evaluacion_competencias/carga/'+carga.id+'/indicadores/create'"
                                        class="btn btn-flat-danger btn-hover-danger btn-labeled text-uppercase mar-top">
                                         <i class="btn-label pli-calendar-4"></i>Registrar indicadores</a><br>
+                                    <a :href="'/evaluacion_competencias/carga/'+carga.id+'/indicadores'"
+                                       class="btn btn-flat-danger btn-hover-danger btn-labeled text-uppercase mar-top">
+                                        <i class="btn-label pli-calendar-4"></i>Ver resumen</a><br>
                                 </div>
                             </div>
                         </div>

@@ -10,10 +10,15 @@ class Indicador extends Model
     protected $table = 'sga.indicadores_competencias';
 
     protected $fillable = [
-        'nombre'
+        'nombre', 'numero', 'curso_programado_id'
     ];
 
     protected $hidden = [
         'created_at', 'updated_at'
     ];
+
+    public function notas ()
+    {
+        return $this->hasMany(Nota::class);
+    }
 }

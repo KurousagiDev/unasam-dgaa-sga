@@ -198,11 +198,13 @@ Route::group(['prefix' => 'plan_estudios', 'middleware' => ['web', 'auth:admin,d
  * Evaluacion del logro de competencias
  */
 Route::group(['prefix' => 'evaluacion_competencias', 'middleware' => ['web', 'administrador']], function () {
+    Route::get('/', 'Web\EvaluacionCompetencias\HomeController@home');
     Route::resource('trabajador.curso', 'Web\EvaluacionCompetencias\CursosController');
     Route::resource('trabajador.notas', 'Web\EvaluacionCompetencias\Cursos\NotasController');
     Route::resource('carga.indicadores', 'Web\EvaluacionCompetencias\IndicadoresController');
     Route::resource('carga.pesos', 'Web\EvaluacionCompetencias\PesosController');
     Route::resource('carga.notas', 'Web\EvaluacionCompetencias\NotasController');
+    Route::resource('alumno.notas', 'Web\EvaluacionCompetencias\Alumno\NotasController');
 
     Route::get('trabajador/{trabajador}/reportes/notas', 'Web\EvaluacionCompetencias\Trabajador\ReportesController@notas')->name('evaluacion_competencias.reportes.notas.general');
     Route::get('trabajador/{trabajador}/reportes/notas/{carga}', 'Web\EvaluacionCompetencias\Trabajador\ReportesController@carga')->name('evaluacion_competencias.reportes.notas.detalle');

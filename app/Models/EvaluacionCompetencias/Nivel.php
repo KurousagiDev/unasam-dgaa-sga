@@ -10,7 +10,7 @@ class Nivel extends Model
     protected $table = 'sga.niveles_competencias';
 
     protected $fillable = [
-        'nombre', 'peso', 'valor'
+        'nombre', 'desde', 'hasta', 'color', 'curso_programado_id'
     ];
 
     protected $hidden = [

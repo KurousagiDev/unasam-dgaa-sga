@@ -43,10 +43,12 @@ class NivelesController extends Controller
         $capacidad = $carga->datoscurso->capacidades()->findOrFail($request->get('capacidad_id'));
         $data = $request->get('nivel');
         $data['nombre'] = utf8_decode($data['nombre']);
-        $nivel = $capacidad->niveles()->create($request->get('nivel'));
+        $data['curso_programado_id'] = $carga->CursoProgramado;
+        $nivel = $capacidad->niveles()->create($data);
         $nivel->nombre = utf8_encode($nivel->nombre);
-
-        return $nivel;
+        $desde = $nivel->hasta;
+        $hasta = $nivel->hasta + ($nivel->hasta - $nivel->desde);
+        return compact('nivel','desde','hasta');
     }
 
     /**

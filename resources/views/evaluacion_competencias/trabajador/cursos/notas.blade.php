@@ -49,9 +49,9 @@
                                     <a :href="'/evaluacion_competencias/trabajador/'+'{{$trabajador->Trabajador}}'+'/notas/' + carga.id + '/edit'"
                                        class="btn btn-flat-danger btn-hover-danger btn-labeled text-uppercase mar-top">
                                         <i class="btn-label pli-calculator-2"></i>Ingreso de notas</a><br>
-                                    <a :href="'/evaluacion_competencias/carga/'+carga.id+'/notas'"
+                                    <a :href="'/evaluacion_competencias/trabajador/'+'{{$trabajador->Trabajador}}'+'/notas/' + carga.id"
                                        class="btn btn-flat-danger btn-hover-danger btn-labeled text-uppercase mar-top">
-                                        <i class="btn-label pli-layout-grid"></i>Niveles por logro</a>
+                                        <i class="btn-label pli-calculator-2"></i>Reporte de logros</a><br>
                                 </div>
                             </div>
                         </div>

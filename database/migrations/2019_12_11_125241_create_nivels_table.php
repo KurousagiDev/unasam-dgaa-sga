@@ -14,10 +14,12 @@ class CreateNivelsTable extends Migration
     {
         Schema::connection('sqlsrv')->create('sga.niveles_competencias', function (Blueprint $table) {
             $table->increments('id');
+            $table->integer('curso_programado_id');
             $table->integer('capacidad_id');
             $table->string('nombre');
-            $table->integer('peso')->default(1);
-            $table->integer('valor');
+            $table->integer('desde');
+            $table->integer('hasta');
+            $table->string('color');
             $table->timestamps();
             $table->foreign('capacidad_id')->references('id')->on('plan_curricular.plan_capacidades');
         });
