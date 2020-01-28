@@ -37,7 +37,7 @@
                                             </thead>
                                             <tbody>
                                             <tr>
-                                                <td class="text-middle">{{$capacidad->nombre}}</td>
+                                                <td class="text-middle">{{utf8_encode($capacidad->nombre)}}</td>
                                                 @foreach($capacidad->indicadores as $indicador)
                                                     <td class="text-middle">
                                                         <ul class="list-group" style="margin-bottom: 0 !important">
@@ -72,7 +72,7 @@
                                             </thead>
                                             <tbody>
                                             <tr>
-                                                <td class="text-middle">{{$capacidad->nombre}}</td>
+                                                <td class="text-middle">{{utf8_encode($capacidad->nombre)}}</td>
                                                 @foreach($capacidad->indicadores as $indicador)
                                                     <td class="text-middle text-center">
                                                         Nivel {{$cumplido =mt_rand(1,4)}}
