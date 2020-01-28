@@ -64,7 +64,7 @@
                             @foreach($alumnos as $alumno)
                                 <tr>
                                     <td>{{$alumno->codigo}}</td>
-                                    <td>{{$alumno->alumno}}</td>
+                                    <td style="white-space: nowrap">{{$alumno->alumno}}</td>
                                     @foreach($indicadores as $grupo)
                                         @foreach($grupo as $i)
                                             <td class="pad-no">
