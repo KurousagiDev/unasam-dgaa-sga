@@ -29,6 +29,12 @@ class AdmisionController extends Controller
             ->where('semestre_ingreso', '>=', $indicador->periodos->min('nombre'))->orderBy('semestre_ingreso')->get();
         $resultados = $this->convierteModelosAObjeto($resultados);
 
+        $indicador->nombre = utf8_encode($indicador->nombre);
+        $indicador->objetivo = utf8_encode($indicador->objetivo);
+        $indicador->numerador = utf8_encode($indicador->numerador);
+        $indicador->denominador = utf8_encode($indicador->denominador);
+        $proceso->nombre = utf8_encode($proceso->nombre);
+
         return compact('proceso','indicador', 'resultados', 'escuela');
     }
 }
