@@ -20,6 +20,7 @@
                             Total de alumnos usuarios
                         </a>
                     </div>
+
                 </div>
             </div>
         </div>
@@ -69,6 +70,9 @@
     <script>
         $(document).ready(function () {
             $("#tabla").DataTable();
+
+
+
         });
     </script>
 @endsection
