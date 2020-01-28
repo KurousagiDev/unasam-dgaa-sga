@@ -84,6 +84,12 @@ class IndicadoresController extends Controller
         $indicador->periodos = $this->convierteModelosAObjeto($indicador->periodos()->get());
         $indicador->variables = $this->convierteModelosAObjeto($indicador->variables()->get());
 
+        $indicador->nombre = utf8_encode($indicador->nombre);
+        $indicador->objetivo = utf8_encode($indicador->objetivo);
+        $indicador->numerador = utf8_encode($indicador->numerador);
+        $indicador->denominador = utf8_encode($indicador->denominador);
+        $proceso->nombre = utf8_encode($proceso->nombre);
+
         return compact('proceso','indicador');
     }
 
