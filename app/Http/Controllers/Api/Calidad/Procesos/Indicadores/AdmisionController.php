@@ -16,11 +16,15 @@ use App\Http\Controllers\Controller;
 class AdmisionController extends Controller
 {
     use AsignaVariables;
-    public function ingresantes (Proceso $proceso, Indicador $indicador, Request $request)
+
+    public function ingresantes(Proceso $proceso, Indicador $indicador, Request $request)
     {
-        $indicador->load('periodos','variables');
-        $indicador->numerador = implode(' + ' , $indicador->variables->whereLoose('numerador', true)->pluck('nombre')->toArray());
-        $indicador->denominador = implode(' + ' , $indicador->variables->whereLoose('numerador', false)->pluck('nombre')->toArray());
+       // $indicador->load('periodos', 'variables');
+        $indicador->numerador = implode(' + ', $indicador->variables()->where('numerador', true)->pluck('nombre')->toArray());
+        $indicador->denominador = implode(' + ', $indicador->variables()->where('numerador', false)->pluck('nombre')->toArray());
+
+        $indicador->periodos = $this->convierteModelosAObjeto($indicador->periodos()->get());
+        $indicador->variables = $this->convierteModelosAObjeto($indicador->variables()->get());
 
         $escuela = $request->get('escuela_id');
         $escuela = Escuela::findOrFail($escuela);
@@ -29,12 +33,13 @@ class AdmisionController extends Controller
             ->where('semestre_ingreso', '>=', $indicador->periodos->min('nombre'))->orderBy('semestre_ingreso')->get();
         $resultados = $this->convierteModelosAObjeto($resultados);
 
+
         $indicador->nombre = utf8_encode($indicador->nombre);
         $indicador->objetivo = utf8_encode($indicador->objetivo);
         $indicador->numerador = utf8_encode($indicador->numerador);
         $indicador->denominador = utf8_encode($indicador->denominador);
         $proceso->nombre = utf8_encode($proceso->nombre);
 
-        return compact('proceso','indicador', 'resultados', 'escuela');
+        return compact('proceso', 'indicador', 'resultados', 'escuela', 'periodos', 'variables');
     }
 }
