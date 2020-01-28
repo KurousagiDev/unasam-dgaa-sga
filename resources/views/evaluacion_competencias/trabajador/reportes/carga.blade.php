@@ -31,7 +31,7 @@
                                             <tr>
                                                 <th width="25%" class="text-middle">Capacidad</th>
                                                 @foreach($capacidad->indicadores as $indicador)
-                                                    <th>{{$indicador->nombre}}</th>
+                                                    <th>{{utf8_encode($indicador->nombre)}}</th>
                                                 @endforeach
                                             </tr>
                                             </thead>
@@ -66,7 +66,7 @@
                                             <tr>
                                                 <th width="25%" class="text-middle">Capacidad</th>
                                                 @foreach($capacidad->indicadores as $indicador)
-                                                    <th width="{{(75 - count($capacidad->indicadores))/4}}%">{{$indicador->nombre}}</th>
+                                                    <th width="{{(75 - count($capacidad->indicadores))/4}}%">{{utf8_encode($indicador->nombre)}}</th>
                                                 @endforeach
                                             </tr>
                                             </thead>
