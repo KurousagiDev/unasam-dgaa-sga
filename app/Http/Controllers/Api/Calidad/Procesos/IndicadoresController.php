@@ -77,9 +77,12 @@ class IndicadoresController extends Controller
      */
     public function edit(Proceso $proceso, Indicador $indicador)
     {
-        $indicador->load('periodos','variables');
-        $indicador->numerador = implode(' + ' , $indicador->variables->whereLoose('numerador', true)->pluck('nombre')->toArray());
-        $indicador->denominador = implode(' + ' , $indicador->variables->whereLoose('numerador', false)->pluck('nombre')->toArray());
+      //  $indicador->load('periodos','variables');
+        $indicador->numerador = implode(' + ', $indicador->variables()->where('numerador', true)->pluck('nombre')->toArray());
+        $indicador->denominador = implode(' + ', $indicador->variables()->where('numerador', false)->pluck('nombre')->toArray());
+
+        $indicador->periodos = $this->convierteModelosAObjeto($indicador->periodos()->get());
+        $indicador->variables = $this->convierteModelosAObjeto($indicador->variables()->get());
 
         return compact('proceso','indicador');
     }
