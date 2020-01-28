@@ -118,8 +118,7 @@
                 obtenerProcesos: function () {
                     this.$http.get('/api/calidad/proceso/{{$proceso->id}}/indicador/{{$indicador->id}}/edit').then(function (response) {
                         this.indicador = response.data.indicador;
-                        this.indicador.periodos = response.data.periodos;
-                        this.indicador.variables = response.data.variables;
+
                         if(this.indicador.calculable){
                           for(let i in this.indicador.periodos){
                               let periodo = this.indicador.periodos[i];
