@@ -29,8 +29,8 @@ class DocentesController extends Controller
         $alumnos = collect([]);
         $total = 1;
         if ($request->has('escuela_id')) {
-            $escuela = user()->escuelas()->findOrFail($request->get('escuela_id'));
-            $alumnos = collect(DB::connection('biblioteca')->select('CALL kw_alumnos (?)', [$escuela->id]));
+     //       $escuela = user()->escuelas()->findOrFail($request->get('escuela_id'));
+            $alumnos = collect(DB::connection('biblioteca')->select('CALL kw_alumnos (?)', [$request->get('escuela_id')]));
             $total = $escuela->alumnos()->count();
             $total = $total == 0 ? 1 : $total;
         }
