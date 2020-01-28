@@ -23,7 +23,7 @@
                 <div class="panel-body">
                     <div class="tab-content">
                         <div id="detallado" class="tab-pane fade  active in">
-                            @foreach($carga->datoscurso->capacidades as $capacidad)
+                            @foreach($capacidades as $capacidad)
                                 <div class="row">
                                     <div class="col-md-12">
                                         <table class="table table-bordered table-condensed">
@@ -58,7 +58,7 @@
                             @endforeach
                         </div>
                         <div id="resumido" class="tab-pane fade">
-                            @foreach($carga->datoscurso->capacidades as $capacidad)
+                            @foreach($capacidades as $capacidad)
                                 <div class="row">
                                     <div class="col-md-12">
                                         <table class="table table-bordered table-condensed">
