@@ -113,6 +113,7 @@
                 indicador: {
                     periodos: [],
                     variables: [],
+                    objetivo: '',
                     minimo: 0,
                     satisfactorio: 0,
                     sobresaliente: 0,
@@ -190,6 +191,7 @@
                         minimo: this.indicador.minimo,
                         satisfactorio: this.indicador.satisfactorio,
                         sobresaliente: this.indicador.sobresaliente,
+                        objetivo: this.indicador.objetivo
                     }).then(function (response) {
                         this.loading = false;
                         this.editando = false;

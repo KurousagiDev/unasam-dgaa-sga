@@ -118,8 +118,10 @@ class IndicadoresController extends Controller
      */
     public function update(Request $request, Proceso $proceso, Indicador $indicador)
     {
-        $indicador->update($request->all());
-
+        $data = $request->all();
+        $data['objetivo'] = utf8_decode($data['objetivo']);
+        $indicador->update($data);
+        $indicador->objetivo = utf8_encode($data->objetivo);
         return compact('indicador');
     }
 

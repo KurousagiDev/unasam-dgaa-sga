@@ -9,7 +9,7 @@
 @section('content')
     <div class="row q-col-gutter-sm">
         <div class="col-4">
-            <q-card square flat bordered>
+            <q-card square flat bordered class="relative-position">
                 <q-card-section>
                     <div class="row q-col-gutter-sm">
                         <div class="col-12">
@@ -49,6 +49,7 @@
                     <q-btn label="Guardar" icon="save" @click="guardar" color="primary" flat></q-btn>
                     <q-btn target="_blank" label="Descargar" icon="arrow_downward" type="a" :href="'/calidad/'+indicador.proceso_id+indicador.orden+'.xlsx'" color="primary" flat></q-btn>
                 </q-card-actions>
+                <q-inner-loading :showing="loading"></q-inner-loading>
             </q-card>
         </div>
         <div class="col-8">
@@ -102,6 +103,7 @@
             el: "#app",
             data: {
                 editando: false,
+                loading: false,
                 indicador: {
                     periodos: [],
                     variables: [],
@@ -116,9 +118,10 @@
             },
             methods: {
                 obtenerProcesos: function () {
+                    this.loading = true;
                     this.$http.get('/api/calidad/proceso/{{$proceso->id}}/indicador/{{$indicador->id}}/edit').then(function (response) {
                         this.indicador = response.data.indicador;
-
+                        this.loading = false;
                         if(this.indicador.calculable){
                           for(let i in this.indicador.periodos){
                               let periodo = this.indicador.periodos[i];
@@ -130,6 +133,8 @@
                         }
                     }).catch(function (error) {
                         console.log(error);
+                        this.loading = false;
+
                     });
                 },
                 random: function (min, max) {
@@ -155,7 +160,24 @@
                     let resultado = valor_numerador/(valor_denominador===0?1:valor_denominador);
                     return Math.round(resultado*100)/100;
                 },
-                guardar: function(){}
+                guardar: function(){},
+                actualizar: function(){
+                    this.loading = true;
+                    this.$http.patch('/api/calidad/proceso/{{$proceso->id}}/indicador/{{$indicador->id}}/', {
+                        minimo: this.indicador.minimo,
+                        satisfactorio: this.indicador.satisfactorio,
+                        sobresaliente: this.indicador.sobresaliente,
+                        objetivo: this.indicador.objetivo
+                    }).then(function (response) {
+                        this.loading = false;
+                        this.editando = false;
+                        this.indicador.minimo = response.data.indicador.minimo;
+                        this.indicador.satisfactorio = response.data.indicador.satisfactorio;
+                        this.indicador.sobresaliente = response.data.indicador.sobresaliente;
+                    }).catch(function (error) {
+                        this.loading = false;
+                    });
+                },
             }
         });
     </script>

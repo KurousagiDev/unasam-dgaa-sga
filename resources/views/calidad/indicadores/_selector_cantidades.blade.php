@@ -5,6 +5,9 @@
                 <div class="col-12">
                     <div class="text-h5">Modificar datos del indicador</div>
                 </div>
+                <div class="col-12">
+                    <q-input square outlined dense label="Objetivo" v-model="indicador.objetivo"></q-input>
+                </div>
                 <div class="col-4">
                     <q-input square outlined dense label="Mínimo" v-model.number="indicador.minimo"></q-input>
                 </div>

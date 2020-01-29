@@ -10,7 +10,7 @@ class Indicador extends Model
     protected $table = 'calidad.indicadores';
 
     protected $fillable = [
-        'minimo','satisfactorio','sobresaliente'
+        'minimo', 'satisfactorio', 'sobresaliente', 'objetivo'
     ];
     protected $casts = [
         'calculable' => 'boolean'
