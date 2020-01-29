@@ -123,13 +123,13 @@ class IndicadoresController extends Controller
 
 
             $sheet->cell('D3', function ($cell) use ($indicador) {
-                $cell->setValue($indicador->objetivo);
+                $cell->setValue(utf8_encode($indicador->objetivo));
             });
             $sheet->cell('D4', function ($cell) use ($proceso) {
-                $cell->setValue($proceso->nombre);
+                $cell->setValue(utf8_encode($proceso->nombre));
             });
             $sheet->cell('B10', function ($cell) use ($indicador) {
-                $cell->setValue($indicador->minimo);
+                $cell->setValue(utf8_encode($indicador->minimo));
             });
             $sheet->cell('E10', function ($cell) use ($indicador) {
                 $cell->setValue($indicador->satisfactorio);
@@ -139,7 +139,7 @@ class IndicadoresController extends Controller
             });
             $sheet->cell('B12', function ($cell) use ($indicador) {
                 $numerador = implode(' + ', $indicador->variables()->where('numerador', true)->pluck('nombre')->toArray());
-                $cell->setValue($numerador);
+                $cell->setValue(utf8_encode($numerador));
             });
             $n = 15;
             foreach ($indicador->periodos()->orderBy('orden')->get() as $periodo) {
@@ -167,10 +167,10 @@ class IndicadoresController extends Controller
             $sheet = $file->sheet('Hoja');
 
             $sheet->cell('D3', function ($cell) use ($indicador) {
-                $cell->setValue($indicador->objetivo);
+                $cell->setValue(utf8_encode($indicador->objetivo));
             });
             $sheet->cell('D4', function ($cell) use ($proceso) {
-                $cell->setValue($proceso->nombre);
+                $cell->setValue(utf8_encode($proceso->nombre));
             });
             $sheet->cell('B10', function ($cell) use ($indicador) {
                 $cell->setValue($indicador->minimo);
@@ -184,7 +184,7 @@ class IndicadoresController extends Controller
             $sheet->cell('B12', function ($cell) use ($indicador) {
                 $numerador = implode(' + ', $indicador->variables()->where('numerador', true)->pluck('nombre')->toArray());
                 $denominador = implode(' + ', $indicador->variables()->where('numerador', false)->pluck('nombre')->toArray());
-                $cell->setValue($numerador . ' / ' . $denominador);
+                $cell->setValue(utf8_encode($numerador) . ' / ' . utf8_encode($denominador));
             });
             $n = 15;
             foreach ($indicador->periodos()->orderBy('orden')->get() as $periodo) {

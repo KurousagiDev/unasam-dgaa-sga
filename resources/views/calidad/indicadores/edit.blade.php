@@ -46,7 +46,7 @@
                 </q-card-section>
                 <q-separator></q-separator>
                 <q-card-actions align="around">
-                    <q-btn target="_blank" label="Descargar" icon="arrow_downward" type="a" :href="'/calidad/'+indicador.proceso_id+indicador.orden+'.xlsx'" color="primary" flat></q-btn>
+                    <q-btn target="_blank" label="Descargar" icon="arrow_downward" type="a" :href="'/calidad/proceso/'+indicador.proceso_id+'/indicador/'+indicador.id" color="primary" flat></q-btn>
                     <q-btn label="Guardar" icon="save" @click="guardar" color="primary" flat></q-btn>
                 </q-card-actions>
                 <q-inner-loading :showing="loading"></q-inner-loading>
