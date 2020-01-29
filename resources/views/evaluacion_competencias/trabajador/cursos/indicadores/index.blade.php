@@ -29,7 +29,7 @@
                                     </thead>
                                     <tbody>
                                     <tr>
-                                        <td class="text-middle">{{$capacidad->nombre}}</td>
+                                        <td class="text-middle">{{utf8_encode($capacidad->nombre)}}</td>
                                         @foreach($capacidad->indicadores as $indicador)
                                             <td class="text-middle">
                                                 <ul>

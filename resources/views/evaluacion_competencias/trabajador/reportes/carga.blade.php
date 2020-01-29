@@ -75,13 +75,23 @@
                                                 <td class="text-middle">{{utf8_encode($capacidad->nombre)}}</td>
                                                 @foreach($capacidad->indicadores as $indicador)
                                                     <td class="text-middle text-center">
-                                                        @if($cumplido>2)
-                                                            <span class="label label-success">
-                                                                <i class="fa fa-check"></i> Cumplido
+                                                       {{$cumplido = mt_rand(1,4)}}
+                                                        <br>
+                                                        @if($cumplido == 1)
+                                                            <span class="label label-default">
+                                                                <i class="fa fa-remove"></i> Aprendizaje deficiente
                                                             </span>
-                                                        @else
+                                                        @elseif($cumplido == 2)
                                                             <span class="label label-danger">
-                                                                <i class="fa fa-remove"></i> No cumplido
+                                                                <i class="fa fa-warning"></i> Aprendizaje básico
+                                                            </span>
+                                                        @elseif($cumplido == 3)
+                                                            <span class="label label-warning">
+                                                                <i class="fa fa-warning"></i> Aprendizaje satisfactorio
+                                                            </span>
+                                                       @elseif($cumplido == 4)
+                                                            <span class="label label-success">
+                                                                <i class="fa fa-check"></i> Aprendizaje sobresaliente
                                                             </span>
                                                         @endif
                                                     </td>
