@@ -75,8 +75,6 @@
                                                 <td class="text-middle">{{utf8_encode($capacidad->nombre)}}</td>
                                                 @foreach($capacidad->indicadores as $indicador)
                                                     <td class="text-middle text-center">
-                                                        Nivel {{$cumplido =mt_rand(1,4)}}
-                                                        <br>
                                                         @if($cumplido>2)
                                                             <span class="label label-success">
                                                                 <i class="fa fa-check"></i> Cumplido
