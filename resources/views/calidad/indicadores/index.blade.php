@@ -66,8 +66,8 @@
                     <!--q-btn flat label="Ver reporte" type="a" icon="table"
                            :href="'/calidad/proceso/'+proceso.id+'/indicador/'+indicador.id"></q-btn-->
 
-                    <q-btn target="_blank" label="Descargar" icon="arrow_downward" type="a"
-                           :href="'/calidad/'+indicador.proceso_id+indicador.orden+'.xlsx'" color="primary" flat></q-btn>
+                    <!--q-btn target="_blank" label="Descargar" icon="arrow_downward" type="a"
+                           :href="'/calidad/'+indicador.proceso_id+indicador.orden+'.xlsx'" color="primary" flat></q-btn-->
                     <q-btn flat label="Ingreso de datos" :color="proceso.color" type="a" icon="edit"
                            :href="'/calidad/proceso/'+proceso.id+'/indicador/'+indicador.id+'/edit'"></q-btn>
 
