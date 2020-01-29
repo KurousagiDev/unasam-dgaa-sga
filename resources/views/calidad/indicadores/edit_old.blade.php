@@ -218,7 +218,7 @@
 
                     if(denominadores.length === 0){
                         return {
-                            calculado: false,
+                            calculado: true,
                             resultado: valor_numerador,
                             porcentaje: valor_numerador,
                             porcentaje_texto: valor_numerador + '%',
