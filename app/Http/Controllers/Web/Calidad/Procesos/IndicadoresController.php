@@ -4,13 +4,17 @@ namespace App\Http\Controllers\Web\Calidad\Procesos;
 
 use App\Models\Calidad\Indicador;
 use App\Models\Calidad\Proceso;
+use App\Traits\AsignaVariables;
 use Illuminate\Http\Request;
+use Excel;
+use DB;
 
 use App\Http\Requests;
 use App\Http\Controllers\Controller;
 
 class IndicadoresController extends Controller
 {
+    use AsignaVariables;
     /**
      * Display a listing of the resource.
      *
@@ -46,12 +50,22 @@ class IndicadoresController extends Controller
     /**
      * Display the specified resource.
      *
-     * @param  int  $id
-     * @return \Illuminate\Http\Response
+     * @param Proceso $proceso
+     * @param Indicador $indicador
+     * @return void
      */
-    public function show($id)
+    public function show(Proceso $proceso, Indicador $indicador)
     {
-        //
+
+        $valores = $indicador->obtenerValores();
+
+        if($indicador->variables()->count() === 1){
+            $this->exportSingle($proceso, $indicador, $valores);
+        }
+        else {
+            $this->exportDouble($proceso, $indicador, $valores);
+        }
+
     }
 
     /**
@@ -94,5 +108,101 @@ class IndicadoresController extends Controller
     public function destroy($id)
     {
         //
+    }
+
+    /**
+     * @param Proceso $proceso
+     * @param Indicador $indicador
+     * @param \Illuminate\Support\Collection $valores
+     */
+    private function exportSingle(Proceso $proceso, Indicador $indicador, \Illuminate\Support\Collection $valores)
+    {
+        Excel::load(public_path('calidad/xls/single.xlsx'), function ($file) use ($indicador, $proceso, $valores) {
+
+            $sheet = $file->sheet('Hoja');
+
+
+            $sheet->cell('D3', function ($cell) use ($indicador) {
+                $cell->setValue($indicador->objetivo);
+            });
+            $sheet->cell('D4', function ($cell) use ($proceso) {
+                $cell->setValue($proceso->nombre);
+            });
+            $sheet->cell('B10', function ($cell) use ($indicador) {
+                $cell->setValue($indicador->minimo);
+            });
+            $sheet->cell('E10', function ($cell) use ($indicador) {
+                $cell->setValue($indicador->satisfactorio);
+            });
+            $sheet->cell('H10', function ($cell) use ($indicador) {
+                $cell->setValue($indicador->sobresaliente);
+            });
+            $sheet->cell('B12', function ($cell) use ($indicador) {
+                $numerador = implode(' + ', $indicador->variables()->where('numerador', true)->pluck('nombre')->toArray());
+                $cell->setValue($numerador);
+            });
+            $n = 15;
+            foreach ($indicador->periodos()->orderBy('orden')->get() as $periodo) {
+                $sheet->cell('B' . $n, function ($cell) use ($periodo) {
+                    $cell->setValue($periodo->nombre);
+                });
+                $sheet->cell('E' . $n, function ($cell) use ($valores, $periodo) {
+                    $valor_encontrado = $valores->whereLoose('periodo_id', $periodo->id)->first();
+                    $cell->setValue($valor_encontrado ? $valor_encontrado['valor'] : '');
+                });
+                $n++;
+            }
+
+            //   $file->addSheet($sheet);
+        })->setFileName('Indicador ' . $indicador->nombre)->export('xlsx');
+    }  /**
+     * @param Proceso $proceso
+     * @param Indicador $indicador
+     * @param \Illuminate\Support\Collection $valores
+     */
+    private function exportDouble(Proceso $proceso, Indicador $indicador, \Illuminate\Support\Collection $valores)
+    {
+        Excel::load(public_path('calidad/xls/double.xlsx'), function ($file) use ($indicador, $proceso, $valores) {
+            $file->setIncludeCharts();
+            $sheet = $file->sheet('Hoja');
+
+            $sheet->cell('D3', function ($cell) use ($indicador) {
+                $cell->setValue($indicador->objetivo);
+            });
+            $sheet->cell('D4', function ($cell) use ($proceso) {
+                $cell->setValue($proceso->nombre);
+            });
+            $sheet->cell('B10', function ($cell) use ($indicador) {
+                $cell->setValue($indicador->minimo);
+            });
+            $sheet->cell('E10', function ($cell) use ($indicador) {
+                $cell->setValue($indicador->satisfactorio);
+            });
+            $sheet->cell('H10', function ($cell) use ($indicador) {
+                $cell->setValue($indicador->sobresaliente);
+            });
+            $sheet->cell('B12', function ($cell) use ($indicador) {
+                $numerador = implode(' + ', $indicador->variables()->where('numerador', true)->pluck('nombre')->toArray());
+                $denominador = implode(' + ', $indicador->variables()->where('numerador', false)->pluck('nombre')->toArray());
+                $cell->setValue($numerador . ' / ' . $denominador);
+            });
+            $n = 15;
+            foreach ($indicador->periodos()->orderBy('orden')->get() as $periodo) {
+                $sheet->cell('B' . $n, function ($cell) use ($periodo) {
+                    $cell->setValue($periodo->nombre);
+                });
+                $sheet->cell('E' . $n, function ($cell) use ($valores, $periodo) {
+                    $valor_encontrado = $valores->whereLoose('periodo_id', $periodo->id)->whereLoose('numerador', true)->first();
+                    $cell->setValue($valor_encontrado ? $valor_encontrado['valor'] : '');
+                });
+                $sheet->cell('F' . $n, function ($cell) use ($valores, $periodo) {
+                    $valor_encontrado = $valores->whereLoose('periodo_id', $periodo->id)->whereLoose('numerador', false)->first();
+                    $cell->setValue($valor_encontrado ? $valor_encontrado['valor'] : '');
+                });
+                $n++;
+            }
+
+            //   $file->addSheet($sheet);
+        })->setFileName('Indicador ' . $indicador->nombre)->export('xlsx');
     }
 }

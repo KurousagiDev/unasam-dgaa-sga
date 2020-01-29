@@ -92,19 +92,7 @@ class IndicadoresController extends Controller
         $indicador->denominador = utf8_encode($indicador->denominador);
         $proceso->nombre = utf8_encode($proceso->nombre);
 
-        $v = $this->convierteConsultaAObjeto(DB::connection('sqlsrv')->select('EXEC calidad.kw_indicador_valores ?', [$indicador->id]));
-
-        $valores = collect();
-        foreach ($indicador->periodos as $periodo) {
-            foreach ($indicador->variables as $variable) {
-                $valor_encontrado = $v->whereLoose('periodo_id', $periodo->id)->whereLoose('variable_id', $variable->id)->first();
-                $valores[$periodo->id.'-'.$variable->id] = [
-                    'periodo_id' => $periodo->id,
-                    'variable_id' => $variable->id,
-                    'valor' => $valor_encontrado?$valor_encontrado->valor:'',
-                ];
-            }
-        }
+        $valores = $indicador->obtenerValores();
 
         return compact('proceso', 'indicador', 'valores');
     }
