@@ -204,6 +204,7 @@
                     });
 
 
+
                     let valor_numerador = 0;
                     for(let i in numeradores){
                         valor_numerador = valor_numerador + this.valores[periodo.id + '-' + numeradores[i].id].valor;
@@ -214,6 +215,15 @@
                     }
                     let resultado = valor_numerador/(valor_denominador===0?1:valor_denominador);
                     let porcentaje = 100*valor_numerador/(valor_denominador===0?1:valor_denominador);
+
+                    if(denominadores.length === 0){
+                        return {
+                            calculado: false,
+                            resultado: valor_numerador,
+                            porcentaje: valor_numerador,
+                            porcentaje_texto: valor_numerador + '%',
+                        };
+                    }
 
                     if(valor_denominador == 0){
                         return {
