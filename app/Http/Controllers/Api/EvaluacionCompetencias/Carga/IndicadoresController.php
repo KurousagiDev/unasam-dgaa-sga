@@ -25,7 +25,7 @@ class IndicadoresController extends Controller
             ->with(['indicadores' => function($q) use ($carga){
                 return $q->where('curso_programado_id', $carga->CursoProgramado);
             },'niveles' => function($q) use ($carga){
-                return $q->where('curso_programado_id', $carga->CursoProgramado);
+                return $q->where('curso_programado_id', $carga->CursoProgramado)->orderBy('desde');
             }])->get());
         return compact('capacidades');
     }

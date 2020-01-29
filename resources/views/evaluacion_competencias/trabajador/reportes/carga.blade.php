@@ -29,7 +29,7 @@
                                         <table class="table table-bordered table-condensed">
                                             <thead>
                                             <tr>
-                                                <th width="25%" class="text-middle">Capacidad</th>
+                                                <th width="15%" class="text-middle">Capacidad</th>
                                                 @foreach($capacidad->indicadores as $indicador)
                                                     <th>{{utf8_encode($indicador->nombre)}}</th>
                                                 @endforeach
@@ -44,7 +44,7 @@
                                                             @foreach($capacidad->niveles as $key=>$nivel)
                                                                 <li class="list-group-item list-item-sm">
                                                                     {{$nivel->nombre}}
-                                                                    <span class="label label-default pull-right"> Alumnos: {{mt_rand(0,20)}}</span>
+                                                                    <span class="label label-default pull-right"> {{mt_rand(0,20)}}</span>
                                                                 </li>
                                                             @endforeach
                                                         </ul>
@@ -64,7 +64,7 @@
                                         <table class="table table-bordered table-condensed">
                                             <thead>
                                             <tr>
-                                                <th width="25%" class="text-middle">Capacidad</th>
+                                                <th width="15%" class="text-middle">Capacidad</th>
                                                 @foreach($capacidad->indicadores as $indicador)
                                                     <th width="{{(75 - count($capacidad->indicadores))/4}}%">{{utf8_encode($indicador->nombre)}}</th>
                                                 @endforeach
