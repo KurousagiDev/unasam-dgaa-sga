@@ -75,7 +75,7 @@
                                                 <td class="text-middle">{{utf8_encode($capacidad->nombre)}}</td>
                                                 @foreach($capacidad->indicadores as $indicador)
                                                     <td class="text-middle text-center">
-                                                       {{$cumplido = mt_rand(1,4)}}
+                                                        <input type="hidden" value="{{$cumplido = mt_rand(1,4)}}">
                                                         <br>
                                                         @if($cumplido == 1)
                                                             <span class="label label-default">
