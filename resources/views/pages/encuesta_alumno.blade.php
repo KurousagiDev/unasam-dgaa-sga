@@ -36,7 +36,7 @@
                     </div>
                     <hr>
                     <form action="{{route('lectura.store')}}" method="POST">
-                        <input type="hidden" name="anuncio_id" value="10">
+                        <input type="hidden" name="anuncio_id" value="11">
                         {{csrf_field()}}
                         {{--}}
                         <div class="row">
@@ -56,7 +56,7 @@
                         --}}
                         <div class="row">
                             <div class="col-md-12">
-                                <iframe src="https://docs.google.com/forms/d/e/1FAIpQLSfKH_1i1exto4pDaOCQi0_14I7TfQhGp87jx_aD3bYxkSexCA/viewform?embedded=true" width="640" height="747" frameborder="0" marginheight="0" marginwidth="0">Cargando…</iframe>
+                                <iframe src="https://docs.google.com/forms/d/e/1FAIpQLSfiiyPwP1Au_aabag3Lo5zepnCR2A4VOswOm4961ZELdFmrqQ/viewform?embedded=true" width="640" height="747" frameborder="0" marginheight="0" marginwidth="0">Cargando…</iframe>
                             </div>
                         </div>
                         <hr>
