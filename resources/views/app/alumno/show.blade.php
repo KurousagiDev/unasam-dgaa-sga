@@ -2,7 +2,7 @@
 {{--Titulo--}}
 {{--Contenido--}}
 @section('content')
-    <div class="fixed-fluid">
+    <!--div class="fixed-fluid">
         <div class="col-md-12">
             <div class="panel panel-bordered-primary">
                 <div class="panel-body">
@@ -35,7 +35,7 @@
                 </div>
             </div>
         </div>
-    </div>
+    </div-->
     <div class="fixed-fluid">
         <div class="fixed-sm-200 fixed-lg-250 pull-sm-left">
             @include('app.alumno._show.perfil', ['alumno' => $alumno])
