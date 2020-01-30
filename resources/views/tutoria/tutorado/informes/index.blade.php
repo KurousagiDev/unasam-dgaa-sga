@@ -29,7 +29,7 @@
                             <q-item-section>
                                 <q-item-label>Fecha de creación</q-item-label>
                                 <q-item-label
-                                        caption>{{\Carbon\Carbon::parse($informe->created_at)->format('d/m/Y')}}</q-item-label>
+                                        caption>{{--\Carbon\Carbon::parse($informe->created_at)->format('d/m/Y')--}}</q-item-label>
                             </q-item-section>
                             <q-item-section top side>
                                 <div class="text-grey-8 q-gutter-xs">
