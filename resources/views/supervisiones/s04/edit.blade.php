@@ -29,7 +29,7 @@
                         <div class="col-md-3 col-xs-6">
                             <label for="semana_lectiva" class="control-label">Semana</label>
                             <select v-model="docente.supervision.semana" id="semana_lectiva" class="form-control">
-                                <option v-for="i in 8" :value="i+1">@{{ i+1 }}</option>
+                                <option v-for="i in 16" :value="i+1">@{{ i+1 }}</option>
                             </select>
                         </div>
                     </div>
