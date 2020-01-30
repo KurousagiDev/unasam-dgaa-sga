@@ -12,6 +12,9 @@ class Familiar extends Model
     protected $fillable = [
         'nivel_instruccion_id', 'nombre_familiar', 'telefono', 'vivo'
     ];
+    protected $hidden = [
+        'created_at', 'updated_at'
+    ];
 
     public function idiomas()
     {

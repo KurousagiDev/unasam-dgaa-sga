@@ -8,4 +8,8 @@ class Satisfaccion extends Model
 {
     protected $connection = 'sqlsrv';
     protected $table = 'tutoria.satisfacciones';
+
+    protected $hidden = [
+        'created_at', 'updated_at'
+    ];
 }

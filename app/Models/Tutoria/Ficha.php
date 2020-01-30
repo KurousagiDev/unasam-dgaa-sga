@@ -12,6 +12,9 @@ class Ficha extends Model
     protected $fillable = [
         'tutorado_id', 'persona_contacto', 'telefono_contacto', 'hermanos', 'lugar_nacimiento', 'observaciones'
     ];
+    protected $hidden = [
+        'created_at', 'updated_at'
+    ];
 
     public function familiares()
     {

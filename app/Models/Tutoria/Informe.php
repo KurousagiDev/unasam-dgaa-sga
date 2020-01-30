@@ -12,6 +12,10 @@ class Informe extends Model
     protected $fillable = [
         'otros', 'recomendaciones'
     ];
+    protected $hidden = [
+        'created_at', 'updated_at'
+    ];
+
 
     public function dificultades()
     {

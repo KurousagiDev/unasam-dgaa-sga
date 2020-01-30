@@ -13,6 +13,7 @@ class Valoracion extends Model
         'created_at','updated_at'
     ];
 
+
     public function preguntas()
     {
         return $this->belongsToMany(Preguntas::class, 'tutoria.pregunta_valoracion');
