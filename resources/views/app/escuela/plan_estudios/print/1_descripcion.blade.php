@@ -15,7 +15,7 @@
                     <p><b>B.</b> Escuela Académico Profesional</p>
                 </div>
                 <div class="col-xs-6">
-                    <p>: {{$escuela->nombre}}</p>
+                    <p>: {{$escuela->nombre_alt}}</p>
                 </div>
             </div>
             <div class="row mar-lft">
