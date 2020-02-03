@@ -126,10 +126,10 @@ class IndicadoresController extends Controller
 
         $valores = $request->get('valores');
         foreach ($indicador->periodos as $periodo){
-            $periodo->valores()->delete();
+            $periodo->valores()->where('escuela_id', $valores[0]['escuela_id'])->delete();
         }
         foreach ($indicador->variables as $variable){
-            $variable->valores()->delete();
+            $variable->valores()->where('escuela_id', $valores[0]['escuela_id'])->delete();
         }
 
         foreach($valores as $valor){
