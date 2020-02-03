@@ -3,6 +3,7 @@
 namespace App;
 
 use App\Models\Audit\Horario;
+use App\Models\Calidad\Proceso;
 use App\Models\Evaluacion\Progreso;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 
@@ -56,6 +57,16 @@ class User extends Authenticatable
     public function escuelas()
     {
         return $this->belongsToMany(Escuela::class);
+    }
+
+    /**
+     * Retorna las escuelas del usuario
+     *
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsToMany
+     */
+    public function procesos_calidad()
+    {
+        return $this->belongsToMany(Proceso::class, 'calidad.proceso_user');
     }
 
     /**
@@ -203,6 +214,16 @@ class User extends Authenticatable
     public function esAsesorJuridico()
     {
         return $this->roles->contains('codigo', 'asesor_juridico');
+    }
+
+    /**
+     * Comprueba si el usuario es para sistema calidad
+     *
+     * @return mixed
+     */
+    public function esSistemaCalidad()
+    {
+        return $this->roles->contains('codigo', 'indicadores_calidad');
     }
 
     /**

@@ -23,6 +23,8 @@ class IndicadoresController extends Controller
      */
     public function index(Proceso $proceso)
     {
+        $this->authorizeForUser(user(), 'edit', $proceso);
+
         return view('calidad.indicadores.index', compact('proceso'));
     }
 
@@ -56,6 +58,7 @@ class IndicadoresController extends Controller
      */
     public function show(Proceso $proceso, Indicador $indicador)
     {
+        $this->authorizeForUser(user(), 'show', $indicador);
 
         $valores = $indicador->obtenerValores();
 
@@ -77,7 +80,7 @@ class IndicadoresController extends Controller
      */
     public function edit(Proceso $proceso, Indicador $indicador)
     {
-
+        $this->authorizeForUser(user(), 'edit', $indicador);
         if($indicador->calculable){
             if(!$indicador->vista){
                 return view('calidad.indicadores.edit_old', compact('proceso','indicador'));

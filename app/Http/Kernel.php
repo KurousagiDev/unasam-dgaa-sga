@@ -73,6 +73,10 @@ class Kernel extends HttpKernel
         'prematricula' => Middleware\RevisaPreMatriculaHabilitada::class,
         'carga_habilitada' => Middleware\Departamento\RevisaCargaHabilitada::class,
         'horario_habilitado' => Middleware\Escuela\RevisaHorarioHabilitado::class,
-        'matricula_habilitada' => Middleware\Escuela\RevisaMatriculaHabilitada::class
+        'matricula_habilitada' => Middleware\Escuela\RevisaMatriculaHabilitada::class,
+        /*
+         * Sistema de procesos de calidad. FCM
+         */
+        'calidad' => Middleware\Calidad\EsSistemaCalidad::class
     ];
 }

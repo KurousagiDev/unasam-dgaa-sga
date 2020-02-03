@@ -31,9 +31,13 @@ class Indicador extends Model
         return $this->hasMany(Periodo::class);
     }
 
-    public function obtenerValores ()
+    public function obtenerValores ($escuela = null)
     {
-        $v = $this->convierteConsultaAObjeto(DB::connection('sqlsrv')->select('EXEC calidad.kw_indicador_valores ?', [$this->id]));
+        if(is_null($escuela)){
+            $escuela = user()->escuelas()->first();
+        }
+
+        $v = $this->convierteConsultaAObjeto(DB::connection('sqlsrv')->select('EXEC calidad.kw_indicador_valores ?,?', [$this->id, $escuela->id]));
         $valores = collect();
         foreach ($this->periodos as $periodo) {
             foreach ($this->variables as $variable) {
@@ -41,6 +45,7 @@ class Indicador extends Model
                 $valores[$periodo->id.'-'.$variable->id] = [
                     'periodo_id' => $periodo->id,
                     'variable_id' => $variable->id,
+                    'escuela_id' => $escuela->id,
                     'numerador' => $variable->numerador,
                     'valor' => $valor_encontrado?$valor_encontrado->valor:'',
                 ];

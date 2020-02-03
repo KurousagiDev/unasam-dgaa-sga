@@ -213,7 +213,7 @@ Route::group(['prefix' => 'evaluacion_competencias', 'middleware' => ['web', 'ad
 /**
  * Indicadores de calidad
  */
-Route::group(['prefix' => 'calidad', 'middleware' => ['web', 'administrador']], function () {
+Route::group(['prefix' => 'calidad', 'middleware' => ['web', 'calidad']], function () {
     Route::resource('proceso', 'Web\Calidad\ProcesosController');
     Route::resource('proceso.indicador', 'Web\Calidad\Procesos\IndicadoresController');
 });

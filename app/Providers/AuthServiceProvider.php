@@ -19,7 +19,10 @@ class AuthServiceProvider extends ServiceProvider
         'App\Silabo' => 'App\Policies\SilaboPolicy',
         'App\Docente' => 'App\Policies\DocentePolicy',
         /* Plan estudios */
-        'App\Models\Sga\PlanEstudio' => 'App\Policies\PlanEstudios\PlanPolicy'
+        'App\Models\Sga\PlanEstudio' => 'App\Policies\PlanEstudios\PlanPolicy',
+        /* Indicadores calidad */
+        'App\Models\Calidad\Proceso' => 'App\Policies\Calidad\ProcesoPolicy',
+        'App\Models\Calidad\Indicador' => 'App\Policies\Calidad\IndicadorPolicy'
     ];
 
     /**

@@ -184,9 +184,14 @@
                                         }
 
                                     }
+
+
                                 }
                             }
+                            this.guardar();
                         }
+
+
                     }).catch(function (error) {
                         this.loading = false;
                     });

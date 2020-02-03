@@ -12,7 +12,7 @@ class Valor extends Model
     protected $table = 'calidad.valores';
 
     protected $fillable = [
-        'periodo_id', 'variable_id', 'valor'
+        'periodo_id', 'variable_id', 'valor', 'escuela_id'
     ];
 
     protected $hidden = [

@@ -63,6 +63,12 @@ class HomeController extends Controller
         }
 
         if (guard() == 'admin') {
+            if (user()->esSistemaCalidad()) {
+                if (!user()->password_cambiado) {
+                    return redirect(route('auth.password.reset'));
+                }
+                return redirect(route('calidad.proceso.index'));
+            }
             if (user()->esDirectorDepartamento()) {
                 if (!user()->password_cambiado) {
                     return redirect(route('auth.password.reset'));

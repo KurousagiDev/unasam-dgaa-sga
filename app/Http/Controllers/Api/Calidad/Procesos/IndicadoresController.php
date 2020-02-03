@@ -21,6 +21,8 @@ class IndicadoresController extends Controller
      */
     public function index(Proceso $proceso)
     {
+        $this->authorizeForUser(user(), 'edit', $proceso);
+
         $proceso->load('indicadores.periodos', 'indicadores.variables');
         $proceso->indicadores->map(function ($indicador) {
             $indicador->numerador = implode(' + ', $indicador->variables->whereLoose('numerador', true)->pluck('nombre')->toArray());
@@ -79,6 +81,9 @@ class IndicadoresController extends Controller
      */
     public function edit(Proceso $proceso, Indicador $indicador)
     {
+        $this->authorizeForUser(user(), 'edit', $indicador);
+
+
         //  $indicador->load('periodos','variables');
         $indicador->numerador = implode(' + ', $indicador->variables()->where('numerador', true)->pluck('nombre')->toArray());
         $indicador->denominador = implode(' + ', $indicador->variables()->where('numerador', false)->pluck('nombre')->toArray());
@@ -106,6 +111,8 @@ class IndicadoresController extends Controller
      */
     public function update(Request $request, Proceso $proceso, Indicador $indicador)
     {
+        $this->authorizeForUser(user(), 'edit', $indicador);
+
         $data = $request->all();
         $data['objetivo'] = utf8_decode($data['objetivo']);
         $indicador->update($data);
@@ -115,6 +122,8 @@ class IndicadoresController extends Controller
 
     public function valores(Request $request, Proceso $proceso, Indicador $indicador)
     {
+        $this->authorizeForUser(user(), 'edit', $indicador);
+
         $valores = $request->get('valores');
         foreach ($indicador->periodos as $periodo){
             $periodo->valores()->delete();
@@ -127,6 +136,7 @@ class IndicadoresController extends Controller
             if(!$valor['valor']){
                 continue;
             }
+           // $valor['escuela_id'] = $request->get('escuela');
             Valor::create($valor);
         }
 
