@@ -30,7 +30,7 @@
                                         <td class="text-center">@{{ proceso.indicadores_count }}</td>
                                         <td class="text-center">
                                             <q-btn flat label="Ver indicadores" type="a" color="primary"
-                                                   :href="'/calidad/proceso/'+proceso.id+'/indicador'"></q-btn>
+                                                   :href="'/calidad/proceso/'+proceso.proceso_id+'/indicador'"></q-btn>
                                         </td>
                                     </tr>
                                     </tbody>
