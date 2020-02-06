@@ -139,8 +139,8 @@
                                     <!--td class="text-center">@{{ curso.horas_laboratorio }}</td-->
                                     <td class="text-center">@{{ curso.requisitos }}</td>
                                     <td>
-                                        <ui-button color="red" type="secondary" icon="remove" size="small"
-                                                   @click="eliminarCurso(curso.id)">
+                                        <ui-button color="red" type="secondary" icon="remove" size="small" :loading="loading"
+                                                   @click="eliminarCurso(curso)">
                                             Eliminar
                                         </ui-button>
                                     </td>
@@ -211,11 +211,11 @@
                         $("#panel").niftyOverlay('hide');
                     });
                 },
-                eliminarCurso: function (curso_id) {
-                    $("#panel").niftyOverlay('show');
-                    this.$http.delete('/api/plan_estudios/plan/' + '{{$plan->id}}' + '/cursos/'+ curso_id).then(function (response) {
+                eliminarCurso: function (curso) {
+                    curso.loading = true;
+                    this.$http.delete('/api/plan_estudios/plan/' + '{{$plan->id}}' + '/cursos/'+ curso.id).then(function (response) {
+                        curso.loading = false;
                         this.obtenerDatos();
-                        $("#panel").niftyOverlay('hide');
                     });
                 },
                 obtenerLongitudArea: function (area) {

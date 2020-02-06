@@ -167,7 +167,7 @@ Route::group(['prefix' => 'plan_estudios', 'middleware' => ['web', 'auth:admin,d
 
     Route::get('plan/{plan}/cursos', 'Api\PlanEstudios\PlanesController@obtenerCursos')->name('plan_estudios.plan.cursos');
     Route::post('plan/{plan}/cursos', 'Api\PlanEstudios\PlanesController@guardarCurso')->name('plan_estudios.plan.cursos.store');
-    Route::delete('plan/{plan}/cursos/{curso}', 'Api\PlanEstudios\PlanesController@eliminarCurso')->name('plan_estudios.plan.cursos.store');
+    Route::delete('plan/{plan}/cursos/{curso}', 'Api\PlanEstudios\PlanesController@eliminarCurso')->name('plan_estudios.plan.cursos.destroy');
 
     Route::get('plan/{plan}/area_general', 'Api\PlanEstudios\PlanesController@obtenerAreaGeneral')->name('plan_estudios.plan.area_general');
     Route::post('plan/{plan}/area_general', 'Api\PlanEstudios\PlanesController@guardarAreaGeneral')->name('plan_estudios.plan.area_general.store');

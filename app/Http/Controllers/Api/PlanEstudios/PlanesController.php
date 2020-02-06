@@ -329,7 +329,9 @@ class PlanesController extends Controller
         $plan = PlanEstudio::findOrFail($plan);
         $this->authorizeForUser(user(), 'update', $plan);
         $curso = $plan->cursos()->where('id', $curso)->firstOrFail();
-        $curso->delete();
+        if($curso){
+            $curso->delete();
+        }
     }
 
 
