@@ -139,7 +139,7 @@
                                     <!--td class="text-center">@{{ curso.horas_laboratorio }}</td-->
                                     <td class="text-center">@{{ curso.requisitos }}</td>
                                     <td>
-                                        <ui-button color="red" type="secondary" icon="remove" size="small" :loading="loading"
+                                        <ui-button color="red" type="secondary" icon="remove" size="small" :loading="curso.loading"
                                                    @click="eliminarCurso(curso)">
                                             Eliminar
                                         </ui-button>
