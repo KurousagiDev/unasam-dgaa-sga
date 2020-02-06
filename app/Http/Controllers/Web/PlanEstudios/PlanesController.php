@@ -132,7 +132,7 @@ class PlanesController extends Controller
          * Corregir el hard code >= 30
          */
 
-        $planes = PlanEstudio::select('id', 'escuela_id', 'porcentaje')->where('plan_estudios_id', '>=', 30)->get();
+        $planes = PlanEstudio::select('id', 'escuela_id', 'porcentaje')->where('id', '>=', 30)->get();
         $escuelas->map(function ($escuela) use ($planes) {
             $porcentaje = $planes->whereLoose('escuela_id', $escuela->id)->first();
             $escuela->porcentaje = $porcentaje?$porcentaje->porcentaje:0;
