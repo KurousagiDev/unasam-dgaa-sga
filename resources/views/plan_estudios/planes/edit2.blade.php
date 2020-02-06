@@ -25,7 +25,7 @@
     <!--Family-->
     <div class="list-group">
         @foreach($escuelas as $esc)
-            <a class="list-group-item list-item-sm {{$esc->id === $plan->escuela_id?'active':''}}">
+            <a href="{{$esc->plan_id!=0?route('plan_estudios.plan.edit', $esc->plan_id):'#'}}" class="list-group-item list-item-sm {{$esc->id === $plan->escuela_id?'active':''}}">
                 <span class="badge {{$esc->id === $plan->escuela_id?'badge-default':'badge-info'}}">{{$esc->porcentaje}}%</span>
                 <p class="list-group-item-text">{{$esc->abreviatura}}</p>
                 <small class="text-muted">{{$esc->facultad->abreviatura}}</small>
