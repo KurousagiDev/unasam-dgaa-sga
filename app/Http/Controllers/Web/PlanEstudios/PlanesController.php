@@ -126,14 +126,19 @@ class PlanesController extends Controller
         $datos = DB::connection('sqlsrv')->select('EXEC plan_curricular.kw_plan_estudios_escuela_obtener_estadisticas2 ?', [$plan->id]);
         $datos = $this->convierteConsultaAObjeto($datos)->first();
         $escuelas = Escuela::where('activo', true)->get();
-       /* $escuelas->map(function ($escuela) use ($plan) {
-            $escuela->porcentaje = random_int(0, 100);
-            if ($escuela->id === $plan->escuela_id) {
-                $escuela->porcentaje = 89;
-            }
+        /*
+         * TODO
+         * Preparar para grupos de planes curriculares
+         * Corregir el hard code >= 30
+         */
+
+        $planes = PlanEstudio::select('id', 'escuela_id', 'porcentaje')->where('plan_estudios_id', '>=', 30)->get();
+        $escuelas->map(function ($escuela) use ($planes) {
+            $porcentaje = $planes->whereLoose('escuela_id', $escuela->id)->first();
+            $escuela->porcentaje = $porcentaje?$porcentaje->porcentaje:0;
             return $escuela;
         });
-       */
+
         $escuelas = $escuelas->sortByDesc('porcentaje');
         return view('plan_estudios.planes.edit2', compact('plan', 'datos', 'escuelas'));
     }
