@@ -140,7 +140,7 @@
                                     <td class="text-center">@{{ curso.requisitos }}</td>
                                     <td>
                                         <ui-button color="red" type="secondary" icon="remove" size="small"
-                                                   @click="">
+                                                   @click="eliminarCurso(curso.id)">
                                             Eliminar
                                         </ui-button>
                                     </td>
@@ -208,6 +208,13 @@
                     $("#panel").niftyOverlay('show');
                     this.$http.get('/api/plan_estudios/plan/' + '{{$plan->id}}' + '/cursos').then(function (response) {
                         this.plan = response.data.plan;
+                        $("#panel").niftyOverlay('hide');
+                    });
+                },
+                eliminarCurso: function (curso_id) {
+                    $("#panel").niftyOverlay('show');
+                    this.$http.delete('/api/plan_estudios/plan/' + '{{$plan->id}}' + '/cursos/'+ curso_id).then(function (response) {
+                        this.obtenerDatos();
                         $("#panel").niftyOverlay('hide');
                     });
                 },

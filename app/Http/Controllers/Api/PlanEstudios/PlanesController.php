@@ -324,6 +324,13 @@ class PlanesController extends Controller
             'HorasLaboratorio' => $curso['horas_laboratorio']
         ]);
     }
+    public function eliminarCurso($plan, $curso, Request $request)
+    {
+        $plan = PlanEstudio::findOrFail($plan);
+        $this->authorizeForUser(user(), 'update', $plan);
+        $curso = $plan->cursos()->where('id', $curso)->firstOrFail();
+        $curso->delete();
+    }
 
 
     /**
