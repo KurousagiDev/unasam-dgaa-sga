@@ -183,6 +183,9 @@ Route::group(['prefix' => 'plan_estudios', 'middleware' => ['web', 'auth:admin,d
     Route::get('plan/{plan}/graduacion', 'Api\PlanEstudios\PlanesController@obtenerGraduacion')->name('plan_estudios.plan.graduacion');
     Route::post('plan/{plan}/graduacion', 'Api\PlanEstudios\PlanesController@guardarGraduacion')->name('plan_estudios.plan.graduacion.store');
 
+    Route::get('plan/{plan}/recursos', 'Api\PlanEstudios\PlanesController@obtenerRecursos')->name('plan_estudios.plan.recursos');
+    Route::post('plan/{plan}/recursos', 'Api\PlanEstudios\PlanesController@guardarRecursos')->name('plan_estudios.plan.recursos.store');
+
 
     /**Temporales*/
     Route::get('plan/{plan}/diagnostico', 'Api\PlanEstudios\PlanesController@obtenerDiagnostico')->name('plan_estudios.plan.diagnostico');
@@ -202,9 +205,6 @@ Route::group(['prefix' => 'plan_estudios', 'middleware' => ['web', 'auth:admin,d
 
     Route::get('plan/{plan}/graduacion', 'Api\PlanEstudios\PlanesController@obtenerGraduacion')->name('plan_estudios.plan.graduacion');
     Route::post('plan/{plan}/graduacion', 'Api\PlanEstudios\PlanesController@guardarGraduacion')->name('plan_estudios.plan.graduacion.store');
-
-    Route::get('plan/{plan}/recursos', 'Api\PlanEstudios\PlanesController@obtenerRecursos')->name('plan_estudios.plan.recursos');
-    Route::post('plan/{plan}/recursos', 'Api\PlanEstudios\PlanesController@guardarRecursos')->name('plan_estudios.plan.recursos.store');
 
 });
 

@@ -130,6 +130,10 @@ class PlanEstudio extends Model
         return $this->belongsToMany(Trabajador::class, 'plan_curricular.plan_docentes',
             'plan_estudios_id', 'Trabajador')->withPivot('id', 'titulo', 'especialidad');
     }
+    public function docentes()
+    {
+        return $this->hasMany(PlanDocentes::class, 'plan_estudios_id', 'id');
+    }
 
     public function recursosdidacticos()
     {

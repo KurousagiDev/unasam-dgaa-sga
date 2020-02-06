@@ -282,6 +282,14 @@ class PlanesController extends Controller
         return view('plan_estudios.planes.edit.11_graduacion', compact('plan'));
     }
 
+    public function recursos($plan)
+    {
+        $plan = PlanEstudio::findOrFail($plan);
+        $this->authorizeForUser(user(), 'show', $plan);
+
+        return view('plan_estudios.planes.edit.12_recursos', compact('plan'));
+    }
+
     public function diagnostico($plan)
     {
         $plan = PlanEstudio::findOrFail($plan);
@@ -330,11 +338,5 @@ class PlanesController extends Controller
         return view('plan_estudios.planes.7_graduacion', compact('plan'));
     }
 
-    public function recursos($plan)
-    {
-        $plan = PlanEstudio::findOrFail($plan);
-        $this->authorizeForUser(user(), 'show', $plan);
 
-        return view('plan_estudios.planes.8_recursos', compact('plan'));
-    }
 }

@@ -13,6 +13,7 @@ use Illuminate\Http\Request;
 use DB;
 use App\Http\Requests;
 use App\Http\Controllers\Controller;
+use ReflectionClass;
 
 class PlanesController extends Controller
 {
@@ -578,8 +579,63 @@ class PlanesController extends Controller
         $plan->update($request->only(['eval_fin_carrera', 'requisitos_egreso', 'requisitos_bachiller', 'requisitos_titulo']));
     }
 
+    /**
+     * 12. RECURSOS
+     */
+    /**
+     * Obtiene recursos
+     *
+     * @param $plan
+     * @return array
+     * @throws \Illuminate\Auth\Access\AuthorizationException
+     */
+    public function obtenerRecursos($plan)
+    {
+        $plan = PlanEstudio::with('personaldirectivo', 'recursosdidacticos', 'tipo_ambiente.infraestructura.mobiliario', 'tipo_ambiente.infraestructura.equipamiento')->findOrFail($plan);
 
+        $this->authorizeForUser(user(), 'edit', $plan);
 
+       // $plan->plandocentes = $plan->plandocentes()->select('Trabajador.NombreCompleto', 'Trabajador.Grado', 'Trabajador.Condicion')->with('grado')->get();
+        $docentes_en_plan = DB::connection('sqlsrv')->select('EXEC plan_curricular.kw_plan_estudios_listar_docentes ?', [$plan->id]);
+        $docentes_en_plan = $this->convierteConsultaAObjeto($docentes_en_plan);
+
+        $plan->nombrados = $docentes_en_plan->whereLoose('condicion', '01');
+        $plan->contratados = $docentes_en_plan->whereLoose('condicion', '02');
+
+        $cargos = collect(['DECANO', 'DIRECTOR DE DEPARTAMENTO ACADÉMICO', 'DIRECTOR DE ESCUELA']);
+        $cargos = $this->convierteModeloAObjeto($cargos);
+
+        $grados = collect(['BACHILLER', 'MAGISTER', 'DOCTOR']);
+        $grados = $this->convierteModeloAObjeto($grados);
+
+        $condiciones = collect(['TITULAR', 'ENCARGADO']);
+        $condiciones = $this->convierteModeloAObjeto($condiciones);
+
+        $docentes = DB::connection('sqlsrv')->select('EXEC plan_curricular.kw_escuela_listar_docentes ?', [$plan->escuela_id]);
+        $docentes = $this->convierteConsultaAObjeto($docentes);
+
+        $plan = [
+            'personal_directivo' => $this->convierteModelosAObjeto($plan->personaldirectivo),
+            'nombrados' => $this->convierteModelosAObjeto($plan->nombrados),
+            'contratados' => $this->convierteModelosAObjeto($plan->contratados),
+            'tipos_ambiente' => $this->convierteModelosAObjeto($plan->tipo_ambiente),
+            'recursos_didacticos' => $this->convierteModelosAObjeto($plan->recursosdidacticos)
+        ];
+
+        return compact('plan', 'cargos', 'grados', 'condiciones', 'docentes');
+    }
+    public function guardarRecursos($plan, Request $request)
+    {
+        $plan = PlanEstudio::with('cursos')->findOrFail($plan);
+        $this->authorizeForUser(user(), 'update', $plan);
+        $this->guardarDetallesRelacionados($plan, $request->all(), 'personaldirectivo', 'personal_directivo', ['cargo','nombre_completo','ultimo_grado','condicion_cargo','fecha_inicio','fecha_termino']);
+        $this->guardarDetallesRelacionados($plan, $request->all(), 'docentes', 'nombrados', ['Trabajador','titulo','especialidad']);
+        $this->guardarDetallesRelacionados($plan, $request->all(), 'docentes', 'contratados', ['Trabajador','titulo','especialidad'], false);
+        $this->guardarDetallesRelacionados($plan, $request->all(), 'recursosdidacticos', 'recursos_didacticos', ['descripcion']);
+        dd($request->get('nombrados'));
+
+        $plan->update($request->only(['eval_fin_carrera', 'requisitos_egreso', 'requisitos_bachiller', 'requisitos_titulo']));
+    }
 
 
 
@@ -758,46 +814,7 @@ class PlanesController extends Controller
         return compact('plan');
     }
 
-    /**
-     * 8. RECURSOS
-     */
-    /**
-     * Obtiene recursos
-     *
-     * @param $plan
-     * @return array
-     * @throws \Illuminate\Auth\Access\AuthorizationException
-     */
-    public function obtenerRecursos($plan)
-    {
-        $plan = PlanEstudio::with('personaldirectivo')->findOrFail($plan);
 
-        $this->authorizeForUser(user(), 'edit', $plan);
-
-        $plan->plandocentes = $plan->plandocentes()->select('Trabajador.NombreCompleto', 'Trabajador.Grado', 'Trabajador.Condicion')->with('grado')->get();
-        $plan->nombrados = $plan->plandocentes->whereLoose('Condicion', '01');
-        $plan->contratados = $plan->plandocentes->whereLoose('Condicion', '02');
-
-        $cargos = collect(['DECANO', 'DIRECTOR DE DEPARTAMENTO ACADÉMICO', 'DIRECTOR DE ESCUELA']);
-        $cargos = $this->convierteModeloAObjeto($cargos);
-
-        $grados = collect(['BACHILLER', 'MAGISTER', 'DOCTOR']);
-        $grados = $this->convierteModeloAObjeto($grados);
-
-        $condiciones = collect(['TITULAR', 'ENCARGADO']);
-        $condiciones = $this->convierteModeloAObjeto($condiciones);
-
-        $docentes = DB::connection('sqlsrv')->select('EXEC plan_curricular.kw_escuela_listar_docentes ?', [$plan->escuela_id]);
-        $docentes = $this->convierteConsultaAObjeto($docentes);
-
-        $plan = [
-            'personal_directivo' => $this->convierteModelosAObjeto($plan->personaldirectivo),
-            'nombrados' => $this->convierteModelosAObjeto($plan->nombrados),
-            'contratados' => $this->convierteModelosAObjeto($plan->contratados)
-        ];
-
-        return compact('plan', 'cargos', 'grados', 'condiciones', 'docentes');
-    }
 
 
     /**
@@ -812,9 +829,12 @@ class PlanesController extends Controller
      * @param $arreglo
      * @param $columnas
      */
-    public function guardarDetallesRelacionados($plan, $data, $relacion, $arreglo, $columnas)
+    public function guardarDetallesRelacionados($plan, $data, $relacion, $arreglo, $columnas, $delete = true)
     {
-        $plan->$relacion()->delete();
+
+        if($delete){
+            $plan->$relacion()->delete();
+        }
         foreach ($data[$arreglo] as $item) {
             $columnas_procesadas = collect();
             foreach ($columnas as $key => $columna) {
@@ -822,6 +842,14 @@ class PlanesController extends Controller
             }
             $plan->$relacion()->create($columnas_procesadas->toArray());
         }
+    }
+
+    public function learnMethodType($classname, $method)
+    {
+        $oReflectionClass = new ReflectionClass($classname);
+        $method = $oReflectionClass->getMethod($method);
+        $type = get_class($method->invoke($classname));
+        return $type;
     }
 
     /**
