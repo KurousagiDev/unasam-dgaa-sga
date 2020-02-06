@@ -22,8 +22,25 @@
                         <div class="col-md-2">
                             <div class="form-group">
                                 <label for="codigo" class="control-label">Número</label>
-                                <input type="text" class="form-control" id="codigo" name="codigo" maxlength="1"
-                                       v-model="curso.codigo">
+                                <select class="form-control" id="codigo" name="codigo" v-model="curso.codigo">
+                                    <option value="1">1</option>
+                                    <option value="2">2</option>
+                                    <option value="3">3</option>
+                                    <option value="4">4</option>
+                                    <option value="5">5</option>
+                                    <option value="6">6</option>
+                                    <option value="7">7</option>
+                                    <option value="8">8</option>
+                                    <option value="9">9</option>
+                                    <option value="A">A</option>
+                                    <option value="B">B</option>
+                                    <option value="C">C</option>
+                                    <option value="D">D</option>
+                                    <option value="E">E</option>
+                                    <option value="F">F</option>
+                                    <option value="G">G</option>
+                                    <option value="H">H</option>
+                                </select>
                             </div>
                         </div>
                         <div class="col-md-4">
