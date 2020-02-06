@@ -24,7 +24,11 @@
         <ul class="list-group">
             <li class="list-group-item list-item-sm">
                 10.1 Lineamientos metodológicos de enseñanza y aprendizaje
-                <div class="badge badge-default">Sí</div>
+                @if(!$datos->dg10_1)
+                    <div class="badge badge-danger"><i class="fa fa-close"></i></div>
+                @else
+                    <div class="badge badge-success"><i class="fa fa-check"></i></div>
+                @endif
             </li>
             <li class="list-group-item list-item-sm">
                 10.2 Vinculación entre la formación profesional, investigación formativa y responsabilidad social
@@ -32,11 +36,22 @@
             </li>
             <li class="list-group-item list-item-sm">
                 10.3 Líneas de investigación
-                <div class="badge badge-default">Sí</div>
+                @if($datos->lineas_investigacion == 0)
+                    <div class="badge badge-danger"><i class="fa fa-close"></i></div>
+                @else
+                    <div class="badge badge-success"><i class="fa fa-check"></i></div>
+                @endif
+                <ui-tooltip position="top-end" animation="shift-away">
+                    {{$datos->lineas_investigacion}}
+                </ui-tooltip>
             </li>
             <li class="list-group-item list-item-sm">
                 10.4 Prácticas pre profesionales
-                <div class="badge badge-default">Sí</div>
+                @if(!$datos->dg10_4)
+                    <div class="badge badge-danger"><i class="fa fa-close"></i></div>
+                @else
+                    <div class="badge badge-success"><i class="fa fa-check"></i></div>
+                @endif
             </li>
             <li class="list-group-item list-item-sm">
                 10.5 Sistema de evaluación
@@ -44,7 +59,14 @@
             </li>
             <li class="list-group-item list-item-sm">
                 10.6 Implementación de la Certificación progresiva
-                <div class="badge badge-default">Sí</div>
+                @if($datos->certificacion_progresiva == 0)
+                    <div class="badge badge-danger"><i class="fa fa-close"></i></div>
+                @else
+                    <div class="badge badge-success"><i class="fa fa-check"></i></div>
+                @endif
+                <ui-tooltip position="top-end" animation="shift-away">
+                    {{$datos->certificacion_progresiva}}
+                </ui-tooltip>
             </li>
         </ul>
     </div>

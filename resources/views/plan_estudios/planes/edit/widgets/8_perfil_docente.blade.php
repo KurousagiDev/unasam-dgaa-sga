@@ -24,7 +24,14 @@
         <ul class="list-group">
             <li class="list-group-item list-item-sm">
                 Perfil docente
-                <div class="badge badge-default">Sí</div>
+                @if($datos->perfil_docente == 0)
+                    <div class="badge badge-danger"><i class="fa fa-close"></i></div>
+                @else
+                    <div class="badge badge-success"><i class="fa fa-check"></i></div>
+                @endif
+                <ui-tooltip position="top-end" animation="shift-away">
+                    {{$datos->perfil_docente}}
+                </ui-tooltip>
             </li>
         </ul>
     </div>

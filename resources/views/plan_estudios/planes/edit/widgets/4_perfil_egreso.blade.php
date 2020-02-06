@@ -28,7 +28,14 @@
             </li>
             <li class="list-group-item list-item-sm">
                 4.2 Competencias específicas
-                <div class="badge badge-default">Sí</div>
+                @if($datos->competencias_especificas == 0)
+                    <div class="badge badge-danger"><i class="fa fa-close"></i></div>
+                @else
+                    <div class="badge badge-success"><i class="fa fa-check"></i></div>
+                @endif
+                <ui-tooltip position="top-end" animation="shift-away">
+                    {{$datos->competencias_especificas}}
+                </ui-tooltip>
             </li>
         </ul>
     </div>

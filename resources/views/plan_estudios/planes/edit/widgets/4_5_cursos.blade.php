@@ -24,7 +24,14 @@
         <ul class="list-group">
             <li class="list-group-item list-item-sm">
                 Listado de cursos
-                <div class="badge badge-default">Sí</div>
+                @if($datos->cursos == 0)
+                    <div class="badge badge-danger"><i class="fa fa-close"></i></div>
+                @else
+                    <div class="badge badge-success"><i class="fa fa-check"></i></div>
+                @endif
+                <ui-tooltip position="top-end" animation="shift-away">
+                    {{$datos->cursos}}
+                </ui-tooltip>
             </li>
         </ul>
     </div>

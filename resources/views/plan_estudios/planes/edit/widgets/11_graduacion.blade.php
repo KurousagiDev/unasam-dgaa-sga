@@ -24,24 +24,35 @@
         <ul class="list-group">
             <li class="list-group-item list-item-sm">
                 11.1 Evaluación de fin de carrera
-                <div class="badge badge-default">Sí</div>
+                @if(!$datos->dg11_1)
+                    <div class="badge badge-danger"><i class="fa fa-close"></i></div>
+                @else
+                    <div class="badge badge-success"><i class="fa fa-check"></i></div>
+                @endif
             </li>
             <li class="list-group-item list-item-sm">
                 11.2 Requisitos de egreso
-                <div class="badge badge-default">Sí</div>
+                @if(!$datos->dg11_2)
+                    <div class="badge badge-danger"><i class="fa fa-close"></i></div>
+                @else
+                    <div class="badge badge-success"><i class="fa fa-check"></i></div>
+                @endif
             </li>
             <li class="list-group-item list-item-sm">
                 11.3 Requisitos para obtener el grado de bachiller
-                <div class="badge badge-default">Sí</div>
+                @if(!$datos->dg11_3)
+                    <div class="badge badge-danger"><i class="fa fa-close"></i></div>
+                @else
+                    <div class="badge badge-success"><i class="fa fa-check"></i></div>
+                @endif
             </li>
             <li class="list-group-item list-item-sm">
                 11.4 Requisitos para la titulación
-                <div class="badge badge-default">Sí</div>
-            </li>
-
-            <li class="list-group-item list-item-sm">
-                10.6. Implementación de la Certificación progresiva
-                <div class="badge badge-default">Sí</div>
+                @if(!$datos->dg11_4)
+                    <div class="badge badge-danger"><i class="fa fa-close"></i></div>
+                @else
+                    <div class="badge badge-success"><i class="fa fa-check"></i></div>
+                @endif
             </li>
         </ul>
     </div>
