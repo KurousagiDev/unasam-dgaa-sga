@@ -56,10 +56,10 @@
  --}}
                     <div class="panel">
                         <div class="panel-body">
-                            <h2>La matrícula del semestre 2019-2 se encuentra habilitada</h2>
-                            <a href="{{route('alumno.matricula.create', $alumno)}}"
+                            <h2>La encuesta académica del semestre 2019-2 se encuentra habilitada</h2>
+                            <a href="{{route('alumno.encuesta.index',[$alumno])}}"
                                class="btn btn-sm btn-primary pull-right" type="submit"><i
-                                        class="psi-right-4 icon-fw"></i> Ir a matrícula
+                                        class="psi-right-4 icon-fw"></i> Ir a encuesta
                             </a>
                         </div>
                     </div>
