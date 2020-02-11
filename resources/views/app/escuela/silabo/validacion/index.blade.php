@@ -97,7 +97,7 @@
                                                 <a href="/trabajador/{{$silabo->docente->codigo}}/silabo_competencias/{{$silabo->CursoProgramado}}?pdf=1"
                                                    class="btn btn-default btn-labeled btn-xs btn-hover-mint"
                                                    target="_blank">
-                                                    <i class="btn-label pli-preview"></i> Ver sílabo validado
+                                                    <i class="btn-label pli-printer"></i>
                                                 </a>
                                         @endif
                                     </td>
