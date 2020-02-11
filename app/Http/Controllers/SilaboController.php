@@ -238,7 +238,7 @@ class SilaboController extends Controller
         } else {
             $cursos = Curso::programados($semestre)->whereIn('Curso.DepartamentoAcademico', $departamentos->pluck('id')->toArray())->get();
         }
-        $cursos = Curso::programados($semestre)->where('Curso.Escuela', 24)->get();
+        $cursos = Curso::programados($semestre)->where('Curso.Escuela', '24')->get();
         foreach ($cursos as $curso) {
             $silabo = Silabo::where([
                 'escuela_id' => $curso->escuela,
@@ -254,7 +254,7 @@ class SilaboController extends Controller
             }
             try {
                 if ($silabo) {
-                    $storage->copy($silabo->slug . '.pdf', 'new/' . $departamento . '/' . $silabo->slug . ' - ' . utf8_encode($curso->nombre_trabajador) . ' - ' . utf8_encode($curso->nombre) . '.pdf');
+                    $storage->copy($silabo->slug . '.pdf', 'new/' . $departamento . '/' . $silabo->slug . '.pdf');
                 }
             } catch (Exception $e) {
 
