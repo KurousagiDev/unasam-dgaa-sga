@@ -236,6 +236,15 @@ class TrabajadorSilaboCompetenciasController extends Controller
             return $formula;
         });
 
+        if ($request->has('download')) {
+            //   return view('app.trabajador.silabo_competencias.print', compact('trabajador', 'cursoprogramado', 'duracion', 'formulas'));
+            return PDF::loadView('app.trabajador.silabo_competencias.print', compact('trabajador', 'cursoprogramado', 'duracion', 'formulas'))
+                ->setOption('enable-javascript', true)
+                ->setOption('javascript-delay', 2500)
+                ->setPaper('A4')
+                ->setOption('no-stop-slow-scripts', true)
+                ->download('Silabo ' . utf8_encode($trabajador->NombreCompleto) . ' - ' . $cursoprogramado->datoscurso->Nombre . '.pdf');
+        }
         if ($request->has('pdf')) {
             //   return view('app.trabajador.silabo_competencias.print', compact('trabajador', 'cursoprogramado', 'duracion', 'formulas'));
             return PDF::loadView('app.trabajador.silabo_competencias.print', compact('trabajador', 'cursoprogramado', 'duracion', 'formulas'))
