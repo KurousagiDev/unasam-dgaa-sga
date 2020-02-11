@@ -243,7 +243,7 @@ class TrabajadorSilaboCompetenciasController extends Controller
                 ->setOption('javascript-delay', 2500)
                 ->setPaper('A4')
                 ->setOption('no-stop-slow-scripts', true)
-                ->stream('Silabo ' . utf8_encode($trabajador->NombreCompleto) . ' - ' . $cursoprogramado->curso->Nombre . '.pdf');
+                ->stream('Silabo ' . utf8_encode($trabajador->NombreCompleto) . ' - ' . $cursoprogramado->datoscurso->Nombre . '.pdf');
         }
         return view('app.trabajador.silabo_competencias.reporte', compact('trabajador', 'cursoprogramado', 'duracion', 'formulas'));
     }
