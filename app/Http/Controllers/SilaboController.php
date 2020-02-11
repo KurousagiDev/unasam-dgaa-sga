@@ -254,7 +254,7 @@ class SilaboController extends Controller
             }
             try {
                 if ($silabo) {
-                    $storage->copy($silabo->slug . '.pdf', 'new/' . $departamento . '/' . $silabo->slug . '.pdf');
+                    $storage->copy($silabo->slug . '.pdf', 'new/' . $departamento . '/' . $silabo->slug . ' - ' . utf8_encode($curso->trabajadorteoria->NombreCompleto) . '.pdf');
                 }
             } catch (Exception $e) {
 
