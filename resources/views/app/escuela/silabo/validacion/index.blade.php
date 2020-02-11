@@ -93,6 +93,13 @@
                                                 <i class="btn-label pli-wacom-tablet"></i> Ir a validación
                                             </a>
                                         @endif
+                                        @if(user()->administrador())
+                                                <a href="/trabajador/{{$silabo->docente->codigo}}/silabo_competencias/{{$silabo->CursoProgramado}}?pdf=1"
+                                                   class="btn btn-default btn-labeled btn-xs btn-hover-mint"
+                                                   target="_blank">
+                                                    <i class="btn-label pli-preview"></i> Ver sílabo validado
+                                                </a>
+                                        @endif
                                     </td>
                                 </tr>
                             @endforeach
