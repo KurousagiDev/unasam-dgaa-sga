@@ -646,8 +646,8 @@ class PlanesController extends Controller
         $this->authorizeForUser(user(), 'update', $plan);
 
         $this->guardarDetallesRelacionados($plan, $request->all(), 'personaldirectivo', 'personal_directivo', ['cargo','nombre_completo','ultimo_grado','condicion_cargo','fecha_inicio','fecha_termino']);
-        $this->guardarDetallesRelacionados($plan, $request->all(), 'docentes', 'nombrados', ['Trabajador','titulo','especialidad']);
-        $this->guardarDetallesRelacionados($plan, $request->all(), 'docentes', 'contratados', ['Trabajador','titulo','especialidad'], false);
+        $this->guardarDetallesRelacionados($plan, $request->all(), 'docentes', 'nombrados', ['Trabajador','titulo','especialidad'], true, false);
+        $this->guardarDetallesRelacionados($plan, $request->all(), 'docentes', 'contratados', ['Trabajador','titulo','especialidad'], false, false);
         $this->guardarDetallesRelacionados($plan, $request->all(), 'recursosdidacticos', 'recursos_didacticos', ['descripcion','cantidad']);
 
 
@@ -859,7 +859,7 @@ class PlanesController extends Controller
      * @param $arreglo
      * @param $columnas
      */
-    public function guardarDetallesRelacionados($plan, $data, $relacion, $arreglo, $columnas, $delete = true)
+    public function guardarDetallesRelacionados($plan, $data, $relacion, $arreglo, $columnas, $delete = true, $decode = true)
     {
         if($delete){
             $plan->$relacion()->delete();
@@ -867,7 +867,7 @@ class PlanesController extends Controller
         foreach ($data[$arreglo] as $item) {
             $columnas_procesadas = collect();
             foreach ($columnas as $key => $columna) {
-                $columnas_procesadas[$columna] = utf8_decode($item[$columna]);
+                $columnas_procesadas[$columna] = $decode?utf8_decode($item[$columna]):$item[$columna];
             }
             $plan->$relacion()->create($columnas_procesadas->toArray());
         }
