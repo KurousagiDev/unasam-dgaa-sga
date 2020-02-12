@@ -7,6 +7,7 @@ use App\Models\Sga\CursoAreaFormativa;
 use App\Models\Sga\Mision;
 use App\Models\Sga\PlanCapacidad;
 use App\Models\Sga\PlanEstudio;
+use App\Models\Sga\TipoAmbiente;
 use App\Models\Sga\Vision;
 use App\Traits\AsignaVariables;
 use Illuminate\Http\Request;
@@ -623,6 +624,11 @@ class PlanesController extends Controller
         $docentes = DB::connection('sqlsrv')->select('EXEC plan_curricular.kw_escuela_listar_docentes ?', [$plan->escuela_id]);
         $docentes = $this->convierteConsultaAObjeto($docentes);
 
+        $docentes = collect([
+            'nombrados' => $docentes->whereLoose('condicion', '01'),
+            'contratados' => $docentes->whereLoose('condicion', '02')
+        ]);
+
         $plan = [
             'personal_directivo' => $this->convierteModelosAObjeto($plan->personaldirectivo),
             'nombrados' => $this->convierteModelosAObjeto($plan->nombrados),
@@ -637,13 +643,27 @@ class PlanesController extends Controller
     {
         $plan = PlanEstudio::with('cursos')->findOrFail($plan);
         $this->authorizeForUser(user(), 'update', $plan);
+
         $this->guardarDetallesRelacionados($plan, $request->all(), 'personaldirectivo', 'personal_directivo', ['cargo','nombre_completo','ultimo_grado','condicion_cargo','fecha_inicio','fecha_termino']);
         $this->guardarDetallesRelacionados($plan, $request->all(), 'docentes', 'nombrados', ['Trabajador','titulo','especialidad']);
         $this->guardarDetallesRelacionados($plan, $request->all(), 'docentes', 'contratados', ['Trabajador','titulo','especialidad'], false);
-        $this->guardarDetallesRelacionados($plan, $request->all(), 'recursosdidacticos', 'recursos_didacticos', ['descripcion']);
-        dd($request->get('nombrados'));
+        $this->guardarDetallesRelacionados($plan, $request->all(), 'recursosdidacticos', 'recursos_didacticos', ['descripcion','cantidad']);
 
-        $plan->update($request->only(['eval_fin_carrera', 'requisitos_egreso', 'requisitos_bachiller', 'requisitos_titulo']));
+
+        $tipos = $request->get('tipos_ambiente');
+
+        foreach ($tipos as $tipo) {
+            $t = TipoAmbiente::findOrFail($tipo['id']);
+            $t->infraestructura()->delete();
+            foreach ($tipo['infraestructura'] as $infraestructura) {
+                $i = $t->infraestructura()->create([
+                    'cantidad' => $infraestructura['cantidad'],
+                    'capacidad' => $infraestructura['capacidad']
+                ]);
+                $this->guardarDetallesRelacionados($i, $infraestructura, 'equipamiento', 'equipamiento', ['descripcion']);
+                $this->guardarDetallesRelacionados($i, $infraestructura, 'mobiliario', 'mobiliario', ['descripcion']);
+            }
+        }
     }
 
 
@@ -840,7 +860,6 @@ class PlanesController extends Controller
      */
     public function guardarDetallesRelacionados($plan, $data, $relacion, $arreglo, $columnas, $delete = true)
     {
-
         if($delete){
             $plan->$relacion()->delete();
         }

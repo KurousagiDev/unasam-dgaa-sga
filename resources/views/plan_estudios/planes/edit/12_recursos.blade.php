@@ -102,7 +102,7 @@
                                 <!--ui-select has-search search-placeholder="Buscar" :options="docentes"
                                            v-model="nombrado.docente" required></ui-select-->
                                 <select class="form-control table-control" v-model="nombrado.Trabajador">
-                                    <option :value="docente.value" v-for="docente in docentes">@{{ docente.label }}</option>
+                                    <option :value="docente.value" v-for="docente in docentes.nombrados">@{{ docente.label }}</option>
                                 </select>
                             </td>
                             <td>
@@ -149,7 +149,7 @@
                                 <!--ui-select has-search search-placeholder="Buscar" :options="docentes"
                                            v-model="nombrado.docente" required></ui-select-->
                                 <select class="form-control table-control" v-model="contratado.Trabajador">
-                                    <option :value="docente.value" v-for="docente in docentes">@{{ docente.label }}</option>
+                                    <option :value="docente.value" v-for="docente in docentes.contratados">@{{ docente.label }}</option>
                                 </select>
                             </td>
                             <td>
@@ -177,7 +177,12 @@
                 <div class="panel-body" v-for="tipo in plan.tipos_ambiente">
                     <div class="row">
                         <div class="col-md-12">
-                            <h6>@{{ tipo.descripcion }}</h6>
+                            <div class="text-h6">@{{ tipo.descripcion }}
+                                <ui-button color="primary" type="secondary" icon="add"
+                                           @click="agregar(tipo.infraestructura, {cantidad: 1, capacidad: 1, mobiliario: [], equipamiento: []})">
+                                    Agregar
+                                </ui-button>
+                            </div>
                         </div>
                     </div>
                     <div class="row">
@@ -187,7 +192,10 @@
                                 <tr>
                                     <th width="15%" class="text-center">Cantidad</th>
                                     <th width="15%" class="text-center">Capacidad</th>
-                                    <th class="text-center">Mobiliario</th>
+                                    <th width="10%" class="text-center">+</th>
+                                    <th class="text-center">
+                                        Mobiliario
+                                    </th>
                                     <th class="text-center">Equipamiento</th>
                                     <th></th>
                                 </tr>
@@ -200,19 +208,32 @@
                                     <td class="text-center">
                                         <input type="number" class="form-control" v-model.number="infraestructura.capacidad">
                                     </td>
+                                    <td>
+                                        <ui-button color="primary" type="secondary" icon="add" size="small"
+                                                        @click="agregar(infraestructura.mobiliario, {descripcion: ''})">
+                                            Mobiliario
+                                        </ui-button>
+                                        <ui-button color="primary" type="secondary" icon="add" size="small"
+                                                   @click="agregar(infraestructura.equipamiento, {descripcion: ''})">
+                                            Equipamiento
+                                        </ui-button>
+                                    </td>
                                     <td class="">
-                                        <div class="input-group" v-for="mob in infraestructura.mobiliario" style="margin-bottom: 2px">
-                                            <input type="text" placeholder="Comment" class="form-control input-sm" v-model="mob.descripcion">
+
+                                        <div class="input-group" v-for="(mob, index) in infraestructura.mobiliario" style="margin-bottom: 2px">
+                                            <input type="text" class="form-control input-sm" v-model="mob.descripcion">
                                             <span class="input-group-btn">
-					                            <button class="btn btn-flat-danger btn-sm" type="button"><i class="fa fa-close"></i></button>
+					                            <button class="btn btn-flat-danger btn-sm" type="button"
+                                                        @click="quitar(infraestructura.mobiliario, index)"><i class="fa fa-close"></i></button>
 					                        </span>
                                         </div>
                                     </td>
                                     <td class="">
-                                        <div class="input-group" v-for="eq in infraestructura.equipamiento" style="margin-bottom: 2px">
-                                            <input type="text" placeholder="Comment" class="form-control input-sm" v-model="eq.descripcion">
+                                        <div class="input-group" v-for="(eq, index) in infraestructura.equipamiento" style="margin-bottom: 2px">
+                                            <input type="text" class="form-control input-sm" v-model="eq.descripcion">
                                             <span class="input-group-btn">
-					                            <button class="btn btn-flat-danger btn-sm" type="button"><i class="fa fa-close"></i></button>
+					                            <button class="btn btn-flat-danger btn-sm" type="button"
+                                                        @click="quitar(infraestructura.equipamiento, index)"><i class="fa fa-close"></i></button>
 					                        </span>
                                         </div>
                                     </td>
@@ -232,7 +253,12 @@
 
                 <div class="anchor" id="medios"></div>
                 <div class="panel-heading">
-                    <h3 class="panel-title">12.2.6 Medios y recursos didácticos</h3>
+                    <h3 class="panel-title">12.2.6 Medios y recursos didácticos
+                        <ui-button color="primary" type="secondary" icon="add"
+                                   @click="agregar(plan.recursos_didacticos, {cantidad: 1, descripcion: ''})">
+                            Agregar
+                        </ui-button>
+                    </h3>
                 </div>
                 <div class="panel-body">
                     <div class="row">
@@ -295,6 +321,10 @@
                 <span class="badge badge-primary badge-icon badge-fw pull-left"></span>
                 12.1.2 Plana docente
             </a>
+            <a href="#infraestructura" class="list-group-item list-item-sm">
+                <span class="badge badge-primary badge-icon badge-fw pull-left"></span>
+                12.2 Infraestructura
+            </a>
         </div>
     </div>
 @endsection
@@ -307,7 +337,10 @@
                     personal_directivo: []
                 },
                 cargos: [],
-                docentes: [],
+                docentes: {
+                    nombrados: [],
+                    contratados: []
+                },
                 grados: [],
                 condiciones: [],
                 loading: false,
@@ -316,8 +349,6 @@
             mounted: function () {
                 $("#panel").niftyOverlay();
                 this.obtenerDatos();
-
-
             },
             methods: {
                 obtenerDatos: function () {
@@ -345,7 +376,7 @@
                     this.$http.post('/api/plan_estudios/plan/' + '{{$plan->id}}' + '/recursos', this.plan).then(function (response) {
                         this.loading = false;
                         $("#panel").niftyOverlay('hide');
-                     //   this.obtenerDatos();
+                        this.obtenerDatos();
                         $.niftyNoty({
                             type: 'success', container: "floating", title: 'Completado',
                             message: 'Datos guardados', closeBtn: true, timer: 500
