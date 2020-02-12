@@ -625,6 +625,7 @@ class PlanesController extends Controller
         $docentes = $this->convierteConsultaAObjeto($docentes);
 
         $docentes = collect([
+            'todos' => $docentes,
             'nombrados' => $docentes->whereLoose('condicion', '01'),
             'contratados' => $docentes->whereLoose('condicion', '02')
         ]);

@@ -45,7 +45,7 @@
                                 <!--ui-select has-search search-placeholder="Buscar" :options="docentes"
                                            v-model="personal.nombre_completo" required></ui-select-->
                                 <select class="form-control table-control" v-model="personal.nombre_completo">
-                                    <option :value="docente.label" v-for="docente in docentes">@{{ docente.label }}</option>
+                                    <option :value="docente.label" v-for="docente in docentes.todos">@{{ docente.label }}</option>
                                 </select>
                             </td>
                             <td>
