@@ -50,7 +50,7 @@
                     <template v-for="(curso, index) in plan.cursos" >
                         <tr v-for="(problema, index2) in curso.problemas" v-if="curso.problemas.length > 0">
                             <td :rowspan="curso.problemas.length" v-if="index2 == 0">
-                                @{{ curso.codigo }}
+                                @{{ curso.codigo_original }}
                             </td>
                             <td :rowspan="curso.problemas.length" v-if="index2 == 0">
                                 @{{ curso.nombre }}
@@ -73,7 +73,7 @@
                         </tr>
                         <tr v-if="curso.problemas.length === 0">
                             <td>
-                                @{{ curso.codigo }}
+                                @{{ curso.codigo_original }}
                             </td>
                             <td>
                                 @{{ curso.nombre }}
