@@ -20,36 +20,15 @@
     <!--div class="pad-hor">
         <ui-textbox floating-label label="Filtrar" v-model="filtro"></ui-textbox>
     </div-->
-    <div class="list-group-item list-item-sm">
-        <a href="#" class="text-uppercase text-bold">
-            <div class="badge badge-success badge-icon badge-fw pull-left">1</div>
-            Datos y aspectos generales
-        </a>
-    </div>
     <div class="list-group bg-trans">
         <div class="list-group-item list-item-sm">
             <h6 class="text-uppercase">
-                <div class="badge badge-success badge-icon badge-fw pull-left">2</div>
-                Diagnóstico y competencias
+                <div class="badge badge-success badge-icon badge-fw pull-left">-</div>
+                Cursos
             </h6>
         </div>
         <div class="list-group bg-trans">
-            <a href="#diagnostico_carrera" class="list-group-item list-item-sm">
-                <span class="badge badge-primary badge-icon badge-fw pull-left"></span>
-                2.1 Diagnóstico de la carrera
-            </a>
-            <a href="#competencias_academicas" class="list-group-item list-item-sm">
-                <span class="badge badge-primary badge-icon badge-fw pull-left"></span>
-                3.5.1 Competencias Académicas
-            </a>
-            <a href="#requisitos_ingreso" class="list-group-item list-item-sm">
-                <span class="badge badge-primary badge-icon badge-fw pull-left"></span>
-                3.5.2 Requisitos de postulación
-            </a>
-            <a href="#areas_desempenio" class="list-group-item list-item-sm">
-                <span class="badge badge-primary badge-icon badge-fw pull-left"></span>
-                6 Áreas de formación
-            </a>
+
         </div>
 
     </div>
@@ -68,8 +47,8 @@
                     </tr>
                     </thead>
                     <tbody>
-                    <template v-for="(curso, index) in plan.cursos">
-                        <tr v-for="(problema, index2) in curso.problemas">
+                    <template v-for="(curso, index) in plan.cursos" >
+                        <tr v-for="(problema, index2) in curso.problemas" v-if="curso.problemas.length > 0">
                             <td :rowspan="curso.problemas.length" v-if="index2 == 0">
                                 @{{ curso.codigo }}
                             </td>
@@ -90,6 +69,20 @@
                                     </span>
                                     <textarea type="text" class="form-control table-control table-small" v-model="problema.descripcion" rows="4"></textarea>
                                 </div>
+                            </td>
+                        </tr>
+                        <tr v-if="curso.problemas.length === 0">
+                            <td>
+                                @{{ curso.codigo }}
+                            </td>
+                            <td>
+                                @{{ curso.nombre }}
+                            </td>
+                            <td>
+                                <textarea type="text" class="form-control table-control table-small" v-model="curso.resumen" rows="7"></textarea>
+                                <ui-button color="primary" class="mar-all" icon="add" @click="agregar(curso.problemas, {descripcion: ''})">Agregar problema</ui-button>
+                            </td>
+                            <td class="pad-no">
                             </td>
                         </tr>
                     </template>
@@ -132,11 +125,22 @@
                     this.$http.post('/api/plan_estudios/plan/' + '{{$plan->id}}' + '/sumillas', this.plan)
                         .then(function (response) {
                             this.loading = false;
+                            this.obtenerDatos();
                             $.niftyNoty({
                                 type: 'success',
                                 container: "floating",
                                 title: 'Completado',
                                 message: 'Datos guardados',
+                                closeBtn: true,
+                                timer: 500
+                            });
+                        }).catch(function (response) {
+                            this.loading = false;
+                            $.niftyNoty({
+                                type: 'negative',
+                                container: "floating",
+                                title: 'Error',
+                                message: 'No guardado',
                                 closeBtn: true,
                                 timer: 500
                             });

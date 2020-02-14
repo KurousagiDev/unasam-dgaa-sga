@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Api\PlanEstudios;
 
 use App\Ciclo;
+use App\Curso;
 use App\Models\Sga\CursoAreaFormativa;
 use App\Models\Sga\Mision;
 use App\Models\Sga\PlanCapacidad;
@@ -73,6 +74,37 @@ class PlanesController extends Controller
         $this->guardarDetallesRelacionados($plan, $data, 'controlcambios', 'control_cambios', ['version', 'aprobo', 'fecha_aprobacion', 'descripcion', 'instrumento']);
         $this->guardarDetallesRelacionados($plan, $data, 'comisionactualizacion', 'comision_actualizacion', ['cargo', 'nombre', 'vinculacion']);
     }
+
+
+    /**
+     * Guarda datos generales
+     *
+     * @param $plan
+     * @return array
+     * @throws \Illuminate\Auth\Access\AuthorizationException
+     */
+    public function guardarSumillas($plan, Request $request)
+    {
+        $plan = PlanEstudio::findOrFail($plan);
+        $this->authorizeForUser(user(), 'update', $plan);
+
+        $p = $request->get('plan');
+
+        foreach($request->get('cursos') as $curso){
+            $c = Curso::whereId($curso['id'])->firstOrFail();
+
+            $c->update([
+                'resumen' => utf8_decode($curso['resumen'])
+            ]);
+            $c->problemas()->delete();
+            foreach ($curso['problemas'] as $problema){
+                $c->problemas()->create([
+                    'descripcion' => utf8_decode($problema['descripcion'])
+                ]);
+            }
+        }
+    }
+
 
     /**
      * DESCRIPCION DE LA CARRERA
