@@ -59,6 +59,8 @@
                     @include('plan_estudios.planes.edit.widgets.10_implementacion_curriculo')
                     <hr>
                     @include('plan_estudios.planes.edit.widgets.11_graduacion')
+                    <hr>
+                    @include('plan_estudios.planes.edit.widgets.12_recursos')
 
                 </div>
             </div>

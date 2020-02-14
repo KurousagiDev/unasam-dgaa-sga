@@ -105,12 +105,13 @@ class Curso extends Model
         }
         return $query->select('Curso.Nombre as nombre', 'Curso.Curso as curso', 'Curso.Escuela as escuela', 'Curso.DepartamentoAcademico', 'Curso.Ciclo as ciclo',
             'Curso.Curricula as curricula', 'CursoProgramado.Seccion as seccion', 'CursoProgramado.Semestre as semestre', 'CursoProgramado.CursoProgramado',
-            'CursoProgramado.TrabajadorTeoria', 'CursoProgramado.Matriculado as matriculados')
+            'CursoProgramado.TrabajadorTeoria', 'CursoProgramado.Matriculado as matriculados', 'Trabajador.NombreCompleto as nombre_trabajador')
             ->join('CursoProgramado', function ($join) {
                 $join->on('CursoProgramado.Escuela', '=', 'Curso.Escuela');
                 $join->on('CursoProgramado.Curricula', '=', 'Curso.Curricula');
                 $join->on('CursoProgramado.Curso', '=', 'Curso.Curso');
-            })->where('CursoProgramado.Semestre', $semestre);
+            })
+            ->join('Trabajador', 'Trabajador.Trabajador','=','CursoProgramado.TrabajadorTeoria')->where('CursoProgramado.Semestre', $semestre);
     }
 
 

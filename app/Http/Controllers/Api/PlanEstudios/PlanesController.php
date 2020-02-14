@@ -8,6 +8,7 @@ use App\Models\Sga\CursoAreaFormativa;
 use App\Models\Sga\Mision;
 use App\Models\Sga\PlanCapacidad;
 use App\Models\Sga\PlanEstudio;
+use App\Models\Sga\TipoAmbiente;
 use App\Models\Sga\Vision;
 use App\Traits\AsignaVariables;
 use Illuminate\Http\Request;
@@ -655,10 +656,16 @@ class PlanesController extends Controller
         $docentes = DB::connection('sqlsrv')->select('EXEC plan_curricular.kw_escuela_listar_docentes ?', [$plan->escuela_id]);
         $docentes = $this->convierteConsultaAObjeto($docentes);
 
+        $docentes = collect([
+            'todos' => $docentes,
+            'nombrados' => $docentes->whereLoose('condicion', '01'),
+            'contratados' => $docentes->whereLoose('condicion', '02')
+        ]);
+
         $plan = [
             'personal_directivo' => $this->convierteModelosAObjeto($plan->personaldirectivo),
-            'nombrados' => $this->convierteModelosAObjeto($plan->nombrados),
-            'contratados' => $this->convierteModelosAObjeto($plan->contratados),
+            'nombrados' => $plan->nombrados,
+            'contratados' => $plan->contratados,
             'tipos_ambiente' => $this->convierteModelosAObjeto($plan->tipo_ambiente),
             'recursos_didacticos' => $this->convierteModelosAObjeto($plan->recursosdidacticos)
         ];
@@ -669,13 +676,27 @@ class PlanesController extends Controller
     {
         $plan = PlanEstudio::with('cursos')->findOrFail($plan);
         $this->authorizeForUser(user(), 'update', $plan);
-        $this->guardarDetallesRelacionados($plan, $request->all(), 'personaldirectivo', 'personal_directivo', ['cargo','nombre_completo','ultimo_grado','condicion_cargo','fecha_inicio','fecha_termino']);
-        $this->guardarDetallesRelacionados($plan, $request->all(), 'docentes', 'nombrados', ['Trabajador','titulo','especialidad']);
-        $this->guardarDetallesRelacionados($plan, $request->all(), 'docentes', 'contratados', ['Trabajador','titulo','especialidad'], false);
-        $this->guardarDetallesRelacionados($plan, $request->all(), 'recursosdidacticos', 'recursos_didacticos', ['descripcion']);
-        dd($request->get('nombrados'));
 
-        $plan->update($request->only(['eval_fin_carrera', 'requisitos_egreso', 'requisitos_bachiller', 'requisitos_titulo']));
+        $this->guardarDetallesRelacionados($plan, $request->all(), 'personaldirectivo', 'personal_directivo', ['cargo','nombre_completo','ultimo_grado','condicion_cargo','fecha_inicio','fecha_termino']);
+        $this->guardarDetallesRelacionados($plan, $request->all(), 'docentes', 'nombrados', ['Trabajador','titulo','especialidad'], true);
+        $this->guardarDetallesRelacionados($plan, $request->all(), 'docentes', 'contratados', ['Trabajador','titulo','especialidad'], false);
+        $this->guardarDetallesRelacionados($plan, $request->all(), 'recursosdidacticos', 'recursos_didacticos', ['descripcion','cantidad']);
+
+
+        $tipos = $request->get('tipos_ambiente');
+
+        foreach ($tipos as $tipo) {
+            $t = TipoAmbiente::findOrFail($tipo['id']);
+            $t->infraestructura()->delete();
+            foreach ($tipo['infraestructura'] as $infraestructura) {
+                $i = $t->infraestructura()->create([
+                    'cantidad' => $infraestructura['cantidad'],
+                    'capacidad' => $infraestructura['capacidad']
+                ]);
+                $this->guardarDetallesRelacionados($i, $infraestructura, 'equipamiento', 'equipamiento', ['descripcion']);
+                $this->guardarDetallesRelacionados($i, $infraestructura, 'mobiliario', 'mobiliario', ['descripcion']);
+            }
+        }
     }
 
 
@@ -870,16 +891,15 @@ class PlanesController extends Controller
      * @param $arreglo
      * @param $columnas
      */
-    public function guardarDetallesRelacionados($plan, $data, $relacion, $arreglo, $columnas, $delete = true)
+    public function guardarDetallesRelacionados($plan, $data, $relacion, $arreglo, $columnas, $delete = true, $decode = true)
     {
-
         if($delete){
             $plan->$relacion()->delete();
         }
         foreach ($data[$arreglo] as $item) {
             $columnas_procesadas = collect();
             foreach ($columnas as $key => $columna) {
-                $columnas_procesadas[$columna] = utf8_decode($item[$columna]);
+                $columnas_procesadas[$columna] = $decode?utf8_decode($item[$columna]):$item[$columna];
             }
             $plan->$relacion()->create($columnas_procesadas->toArray());
         }

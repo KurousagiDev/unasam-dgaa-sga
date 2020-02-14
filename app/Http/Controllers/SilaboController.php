@@ -234,11 +234,11 @@ class SilaboController extends Controller
         $departamentos = user()->departamentos;
 
         if ($request->has('escuela')) {
-            $cursos = Curso::programados($semestre)->where('Curso.Escuela', $request->get('escuela'))->whereIn('Curso.Ciclo', ['I', 'II', 'III', 'IV', 'V'])->get();
+            $cursos = Curso::programados($semestre)->where('Curso.Escuela', $request->get('escuela'))->get();
         } else {
-            $cursos = Curso::programados($semestre)->whereIn('DepartamentoAcademico', $departamentos->pluck('id')->toArray())->get();
+            $cursos = Curso::programados($semestre)->whereIn('Curso.DepartamentoAcademico', $departamentos->pluck('id')->toArray())->get();
         }
-
+        $cursos = Curso::programados($semestre)->where('Curso.Escuela', '24')->get();
         foreach ($cursos as $curso) {
             $silabo = Silabo::where([
                 'escuela_id' => $curso->escuela,
