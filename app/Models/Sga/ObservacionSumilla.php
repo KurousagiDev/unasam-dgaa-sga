@@ -4,9 +4,11 @@ namespace App\Models\Sga;
 
 use App\Curso;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 class ObservacionSumilla extends Model
 {
+    use SoftDeletes;
     protected $table = 'plan_curricular.observaciones_sumillas';
     protected $connection = 'sqlsrv';
 
