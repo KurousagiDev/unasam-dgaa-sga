@@ -20,6 +20,10 @@ class ObservacionSumilla extends Model
         'observacion','observador_id','observador_type'
     ];
 
+    protected $casts = [
+        'observacion' => 'text'
+    ];
+
     public function curso(){
         return $this->hasMany(Curso::class,'unidad_competencia_id','id');
     }
