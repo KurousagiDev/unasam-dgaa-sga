@@ -100,8 +100,8 @@
                                 <tbody>
                                 @foreach($curso->observaciones_sumilla as $observacion)
                                     <tr>
-                                        <td>{{$observacion->observacion}}</td>
-                                        <td style="white-space: nowrap">{{$observacion->observador->NombreCompleto}}</td>
+                                        <td>{{utf8_encode($observacion->observacion)}}</td>
+                                        <td style="white-space: nowrap">{{utf8_encode($observacion->observador->NombreCompleto)}}</td>
                                     </tr>
                                 @endforeach
                                 </tbody>
