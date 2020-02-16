@@ -122,7 +122,7 @@
                                                   method="POST">
                                                 {{csrf_field()}}
                                                 {{method_field('DELETE')}}
-                                                {{$observacion->observacion}}
+                                                {{utf8_encode($observacion->observacion)}}
                                                 <button class="btn btn-icon btn-flat-danger fa fa-remove">
                                                     <ui-tooltip>Eliminar observación</ui-tooltip>
                                                 </button>
