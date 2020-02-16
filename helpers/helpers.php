@@ -38,3 +38,12 @@ if (!function_exists('notifications')) {
         return Notifynder::entity(get_class(user()))->getNotRead(user()->getId(), $size);
     }
 }
+function utf8_encode($t)
+{
+    return $t;
+}
+
+function utf8_decode($t)
+{
+    return $t;
+}
