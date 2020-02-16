@@ -5,6 +5,7 @@ namespace App;
 use App\Models\Audit\Horario;
 use App\Models\Calidad\Proceso;
 use App\Models\Evaluacion\Progreso;
+use App\Models\Sga\ObservacionSumilla;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 
 class User extends Authenticatable
@@ -281,6 +282,10 @@ class User extends Authenticatable
     {
         return $this->id . ' - ' . $this->username;
     }
+    public function getNombreCompletoAttribute()
+    {
+        return $this->username;
+    }
 
     /**
      * Autorizacion
@@ -338,6 +343,11 @@ class User extends Authenticatable
     public function evaluaciones()
     {
         return $this->morphMany(Progreso::class, 'usuario');
+    }
+
+    public function observaciones_sumilla()
+    {
+        return $this->morphMany(ObservacionSumilla::class, 'observador');
     }
 
     public function getPassword()

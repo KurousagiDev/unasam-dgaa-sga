@@ -184,6 +184,11 @@ Route::group(['prefix' => 'plan_estudios', 'middleware' => ['web', 'auth:admin,d
     Route::get('plan/{plan}/implementacion_curriculo', 'Web\PlanEstudios\PlanesController@implementacionCurriculo')->name('plan_estudios.plan.implementacion_curriculo');
     Route::get('plan/{plan}/graduacion', 'Web\PlanEstudios\PlanesController@graduacion')->name('plan_estudios.plan.graduacion');
     Route::get('plan/{plan}/recursos', 'Web\PlanEstudios\PlanesController@recursos')->name('plan_estudios.plan.recursos');
+    /** Departamentos */
+
+    Route::resource('departamento.cursos', 'Web\PlanEstudios\Departamento\CursosController');
+    Route::post('cursos/{curso}/observaciones_sumilla', 'Web\PlanEstudios\Departamento\CursosController@guardarObservaciones')->name('plan_estudios.cursos.observaciones_sumilla');
+    Route::delete('observaciones_sumilla/{observacion}', 'Web\PlanEstudios\Departamento\CursosController@eliminarObservacion')->name('plan_estudios.observaciones_sumilla.delete');
 
     /**Temporales**/
     Route::get('plan/{plan}/diagnostico', 'Web\PlanEstudios\PlanesController@diagnostico')->name('plan_estudios.plan.diagnostico');

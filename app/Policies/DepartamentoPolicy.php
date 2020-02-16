@@ -17,7 +17,7 @@ class DepartamentoPolicy
      */
     public function __construct()
     {
-        //
+        //D
     }
 
     public function viewAll($usuario, $model, $guard = null)

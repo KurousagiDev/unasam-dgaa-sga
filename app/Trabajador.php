@@ -5,6 +5,7 @@ namespace App;
 use App\Models\Asistencia\Sesiones;
 use App\Models\Evaluacion\Progreso;
 use App\Models\Sga\Departamento\NotificacionIncumplimiento;
+use App\Models\Sga\ObservacionSumilla;
 use App\Models\Trabajador\HorarioProhibido;
 use App\Models\Tutoria\Tutor;
 use Carbon\Carbon;
@@ -118,6 +119,10 @@ class Trabajador extends Authenticatable
         return $this->hasMany(Sesiones::class);
     }
 
+    public function observaciones_sumilla()
+    {
+        return $this->morphMany(ObservacionSumilla::class, 'observador');
+    }
 
     /**
      * Retorna si el modelo es un administrador

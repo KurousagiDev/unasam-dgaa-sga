@@ -4,6 +4,7 @@ namespace App;
 
 use App\Models\RequerimientoMateria;
 use App\Models\Sga\CursoAreaFormativa;
+use App\Models\Sga\ObservacionSumilla;
 use App\Models\Sga\PlanCapacidad;
 use App\Models\Sga\PlanProblema;
 use App\Models\Sga\UnidadCompetencia;
@@ -160,6 +161,12 @@ class Curso extends Model
     }
     public function unidadescompetencias(){
         return $this->belongsTo(UnidadCompetencia::class,'unidad_competencia_id','id');
+    }
+    public function unidad_competencia(){
+        return $this->belongsTo(UnidadCompetencia::class,'unidad_competencia_id','id');
+    }
+    public function observaciones_sumilla(){
+        return $this->hasMany(ObservacionSumilla::class,'curso_id','id');
     }
     public function area_formativa(){
         return $this->belongsTo(CursoAreaFormativa::class,'curso_area_formativa_id','id');

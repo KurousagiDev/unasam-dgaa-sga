@@ -65,6 +65,8 @@
     @endif
     --}}
 @endif
+@include('layout.sidebar._sidebar_item', ['id' => 'plan_estudios_departamento_cursos_index', 'url' => route('plan_estudios.departamento.cursos.index', user()->DepartamentoAcademico), 'icon' => 'pli-book','text' => 'Revisión de sumillas', 'is_title' => true])
+
 <li id="trabajador_edit">
     <a href="{{route('trabajador.edit', user())}}">
         <i class="fa fa-lock"></i>
