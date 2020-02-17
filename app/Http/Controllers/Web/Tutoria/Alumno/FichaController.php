@@ -97,11 +97,7 @@ class FichaController extends Controller
 
         $alumno = $ficha->tutorado->alumno;
 
-        if(user()->administrador()){
-            return view('tutoria.alumno.ficha.show',
-                compact('ficha', 'alumno', 'niveles', 'idiomas', 'apoyos', 'habitos', 'razones', 'riesgos', 'pasatiempos', 'desarrollos'));
 
-        }
 
         return PDF::loadView('tutoria.alumno.ficha.show',
             compact('ficha', 'alumno', 'niveles', 'idiomas', 'apoyos', 'habitos', 'razones', 'riesgos', 'pasatiempos', 'desarrollos'))
