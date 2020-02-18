@@ -71,22 +71,22 @@
                         </div>
                     </div>
                     <div class="row">
-                        <div class="col-md-2">
+                        <div class="col-md-1">
                             <div class="form-group">
-                                <label for="horas_teoria" class="control-label">Horas teoria</label>
+                                <label for="horas_teoria" class="control-label">HT</label>
                                 <input type="number" step="1" class="form-control" id="horas_teoria" name="horas_teoria"
                                        v-model="curso.horas_teoria">
                             </div>
                         </div>
-                        <div class="col-md-2">
+                        <div class="col-md-1">
                             <div class="form-group">
-                                <label for="horas_practica" class="control-label">Horas practica</label>
+                                <label for="horas_practica" class="control-label">HP</label>
                                 <input type="number" step="2" class="form-control" id="horas_practica"
                                        name="horas_practica"
                                        v-model="curso.horas_practica">
                             </div>
                         </div>
-                        <div class="col-md-4">
+                        <div class="col-md-3">
                             <div class="form-group">
                                 <div class="form-group">
                                     <label for="departamento_academico" class="control-label">Departamento
@@ -99,6 +99,15 @@
                                     </select>
                                 </div>
                             </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="form-group">
+                                <div class="form-group">
+                                    <label for="requisitos" class="control-label">Requisitos</label>
+                                    <v-select multiple :options="plan.cursos" label="nombre" v-model="curso.requisitos"></v-select>
+                                </div>
+                            </div>
+                            @{{ curso.requisitos }}
                         </div>
                         <div class="col-md-3">
                             <div class="form-group">
@@ -139,10 +148,12 @@
                                     <!--td class="text-center">@{{ curso.horas_laboratorio }}</td-->
                                     <td class="text-center">@{{ curso.requisitos }}</td>
                                     <td>
-                                        <ui-button color="red" type="secondary" icon="remove" size="small" :loading="curso.loading"
-                                                   @click="eliminarCurso(curso)">
-                                            Eliminar
-                                        </ui-button>
+                                        <ui-icon-button color="primary" type="secondary" icon="edit" size="small" :loading="curso.loading"
+                                                        @click="eliminarCurso(curso)" tooltip="Editar">
+                                        </ui-icon-button>
+                                        <ui-icon-button color="red" type="secondary" icon="close_alt" size="small" :loading="curso.loading"
+                                                   @click="eliminarCurso(curso)" tooltip="Eliminar">
+                                        </ui-icon-button>
                                     </td>
                                 </tr>
                                 </tbody>
@@ -154,32 +165,9 @@
         </div>
     </div>
 @endsection
-@section('containerclass','aside-in aside-bright')
-@section('aside')
-    <div class="pad-all text-center">
-        <ui-button style="width: 100%; height: 4rem; font-size: 1.2rem;" size="large" :loading="loading" color="primary"
-                   @click="guardar">Guardar
-        </ui-button>
-    </div>
-    <hr>
-    <h5 class="pad-all text-main text-uppercase text-bold">Navegación</h5>
-    <div class="list-group bg-trans">
-        <div class="list-group-item list-item-sm">
-            <h6 class="text-uppercase">
-                <div class="badge badge-success badge-icon badge-fw pull-left">4</div>
-                Perfil de egreso
-            </h6>
-        </div>
-        <div class="list-group bg-trans">
-            <a href="#competencias_academicas" class="list-group-item list-item-sm">
-                <span class="badge badge-primary badge-icon badge-fw pull-left"></span>
-                Cursos
-            </a>
-        </div>
-    </div>
-@endsection
 @section('js')
     <script>
+        Vue.component('v-select', VueSelect.VueSelect);
         new Vue({
             el: "#main_app",
             data: {
@@ -195,6 +183,7 @@
                     horas_practica: 0,
                     horas_laboratorio: 0,
                     departamento_academico: 0,
+                    requisitos: []
                 },
                 loading: false,
                 filtro: ''

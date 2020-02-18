@@ -22,6 +22,8 @@
     <link href="{{asset('css/plan_estudios/keen.css')}}" rel="stylesheet" type="text/css">
     <link rel="stylesheet" href="{{asset('css/plan_estudios/extras.css')}}">
 
+    <link rel="stylesheet" href="https://unpkg.com/vue-select@3.0.0/dist/vue-select.css">
+
     @yield('css')
 
     <link id="theme" href="{{asset('css/themes/type-c/theme-ocean.min.css')}}" rel="stylesheet">
@@ -81,6 +83,8 @@
 </script>
 <script src="{{asset('js/plan_estudios/keen.js')}}"></script>
 <!--script src="{{asset('js/plan_estudios/quasar-es.js')}}"></script-->
+<script src="https://unpkg.com/vue-select@3.0.0"></script>
+
 <script>
     (function (i, s, o, g, r, a, m) {
         i['GoogleAnalyticsObject'] = r;
