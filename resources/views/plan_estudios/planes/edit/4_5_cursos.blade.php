@@ -104,10 +104,10 @@
                             <div class="form-group">
                                 <div class="form-group">
                                     <label for="requisitos" class="control-label">Requisitos</label>
-                                    <v-select multiple :options="plan.cursos" label="nombre" v-model="curso.requisitos"></v-select>
+                                    <v-select multiple :options="plan.cursos" label="nombre" v-model="curso.requisitos"
+                                    :reduce="function(v){return v.id;}"></v-select>
                                 </div>
                             </div>
-                            @{{ curso.requisitos }}
                         </div>
                         <div class="col-md-3">
                             <div class="form-group">
@@ -128,34 +128,83 @@
                                     <td>Tipo</td>
                                     <td>Ciclo</td>
                                     <td>Créditos</td>
-                                    <td>HT</td>
-                                    <td>HP</td>
+                                    <td width="5%">HT</td>
+                                    <td width="5%">HP</td>
                                     <!--td>HL</td-->
-                                    <td>Requisitos</td>
-                                    <td></td>
+                                    <td width="20%">Requisitos</td>
+                                    <td width="10%"></td>
                                 </tr>
                                 </thead>
                                 <tbody>
-                                <tr v-for="(curso, index) in plan.cursos">
-                                    <td>@{{ index + 1 }}</td>
-                                    <td>@{{ curso.codigo_original }}</td>
-                                    <td>@{{ curso.nombre }}</td>
-                                    <td class="text-center">@{{ curso.tipo }}</td>
-                                    <td class="text-center">@{{ curso.ciclo }}</td>
-                                    <td class="text-center">@{{ curso.numero_creditos }}</td>
-                                    <td class="text-center">@{{ curso.horas_teoria }}</td>
-                                    <td class="text-center">@{{ curso.horas_practica }}</td>
-                                    <!--td class="text-center">@{{ curso.horas_laboratorio }}</td-->
-                                    <td class="text-center">@{{ curso.requisitos }}</td>
-                                    <td>
-                                        <ui-icon-button color="primary" type="secondary" icon="edit" size="small" :loading="curso.loading"
-                                                        @click="eliminarCurso(curso)" tooltip="Editar">
-                                        </ui-icon-button>
-                                        <ui-icon-button color="red" type="secondary" icon="close_alt" size="small" :loading="curso.loading"
-                                                   @click="eliminarCurso(curso)" tooltip="Eliminar">
-                                        </ui-icon-button>
-                                    </td>
-                                </tr>
+                                <template v-for="(c, index) in plan.cursos">
+                                    <tr v-if="!c.editando">
+                                        <td>@{{ index + 1 }}</td>
+                                        <td>@{{ c.codigo_original }}</td>
+                                        <td>@{{ c.nombre }}</td>
+                                        <td class="text-center">@{{ c.tipo }}</td>
+                                        <td class="text-center">@{{ c.ciclo }}</td>
+                                        <td width="5%" class="text-center">@{{ c.numero_creditos }}</td>
+                                        <td class="text-center">@{{ c.horas_teoria }}</td>
+                                        <td class="text-center">@{{ c.horas_practica }}</td>
+                                        <!--td class="text-center">@{{ c.horas_laboratorio }}</td-->
+                                        <td class="text-center">@{{ c.requisitos_codigos }}</td>
+                                        <td>
+                                            <ui-icon-button color="primary" type="secondary" icon="edit" size="small" :disabled="c.loading"
+                                                            @click="c.editando = true" tooltip="Editar">
+                                            </ui-icon-button>
+                                            <ui-icon-button color="red" type="secondary" icon="delete" size="small" :loading="c.loading"
+                                                            @click="eliminarCurso(c)" tooltip="Eliminar">
+                                            </ui-icon-button>
+                                        </td>
+                                    </tr>
+                                    <tr v-else>
+                                        <td>@{{ index + 1 }}</td>
+                                        <td>@{{ c.codigo_original }}</td>
+                                        <td class="pad-no">
+                                            <input type="text" class="form-control table-control" v-model="c.nombre">
+                                        </td>
+                                        <td class="text-center pad-no">
+                                            <select class="form-control table-control" id="tipo" name="tipo" v-model="c.tipo">
+                                                <option value="O">O</option>
+                                                <option value="E">E</option>
+                                            </select>
+                                        </td>
+                                        <td class="text-center pad-no">
+                                            <select class="form-control table-control" id="ciclo" name="ciclo" v-model="c.ciclo">
+                                                @foreach($ciclos as $ciclo)
+                                                    <option value="{{$ciclo->Ciclo}}">{{utf8_encode($ciclo->Ciclo)}}</option>
+                                                @endforeach
+                                            </select>
+                                        </td>
+                                        <td class="text-center pad-no" width="15%">
+                                            <select class="form-control table-control" id="departamento_academico"
+                                                    name="departamento_academico" v-model="c.departamento_academico">
+                                                @foreach($departamentos as $departamento)
+                                                    <option value="{{$departamento->id}}">{{$departamento->nombre}}</option>
+                                                @endforeach
+                                            </select>
+                                        </td>
+                                        <td class="text-center pad-no">
+                                            <input type="number" class="form-control table-control" v-model.number="c.horas_teoria">
+                                        </td>
+                                        <td class="text-center pad-no">
+                                            <input type="number" step="2" class="form-control table-control" v-model.number="c.horas_practica">
+                                        </td>
+                                        <td class="text-center pad-no">
+                                            <v-select multiple :options="plan.cursos" label="nombre"
+                                                      v-model="c.requisitos" :reduce="function(v){return v.id;}"
+                                                      class="table-control"></v-select>
+                                        </td>
+                                        <td>
+                                            <ui-icon-button color="primary" type="secondary" icon="check" size="small" :disabled="c.loading"
+                                                            @click="editarCurso(c)" tooltip="Editar">
+                                            </ui-icon-button>
+                                            <ui-icon-button color="red" type="secondary" icon="close_alt" size="small" :disabled="c.loading"
+                                                            @click="c.editando = false" tooltip="Cancelar">
+                                            </ui-icon-button>
+                                        </td>
+                                    </tr>
+                                </template>
                                 </tbody>
                             </table>
                         </div>
@@ -186,7 +235,7 @@
                     requisitos: []
                 },
                 loading: false,
-                filtro: ''
+                filtro: '',
             },
             mounted: function () {
                 $("#panel").niftyOverlay();
@@ -205,6 +254,30 @@
                     this.$http.delete('/api/plan_estudios/plan/' + '{{$plan->id}}' + '/cursos/'+ curso.id).then(function (response) {
                         curso.loading = false;
                         this.obtenerDatos();
+                    }).catch(function (response) {
+                        curso.loading = false;
+                        this.obtenerDatos();
+                        $.niftyNoty({
+                            type: 'danger', container: "floating", title: 'Error',
+                            message: 'No eliminado, revise que no sea prerequisito de otro curso', closeBtn: true, timer: 500
+                        });
+                    });
+                },
+                editarCurso: function (curso) {
+                    curso.editando = true;
+                    curso.loading = true;
+                    this.$http.patch('/api/plan_estudios/plan/' + '{{$plan->id}}' + '/cursos/'+ curso.id, curso).then(function (response) {
+                        curso.editando = false;
+                        curso.loading = false;
+                        this.obtenerDatos();
+                    }).catch(function (response) {
+                        curso.editando = false;
+                        curso.loading = false;
+                        this.obtenerDatos();
+                        $.niftyNoty({
+                            type: 'danger', container: "floating", title: 'Error',
+                            message: 'No eliminado, revise que no sea prerequisito de otro curso', closeBtn: true, timer: 500
+                        });
                     });
                 },
                 obtenerLongitudArea: function (area) {

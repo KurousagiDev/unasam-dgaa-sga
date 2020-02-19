@@ -10,6 +10,7 @@ use App\Models\Sga\PlanCapacidad;
 use App\Models\Sga\PlanEstudio;
 use App\Models\Sga\TipoAmbiente;
 use App\Models\Sga\Vision;
+use App\PreRequisito;
 use App\Traits\AsignaVariables;
 use Illuminate\Http\Request;
 use DB;
@@ -91,14 +92,14 @@ class PlanesController extends Controller
 
         $p = $request->get('plan');
 
-        foreach($request->get('cursos') as $curso){
+        foreach ($request->get('cursos') as $curso) {
             $c = Curso::whereId($curso['id'])->firstOrFail();
 
             $c->update([
                 'resumen' => utf8_decode($curso['resumen'])
             ]);
             $c->problemas()->delete();
-            foreach ($curso['problemas'] as $problema){
+            foreach ($curso['problemas'] as $problema) {
                 $c->problemas()->create([
                     'descripcion' => utf8_decode($problema['descripcion'])
                 ]);
@@ -160,10 +161,10 @@ class PlanesController extends Controller
         $data['visionf_id'] = $vision->id;
         $plan->update($data);
 
-        if($mision_original)
-        $mision_original->delete();
-        if($vision_original)
-        $vision_original->delete();
+        if ($mision_original)
+            $mision_original->delete();
+        if ($vision_original)
+            $vision_original->delete();
     }
 
     /**
@@ -322,11 +323,28 @@ class PlanesController extends Controller
         $handle->exec('SET CONCAT_NULL_YIELDS_NULL ON');
 
         $plan->cursos = DB::connection('sqlsrv')->select('EXEC plan_curricular.kw_plan_estudios_escuela_listar_cursos ?', [$plan->id]);
+
+        $cursos = $this->convierteConsultaAObjeto($plan->cursos);
+        $cursos->map(function ($c) {
+            $c->requisitos = collect(explode(',', $c->requisitos));
+            return $c;
+        });
+        $cursos->map(function ($c) {
+            if (count($c->requisitos) === 1 && $c->requisitos->first() === "") {
+                $c->requisitos = [];
+            } else {
+                $c->requisitos = $c->requisitos->map(function ($r) {
+                    return $r = (int)$r;
+                });
+            }
+
+            return $c;
+        });
         $plan = [
-            'cursos' => $this->convierteConsultaAObjeto($plan->cursos)
+            'cursos' => $cursos
         ];
         $codigo = 1;
-        return compact('plan','codigo');
+        return compact('plan', 'codigo');
     }
 
     /**
@@ -342,10 +360,12 @@ class PlanesController extends Controller
         $this->authorizeForUser(user(), 'update', $plan);
         $curso = $request->all();
         $ciclo = Ciclo::where('Ciclo', trim($curso['ciclo']))->firstOrFail();
-        $plan->cursos()->create([
+
+        $c = $plan->cursos()->create([
             'Escuela' => $plan->escuela->escuela_id,
             'Curricula' => $plan->curricula,
-            'Curso' => $plan->escuela->escuela_id.$plan->curricula.$ciclo->Numero.$curso['codigo'],
+            'Curso' => $plan->escuela->escuela_id . $plan->curricula . $ciclo->Numero . $curso['codigo'],
+            'codigo' => $plan->escuela->escuela_id . $plan->curricula . $ciclo->Numero . $curso['codigo'],
             'Mascara' => $curso['codigo'],
             'Nombre' => utf8_decode($curso['nombre']),
             'TipoCurso' => $curso['tipo'],
@@ -356,14 +376,60 @@ class PlanesController extends Controller
             'HorasPractica' => $curso['horas_practica'],
             'HorasLaboratorio' => $curso['horas_laboratorio']
         ]);
+        $c->prerequisitos()->delete();
+        foreach ($curso['requisitos'] as $requisito) {
+            $curso_requisito = Curso::whereId($requisito)->firstOrFail();
+            PreRequisito::create([
+                'Escuela' => $curso_requisito->Escuela,
+                'Curricula' => $curso_requisito->Curricula,
+                'CursoPre' => $curso_requisito->Curso,
+                'Curso' => $c->codigo
+            ]);
+        }
     }
+
     public function eliminarCurso($plan, $curso, Request $request)
     {
         $plan = PlanEstudio::findOrFail($plan);
         $this->authorizeForUser(user(), 'update', $plan);
         $curso = $plan->cursos()->where('id', $curso)->firstOrFail();
-        if($curso){
+        if ($curso) {
             $curso->delete();
+        }
+    }
+
+    public function editarCurso($plan, $curso, Request $request)
+    {
+        $plan = PlanEstudio::findOrFail($plan);
+        $this->authorizeForUser(user(), 'update', $plan);
+        $c = $plan->cursos()->where('id', $curso)->firstOrFail();
+        $datos = $request->all();
+        if ($c) {
+            $ciclo = Ciclo::where('Ciclo', trim($datos['ciclo']))->firstOrFail();
+
+            $c->update([
+                'Nombre' => utf8_decode($datos['nombre']),
+                'TipoCurso' => $datos['tipo'],
+              //  'Ciclo' => $datos['ciclo'],
+            //    'Curso' => $plan->escuela->escuela_id . $plan->curricula . $ciclo->Numero . $datos['numero'],
+              //  'codigo' => $plan->escuela->escuela_id . $plan->curricula . $ciclo->Numero . $datos['numero'],
+             //   'Mascara' => $datos['numero'],
+                'DepartamentoAcademico' => $datos['departamento_academico'],
+                'NumeroCreditos' => $datos['horas_teoria'] + round($datos['horas_practica'] / 2),
+                'HorasTeoria' => $datos['horas_teoria'],
+                'HorasPractica' => $datos['horas_practica'],
+                'HorasLaboratorio' => $datos['horas_laboratorio']
+            ]);
+            $c->prerequisitos()->delete();
+            foreach ($datos['requisitos'] as $requisito) {
+                $curso_requisito = Curso::whereId($requisito)->firstOrFail();
+                PreRequisito::create([
+                    'Escuela' => $curso_requisito->Escuela,
+                    'Curricula' => $curso_requisito->Curricula,
+                    'CursoPre' => $curso_requisito->Curso,
+                    'Curso' => $c->codigo
+                ]);
+            }
         }
     }
 
@@ -395,7 +461,7 @@ class PlanesController extends Controller
         $competencias = DB::connection('sqlsrv')->select('EXEC plan_curricular.kw_plan_estudios_escuela_obtener_competencias ?', [$plan->id]);
         $competencias = $this->convierteConsultaAObjeto($competencias);
         $cursos = $this->convierteModelosAObjeto($plan->cursos);
-        $cursos->map(function($curso){
+        $cursos->map(function ($curso) {
             if (!is_array($curso->capacidades)) {
                 $curso->capacidades = [];
                 return $curso;
@@ -423,7 +489,7 @@ class PlanesController extends Controller
         foreach ($cursos as $c) {
             $curso = $plan->cursos->whereLoose('id', $c['id'])->first();
             $curso->update([
-                'unidad_competencia_id' => $c['unidad_competencia_id']?$c['unidad_competencia_id']:null
+                'unidad_competencia_id' => $c['unidad_competencia_id'] ? $c['unidad_competencia_id'] : null
             ]);
             foreach ($c['capacidades'] as $capacidad) {
                 if (isset($capacidad['id'])) {
@@ -494,11 +560,11 @@ class PlanesController extends Controller
         foreach ($cursos as $c) {
             $curso = $plan->cursos->whereLoose('id', $c['id'])->first();
             $curso->update([
-                'curso_area_formativa_id' => !!$c['curso_area_formativa_id']?$c['curso_area_formativa_id']:null,
-                'investigacion' => $c['componente'] == 'investigacion'?1:0,
-                'ciudadania' => $c['componente'] == 'ciudadania'?1:0,
-                'responsabilidad' => $c['componente'] == 'responsabilidad'?1:0,
-                'experienciapre' => $c['componente'] == 'experienciapre'?1:0
+                'curso_area_formativa_id' => !!$c['curso_area_formativa_id'] ? $c['curso_area_formativa_id'] : null,
+                'investigacion' => $c['componente'] == 'investigacion' ? 1 : 0,
+                'ciudadania' => $c['componente'] == 'ciudadania' ? 1 : 0,
+                'responsabilidad' => $c['componente'] == 'responsabilidad' ? 1 : 0,
+                'experienciapre' => $c['componente'] == 'experienciapre' ? 1 : 0
             ]);
         }
     }
@@ -637,7 +703,7 @@ class PlanesController extends Controller
 
         $this->authorizeForUser(user(), 'edit', $plan);
 
-       // $plan->plandocentes = $plan->plandocentes()->select('Trabajador.NombreCompleto', 'Trabajador.Grado', 'Trabajador.Condicion')->with('grado')->get();
+        // $plan->plandocentes = $plan->plandocentes()->select('Trabajador.NombreCompleto', 'Trabajador.Grado', 'Trabajador.Condicion')->with('grado')->get();
         $docentes_en_plan = DB::connection('sqlsrv')->select('EXEC plan_curricular.kw_plan_estudios_listar_docentes ?', [$plan->id]);
         $docentes_en_plan = $this->convierteConsultaAObjeto($docentes_en_plan);
 
@@ -672,15 +738,16 @@ class PlanesController extends Controller
 
         return compact('plan', 'cargos', 'grados', 'condiciones', 'docentes');
     }
+
     public function guardarRecursos($plan, Request $request)
     {
         $plan = PlanEstudio::with('cursos')->findOrFail($plan);
         $this->authorizeForUser(user(), 'update', $plan);
 
-        $this->guardarDetallesRelacionados($plan, $request->all(), 'personaldirectivo', 'personal_directivo', ['cargo','nombre_completo','ultimo_grado','condicion_cargo','fecha_inicio','fecha_termino']);
-        $this->guardarDetallesRelacionados($plan, $request->all(), 'docentes', 'nombrados', ['Trabajador','titulo','especialidad'], true);
-        $this->guardarDetallesRelacionados($plan, $request->all(), 'docentes', 'contratados', ['Trabajador','titulo','especialidad'], false);
-        $this->guardarDetallesRelacionados($plan, $request->all(), 'recursosdidacticos', 'recursos_didacticos', ['descripcion','cantidad']);
+        $this->guardarDetallesRelacionados($plan, $request->all(), 'personaldirectivo', 'personal_directivo', ['cargo', 'nombre_completo', 'ultimo_grado', 'condicion_cargo', 'fecha_inicio', 'fecha_termino']);
+        $this->guardarDetallesRelacionados($plan, $request->all(), 'docentes', 'nombrados', ['Trabajador', 'titulo', 'especialidad'], true);
+        $this->guardarDetallesRelacionados($plan, $request->all(), 'docentes', 'contratados', ['Trabajador', 'titulo', 'especialidad'], false);
+        $this->guardarDetallesRelacionados($plan, $request->all(), 'recursosdidacticos', 'recursos_didacticos', ['descripcion', 'cantidad']);
 
 
         $tipos = $request->get('tipos_ambiente');
@@ -893,13 +960,13 @@ class PlanesController extends Controller
      */
     public function guardarDetallesRelacionados($plan, $data, $relacion, $arreglo, $columnas, $delete = true, $decode = true)
     {
-        if($delete){
+        if ($delete) {
             $plan->$relacion()->delete();
         }
         foreach ($data[$arreglo] as $item) {
             $columnas_procesadas = collect();
             foreach ($columnas as $key => $columna) {
-                $columnas_procesadas[$columna] = $decode?utf8_decode($item[$columna]):$item[$columna];
+                $columnas_procesadas[$columna] = $decode ? utf8_decode($item[$columna]) : $item[$columna];
             }
             $plan->$relacion()->create($columnas_procesadas->toArray());
         }
