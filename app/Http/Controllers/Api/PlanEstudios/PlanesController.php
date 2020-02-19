@@ -403,6 +403,7 @@ class PlanesController extends Controller
         $plan = PlanEstudio::findOrFail($plan);
         $this->authorizeForUser(user(), 'update', $plan);
         $c = $plan->cursos()->where('id', $curso)->firstOrFail();
+        $codigo = $c->Curso;
         $datos = $request->all();
         if ($c) {
             $ciclo = Ciclo::where('Ciclo', trim($datos['ciclo']))->firstOrFail();
@@ -427,7 +428,7 @@ class PlanesController extends Controller
                     'Escuela' => $curso_requisito->Escuela,
                     'Curricula' => $curso_requisito->Curricula,
                     'CursoPre' => $curso_requisito->Curso,
-                    'Curso' => $c->codigo
+                    'Curso' => $codigo
                 ]);
             }
         }
