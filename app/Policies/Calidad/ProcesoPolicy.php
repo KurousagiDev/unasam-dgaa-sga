@@ -24,7 +24,9 @@ class ProcesoPolicy
         if (is_null($guard)) {
             $guard = guard();
         }
-
+        if (user()->administrador()){
+            return true;
+        }
         if ($guard === 'admin') {
             return $usuario->procesos_calidad->contains('id', $proceso->id);
         }

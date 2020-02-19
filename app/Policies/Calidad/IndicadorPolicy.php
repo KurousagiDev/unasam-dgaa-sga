@@ -19,12 +19,17 @@ class IndicadorPolicy
         //
     }
 
+
+
     public function show($usuario, Indicador $indicador, $guard = null)
     {
         if (is_null($guard)) {
             $guard = guard();
         }
 
+        if (user()->administrador()){
+            return true;
+        }
         if ($guard === 'admin') {
             return $usuario->procesos_calidad->contains('id', $indicador->proceso_id);
         }
@@ -38,6 +43,9 @@ class IndicadorPolicy
             $guard = guard();
         }
 
+        if (user()->administrador()){
+            return true;
+        }
         if ($guard === 'admin') {
             return $usuario->procesos_calidad->contains('id', $indicador->proceso_id);
         }
