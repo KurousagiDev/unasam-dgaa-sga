@@ -164,6 +164,10 @@
                         return c.unidad.id == u;
                     });
 
+                    if(!competencia){
+                        return {tipo: ' -- ', unidad: {descripcion: ''}}
+                    }
+
                     return competencia;
                 },
                 obtenerDatos: function () {
