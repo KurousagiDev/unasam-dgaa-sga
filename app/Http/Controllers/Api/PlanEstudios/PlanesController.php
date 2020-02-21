@@ -710,8 +710,8 @@ class PlanesController extends Controller
         $docentes_en_plan = DB::connection('sqlsrv')->select('EXEC plan_curricular.kw_plan_estudios_listar_docentes ?', [$plan->id]);
         $docentes_en_plan = $this->convierteConsultaAObjeto($docentes_en_plan);
 
-        $plan->nombrados = $docentes_en_plan->whereLoose('condicion', '01');
-        $plan->contratados = $docentes_en_plan->whereLoose('condicion', '02');
+        $plan->nombrados = $docentes_en_plan->whereLoose('condicion', '01')->values();
+        $plan->contratados = $docentes_en_plan->whereLoose('condicion', '02')->values();
 
         $cargos = collect(['DECANO', 'DIRECTOR DE DEPARTAMENTO ACADÉMICO', 'DIRECTOR DE ESCUELA']);
         $cargos = $this->convierteModeloAObjeto($cargos);
