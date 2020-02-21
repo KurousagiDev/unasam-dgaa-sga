@@ -78,7 +78,7 @@
                                     </q-td>
                                     <q-td key="constancia" :props="props">
                                         <q-btn v-if="props.row.seguimientos > 0" size="sm" label="Constancia" color="primary" flat type="a" target="_blank"
-                                               :href="'/tutoria/escuela/{{$escuela->id}}/constancia/'+ props.row.id"></q-btn>
+                                               :href="'/tutoria/escuela/'+props.row.escuela_id+'/constancia/'+ props.row.id"></q-btn>
                                     </q-td>
                                 </q-tr>
                             </q-table>
