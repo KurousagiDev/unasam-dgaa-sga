@@ -24,7 +24,7 @@
                                 <thead>
                                 <tr>
                                     <th rowspan="2" class="text-center">
-                                        Área de formación
+                                        Área de desempeño
                                         <ui-button color="primary" type="primary" @click="agregar('areas_desempenio', { competenciasespecificas: [{ unidadescompetenciasespecificas: [{ descripcion: '', eliminar: false, nuevo: true,}], descripcion: '', eliminar: false, nuevo: true,}], descripcion: '', eliminar: false, nuevo: true})">
                                             Agregar
                                             <ui-tooltip>Agregar área de formación</ui-tooltip>

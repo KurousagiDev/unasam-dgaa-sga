@@ -14,7 +14,7 @@ class Infraestructura extends Model
     ];
 
     protected $fillable = [
-        'cantidad','capacidad','tipo_ambiente_id'
+        'nombre','cantidad','capacidad','tipo_ambiente_id'
     ];
 
     public function mobiliario(){

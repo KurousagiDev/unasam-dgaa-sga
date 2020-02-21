@@ -179,7 +179,7 @@
                         <div class="col-md-12">
                             <div class="text-h6">@{{ tipo.descripcion }}
                                 <ui-button color="primary" type="secondary" icon="add"
-                                           @click="agregar(tipo.infraestructura, {cantidad: 1, capacidad: 1, mobiliario: [], equipamiento: []})">
+                                           @click="agregar(tipo.infraestructura, {nombre: '', cantidad: 1, capacidad: 1, mobiliario: [], equipamiento: []})">
                                     Agregar
                                 </ui-button>
                             </div>
@@ -190,8 +190,9 @@
                             <table class="table table-small table-condensed">
                                 <thead>
                                 <tr>
-                                    <th width="15%" class="text-center">Cantidad</th>
-                                    <th width="15%" class="text-center">Capacidad</th>
+                                    <th width="15%" class="text-center">Nombre</th>
+                                    <th width="10%" class="text-center">Cantidad</th>
+                                    <th width="10%" class="text-center">Capacidad</th>
                                     <th width="10%" class="text-center">+</th>
                                     <th class="text-center">
                                         Mobiliario
@@ -202,6 +203,9 @@
                                 </thead>
                                 <tbody>
                                 <tr v-for="(infraestructura, index) in tipo.infraestructura">
+                                    <td class="text-center">
+                                        <input type="text" class="form-control" v-model="infraestructura.nombre">
+                                    </td>
                                     <td class="text-center">
                                         <input type="number" class="form-control" v-model.number="infraestructura.cantidad">
                                     </td>

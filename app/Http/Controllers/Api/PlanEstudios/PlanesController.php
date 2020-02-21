@@ -760,6 +760,7 @@ class PlanesController extends Controller
             $t->infraestructura()->delete();
             foreach ($tipo['infraestructura'] as $infraestructura) {
                 $i = $t->infraestructura()->create([
+                    'nombre' => $infraestructura['nombre'],
                     'cantidad' => $infraestructura['cantidad'],
                     'capacidad' => $infraestructura['capacidad']
                 ]);
