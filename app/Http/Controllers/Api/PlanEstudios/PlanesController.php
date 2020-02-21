@@ -796,6 +796,7 @@ class PlanesController extends Controller
 
         $coherencias = collect();
         foreach($cursos as $curso){
+            $curso->coherencias_especificas = $coherencias_genericas->whereLoose('curso_id', $curso->id);
             foreach($competencias_genericas as $competencia_generica){
                 $coherencias['G-'.$curso->id.'-'.$competencia_generica->id] = [
                     'curso_id' => $curso->id,
@@ -803,7 +804,7 @@ class PlanesController extends Controller
                     'competencia_type' => 'App\Models\Sga\CompetenciaGenerica',
                     'calificacion' => ''
                 ];
-                $dato = $coherencias_genericas->whereLoose('curso_id', $curso->id)->whereLoose('competencia_id', $competencia_generica->id)->first();
+                $dato = $curso->coherencias_especificas->whereLoose('competencia_id', $competencia_generica->id)->first();
                 if($dato){
                     $coherencias['G-'.$curso->id.'-'.$competencia_generica->id] = $dato;
                 }
