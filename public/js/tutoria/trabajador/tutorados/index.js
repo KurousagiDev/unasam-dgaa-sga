@@ -17,7 +17,7 @@ new Vue({
             {name: 'ficha', align: 'center', label: 'Tiene ficha', field: 'tiene_ficha', sortable: true, exportable: true},
             { name: 'seguimientos', align: 'center', label: 'Seguimientos', field: 'seguimientos', sortable: true, exportable: true},
             {name: 'informes', align: 'center', label: 'Informes', field: 'informes', sortable: true, exportable: true},
-            {name: 'constancia', align: 'right', label: 'Contanscia', field: 'constancia', sortable: true}
+            {name: 'constancia', align: 'right', label: 'Constancia', field: 'constancia', sortable: true}
         ]
     },
     created: function () {
