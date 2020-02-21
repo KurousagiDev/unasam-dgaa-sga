@@ -4,7 +4,9 @@ namespace App\Http\Controllers\Api\PlanEstudios;
 
 use App\Ciclo;
 use App\Curso;
+use App\Models\Sga\CompetenciaEspecifica;
 use App\Models\Sga\CursoAreaFormativa;
+use App\Models\Sga\EvaluacionCoherencia;
 use App\Models\Sga\Mision;
 use App\Models\Sga\PlanCapacidad;
 use App\Models\Sga\PlanEstudio;
@@ -741,6 +743,98 @@ class PlanesController extends Controller
     }
 
     public function guardarRecursos($plan, Request $request)
+    {
+        $plan = PlanEstudio::with('cursos')->findOrFail($plan);
+        $this->authorizeForUser(user(), 'update', $plan);
+
+        $this->guardarDetallesRelacionados($plan, $request->all(), 'personaldirectivo', 'personal_directivo', ['cargo', 'nombre_completo', 'ultimo_grado', 'condicion_cargo', 'fecha_inicio', 'fecha_termino']);
+        $this->guardarDetallesRelacionados($plan, $request->all(), 'docentes', 'nombrados', ['Trabajador', 'titulo', 'especialidad'], true);
+        $this->guardarDetallesRelacionados($plan, $request->all(), 'docentes', 'contratados', ['Trabajador', 'titulo', 'especialidad'], false);
+        $this->guardarDetallesRelacionados($plan, $request->all(), 'recursosdidacticos', 'recursos_didacticos', ['descripcion', 'cantidad']);
+
+
+        $tipos = $request->get('tipos_ambiente');
+
+        foreach ($tipos as $tipo) {
+            $t = TipoAmbiente::findOrFail($tipo['id']);
+            $t->infraestructura()->delete();
+            foreach ($tipo['infraestructura'] as $infraestructura) {
+                $i = $t->infraestructura()->create([
+                    'cantidad' => $infraestructura['cantidad'],
+                    'capacidad' => $infraestructura['capacidad']
+                ]);
+                $this->guardarDetallesRelacionados($i, $infraestructura, 'equipamiento', 'equipamiento', ['descripcion']);
+                $this->guardarDetallesRelacionados($i, $infraestructura, 'mobiliario', 'mobiliario', ['descripcion']);
+            }
+        }
+    }
+
+    /**
+     * 12. EVALUACIÓN DEL CURRÍCULO
+     */
+    /**
+     * Obtiene recursos
+     *
+     * @param $plan
+     * @return array
+     * @throws \Illuminate\Auth\Access\AuthorizationException
+     */
+    public function obtenerCoherencia($plan)
+    {
+        $plan = PlanEstudio::with('personaldirectivo', 'recursosdidacticos', 'tipo_ambiente.infraestructura.mobiliario', 'tipo_ambiente.infraestructura.equipamiento')->findOrFail($plan);
+
+        $this->authorizeForUser(user(), 'edit', $plan);
+
+        $competencias_genericas = $plan->modelo_educativo->competencias_genericas;
+        $areas = $plan->areasdesempenio()->with('competenciasespecificas')->get();
+        $competencias_especificas = CompetenciaEspecifica::whereIn('area_desempenio_id', $areas->pluck('id')->toArray())->get();
+        $cursos = $plan->cursos()->select('id','Nombre as nombre_curso', 'Ciclo as ciclo')->get();
+        $coherencias_genericas = EvaluacionCoherencia::whereIn('curso_id', $cursos->pluck('id')->toArray())
+            ->whereIn('competencia_id', $competencias_genericas->pluck('id')->toArray())->where('competencia_type','App\Models\Sga\CompetenciaGenerica')->get();
+        $coherencias_especificas = EvaluacionCoherencia::whereIn('curso_id', $cursos->pluck('id')->toArray())
+            ->whereIn('competencia_id', $competencias_especificas->pluck('id')->toArray())->where('competencia_type','App\Models\Sga\CompetenciaEspecifica')->get();
+
+        $coherencias = collect();
+        foreach($cursos as $curso){
+            foreach($competencias_genericas as $competencia_generica){
+                $coherencias['G-'.$curso->id.'-'.$competencia_generica->id] = [
+                    'curso_id' => $curso->id,
+                    'competencia_id' => $competencia_generica->id,
+                    'competencia_type' => 'App\Models\Sga\CompetenciaGenerica',
+                    'calificacion' => ''
+                ];
+                $dato = $coherencias_genericas->whereLoose('curso_id', $curso->id)->whereLoose('competencia_id', $competencia_generica->id)->first();
+                if($dato){
+                    $coherencias['G-'.$curso->id.'-'.$competencia_generica->id] = $dato;
+                }
+            }
+            foreach($competencias_especificas as $competencia_especifica){
+                $coherencias['E-'.$curso->id.'-'.$competencia_especifica->id] = [
+                    'curso_id' => $curso->id,
+                    'competencia_id' => $competencia_especifica->id,
+                    'competencia_type' => 'App\Models\Sga\CompetenciaEspecifica',
+                    'calificacion' => ''
+                ];
+                $dato = $coherencias_especificas->whereLoose('curso_id', $curso->id)->whereLoose('competencia_id', $competencia_especifica->id)->first();
+                if($dato){
+                    $coherencias['E-'.$curso->id.'-'.$competencia_especifica->id] = $dato;
+                }
+            }
+        }
+
+        $plan = [
+            'cursos' => $this->convierteModelosAObjeto($cursos),
+            'coherencias' => $coherencias,
+            'competencias_genericas' => $this->convierteModelosAObjeto($competencias_genericas),
+            'competencias_especificas_count' => $competencias_especificas->count(),
+            'areas' => $this->convierteModelosAObjeto($areas),
+            'competencias_especificas' => $this->convierteModelosAObjeto($competencias_especificas)
+        ];
+
+        return compact('plan');
+    }
+
+    public function guardarCoherencia($plan, Request $request)
     {
         $plan = PlanEstudio::with('cursos')->findOrFail($plan);
         $this->authorizeForUser(user(), 'update', $plan);

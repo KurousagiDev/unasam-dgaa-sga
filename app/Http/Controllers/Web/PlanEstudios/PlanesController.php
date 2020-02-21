@@ -289,6 +289,13 @@ class PlanesController extends Controller
 
         return view('plan_estudios.planes.edit.12_recursos', compact('plan'));
     }
+    public function coherencia($plan)
+    {
+        $plan = PlanEstudio::findOrFail($plan);
+        $this->authorizeForUser(user(), 'show', $plan);
+
+        return view('plan_estudios.planes.edit.13_coherencia', compact('plan'));
+    }
 
     public function diagnostico($plan)
     {

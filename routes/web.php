@@ -184,6 +184,7 @@ Route::group(['prefix' => 'plan_estudios', 'middleware' => ['web', 'auth:admin,d
     Route::get('plan/{plan}/implementacion_curriculo', 'Web\PlanEstudios\PlanesController@implementacionCurriculo')->name('plan_estudios.plan.implementacion_curriculo');
     Route::get('plan/{plan}/graduacion', 'Web\PlanEstudios\PlanesController@graduacion')->name('plan_estudios.plan.graduacion');
     Route::get('plan/{plan}/recursos', 'Web\PlanEstudios\PlanesController@recursos')->name('plan_estudios.plan.recursos');
+    Route::get('plan/{plan}/coherencia', 'Web\PlanEstudios\PlanesController@coherencia')->name('plan_estudios.plan.coherencia');
     /** Departamentos */
 
     Route::resource('departamento.cursos', 'Web\PlanEstudios\Departamento\CursosController');

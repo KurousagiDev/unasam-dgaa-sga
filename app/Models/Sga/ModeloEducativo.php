@@ -20,4 +20,7 @@ class ModeloEducativo extends Model
     public function competenciasgenericas(){
         return $this->hasMany(CompetenciaGenerica::class,'modelo_educativo_id','id');
     }
+    public function competencias_genericas(){
+        return $this->hasMany(CompetenciaGenerica::class,'modelo_educativo_id','id');
+    }
 }

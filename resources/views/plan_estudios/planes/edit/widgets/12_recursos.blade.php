@@ -5,7 +5,7 @@
     <div class="col-md-5">
         <div class="row">
             <div class="col-md-12">
-                <h5>Graduación y titulación</h5>
+                <h5>Recursos</h5>
                 @include('plan_estudios.planes.edit._porcentaje_complimiento', ['porcentaje' => round($datos->dg12*100/3)])
                 <!--p>Datos y conceptos generales del plan de estudios</p-->
             </div>

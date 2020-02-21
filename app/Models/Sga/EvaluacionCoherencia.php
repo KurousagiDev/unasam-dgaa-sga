@@ -16,4 +16,9 @@ class EvaluacionCoherencia extends Model
     protected $fillable = [
         'curso_id', 'competencia_id','competencia_type','calificacion'
     ];
+    
+    public function competencia ()
+    {
+        return $this->morphTo();
+    }
 }

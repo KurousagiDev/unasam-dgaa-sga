@@ -4,6 +4,7 @@ namespace App;
 
 use App\Models\RequerimientoMateria;
 use App\Models\Sga\CursoAreaFormativa;
+use App\Models\Sga\EvaluacionCoherencia;
 use App\Models\Sga\ObservacionSumilla;
 use App\Models\Sga\PlanCapacidad;
 use App\Models\Sga\PlanProblema;
@@ -170,6 +171,15 @@ class Curso extends Model
     }
     public function area_formativa(){
         return $this->belongsTo(CursoAreaFormativa::class,'curso_area_formativa_id','id');
+    }
+    public function evaluaciones_coherencia(){
+        return $this->hasMany(EvaluacionCoherencia::class,'curso_id','id');
+    }
+    public function evaluaciones_coherencia_genericas(){
+        return $this->hasMany(EvaluacionCoherencia::class,'curso_id','id')->where('competencia_type', 'App\Models\Sga\CompetenciaGenerica');
+    }
+    public function evaluaciones_coherencia_especificas(){
+        return $this->hasMany(EvaluacionCoherencia::class,'curso_id','id')->where('competencia_type', 'App\Models\Sga\CompetenciaEspecifica');
     }
 
 }
