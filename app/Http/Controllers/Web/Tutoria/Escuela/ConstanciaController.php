@@ -47,7 +47,7 @@ class ConstanciaController extends Controller
      * @param  int $id
      * @return \Illuminate\Http\Response
      */
-    public function show(Escuela $escuela, $tutorado, Request $request)
+    public function show(Escuela $escuela, $tutorado)
     {
         $tutorado = Tutorado::findOrFail($tutorado);
         return PDF::loadView('tutoria.escuela.constancia.show', compact('escuela', 'tutorado'))->stream();
