@@ -76,6 +76,10 @@
                                         <q-btn type="a" :href="'/tutoria/tutorado/'+ props.row.id +'/informes'"
                                                :label="props.row.informes" color="teal" flat size="12px"></q-btn>
                                     </q-td>
+                                    <q-td key="constancia" :props="props">
+                                        <q-btn v-if="props.row.seguimientos > 0" size="sm" label="Constancia" color="primary" flat type="a" target="_blank"
+                                               :href="'/tutoria/escuela/{{$escuela->id}}/constancia/'+ props.row.id"></q-btn>
+                                    </q-td>
                                 </q-tr>
                             </q-table>
                         </div>
