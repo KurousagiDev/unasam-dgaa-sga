@@ -809,17 +809,21 @@ class PlanesController extends Controller
                 }
             }
             $curso->coherencias_especificas = $coherencias_especificas->whereLoose('curso_id', $curso->id);
-            foreach($competencias_especificas as $competencia_especifica){
-                $coherencias['E-'.$curso->id.'-'.$competencia_especifica->id] = [
-                    'curso_id' => $curso->id,
-                    'competencia_id' => $competencia_especifica->id,
-                    'competencia_type' => 'App\Models\Sga\CompetenciaEspecifica',
-                    'calificacion' => ''
-                ];
-                $dato =  $curso->coherencias_especificas->whereLoose('competencia_id', $competencia_especifica->id)->first();
-                if($dato){
-                    $coherencias['E-'.$curso->id.'-'.$competencia_especifica->id] = $dato;
+            foreach ($areas as $area){
+                $coherencias_en_area = $curso->coherencias_especificas->whereInLoose('competencia_id', $area->competenciasespecificas->pluck('id')->toArray());
+                foreach($area->competenciasespecificas as $competencia_especifica){
+                    $coherencias['E-'.$curso->id.'-'.$competencia_especifica->id] = [
+                        'curso_id' => $curso->id,
+                        'competencia_id' => $competencia_especifica->id,
+                        'competencia_type' => 'App\Models\Sga\CompetenciaEspecifica',
+                        'calificacion' => ''
+                    ];
+                    $dato =  $coherencias_en_area->whereLoose('competencia_id', $competencia_especifica->id)->first();
+                    if($dato){
+                        $coherencias['E-'.$curso->id.'-'.$competencia_especifica->id] = $dato;
+                    }
                 }
+
             }
         }
 
