@@ -15,7 +15,7 @@
             <div class="panel panel-bordered-default" id="panel" data-target="#panel">
                 <div class="anchor" id="areas_desempenio"></div>
                 <div class="panel-heading">
-                    <h3 class="panel-title">4.1 Competencias específicas</h3>
+                    <h3 class="panel-title">4.2 Competencias específicas</h3>
                 </div>
                 <div class="panel-body">
                     <div class="row">
