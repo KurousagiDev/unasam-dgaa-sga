@@ -1,4 +1,5 @@
-<div class="col-xs-12">
+<div class="row break-after">
+    <div class="col-xs-12">
         <p><b>1. Descripción de la carrera</b></p><br>
         <div class="row mar-lft">
             <p><b>1.1. Datos generales de la carrera</b></p><br>
@@ -102,3 +103,5 @@
             </div>
         </div>
     </div>
+
+</div>
