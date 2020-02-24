@@ -179,6 +179,10 @@ class PlanesController extends Controller
         });
 
         $escuelas = $escuelas->sortByDesc('porcentaje');
+
+        if(user()->administrador()){
+            dd(compact('plan', 'datos', 'escuelas'));
+        }
         return view('plan_estudios.planes.edit2', compact('plan', 'datos', 'escuelas'));
     }
 
