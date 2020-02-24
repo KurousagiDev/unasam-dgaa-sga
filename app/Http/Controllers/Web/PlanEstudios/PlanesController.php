@@ -162,7 +162,6 @@ class PlanesController extends Controller
         $plan = PlanEstudio::findOrFail($plan);
         $this->authorizeForUser(user(), 'show', $plan);
         $datos = DB::connection('sqlsrv')->select('EXEC plan_curricular.kw_plan_estudios_escuela_obtener_estadisticas2 ?', [$plan->id]);
-       dd($datos);
         $datos = $this->convierteConsultaAObjeto($datos)->first();
         $escuelas = Escuela::where('activo', true)->get();
         /*
@@ -182,7 +181,7 @@ class PlanesController extends Controller
         $escuelas = $escuelas->sortByDesc('porcentaje');
 
         if(user()->administrador()){
-            dd(compact('plan', 'datos', 'escuelas'));
+          //  dd(compact('plan', 'datos', 'escuelas'));
         }
         return view('plan_estudios.planes.edit2', compact('plan', 'datos', 'escuelas'));
     }
