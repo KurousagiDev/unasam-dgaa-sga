@@ -23,6 +23,25 @@
                     <ui-textbox floating-label label="Lineamientos metodológicos" multi-line rows="8" required
                                 v-model="plan.lineamientos_metodologicos"></ui-textbox>
                 </div>
+                <div class="anchor" id="vinculacion"></div>
+                <div class="panel-heading">
+                    <h3 class="panel-title">
+                        10.2 Vinculación entre la formación profesional, investigación formativa y responsabilidad social
+                    </h3>
+                </div>
+                <div class="panel-body">
+                    <table class="table table-small table-condensed">
+                        <thead>
+                        <tr>
+                            <th>Programa</th>
+                            <th>Proyecto</th>
+                            <th>Actividades de RSU</th>
+                            <th>Actividades de investigación formativa</th>
+                            <th>Asignaturas integradas</th>
+                        </tr>
+                        </thead>
+                    </table>
+                </div>
 
                 <div class="anchor" id="areas_ocde"></div>
                 <div class="panel-heading">
@@ -149,6 +168,10 @@
             <a href="#lineamientos_metodologicos" class="list-group-item list-item-sm">
                 <span class="badge badge-primary badge-icon badge-fw pull-left"></span>
                 10.1 Lineamientos metodológicos de enseñanza y aprendizaje
+            </a>
+            <a href="#vinculacion" class="list-group-item list-item-sm">
+                <span class="badge badge-primary badge-icon badge-fw pull-left"></span>
+                10.2 Vinculación
             </a>
             <a href="#areas_ocde" class="list-group-item list-item-sm">
                 <span class="badge badge-primary badge-icon badge-fw pull-left"></span>

@@ -1,18 +1,18 @@
 <div class="row">
     <div class="col-md-1 text-center">
-        @include('plan_estudios.planes.edit._numero_modulo', ['numero' => 10, 'porcentaje' => round($datos->dg10*100/4)])
+        @include('plan_estudios.planes.edit._numero_modulo', ['numero' => 10, 'porcentaje' => round($datos->dg10*100/5)])
     </div>
     <div class="col-md-5">
         <div class="row">
             <div class="col-md-12">
                 <h5>Implementación del currículo</h5>
-                @include('plan_estudios.planes.edit._porcentaje_complimiento', ['porcentaje' => round($datos->dg10*100/4)])
+                @include('plan_estudios.planes.edit._porcentaje_complimiento', ['porcentaje' => round($datos->dg10*100/5)])
                 <!--p>Datos y conceptos generales del plan de estudios</p-->
             </div>
         </div>
        <div class="row">
            <div class="col-md-8">
-               <h6 style="margin-bottom: 0">{{$datos->dg10}}/4 item(s) completado(s) </h6>
+               <h6 style="margin-bottom: 0">{{$datos->dg10}}/5 item(s) completado(s) </h6>
            </div>
            <div class="col-md-4">
                <ui-button color="green" v-if="detallado" type="primary" icon="edit" href="{{route('plan_estudios.plan.implementacion_curriculo', [$plan])}}">Modificar</ui-button>
@@ -32,7 +32,11 @@
             </li>
             <li class="list-group-item list-item-sm">
                 10.2 Vinculación entre la formación profesional, investigación formativa y responsabilidad social
-                <div class="badge badge-default">Sí</div>
+                @if(!$datos->dg10_2)
+                    <div class="badge badge-danger"><i class="fa fa-close"></i></div>
+                @else
+                    <div class="badge badge-success"><i class="fa fa-check"></i></div>
+                @endif
             </li>
             <li class="list-group-item list-item-sm">
                 10.3 Líneas de investigación
