@@ -9,6 +9,7 @@ use App\Models\Sga\PlanEstudio;
 use App\Traits\AsignaVariables;
 use Illuminate\Http\Request;
 use DB;
+use PDF;
 use App\Http\Controllers\Controller;
 
 class PlanesController extends Controller
@@ -59,7 +60,7 @@ class PlanesController extends Controller
      *
      * @param int $id
      * @return \Illuminate\Http\Response
-     */
+   
     public function show($plan)
     {
         $plan = PlanEstudio::findOrFail($plan);
@@ -71,7 +72,7 @@ class PlanesController extends Controller
            * TODO
            * Preparar para grupos de planes curriculares
            * Corregir el hard code >= 30
-           */
+           
 
         $planes = PlanEstudio::select('id', 'escuela_id', 'porcentaje')->where('id', '>=', 30)->get();
         $escuelas->map(function ($escuela) use ($planes) {
@@ -82,6 +83,16 @@ class PlanesController extends Controller
         });
         $escuelas = $escuelas->sortByDesc('porcentaje');
         return view('plan_estudios.planes.show', compact('plan', 'datos', 'escuelas'));
+    }
+*/
+    
+    public function  show($plan)
+    {
+        $plan = PlanEstudio::findOrFail($plan);
+        $this->authorizeForUser(user(), 'show', $plan);
+
+        //return view('plan_estudios.planes.show', compact('plan'));
+        return PDF::loadView('plan_estudios.planes.show', compact('plan'))->setPaper('A4')->stream();
     }
     public function observaciones($plan)
     {

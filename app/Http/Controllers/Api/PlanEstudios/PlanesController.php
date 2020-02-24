@@ -789,7 +789,7 @@ class PlanesController extends Controller
         $competencias_genericas = $plan->modelo_educativo->competencias_genericas;
         $areas = $plan->areasdesempenio()->with('competenciasespecificas')->get();
         $competencias_especificas = CompetenciaEspecifica::whereIn('area_desempenio_id', $areas->pluck('id')->toArray())->get();
-        $cursos = $plan->cursos()->select('id','Nombre as nombre_curso', 'Ciclo as ciclo')->get();
+        $cursos = $plan->cursos()->select('id','Nombre as nombre_curso', 'Ciclo as ciclo')->orderBy('Curso')->get();
         $coherencias_genericas = EvaluacionCoherencia::whereIn('curso_id', $cursos->pluck('id')->toArray())
             ->whereIn('competencia_id', $competencias_genericas->pluck('id')->toArray())->where('competencia_type','App\Models\Sga\CompetenciaGenerica')->get();
         $coherencias_especificas = EvaluacionCoherencia::whereIn('curso_id', $cursos->pluck('id')->toArray())
@@ -846,25 +846,41 @@ class PlanesController extends Controller
         $plan = PlanEstudio::with('cursos')->findOrFail($plan);
         $this->authorizeForUser(user(), 'update', $plan);
 
-        $this->guardarDetallesRelacionados($plan, $request->all(), 'personaldirectivo', 'personal_directivo', ['cargo', 'nombre_completo', 'ultimo_grado', 'condicion_cargo', 'fecha_inicio', 'fecha_termino']);
-        $this->guardarDetallesRelacionados($plan, $request->all(), 'docentes', 'nombrados', ['Trabajador', 'titulo', 'especialidad'], true);
-        $this->guardarDetallesRelacionados($plan, $request->all(), 'docentes', 'contratados', ['Trabajador', 'titulo', 'especialidad'], false);
-        $this->guardarDetallesRelacionados($plan, $request->all(), 'recursosdidacticos', 'recursos_didacticos', ['descripcion', 'cantidad']);
+        $coherencias = collect($request->get('coherencias'));
 
+        $coherencias = $coherencias->filter(function($c){
+            return !!$c['calificacion'];
+        });
 
-        $tipos = $request->get('tipos_ambiente');
+        $conteo_coherencias = collect();
+        foreach ($plan->cursos as $curso) {
+            $conteo_coherencias->push([
+                'curso_id' => $curso->id,
+                'curso' => $curso->Nombre,
+                'count' => $coherencias->whereLoose('curso_id', $curso->id)->whereLoose('calificacion', 3)->count()
+            ]);
+        }
+        $conteo_coherencias_malas = $conteo_coherencias->filter(function($conteo){
+            return $conteo['count'] >= 2;
+        });
+        $conteo_coherencias = $conteo_coherencias->filter(function($conteo){
+            return $conteo['count'] < 2;
+        });
 
-        foreach ($tipos as $tipo) {
-            $t = TipoAmbiente::findOrFail($tipo['id']);
-            $t->infraestructura()->delete();
-            foreach ($tipo['infraestructura'] as $infraestructura) {
-                $i = $t->infraestructura()->create([
-                    'cantidad' => $infraestructura['cantidad'],
-                    'capacidad' => $infraestructura['capacidad']
-                ]);
-                $this->guardarDetallesRelacionados($i, $infraestructura, 'equipamiento', 'equipamiento', ['descripcion']);
-                $this->guardarDetallesRelacionados($i, $infraestructura, 'mobiliario', 'mobiliario', ['descripcion']);
+        $coherencias = $coherencias->whereInLoose('curso_id', $conteo_coherencias->pluck('curso_id')->toArray());
+        foreach ($coherencias as $coherencia) {
+            EvaluacionCoherencia::create($coherencia);
+            if($coherencia['calificacion']){
+                if($coherencia['calificacion'] >=0  && $coherencia['calificacion']<=3){
+                    EvaluacionCoherencia::create($coherencia);
+                }
             }
+        }
+
+        if($conteo_coherencias_malas->count() > 0){
+            return response([
+                'mensaje' => 'Solo puede haber una calificación de 3 en cada curso, no se guardaron los siguientes cursos: ' . $conteo_coherencias_malas->pluck('curso')
+            ],200);
         }
     }
 
@@ -1136,3 +1152,4 @@ class PlanesController extends Controller
         }
     }
 }
+

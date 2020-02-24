@@ -22,6 +22,7 @@
                 <div class="panel-body">
                     <div class="row">
                         <div class="col-md-12 table-responsive">
+                            <form id="form_coherencia">
                             <table class="table table-bordered table-small table-condensed">
                                 <thead>
                                 <tr>
@@ -53,14 +54,15 @@
                                     <td class="text-center">@{{ curso.ciclo }}</td>
                                     <td class="">@{{ curso.nombre_curso }}</td>
                                     <td class="text-center pad-no" v-for="(competencia_generica, index) in plan.competencias_genericas">
-                                        <input type="number" class="form-control table-control text-center" v-model.number="plan.coherencias['G-'+curso.id+'-'+competencia_generica.id].calificacion">
+                                        <input min="0" max="3" type="number" class="form-control table-control text-center" v-model.number="plan.coherencias['G-'+curso.id+'-'+competencia_generica.id].calificacion">
                                     </td>
                                     <td class="text-center pad-no" v-for="(competencia_especifica, index) in plan.competencias_especificas">
-                                        <input type="number" class="form-control table-control text-center" v-model.number="plan.coherencias['E-'+curso.id+'-'+competencia_especifica.id].calificacion">
+                                        <input min="0" max="3"  type="number" class="form-control table-control text-center" v-model.number="plan.coherencias['E-'+curso.id+'-'+competencia_especifica.id].calificacion">
                                     </td>
                                 </tr>
                                 </tbody>
                             </table>
+                            </form>
                         </div>
                     </div>
                 </div>
@@ -129,6 +131,10 @@
                     arreglo.splice(index, 1);
                 },
                 guardar: function () {
+                    if (!$('#form_coherencia')[0].checkValidity()) {
+                        $('<input type="submit">').hide().appendTo('#form_coherencia').click().remove();
+                        return;
+                    }
                     this.loading = true;
                     $("#panel").niftyOverlay('show');
                     this.$http.post('/api/plan_estudios/plan/' + '{{$plan->id}}' + '/coherencia', this.plan).then(function (response) {
@@ -136,8 +142,8 @@
                         $("#panel").niftyOverlay('hide');
                         this.obtenerDatos();
                         $.niftyNoty({
-                            type: 'success', container: "floating", title: 'Completado',
-                            message: 'Datos guardados', closeBtn: true, timer: 500
+                            type: response.data.mensaje?'warning':'success', container: "floating", title: 'Completado',
+                            message: response.data.mensaje || 'Datos guardados', closeBtn: true, timer: 5000
                         });
                     }).catch(function (response) {
                         this.loading = false;
