@@ -162,12 +162,7 @@ class PlanesController extends Controller
         $plan = PlanEstudio::findOrFail($plan);
         $this->authorizeForUser(user(), 'show', $plan);
         $datos = DB::connection('sqlsrv')->select('EXEC plan_curricular.kw_plan_estudios_escuela_obtener_estadisticas2 ?', [$plan->id]);
-        if(user()->administrador() && user()->id ==  49){
-            $datos2 = $this->convierteConsultaAObjeto($datos);
-            $datos3 = $this->convierteConsultaAObjeto($datos)->first();
 
-            dd(compact('datos','datos2','datos3'));
-        }
         $datos = $this->convierteConsultaAObjeto($datos)->first();
         $escuelas = Escuela::where('activo', true)->get();
         /*
