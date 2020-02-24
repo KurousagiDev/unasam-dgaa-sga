@@ -867,6 +867,9 @@ class PlanesController extends Controller
             return $conteo['count'] < 2;
         });
 
+
+        EvaluacionCoherencia::whereIn('curso_id', $plan->cursos->pluck('id')->toArray())->delete();
+
         $coherencias = $coherencias->whereInLoose('curso_id', $conteo_coherencias->pluck('curso_id')->toArray());
         foreach ($coherencias as $coherencia) {
             EvaluacionCoherencia::create($coherencia);

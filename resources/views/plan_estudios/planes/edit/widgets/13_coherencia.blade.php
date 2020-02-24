@@ -1,6 +1,6 @@
 <div class="row">
     <div class="col-md-1 text-center">
-        @include('plan_estudios.planes.edit._numero_modulo', ['numero' => 12, 'porcentaje' => round($datos->dg13*100/1)])
+        @include('plan_estudios.planes.edit._numero_modulo', ['numero' => 13, 'porcentaje' => round($datos->dg13*100/1)])
     </div>
     <div class="col-md-5">
         <div class="row">
