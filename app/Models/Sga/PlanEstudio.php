@@ -40,6 +40,11 @@ class PlanEstudio extends Model
         return $this->hasOne(ModeloEducativo::class, 'id', 'modelo_educativo_id');
     }
 
+    public function vinculaciones()
+    {
+        return $this->hasMany(Vinculacion::class, 'plan_estudios_id', 'id');
+    }
+
     public function tipo_ambiente()
     {
         return $this->hasMany(TipoAmbiente::class, 'plan_estudios_id', 'id');

@@ -624,7 +624,8 @@ class PlanesController extends Controller
      */
     public function obtenerImplementacionCurriculo($plan)
     {
-        $plan = PlanEstudio::with('certificacionprogresiva', 'lineasinvestigacion')->findOrFail($plan);
+        $plan = PlanEstudio::with('certificacionprogresiva', 'lineasinvestigacion',
+            'vinculaciones.proyectos.actividades_rsu','vinculaciones.proyectos.actividades_investigacion','vinculaciones.proyectos.asignaturas_integradas')->findOrFail($plan);
 
         $this->authorizeForUser(user(), 'edit', $plan);
 
@@ -633,6 +634,7 @@ class PlanesController extends Controller
             'lineamientos_metodologicos' => $plan->lineamientos_metodologicos,
             'lineas_investigacion' => $this->convierteModelosAObjeto($plan->lineasinvestigacion),
             'certificaciones' => $this->convierteModelosAObjeto($plan->certificacionprogresiva),
+            'vinculaciones' => $this->convierteModelosAObjeto($plan->vinculaciones)
         ];
 
         return compact('plan');
@@ -654,6 +656,23 @@ class PlanesController extends Controller
         $this->guardarDetallesRelacionados($plan, $request->all(), 'lineasinvestigacion', 'lineas_investigacion', ['linea', 'definicion', 'objetivos']);
         $this->guardarDetallesRelacionados($plan, $request->all(), 'certificacionprogresiva', 'certificaciones', ['requisitos', 'denominacioncertificado', 'periodoevaluacion', 'unidadresponsable']);
 
+        $plan->vinculaciones()->delete();
+
+        foreach($request->get('vinculaciones') as $vinculacion){
+            $v = $plan->vinculaciones()->create($vinculacion);
+            foreach($vinculacion['proyectos'] as $proyecto){
+                $p = $v->proyectos()->create($proyecto);
+                foreach($proyecto['actividades_rsu'] as $rsu){
+                    $p->actividades_rsu()->create($rsu);
+                }
+                foreach($proyecto['actividades_investigacion'] as $investigacion){
+                    $p->actividades_investigacion()->create($investigacion);
+                }
+                foreach($proyecto['asignaturas_integradas'] as $asignatura){
+                    $p->asignaturas_integradas()->create($asignatura);
+                }
+            }
+        }
     }
 
     /**
