@@ -24,23 +24,43 @@
         <ul class="list-group">
             <li class="list-group-item list-item-sm">
                 2.1 Estudio de la demanda ocupacional
-                <div class="badge badge-danger">No</div>
+                @if($datos->dg2_1)
+                    <span class="badge badge-success"><i class="fa fa-check"></i></span>
+                @else
+                    <span class="badge badge-danger"><i class="fa fa-close"></i></span>
+                @endif
             </li>
             <li class="list-group-item list-item-sm">
                 2.2 Estudio de la oferta formativa
-                <div class="badge badge-danger">No</div>
+                @if($datos->dg2_2)
+                    <span class="badge badge-success"><i class="fa fa-check"></i></span>
+                @else
+                    <span class="badge badge-danger"><i class="fa fa-close"></i></span>
+                @endif
             </li>
             <li class="list-group-item list-item-sm">
                 2.3 Balances oferta y demanda
-                <div class="badge badge-danger">No</div>
+                @if($datos->dg2_3)
+                    <span class="badge badge-success"><i class="fa fa-check"></i></span>
+                @else
+                    <span class="badge badge-danger"><i class="fa fa-close"></i></span>
+                @endif
             </li>
             <li class="list-group-item list-item-sm">
                 2.4 Demanda social
-                <div class="badge badge-danger">No</div>
+                @if($datos->dg2_4)
+                    <span class="badge badge-success"><i class="fa fa-check"></i></span>
+                @else
+                    <span class="badge badge-danger"><i class="fa fa-close"></i></span>
+                @endif
             </li>
             <li class="list-group-item list-item-sm">
                 2.5 Evaluación de los obj. educa.
-                <div class="badge badge-danger">No</div>
+                @if($datos->dg2_5)
+                    <span class="badge badge-success"><i class="fa fa-check"></i></span>
+                @else
+                    <span class="badge badge-danger"><i class="fa fa-close"></i></span>
+                @endif
             </li>
         </ul>
     </div>

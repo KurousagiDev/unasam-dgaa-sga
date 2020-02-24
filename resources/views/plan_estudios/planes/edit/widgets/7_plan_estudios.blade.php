@@ -1,12 +1,12 @@
 <div class="row">
     <div class="col-md-1 text-center">
-        @include('plan_estudios.planes.edit._numero_modulo', ['numero' => 7, 'porcentaje' => round($datos->dg7*100/4)])
+        @include('plan_estudios.planes.edit._numero_modulo', ['numero' => 7, 'porcentaje' => round($datos->dg7*100/1)])
     </div>
     <div class="col-md-5">
         <div class="row">
             <div class="col-md-12">
                 <h5>Plan de estudios</h5>
-                @include('plan_estudios.planes.edit._porcentaje_complimiento', ['porcentaje' => round($datos->dg7*100/4)])
+                @include('plan_estudios.planes.edit._porcentaje_complimiento', ['porcentaje' => round($datos->dg7*100/1)])
                 <!--p>Datos y conceptos generales del plan de estudios</p-->
             </div>
         </div>
@@ -24,7 +24,11 @@
         <ul class="list-group">
             <li class="list-group-item list-item-sm">
                 Distribución de asignaturas según áreas formativas
-                <div class="badge badge-default">Sí</div>
+                @if($datos->dg7)
+                    <span class="badge badge-success"><i class="fa fa-check"></i></span>
+                @else
+                    <span class="badge badge-danger"><i class="fa fa-close"></i></span>
+                @endif
             </li>
         </ul>
     </div>

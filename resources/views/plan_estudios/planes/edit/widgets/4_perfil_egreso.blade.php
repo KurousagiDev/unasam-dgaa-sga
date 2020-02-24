@@ -1,18 +1,18 @@
 <div class="row">
     <div class="col-md-1 text-center">
-        @include('plan_estudios.planes.edit._numero_modulo', ['numero' => 4, 'porcentaje' => round($datos->dg4*100/4)])
+        @include('plan_estudios.planes.edit._numero_modulo', ['numero' => 4, 'porcentaje' => round($datos->dg4*100/1)])
     </div>
     <div class="col-md-5">
         <div class="row">
             <div class="col-md-12">
                 <h5>Perfil de egreso</h5>
-                @include('plan_estudios.planes.edit._porcentaje_complimiento', ['porcentaje' => round($datos->dg4*100/4)])
+                @include('plan_estudios.planes.edit._porcentaje_complimiento', ['porcentaje' => round($datos->dg4*100/1)])
                 <!--p>Datos y conceptos generales del plan de estudios</p-->
             </div>
         </div>
        <div class="row">
            <div class="col-md-8">
-               <h6 style="margin-bottom: 0">{{$datos->dg4}}/2 item(s) completado(s) </h6>
+               <h6 style="margin-bottom: 0">{{$datos->dg4}}/1 item(s) completado(s) </h6>
            </div>
            <div class="col-md-4">
                <ui-button color="green" v-if="detallado" type="primary" icon="edit" href="{{route('plan_estudios.plan.perfil_egreso', [$plan])}}">Modificar</ui-button>
