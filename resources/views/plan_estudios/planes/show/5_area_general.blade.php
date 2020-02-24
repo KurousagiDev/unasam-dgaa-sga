@@ -28,12 +28,12 @@
                                 @if($plan->escuela_id==(int)($unigenerica->escuela_id))
                                     <td><b>{{$unigenerica->codigo}}
                                             .</b> {{utf8_encode($unigenerica->descripcion)}}</td>
-                                    <td>@foreach($unigenerica->curso->whereLoose('Escuela',$plan->escuela->escuela_id)->whereLoose('Curricula',$curricula->Curricula) as $numc=>$curso)
+                                    <td>@foreach($unigenerica->curso->whereLoose('Escuela',$plan->escuela->escuela_id)->whereLoose('Curricula',$plan->curricula) as $numc=>$curso)
                                             {{$curso->Nombre}}
                                         @endforeach
                                     </td>
                                     <td>
-                                        @foreach($unigenerica->curso->whereLoose('Escuela',$plan->escuela->escuela_id)->whereLoose('Curricula',$curricula->Curricula) as $curso)
+                                        @foreach($unigenerica->curso->whereLoose('Escuela',$plan->escuela->escuela_id)->whereLoose('Curricula',$plan->curricula) as $curso)
                                             @foreach($curso->capacidades as $cap=>$capacidad)
                                                 <p><b>{{$cap+1}}. </b>{{utf8_encode($capacidad->nombre)}}</p>
                                                 <br>
@@ -47,11 +47,11 @@
                                 @if($plan->escuela_id==(int)($unigenerica->escuela_id))
                                     <td><b>{{$unigenerica->codigo}}
                                             .</b> {{utf8_encode($unigenerica->descripcion)}}</td>
-                                    <td>@foreach($unigenerica->curso->whereLoose('Escuela',$plan->escuela->escuela_id)->whereLoose('Curricula',$curricula->Curricula) as $numc=>$curso)
+                                    <td>@foreach($unigenerica->curso->whereLoose('Escuela',$plan->escuela->escuela_id)->whereLoose('Curricula',$plan->curricula) as $numc=>$curso)
                                             {{$curso->Nombre}}
                                         @endforeach</td>
                                     <td>
-                                        @foreach($unigenerica->curso->whereLoose('Escuela',$plan->escuela->escuela_id)->whereLoose('Curricula',$curricula->Curricula) as $curso)
+                                        @foreach($unigenerica->curso->whereLoose('Escuela',$plan->escuela->escuela_id)->whereLoose('Curricula',$plan->curricula) as $curso)
                                             @foreach($curso->capacidades as $cap=>$capacidad)
                                                 <p><b>{{$cap+1}}. </b>{{utf8_encode($capacidad->nombre)}} <br>
                                                 </p>
