@@ -9,7 +9,6 @@
 @foreach($plan->modelo_educativo->competenciasgenericas as $num=>$generica)
     <div class="row mar-top pad-lft break-after">
         <div class="col-xs-12">
-            {{$generica}}
             <table class="table table-bordered table-condensed">
                 <thead>
                 <tr>
