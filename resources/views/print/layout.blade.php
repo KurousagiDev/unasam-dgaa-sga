@@ -23,13 +23,22 @@
         }
 
         .mar-lft {
-            margin-left: 10px;
+            padding-left: 10px;
         }
         .mar-2-lft {
-            margin-left: 20px;
+            padding-left: 20px;
         }
         .mar-3-lft {
-            margin-left: 30px;
+            padding-left: 30px;
+        }
+        .pad-lft {
+            padding-left: 10px;
+        }
+        .pad-lft-2 {
+            padding-left: 20px;
+        }
+        .pad-lft-3 {
+            padding-left: 30px;
         }
     </style>
     @yield('css')

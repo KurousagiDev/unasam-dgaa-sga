@@ -1,8 +1,8 @@
-<div class="row mar-lft">
+<div class="row pad-lft">
     <div class="col-xs-12">
         <p><b>3.1. Exposición del modelo educativo para la UNASAM</b></p>
         <br>
-        <div class="row mar-lft">
+        <div class="row pad-lft">
             <p>Un modelo educativo es una representación de un sistema, sus características y funciones
                 como institución académica, donde intervienen los estudiantes, profesores, directivos y
                 trabajadores que interactúan en el proceso de formación profesional. Todo ello refleja
@@ -56,7 +56,7 @@
             </p>
         </div>
         <br>
-        <div class="row mar-lft">
+        <div class="row pad-lft">
             <div class="col-xs-12 text-center" style="padding-top-top: 10px">
                 <img src="{{ public_path() .'/images/ModeloEducativo.png'}}"
                      width="980px" height="735px" alt="Unasam">
@@ -64,11 +64,11 @@
         </div>
     </div>
 </div>
-<div class="row mar-lft">
+<div class="row pad-lft">
     <div class="col-xs-12">
         <p><b>3.2. Fundamentación del modelo educativo</b></p>
         <br>
-        <div class="row mar-lft">
+        <div class="row pad-lft">
             <div class="col-xs-12">
                 <p><b>El modelo educativo UNASAM se fundamenta en:</b></p>
                 <p><b>1. Nuestra visión: </b>En el 2020 seremos una universidad de calidad, acreditada e
@@ -77,7 +77,7 @@
                     condiciones académicas, institucionales y sociales necesarias para el desarrollo.
                 </p>
                 <p><b>3. Son principios de la Universidad </b>(Art. 6 Estatuto UNASAM, 2015):</p>
-                <div class="row mar-lft">
+                <div class="row pad-lft">
                     <p> a. Afirmación de la vida y dignidad humana. <br>
                         b. Autonomía. <br>
                         c. Búsqueda y difusión de la verdad. <br>
@@ -98,7 +98,7 @@
                     </p>
                 </div>
                 <p><b>4. Son fines de la Universidad</b> (Art. 7 Estatuto UNASAM, 2015):</p>
-                <div class="row mar-lft">
+                <div class="row pad-lft">
                     <p>
                         a. Afirmar y transmitir la diversidad de identidades culturales del país. <br>
                         b. Colaborar de modo eficaz en la afirmación de la democracia, el estado de
@@ -120,7 +120,7 @@
                     </p>
                 </div>
                 <p><b>5. Son valores de la Universidad </b> (Art. 8 Estatuto UNASAM, 2015):</p>
-                <div class="row mar-lft">
+                <div class="row pad-lft">
                     <p>
                         a. Equidad. <br>
                         b. Ética. <br>
@@ -138,7 +138,7 @@
                 </div>
                 <p><b>6. Principios filosóficos, epistemológicos y psicopedagógicos. </b> Los pilares
                     que sustentan el modelo educativo UNASAM son:</p>
-                <div class="row mar-lft">
+                <div class="row pad-lft">
                     <p><b>a. Los principios filosóficos</b> se sustentan en una formación humanística,
                         ética, la práctica de valores democráticos, interculturales y el compromiso con
                         su entorno social y cultural.<br></p>
@@ -232,7 +232,7 @@
                     la universidad. Orientan la construcción de las unidades de competencia y los
                     módulos o asignaturas de estudios general del pregrado.</p>
                 <p>Las competencias genéricas se dividen en:</p>
-                <div class="row mar-lft">
+                <div class="row pad-lft">
                     <p><b>• Competencias instrumentales,</b> de orden metodológico o de procedimiento,
                         tales
                         como
@@ -418,7 +418,7 @@
                     de realimentación; con los cuales se asume que la formación profesional debe ser
                     evaluada permanentemente para mejorar la calidad del servicio educativo. </p>
                 <p><b>27. Gestión y recursos. </b></p>
-                <div class="row mar-lft">
+                <div class="row pad-lft">
                     <p>Constituyen dos componentes distintos y a la vez complementarios.</p>
                     <p><b>a. La gestión</b> universitaria garantiza una adecuada previsión,
                         implementación y

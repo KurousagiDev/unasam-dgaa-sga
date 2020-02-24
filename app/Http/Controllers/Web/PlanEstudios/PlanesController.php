@@ -60,40 +60,49 @@ class PlanesController extends Controller
      *
      * @param int $id
      * @return \Illuminate\Http\Response
-   
+     *
+     * public function show($plan)
+     * {
+     * $plan = PlanEstudio::findOrFail($plan);
+     * $this->authorizeForUser(user(), 'show', $plan);
+     * $datos = DB::connection('sqlsrv')->select('EXEC plan_curricular.kw_plan_estudios_escuela_obtener_estadisticas ?', [$plan->id]);
+     * $datos = $this->convierteConsultaAObjeto($datos)->first();
+     * $escuelas = Escuela::where('activo', true)->get();
+     * /*
+     * TODO
+     * Preparar para grupos de planes curriculares
+     * Corregir el hard code >= 30
+     *
+     *
+     * $planes = PlanEstudio::select('id', 'escuela_id', 'porcentaje')->where('id', '>=', 30)->get();
+     * $escuelas->map(function ($escuela) use ($planes) {
+     * $p = $planes->whereLoose('escuela_id', $escuela->id)->first();
+     * $escuela->porcentaje = $p?$p->porcentaje:0;
+     * $escuela->plan_id = $p?$p->id:0;
+     * return $escuela;
+     * });
+     * $escuelas = $escuelas->sortByDesc('porcentaje');
+     * return view('plan_estudios.planes.show', compact('plan', 'datos', 'escuelas'));
+     * }
+     */
+
     public function show($plan)
     {
         $plan = PlanEstudio::findOrFail($plan);
         $this->authorizeForUser(user(), 'show', $plan);
-        $datos = DB::connection('sqlsrv')->select('EXEC plan_curricular.kw_plan_estudios_escuela_obtener_estadisticas ?', [$plan->id]);
-        $datos = $this->convierteConsultaAObjeto($datos)->first();
-        $escuelas = Escuela::where('activo', true)->get();
-        /*
-           * TODO
-           * Preparar para grupos de planes curriculares
-           * Corregir el hard code >= 30
-           
+        $plan->cursos = $plan->cursos()->orderBy('Curso')->get();
+        $ciclos = Ciclo::OrderBy('Numero', 'ASC')->get();
+        $docentes_en_plan = DB::connection('sqlsrv')->select('EXEC plan_curricular.kw_plan_estudios_listar_docentes ?', [$plan->id]);
+        $docentes_en_plan = $this->convierteConsultaAObjeto($docentes_en_plan);
 
-        $planes = PlanEstudio::select('id', 'escuela_id', 'porcentaje')->where('id', '>=', 30)->get();
-        $escuelas->map(function ($escuela) use ($planes) {
-            $p = $planes->whereLoose('escuela_id', $escuela->id)->first();
-            $escuela->porcentaje = $p?$p->porcentaje:0;
-            $escuela->plan_id = $p?$p->id:0;
-            return $escuela;
-        });
-        $escuelas = $escuelas->sortByDesc('porcentaje');
-        return view('plan_estudios.planes.show', compact('plan', 'datos', 'escuelas'));
-    }
-*/
-    
-    public function  show($plan)
-    {
-        $plan = PlanEstudio::findOrFail($plan);
-        $this->authorizeForUser(user(), 'show', $plan);
+        $plan->nombrados = $docentes_en_plan->whereLoose('condicion', '01')->values();
+        $plan->contratados = $docentes_en_plan->whereLoose('condicion', '02')->values();
 
         //return view('plan_estudios.planes.show', compact('plan'));
-        return PDF::loadView('plan_estudios.planes.show', compact('plan'))->setPaper('A4')->stream();
+        return PDF::loadView('plan_estudios.planes.show', compact('plan', 'ciclos'))
+            ->setPaper('A4')->stream();
     }
+
     public function observaciones($plan)
     {
         $plan = PlanEstudio::findOrFail($plan);
@@ -110,8 +119,8 @@ class PlanesController extends Controller
         $planes = PlanEstudio::select('id', 'escuela_id', 'porcentaje')->where('id', '>=', 30)->get();
         $escuelas->map(function ($escuela) use ($planes) {
             $p = $planes->whereLoose('escuela_id', $escuela->id)->first();
-            $escuela->porcentaje = $p?$p->porcentaje:0;
-            $escuela->plan_id = $p?$p->id:0;
+            $escuela->porcentaje = $p ? $p->porcentaje : 0;
+            $escuela->plan_id = $p ? $p->id : 0;
             return $escuela;
         });
         $escuelas = $escuelas->sortByDesc('porcentaje');
@@ -140,8 +149,8 @@ class PlanesController extends Controller
         $planes = PlanEstudio::select('id', 'escuela_id', 'porcentaje')->where('id', '>=', 30)->get();
         $escuelas->map(function ($escuela) use ($planes) {
             $p = $planes->whereLoose('escuela_id', $escuela->id)->first();
-            $escuela->porcentaje = $p?$p->porcentaje:0;
-            $escuela->plan_id = $p?$p->id:0;
+            $escuela->porcentaje = $p ? $p->porcentaje : 0;
+            $escuela->plan_id = $p ? $p->id : 0;
             return $escuela;
         });
         $escuelas = $escuelas->sortByDesc('porcentaje');
@@ -164,8 +173,8 @@ class PlanesController extends Controller
         $planes = PlanEstudio::select('id', 'escuela_id', 'porcentaje')->where('id', '>=', 30)->get();
         $escuelas->map(function ($escuela) use ($planes) {
             $p = $planes->whereLoose('escuela_id', $escuela->id)->first();
-            $escuela->porcentaje = $p?$p->porcentaje:0;
-            $escuela->plan_id = $p?$p->id:0;
+            $escuela->porcentaje = $p ? $p->porcentaje : 0;
+            $escuela->plan_id = $p ? $p->id : 0;
             return $escuela;
         });
 
@@ -300,6 +309,7 @@ class PlanesController extends Controller
 
         return view('plan_estudios.planes.edit.12_recursos', compact('plan'));
     }
+
     public function coherencia($plan)
     {
         $plan = PlanEstudio::findOrFail($plan);

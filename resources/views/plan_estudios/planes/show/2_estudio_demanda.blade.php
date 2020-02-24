@@ -5,7 +5,7 @@
     </div>
 </div>
 <div class="row mar-top">
-    <div class="col-xs-12 mar-lft">
+    <div class="col-xs-12 pad-lft">
         <b>2.1. Estudio de la demanda ocupacional </b><br>
     </div>
 </div>
@@ -16,7 +16,7 @@
 </div>
 
 <div class="row mar-top">
-    <div class="col-xs-12 mar-lft">
+    <div class="col-xs-12 pad-lft">
         <b>2.2. Estudio de la oferta formativa</b><br>
     </div>
 </div>
@@ -27,7 +27,7 @@
 </div>
 
 <div class="row mar-top">
-    <div class="col-xs-12 mar-lft">
+    <div class="col-xs-12 pad-lft">
         <b>2.3. Balance oferta y demanda </b><br>
     </div>
 </div>
@@ -38,7 +38,7 @@
 </div>
 
 <div class="row mar-top">
-    <div class="col-xs-12 mar-lft">
+    <div class="col-xs-12 pad-lft">
         <b>2.4. Demanda social de la carrera en la UNASAM </b><br>
     </div>
 </div>
@@ -49,7 +49,7 @@
 </div>
 
 <div class="row mar-top">
-    <div class="col-xs-12 mar-lft">
+    <div class="col-xs-12 pad-lft">
         <b>2.5. Evaluación de los objetivos educacionales </b><br>
     </div>
 </div>
