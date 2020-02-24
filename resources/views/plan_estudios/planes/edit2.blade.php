@@ -19,6 +19,12 @@
 
 @section('containerclass','aside-in aside-bright')
 @section('aside')
+    <div class="pad-all text-center">
+        <ui-button style="width: 100%; height: 4rem; font-size: 1.2rem; color: white" size="large" color="primary" type="primary"
+                   href="/plan_estudios/plan/{{$plan->id}}" target="_blank">Ver plan
+        </ui-button>
+    </div>
+    <hr>
     <p class="pad-hor mar-top text-semibold text-main">
         <span class="pull-right badge badge-warning">{{$escuelas->count()}}</span>Escuelas
     </p>
