@@ -892,10 +892,8 @@ class PlanesController extends Controller
         $coherencias = $coherencias->whereInLoose('curso_id', $conteo_coherencias->pluck('curso_id')->toArray());
         foreach ($coherencias as $coherencia) {
             EvaluacionCoherencia::create($coherencia);
-            if($coherencia['calificacion']){
-                if($coherencia['calificacion'] >=0  && $coherencia['calificacion']<=3){
-                    EvaluacionCoherencia::create($coherencia);
-                }
+            if($coherencia['calificacion'] >=0  && $coherencia['calificacion']<=3){
+                EvaluacionCoherencia::create($coherencia);
             }
         }
 
