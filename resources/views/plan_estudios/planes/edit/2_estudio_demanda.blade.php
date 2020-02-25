@@ -123,6 +123,8 @@
     </div>
 @endsection
 @section('js')
+    <script src="/js/ckeditor5/build/ckeditor.js"></script>
+    <script src="/js/ckeditor5/build/ckeditor5-vue.js"></script>
     <script>
         new Vue({
             el: "#main_app",
