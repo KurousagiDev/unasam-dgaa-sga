@@ -868,7 +868,7 @@ class PlanesController extends Controller
         $coherencias = collect($request->get('coherencias'));
 
         $coherencias = $coherencias->filter(function($c){
-            return $c['calificacion'] != '';
+            return in_array($c['calificacion'], [0,1,2,3]);
         });
 
         $conteo_coherencias = collect();
@@ -891,7 +891,7 @@ class PlanesController extends Controller
 
         $coherencias = $coherencias->whereInLoose('curso_id', $conteo_coherencias->pluck('curso_id')->toArray());
         foreach ($coherencias as $coherencia) {
-            EvaluacionCoherencia::create($coherencia);
+         //   EvaluacionCoherencia::create($coherencia);
             if($coherencia['calificacion'] >=0  && $coherencia['calificacion']<=3){
                 EvaluacionCoherencia::create($coherencia);
             }
