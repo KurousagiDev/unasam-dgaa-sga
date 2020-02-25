@@ -868,7 +868,7 @@ class PlanesController extends Controller
         $coherencias = collect($request->get('coherencias'));
 
         $coherencias = $coherencias->filter(function($c){
-            return !!$c['calificacion'];
+            return $c['calificacion'] != '';
         });
 
         $conteo_coherencias = collect();
