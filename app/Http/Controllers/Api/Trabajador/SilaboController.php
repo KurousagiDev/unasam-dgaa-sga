@@ -41,7 +41,7 @@ class SilaboController extends Controller
             ])->select('slug', 'id')->first();
             $carga->tiene_silabo = !!$carga->silabo;
             $carga->notificaciones = NotificacionIncumplimiento::select('id', 'mensaje')->where('trabajador_id', $trabajador->Trabajador)
-                ->where('semestre', $semestre)->where('motivo_notificacion', 'silabo_competencias')->get();
+                ->where('semestre', $semestre)->where('motivo_notificacion', 'silabo_competencias')->where('curso_programado_id', $carga->curso_programado_id)->get();
             $carga->notificaciones->map(function ($notificacion) {
                 $notificacion->mensaje = utf8_encode($notificacion->mensaje);
                 return $notificacion;

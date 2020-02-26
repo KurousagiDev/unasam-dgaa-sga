@@ -169,7 +169,7 @@
                                 </div>
                             </div>
                             <hr>
-                            <div class="row" v-if="!carga.competencias.valido && carga.competencias.revisado">
+                            <div class="row" v-if="!carga.competencias.valido">
                                 <div class="col-md-12">
                                     <h3 class="text-danger"><i class="fa fa-warning"></i> Observaciones</h3>
                                 </div>
