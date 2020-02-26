@@ -2,10 +2,7 @@
 @section('content')
     <div class="container">
         {{--
-
-
-        --}}
-        @include('plan_estudios.planes.show.caratula')
+  @include('plan_estudios.planes.show.caratula')
         @include('plan_estudios.planes.show.1_descripcion')
         @include('plan_estudios.planes.show.2_estudio_demanda')
         @include('plan_estudios.planes.show.3_modelo')
@@ -18,6 +15,10 @@
         @include('plan_estudios.planes.show.10_curriculo')
         @include('plan_estudios.planes.show.11_graduacion')
         @include('plan_estudios.planes.show.12_recursos')
+
+        --}}
+        @include('plan_estudios.planes.show.2_estudio_demanda')
+
     </div>
 
 @endsection
@@ -88,6 +89,19 @@
         th.rotate > div > span {
             /* border-bottom: 1px solid #ccc;*/
             /*padding: 5px 10px;*/
+        }
+
+        /**
+        TABLES
+         */
+
+        table {
+            border-spacing: 0;
+            border-collapse: collapse;
+            border: 1px solid #222 !important;
+        }
+        td, th {
+            border: 1px solid #222 !important;
         }
     </style>
 @endsection

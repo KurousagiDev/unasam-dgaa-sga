@@ -85,6 +85,8 @@
 <!--script src="{{asset('js/plan_estudios/quasar-es.js')}}"></script-->
 <script src="https://unpkg.com/vue-select@3.0.0"></script>
 
+<!--script src="https://cdn.jsdelivr.net/npm/quasar@^1.0.0-beta.0/dist/quasar.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/quasar@^1.0.0-beta.0/dist/lang/es.umd.min.js"></script-->
 <script>
     (function (i, s, o, g, r, a, m) {
         i['GoogleAnalyticsObject'] = r;

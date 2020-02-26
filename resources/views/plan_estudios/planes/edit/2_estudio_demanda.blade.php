@@ -21,8 +21,7 @@
                 <div class="panel-body">
                     <div class="row">
                         <div class="col-md-12">
-                            <ui-textbox floating-label label="Demanda ocupacional" multi-line :rows="5" required
-                                        v-model="plan.estudio_demanda.demanda_ocupacional"></ui-textbox>
+                            <ckeditor style="max-height: 200px" :editor="editor" v-model="plan.estudio_demanda.demanda_ocupacional" :config="editorConfig"></ckeditor>
                         </div>
                     </div>
                 </div>
@@ -34,8 +33,7 @@
                 <div class="panel-body">
                     <div class="row">
                         <div class="col-md-12">
-                            <ui-textbox floating-label label="Oferta formativa" multi-line :rows="5" required
-                                        v-model="plan.estudio_demanda.oferta_formativa"></ui-textbox>
+                            <ckeditor style="max-height: 200px" :editor="editor" v-model="plan.estudio_demanda.oferta_formativa" :config="editorConfig"></ckeditor>
                         </div>
                     </div>
                 </div>
@@ -47,8 +45,7 @@
                 <div class="panel-body">
                     <div class="row">
                         <div class="col-md-12">
-                            <ui-textbox floating-label label="Balance" multi-line :rows="5" required
-                                        v-model="plan.estudio_demanda.balance"></ui-textbox>
+                            <ckeditor style="max-height: 200px" :editor="editor" v-model="plan.estudio_demanda.balance" :config="editorConfig"></ckeditor>
                         </div>
                     </div>
                 </div>
@@ -60,8 +57,7 @@
                 <div class="panel-body">
                     <div class="row">
                         <div class="col-md-12">
-                            <ui-textbox floating-label label="Demanda social" multi-line :rows="5" required
-                                        v-model="plan.estudio_demanda.demanda_social"></ui-textbox>
+                            <ckeditor style="max-height: 200px" :editor="editor" v-model="plan.estudio_demanda.demanda_social" :config="editorConfig"></ckeditor>
                         </div>
                     </div>
                 </div>
@@ -73,8 +69,7 @@
                 <div class="panel-body">
                     <div class="row">
                         <div class="col-md-12">
-                            <ui-textbox floating-label label="Evaluación de los objetivos" multi-line :rows="5" required
-                                        v-model="plan.estudio_demanda.evaluacion_objetivos"></ui-textbox>
+                            <ckeditor style="max-height: 200px" :editor="editor" v-model="plan.estudio_demanda.evaluacion_objetivos" :config="editorConfig"></ckeditor>
                         </div>
                     </div>
                 </div>
@@ -126,9 +121,64 @@
     <script src="/js/ckeditor5/build/ckeditor.js"></script>
     <script src="/js/ckeditor5/build/ckeditor5-vue.js"></script>
     <script>
+        Vue.use( CKEditor );
         new Vue({
             el: "#main_app",
             data: {
+                editor: ClassicEditor,
+                editorData: '<p>Content of the editor.</p>',
+                editorConfig: {
+                    toolbar: {
+                        items: [
+                            'heading',
+                            '|',
+                            'alignment',
+                            'fontSize',
+                            'fontFamily',
+                            'fontColor',
+                            'bold',
+                            'italic',
+                            'underline',
+                            '|',
+                            'superscript',
+                            'subscript',
+                            'bulletedList',
+                            'numberedList',
+                            'removeFormat',
+                            'link',
+                            'highlight',
+                            '|',
+                            'indent',
+                            'outdent',
+                            'pageBreak',
+                            '|',
+                            'imageUpload',
+                            'blockQuote',
+                            'insertTable',
+                            'mediaEmbed',
+                            'undo',
+                            'redo',
+                            'CKFinder',
+                            'horizontalLine',
+                            'code'
+                        ]
+                    },
+                    language: 'es',
+                    image: {
+                        toolbar: [
+                            'imageTextAlternative',
+                            'imageStyle:full',
+                            'imageStyle:side'
+                        ]
+                    },
+                    table: {
+                        contentToolbar: [
+                            'tableColumn',
+                            'tableRow',
+                            'mergeTableCells'
+                        ]
+                    },
+                },
                 plan: {
                     estudio_demanda: {
                         demanda_ocupacional: '',
@@ -219,6 +269,10 @@
 
         textarea {
             overflow: auto !important;
+        }
+
+        .ck-editor__editable_inline {
+            height: 400px;
         }
     </style>
 @endsection

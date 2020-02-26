@@ -206,6 +206,7 @@ class PlanesController extends Controller
         $data = $request->get('estudio_demanda');
         foreach ($data as $key => $columna) {
             $data[$key] = utf8_decode($columna);
+          //  $data[$key] = ($columna);
         }
         $plan->estudio_demanda()->create($data);
     }
