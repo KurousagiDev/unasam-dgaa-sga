@@ -165,7 +165,7 @@
         $.niftyNoty({
         type: 'warning',
         container: "page",
-        html: '<h4 class="alert-title">Notificaciones pendientes</h4><p class="alert-message">Tiene {{user()->notificaciones_incumplimiento()->pendientes()->recientes()->count()}} {{user()->notificaciones_incumplimiento()->pendientes()->recientes()->count()===1?' notificación pendiente.':'notificaciones pendientes.'}} <br><a href="/trabajador/{{}}/notificaciones" class="alert-link text-bold">Ver notificaciones</a></p>',
+        html: '<h4 class="alert-title">Notificaciones pendientes</h4><p class="alert-message">Tiene {{user()->notificaciones_incumplimiento()->pendientes()->recientes()->count()}} {{user()->notificaciones_incumplimiento()->pendientes()->recientes()->count()===1?' notificación pendiente.':'notificaciones pendientes.'}} <br><a href="/trabajador/{{user()->getId()}}/notificaciones" class="alert-link text-bold">Ver notificaciones</a></p>',
         message: '',
         closeBtn: true,
         timer: 30000

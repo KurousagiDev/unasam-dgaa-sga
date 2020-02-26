@@ -339,7 +339,7 @@ class NotaController extends Controller
     public function getNotas($alumnos, $variables, $notas_bd, $curso = '')
     {
         $notas = [];
-
+        $aplazados = Aplazado::where('curso_programado_id', $curso->CursoProgramado)->get();
         foreach ($alumnos as $key => $alumno) {
             $nota = [];
             $nota['alumno'] = $alumno->getId();
@@ -347,7 +347,7 @@ class NotaController extends Controller
             $nota['variables'] = [];
 
             if ($curso) {
-                $aplazado = Aplazado::where('alumno', $alumno->getId())->where('curso_programado_id', $curso->CursoProgramado)->first();
+                $aplazado = $aplazados->whereLoose('alumno', $alumno->getId())->first();
                 $nota['sustitutorio'] = $aplazado ? $aplazado->sustitutorio : '--';
                 $nota['nota_id'] = $aplazado ? $aplazado->nota_id : '0';
                 $nota['variable_sustituida'] = $aplazado ? $aplazado->variable : '--';
