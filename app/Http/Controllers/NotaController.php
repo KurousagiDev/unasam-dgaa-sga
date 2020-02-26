@@ -339,7 +339,9 @@ class NotaController extends Controller
     public function getNotas($alumnos, $variables, $notas_bd, $curso = '')
     {
         $notas = [];
-        $aplazados = Aplazado::where('curso_programado_id', $curso->CursoProgramado)->get();
+        if ($curso) {
+            $aplazados = Aplazado::where('curso_programado_id', $curso->CursoProgramado)->get();
+        }
         foreach ($alumnos as $key => $alumno) {
             $nota = [];
             $nota['alumno'] = $alumno->getId();
