@@ -2,7 +2,11 @@
 @section('content')
     <div class="container">
         {{--
-  @include('plan_estudios.planes.show.caratula')
+
+        @include('plan_estudios.planes.show.2_estudio_demanda')
+
+        --}}
+        @include('plan_estudios.planes.show.caratula')
         @include('plan_estudios.planes.show.1_descripcion')
         @include('plan_estudios.planes.show.2_estudio_demanda')
         @include('plan_estudios.planes.show.3_modelo')
@@ -15,10 +19,6 @@
         @include('plan_estudios.planes.show.10_curriculo')
         @include('plan_estudios.planes.show.11_graduacion')
         @include('plan_estudios.planes.show.12_recursos')
-
-        --}}
-        @include('plan_estudios.planes.show.2_estudio_demanda')
-
     </div>
 
 @endsection
