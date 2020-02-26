@@ -7,7 +7,7 @@
         <b>2.1. Estudio de la demanda ocupacional </b>
     </div>
     <div class="col-xs-12 mar-top pad-lft">
-        {!! $plan->estudio_demanda->demanda_ocupacional !!}
+        {!! utf8_encode($plan->estudio_demanda->demanda_ocupacional) !!}
     </div>
 </div>
 
@@ -16,7 +16,7 @@
         <b>2.2. Estudio de la oferta formativa</b>
     </div>
     <div class="col-xs-12 mar-top pad-lft">
-        {!! $plan->estudio_demanda->oferta_formativa !!}
+        {!!  utf8_encode($plan->estudio_demanda->oferta_formativa) !!}
     </div>
 </div>
 
@@ -25,7 +25,7 @@
         <b>2.3. Balance oferta y demanda </b>
     </div>
     <div class="col-xs-12 mar-top pad-lft">
-        {!! $plan->estudio_demanda->balance !!}
+        {!!  utf8_encode($plan->estudio_demanda->balance) !!}
     </div>
 </div>
 
@@ -34,7 +34,7 @@
         <b>2.4. Demanda social de la carrera en la UNASAM </b>
     </div>
     <div class="col-xs-12 mar-top pad-lft">
-        {!! $plan->estudio_demanda->demanda_social !!}
+        {!!  utf8_encode($plan->estudio_demanda->demanda_social) !!}
     </div>
 </div>
 
@@ -43,6 +43,6 @@
         <b>2.5. Evaluación de los objetivos educacionales </b>
     </div>
     <div class="col-xs-12 mar-top pad-lft">
-        {!! $plan->estudio_demanda->evaluacion_objetivos !!}
+        {!!  utf8_encode($plan->estudio_demanda->evaluacion_objetivos) !!}
     </div>
 </div>
