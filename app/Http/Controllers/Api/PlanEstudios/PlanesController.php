@@ -206,7 +206,7 @@ class PlanesController extends Controller
         $data = $request->get('estudio_demanda');
         foreach ($data as $key => $columna) {
             $data[$key] = utf8_decode($columna);
-          //  $data[$key] = ($columna);
+            //  $data[$key] = ($columna);
         }
         $plan->estudio_demanda()->create($data);
     }
@@ -414,10 +414,10 @@ class PlanesController extends Controller
             $c->update([
                 'Nombre' => utf8_decode($datos['nombre']),
                 'TipoCurso' => $datos['tipo'],
-              //  'Ciclo' => $datos['ciclo'],
-            //    'Curso' => $plan->escuela->escuela_id . $plan->curricula . $ciclo->Numero . $datos['numero'],
-              //  'codigo' => $plan->escuela->escuela_id . $plan->curricula . $ciclo->Numero . $datos['numero'],
-             //   'Mascara' => $datos['numero'],
+                //  'Ciclo' => $datos['ciclo'],
+                //    'Curso' => $plan->escuela->escuela_id . $plan->curricula . $ciclo->Numero . $datos['numero'],
+                //  'codigo' => $plan->escuela->escuela_id . $plan->curricula . $ciclo->Numero . $datos['numero'],
+                //   'Mascara' => $datos['numero'],
                 'DepartamentoAcademico' => $datos['departamento_academico'],
                 'NumeroCreditos' => $datos['horas_teoria'] + round($datos['horas_practica'] / 2),
                 'HorasTeoria' => $datos['horas_teoria'],
@@ -438,17 +438,39 @@ class PlanesController extends Controller
     }
 
 
-
     /*
     EQUIVALENCIAS
     */
 
-    public function obtenerEquivalencias($plan)
+    public function obtenerEquivalencias($plan, Request $request)
     {
         $plan = PlanEstudio::findOrFail($plan);
         $this->authorizeForUser(user(), 'edit', $plan);
+        $curricula_equivalente = $request->get('curricula_equivalente');
 
-        return compact('plan');
+        $cursos = DB::connection('sqlsrv')->select('EXEC plan_curricular.kw_escuela_equivalencias_listar_cursos ?,?', [$plan->escuela_id, $plan->curricula]);
+        $cursos = $this->convierteConsultaAObjeto($cursos);
+
+        $cursos_equivalentes = DB::connection('sqlsrv')->select('EXEC plan_curricular.kw_escuela_equivalencias_listar_cursos ?,?', [$plan->escuela_id, $curricula_equivalente]);
+        $cursos_equivalentes = $this->convierteConsultaAObjeto($cursos_equivalentes);
+
+        $equivalencias = DB::connection('sqlsrv')->select('EXEC plan_curricular.kw_escuela_equivalencias_listar_equivalencias ?,?,?', [$plan->escuela_id, $plan->curricula, $curricula_equivalente]);
+
+        return compact('plan', 'curricula_equivalente','cursos','cursos_equivalentes','equivalencias');
+    }
+
+    public function guardarEquivalencia ($plan, Request $request)
+    {
+        $curso = Curso::whereId($request->get('curso_id'))->firstOrFail();
+        $curso_equivalente = Curso::whereId($request->get('curso_equivalente_id'))->firstOrFail();
+
+        DB::connection('sqlsrv')->table('EquivalenciaSimple')->create([
+            'Escuela' => $curso->Escuela,
+            'Curricula' => $curso->Curricula,
+            'Curso' => $curso->Curso,
+            'CurriculaEquivalente' => $curso_equivalente->Curricula,
+            'CursoEquivalente' => $curso_equivalente->Curso
+        ]);
     }
     /**
      * AREAS DE FORMACION GENERAL
@@ -638,7 +660,7 @@ class PlanesController extends Controller
     public function obtenerImplementacionCurriculo($plan)
     {
         $plan = PlanEstudio::with('certificacionprogresiva', 'lineasinvestigacion',
-            'vinculaciones.proyectos.actividades_rsu','vinculaciones.proyectos.actividades_investigacion','vinculaciones.proyectos.asignaturas_integradas')->findOrFail($plan);
+            'vinculaciones.proyectos.actividades_rsu', 'vinculaciones.proyectos.actividades_investigacion', 'vinculaciones.proyectos.asignaturas_integradas')->findOrFail($plan);
 
         $this->authorizeForUser(user(), 'edit', $plan);
 
@@ -671,17 +693,17 @@ class PlanesController extends Controller
 
         $plan->vinculaciones()->delete();
 
-        foreach($request->get('vinculaciones') as $vinculacion){
+        foreach ($request->get('vinculaciones') as $vinculacion) {
             $v = $plan->vinculaciones()->create(['programa' => utf8_decode($vinculacion['programa'])]);
-            foreach($vinculacion['proyectos'] as $proyecto){
+            foreach ($vinculacion['proyectos'] as $proyecto) {
                 $p = $v->proyectos()->create(['nombre' => utf8_decode($proyecto['nombre'])]);
-                foreach($proyecto['actividades_rsu'] as $rsu){
+                foreach ($proyecto['actividades_rsu'] as $rsu) {
                     $p->actividades_rsu()->create(['descripcion' => utf8_decode($rsu['descripcion'])]);
                 }
-                foreach($proyecto['actividades_investigacion'] as $investigacion){
+                foreach ($proyecto['actividades_investigacion'] as $investigacion) {
                     $p->actividades_investigacion()->create(['descripcion' => utf8_decode($investigacion['descripcion'])]);
                 }
-                foreach($proyecto['asignaturas_integradas'] as $asignatura){
+                foreach ($proyecto['asignaturas_integradas'] as $asignatura) {
                     $p->asignaturas_integradas()->create(['descripcion' => utf8_decode($asignatura['descripcion'])]);
                 }
             }
@@ -821,40 +843,40 @@ class PlanesController extends Controller
         $competencias_genericas = $plan->modelo_educativo->competencias_genericas;
         $areas = $plan->areasdesempenio()->with('competenciasespecificas')->get();
         $competencias_especificas = CompetenciaEspecifica::whereIn('area_desempenio_id', $areas->pluck('id')->toArray())->get();
-        $cursos = $plan->cursos()->select('id','Nombre as nombre_curso', 'Ciclo as ciclo')->orderBy('Curso')->get();
+        $cursos = $plan->cursos()->select('id', 'Nombre as nombre_curso', 'Ciclo as ciclo')->orderBy('Curso')->get();
         $coherencias_genericas = EvaluacionCoherencia::whereIn('curso_id', $cursos->pluck('id')->toArray())
-            ->whereIn('competencia_id', $competencias_genericas->pluck('id')->toArray())->where('competencia_type','App\Models\Sga\CompetenciaGenerica')->get();
+            ->whereIn('competencia_id', $competencias_genericas->pluck('id')->toArray())->where('competencia_type', 'App\Models\Sga\CompetenciaGenerica')->get();
         $coherencias_especificas = EvaluacionCoherencia::whereIn('curso_id', $cursos->pluck('id')->toArray())
-            ->whereIn('competencia_id', $competencias_especificas->pluck('id')->toArray())->where('competencia_type','App\Models\Sga\CompetenciaEspecifica')->get();
+            ->whereIn('competencia_id', $competencias_especificas->pluck('id')->toArray())->where('competencia_type', 'App\Models\Sga\CompetenciaEspecifica')->get();
 
         $coherencias = collect();
-        foreach($cursos as $curso){
+        foreach ($cursos as $curso) {
             $curso->coherencias_especificas = $coherencias_genericas->whereLoose('curso_id', $curso->id);
-            foreach($competencias_genericas as $competencia_generica){
-                $coherencias['G-'.$curso->id.'-'.$competencia_generica->id] = [
+            foreach ($competencias_genericas as $competencia_generica) {
+                $coherencias['G-' . $curso->id . '-' . $competencia_generica->id] = [
                     'curso_id' => $curso->id,
                     'competencia_id' => $competencia_generica->id,
                     'competencia_type' => 'App\Models\Sga\CompetenciaGenerica',
                     'calificacion' => ''
                 ];
                 $dato = $curso->coherencias_especificas->whereLoose('competencia_id', $competencia_generica->id)->first();
-                if($dato){
-                    $coherencias['G-'.$curso->id.'-'.$competencia_generica->id] = $dato;
+                if ($dato) {
+                    $coherencias['G-' . $curso->id . '-' . $competencia_generica->id] = $dato;
                 }
             }
             $curso->coherencias_especificas = $coherencias_especificas->whereLoose('curso_id', $curso->id);
-            foreach ($areas as $area){
+            foreach ($areas as $area) {
                 $coherencias_en_area = $curso->coherencias_especificas->whereInLoose('competencia_id', $area->competenciasespecificas->pluck('id')->toArray());
-                foreach($area->competenciasespecificas as $competencia_especifica){
-                    $coherencias['E-'.$curso->id.'-'.$competencia_especifica->id] = [
+                foreach ($area->competenciasespecificas as $competencia_especifica) {
+                    $coherencias['E-' . $curso->id . '-' . $competencia_especifica->id] = [
                         'curso_id' => $curso->id,
                         'competencia_id' => $competencia_especifica->id,
                         'competencia_type' => 'App\Models\Sga\CompetenciaEspecifica',
                         'calificacion' => ''
                     ];
-                    $dato =  $coherencias_en_area->whereLoose('competencia_id', $competencia_especifica->id)->first();
-                    if($dato){
-                        $coherencias['E-'.$curso->id.'-'.$competencia_especifica->id] = $dato;
+                    $dato = $coherencias_en_area->whereLoose('competencia_id', $competencia_especifica->id)->first();
+                    if ($dato) {
+                        $coherencias['E-' . $curso->id . '-' . $competencia_especifica->id] = $dato;
                     }
                 }
 
@@ -880,7 +902,7 @@ class PlanesController extends Controller
 
         $coherencias = collect($request->get('coherencias'));
 
-        $coherencias = $coherencias->filter(function($c){
+        $coherencias = $coherencias->filter(function ($c) {
             return $c['calificacion'] != '';
         });
 
@@ -892,10 +914,10 @@ class PlanesController extends Controller
                 'count' => $coherencias->whereLoose('curso_id', $curso->id)->whereLoose('calificacion', 3)->count()
             ]);
         }
-        $conteo_coherencias_malas = $conteo_coherencias->filter(function($conteo){
+        $conteo_coherencias_malas = $conteo_coherencias->filter(function ($conteo) {
             return $conteo['count'] >= 2;
         });
-        $conteo_coherencias = $conteo_coherencias->filter(function($conteo){
+        $conteo_coherencias = $conteo_coherencias->filter(function ($conteo) {
             return $conteo['count'] < 2;
         });
 
@@ -904,16 +926,16 @@ class PlanesController extends Controller
 
         $coherencias = $coherencias->whereInLoose('curso_id', $conteo_coherencias->pluck('curso_id')->toArray());
         foreach ($coherencias as $coherencia) {
-         //   EvaluacionCoherencia::create($coherencia);
-            if($coherencia['calificacion'] >=0  && $coherencia['calificacion']<=3){
+            //   EvaluacionCoherencia::create($coherencia);
+            if ($coherencia['calificacion'] >= 0 && $coherencia['calificacion'] <= 3) {
                 EvaluacionCoherencia::create($coherencia);
             }
         }
 
-        if($conteo_coherencias_malas->count() > 0){
+        if ($conteo_coherencias_malas->count() > 0) {
             return response([
                 'mensaje' => 'Solo puede haber una calificación de 3 en cada curso, no se guardaron los siguientes cursos: ' . $conteo_coherencias_malas->pluck('curso')
-            ],200);
+            ], 200);
         }
     }
 

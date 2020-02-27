@@ -170,6 +170,9 @@ Route::group(['prefix' => 'plan_estudios', 'middleware' => ['web', 'auth:admin,d
     Route::delete('plan/{plan}/cursos/{curso}', 'Api\PlanEstudios\PlanesController@eliminarCurso')->name('plan_estudios.plan.cursos.destroy');
     Route::patch('plan/{plan}/cursos/{curso}', 'Api\PlanEstudios\PlanesController@editarCurso')->name('plan_estudios.plan.cursos.update');
 
+    Route::get('plan/{plan}/equivalencias', 'Api\PlanEstudios\PlanesController@obtenerEquivalencias')->name('plan_estudios.plan.equivalencias');
+    Route::post('plan/{plan}/equivalencias', 'Api\PlanEstudios\PlanesController@guardarEquivalencia')->name('plan_estudios.plan.equivalencias.store');
+
     Route::get('plan/{plan}/area_general', 'Api\PlanEstudios\PlanesController@obtenerAreaGeneral')->name('plan_estudios.plan.area_general');
     Route::post('plan/{plan}/area_general', 'Api\PlanEstudios\PlanesController@guardarAreaGeneral')->name('plan_estudios.plan.area_general.store');
 

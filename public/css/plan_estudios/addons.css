@@ -30,6 +30,11 @@
     color: #d58512;
 }
 
+.btn-flat-primary {
+    background-color: #fff;
+    color: #38a0f4;
+}
+
 .btn-bordered-primary {
     background-color: #fff;
     border-color: #42a5f5 !important;
