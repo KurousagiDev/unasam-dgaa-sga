@@ -438,6 +438,18 @@ class PlanesController extends Controller
     }
 
 
+
+    /*
+    EQUIVALENCIAS
+    */
+
+    public function obtenerEquivalencias($plan)
+    {
+        $plan = PlanEstudio::findOrFail($plan);
+        $this->authorizeForUser(user(), 'edit', $plan);
+
+        return compact('plan');
+    }
     /**
      * AREAS DE FORMACION GENERAL
      */
@@ -660,17 +672,17 @@ class PlanesController extends Controller
         $plan->vinculaciones()->delete();
 
         foreach($request->get('vinculaciones') as $vinculacion){
-            $v = $plan->vinculaciones()->create($vinculacion);
+            $v = $plan->vinculaciones()->create(['programa' => $vinculacion['programa']]);
             foreach($vinculacion['proyectos'] as $proyecto){
-                $p = $v->proyectos()->create($proyecto);
+                $p = $v->proyectos()->create(['nombre' => $proyecto['nombre']]);
                 foreach($proyecto['actividades_rsu'] as $rsu){
-                    $p->actividades_rsu()->create($rsu);
+                    $p->actividades_rsu()->create(['descripcion' => $rsu['descripcion']]);
                 }
                 foreach($proyecto['actividades_investigacion'] as $investigacion){
-                    $p->actividades_investigacion()->create($investigacion);
+                    $p->actividades_investigacion()->create(['descripcion' => $investigacion['descripcion']]);
                 }
                 foreach($proyecto['asignaturas_integradas'] as $asignatura){
-                    $p->asignaturas_integradas()->create($asignatura);
+                    $p->asignaturas_integradas()->create(['descripcion' => $asignatura['descripcion']]);
                 }
             }
         }
