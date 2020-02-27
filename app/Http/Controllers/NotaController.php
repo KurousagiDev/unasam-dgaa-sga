@@ -404,6 +404,13 @@ class NotaController extends Controller
                             array_push($ids, $variable['id']);
                         }
                     }
+                    else {
+                        $nota = Nota::create([
+                            'alumno' =>  $variables['alumno'],
+                            'formula_id' => $variable['id'],
+                            'modificable' => 1
+                        ]);
+                    }
                 }
 
                 foreach ($variable['detalles'] as $nota) {
@@ -415,6 +422,13 @@ class NotaController extends Controller
                                 'valor' => $nota['valor'] != '' ? $nota['valor'] : '21'
                             ]);
                             array_push($ids, $nota['id']);
+                        }
+                        else {
+                            $detalle = Nota::create([
+                                'alumno' =>  $variables['alumno'],
+                                'formula_id' => $nota['id'],
+                                'modificable' => 1
+                            ]);
                         }
                     }
                 }

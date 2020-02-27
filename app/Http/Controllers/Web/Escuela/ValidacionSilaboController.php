@@ -103,6 +103,7 @@ class ValidacionSilaboController extends Controller
         });
         $notificaciones = $silabo->curso_programado->notificaciones_incumplimiento()
             ->where('motivo_notificacion', 'silabo_competencias')->get();
+
         return view('app.escuela.silabo.validacion.edit',
             compact('escuela', 'silabo', 'formulas', 'notificaciones'));
     }
