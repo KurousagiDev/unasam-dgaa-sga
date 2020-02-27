@@ -672,17 +672,17 @@ class PlanesController extends Controller
         $plan->vinculaciones()->delete();
 
         foreach($request->get('vinculaciones') as $vinculacion){
-            $v = $plan->vinculaciones()->create(['programa' => $vinculacion['programa']]);
+            $v = $plan->vinculaciones()->create(['programa' => utf8_decode($vinculacion['programa'])]);
             foreach($vinculacion['proyectos'] as $proyecto){
-                $p = $v->proyectos()->create(['nombre' => $proyecto['nombre']]);
+                $p = $v->proyectos()->create(['nombre' => utf8_decode($proyecto['nombre'])]);
                 foreach($proyecto['actividades_rsu'] as $rsu){
-                    $p->actividades_rsu()->create(['descripcion' => $rsu['descripcion']]);
+                    $p->actividades_rsu()->create(['descripcion' => utf8_decode($rsu['descripcion'])]);
                 }
                 foreach($proyecto['actividades_investigacion'] as $investigacion){
-                    $p->actividades_investigacion()->create(['descripcion' => $investigacion['descripcion']]);
+                    $p->actividades_investigacion()->create(['descripcion' => utf8_decode($investigacion['descripcion'])]);
                 }
                 foreach($proyecto['asignaturas_integradas'] as $asignatura){
-                    $p->asignaturas_integradas()->create(['descripcion' => $asignatura['descripcion']]);
+                    $p->asignaturas_integradas()->create(['descripcion' => utf8_decode($asignatura['descripcion'])]);
                 }
             }
         }
