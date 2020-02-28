@@ -165,6 +165,11 @@ class PlanEstudio extends Model
         return $this->hasMany(CicloElectivo::class, 'plan_estudios_id', 'id');
     }
 
+    public function valoraciones()
+    {
+        return $this->hasMany(Valoracion::class, 'plan_estudios_id', 'id');
+    }
+
     public function escuela()
     {
         return $this->belongsTo(Escuela::class);

@@ -11,6 +11,7 @@ use App\Models\Sga\Mision;
 use App\Models\Sga\PlanCapacidad;
 use App\Models\Sga\PlanEstudio;
 use App\Models\Sga\TipoAmbiente;
+use App\Models\Sga\ValoracionGrupo;
 use App\Models\Sga\Vision;
 use App\PreRequisito;
 use App\Traits\AsignaVariables;
@@ -937,6 +938,51 @@ class PlanesController extends Controller
                 'mensaje' => 'Solo puede haber una calificación de 3 en cada curso, no se guardaron los siguientes cursos: ' . $conteo_coherencias_malas->pluck('curso')
             ], 200);
         }
+    }
+    /**
+     * 12. EVALUACIÓN DEL CURRÍCULO
+     */
+    /**
+     * Obtiene recursos
+     *
+     * @param $plan
+     * @return array
+     * @throws \Illuminate\Auth\Access\AuthorizationException
+     */
+    public function obtenerValoracion($plan)
+    {
+        $plan = PlanEstudio::with('personaldirectivo', 'recursosdidacticos', 'tipo_ambiente.infraestructura.mobiliario', 'tipo_ambiente.infraestructura.equipamiento')->findOrFail($plan);
+
+        $this->authorizeForUser(user(), 'edit', $plan);
+        $grupos = ValoracionGrupo::with('variables')->get();
+        $variables = $grupos->pluck('variables')->flatten();
+        $valoraciones = collect();
+
+        $v = $plan->valoraciones;
+        foreach($variables as $variable){
+            $valoracion_encontrada = $v->whereLoose('variable_id', $variable->id)->first();
+            $valoraciones[$variable->id] = [
+                'calificacion' => $valoracion_encontrada?$valoracion_encontrada->calificacion:'',
+                'observaciones' => $valoracion_encontrada?$valoracion_encontrada->observaciones:'',
+                'variable_id' => $variable->id
+            ];
+        }
+        $plan = [
+            'grupos' => $this->convierteModelosAObjeto($grupos),
+            'valoraciones' => $valoraciones
+        ];
+
+        return compact('plan');
+    }
+
+    public function guardarValoracion($plan, Request $request)
+    {
+        $plan = PlanEstudio::with('cursos')->findOrFail($plan);
+        $this->authorizeForUser(user(), 'update', $plan);
+        $plan->valoraciones()->delete();
+
+        $this->guardarDetallesRelacionados($plan, $request->all(), 'valoraciones', 'valoraciones', ['calificacion','observaciones','variable_id']);
+
     }
 
 

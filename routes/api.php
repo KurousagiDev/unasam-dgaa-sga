@@ -194,6 +194,9 @@ Route::group(['prefix' => 'plan_estudios', 'middleware' => ['web', 'auth:admin,d
     Route::get('plan/{plan}/coherencia', 'Api\PlanEstudios\PlanesController@obtenerCoherencia')->name('plan_estudios.plan.coherencia');
     Route::post('plan/{plan}/coherencia', 'Api\PlanEstudios\PlanesController@guardarCoherencia')->name('plan_estudios.plan.coherencia.store');
 
+    Route::get('plan/{plan}/valoracion', 'Api\PlanEstudios\PlanesController@obtenerValoracion')->name('plan_estudios.plan.valoracion');
+    Route::post('plan/{plan}/valoracion', 'Api\PlanEstudios\PlanesController@guardarValoracion')->name('plan_estudios.plan.valoracion.store');
+
 
     /**Temporales*/
     Route::get('plan/{plan}/diagnostico', 'Api\PlanEstudios\PlanesController@obtenerDiagnostico')->name('plan_estudios.plan.diagnostico');

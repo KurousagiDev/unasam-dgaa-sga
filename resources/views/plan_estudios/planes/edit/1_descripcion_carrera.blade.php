@@ -57,7 +57,7 @@
                 </div>
                 <div class="anchor" id="justificacion"></div>
                 <div class="panel-heading">
-                    <h3 class="panel-title">1.5 Justificación de actualización del plan de estudios
+                    <h3 class="panel-title">1.5 Justificación de mejora continua de planes de estudio basado en el enfoque por competencias.
                     </h3>
                 </div>
                 <div class="panel-body">
