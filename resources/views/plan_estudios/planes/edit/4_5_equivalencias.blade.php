@@ -22,9 +22,11 @@
                         <div class="col-md-3">
                             <div class="form-group">
                                 <label for="curricula" class="control-label">Curricula</label>
-                                <select class="form-control" id="curricula" name="curricula" v-model="curricula_equivalente">
+                                <select class="form-control" id="curricula" name="curricula"
+                                        v-model="curricula_equivalente">
                                     @foreach($curriculas as $curricula)
-                                        <option value="{{$curricula->Curricula}}">{{$curricula->Curricula }} - {{utf8_encode($curricula->Descripcion)}}</option>
+                                        <option value="{{$curricula->Curricula}}">{{$curricula->Curricula }}
+                                            - {{utf8_encode($curricula->Descripcion)}}</option>
                                     @endforeach
                                 </select>
                             </div>
@@ -61,16 +63,20 @@
                                 </tr>
                                 </thead>
                                 <tbody>
-                                <tr v-for="c in cursos" @mouseover="resaltaEquivalencias(c)" @mouseleave="quitaEquivalenciasResaltadas"
-                                :class="{'active': c.seleccionado, 'bg-primary': c.equivalente}">
-                                    <td>@{{ c.codigo }}</td>
+                                <tr v-for="c in cursos" @mouseover="resaltaEquivalencias(c)"
+                                    @mouseleave="quitaEquivalenciasResaltadas"
+                                    :class="{'bg-success': c.seleccionado, 'bg-primary': c.equivalente}">
+                                    <td class="nowrap">@{{ c.codigo }}</td>
                                     <td>@{{ c.nombre }}</td>
                                     <td>@{{ c.tipo_curso }}</td>
                                     <td>@{{ c.numero_creditos }}</td>
                                     <td>@{{ c.horas_teoria }}</td>
                                     <td>@{{ c.horas_practica }}</td>
                                     <td>
-                                        <button class="btn btn-flat-primary btn-hover-primary btn-xs" @click="seleccionar(c)">Editar</button>
+                                        <button class="btn btn-flat-primary btn-hover-primary btn-xs"
+                                                @click="seleccionar(c)" v-if="!c.seleccionado">Editar
+                                        </button>
+                                        <button v-else class="btn btn-danger btn-danger btn-xs" @click="deseleccionar(c)">Quitar selección</button>
                                     </td>
                                 </tr>
                                 </tbody>
@@ -90,13 +96,21 @@
                                 </tr>
                                 </thead>
                                 <tbody>
-                                <tr v-for="c2 in cursos_equivalentes">
+                                <tr v-for="c2 in cursos_equivalentes"
+                                    :class="{'bg-success': c2.seleccionado, 'bg-primary': c2.equivalente}">
                                     <td>
-                                        <button class="btn btn-flat-primary btn-hover-primary btn-xs"
-                                                @click="agregarEquivalencia(c2)">Agregar</button>
-                                        @{{c2.loading?'Sí':''}}
+                                        <button class="btn btn-flat-primary btn-hover-primary btn-xs btn-labeled"
+                                                :disabled="c2.loading"
+                                                @click="agregarEquivalencia(c2)" v-if="!c2.seleccionado">
+                                            <i class="btn-label fa fa-plus"></i> Agregar
+                                        </button>
+                                        <button class="btn btn-danger btn-xs btn-labeled"
+                                                :disabled="c2.loading"
+                                                @click="eliminarEquivalencia(c2)" v-else>
+                                            <i class="btn-label fa fa-close"></i> Quitar
+                                        </button>
                                     </td>
-                                    <td>@{{ c2.codigo }}</td>
+                                    <td class="nowrap">@{{ c2.codigo }}</td>
                                     <td>@{{ c2.nombre }}</td>
                                     <td>@{{ c2.tipo_curso }}</td>
                                     <td>@{{ c2.numero_creditos }}</td>
@@ -113,6 +127,8 @@
     </div>
 @endsection
 @section('js')
+
+    <script src="{{asset('js/plugins/lodash.js')}}"></script>
     <script>
         Vue.component('v-select', VueSelect.VueSelect);
         new Vue({
@@ -151,41 +167,88 @@
                 quitar: function (arreglo, index) {
                     this.plan[arreglo].splice(index, 1);
                 },
-                seleccionar: function(curso){
+                seleccionar: function (curso) {
                     this.curso_seleccionado = curso;
-                    for (let i in this.cursos){
+                    for (let i in this.cursos) {
                         this.cursos[i].seleccionado = false;
                     }
-
                     curso.seleccionado = true;
+
+                    let equi = this.equivalencias.filter(function (e) {
+                        return e.curso_id == curso.id;
+                    });
+                    let equi_array = _.map(equi, 'curso_equivalente');
+                    for (let i in this.cursos_equivalentes) {
+                        if (equi_array.includes(this.cursos_equivalentes[i].id)) {
+                            this.cursos_equivalentes[i].seleccionado = true;
+                        } else {
+                            this.cursos_equivalentes[i].seleccionado = false;
+                        }
+                    }
+
                 },
-                resaltaEquivalencias: function(curso){
+                deseleccionar: function (curso) {
+                    this.curso_seleccionado = {id: 0};
+                    for (let i in this.cursos) {
+                        this.cursos[i].seleccionado = false;
+                    }
+                },
+                resaltaEquivalencias: function (curso) {
                     let c = this.equivalencias;
                     curso.equivalente = true;
+                    let equi = this.equivalencias.filter(function (e) {
+                        return e.curso_id == curso.id;
+                    });
+                    let equi_array = _.map(equi, 'curso_equivalente');
+                    for (let i in this.cursos_equivalentes) {
+                        if (equi_array.includes(this.cursos_equivalentes[i].id)) {
+                            this.cursos_equivalentes[i].equivalente = true;
+                        } else {
+                            this.cursos_equivalentes[i].equivalente = false;
+                        }
+                    }
 
-                    for (let i in this.cursos_equivalentes){
+
+                },
+                quitaEquivalenciasResaltadas: function () {
+                    let c = this.equivalencias;
+                    for (let i in this.cursos) {
+                        this.cursos[i].equivalente = false;
+                    }
+                    for (let i in this.cursos_equivalentes) {
                         this.cursos_equivalentes[i].equivalente = false;
                     }
                 },
-                quitaEquivalenciasResaltadas: function(){
-                    let c = this.equivalencias;
-                    for (let i in this.cursos){
-                        this.cursos[i].equivalente = false;
-                    }
-                },
-                agregarEquivalencia: function(curso){
+                agregarEquivalencia: function (curso) {
                     curso.loading = true;
                     this.$http.post('/api/plan_estudios/plan/' + '{{$plan->id}}' + '/equivalencias', {
                         curso_id: this.curso_seleccionado.id,
                         curso_equivalente_id: curso.id
                     }).then(function (response) {
-                        curso.loading = true;
+                        curso.loading = false;
+                        this.equivalencias = response.data.equivalencias;
+                        curso.seleccionado = true;
+                        //this.seleccionar_simple(curso);
+
+                    });
+                },
+                eliminarEquivalencia: function (curso) {
+                    curso.loading = true;
+                    this.$http.delete('/api/plan_estudios/plan/' + '{{$plan->id}}' + '/equivalencias', {
+                        params: {
+                            curso_id: this.curso_seleccionado.id,
+                            curso_equivalente_id: curso.id
+                        }
+                    }).then(function (response) {
+                        curso.loading = false;
+                        this.equivalencias = response.data.equivalencias;
+                        curso.seleccionado = false;
                     });
                 }
             },
             watch: {
-                curricula_equivalente(e){
-                   // alert(e);
+                curricula_equivalente(e) {
+                    // alert(e);
                 }
             }
         });

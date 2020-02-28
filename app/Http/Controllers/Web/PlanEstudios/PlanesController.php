@@ -98,8 +98,10 @@ class PlanesController extends Controller
         $plan->nombrados = $docentes_en_plan->whereLoose('condicion', '01')->values();
         $plan->contratados = $docentes_en_plan->whereLoose('condicion', '02')->values();
 
+        $cursos = collect(DB::connection('sqlsrv')->select('EXEC kw_escuela_equivalencias ?,?,?', [$plan->escuela->escuela_id, $plan->curricula, 'B']));
+        $cursos = $this->convierteConsultaAObjeto($cursos);
         //return view('plan_estudios.planes.show', compact('plan'));
-        return PDF::loadView('plan_estudios.planes.show', compact('plan', 'ciclos'))
+        return PDF::loadView('plan_estudios.planes.show', compact('plan', 'ciclos', 'cursos'))
             ->setPaper('A4')->stream();
     }
 
@@ -269,9 +271,9 @@ class PlanesController extends Controller
     {
         $plan = PlanEstudio::findOrFail($plan);
         $this->authorizeForUser(user(), 'show', $plan);
-        $curriculas = $plan->escuela->curriculas()->orderBy('Curricula', 'Desc')->where('Curricula','!=',$plan->curricula)->get();
+        $curriculas = $plan->escuela->curriculas()->orderBy('Curricula', 'Desc')->where('Curricula', '!=', $plan->curricula)->get();
         $curriculas = $this->convierteModelosAObjeto($curriculas);
-        $curricula_equivalente =  $plan->escuela->curriculas()->where('Curricula','!=',$plan->curricula)->max('Curricula');
+        $curricula_equivalente = $plan->escuela->curriculas()->where('Curricula', '!=', $plan->curricula)->max('Curricula');
         return view('plan_estudios.planes.edit.4_5_equivalencias', compact('plan', 'curriculas', 'curricula_equivalente'));
     }
 
