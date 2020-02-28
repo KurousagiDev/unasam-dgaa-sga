@@ -80,7 +80,7 @@
                         @if (guard()=='admin')
                             @if(user()->administrador())
                                 @include('layout.sidebar._sidebar_item', ['id' => 'alumno_index', 'url' => route('plan_estudios.plan.edit', 21), 'icon' => 'pli-book','text' => 'Planes de estudios', 'is_title' => true])
-                                @include('layout.sidebar._sidebar_item', ['id' => 'alumno2_index', 'url' => route('plan_estudios.plan.show', 21), 'icon' => 'pli-pie-chart-2','text' => 'Porcentaje de avanze', 'is_title' => true])
+                                @include('layout.sidebar._sidebar_item', ['id' => 'alumno2_index', 'url' => route('plan_estudios.plan.show', 21), 'icon' => 'pli-pie-chart-2','text' => 'Ver plan', 'is_title' => true])
                                 @include('layout.sidebar._sidebar_item', ['id' => 'alumno3_index', 'url' => route('plan_estudios.plan.reunion', 21), 'icon' => 'pli-business-mens','text' => 'Reuniones de trabajo', 'is_title' => true])
                             @elseif(user()->esDirectorEscuela())
                                 @include('layout.sidebar._sidebar_item', ['id' => 'plan_estudios_plan_index', 'url' => route('plan_estudios.plan.index'), 'icon' => 'pli-book','text' => 'Planes de estudios', 'is_title' => true])

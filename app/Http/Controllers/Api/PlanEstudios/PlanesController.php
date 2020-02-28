@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Api\PlanEstudios;
 
 use App\Ciclo;
 use App\Curso;
+use App\EquivalenciaSimple;
 use App\Models\Sga\CompetenciaEspecifica;
 use App\Models\Sga\CursoAreaFormativa;
 use App\Models\Sga\EvaluacionCoherencia;
@@ -455,22 +456,51 @@ class PlanesController extends Controller
         $cursos_equivalentes = $this->convierteConsultaAObjeto($cursos_equivalentes);
 
         $equivalencias = DB::connection('sqlsrv')->select('EXEC plan_curricular.kw_escuela_equivalencias_listar_equivalencias ?,?,?', [$plan->escuela_id, $plan->curricula, $curricula_equivalente]);
+        $equivalencias = $this->convierteConsultaAObjeto($equivalencias);
 
         return compact('plan', 'curricula_equivalente','cursos','cursos_equivalentes','equivalencias');
     }
 
     public function guardarEquivalencia ($plan, Request $request)
     {
+        $plan = PlanEstudio::findOrFail($plan);
+
         $curso = Curso::whereId($request->get('curso_id'))->firstOrFail();
         $curso_equivalente = Curso::whereId($request->get('curso_equivalente_id'))->firstOrFail();
 
-        DB::connection('sqlsrv')->table('EquivalenciaSimple')->create([
+        $equivalencias = DB::connection('sqlsrv')->select('EXEC plan_curricular.kw_escuela_equivalencias_listar_equivalencias ?,?,?', [$plan->escuela_id, $plan->curricula, $curso_equivalente->Curricula]);
+        $equivalencias = $this->convierteConsultaAObjeto($equivalencias);
+
+        EquivalenciaSimple::create([
             'Escuela' => $curso->Escuela,
             'Curricula' => $curso->Curricula,
             'Curso' => $curso->Curso,
             'CurriculaEquivalente' => $curso_equivalente->Curricula,
             'CursoEquivalente' => $curso_equivalente->Curso
         ]);
+
+        return compact('equivalencias');
+    }
+    public function eliminarEquivalencia ($plan, Request $request)
+    {
+        $plan = PlanEstudio::findOrFail($plan);
+
+        $curso = Curso::whereId($request->get('curso_id'))->firstOrFail();
+        $curso_equivalente = Curso::whereId($request->get('curso_equivalente_id'))->firstOrFail();
+
+        $equivalencias = DB::connection('sqlsrv')->select('EXEC plan_curricular.kw_escuela_equivalencias_listar_equivalencias ?,?,?', [$plan->escuela_id, $plan->curricula, $curso_equivalente->Curricula]);
+        $equivalencias = $this->convierteConsultaAObjeto($equivalencias);
+
+        EquivalenciaSimple::where([
+            'Escuela' => $curso->Escuela,
+            'Curricula' => $curso->Curricula,
+            'Curso' => $curso->Curso,
+            'CurriculaEquivalente' => $curso_equivalente->Curricula,
+            'CursoEquivalente' => $curso_equivalente->Curso
+        ])->delete();
+
+        return compact('equivalencias');
+
     }
     /**
      * AREAS DE FORMACION GENERAL

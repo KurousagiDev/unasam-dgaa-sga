@@ -614,7 +614,44 @@
         <b>7.4.	Tabla de equivalencias</b>
     </div>
     <div class="col-xs-12">
+        <table class="table table-bordered table-condensed">
+            @if($cursos->count()>0)
+                <thead>
+                <tr class="bg-gray">
+                    <th colspan="3" class="text-center">Currículo actual (Actualizado)</th>
+                    <th></th>
+                    <th colspan="3">Currículo anterior (Adecuado)</th>
+                </tr>
+                <tr class="bg-gray">
+                    <th class="leftText" style='width:60px'>Código</th>
+                    <th class='leftText'>Curso</th>
+                    <th style='width:30px'>Cred</th>
+                    <th style='width:10px'>></th>
+                    <th class="leftText" style='width:70px'>Código</th>
+                    <th class='leftText'>Curso</th>
+                    <th style='width:30px'>Cred</th>
+                </tr>
+                </thead>
+                <tbody>
+                @foreach ($cursos as $k=>$curso)
+                    <tr>
+                        <td style="white-space: nowrap">{{$curso->curricula.' '.$curso->cursito}}</td>
+                        <td>{{$curso->nombre}}</td>
+                        <td class="text-right">{{$curso->numerocreditos}}</td>
+                        <td class="centerText"> ></td>
+                        <td style="white-space: nowrap">{{$curso->curriculaequivalente.' '.$curso->codigo}}</td>
+                        <td>{{$curso->nombrecurso}}</td>
+                        <td class="text-center">{{$curso->numerocreditosequivalentes}}</td>
+                    </tr>
+                @endforeach
+                </tbody>
+            @else
+                <div class="alert alert-info">
+                    No hay cursos en esta currícula que sean equivalencias
+                </div>
+            @endif
 
+        </table>
     </div>
 </div>
 <div class="row no-break break-before">

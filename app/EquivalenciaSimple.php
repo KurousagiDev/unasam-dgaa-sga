@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class EquivalenciaSimple extends Model
 {
-    protected $connection = 'sqlrv';
+    protected $connection = 'sqlsrv';
     protected $table = 'EquivalenciaSimple';
 
     protected $guarded = ['id'];
