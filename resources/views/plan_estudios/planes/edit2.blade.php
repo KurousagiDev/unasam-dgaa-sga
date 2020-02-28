@@ -69,7 +69,8 @@
                     @include('plan_estudios.planes.edit.widgets.12_recursos')
                     <hr>
                     @include('plan_estudios.planes.edit.widgets.13_coherencia')
-
+                    <hr>
+                    @include('plan_estudios.planes.edit.widgets.13_3_valoracion')
                 </div>
             </div>
         </div>
