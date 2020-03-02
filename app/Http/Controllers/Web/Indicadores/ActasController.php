@@ -74,7 +74,12 @@ class ActasController extends Controller
 
         ResumenActa::create([
             'semestre' => $semestre,
-            'avance' => round(100*$indicadores->actas_validadas / ($indicadores->actas_transferidas>0?$indicadores->actas_transferidas:1),2),
+            'avance' => round(100*$indicadores->actas_validadas / ($indicadores->cursos_programados>0?$indicadores->cursos_programados:1),2),
+            'cursos_programados' => $indicadores->cursos_programados,
+            'silabos' => $indicadores->silabos,
+            'formulas' => $indicadores->formulas,
+            'validados' => $indicadores->actas_validadas,
+            'total' => $indicadores->actas_transferidas,
             'fecha' => Carbon::now()->toDateTimeString(),
             'usuario_type' => get_class(user()),
             'usuario_id' => user()->getId()

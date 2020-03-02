@@ -8,9 +8,9 @@
 
                     <!--Placeholder-->
                     <div id="grafico_matriculas_validadas"
-                         data-percent="{{round(100*$indicadores->actas_validadas / ($indicadores->actas_transferidas>0?$indicadores->actas_transferidas:1),2)}}"
+                         data-percent="{{round(100*$indicadores->actas_validadas / ($indicadores->cursos_programados>0?$indicadores->cursos_programados:1),2)}}"
                          class="pie-title-center">
-                        <span class="pie-value">{{round(100*$indicadores->actas_validadas / ($indicadores->actas_transferidas>0?$indicadores->actas_transferidas:1),2)}}
+                        <span class="pie-value">{{round(100*$indicadores->actas_validadas / ($indicadores->cursos_programados>0?$indicadores->cursos_programados:1),2)}}
                             %</span>
                     </div>
 

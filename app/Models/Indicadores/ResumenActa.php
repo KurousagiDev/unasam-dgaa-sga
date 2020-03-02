@@ -10,7 +10,7 @@ class ResumenActa extends Model
     protected $table = 'indicadores.resumenes_actas';
 
     protected $fillable = [
-        'semestre', 'avance', 'fecha', 'usuario_type', 'usuario_id'
+        'semestre', 'avance', 'cursos_programados', 'silabos', 'formulas', 'validados', 'total', 'fecha', 'usuario_type', 'usuario_id'
     ];
 
     protected $casts = [
