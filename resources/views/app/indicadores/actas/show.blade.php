@@ -18,7 +18,7 @@
                 <div class="pad-all text-center">
                     <p class="text-semibold mar-no">Preactas validadas</p>
 
-                    <p class="text-2x">{{$indicadores->actas_validadas}} de {{$indicadores->actas_transferidas}}</p>
+                    <p class="text-2x">{{$indicadores->actas_validadas}} de {{$indicadores->cursos_programados}}</p>
 
                     <div class="row">
                         <a href="/actas/create?semestre={{$semestre}}" target="_blank" class="btn btn-info btn-block">Ver
