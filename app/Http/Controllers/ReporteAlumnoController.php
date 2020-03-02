@@ -132,8 +132,6 @@ class ReporteAlumnoController extends Controller
                     }
                 }
             }
-
-
             $curso->promedio = ($peso != 0) ? ($suma / $peso) : 'No calculable';
 
             $curso->variables = $variables;

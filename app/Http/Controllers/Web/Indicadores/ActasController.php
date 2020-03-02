@@ -5,7 +5,9 @@ namespace App\Http\Controllers\Web\Indicadores;
 use App\Acta;
 use App\CursoProgramado;
 use App\Formula;
+use App\Models\Indicadores\ResumenActa;
 use App\Silabo;
+use Carbon\Carbon;
 use DB;
 use Illuminate\Http\Request;
 
@@ -69,6 +71,14 @@ class ActasController extends Controller
             'silabos' => $silabos,
             'formulas' => $formulas->total
         ];
+
+        ResumenActa::create([
+            'semestre' => $semestre,
+            'avance' => round(100*$indicadores->actas_validadas / ($indicadores->actas_transferidas>0?$indicadores->actas_transferidas:1),2),
+            'fecha' => Carbon::now()->toDateTimeString(),
+            'usuario_type' => get_class(user()),
+            'usuario_id' => user()->getId()
+        ]);
         return view('app.indicadores.actas.show', compact('semestre', 'indicadores'));
     }
 
