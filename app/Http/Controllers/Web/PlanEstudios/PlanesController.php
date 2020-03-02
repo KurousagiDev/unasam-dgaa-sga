@@ -9,8 +9,10 @@ use App\Models\Sga\PlanEstudio;
 use App\Traits\AsignaVariables;
 use Illuminate\Http\Request;
 use DB;
+use Illuminate\Support\Facades\Storage;
 use PDF;
 use App\Http\Controllers\Controller;
+use PDFMerger;
 
 class PlanesController extends Controller
 {
@@ -100,9 +102,72 @@ class PlanesController extends Controller
 
         $cursos = collect(DB::connection('sqlsrv')->select('EXEC kw_escuela_equivalencias ?,?,?', [$plan->escuela->escuela_id, $plan->curricula, 'B']));
         $cursos = $this->convierteConsultaAObjeto($cursos);
+        $api = new \App\Http\Controllers\Api\PlanEstudios\PlanesController();
+
+
+        list($competencias_genericas, $areas, $competencias_especificas, $cursos_coherencias, $coherencias) = $api->prepararCoherencias($plan);
+        $datos_coherencias = compact('competencias_genericas','areas','competencias_especificas','cursos_coherencias','coherencias');
+
+        list($grupos, $valoraciones) = $api->prepararValoraciones($plan);
+        $datos_valoraciones = compact('grupos','valoraciones');
         //return view('plan_estudios.planes.show', compact('plan'));
-        return PDF::loadView('plan_estudios.planes.show', compact('plan', 'ciclos', 'cursos'))
+
+        $curricula = $plan->escuela->curriculas()->where('Curricula', $plan->curricula)->firstOrFail();
+
+
+
+        return PDF::loadView('plan_estudios.planes.show', compact('plan', 'ciclos', 'cursos','datos_coherencias','datos_valoraciones','curricula'))
             ->setPaper('A4')->stream();
+    }
+    public function show_test ($plan)
+    {
+        $plan = PlanEstudio::findOrFail($plan);
+        $this->authorizeForUser(user(), 'show', $plan);
+        $plan->cursos = $plan->cursos()->orderBy('Curso')->get();
+        $ciclos = Ciclo::OrderBy('Numero', 'ASC')->get();
+        $docentes_en_plan = DB::connection('sqlsrv')->select('EXEC plan_curricular.kw_plan_estudios_listar_docentes ?', [$plan->id]);
+        $docentes_en_plan = $this->convierteConsultaAObjeto($docentes_en_plan);
+
+        $plan->nombrados = $docentes_en_plan->whereLoose('condicion', '01')->values();
+        $plan->contratados = $docentes_en_plan->whereLoose('condicion', '02')->values();
+
+        $cursos = collect(DB::connection('sqlsrv')->select('EXEC kw_escuela_equivalencias ?,?,?', [$plan->escuela->escuela_id, $plan->curricula, 'B']));
+        $cursos = $this->convierteConsultaAObjeto($cursos);
+        $api = new \App\Http\Controllers\Api\PlanEstudios\PlanesController();
+
+
+        list($competencias_genericas, $areas, $competencias_especificas, $cursos_coherencias, $coherencias) = $api->prepararCoherencias($plan);
+        $datos_coherencias = compact('competencias_genericas','areas','competencias_especificas','cursos_coherencias','coherencias');
+
+        list($grupos, $valoraciones) = $api->prepararValoraciones($plan);
+        $datos_valoraciones = compact('grupos','valoraciones');
+        //return view('plan_estudios.planes.show', compact('plan'));
+
+        $curricula = $plan->escuela->curriculas()->where('Curricula', $plan->curricula)->firstOrFail();
+        $pdf = new PDFMerger();
+        $pdfs = collect();
+        for ($i = 0; $i<=13;$i++){
+            $view = $i;
+            $var = 'show_'.$i;
+            $pdfs[$var] = PDF::loadView('plan_estudios.planes.show_test', compact('view','plan', 'ciclos', 'cursos','datos_coherencias','datos_valoraciones','curricula'))
+                ->setPaper('A4');
+            if($i == 13){
+                $pdfs[$var]->setOrientation('landscape');
+            }
+            if (Storage::exists('public/planes/' . $plan->escuela_id.'-'.$plan->curricula.'/'.$var.'.pdf')) {
+                Storage::delete('public/planes/' . $plan->escuela_id.'-'.$plan->curricula.'/'.$var.'.pdf');
+            }
+            $pdfs[$var]->save(storage_path('app/public/planes/' . $plan->escuela_id.'-'.$plan->curricula.'/'.$var.'.pdf'));
+            $pdf->addPDF(storage_path('app/public/planes/' . $plan->escuela_id.'-'.$plan->curricula.'/'.$var.'.pdf'), 'all');
+
+        }
+
+        // Merge the files and retrieve its PDF binary content
+        $binaryContent = $pdf->merge('string', "mergedpdf.pdf");
+
+        // Return binary content as response
+        return response($binaryContent)
+            ->header('Content-type' , 'application/pdf');
     }
 
     public function observaciones($plan)

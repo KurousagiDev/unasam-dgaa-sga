@@ -871,48 +871,7 @@ class PlanesController extends Controller
 
         $this->authorizeForUser(user(), 'edit', $plan);
 
-        $competencias_genericas = $plan->modelo_educativo->competencias_genericas;
-        $areas = $plan->areasdesempenio()->with('competenciasespecificas')->get();
-        $competencias_especificas = CompetenciaEspecifica::whereIn('area_desempenio_id', $areas->pluck('id')->toArray())->get();
-        $cursos = $plan->cursos()->select('id', 'Nombre as nombre_curso', 'Ciclo as ciclo')->orderBy('Curso')->get();
-        $coherencias_genericas = EvaluacionCoherencia::whereIn('curso_id', $cursos->pluck('id')->toArray())
-            ->whereIn('competencia_id', $competencias_genericas->pluck('id')->toArray())->where('competencia_type', 'App\Models\Sga\CompetenciaGenerica')->get();
-        $coherencias_especificas = EvaluacionCoherencia::whereIn('curso_id', $cursos->pluck('id')->toArray())
-            ->whereIn('competencia_id', $competencias_especificas->pluck('id')->toArray())->where('competencia_type', 'App\Models\Sga\CompetenciaEspecifica')->get();
-
-        $coherencias = collect();
-        foreach ($cursos as $curso) {
-            $curso->coherencias_especificas = $coherencias_genericas->whereLoose('curso_id', $curso->id);
-            foreach ($competencias_genericas as $competencia_generica) {
-                $coherencias['G-' . $curso->id . '-' . $competencia_generica->id] = [
-                    'curso_id' => $curso->id,
-                    'competencia_id' => $competencia_generica->id,
-                    'competencia_type' => 'App\Models\Sga\CompetenciaGenerica',
-                    'calificacion' => ''
-                ];
-                $dato = $curso->coherencias_especificas->whereLoose('competencia_id', $competencia_generica->id)->first();
-                if ($dato) {
-                    $coherencias['G-' . $curso->id . '-' . $competencia_generica->id] = $dato;
-                }
-            }
-            $curso->coherencias_especificas = $coherencias_especificas->whereLoose('curso_id', $curso->id);
-            foreach ($areas as $area) {
-                $coherencias_en_area = $curso->coherencias_especificas->whereInLoose('competencia_id', $area->competenciasespecificas->pluck('id')->toArray());
-                foreach ($area->competenciasespecificas as $competencia_especifica) {
-                    $coherencias['E-' . $curso->id . '-' . $competencia_especifica->id] = [
-                        'curso_id' => $curso->id,
-                        'competencia_id' => $competencia_especifica->id,
-                        'competencia_type' => 'App\Models\Sga\CompetenciaEspecifica',
-                        'calificacion' => ''
-                    ];
-                    $dato = $coherencias_en_area->whereLoose('competencia_id', $competencia_especifica->id)->first();
-                    if ($dato) {
-                        $coherencias['E-' . $curso->id . '-' . $competencia_especifica->id] = $dato;
-                    }
-                }
-
-            }
-        }
+        list($competencias_genericas, $areas, $competencias_especificas, $cursos, $coherencias) = $this->prepararCoherencias($plan);
 
         $plan = [
             'cursos' => $this->convierteModelosAObjeto($cursos),
@@ -984,19 +943,7 @@ class PlanesController extends Controller
         $plan = PlanEstudio::with('personaldirectivo', 'recursosdidacticos', 'tipo_ambiente.infraestructura.mobiliario', 'tipo_ambiente.infraestructura.equipamiento')->findOrFail($plan);
 
         $this->authorizeForUser(user(), 'edit', $plan);
-        $grupos = ValoracionGrupo::with('variables')->get();
-        $variables = $grupos->pluck('variables')->flatten();
-        $valoraciones = collect();
-
-        $v = $plan->valoraciones;
-        foreach($variables as $variable){
-            $valoracion_encontrada = $v->whereLoose('variable_id', $variable->id)->first();
-            $valoraciones[$variable->id] = [
-                'calificacion' => $valoracion_encontrada?$valoracion_encontrada->calificacion:'',
-                'observaciones' => $valoracion_encontrada?$valoracion_encontrada->observaciones:'',
-                'variable_id' => $variable->id
-            ];
-        }
+        list($grupos, $valoraciones) = $this->prepararValoraciones($plan);
         $plan = [
             'grupos' => $this->convierteModelosAObjeto($grupos),
             'valoraciones' => $valoraciones
@@ -1281,6 +1228,79 @@ class PlanesController extends Controller
             }
 
         }
+    }
+
+    /**
+     * @param $plan
+     * @return array
+     */
+    public function prepararCoherencias($plan)
+    {
+        $competencias_genericas = $plan->modelo_educativo->competencias_genericas;
+        $areas = $plan->areasdesempenio()->with('competenciasespecificas')->get();
+        $competencias_especificas = CompetenciaEspecifica::whereIn('area_desempenio_id', $areas->pluck('id')->toArray())->get();
+        $cursos = $plan->cursos()->select('id', 'Nombre as nombre_curso', 'Ciclo as ciclo')->orderBy('Curso')->get();
+        $coherencias_genericas = EvaluacionCoherencia::whereIn('curso_id', $cursos->pluck('id')->toArray())
+            ->whereIn('competencia_id', $competencias_genericas->pluck('id')->toArray())->where('competencia_type', 'App\Models\Sga\CompetenciaGenerica')->get();
+        $coherencias_especificas = EvaluacionCoherencia::whereIn('curso_id', $cursos->pluck('id')->toArray())
+            ->whereIn('competencia_id', $competencias_especificas->pluck('id')->toArray())->where('competencia_type', 'App\Models\Sga\CompetenciaEspecifica')->get();
+
+        $coherencias = collect();
+        foreach ($cursos as $curso) {
+            $curso->coherencias_especificas = $coherencias_genericas->whereLoose('curso_id', $curso->id);
+            foreach ($competencias_genericas as $competencia_generica) {
+                $coherencias['G-' . $curso->id . '-' . $competencia_generica->id] = [
+                    'curso_id' => $curso->id,
+                    'competencia_id' => $competencia_generica->id,
+                    'competencia_type' => 'App\Models\Sga\CompetenciaGenerica',
+                    'calificacion' => ''
+                ];
+                $dato = $curso->coherencias_especificas->whereLoose('competencia_id', $competencia_generica->id)->first();
+                if ($dato) {
+                    $coherencias['G-' . $curso->id . '-' . $competencia_generica->id] = $dato;
+                }
+            }
+            $curso->coherencias_especificas = $coherencias_especificas->whereLoose('curso_id', $curso->id);
+            foreach ($areas as $area) {
+                $coherencias_en_area = $curso->coherencias_especificas->whereInLoose('competencia_id', $area->competenciasespecificas->pluck('id')->toArray());
+                foreach ($area->competenciasespecificas as $competencia_especifica) {
+                    $coherencias['E-' . $curso->id . '-' . $competencia_especifica->id] = [
+                        'curso_id' => $curso->id,
+                        'competencia_id' => $competencia_especifica->id,
+                        'competencia_type' => 'App\Models\Sga\CompetenciaEspecifica',
+                        'calificacion' => ''
+                    ];
+                    $dato = $coherencias_en_area->whereLoose('competencia_id', $competencia_especifica->id)->first();
+                    if ($dato) {
+                        $coherencias['E-' . $curso->id . '-' . $competencia_especifica->id] = $dato;
+                    }
+                }
+
+            }
+        }
+        return array($competencias_genericas, $areas, $competencias_especificas, $cursos, $coherencias);
+    }
+
+    /**
+     * @param $plan
+     * @return array
+     */
+    public function prepararValoraciones($plan)
+    {
+        $grupos = ValoracionGrupo::with('variables')->get();
+        $variables = $grupos->pluck('variables')->flatten();
+        $valoraciones = collect();
+
+        $v = $plan->valoraciones;
+        foreach ($variables as $variable) {
+            $valoracion_encontrada = $v->whereLoose('variable_id', $variable->id)->first();
+            $valoraciones[$variable->id] = [
+                'calificacion' => $valoracion_encontrada ? $valoracion_encontrada->calificacion : '',
+                'observaciones' => $valoracion_encontrada ? $valoracion_encontrada->observaciones : '',
+                'variable_id' => $variable->id
+            ];
+        }
+        return array($grupos, $valoraciones);
     }
 }
 

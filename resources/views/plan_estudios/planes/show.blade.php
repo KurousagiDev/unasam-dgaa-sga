@@ -3,9 +3,8 @@
     <div class="container">
         {{--
 
-        @include('plan_estudios.planes.show.2_estudio_demanda')
-
         --}}
+
         @include('plan_estudios.planes.show.caratula')
         @include('plan_estudios.planes.show.1_descripcion')
         @include('plan_estudios.planes.show.2_estudio_demanda')
@@ -19,6 +18,8 @@
         @include('plan_estudios.planes.show.10_curriculo')
         @include('plan_estudios.planes.show.11_graduacion')
         @include('plan_estudios.planes.show.12_recursos')
+        @include('plan_estudios.planes.show.13_coherencia')
+
     </div>
 
 @endsection
@@ -101,7 +102,7 @@
             border: 1px solid #222 !important;
         }
         td, th {
-            border: 1px solid #222 !important;
+            border: 1px solid #666 !important;
         }
     </style>
 @endsection

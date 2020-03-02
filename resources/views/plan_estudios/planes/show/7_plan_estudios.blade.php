@@ -518,7 +518,7 @@
     <div class="col-xs-12 mar-top pad-lft-2">
         <b>7.3.	Resumen de créditos por área formativa</b>
     </div>
-    <div class="col-xs-12">
+    <div class="col-xs-12  mar-top pad-lft-2">
         <table class="table table-bordered table-condensed">
             <thead>
             <tr>
@@ -607,6 +607,9 @@
             </tr>
             </tbody>
         </table>
+    </div>
+    <div class="col-xs-12  mar-top pad-lft-2">
+        Para egresar de la carrera profesional de {{$plan->escuela->nombre}} se requiere que los estudiantes aprueben {{$curricula->CreditosMinimosObligatorios + $curricula->CreditosMinimosElectivos}} créditos como mínimo entre asignaturas obligatorias y electivas.
     </div>
 </div>
 <div class="row no-break break-before">
