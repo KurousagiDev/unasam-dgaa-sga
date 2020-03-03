@@ -76,7 +76,7 @@
                             </div>
                         </div>
                     @endif
-                    <div class="row">
+                    <!--div class="row">
                         <div class="alert alert-warning">
                             <h4>Estimado estudiante
                             </h4>
@@ -87,7 +87,7 @@
                                 y horarios) y que no afecta la programación y ejecución de actividades del semetre
                                 2019-2.</p>
                         </div>
-                    </div>
+                    </div-->
                     <div class="row mar-top">
                         <div class="col-md-12">
                             <input type="hidden" id="ruta_obten_cursos"
