@@ -86,9 +86,9 @@ user()), 'icon' => 'ti-bar-chart', 'text' => 'Todos los reportes', 'is_title' =>
 {{--Prematricula--}}
 
 <li>
-    <a href="{{route('alumno.matricula.create', user())}}">
+    <a href="{{route('alumno.prematricula.create', user())}}">
         <i class="fa fa-newspaper-o"></i>
-        <span class="menu-title">Matrícula 2019-2</span>
+        <span class="menu-title">Inscripción 2020-0</span>
     </a>
 </li>
 
@@ -102,13 +102,13 @@ user()), 'icon' => 'ti-bar-chart', 'text' => 'Todos los reportes', 'is_title' =>
     </a>
 </li>
 
-{{--Encuesta--}}
+{{--Encuesta
 <li>
     <a href="{{route('alumno.encuesta.index',[user()])}}">
         <i class="fa fa-check-circle-o"></i>
         <span class="menu-title">Encuesta 2019-2</span>
     </a>
-</li>
+</li>--}}
 
 <li>
     <a href="#">

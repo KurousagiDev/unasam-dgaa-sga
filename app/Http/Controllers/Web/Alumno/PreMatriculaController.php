@@ -127,6 +127,11 @@ class PreMatriculaController extends Controller
                 abort(403, 'No se puede imprimir una ficha para la prematrícula');
             }
         }
+        if ($semestre == '2020-0') {
+            if (!user()->administrador()) {
+                abort(403, 'No se puede imprimir una ficha para la prematrícula');
+            }
+        }
 
         $semestre = Semestre::findOrFail($semestre);
         $cursos = $alumno->rendimientosSinCurricula($semestre->Semestre)->get();
