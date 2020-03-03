@@ -142,6 +142,7 @@ class PreMatriculaController extends Controller
                 ->where('Semestre', '!=', '2017-0')
                 ->where('Semestre', '!=', '2018-0')
                 ->where('Semestre', '!=', '2019-0')
+                ->where('Semestre', '!=', '2020-0')
                 ->count();
         });
 
