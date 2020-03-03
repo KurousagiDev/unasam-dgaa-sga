@@ -24,6 +24,7 @@ class RevisaPreMatriculaHabilitada
                     abort(403, 'Periodo de prematrícula finalizado');
                 }
             }
+
             if (config('settings.validacion_matricula') == 0) {
                 abort(403, 'Periodo de prematrícula finalizado');
             }
