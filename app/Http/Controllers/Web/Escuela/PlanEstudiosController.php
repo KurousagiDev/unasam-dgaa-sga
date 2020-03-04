@@ -1355,14 +1355,14 @@ class PlanEstudiosController extends Controller
                     ->where('competencia_type', 'App\Models\Sga\CompetenciaGenerica')->first();
                 $evaluacionescoherenciagenericas[$curso->id][$competenciagenerica->id] = [
                     'curso_id' => $curso->id,
-                    'evaluacion_coherencia_id' => $evaluacion->id,
+                    'evaluacion_coherencia_id' => $evaluacion?$evaluacion->id:0,
                     'competencia' => [
                         [
                             'competencia_id' => $competenciagenerica->id,
                             'competencia_type' => 'App\Models\Sga\CompetenciaGenerica'
                         ]
                     ],
-                    'calificacion' => $evaluacion->calificacion
+                    'calificacion' => $evaluacion?$evaluacion->calificacion:0
                 ];
             }
         };
@@ -1380,14 +1380,14 @@ class PlanEstudiosController extends Controller
                         ->where('competencia_type', 'App\Models\Sga\CompetenciaEspecifica')->first();
                     $evaluacionescoherenciaespecificas[$curso->id][$competenciaespecifica->id] = [
                         'curso_id' => $curso->id,
-                        'evaluacion_coherencia_id' => $evaluacion->id,
+                        'evaluacion_coherencia_id' => $evaluacion?$evaluacion->id:0,
                         'competencia' => [
                             [
                                 'competencia_id' => $competenciaespecifica->id,
                                 'competencia_type' => 'App\Models\Sga\CompetenciaEspecifica'
                             ]
                         ],
-                        'calificacion' => $evaluacion->calificacion
+                        'calificacion' => $evaluacion?$evaluacion->calificacion:0
                     ];
                 }
             }
