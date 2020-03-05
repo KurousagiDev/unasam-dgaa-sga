@@ -663,7 +663,7 @@
     </div>
     <div class="col-xs-12">
         @if($escuela->id == 24)
-        <img src="{{ public_path() .'/res/mallas/' .$escuela->id.$plan->curricula. '.png'}}" alt=""
+        <img src="{{ public_path() .'/res/mallas/' .$plan->escuela_id.$plan->curricula. '.png'}}" alt=""
              style="height: 1650px">
             @endif
     </div>
