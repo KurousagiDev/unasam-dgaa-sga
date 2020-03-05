@@ -117,19 +117,19 @@ class CargaController extends Controller
                             'mensaje' => 'No puede asignar más de 2 cursos a un docente.  Art.5.2.2 Directiva 2020-0'
                         ], 401);
                     }
-                }
-                if (in_array($docente->DepartamentoAcademico, ['56', '57', '68'])) {
-                    $dicto_ciclo_pasado = CursoProgramado::where('Escuela', $curso->Escuela)
-                        ->where('Curricula', $curso->Curricula)->where('Curso', $curso->Curso)
-                        ->where('TrabajadorTeoria', $seccion->TrabajadorTeoria)
-                        ->where('Semestre', '2019-2')
-                        ->first();
-                    $dicto_ciclo_pasado = $dicto_ciclo_pasado ? true : false;
+                    if (in_array($docente->DepartamentoAcademico, ['56', '57', '68'])) {
+                        $dicto_ciclo_pasado = CursoProgramado::where('Escuela', $curso->Escuela)
+                            ->where('Curricula', $curso->Curricula)->where('Curso', $curso->Curso)
+                            ->where('TrabajadorTeoria', $seccion->TrabajadorTeoria)
+                            ->where('Semestre', '2019-2')
+                            ->first();
+                        $dicto_ciclo_pasado = $dicto_ciclo_pasado ? true : false;
 
-                    if ($dicto_ciclo_pasado) {
-                        return response([
-                            'mensaje' => 'El docente dictó este curso el semestre pasado. Art.5.2.6 Directiva 2020-0'
-                        ], 401);
+                        if ($dicto_ciclo_pasado) {
+                            return response([
+                                'mensaje' => 'El docente dictó este curso el semestre pasado. Art.5.2.6 Directiva 2020-0'
+                            ], 401);
+                        }
                     }
                 }
             }
