@@ -40,21 +40,21 @@
                          <td>
                              <ul>
                                  @foreach($proyecto->actividades_rsu as $rsu)
-                                     <li>{{$rsu->descripcion}}</li>
+                                     <li>{{utf8_encode($rsu->descripcion)}}</li>
                                  @endforeach
                              </ul>
                          </td>
                          <td>
                              <ul>
                                  @foreach($proyecto->actividades_investigacion as $investigacion)
-                                     <li>{{$investigacion->descripcion}}</li>
+                                     <li>{{utf8_encode($investigacion->descripcion)}}</li>
                                  @endforeach
                              </ul>
                          </td>
                          <td>
                              <ul>
                                  @foreach($proyecto->asignaturas_integradas as $asignatura)
-                                     <li>{{$asignatura->descripcion}}</li>
+                                     <li>{{utf8_encode($asignatura->descripcion)}}</li>
                                  @endforeach
                              </ul>
                          </td>
