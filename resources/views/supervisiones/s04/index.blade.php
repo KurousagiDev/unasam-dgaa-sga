@@ -34,7 +34,7 @@
                         </div>
                         <div class="col-md-2">
                             <label>&nbsp;</label><br>
-                            <a :href="'/departamento/'+departamento_id+'/s04?semestre='+semestre_id"
+                            <a :href="'/supervision/departamento/'+departamento_id+'/s04?semestre='+semestre_id"
                                class="btn btn-default">Seleccionar
                             </a>
                         </div>
@@ -42,10 +42,11 @@
                     <hr>
                     <div class="row">
                         <div class="col-md-12">
-                            <table class="table table-bordered table-condensed">
+                            <table class="table table-bordered table-condensed" id="tabla_supervisiones">
                                 <thead>
                                 <tr>
                                     <th>Docente</th>
+                                    <th>Semana</th>
                                     <th>Modalidad</th>
                                     <th>Ambiente</th>
                                     <th>Tipo</th>
@@ -65,19 +66,20 @@
                                 @foreach($supervisiones as $supervision)
                                     <tr>
                                         <td>{{$supervision->docente}}</td>
+                                        <td>{{$supervision->Semana}}</td>
                                         <td>{{$supervision->modalidad}}</td>
                                         <td>{{$supervision->ambiente_id}}</td>
                                         <td>{{$supervision->tipo_clases_programadas}}</td>
                                         <td>{{$supervision->matriculados}}</td>
                                         <td>{{$supervision->asistentes}}</td>
-                                        <td>{{$supervision->tema_correcto}}</td>
-                                        <td>{{$supervision->docente_ubicado}}</td>
-                                        <td>{{$supervision->tiene_licencia}}</td>
-                                        <td>{{$supervision->horario_modificado}}</td>
-                                        <td>{{$supervision->docente_suplantado}}</td>
-                                        <td>{{$supervision->otra_ocurrencia}}</td>
-                                        <td>{{$supervision->clases_suspendidas}}</td>
-                                        <td>{{$supervision->clases_recuperadas}}</td>
+                                        <td>{{$supervision->tema_correcto?'Sí':'No'}}</td>
+                                        <td>{{$supervision->docente_ubicado?'Sí':'No'}}</td>
+                                        <td>{{$supervision->tiene_licencia?'Sí':'No'}}</td>
+                                        <td>{{$supervision->horario_modificado?'Sí':'No'}}</td>
+                                        <td>{{$supervision->docente_suplantado?'Sí':'No'}}</td>
+                                        <td>{{$supervision->otra_ocurrencia?'Sí':'No'}}</td>
+                                        <td>{{$supervision->clases_suspendidas?'Sí':'No'}}</td>
+                                        <td>{{$supervision->clases_recuperadas?'Sí':'No'}}</td>
                                     </tr>
                                 @endforeach
                                 </tbody>
@@ -106,6 +108,9 @@
             data: {
                 departamento_id: '{{$departamento->id}}',
                 semestre_id: '{{$semestre}}'
+            },
+            ready:function(){
+                $("#tabla_supervisiones").DataTable();
             }
         });
     </script>

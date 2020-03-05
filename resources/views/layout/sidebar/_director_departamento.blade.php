@@ -24,7 +24,9 @@
 'text' => 'Control de avance académico', 'icon' => 'ti-agenda', 'is_title' => true])
 --}}
 {{--Formato S04--}}
-@include('layout.sidebar._sidebar_item', ['id' => 'departamento_s04_index', 'url' => route('supervision.departamento.s04.create', user()->departamentos()->first()),
+@include('layout.sidebar._sidebar_item', ['id' => 'departamento_s04_index', 'url' => route('supervision.departamento.s04.index', user()->departamentos()->first()),
+'icon' => 'ti-ruler-pencil', 'text' => 'Resumen S04', 'is_title' => true, 'new' => true])
+@include('layout.sidebar._sidebar_item', ['id' => 'departamento_s04_create', 'url' => route('supervision.departamento.s04.create', user()->departamentos()->first()),
 'icon' => 'ti-ruler-pencil', 'text' => 'Supervisión S04', 'is_title' => true])
 @include('layout.sidebar._sidebar_item', ['id' => 'plan_estudios_plan_index', 'url' => route('plan_estudios.departamento.cursos.index',  user()->departamentos()->first()), 'icon' => 'pli-book','text' => 'Revisión de sumillas', 'is_title' => true, 'new' => true])
 
