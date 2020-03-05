@@ -381,7 +381,7 @@ class CargaController extends Controller
                     ->where('Seccion', $curso->Seccion)->where('Semestre', $curso->Semestre)->where('Sede', '01')->delete();
             */
             $horarios = CargaLectiva::where('Curso', $curso->Curso)->where('Escuela', $curso->Escuela)->where('Curricula', $curso->Curricula)
-                ->where('Seccion', $curso->Seccion)->where('Semestre', $curso->Semestre)->delete();
+                ->where('Seccion', $curso->Seccion)->where('Semestre', $curso->Semestre);
 
             foreach ($horarios->get() as $horario) {
                 CargaLectivaEliminada::persist($horario);
