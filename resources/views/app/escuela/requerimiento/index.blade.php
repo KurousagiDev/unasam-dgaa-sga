@@ -93,7 +93,7 @@
                                 </tr>
                                 </thead>
                                 <tbody>
-                                <tr v-for="(key, curso) in cursos" v-if="curso.dictable == dictable">
+                                <tr v-for="(key, curso) in cursos"{{-- v-if="curso.dictable == dictable"--}}>
                                     <td>
                                         @{{key+1}}
                                     </td>
@@ -122,12 +122,17 @@
                                             <i class=" fa fa-edit"></i> No solicitado
                                         </button>
                                     </td>
-                                    <td class="text-center"
+                                    <!--td class="text-center"
                                         v-if="!curso.critico || (curso.critico && criticosDictables)">
                                         <span class="label label-danger" v-if="curso.critico">Crítico</span>
                                     </td>
                                     <td v-if="curso.critico && !criticosDictables" colspan="2">
                                         <div class="label label-default">Debe programar los cursos no críticos primero
+                                        </div>
+                                    </td-->
+                                    <td>
+                                        <div v-if="curso.dictable" class="label label-default">
+                                            Crítico
                                         </div>
                                     </td>
                                 </tr>
