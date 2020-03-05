@@ -153,17 +153,11 @@ class CursoProgramadoGrupoEliminado extends Model
             $carga = CursoProgramadoGrupo::findOrFail($carga);
         }
         return CursoProgramadoGrupoEliminado::create([
-
-            'Sede', 'Escuela', 'Curricula', 'Curso', 'Seccion', 'Semestre', 'Trabajador', 'TrabajadorTeoria',
-            'Nombredocente', 'tipo', 'Capacidad', 'modificable', 'programador_id', 'eliminador_id', 'eliminador_type',
-            'Sede' => $carga->Sede, 'Escuela' => $carga->Escuela,
-            'Curricula' => $carga->Curricula, 'Curso' => $carga->Curso, 'Semestre' => $carga->Semestre,
-            'Seccion' => $carga->Seccion, 'Grupo' => $carga->Grupo, 'TipoHora' => $carga->TipoHora,
-            'Ambiente' => $carga->Ambiente, 'Horario' => $carga->Horario, 'Tipito' => $carga->Tipito,
-            'Ingreso' => $carga->Ingreso, 'Trabajador' => $carga->Trabajador, 'modificable' => $carga->modificable,
-            'created_at' => $carga->created_at, 'autogenerado' => $carga->autogenerado,
-            'programador_id' => $carga->programador_id, 'programador_type' => $carga->programador_type,
-            'eliminador_id' => user()->id, 'eliminador_type' => get_class(user())
+            'Sede' => $carga->Sede, 'Escuela' => $carga->Escuela, 'Curricula' => $carga->Curricula,
+            'Curso' => $carga->Curso, 'Seccion' => $carga->Seccion, 'Grupo' => $carga->Grupo, 'Semestre' => $carga->Semestre,
+            'Trabajador' => $carga->Trabajador, 'modificable' => $carga->modificable,
+            'programador_id' => $carga->programador_id, 'CursoProgramadoGrupo' => $carga->CursoProgramadoGrupo,
+            'eliminador_id' => user()->id, 'eliminador_type' => get_class(user()),
         ]);
     }
 }

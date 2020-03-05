@@ -123,8 +123,9 @@ class CursoProgramadoEliminado extends Model
         }
         return CursoProgramadoEliminado::create([
             'Sede' => $carga->Sede, 'Escuela' => $carga->Escuela, 'Curricula' => $carga->Curricula,
-            'Curso' => $carga->Curso, 'Seccion' => $carga->Seccion, 'Grupo' => $carga->Grupo, 'Semestre' => $carga->Semestre,
-            'Trabajador' => $carga->Trabajador, 'modificable' => $carga->modificable,
+            'Curso' => $carga->Curso, 'Seccion' => $carga->Seccion, 'Semestre' => $carga->Semestre,
+            'Trabajador' => $carga->Trabajador, 'TrabajadorTeoria' => $carga->TrabajadorTeoria, 'Nombredocente' => $carga->Nombredocente,
+            'tipo' => $carga->tipo, 'Capacidad' => $carga->Capacidad, 'modificable' => $carga->modificable,
             'programador_id' => $carga->programador_id,
             'eliminador_id' => user()->id, 'eliminador_type' => get_class(user()),
         ]);
