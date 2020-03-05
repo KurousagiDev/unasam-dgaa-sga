@@ -1296,7 +1296,7 @@ class PlanesController extends Controller
             $valoracion_encontrada = $v->whereLoose('variable_id', $variable->id)->first();
             $valoraciones[$variable->id] = [
                 'calificacion' => $valoracion_encontrada ? $valoracion_encontrada->calificacion : '',
-                'observaciones' => $valoracion_encontrada ? $valoracion_encontrada->observaciones : '',
+                'observaciones' => $valoracion_encontrada ? utf8_encode($valoracion_encontrada->observaciones) : '',
                 'variable_id' => $variable->id
             ];
         }
