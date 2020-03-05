@@ -18,8 +18,8 @@
                             <label class="text-bold">Departamento académico</label>
                             <select class="form-control" name="departamento_id" id="departamento_id"
                                     v-model="departamento_id">
-                                @foreach($departamentos as $departamento)
-                                    <option value="{{$departamento->id}}">{{$departamento->nombre}}</option>
+                                @foreach($departamentos as $d)
+                                    <option value="{{$d->id}}">{{$d->nombre}}</option>
                                 @endforeach
                             </select>
                         </div>
@@ -46,7 +46,7 @@
                     <hr>
                     <div class="row">
                         <div class="col-md-12">
-                            <table class="table table-bordered table-condensed" id="tabla_supervisiones">
+                            <table class="table table-bordered table-condensed" id="tabla_supervisiones" style="font-size: 11px">
                                 <thead>
                                 <tr>
                                     <th>Docente</th>
