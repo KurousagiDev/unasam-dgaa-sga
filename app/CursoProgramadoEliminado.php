@@ -30,7 +30,7 @@ class CursoProgramadoEliminado extends Model
         'Nombredocente'
     ];
     protected $fillable = [
-        'Sede', 'Escuela', 'Curricula', 'Curso', 'Seccion', 'Semestre', 'Trabajador', 'TrabajadorTeoria',
+        'Sede', 'Escuela', 'Curricula', 'Curso', 'Seccion', 'Semestre', 'Trabajador', 'TrabajadorTeoria', 'CursoProgramado',
         'Nombredocente', 'tipo', 'Capacidad', 'modificable', 'programador_id', 'eliminador_id', 'eliminador_type'
     ];
 
