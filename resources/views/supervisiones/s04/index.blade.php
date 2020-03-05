@@ -1,5 +1,6 @@
 @extends('layout.principal')
 {{--Titulo--}}
+@section('pagetitle', 'Supervisiones S04 - ' . $departamento->nombre . ' - ' . $semestre)
 @section('title')
     <h1 class="page-header text-overflow">Formato de supervisión de docentes</h1>
     <p class="text-light">Cumplimiento de asistencia a clases {{$semestre}}</p>
