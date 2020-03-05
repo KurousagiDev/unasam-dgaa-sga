@@ -6,66 +6,88 @@
 @endsection
 {{--Contenido--}}
 @section('content')
-    @foreach($cursos->chunk(3) as $grupo)
-        <div class="row">
-            @foreach($grupo as $curso)
-                <div class="col-md-4 col-xs-12 col-sm-6">
-                    <div class="panel panel-bordered-primary">
-                        <div class="panel-heading">
-                            @if($curso->supervisado)
-                                <div class="panel-control">
-                                    <span class="label label-success"><i class="fa fa-check"></i> Supervisado</span>
-                                </div>
-                            @endif
-                            <h3 class="panel-title">{{$curso->escuela->nombre}}</h3>
+    <div class="row" id="app">
+        <div class="col-md-12">
+            <div class="panel panel-bordered-primary">
+                <div class="panel-heading">
+                    <h3 class="panel-title">Supervisiones realizadas</h3>
+                </div>
+                <div class="panel-body">
+                    <div class="row">
+                        <div class="col-md-4">
+                            <label class="text-bold">Departamento académico</label>
+                            <select class="form-control" name="departamento_id" id="departamento_id"
+                                    v-model="departamento_id">
+                                @foreach($departamentos as $departamento)
+                                    <option value="{{$departamento->id}}">{{$departamento->nombre}}</option>
+                                @endforeach
+                            </select>
                         </div>
-                        <div class="panel-body" data-match-height="paneles">
-                            <div class="row">
-                                <div class="col-md-12">
-                                    <h4>{{$curso->nombre}}<br>
-                                        <small>{{$curso->codigo}}</small>
-                                    </h4>
-                                </div>
-                            </div>
-                            <div class="row">
-                                <div class="col-md-12">
-                                    <h5>{{$curso->docente->nombre_completo}}</h5>
-                                </div>
-                            </div>
-                            <div class="row">
-                                <div class="col-md-4 col-xs-4 text-center">
-                                    <div class="label label-info">
-                                        {{$curso->fecha_inicio}} - {{$curso->fecha_fin}}
-                                    </div>
-                                </div>
-                                <div class="col-md-4 col-xs-4 text-center">
-                                    <div class="label label-success">
-                                        {{--}} Sección: {{$curso->seccion}}, Grupo: {{$curso->grupo}}--}}
-                                        {{$curso->ambiente}}
-                                    </div>
-                                </div>
-                                <div class="col-md-4 col-xs-4 text-center">
-                                    <div class="label label-danger">
-                                        {{$curso->tipo_sesion=='T'?'Teoría':'Práctica'}}
-                                        {{--=='T'?'Teoría':'Práctica'--}}
-                                    </div>
-                                </div>
-                            </div>
+                        <div class="col-md-2">
+                            <label class="text-bold">Semestre</label>
+                            <select class="form-control" name="semestre" id="semestre"
+                                    v-model="semestre_id">
+                                @foreach($semestres as $s)
+                                    <option value="{{$s->Semestre}}">{{$s->Semestre}}</option>
+                                @endforeach
+                            </select>
                         </div>
-                        <div class="panel-footer">
-                            <div class="row">
-                                <div class="col-md-12 text-center">
-                                    <a href="{{route('supervision.departamento.s04.edit', [$departamento, $curso->id])}}"
-                                       class="btn btn-default btn-labeled">
-                                        <i class="btn-label pli-calendar-4"></i>Registrar supervisión</a>
-                                </div>
-                            </div>
+                        <div class="col-md-2">
+                            <label>&nbsp;</label><br>
+                            <a :href="'/departamento/'+departamento_id+'/s04?semestre='+semestre_id"
+                               class="btn btn-default">Seleccionar
+                            </a>
+                        </div>
+                    </div>
+                    <hr>
+                    <div class="row">
+                        <div class="col-md-12">
+                            <table class="table table-bordered table-condensed">
+                                <thead>
+                                <tr>
+                                    <th>Docente</th>
+                                    <th>Modalidad</th>
+                                    <th>Ambiente</th>
+                                    <th>Tipo</th>
+                                    <th>Matri</th>
+                                    <th>Asis</th>
+                                    <th>Tema<br>correcto</th>
+                                    <th>Docente<br>Ubicado</th>
+                                    <th>Tiene<br>Licencia</th>
+                                    <th>Horario<br>Modificado</th>
+                                    <th>Docente<br>Suplantado</th>
+                                    <th>Otra<br>Ocurrencia</th>
+                                    <th>Clase<br>Recuperada</th>
+                                    <th>Clase<br>Suspendida</th>
+                                </tr>
+                                </thead>
+                                <tbody>
+                                @foreach($supervisiones as $supervision)
+                                    <tr>
+                                        <td>{{$supervision->docente}}</td>
+                                        <td>{{$supervision->modalidad}}</td>
+                                        <td>{{$supervision->ambiente_id}}</td>
+                                        <td>{{$supervision->tipo_clases_programadas}}</td>
+                                        <td>{{$supervision->matriculados}}</td>
+                                        <td>{{$supervision->asistentes}}</td>
+                                        <td>{{$supervision->tema_correcto}}</td>
+                                        <td>{{$supervision->docente_ubicado}}</td>
+                                        <td>{{$supervision->tiene_licencia}}</td>
+                                        <td>{{$supervision->horario_modificado}}</td>
+                                        <td>{{$supervision->docente_suplantado}}</td>
+                                        <td>{{$supervision->otra_ocurrencia}}</td>
+                                        <td>{{$supervision->clases_suspendidas}}</td>
+                                        <td>{{$supervision->clases_recuperadas}}</td>
+                                    </tr>
+                                @endforeach
+                                </tbody>
+                            </table>
                         </div>
                     </div>
                 </div>
-            @endforeach
+            </div>
         </div>
-    @endforeach
+    </div>
 
 @endsection
 {{--Custom Imports--}}
@@ -78,5 +100,13 @@
     </style>
 @endsection
 @section('js')
-    <script src="{{asset('js/plugins/match-height.js')}}"></script>
+    <script>
+        new Vue({
+            el: "#app",
+            data: {
+                departamento_id: '{{$departamento->id}}',
+                semestre_id: '{{$semestre}}'
+            }
+        });
+    </script>
 @endsection
