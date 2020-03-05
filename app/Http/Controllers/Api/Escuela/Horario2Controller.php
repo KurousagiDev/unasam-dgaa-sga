@@ -86,6 +86,11 @@ class Horario2Controller extends Controller
             return $seccion->docente = utf8_encode($seccion->docente);
         });
 
+        /*Nivelacion*/
+        $curso->horas_teoria =  $curso->horas_teoria * 2 ;
+        $curso->horas_practica =  $curso->horas_practica * 2 ;
+        $curso->horas_reales =  $curso->horas_reales * 2 ;
+
         $curso->secciones = $secciones;
         return response(compact('curso'), 200);
     }
