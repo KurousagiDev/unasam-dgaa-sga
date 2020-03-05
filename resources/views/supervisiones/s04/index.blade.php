@@ -58,14 +58,14 @@
                                     <th>Tipo</th>
                                     <th>Matri</th>
                                     <th>Asis</th>
-                                    <th>Tema<br>correcto</th>
-                                    <th>Docente<br>Ubicado</th>
-                                    <th>Tiene<br>Licencia</th>
-                                    <th>Horario<br>Modificado</th>
-                                    <th>Docente<br>Suplantado</th>
-                                    <th>Otra<br>Ocurrencia</th>
-                                    <th>Clase<br>Recuperada</th>
-                                    <th>Clase<br>Suspendida</th>
+                                    <th>Tema <br>correcto</th>
+                                    <th>Docente <br>Ubicado</th>
+                                    <th>Tiene <br>Licencia</th>
+                                    <th>Horario <br>Modificado</th>
+                                    <th>Docente <br>Suplantado</th>
+                                    <th>Otra <br>Ocurrencia</th>
+                                    <th>Clase <br>Recuperada</th>
+                                    <th>Clase <br>Suspendida</th>
                                 </tr>
                                 </thead>
                                 <tbody>

@@ -3,8 +3,11 @@
 namespace App\Http\Controllers\Api\Departamento;
 
 use App\CargaLectiva;
+use App\CargaLectivaEliminada;
 use App\CursoProgramado;
+use App\CursoProgramadoEliminado;
 use App\CursoProgramadoGrupo;
+use App\CursoProgramadoGrupoEliminado;
 use App\DepartamentoAcademico;
 use App\Rendimiento;
 use App\Trabajador;
@@ -100,37 +103,37 @@ class CargaController extends Controller
         $seccion = (object)$request->get('seccion');
         $docente = Trabajador::find($seccion->Trabajador);
 
-        /*
+
             if ($tipo == 'T') {
                 $docente = Trabajador::find($seccion->TrabajadorTeoria);
 
                 $cursos_con_docente = $docente->cursoprogramado($semestre)->whereIn('Tipo',['P','N'])->distinct()->count();
-                $cursos_maximos_docente = 200;
-                if(user()->administrador() || user()->id == 66){
+                $cursos_maximos_docente = 2;
+                if(user()->administrador()){
                     $cursos_maximos_docente = 500;
                 }
                 if ($cursos_con_docente >= $cursos_maximos_docente) {
                     return response([
-                        'mensaje' => 'No puede asignar más de 2 cursos a un docente'
+                        'mensaje' => 'No puede asignar más de 2 cursos a un docente.  Art.5.2.2 Directiva 2020-0'
                     ], 401);
                 }
             }
 
-            if (in_array($docente->DepartamentoAcademico, ['56', '57'])) {
+            if (in_array($docente->DepartamentoAcademico, ['56', '57', '68'])) {
                 $dicto_ciclo_pasado = CursoProgramado::where('Escuela', $curso->Escuela)
                     ->where('Curricula', $curso->Curricula)->where('Curso', $curso->Curso)
                     ->where('TrabajadorTeoria', $seccion->Trabajador)
-                    ->where('Semestre', '2018-2')
+                    ->where('Semestre', '2019-2')
                     ->first();
                 $dicto_ciclo_pasado = $dicto_ciclo_pasado ? true : false;
 
                 if ($dicto_ciclo_pasado) {
                     return response([
-                        'mensaje' => 'El docente dictó este curso el semestre pasado. Art.5.2.6 Directiva 2019-0'
+                        'mensaje' => 'El docente dictó este curso el semestre pasado. Art.5.2.6 Directiva 2020-0'
                     ], 401);
                 }
             }
-    */
+
         if ($tipo == 'T') {
             return $this->guardarSeccion($seccion, $sede, $curso, $semestre);
         }
@@ -231,33 +234,33 @@ class CargaController extends Controller
             }
 
             $docente = Trabajador::find($request->get('seccion')['TrabajadorTeoria']);
-            /*
+
             $cursos_con_docente = $docente->cursoprogramado($curso->Semestre)->distinct()->count();
             $cursos_maximos_docente = 2;
-            if(user()->administrador() || user()->id == 66){
-                $cursos_maximos_docente = 5;
+            if(user()->administrador()){
+                $cursos_maximos_docente = 50;
             }
             if ($cursos_con_docente >= $cursos_maximos_docente) {
                 return response([
-                    'mensaje' => 'No puede asignar más de 2 cursos a un docente'
+                    'mensaje' => 'No puede asignar más de 2 cursos a un docente. Art.5.2.2 Directiva 2020-0'
                 ], 401);
             }
 
-            if (in_array($docente->DepartamentoAcademico, ['56', '57'])) {
+            if (in_array($docente->DepartamentoAcademico, ['56', '57', '68'])) {
                 $dicto_ciclo_pasado = CursoProgramado::where('Escuela', $curso->Escuela)
                     ->where('Curricula', $curso->Curricula)->where('Curso', $curso->Curso)
                     ->where('TrabajadorTeoria', $request->get('seccion')['TrabajadorTeoria'])
-                    ->where('Semestre', '2018-2')
+                    ->where('Semestre', '2019-2')
                     ->first();
                 $dicto_ciclo_pasado = $dicto_ciclo_pasado ? true : false;
 
                 if ($dicto_ciclo_pasado) {
                     return response([
-                        'mensaje' => 'El docente dictó este curso el semestre pasado. Art.5.2.6 Directiva 2019-0'
+                        'mensaje' => 'El docente dictó este curso el semestre pasado. Art.5.2.6 Directiva 2020-0'
                     ], 401);
                 }
             }
-            */
+
 
             $docente = $docente ? utf8_encode($docente->NombreCompleto) : '-- Sin asignacion --';
 
@@ -319,22 +322,22 @@ class CargaController extends Controller
 
             $docente = Trabajador::find($request->get('grupo')['Trabajador']);
 
-/*
-            if (in_array($docente->DepartamentoAcademico, ['56', '57'])) {
+
+            if (in_array($docente->DepartamentoAcademico, ['56', '57', '68'])) {
                 $dicto_ciclo_pasado = CursoProgramado::where('Escuela', $curso->Escuela)
                     ->where('Curricula', $curso->Curricula)->where('Curso', $curso->Curso)
                     ->where('TrabajadorTeoria', $request->get('seccion')['TrabajadorTeoria'])
-                    ->where('Semestre', '2018-2')
+                    ->where('Semestre', '2019-2')
                     ->first();
                 $dicto_ciclo_pasado = $dicto_ciclo_pasado ? true : false;
 
                 if ($dicto_ciclo_pasado) {
                     return response([
-                        'mensaje' => 'El docente dictó este curso el semestre pasado. Art.5.2.6 Directiva 2019-0'
+                        'mensaje' => 'El docente dictó este curso el semestre pasado. Art.5.2.6 Directiva 2020-0'
                     ], 401);
                 }
             }
-*/
+
             $docente = $docente ? utf8_encode($docente->NombreCompleto) : '-- Sin asignacion --';
 
             $curso->update($datos);
@@ -377,13 +380,24 @@ class CargaController extends Controller
             /*    Rendimiento::where('Curso', $curso->Curso)->where('Escuela', $curso->Escuela)->where('Curricula', $curso->Curricula)
                     ->where('Seccion', $curso->Seccion)->where('Semestre', $curso->Semestre)->where('Sede', '01')->delete();
             */
-            CargaLectiva::where('Curso', $curso->Curso)->where('Escuela', $curso->Escuela)->where('Curricula', $curso->Curricula)
+            $horarios = CargaLectiva::where('Curso', $curso->Curso)->where('Escuela', $curso->Escuela)->where('Curricula', $curso->Curricula)
                 ->where('Seccion', $curso->Seccion)->where('Semestre', $curso->Semestre)->delete();
+
+            foreach ($horarios->get() as $horario) {
+                CargaLectivaEliminada::persist($horario);
+            }
+            $horarios->delete();
 
             $grupos = CursoProgramadoGrupo::where('Semestre', $curso->Semestre)->where('Curso', $curso->Curso)
                 ->where('Escuela', $curso->Escuela)->where('Curricula', $curso->Curricula)
-                ->where('Seccion', $curso->Seccion)
-                ->delete();
+                ->where('Seccion', $curso->Seccion);
+
+            foreach ($grupos->get() as $grupo) {
+                CursoProgramadoGrupoEliminado::persist($grupo);
+            }
+            $grupos->delete();
+
+            CursoProgramadoEliminado::persist($curso);
             $curso->delete();
             return response([
                 'msg' => 'La seccion fue eliminada'
@@ -402,9 +416,15 @@ class CargaController extends Controller
             /*      Rendimiento::where('Curso', $curso->Curso)->where('Escuela', $curso->Escuela)->where('Curricula', $curso->Curricula)
                       ->where('Seccion', $curso->Seccion)->where('Grupo', $curso->Grupo)->where('Semestre', $curso->Semestre)->where('Sede', '01')->delete();
       */
-            CargaLectiva::where('Curso', $curso->Curso)->where('Escuela', $curso->Escuela)->where('Curricula', $curso->Curricula)
-                ->where('Seccion', $curso->Seccion)->where('Grupo', $curso->Grupo)->where('Semestre', $curso->Semestre)->delete();
+            $horarios = CargaLectiva::where('Curso', $curso->Curso)->where('Escuela', $curso->Escuela)->where('Curricula', $curso->Curricula)
+                ->where('Seccion', $curso->Seccion)->where('Grupo', $curso->Grupo)->where('Semestre', $curso->Semestre);
 
+            foreach ($horarios->get() as $horario) {
+                CargaLectivaEliminada::persist($horario);
+            }
+            $horarios->delete();
+
+            CursoProgramadoGrupoEliminado::persist($curso);
             $curso->delete();
             return response([
                 'msg' => 'El grupo fue eliminado'
@@ -498,14 +518,14 @@ class CargaController extends Controller
         $datos_seccion = [
             'Sede' => $sede, 'Escuela' => $curso->Escuela, 'Curricula' => $curso->Curricula, 'Seccion' => $seccion->Seccion,
             'Semestre' => $semestre, 'Trabajador' => $seccion->Trabajador ? $seccion->Trabajador : null, 'TrabajadorTeoria' => $seccion->TrabajadorTeoria ? $seccion->TrabajadorTeoria : null,
-            'Nombredocente' => $docente, 'tipo' => 'N', 'Capacidad' => $seccion->Capacidad, 'Curso' => $curso->Curso, 'modificable' => 1
+            'Nombredocente' => $docente, 'tipo' => 'N', 'Capacidad' => $seccion->Capacidad, 'Curso' => $curso->Curso, 'modificable' => 1, 'programador_id' => user()->getId()
         ];
 
         $seccion_creada = CursoProgramado::create($datos_seccion);
         $datos_grupo = [
             'Sede' => $seccion_creada->Sede, 'Escuela' => $seccion_creada->Escuela, 'Curricula' => $seccion_creada->Curricula,
             'Seccion' => $seccion_creada->Seccion, 'Semestre' => $seccion_creada->Semestre, 'Trabajador' => $seccion_creada->TrabajadorTeoria,
-            'Capacidad' => $seccion->Capacidad, 'Curso' => $seccion_creada->Curso, 'Grupo' => '1', 'modificable' => 1
+            'Capacidad' => $seccion->Capacidad, 'Curso' => $seccion_creada->Curso, 'Grupo' => '1', 'modificable' => 1, 'programador_id' => user()->getId()
         ];
 
         $grupo = CursoProgramadoGrupo::create($datos_grupo);
@@ -525,7 +545,7 @@ class CargaController extends Controller
         $datos_grupo = [
             'Sede' => $sede, 'Escuela' => $curso->Escuela, 'Curricula' => $curso->Curricula, 'Seccion' => $seccion->Seccion,
             'Semestre' => $semestre, 'Trabajador' => $seccion->Trabajador ? $seccion->Trabajador : null, 'Grupo' => $seccion->Grupo,
-            'Capacidad' => $seccion->Capacidad, 'Curso' => $curso->Curso, 'modificable' => 1
+            'Capacidad' => $seccion->Capacidad, 'Curso' => $curso->Curso, 'modificable' => 1, 'programador_id' => user()->getId()
         ];
 
         $grupo = CursoProgramadoGrupo::create($datos_grupo);
