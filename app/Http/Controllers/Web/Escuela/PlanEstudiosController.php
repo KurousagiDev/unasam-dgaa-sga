@@ -1630,3 +1630,5 @@ class PlanEstudiosController extends Controller
         return view('app.escuela.plan_estudios.ver_planes', compact('escuelas'));
     }
 }
+
+

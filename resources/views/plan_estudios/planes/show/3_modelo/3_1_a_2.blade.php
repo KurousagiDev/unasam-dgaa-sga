@@ -3,56 +3,36 @@
         <p><b>3.1. Exposición del modelo educativo para la UNASAM</b></p>
         <br>
         <div class="row pad-lft">
-            <p>Un modelo educativo es una representación de un sistema, sus características y funciones
-                como institución académica, donde intervienen los estudiantes, profesores, directivos y
-                trabajadores que interactúan en el proceso de formación profesional. Todo ello refleja
-                las relaciones que se establecen entre ellos, la comunidad y las estructuras de
-                dirección, buscando alcanzar fines formativos en la sociedad actual.
+            <p>Un modelo educativo es una representación de un sistema, sus características y funciones como institución académica, donde intervienen los estudiantes, profesores, directivos y trabajadores que interactúan en el proceso de formación profesional. Todo ello refleja las relaciones que se establecen entre ellos, la comunidad y las estructuras de dirección, buscando alcanzar fines formativos en la sociedad actual.
             </p>
             <p>
-                Un modelo educativo es la imagen o representación del conjunto de relaciones que definen
-                el proceso educativo con miras a su mejor entendimiento. Se constituye en un marco
-                referencial teórico-práctico que permite entender implicaciones, alcances, limitaciones
-                y debilidades de un sistema formativo (Tobón, 2008).
+                Un modelo educativo es la imagen o representación del conjunto de relaciones que definen el proceso educativo con miras a su mejor entendimiento. Se constituye en un marco referencial teórico-práctico que permite entender implicaciones, alcances, limitaciones y debilidades de un sistema formativo (Tobón, 2008).
             </p>
             <p>
-                El modelo de formación por competencias, como nuevo paradigma educativo, tiene una
-                serie de principios en los cuales hay amplio acuerdo, sin dejar de lado que persisten
-                diferencias de interpretación y puesta en escena.
+                El modelo de formación por competencias, como nuevo paradigma educativo, tiene una serie de principios en los cuales hay amplio acuerdo, sin dejar de lado que persisten diferencias de interpretación y puesta en escena.
             </p>
             <p>
                 Los principios con mayor consenso son:
             </p>
-            <p><b>Pertinencia.</b>Las instituciones educativas deben generar sus propuestas de
-                formación articulando su visión y filosofía con los retos del contexto y las políticas
-                educativas vigentes.</p>
+            <p><b>Pertinencia.</b>
+                Las instituciones educativas deben generar sus propuestas de formación articulando su visión y filosofía con los retos del contexto y las políticas educativas vigentes.</p>
             <p><b>Calidad. </b>
-                Los procesos educativos deben asegurar la calidad del aprendizaje en
-                correspondencia con un determinado perfil de formación, considerando la participación
-                de la comunidad.
+                Los procesos educativos deben asegurar la calidad del aprendizaje en correspondencia con un determinado perfil de formación, considerando la participación de la comunidad.
             </p>
             <p><b>Formar competencias.</b>
-                Los maestros y maestras deben orientar sus acciones a formar
-                competencias y no a enseñar contenidos, los cuales deben ser solo medios.
+                Los maestros y maestras deben orientar sus acciones a formar competencias y no a enseñar contenidos, los cuales deben ser solo medios.
             </p>
             <p><b>Papel del docente</b>
-                Los maestros y las maestras deben ser ante todo guías, dinamizadores y
-                mediadores, para que los estudiantes aprendan y refuercen sus competencias. No deben ser
-                solo transmisores de contenidos.
+                Los maestros y las maestras deben ser ante todo guías, dinamizadores y mediadores, para que los estudiantes aprendan y refuercen sus competencias. No deben ser solo transmisores de contenidos.
             </p>
             <p><b>Generación del cambio.</b>
-                El cambio educativo se genera mediante la reflexión y la
-                formación de directivos, maestras y maestros. No se genera en las políticas ni en las
-                reformas del currículo.
+                El cambio educativo se genera mediante la reflexión y la formación de directivos, maestras y maestros. No se genera en las políticas ni en las reformas del currículo.
             </p>
             <p><b>Esencia de las competencias.</b>
-                Las competencias son actuaciones o desempeños ante
-                actividades y situaciones cotidianas que articulan y movilizan recursos personales y
-                del contexto externo.
+                Las competencias son actuaciones o desempeños ante actividades y situaciones cotidianas que articulan y movilizan recursos personales y del contexto externo.
             </p>
             <p><b>Componentes de una competencia.</b>
-                Lo más acordado es que una competencia se compone de
-                conocimientos, habilidades y actitudes en forma articulada.
+                Lo más acordado es que una competencia se compone de conocimientos, habilidades y actitudes en forma articulada.
             </p>
         </div>
         <br>
