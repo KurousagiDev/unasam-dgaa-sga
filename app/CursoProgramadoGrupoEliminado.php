@@ -150,9 +150,9 @@ class CursoProgramadoGrupoEliminado extends Model
     public static function persist($carga)
     {
         if (is_string($carga)) {
-            $carga = CursoProgramado::findOrFail($carga);
+            $carga = CursoProgramadoGrupo::findOrFail($carga);
         }
-        return CursoProgramadoEliminado::create([
+        return CursoProgramadoGrupoEliminado::create([
 
             'Sede', 'Escuela', 'Curricula', 'Curso', 'Seccion', 'Semestre', 'Trabajador', 'TrabajadorTeoria',
             'Nombredocente', 'tipo', 'Capacidad', 'modificable', 'programador_id', 'eliminador_id', 'eliminador_type',
