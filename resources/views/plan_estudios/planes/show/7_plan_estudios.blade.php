@@ -662,7 +662,10 @@
         <b>7.5.	Malla curricular</b>
     </div>
     <div class="col-xs-12">
-
+        @if($escuela->id == 24)
+        <img src="{{ public_path() .'/res/mallas/' .$escuela->id.$plan->curricula. '.png'}}" alt=""
+             style="height: 1650px">
+            @endif
     </div>
 </div>
 <div class="row no-break break-before">
@@ -768,13 +771,12 @@
             <br>
             <div class="row pad-lft">
                 <div class="col-xs-12">
-                    <p><b>3.1.
-                            Competencia {{$curso->unidadescompetencias?($curso->unidadescompetencias->competencia_type=='App\Models\Sga\CompetenciaGenerica'?'Genérica':'Específica'):''}}</b>
+                    <p><b>3.1. Competencia {{$curso->unidadescompetencias?($curso->unidadescompetencias->competencia_type=='App\Models\Sga\CompetenciaGenerica'?'Genérica':'Específica'):''}}</b>
                     </p>
                 </div>
                 <div class="row pad-lft">
                     <div class="col-xs-12">
-                        <p>{{$curso->competencia?utf8_encode($curso->competencia->descripcion):''}} </p>
+                        <p>{{$curso->unidadescompetencias?utf8_encode($curso->unidadescompetencias->competencia->descripcion):''}} </p>
                     </div>
                 </div>
             </div>
@@ -823,3 +825,4 @@
         </div>
     @endforeach
 @endforeach
+
