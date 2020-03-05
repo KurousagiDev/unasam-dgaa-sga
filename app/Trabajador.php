@@ -90,6 +90,16 @@ class Trabajador extends Authenticatable
 
         return $this->hasMany(CursoProgramado::class, 'TrabajadorTeoria', 'Trabajador');
     }
+    public function cursoprogramadosinhijos($semestre = null)
+    {
+        if ($semestre) {
+            return $this->hasMany(CursoProgramado::class, 'TrabajadorTeoria', 'Trabajador')
+                ->where('Semestre', $semestre)
+                ->whereIn('tipo', ['P', 'N']);
+        }
+
+        return $this->hasMany(CursoProgramado::class, 'TrabajadorTeoria', 'Trabajador');
+    }
 
     public function cursoprogramadogrupo($semestre = null)
     {

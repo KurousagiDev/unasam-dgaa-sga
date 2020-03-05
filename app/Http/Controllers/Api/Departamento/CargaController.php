@@ -107,7 +107,7 @@ class CargaController extends Controller
             if ($tipo == 'T') {
                 $docente = Trabajador::find($seccion->TrabajadorTeoria);
 
-                $cursos_con_docente = $docente->cursoprogramado($semestre)->whereIn('Tipo',['P','N'])->distinct()->count();
+                $cursos_con_docente = $docente->cursoprogramadosinhijos($semestre)->distinct()->count();
                 $cursos_maximos_docente = 2;
                 if(user()->administrador()){
                     $cursos_maximos_docente = 500;
@@ -235,7 +235,7 @@ class CargaController extends Controller
 
             $docente = Trabajador::find($request->get('seccion')['TrabajadorTeoria']);
 
-            $cursos_con_docente = $docente->cursoprogramado($curso->Semestre)->distinct()->count();
+            $cursos_con_docente = $docente->cursoprogramadosinhijos($curso->Semestre)->distinct()->count();
             $cursos_maximos_docente = 2;
             if(user()->administrador()){
                 $cursos_maximos_docente = 50;
