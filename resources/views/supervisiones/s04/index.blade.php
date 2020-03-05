@@ -66,7 +66,7 @@
                                 @foreach($supervisiones as $supervision)
                                     <tr>
                                         <td>{{$supervision->docente}}</td>
-                                        <td>{{$supervision->Semana}}</td>
+                                        <td>{{$supervision->semana}}</td>
                                         <td>{{$supervision->modalidad}}</td>
                                         <td>{{$supervision->ambiente_id}}</td>
                                         <td>{{$supervision->tipo_clases_programadas}}</td>
