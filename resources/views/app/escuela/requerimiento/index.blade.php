@@ -122,16 +122,13 @@
                                             <i class=" fa fa-edit"></i> No solicitado
                                         </button>
                                     </td>
-                                    <!--td class="text-center"
+                                    <td class="text-center"
                                         v-if="!curso.critico || (curso.critico && criticosDictables)">
                                         <span class="label label-danger" v-if="curso.critico">Crítico</span>
                                     </td>
                                     <td v-if="curso.critico && !criticosDictables" colspan="2">
                                         <div class="label label-default">Debe programar los cursos no críticos primero
                                         </div>
-                                    </td-->
-                                    <td>
-
                                     </td>
                                 </tr>
                                 </tbody>
