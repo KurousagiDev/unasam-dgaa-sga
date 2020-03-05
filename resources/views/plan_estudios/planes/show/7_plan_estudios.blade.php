@@ -664,7 +664,7 @@
     <div class="col-xs-12">
         @if($plan->escuela_id == 24)
         <img src="{{ public_path() .'/res/mallas/' .$plan->escuela_id.$plan->curricula. '.png'}}" alt=""
-             style="height: 1650px">
+             style="height: 1350px">
             @endif
     </div>
 </div>
