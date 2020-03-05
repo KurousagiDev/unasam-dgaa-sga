@@ -84,7 +84,7 @@
         <p><b>10.3.1. Áreas OCDE</b></p><br>
     </div>
     @foreach($plan->lineasinvestigacion as $linea)
-        <div class="no-break">
+        <div class="col-xs-12">
             <br>
             <div class="row pad-lft">
                 <div class="col-xs-12">
