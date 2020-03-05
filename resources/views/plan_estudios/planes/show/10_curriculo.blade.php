@@ -76,7 +76,7 @@
        </table>
     </div>
 </div>
-<div class="row no-break">
+<div class="row no-break break-before">
     <div class="col-xs-12 mar-top pad-lft-2">
         <b>10.3. Líneas de investigación</b>
     </div>
