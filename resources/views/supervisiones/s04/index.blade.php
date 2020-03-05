@@ -38,6 +38,10 @@
                                class="btn btn-default">Seleccionar
                             </a>
                         </div>
+                        <div class="col-md-2 col-md-offset-2">
+                            <label>&nbsp;</label><br>
+                            <button class="btn btn-labeled btn-default fa fa-file btn-hover-primary" @click="exportar">Exportar</button>
+                        </div>
                     </div>
                     <hr>
                     <div class="row">
@@ -47,6 +51,7 @@
                                 <tr>
                                     <th>Docente</th>
                                     <th>Semana</th>
+                                    <th>Fecha</th>
                                     <th>Modalidad</th>
                                     <th>Ambiente</th>
                                     <th>Tipo</th>
@@ -67,6 +72,7 @@
                                     <tr>
                                         <td>{{$supervision->docente}}</td>
                                         <td>{{$supervision->semana}}</td>
+                                        <td>{{$supervision->fecha}}</td>
                                         <td>{{$supervision->modalidad}}</td>
                                         <td>{{$supervision->ambiente_id}}</td>
                                         <td>{{$supervision->tipo_clases_programadas}}</td>
@@ -110,7 +116,12 @@
                 semestre_id: '{{$semestre}}'
             },
             ready:function(){
-                $("#tabla_supervisiones").DataTable();
+
+            },
+            methods: {
+                exportar: function(){
+                    $("#tabla_supervisiones").DataTable();
+                }
             }
         });
     </script>
