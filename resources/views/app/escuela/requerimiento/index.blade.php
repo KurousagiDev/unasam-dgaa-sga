@@ -131,9 +131,7 @@
                                         </div>
                                     </td-->
                                     <td>
-                                        <div v-if="curso.dictable" class="label label-default">
-                                            Crítico
-                                        </div>
+
                                     </td>
                                 </tr>
                                 </tbody>
