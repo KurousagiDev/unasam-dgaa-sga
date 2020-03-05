@@ -37,6 +37,7 @@ class S04Controller extends Controller
         dd($docentes);
         return view('supervisiones.s04.index', compact('docentes'));
      */
+        $departamento = DepartamentoAcademico::findOrFail($departamento);
         $semestre = $this->inicializarSemestre($request);
         $supervisiones = DB::connection('sqlsrv')->select('EXEC supervisiones.kw_departamento_s04_index ?,?', [$departamento->id, $semestre]);
         $docentes = DB::connection('sqlsrv')->select('EXEC supervisiones.kw_departamento_docentes_index ?,?', [$departamento->id, $semestre]);
