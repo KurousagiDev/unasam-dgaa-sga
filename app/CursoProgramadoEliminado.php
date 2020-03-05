@@ -9,9 +9,7 @@ use Illuminate\Database\Eloquent\Model;
 class CursoProgramadoEliminado extends Model
 {
     protected $connection = 'sqlsrv';
-    protected $table = 'CursoProgramado';
-    protected $primaryKey = 'CursoProgramado';
-    public $timestamps = false;
+    protected $table = 'CursoProgramado_Eliminados';
 
     protected $casts = [
         'escuela' => 'integer',

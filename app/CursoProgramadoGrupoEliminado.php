@@ -8,9 +8,8 @@ use phpDocumentor\Reflection\Types\This;
 class CursoProgramadoGrupoEliminado extends Model
 {
     protected $connection = 'sqlsrv';
-    protected $table = 'CursoProgramadoGrupo';
-    protected $primaryKey = 'CursoProgramadoGrupo';
-    public $timestamps = false;
+    protected $table = 'CursoProgramadoGrupo_Eliminados';
+    protected $primaryKey = 'id';
 
     protected $casts = [
         'Curso' => 'string',
