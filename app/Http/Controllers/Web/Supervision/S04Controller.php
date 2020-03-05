@@ -29,13 +29,21 @@ class S04Controller extends Controller
      */
     public function index($departamento, Request $request)
     {
-        $departamento = DepartamentoAcademico::findOrFail($departamento);
+     /*   $departamento = DepartamentoAcademico::findOrFail($departamento);
         $semestre = $this->inicializarSemestre($request);
 
         $docentes = DB::connection('sqlsrv')->select('EXEC supervisiones.kw_departamento_docentes_index ?,?', [$departamento->id, $semestre]);
 
         dd($docentes);
         return view('supervisiones.s04.index', compact('docentes'));
+     */
+        $semestre = $this->inicializarSemestre($request);
+        $supervisiones = DB::connection('sqlsrv')->select('EXEC supervisiones.kw_departamento_s04_index ?,?', [$departamento->id, $semestre]);
+        $docentes = DB::connection('sqlsrv')->select('EXEC supervisiones.kw_departamento_docentes_index ?,?', [$departamento->id, $semestre]);
+
+        return view('supervisiones.s04.index', compact('supervisiones','docentes'));
+
+
     }
 
     /**
