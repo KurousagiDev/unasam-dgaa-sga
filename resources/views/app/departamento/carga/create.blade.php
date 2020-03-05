@@ -80,19 +80,19 @@
                     </div>
                     <div class="row">
                         <div class="col-md-12">
-                            <h4>Cursos de ciclos pares</h4>
+                            <h4>Cursos críticos</h4>
                         </div>
                     </div>
                     <div class="row">
-                        @include('app.departamento.carga.create.tabla', ['cursos' => 'cursos_pares'])
+                        @include('app.departamento.carga.create.tabla', ['cursos' => 'cursos_criticos'])
                     </div>
-                    <div class="row" v-if="cursos_impares.length > 0">
+                    <div class="row" v-if="cursos_no_criticos.length > 0">
                         <div class="col-md-12">
-                            <h4>Cursos de ciclos impares</h4>
+                            <h4>Otros cursos</h4>
                         </div>
                     </div>
-                    <div class="row" v-show="cursos_impares.length > 0">
-                        @include('app.departamento.carga.create.tabla', ['cursos' => 'cursos_impares'])
+                    <div class="row" v-show="cursos_no_criticos.length > 0">
+                        @include('app.departamento.carga.create.tabla', ['cursos' => 'cursos_no_criticos'])
                     </div>
                     <div class="row" v-show="false">
                         <div class="col-md-12">
@@ -447,6 +447,16 @@
                     }
                     ruta = ruta + "&escuela_id=" + this.escuela;
                     return ruta;
+                },
+                cursos_criticos: function () {
+                    return _.filter(this.cursos, function (curso) {
+                        return curso.critico;
+                    });
+                },
+                cursos_no_criticos: function () {
+                    return _.filter(this.cursos, function (curso) {
+                        return !curso.critico;
+                    });
                 },
                 cursos_pares: function () {
                     return _.filter(this.cursos, function (curso) {
