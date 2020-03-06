@@ -47,8 +47,7 @@
                                            @click="sin_restricciones_capacidad = !sin_restricciones_capacidad"
                                            :class="{'btn-info': sin_restricciones_capacidad}"
                                            href="#" data-original-title="No revisar capacidad"
-                                           data-toggle="tooltip"><i class="icon-2x pli-full-view"></i> No revisar
-                                            capacidad</a>
+                                           data-toggle="tooltip"><i class="icon-2x pli-full-view"></i> No revisar cupos</a>
                                         <a class="btn btn-icon add-tooltip"
                                            @click="matricula_excepcional = !matricula_excepcional"
                                            :class="{'btn-info': matricula_excepcional}"
@@ -75,6 +74,11 @@
                                            href="{{route('alumno.matricula.edit', [$alumno->getId(), $semestre])}}"
                                            data-original-title="Editar cursos"
                                            data-toggle="tooltip"><i class="icon-2x pli-file-edit"></i></a>
+                                        <a class="btn btn-icon add-tooltip"
+                                           @click="convalidar"
+                                           :class="{'btn-info': convalidando}"
+                                           href="#" data-original-title="Actualizar currícula"
+                                           data-toggle="tooltip"><i class="icon-2x pli-arrow-squiggly"></i></a>
                                     </div>
                                 @endif
 
@@ -83,6 +87,8 @@
                     @endif
                     <div class="row mar-top">
                         <div class="col-md-12">
+                            <input type="hidden" id="ruta_actualizar_curriculas"
+                                   value="{{route('api.alumno.actualizar_curricula', [$alumno, 'semestre' => $semestre])}}">
                             <input type="hidden" id="ruta_obten_cursos"
                                    value="{{route('api.alumno.matricula.create', [$alumno, 'semestre' => $semestre])}}">
                             <input type="hidden" id="ruta_api_matricula_store"
@@ -96,12 +102,12 @@
                                     <p class="text-semibold">Puede llevar hasta el @{{ ciclo_maximo_romano }} ciclo</p>
                                 </div>
                                 @if(user()->administrador())
-                                <div class="col-md-6 text-center">
+                                <!--div class="col-md-6 text-center">
                                     <a class="btn btn-pink btn-lg btn-labeled"
                                        href="{{route('alumno.matricula.edit', [$alumno->getId(), $semestre])}}">
                                         <i class="psi-pen-5 btn-label"></i> Ir al retiro de materia
                                     </a>
-                                </div>
+                                </div-->
                                 @endif
                             </div>
                             <hr>
@@ -346,10 +352,15 @@
             el: "#container",
             data: {
                 cursos: [],
+                convalidando: false,
                 validado: false,
                 boleta_matricula: {},
                 boletas_creditos: [],
                 creditos_maximos: 11,
+                curricula: {
+                    vigente: false,
+                    curricula: '00'
+                },
                 mostrar_especiales: false,
                 sin_restricciones_horario: false,
                 sin_restricciones_capacidad: false,
@@ -386,6 +397,7 @@
                         this.validado = response.data.validado;
                         this.ciclo_maximo = response.data.ciclo_maximo;
                         this.estado_alumno = response.data.estado_alumno;
+                        this.curricula = response.data.curricula;
                         $("#panel_matricula").niftyOverlay('hide');
                         Vue.nextTick(function () {
                             $('[data-toggle="tooltip"]').tooltip();
@@ -520,6 +532,18 @@
                     while (i--)
                         roman = (key[+digits.pop() + (i * 10)] || "") + roman;
                     return Array(+digits.join("") + 1).join("M") + roman;
+                },
+                convalidar: function(){
+                    this.convalidando = !this.convalidando;
+
+                    this.$http.post($("#ruta_actualizar_curriculas").val()).then(function (response) {
+                        this.inicializaCursos();
+                        Vue.nextTick(function () {
+                            $('[data-toggle="tooltip"]').tooltip();
+                        });
+                    }).catch(function (response) {
+                        swal('No permitido', response.data.mensaje, 'error');
+                    });
                 }
             },
             computed: {

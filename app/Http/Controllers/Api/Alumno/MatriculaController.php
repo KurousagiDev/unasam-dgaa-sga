@@ -73,7 +73,12 @@ class MatriculaController extends Controller
 
         $estado_alumno = $alumno->estado()->where('semestre', $semestre)->first();
 
-        return compact('cursos', 'boleta_matricula', 'boletas_creditos', 'validado', 'ciclo_maximo', 'promedios', 'estado_alumno');
+        $curricula_vigente = $alumno->escuela->curriculas()->where('Vigente', 1)->first();
+        $curricula = [
+            'vigente' => $curricula_vigente == $alumno->Curricula,
+            'curricula' => $curricula_vigente?$curricula_vigente->Curricula:'--'
+        ];
+        return compact('cursos', 'boleta_matricula', 'boletas_creditos', 'validado', 'ciclo_maximo', 'promedios', 'estado_alumno', 'curricula');
     }
 
     /**
@@ -343,6 +348,7 @@ class MatriculaController extends Controller
             ->where('Semestre', '!=', '2017-0')
             ->where('Semestre', '!=', '2018-0')
             ->where('Semestre', '!=', '2019-0')
+            ->where('Semestre', '!=', '2020-0')
             ->count();
 
 
@@ -461,8 +467,9 @@ class MatriculaController extends Controller
         }
 */
         $ciclo_maximo_consecutivo = $ciclo_estudiante + 2;
-
-
+        if (user()->administrador()) {
+            //$ciclo_maximo_consecutivo = 12;
+        }
         //return compact('ciclo_estudiante','ciclo_maximo','ciclo_maximo_consecutivo','semestreoriginalEstudiante','semestre');
 
         return $ciclo_maximo < $ciclo_maximo_consecutivo ? $ciclo_maximo : $ciclo_maximo_consecutivo;

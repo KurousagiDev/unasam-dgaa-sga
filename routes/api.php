@@ -76,12 +76,11 @@ Route::group(['middleware' => ['auth:admin']], function () {
     Route::resource('alumnos', 'Api\Alumno\AlumnosController');
 });
 Route::group(['middleware' => ['auth:admin,alumno']], function () {
+    Route::post('alumno/{alumno}/actualizar_curricula', 'Api\Alumno\CurriculaController@actualizarCurricula')->name('api.alumno.actualizar_curricula');
     Route::resource('alumno.cuadro_meritos', 'Api\Alumno\CuadroMeritosController');
     Route::resource('alumno.verificacion', 'Api\Alumno\VerificacionController');
     Route::resource('alumno.matricula', 'Api\Alumno\MatriculaController');
     Route::resource('alumno.prematricula', 'Api\Alumno\PreMatriculaController');
-
-
 });
 
 /**
