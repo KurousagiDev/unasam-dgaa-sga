@@ -192,6 +192,7 @@
                     for (let i in this.cursos) {
                         this.cursos[i].seleccionado = false;
                     }
+                   this.quitaEquivalenciasResaltadas();
                 },
                 resaltaEquivalencias: function (curso) {
                     let c = this.equivalencias;

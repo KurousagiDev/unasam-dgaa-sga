@@ -88,7 +88,7 @@ class PlanesController extends Controller
      * }
      */
 
-    public function show($plan)
+    public function show($plan, Request $request)
     {
         $plan = PlanEstudio::findOrFail($plan);
         $this->authorizeForUser(user(), 'show', $plan);
@@ -113,9 +113,9 @@ class PlanesController extends Controller
         //return view('plan_estudios.planes.show', compact('plan'));
 
         $curricula = $plan->escuela->curriculas()->where('Curricula', $plan->curricula)->firstOrFail();
-
-
-
+        if(user()->administrador() && $request->has('pdf')){
+            return view('plan_estudios.planes.show', compact('plan', 'ciclos', 'cursos','datos_coherencias','datos_valoraciones','curricula'));
+        }
         return PDF::loadView('plan_estudios.planes.show', compact('plan', 'ciclos', 'cursos','datos_coherencias','datos_valoraciones','curricula'))
             ->setPaper('A4')->stream();
     }

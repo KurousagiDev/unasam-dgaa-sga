@@ -11,13 +11,80 @@
 </div>
 <div class="row no-break">
     <div class="col-xs-12 mar-top pad-lft-2">
+        <b>10.2. Lineamientos metodológicos de enseñanza y aprendizaje</b>
+    </div>
+    <div class="col-xs-12 mar-top pad-lft-2">
+       <table class="table table-bordered table-condensed">
+           <thead>
+           <tr>
+               <th width="15%">Programa</th>
+               <th width="15%">Proyecto</th>
+               <th>Actividades de RSU</th>
+               <th>Actividades de investigación formativa</th>
+               <th>Asignaturas integradas</th>
+           </tr>
+           </thead>
+           <tbody>
+           @foreach($plan->vinculaciones as $key=>$vinculacion)
+             @foreach($vinculacion->proyectos as $key2=>$proyecto)
+                 @if($vinculacion->proyectos->count() > 0)
+                     <tr>
+                         @if($key2 == 0)
+                             <td rowspan="{{$vinculacion->proyectos->count()}}">
+                                 {{utf8_encode($vinculacion->programa)}}
+                             </td>
+                         @endif
+                         <td>
+                             {{utf8_encode($proyecto->nombre)}}
+                         </td>
+                         <td>
+                             <ul>
+                                 @foreach($proyecto->actividades_rsu as $rsu)
+                                     <li>{{utf8_encode($rsu->descripcion)}}</li>
+                                 @endforeach
+                             </ul>
+                         </td>
+                         <td>
+                             <ul>
+                                 @foreach($proyecto->actividades_investigacion as $investigacion)
+                                     <li>{{utf8_encode($investigacion->descripcion)}}</li>
+                                 @endforeach
+                             </ul>
+                         </td>
+                         <td>
+                             <ul>
+                                 @foreach($proyecto->asignaturas_integradas as $asignatura)
+                                     <li>{{utf8_encode($asignatura->descripcion)}}</li>
+                                 @endforeach
+                             </ul>
+                         </td>
+                     </tr>
+                 @else
+                     <tr>
+                         <td>
+                             {{utf8_encode($vinculacion->programa)}}
+                         </td>
+                         <td></td>
+                         <td></td>
+                         <td></td>
+                         <td></td>
+                     </tr>
+                 @endif
+             @endforeach
+           @endforeach
+           </tbody>
+       </table>
+    </div>
+</div>
+<div class="row no-break break-before">
+    <div class="col-xs-12 mar-top pad-lft-2">
         <b>10.3. Líneas de investigación</b>
     </div>
     <div class="col-xs-12 mar-top pad-lft-2">
         <p><b>10.3.1. Áreas OCDE</b></p><br>
     </div>
     @foreach($plan->lineasinvestigacion as $linea)
-        <div class="no-break">
+        <div class="col-xs-12">
             <br>
             <div class="row pad-lft">
                 <div class="col-xs-12">
@@ -292,10 +359,10 @@
             @foreach($plan->certificacionprogresiva as $key=>$certificacion)
                 <tr>
                     <td>{{$key+1}}</td>
-                    <td>{{$certificacion->requisitos}}</td>
-                    <td>{{$certificacion->denominacioncertificado}}</td>
-                    <td>{{$certificacion->periodoevaluacion}}</td>
-                    <td>{{$certificacion->unidadresponsable}}</td>
+                    <td>{{utf8_encode($certificacion->requisitos)}}</td>
+                    <td>{{utf8_encode($certificacion->denominacioncertificado)}}</td>
+                    <td>{{utf8_encode($certificacion->periodoevaluacion)}}</td>
+                    <td>{{utf8_encode($certificacion->unidadresponsable)}}</td>
                 </tr>
             @endforeach
             </tbody>
