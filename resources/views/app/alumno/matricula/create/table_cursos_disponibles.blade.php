@@ -14,7 +14,7 @@
     </thead>
     <tbody>
     <tr v-for="curso in cursos | orderBy n" :class="{'bg-gray':curso.matriculado}"
-        v-if="((curso.llevable {{user()->administrador()?'|| curso.matriculado':''}}) && !mostrar_especiales) || mostrar_especiales">
+        v-if="((curso.llevable {{user()->administrador()?'|| curso.matriculado':'|| curso.matriculado'}}) && !mostrar_especiales) || mostrar_especiales">
         <td>
             <span class="label label-success" v-if="curso.matriculado"><i class="psi-quill-3"></i> Matriculado</span>
         </td>
