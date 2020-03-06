@@ -79,8 +79,7 @@
                             <!--td class="text-right">{{$curso?$curso->costo=$curso->curso->NumeroCreditos*(($curso->veces<=4?$curso->veces:4)-($curso->veces>0?1:0)):''}}
                                 .00
                             </td-->
-                            <td class="text-right">{{$curso?$curso->costo=$curso->curso->NumeroCreditos*40:''}} **
-                                .00
+                            <td class="text-right">{{$curso?$curso->costo=$curso->curso->NumeroCreditos*40:''}}.00 **
                             </td>
                         </tr>
                     @endforeach
@@ -91,7 +90,7 @@
                         <td class="text-bold">Créditos:</td>
                         <td class="text-bold">{{$cursos->sum('curso.NumeroCreditos')}}</td>
                         <td class="text-bold">Costo:</td>
-                        <td class="text-bold text-right">S/. {{$cursos->sum('costo')}}.00</td>
+                        <td class="text-bold text-right">S/. {{$cursos->sum('costo')}}.00 **</td>
                     </tr>
                     <tr>
                         <td colspan="5"></td>
@@ -109,7 +108,7 @@
                             S/. {{$cursos->sum('costo') + $alumno->costo_matricula}}
                             .00
                             @if(user()->administrador())
-                                -- {{$cursos->sum('costo') + $alumno->costo_matricula}}
+                                -
                             @endif
                         </td>
                     </tr>
@@ -125,12 +124,14 @@
             </div>
         </div>
         <div class="row">
-            <p>
-                Mediante la impresión de esta ficha de matrícula, reconozco no tener cruces de horarios ni
-                inconsistencias en mi matrícula.
-                En caso contrario, tengo conocimiento de que tales inconsistencias serán corregidas automáticamente por
-                el SGA.
-            </p>
+            <div class="col-xs-12">
+                <p>
+                    Mediante la impresión de esta ficha de matrícula, reconozco no tener cruces de horarios ni
+                    inconsistencias en mi matrícula.
+                    En caso contrario, tengo conocimiento de que tales inconsistencias serán corregidas automáticamente por
+                    el SGA.
+                </p>
+            </div>
         </div>
         @if(!$alumno->pago)
             <div class="row">
