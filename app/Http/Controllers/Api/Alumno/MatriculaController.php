@@ -101,11 +101,11 @@ class MatriculaController extends Controller
             return response(['message' => 'Alumno Desactivado'], 403);
         }
         if(!user()->administrador()){
-            if($estado_alumno->estado_id != 42){
+            /*if($estado_alumno->estado_id != 42){
                 return response([
                     'message' => 'La matrícula en esta escuela no está en las fechas permitidas. Error 0x05'
                 ], 403);
-            }
+            }*/
         }
         /**
          * No revisar la capacidad para estos alumnos
@@ -129,6 +129,13 @@ class MatriculaController extends Controller
         }
 
         $valida_matricula = $this->revisaValidadMatricula($alumno, $request, $semestre, $promedios);
+
+        if ($alumno->rendimientosSinCurricula($semestre)->get()->count() >= config('settings.numero_maximo_cursos') && !$sin_restricciones_capacidad) {
+            return response([
+                'message' => 'No puede matricularse a más de dos cursos'
+            ], 403);
+        }
+
 
         if (!user()->administrador()) {
             if (!$valida_matricula->estado) {
@@ -182,21 +189,22 @@ class MatriculaController extends Controller
             'Grupo' => explode('-', $request->get('seccion'))[1] ?: '1',
             'Semestre' => $semestre,
             'TipoAprobado' => 'M',
-            'Vez' => $request->get('veces') + 1,
+            'Vez' => (int)$request->get('veces') + 1,
             'Promedio' => 0,
             'PromedioAntes' => 0,
             'UsuarioRegistro' => user()->getId(),
             'Aplazado' => 'NP',
             'EsAplazado' => 0,
-            'Observaciones' => $request->has('motivo') ? $request->get('motivo') : 'Matrícula 2019-2',
-            'modificable' => true,
+            'Observaciones' => $request->has('motivo') ? $request->get('motivo') : 'Matrícula 2020-0',
+            'modificable' => guard()=='admin'?false:true,
             'adicional' => 0
         ]);
 
         return response([
             'rendimiento' => [
                 'seccion' => $rendimiento->Seccion . '-' . $rendimiento->Grupo,
-                'id' => $rendimiento->Rendimiento
+                'id' => $rendimiento->Rendimiento,
+                'modificable' => $rendimiento->modificable
             ],
             'message' => $valida_matricula->mensaje
         ], 200);

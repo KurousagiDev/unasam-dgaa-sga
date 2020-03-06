@@ -423,6 +423,7 @@
                         curso.matriculado = true;
                         $("#panel_matricula").niftyOverlay('hide');
                         curso.rendimiento = response.data.rendimiento;
+                        curso.modificable = response.data.rendimiento.modificable;
                     }).catch(function (response) {
                         swal('Error', response.data.message, 'error');
                         $("#panel_matricula").niftyOverlay('hide');
