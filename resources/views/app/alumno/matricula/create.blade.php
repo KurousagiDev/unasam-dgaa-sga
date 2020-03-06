@@ -95,12 +95,14 @@
                                     </h4>
                                     <p class="text-semibold">Puede llevar hasta el @{{ ciclo_maximo_romano }} ciclo</p>
                                 </div>
+                                @if(user()->administrador())
                                 <div class="col-md-6 text-center">
                                     <a class="btn btn-pink btn-lg btn-labeled"
                                        href="{{route('alumno.matricula.edit', [$alumno->getId(), $semestre])}}">
                                         <i class="psi-pen-5 btn-label"></i> Ir al retiro de materia
                                     </a>
                                 </div>
+                                @endif
                             </div>
                             <hr>
                             <div class="row">
