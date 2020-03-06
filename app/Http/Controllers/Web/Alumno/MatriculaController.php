@@ -137,7 +137,7 @@ class MatriculaController extends Controller
         }
         if ($semestre == '2020-0') {
             if (!user()->administrador()) {
-                 abort(403, 'No se puede imprimir una ficha para la prematrícula');
+               //  abort(403, 'No se puede imprimir una ficha para la prematrícula');
             }
         }
         if ($semestre == '2019-2') {
@@ -154,6 +154,7 @@ class MatriculaController extends Controller
                 ->where('Semestre', '!=', '2017-0')
                 ->where('Semestre', '!=', '2018-0')
                 ->where('Semestre', '!=', '2019-0')
+                ->where('Semestre', '!=', '2020-0')
                 ->count();
         });
 
@@ -262,29 +263,32 @@ class MatriculaController extends Controller
         }
         $rendimiento = Rendimiento::findOrFail($id);
 
-        if (!user()->administrador()) {
-            if (!$rendimiento->modificable) {
+        if (guard()=='admin') {
+            if (!user()->esCoordinadorNivelacion() && !user()->administrador()) {
                 return response([
-                    'message' => 'No se puede modificar, matriculas anteriores'
+                    'message' => 'No se puede modificar'
                 ], 401);
             }
             //    abort(403);
         }
-        if (!user()->administrador()) {
-            return response([
-                'msg' => 'No se puede modificar'
-            ], 401);
+        if (guard() == 'alumno') {
+            if (!$rendimiento->modificable) {
+                return response([
+                    'msg' => 'No se puede modificar'
+                ], 401);
+            }
         }
 
-        /*   if (!user()->administrador()) {
-               if (!$rendimiento->modificable) {
+
+           if (!user()->administrador()) {
+              /* if (!$rendimiento->modificable) {
                    return response([
                        'msg' => 'No se puede modificar'
                    ], 401);
                }
-               abort(403);
+               abort(403);*/
            }
-   */
+
 
         $rendimiento_audit = $rendimiento->toArray();
        // unset($rendimiento_audit['Rendimiento']);
