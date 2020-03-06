@@ -39,7 +39,7 @@
             <span v-else class="label label-danger">Sin grupos</span>
         </td>
         <td v-if="curso.llevable || curso.matriculado">
-            <button v-if="curso.matriculado == 1 {{user()->administrador()?'':'&& curso.llevable'}}"
+            <button v-if="curso.matriculado == 1 || curso.matriculado {{user()->administrador()?'':'&& curso.llevable'}}"
                     @click.prevent="quitarMatricula(curso)"
                     @if(guard()=='alumno')
                     :disabled="!curso.modificable"
