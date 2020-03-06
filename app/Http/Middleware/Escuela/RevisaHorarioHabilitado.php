@@ -23,7 +23,7 @@ class RevisaHorarioHabilitado
                 if ($request->wantsJson()) {
                     return response(['mensaje' => 'La programación de horarios no está dentro de las fechas establecidas - A partir del 05/09/2019 12:00pm'], 403);
                 }
-                return abort(403, 'La programación de horarios no está dentro de las fechas establecidas - A partir del 05/09/2019 12:00pm');            }
+            }
             // if(!user()->escuelas->contains('id', '16'))
             //    return response(['mensaje' => 'La programación de horarios no está dentro de las fechas establecidas'],403);
         }
