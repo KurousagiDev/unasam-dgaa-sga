@@ -30,7 +30,7 @@ class Horario2Controller extends Controller
     {
 
         if (guard() == 'alumno') {
-            abort(403, 'Los horarios estárán habilitados a partir de las 3pm.');
+         //   abort(403, 'Los horarios estárán habilitados a partir de las 3pm.');
 
             if ($escuela->horario()) {
                 if (!$escuela->horario()->validado) {
