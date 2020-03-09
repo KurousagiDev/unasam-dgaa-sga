@@ -381,7 +381,7 @@ class CargaController extends Controller
 
             if(user()->administrador()){
                 CargaModificada::create([
-                    'curso_programado_id' => $curso->CursoProgramado,
+                    'curso_programado_id' => $curso->CursoProgramadoGrupo,
                     'curso_programado_type' => 'App\CursoProgramadoGrupo',
                     'docente' => $datos_originales['trabajador'],
                     'seccion' => $datos_originales['seccion'],
