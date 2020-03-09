@@ -9,6 +9,7 @@ use App\CursoProgramadoEliminado;
 use App\CursoProgramadoGrupo;
 use App\CursoProgramadoGrupoEliminado;
 use App\DepartamentoAcademico;
+use App\Models\Audit\CargaModificada;
 use App\Rendimiento;
 use App\Trabajador;
 use DB;
@@ -199,13 +200,20 @@ class CargaController extends Controller
 
             $curso = CursoProgramado::findOrFail($id);
 
-                        if (!user()->administrador()) {
-                            if (!$curso->modificable) {
-                                return response([
-                                    'mensaje' => 'No puede eliminar o modificar la carga ya programada'
-                                ], 403);
-                            }
-                        }
+            if (!user()->administrador()) {
+                if (!$curso->modificable) {
+                    return response([
+                        'mensaje' => 'No puede eliminar o modificar la carga ya programada'
+                    ], 403);
+                }
+            }
+           $datos_originales = [
+               'trabajador' => $curso->Trabajador,
+               'trabajador_teoria' => $curso->TrabajadorTeoria,
+               'seccion' => $curso->Seccion,
+               'grupo' => $curso->Grupo,
+               'tipo' => $curso->Tipo
+           ];
 
             $datos = $request->get('seccion');
 
@@ -272,6 +280,23 @@ class CargaController extends Controller
             $datos['TrabajadorTeoria'] = $datos['TrabajadorTeoria'] ? $datos['TrabajadorTeoria'] : null;
             $datos['Trabajador'] = $datos['Trabajador'] ? $datos['Trabajador'] : null;
             $curso->update($datos);
+
+            if(user()->administrador()){
+                CargaModificada::create([
+                    'curso_programado_id' => $curso->CursoProgramado,
+                    'curso_programado_type' => 'App\CursoProgramado',
+                    'docente' => $datos_originales['docente'],
+                    'seccion' => $datos_originales['seccion'],
+                    'grupo' => $datos_originales['grupo'],
+                    'tipo' => $datos_originales['tipo'],
+                    'docente_acta' => $datos_originales['trabajador'],
+                    'docente_nuevo' => $datos['Trabajador'],
+                    'seccion_nuevo' => $datos['Seccion'],
+                    'grupo_nuevo' => $datos['Grupo'],
+                    'tipo_nuevo' =>  $curso->tipo,
+                    'docente_acta_nuevo' => $datos['TrabajadorTeoria']
+                ]);
+            }
 
             $grupos = CursoProgramadoGrupo::where('Semestre', $curso->Semestre)->where('Curso', $curso->Curso)
                 ->where('Escuela', $curso->Escuela)->where('Curricula', $curso->Curricula)
