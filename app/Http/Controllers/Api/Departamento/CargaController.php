@@ -212,7 +212,7 @@ class CargaController extends Controller
                'trabajador_teoria' => $curso->TrabajadorTeoria,
                'seccion' => $curso->Seccion,
                'grupo' => $curso->Grupo,
-               'tipo' => $curso->Tipo
+               'tipo' => $curso->tipo
            ];
 
             $datos = $request->get('seccion');
