@@ -287,12 +287,12 @@ class CargaController extends Controller
                     'curso_programado_type' => 'App\CursoProgramado',
                     'docente' => $datos_originales['trabajador_teoria'],
                     'seccion' => $datos_originales['seccion'],
-                    'grupo' => $datos_originales['grupo'],
+                    'grupo' => null,
                     'tipo' => $datos_originales['tipo'],
                     'docente_acta' => $datos_originales['trabajador'],
                     'docente_nuevo' => $datos['Trabajador'],
                     'seccion_nuevo' => $datos['Seccion'],
-                    'grupo_nuevo' => $datos['Grupo'],
+                    'grupo_nuevo' => null,
                     'tipo_nuevo' =>  $curso->tipo,
                     'docente_acta_nuevo' => $datos['TrabajadorTeoria']
                 ]);
