@@ -294,8 +294,8 @@ class CargaController extends Controller
                     'seccion_nuevo' => $datos['Seccion'],
                     'grupo_nuevo' => null,
                     'tipo_nuevo' =>  $curso->tipo,
-                    'eliminador_type' =>  get_class(user()),
-                    'eliminador_id' =>  user()->getId(),
+                    'modificador_type' =>  get_class(user()),
+                    'modificador_id' =>  user()->getId(),
                     'docente_acta_nuevo' => $datos['Trabajador']
                 ]);
             }
@@ -392,8 +392,8 @@ class CargaController extends Controller
                     'seccion_nuevo' => $datos['Seccion'],
                     'grupo_nuevo' => $datos['Grupo'],
                     'tipo_nuevo' =>  null,
-                    'eliminador_type' =>  get_class(user()),
-                    'eliminador_id' =>  user()->getId(),
+                    'modificador_type' =>  get_class(user()),
+                    'modificador_id' =>  user()->getId(),
                     'docente_acta_nuevo' => null
                 ]);
             }
