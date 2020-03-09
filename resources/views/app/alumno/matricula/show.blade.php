@@ -120,7 +120,7 @@
                 </table>
             </div>
         </div>
-        @if($semestre = '2020-0')
+        @if($semestre == '2020-0')
         <div class="row">
             <div class="col-xs-12">
                 <p>
