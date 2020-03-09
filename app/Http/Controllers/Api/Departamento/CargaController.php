@@ -322,6 +322,12 @@ class CargaController extends Controller
                 }
 
             }
+            $datos_originales = [
+                'trabajador' => $curso->Trabajador,
+                'seccion' => $curso->Seccion,
+                'grupo' => $curso->Grupo,
+                'tipo' => $curso->tipo
+            ];
 
             $datos = $request->get('grupo');
 
@@ -372,6 +378,25 @@ class CargaController extends Controller
             $docente = $docente ? utf8_encode($docente->NombreCompleto) : '-- Sin asignacion --';
 
             $curso->update($datos);
+
+            if(user()->administrador()){
+                CargaModificada::create([
+                    'curso_programado_id' => $curso->CursoProgramado,
+                    'curso_programado_type' => 'App\CursoProgramado',
+                    'docente' => $datos_originales['trabajador'],
+                    'seccion' => $datos_originales['seccion'],
+                    'grupo' => $datos_originales['grupo'],
+                    'tipo' => null,
+                    'docente_acta' => null,
+                    'docente_nuevo' => $datos['Trabajador'],
+                    'seccion_nuevo' => $datos['Seccion'],
+                    'grupo_nuevo' => $datos['Grupo'],
+                    'tipo_nuevo' =>  null,
+                    'eliminador_type' =>  get_class(user()),
+                    'eliminador_id' =>  user()->getId(),
+                    'docente_acta_nuevo' => null
+                ]);
+            }
 
             $curso->Nombredocente = $docente;
             return response([
