@@ -198,7 +198,7 @@ class CargaController extends Controller
         if ($request->get('tipo') == 'T') {
 
             $curso = CursoProgramado::findOrFail($id);
-            /*
+
                         if (!user()->administrador()) {
                             if (!$curso->modificable) {
                                 return response([
@@ -206,7 +206,7 @@ class CargaController extends Controller
                                 ], 403);
                             }
                         }
-            */
+
             $datos = $request->get('seccion');
 
             $cruzeHorario = DB::connection('sqlsrv')->selectOne("SELECT COUNT(c.Semestre) AS cantidad FROM cargalectivazet c WHERE c.sede=? AND c.escuela=? AND c.curricula=?
@@ -288,12 +288,12 @@ class CargaController extends Controller
             $curso = CursoProgramadoGrupo::findOrFail($id);
 
             if (!user()->administrador()) {
-               /* if (!$curso->modificable) {
+                if (!$curso->modificable) {
                     return response([
                         'mensaje' => 'No puede eliminar o modificar la carga ya programada'
                     ], 403);
                 }
-               */
+
             }
 
             $datos = $request->get('grupo');
