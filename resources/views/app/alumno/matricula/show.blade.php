@@ -7,7 +7,7 @@
         @include('auth._header')
         <div class="row">
             <div class="col-xs-8">
-                @if($alumno->pago)
+                @if($alumno->pago || $semestre != '2020-0')
                     <h2>Ficha de Matricula
                         <small>{{$semestre->Semestre}}</small>
                     </h2>
@@ -63,7 +63,7 @@
                         <th>Ciclo</th>
                         <th>Créditos</th>
                         <th>Vez</th>
-                        <th>Costo{{ !$alumno->pago?'.':'' }}</th>
+                        <th>Costo{{ !$alumno->pago || $semestre != '2020-0'?'.':'' }}</th>
                     </tr>
                     </thead>
                     <tbody>
@@ -140,6 +140,7 @@
             </div>
         </div>
         @if(!$alumno->pago)
+            @if($semestre != '2020-0')
             <div class="row">
                 <div class="col-xs-12">
                     <h3 class="text-bold">Documento de caracter informativo. La información contenidad en este documento
@@ -147,6 +148,7 @@
                         solamente de índole informativo y no tiene validez para trámites oficiales.</h3>
                 </div>
             </div>
+            @endif
         @endif
         @if($estado_alumno && !$estado_alumno->puede_matricularse)
             <div class="row">
