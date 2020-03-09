@@ -12,6 +12,7 @@ class CargaModificada extends Model
     protected $fillable = [
         'curso_programado_id', 'curso_programado_type',
         'docente', 'seccion', 'grupo', 'tipo', 'docente_acta',
-        'docente_nuevo', 'seccion_nuevo', 'grupo_nuevo', 'tipo_nuevo', 'docente_acta_nuevo'
+        'docente_nuevo', 'seccion_nuevo', 'grupo_nuevo', 'tipo_nuevo', 'docente_acta_nuevo',
+        'eliminador_type', 'eliminador_id'
     ];
 }

@@ -294,6 +294,8 @@ class CargaController extends Controller
                     'seccion_nuevo' => $datos['Seccion'],
                     'grupo_nuevo' => null,
                     'tipo_nuevo' =>  $curso->tipo,
+                    'eliminador_type' =>  get_class(user()),
+                    'eliminador_id' =>  user()->getId(),
                     'docente_acta_nuevo' => $datos['TrabajadorTeoria']
                 ]);
             }
