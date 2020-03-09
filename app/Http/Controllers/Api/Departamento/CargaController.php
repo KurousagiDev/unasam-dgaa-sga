@@ -281,7 +281,6 @@ class CargaController extends Controller
             $datos['Trabajador'] = $datos['Trabajador'] ? $datos['Trabajador'] : null;
             $curso->update($datos);
 
-            if(user()->administrador()){
                 CargaModificada::create([
                     'curso_programado_id' => $curso->CursoProgramado,
                     'curso_programado_type' => 'App\CursoProgramado',
@@ -290,7 +289,7 @@ class CargaController extends Controller
                     'grupo' => null,
                     'tipo' => $datos_originales['tipo'],
                     'docente_acta' => $datos_originales['trabajador'],
-                    'docente_nuevo' => $datos['Trabajador'],
+                    'docente_nuevo' => $datos['TrabajadorTeoria'],
                     'seccion_nuevo' => $datos['Seccion'],
                     'grupo_nuevo' => null,
                     'tipo_nuevo' =>  $curso->tipo,
@@ -298,7 +297,7 @@ class CargaController extends Controller
                     'modificador_id' =>  user()->getId(),
                     'docente_acta_nuevo' => $datos['Trabajador']
                 ]);
-            }
+
 
             $grupos = CursoProgramadoGrupo::where('Semestre', $curso->Semestre)->where('Curso', $curso->Curso)
                 ->where('Escuela', $curso->Escuela)->where('Curricula', $curso->Curricula)
@@ -379,7 +378,6 @@ class CargaController extends Controller
 
             $curso->update($datos);
 
-            if(user()->administrador()){
                 CargaModificada::create([
                     'curso_programado_id' => $curso->CursoProgramadoGrupo,
                     'curso_programado_type' => 'App\CursoProgramadoGrupo',
@@ -396,7 +394,7 @@ class CargaController extends Controller
                     'modificador_id' =>  user()->getId(),
                     'docente_acta_nuevo' => null
                 ]);
-            }
+
 
             $curso->Nombredocente = $docente;
             return response([
