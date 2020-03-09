@@ -7,13 +7,13 @@
         @include('auth._header')
         <div class="row">
             <div class="col-xs-8">
-                @if($alumno->pago || $semestre != '2020-0')
+                @if($alumno->pago || $semestre->Semestre != '2020-0')
                     <h2>Ficha de Matricula
-                        <small>{{$semestre->Semestre}}</small>
+                        <small>{{$semestre->Semestre->Semestre}}</small>
                     </h2>
                 @else
                     <h2>Vista previa de matrícula
-                        <small>{{$semestre->Semestre}}</small>
+                        <small>{{$semestre->Semestre->Semestre}}</small>
                     </h2>
                 @endif
             </div>
@@ -63,7 +63,7 @@
                         <th>Ciclo</th>
                         <th>Créditos</th>
                         <th>Vez</th>
-                        <th>Costo{{ !$alumno->pago || $semestre != '2020-0'?'.':'' }}</th>
+                        <th>Costo{{ !$alumno->pago || $semestre->Semestre != '2020-0'?'.':'' }}</th>
                     </tr>
                     </thead>
                     <tbody>
@@ -76,7 +76,7 @@
                             <td>{{$curso?$curso->curso->Ciclo:''}}</td>
                             <td>{{$curso?$curso->curso->NumeroCreditos:''}}</td>
                             <td>{{$curso->veces}}</td>
-                            @if($semestre == '2020-0')
+                            @if($semestre->Semestre == '2020-0')
                                 <td class="text-right">{{$curso?$curso->costo=$curso->curso->NumeroCreditos*40:''}}.00
                                     **
                                 </td>
@@ -94,7 +94,7 @@
                         <td class="text-bold">Créditos:</td>
                         <td class="text-bold">{{$cursos->sum('curso.NumeroCreditos')}}</td>
                         <td class="text-bold">Costo:</td>
-                        <td class="text-bold text-right">S/. {{$cursos->sum('costo')}}.00 {{$semestre=='2020-0'?'**':''}}</td>
+                        <td class="text-bold text-right">S/. {{$cursos->sum('costo')}}.00 {{$semestre->Semestre=='2020-0'?'**':''}}</td>
                     </tr>
                     <tr>
                         <td colspan="5"></td>
@@ -110,7 +110,7 @@
                         <td colspan="2" class="text-bold">Costo total:</td>
                         <td class="text-bold text-right">
                             S/. {{$cursos->sum('costo') + $alumno->costo_matricula}}
-                            .00 {{$semestre=='2020-0'?'**':''}}
+                            .00 {{$semestre->Semestre=='2020-0'?'**':''}}
                             @if(user()->administrador())
                                 -
                             @endif
@@ -120,7 +120,7 @@
                 </table>
             </div>
         </div>
-        @if($semestre == '2020-0')
+        @if($semestre->Semestre == '2020-0')
         <div class="row">
             <div class="col-xs-12">
                 <p>
@@ -140,7 +140,7 @@
             </div>
         </div>
         @if(!$alumno->pago)
-            @if($semestre != '2020-0')
+            @if($semestre->Semestre != '2020-0')
             <div class="row">
                 <div class="col-xs-12">
                     <h3 class="text-bold">Documento de caracter informativo. La información contenidad en este documento
@@ -158,7 +158,7 @@
         @if($alumno->pago)
             <div class="row">
                 <div class="col-xs-4 col-xs-offset-8 text-right">
-                    {!! QrCode::errorCorrection('M')->margin(0)->size(150)->generate(route('alumno.matricula.show', [$alumno, $semestre->Semestre])) !!}
+                    {!! QrCode::errorCorrection('M')->margin(0)->size(150)->generate(route('alumno.matricula.show', [$alumno, $semestre->Semestre->Semestre])) !!}
                 </div>
             </div>
         @endif
