@@ -9,11 +9,11 @@
             <div class="col-xs-8">
                 @if($alumno->pago || $semestre->Semestre != '2020-0')
                     <h2>Ficha de Matricula
-                        <small>{{$semestre->Semestre->Semestre}}</small>
+                        <small>{{$semestre->Semestre}}</small>
                     </h2>
                 @else
                     <h2>Vista previa de matrícula
-                        <small>{{$semestre->Semestre->Semestre}}</small>
+                        <small>{{$semestre->Semestre}}</small>
                     </h2>
                 @endif
             </div>
@@ -158,7 +158,7 @@
         @if($alumno->pago)
             <div class="row">
                 <div class="col-xs-4 col-xs-offset-8 text-right">
-                    {!! QrCode::errorCorrection('M')->margin(0)->size(150)->generate(route('alumno.matricula.show', [$alumno, $semestre->Semestre->Semestre])) !!}
+                    {!! QrCode::errorCorrection('M')->margin(0)->size(150)->generate(route('alumno.matricula.show', [$alumno, $semestre->Semestre])) !!}
                 </div>
             </div>
         @endif
