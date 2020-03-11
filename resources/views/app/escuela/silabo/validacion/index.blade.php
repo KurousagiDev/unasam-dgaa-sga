@@ -94,8 +94,8 @@
                                             </a>
                                         @endif
                                             <a href="/trabajador/{{$silabo->docente->codigo}}/silabo_competencias/{{$silabo->CursoProgramado}}?download=1"
-                                               class="btn btn-default btn-icon btn-xs btn-hover-mint"
-                                               target="_blank">
+                                               class="add-tooltip btn btn-default btn-icon btn-xs btn-hover-mint"
+                                               target="_blank" data-toggle="tooltip" data-original-title="Descargar">
                                                 <i class="pli-download-from-cloud"></i>
                                             </a>
                                     </td>
