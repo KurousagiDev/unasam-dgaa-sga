@@ -9,6 +9,7 @@ use App\CursoProgramadoEliminado;
 use App\CursoProgramadoGrupo;
 use App\CursoProgramadoGrupoEliminado;
 use App\DepartamentoAcademico;
+use App\Models\Audit\CargaModificada;
 use App\Rendimiento;
 use App\Trabajador;
 use DB;
@@ -198,15 +199,22 @@ class CargaController extends Controller
         if ($request->get('tipo') == 'T') {
 
             $curso = CursoProgramado::findOrFail($id);
-            /*
-                        if (!user()->administrador()) {
-                            if (!$curso->modificable) {
-                                return response([
-                                    'mensaje' => 'No puede eliminar o modificar la carga ya programada'
-                                ], 403);
-                            }
-                        }
-            */
+
+            if (!user()->administrador()) {
+                if (!$curso->modificable) {
+                    return response([
+                        'mensaje' => 'No puede eliminar o modificar la carga ya programada'
+                    ], 403);
+                }
+            }
+           $datos_originales = [
+               'trabajador' => $curso->Trabajador,
+               'trabajador_teoria' => $curso->TrabajadorTeoria,
+               'seccion' => $curso->Seccion,
+               'grupo' => $curso->Grupo,
+               'tipo' => $curso->tipo
+           ];
+
             $datos = $request->get('seccion');
 
             $cruzeHorario = DB::connection('sqlsrv')->selectOne("SELECT COUNT(c.Semestre) AS cantidad FROM cargalectivazet c WHERE c.sede=? AND c.escuela=? AND c.curricula=?
@@ -273,6 +281,24 @@ class CargaController extends Controller
             $datos['Trabajador'] = $datos['Trabajador'] ? $datos['Trabajador'] : null;
             $curso->update($datos);
 
+                CargaModificada::create([
+                    'curso_programado_id' => $curso->CursoProgramado,
+                    'curso_programado_type' => 'App\CursoProgramado',
+                    'docente' => $datos_originales['trabajador_teoria'],
+                    'seccion' => $datos_originales['seccion'],
+                    'grupo' => null,
+                    'tipo' => $datos_originales['tipo'],
+                    'docente_acta' => $datos_originales['trabajador'],
+                    'docente_nuevo' => $datos['TrabajadorTeoria'],
+                    'seccion_nuevo' => $datos['Seccion'],
+                    'grupo_nuevo' => null,
+                    'tipo_nuevo' =>  $curso->tipo,
+                    'modificador_type' =>  get_class(user()),
+                    'modificador_id' =>  user()->getId(),
+                    'docente_acta_nuevo' => $datos['Trabajador']
+                ]);
+
+
             $grupos = CursoProgramadoGrupo::where('Semestre', $curso->Semestre)->where('Curso', $curso->Curso)
                 ->where('Escuela', $curso->Escuela)->where('Curricula', $curso->Curricula)
                 ->where('Seccion', $curso->Seccion)
@@ -288,13 +314,19 @@ class CargaController extends Controller
             $curso = CursoProgramadoGrupo::findOrFail($id);
 
             if (!user()->administrador()) {
-               /* if (!$curso->modificable) {
+                if (!$curso->modificable) {
                     return response([
                         'mensaje' => 'No puede eliminar o modificar la carga ya programada'
                     ], 403);
                 }
-               */
+
             }
+            $datos_originales = [
+                'trabajador' => $curso->Trabajador,
+                'seccion' => $curso->Seccion,
+                'grupo' => $curso->Grupo,
+                'tipo' => $curso->tipo
+            ];
 
             $datos = $request->get('grupo');
 
@@ -345,6 +377,24 @@ class CargaController extends Controller
             $docente = $docente ? utf8_encode($docente->NombreCompleto) : '-- Sin asignacion --';
 
             $curso->update($datos);
+
+                CargaModificada::create([
+                    'curso_programado_id' => $curso->CursoProgramadoGrupo,
+                    'curso_programado_type' => 'App\CursoProgramadoGrupo',
+                    'docente' => $datos_originales['trabajador'],
+                    'seccion' => $datos_originales['seccion'],
+                    'grupo' => $datos_originales['grupo'],
+                    'tipo' => null,
+                    'docente_acta' => null,
+                    'docente_nuevo' => $datos['Trabajador'],
+                    'seccion_nuevo' => $datos['Seccion'],
+                    'grupo_nuevo' => $datos['Grupo'],
+                    'tipo_nuevo' =>  null,
+                    'modificador_type' =>  get_class(user()),
+                    'modificador_id' =>  user()->getId(),
+                    'docente_acta_nuevo' => null
+                ]);
+
 
             $curso->Nombredocente = $docente;
             return response([

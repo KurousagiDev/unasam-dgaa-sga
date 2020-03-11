@@ -47,11 +47,12 @@ class ActividadSemestralController extends Controller
         if (user()->esConsultas()) {
             abort(403);
         }
+        $semestre = $this->inicializarSemestre($request);
         $cursos = collect(DB::connection('sqlsrv')->select('kw_docente_carga_horas_reales ?,?,?,?,?,?', array('01', $trabajador->DepartamentoAcademico,
-            config('settings')->semestre, 'C', $trabajador->Trabajador, 'N')));
+            $semestre, 'C', $trabajador->Trabajador, 'N')));
         //  dd($cursos);
 
-        $cargas = CursoProgramado::where('TrabajadorTeoria', $trabajador->Trabajador)->where('Semestre', config('settings')->semestre)
+        $cargas = CursoProgramado::where('TrabajadorTeoria', $trabajador->Trabajador)->where('Semestre', $semestre)
             ->whereIn('tipo', ['N', 'P'])
             ->get();
 
@@ -62,7 +63,7 @@ class ActividadSemestralController extends Controller
 
         if (request()->has('ajax')) {
             //dd(ActividadSemestral::where('trabajador_id', $trabajador->getId())->get());
-            return ActividadSemestral::where('semestre', config('settings')->semestre)->where('trabajador_id', $trabajador->getId())->first();
+            return ActividadSemestral::where('semestre', $semestre)->where('trabajador_id', $trabajador->getId())->first();
         }
         return view('pages.trabajador.actividad_semestral.create', compact('trabajador', 'cursos', 'actividades', 'cargas'));
     }
