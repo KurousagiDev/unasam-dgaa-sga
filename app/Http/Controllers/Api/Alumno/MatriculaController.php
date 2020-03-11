@@ -106,10 +106,11 @@ class MatriculaController extends Controller
             return response(['message' => 'Alumno Desactivado'], 403);
         }
         if(!user()->administrador()){
+            return response([
+                'message' => 'La matrícula no está en las fechas permitidas. Error 0x05'
+            ], 403);
             /*if($estado_alumno->estado_id != 42){
-                return response([
-                    'message' => 'La matrícula en esta escuela no está en las fechas permitidas. Error 0x05'
-                ], 403);
+
             }*/
         }
         /**

@@ -264,10 +264,10 @@ class MatriculaController extends Controller
         $rendimiento = Rendimiento::findOrFail($id);
 
         if (guard()=='admin') {
-            if (!user()->esCoordinadorNivelacion() && !user()->administrador()) {
+            if (!user()->administrador()) {
                 return response([
-                    'message' => 'No se puede modificar'
-                ], 401);
+                    'message' => 'La matrícula no está en las fechas permitidas. Error 0x05'
+                ], 403);
             }
             //    abort(403);
         }
