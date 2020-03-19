@@ -46,7 +46,7 @@ class ReporteController extends Controller
         $this->validate($request, [
             'password' => 'required|confirmed'
         ]);
-        $usuario = User::where('username', user()->getId())->first();
+        $usuario = User::where('username', user()->getUsername())->first();
 
         if(!$usuario){
             return back()->with('status', 'No se encontró un usuario, contactarse con la Oficina General de Estudios')->with('color', 'danger');
