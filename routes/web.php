@@ -114,6 +114,7 @@ Route::get('manuales', 'ReporteController@manuales');
 Route::get('privacidad', 'ReporteController@privacidad');
 Route::get('miembros_de_mesa', 'ReporteController@miembrosDeMesa');
 Route::get('sva', 'ReporteController@sva');
+Route::post('sva/reset_password', 'ReporteController@svaResetPassword');
 Route::get('indicadores', 'ReporteController@indicadores')->name('indicadores.index');
 Route::get('desaprobados/general', 'ReporteController@desaprobadosGeneral');
 
