@@ -47,7 +47,8 @@
                             </div>
                             <div class="row">
                                 <div class="col-md-12">
-                                    <p>Esta contraseña es válida <b>solamente</b> si no ha hecho ninguna modificación de contraseña. En caso contrario puede cambiar su contraseña del capus a continuacion: </p>
+                                    <p>Esta contraseña es válida <b>solamente</b> si no ha hecho ninguna modificación de
+                                        contraseña. En caso contrario puede cambiar su contraseña del campus en el siguiente menú: </p>
                                 </div>
                             </div>
                             <div class="row mar-top">
@@ -60,12 +61,14 @@
                                 <div class="row">
                                     <div class="col-md-6">
                                         <label for="password">Ingrese nueva contraseña</label>
-                                        <input type="password" id="password" v-model="password" name="password" class="form-control"
+                                        <input type="password" id="password" v-model="password" name="password"
+                                               class="form-control"
                                                required maxlength="15" min="6">
                                     </div>
                                     <div class="col-md-6">
                                         <label for="password_confirmation">Repita nueva contraseña</label>
-                                        <input type="password" id="password_confirmation" v-model="password_confirmation"
+                                        <input type="password" id="password_confirmation"
+                                               v-model="password_confirmation"
                                                name="password_confirmation" required maxlength="15" min="6"
                                                class="form-control">
                                     </div>
@@ -73,9 +76,12 @@
                                 <div class="row mar-top">
                                     <div class="col-md-5">
                                         <button type="submit" class="btn btn-default btn-hover-info"
-                                                v-if="password === password_confirmation && password.length > 6">Cambiar contraseña</button>
+                                                v-if="password === password_confirmation && password.length > 6">Cambiar
+                                            contraseña
+                                        </button>
                                         <p v-if="password.length <= 6">Debe tener más de 6 caracteres</p>
-                                        <p v-if="password !== password_confirmation && password.length > 6">Las contraseñas no coinciden</p>
+                                        <p v-if="password !== password_confirmation && password.length > 6">Las
+                                            contraseñas no coinciden</p>
                                     </div>
                                 </div>
                             </form>
