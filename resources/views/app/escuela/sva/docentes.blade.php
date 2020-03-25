@@ -139,7 +139,7 @@
                                         <tr>
                                             <th class="text-center" width="%3">N°</th>
                                             <th class="text-center">Código</th>
-                                            <th class="text-center">Alumno</th>
+                                            <th class="text-center">Docente</th>
                                             <th class="text-center">Materia</th>
                                             <th class="text-center">Fecha y hora de ingreso</th>
                                         </tr>
@@ -149,7 +149,7 @@
                                             <tr>
                                                 <td class="text-center">{{$k+1}}</td>
                                                 <td>{{$svad->codigo}}</td>
-                                                <td>{{$svad->alumno}}</td>
+                                                <td>{{$svad->docente}}</td>
                                                 <td>{{$svad->curso}}</td>
                                                 <td>{{$svad->hora}}</td>
                                             </tr>
@@ -216,7 +216,7 @@
             methods: {},
             computed: {
                 link: function () {
-                    return '/campus/escuela/' + this.escuela + '/alumnos/' + this.semestre
+                    return '/campus/escuela/' + this.escuela + '/docentes/' + this.semestre
                 }
             }
         });
