@@ -240,3 +240,9 @@ Route::group(['prefix' => 'biblioteca', 'middleware' => ['web', 'director_escuel
     Route::get('libros', 'Web\Biblioteca\AlumnosController@libros')->name('biblioteca.libros');
     Route::get('libros/todos', 'Web\Biblioteca\AlumnosController@librosAll')->name('biblioteca.libros.todos');
 });
+
+Route::group(['prefix' => 'campus', 'middleware' => ['web']], function () {
+    Route::get('escuela/{escuela}/seleccion', 'Web\Escuela\SvaController@seleccion')->name('escuela.sva.seleccion');
+    Route::get('escuela/{escuela}/alumnos/{semestre}', 'Web\Escuela\SvaController@alumnos')->name('escuela.sva.alumnos');
+    Route::get('escuela/{escuela}/docentes/{semestre}', 'Web\Escuela\SvaController@docentes')->name('escuela.sva.docentes');
+});
