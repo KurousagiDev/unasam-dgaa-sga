@@ -107,7 +107,9 @@ class HomeController extends Controller
                 // return redirect(route('escuela.matricula.sinpago.index', user()->escuelas->first()));
                 return redirect(route('escuela.show', user()->escuelas->first()));
             }
-
+            if (user()->id === 97) {
+                return redirect(route('dashboard.jefatura', user()));
+            }
             if (!user()->administrador()) {
                 return redirect(route('user.show', user()));
             }

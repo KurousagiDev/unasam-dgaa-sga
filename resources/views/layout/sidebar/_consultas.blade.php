@@ -9,6 +9,13 @@
            </span>
     </a>
 </li>
+
+@if(user()->id === 97)
+    <li class="list-divider"></li>
+    <li class="list-header">Campus Digital</li>
+    @include('layout.sidebar._sidebar_item', ['id' => 'departamento_sva_show', 'url' => route('escuela.sva.seleccion',[user()->escuelas()->first(),config('settings.semestre')]),
+        'icon' => 'ti-notepad', 'text' => 'Uso del campus digital', 'is_title' => true, 'new' => true])
+@endif
 <li class="list-divider"></li>
 
 <li class="list-header">Alumnos</li>

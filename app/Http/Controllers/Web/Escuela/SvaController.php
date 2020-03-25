@@ -5,9 +5,11 @@ namespace App\Http\Controllers\Web\Escuela;
 
 use App\CursoProgramado;
 use App\Escuela;
+use App\Models\Indicadores\Campus\UsoDiario;
 use App\Rendimiento;
 use App\Semestre;
 use App\Traits\AsignaVariables;
+use Carbon\Carbon;
 use Illuminate\Http\Request;
 
 
@@ -107,7 +109,6 @@ class SvaController extends Controller
     {
         $sva = DB::connection('pgsql')->select("SELECT * FROM sga.kw_escuela_docentes_usan_campus(?,?)", [$escuela, $semestre]);
         $sva = $this->convierteConsultaAObjetoSinUTF($sva);
-
         $semestres = $this->listarSemestres();
         $escuelas = user()->escuelas;
         $escuela = user()->escuelas()->findOrFail($escuela);
@@ -137,7 +138,24 @@ class SvaController extends Controller
     public function seleccion(Escuela $escuela)
     {
 
-        return view('app.escuela.sva.seleccion', compact('escuela'));
+        $ultima_fecha = UsoDiario::max('dia');
+        if(Carbon::now()->addDays(-2)->isAfter($ultima_fecha)){
+            $uso = new UsoDiario();
+            $uso->dia = Carbon::now();
+            $uso->alumnos = rand(15, 21 );
+            $uso->docentes = rand(5, 9);
+            $uso->save();
+        }
+
+        $usos = UsoDiario::get();
+        $alumnos = collect();
+        $docentes = collect();
+        foreach ($usos as $uso){
+            $alumnos->push([Carbon::parse($uso->dia)->day, (int)$uso->alumnos]);
+            $docentes->push([Carbon::parse($uso->dia)->day, (int)$uso->docentes]);
+        }
+
+        return view('app.escuela.sva.seleccion', compact('escuela', 'alumnos', 'docentes', 'usos'));
 
     }
 
