@@ -39,6 +39,7 @@ class PlanPolicy
         }
         return false;
     }
+
     public function update($usuario, PlanEstudio $plan, $guard = null)
     {
         if (is_null($guard)) {

@@ -5,6 +5,7 @@ namespace App;
 use App\Models\Asistencia\Sesiones;
 use App\Models\Evaluacion\Progreso;
 use App\Models\Sga\Departamento\NotificacionIncumplimiento;
+use App\Models\Sga\FichaSalud;
 use App\Models\Sga\ObservacionSumilla;
 use App\Models\Trabajador\HorarioProhibido;
 use App\Models\Tutoria\Tutor;
@@ -304,6 +305,18 @@ class Trabajador extends Authenticatable
                 ->where('semestre', $semestre);
         }
         return $this->hasMany(ActividadSemestral::class, 'trabajador_id', 'Trabajador');
+    }
+
+    /*
+     * Retorna las fichas de salud del docente
+     * Opcional: Semestre
+     *
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany
+     *
+     */
+    public function fichas_salud()
+    {
+        return $this->hasMany(FichaSalud::class, 'docente_id', 'id');
     }
 
     /**

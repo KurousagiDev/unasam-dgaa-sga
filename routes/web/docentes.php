@@ -133,3 +133,11 @@ Route::group(['prefix' => 'asistencia', 'middleware' => ['auth:admin,docente']],
  */
 Route::resource('trabajador.rubrica', 'RubricaController');
 
+
+/**
+ * OTROS
+ * TODO
+ * Incluir en otras rutas?
+ */
+Route::resource('trabajador.ficha_salud', 'Web\Trabajador\FichaSaludController');
+

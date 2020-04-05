@@ -57,6 +57,8 @@ Route::group(['middleware' => ['auth:admin']], function () {
     Route::resource('escuela.distribucion', 'Api\Escuela\DistribucionHorarioController');
 
     Route::get('horario/curso/{curso}', 'Api\Escuela\HorarioController@secciones');
+    Route::resource('escuela.no_presenciales', 'Api\Escuela\NoPresencialesController');
+
 
     /**
      * Supervisiones

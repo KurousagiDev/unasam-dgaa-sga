@@ -20,6 +20,7 @@ class AuthServiceProvider extends ServiceProvider
         'App\DepartamentoAcademico' => 'App\Policies\DepartamentoAcademicoPolicy',
         'App\Silabo' => 'App\Policies\SilaboPolicy',
         'App\Docente' => 'App\Policies\DocentePolicy',
+        'App\Models\Sga\FichaSalud' => 'App\Policies\FichaSaludPolicy',
         /* Plan estudios */
         'App\Models\Sga\PlanEstudio' => 'App\Policies\PlanEstudios\PlanPolicy',
         /* Indicadores calidad */

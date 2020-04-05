@@ -5,7 +5,11 @@
 <li class="list-divider"></li>
 <li class="list-header">Campus Digital</li>
 @include('layout.sidebar._sidebar_item', ['id' => 'departamento_sva_show', 'url' => route('escuela.sva.seleccion',[user()->escuelas()->first(),config('settings.semestre')]),
-    'icon' => 'ti-notepad', 'text' => 'Uso del campus digital', 'is_title' => true, 'new' => true])
+    'icon' => 'ti-notepad', 'text' => 'Uso del campus digital', 'is_title' => true, 'new' => false])
+<li class="list-divider"></li>
+<li class="list-header">Procesos</li>
+@include('layout.sidebar._sidebar_item', ['id' => 'cursos_no_presenciales_index', 'url' => route('escuela.no_presenciales.index', [user()->escuelas->first()]),'icon' => 'ti-file', 'text' => 'Registro de no presenciales', 'is_title' => true, 'new' => true])
+
 <li class="list-divider"></li>
 <li class="list-header">Reportes</li>
 

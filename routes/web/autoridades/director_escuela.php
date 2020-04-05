@@ -43,6 +43,8 @@ Route::group(['middleware' => ['web', 'director_escuela', 'encuesta']], function
     Route::resource('escuela.validacion_silabo', 'Web\Escuela\ValidacionSilaboController');
     Route::get('escuela.cursoprogramado', 'Web\Escuela\ValidacionSilaboController@ver_recomendacion')->name('escuela.ver_recomendacion');
 
+
+    Route::resource('escuela.no_presenciales', 'Web\Escuela\NoPresencialesController');
 });
 
 
