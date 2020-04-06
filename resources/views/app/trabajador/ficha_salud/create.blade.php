@@ -82,6 +82,13 @@
                                            value="{{$trabajador->Email}}" required>
                                 </div>
                             </div>
+                            <div class="col-md-4">
+                                <div class="form-group">
+                                    <label for="fecha_nacimiento" class="control-label">Fecha de Nacimiento: </label>
+                                    <input type="fecha_nacimiento" class="form-control" id="fecha_nacimiento" name="fecha_nacimiento"
+                                           value="{{$trabajador->FechaNacimiento}}" required>
+                                </div>
+                            </div>
                         </div>
                         <div class="row">
                             <div class="col-md-12">
@@ -110,7 +117,7 @@
                             </div>
                         </div>
                         <div class="row">
-                            <div class="col-md-6">
+                            <div class="col-md-4">
                                 <div class="form-group">
                                     <label for="cancer" class="control-label">Cáncer: </label>
                                     <input type="checkbox" class="labelauty" name="ficha[cancer]" value="1" data-labelauty="Cáncer" {{$ficha->cancer?'checked':''}}>
@@ -128,23 +135,14 @@
                             </div>
                         </div>
                         <div class="row">
+                            <div class="col-md-12">
+                                <h5>Grupos de riesgo</h5>
+                            </div>
+                        </div>
+                        <div class="row">
                             <div class="col-md-6">
-                                <div class="row">
-                                    <div class="col-md-12">
-                                        <h5>Grupos de riesgo</h5>
-                                    </div>
-                                </div>
-                                <div class="rwo">
-                                    <div class="col-md-6">
-                                        <input type="checkbox" class="labelauty" name="ficha[gestante]"
-                                               value="1" data-labelauty="Gestante"{{$ficha->gestante?'checked':''}}>
-                                    </div>
-                                    <div class="col-md-6">
-                                        <input type="checkbox" class="labelauty" name="ficha[mayor_de_sesenta]"
-                                               value="1"
-                                               data-labelauty="Mayor de 60 años"{{$ficha->mayor_de_sesenta?'checked':''}}>
-                                    </div>
-                                </div>
+                                <input type="checkbox" class="labelauty" name="ficha[gestante]"
+                                       value="1" data-labelauty="Gestante"{{$ficha->gestante?'checked':''}}>
                             </div>
                             <div class="col-md-6">
                                 <div class="form-group">

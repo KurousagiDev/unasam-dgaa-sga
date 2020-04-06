@@ -59,6 +59,7 @@ class FichaSaludController extends Controller
         $trabajador->Email = utf8_decode($request->get('email'));
         $trabajador->Direccion = utf8_decode($request->get('direccion'));
         $trabajador->Celular = $request->get('celular');
+        $trabajador->FechaNacimiento = $request->get('fecha_nacimiento');
         $trabajador->save();
 
         $ficha = $request->get('ficha');
