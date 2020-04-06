@@ -85,7 +85,7 @@
                             <div class="col-md-4">
                                 <div class="form-group">
                                     <label for="fecha_nacimiento" class="control-label">Fecha de Nacimiento: </label>
-                                    <input type="fecha_nacimiento" class="form-control" id="fecha_nacimiento" name="fecha_nacimiento"
+                                    <input type="date" class="form-control" id="fecha_nacimiento" name="fecha_nacimiento"
                                            value="{{$trabajador->FechaNacimiento}}" required>
                                 </div>
                             </div>
