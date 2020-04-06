@@ -88,6 +88,11 @@
                                 <h4 class="text-uppercase">Factores de riesgo</h4>
                             </div>
                         </div>
+                        <div class="row">
+                            <div class="col-md-12">
+                                Marque la o las opciones que apliquen:
+                            </div>
+                        </div>
                         <div class="row mar-ver">
                             <div class="col-md-4">
                                 <input type="checkbox" class="labelauty" name="ficha[hipertension_arterial]"
@@ -107,19 +112,18 @@
                         <div class="row">
                             <div class="col-md-6">
                                 <div class="form-group">
+                                    <label for="cancer" class="control-label">Cáncer: </label>
+                                    <input type="checkbox" class="labelauty" name="ficha[cancer]" value="1" data-labelauty="Cáncer" {{$ficha->cancer?'checked':''}}>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
                                     <label for="enfermedad_inmunologica" class="control-label">Enfermedades
                                         inmunológicas: </label>
                                     <textarea rows="5" type="text" class="form-control" id="enfermedad_inmunologica"
                                               maxlength="255"
                                               name="ficha[enfermedad_inmunologica]"
                                               v-model="enfermedad_inmunologica">{{utf8_encode($ficha->enfermedad_inmunologica)}}</textarea>
-                                </div>
-                            </div>
-                            <div class="col-md-6">
-                                <div class="form-group">
-                                    <label for="cancer" class="control-label">Cáncer: </label>
-                                    <textarea rows="5" type="text" class="form-control" id="cancer" maxlength="255"
-                                              name="ficha[cancer]" v-model="cancer">{{utf8_encode($ficha->cancer)}}</textarea>
                                 </div>
                             </div>
                         </div>

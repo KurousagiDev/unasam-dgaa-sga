@@ -24,6 +24,7 @@ class FichaSalud extends Model
         'hipertension_arterial' => 'boolean',
         'diabetes_mellitus' => 'boolean',
         'ertc' => 'boolean',
+        'cancer' => 'boolean',
         'gestante' => 'boolean',
         'mayor_de_sesenta' => 'boolean'
     ];

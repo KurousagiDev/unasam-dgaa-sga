@@ -20,7 +20,7 @@ class CreateFichaSaludTable extends Migration
             $table->tinyInteger('diabetes_mellitus')->default(0);
             $table->tinyInteger('ertc')->default(0);
             $table->string('enfermedad_inmunologica')->nullable();
-            $table->string('cancer')->nullable();
+            $table->tinyInteger('ertc')->default(0);
             $table->tinyInteger('gestante')->default(0);
             $table->tinyInteger('mayor_de_sesenta')->default(0);
             $table->string('otros')->nullable();
