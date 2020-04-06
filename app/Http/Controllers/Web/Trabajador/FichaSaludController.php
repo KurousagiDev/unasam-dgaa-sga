@@ -66,6 +66,8 @@ class FichaSaludController extends Controller
         $ficha['semestre'] = $this->inicializarSemestre($request);
         $ficha['enfermedad_inmunologica'] = utf8_decode($ficha['enfermedad_inmunologica']);
         $ficha['otros'] = utf8_decode($ficha['otros']);
+        $ficha['user_id'] = user()->getId();
+        $ficha['user_type'] = get_class(user());
         $trabajador->fichas_salud()->delete();
         $trabajador->fichas_salud()->create($ficha);
         return back()->with('status','Cambios guardados');

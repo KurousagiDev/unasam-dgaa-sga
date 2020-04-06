@@ -17,7 +17,8 @@ class FichaSalud extends Model
 
     protected $fillable = [
         'docente_id', 'semestre',
-        'hipertension_arterial', 'diabetes_mellitus', 'ertc', 'enfermedad_inmunologica', 'cancer', 'gestante', 'mayor_de_sesenta', 'otros'
+        'hipertension_arterial', 'diabetes_mellitus', 'ertc', 'enfermedad_inmunologica', 'cancer', 'gestante', 'mayor_de_sesenta', 'otros',
+        'user_id', 'user_type'
     ];
 
     protected $casts = [
