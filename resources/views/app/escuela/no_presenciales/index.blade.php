@@ -11,7 +11,7 @@
     <div class="row" id="app">
         <div class="panel">
             <div class="panel-heading">
-                <h3 class="panel-title">Sílabos registrados</h3>
+                <h3 class="panel-title">Lista de cursos</h3>
             </div>
             <div class="panel-body">
                 @include('app.escuela._selector_escuelas', compact('semestres','escuelas') + ['modulo' => 'no_presenciales'])
