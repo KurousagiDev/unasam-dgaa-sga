@@ -122,6 +122,7 @@
                 quitar(carga) {
                     this.$http.delete('/api/escuela/' + this.escuela_id + '/no_presenciales/' + carga.id).then(function (response) {
                         carga.no_presencial = false;
+                        carga.justificacion = '';
                     });
                 },
                 iniciarTabla() {
