@@ -1,7 +1,7 @@
 @extends('layout.principal')
 @section('pagetitle', 'Cursos no presenciales - ' . $escuela->nombre . ' - ' . $semestre)
 @section('title')
-    <h1 class="page-header text-overflow">Validación de sílabos</h1>
+    <h1 class="page-header text-overflow">Cursos no presenciales</h1>
 @endsection
 @section('breadcrumb')
     <li>{{$escuela->nombre}}</li>
