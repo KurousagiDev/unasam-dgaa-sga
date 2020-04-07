@@ -90,7 +90,7 @@
                                 <th>Créd.</th>
                                 <th>Tipo</th>
                                 <th>Estado</th>
-                                <th>Formato</th>
+                                <!--th>Formato</th-->
                                 <!--th>Departamento</th-->
                                 <th>¿Se puede dictar de manera virtual?</th>
                             </tr>
@@ -110,7 +110,7 @@
                                     </div>
                                     <div v-else class="label label-danger">Presencial</div>
                                 </td>
-                                <td>
+                                <!--td>
                                     <select type="text" class="form-control" id="justificacion" name="justificacion"
                                             v-model="curso.formato">
                                         <option>Word</option>
@@ -121,9 +121,9 @@
                                         <option>Podcast</option>
                                         <option>Otro</option>
                                     </select>
-                                </td>
+                                </td-->
                                 <!--td>@{{ curso.>departamento->nombre}}</td-->
-                                <td class="text-center" v-if="curso.formato.length > 0">
+                                <td class="text-center">
                                     <button v-if="!curso.virtual"
                                             class="btn btn-bordered-info btn-xs btn-labeled fa fa-check"
                                             @click="marcar(curso)">
@@ -133,7 +133,7 @@
                                             @click="quitar(curso)">Quitar marca
                                     </button>
                                 </td>
-                                <td v-if="curso.formato.length == ''">Seleccione formato</td>
+                                <!--td v-if="curso.formato.length == ''">Seleccione formato</td-->
                             </tr>
                             </tbody>
                         </table>
