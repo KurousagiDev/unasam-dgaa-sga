@@ -14,7 +14,8 @@ class Curricula extends Model
 
     protected $casts = [
         'antiguo' => 'boolean',
-        'Activo' => 'boolean'
+        'Activo' => 'boolean',
+        'Vigente' => 'boolean'
     ];
     public function scopeVigente($query, $escuela)
     {
