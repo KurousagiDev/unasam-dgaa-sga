@@ -42,30 +42,32 @@
                 <hr>
                 <div class="row">
                     <div class="col-md-12">
-                        <p>
-                            5.2.2. Bajo el criterio de adaptabilidad se ha considerado el uso del Sistema Virtual de
-                            Aprendizaje (SVA) para el desarrollo de las asignaturas que cumplan los siguientes
-                            requisitos:
-                        </p>
-                        <ol>
-                            <li>
-                                Que sea de naturaleza teórica o teórica - práctica, pero que en dicha práctica pueda utilizarse
-                                técnicas, estrategias o recursos pedagógicos impartidos desde el entorno virtual con el que cuenta
-                                la universidad. Entre algunos de ellos: documentos digitales, videos, audios; capacidad para
-                                elaborar cuestionarios, encuestas; servicios de interactividad como: chat, mensajería entre otras
-                            </li>
-                            <li>
-                                Que no presenten las siguientes restricciones:
-                                <ul>
-                                    <li>
-                                        b.1 Que las asignaturas requieran del uso obligatorio, exclusivo e insustituible de ambientes o
-                                        laboratorios especializados.</li>
-                                    <li>
-                                        b.2 Que las asignaturas requieran obligatoriamente el trabajo o salida al campo para el logro de
-                                        capacidades propuesto en la asignatura.</li>
-                                </ul>
-                            </li>
-                        </ol>
+                        <div class="alert alert-info">
+                            <p>
+                                5.2.2. Bajo el criterio de adaptabilidad se ha considerado el uso del Sistema Virtual de
+                                Aprendizaje (SVA) para el desarrollo de las asignaturas que cumplan los siguientes
+                                requisitos:
+                            </p>
+                            <ol>
+                                <li>
+                                    Que sea de naturaleza teórica o teórica - práctica, pero que en dicha práctica pueda utilizarse
+                                    técnicas, estrategias o recursos pedagógicos impartidos desde el entorno virtual con el que cuenta
+                                    la universidad. Entre algunos de ellos: documentos digitales, videos, audios; capacidad para
+                                    elaborar cuestionarios, encuestas; servicios de interactividad como: chat, mensajería entre otras
+                                </li>
+                                <li>
+                                    Que no presenten las siguientes restricciones:
+                                    <ul>
+                                        <li>
+                                            b.1 Que las asignaturas requieran del uso obligatorio, exclusivo e insustituible de ambientes o
+                                            laboratorios especializados.</li>
+                                        <li>
+                                            b.2 Que las asignaturas requieran obligatoriamente el trabajo o salida al campo para el logro de
+                                            capacidades propuesto en la asignatura.</li>
+                                    </ul>
+                                </li>
+                            </ol>
+                        </div>
                     </div>
                 </div>
                 <hr>
