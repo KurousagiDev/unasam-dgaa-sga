@@ -14,6 +14,7 @@ class AddNoPresencialToCursoProgramado extends Migration
     {
         Schema::connection('sqlsrv')->table('CursoProgramado', function (Blueprint $table) {
             $table->tinyInteger('no_presencial')->default(0);
+            $table->string('justificacion_no_presencial')->nullable();
         });
     }
 
@@ -26,6 +27,7 @@ class AddNoPresencialToCursoProgramado extends Migration
     {
         Schema::connection('sqlsrv')->table('CursoProgramado', function (Blueprint $table) {
             $table->dropColumn('no_presencial');
+            $table->dropColumn('justificacion_no_presencial');
         });
     }
 }

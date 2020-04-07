@@ -47,6 +47,7 @@ class NoPresencialesController extends Controller
         $carga = CursoProgramado::findOrFail($request->get('carga_id'));
 
         $carga->no_presencial = true;
+        $carga->justificacion_no_presencial = $request->get('justificacion');
         $carga->save();
     }
 

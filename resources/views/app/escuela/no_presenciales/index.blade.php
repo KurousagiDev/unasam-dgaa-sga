@@ -38,6 +38,7 @@
                                 <th>Tipo</th>
                                 <th>Docente</th>
                                 <th>Estado</th>
+                                <th>Justificacion</th>
                                 <!--th>Departamento</th-->
                                 <th></th>
                             </tr>
@@ -58,12 +59,22 @@
                                     </div>
                                     <div v-else class="label label-danger">Presencial</div>
                                 </td>
+                                <td>
+                                    <textarea type="text" class="form-control" id="justificacion" name="justificacion"
+                                                  v-model="carga.justificacion"></textarea>
+                                </td>
                                 <!--td>@{{ curso.>departamento->nombre}}</td-->
-                                <td class="text-center">
+                                <td class="text-center" v-if="carga.justificacion.length > 10">
                                     <button v-if="!carga.no_presencial" class="btn btn-bordered-info btn-xs btn-labeled fa fa-check" @click="marcar(carga)">
                                         Marcar como NO presencial
                                     </button>
                                     <button v-else class="btn btn-bordered-danger btn-xs btn-labeled fa fa-remove" @click="quitar(carga)">Quitar marca</button>
+                                </td>
+                                <td v-if="carga.justificacion.length>0 && carga.justificacion.length < 10">
+                                    La justififación es muy corta
+                                </td>
+                                <td v-if="carga.justificacion.length <= 0">
+                                    Debe ingresar una justificacion
                                 </td>
                             </tr>
                             </tbody>
@@ -102,7 +113,8 @@
                 },
                 marcar(carga) {
                     this.$http.post('/api/escuela/' + this.escuela_id + '/no_presenciales', {
-                        carga_id: carga.id
+                        carga_id: carga.id,
+                        justificacion: carga.justificacion
                     }).then(function (response) {
                         carga.no_presencial = true;
                     });
