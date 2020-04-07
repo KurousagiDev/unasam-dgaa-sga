@@ -41,6 +41,35 @@
                 </div>
                 <hr>
                 <div class="row">
+                    <div class="col-md-12">
+                        <p>
+                            5.2.2. Bajo el criterio de adaptabilidad se ha considerado el uso del Sistema Virtual de
+                            Aprendizaje (SVA) para el desarrollo de las asignaturas que cumplan los siguientes
+                            requisitos:
+                        </p>
+                        <ol>
+                            <li>
+                                Que sea de naturaleza teórica o teórica - práctica, pero que en dicha práctica pueda utilizarse
+                                técnicas, estrategias o recursos pedagógicos impartidos desde el entorno virtual con el que cuenta
+                                la universidad. Entre algunos de ellos: documentos digitales, videos, audios; capacidad para
+                                elaborar cuestionarios, encuestas; servicios de interactividad como: chat, mensajería entre otras
+                            </li>
+                            <li>
+                                Que no presenten las siguientes restricciones:
+                                <ul>
+                                    <li>
+                                        b.1 Que las asignaturas requieran del uso obligatorio, exclusivo e insustituible de ambientes o
+                                        laboratorios especializados.</li>
+                                    <li>
+                                        b.2 Que las asignaturas requieran obligatoriamente el trabajo o salida al campo para el logro de
+                                        capacidades propuesto en la asignatura.</li>
+                                </ul>
+                            </li>
+                        </ol>
+                    </div>
+                </div>
+                <hr>
+                <div class="row">
                     <div class="col-md-8">
                         <h4 class="text-thin">Sílabos</h4>
                     </div>
@@ -61,9 +90,9 @@
                                 <th>Créd.</th>
                                 <th>Tipo</th>
                                 <th>Estado</th>
-                                <th>Justificacion</th>
+                                <th>Formato</th>
                                 <!--th>Departamento</th-->
-                                <th></th>
+                                <th>¿Se puede dictar de manera virtual?</th>
                             </tr>
                             </thead>
                             <tbody>
@@ -77,14 +106,14 @@
                                 <td>@{{ curso.tipo}}</td>
                                 <td class="text-center">
                                     <div v-if="curso.virtual" class="label label-success text-uppercase">
-                                       Virtual
+                                        Virtual
                                     </div>
                                     <div v-else class="label label-danger">Presencial</div>
                                 </td>
                                 <td>
                                     <select type="text" class="form-control" id="justificacion" name="justificacion"
-                                                  v-model="curso.formato">
-                                            <option>Word</option>
+                                            v-model="curso.formato">
+                                        <option>Word</option>
                                         <option>Power Point</option>
                                         <option>Pdf</option>
                                         <option>Audio asíncrono</option>
@@ -95,10 +124,14 @@
                                 </td>
                                 <!--td>@{{ curso.>departamento->nombre}}</td-->
                                 <td class="text-center" v-if="curso.formato.length > 0">
-                                    <button v-if="!curso.virtual" class="btn btn-bordered-info btn-xs btn-labeled fa fa-check" @click="marcar(curso)">
+                                    <button v-if="!curso.virtual"
+                                            class="btn btn-bordered-info btn-xs btn-labeled fa fa-check"
+                                            @click="marcar(curso)">
                                         Marcar como VIRTUAL
                                     </button>
-                                    <button v-else class="btn btn-bordered-danger btn-xs btn-labeled fa fa-remove" @click="quitar(curso)">Quitar marca</button>
+                                    <button v-else class="btn btn-bordered-danger btn-xs btn-labeled fa fa-remove"
+                                            @click="quitar(curso)">Quitar marca
+                                    </button>
                                 </td>
                                 <td v-if="curso.formato.length == ''">Seleccione formato</td>
                             </tr>
