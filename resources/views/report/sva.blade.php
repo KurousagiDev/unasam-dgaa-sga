@@ -94,11 +94,17 @@
                                     </div>
                                 </div>
                             @endif
+
                             @if(guard()=='docente' || user()->administrador())
                                 <hr>
                                 <div class="row">
                                     <div class="col-md-12">
                                         <h4>Videotutoriales</h4>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-12">
+                                        <iframe  width="100%" height="500px" src="https://www.youtube.com/embed/6StRUahDpfU" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
                                     </div>
                                 </div>
                                 <div class="row">

@@ -68,9 +68,9 @@
                                     </ul>
                                 </li>
                             </ol>
-                            <h5>
+                            <h4>
                                 RESOLUCIÓN DEL CONSEJO DIREVTICO N° 039-2020-SUNEDU-CD
-                            </h5>
+                            </h4>
                         </div>
                     </div>
                 </div>
