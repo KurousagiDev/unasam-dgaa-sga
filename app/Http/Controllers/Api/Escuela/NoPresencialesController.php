@@ -95,10 +95,10 @@ class NoPresencialesController extends Controller
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */
-    public function destroy(Escuela $escuela, Request $request)
+    public function destroy(Escuela $escuela, $carga, Request $request)
     {
         $this->authorizeForUser(user(), 'manage', $escuela);
-        $carga = CursoProgramado::findOrFail($request->get('carga_id'));
+        $carga = CursoProgramado::findOrFail($carga);
 
         $carga->no_presencial = false;
         $carga->justificacion_no_presencial = null;
