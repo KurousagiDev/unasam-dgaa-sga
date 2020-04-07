@@ -43,6 +43,7 @@
                 <div class="row">
                     <div class="col-md-12">
                         <div class="alert alert-info">
+                            <h4>Proyecto de Directiva en tiempo de COVID-19 - Abril 2020</h4>
                             <p>
                                 5.2.2. Bajo el criterio de adaptabilidad se ha considerado el uso del Sistema Virtual de
                                 Aprendizaje (SVA) para el desarrollo de las asignaturas que cumplan los siguientes
@@ -67,6 +68,9 @@
                                     </ul>
                                 </li>
                             </ol>
+                            <h5>
+                                RESOLUCIÓN DEL CONSEJO DIREVTICO N° 039-2020-SUNEDU-CD
+                            </h5>
                         </div>
                     </div>
                 </div>
