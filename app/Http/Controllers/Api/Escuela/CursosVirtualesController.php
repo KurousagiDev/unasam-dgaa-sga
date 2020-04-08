@@ -45,11 +45,13 @@ class CursosVirtualesController extends Controller
     public function store(Escuela $escuela, Request $request)
     {
         $this->authorizeForUser(user(), 'manage', $escuela);
-        $curso = Curso::whereId($request->get('curso_id'))->firstOrFail();
+        $curso = Curso::where('id', $request->get('curso_id'))->update([
+            'virtual' => 1
+        ]);
 
-        $curso->virtual = true;
-        $curso->formato_virtual = utf8_decode($request->get('formato'));
-        $curso->save();
+       // $curso->virtual = true;
+      //  $curso->formato_virtual = utf8_decode($request->get('formato'));
+      //  $curso->save();
     }
 
     /**
@@ -99,10 +101,8 @@ class CursosVirtualesController extends Controller
     public function destroy(Escuela $escuela, $curso, Request $request)
     {
         $this->authorizeForUser(user(), 'manage', $escuela);
-        $curso = Curso::whereId($curso)->firstOrFail();
-
-        $curso->virtual = false;
-        $curso->formato_virtual = null;
-        $curso->save();
+        $curso = Curso::where('id', $curso)->update([
+            'virtual' => 0
+        ]);
     }
 }
