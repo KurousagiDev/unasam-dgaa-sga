@@ -506,7 +506,7 @@ class CargaController extends Controller
             $curso->Nombre = utf8_encode($curso->Nombre);
             $curso->nombre_escuela = utf8_encode($curso->nombre_escuela);
             $curso->abreviatura_escuela = utf8_encode($curso->abreviatura_escuela);
-            $curso->justificacion_no_presencial = utf8_encode($curso->justificacion_no_presencial);
+           // $curso->justificacion_no_presencial = utf8_encode($curso->justificacion_no_presencial);
             $curso->pre_matriculados = (int)$curso->pre_matriculados;
             $curso->ingresantes = (int)$curso->ingresantes;
             $curso->pre_matriculados_con_pago = (int)$curso->pre_matriculados_con_pago;
