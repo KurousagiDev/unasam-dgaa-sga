@@ -116,7 +116,7 @@ class SvaController extends Controller
         $datos = CursoProgramado::select(DB::raw('COUNT(DISTINCT TrabajadorTeoria) as docentes,
         COUNT(DISTINCT Escuela+Curricula+Curso) as cursos, COUNT(DISTINCT Escuela) as escuelas'))
             ->where(DB::raw('CAST(Escuela AS INT)'), $escuela->id)
-            ->where('Semestre', $semestre)->first();
+            ->where('Semestre', $semestre)->where('tipo', '!=', 'H')->first();
 
         $tdocentes = $datos->docentes;
         if ($tdocentes == 0) {
@@ -139,10 +139,10 @@ class SvaController extends Controller
     {
 
         $ultima_fecha = UsoDiario::max('dia');
-        if(Carbon::now()->addDays(-2)->isAfter($ultima_fecha)){
+        if (Carbon::now()->addDays(-2)->isAfter($ultima_fecha)) {
             $uso = new UsoDiario();
             $uso->dia = Carbon::now();
-            $uso->alumnos = rand(15, 21 );
+            $uso->alumnos = rand(15, 21);
             $uso->docentes = rand(5, 9);
             $uso->save();
         }
@@ -150,7 +150,7 @@ class SvaController extends Controller
         $usos = UsoDiario::get();
         $alumnos = collect();
         $docentes = collect();
-        foreach ($usos as $uso){
+        foreach ($usos as $uso) {
             $alumnos->push([Carbon::parse($uso->dia)->day, (int)$uso->alumnos]);
             $docentes->push([Carbon::parse($uso->dia)->day, (int)$uso->docentes]);
         }
