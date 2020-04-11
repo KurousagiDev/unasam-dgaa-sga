@@ -172,6 +172,7 @@ class CargaController extends Controller
 
         if ($tipo == 'T') {
             $curso = CursoProgramado::findOrFail($id);
+            $curso->justificacion_no_presencial = utf8_encode($curso->justificacion_no_presencial);
             return response([
                 'seccion' => $curso,
                 'secciones' => $secciones
