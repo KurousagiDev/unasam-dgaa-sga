@@ -512,7 +512,8 @@ class CargaController extends Controller
             $curso->pre_matriculados_con_pago = (int)$curso->pre_matriculados_con_pago;
             $curso->critico = $curso->critico_boolean==1;
 
-            $curso->secciones = CursoProgramado::where('Semestre', $semestre)->where('Curso', $curso->Curso)
+            $curso->secciones = CursoProgramado::select('Sede', 'Escuela', 'Curricula', 'Curso', 'Seccion', 'Semestre', 'Trabajador', 'TrabajadorTeoria', 'Nombredocente', 'tipo', 'Capacidad', 'modificable', 'programador_id'
+            )->where('Semestre', $semestre)->where('Curso', $curso->Curso)
                 ->where('Escuela', $curso->Escuela)->where('Curricula', $curso->Curricula)
                 ->get();
             $curso->secciones->transform(function ($seccion) use ($curso, $semestre) {
