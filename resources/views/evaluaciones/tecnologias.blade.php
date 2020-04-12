@@ -21,24 +21,24 @@
                         <div class="row">
                             <div class="text-center col-md-3 col-xs-6">
                                 <input type="checkbox" class="form-control labelauty" id="pc" name="pc"
-                                       data-labelauty="Computadora de escritorio" style="display: inline;"
+                                       data-labelauty="Computadora de escritorio"
                                        v-model="pc" value="1" {{$tecnologia->pc?'checked':''}}>
 
                             </div>
                             <div class="text-center col-md-3 col-xs-6">
-                                <input type="radio" class="form-control labelauty" id="laptop" name="laptop"
+                                <input type="checkbox" class="form-control labelauty" id="laptop" name="laptop"
                                        data-labelauty="Laptop"
-                                       v-model="laptop" value="1" {{$tecnologia->laptop?'checked':''}}>
+                                       value="1" {{$tecnologia->laptop?'checked':''}}>
                             </div>
                             <div class="text-center col-md-3 col-xs-6">
-                                <input type="radio" class="form-control labelauty" id="smartphone" name="smartphone"
+                                <input type="checkbox" class="form-control labelauty" id="smartphone" name="smartphone"
                                        data-labelauty="Smartphone"
-                                       v-model="smartphone" value="1" {{$tecnologia->smartphone?'checked':''}}>
+                                       value="1" {{$tecnologia->smartphone?'checked':''}}>
                             </div>
                             <div class="text-center col-md-3 col-xs-6">
-                                <input type="radio" class="form-control labelauty" id="internet" name="internet"
+                                <input type="checkbox" class="form-control labelauty" id="internet" name="internet"
                                        data-labelauty="Internet"
-                                       v-model="internet" value="1" {{$tecnologia->internet?'checked':''}}>
+                                       value="1" {{$tecnologia->internet?'checked':''}}>
                             </div>
                         </div>
                         <hr>
@@ -89,10 +89,7 @@
         new Vue({
             el: "#app",
             data: {
-                emprendedor: 0,
-                anio_proyecto: 2015,
-                promovido_universidad: 0,
-                proyecto_continua: 1
+
             }
         });
     </script>
