@@ -3,7 +3,7 @@
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Database\Migrations\Migration;
 
-class CreateTecnologiasDigitalesTable extends Migration
+class CreateTecnologiaDigitalTable extends Migration
 {
     /**
      * Run the migrations.

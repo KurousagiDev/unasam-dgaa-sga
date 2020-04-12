@@ -2,9 +2,7 @@
 
 namespace App\Http\Controllers\Web\Evaluacion;
 
-use App\Alumno;
-use App\Models\Evaluacion\Emprendedor;
-use App\Models\Evaluacion\TecnologiasDigitales;
+use App\Models\Evaluacion\TecnologiaDigital;
 use Illuminate\Http\Request;
 
 use App\Http\Requests;
@@ -19,7 +17,11 @@ class TecnologiasDigitalesController extends Controller
      */
     public function index()
     {
-        return view('evaluaciones.tecnologias');
+        $tecnologia = TecnologiaDigital::where('usuario_id', user()->getId())->where('usuario_type', get_class(user()))->first();
+        if(!$tecnologia){
+            $tecnologia = new TecnologiaDigital();
+        }
+        return view('evaluaciones.tecnologias', compact('tecnologia'));
     }
 
     /**
@@ -43,8 +45,8 @@ class TecnologiasDigitalesController extends Controller
         $data = $request->all();
         $data['usuario_id'] = user()->getId();
         $data['usuario_type'] = get_class(user());
-
-        TecnologiasDigitales::create($data);
+        TecnologiaDigital::where('usuario_id', user()->getId())->where('usuario_type', get_class(user()))->delete();
+        TecnologiaDigital::create($data);
 
         return redirect('/');
     }

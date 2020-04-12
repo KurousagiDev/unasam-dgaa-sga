@@ -5,7 +5,7 @@ namespace App\Models\Evaluacion;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
-class TecnologiasDigitales extends Model
+class TecnologiaDigital extends Model
 {
     use SoftDeletes;
     protected $table = 'evaluaciones.tecnologias_digitales';
@@ -17,5 +17,13 @@ class TecnologiasDigitales extends Model
 
     protected $fillable = [
         'pc', 'laptop', 'smartphone', 'internet', 'nivel', 'usuario_id', 'usuario_type'
+    ];
+
+    protected $casts = [
+        'pc' => 'boolean',
+        'laptop' => 'boolean',
+        'smartphone' => 'boolean',
+        'internet' => 'boolean',
+        'nivel' => 'integer'
     ];
 }

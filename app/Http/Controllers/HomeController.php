@@ -10,7 +10,7 @@ use App\Models\Alumno\Respuesta;
 use App\Models\Evaluacion\Emprendedor;
 use App\Models\Evaluacion\Evaluacion;
 use App\Models\Evaluacion\Progreso;
-use App\Models\Evaluacion\TecnologiasDigitales;
+use App\Models\Evaluacion\TecnologiaDigital;
 use App\Models\Tutoria\Alumno;
 use App\Models\Tutoria\Ficha;
 use App\Rendimiento;
@@ -43,7 +43,7 @@ class HomeController extends Controller
     public function index()
     {
         if (guard() == 'alumno') {
-            if (TecnologiasDigitales::where('usuario_id', user()->getId())->where('usuario_type', get_class(user()))->get()->isEmpty()) {
+            if (TecnologiaDigital::where('usuario_id', user()->getId())->where('usuario_type', get_class(user()))->get()->isEmpty()) {
                 return redirect(route('evaluaciones.tecnologias.index'));
             }
             if(user()->dnis()->count() === 0){

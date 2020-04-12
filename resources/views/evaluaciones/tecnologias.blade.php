@@ -22,23 +22,23 @@
                             <div class="text-center col-md-3 col-xs-6">
                                 <input type="checkbox" class="form-control labelauty" id="pc" name="pc"
                                        data-labelauty="Computadora de escritorio" style="display: inline;"
-                                       v-model="pc" value="1">
+                                       v-model="pc" value="1" {{$tecnologia->pc?'checked':''}}>
 
                             </div>
                             <div class="text-center col-md-3 col-xs-6">
                                 <input type="radio" class="form-control labelauty" id="laptop" name="laptop"
                                        data-labelauty="Laptop"
-                                       v-model="laptop" value="1" selected>
+                                       v-model="laptop" value="1" {{$tecnologia->laptop?'checked':''}}>
                             </div>
                             <div class="text-center col-md-3 col-xs-6">
                                 <input type="radio" class="form-control labelauty" id="smartphone" name="smartphone"
                                        data-labelauty="Smartphone"
-                                       v-model="smartphone" value="1" selected>
+                                       v-model="smartphone" value="1" {{$tecnologia->smartphone?'checked':''}}>
                             </div>
                             <div class="text-center col-md-3 col-xs-6">
                                 <input type="radio" class="form-control labelauty" id="internet" name="internet"
                                        data-labelauty="Internet"
-                                       v-model="internet" value="1" selected>
+                                       v-model="internet" value="1" {{$tecnologia->internet?'checked':''}}>
                             </div>
                         </div>
                         <hr>
@@ -48,11 +48,11 @@
                         <div class="row">
                             <div class="col-md-4">
                                 <select name="nivel" id="nivel" class="form-control">
-                                    <option value="5">Muy alto</option>
-                                    <option value="4">Alto</option>
-                                    <option value="3">Regular</option>
-                                    <option value="2">Malo</option>
-                                    <option value="1">Muy malo</option>
+                                    <option value="5" {{$tecnologia->nivel === 5?'selected':''}}>Muy alto</option>
+                                    <option value="4" {{$tecnologia->nivel === 4?'selected':''}}>Alto</option>
+                                    <option value="3" {{$tecnologia->nivel === 3?'selected':''}}>Regular</option>
+                                    <option value="2" {{$tecnologia->nivel === 2?'selected':''}}>Malo</option>
+                                    <option value="1" {{$tecnologia->nivel === 1?'selected':''}}>Muy malo</option>
                                 </select>
                             </div>
                         </div>

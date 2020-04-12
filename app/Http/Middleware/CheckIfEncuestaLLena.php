@@ -10,7 +10,7 @@ use App\Models\Alumno\Matricula;
 use App\Models\Alumno\Respuesta;
 use App\Models\Evaluacion\Emprendedor;
 use App\Models\Evaluacion\Progreso;
-use App\Models\Evaluacion\TecnologiasDigitales;
+use App\Models\Evaluacion\TecnologiaDigital;
 use App\Models\Tutoria\Ficha;
 use App\Rendimiento;
 use DB;
@@ -65,7 +65,7 @@ class CheckIfEncuestaLlena
                 return redirect(route('encuesta.index'));
             }
            */
-            if (TecnologiasDigitales::where('usuario_id', user()->getId())->where('usuario_type', get_class(user()))->get()->isEmpty()) {
+            if (TecnologiaDigital::where('usuario_id', user()->getId())->where('usuario_type', get_class(user()))->get()->isEmpty()) {
                 return redirect(route('evaluaciones.tecnologias.index'));
             }
         }
