@@ -8,7 +8,8 @@
     'icon' => 'ti-notepad', 'text' => 'Uso del campus digital', 'is_title' => true, 'new' => false])
 <li class="list-divider"></li>
 <li class="list-header">Procesos</li>
-@include('layout.sidebar._sidebar_item', ['id' => 'cursos_no_presenciales_index', 'url' => route('escuela.no_presenciales.index', [user()->escuelas->first()]),'icon' => 'ti-file', 'text' => 'Registro de no presenciales', 'is_title' => true, 'new' => true])
+@include('layout.sidebar._sidebar_item', ['id' => 'cursos_no_presenciales_index', 'url' => route('escuela.no_presenciales.index', [user()->escuelas->first()]),'icon' => 'ti-file', 'text' => 'Registro de no presenciales', 'is_title' => true])
+@include('layout.sidebar._sidebar_item', ['id' => 'escuela_silabo_validacion_index', 'url' => route('escuela.validacion_silabo.index', user()->escuelas->first()), 'icon' => 'pli-check','text' => 'Validación de sílabos', 'is_title' => true, 'new' => true])
 
 <li class="list-divider"></li>
 <li class="list-header">Reportes</li>
