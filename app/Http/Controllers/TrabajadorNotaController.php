@@ -39,13 +39,13 @@ class TrabajadorNotaController extends Controller
         if (request()->ajax()) {
             $cursos = $trabajador->cursoprogramado(request()->get('semestre'))->get();
             $cursos->map(function ($curso, $key) {
+                $curso->justificacion_no_presencial = utf8_encode($curso->justificacion_no_presencial);
                 return [
                     $curso->escuela_id = $curso->Escuela,
                     $curso->nombre_docente = utf8_encode($curso->Nombredocente),
                     $curso->nombre_escuela = $curso->escuela->nombre,
                     $curso->datoscurso = $curso->datoscurso()->select('Nombre','Mascara','Escuela','Curricula','Curso','NumeroCreditos','HorasPractica','HorasTeoria','Tipo')->first(),
                     $curso->nombre_curso = $curso->datoscurso->Nombre,
-                    $curso->justificacion_no_presencial = utf8_encode($curso->justificacion_no_presencial),
                     $curso->datoscurso->Nombre = utf8_encode($curso->datoscurso->Nombre),
                     $curso->datoscurso->Mascara = utf8_encode($curso->datoscurso->Mascara),
                     $curso->curricula = $curso->Curricula,
@@ -65,13 +65,13 @@ class TrabajadorNotaController extends Controller
         $cursos = $trabajador->cursoprogramado(config('settings')->semestre)->get();
         $semestres = $trabajador->cursoprogramado()->select('Semestre')->orderBy('Semestre', 'desc')->distinct()->get()->lists('Semestre');
         $cursos->map(function ($curso, $key) {
+            $curso->justificacion_no_presencial = utf8_encode($curso->justificacion_no_presencial);
             return [
                 $curso->escuela_id = $curso->Escuela,
                 $curso->nombre_docente = utf8_encode($curso->Nombredocente),
                 $curso->nombre_escuela = $curso->escuela->nombre,
                 $curso->datoscurso = $curso->datoscurso()->select('Nombre','Mascara','Escuela','Curricula','Curso','NumeroCreditos','HorasPractica','HorasTeoria','Tipo')->first(),
                 $curso->nombre_curso = $curso->datoscurso->Nombre,
-                $curso->justificacion_no_presencial = utf8_encode($curso->justificacion_no_presencial),
                 $curso->datoscurso->Nombre = utf8_encode($curso->datoscurso->Nombre),
                 $curso->datoscurso->Mascara = utf8_encode($curso->datoscurso->Mascara),
                 $curso->curricula = $curso->Curricula,
