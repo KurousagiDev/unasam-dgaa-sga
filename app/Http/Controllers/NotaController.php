@@ -59,7 +59,7 @@ class NotaController extends Controller
         $cursos = user()->cursoprogramado(config('settings')->semestre)->get();
         $semestres = user()->cursoprogramado()->select('Semestre')->orderBy('Semestre', 'desc')->distinct()->get()->lists('Semestre');
         $cursos->map(function ($curso, $key) {
-            $curso->justificacion_no_presencial = utf8_encode($curso->justificacion_no_presencial);
+            //$curso->justificacion_no_presencial = utf8_encode($curso->justificacion_no_presencial);
             return [
                 $curso->escuela_id = $curso->Escuela,
                 $curso->nombre_docente = utf8_encode($curso->Nombredocente),
@@ -81,6 +81,7 @@ class NotaController extends Controller
                         ->lists('id'))->get()->take(10)->chunk($curso->variables->count() > 0 ? $curso->variables->count() : 1)
             ];
         });
+        $cursos = $this->convierteModelosAObjeto($cursos);
 
 
         return view('pages.nota.index', compact('cursos', 'semestres'));
