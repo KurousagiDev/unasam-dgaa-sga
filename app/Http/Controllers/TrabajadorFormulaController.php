@@ -25,7 +25,7 @@ class TrabajadorFormulaController extends Controller
     {
 
         if ($request->ajax() || $request->wantsJson()) {
-            $cursos = $trabajador->cursoprogramado($request->get('semestre'))->select('Sede', 'Escuela', 'Curricula', 'Curso', 'Seccion', 'Semestre', 'Trabajador', 'TrabajadorTeoria',
+            $cursos = $trabajador->cursoprogramado($request->get('semestre'))->select('CursoProgramado','Sede', 'Escuela', 'Curricula', 'Curso', 'Seccion', 'Semestre', 'Trabajador', 'TrabajadorTeoria',
                 'Nombredocente', 'tipo', 'Capacidad', 'modificable', 'programador_id')->get();
             $cursos->map(function ($curso, $key) {
                 $curso->escuela_id = $curso->Escuela;
@@ -65,7 +65,7 @@ class TrabajadorFormulaController extends Controller
             abort(403);
         }
 
-        $cursos = $trabajador->cursoprogramado(config('settings')->semestre)->select('Sede', 'Escuela', 'Curricula', 'Curso', 'Seccion', 'Semestre', 'Trabajador', 'TrabajadorTeoria',
+        $cursos = $trabajador->cursoprogramado(config('settings')->semestre)->select('CursoProgramado','Sede', 'Escuela', 'Curricula', 'Curso', 'Seccion', 'Semestre', 'Trabajador', 'TrabajadorTeoria',
             'Nombredocente', 'tipo', 'Capacidad', 'modificable', 'programador_id')->get();
         $semestres = $trabajador->cursoprogramado()->select('Semestre')->orderBy('Semestre', 'desc')->distinct()->get()->lists('Semestre');
         $cursos->map(function ($curso, $key) {

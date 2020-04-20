@@ -37,7 +37,7 @@ class TrabajadorNotaController extends Controller
         }
 
         if (request()->ajax()) {
-            $cursos = $trabajador->cursoprogramado(request()->get('semestre'))->select('Sede', 'Escuela', 'Curricula', 'Curso', 'Seccion', 'Semestre', 'Trabajador', 'TrabajadorTeoria',
+            $cursos = $trabajador->cursoprogramado(request()->get('semestre'))->select('CursoProgramado','Sede', 'Escuela', 'Curricula', 'Curso', 'Seccion', 'Semestre', 'Trabajador', 'TrabajadorTeoria',
                 'Nombredocente', 'tipo', 'Capacidad', 'modificable', 'programador_id')->get();
             $cursos->map(function ($curso, $key) {
                 $curso->justificacion_no_presencial = utf8_encode($curso->justificacion_no_presencial);
@@ -63,7 +63,7 @@ class TrabajadorNotaController extends Controller
             });
             return $cursos;
         }
-        $cursos = $trabajador->cursoprogramado(config('settings')->semestre)->select('Sede', 'Escuela', 'Curricula', 'Curso', 'Seccion', 'Semestre', 'Trabajador', 'TrabajadorTeoria',
+        $cursos = $trabajador->cursoprogramado(config('settings')->semestre)->select('CursoProgramado','Sede', 'Escuela', 'Curricula', 'Curso', 'Seccion', 'Semestre', 'Trabajador', 'TrabajadorTeoria',
             'Nombredocente', 'tipo', 'Capacidad', 'modificable', 'programador_id')->get();
         $semestres = $trabajador->cursoprogramado()->select('Semestre')->orderBy('Semestre', 'desc')->distinct()->get()->lists('Semestre');
         $cursos->map(function ($curso, $key) {
