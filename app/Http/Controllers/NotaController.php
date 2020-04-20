@@ -64,6 +64,7 @@ class NotaController extends Controller
         $cursos->map(function ($curso, $key) {
             return [
                 $curso->escuela_id = $curso->Escuela,
+                $curso->Nombredocente = utf8_encode($curso->Nombredocente),
                 $curso->nombre_docente = utf8_encode($curso->Nombredocente),
                 $curso->nombre_escuela = $curso->escuela->nombre,
                 $curso->datoscurso = $curso->datoscurso()->select('Nombre','Mascara','Escuela','Curricula','Curso','NumeroCreditos','HorasPractica','HorasTeoria','Tipo')->first(),
