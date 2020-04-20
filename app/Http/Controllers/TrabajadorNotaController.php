@@ -40,7 +40,6 @@ class TrabajadorNotaController extends Controller
             $cursos = $trabajador->cursoprogramado(request()->get('semestre'))->select('CursoProgramado','Sede', 'Escuela', 'Curricula', 'Curso', 'Seccion', 'Semestre', 'Trabajador', 'TrabajadorTeoria',
                 'Nombredocente', 'tipo', 'Capacidad', 'modificable', 'programador_id')->get();
             $cursos->map(function ($curso, $key) {
-                $curso->justificacion_no_presencial = utf8_encode($curso->justificacion_no_presencial);
                 return [
                     $curso->escuela_id = $curso->Escuela,
                     $curso->nombre_docente = utf8_encode($curso->Nombredocente),
@@ -67,7 +66,6 @@ class TrabajadorNotaController extends Controller
             'Nombredocente', 'tipo', 'Capacidad', 'modificable', 'programador_id')->get();
         $semestres = $trabajador->cursoprogramado()->select('Semestre')->orderBy('Semestre', 'desc')->distinct()->get()->lists('Semestre');
         $cursos->map(function ($curso, $key) {
-            $curso->justificacion_no_presencial = utf8_encode($curso->justificacion_no_presencial);
             return [
                 $curso->escuela_id = $curso->Escuela,
                 $curso->nombre_docente = utf8_encode($curso->Nombredocente),
