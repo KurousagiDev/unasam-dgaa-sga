@@ -30,10 +30,12 @@ class FormulaController extends Controller
      */
     public function create(Request $request)
     {
-        $cursos = user()->cursoprogramado(config('settings')->semestre)->get();
+        $cursos = user()->cursoprogramado(config('settings')->semestre)->select('Sede', 'Escuela', 'Curricula', 'Curso', 'Seccion', 'Semestre', 'Trabajador', 'TrabajadorTeoria',
+            'Nombredocente', 'tipo', 'Capacidad', 'modificable', 'programador_id')->get();
         $semestres = user()->cursoprogramado()->select('Semestre')->orderBy('Semestre', 'desc')->distinct()->get()->lists('Semestre');
         if ($request->ajax() || $request->wantsJson()) {
-            $cursos = user()->cursoprogramado($request->get('semestre'))->get();
+            $cursos = user()->cursoprogramado($request->get('semestre'))->select('Sede', 'Escuela', 'Curricula', 'Curso', 'Seccion', 'Semestre', 'Trabajador', 'TrabajadorTeoria',
+                'Nombredocente', 'tipo', 'Capacidad', 'modificable', 'programador_id')->get();
             $semestres = user()->cursoprogramado()->select('Semestre')->orderBy('Semestre', 'desc')->distinct()->get()->lists('Semestre');
             $cursos->map(function ($curso, $key) {
                 $curso->escuela_id = $curso->Escuela;

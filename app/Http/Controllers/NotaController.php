@@ -28,7 +28,8 @@ class NotaController extends Controller
     {
 
         if (request()->ajax()) {
-            $cursos = user()->cursoprogramado(request()->get('semestre'))->get();
+            $cursos = user()->cursoprogramado(request()->get('semestre'))->select('Sede', 'Escuela', 'Curricula', 'Curso', 'Seccion', 'Semestre', 'Trabajador', 'TrabajadorTeoria',
+                'Nombredocente', 'tipo', 'Capacidad', 'modificable', 'programador_id')->get();
             $cursos->map(function ($curso, $key) {
                 $curso->justificacion_no_presencial = utf8_encode($curso->justificacion_no_presencial);
                 return [
