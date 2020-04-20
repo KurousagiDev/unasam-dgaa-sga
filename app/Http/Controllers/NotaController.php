@@ -38,7 +38,7 @@ class NotaController extends Controller
                     $curso->curso = trim($curso->Curso),
                     $curso->datoscurso = $curso->datoscurso()->select('Nombre','Mascara','Escuela','Curricula','Curso','NumeroCreditos','HorasPractica','HorasTeoria','Tipo')->first(),
                     $curso->nombre_curso = $curso->datoscurso->Nombre,
-
+                    $curso->justificacion_no_presencial = utf8_encode($curso->justificacion_no_presencial),
                     $curso->datoscurso->Nombre = utf8_encode($curso->datoscurso->Nombre),
                     $curso->datoscurso->Mascara = utf8_encode($curso->datoscurso->Mascara),
                     $curso->docente = $curso->Trabajador,
@@ -65,6 +65,7 @@ class NotaController extends Controller
                 $curso->nombre_escuela = $curso->escuela->nombre,
                 $curso->datoscurso = $curso->datoscurso()->select('Nombre','Mascara','Escuela','Curricula','Curso','NumeroCreditos','HorasPractica','HorasTeoria','Tipo')->first(),
                 $curso->nombre_curso = $curso->datoscurso->Nombre,
+                $curso->justificacion_no_presencial = utf8_encode($curso->justificacion_no_presencial),
 
                 $curso->datoscurso->Nombre = utf8_encode($curso->datoscurso->Nombre),
                 $curso->datoscurso->Mascara = utf8_encode($curso->datoscurso->Mascara),
