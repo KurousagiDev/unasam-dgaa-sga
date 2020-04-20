@@ -56,19 +56,22 @@ class NotaController extends Controller
 
             return $cursos;
         }
-        $cursos = user()->cursoprogramado(config('settings')->semestre)->get();
+        $cursos = user()->cursoprogramado(config('settings')->semestre)
+            ->select('Sede', 'Escuela', 'Curricula', 'Curso', 'Seccion', 'Semestre', 'Trabajador', 'TrabajadorTeoria',
+                'Nombredocente', 'tipo', 'Capacidad', 'modificable', 'programador_id')
+            ->get();
         $semestres = user()->cursoprogramado()->select('Semestre')->orderBy('Semestre', 'desc')->distinct()->get()->lists('Semestre');
         $cursos->map(function ($curso, $key) {
             //$curso->justificacion_no_presencial = utf8_encode($curso->justificacion_no_presencial);
             return [
                 $curso->escuela_id = $curso->Escuela,
-               // $curso->nombre_docente = utf8_encode($curso->Nombredocente),
+                $curso->nombre_docente = utf8_encode($curso->Nombredocente),
                 $curso->nombre_escuela = $curso->escuela->nombre,
                 $curso->datoscurso = $curso->datoscurso()->select('Nombre','Mascara','Escuela','Curricula','Curso','NumeroCreditos','HorasPractica','HorasTeoria','Tipo')->first(),
                 $curso->nombre_curso = $curso->datoscurso->Nombre,
 
-            //    $curso->datoscurso->Nombre = utf8_encode($curso->datoscurso->Nombre),
-               // $curso->datoscurso->Mascara = utf8_encode($curso->datoscurso->Mascara),
+                $curso->datoscurso->Nombre = utf8_encode($curso->datoscurso->Nombre),
+                $curso->datoscurso->Mascara = utf8_encode($curso->datoscurso->Mascara),
                 $curso->curricula = $curso->Curricula,
                 $curso->curso = trim($curso->Curso),
                 $curso->docente = $curso->Trabajador,
@@ -81,7 +84,7 @@ class NotaController extends Controller
                         ->lists('id'))->get()->take(10)->chunk($curso->variables->count() > 0 ? $curso->variables->count() : 1)
             ];
         });
-        $cursos = $this->convierteModelosAObjeto($cursos);
+        //$cursos = $this->convierteModelosAObjeto($cursos);
 
 
         return view('pages.nota.index', compact('cursos', 'semestres'));
