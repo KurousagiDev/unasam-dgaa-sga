@@ -43,7 +43,7 @@ class HomeController extends Controller
     public function index()
     {
         if (guard() == 'alumno') {
-            if (TecnologiaDigital::where('usuario_id', user()->getId())->where('usuario_type', get_class(user()))->get()->isEmpty()) {
+            if (TecnologiaDigital::where('usuario_id', user()->getId())->where('actualizado', true)->where('usuario_type', get_class(user()))->get()->isEmpty()) {
                 return redirect(route('evaluaciones.tecnologias.index'));
             }
             if(user()->dnis()->count() === 0){

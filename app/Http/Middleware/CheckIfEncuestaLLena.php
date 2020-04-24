@@ -65,7 +65,7 @@ class CheckIfEncuestaLlena
                 return redirect(route('encuesta.index'));
             }
            */
-            if (TecnologiaDigital::where('usuario_id', user()->getId())->where('usuario_type', get_class(user()))->get()->isEmpty()) {
+            if (TecnologiaDigital::where('usuario_id', user()->getId())->where('actualizado', true)->where('usuario_type', get_class(user()))->get()->isEmpty()) {
                 return redirect(route('evaluaciones.tecnologias.index'));
             }
         }

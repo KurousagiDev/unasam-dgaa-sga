@@ -16,7 +16,8 @@ class TecnologiaDigital extends Model
     ];
 
     protected $fillable = [
-        'pc', 'laptop', 'smartphone', 'internet', 'nivel', 'usuario_id', 'usuario_type'
+        'pc', 'laptop', 'smartphone', 'internet', 'nivel', 'usuario_id', 'usuario_type','clasificacion_socioeconomica','sis',
+        'departamento','provincia','distrito','caserio','ocupacion_padres','familiares','promedio_ingresos_familiares','actualizado'
     ];
 
     protected $casts = [
