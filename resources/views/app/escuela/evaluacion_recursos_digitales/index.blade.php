@@ -24,6 +24,17 @@
                     </div>
                 </div>
                 <div class="row">
+                    <div class="col-md-12">
+                        <div class="alert alert-info">
+                            Solo se muestran los cursos declarados como <b>NO PRESENCIALES</b> en el siguiente módulo:
+                            <a class="text-light" href="{{route('escuela.no_presenciales.index', [$escuela->id])}}">
+                                <b>
+                                    <ins>Módulo de declaración de cursos no presenciales</ins>
+                                </b></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
                     <div class="col-md-12 table-responsive">
                         <table class="table table-condensed" id="tabla_silabos" style="font-size: 11px">
                             <thead>
@@ -40,7 +51,9 @@
                                 <th>Estado</th>
                                 <th>Puntaje</th>
                                 <!--th>Departamento</th-->
-                                <th>Evaluar</th>
+                                @if(!user()->esConsultas())
+                                    <th>Evaluar</th>
+                                @endif
                             </tr>
                             </thead>
                             <tbody>
@@ -64,13 +77,16 @@
                                         {{$carga->total}}
                                     </td>
                                 <!--td>{{$carga->departamento->nombre}}</td-->
-                                    <td>
-                                        <a href="/escuela/{{$carga->escuela->id}}/evaluacion_recursos_digitales/{{$carga->id}}/edit"
-                                           class="add-tooltip btn btn-mint btn-labeled btn-xs btn-hover-mint"
-                                           target="_blank" data-toggle="tooltip" data-original-title="Evaluar">
-                                            <i class="btn-label pli-check-2"></i> Evaluar
-                                        </a>
-                                    </td>
+                                    @if(!user()->esConsultas())
+                                        <td>
+                                            <a href="/escuela/{{$carga->escuela->id}}/evaluacion_recursos_digitales/{{$carga->id}}/edit"
+                                               class="add-tooltip btn btn-mint btn-labeled btn-xs btn-hover-mint"
+                                               target="_blank" data-toggle="tooltip" data-original-title="Evaluar">
+                                                <i class="btn-label pli-check-2"></i> Evaluar
+                                            </a>
+                                        </td>
+                                    @endif
+
                                 </tr>
                             @endforeach
                             </tbody>
@@ -94,7 +110,7 @@
 
             },
             methods: {
-                iniciarTabla(){
+                iniciarTabla() {
                     $("#tabla_silabos").DataTable();
                 }
             }
