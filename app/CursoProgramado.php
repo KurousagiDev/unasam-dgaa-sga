@@ -4,6 +4,7 @@ namespace App;
 
 use App\Models\Asistencia\Sesiones;
 use App\Models\Sga\Departamento\NotificacionIncumplimiento;
+use App\Models\Sga\EvaluacionRecursosDigitales;
 use Illuminate\Database\Eloquent\Model;
 
 class CursoProgramado extends Model
@@ -55,6 +56,11 @@ class CursoProgramado extends Model
     public function acta()
     {
         return $this->hasOne(Acta::class, 'curso_programado_id', 'CursoProgramado');
+    }
+
+    public function evaluaciones_recursos_digitales()
+    {
+        return $this->hasOne(EvaluacionRecursosDigitales::class, 'curso_programado_id', 'CursoProgramado');
     }
 
     public function silabo()

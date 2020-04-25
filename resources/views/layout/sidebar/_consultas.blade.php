@@ -12,6 +12,10 @@
 
 @if(user()->id === 97)
     <li class="list-divider"></li>
+    <li class="list-header">Procesos</li>
+    @include('layout.sidebar._sidebar_item', ['id' => 'evaluacion_recursos_digitales_index', 'url' => route('escuela.evaluacion_recursos_digitales.index', [user()->escuelas->first()]),'icon' => 'pli-check-2', 'text' => 'Evaluación de recursos digitales', 'is_title' => true, 'new' => true, 'class' => 'bg-warning'])
+
+    <li class="list-divider"></li>
     <li class="list-header">Campus Digital</li>
     @include('layout.sidebar._sidebar_item', ['id' => 'departamento_sva_show', 'url' => route('escuela.sva.seleccion',[user()->escuelas()->first(),config('settings.semestre')]),
         'icon' => 'ti-notepad', 'text' => 'Uso del campus digital', 'is_title' => true, 'new' => true])
