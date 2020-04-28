@@ -77,7 +77,7 @@
                                         {{$carga->total}}
                                     </td>
                                 <!--td>{{$carga->departamento->nombre}}</td-->
-                                    @if(!user()->esConsultas())
+                                    @if(user()->esConsultas())
                                         <td>
                                             <a href="/escuela/{{$carga->escuela->id}}/evaluacion_recursos_digitales/{{$carga->id}}/edit"
                                                class="add-tooltip btn btn-mint btn-labeled btn-xs btn-hover-mint"

@@ -37,6 +37,7 @@ Route::get('/landing', function () {
 
 Route::get('dashboard/admin','Web\DashboardController@admin')->name('dashboard.admin');
 Route::get('dashboard/jefatura','Web\DashboardController@jefatura')->name('dashboard.jefatura');
+Route::get('dashboard/coordinador','Web\DashboardController@coordinador')->name('dashboard.coordinador');
 
 /* Route::get('/gracias', function () {
      return view('pages.gracias');
