@@ -25,7 +25,7 @@
                                     <select name="clasificacion_socioeconomica" id="clasificacion_socioeconomica" required
                                             class="form-control">
                                         <option value="no_probre" {{$tecnologia->clasificacion_socioeconomica === 'no_probre'?'selected':''}}>NO POBRE</option>
-                                        <option value="pobre" {{$tecnologia->clasificacion_socioeconomica === 'probre'?'selected':''}}>POBRE</option>
+                                        <option value="pobre" {{$tecnologia->clasificacion_socioeconomica === 'pobre'?'selected':''}}>POBRE</option>
                                         <option value="pobreza_extrema" {{$tecnologia->clasificacion_socioeconomica === 'pobreza_extrema'?'selected':''}}>POBREZA EXTREMA</option>
                                         <option value="no_cuenta_con_clasificacion" {{$tecnologia->clasificacion_socioeconomica === 'no_cuenta_con_clasificacion'?'selected':''}}>NO CUENTO CON CLASIFICACIÓN</option>
                                     </select>
