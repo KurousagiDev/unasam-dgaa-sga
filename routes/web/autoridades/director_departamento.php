@@ -29,6 +29,7 @@ Route::group(['middleware' => ['web', 'auth:admin']], function () {
      */
     Route::get('departamento/{departamento}/procesos/cumplimiento', 'Web\Departamento\ProcesosController@cumplimiento')->name('departamento.procesos.cumplimiento');
     Route::resource('departamento.cumplimiento', 'Web\Departamento\Supervision\CumplimientoController');
+    Route::get('departamento/{departamento}/cumplimiento2', 'Web\Departamento\Supervision\CumplimientoController@index2')->name('departamento.cumplimiento.index2');
 
     /**
      * Validación de fórmulas

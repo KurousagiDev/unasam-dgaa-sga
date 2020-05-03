@@ -12,6 +12,7 @@ Route::group(['middleware' => ['auth:admin']], function () {
     Route::resource('modulo', 'Api\Maestros\ModuloController');
 
     Route::resource('departamento.cumplimiento', 'Api\Departamento\Supervision\CumplimientoController');
+    Route::get('departamento/{departamento}/cumplimiento2', 'Api\Departamento\Supervision\CumplimientoController@index2')->name('api.departamento.cumplimiento.index2');
     Route::resource('departamento.actas', 'Api\Departamento\Supervision\ActasController');
     Route::resource('departamento.requerimiento_materia', 'Api\Departamento\RequerimientoMateriaController');
     Route::resource('departamento.carga', 'Api\Departamento\CargaController');
