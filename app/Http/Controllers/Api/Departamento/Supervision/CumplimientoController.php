@@ -105,7 +105,7 @@ class CumplimientoController extends Controller
             $trabajador->legajo = $legajos->whereLoose('trabajador', $trabajador->codigo)->first();
             $trabajador->actividad_semestral =  $actividades->whereLoose('trabajador_id', $trabajador->codigo)->first();
             $trabajador->formulas = Formula::select('curso_programado_id')->distinct('curso_programado_id')->whereIn('curso_programado_id', $cargas)->where('variable_id', '0')->get()->count();
-            $trabajador->notas = Formula::select('curso_programado_id')->distinct('curso_programado_id')->whereIn('curso_programado_id', $cargas)->where('modificado', 1)->where('variable_id', '0')->get()->count();
+            $trabajador->notas = Formula::select('curso_programado_id')->distinct('curso_programado_id')->whereIn('curso_programado_id', $cargas)->where('modificado', 1)->get()->count();
             return $trabajador;
         });
 
