@@ -72,17 +72,15 @@
                                 <thead>
                                 <tr class="bg-gray">
                                     <th>Tipo de indicador:</th>
-                                    <th>Director de Escuela</th>
-                                    <th colspan="5">Director de Departamento académico</th>
-                                    <th colspan="6">Coordinador de nivelación</th>
+                                    <th colspan="6">Indicadores académicos</th>
+                                    <th colspan="6">Criterios de calidad para contenidos virtuales</th>
                                 </tr>
                                 <tr class="bg-gray">
                                     <th width="20%">Docente</th>
 
-                                    <th width="8%">Sílabos <br>validados</th>
-
                                     <th width="6%" class="text-center">Legajo</th>
-                                    <th width="8%" class="text-center">Sílabo</th>
+                                    <th width="8%" class="text-center">Sílabo <br>ingresados</th>
+                                    <th width="8%">Sílabos <br>validados</th>
                                     <th width="8%" class="text-center">Fórmula</th>
                                     <th width="8%" class="text-center">Registro <br> de notas</th>
                                     <th width="6%" class="text-center">Plan de <br>acción <br>semanal</th>
