@@ -101,6 +101,10 @@
                                     </td>
 
                                     <td class="no-bord-rgt">
+                                        <span v-if="docente.legajo" class="badge badge-mint">Llenado</span>
+                                        <span v-else class="badge badge-danger">No llenado</span>
+                                    </td>
+                                    <td class="no-bord-rgt">
                                         @{{ docente.silabos_validados }}/@{{ docente.cursos }}
                                         -
                                         @{{ obtenerPorcentaje(docente.silabos_validados, docente.cursos) }}%
@@ -111,10 +115,6 @@
                                                 @{{obtenerPorcentaje(docente.silabos_validados, docente.cursos)}}
                                             </div>
                                         </div>
-                                    </td>
-                                    <td class="no-bord-rgt">
-                                        <span v-if="docente.legajo" class="badge badge-mint">Llenado</span>
-                                        <span v-else class="badge badge-danger">No llenado</span>
                                     </td>
                                     <td class="no-bord-rgt">
                                         @{{ docente.silabos }}/@{{ docente.cursos }}
