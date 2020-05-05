@@ -17,7 +17,7 @@
                 background-size:contain;background-repeat: no-repeat;background-position: 50% 50%;">
                 </div>
                 <div class="item"
-                     style="background-image:url(/images/bg/bg_aviso_corona_2.jpg);
+                     style="background-image:url(/images/bg/bg_cronograma_2020_1.png);
                 background-size:contain;background-repeat: no-repeat;background-position: 50% 50%;">
                 </div>
             </div>
