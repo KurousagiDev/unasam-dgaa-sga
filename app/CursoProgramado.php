@@ -18,6 +18,7 @@ class CursoProgramado extends Model
         'escuela' => 'integer',
         'revisado' => 'boolean',
         'completado' => 'boolean',
+        'no_presencial' => 'boolean',
         'modificable' => 'boolean'
     ];
     /*
