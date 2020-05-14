@@ -16,7 +16,7 @@
 <li class="list-header">Reportes</li>
 @include('layout.sidebar._sidebar_item', ['id' => 'departamento_procesos_cumplimiento_index',
         'url' => route('departamento.cumplimiento.index2', user()->departamentos()->first()),
-        'icon' => 'ti-check-box', 'text' => 'Cumplimiento SGA', 'is_title' => true, 'new' => true, 'class' => 'bg-pink'])
+        'icon' => 'ti-check-box', 'text' => 'Indicadores del desempeño docente', 'is_title' => true, 'new' => true, 'class' => 'bg-pink'])
 <!--li id="docente_index3">
     <a href="{{route('prorateo.index', [user()->escuelas()->first()->getId(), 'semestre' => '2019-0'])}}" class="active">
 
@@ -67,7 +67,7 @@
    'icon' => 'ti-ruler-pencil', 'text' => 'Supervisión S04', 'is_title' => true])
     @include('layout.sidebar._sidebar_item', ['id' => 'departamento_procesos_cumplimiento_index',
         'url' => route('departamento.cumplimiento.index', user()->departamentos()->first()),
-        'icon' => 'ti-check-box', 'text' => 'Indicadores del desempeño docente', 'is_title' => true])
+        'icon' => 'ti-check-box', 'text' => 'Cumplimiento SGA', 'is_title' => true])
 @endif
 <li class="list-divider"></li>
 <li class="list-header">Asistencia</li>
