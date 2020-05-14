@@ -2,7 +2,7 @@
 
 {{--Titulo--}}
 @section('title')
-    <h1 class="page-header text-overflow">Supervisión del cumplimiento de ingreso de recursos al SGA</h1>
+    <h1 class="page-header text-overflow">Indicadores del desempeño docente</h1>
     <p class="text-light">@{{departamento.nombre}}</p>
 @endsection
 
@@ -66,14 +66,14 @@
                         <input type="hidden" id="api_url"
                                value="{{route('api.departamento.cumplimiento.index2', [$departamento_academico,'semestre'=>$semestre])}}">
 
-                        <div class="col-md-12">
+                        <div class="col-md-12 table-responsive">
                             <table class="table table-bordered table-hover pad-top table-condensed" id="docentes_table"
                                    style="font-size: 11px; text-align: center">
                                 <thead>
                                 <tr class="bg-gray">
                                     <th>Tipo de indicador:</th>
-                                    <th colspan="6">Indicadores académicos</th>
-                                    <th colspan="6">Criterios de calidad para contenidos virtuales</th>
+                                    <th colspan="5">Indicadores académicos</th>
+                                    <th colspan="6">Indicadores de calidad para contenidos virtuales</th>
                                 </tr>
                                 <tr class="bg-gray">
                                     <th width="20%">Docente</th>
@@ -83,7 +83,7 @@
                                     <th width="8%">Sílabos <br>validados</th>
                                     <th width="8%" class="text-center">Fórmula</th>
                                     <th width="8%" class="text-center">Registro <br> de notas</th>
-                                    <th width="6%" class="text-center">Plan de <br>acción <br>semanal</th>
+                                    <!--th width="6%" class="text-center">Plan de <br>acción <br>semanal</th-->
 
                                     <th>Descripción <br>Didáctica</th>
                                     <th>Calidad <br>de los <br> contenidos</th>
@@ -105,18 +105,6 @@
                                         <span v-else class="badge badge-danger">No llenado</span>
                                     </td>
                                     <td class="no-bord-rgt">
-                                        @{{ docente.silabos_validados }}/@{{ docente.cursos }}
-                                        -
-                                        @{{ obtenerPorcentaje(docente.silabos_validados, docente.cursos) }}%
-                                        <div class="progress progress-sm">
-                                            <div :style="'width:'+ obtenerPorcentaje(docente.silabos_validados, docente.cursos) +'%'"
-                                                 class="progress-bar"
-                                                 :class="obtenerClase(docente.silabos_validados, docente.cursos)">
-                                                @{{obtenerPorcentaje(docente.silabos_validados, docente.cursos)}}
-                                            </div>
-                                        </div>
-                                    </td>
-                                    <td class="no-bord-rgt">
                                         @{{ docente.silabos }}/@{{ docente.cursos }}
                                         -
                                         @{{ obtenerPorcentaje(docente.silabos, docente.cursos) }}%
@@ -125,6 +113,18 @@
                                                  class="progress-bar"
                                                  :class="obtenerClase(docente.silabos, docente.cursos)">
                                                 @{{obtenerPorcentaje(docente.silabos, docente.cursos)}}
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="no-bord-rgt">
+                                        @{{ docente.silabos_validados }}/@{{ docente.cursos }}
+                                        -
+                                        @{{ obtenerPorcentaje(docente.silabos_validados, docente.cursos) }}%
+                                        <div class="progress progress-sm">
+                                            <div :style="'width:'+ obtenerPorcentaje(docente.silabos_validados, docente.cursos) +'%'"
+                                                 class="progress-bar"
+                                                 :class="obtenerClase(docente.silabos_validados, docente.cursos)">
+                                                @{{obtenerPorcentaje(docente.silabos_validados, docente.cursos)}}
                                             </div>
                                         </div>
                                     </td>
@@ -152,10 +152,10 @@
                                             </div>
                                         </div>
                                     </td>
-                                    <td class="no-bord-rgt">
+                                    <!--td class="no-bord-rgt">
                                         <span v-if="docente.actividad_semestral" class="badge badge-mint">Llenado</span>
                                         <span v-else class="badge badge-danger">No llenado</span>
-                                    </td>
+                                    </td-->
 
                                     <td>
                                         <span class="label" :class="'label-'+docente.didactica.color"> @{{ docente.didactica.calificacion }}</span>

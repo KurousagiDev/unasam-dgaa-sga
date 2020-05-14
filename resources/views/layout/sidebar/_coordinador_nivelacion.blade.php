@@ -67,7 +67,7 @@
    'icon' => 'ti-ruler-pencil', 'text' => 'Supervisión S04', 'is_title' => true])
     @include('layout.sidebar._sidebar_item', ['id' => 'departamento_procesos_cumplimiento_index',
         'url' => route('departamento.cumplimiento.index', user()->departamentos()->first()),
-        'icon' => 'ti-check-box', 'text' => 'Cumplimiento SGA', 'is_title' => true])
+        'icon' => 'ti-check-box', 'text' => 'Indicadores del desempeño docente', 'is_title' => true])
 @endif
 <li class="list-divider"></li>
 <li class="list-header">Asistencia</li>
