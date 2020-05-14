@@ -87,6 +87,21 @@ class CumplimientoController extends Controller
             ->stream('Supervisión del cumplimiento de ingreso de recursos al SGA - ' . $semestre . ' - ' . $departamento_academico->nombre . '.pdf');
 
     }
+    public function show2($departamento_academico, $semestre, Request $request)
+    {
+//        $semestre = $request->has('semestre') ? $request->get('semestre') : config('settings')->semestre;
+        $departamentos = user()->departamentos;
+        $departamento_academico = DepartamentoAcademico::findOrFail($departamento_academico);
+        $cumplimiento = new \App\Http\Controllers\Api\Departamento\Supervision\CumplimientoController;
+        $docentes = $cumplimiento->index2($departamento_academico->id, $request);
+        $docentes = $docentes['docentes'];
+        //return view('app.autoridades.director_departamento.supervision.cumplimiento.print', compact('docentes', 'semestre', 'departamento_academico', 'departamentos'));
+
+        return PDF::loadView('app.departamento.cumplimiento.print2',
+            compact('semestre', 'departamento_academico', 'departamentos', 'docentes'))
+            ->stream('Supervisión del cumplimiento de ingreso de recursos al SGA - ' . $semestre . ' - ' . $departamento_academico->nombre . '.pdf');
+
+    }
 
     /**
      * Show the form for editing the specified resource.

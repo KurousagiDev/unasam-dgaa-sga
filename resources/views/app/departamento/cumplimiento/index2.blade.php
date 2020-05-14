@@ -45,7 +45,7 @@
                         <div class="col-md-4 text-right pull-right">
                             <label>&nbsp;</label><br>
                             <a class="btn btn-labeled btn-primary fa fa-print "
-                               :href="'/departamento/'+departamento_id+'/cumplimiento/'+semestre_id">Imprimir</a>
+                               :href="'/departamento/'+departamento_id+'/cumplimiento2/'+semestre_id">Imprimir</a>
                             <button class="btn btn-default" id="btn_cumplimiento_docente"
                                     data-target="#panel_cumplimiento_docente" @click="fetchDocentes()"
                                     data-toggle="panel-overlay">
@@ -80,7 +80,7 @@
 
                                     <th width="6%" class="text-center">Legajo</th>
                                     <th width="8%" class="text-center">Sílabo <br>ingresados</th>
-                                    <th width="8%">Sílabos <br>validados</th>
+                                    <th width="8%" class="text-center">Sílabos <br>validados</th>
                                     <th width="8%" class="text-center">Fórmula</th>
                                     <th width="8%" class="text-center">Registro <br> de notas</th>
                                     <!--th width="6%" class="text-center">Plan de <br>acción <br>semanal</th-->

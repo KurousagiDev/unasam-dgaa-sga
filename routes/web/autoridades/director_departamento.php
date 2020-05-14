@@ -28,8 +28,9 @@ Route::group(['middleware' => ['web', 'auth:admin']], function () {
      * Supervisión de cumplimiento de ingreso de recursos al SGA
      */
     Route::get('departamento/{departamento}/procesos/cumplimiento', 'Web\Departamento\ProcesosController@cumplimiento')->name('departamento.procesos.cumplimiento');
-    Route::resource('departamento.cumplimiento', 'Web\Departamento\Supervision\CumplimientoController');
     Route::get('departamento/{departamento}/cumplimiento2', 'Web\Departamento\Supervision\CumplimientoController@index2')->name('departamento.cumplimiento.index2');
+    Route::get('departamento/{departamento}/cumplimiento2/{semestre}', 'Web\Departamento\Supervision\CumplimientoController@show2')->name('departamento.cumplimiento.show2');
+    Route::resource('departamento.cumplimiento', 'Web\Departamento\Supervision\CumplimientoController');
 
     /**
      * Validación de fórmulas
