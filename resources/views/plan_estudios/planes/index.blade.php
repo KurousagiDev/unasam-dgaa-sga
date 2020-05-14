@@ -28,10 +28,14 @@
                                         <td>{{$plan->denominacion}}</td>
                                         <td>
                                             <ui-button color="primary" icon="edit" href="{{route('plan_estudios.plan.edit', $plan)}}">Modificar</ui-button>
+                                            @if($plan->id < 30)
+                                                <ui-button color="green" type="primary" href="escuela/{{$plan->escuela_id}}/plan_estudios" icon="edit">Modificar con formato antiguo</ui-button>
+                                            @endif
                                             @if(user()->esPlanesEstudios())
                                                 <ui-button color="green" icon="edit" href="{{route('plan_estudios.plan.observaciones', $plan)}}">Observaciones</ui-button>
                                             @endif
                                             <ui-button color="primary" type="secondary" href="{{route('plan_estudios.plan.show', $plan)}}" icon="list">Resumen</ui-button>
+
                                         </td>
                                     </tr>
                                 @endforeach
