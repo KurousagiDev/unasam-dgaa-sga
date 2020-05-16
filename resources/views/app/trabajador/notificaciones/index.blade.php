@@ -33,7 +33,7 @@
                         {{$notificacion->notificador?$notificacion->notificador->NombreCompleto:''}}
                     </span>
                     <span class="box-inline text-sm">
-                        <i class="pli-clock icon-fw text-main"></i>{{$notificacion->created_at}}
+                        <i class="pli-clock icon-fw text-main"></i>{{$notificacion->fecha}}
                     </span>
                 </a>
             </li>
