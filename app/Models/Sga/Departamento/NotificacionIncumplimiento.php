@@ -16,6 +16,9 @@ class NotificacionIncumplimiento extends Model
     protected $casts = [
         'corregido' => 'boolean'
     ];
+    protected $hidden = [
+        'created_at', 'updated_at'
+    ];
 
     public function scopePendientes($query)
     {

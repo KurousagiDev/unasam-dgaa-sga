@@ -85,7 +85,7 @@ class SustitutorioController extends Controller
     {
         //    return;
         $curso = CursoProgramado::findOrFail($curso);
-
+        $curso->justificacion = utf8_encode($curso->justificacion);
         if ($curso->acta) {
             if ($curso->acta->aprobado) {
                 return response(['No puede modificar esta acta'], 403);
