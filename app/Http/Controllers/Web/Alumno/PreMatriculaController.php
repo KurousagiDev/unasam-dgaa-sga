@@ -119,18 +119,8 @@ class PreMatriculaController extends Controller
          * TODO
          * Generalizar para todos los ciclos de nivelación
          */
-        if ($semestre == '2018-0') {
-            return redirect(route('nivelacion.alumno.prematricula.show', [$alumno, $semestre]));
-        }
-        if ($semestre == '2019-2') {
-            if (!user()->administrador()) {
-                abort(403, 'No se puede imprimir una ficha para la prematrícula');
-            }
-        }
-        if ($semestre == '2020-0') {
-            if (!user()->administrador()) {
-                abort(403, 'No se puede imprimir una ficha para la prematrícula');
-            }
+        if (!user()->administrador()) {
+            abort(403, 'No se puede imprimir una ficha para la prematrícula');
         }
 
         $semestre = Semestre::findOrFail($semestre);

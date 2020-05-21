@@ -87,9 +87,9 @@ user()), 'icon' => 'ti-bar-chart', 'text' => 'Todos los reportes', 'is_title' =>
 @include('layout.sidebar._sidebar_item', ['id' => 'evaluacion_tecno', 'url' => '/evaluaciones/tecnologias', 'icon' => 'pli-check','text' => 'Encuesta socioeconómica', 'is_title' => true, 'new' => true])
 
 <li>
-    <a href="{{route('alumno.matricula.create', user())}}">
+    <a href="{{route('alumno.prematricula.create', user())}}">
         <i class="fa fa-newspaper-o"></i>
-        <span class="menu-title">Matrícula 2020-0</span>
+        <span class="menu-title">Prematrícula 2020-1</span>
     </a>
 </li>
 

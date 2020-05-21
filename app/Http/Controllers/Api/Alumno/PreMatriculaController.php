@@ -119,13 +119,13 @@ class PreMatriculaController extends Controller
         }
 
         $valida_matricula = $this->revisaValidadMatricula($alumno, $request, $semestre, $promedios);
-
+/*
         if ($alumno->rendimientosSinCurricula($semestre)->get()->count() >= config('settings.numero_maximo_cursos') && !$sin_restricciones_capacidad) {
             return response([
                 'message' => 'No puede matricularse a más de dos cursos'
             ], 403);
         }
-
+*/
         if (!user()->administrador()) {
             if (!$valida_matricula->estado) {
                 return response([
@@ -379,18 +379,18 @@ class PreMatriculaController extends Controller
         $ciclo_maximo = Semestre::select('Semestre')->where('Semestre', '>=', $semestreoriginalEstudiante)
             ->where('Semestre', 'NOT LIKE', '%-0')->where('Semestre', '<=', $semestre)->where('Activo', 1)->distinct()->count();
 
-      /*  if ($ciclo_estudiante == 1 || $ciclo_estudiante == 2) {
-            $ciclo_maximo_consecutivo = 6;
-        } elseif ($ciclo_estudiante == 3 || $ciclo_estudiante == 4) {
-            $ciclo_maximo_consecutivo = 8;
-        } elseif ($ciclo_estudiante == 5 || $ciclo_estudiante == 6) {
+       if ($ciclo_estudiante == 1) {
+            $ciclo_maximo_consecutivo = 5;
+        } elseif ($ciclo_estudiante == 2 || $ciclo_estudiante == 3) {
+            $ciclo_maximo_consecutivo = 7;
+        } elseif ($ciclo_estudiante == 4 || $ciclo_estudiante == 5) {
             $ciclo_maximo_consecutivo = 9;
-        } elseif ($ciclo_estudiante == 7 || $ciclo_estudiante == 8) {
+        } elseif ($ciclo_estudiante == 6 || $ciclo_estudiante == 7) {
             $ciclo_maximo_consecutivo = 10;
         } else {
             $ciclo_maximo_consecutivo = $ciclo_estudiante + 2;
-        }*/
-        $ciclo_maximo_consecutivo = $ciclo_estudiante + 2;
+        }
+     //   $ciclo_maximo_consecutivo = $ciclo_estudiante + 2;
       //  return compact('ciclo_maximo','ciclo_maximo_consecutivo','semestreoriginalEstudiante','semestre');
         return $ciclo_maximo < $ciclo_maximo_consecutivo ? $ciclo_maximo : $ciclo_maximo_consecutivo;
     }
