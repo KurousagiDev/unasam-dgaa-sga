@@ -13,11 +13,11 @@
         <div class="session-carousel slide" data-ride="carousel" data-interval="3000">
             <div class="carousel-inner" role="listbox">
                 <div class="item active"
-                     style="background-image:url(/images/bg/bg_post_oge.png);
+                     style="background-image:url(/images/bg/bg_prematricula_aviso_20201_2.png);
                 background-size:contain;background-repeat: no-repeat;background-position: 50% 50%;">
                 </div>
                 <div class="item"
-                     style="background-image:url(/images/bg/bg_comunicado_2.png);
+                     style="background-image:url(/images/bg/bg_post_oge.png);
                 background-size:contain;background-repeat: no-repeat;background-position: 50% 50%;">
                 </div>
                 <div class="item"
