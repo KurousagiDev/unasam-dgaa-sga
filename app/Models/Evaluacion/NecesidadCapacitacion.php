@@ -18,6 +18,10 @@ class NecesidadCapacitacion extends Model
         'decisiones', 'responsabilidades', 'comentarios', 'usuario_id', 'usuario_type'
     ];
 
+    protected $hidden = [
+        'created_at', 'updated_at', 'deleted_at'
+    ];
+
     protected $casts = [
         'conocimiento' => 'integer',
         'calidad' => 'integer',

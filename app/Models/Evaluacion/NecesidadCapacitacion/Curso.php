@@ -12,4 +12,8 @@ class Curso extends Model
     protected $table = 'evaluaciones.necesidades_capacitacion_cursos';
 
     protected $fillable = ['nombre','prioridad','justificacion'];
+
+    protected $hidden = [
+        'created_at', 'updated_at', 'deleted_at'
+    ];
 }
