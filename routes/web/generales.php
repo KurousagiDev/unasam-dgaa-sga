@@ -73,4 +73,5 @@ Route::group(['prefix' => 'evaluaciones','middleware' => ['auth:admin,docente,al
     Route::resource('progreso', 'Web\Evaluacion\ProgresoController');
 
     Route::resource('tecnologias', 'Web\Evaluacion\TecnologiasDigitalesController');
+    Route::resource('necesidades_capacitacion', 'Web\Evaluacion\NecesidadesCapacitacionController');
 });

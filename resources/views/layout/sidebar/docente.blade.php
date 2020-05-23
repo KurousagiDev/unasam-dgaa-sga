@@ -100,6 +100,10 @@
     </a>
 </li>
 <li class="list-divider"></li>
+<li class="list-header">Procesos</li>
+@include('layout.sidebar._sidebar_item', ['id' => 'necesidades_capacicacion', 'url' => '/evaluaciones/necesidades_capacitacion', 'icon' => 'pli-check','text' => 'Necesidades de capacitacion', 'is_title' => true, 'new' => true, 'class' => 'bg-warning'])
+
+<li class="list-divider"></li>
 <li class="list-header">Asistencia</li>
 @include('layout.sidebar._sidebar_item', ['id' => 'docente_asistencia', 'url' => route('asistencia.trabajador.show', user()->Trabajador),
 'icon' => 'ti-check-box', 'text' => 'Registro de asistencia de estudiantes', 'is_title' => true])

@@ -9,6 +9,7 @@ use App\Lectura;
 use App\Models\Alumno\Matricula;
 use App\Models\Alumno\Respuesta;
 use App\Models\Evaluacion\Emprendedor;
+use App\Models\Evaluacion\NecesidadCapacitacion;
 use App\Models\Evaluacion\Progreso;
 use App\Models\Evaluacion\TecnologiaDigital;
 use App\Models\Tutoria\Ficha;
@@ -31,11 +32,15 @@ class CheckIfEncuestaLlena
         //dd('docente');
         if (guard() == 'docente') {
 
+            if (NecesidadCapacitacion::where('usuario_id', user()->getId())->where('usuario_type', get_class(user()))->get()->isEmpty()) {
+                return redirect(route('evaluaciones.necesidades_capacitacion.index'));
+            }
+/*
             if (user()->cursoprogramado(config('settings.semestre'))->count() > 0) {
                 if (Lectura::where('usuario_id', user()->getId())->where('anuncio_id', 11)->get()->isEmpty()) {
                     return redirect(route('encuesta.index'));
                 }
-            }
+            }*/
             return $next($request);
         }
         if (guard() == 'admin') {
