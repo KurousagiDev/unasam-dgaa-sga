@@ -85,8 +85,10 @@ class NecesidadesCapacitacionController extends Controller
             ]);
         }
 
-        $necesidad->load('cursos', 'funciones');
-
+        //$necesidad->load('cursos', 'funciones');
+        $necesidad->comentarios = utf8_encode($necesidad->comentarios);
+        $necesidad->cursos = $this->convierteModelosAObjeto($necesidad->cursos()->get());
+        $necesidad->funciones = $this->convierteModelosAObjeto($necesidad->funciones()->get());
         return response([
             'flag' => true,
             'necesidad' => $necesidad
