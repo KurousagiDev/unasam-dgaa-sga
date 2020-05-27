@@ -5,6 +5,18 @@
 @section('content')
     <div class="container">
         @foreach($formatos as $formato)
+            <div class="row">
+                <div class="col-xs-3">
+                    <img src="{{ public_path() .'/images/logo_frase_md.png'}}"
+                         width="250px" height="65px" alt="Unasam">
+                </div>
+                <div class="col-xs-6">
+                    <h4 class="text-center">Universidad Nacional Santiago Antúnez de Mayolo <br></h4>
+                    <h5 class="text-center">Vicerrectorado Académico<br>
+                        Oficina General de Estudios</h5>
+                </div>
+            </div>
+            <hr>
             <div class="row" id="app">
                 <div class="col-xs-12">
                     <h4>FORMATO DE DETECCIÓN DE NECESIDADES DE CAPACITACIÓN</h4>
@@ -289,7 +301,6 @@
                                 <th width="35%" rowspan="2">Curso requerido</th>
                                 <th colspan="3">Prioridad</th>
                                 <th width="35%" rowspan="2">Justificación</th>
-                                <th width="5%" rowspan="2"></th>
                             </tr>
                             <tr>
                                 <th>Baja</th>
