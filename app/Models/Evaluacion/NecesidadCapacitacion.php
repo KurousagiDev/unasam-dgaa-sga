@@ -2,6 +2,7 @@
 
 namespace App\Models\Evaluacion;
 
+
 use App\Models\Evaluacion\NecesidadCapacitacion\Curso;
 use App\Models\Evaluacion\NecesidadCapacitacion\Funcion;
 use Illuminate\Database\Eloquent\Model;
@@ -43,5 +44,10 @@ class NecesidadCapacitacion extends Model
     public function funciones()
     {
         return $this->hasMany(Funcion::class, 'necesidad_id');
+    }
+
+    public function usuario()
+    {
+        return $this->morphTo();
     }
 }

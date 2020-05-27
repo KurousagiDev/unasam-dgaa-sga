@@ -3,9 +3,8 @@
 namespace App\Http\Controllers\Web\Evaluacion;
 
 use App\Models\Evaluacion\NecesidadCapacitacion;
-use App\Models\Evaluacion\TecnologiaDigital;
 use Illuminate\Http\Request;
-
+use PDF;
 use App\Http\Requests;
 use App\Http\Controllers\Controller;
 
@@ -19,7 +18,7 @@ class NecesidadesCapacitacionController extends Controller
     public function index()
     {
 
-        return view('evaluaciones.necesidades_capacitacion');
+        return view('evaluaciones.necesidades_capacitacion.create');
     }
 
     /**
@@ -29,7 +28,8 @@ class NecesidadesCapacitacionController extends Controller
      */
     public function create()
     {
-        //
+        $formatos = NecesidadCapacitacion::with('funciones','cursos')->get();
+        return PDF::loadView('evaluaciones.necesidades_capacitacion.show', compact('formatos'))->stream('FORMATOS DE DETECCIÓN DE NECESIDADES DE CAPACITACIÓN');
     }
 
     /**
