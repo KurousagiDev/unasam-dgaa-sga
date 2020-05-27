@@ -337,11 +337,12 @@
             <hr>
             <div class="row">
                 <div class="col-xs-12">
-                    <p>Comentarios adicionales</p>
+                    <p>Comentarios adicionales: </p>
                     {{utf8_encode($formato->comentarios)}}
                 </div>
             </div>
-            <div class="row" style="page-break-after: always">
+            <hr>
+            <div class="row mar-top" style="page-break-after: always">
                 <div class="col-xs-12">
                     <p class="text-thin">La presente solicitud tiene por objetivo identificar las
                         necesidades de capacitación
