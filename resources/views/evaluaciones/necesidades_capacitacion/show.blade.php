@@ -280,38 +280,49 @@
                     </ul>
                 </div>
             </div>
-            <div class="row">
-                <div class="col-xs-12">
-                    <table class="table table-bordered table-condensed">
-                        <thead>
-                        <tr>
-                            <th width="35%" rowspan="2">Curso requerido</th>
-                            <th colspan="3">Prioridad</th>
-                            <th width="35%" rowspan="2">Justificación</th>
-                            <th width="5%" rowspan="2"></th>
-                        </tr>
-                        <tr>
-                            <th>Baja</th>
-                            <th>Media</th>
-                            <th>Alta</th>
-                        </tr>
-                        </thead>
-                        <tbody>
-                        @foreach($formato->cursos as $curso)
+            @if($formato->cursos->count() > 0)
+                <div class="row">
+                    <div class="col-xs-12">
+                        <table class="table table-bordered table-condensed">
+                            <thead>
                             <tr>
-                                <td>{{utf8_encode($curso->nombre)}}</td>
-                                @for ($i = 1; $i <= 3; $i++)
-                                    <td class="text-center">
-                                        {{$curso->prioridad == $i?'X':''}}
-                                    </td>
-                                @endfor
-                                <td>{{utf8_encode($curso->justificacion)}}</td>
+                                <th width="35%" rowspan="2">Curso requerido</th>
+                                <th colspan="3">Prioridad</th>
+                                <th width="35%" rowspan="2">Justificación</th>
+                                <th width="5%" rowspan="2"></th>
                             </tr>
-                        @endforeach
-                        </tbody>
-                    </table>
+                            <tr>
+                                <th>Baja</th>
+                                <th>Media</th>
+                                <th>Alta</th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            @foreach($formato->cursos as $curso)
+                                <tr>
+                                    <td>{{utf8_encode($curso->nombre)}}</td>
+                                    @for ($i = 1; $i <= 3; $i++)
+                                        <td class="text-center">
+                                            {{$curso->prioridad == $i?'X':''}}
+                                        </td>
+                                    @endfor
+                                    <td>{{utf8_encode($curso->justificacion)}}</td>
+                                </tr>
+                            @endforeach
+                            </tbody>
+                        </table>
+                    </div>
                 </div>
-            </div>
+            @else
+                <div class="row">
+                    <div class="col-xs-12">
+                        <div class="alert alert-info">
+                            No se registraron cursos
+                        </div>
+                    </div>
+                </div>
+            @endif
+
             <hr>
             <div class="row">
                 <div class="col-xs-12">
