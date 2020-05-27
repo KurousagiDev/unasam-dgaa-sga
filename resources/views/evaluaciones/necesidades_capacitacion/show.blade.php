@@ -24,7 +24,7 @@
             </div>
             <div class="row">
                 <div class="col-xs-6">
-                    <p><b>Fecha de Aplicación: </b>{{\Carbon\Carbon::parse($formato->fecha_creacion)->format('d/m/Y')}}
+                    <p><b>Fecha de Aplicación: </b>{{\Carbon\Carbon::parse($formato->fecha_creacion)->format('d/m/Y H:i:s')}}
                     </p>
 
                 </div>
