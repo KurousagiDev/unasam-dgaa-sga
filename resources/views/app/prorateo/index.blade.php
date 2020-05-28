@@ -47,8 +47,8 @@
                                     </div>
                                     <div class="col-md-2">
                                         <h5>
-                                            <span class="label label-{{$curso->horas_dictadas/$curso->horas >= 0.75?'success':($curso->horas_dictadas/$curso->horas>=0.25?'warning':'danger')}}">Horas dictadas: {{$curso->horas_dictadas}}
-                                                /{{$curso->horas}}</span></h5>
+                                            <span class="label label-{{$curso->horas_dictadas/($curso->horas>0?$curso->horas:1) >= 0.75?'success':($curso->horas_dictadas/($curso->horas>0?$curso->horas:1)>=0.25?'warning':'danger')}}">Horas dictadas: {{$curso->horas_dictadas}}
+                                                /{{$curso->horas>0?$curso->horas:1}}</span></h5>
                                     </div>
                                     <div class="col-md-4">
                                         <h4>Total correspondiente: S/. {{sprintf('%.2f',$curso->costo_dictado)}}
