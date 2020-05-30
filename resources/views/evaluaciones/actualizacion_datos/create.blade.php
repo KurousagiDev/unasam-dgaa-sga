@@ -85,8 +85,30 @@
                                 <div class="form-group">
                                     <label for="dni" class="control-label">Dni: <span
                                                 class="text-danger">*</span></label>
-                                    <input type="text" class="form-control" id="dni" name="dni" v-model="dni" required
+                                    <input type="text" class="form-control" id="dni" name="Dni" v-model="dni" required
                                            maxlength="8" pattern=".{8,}" title="Debe tener 8 caracteres">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-4">
+                                <div class="form-group">
+                                    <label for="email" class="control-label">Correo personal: <span
+                                                class="text-danger">*</span></label>
+                                    <input type="text" class="form-control" id="email" name="Email" v-model="email" required>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="form-group">
+                                    <label for="correo_institucional" class="control-label">Correo institucional: <span
+                                                class="text-danger">*</span></label>
+                                    <input type="text" class="form-control" id="correo_institucional" name="correo_institucional" required>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="form-group">
+                                    <label for="celular" class="control-label">Celular: </label>
+                                    <input type="text" class="form-control" id="celular" name="Celular" v-model="celular">
                                 </div>
                             </div>
                         </div>

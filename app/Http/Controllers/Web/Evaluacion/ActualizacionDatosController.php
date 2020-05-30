@@ -30,7 +30,10 @@ class ActualizacionDatosController extends Controller
         ActualizacionDatos::create($data);
         if(guard() != 'admin'){
             user()->update([
-                'Dni' => $data['dni']
+                'Dni' => $data['dni'],
+                'Email' => $data['Email'],
+                'correo_insitucional' => $data['correo_insitucional'],
+                'Celular' => $data['Celular'],
             ]);
         }
         return redirect('/');
