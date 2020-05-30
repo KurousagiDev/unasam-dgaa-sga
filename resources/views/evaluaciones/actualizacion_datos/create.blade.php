@@ -100,9 +100,8 @@
                             </div>
                             <div class="col-md-4">
                                 <div class="form-group">
-                                    <label for="correo_institucional" class="control-label">Correo institucional: <span
-                                                class="text-danger">*</span></label>
-                                    <input type="text" class="form-control" id="correo_institucional" name="correo_institucional" required>
+                                    <label for="correo_institucional" class="control-label">Correo institucional:</label>
+                                    <input type="text" class="form-control" id="correo_institucional" name="correo_institucional">
                                 </div>
                             </div>
                             <div class="col-md-4">
