@@ -42,7 +42,7 @@ class Alumno extends Authenticatable
     protected $fillable = [
         'Dni', 'Direccion', 'Telefono', 'Celular', 'Email', 'PaginaWeb', 'pago', 'FechaNacimiento',
         'Curricula', 'Varon', 'Activo', 'razon_desactivado', 'matricula_especial', 'reconsiderado',
-        'password', 'ColegioProcedencia', 'Varon', 'Ubigeo', 'ModalidadIngreso','correo_insitucional'
+        'password', 'ColegioProcedencia', 'Varon', 'Ubigeo', 'ModalidadIngreso','correo_institucional'
     ];
 
     protected $dates = [

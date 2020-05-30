@@ -32,7 +32,7 @@ class ActualizacionDatosController extends Controller
             user()->update([
                 'Dni' => $data['Dni'],
                 'Email' => $data['Email'],
-                'correo_insitucional' => $data['correo_insitucional'],
+                'correo_institucional' => $data['correo_institucional'],
                 'Celular' => $data['Celular'],
             ]);
         }
