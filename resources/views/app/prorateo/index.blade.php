@@ -127,7 +127,7 @@
                             <div class="col-md-12 table-responsive">
                                 <table class="table table-bordered table-condensed" style="font-size: 11px">
                                     <thead>
-                                    <tr>
+                                     <tr>
                                         <th colspan="8" class="text-center border-first">Padre</th>
                                         <th colspan="5" class="text-center border-first">Hijo</th>
                                         <th colspan="3" class="text-center border-first">Total</th>

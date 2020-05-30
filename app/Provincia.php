@@ -7,7 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 class Provincia extends Model
 {
     protected $visible = [
-        'id', 'nombre'
+        'id', 'nombre', 'distritos'
     ];
 
     public function distritos()

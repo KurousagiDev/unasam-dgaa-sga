@@ -40,6 +40,8 @@ class NecesidadesCapacitacionController extends Controller
      */
     public function store(Request $request)
     {
+
+        abort(403);
         $data = $request->all();
         $data['usuario_id'] = user()->getId();
         $data['usuario_type'] = get_class(user());

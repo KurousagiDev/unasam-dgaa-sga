@@ -8,6 +8,7 @@ use App\Curricula;
 use App\Lectura;
 use App\Models\Alumno\Matricula;
 use App\Models\Alumno\Respuesta;
+use App\Models\Evaluacion\ActualizacionDatos;
 use App\Models\Evaluacion\Emprendedor;
 use App\Models\Evaluacion\NecesidadCapacitacion;
 use App\Models\Evaluacion\Progreso;
@@ -32,8 +33,8 @@ class CheckIfEncuestaLlena
         //dd('docente');
         if (guard() == 'docente') {
 
-            if (NecesidadCapacitacion::where('usuario_id', user()->getId())->where('usuario_type', get_class(user()))->get()->isEmpty()) {
-                return redirect(route('evaluaciones.necesidades_capacitacion.index'));
+            if (ActualizacionDatos::where('usuario_id', user()->getId())->where('usuario_type', get_class(user()))->get()->isEmpty()) {
+                return redirect(route('evaluaciones.actualizacion_datos.create'));
             }
 /*
             if (user()->cursoprogramado(config('settings.semestre'))->count() > 0) {
@@ -70,8 +71,8 @@ class CheckIfEncuestaLlena
                 return redirect(route('encuesta.index'));
             }
            */
-            if (TecnologiaDigital::where('usuario_id', user()->getId())->where('actualizado', true)->where('usuario_type', get_class(user()))->get()->isEmpty()) {
-                return redirect(route('evaluaciones.tecnologias.index'));
+            if (ActualizacionDatos::where('usuario_id', user()->getId())->where('usuario_type', get_class(user()))->get()->isEmpty()) {
+                return redirect(route('evaluaciones.actualizacion_datos.create'));
             }
         }
         return $next($request);

@@ -17,6 +17,7 @@ class TecnologiasDigitalesController extends Controller
      */
     public function index()
     {
+        abort(403);
         $tecnologia = TecnologiaDigital::where('usuario_id', user()->getId())->where('usuario_type', get_class(user()))->first();
         if(!$tecnologia){
             $tecnologia = new TecnologiaDigital();

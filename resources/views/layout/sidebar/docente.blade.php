@@ -101,7 +101,7 @@
 </li>
 <li class="list-divider"></li>
 <li class="list-header">Procesos</li>
-@include('layout.sidebar._sidebar_item', ['id' => 'necesidades_capacicacion', 'url' => '/evaluaciones/necesidades_capacitacion', 'icon' => 'pli-check','text' => 'Necesidades de capacitacion', 'is_title' => true, 'new' => true, 'class' => 'bg-warning'])
+@include('layout.sidebar._sidebar_item', ['id' => 'evaluacion_tecno', 'url' => '/evaluaciones/actualizacion_datos/create', 'icon' => 'pli-check','text' => 'Actualización de datos', 'is_title' => true, 'new' => true])
 
 <li class="list-divider"></li>
 <li class="list-header">Asistencia</li>

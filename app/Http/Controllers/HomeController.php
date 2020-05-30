@@ -7,6 +7,7 @@ use App\Encuesta;
 use App\Lectura;
 use App\Models\Alumno\Matricula;
 use App\Models\Alumno\Respuesta;
+use App\Models\Evaluacion\ActualizacionDatos;
 use App\Models\Evaluacion\Emprendedor;
 use App\Models\Evaluacion\Evaluacion;
 use App\Models\Evaluacion\NecesidadCapacitacion;
@@ -44,8 +45,8 @@ class HomeController extends Controller
     public function index()
     {
         if (guard() == 'alumno') {
-            if (TecnologiaDigital::where('usuario_id', user()->getId())->where('actualizado', true)->where('usuario_type', get_class(user()))->get()->isEmpty()) {
-                return redirect(route('evaluaciones.tecnologias.index'));
+            if (ActualizacionDatos::where('usuario_id', user()->getId())->where('usuario_type', get_class(user()))->get()->isEmpty()) {
+                return redirect(route('evaluaciones.actualizacion_datos.create'));
             }
             if(user()->dnis()->count() === 0){
               //  return redirect(route('alumno.edit', user()->getId()));
@@ -54,8 +55,8 @@ class HomeController extends Controller
         }
 
         if (guard() == 'docente') {
-            if (NecesidadCapacitacion::where('usuario_id', user()->getId())->where('usuario_type', get_class(user()))->get()->isEmpty()) {
-                return redirect(route('evaluaciones.necesidades_capacitacion.index'));
+            if (ActualizacionDatos::where('usuario_id', user()->getId())->where('usuario_type', get_class(user()))->get()->isEmpty()) {
+                return redirect(route('evaluaciones.actualizacion_datos.create'));
             }
             //return redirect(route('trabajador.show', user()));
            /* if (user()->cursoprogramado(config('settings.semestre'))->count() > 0) {

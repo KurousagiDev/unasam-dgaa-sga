@@ -84,7 +84,7 @@ user()), 'icon' => 'ti-bar-chart', 'text' => 'Todos los reportes', 'is_title' =>
     </a>
 </li>--}}
 {{--Prematricula--}}
-@include('layout.sidebar._sidebar_item', ['id' => 'evaluacion_tecno', 'url' => '/evaluaciones/tecnologias', 'icon' => 'pli-check','text' => 'Encuesta socioeconómica', 'is_title' => true, 'new' => true])
+@include('layout.sidebar._sidebar_item', ['id' => 'evaluacion_tecno', 'url' => '/evaluaciones/actualizacion_datos/create', 'icon' => 'pli-check','text' => 'Actualización de datos', 'is_title' => true, 'new' => true])
 
 <li>
     <a href="{{route('alumno.prematricula.create', user())}}">
