@@ -68,14 +68,14 @@
                         <div class="row">
                             <div class="col-md-4">
                                 <div class="form-group">
-                                    <label for="cacerio" class="control-label">Cacerío: </label>
+                                    <label for="cacerio" class="control-label">Caserío: </label>
                                     <input type="text" class="form-control" id="cacerio" name="cacerio"
                                            v-model="form.cacerio">
                                 </div>
                             </div>
                             <div class="col-md-4">
                                 <div class="form-group">
-                                    <label for="direccion" class="control-label">Direccion: <span
+                                    <label for="direccion" class="control-label">Dirección: <span
                                                 class="text-danger">*</span></label>
                                     <input type="text" class="form-control" id="direccion" name="direccion"
                                            v-model="direccion" required>
