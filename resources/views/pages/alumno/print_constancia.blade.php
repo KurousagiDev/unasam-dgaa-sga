@@ -31,7 +31,7 @@
         </div>
         <div class="row mar-top">
             <div class="col-xs-12">
-                <h2 class="text-bold text-center">
+                <h2 class="text-bold text-right-center">
                     El/La director(a) de la {{utf8_encode($titulo)}} , <br>
                     deja constancia de la condición académica del estudiante, según el siguiente detalle:
                 </h2>
@@ -39,7 +39,7 @@
         </div>
         <div class="row mar-top">
             <div class="col-xs-4">
-                <h3 class="text-bold text">Apellidos y Nombres:</h3>
+                <h3 class="text-bold text-right">Apellidos y Nombres:</h3>
             </div>
             <div class="col-xs-8">
                 <h3 class="text-center">{{utf8_decode($nombre)}}</h3>
@@ -47,7 +47,7 @@
         </div>
         <div class="row mar-top">
             <div class="col-xs-4">
-                <h3 class="text-bold text">DNI:</h3>
+                <h3 class="text-bold text-right">DNI:</h3>
             </div>
             <div class="col-xs-8">
                 <h3 class="text-center">{{$dni}}</h3>
@@ -55,7 +55,7 @@
         </div>
         <div class="row mar-top">
             <div class="col-xs-4">
-                <h3 class="text-bold text">Codigo de Estudiante:</h3>
+                <h3 class="text-bold text-right">Codigo de Estudiante:</h3>
             </div>
             <div class="col-xs-8">
                 <h3 class="text-center">{{$codigo}}</h3>
@@ -63,7 +63,7 @@
         </div>
         <div class="row mar-top">
             <div class="col-xs-4">
-                <h3 class="text-bold text">{{$resultados->descrip_escuela}} Profesional:</h3>
+                <h3 class="text-bold text-right">{{$resultados->descrip_escuela}} Profesional:</h3>
             </div>
             <div class="col-xs-8">
                 <h3 class="text-center">{{$resultados->Escuela}}</h3>
@@ -71,7 +71,7 @@
         </div>
         <div class="row mar-top">
             <div class="col-xs-4">
-                <h3 class="text-bold text">Sede:</h3>
+                <h3 class="text-bold text-right">Sede:</h3>
             </div>
             <div class="col-xs-8">
                 <h3 class="text-center">{{$resultados->sede}}</h3>
@@ -79,7 +79,7 @@
         </div>
         <div class="row mar-top">
             <div class="col-xs-4">
-                <h3 class="text-bold text">Ciclo académico matriculado <br> en el semestre 2019-2:</h3>
+                <h3 class="text-bold text-right">Ciclo académico matriculado <br> en el semestre 2019-2:</h3>
             </div>
             <div class="col-xs-8">
                 <h3 class="text-center">{{$resultados->ciclo_anterior}}° ciclo </h3>
@@ -87,7 +87,7 @@
         </div>
         <div class="row mar-top">
             <div class="col-xs-4">
-                <h3 class="text-bold text">Ciclo académico a matricularse <br> en el semestre 2020-I:</h3>
+                <h3 class="text-bold text-right">Ciclo académico a matricularse <br> en el semestre 2020-I:</h3>
             </div>
             <div class="col-xs-8">
                 <h3 class="text-center">{{$resultados->ciclo_actual}}° ciclo </h3>
@@ -95,7 +95,7 @@
         </div>
         <div class="row mar-top">
             <div class="col-xs-4">
-                <h3 class="text-bold text">Total de ciclos académicos <br> de la carrera:</h3>
+                <h3 class="text-bold text-right">Total de ciclos académicos <br> de la carrera:</h3>
             </div>
             <div class="col-xs-8">
                 <h3 class="text-center">{{$resultados->total_ciclos}}</h3>
@@ -103,7 +103,7 @@
         </div>
         <div class="row mar-top">
             <div class="col-xs-4">
-                <h3 class="text-bold text">Orden de mérito de rendimiento <br> académico acumulado al 2019-2:</h3>
+                <h3 class="text-bold text-right">Orden de mérito de rendimiento <br> académico acumulado al 2019-2:</h3>
             </div>
             <div class="col-xs-8">
                 <h3 class="text-center">{{$resultados->orden_merito}}</h3>
@@ -113,7 +113,7 @@
             <div class="col-xs-12">
                 <div class="panel-body">
                     <div class="col-xs-12">
-                        <h2 class="text-bold text-center">
+                        <h2 class="text-bold text-right-center">
                             La mencionada constancia es válida para el “Concurso Beca de Permanencia de
                             Estudios <br> Nacional Convocatoria 2020”; RDE N° 047-2020-MINEDU/VMGI-PRONABEC
                         </h2>
@@ -137,7 +137,7 @@
                 </div>
             </div>
             <div class="col-xs-8">
-                <h3 class="text-bold text-center">
+                <h3 class="text-bold text-right-center">
                     ------------------------------------------------------<br>
                     Firma y sello
                 </h3>
