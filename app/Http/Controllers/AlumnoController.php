@@ -346,7 +346,7 @@ class AlumnoController extends Controller
 
     public function constancia(Request $request, Alumno $alumno)
     {
-        $resultados = OrdenMerito::select('alumno', 'Escuela', 'escuela_id', 'ciclo_actual', 'ponderado', 'total_ciclos', 'orden_merito', 'sede', 'descrip_escuela')
+        $resultados = OrdenMerito::select('alumno', 'Escuela', 'escuela_id', 'ciclo_actual', 'ciclo_anterior', 'ponderado', 'total_ciclos', 'orden_merito', 'sede', 'descrip_escuela')
             ->where('alumno', $alumno->alumno)
             ->get()->first();
 
@@ -361,8 +361,8 @@ class AlumnoController extends Controller
         if ($resultados->orden_merito == 'Quinto superior' || $resultados->orden_merito == 'Tercio Superior'
             || $resultados->orden_merito == 'Primer puesto' || $resultados->orden_merito == 'Segundo puesto'
         ) {
-
             $resultados->Escuela = $resultados->descrip_escuela . ' Profesional de ' . utf8_encode($resultados->Escuela);
+            $titulo = $resultados->descrip_escuela . ' Profesional de ' . utf8_encode($resultados->Escuela);
         }
 
         if ($request->has('pdf')) {
