@@ -362,7 +362,7 @@ class AlumnoController extends Controller
             || $resultados->orden_merito == 'Primer puesto' || $resultados->orden_merito == 'Segundo puesto'
         ) {
 
-            $titulo = $resultados->descrip_escuela . ' Profesional de ' . utf8_encode($resultados->Escuela);
+            $resultados->Escuela = $resultados->descrip_escuela . ' Profesional de ' . utf8_encode($resultados->Escuela);
         }
 
         if ($request->has('pdf')) {
