@@ -24,14 +24,14 @@
                 </div>
                 <br>
                 <br>
-                <h1 class="panel-title text-center text-bold" style="font-size: 36px">CONSTANCIA DE RENDIMIENTO ACADÉMICO</h1>
+                <h1 class="panel-title text-center text-bold" style="font-size: 40px">CONSTANCIA DE RENDIMIENTO ACADÉMICO</h1>
                 <br>
                 <br>
             </div>
         </div>
         <div class="row mar-top">
             <div class="col-xs-12">
-                <h2 class="text-bold text-right-center">
+                <h2 class="text-bold text-center">
                     El/La director(a) de la {{utf8_encode($titulo)}} , <br>
                     deja constancia de la condición académica del estudiante, según el siguiente detalle:
                 </h2>
@@ -42,7 +42,7 @@
                 <h3 class="text-bold text-right">Apellidos y Nombres:</h3>
             </div>
             <div class="col-xs-8">
-                <h3 class="text-center">{{utf8_decode($nombre)}}</h3>
+                <h3 class="text-left">{{utf8_decode($nombre)}}</h3>
             </div>
         </div>
         <div class="row mar-top">
@@ -50,7 +50,7 @@
                 <h3 class="text-bold text-right">DNI:</h3>
             </div>
             <div class="col-xs-8">
-                <h3 class="text-center">{{$dni}}</h3>
+                <h3 class="text-left">{{$dni}}</h3>
             </div>
         </div>
         <div class="row mar-top">
@@ -58,7 +58,7 @@
                 <h3 class="text-bold text-right">Codigo de Estudiante:</h3>
             </div>
             <div class="col-xs-8">
-                <h3 class="text-center">{{$codigo}}</h3>
+                <h3 class="text-left">{{$codigo}}</h3>
             </div>
         </div>
         <div class="row mar-top">
@@ -66,7 +66,7 @@
                 <h3 class="text-bold text-right">{{$resultados->descrip_escuela}} Profesional:</h3>
             </div>
             <div class="col-xs-8">
-                <h3 class="text-center">{{$resultados->Escuela}}</h3>
+                <h3 class="text-left">{{$resultados->Escuela}}</h3>
             </div>
         </div>
         <div class="row mar-top">
@@ -74,7 +74,7 @@
                 <h3 class="text-bold text-right">Sede:</h3>
             </div>
             <div class="col-xs-8">
-                <h3 class="text-center">{{$resultados->sede}}</h3>
+                <h3 class="text-left">{{$resultados->sede}}</h3>
             </div>
         </div>
         <div class="row mar-top">
@@ -82,7 +82,7 @@
                 <h3 class="text-bold text-right">Ciclo académico matriculado <br> en el semestre 2019-2:</h3>
             </div>
             <div class="col-xs-8">
-                <h3 class="text-center">{{$resultados->ciclo_anterior}}° ciclo </h3>
+                <h3 class="text-left">{{$resultados->ciclo_anterior}}° ciclo </h3>
             </div>
         </div>
         <div class="row mar-top">
@@ -90,7 +90,7 @@
                 <h3 class="text-bold text-right">Ciclo académico a matricularse <br> en el semestre 2020-I:</h3>
             </div>
             <div class="col-xs-8">
-                <h3 class="text-center">{{$resultados->ciclo_actual}}° ciclo </h3>
+                <h3 class="text-left">{{$resultados->ciclo_actual}}° ciclo </h3>
             </div>
         </div>
         <div class="row mar-top">
@@ -98,7 +98,7 @@
                 <h3 class="text-bold text-right">Total de ciclos académicos <br> de la carrera:</h3>
             </div>
             <div class="col-xs-8">
-                <h3 class="text-center">{{$resultados->total_ciclos}}</h3>
+                <h3 class="text-left">{{$resultados->total_ciclos}}</h3>
             </div>
         </div>
         <div class="row mar-top">
@@ -106,7 +106,7 @@
                 <h3 class="text-bold text-right">Orden de mérito de rendimiento <br> académico acumulado al 2019-2:</h3>
             </div>
             <div class="col-xs-8">
-                <h3 class="text-center">{{$resultados->orden_merito}}</h3>
+                <h3 class="text-left">{{$resultados->orden_merito}}</h3>
             </div>
         </div>
         <div class="row mar-top">
@@ -131,13 +131,13 @@
         <div class="row mar-top">
             <div class="col-xs-4">
                 <div class="row mar-top">
-                    <div class="col-xs-4 col-xs-offset-8 text-right">
+                    <div class="col-xs-4 col-xs-offset-8 text-center">
                         {!! QrCode::errorCorrection('M')->margin(0)->size(150)->generate(route('pages.alumno.constancia', [$alumno])) !!}
                     </div>
                 </div>
             </div>
             <div class="col-xs-8">
-                <h3 class="text-bold text-right-center">
+                <h3 class="text-bold text-center">
                     ------------------------------------------------------<br>
                     Firma y sello
                 </h3>
