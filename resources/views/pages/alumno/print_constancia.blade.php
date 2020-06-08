@@ -122,13 +122,7 @@
             </div>
 
         </div>
-        <br>
-        <br>
-        <br>
-        <br>
-        <br>
-        <br>
-        <div class="row mar-top">
+        <div class="row mar-top" style="margin-top: 250px">
             <div class="col-xs-4">
                 <div class="row mar-top">
                     <div class="col-xs-4 col-xs-offset-8 text-center">
