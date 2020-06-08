@@ -32,7 +32,7 @@
         <div class="row mar-top">
             <div class="col-xs-12">
                 <h2 class="text-bold text-center">
-                    El/La director(a) de la {{utf8_encode($titulo)}} , <br>
+                    El/La director(a) de la {{($titulo)}} , <br>
                     deja constancia de la condición académica del estudiante, según el siguiente detalle:
                 </h2>
             </div>
@@ -42,7 +42,7 @@
                 <h3 class="text-bold text-right">Apellidos y Nombres:</h3>
             </div>
             <div class="col-xs-6">
-                <h3 class="text-left">{{utf8_decode($nombre)}}</h3>
+                <h3 class="text-left">{{($nombre)}}</h3>
             </div>
         </div>
         <div class="row mar-top">
@@ -126,7 +126,7 @@
             <div class="col-xs-4">
                 <div class="row mar-top">
                     <div class="col-xs-4 col-xs-offset-8 text-center">
-                        {!! QrCode::errorCorrection('M')->margin(0)->size(150)->generate(route('pages.alumno.constancia', [$alumno])) !!}
+                        {!! QrCode::errorCorrection('M')->margin(0)->size(150)->generate(route('pages.alumno.constancia', [$alumno, 'pdf' => 1])) !!}
                     </div>
                 </div>
             </div>
