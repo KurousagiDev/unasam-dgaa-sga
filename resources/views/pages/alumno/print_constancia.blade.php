@@ -38,74 +38,74 @@
             </div>
         </div>
         <div class="row mar-top">
-            <div class="col-xs-4">
+            <div class="col-xs-6">
                 <h3 class="text-bold text-right">Apellidos y Nombres:</h3>
             </div>
-            <div class="col-xs-8">
+            <div class="col-xs-6">
                 <h3 class="text-left">{{utf8_decode($nombre)}}</h3>
             </div>
         </div>
         <div class="row mar-top">
-            <div class="col-xs-4">
+            <div class="col-xs-6">
                 <h3 class="text-bold text-right">DNI:</h3>
             </div>
-            <div class="col-xs-8">
+            <div class="col-xs-6">
                 <h3 class="text-left">{{$dni}}</h3>
             </div>
         </div>
         <div class="row mar-top">
-            <div class="col-xs-4">
+            <div class="col-xs-6">
                 <h3 class="text-bold text-right">Codigo de Estudiante:</h3>
             </div>
-            <div class="col-xs-8">
+            <div class="col-xs-6">
                 <h3 class="text-left">{{$codigo}}</h3>
             </div>
         </div>
         <div class="row mar-top">
-            <div class="col-xs-4">
+            <div class="col-xs-6">
                 <h3 class="text-bold text-right">{{$resultados->descrip_escuela}} Profesional:</h3>
             </div>
-            <div class="col-xs-8">
+            <div class="col-xs-6">
                 <h3 class="text-left">{{$resultados->Escuela}}</h3>
             </div>
         </div>
         <div class="row mar-top">
-            <div class="col-xs-4">
+            <div class="col-xs-6">
                 <h3 class="text-bold text-right">Sede:</h3>
             </div>
-            <div class="col-xs-8">
+            <div class="col-xs-6">
                 <h3 class="text-left">{{$resultados->sede}}</h3>
             </div>
         </div>
         <div class="row mar-top">
-            <div class="col-xs-4">
+            <div class="col-xs-6">
                 <h3 class="text-bold text-right">Ciclo académico matriculado <br> en el semestre 2019-2:</h3>
             </div>
-            <div class="col-xs-8">
+            <div class="col-xs-6">
                 <h3 class="text-left">{{$resultados->ciclo_anterior}}° ciclo </h3>
             </div>
         </div>
         <div class="row mar-top">
-            <div class="col-xs-4">
+            <div class="col-xs-6">
                 <h3 class="text-bold text-right">Ciclo académico a matricularse <br> en el semestre 2020-I:</h3>
             </div>
-            <div class="col-xs-8">
+            <div class="col-xs-6">
                 <h3 class="text-left">{{$resultados->ciclo_actual}}° ciclo </h3>
             </div>
         </div>
         <div class="row mar-top">
-            <div class="col-xs-4">
+            <div class="col-xs-6">
                 <h3 class="text-bold text-right">Total de ciclos académicos <br> de la carrera:</h3>
             </div>
-            <div class="col-xs-8">
+            <div class="col-xs-6">
                 <h3 class="text-left">{{$resultados->total_ciclos}}</h3>
             </div>
         </div>
         <div class="row mar-top">
-            <div class="col-xs-4">
+            <div class="col-xs-6">
                 <h3 class="text-bold text-right">Orden de mérito de rendimiento <br> académico acumulado al 2019-2:</h3>
             </div>
-            <div class="col-xs-8">
+            <div class="col-xs-6">
                 <h3 class="text-left">{{$resultados->orden_merito}}</h3>
             </div>
         </div>
