@@ -68,7 +68,7 @@
                                     <th class="text-center" width="40%">Apellidos y Nombres</th>
                                     <th class="text-center" width="5%">DNI</th>
                                     <th class="text-center" width="5%">Código de estudiante</th>
-                                    <th class="text-center" width="10%">Ciclo Académico Matriculado en el 2019-1</th>
+                                    <th class="text-center" width="10%">Ciclo Académico Matriculado en el 2019-2</th>
                                     <th class="text-center" width="10%">Orden de Mérito</th>
                                     <th class="text-center" width="10%">Imprimir</th>
                                 </tr>

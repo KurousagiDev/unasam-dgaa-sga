@@ -90,7 +90,7 @@ class AlumnoController extends Controller
     /**
      * Store a newly created resource in storage.
      *
-     * @param  \Illuminate\Http\Request $request
+     * @param \Illuminate\Http\Request $request
      * @return \Illuminate\Http\Response
      */
     public function store(Request $request)
@@ -157,7 +157,7 @@ class AlumnoController extends Controller
     /**
      * Show the form for editing the specified resource.
      *
-     * @param  Alumno $alumno
+     * @param Alumno $alumno
      * @return \Illuminate\Http\Response
      */
     public function edit(Alumno $alumno)
@@ -176,8 +176,8 @@ class AlumnoController extends Controller
     /**
      * Update the specified resource in storage.
      *
-     * @param  \Illuminate\Http\Request $request
-     * @param  Alumno $alumno
+     * @param \Illuminate\Http\Request $request
+     * @param Alumno $alumno
      * @return \Illuminate\Http\Response
      */
     public function update(Request $request, Alumno $alumno)
@@ -218,7 +218,7 @@ class AlumnoController extends Controller
     /**
      * Remove the specified resource from storage.
      *
-     * @param  int $id
+     * @param int $id
      * @return \Illuminate\Http\Response
      */
     public function destroy($id)
@@ -346,7 +346,7 @@ class AlumnoController extends Controller
 
     public function constancia(Request $request, Alumno $alumno)
     {
-        $resultados = OrdenMerito::select('alumno', 'Escuela','escuela_id', 'ciclo_actual', 'ponderado', 'total_ciclos', 'orden_merito', 'sede','descrip_escuela')
+        $resultados = OrdenMerito::select('alumno', 'Escuela', 'escuela_id', 'ciclo_actual', 'ponderado', 'total_ciclos', 'orden_merito', 'sede', 'descrip_escuela')
             ->where('alumno', $alumno->alumno)
             ->get()->first();
 
@@ -362,13 +362,13 @@ class AlumnoController extends Controller
             || $resultados->orden_merito == 'Primer puesto' || $resultados->orden_merito == 'Segundo puesto'
         ) {
 
-            $titulo =$resultados->descrip_escuela.' Profesional de ' . utf8_encode($resultados->Escuela);
+            $titulo = $resultados->descrip_escuela . ' Profesional de ' . utf8_encode($resultados->Escuela);
         }
 
         if ($request->has('pdf')) {
-            return PDF::loadView('pages.alumno.print_constancia', compact('resultados', 'nombre', 'dni', 'codigo', 'Escuela', 'titulo'))->stream('constancia - ' . $alumno->getId() . '.pdf');
+            return PDF::loadView('pages.alumno.print_constancia', compact('resultados', 'nombre', 'dni', 'codigo', 'Escuela', 'titulo', 'alumno'))->stream('constancia - ' . $alumno->getId() . '.pdf');
         }
-        return view('pages.alumno.constancia', compact('resultados', 'nombre', 'dni', 'codigo', 'Escuela', 'titulo'));
+        return view('pages.alumno.constancia', compact('resultados', 'nombre', 'dni', 'codigo', 'Escuela', 'titulo', 'alumno'));
     }
 
 }
