@@ -10,12 +10,12 @@
                      style="float: left;"
                      width="350px" height="90px" alt="Unasam">
             </div>
-        @if(!user()->esDirectorEscuela())
-            <div class="col-xs-6">
-                <img src="{{ public_path() .'/images/logo_ogevl_md.png'}}"
-                     style="float: right;"
-                     width="280px" height="90px">
-            </div>
+            @if(!user()->esDirectorEscuela())
+                <div class="col-xs-6">
+                    <img src="{{ public_path() .'/images/logo_ogevl_md.png'}}"
+                         style="float: right;"
+                         width="280px" height="90px">
+                </div>
             @endif
         </div>
         <br>
@@ -78,10 +78,18 @@
             </div>
             <div class="panel-body">
                 <div class="col-xs-4">
-                    <h3 class="text-bold text">Ciclo académico matriculado <br> en el semestre 2019-I:</h3>
+                    <h3 class="text-bold text">Ciclo académico matriculado <br> en el semestre 2019-2:</h3>
                 </div>
                 <div class="col-xs-8">
-                    <h3 class="text-center">{{$resultados->ciclo_actual}}° ciclo  </h3>
+                    <h3 class="text-center">{{$resultados->ciclo_anterior}}° ciclo </h3>
+                </div>
+            </div>
+            <div class="panel-body">
+                <div class="col-xs-4">
+                    <h3 class="text-bold text">Ciclo académico a matricularse <br> en el semestre 2020-I:</h3>
+                </div>
+                <div class="col-xs-8">
+                    <h3 class="text-center">{{$resultados->ciclo_actual}}° ciclo </h3>
                 </div>
             </div>
             <div class="panel-body">
@@ -94,7 +102,7 @@
             </div>
             <div class="panel-body">
                 <div class="col-xs-4">
-                    <h3 class="text-bold text">Orden de mérito de rendimiento <br> académico acumulado al 2018-II:</h3>
+                    <h3 class="text-bold text">Orden de mérito de rendimiento <br> académico acumulado al 2019-2:</h3>
                 </div>
                 <div class="col-xs-8">
                     <h3 class="text-center">{{$resultados->orden_merito}}</h3>
@@ -106,7 +114,7 @@
                         <div class="col-xs-12">
                             <h2 class="text-bold text-center">
                                 La mencionada constancia es válida para el “Concurso Beca de Permanencia de
-                                Estudios  <br> Nacional Convocatoria 2019”; RDE N° 131-2019-MINEDU/VMGI-PRONABEC
+                                Estudios <br> Nacional Convocatoria 2020”; RDE N° 047-2020-MINEDU/VMGI-PRONABEC
                             </h2>
                         </div>
                     </div>
@@ -120,19 +128,19 @@
             <br>
             <br>
             <div class="panel-body">
-                <div class="col-md-12">
-                    <p class="text-bold">
-                    <div class="panel-body">
-                        <div class="col-md-12">
-                            <h3 class="text-bold text-center">
-                                ------------------------------------------------------<br>
-                                Firma y sello
-                            </h3>
+                <div class="col-xs-4">
+                    <div class="row">
+                        <div class="col-xs-4 col-xs-offset-8 text-right">
+                            {!! QrCode::errorCorrection('M')->margin(0)->size(150)->generate(route('pages.alumno.constancia', [$alumno])) !!}
                         </div>
-
                     </div>
                 </div>
-
+                <div class="col-xs-8">
+                    <h3 class="text-bold text-center">
+                        ------------------------------------------------------<br>
+                        Firma y sello
+                    </h3>
+                </div>
             </div>
         </div>
     </div>

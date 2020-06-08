@@ -17,6 +17,7 @@ class OrdenMeritoController extends Controller
     {
         $resultados=OrdenMerito::select('Alumno', 'Escuela', 'ciclo_actual','ponderado', 'total_ciclos','orden_merito','sede')
             ->where('escuela_id', $Escuela)
+            ->where('semestre', '2019-2')
             ->where('orden_merito', '!=', 'Debajo del medio superior')
             ->get();
 
