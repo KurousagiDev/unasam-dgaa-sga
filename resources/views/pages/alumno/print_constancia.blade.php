@@ -135,8 +135,8 @@
             </div>
         </div>
         <div class="row mar-top" style="margin-top: 250px">
-            <div class="col-xs-4">
-                {!! QrCode::errorCorrection('M')->margin(0)->size(175)->generate(route('pages.alumno.constancia', [$alumno, 'pdf' => 1])) !!}
+            <div class="col-xs-4 text-center">
+                {!! QrCode::errorCorrection('M')->margin(0)->size(165)->generate(route('pages.alumno.constancia', [$alumno, 'pdf' => 1])) !!}
             </div>
             <div class="col-xs-8">
                 <h3 class="text-bold text-center">
