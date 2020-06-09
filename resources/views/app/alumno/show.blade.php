@@ -2,32 +2,39 @@
 {{--Titulo--}}
 {{--Contenido--}}
 @section('content')
-    <div class="fixed-fluid">
-        <div class="col-md-12">
-            <div class="panel panel-bordered-primary">
-                <div class="panel-body">
-                    <div class="row">
-                        <div class="col-md-6">
-                            <img src="/images/bg/bg_pronabec_20192.png" style="width: 100%" alt="">
-                        </div>
-                        <div class="col-md-6" style="vertical-align: middle">
-                            <div class="row">
-                                <div class="col-md-12  text-center">
-                                    <h3>Beca Permanencia Académica</h3>
-                                </div>
+    @if($beca)
+        <div class="fixed-fluid">
+            <div class="col-md-12">
+                <div class="panel panel-bordered-primary">
+                    <div class="panel-body">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <img src="/images/bg/bg_pronabec_20192.png" style="width: 100%" alt="">
                             </div>
-                            <div class="row">
-                                <div class="col-md-12  text-center">
-                                    <p>
-                                    AVISO: "Usted cumple con MEDIO SUPERIOR/ TERCIO/QUINTO/DECIMO/ PRIMER O SEGUNDO PUESTO", puede participar en el concurso de beca de permanencia; consulte las bases y puede descargar su constancia de alto rendimiento en el siguiente link.
-                                    </p>
-                                    <a class="btn-link" href="{{route('pages.alumno.constancia', [$alumno, 'pdf' => 1]}}">Constancia de rendimiento</a>
-                                    <ul class="list-inline">
-                                        <li class="tag tag-sm">#UNASAM</li>
-                                        <li class="tag tag-sm">#OGRSU</li>
-                                        <li class="tag tag-sm">#RSU</li>
-                                        <li class="tag tag-sm">#Pronabec</li>
-                                    </ul>
+                            <div class="col-md-6" style="vertical-align: middle">
+                                <div class="row">
+                                    <div class="col-md-12  text-center">
+                                        <h3>Beca Permanencia Académica</h3>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-12  text-center">
+                                        <p>
+                                            AVISO: "Usted cumple con MEDIO SUPERIOR/ TERCIO/QUINTO/DECIMO/ PRIMER O
+                                            SEGUNDO PUESTO", puede participar en el concurso de beca de permanencia;
+                                            consulte las bases y puede descargar su constancia de alto rendimiento en el
+                                            siguiente link.
+                                        </p>
+                                        <a class="btn-link"
+                                           href="{{route('pages.alumno.constancia', [$alumno, 'pdf' => 1])}}">Constancia
+                                            de rendimiento</a>
+                                        <ul class="list-inline">
+                                            <li class="tag tag-sm">#UNASAM</li>
+                                            <li class="tag tag-sm">#OGRSU</li>
+                                            <li class="tag tag-sm">#RSU</li>
+                                            <li class="tag tag-sm">#Pronabec</li>
+                                        </ul>
+                                    </div>
                                 </div>
                             </div>
                         </div>
@@ -35,7 +42,7 @@
                 </div>
             </div>
         </div>
-    </div>
+    @endif
     <div class="fixed-fluid">
         <div class="fixed-sm-200 fixed-lg-250 pull-sm-left">
             @include('app.alumno._show.perfil', ['alumno' => $alumno])
