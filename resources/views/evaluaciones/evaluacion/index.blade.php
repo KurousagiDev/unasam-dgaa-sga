@@ -6,7 +6,7 @@
 {{--Contenido--}}
 @section('content')
     <div class="row">
-        @foreach($evaluaciones as $evaluacion)
+        @foreach($evaluaciones->whereLoose('id', 3) as $evaluacion)
             <div class="col-md-4">
                 <div class="panel">
                     <div class="panel-body text-center bg-{{$evaluacion->motivo?$evaluacion->motivo:'info'}}">
