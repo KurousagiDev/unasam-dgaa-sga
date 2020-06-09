@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Web\Evaluacion;
 use App\Models\Evaluacion\Evaluacion;
 use App\Models\Evaluacion\Pregunta;
 use App\Models\Evaluacion\Progreso;
+use Carbon\Carbon;
 use Illuminate\Http\Request;
 
 use App\Http\Requests;
@@ -37,16 +38,14 @@ class ProgresoController extends Controller
         ]);
 
         $evaluacion = Evaluacion::findOrFail($request->get('evaluacion'));
-        $progreso = Progreso::where('evaluacion_id', $request->get('evaluacion'))->where('usuario_type', get_class(user()))
-            ->where('usuario_id', user()->getId())->first();
+        $progresos = Progreso::where('evaluacion_id', $request->get('evaluacion'))->where('usuario_type', get_class(user()))
+            ->where('usuario_id', user()->getId())->get()->count();
 
-        if ($progreso) {
-            return response([
-                'Usted ya comenzó esta evaluación, no puede volver a crear una nueva.'
-            ], 404);
+        if ($progresos >= 2) {
+            return abort(403, 'Intento finalizado');
         }
 
-        return view('evaluaciones.progreso.create', compact('evaluacion'));
+        return view('evaluaciones.progreso.create', compact('evaluacion','progresos'));
     }
 
     /**
@@ -62,24 +61,27 @@ class ProgresoController extends Controller
             'evaluacion' => 'required'
         ]);
 
-        $progreso = Progreso::where('evaluacion_id', $request->get('evaluacion'))->where('usuario_type', get_class(user()))
-            ->where('usuario_id', user()->getId())->first();
+        $progresos = Progreso::where('evaluacion_id', $request->get('evaluacion'))->where('usuario_type', get_class(user()))
+            ->where('usuario_id', user()->getId())->get();
 
-        if ($progreso) {
-            return response([
-                'Usted ya comenzó esta evaluación, no puede volver a crear una nueva.'
-            ], 404);
+
+        if ($progresos->count() >= 2) {
+            return abort(403, 'Intento finalizado');
         }
+
+        Progreso::where('evaluacion_id', $request->get('evaluacion'))->where('usuario_type', get_class(user()))
+            ->where('usuario_id', user()->getId())->update(['terminado' => true]);
 
         $evaluacion = Evaluacion::findOrFail($request->get('evaluacion'));
         $preguntas = $evaluacion->preguntas()->select('id')->pluck('id')->shuffle();
         $progreso = $evaluacion->progresos()->create([
             'usuario_type' => get_class(user()),
             'usuario_id' => user()->getId(),
-            'preguntas_pendientes' => json_encode($preguntas),
+            'preguntas_pendientes' => json_encode($preguntas->take($evaluacion->preguntas_responder?$evaluacion->preguntas_responder:$evaluacion->preguntas->count())),
             'preguntas_respondidas' => json_encode([]),
             'terminado' => false,
-            'estado' => 'comenzado'
+            'estado' => 'comenzado',
+            'hora_fin' => Carbon::now()->addMinutes(10)->toDateTimeString()
         ]);
 
         return redirect(route('evaluaciones.progreso.edit', [$progreso, 'pregunta' => 0]));
@@ -108,12 +110,11 @@ class ProgresoController extends Controller
     {
 
         if (!user()->administrador()) {
-            if (user()->getId() != $progreso->usuario_id || $progreso->terminado) {
-                return response([
-                    'No se puede modificar'
-                ], 404);
+            if (user()->getId() != $progreso->usuario_id || $progreso->finalizado) {
+                return abort(403, 'Intento finalizado');
             }
         }
+
         $preguntas_pendientes = collect(json_decode($progreso->preguntas_pendientes));
         $siguiente_pregunta = $request->has('pregunta') ? $request->get('pregunta') : 0;
         $pregunta = $preguntas_pendientes->get($siguiente_pregunta);

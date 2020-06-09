@@ -15,16 +15,15 @@
                     </h3>
                     <hr>
                     <div class="row">
-                        {!! utf8_encode($evaluacion->descripcion) !!}
+                       <div class="col-md-12">
+                           {!! utf8_encode($evaluacion->descripcion) !!}
+                       </div>
                     </div>
                     <hr>
-                    <h4>
-                       Atención
-                    </h4>
-                    <h5>Usted dispondrá de 24 horas para realizar el examen desde que haga click en el botón Comenzar evaluación</h5>
+
                     <div class="row">
                         <div class="col-md-6">
-
+                            <b>Intentos realizados: {{$progresos}}</b>
                         </div>
                         <div class="col-md-6">
                             <form action="{{route('evaluaciones.progreso.store')}}" method="POST">

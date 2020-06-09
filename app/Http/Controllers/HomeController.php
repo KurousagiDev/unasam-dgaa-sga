@@ -55,8 +55,9 @@ class HomeController extends Controller
         }
 
         if (guard() == 'docente') {
-            if (ActualizacionDatos::where('usuario_id', user()->getId())->where('usuario_type', get_class(user()))->get()->isEmpty()) {
-                return redirect(route('evaluaciones.actualizacion_datos.create'));
+            if (Progreso::where('evaluacion_id', 3)->where('usuario_type', get_class(user()))
+                ->where('usuario_id', user()->getId())->get()->count() < 2) {
+                return redirect(route('evaluaciones.progreso.create', ['evaluacion' => 3]));
             }
             //return redirect(route('trabajador.show', user()));
            /* if (user()->cursoprogramado(config('settings.semestre'))->count() > 0) {

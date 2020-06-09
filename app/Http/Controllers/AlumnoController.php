@@ -121,15 +121,17 @@ class AlumnoController extends Controller
                 ->where('Semestre', '!=', '2017-0')
                 ->where('Semestre', '!=', '2018-0')
                 ->where('Semestre', '!=', '2019-0')
+                ->where('Semestre', '!=', '2020-0')
                 ->count();
         });
         $resultados = OrdenMerito::select('alumno', 'Escuela', 'ciclo_actual', 'ponderado', 'total_ciclos', 'orden_merito', 'sede')
-            ->where('alumno', $alumno->alumno)
+            ->where('alumno', $alumno->alumno)->where('semestre', '2019-2')
             ->get()->first();
 
-
+        $beca = false;
         $titulo = '';
         if ($resultados) {
+            $beca = true;
             if ($resultados->orden_merito == 'Decimo Superior' || $resultados->orden_merito == 'Medio Superior') {
                 $titulo = 'BECA PERMANENCIA ACADÉMICA: Usted se encuentra en el ' . $resultados->orden_merito . ', debe presentar su solicitud
              dirigida al Ms. Flores Chacón Erick Giovanny Director de la Oficina general de estudios solicitando
@@ -151,7 +153,7 @@ class AlumnoController extends Controller
             'creditos' => $promedios->creditosaprobados >= 12 ? ($promedios->promediosemestreanterior >= 13 ? 25 : 24) : 11];
 
 
-        return view('app.alumno.show', compact('alumno', 'promedios', 'cursos', 'estado_alumno', 'titulo'));
+        return view('app.alumno.show', compact('alumno', 'promedios', 'cursos', 'estado_alumno', 'titulo', 'beca'));
     }
 
     /**
@@ -347,7 +349,7 @@ class AlumnoController extends Controller
     public function constancia(Request $request, Alumno $alumno)
     {
         $resultados = OrdenMerito::select('alumno', 'Escuela', 'escuela_id', 'ciclo_actual', 'ciclo_anterior', 'ponderado', 'total_ciclos', 'orden_merito', 'sede', 'descrip_escuela')
-            ->where('alumno', $alumno->alumno)
+            ->where('alumno', $alumno->alumno)->where('semestre', '2019-2')
             ->get()->first();
 
         $codigo = $alumno->alumno;
@@ -362,7 +364,7 @@ class AlumnoController extends Controller
         if ($resultados->orden_merito == 'Quinto superior' || $resultados->orden_merito == 'Tercio Superior'
             || $resultados->orden_merito == 'Primer puesto' || $resultados->orden_merito == 'Segundo puesto'
         ) {
-         //   $resultados->Escuela = $resultados->descrip_escuela . ' Profesional de ' . utf8_encode($resultados->Escuela);
+            //   $resultados->Escuela = $resultados->descrip_escuela . ' Profesional de ' . utf8_encode($resultados->Escuela);
             $titulo = $resultados->descrip_escuela . ' Profesional de ' . ($resultados->Escuela);
         }
 

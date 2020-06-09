@@ -2,7 +2,7 @@
 {{--Titulo--}}
 {{--Contenido--}}
 @section('content')
-    <!--div class="fixed-fluid">
+    <div class="fixed-fluid">
         <div class="col-md-12">
             <div class="panel panel-bordered-primary">
                 <div class="panel-body">
@@ -18,10 +18,10 @@
                             </div>
                             <div class="row">
                                 <div class="col-md-12  text-center">
-                                    <p>Se convova a los estudiantes que obtuvieron la Beca Permanencia para el día 11
-                                        de setiembre en el auditorio Cesar Carranza Saravía del local central de la UNASAM (Telemática), a partir de las 10:00am hasta la 01:00pm</p>
-                                    <p>Verifica tu resultado en:</p>
-                                    <a class="btn-link" href="http://www.pronabec.gob.pe/beca-permanencia-academica/">http://www.pronabec.gob.pe/beca-permanencia-academica/</a>
+                                    <p>
+                                    AVISO: "Usted cumple con MEDIO SUPERIOR/ TERCIO/QUINTO/DECIMO/ PRIMER O SEGUNDO PUESTO", puede participar en el concurso de beca de permanencia; consulte las bases y puede descargar su constancia de alto rendimiento en el siguiente link.
+                                    </p>
+                                    <a class="btn-link" href="{{route('pages.alumno.constancia', [$alumno, 'pdf' => 1]}}">Constancia de rendimiento</a>
                                     <ul class="list-inline">
                                         <li class="tag tag-sm">#UNASAM</li>
                                         <li class="tag tag-sm">#OGRSU</li>
@@ -35,7 +35,7 @@
                 </div>
             </div>
         </div>
-    </div-->
+    </div>
     <div class="fixed-fluid">
         <div class="fixed-sm-200 fixed-lg-250 pull-sm-left">
             @include('app.alumno._show.perfil', ['alumno' => $alumno])

@@ -135,3 +135,4 @@ Route::get('alumno/{alumno}/inasistencias', 'AlumnoController@reporteInasistenci
  *
  */
 Route::get('alumno/{alumno}/constancia', 'AlumnoController@constancia')->name('pages.alumno.constancia');
+Route::get('contancia_meritos/{constancia}', 'AlumnoController@constancia')->name('app.constancia.show');
