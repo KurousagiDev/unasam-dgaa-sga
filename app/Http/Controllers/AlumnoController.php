@@ -355,7 +355,7 @@ class AlumnoController extends Controller
         $dni = $alumno->Dni;
         $resultados->Escuela = utf8_encode($resultados->Escuela);
 
-
+        $titulo = '';
         if ($resultados->orden_merito == 'Decimo Superior' || $resultados->orden_merito == 'Medio Superior') {
             $titulo = 'Oficina general de estudios';
         }
