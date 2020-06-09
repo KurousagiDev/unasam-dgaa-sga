@@ -13,10 +13,10 @@
         <div class="session-carousel slide" data-ride="carousel" data-interval="3000">
             <div class="carousel-inner" role="listbox">
                 <div class="item active"
-                     style="background-image:url(/images/bg/bg_ubicacion_actual.png);
+                     style="background-image:url(/images/bg/bg_comu_encuesta_campus_2020.png);
                 background-size:contain;background-repeat: no-repeat;background-position: 50% 50%;">
                 </div>
-                <a href="https://drive.google.com/open?id=16CSEg6Pr0nrtHaPpfbPgisxQ6jDATq45" class="item"
+                <!--a href="https://drive.google.com/open?id=16CSEg6Pr0nrtHaPpfbPgisxQ6jDATq45" class="item"
                      style="background-image:url(/images/bg/bg_guia_capacitacion_20201.png);
                 background-size:contain;background-repeat: no-repeat;background-position: 50% 50%;">
                 </a>
@@ -27,7 +27,7 @@
                 <div class="item"
                      style="background-image:url(/images/bg/bg_post_oge.png);
                 background-size:contain;background-repeat: no-repeat;background-position: 50% 50%;">
-                </div>
+                </div-->
             </div>
             {{--
                 <div class="item" style="background-image:url(http://lorempixel.com/1200/800?3);background-size:cover;background-repeat: no-repeat;background-position: 50% 50%;">

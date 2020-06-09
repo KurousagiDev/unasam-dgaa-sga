@@ -136,8 +136,11 @@
             <div class="col-xs-4 text-center">
                 {!! QrCode::errorCorrection('M')->margin(0)->size(165)->generate(route('app.constancia.show', [$resultados->id, 'pdf' => 1])) !!}
             </div>
-            <div class="col-xs-8">
-                <h3 class="text-bold text-center">
+            <div class="col-xs-8 text-center">
+                <img src="{{ public_path() .'/images/firma.png'}}"
+                     width="400px" height="300px" style="margin-bottom: -90px; padding-bottom: -90px">
+                <h3 class="text-bold">
+
                     ------------------------------------------------------<br>
                     Firma y sello
                 </h3>
@@ -146,7 +149,7 @@
         <div class="row mar-top">
             <div class="col-xs-12">
                 <h4 class="text-center">
-                    NOTA: Este documento es valido solo para su presentación, si usted es acreedor a la beca de permanencia, deberá imprimir y visar el documento para su tramite respectivo.
+                    NOTA: Este documento es válido solo para su presentación, si usted es acreedor a la beca de permanencia, deberá imprimir y visar el documento para su tramite respectivo.
                 </h4>
             </div>
         </div>
