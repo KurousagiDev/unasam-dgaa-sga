@@ -346,7 +346,7 @@ class AlumnoController extends Controller
         return view('pages.alumno.Inasistencias.index', compact('alumno', 'cursos', 'num_semana', 'inasistencias'));
     }
 
-    public function constancia(Request $request, Alumno $alumno)
+    public function constancia(Alumno $alumno)
     {
         $resultados = OrdenMerito::select('alumno', 'Escuela', 'escuela_id', 'ciclo_actual', 'ciclo_anterior', 'ponderado', 'total_ciclos', 'orden_merito', 'sede', 'descrip_escuela')
             ->where('alumno', $alumno->alumno)->where('semestre', '2019-2')
@@ -368,7 +368,7 @@ class AlumnoController extends Controller
             $titulo = $resultados->descrip_escuela . ' Profesional de ' . ($resultados->Escuela);
         }
 
-        if ($request->has('pdf')) {
+        if (request()->has('pdf')) {
             return PDF::loadView('pages.alumno.print_constancia', compact('resultados', 'nombre', 'dni', 'codigo', 'Escuela', 'titulo', 'alumno'))->stream('constancia - ' . $alumno->getId() . '.pdf');
         }
         return view('pages.alumno.constancia', compact('resultados', 'nombre', 'dni', 'codigo', 'Escuela', 'titulo', 'alumno'));
