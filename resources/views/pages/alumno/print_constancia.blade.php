@@ -136,11 +136,7 @@
         </div>
         <div class="row mar-top" style="margin-top: 250px">
             <div class="col-xs-4">
-                <div class="row mar-top">
-                    <div class="col-xs-4 col-xs-offset-8 text-left">
-                        {!! QrCode::errorCorrection('M')->margin(0)->size(175)->generate(route('pages.alumno.constancia', [$alumno, 'pdf' => 1])) !!}
-                    </div>
-                </div>
+                {!! QrCode::errorCorrection('M')->margin(0)->size(175)->generate(route('pages.alumno.constancia', [$alumno, 'pdf' => 1])) !!}
             </div>
             <div class="col-xs-8">
                 <h3 class="text-bold text-center">
