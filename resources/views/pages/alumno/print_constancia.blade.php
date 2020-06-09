@@ -165,7 +165,7 @@
         }
 
         h3 {
-            font-size: 22px !important;
+            font-size: 21px !important;
         }
     </style>
 @endsection
