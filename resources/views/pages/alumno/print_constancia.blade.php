@@ -14,13 +14,11 @@
                              style="float: left;"
                              width="350px" height="90px" alt="Unasam">
                     </div>
-                    @if(!user()->esDirectorEscuela())
-                        <div class="col-xs-6">
-                            <img src="{{ public_path() .'/images/logo_ogevl_md.png'}}"
-                                 style="float: right;"
-                                 width="280px" height="90px">
-                        </div>
-                    @endif
+                    <div class="col-xs-6">
+                        <img src="{{ public_path() .'/images/logo_ogevl_md.png'}}"
+                             style="float: right;"
+                             width="280px" height="90px">
+                    </div>
                 </div>
                 <br>
                 <br>
