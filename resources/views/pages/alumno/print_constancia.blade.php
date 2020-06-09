@@ -24,19 +24,25 @@
                 </div>
                 <br>
                 <br>
-                <h1 class="panel-title text-center text-bold" style="font-size: 40px">CONSTANCIA DE RENDIMIENTO ACADÉMICO</h1>
+                <h1 class="panel-title text-center text-bold" style="font-size: 40px">CONSTANCIA DE RENDIMIENTO
+                    ACADÉMICO</h1>
                 <br>
                 <br>
             </div>
         </div>
         <div class="row mar-top">
             <div class="col-xs-12">
-                <h2 class="text-bold text-center">
+                <!--h2 class="text-bold text-center">
                     El/La director(a) de la {{($titulo)}} , <br>
                     deja constancia de la condición académica del estudiante, según el siguiente detalle:
-                </h2>
+                </h2-->
+                    <h2 class="text-bold text-center">
+                        El director de la Oficina General de Estudios, <br>
+                        deja constancia de la condición académica del estudiante, según el siguiente detalle:
+                    </h2>
             </div>
         </div>
+        <hr>
         <div class="row mar-top">
             <div class="col-xs-6">
                 <h3 class="text-bold text-right">Apellidos y Nombres:</h3>
@@ -79,7 +85,7 @@
         </div>
         <div class="row mar-top">
             <div class="col-xs-6">
-                <h3 class="text-bold text-right">Ciclo académico matriculado <br> en el semestre 2019-2:</h3>
+                <h3 class="text-bold text-right">Ciclo académico matriculado en el semestre 2019-2:</h3>
             </div>
             <div class="col-xs-6">
                 <h3 class="text-left">{{$resultados->ciclo_anterior}}° ciclo </h3>
@@ -87,7 +93,7 @@
         </div>
         <div class="row mar-top">
             <div class="col-xs-6">
-                <h3 class="text-bold text-right">Ciclo académico a matricularse <br> en el semestre 2020-I:</h3>
+                <h3 class="text-bold text-right">Ciclo académico a matricularse en el semestre 2020-1:</h3>
             </div>
             <div class="col-xs-6">
                 <h3 class="text-left">{{$resultados->ciclo_actual}}° ciclo </h3>
@@ -95,7 +101,7 @@
         </div>
         <div class="row mar-top">
             <div class="col-xs-6">
-                <h3 class="text-bold text-right">Total de ciclos académicos <br> de la carrera:</h3>
+                <h3 class="text-bold text-right">Total de ciclos académicos de la carrera:</h3>
             </div>
             <div class="col-xs-6">
                 <h3 class="text-left">{{$resultados->total_ciclos}}</h3>
@@ -103,24 +109,30 @@
         </div>
         <div class="row mar-top">
             <div class="col-xs-6">
-                <h3 class="text-bold text-right">Orden de mérito de rendimiento <br> académico acumulado al 2019-2:</h3>
+                <h3 class="text-bold text-right">Orden de mérito de rendimiento académico acumulado al 2019-2:</h3>
             </div>
             <div class="col-xs-6">
                 <h3 class="text-left">{{$resultados->orden_merito}}</h3>
             </div>
         </div>
+        <hr>
         <div class="row mar-top">
             <div class="col-xs-12">
-                <div class="panel-body">
-                    <div class="col-xs-12">
-                        <h2 class="text-bold text-right-center">
-                            La mencionada constancia es válida para el “Concurso Beca de Permanencia de
-                            Estudios <br> Nacional Convocatoria 2020”; RDE N° 047-2020-MINEDU/VMGI-PRONABEC
-                        </h2>
-                    </div>
-                </div>
+                <h2 class="text-bold text-center">
+                    La mencionada constancia es válida para el “Concurso Beca de Permanencia de
+                    Estudios <br> Nacional Convocatoria 2020”
+                </h2>
             </div>
-
+        </div>
+        <div class="row">
+            <div class="col-xs-8 col-xs-offset-2">
+                <ul>
+                    <li><h4>RDE N° 047-2020-MINEDU/VMGI-PRONABEC</h4></li>
+                    <li><h4>Decreto Supremo N° 008-2020-SA</h4></li>
+                    <li><h4>Decreto Supremo N° 020-2020-SA</h4></li>
+                    <li><h4>Resolución Viceministerial N° 095-2020-MINEDU</h4></li>
+                </ul>
+            </div>
         </div>
         <div class="row mar-top" style="margin-top: 250px">
             <div class="col-xs-4">
@@ -135,6 +147,13 @@
                     ------------------------------------------------------<br>
                     Firma y sello
                 </h3>
+            </div>
+        </div>
+        <div class="row mar-top">
+            <div class="col-xs-12">
+                <h4 class="text-center">
+                    NOTA: Este documento es valido solo para su presentación, si usted es acreedor a la beca de permanencia, deberá imprimir y visar el documento para su tramite respectivo.
+                </h4>
             </div>
         </div>
     </div>
