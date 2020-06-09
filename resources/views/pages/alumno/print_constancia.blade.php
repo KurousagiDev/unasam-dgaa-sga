@@ -45,74 +45,74 @@
         <hr>
         <div class="row mar-top">
             <div class="col-xs-6">
-                <h3 class="text-bold text-right">Apellidos y Nombres:</h3>
+                <h4 class="text-bold text-right">Apellidos y Nombres:</h4>
             </div>
             <div class="col-xs-6">
-                <h3 class="text-left">{{($nombre)}}</h3>
-            </div>
-        </div>
-        <div class="row mar-top">
-            <div class="col-xs-6">
-                <h3 class="text-bold text-right">DNI:</h3>
-            </div>
-            <div class="col-xs-6">
-                <h3 class="text-left">{{$dni}}</h3>
+                <h4 class="text-left">{{($nombre)}}</h4>
             </div>
         </div>
         <div class="row mar-top">
             <div class="col-xs-6">
-                <h3 class="text-bold text-right">Codigo de Estudiante:</h3>
+                <h4 class="text-bold text-right">DNI:</h4>
             </div>
             <div class="col-xs-6">
-                <h3 class="text-left">{{$codigo}}</h3>
-            </div>
-        </div>
-        <div class="row mar-top">
-            <div class="col-xs-6">
-                <h3 class="text-bold text-right">{{$resultados->descrip_escuela}} Profesional:</h3>
-            </div>
-            <div class="col-xs-6">
-                <h3 class="text-left">{{$resultados->Escuela}}</h3>
+                <h4 class="text-left">{{$dni}}</h4>
             </div>
         </div>
         <div class="row mar-top">
             <div class="col-xs-6">
-                <h3 class="text-bold text-right">Sede:</h3>
+                <h4 class="text-bold text-right">Codigo de Estudiante:</h4>
             </div>
             <div class="col-xs-6">
-                <h3 class="text-left">{{$resultados->sede}}</h3>
-            </div>
-        </div>
-        <div class="row mar-top">
-            <div class="col-xs-6">
-                <h3 class="text-bold text-right">Ciclo académico matriculado en el semestre 2019-2:</h3>
-            </div>
-            <div class="col-xs-6">
-                <h3 class="text-left">{{$resultados->ciclo_anterior}}° ciclo </h3>
+                <h4 class="text-left">{{$codigo}}</h4>
             </div>
         </div>
         <div class="row mar-top">
             <div class="col-xs-6">
-                <h3 class="text-bold text-right">Ciclo académico a matricularse en el semestre 2020-1:</h3>
+                <h4 class="text-bold text-right">{{$resultados->descrip_escuela}} Profesional:</h4>
             </div>
             <div class="col-xs-6">
-                <h3 class="text-left">{{$resultados->ciclo_actual}}° ciclo </h3>
-            </div>
-        </div>
-        <div class="row mar-top">
-            <div class="col-xs-6">
-                <h3 class="text-bold text-right">Total de ciclos académicos de la carrera:</h3>
-            </div>
-            <div class="col-xs-6">
-                <h3 class="text-left">{{$resultados->total_ciclos}}</h3>
+                <h4 class="text-left">{{$resultados->Escuela}}</h4>
             </div>
         </div>
         <div class="row mar-top">
             <div class="col-xs-6">
-                <h3 class="text-bold text-right">Orden de mérito de rendimiento académico acumulado al 2019-2:</h3>
+                <h4 class="text-bold text-right">Sede:</h4>
             </div>
             <div class="col-xs-6">
-                <h3 class="text-left">{{$resultados->orden_merito}}</h3>
+                <h4 class="text-left">{{$resultados->sede}}</h4>
+            </div>
+        </div>
+        <div class="row mar-top">
+            <div class="col-xs-6">
+                <h4 class="text-bold text-right">Ciclo académico matriculado en el semestre 2019-2:</h4>
+            </div>
+            <div class="col-xs-6">
+                <h4 class="text-left">{{$resultados->ciclo_anterior}}° ciclo </h4>
+            </div>
+        </div>
+        <div class="row mar-top">
+            <div class="col-xs-6">
+                <h4 class="text-bold text-right">Ciclo académico a matricularse en el semestre 2020-1:</h4>
+            </div>
+            <div class="col-xs-6">
+                <h4 class="text-left">{{$resultados->ciclo_actual}}° ciclo </h4>
+            </div>
+        </div>
+        <div class="row mar-top">
+            <div class="col-xs-6">
+                <h4 class="text-bold text-right">Total de ciclos académicos de la carrera:</h4>
+            </div>
+            <div class="col-xs-6">
+                <h4 class="text-left">{{$resultados->total_ciclos}}</h4>
+            </div>
+        </div>
+        <div class="row mar-top">
+            <div class="col-xs-6">
+                <h4 class="text-bold text-right">Orden de mérito de rendimiento académico acumulado al 2019-2:</h4>
+            </div>
+            <div class="col-xs-6">
+                <h4 class="text-left">{{$resultados->orden_merito}}</h4>
             </div>
         </div>
         <hr>
@@ -125,7 +125,7 @@
             </div>
         </div>
         <div class="row">
-            <div class="col-xs-8 col-xs-offset-2">
+            <div class="col-xs-8">
                 <ul>
                     <li><h4>RDE N° 047-2020-MINEDU/VMGI-PRONABEC</h4></li>
                     <li><h4>Decreto Supremo N° 008-2020-SA</h4></li>
@@ -138,7 +138,7 @@
             <div class="col-xs-4">
                 <div class="row mar-top">
                     <div class="col-xs-4 col-xs-offset-8 text-center">
-                        {!! QrCode::errorCorrection('M')->margin(0)->size(150)->generate(route('pages.alumno.constancia', [$alumno, 'pdf' => 1])) !!}
+                        {!! QrCode::errorCorrection('M')->margin(0)->size(200)->generate(route('pages.alumno.constancia', [$alumno, 'pdf' => 1])) !!}
                     </div>
                 </div>
             </div>
