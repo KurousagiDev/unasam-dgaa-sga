@@ -51,7 +51,7 @@
                                     @foreach($preguntas as $key=>$pregunta)
                                         <tr>
                                             <td>{{$pregunta->numero}}</td>
-                                            <td>{{$pregunta->nombre}}
+                                            <td>{{utf8_encode($pregunta->nombre)}}
                                             </td>
                                             @for($i = 5; $i>=1; $i = $i-1)
                                                 <td class="text-center">
