@@ -348,7 +348,7 @@ class AlumnoController extends Controller
 
     public function constancia(Alumno $alumno)
     {
-       // abort(403, 'Se están recalculando los promedios, por favor intentelo nuevamente en unos momentos.');
+        abort(403, 'La emisión de constancias se encuentra suspendida temporalemente,');
         $resultados = OrdenMerito::select('id', 'alumno', 'Escuela', 'escuela_id', 'ciclo_actual', 'ciclo_anterior', 'ponderado', 'total_ciclos', 'orden_merito', 'sede', 'descrip_escuela')
             ->where('alumno', $alumno->alumno)->where('semestre', '2019-2')
             ->get()->first();

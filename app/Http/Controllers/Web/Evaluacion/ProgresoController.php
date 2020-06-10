@@ -42,7 +42,7 @@ class ProgresoController extends Controller
             ->where('usuario_id', user()->getId())->get()->count();
 
         if ($progresos >= 2) {
-            return abort(403, 'Intento finalizado');
+            return abort(403, 'No quedan más intentos');
         }
 
         return view('evaluaciones.progreso.create', compact('evaluacion','progresos'));
@@ -66,7 +66,7 @@ class ProgresoController extends Controller
 
 
         if ($progresos->count() >= 2) {
-            return abort(403, 'Intento finalizado');
+            return abort(403, 'No quedan más intentos');
         }
 
         Progreso::where('evaluacion_id', $request->get('evaluacion'))->where('usuario_type', get_class(user()))
@@ -111,7 +111,7 @@ class ProgresoController extends Controller
 
         if (!user()->administrador()) {
             if (user()->getId() != $progreso->usuario_id || $progreso->finalizado) {
-                return abort(403, 'Intento finalizado');
+                return abort(403, 'No quedan más intentos');
             }
         }
 
@@ -121,6 +121,7 @@ class ProgresoController extends Controller
         $numero_pregunta = $preguntas_pendientes->search($pregunta) ? $preguntas_pendientes->search($pregunta) : 0;
 
         if (!$pregunta) {
+            $progreso->load('respuestas.alternativa','respuestas.pregunta');
             return view('evaluaciones.progreso.finalizar', compact('progreso'));
         }
 

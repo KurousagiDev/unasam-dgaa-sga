@@ -19,4 +19,8 @@ class Respuesta extends Model
     {
         return $this->belongsTo(Alternativa::class);
     }
+    public function pregunta()
+    {
+        return $this->belongsTo(Pregunta::class);
+    }
 }

@@ -25,6 +25,48 @@
                     </div>
                     <div class="panel-footer">
                         <div class="row">
+                            <div class="col-md-12">
+                                <table class="table table-bordered">
+                                    <thead>
+                                    <tr>
+                                        <th>Pregunta</th>
+                                        <th>Correcto</th>
+                                        <th>Puntaje</th>
+                                    </tr>
+                                    </thead>
+                                    <tbody>
+                                    @foreach($progreso->respuestas as $respuesta)
+                                        <tr>
+                                            <td>{{utf8_encode($respuesta->pregunta->descripcion)}}</td>
+                                            <td>
+                                                @if($respuesta->alternativa->correcta)
+                                                    <div class="label label-success">Sí</div>
+                                                @else
+                                                    <div class="label label-danger">No</div>
+                                                @endif
+                                            </td>
+                                            <td>
+                                                {{$respuesta->alternativa->valor}}
+                                            </td>
+                                        </tr>
+                                    @endforeach
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                        <hr>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <h5>Si desea, puede volver a intentar esta evaluación haciendo click en el siguiente botón:</h5>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 col-md-offset-3">
+                                <a href="{{route('evaluaciones.progreso.create', ['evaluacion' => 3])}}" class="btn btn-bordered-danger btn-hover-danger pull-right btn-block">Volver a intentarlo</a>
+                            </div>
+                        </div>
+                        <hr>
+                        <div class="row">
                             {{csrf_field()}}
                             {{method_field('PUT')}}
                             <input type="hidden" name="terminado" value="1">

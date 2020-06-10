@@ -8,6 +8,7 @@ use App\Lectura;
 use App\Models\Alumno\Matricula;
 use App\Models\Alumno\Respuesta;
 use App\Models\Evaluacion\ActualizacionDatos;
+use App\Models\Evaluacion\AutoevaluacionCampus;
 use App\Models\Evaluacion\Emprendedor;
 use App\Models\Evaluacion\Evaluacion;
 use App\Models\Evaluacion\NecesidadCapacitacion;
@@ -55,8 +56,11 @@ class HomeController extends Controller
         }
 
         if (guard() == 'docente') {
+            if (AutoevaluacionCampus::where('usuario_id', user()->getId())->where('usuario_type', get_class(user()))->get()->isEmpty()) {
+                return redirect(route('evaluaciones.autoevaluacion_campus.create'));
+            }
             if (Progreso::where('evaluacion_id', 3)->where('usuario_type', get_class(user()))
-                ->where('usuario_id', user()->getId())->get()->count() < 2) {
+                ->where('usuario_id', user()->getId())->get()->count() < 1) {
                 return redirect(route('evaluaciones.progreso.create', ['evaluacion' => 3]));
             }
             //return redirect(route('trabajador.show', user()));
