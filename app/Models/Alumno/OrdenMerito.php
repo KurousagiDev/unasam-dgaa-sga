@@ -5,9 +5,11 @@ namespace App\Models\Alumno;
 use App\Alumno;
 use App\Escuela;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 class OrdenMerito extends Model
 {
+    use SoftDeletes;
     protected $table = 'sga.orden_merito';
     protected $connection = 'sqlsrv';
 
