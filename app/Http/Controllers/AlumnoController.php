@@ -348,7 +348,7 @@ class AlumnoController extends Controller
 
     public function constancia(Alumno $alumno)
     {
-        if(!user()->administrador()){
+        if (!user()->administrador()) {
             abort(403, 'La emisión de constancias se encuentra suspendida temporalemente,');
         }
         $resultados = OrdenMerito::select('id', 'alumno', 'Escuela', 'escuela_id', 'ciclo_actual', 'ciclo_anterior', 'ponderado', 'total_ciclos', 'orden_merito', 'sede', 'descrip_escuela')
@@ -375,6 +375,37 @@ class AlumnoController extends Controller
             return PDF::loadView('pages.alumno.print_constancia', compact('resultados', 'nombre', 'dni', 'codigo', 'Escuela', 'titulo', 'alumno'))->stream('constancia - ' . $alumno->getId() . '.pdf');
         }
         return view('pages.alumno.constancia', compact('resultados', 'nombre', 'dni', 'codigo', 'Escuela', 'titulo', 'alumno'));
+    }
+
+
+    public function constanciaVerifica($constancia)
+    {
+        if (!user()->administrador()) {
+            //  abort(403, 'La emisión de constancias se encuentra suspendida temporalemente,');
+        }
+        $resultados = OrdenMerito::findOrFail($constancia);
+        /*  $resultados = OrdenMerito::select('id', 'alumno', 'Escuela', 'escuela_id', 'ciclo_actual', 'ciclo_anterior', 'ponderado', 'total_ciclos', 'orden_merito', 'sede', 'descrip_escuela')
+              ->where('alumno', $alumno->alumno)->where('semestre', '2019-2')
+              ->get()->first();
+  */
+        $alumno = $resultados->AlumnoD;
+        $codigo = $alumno->alumno;
+        $nombre = $alumno->NombreCompleto;
+        $dni = $alumno->Dni;
+        $resultados->Escuela = utf8_encode($resultados->Escuela);
+
+        $titulo = '';
+        if ($resultados->orden_merito == 'Decimo Superior' || $resultados->orden_merito == 'Medio Superior') {
+            $titulo = 'Oficina general de estudios';
+        }
+        if ($resultados->orden_merito == 'Quinto superior' || $resultados->orden_merito == 'Tercio Superior'
+            || $resultados->orden_merito == 'Primer puesto' || $resultados->orden_merito == 'Segundo puesto'
+        ) {
+            //   $resultados->Escuela = $resultados->descrip_escuela . ' Profesional de ' . utf8_encode($resultados->Escuela);
+            $titulo = $resultados->descrip_escuela . ' Profesional de ' . ($resultados->Escuela);
+        }
+
+        return PDF::loadView('pages.alumno.print_constancia', compact('resultados', 'nombre', 'dni', 'codigo', 'Escuela', 'titulo', 'alumno'))->stream('constancia - ' . $alumno->getId() . '.pdf');
     }
 
 }
