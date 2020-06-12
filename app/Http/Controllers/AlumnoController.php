@@ -145,12 +145,12 @@ class AlumnoController extends Controller
                 $titulo = 'BECA PERMANENCIA ACADÉMICA: Usted se encuentra en el ' . $resultados->orden_merito . ', debe presentar su solicitud
              en su escuela profesional, solicitando la expedición de su constancia de rendimiento académico.';
             }
+            dd($beca);
             if ($resultados->orden_merito == 'Debajo del medio superior') {
                 $titulo = '';
                 $beca = false;
             }
         }
-dd($resultados->orden_merito);
         $estado_alumno = [
             'estado' => $promedios->creditosaprobados >= 12 ? ($promedios->promediosemestreanterior >= 13 ? 'Regular destacado' : 'Regular') : 'Irregular',
             'creditos' => $promedios->creditosaprobados >= 12 ? ($promedios->promediosemestreanterior >= 13 ? 25 : 24) : 11];
