@@ -150,7 +150,7 @@ class AlumnoController extends Controller
                 $beca = false;
             }
         }
-dd($beca);
+dd($resultados->orden_merito);
         $estado_alumno = [
             'estado' => $promedios->creditosaprobados >= 12 ? ($promedios->promediosemestreanterior >= 13 ? 'Regular destacado' : 'Regular') : 'Irregular',
             'creditos' => $promedios->creditosaprobados >= 12 ? ($promedios->promediosemestreanterior >= 13 ? 25 : 24) : 11];
