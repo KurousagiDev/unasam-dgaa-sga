@@ -380,9 +380,7 @@ class AlumnoController extends Controller
 
     public function constanciaVerifica($constancia)
     {
-        if (!user()->administrador()) {
-            //  abort(403, 'La emisión de constancias se encuentra suspendida temporalemente,');
-        }
+
         $resultados = OrdenMerito::findOrFail($constancia);
         /*  $resultados = OrdenMerito::select('id', 'alumno', 'Escuela', 'escuela_id', 'ciclo_actual', 'ciclo_anterior', 'ponderado', 'total_ciclos', 'orden_merito', 'sede', 'descrip_escuela')
               ->where('alumno', $alumno->alumno)->where('semestre', '2019-2')
