@@ -131,7 +131,7 @@ class AlumnoController extends Controller
         $beca = false;
         $titulo = '';
         if ($resultados) {
-
+            dd($resultados);
             if ($resultados->orden_merito == 'Decimo Superior' || $resultados->orden_merito == 'Medio Superior') {
                 $titulo = 'BECA PERMANENCIA ACADÉMICA: Usted se encuentra en el ' . $resultados->orden_merito . ', debe presentar su solicitud
              dirigida al Ms. Flores Chacón Erick Giovanny Director de la Oficina general de estudios solicitando
