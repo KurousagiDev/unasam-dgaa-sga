@@ -25,7 +25,7 @@ class RequerimientoMateriaController extends Controller
     public function index(Escuela $escuela, Request $request)
     {
         if (!user()->administrador()) {
-          //  abort(403, 'La prematrícula está en proceso');
+            abort(403, 'No está dentro de las fechas');
         }
 
         $semestre = $this->inicializarSemestre($request);
