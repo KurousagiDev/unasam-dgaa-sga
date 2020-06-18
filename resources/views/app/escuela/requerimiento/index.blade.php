@@ -4,7 +4,8 @@
 @section('pagetitle','Solicitar apertura de cursos - ' . $escuela->nombre)
 
 @section('title')
-    <h1 class="page-header text-overflow">Solicitar apertura de cursos - {{ $escuela->nombre}}
+    <h1 class="page-header text-overflow">
+        Simulación de Solicitud de apertura de cursos - {{ $escuela->nombre}}
         <small>{{$semestre}}</small>
     </h1>
 @endsection

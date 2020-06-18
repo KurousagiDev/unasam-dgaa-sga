@@ -5,8 +5,8 @@
 @include('layout.sidebar._sidebar_item', ['id' => 'mejora_competencias', 'url' => '/mejora_competencias',
 'icon' => 'pli-doctor', 'text' => 'Mejora continua de planes de estudio', 'is_title' => true, 'new' => false])
 <li class="list-header">Procesos</li>
-@include('layout.sidebar._sidebar_item', ['id' => 'cursos_virtuales_index', 'url' => route('escuela.virtuales.index', [user()->escuelas->first()]),'icon' => 'ti-file', 'class'=> 'bg-warning', 'text' => 'Cursos virtualizados', 'is_title' => true, 'new' => true])
-@include('layout.sidebar._sidebar_item', ['id' => 'escuela_requerimientos_index', 'url' => route('escuela.requerimientos.index', [user()->escuelas->first(),'semestre'=> config('settings.semestre')]),'icon' => 'ti-file', 'text' => 'Solicitar apertura de cursos', 'is_title' => true])
+@include('layout.sidebar._sidebar_item', ['id' => 'cursos_virtuales_index', 'url' => route('escuela.virtuales.index', [user()->escuelas->first()]),'icon' => 'ti-file', 'text' => 'Cursos virtualizados', 'is_title' => true, 'new' => false])
+@include('layout.sidebar._sidebar_item', ['id' => 'escuela_requerimientos_index', 'url' => route('escuela.requerimientos.index', [user()->escuelas->first(),'semestre'=> config('settings.semestre')]), 'class'=> 'bg-warning', 'icon' => 'ti-file', 'text' => 'Solicitar apertura de cursos', 'is_title' => true, 'new' => true])
 @include('layout.sidebar._sidebar_item', ['id' => 'escuela_horario_index', 'url' => route('escuela.horario.index', user()->escuelas->first()), 'icon' => 'ti-calendar','text' => 'Elaboración de horarios', 'is_title' => true])
 <a href="{{route('escuela.reincorporacion.index', [user()->escuelas->first()])}}" class="active">
     <i class="fa fa-dollar"></i>
@@ -24,7 +24,7 @@ Asistencia
 
 --}}
 @include('layout.sidebar._sidebar_item', ['id' => 'escuela_silabo_validacion_index', 'url' => route('escuela.validacion_silabo.index', user()->escuelas->first()), 'icon' => 'pli-check','text' => 'Validación de sílabos', 'is_title' => true])
-@include('layout.sidebar._sidebar_item', ['id' => 'plan_estudios_plan_index', 'url' => route('plan_estudios.plan.index'), 'icon' => 'pli-book','text' => 'Planes de estudios', 'is_title' => true, 'new' => true])
+@include('layout.sidebar._sidebar_item', ['id' => 'plan_estudios_plan_index', 'url' => route('plan_estudios.plan.index'), 'icon' => 'pli-book','text' => 'Planes de estudios', 'is_title' => true, 'new' => false])
 
 {{--
 @include('layout.sidebar._sidebar_item', ['id' => 'ver_plan_estudios', 'url' => route('verplanes'), 'text' => 'Plan de estudios 2019-2', 'is_title' => true, 'icon' => 'pli-book'])
