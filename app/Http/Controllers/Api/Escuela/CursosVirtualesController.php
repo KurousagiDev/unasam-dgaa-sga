@@ -45,6 +45,11 @@ class CursosVirtualesController extends Controller
     public function store(Escuela $escuela, Request $request)
     {
         $this->authorizeForUser(user(), 'manage', $escuela);
+        if (!user()->administrador()) {
+            $mensaje = 'El periodo de solicitudes ha terminado';
+            return response(compact('mensaje'), 403);
+        }
+
         $curso = Curso::where('id', $request->get('curso_id'))->update([
             'virtual' => 1
         ]);
