@@ -94,7 +94,7 @@
                                 </tr>
                                 </thead>
                                 <tbody>
-                                <tr v-for="(key, curso) in cursos"{{-- v-if="curso.dictable == dictable"--}}>
+                                <tr v-for="(key, curso) in cursos" v-if="curso.dictable == dictable">
                                     <td>
                                         @{{key+1}}
                                     </td>
