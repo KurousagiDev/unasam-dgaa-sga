@@ -181,6 +181,8 @@
                         formato: curso.formato
                     }).then(function (response) {
                         curso.virtual = true;
+                    }).error(function (response) {
+                        swal('Error', response.data ? response.data.mensaje : 'Proceso de requerimientos terminado', 'error');
                     });
                 },
                 quitar(curso) {
