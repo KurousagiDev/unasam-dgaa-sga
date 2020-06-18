@@ -250,7 +250,7 @@
                     return 100 * (cursos_no_criticos_solicitados.length / numero_cursos_no_criticos.length);
                 },
                 criticosDictables(){
-
+                    return true;
                     return this.criticosProgramados > this.porcentaje_minimo_dictable;
                 }
             }
