@@ -100,7 +100,8 @@ class Horario2Controller extends Controller
         });
 
         $semestres = Semestre::orderBy('Semestre', 'Desc')->get();
-        $semestre = config('settings')->semestre;
+       // $semestre = config('settings')->semestre;
+        $semestre = '2019-2';
         $escuelas = user()->escuelas;
 
 
