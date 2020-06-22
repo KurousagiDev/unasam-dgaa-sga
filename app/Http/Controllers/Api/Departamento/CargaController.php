@@ -108,30 +108,32 @@ class CargaController extends Controller
             if ($tipo == 'T') {
                 $docente = Trabajador::find($seccion->TrabajadorTeoria);
                 if($docente){
-                    $cursos_con_docente = $docente->cursoprogramadosinhijos($semestre)->distinct()->count();
-                    $cursos_maximos_docente = 2;
-                    if(user()->administrador()){
-                        $cursos_maximos_docente = 500;
-                    }
-                    if ($cursos_con_docente >= $cursos_maximos_docente) {
-                        return response([
-                            'mensaje' => 'No puede asignar más de 2 cursos a un docente.  Art.5.2.2 Directiva 2020-0'
-                        ], 401);
-                    }
-                    if (in_array($docente->DepartamentoAcademico, ['56', '57', '68'])) {
-                        $dicto_ciclo_pasado = CursoProgramado::where('Escuela', $curso->Escuela)
-                            ->where('Curricula', $curso->Curricula)->where('Curso', $curso->Curso)
-                            ->where('TrabajadorTeoria', $seccion->TrabajadorTeoria)
-                            ->where('Semestre', '2019-2')
-                            ->first();
-                        $dicto_ciclo_pasado = $dicto_ciclo_pasado ? true : false;
+                    /*
+                     $cursos_con_docente = $docente->cursoprogramadosinhijos($semestre)->distinct()->count();
+                     $cursos_maximos_docente = 200;
+                     if(user()->administrador()){
+                         $cursos_maximos_docente = 500;
+                     }
+                     if ($cursos_con_docente >= $cursos_maximos_docente) {
+                         return response([
+                             'mensaje' => 'No puede asignar más de 2 cursos a un docente.  Art.5.2.2 Directiva 2020-0'
+                         ], 401);
+                     }
+                     if (in_array($docente->DepartamentoAcademico, ['56', '57', '68'])) {
+                         $dicto_ciclo_pasado = CursoProgramado::where('Escuela', $curso->Escuela)
+                             ->where('Curricula', $curso->Curricula)->where('Curso', $curso->Curso)
+                             ->where('TrabajadorTeoria', $seccion->TrabajadorTeoria)
+                             ->where('Semestre', '2019-2')
+                             ->first();
+                         $dicto_ciclo_pasado = $dicto_ciclo_pasado ? true : false;
 
-                        if ($dicto_ciclo_pasado) {
-                            return response([
-                                'mensaje' => 'El docente dictó este curso el semestre pasado. Art.5.2.6 Directiva 2020-0'
-                            ], 401);
-                        }
-                    }
+                         if ($dicto_ciclo_pasado) {
+                             return response([
+                                 'mensaje' => 'El docente dictó este curso el semestre pasado. Art.5.2.6 Directiva 2020-0'
+                             ], 401);
+                         }
+                     }
+                 */
                 }
             }
 
@@ -247,7 +249,8 @@ class CargaController extends Controller
             $docente = Trabajador::find($request->get('seccion')['TrabajadorTeoria']);
             if($docente){
                 $cursos_con_docente = $docente->cursoprogramadosinhijos($curso->Semestre)->distinct()->count();
-                $cursos_maximos_docente = 2;
+                /*
+                $cursos_maximos_docente = 200;
                 if(user()->administrador()){
                     $cursos_maximos_docente = 50;
                 }
@@ -271,6 +274,7 @@ class CargaController extends Controller
                         ], 401);
                     }
                 }
+                */
             }
 
 
