@@ -63,7 +63,7 @@ class RequerimientoMateriaController extends Controller
         if (!user()->administrador()) {
             if (!in_array($escuela->id, [9,36,5,2])){
                 $mensaje = 'El periodo de solicitudes ha terminado';
-                return response(compact('mensaje'), 403);
+            //    return response(compact('mensaje'), 403);
             }
         }
 
@@ -141,7 +141,7 @@ class RequerimientoMateriaController extends Controller
         if (!user()->administrador()) {
             if (!in_array($escuela->id, [9,36,5,2])){
                 $mensaje = 'El periodo de solicitudes ha terminado';
-                return response(compact('mensaje'), 403);
+             //   return response(compact('mensaje'), 403);
             }
         }
 
