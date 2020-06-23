@@ -176,6 +176,7 @@
                     var self = this;
                     $("#panel_filtros").niftyOverlay('show');
                     this.$http.get('/api/alumno/{{$alumno->getId()}}/cuadro_meritos', {
+                        tipo_reporte: this.tipo_reporte,
                         semestre: this.semestre
                     }).then(function (response) {
                         this.respuesta = response.data;
