@@ -362,7 +362,7 @@ class CargaController extends Controller
             $datos['Trabajador'] = $datos['Trabajador'] ? $datos['Trabajador'] : null;
 
             $docente = Trabajador::find($request->get('grupo')['Trabajador']);
-
+/*
 
             if (in_array($docente->DepartamentoAcademico, ['56', '57', '68'])) {
                 $dicto_ciclo_pasado = CursoProgramado::where('Escuela', $curso->Escuela)
@@ -378,7 +378,7 @@ class CargaController extends Controller
                     ], 401);
                 }
             }
-
+*/
             $docente = $docente ? utf8_encode($docente->NombreCompleto) : '-- Sin asignacion --';
 
             $curso->update($datos);
