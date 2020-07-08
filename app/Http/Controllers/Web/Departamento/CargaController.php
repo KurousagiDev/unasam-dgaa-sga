@@ -23,7 +23,7 @@ class CargaController extends Controller
 
     public function __construct()
     {
-        $this->middleware('carga_habilitada', ['only' => ['create','update', 'destroy', 'edit']]);
+        $this->middleware('carga_habilitada', ['only' => ['update', 'destroy', 'edit']]);
     }
 
 
