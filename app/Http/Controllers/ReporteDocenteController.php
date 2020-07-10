@@ -23,7 +23,7 @@ class ReporteDocenteController extends Controller
     {
 
         if(guard()=='docente'){
-         //   abort(403,'Los horarios están siendo asignados');
+            abort(403, 'Los horarios se publicarán posteriormente.');
         }
         $cabecera = DB::connection('sqlsrv')->select("spIT_CAReporteHorarioDocenteZetCabecera ?,?", array($trabajador->Trabajador, $semestre->Semestre));
         $horarios = DB::connection('sqlsrv')->select("spIT_CAReporteHorarioDocenteZetNuevo ?,?", array($trabajador->Trabajador, $semestre->Semestre));
