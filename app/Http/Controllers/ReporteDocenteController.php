@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Accion;
 use App\Curso;
 use App\Efecto;
+use App\Models\Audit\IngresoHorario;
 use App\Models\Maestros\Semestre;
 use App\Preguntao;
 use App\Trabajador;
@@ -22,8 +23,16 @@ class ReporteDocenteController extends Controller
     public function horario(Trabajador $trabajador, Semestre $semestre)
     {
 
+        IngresoHorario::create([
+            'perfil_id' => $trabajador->getId(),
+            'perfil_type' => get_class($trabajador),
+            'ingresante_id' => user()->getId(),
+            'ingresante_type' => get_class(user()),
+            'correcto' => 0
+        ]);
+
         if(guard()=='docente'){
-            abort(403, 'Los horarios se publicarán posteriormente.');
+
         }
         $cabecera = DB::connection('sqlsrv')->select("spIT_CAReporteHorarioDocenteZetCabecera ?,?", array($trabajador->Trabajador, $semestre->Semestre));
         $horarios = DB::connection('sqlsrv')->select("spIT_CAReporteHorarioDocenteZetNuevo ?,?", array($trabajador->Trabajador, $semestre->Semestre));
