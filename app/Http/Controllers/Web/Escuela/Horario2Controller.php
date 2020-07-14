@@ -35,7 +35,7 @@ class Horario2Controller extends Controller
             'perfil_type' => get_class($escuela),
             'ingresante_id' => user()->getId(),
             'ingresante_type' => get_class(user()),
-            'correcto' => 0
+            'correcto' => 1
         ]);
 
         if (guard() == 'alumno') {
