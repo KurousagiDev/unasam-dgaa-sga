@@ -51,7 +51,7 @@
                     <div class="row">
                         <div class="col-md-6 col-md-offset-3">
                             <object id="silabo-container"
-                                    :data="'/res/instructivo20201.pdf'"
+                                    data="/res/instructivo20201.pdf"
                                     type="application/pdf"
                                     width="100%"
                                     height="600px">
