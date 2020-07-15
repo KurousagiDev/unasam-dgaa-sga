@@ -140,7 +140,7 @@ class MatriculaController extends Controller
         }
         if ($semestre == '2020-1') {
             if (!user()->administrador()) {
-                abort(403, 'No se puede imprimir una ficha para la prematrícula');
+              //  abort(403, 'No se puede imprimir una ficha para la prematrícula');
             }
         }
         if ($semestre == '2019-2') {
