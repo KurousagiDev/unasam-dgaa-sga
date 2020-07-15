@@ -322,14 +322,15 @@ class MatriculaController extends Controller
             ->select('Rendimiento.Alumno')->distinct('Rendimiento.Alumno')->pluck('Alumno')->count();
 
         if (!user()->administrador()) {
+            if ($matriculados - 1 < (int)$minimo) {
+                return response([
+                    'message' => 'No se puede eliminar, el curso bajaria del número mínimo de alumnos.',
+                    'minimo' => $minimo,
+                    'matriculados' => $matriculados
+                ], 401);
+            }
            /* if (user()->getId() != 69)
-                if ($matriculados - 1 < (int)$minimo) {
-                    return response([
-                        'message' => 'No se puede eliminar, el curso bajaria del número mínimo de alumnos.',
-                        'minimo' => $minimo,
-                        'matriculados' => $matriculados
-                    ], 401);
-                }
+
            */
         }
 
