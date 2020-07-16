@@ -268,9 +268,9 @@ class MatriculaController extends Controller
 
         if (guard()=='admin') {
             if (!user()->administrador()) {
-                return response([
+         /*       return response([
                     'message' => 'La matrícula no está en las fechas permitidas. Error 0x05'
-                ], 403);
+                ], 403);*/
             }
             //    abort(403);
         }
