@@ -470,6 +470,9 @@ class MatriculaController extends Controller
             $ciclo_maximo_consecutivo = $ciclo_estudiante + 2;
         }
 
+        if ($alumno->alumno == '161.2805.894'){
+            $ciclo_maximo_consecutivo = 9;
+        }
 
         if (user()->administrador()) {
             //$ciclo_maximo_consecutivo = 12;

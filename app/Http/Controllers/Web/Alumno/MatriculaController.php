@@ -234,11 +234,11 @@ class MatriculaController extends Controller
                 ->where('Semestre', '!=', '2017-0')
                 ->where('Semestre', '!=', '2018-0')
                 ->where('Semestre', '!=', '2019-0')
+                ->where('Semestre', '!=', '2020-0')
                 ->count();
             return $curso;
-        });$retiros
-
-         = $alumno->retiros_materia()->get();
+        });
+        $retiros = $alumno->retiros_materia()->get();
         return view('app.alumno.matricula.edit', compact('cursos', 'alumno', 'semestre', 'retiros'));
 
     }
