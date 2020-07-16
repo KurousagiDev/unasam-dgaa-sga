@@ -202,7 +202,10 @@ class MatriculaController extends Controller
             'Aplazado' => 'NP',
             'EsAplazado' => 0,
             'Observaciones' => $request->has('motivo') ? $request->get('motivo') : 'Matrícula 2020-0',
-            'modificable' => guard()=='admin'?false:true,
+         /*   TODO
+         Este es el caso normal
+         'modificable' => guard()=='admin'?false:true,*/
+            'modificable' => guard()=='admin'?true:true,
             'adicional' => 0
         ]);
 
