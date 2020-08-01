@@ -191,7 +191,7 @@ class MatriculaController extends Controller
             $alumno->costo_matricula = 40;
         }
         if ($semestre == '2020-1') {
-            $alumno->costo_matricula = 40;
+            $alumno->costo_matricula = 0;
         }
 
 
