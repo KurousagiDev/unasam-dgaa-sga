@@ -78,7 +78,7 @@
                             <td>{{$curso->veces}}</td>
                             @if($semestre->Semestre == '2020-1')
                                 <td class="text-right">{{$curso?$curso->costo=$curso->curso->NumeroCreditos*0:''}}.00
-                                    **
+
                                 </td>
                             @else
                                 <td class="text-right">{{$curso?$curso->costo=$curso->curso->NumeroCreditos*(($curso->veces<=4?$curso->veces:4)-($curso->veces>0?1:0)):''}}
