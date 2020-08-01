@@ -49,6 +49,9 @@ class HomeController extends Controller
             if (ActualizacionDatos::where('usuario_id', user()->getId())->where('usuario_type', get_class(user()))->get()->isEmpty()) {
                 return redirect(route('evaluaciones.actualizacion_datos.create'));
             }
+            if (TecnologiaDigital::where('usuario_id', user()->getId())->where('usuario_type', get_class(user()))->get()->isEmpty()) {
+                return redirect(route('evaluaciones.tecnologias'));
+            }
             if(user()->dnis()->count() === 0){
               //  return redirect(route('alumno.edit', user()->getId()));
             }
@@ -56,6 +59,10 @@ class HomeController extends Controller
         }
 
         if (guard() == 'docente') {
+            if (ActualizacionDatos::where('usuario_id', user()->getId())->where('usuario_type', get_class(user()))->get()->isEmpty()) {
+                return redirect(route('evaluaciones.actualizacion_datos.create'));
+            }
+            /*
             if (AutoevaluacionCampus::where('usuario_id', user()->getId())->where('usuario_type', get_class(user()))->get()->isEmpty()) {
                 return redirect(route('evaluaciones.autoevaluacion_campus.create'));
             }
@@ -63,6 +70,7 @@ class HomeController extends Controller
                 ->where('usuario_id', user()->getId())->get()->count() < 1) {
                 return redirect(route('evaluaciones.progreso.create', ['evaluacion' => 3]));
             }
+            */
             //return redirect(route('trabajador.show', user()));
            /* if (user()->cursoprogramado(config('settings.semestre'))->count() > 0) {
                 if (Lectura::where('usuario_id', user()->getId())->where('anuncio_id', 9)->get()->isEmpty()) {
