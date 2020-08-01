@@ -190,6 +190,9 @@ class MatriculaController extends Controller
         if ($alumno->tipo_matricula == 'ingresante') {
             $alumno->costo_matricula = 40;
         }
+        if ($semestre == '2020-1') {
+            $alumno->costo_matricula = 40;
+        }
 
 
         $estado_alumno = $alumno->estado()->where('semestre', $semestre)->first();
