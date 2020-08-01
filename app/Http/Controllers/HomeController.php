@@ -50,7 +50,7 @@ class HomeController extends Controller
                 return redirect(route('evaluaciones.actualizacion_datos.create'));
             }
             if (TecnologiaDigital::where('usuario_id', user()->getId())->where('usuario_type', get_class(user()))->get()->isEmpty()) {
-                return redirect(route('evaluaciones.tecnologias'));
+                return redirect(route('evaluaciones.tecnologias.index'));
             }
             if(user()->dnis()->count() === 0){
               //  return redirect(route('alumno.edit', user()->getId()));
