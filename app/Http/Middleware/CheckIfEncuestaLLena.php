@@ -10,6 +10,7 @@ use App\Models\Alumno\Matricula;
 use App\Models\Alumno\Respuesta;
 use App\Models\Evaluacion\ActualizacionDatos;
 use App\Models\Evaluacion\Emprendedor;
+use App\Models\Evaluacion\FichaDocente;
 use App\Models\Evaluacion\NecesidadCapacitacion;
 use App\Models\Evaluacion\Progreso;
 use App\Models\Evaluacion\TecnologiaDigital;
@@ -32,7 +33,9 @@ class CheckIfEncuestaLlena
     {
         //dd('docente');
         if (guard() == 'docente') {
-
+            if (FichaDocente::where('usuario_id', user()->getId())->where('usuario_type', get_class(user()))->get()->isEmpty()) {
+                return redirect(route('evaluaciones.ficha_docente.index'));
+            }
             if (ActualizacionDatos::where('usuario_id', user()->getId())->where('usuario_type', get_class(user()))->get()->isEmpty()) {
                 return redirect(route('evaluaciones.actualizacion_datos.create'));
             }

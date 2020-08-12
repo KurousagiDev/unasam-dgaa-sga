@@ -11,6 +11,7 @@ use App\Models\Evaluacion\ActualizacionDatos;
 use App\Models\Evaluacion\AutoevaluacionCampus;
 use App\Models\Evaluacion\Emprendedor;
 use App\Models\Evaluacion\Evaluacion;
+use App\Models\Evaluacion\FichaDocente;
 use App\Models\Evaluacion\NecesidadCapacitacion;
 use App\Models\Evaluacion\Progreso;
 use App\Models\Evaluacion\TecnologiaDigital;
@@ -59,8 +60,8 @@ class HomeController extends Controller
         }
 
         if (guard() == 'docente') {
-            if (ActualizacionDatos::where('usuario_id', user()->getId())->where('usuario_type', get_class(user()))->get()->isEmpty()) {
-                return redirect(route('evaluaciones.actualizacion_datos.create'));
+            if (FichaDocente::where('usuario_id', user()->getId())->where('usuario_type', get_class(user()))->get()->isEmpty()) {
+                return redirect(route('evaluaciones.ficha_docente.index'));
             }
             /*
             if (AutoevaluacionCampus::where('usuario_id', user()->getId())->where('usuario_type', get_class(user()))->get()->isEmpty()) {

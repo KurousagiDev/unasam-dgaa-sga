@@ -73,6 +73,7 @@ Route::group(['prefix' => 'evaluaciones','middleware' => ['auth:admin,docente,al
     Route::resource('progreso', 'Web\Evaluacion\ProgresoController');
 
     Route::resource('tecnologias', 'Web\Evaluacion\TecnologiasDigitalesController');
+    Route::resource('ficha_docente', 'Web\Evaluacion\FichaDocenteController');
     Route::resource('necesidades_capacitacion', 'Web\Evaluacion\NecesidadesCapacitacionController');
     Route::resource('actualizacion_datos', 'Web\Evaluacion\ActualizacionDatosController');
     Route::resource('autoevaluacion_campus', 'Web\Evaluacion\AutoevaluacionCampusController');

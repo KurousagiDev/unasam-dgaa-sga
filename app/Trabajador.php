@@ -21,7 +21,7 @@ class Trabajador extends Authenticatable
 
     protected $fillable = [
         'password', 'Dni', 'FechaNacimiento', 'Telefono', 'Celular', 'Direccion', 'Email', 'Grado', 'FechaNacimiento', 'FechaIngreso',
-        'Trabajador', 'ApellidoPaterno', 'ApellidoMaterno', 'Nombre', 'NombreCompleto', 'Observaciones', 'Activo', 'DepartamentoAcademico','correo_institucional'
+        'Trabajador', 'ApellidoPaterno', 'ApellidoMaterno', 'Nombre', 'NombreCompleto', 'Observaciones', 'Activo', 'DepartamentoAcademico','correo_institucional','sexo'
     ];
 
     protected $hidden = [
