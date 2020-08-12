@@ -25,9 +25,6 @@ class FichaDocenteController extends Controller
         if(!$ficha){
             $ficha = new FichaDocente();
         }
-        if(!!$ficha){
-            $this->convierteModeloAObjeto($ficha);
-        }
         return view('evaluaciones.ficha_docente', compact('ficha','departamentos'));
     }
 
