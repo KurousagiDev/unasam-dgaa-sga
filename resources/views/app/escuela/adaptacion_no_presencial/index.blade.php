@@ -101,7 +101,7 @@
                                     Ciclo <br> Créd. <br> Tipo
                                 </th>
                                 <th class="text-center" rowspan="3">
-                                    Virtual?
+                                    Declarado como virtual?
                                 </th>
                                 <th class="text-center" colspan="7">
                                     7.2. Requieran de un ambiente o instalación especializado y su uso se
