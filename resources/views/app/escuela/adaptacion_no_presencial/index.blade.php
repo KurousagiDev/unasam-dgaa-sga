@@ -1,7 +1,7 @@
 @extends('layout.principal')
-@section('pagetitle', 'Adaptación de la educación NO presencial - ' . $escuela->nombre . ' - Currícula ' . $curricula->Curricula)
+@section('pagetitle', 'Alcances de la adaptación de la educación NO presencial - ' . $escuela->nombre . ' - Currícula ' . $curricula->Curricula)
 @section('title')
-    <h1 class="page-header text-overflow">Adaptación de la educación NO presencial</h1>
+    <h1 class="page-header text-overflow">Alcances de la adaptación de la educación NO presencial con carácter excepcional de las asignaturas (Art 7)</h1>
 @endsection
 @section('breadcrumb')
     <li>{{$escuela->nombre}}</li>
