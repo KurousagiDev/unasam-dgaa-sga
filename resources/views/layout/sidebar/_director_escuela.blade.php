@@ -5,9 +5,9 @@
 @include('layout.sidebar._sidebar_item', ['id' => 'mejora_competencias', 'url' => '/mejora_competencias',
 'icon' => 'pli-doctor', 'text' => 'Mejora continua de planes de estudio', 'is_title' => true, 'new' => false])
 <li class="list-header">Procesos</li>
-{{--@include('layout.sidebar._sidebar_item', ['id' => 'cursos_virtuales_index', 'url' => route('escuela.virtuales.index', [user()->escuelas->first()]),'icon' => 'ti-file', 'text' => 'Cursos virtualizados', 'is_title' => true, 'new' => false])--}}
+{{--@include('layout.sidebar._sidebar_item', ['id' => 'cursos_virtuales_index', 'url' => route('escuela.virtuales.index', [user()->escuelas->first()]),'icon' => 'ti-file', 'text' => 'Cursos virtualizados', 'is_title' => true, 'new' => false])
 @include('layout.sidebar._sidebar_item', ['id' => 'cursos_analisis_no_presencial_index', 'url' => route('escuela.analisis_no_presencial.index', [user()->escuelas->first()]),'icon' => 'ti-file', 'text' => 'Condiciones de la adaptación', 'is_title' => true, 'new' => true, 'class'=> 'bg-warning'])
-@include('layout.sidebar._sidebar_item', ['id' => 'cursos_adaptacion_no_presencial_index', 'url' => route('escuela.adaptacion_no_presencial.index', [user()->escuelas->first()]),'icon' => 'ti-file', 'text' => 'Alcances de la adaptación', 'is_title' => true, 'new' => true, 'class'=> 'bg-pink'])
+@include('layout.sidebar._sidebar_item', ['id' => 'cursos_adaptacion_no_presencial_index', 'url' => route('escuela.adaptacion_no_presencial.index', [user()->escuelas->first()]),'icon' => 'ti-file', 'text' => 'Alcances de la adaptación', 'is_title' => true, 'new' => true, 'class'=> 'bg-pink'])--}}
 @include('layout.sidebar._sidebar_item', ['id' => 'escuela_requerimientos_index', 'url' => route('escuela.requerimientos.index', [user()->escuelas->first(),'semestre'=> config('settings.semestre')]), 'icon' => 'ti-file', 'text' => 'Solicitar apertura de cursos', 'is_title' => true, 'new' => false])
 @include('layout.sidebar._sidebar_item', ['id' => 'escuela_horario_index', 'url' => route('escuela.horario.index', user()->escuelas->first()), 'icon' => 'ti-calendar','text' => 'Elaboración de horarios', 'is_title' => true])
 <a href="{{route('escuela.reincorporacion.index', [user()->escuelas->first()])}}" class="active">
