@@ -60,6 +60,8 @@ Route::group(['middleware' => ['auth:admin']], function () {
     Route::get('horario/curso/{curso}', 'Api\Escuela\HorarioController@secciones');
     Route::resource('escuela.no_presenciales', 'Api\Escuela\NoPresencialesController');
     Route::resource('escuela.virtuales', 'Api\Escuela\CursosVirtualesController');
+    Route::resource('escuela.adaptacion_no_presencial', 'Api\Escuela\AdaptacionNoPresencialController');
+    Route::resource('escuela.analisis_no_presencial', 'Api\Escuela\AnalisisNoPresencialController');
 
 
     /**

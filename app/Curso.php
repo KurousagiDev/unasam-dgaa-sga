@@ -3,6 +3,8 @@
 namespace App;
 
 use App\Models\RequerimientoMateria;
+use App\Models\Sga\AdaptacionNoPresencial;
+use App\Models\Sga\AnalisisNoPresencial;
 use App\Models\Sga\CursoAreaFormativa;
 use App\Models\Sga\EvaluacionCoherencia;
 use App\Models\Sga\ObservacionSumilla;
@@ -180,6 +182,14 @@ class Curso extends Model
     }
     public function evaluaciones_coherencia_especificas(){
         return $this->hasMany(EvaluacionCoherencia::class,'curso_id','id')->where('competencia_type', 'App\Models\Sga\CompetenciaEspecifica');
+    }
+
+
+    public function analisis_no_presencial(){
+        return $this->hasMany(AnalisisNoPresencial::class,'curso_id','id');
+    }
+    public function adaptaciones_no_presencial(){
+        return $this->hasMany(AdaptacionNoPresencial::class,'curso_id','id');
     }
 
 }
