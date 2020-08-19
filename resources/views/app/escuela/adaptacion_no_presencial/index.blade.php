@@ -85,7 +85,7 @@
                         <h4 class="text-thin">Sílabos</h4>
                     </div>
                     <div class="col-md-4 text-right">
-                        <button class="btn btn-default" @click="iniciarTabla">Opciones de exportación</button>
+                        <a class="btn btn-default btn-labeled fa fa-print" :href="'/escuela/'+escuela_id+'/adaptacion_no_presencial/'+curricula_id" target="_blank">Imprimir</a>
                     </div>
                 </div>
                 <div class="row">

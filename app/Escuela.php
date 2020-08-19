@@ -4,6 +4,7 @@ namespace App;
 
 use App\Models\Alumno\Dni;
 use App\Models\Asistencia\ClaseReprogramada;
+use App\Models\Sga\ConstanciaNoPresencial;
 use App\Models\Sga\EscuelaCiclo;
 use App\Models\Sga\Horario;
 use App\Models\Sga\MinimoCicloAlumno;
@@ -251,5 +252,10 @@ class Escuela extends Model
     public function plan_estudio()
     {
         return $this->hasOne(PlanEstudio::class);
+    }
+
+    public function constancias_no_presenciales ()
+    {
+        return $this->hasMany(ConstanciaNoPresencial::class);
     }
 }

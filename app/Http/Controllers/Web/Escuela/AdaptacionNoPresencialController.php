@@ -4,7 +4,8 @@ namespace App\Http\Controllers\Web\Escuela;
 
 use App\Escuela;
 use Illuminate\Http\Request;
-
+use DB;
+use PDF;
 use App\Http\Requests;
 use App\Http\Controllers\Controller;
 
@@ -26,6 +27,19 @@ class AdaptacionNoPresencialController extends Controller
         $curriculas = $escuela->curriculas()->orderBy('Vigente', 'desc')->orderBy('Curricula')->get();
         $this->authorizeForUser(user(), 'manage', $escuela);
         return view('app.escuela.adaptacion_no_presencial.index', compact('escuela', 'curricula', 'escuelas', 'curriculas'));
+    }
+
+    public function show(Escuela $escuela, $curricula, Request $request)
+    {
+        $escuelas = user()->escuelas()->orderBy('nombre', 'Asc')->get();
+
+        $cursos = DB::connection('sqlsrv')->select('EXEC sga.kw_escuela_adaptacion_no_presencial ?,?', [$escuela->id, $curricula]);
+        $cursos = $this->convierteConsultaAObjeto($cursos);
+
+        $this->authorizeForUser(user(), 'manage', $escuela);
+        return PDF::loadView('app.escuela.adaptacion_no_presencial.print', compact('escuela', 'curricula', 'cursos'))
+            ->setOrientation('landscape')
+            ->stream('Alcances de la adaptación de la educación NO presencial - ' . $escuela->nombre . ' - Currícula ' . $curricula . '.pdf');
     }
 
 }

@@ -48,6 +48,8 @@ Route::group(['middleware' => ['web', 'director_escuela', 'encuesta']], function
     Route::resource('escuela.virtuales', 'Web\Escuela\CursosVirtualesController');
     Route::resource('escuela.adaptacion_no_presencial', 'Web\Escuela\AdaptacionNoPresencialController');
     Route::resource('escuela.analisis_no_presencial', 'Web\Escuela\AnalisisNoPresencialController');
+    Route::get('escuela/{escuela}/constancia_no_presencial', 'Web\Escuela\AnalisisNoPresencialController@constancia');
+    Route::post('escuela/{escuela}/constancia_no_presencial', 'Web\Escuela\AnalisisNoPresencialController@subirConstancia');
 
     /**
      * Evaluacion Recursos

@@ -1,7 +1,8 @@
 @extends('layout.principal')
 @section('pagetitle', 'Condiciones de la adaptación de la educación NO presencial - ' . $escuela->nombre . ' - Currícula ' . $curricula->Curricula)
 @section('title')
-    <h1 class="page-header text-overflow">Condiciones de la adaptación de la educación NO presencial con carácter excepcional de las asignaturas</h1>
+    <h1 class="page-header text-overflow">Condiciones de la adaptación de la educación NO presencial con carácter
+        excepcional de las asignaturas</h1>
 @endsection
 @section('breadcrumb')
     <li>{{$escuela->nombre}}</li>
@@ -42,6 +43,9 @@
                         <label>&nbsp;</label><br>
                         <button class="btn btn-primary btn-lg btn-labeled fa fa-save" @click="guardar">Guardar cambios
                         </button>
+                        <a :href="'/escuela/'+escuela_id+'/constancia_no_presencial?curricula='+curricula_id"
+                           class="btn btn-info">Subir constancia de análisis
+                        </a>
                     </div>
                 </div>
                 <hr>
@@ -50,7 +54,7 @@
                         <h4 class="text-thin">Sílabos</h4>
                     </div>
                     <div class="col-md-4 text-right">
-                        <button class="btn btn-default" @click="iniciarTabla">Opciones de exportación</button>
+                        <a class="btn btn-default btn-labeled fa fa-print" :href="'/escuela/'+escuela_id+'/analisis_no_presencial/'+curricula_id" target="_blank">Imprimir</a>
                     </div>
                 </div>
                 <div class="row">
@@ -102,9 +106,13 @@
                                            data-labelauty="No|Sí">
                                 </td>
                                 <td class="text-center">
-                                    <input type="checkbox" class="labelauty2" v-model="curso.pertinencia"
-                                           name="pertinencia" value="1" style="text-align: center"
-                                           data-labelauty="No|Sí">
+                                    @if(!$constancia)
+                                        <input type="checkbox" class="labelauty2" v-model="curso.pertinencia"
+                                               name="pertinencia" value="1" style="text-align: center"
+                                               data-labelauty="No|Sí">
+                                    @else
+                                        Ingrese la constancia de análisis del departamento
+                                    @endif
                                 </td>
                             </tr>
                             </tbody>
