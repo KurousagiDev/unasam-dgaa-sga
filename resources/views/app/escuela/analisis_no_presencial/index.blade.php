@@ -106,7 +106,7 @@
                                            data-labelauty="No|Sí">
                                 </td>
                                 <td class="text-center">
-                                    @if(!$constancia)
+                                    @if($constancia)
                                         <input type="checkbox" class="labelauty2" v-model="curso.pertinencia"
                                                name="pertinencia" value="1" style="text-align: center"
                                                data-labelauty="No|Sí">
