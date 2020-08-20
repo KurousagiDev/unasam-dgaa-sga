@@ -7,6 +7,7 @@ use App\Models\Sga\ConstanciaNoPresencial;
 use Illuminate\Http\Request;
 use DB;
 use PDF;
+use Excel;
 use App\Http\Requests;
 use App\Http\Controllers\Controller;
 use Illuminate\Support\Str;
@@ -40,6 +41,15 @@ class AnalisisNoPresencialController extends Controller
         $cursos = $this->convierteConsultaAObjeto($cursos);
 
         $this->authorizeForUser(user(), 'manage', $escuela);
+
+        if($request->has('excel')){
+         return  Excel::create('Condiciones de la adaptación de la educación NO presencial - ' . $escuela->nombre . ' - Currícula ' . $curricula, function($excel) use ($escuela, $cursos, $curricula){
+                $excel->sheet('Datos', function($sheet) use ($escuela, $cursos, $curricula) {
+                    $sheet->loadView('app.escuela.analisis_no_presencial.excel', compact('escuela', 'curricula', 'cursos'));
+                });
+            })->export('xlsx');
+        }
+
         return PDF::loadView('app.escuela.analisis_no_presencial.print', compact('escuela', 'curricula', 'cursos'))
             ->setOrientation('landscape')
             ->stream('Condiciones de la adaptación de la educación NO presencial - ' . $escuela->nombre . ' - Currícula ' . $curricula . '.pdf');

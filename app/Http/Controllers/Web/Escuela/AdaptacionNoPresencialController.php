@@ -6,6 +6,7 @@ use App\Escuela;
 use Illuminate\Http\Request;
 use DB;
 use PDF;
+use Excel;
 use App\Http\Requests;
 use App\Http\Controllers\Controller;
 
@@ -37,6 +38,15 @@ class AdaptacionNoPresencialController extends Controller
         $cursos = $this->convierteConsultaAObjeto($cursos);
 
         $this->authorizeForUser(user(), 'manage', $escuela);
+
+        if($request->has('excel')){
+            return  Excel::create('Alcances de la adaptación de la educación NO presencial - ' . $escuela->nombre . ' - Currícula ' . $curricula, function($excel) use ($escuela, $cursos, $curricula){
+                $excel->sheet('Datos', function($sheet) use ($escuela, $cursos, $curricula) {
+                    $sheet->loadView('app.escuela.adaptacion_no_presencial.excel', compact('escuela', 'curricula', 'cursos'));
+                });
+            })->export('xlsx');
+        }
+
         return PDF::loadView('app.escuela.adaptacion_no_presencial.print', compact('escuela', 'curricula', 'cursos'))
             ->setOrientation('landscape')
             ->stream('Alcances de la adaptación de la educación NO presencial - ' . $escuela->nombre . ' - Currícula ' . $curricula . '.pdf');

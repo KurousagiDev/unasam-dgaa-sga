@@ -86,6 +86,8 @@
                     </div>
                     <div class="col-md-4 text-right">
                         <a class="btn btn-default btn-labeled fa fa-print" :href="'/escuela/'+escuela_id+'/adaptacion_no_presencial/'+curricula_id" target="_blank">Imprimir</a>
+                        <a class="btn btn-default btn-labeled fa fa-file-excel-o" :href="'/escuela/'+escuela_id+'/adaptacion_no_presencial/'+curricula_id+'?excel=1'" target="_blank">Excel</a>
+
                     </div>
                 </div>
                 <div class="row">
@@ -98,10 +100,13 @@
                                     7.1 Identifica las asignaturas de programas de pregrado
                                 </th>
                                 <th class="text-center" rowspan="3">
+                                    Departamento
+                                </th>
+                                <th class="text-center" rowspan="3">
                                     Ciclo <br> Créd. <br> Tipo
                                 </th>
                                 <th class="text-center" rowspan="3">
-                                    Declarado como virtual?
+                                    Declarado previamente como virtual?
                                 </th>
                                 <th class="text-center" colspan="7">
                                     7.2. Requieran de un ambiente o instalación especializado y su uso se
@@ -112,19 +117,19 @@
                                 <th width="5%" class="text-center" rowspan="2">Laboratorio</th>
                                 <th width="5%" class="text-center" rowspan="2">Taller</th>
                                 <th width="5%" class="text-center" rowspan="2"><b>[1]</b> <br>Centro de cómputo <br></th>
-                                <th class="text-center" colspan="2">Responder en caso la respuesta en <b>[1]</b> sea Sí, caso contrario seguir con Trabajo de campo</th>
+                                <th class="text-center" colspan="1">Responder en caso la respuesta en <b>[1]</b> sea Sí, caso contrario seguir con Trabajo de campo</th>
                                 <th class="text-center" rowspan="2">Trabajo de campo (Sí o No)</th>
                                 <th class="text-center" rowspan="2">Por lo tanto, se identifica que la asignatura puede ser impartida de forma no presencial - Curso virtualizado (Sí o No)</th>
                             </tr>
                             <tr class="bg-gray">
                                 <th class="text-center">Se cuenta con sistemas basados en TIC, como oportunidad para ser impartido como curso virtualizado (Sí o No)</th>
-                                <th class="text-center">No se cuenta con sistemas basados en TIC (Sí o No)</th>
                             </tr>
                             </thead>
                             <tbody>
                             <tr v-for="curso in cursos">
                                 <td>@{{ curso.n}}</td>
                                 <td>@{{ curso.nombre}} <small class="text-muted">@{{ curso.codigo}}</small> </td>
+                                <td>@{{ curso.departamento.nombre}} </td>
                                 <td class="text-center"><span class="label label-info">@{{ curso.ciclo.romano}} - @{{ curso.numero_creditos}} - @{{ curso.tipo}}</span></td>
                                 <td class="text-center">
                                     <div v-if="curso.virtual" class="label label-success text-uppercase">
@@ -146,11 +151,6 @@
                                 </td>
                                 <td v-show="curso.centro_computo" class="text-center">
                                     <input type="checkbox" v-model="curso.sistemas_tic" name="sistemas_tic"
-                                           value="1" style="text-align: center" data-labelauty="No|Sí" class="labelauty2">
-                                </td>
-                                <td v-else></td>
-                                <td v-show="curso.centro_computo" class="text-center">
-                                    <input type="checkbox" v-model="curso.no_sistemas_tic" name="no_sistemas_tic"
                                            value="1" style="text-align: center" data-labelauty="No|Sí" class="labelauty2">
                                 </td>
                                 <td v-else></td>

@@ -29,44 +29,42 @@
                 </div>
             </div>
         </div>
-        <div class="panel-body">
-            <div class="row">
-                <div class="col-xs-12">
+        <div class="row">
+            <div class="col-xs-12">
 
-                    <table class="table table-condensed table-bordered" id="tabla_silabos" style="font-size: 11px">
-                        <thead>
-                        <tr class="bg-gray">
-                            <th class="text-center">N°</th>
-                            <th class="text-center">Asignatura</th>
-                            <th class="text-center">
-                                Ciclo <br> Créd. <br> Tipo
-                            </th>
-                            <th width="10%" class="text-center">Accesibilidad</th>
-                            <th width="10%" class="text-center">Adaptabilidad</th>
-                            <th width="10%" class="text-center">Calidad</th>
-                            <th width="10%" class="text-center">Disponibilidad</th>
-                            <th width="10%" class="text-center">Seguimiento</th>
-                            <th width="10%" class="text-center">Pertinencia y coherencia</th>
+                <table class="table table-condensed table-bordered" id="tabla_silabos" style="font-size: 11px">
+                    <thead>
+                    <tr class="bg-gray">
+                        <th class="text-center">N°</th>
+                        <th class="text-center">Asignatura</th>
+                        <th class="text-center">
+                            Ciclo <br> Créd. <br> Tipo
+                        </th>
+                        <th width="10%" class="text-center">Accesibilidad</th>
+                        <th width="10%" class="text-center">Adaptabilidad</th>
+                        <th width="10%" class="text-center">Calidad</th>
+                        <th width="10%" class="text-center">Disponibilidad</th>
+                        <th width="10%" class="text-center">Seguimiento</th>
+                        <th width="10%" class="text-center">Pertinencia y coherencia</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    @foreach($cursos as $curso)
+                        <tr>
+                            <td>{{ $curso->n}}</td>
+                            <td>{{ $curso->nombre}} <small class="text-muted">{{ $curso->codigo}}</small></td>
+                            <td class="text-center"><span class="label label-info">{{ $curso->ciclo->romano}} - {{ $curso->numero_creditos}} - {{ $curso->tipo}}</span>
+                            </td>
+                            <td class="text-center">{{$curso->accesibilidad?'Sí':'No'}}</td>
+                            <td class="text-center">{{$curso->adaptabilidad?'Sí':'No'}}</td>
+                            <td class="text-center">{{$curso->calidad?'Sí':'No'}}</td>
+                            <td class="text-center">{{$curso->disponibilidad?'Sí':'No'}}</td>
+                            <td class="text-center">{{$curso->seguimiento?'Sí':'No'}}</td>
+                            <td class="text-center">{{$curso->pertinencia?'Sí':'No'}}</td>
                         </tr>
-                        </thead>
-                        <tbody>
-                        @foreach($cursos as $curso)
-                            <tr>
-                                <td>{{ $curso->n}}</td>
-                                <td>{{ $curso->nombre}} <small class="text-muted">{{ $curso->codigo}}</small></td>
-                                <td class="text-center"><span class="label label-info">{{ $curso->ciclo->romano}} - {{ $curso->numero_creditos}} - {{ $curso->tipo}}</span>
-                                </td>
-                                <td class="text-center">{{$curso->accesibilidad?'Sí':'No'}}</td>
-                                <td class="text-center">{{$curso->adaptabilidad?'Sí':'No'}}</td>
-                                <td class="text-center">{{$curso->calidad?'Sí':'No'}}</td>
-                                <td class="text-center">{{$curso->disponibilidad?'Sí':'No'}}</td>
-                                <td class="text-center">{{$curso->seguimiento?'Sí':'No'}}</td>
-                                <td class="text-center">{{$curso->pertinencia?'Sí':'No'}}</td>
-                            </tr>
-                        @endforeach
-                        </tbody>
-                    </table>
-                </div>
+                    @endforeach
+                    </tbody>
+                </table>
             </div>
         </div>
     </div>

@@ -55,6 +55,7 @@
                     </div>
                     <div class="col-md-4 text-right">
                         <a class="btn btn-default btn-labeled fa fa-print" :href="'/escuela/'+escuela_id+'/analisis_no_presencial/'+curricula_id" target="_blank">Imprimir</a>
+                        <a class="btn btn-default btn-labeled fa fa-file-excel-o" :href="'/escuela/'+escuela_id+'/analisis_no_presencial/'+curricula_id+'?excel=1'" target="_blank">Excel</a>
                     </div>
                 </div>
                 <div class="row">
@@ -64,6 +65,7 @@
                             <tr class="bg-gray">
                                 <th class="text-center">N°</th>
                                 <th class="text-center">Asignatura</th>
+                                <th class="text-center">Departamento</th>
                                 <th class="text-center">
                                     Ciclo <br> Créd. <br> Tipo
                                 </th>
@@ -79,6 +81,7 @@
                             <tr v-for="curso in cursos">
                                 <td>@{{ curso.n}}</td>
                                 <td>@{{ curso.nombre}} <small class="text-muted">@{{ curso.codigo}}</small></td>
+                                <td>@{{ curso.departamento.nombre }}</td>
                                 <td class="text-center"><span class="label label-info">@{{ curso.ciclo.romano}} - @{{ curso.numero_creditos}} - @{{ curso.tipo}}</span>
                                 </td>
                                 <td class="text-center">
