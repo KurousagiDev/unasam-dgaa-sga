@@ -292,15 +292,15 @@
                 </div>
                 <hr>
                 <div class="row">
-                    <div class="col-md-3">
-                        <button class="pull-right btn btn-labeled btn-primary fa fa-save"
+                    <div class="col-md-6 text-center">
+                        <button class="btn btn-labeled btn-primary fa fa-save btn-lg"
                                 @click.prevent="saveActividad()">
                             Guardar
                         </button>
                     </div>
-                    <div class="col-md-3">
+                    <div class="col-md-6 text-center">
                         <a :href="'/trabajador/{{$trabajador->Trabajador}}/actividad_semestral/'+ id"
-                           class="pull-right btn btn-labeled btn-mint fa fa-print">
+                           class="btn btn-labeled btn-mint fa fa-print btn-lg">
                             Imprimir
                         </a>
                     </div>
@@ -577,7 +577,7 @@
                                 showCancelButton: true,
                                 closeOnConfirm: false,
                                 cancelButtonText: 'Cancelar',
-                                confirmButtonText: 'Sí, validar',
+                                confirmButtonText: 'Sí, guardar',
                                 showLoaderOnConfirm: true
                             }, function () {
                                 self.$http.post('.', self.$data).then(function (response) {
