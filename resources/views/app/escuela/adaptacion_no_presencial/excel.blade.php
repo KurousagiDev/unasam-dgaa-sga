@@ -25,9 +25,6 @@
                         <th class="text-center">Ciclo</th>
                         <th class="text-center">Créditos</th>
                         <th class="text-center">Tipo</th>
-                        <th class="text-center">
-                            Declarado previamente como virtual?
-                        </th>
                         <th class="text-center">Laboratorio</th>
                         <th class="text-center">Taller</th>
                         <th class="text-center"><b>[1]</b> <br>Centro de cómputo <br></th>
@@ -51,7 +48,6 @@
                             <td>{{ $curso->ciclo->romano}}</td>
                             <td>{{ $curso->numero_creditos}}</td>
                             <td>{{ $curso->tipo}}</td>
-                            <td class="text-center">{{ $curso->virtual && $curso->virtualizable?'Sí':'No' }}</td>
                             <td class="text-center">{{ $curso->laboratorio?'Sí':'No' }}</td>
                             <td class="text-center">{{ $curso->taller?'Sí':'No' }}</td>
                             <td class="text-center">{{ $curso->centro_computo?'Sí':'No' }}</td>

@@ -41,9 +41,6 @@
                         <th class="text-center" rowspan="3">
                             Ciclo <br> Créd. <br> Tipo
                         </th>
-                        <th class="text-center" rowspan="3">
-                            Declarado previamente como virtual?
-                        </th>
                         <th class="text-center" colspan="7">
                             7.2. Requieran de un ambiente o instalación especializado y su uso se
                             vea imposibilitado de ejecutarse por el COVID-19
@@ -75,7 +72,6 @@
                             <td>{{ $curso->nombre}} <small class="text-muted">{{ $curso->codigo}}</small></td>
                             <td class="text-center"><span class="label label-info">{{ $curso->ciclo->romano}} - {{ $curso->numero_creditos}} - {{ $curso->tipo}}</span>
                             </td>
-                            <td class="text-center">{{ $curso->virtual?'Sí':'No' }}</td>
                             <td class="text-center">{{ $curso->laboratorio?'Sí':'No' }}</td>
                             <td class="text-center">{{ $curso->taller?'Sí':'No' }}</td>
                             <td class="text-center">{{ $curso->centro_computo?'Sí':'No' }}</td>

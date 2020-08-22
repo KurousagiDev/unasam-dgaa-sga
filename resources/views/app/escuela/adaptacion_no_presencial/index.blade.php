@@ -105,9 +105,6 @@
                                 <th class="text-center" rowspan="3">
                                     Ciclo <br> Créd. <br> Tipo
                                 </th>
-                                <th class="text-center" rowspan="3">
-                                    Declarado previamente como virtual?
-                                </th>
                                 <th class="text-center" colspan="7">
                                     7.2. Requieran de un ambiente o instalación especializado y su uso se
                                     vea imposibilitado de ejecutarse por el COVID-19
@@ -131,12 +128,6 @@
                                 <td>@{{ curso.nombre}} <small class="text-muted">@{{ curso.codigo}}</small> </td>
                                 <td>@{{ curso.departamento.nombre}} </td>
                                 <td class="text-center"><span class="label label-info">@{{ curso.ciclo.romano}} - @{{ curso.numero_creditos}} - @{{ curso.tipo}}</span></td>
-                                <td class="text-center">
-                                    <div v-if="curso.virtual" class="label label-success text-uppercase">
-                                        Virtual
-                                    </div>
-                                    <div v-else class="label label-danger">Presencial</div>
-                                </td>
                                 <td class="text-center">
                                     <input type="checkbox" v-model="curso.laboratorio" name="laboratorio"
                                            value="1" style="text-align: center" data-labelauty="No|Sí" class="labelauty2">
