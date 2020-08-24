@@ -30,7 +30,7 @@
                             @foreach($cursos as $key=>$curso)
                                 <tr>
                                     <td>{{$key + 1}}</td>
-                                    <td>{{$curso->escuela_nombre}}</td>
+                                    <td>{{$curso->escuela}}</td>
                                     <td>{{$curso->codigo}}</td>
                                     <td>{{$curso->curso}}</td>
                                 </tr>
