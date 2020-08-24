@@ -28,14 +28,13 @@
                         <th class="text-center">Laboratorio</th>
                         <th class="text-center">Taller</th>
                         <th class="text-center"><b>[1]</b> <br>Centro de cómputo <br></th>
+                        <th class="text-center">Se cuenta con sistemas basados en TIC, como oportunidad para ser
+                            impartido como curso virtualizado (Sí o No)
+                        </th>
                         <th class="text-center">Trabajo de campo (Sí o No)</th>
                         <th class="text-center">Por lo tanto, se identifica que la asignatura puede ser
                             impartida de forma no presencial - Curso virtualizado (Sí o No)
                         </th>
-                        <th class="text-center">Se cuenta con sistemas basados en TIC, como oportunidad para ser
-                            impartido como curso virtualizado (Sí o No)
-                        </th>
-                        <th class="text-center">No se cuenta con sistemas basados en TIC (Sí o No)</th>
                     </tr>
                     </thead>
                     <tbody>
@@ -52,7 +51,6 @@
                             <td class="text-center">{{ $curso->taller?'Sí':'No' }}</td>
                             <td class="text-center">{{ $curso->centro_computo?'Sí':'No' }}</td>
                             <td class="text-center">{{ $curso->sistemas_tic?'Sí':'No' }}</td>
-                            <td class="text-center">{{ $curso->no_sistemas_tic?'Sí':'No' }}</td>
                             <td class="text-center">{{ $curso->trabajo_campo?'Sí':'No' }}</td>
                             <td class="text-center">{{ $curso->virtualizable?'Sí':'No' }}</td>
                         </tr>

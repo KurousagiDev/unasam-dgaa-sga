@@ -40,6 +40,8 @@ class AnalisisNoPresencialController extends Controller
      */
     public function store(Request $request)
     {
+        return response(['mensaje' => 'No está dentro de las fechas establecidas'], 403);
+
         $cursos = $request->get('cursos');
 
         foreach ($cursos as $c) {

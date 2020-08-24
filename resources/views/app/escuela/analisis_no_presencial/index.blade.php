@@ -169,6 +169,8 @@
                     }).then(function (response) {
                         this.obtenerDatos();
                         swal('Guardado', 'Cambios registrados', 'success');
+                    }).catch(function (response) {
+                        swal('Error', response.data.mensaje, 'error');
                     });
                 },
                 iniciarTabla() {
