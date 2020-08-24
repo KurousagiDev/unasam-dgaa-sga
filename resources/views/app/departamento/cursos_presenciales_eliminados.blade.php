@@ -62,10 +62,8 @@
 @endsection
 @section('js')
     <script>
-        $(document).ready(function () {
-            function exportar() {
-                $('#docentes_table').DataTable();
-            }
-        });
+        function exportar() {
+            $('#docentes_table').DataTable();
+        }
     </script>
 @endsection
