@@ -20,7 +20,7 @@
                 </div>
                 <div class="row">
                     <div class="col-md-12 table-responsive">
-                        <table class="table table-condensed table-bordered" id="tabla_silabos" style="font-size: 11px">
+                        <table class="table table-condensed table-bordered" id="tabla_cursos">
                             <thead>
                             <tr>
                                 <th>N°</th>
@@ -63,7 +63,7 @@
 @section('js')
     <script>
         function exportar() {
-            $('#docentes_table').DataTable();
+            $('#tabla_cursos').DataTable();
         }
     </script>
 @endsection
