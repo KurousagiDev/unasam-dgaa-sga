@@ -58,42 +58,4 @@
     </style>
 @endsection
 @section('js')
-    <script>
-        new Vue({
-            el: "#app",
-            data: {
-                escuela_id: '{{$escuela->id}}',
-                curricula_id: '{{$curricula->Curricula}}',
-                cursos: []
-            },
-            ready: function () {
-                this.obtenerDatos();
-            },
-            methods: {
-                obtenerDatos() {
-                    this.$http.get('/api/escuela/' + this.escuela_id + '/adaptacion_no_presencial/' + this.curricula_id).then(function (response) {
-                        this.cursos = response.data.cursos;
-                        setTimeout(function () {
-                            $(".labelauty2").labelauty();
-                        }, 100);
-                    });
-                },
-                guardar() {
-                    let self = this;
-                    this.$http.post('/api/escuela/' + this.escuela_id + '/adaptacion_no_presencial', {
-                        cursos: self.cursos
-                    }).then(function (response) {
-                        this.obtenerDatos();
-                        swal('Guardado', 'Cambios registrados', 'success');
-                    }).catch(function (response) {
-                        swal('Error', response.data.mensaje, 'error');
-                    });
-                    ;
-                },
-                iniciarTabla() {
-                    $("#tabla_silabos").DataTable();
-                }
-            }
-        });
-    </script>
 @endsection
