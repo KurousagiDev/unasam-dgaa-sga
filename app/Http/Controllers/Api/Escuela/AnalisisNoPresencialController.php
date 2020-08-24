@@ -40,7 +40,9 @@ class AnalisisNoPresencialController extends Controller
      */
     public function store(Request $request)
     {
-        return response(['mensaje' => 'No está dentro de las fechas establecidas'], 403);
+        if (!user()->puede_llenar_no_presenciales) {
+            return response(['mensaje' => 'No está dentro de las fechas establecidas'], 403);
+        }
 
         $cursos = $request->get('cursos');
 
