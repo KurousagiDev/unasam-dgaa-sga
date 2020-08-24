@@ -14,6 +14,9 @@
                     <div class="col-md-8">
                         <h4 class="text-thin">Cursos</h4>
                     </div>
+                    <div class="col-md-4 text-right">
+                        <button class="btn btn-default" onclick="$('#docentes_table').DataTable();">Opciones de exportación</button>
+                    </div>
                 </div>
                 <div class="row">
                     <div class="col-md-12 table-responsive">
