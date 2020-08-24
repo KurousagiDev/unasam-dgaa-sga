@@ -146,7 +146,7 @@
                 docente_actas: {},
                 escuela: '',
                 curso: {},
-                cursos_con_carga: true,
+                cursos_con_carga: false,
                 capacidad: 40,
                 modalSeccion: false,
                 secciones: [1, 2, 3, 4, 5, 6, 7, 8, 9],
