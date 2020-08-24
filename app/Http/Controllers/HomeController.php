@@ -22,6 +22,7 @@ use Illuminate\Http\Request;
 
 use App\Http\Requests;
 use Auth;
+use DB;
 use Session;
 use App\Http\Controllers\Controller;
 
@@ -93,6 +94,10 @@ class HomeController extends Controller
                 if (!user()->password_cambiado) {
                     return redirect(route('auth.password.reset'));
                 }
+                $cursos = DB::connection('sqlsrv')->table('audit.cursos_eliminados_presenciales')
+                    ->whereIn('departamento_id', user()->departamentos()->pluck('id')->toArray())->get();
+                $cursos = $this->convierteConsultaAObjeto($cursos);
+                return view('app.departamento.cursos_presenciales_eliminados', compact('cursos'));
                 return redirect(route('departamento.show', user()->departamentos->first()));
             }
             if (user()->esPlanesEstudios()) {
