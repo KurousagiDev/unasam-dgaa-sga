@@ -15,7 +15,7 @@
                         <h4 class="text-thin">Cursos</h4>
                     </div>
                     <div class="col-md-4 text-right">
-                        <button class="btn btn-default" onclick="$('#docentes_table').DataTable();">Opciones de exportación</button>
+                        <button class="btn btn-default" onclick="exportar()">Opciones de exportación</button>
                     </div>
                 </div>
                 <div class="row">
@@ -61,4 +61,11 @@
     </style>
 @endsection
 @section('js')
+    <script>
+        $(document).ready(function () {
+            function exportar() {
+                $('#docentes_table').DataTable();
+            }
+        });
+    </script>
 @endsection
