@@ -33,6 +33,8 @@
 
 <li class="list-divider"></li>
 <li class="list-header">Reportes</li>
+@include('layout.sidebar._sidebar_item', ['id' => 'cursos_adaptacion_no_presencial_index', 'url' => route('departamento.analisis_no_presencial', [user()->departamentos->first()]),'icon' => 'ti-file', 'text' => '2. Alcances de la adaptación', 'is_title' => true, 'new' => true, 'class'=> 'bg-pink'])
+
 @include('layout.sidebar._sidebar_item', ['id' => 'departamento_actas_index', 'url' => route('departamento.actas.index', user()->departamentos()->first()),
 'icon' => 'ti-check', 'text' => 'Constancia de validación de actas', 'is_title' => true])
 
