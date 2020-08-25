@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Web\Escuela;
 
+use App\Departamento;
 use App\Escuela;
 use Illuminate\Http\Request;
 use DB;
