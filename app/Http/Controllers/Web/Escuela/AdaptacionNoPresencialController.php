@@ -53,10 +53,11 @@ class AdaptacionNoPresencialController extends Controller
             ->stream('Alcances de la adaptación de la educación NO presencial - ' . $escuela->nombre . ' - Currícula ' . $curricula . '.pdf');
     }
 
-    public function departamento(Departamento $departamento, $curricula, Request $request)
+    public function departamento($departamento, $curricula, Request $request)
     {
       //  $escuelas = user()->escuelas()->orderBy('nombre', 'Asc')->get();
 
+        $departamento = Departamento::findOrFail($departamento);
         $cursos = DB::connection('sqlsrv')->select('EXEC sga.kw_departamento_adaptacion_no_presencial ?', [$departamento->id]);
         $cursos = $this->convierteConsultaAObjeto($cursos);
 
