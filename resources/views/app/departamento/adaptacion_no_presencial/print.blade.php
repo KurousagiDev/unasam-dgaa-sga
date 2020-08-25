@@ -1,5 +1,5 @@
 @extends('print.layout')
-@section('title', 'Alcances de la adaptación de la educación NO presencial - ' . $departamento->nombre . ' - Currícula ' . $curricula)
+@section('title', 'Alcances de la adaptación de la educación NO presencial - ' . $departamento->nombre)
 
 {{--Content--}}
 @section('content')
