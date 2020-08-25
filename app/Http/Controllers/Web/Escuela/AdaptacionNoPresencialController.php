@@ -54,7 +54,7 @@ class AdaptacionNoPresencialController extends Controller
             ->stream('Alcances de la adaptación de la educación NO presencial - ' . $escuela->nombre . ' - Currícula ' . $curricula . '.pdf');
     }
 
-    public function departamento($departamento, $curricula, Request $request)
+    public function departamento($departamento, Request $request)
     {
       //  $escuelas = user()->escuelas()->orderBy('nombre', 'Asc')->get();
 
