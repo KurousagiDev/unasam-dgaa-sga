@@ -52,4 +52,26 @@ class AdaptacionNoPresencialController extends Controller
             ->stream('Alcances de la adaptación de la educación NO presencial - ' . $escuela->nombre . ' - Currícula ' . $curricula . '.pdf');
     }
 
+    public function departamento(Departamento $departamento, $curricula, Request $request)
+    {
+      //  $escuelas = user()->escuelas()->orderBy('nombre', 'Asc')->get();
+
+        $cursos = DB::connection('sqlsrv')->select('EXEC sga.kw_departamento_adaptacion_no_presencial ?', [$departamento->id]);
+        $cursos = $this->convierteConsultaAObjeto($cursos);
+
+      //  $this->authorizeForUser(user(), 'manage', $escuela);
+
+        if($request->has('excel')){
+            return  Excel::create('Alcances de la adaptación de la educación NO presencial - ' . $departamento->nombre . ' - Currícula ' . $curricula, function($excel) use ($escuela, $cursos, $curricula){
+                $excel->sheet('Datos', function($sheet) use ($escuela, $cursos, $curricula) {
+                    $sheet->loadView('app.departamento.adaptacion_no_presencial.excel', compact('departamento', 'curricula', 'cursos'));
+                });
+            })->export('xlsx');
+        }
+
+        return PDF::loadView('app.departamento.adaptacion_no_presencial.print', compact('departamento', 'curricula', 'cursos'))
+            ->setOrientation('landscape')
+            ->stream('Alcances de la adaptación de la educación NO presencial - ' . $departamento->nombre . ' - Currícula ' . $curricula . '.pdf');
+    }
+
 }

@@ -62,3 +62,4 @@ Route::get('departamento/{departamento}/asistencia/{semestre}/trabajador/{trabaj
 Route::get('departamento/{departamento}/sva/{semestre_id}','Web\Departamento\SvaController@show')->name('departamento.sva.show');
 
 
+Route::get('departamento/{departamento}/analisis_no_presencial', 'Web\Escuela\AdaptacionNoPresencialController@departamento');
