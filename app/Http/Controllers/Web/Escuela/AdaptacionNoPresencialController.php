@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Web\Escuela;
 
 use App\Departamento;
+use App\DepartamentoAcademico;
 use App\Escuela;
 use Illuminate\Http\Request;
 use DB;
@@ -57,15 +58,15 @@ class AdaptacionNoPresencialController extends Controller
     {
       //  $escuelas = user()->escuelas()->orderBy('nombre', 'Asc')->get();
 
-        $departamento = Departamento::findOrFail($departamento);
+        $departamento = DepartamentoAcademico::findOrFail($departamento);
         $cursos = DB::connection('sqlsrv')->select('EXEC sga.kw_departamento_adaptacion_no_presencial ?', [$departamento->id]);
         $cursos = $this->convierteConsultaAObjeto($cursos);
 
       //  $this->authorizeForUser(user(), 'manage', $escuela);
 
         if($request->has('excel')){
-            return  Excel::create('Alcances de la adaptación de la educación NO presencial - ' . $departamento->nombre . ' - Currícula ' . $curricula, function($excel) use ($escuela, $cursos, $curricula){
-                $excel->sheet('Datos', function($sheet) use ($escuela, $cursos, $curricula) {
+            return  Excel::create('Alcances de la adaptación de la educación NO presencial - ' . $departamento->nombre . ' - Currícula ' . $curricula, function($excel) use ($departamento, $cursos, $curricula){
+                $excel->sheet('Datos', function($sheet) use ($departamento, $cursos, $curricula) {
                     $sheet->loadView('app.departamento.adaptacion_no_presencial.excel', compact('departamento', 'curricula', 'cursos'));
                 });
             })->export('xlsx');
