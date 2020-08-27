@@ -106,6 +106,7 @@ class PlanEstudiosController extends Controller
      */
     public function update(Escuela $escuela, PlanEstudio $plan, Request $request)
     {
+        return false;
         $plan = PlanEstudio::findOrFail($request->get('plan')['id']);
         $curricula = Curricula::where('Escuela', $escuela->escuela_id)->where('actualizacion', 1)->orderBy('Curricula', 'Desc')->firstOrFail();
 
@@ -712,6 +713,7 @@ class PlanEstudiosController extends Controller
 
     public function cargarplan(Escuela $escuela)
     {
+        return abort(403, 'No se puede modificar');
         $curricula = Curricula::where('Escuela', $escuela->escuela_id)->where('actualizacion', 1)
             ->orderBy('Curricula', 'Desc')->firstOrFail();
 
