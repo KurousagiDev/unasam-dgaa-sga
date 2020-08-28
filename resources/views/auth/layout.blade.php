@@ -13,17 +13,18 @@
         <div class="session-carousel slide" data-ride="carousel" data-interval="3000">
             <div class="carousel-inner" role="listbox">
                 <div class="item active"
-                     style="background-image:url(/images/bg/bg_capacitacion_2da_parte.png);
+                     style="background-image:url(/images/bg/bg_matricula_2020_parte_1.png);
+                background-size:contain;background-repeat: no-repeat;background-position: 50% 50%;">
+                </div>
+                <div class="item"
+                     style="background-image:url(/images/bg/bg_matricula_2020_parte_2.png);
                 background-size:contain;background-repeat: no-repeat;background-position: 50% 50%;">
                 </div>
                 <!--a href="https://drive.google.com/open?id=16CSEg6Pr0nrtHaPpfbPgisxQ6jDATq45" class="item"
                      style="background-image:url(/images/bg/bg_guia_capacitacion_20201.png);
                 background-size:contain;background-repeat: no-repeat;background-position: 50% 50%;">
                 </a>
-                <div class="item"
-                     style="background-image:url(/images/bg/bg_prematricula_aviso_20201_2.png);
-                background-size:contain;background-repeat: no-repeat;background-position: 50% 50%;">
-                </div>
+
                 <div class="item"
                      style="background-image:url(/images/bg/bg_post_oge.png);
                 background-size:contain;background-repeat: no-repeat;background-position: 50% 50%;">

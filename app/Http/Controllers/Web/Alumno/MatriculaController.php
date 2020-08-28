@@ -126,7 +126,7 @@ class MatriculaController extends Controller
         if (guard() == 'alumno') {
 
         }
-        $semestre = $this->inicializarSemestre($request);
+        //$semestre = $this->inicializarSemestre($request);
         $estado_alumno = $alumno->estado()->where('semestre', $semestre)->first();
 
 
@@ -288,6 +288,11 @@ class MatriculaController extends Controller
                 ], 403);*/
             }
             //    abort(403);
+            if (!$rendimiento->modificable) {
+                return response([
+                    'msg' => 'No se puede modificar'
+                ], 401);
+            }
         }
         if (guard() == 'alumno') {
             if (!$rendimiento->modificable) {
