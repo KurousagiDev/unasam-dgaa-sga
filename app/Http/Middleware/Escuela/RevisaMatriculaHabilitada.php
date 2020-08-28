@@ -32,6 +32,9 @@ class RevisaMatriculaHabilitada
 
         if (guard() == 'alumno') {
             if (config('settings.matricula') == 0) {
+                return response([
+                    'msg' => 'No se puede modificar'
+                ], 401);
                 return abort(403, 'La matrícula en esta escuela no está en las fechas permitidas para alumnos. Error 0x01');
             }
             if($procesos > 0){
