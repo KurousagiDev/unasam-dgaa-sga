@@ -96,7 +96,7 @@
  --}}
                     <div class="panel">
                         <div class="panel-body">
-                            <h2>La matrícula al semestre 2020-1 esta habilitada</h2>
+                            <h2>La matrícula al semestre 2020-1 esta habilitada en sus direcciones de escuela</h2>
                             <a href="{{route('alumno.matricula.create',[$alumno])}}"
                                class="btn btn-sm btn-primary pull-right" type="submit"><i
                                         class="psi-right-4 icon-fw"></i> Ir a la matrícula
