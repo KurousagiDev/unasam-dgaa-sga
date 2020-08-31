@@ -52,7 +52,7 @@ class MatriculaController extends Controller
     public function create(Alumno $alumno, MatriculaRequest $request)
     {
         if (guard() == 'alumno' || guard() == 'admin') {
-            if(!user()->administrador()){
+            if (!user()->administrador()) {
                 if ($alumno->escuela->horario()) {
                     if (!$alumno->escuela->horario()->validado) {
                         abort(403, 'La matrícula no se encuentra habilitada. Los horarios no fueron validados por su DIRECCIÓN DE ESCUELA.');
@@ -111,14 +111,14 @@ class MatriculaController extends Controller
      * Store a newly created resource in storage.
      *
      * @param Alumno $alumno
-     * @param  \Illuminate\Http\Request $request
+     * @param \Illuminate\Http\Request $request
      * @return \Illuminate\Http\Response
      */
 
     /**
      * Display the specified resource.
      *
-     * @param  int $id
+     * @param int $id
      * @return \Illuminate\Http\Response
      */
     public function show(Alumno $alumno, $semestre, MatriculaRequest $request)
@@ -128,7 +128,6 @@ class MatriculaController extends Controller
         }
         //$semestre = $this->inicializarSemestre($request);
         $estado_alumno = $alumno->estado()->where('semestre', $semestre)->first();
-
 
 
         if (!user()->administrador()) {
@@ -152,12 +151,12 @@ class MatriculaController extends Controller
         }
         if ($semestre == '2020-1') {
             if (!user()->administrador()) {
-              //  abort(403, 'No se puede imprimir una ficha para la prematrícula');
+                //  abort(403, 'No se puede imprimir una ficha para la prematrícula');
             }
         }
         if ($semestre == '2019-2') {
             if (!user()->administrador()) {
-              //  abort(403, 'No se puede imprimir una ficha para la prematrícula');
+                //  abort(403, 'No se puede imprimir una ficha para la prematrícula');
             }
         }
         $semestre = Semestre::findOrFail($semestre);
@@ -249,8 +248,8 @@ class MatriculaController extends Controller
     /**
      * Update the specified resource in storage.
      *
-     * @param  \Illuminate\Http\Request $request
-     * @param  int $id
+     * @param \Illuminate\Http\Request $request
+     * @param int $id
      * @return \Illuminate\Http\Response
      */
     public function update(Request $request, $id)
@@ -262,7 +261,7 @@ class MatriculaController extends Controller
      * Remove the specified resource from storage.
      *
      * @param Alumno $alumno
-     * @param  int $id
+     * @param int $id
      * @return \Illuminate\Http\Response
      */
     public function destroy(Alumno $alumno, $id)
@@ -281,18 +280,8 @@ class MatriculaController extends Controller
         }
         $rendimiento = Rendimiento::findOrFail($id);
 
-        if (guard()=='admin') {
-            if (!user()->administrador()) {
-         /*       return response([
-                    'message' => 'La matrícula no está en las fechas permitidas. Error 0x05'
-                ], 403);*/
-            }
-            //    abort(403);
-            if (!$rendimiento->modificable) {
-                return response([
-                    'msg' => 'No se puede modificar'
-                ], 401);
-            }
+        if (guard() == 'admin') {
+
         }
         if (guard() == 'alumno') {
             if (!$rendimiento->modificable) {
@@ -303,55 +292,55 @@ class MatriculaController extends Controller
         }
 
 
-           if (!user()->administrador()) {
-              /* if (!$rendimiento->modificable) {
-                   return response([
-                       'msg' => 'No se puede modificar'
-                   ], 401);
-               }
-               abort(403);*/
-           }
-
-
-        $rendimiento_audit = $rendimiento->toArray();
-       // unset($rendimiento_audit['Rendimiento']);
-        $rendimiento_audit['razon_eliminacion'] = utf8_decode('Eliminado normalmente');
-        $rendimiento_audit['usuario'] = user()->getName();
-        $rendimiento_audit['fecha_eliminacion'] = Carbon::now()->toDateTimeString();
-
-        RendimientoEliminado::create($rendimiento_audit);
-        $curso = $rendimiento->curso;
-        $ciclo = $curso->ciclo ? $curso->ciclo->Valor : 1;
-        $minimo = MinimoCicloAlumno::select('alumnos_requeridos')->where('escuela_id', (int)$rendimiento->Escuela)
-            ->where('semestre', $rendimiento->Semestre)
-            ->where('ciclo_minimo', '<=', $ciclo)->where('ciclo_maximo', '>=', $ciclo)
-            ->first();
-
-        $minimo = $minimo ? $minimo->alumnos_requeridos : 10;
-
-        $matriculados = Rendimiento::join('CursoProgramado', function ($join) {
-            $join->on('CursoProgramado.Escuela', '=', 'Rendimiento.Escuela');
-            $join->on('CursoProgramado.Curricula', '=', 'Rendimiento.Curricula');
-            $join->on('CursoProgramado.Curso', '=', 'Rendimiento.Curso');
-            $join->on('CursoProgramado.Semestre', '=', 'Rendimiento.Semestre');
-            $join->on('CursoProgramado.Seccion', '=', "Rendimiento.Seccion");
-        })->where('Rendimiento.Semestre', $rendimiento->Semestre)
-            ->where('Rendimiento.Escuela', $alumno->Escuela)->where('Rendimiento.TipoAprobado', 'M')
-            ->where('Rendimiento.Curso', $rendimiento->Curso)->where('Rendimiento.Curricula', $rendimiento->Curricula)
-            ->where('Rendimiento.Seccion', $rendimiento->Seccion)->where('Rendimiento.Semestre', $rendimiento->Semestre)
-            ->select('Rendimiento.Alumno')->distinct('Rendimiento.Alumno')->pluck('Alumno')->count();
-
         if (!user()->administrador()) {
-            if ($matriculados - 1 < (int)$minimo) {
+            if (!$rendimiento->modificable) {
                 return response([
-                    'message' => 'No se puede eliminar, el curso bajaria del número mínimo de alumnos.',
-                    'minimo' => $minimo,
-                    'matriculados' => $matriculados
-                ], 401);
+                    'message' => 'No se puede modificar'
+                ], 403);
             }
-           /* if (user()->getId() != 69)
+            /*  abort(403);
+        }
 
-           */
+
+     $rendimiento_audit = $rendimiento->toArray();
+    // unset($rendimiento_audit['Rendimiento']);
+     $rendimiento_audit['razon_eliminacion'] = utf8_decode('Eliminado normalmente');
+     $rendimiento_audit['usuario'] = user()->getName();
+     $rendimiento_audit['fecha_eliminacion'] = Carbon::now()->toDateTimeString();
+
+     RendimientoEliminado::create($rendimiento_audit);
+     $curso = $rendimiento->curso;
+     $ciclo = $curso->ciclo ? $curso->ciclo->Valor : 1;
+     $minimo = MinimoCicloAlumno::select('alumnos_requeridos')->where('escuela_id', (int)$rendimiento->Escuela)
+         ->where('semestre', $rendimiento->Semestre)
+         ->where('ciclo_minimo', '<=', $ciclo)->where('ciclo_maximo', '>=', $ciclo)
+         ->first();
+
+     $minimo = $minimo ? $minimo->alumnos_requeridos : 10;
+
+     $matriculados = Rendimiento::join('CursoProgramado', function ($join) {
+         $join->on('CursoProgramado.Escuela', '=', 'Rendimiento.Escuela');
+         $join->on('CursoProgramado.Curricula', '=', 'Rendimiento.Curricula');
+         $join->on('CursoProgramado.Curso', '=', 'Rendimiento.Curso');
+         $join->on('CursoProgramado.Semestre', '=', 'Rendimiento.Semestre');
+         $join->on('CursoProgramado.Seccion', '=', "Rendimiento.Seccion");
+     })->where('Rendimiento.Semestre', $rendimiento->Semestre)
+         ->where('Rendimiento.Escuela', $alumno->Escuela)->where('Rendimiento.TipoAprobado', 'M')
+         ->where('Rendimiento.Curso', $rendimiento->Curso)->where('Rendimiento.Curricula', $rendimiento->Curricula)
+         ->where('Rendimiento.Seccion', $rendimiento->Seccion)->where('Rendimiento.Semestre', $rendimiento->Semestre)
+         ->select('Rendimiento.Alumno')->distinct('Rendimiento.Alumno')->pluck('Alumno')->count();
+
+     if (!user()->administrador()) {
+         if ($matriculados - 1 < (int)$minimo) {
+             return response([
+                 'message' => 'No se puede eliminar, el curso bajaria del número mínimo de alumnos.',
+                 'minimo' => $minimo,
+                 'matriculados' => $matriculados
+             ], 401);
+         }
+        /* if (user()->getId() != 69)
+
+        */
         }
 
         $rendimiento->delete();
