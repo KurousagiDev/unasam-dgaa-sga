@@ -79,7 +79,7 @@ class MatriculaController extends Controller
             'curricula' => $curricula_vigente ? $curricula_vigente->Curricula : '--'
         ];
 
-        $justificaciones = $alumno->justificaciones_matricula_especial()->select('id','justificacion')->get();
+        $justificaciones = $alumno->justificaciones_matricula_especial()->select('id',DB::raw('CAST(justificacion AS VARCHAR(1000)) AS justificacion'))->get();
         $justificacion = $justificaciones?utf8_encode($justificaciones->first()->justificacion):'';
 
 
