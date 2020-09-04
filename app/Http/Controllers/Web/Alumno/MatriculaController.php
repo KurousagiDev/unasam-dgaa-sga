@@ -298,7 +298,7 @@ class MatriculaController extends Controller
                     'message' => 'No se puede modificar'
                 ], 403);
             }
-            /*  abort(403);
+            /*  abort(403);*/
         }
 
 

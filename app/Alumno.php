@@ -6,9 +6,11 @@ use App\Models\Alumno\Estado;
 use App\Models\Alumno\Matricula;
 use App\Models\Alumno\Suspension;
 use App\Models\Audit\Alumno\RetiroMateria;
+use App\Models\Audit\ErrorMatricula;
 use App\Models\Certificados\Solicitud;
 use App\Models\Evaluacion\Progreso;
 use App\Models\Sga\CompromisoAlumno;
+use App\Models\Sga\JustificacionEspecial;
 use App\Models\Tutoria\Tutor;
 use App\Models\Tutoria\Tutorado;
 
@@ -411,6 +413,15 @@ class Alumno extends Authenticatable
     public function compromisos()
     {
         return $this->morphMany(CompromisoAlumno::class, 'aceptante');
+    }
+
+    public function justificaciones_matricula_especial ()
+    {
+        return $this->hasMany(JustificacionEspecial::class);
+    }
+    public function errores_matricula ()
+    {
+        return $this->hasMany(ErrorMatricula::class);
     }
 
     /**

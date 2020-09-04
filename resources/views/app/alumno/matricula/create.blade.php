@@ -43,18 +43,22 @@
                                            href="#" data-original-title="No revisar cruces de horario"
                                            data-toggle="tooltip"><i class="icon-2x pli-calendar-clock"></i> No revisar
                                             cruces</a>
-                                        <a class="btn btn-icon add-tooltip"
+                                      {{--}}  <a class="btn btn-icon add-tooltip"
                                            @click="sin_restricciones_capacidad = !sin_restricciones_capacidad"
                                            :class="{'btn-info': sin_restricciones_capacidad}"
                                            href="#" data-original-title="No revisar capacidad"
-                                           data-toggle="tooltip"><i class="icon-2x pli-full-view"></i> No revisar cupos</a>
+                                           data-toggle="tooltip"><i class="icon-2x pli-full-view"></i> No revisar cupos</a>--}}
                                         <a class="btn btn-icon add-tooltip"
                                            @click="matricula_excepcional = !matricula_excepcional"
                                            :class="{'btn-info': matricula_excepcional}"
                                            href="#" data-original-title="Matricula excepcional"
                                            data-toggle="tooltip"><i class="icon-2x pli-add"></i> Excepcional</a>
                                     @endif
-
+                                    <a class="btn btn-icon add-tooltip"
+                                       @click="sin_restricciones_capacidad = !sin_restricciones_capacidad"
+                                       :class="{'btn-info': sin_restricciones_capacidad}"
+                                       href="#" data-original-title="No revisar capacidad"
+                                       data-toggle="tooltip"><i class="icon-2x pli-full-view"></i> No revisar cupos</a>
                                     <a class="btn btn-icon add-tooltip"
                                        @click="mostrar_especiales = !mostrar_especiales"
                                        :class="{'btn-info': mostrar_especiales}"
@@ -94,12 +98,20 @@
                             <input type="hidden" id="ruta_api_matricula_store"
                                    value="{{route('api.alumno.matricula.store', [$alumno, 'semestre' => $semestre])}}">
                             <div class="row">
-                                <div class="col-md-6">
-                                    <h4>Estudiante @{{ promedios.condicion }}
+                                <div class="col-md-4">
+                                    <h4>Estudiante @{{ promedios.condicion }} <br>
                                         <small>Puede llevar hasta <b>@{{ promedios.creditos_posibles }}</b> créditos
                                         </small>
                                     </h4>
                                     <p class="text-semibold">Puede llevar hasta el @{{ ciclo_maximo_romano }} ciclo</p>
+                                </div>
+                                <div class="col-md-6">
+                                    <textarea name="justificacion" id="justificacion" v-model="justificacion_especiales"
+                                              class="form-control" cols="30" rows="5"></textarea>
+                                </div>
+                                <div class="col-md-2 text-center">
+                                    <button class="btn btn-primary" @click="guardarJustificacion" style="vertical-align: middle">Guardar <br> justificación para
+                                        <br>matrícula sin <br> requerimientos</button>
                                 </div>
                                 @if(user()->administrador())
                                 <!--div class="col-md-6 text-center">
@@ -354,6 +366,7 @@
                 cursos: [],
                 convalidando: false,
                 validado: false,
+                justificacion_especiales: '',
                 boleta_matricula: {},
                 boletas_creditos: [],
                 creditos_maximos: 11,
@@ -395,6 +408,7 @@
                         this.boleta_matricula = response.data.boleta_matricula;
                         this.boletas_creditos = response.data.boletas_creditos;
                         this.validado = response.data.validado;
+                        this.justificacion_especiales = response.data.justificacion;
                         this.ciclo_maximo = response.data.ciclo_maximo;
                         this.estado_alumno = response.data.estado_alumno;
                         this.curricula = response.data.curricula;
@@ -476,6 +490,29 @@
                                     type: "success"
                                 }, function () {
                                 });
+                            }).catch(function (response) {
+                                swal('Error', 'Revise los datos seleccionados e intente nuevamente', 'error');
+                            });
+                        }
+                    );
+                },
+                guardarJustificacion: function () {
+                    var self = this;
+                    swal({
+                            title: "Guardar justificación",
+                            text: "¿Está seguro de que desea guardar esta justificación? La matrícula especial se habilitará.",
+                            type: "warning",
+                            showCancelButton: true,
+                            closeOnConfirm: false,
+                            cancelButtonText: 'Cancelar',
+                            confirmButtonText: 'Guardar',
+                            showLoaderOnConfirm: true
+                        }, function () {
+                            self.$http.post('/api/alumno/{{$alumno->getId()}}/justificacion_especial', {
+                                justificacion: self.justificacion_especiales
+                            }).then(function (response) {
+                                swal('Completado', response.data.message, 'success');
+                                this.inicializaCursos();
                             }).catch(function (response) {
                                 swal('Error', 'Revise los datos seleccionados e intente nuevamente', 'error');
                             });
