@@ -612,6 +612,10 @@ class MatriculaController extends Controller
 
     public function guardarJustificacionEspecial(Alumno $alumno, Request $request)
     {
+        if(guard() != 'admin'){
+            abort(403);
+        }
+
         $semestre = $this->inicializarSemestre($request);
         $alumno->justificaciones_matricula_especial()->delete();
         $alumno->justificaciones_matricula_especial()->create([

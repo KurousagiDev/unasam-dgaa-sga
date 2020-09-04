@@ -105,6 +105,7 @@
                                     </h4>
                                     <p class="text-semibold">Puede llevar hasta el @{{ ciclo_maximo_romano }} ciclo</p>
                                 </div>
+                                @if(guard()=='admin')
                                 <div class="col-md-6">
                                     <textarea name="justificacion" id="justificacion" v-model="justificacion_especiales"
                                               class="form-control" cols="30" rows="5"></textarea>
@@ -113,6 +114,7 @@
                                     <button class="btn btn-primary" @click="guardarJustificacion" style="vertical-align: middle">Guardar <br> justificación para
                                         <br>matrícula sin <br> requerimientos</button>
                                 </div>
+                                @endif
                                 @if(user()->administrador())
                                 <!--div class="col-md-6 text-center">
                                     <a class="btn btn-pink btn-lg btn-labeled"
