@@ -80,7 +80,7 @@ class MatriculaController extends Controller
         ];
 
         $justificacion = $alumno->justificaciones_matricula_especial()->select('id','justificacion')->first();
-        $justificacion = $justificacion?$justificacion->justificacion:'';
+        $justificacion = $justificacion?utf8_encode($justificacion->justificacion):'';
 
 
         return compact('cursos', 'boleta_matricula', 'boletas_creditos', 'validado', 'ciclo_maximo', 'promedios', 'estado_alumno', 'curricula', 'justificacion');
@@ -153,7 +153,7 @@ class MatriculaController extends Controller
                 $alumno->errores_matricula()->create([
                     'semestre' => $semestre,
                     'tipo' => 'Otro',
-                    'detalle' => $valida_matricula->mensaje
+                    'detalle' => utf8_decode($valida_matricula->mensaje)
                 ]);
                 return response([
                     'message' => $valida_matricula->mensaje
@@ -171,7 +171,7 @@ class MatriculaController extends Controller
             $alumno->errores_matricula()->create([
                 'semestre' => $semestre,
                 'tipo' => 'Horario',
-                'detalle' => $error
+                'detalle' => utf8_decode($error)
             ]);
             return response([
                 'message' => $error,
@@ -189,7 +189,7 @@ class MatriculaController extends Controller
             $alumno->errores_matricula()->create([
                 'semestre' => $semestre,
                 'tipo' => 'Cupos',
-                'detalle' => 'No se puede matricular a este curso, su capacidad esta completa'
+                'detalle' => utf8_decode('No se puede matricular a este curso, su capacidad esta completa')
             ]);
             return response([
                 'message' => 'No se puede matricular a este curso, su capacidad esta completa'
