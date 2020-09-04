@@ -79,8 +79,10 @@ class MatriculaController extends Controller
             'curricula' => $curricula_vigente ? $curricula_vigente->Curricula : '--'
         ];
 
-        $justificacion = $alumno->justificaciones_matricula_especial()->first();
+        $justificacion = $alumno->justificaciones_matricula_especial()->select('id','justificacion')->first();
         $justificacion = $justificacion?$justificacion->justificacion:'';
+
+
         return compact('cursos', 'boleta_matricula', 'boletas_creditos', 'validado', 'ciclo_maximo', 'promedios', 'estado_alumno', 'curricula', 'justificacion');
     }
 
