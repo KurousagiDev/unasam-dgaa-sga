@@ -171,7 +171,7 @@ class MatriculaController extends Controller
             $alumno->errores_matricula()->create([
                 'semestre' => $semestre,
                 'tipo' => 'Horario',
-                'detalle' => utf8_decode($error)
+                'detalle' => ($error)
             ]);
             return response([
                 'message' => $error,
