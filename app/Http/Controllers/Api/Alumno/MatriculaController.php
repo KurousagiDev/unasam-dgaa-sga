@@ -167,7 +167,7 @@ class MatriculaController extends Controller
         $cruces = $this->revisaCrucesHorario($alumno, $request, $semestre);
 
         if ($cruces && !$sin_restricciones_horario) {
-            $error = 'Tiene un cruce de horarios con: ' . implode(', ', array_column($cruces, 'Nombre')) . ' - ' . implode(', ', array_column($cruces, 'horas'));
+          /*  $error = 'Tiene un cruce de horarios con: ' . implode(', ', array_column($cruces, 'Nombre')) . ' - ' . implode(', ', array_column($cruces, 'horas'));
             $alumno->errores_matricula()->create([
                 'semestre' => $semestre,
                 'tipo' => 'Horario',
@@ -176,7 +176,7 @@ class MatriculaController extends Controller
             return response([
                 'message' => $error,
                 'cantidad' => count($cruces)
-            ], 403);
+            ], 403);*/
         }
 
         /**
