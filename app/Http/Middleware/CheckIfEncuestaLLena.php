@@ -39,6 +39,9 @@ class CheckIfEncuestaLlena
             if (ActualizacionDatos::where('usuario_id', user()->getId())->where('usuario_type', get_class(user()))->get()->isEmpty()) {
                 return redirect(route('evaluaciones.actualizacion_datos.create'));
             }
+            if (Lectura::where('usuario_id', user()->getId())->where('anuncio_id', 12)->get()->isEmpty()) {
+                return redirect(route('encuesta.index'));
+            }
 /*
             if (user()->cursoprogramado(config('settings.semestre'))->count() > 0) {
                 if (Lectura::where('usuario_id', user()->getId())->where('anuncio_id', 11)->get()->isEmpty()) {
@@ -59,6 +62,9 @@ class CheckIfEncuestaLlena
             }
             if (TecnologiaDigital::where('usuario_id', user()->getId())->where('usuario_type', get_class(user()))->get()->isEmpty()) {
                 return redirect(route('evaluaciones.tecnologias.index'));
+            }
+            if (Lectura::where('usuario_id', user()->getId())->where('anuncio_id', 12)->get()->isEmpty()) {
+                  return redirect(route('encuesta.index'));
             }
             /*
             $respuestas = Respuesta::where('alumno_id', user()->getId())->where('semestre', '2019-2')->count();

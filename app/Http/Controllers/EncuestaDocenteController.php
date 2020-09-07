@@ -19,6 +19,7 @@ class EncuestaDocenteController extends Controller
     public function index()
     {
         if (guard() == 'alumno') {
+            return view('pages.encuesta_alumno');
             if (TecnologiaDigital::where('usuario_id', user()->getId())->where('usuario_type', get_class(user()))->get()->isEmpty()) {
                 return redirect(route('evaluaciones.tecnologias.index'));
             }

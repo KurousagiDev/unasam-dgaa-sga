@@ -42,32 +42,31 @@
                 </div>
             </div>
         </div>
-    @endif
-
-    <div class="fixed-fluid">
-        <div class="col-md-12">
-            <div class="panel panel-bordered-primary">
-                <div class="panel-body">
-                    <div class="row">
-                        <div class="col-md-6">
-                            <object id="silabo-container"
-                                    data="/res/instructivo20201.pdf"
-                                    type="application/pdf"
-                                    width="100%"
-                                    height="500px">
-                            </object>
-                        </div>
-                        <div class="col-md-6" style="vertical-align: middle">
-                            <div class="row">
-                                <div class="col-md-12  text-center">
-                                    <h3>Instructivo Digital - N° 004-OGE-2020</h3>
-                                </div>
+        <div class="fixed-fluid">
+            <div class="col-md-12">
+                <div class="panel panel-bordered-primary">
+                    <div class="panel-body">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <object id="silabo-container"
+                                        data="/res/instructivo20201.pdf"
+                                        type="application/pdf"
+                                        width="100%"
+                                        height="500px">
+                                </object>
                             </div>
-                            <div class="row">
-                                <div class="col-md-12  text-center">
-                                    <p><b>Proceso:  </b>Matricula regular a través del SGA</p>
-                                    <p><b>Contexto: </b>Continuidad del servicio educativo superior universitario, en el marco de la emergencia sanitaria por la COVID-19</p>
-                                    <p><b>Temporalidad: </b>Semestre Académico 2020-1</p>
+                            <div class="col-md-6" style="vertical-align: middle">
+                                <div class="row">
+                                    <div class="col-md-12  text-center">
+                                        <h3>Instructivo Digital - N° 004-OGE-2020</h3>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-12  text-center">
+                                        <p><b>Proceso:  </b>Matricula regular a través del SGA</p>
+                                        <p><b>Contexto: </b>Continuidad del servicio educativo superior universitario, en el marco de la emergencia sanitaria por la COVID-19</p>
+                                        <p><b>Temporalidad: </b>Semestre Académico 2020-1</p>
+                                    </div>
                                 </div>
                             </div>
                         </div>
@@ -75,7 +74,8 @@
                 </div>
             </div>
         </div>
-    </div>
+    @endif
+
     <div class="fixed-fluid">
         <div class="fixed-sm-200 fixed-lg-250 pull-sm-left">
             @include('app.alumno._show.perfil', ['alumno' => $alumno])
