@@ -146,9 +146,9 @@ class CambioGruposController extends Controller
             ], 403);
         }
         if (!user()->administrador()) {
-          /*  return response([
+            return response([
                 'message' => 'Periodo de cambio de grupos terminado'
-            ], 403);*/
+            ], 403);
         }
         /**
          * Actualiza el rendimiento
