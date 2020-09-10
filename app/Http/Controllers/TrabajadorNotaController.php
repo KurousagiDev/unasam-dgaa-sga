@@ -247,7 +247,7 @@ class TrabajadorNotaController extends Controller
                 return response('No puede acceder', 403);
             }
             if(!$curso->no_presencial){
-                abort(403, 'El coordinador de nivelación no ha señalado que este curso se puede dictar de manera no presencial.');
+               // abort(403, 'El coordinador de nivelación no ha señalado que este curso se puede dictar de manera no presencial.');
             }
         }
         if ($curso->acta) {
