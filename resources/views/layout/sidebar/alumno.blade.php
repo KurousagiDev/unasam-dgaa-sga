@@ -83,16 +83,16 @@ user()), 'icon' => 'ti-bar-chart', 'text' => 'Todos los reportes', 'is_title' =>
         <span class="menu-title">Matrícula 2019-1</span>
     </a>
 </li>--}}
-{{--Prematricula--}}
-@include('layout.sidebar._sidebar_item', ['id' => 'evaluacion_tecno', 'url' => '/evaluaciones/actualizacion_datos/create', 'icon' => 'pli-check','text' => 'Actualización de datos', 'is_title' => true, 'new' => true])
 
+@include('layout.sidebar._sidebar_item', ['id' => 'evaluacion_tecno', 'url' => '/evaluaciones/entrega_datos_moviles/create', 'icon' => 'pli-check','text' => 'Entrega de datos móviles', 'is_title' => true, 'new' => true])
+{{--Prematricula
 <li>
     <a href="{{route('alumno.matricula.create', user())}}">
         <i class="fa fa-newspaper-o"></i>
         <span class="menu-title">Matrícula 2020-1</span>
     </a>
 </li>
-
+--}}
 {{--Sílabos--}}
 
 {{--Horarios--}}
