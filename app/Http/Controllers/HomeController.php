@@ -10,6 +10,7 @@ use App\Models\Alumno\Respuesta;
 use App\Models\Evaluacion\ActualizacionDatos;
 use App\Models\Evaluacion\AutoevaluacionCampus;
 use App\Models\Evaluacion\Emprendedor;
+use App\Models\Evaluacion\EntregaDatosMoviles;
 use App\Models\Evaluacion\Evaluacion;
 use App\Models\Evaluacion\FichaDocente;
 use App\Models\Evaluacion\NecesidadCapacitacion;
@@ -48,6 +49,10 @@ class HomeController extends Controller
     public function index()
     {
         if (guard() == 'alumno') {
+
+            if (EntregaDatosMoviles::where('usuario_id', user()->getId())->where('usuario_type', get_class(user()))->get()->isEmpty()) {
+                return redirect(route('evaluaciones.entrega_datos_moviles.create'));
+            }
             if (ActualizacionDatos::where('usuario_id', user()->getId())->where('usuario_type', get_class(user()))->get()->isEmpty()) {
                 return redirect(route('evaluaciones.actualizacion_datos.create'));
             }
