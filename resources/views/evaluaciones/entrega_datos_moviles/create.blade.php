@@ -73,7 +73,7 @@
                                 <div class="form-group">
                                     <label for="localidad" class="control-label">Localidad: </label>
                                     <input type="text" class="form-control" id="localidad" name="localidad"
-                                           value="{{utf8_decode($entrega->localidad)}}">
+                                           value="{{utf8_encode($entrega->localidad)}}">
                                 </div>
                             </div>
                             <div class="col-md-4">
