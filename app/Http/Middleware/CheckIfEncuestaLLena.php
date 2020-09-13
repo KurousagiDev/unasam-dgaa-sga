@@ -35,9 +35,6 @@ class CheckIfEncuestaLlena
         //dd('docente');
         if (guard() == 'docente') {
 
-            if (EntregaDatosMoviles::where('usuario_id', user()->getId())->where('usuario_type', get_class(user()))->get()->isEmpty()) {
-                return redirect(route('evaluaciones.entrega_datos_moviles.create'));
-            }
             if (FichaDocente::where('usuario_id', user()->getId())->where('usuario_type', get_class(user()))->get()->isEmpty()) {
                 return redirect(route('evaluaciones.ficha_docente.index'));
             }
@@ -62,6 +59,10 @@ class CheckIfEncuestaLlena
             }
         }
         if (guard() == 'alumno') {
+
+            if (EntregaDatosMoviles::where('usuario_id', user()->getId())->where('usuario_type', get_class(user()))->get()->isEmpty()) {
+                return redirect(route('evaluaciones.entrega_datos_moviles.create'));
+            }
             if (ActualizacionDatos::where('usuario_id', user()->getId())->where('usuario_type', get_class(user()))->get()->isEmpty()) {
                 return redirect(route('evaluaciones.actualizacion_datos.create'));
             }
