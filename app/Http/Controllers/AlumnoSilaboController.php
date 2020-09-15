@@ -31,7 +31,8 @@ class AlumnoSilaboController extends Controller
                 'semestre' => $curso->Semestre
             ])->first();
 
-            $curso->CursoProgramado=CursoProgramado::where([
+            $curso->CursoProgramado=CursoProgramado::select('CursoProgramado','Sede', 'Escuela', 'Curricula', 'Curso', 'Seccion', 'Semestre', 'Trabajador', 'TrabajadorTeoria',
+                'tipo', 'Capacidad', 'modificable', 'programador_id')->where([
                 'Escuela'=>$curso->Escuela,
                 'Curricula'=>$curso->Curricula,
                 'Curso'=>trim($curso->Curso),
