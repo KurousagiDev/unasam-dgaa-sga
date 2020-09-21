@@ -368,6 +368,14 @@ class MatriculaController extends Controller
 
         $rendimiento->delete();
 
+        $alumno->retiros_materia()->create([
+            'retirador_id' => user()->getId(),
+            'retirador_type' => get_class(user()),
+            'semestre' => $rendimiento_audit->Semestre,
+            'rendimiento_eliminado_id' => $rendimiento_audit->Rendimiento,
+            'motivo' => 'Retiro de materias, 4ta semana.'
+        ]);
+
         return response([
             'msg' => 'Eliminado.',
             'minimo' => $minimo,

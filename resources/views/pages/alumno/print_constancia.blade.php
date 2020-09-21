@@ -59,7 +59,7 @@
         </div>
         <div class="row mar-top">
             <div class="col-xs-6">
-                <h3 class="text-bold text-right">Codigo de Estudiante:</h3>
+                <h3 class="text-bold text-right">Código de Estudiante:</h3>
             </div>
             <div class="col-xs-6">
                 <h3 class="text-left">{{$codigo}}</h3>
