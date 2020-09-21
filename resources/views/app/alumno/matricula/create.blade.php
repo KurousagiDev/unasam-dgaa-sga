@@ -105,7 +105,7 @@
                                     </h4>
                                     <p class="text-semibold">Puede llevar hasta el @{{ ciclo_maximo_romano }} ciclo</p>
                                 </div>
-                                @if(guard()=='admin')
+                                @if(false)
                                 <div class="col-md-6">
                                     <textarea name="justificacion" id="justificacion" v-model="justificacion_especiales"
                                               class="form-control" cols="30" rows="5"></textarea>
