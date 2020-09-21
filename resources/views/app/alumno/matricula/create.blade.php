@@ -116,12 +116,12 @@
                                 </div>
                                 @endif
                                 @if(guard() == 'admin')
-                                <!--div class="col-md-6 text-center">
+                                <div class="col-md-6 text-center">
                                     <a class="btn btn-pink btn-lg btn-labeled"
                                        href="{{route('alumno.matricula.edit', [$alumno->getId(), $semestre])}}">
                                         <i class="psi-pen-5 btn-label"></i> Ir al retiro de materia
                                     </a>
-                                </div-->
+                                </div>
                                 @endif
                             </div>
                             <hr>
