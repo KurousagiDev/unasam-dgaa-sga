@@ -296,10 +296,10 @@ class MatriculaController extends Controller
         }
 
         if (!user()->administrador()) {
-
+/*
             return response([
                 'message' => 'La matrícula en esta escuela no está en las fechas permitidas'
-            ], 403);
+            ], 403);*/
 
         }
 
@@ -324,16 +324,13 @@ class MatriculaController extends Controller
         $rendimiento_audit['fecha_eliminacion'] = Carbon::now()->toDateTimeString();
 
         if (!user()->administrador()) {
-
             $materias_eliminadas = $alumno->retiros_materia()->where('semestre', $rendimiento->Semestre)->count();
             if ($materias_eliminadas > 0) {
                 return response([
                     'msg' => 'Solo se puede retirar de una materia'
                 ], 401);
-
             }
         }
-
 
         $curso = $rendimiento->curso;
         $ciclo = $curso->ciclo ? $curso->ciclo->Valor : 1;
@@ -370,6 +367,12 @@ class MatriculaController extends Controller
         $rendimiento_audit = RendimientoEliminado::create($rendimiento_audit);
 
         $rendimiento->delete();
+
+        return response([
+            'msg' => 'Eliminado.',
+            'minimo' => $minimo,
+            'matriculados' => $matriculados
+        ], 200);
         /*
                 $curso->veces = $alumno->rendimientosSinCurricula()
                     ->where('Curso', $curso->Curso)->where('Semestre', '>=', '2015-1')

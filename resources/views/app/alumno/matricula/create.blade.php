@@ -115,7 +115,7 @@
                                         <br>matrícula sin <br> requerimientos</button>
                                 </div>
                                 @endif
-                                @if(user()->administrador())
+                                @if(guard() == 'admin')
                                 <!--div class="col-md-6 text-center">
                                     <a class="btn btn-pink btn-lg btn-labeled"
                                        href="{{route('alumno.matricula.edit', [$alumno->getId(), $semestre])}}">
