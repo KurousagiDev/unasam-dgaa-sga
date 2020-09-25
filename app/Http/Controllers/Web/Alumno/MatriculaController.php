@@ -227,9 +227,10 @@ class MatriculaController extends Controller
 
         $cursos = collect(DB::connection('sqlsrv')->select('EXEC kw_alumnos_cursos_matriculados ?,?,?', [
             $alumno->getId(), $alumno->Escuela, $semestre
-        ]));;
+        ]));
 
         $cursos->map(function ($curso) use ($alumno) {
+            $curso->usuario = utf8_encode($curso->usuario);
             $curso->nombre = utf8_encode($curso->nombre);
             $curso->veces = $alumno->rendimientosSinCurricula()
                 ->where('Curso', $curso->curso)->where('Semestre', '>=', '2015-1')
