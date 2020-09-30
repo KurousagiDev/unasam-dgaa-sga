@@ -373,7 +373,7 @@ class MatriculaController extends Controller
             'retirador_type' => get_class(user()),
             'semestre' => $rendimiento_audit->Semestre,
             'rendimiento_eliminado_id' => $rendimiento_audit->Rendimiento,
-            'motivo' => 'Retiro de materias, 4ta semana.'
+            'motivo' => 'Retiro de materias, 5ta semana.'
         ]);
 
         return response([

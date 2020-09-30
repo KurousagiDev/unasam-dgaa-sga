@@ -13,14 +13,14 @@
         <div class="session-carousel slide" data-ride="carousel" data-interval="3000">
             <div class="carousel-inner" role="listbox">
                 <div class="item active"
-                     style="background-image:url(/images/bg/bg_matricula_2020_parte_1.png);
+                     style="background-image:url(/images/bg/bg_oficio_reitera_nube_setiembre_2020.png);
                 background-size:contain;background-repeat: no-repeat;background-position: 50% 50%;">
                 </div>
-                <div class="item"
+                <!--div class="item"
                      style="background-image:url(/images/bg/bg_matricula_2020_parte_2.png);
                 background-size:contain;background-repeat: no-repeat;background-position: 50% 50%;">
                 </div>
-                <!--a href="https://drive.google.com/open?id=16CSEg6Pr0nrtHaPpfbPgisxQ6jDATq45" class="item"
+                <a href="https://drive.google.com/open?id=16CSEg6Pr0nrtHaPpfbPgisxQ6jDATq45" class="item"
                      style="background-image:url(/images/bg/bg_guia_capacitacion_20201.png);
                 background-size:contain;background-repeat: no-repeat;background-position: 50% 50%;">
                 </a>
