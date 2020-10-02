@@ -325,7 +325,7 @@ class MatriculaController extends Controller
 
         if (!user()->administrador()) {
             $materias_eliminadas = $alumno->retiros_materia()->where('semestre', $rendimiento->Semestre)->count();
-            if ($materias_eliminadas > 0) {
+            if ($materias_eliminadas > 6) {
                 return response([
                     'msg' => 'Solo se puede retirar de una materia'
                 ], 401);
