@@ -103,13 +103,13 @@ user()), 'icon' => 'ti-bar-chart', 'text' => 'Todos los reportes', 'is_title' =>
     </a>
 </li>
 
-{{--Encuesta
+{{--Encuesta--}}
 <li>
     <a href="{{route('alumno.encuesta.index',[user()])}}">
         <i class="fa fa-check-circle-o"></i>
-        <span class="menu-title">Encuesta 2019-2</span>
+        <span class="menu-title">Encuesta 2020-1</span>
     </a>
-</li>--}}
+</li>
 
 <li>
     <a href="#">
