@@ -77,7 +77,7 @@
                                                 |Practica|Grupo {{$clase->curso_programado->Grupo}}
                                                 <a href="#" class="add-tooltip fa fa-info-circle fa-lg unselectable"
                                                    data-html="true"
-                                                   data-title="<h4>Hora de clase</h4><p style='width:150px'> {{Carbon::parse($clase->fecha_inicio)->formatLocalized('%A')}}
+                                                   data-title="<h4>Hora de clase</h4><p style='width:150px'> <?php setLocale(LC_TIME, 'es_ES.utf8'); Carbon::setLocale('es_ES.utf8'); echo Carbon::parse($clase->fecha_inicio)->formatLocalized('%A');?>
                                                    {{Carbon::parse($clase->fecha_inicio)->format('H:i a')}}-{{Carbon::parse($clase->fecha_fin)->format('H:i a')}} </p>"
                                                    data-original-title="" title=""></a></th>
 
