@@ -2,6 +2,7 @@
 
 namespace App\Providers;
 
+use Carbon\Carbon;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
@@ -13,7 +14,10 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot()
     {
-        //
+
+        Carbon::setUTF8(true);
+        Carbon::setLocale(config('app.locale_carbon'));
+        setlocale(LC_TIME, config('app.locale_carbon'));
     }
 
     /**

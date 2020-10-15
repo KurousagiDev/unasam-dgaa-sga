@@ -65,7 +65,8 @@ return [
     |
     */
 
-    'locale' => 'es',
+    'locale' => env('LOCALE', 'es'),
+    'locale_carbon' => env('LOCALE_CARBON', 'es'),
 
     /*
     |--------------------------------------------------------------------------
