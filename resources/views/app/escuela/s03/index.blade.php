@@ -1,0 +1,92 @@
+@extends('layout.principal')
+@section('title')
+    <h1 class="page-header text-overflow">Reportes de asistencia s03</h1>
+@endsection
+@section('breadcrumb')
+    <li>{{$escuela->nombre}}</li>
+    <li class="active">{{$semestre}}</li>
+@endsection
+@section('content')
+    <div class="row" id="app">
+        <div class="panel">
+            <div class="panel-heading">
+                <h3 class="panel-title">Cursos</h3>
+            </div>
+            <div class="panel-body">
+                @include('app.escuela._selector_escuelas', compact('semestres','escuelas') + ['modulo' => 's03'])
+                <hr>
+                <div class="row">
+                    <div class="col-md-8">
+                        <h4 class="text-thin">Cursos</h4>
+                    </div>
+                    <div class="col-md-4 text-right">
+                        <button class="btn btn-default" @click="iniciarTabla">Opciones de exportación</button>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-12 table-responsive">
+                        <table class="table table-condensed" id="tabla_silabos" style="font-size: 11px">
+                            <thead>
+                            <tr>
+                                <th>N</th>
+                                <th>Código</th>
+                                <th>Cur.</th>
+                                <th>Curso</th>
+                                <th>Ciclo</th>
+                                <th>Créd.</th>
+                                <th>Tipo</th>
+                                <th>Docente</th>
+                                <th>Sección</th>
+                                <th>Grupo</th>
+                                <th>Recom.</th>
+                                <th></th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            @foreach($silabos as $silabo)
+                                <tr>
+                                    <td>{{$silabo->n}}</td>
+                                    <td>{{$silabo->curso->codigo}}</td>
+                                    <td>{{$silabo->curso->curricula}}</td>
+                                    <td>{{$silabo->curso->nombre}}</td>
+                                    <td>{{$silabo->curso->ciclo->romano}}</td>
+                                    <td>{{$silabo->curso->numero_creditos}}</td>
+                                    <td>{{$silabo->curso->tipo}}</td>
+                                    <td>{{$silabo->docente->nombre_completo}}</td>
+                                    <td>{{$silabo->seccion}}</td>
+                                    <td>{{$silabo->grupo}}</td>
+                                    <td>
+                                        <a href="/asistencia/s03/{{$curso->codigo}}/ReporteS03?seccion={{$silabo->seccion}}&curricula={{$silabo->curso->curricula}}&escuela={{$silabo->escuela->id}}&semestre={{$semestre}}&grupo={{$silabo->grupo}}"
+                                           class="btn btn-default btn-labeled btn-xs btn-mint" target="_blank">Ver reporte
+                                        </a>
+                                    </td>
+                                </tr>
+                            @endforeach
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+@endsection
+@section('js')
+    <script>
+        new Vue({
+            el: "#app",
+            data: {
+                escuela_id: '{{$escuela->id}}',
+                semestre_id: '{{$semestre}}'
+            },
+            ready: function () {
+
+            },
+            methods: {
+                iniciarTabla(){
+                    $("#tabla_silabos").DataTable();
+                }
+            }
+        });
+    </script>
+@endsection
