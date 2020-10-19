@@ -26,6 +26,7 @@ Asistencia
 
 --}}
 @include('layout.sidebar._sidebar_item', ['id' => 'escuela_silabo_validacion_index', 'url' => route('escuela.validacion_silabo.index', user()->escuelas->first()), 'icon' => 'pli-check','text' => 'Validación de sílabos', 'is_title' => true])
+@include('layout.sidebar._sidebar_item', ['id' => 'escuela_s03_index', 'url' => route('escuela.s03.index', user()->escuelas->first()), 'icon' => 'pli-check','text' => 'Reportes de asistencia', 'is_title' => true])
 @include('layout.sidebar._sidebar_item', ['id' => 'plan_estudios_plan_index', 'url' => route('plan_estudios.plan.index'), 'icon' => 'pli-book','text' => 'Planes de estudios', 'is_title' => true, 'new' => false])
 
 @include('layout.sidebar._sidebar_item', ['id' => 'ver_plan_estudios', 'url' => route('verplanes'), 'text' => 'Plan de estudios 2019-2', 'is_title' => true, 'icon' => 'pli-book'])
