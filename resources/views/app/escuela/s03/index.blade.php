@@ -56,7 +56,7 @@
                                     <td>{{$silabo->seccion}}</td>
                                     <td>{{$silabo->grupo}}</td>
                                     <td>
-                                        <a href="/asistencia/s03/{{$curso->codigo}}/ReporteS03?seccion={{$silabo->seccion}}&curricula={{$silabo->curso->curricula}}&escuela={{$silabo->escuela->id}}&semestre={{$semestre}}&grupo={{$silabo->grupo}}"
+                                        <a href="/asistencia/s03/{{$silabo->codigo}}/ReporteS03?seccion={{$silabo->seccion}}&curricula={{$silabo->curso->curricula}}&escuela={{$silabo->escuela->id}}&semestre={{$semestre}}&grupo={{$silabo->grupo}}"
                                            class="btn btn-default btn-labeled btn-xs btn-mint" target="_blank">Ver reporte
                                         </a>
                                     </td>
