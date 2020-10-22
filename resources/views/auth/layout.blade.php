@@ -12,10 +12,10 @@
     <div class="session-wrapper">
         <div class="session-carousel slide" data-ride="carousel" data-interval="3000">
             <div class="carousel-inner" role="listbox">
-                <div class="item active"
-                     style="background-image:url(/images/bg/bg_oficio_reitera_nube_setiembre_2020.png);
+                <a class="item active" href="https://bit.ly/31tp0GG"
+                     style="background-image:url(/images/bg/bg_capacitacion_tutoria.png);
                 background-size:contain;background-repeat: no-repeat;background-position: 50% 50%;">
-                </div>
+                </a>
                 <!--div class="item"
                      style="background-image:url(/images/bg/bg_matricula_2020_parte_2.png);
                 background-size:contain;background-repeat: no-repeat;background-position: 50% 50%;">
