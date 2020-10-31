@@ -203,7 +203,7 @@ class PlanesController extends Controller
     public function edit2($plan)
     {
         $plan = PlanEstudio::findOrFail($plan);
-        $this->authorizeForUser(user(), 'show', $plan);
+        $this->authorizeForUser(user(), 'edit', $plan);
         $datos = DB::connection('sqlsrv')->select('EXEC plan_curricular.kw_plan_estudios_escuela_obtener_estadisticas_edit ?', [$plan->id]);
         $datos = $this->convierteConsultaAObjeto($datos)->first();
         $escuelas = Escuela::where('activo', true)->get();
@@ -227,7 +227,7 @@ class PlanesController extends Controller
     public function edit($plan)
     {
         $plan = PlanEstudio::findOrFail($plan);
-        $this->authorizeForUser(user(), 'show', $plan);
+        $this->authorizeForUser(user(), 'edit', $plan);
         $datos = DB::connection('sqlsrv')->select('EXEC plan_curricular.kw_plan_estudios_escuela_obtener_estadisticas2 ?', [$plan->id]);
 
         $datos = $this->convierteConsultaAObjeto($datos)->first();
