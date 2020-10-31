@@ -22,7 +22,7 @@ class PlanPolicy
     public function show($usuario, PlanEstudio $plan, $guard = null)
     {
 
-        return false;
+        //return false;
         if (is_null($guard)) {
             $guard = guard();
         }
