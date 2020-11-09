@@ -14,6 +14,14 @@ use App\Http\Controllers\Controller;
 
 class CertificadosController extends Controller
 {
+
+    public function getAll()
+    {
+        $certificados = Certificado::latest()->get();
+        return view('certificaciones.alumnos.all', compact('certificados'));
+
+    }
+
     public function index(Request $request)
     {
 
@@ -45,12 +53,12 @@ class CertificadosController extends Controller
                 return $resultado->nombre = $resultado->NombreCompleto;
             });
         }
-        return view('certificaciones.alumnos.index', compact('criterio','resultados','activos'));
+        return view('certificaciones.alumnos.index', compact('criterio', 'resultados', 'activos'));
     }
 
     public function show(Alumno $alumno)
     {
-        $numero = Certificado::max('numero')  + 1;
+        $numero = Certificado::max('numero') + 1;
 
         $cursos = DB::connection('sqlsrv')->select('EXEC sga.kw_certificado_show ?,?', [$alumno->alumno, $alumno->escuela->id]);
         $cursos = $this->convierteConsultaAObjeto($cursos);
@@ -62,13 +70,13 @@ class CertificadosController extends Controller
 
     public function imprimir(Alumno $alumno)
     {
-        $numero = Certificado::max('numero')  + 1;
+        $numero = Certificado::max('numero') + 1;
 
         $cursos_all = DB::connection('sqlsrv')->select('EXEC sga.kw_certificado_show ?,?', [$alumno->alumno, $alumno->escuela->id]);
         $cursos_all = $this->convierteConsultaAObjeto($cursos_all);
 
-        $cursos_all->map(function ($c, $i){
-            if($i<39){
+        $cursos_all->map(function ($c, $i) {
+            if ($i < 39) {
                 return $c->mitad = true;
             }
             return $c->mitad = false;
@@ -89,5 +97,17 @@ class CertificadosController extends Controller
         $pdf->save('res/certificados/' . $certificado->uuid . '.pdf', true);
 
         return $pdf->stream();
+    }
+
+    public function destroy(Certificado $certificado)
+    {
+        $certificado->delete();
+
+        return back();
+    }
+
+    public function view(Certificado $certificado)
+    {
+        return redirect('/res/certificados/' . $certificado->uuid . '.pdf');
     }
 }

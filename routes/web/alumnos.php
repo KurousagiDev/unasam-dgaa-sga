@@ -118,6 +118,9 @@ Route::group(['prefix' => 'certificaciones', 'middleware' => ['auth:admin']], fu
     Route::get('alumnos', 'Web\Certificados\CertificadosController@index');
     Route::get('alumnos/{alumno}/certificado/imprimir', 'Web\Certificados\CertificadosController@imprimir');
     Route::get('alumnos/{alumno}/certificado', 'Web\Certificados\CertificadosController@show');
+    Route::get('/', 'Web\Certificados\CertificadosController@getAll');
+    Route::delete('/certificados/{certificado}', 'Web\Certificados\CertificadosController@destroy');
+    Route::get('/certificados/{certificado}', 'Web\Certificados\CertificadosController@view');
 });
 
 /**
