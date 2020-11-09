@@ -6,12 +6,12 @@
 
             </div>
         </div>
-        <div class="row" style="margin-top: 45px">
+        <div class="row" style="margin-top: 50px">
             <div class="col-xs-12 text-center">
                 <h3>CERTIFICADO DE ESTUDIOS N° C2020 - {{sprintf('%04d',$numero)}}</h3>
             </div>
         </div>
-        <div class="row mt-10">
+        <div class="row" style="margin-top: 10px">
             <div class="col-xs-8">
                 <p>La Oficina General de Estudios CERTIFICA:</p>
                 <p>Que, don (a): <b>{{$alumno->NombreCompleto}}</b><br>
