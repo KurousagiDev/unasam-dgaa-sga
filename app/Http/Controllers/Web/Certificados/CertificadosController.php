@@ -69,13 +69,13 @@ class CertificadosController extends Controller
 
         $certificado = new Certificado();
         $certificado->alumno_id = $alumno->id;
-        $certificado->uuid = $alumno->id . '_' . Carbon::now()->timestamp;
+        $certificado->uuid = $alumno->id . '_' . Carbon::now()->timestamp . '_' . $numero;
         $certificado->numero = $numero;
         $certificado->cursos = $cursos->count();
         $certificado->save();
 
         $pdf = PDF::loadView('certificaciones.alumnos.print', compact('alumno', 'cursos', 'numero', 'certificado'))
-            ->setOption('margin-bottom', '5')->setPaper('A4');
+            ->setOption('margin-bottom', '20')->setPaper('A4');
         $pdf->save('res/certificados/' . $certificado->uuid . '.pdf', true);
 
         return $pdf->stream();

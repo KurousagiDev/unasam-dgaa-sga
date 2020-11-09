@@ -1,131 +1,139 @@
 @extends('print.layout')
 @section('content')
-  <div class="container">
-      <div class="row">
-          <div class="col-xs-12 text-center">
-              <h3>CERTIFICADO DE ESTUDIOS N° C2020 - 00001</h3>
-          </div>
-      </div>
-      <div class="row mt-10">
-          <div class="col-xs-8">
-              <p>La Oficina General de Estudios CERTIFICA:</p>
-              <p>Que, don (a): <b>{{$alumno->NombreCompleto}}</b></p>
-              <p>alumno (a) de la facultad de: <b>{{$alumno->escuela->facultad->nombre}}</b></p>
-              <p>Escuela profesional: <b>{{$alumno->escuela->nombre}}</b></p>
-          </div>
-          <div class="col-xs-4 text-right">
-              <p><b>{{$alumno->Alumno}}</b></p>
-              <p>&nbsp;</p>
-              <p>&nbsp;</p>
-              <p>Plan de estudios: <b>{{$alumno->Curricula}}</b></p>
-          </div>
-      </div>
-      <div class="row">
-          <div class="col-xs-12">
-              <p>Ha cursado las asignaturas siguientes habiendo obtenido como promedio las notas finales que a
-                  continuación se indican:</p>
-          </div>
-      </div>
-      <div class="row" style="/*background-color: #0b5e79;*/ height: 2000px !important; overflow: hidden">
-          <div class="col-xs-12">
-              <table class="table table-bordered table-condensed" style="font-size: 12px;">
-                  <thead>
-                  <tr>
-                      <th class="text-center">CÓDIGO</th>
-                      <th>NOMBRE</th>
-                      <th class="text-center">CIC</th>
-                      <th class="text-center">CRE.</th>
-                      <th>NOTA</th>
-                      <th class="text-center">SEMESTRE</th>
-                      <th>OBSERVACIONES</th>
-                  </tr>
-                  </thead>
-                  <tbody>
-                  @foreach($cursos as $curso)
-                      <tr>
-                          <td class="text-center">{{$curso->curso}}</td>
-                          <td>{{$curso->nombre}}</td>
-                          <td class="text-center">{{$curso->ciclete}}</td>
-                          <td class="text-center">{{$curso->numerocreditos}}</td>
-                          <td>{{$curso->promedio}} ({{$curso->valor}})</td>
-                          <td class="text-center">{{$curso->semestre}}</td>
-                          <td>{{$curso->observacion}}</td>
-                      </tr>
-                  @endforeach
-                  </tbody>
-              </table>
-          </div>
-      </div>
-      <div class="row">
-          <div class="col-xs-12 text-center">
-              <h5><b>FIN DEL CERTIFICADO</b></h5>
-          </div>
-      </div>
-      <div class="row">
-          <div class="col-xs-12">
-              <i>Así consta en las actas de notas finales, resoluciones de convalidación o planes de estudios
-                  equivalentes.</i>
-          </div>
-      </div>
-      <hr>
-      <div class="row">
-          <div class="col-xs-6">
-              <p><b>TOTAL DE CRÉDITOS APROBADOS:</b></p>
-          </div>
-          <div class="col-xs-1">
-              <p><b>{{$cursos->sum('numerocreditos')}}</b></p>
-          </div>
-          <div class="col-xs-5 text-right">
-              <p>Huaraz, {{Carbon::now()->formatLocalized('%d de %B de %Y')}}</p>
-          </div>
-      </div>
-      <div class="row">
-          <div class="col-xs-6">
-              <p><b>PROMEDIO PONDERADO DE CURSOS APROBADOS:</b></p>
-          </div>
-          <div class="col-xs-1">
-              <p><b>{{sprintf('%.2f',$cursos->sum('valor_con_peso')/$cursos->sum('numerocreditos'))}}</b></p>
-          </div>
-      </div>
-      <div class="row" style="margin-top: 55px">
-          <div class="col-xs-4 text-center" style="border-top: 1px solid">
-              Mag. Eva Delfina Zarzosa Márquez
-              <br> <span class="signature-subtitle">Secretaria General</span>
-          </div>
-          <!--div class="col-xs-4 text-center" style="border-top: 1px solid">
-              Ms. Erick Giovanny Flores Chacón
-              <br> <span class="signature-subtitle">Jefe de la Oficina General de Estudios</span>
-          </div-->
-          <div class="col-xs-4 text-center">
-              <h4>V°B°</h4>
-          </div>
-          <div class="col-xs-4 text-center" style="border-top: 1px solid">
-              Mag. Victoria Miriam Garro Condezo
-              <br> <span class="signature-subtitle">Directora de la Unidad de Registros y Certificación Académica</span>
-          </div>
-      </div>
-      <div class="row" style="margin-top: 30px">
-          <div class="col-xs-4">
+    <div class="container">
+        <div class="row">
+            <div class="col-xs-12">
 
-          </div>
-          <!--div class="col-xs-4 text-center" style="border-top: 1px solid">
-              Mag. Eva Delfina Zarzosa Márquez
-              <br> <span class="signature-subtitle">Secretario General</span>
-          </div-->
-          <div class="col-xs-4 pad-no mar-no text-center">
-              <div style="margin-bottom: 0">{!! QrCode::margin(0)->size(115)->generate(request()->url()) !!}</div>
-          </div>
-      </div>
-      <div class="row" style="margin-top: 30px">
-          <!--div class="col-xs-4 text-center" style="border-top: 1px solid">
-              Mag. Eva Delfina Zarzosa Márquez
-              <br> <span class="signature-subtitle">Secretario General</span>
-          </div-->
-          <div class="col-xs-12 text-left" style="font-size: 10px">
-              <div><b> Puede verificar la validez de este certificado en la siguiente url: </b><span  class="text-muted">{{config('app.url').'/certificaciones/verificar/'.$certificado->uuid}}</span></div>
-          </div>
-      </div>
-  </div>
+            </div>
+        </div>
+        <div class="row" style="margin-top: 30px">
+            <div class="col-xs-12 text-center">
+                <h3>CERTIFICADO DE ESTUDIOS N° C2020 - {{sprintf('%04d',$numero)}}</h3>
+            </div>
+        </div>
+        <div class="row mt-10">
+            <div class="col-xs-8">
+                <p>La Oficina General de Estudios CERTIFICA:</p>
+                <p>Que, don (a): <b>{{$alumno->NombreCompleto}}</b></p>
+                <p>alumno (a) de la facultad de: <b>{{$alumno->escuela->facultad->nombre}}</b></p>
+                <p>Escuela profesional: <b>{{$alumno->escuela->nombre}}</b></p>
+            </div>
+            <div class="col-xs-4 text-right">
+                <p><b>{{$alumno->Alumno}}</b></p>
+                <p>&nbsp;</p>
+                <p>&nbsp;</p>
+                <p>Plan de estudios: <b>{{$alumno->Curricula}}</b></p>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-xs-12">
+                <p>Ha cursado las asignaturas siguientes habiendo obtenido como promedio las notas finales que a
+                    continuación se indican:</p>
+            </div>
+        </div>
+        <div class="row" style="/*background-color: #0b5e79;*/ height: 2000px !important; overflow: hidden">
+            <div class="col-xs-12">
+                <table class="table table-bordered table-condensed" style="font-size: 12px;">
+                    <thead>
+                    <tr>
+                        <th class="text-center">CÓDIGO</th>
+                        <th>NOMBRE</th>
+                        <th class="text-center">CIC</th>
+                        <th class="text-center">CRE.</th>
+                        <th>NOTA</th>
+                        <th class="text-center">SEMESTRE</th>
+                        <th>OBSERVACIONES</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    @foreach($cursos as $curso)
+                        <tr>
+                            <td class="text-center">{{$curso->curso}}</td>
+                            <td>{{$curso->nombre}}</td>
+                            <td class="text-center">{{$curso->ciclete}}</td>
+                            <td class="text-center">{{$curso->numerocreditos}}</td>
+                            <td>{{$curso->promedio}} ({{$curso->valor}})</td>
+                            <td class="text-center">{{$curso->semestre}}</td>
+                            <td>{{$curso->observacion}}</td>
+                        </tr>
+                    @endforeach
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-xs-12 text-center">
+                <h5><b>FIN DEL CERTIFICADO</b></h5>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-xs-12">
+                <i>Así consta en las actas de notas finales, resoluciones de convalidación o planes de estudios
+                    equivalentes.</i>
+            </div>
+        </div>
+        <hr>
+        <div class="row">
+            <div class="col-xs-6">
+                <p><b>TOTAL DE CRÉDITOS APROBADOS:</b></p>
+            </div>
+            <div class="col-xs-1">
+                <p><b>{{$cursos->sum('numerocreditos')}}</b></p>
+            </div>
+            <div class="col-xs-5 text-right">
+                <p>Huaraz, {{Carbon::now()->formatLocalized('%d de %B de %Y')}}</p>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-xs-6">
+                <p><b>PROMEDIO PONDERADO DE CURSOS APROBADOS:</b></p>
+            </div>
+            <div class="col-xs-1">
+                <p><b>{{sprintf('%.2f',$cursos->sum('valor_con_peso')/$cursos->sum('numerocreditos'))}}</b></p>
+            </div>
+        </div>
+        <div class="row" style="margin-top: 55px">
+            <div class="col-xs-4 text-center" style="border-top: 1px solid">
+                Mag. Eva Delfina Zarzosa Márquez
+                <br> <span class="signature-subtitle">Secretaria General</span>
+            </div>
+            <!--div class="col-xs-4 text-center" style="border-top: 1px solid">
+                Ms. Erick Giovanny Flores Chacón
+                <br> <span class="signature-subtitle">Jefe de la Oficina General de Estudios</span>
+            </div-->
+            <div class="col-xs-4 text-center">
+                <h4>V°B°</h4>
+            </div>
+            <div class="col-xs-4 text-center" style="border-top: 1px solid">
+                Mag. Victoria Miriam Garro Condezo
+                <br> <span
+                        class="signature-subtitle">Directora de la Unidad de Registros y Certificación Académica</span>
+            </div>
+        </div>
+        <div class="row" style="margin-top: 30px">
+            <div class="col-xs-4">
+
+            </div>
+            <!--div class="col-xs-4 text-center" style="border-top: 1px solid">
+                Mag. Eva Delfina Zarzosa Márquez
+                <br> <span class="signature-subtitle">Secretario General</span>
+            </div-->
+            <div class="col-xs-4 pad-no mar-no text-center">
+                <div style="margin-bottom: 0">{!! QrCode::margin(0)->size(115)->generate(config('app.url').'/certificaciones/verificar/'.$certificado->uuid) !!}</div>
+            </div>
+        </div>
+        <div class="row" style="margin-top: 30px">
+            <!--div class="col-xs-4 text-center" style="border-top: 1px solid">
+                Mag. Eva Delfina Zarzosa Márquez
+                <br> <span class="signature-subtitle">Secretario General</span>
+            </div-->
+            <div class="col-xs-12 text-left" style="font-size: 10px">
+                <div><b> Puede verificar la validez de este certificado en la siguiente url: </b><span
+                            class="text-muted">{{config('app.url').'/certificaciones/verificar/'.$certificado->uuid}}</span>
+                </div>
+            </div>
+        </div>
+    </div>
 @endsection
 @section('css')
     <style>
