@@ -11,7 +11,7 @@
     <q-card>
         <q-card-actions align="end">
             <q-input outlined name="numero" v-model="numero"></q-input>
-            <q-btn type="a" href="/certificaciones/alumnos/{{$alumno->alumno}}/certificado/imprimir?numero={{$numero}}" label="Emitir certificado" color="primary" flat icon="print"></q-btn>
+            <q-btn type="a" :href="'/certificaciones/alumnos/{{$alumno->alumno}}/certificado/imprimir?numero='+numero" label="Emitir certificado" color="primary" flat icon="print"></q-btn>
         </q-card-actions>
         <q-separator></q-separator>
         <q-card-section>
