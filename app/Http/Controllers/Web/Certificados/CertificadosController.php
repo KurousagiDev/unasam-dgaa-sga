@@ -68,7 +68,7 @@ class CertificadosController extends Controller
         $cursos_all = $this->convierteConsultaAObjeto($cursos_all);
 
         $cursos_all->map(function ($c, $i){
-            if($i<33){
+            if($i<38){
                 return $c->mitad = true;
             }
             return $c->mitad = false;

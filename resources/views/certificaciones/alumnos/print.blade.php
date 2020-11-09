@@ -61,7 +61,7 @@
                 </table>
             </div>
         </div>
-        <div class="row" style="/*background-color: #0b5e79;*/ height: 1000px !important; overflow: hidden">
+        <div class="row" style="/*background-color: #0b5e79;*/ height: 800px !important; overflow: hidden">
             <div class="col-xs-12">
                 <table class="table table-bordered table-condensed" style="font-size: 12px;">
                     <thead>
@@ -111,7 +111,8 @@
                 <p><b>{{$cursos_all->sum('numerocreditos')}}</b></p>
             </div>
             <div class="col-xs-5 text-right">
-                <p>Huaraz, {{Carbon::now()->formatLocalized('%d de %B de %Y')}}</p>
+                {{--{{Carbon::now()->formatLocalized('%d de %B de %Y')}}--}}
+                <p>Huaraz, {{Carbon::now()->format('d/m/Y')}}</p>
             </div>
         </div>
         <div class="row">
@@ -119,7 +120,7 @@
                 <p><b>PROMEDIO PONDERADO DE CURSOS APROBADOS:</b></p>
             </div>
             <div class="col-xs-1">
-                <p><b>{{sprintf('%.2f',$cursos_all->sum('valor_con_peso')/$cursos_all->sum('numerocreditos')>0?$cursos_all->sum('numerocreditos'):1)}}</b></p>
+                <p><b>{{sprintf('%.2f',$cursos_all->sum('valor_con_peso')/($cursos_all->sum('numerocreditos')>0?$cursos_all->sum('numerocreditos'):1))}}</b></p>
             </div>
         </div>
         <div class="row" style="margin-top: 55px">
