@@ -61,7 +61,7 @@
                 </table>
             </div>
         </div>
-        <div class="row" style="/*background-color: #0b5e79;*/ height: 825px !important; overflow: hidden">
+        <div class="row" style="/*background-color: #0b5e79;*/ height: 875px !important; overflow: hidden">
             <div class="col-xs-12">
                 <table class="table table-bordered table-condensed" style="font-size: 11px;">
                     <thead>
@@ -142,14 +142,16 @@
             </div>
         </div>
         <div class="row" style="margin-top: 30px">
-            <div class="col-xs-4">
-
+            <div class="col-xs-9"  style="font-size: 10px">
+                <div><b> Puede verificar la validez de este certificado en la siguiente url: </b><span
+                            class="text-muted">{{config('app.url').'/certificaciones/verificar/'.$certificado->uuid}}</span>
+                </div>
             </div>
             <!--div class="col-xs-4 text-center" style="border-top: 1px solid">
                 Mag. Eva Delfina Zarzosa Márquez
                 <br> <span class="signature-subtitle">Secretario General</span>
             </div-->
-            <div class="col-xs-4 pad-no mar-no text-center">
+            <div class="col-xs-3 pad-no mar-no text-right">
                 <div style="margin-bottom: 0">{!! QrCode::margin(0)->size(115)->generate(config('app.url').'/certificaciones/verificar/'.$certificado->uuid) !!}</div>
             </div>
         </div>
@@ -158,11 +160,6 @@
                 Mag. Eva Delfina Zarzosa Márquez
                 <br> <span class="signature-subtitle">Secretario General</span>
             </div-->
-            <div class="col-xs-12 text-left" style="font-size: 10px">
-                <div><b> Puede verificar la validez de este certificado en la siguiente url: </b><span
-                            class="text-muted">{{config('app.url').'/certificaciones/verificar/'.$certificado->uuid}}</span>
-                </div>
-            </div>
         </div>
     </div>
 @endsection
