@@ -6,7 +6,7 @@
 
             </div>
         </div>
-        <div class="row" style="margin-top: 35px">
+        <div class="row" style="margin-top: 45px">
             <div class="col-xs-12 text-center">
                 <h3>CERTIFICADO DE ESTUDIOS N° C2020 - {{sprintf('%04d',$numero)}}</h3>
             </div>
@@ -14,9 +14,9 @@
         <div class="row mt-10">
             <div class="col-xs-8">
                 <p>La Oficina General de Estudios CERTIFICA:</p>
-                <p>Que, don (a): <b>{{$alumno->NombreCompleto}}</b></p>
-                <p>alumno (a) de la facultad de: <b>{{$alumno->escuela->facultad->nombre}}</b></p>
-                <p>Escuela profesional: <b>{{$alumno->escuela->nombre}}</b></p>
+                <p>Que, don (a): <b>{{$alumno->NombreCompleto}}</b><br>
+                Alumno (a) de la facultad de: <b>{{$alumno->escuela->facultad->nombre}}</b><br>
+                    Escuela profesional: <b>{{$alumno->escuela->nombre}}</b></p>
             </div>
             <div class="col-xs-4 text-right">
                 <p><b>{{$alumno->Alumno}}</b></p>
@@ -61,7 +61,7 @@
                 </table>
             </div>
         </div>
-        <div class="row" style="/*background-color: #0b5e79;*/ height: 875px !important; overflow: hidden">
+        <div class="row" style="/*background-color: #0b5e79;*/ height: 900px !important; overflow: hidden">
             <div class="col-xs-12">
                 <table class="table table-bordered table-condensed" style="font-size: 11px;">
                     <thead>
