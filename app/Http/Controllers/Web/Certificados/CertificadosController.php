@@ -85,7 +85,7 @@ class CertificadosController extends Controller
         $certificado->save();
 
         $pdf = PDF::loadView('certificaciones.alumnos.print', compact('alumno', 'cursos', 'numero', 'certificado', 'cursos_all'))
-            ->setOption('margin-bottom', '5')->setPaper('B4');
+            ->setOption('margin-bottom', '5')->setPaper('A4');
         $pdf->save('res/certificados/' . $certificado->uuid . '.pdf', true);
 
         return $pdf->stream();
