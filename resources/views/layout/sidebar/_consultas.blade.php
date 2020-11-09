@@ -13,6 +13,7 @@
 @if(user()->id === 97)
     <li class="list-divider"></li>
     <li class="list-header">Procesos</li>
+    @include('layout.sidebar._sidebar_item', ['id' => 'evaluacion_recursos_digita2les_index', 'url' => '/certificaciones/alumnos','icon' => 'pli-check', 'text' => 'Emisión de certificados', 'is_title' => true, 'new' => true, 'class' => 'bg-warning'])
     @include('layout.sidebar._sidebar_item', ['id' => 'evaluacion_recursos_digitales_index', 'url' => route('escuela.evaluacion_recursos_digitales.index', [user()->escuelas->first()]),'icon' => 'pli-check-2', 'text' => 'Evaluación de recursos digitales', 'is_title' => true, 'new' => true, 'class' => 'bg-warning'])
 
     <li class="list-divider"></li>

@@ -146,6 +146,9 @@ class HomeController extends Controller
             if (user()->id === 97) {
                 return redirect(route('dashboard.coordinador', user()));
             }
+            if (user()->id === 91) {
+                return redirect('/certificaciones/alumnos');
+            }
             if (!user()->administrador()) {
                 return redirect(route('user.show', user()));
             }
