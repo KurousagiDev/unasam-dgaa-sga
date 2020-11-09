@@ -16,7 +16,7 @@
                 @endif
             </q-card-section>
             <q-card-actions align="center">
-                <q-btn flat label="Volver al sga" type="a" href="/" icon="keyboard_return" size="sm"></q-btn>
+                <q-btn flat label="Volver al sga" type="a" href="/alumno" icon="keyboard_return" size="sm"></q-btn>
             </q-card-actions>
         </q-card>
         <q-list>
