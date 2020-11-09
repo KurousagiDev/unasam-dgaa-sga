@@ -108,11 +108,16 @@ Route::group(['prefix' => 'nivelacion', 'middleware' => ['web', 'auth:admin,alum
  */
 
 Route::group(['prefix' => 'certificaciones', 'middleware' => ['administrador']], function () {
-    // Route::resource('solicitudes', 'Certificados\Admin\SolicitudController');
-    Route::resource('alumno.solicitudes', 'Certificados\Alumno\SolicitudController');
-    Route::get('alumnos', 'Web\Certificados\CertificadosController@index');
-    Route::get('alumnos/{alumno}/certificado', 'Web\Certificados\CertificadosController@show');
+    // Route::resource('solicitudes', 'Certificados\Admin\SolicitudController'); Route::resource('alumno.solicitudes', 'Certificados\Alumno\SolicitudController');
     Route::resource('solicitud.boletas', 'Certificados\Solicitud\BoletaController');
+});
+
+
+Route::group(['prefix' => 'certificaciones', 'middleware' => ['auth:admin']], function () {
+    // Route::resource('solicitudes', 'Certificados\Admin\SolicitudController'); Route::resource('alumno.solicitudes', 'Certificados\Alumno\SolicitudController');
+    Route::get('alumnos', 'Web\Certificados\CertificadosController@index');
+    Route::get('alumnos/{alumno}/certificado/imprimir', 'Web\Certificados\CertificadosController@imprimir');
+    Route::get('alumnos/{alumno}/certificado', 'Web\Certificados\CertificadosController@show');
 });
 
 /**

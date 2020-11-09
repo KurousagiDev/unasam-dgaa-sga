@@ -73,7 +73,7 @@
               <p><b>TOTAL DE CRÉDITOS APROBADOS:</b></p>
           </div>
           <div class="col-xs-1">
-              <p><b>{{--$cursos->sum('numerocreditos')--}}</b></p>
+              <p><b>{{$cursos->sum('numerocreditos')}}</b></p>
           </div>
           <div class="col-xs-5 text-right">
               <p>Huaraz, {{Carbon::now()->formatLocalized('%d de %B de %Y')}}</p>
@@ -84,7 +84,7 @@
               <p><b>PROMEDIO PONDERADO DE CURSOS APROBADOS:</b></p>
           </div>
           <div class="col-xs-1">
-              <p><b>{{--sprintf('%.2f',$cursos->sum('valor_con_peso')/$cursos->sum('numerocreditos'))--}}</b></p>
+              <p><b>{{sprintf('%.2f',$cursos->sum('valor_con_peso')/$cursos->sum('numerocreditos'))}}</b></p>
           </div>
       </div>
       <div class="row" style="margin-top: 55px">
@@ -122,7 +122,7 @@
               <br> <span class="signature-subtitle">Secretario General</span>
           </div-->
           <div class="col-xs-12 text-left" style="font-size: 10px">
-              <div><b> Puede verificar la validez de este certificado en la siguiente url: </b><span  class="text-muted">{{request()->url()}}</span></div>
+              <div><b> Puede verificar la validez de este certificado en la siguiente url: </b><span  class="text-muted">{{config('app.url').'/certificaciones/verificar/'.$certificado->uuid}}</span></div>
           </div>
       </div>
   </div>

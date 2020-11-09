@@ -3,6 +3,8 @@
 namespace App\Http\Controllers\Web\Certificados;
 
 use App\Alumno;
+use App\Models\Certificados\Certificado;
+use Carbon\Carbon;
 use DB;
 use PDF;
 use Illuminate\Http\Request;
@@ -48,9 +50,34 @@ class CertificadosController extends Controller
 
     public function show(Alumno $alumno)
     {
+        $numero = Certificado::max('numero')  + 1;
+
         $cursos = DB::connection('sqlsrv')->select('EXEC sga.kw_certificado_show ?,?', [$alumno->alumno, $alumno->escuela->id]);
         $cursos = $this->convierteConsultaAObjeto($cursos);
-        return PDF::loadView('certificaciones.alumnos.print', compact('alumno', 'cursos'))
+
+        return view('certificaciones.alumnos.show', compact('alumno', 'cursos', 'numero'));
+        return PDF::loadView('certificaciones.alumnos.show', compact('alumno', 'cursos', 'numero'))
             ->setOption('margin-bottom', '5')->setPaper('A4')->stream();
+    }
+
+    public function imprimir(Alumno $alumno)
+    {
+        $numero = Certificado::max('numero')  + 1;
+
+        $cursos = DB::connection('sqlsrv')->select('EXEC sga.kw_certificado_show ?,?', [$alumno->alumno, $alumno->escuela->id]);
+        $cursos = $this->convierteConsultaAObjeto($cursos);
+
+        $certificado = new Certificado();
+        $certificado->alumno_id = $alumno->id;
+        $certificado->uuid = $alumno->id . '_' . Carbon::now()->timestamp;
+        $certificado->numero = $numero;
+        $certificado->cursos = $cursos->count();
+        $certificado->save();
+
+        $pdf = PDF::loadView('certificaciones.alumnos.print', compact('alumno', 'cursos', 'numero', 'certificado'))
+            ->setOption('margin-bottom', '5')->setPaper('A4');
+        $pdf->save('res/certificados/' . $certificado->uuid . '.pdf', true);
+
+        return $pdf->stream();
     }
 }
