@@ -38,6 +38,7 @@
             @endif
             @if (guard()=='admin')
                     <q-item-label header>Certificados</q-item-label>
+                    @include('layouts.tutoria.menubar._list_item', ['title' => 'Certificados emitidos','icon' => 'list', 'route' => '/certificaciones'])
                     @include('layouts.tutoria.menubar._list_item', ['title' => 'Emisión de certificados','icon' => 'mdi-karate', 'route' => '/certificaciones/alumnos'])
             @endif
             <q-item-label header>Acciones</q-item-label>

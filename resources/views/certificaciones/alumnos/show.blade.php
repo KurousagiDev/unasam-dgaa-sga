@@ -10,7 +10,8 @@
 @section('content')
     <q-card>
         <q-card-actions align="end">
-            <q-btn type="a" href="/certificaciones/alumnos/{{$alumno->alumno}}/certificado/imprimir" label="Emitir certificado" color="primary" flat icon="print"></q-btn>
+            <q-input outlined name="numero" v-model="numero"></q-input>
+            <q-btn type="a" href="/certificaciones/alumnos/{{$alumno->alumno}}/certificado/imprimir?numero={{$numero}}" label="Emitir certificado" color="primary" flat icon="print"></q-btn>
         </q-card-actions>
         <q-separator></q-separator>
         <q-card-section>
@@ -78,7 +79,8 @@
         new Vue({
             el: '#app',
             data: {
-                activo: true
+                activo: true,
+                numero: '{{$numero}}'
             },
             mounted: function(){
             }

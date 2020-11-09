@@ -68,9 +68,9 @@ class CertificadosController extends Controller
             ->setOption('margin-bottom', '5')->setPaper('A4')->stream();
     }
 
-    public function imprimir(Alumno $alumno)
+    public function imprimir(Alumno $alumno, Request $request)
     {
-        $numero = Certificado::max('numero') + 1;
+        $numero = $request->get('numero');
 
         $cursos_all = DB::connection('sqlsrv')->select('EXEC sga.kw_certificado_show ?,?', [$alumno->alumno, $alumno->escuela->id]);
         $cursos_all = $this->convierteConsultaAObjeto($cursos_all);
