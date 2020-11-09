@@ -6,7 +6,7 @@
 
             </div>
         </div>
-        <div class="row" style="margin-top: 30px">
+        <div class="row" style="margin-top: 35px">
             <div class="col-xs-12 text-center">
                 <h3>CERTIFICADO DE ESTUDIOS N° C2020 - {{sprintf('%04d',$numero)}}</h3>
             </div>
