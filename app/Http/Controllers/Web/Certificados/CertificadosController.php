@@ -1,0 +1,56 @@
+<?php
+
+namespace App\Http\Controllers\Web\Certificados;
+
+use App\Alumno;
+use DB;
+use PDF;
+use Illuminate\Http\Request;
+
+use App\Http\Requests;
+use App\Http\Controllers\Controller;
+
+class CertificadosController extends Controller
+{
+    public function index(Request $request)
+    {
+
+        $this->validate($request, [
+            'q' => 'min:4'
+        ]);
+
+        $criterio = $request->has('q') ? $request->get('q') : '';
+        $activos = ($request->has('a') && $request->get('a') == 'true') || !$request->has('a') ? true : false;
+        $resultados = [];
+
+        if ($request->has('q')) {
+            DB::enableQueryLog();
+            $resultados = Alumno::select('alumno', 'NombreCompleto', 'Activo', 'Escuela', 'Dni', 'Varon')
+                ->where('alumno', 'LIKE', '%' . $criterio . '%')
+                ->orWhere('NombreCompleto', 'LIKE', '%' . utf8_decode($criterio) . '%')
+                ->orWhere('Dni', 'LIKE', '%' . utf8_decode($criterio) . '%')
+                ->get()
+                ->whereInLoose('Escuela', user()->escuelas()->pluck('id')->toArray());
+            $time = array_get(DB::getQueryLog(), '0.time');
+            DB::disableQueryLog();
+            $time = number_format(($time / 1000), 2);
+
+            if ($activos) {
+                $resultados = $resultados->whereLoose('Activo', 1);
+            }
+
+            $resultados->map(function ($resultado) {
+                return $resultado->nombre = $resultado->NombreCompleto;
+            });
+        }
+        return view('certificaciones.alumnos.index', compact('criterio','resultados','activos'));
+    }
+
+    public function show(Alumno $alumno)
+    {
+        $cursos = DB::connection('sqlsrv')->select('EXEC sga.kw_certificado_show ?,?', [$alumno->alumno, $alumno->escuela->id]);
+        $cursos = $this->convierteConsultaAObjeto($cursos);
+        return PDF::loadView('certificaciones.alumnos.print', compact('alumno', 'cursos'))
+            ->setOption('margin-bottom', '5')->setPaper('A4')->stream();
+    }
+}
