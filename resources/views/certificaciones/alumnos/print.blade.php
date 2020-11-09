@@ -124,7 +124,7 @@
             </div>
         </div>
         <div class="row" style="margin-top: 55px">
-            <div class="col-xs-4 text-center" style="border-top: 1px solid">
+            <div class="col-xs-5 text-center" style="border-top: 1px solid">
                 Mag. Eva Delfina Zarzosa Márquez
                 <br> <span class="signature-subtitle">Secretaria General</span>
             </div>
@@ -132,13 +132,13 @@
                 Ms. Erick Giovanny Flores Chacón
                 <br> <span class="signature-subtitle">Jefe de la Oficina General de Estudios</span>
             </div-->
-            <div class="col-xs-4 text-center">
+            <div class="col-xs-2 text-center">
                 <h4>V°B°</h4>
             </div>
-            <div class="col-xs-4 text-center" style="border-top: 1px solid">
+            <div class="col-xs-5 text-center" style="border-top: 1px solid">
                 Mag. Victoria Miriam Garro Condezo
                 <br> <span
-                        class="signature-subtitle">Directora de la Unidad de Registros y Certificación Académica</span>
+                        class="signature-subtitle">Directora de Registro y Certificación Académica</span>
             </div>
         </div>
         <div class="row" style="margin-top: 30px">
