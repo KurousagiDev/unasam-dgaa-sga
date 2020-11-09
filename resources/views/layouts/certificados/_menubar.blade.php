@@ -38,15 +38,8 @@
                 @include('layouts.tutoria.menubar.docentes')
             @endif
             @if (guard()=='admin')
-                @if(user()->administrador())
-                    @include('layouts.tutoria.menubar._autoridades.admin')
-                @elseif(user()->esDirectorDepartamento())
-                    @include('layouts.tutoria.menubar._autoridades.director_departamento')
-                @elseif(user()->esDirectorEscuela())
-                    @include('layouts.tutoria.menubar._autoridades.director_escuela')
-                @else
-                    @include('layouts.tutoria.menubar.autoridades')
-                @endif
+                    <q-item-label header>Certificados</q-item-label>
+                    @include('layouts.tutoria.menubar._list_item', ['title' => 'Emisión de certificados','icon' => 'mdi-karate', 'route' => '/certificaciones/alumnos'])
             @endif
             <q-item-label header>Acciones</q-item-label>
             @include('layouts.tutoria.menubar._list_item', ['title' => 'Salir','icon' => 'logout', 'route' => '/logout'])
