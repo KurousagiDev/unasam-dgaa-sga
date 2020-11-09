@@ -31,7 +31,7 @@
                     continuación se indican:</p>
             </div>
         </div>
-        <div class="row" style="/*background-color: #0b5e79;*/ height: 2000px !important; overflow: hidden">
+        <div class="row" style="page-break-after: always">
             <div class="col-xs-12">
                 <table class="table table-bordered table-condensed" style="font-size: 12px;">
                     <thead>
@@ -46,7 +46,37 @@
                     </tr>
                     </thead>
                     <tbody>
-                    @foreach($cursos as $curso)
+                    @foreach($cursos->primera_mitad as $curso)
+                        <tr>
+                            <td class="text-center">{{$curso->curso}}</td>
+                            <td>{{$curso->nombre}}</td>
+                            <td class="text-center">{{$curso->ciclete}}</td>
+                            <td class="text-center">{{$curso->numerocreditos}}</td>
+                            <td>{{$curso->promedio}} ({{$curso->valor}})</td>
+                            <td class="text-center">{{$curso->semestre}}</td>
+                            <td>{{$curso->observacion}}</td>
+                        </tr>
+                    @endforeach
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        <div class="row" style="/*background-color: #0b5e79;*/ height: 1000px !important; overflow: hidden">
+            <div class="col-xs-12">
+                <table class="table table-bordered table-condensed" style="font-size: 12px;">
+                    <thead>
+                    <tr>
+                        <th class="text-center">CÓDIGO</th>
+                        <th>NOMBRE</th>
+                        <th class="text-center">CIC</th>
+                        <th class="text-center">CRE.</th>
+                        <th>NOTA</th>
+                        <th class="text-center">SEMESTRE</th>
+                        <th>OBSERVACIONES</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    @foreach($cursos->segunda_mitad as $curso)
                         <tr>
                             <td class="text-center">{{$curso->curso}}</td>
                             <td>{{$curso->nombre}}</td>
@@ -78,7 +108,7 @@
                 <p><b>TOTAL DE CRÉDITOS APROBADOS:</b></p>
             </div>
             <div class="col-xs-1">
-                <p><b>{{$cursos->sum('numerocreditos')}}</b></p>
+                <p><b>{{$cursos_all->sum('numerocreditos')}}</b></p>
             </div>
             <div class="col-xs-5 text-right">
                 <p>Huaraz, {{Carbon::now()->formatLocalized('%d de %B de %Y')}}</p>
@@ -89,7 +119,7 @@
                 <p><b>PROMEDIO PONDERADO DE CURSOS APROBADOS:</b></p>
             </div>
             <div class="col-xs-1">
-                <p><b>{{sprintf('%.2f',$cursos->sum('valor_con_peso')/$cursos->sum('numerocreditos'))}}</b></p>
+                <p><b>{{sprintf('%.2f',$cursos_all->sum('valor_con_peso')/$cursos_all->sum('numerocreditos')>0?$cursos_all->sum('numerocreditos'):1)}}</b></p>
             </div>
         </div>
         <div class="row" style="margin-top: 55px">

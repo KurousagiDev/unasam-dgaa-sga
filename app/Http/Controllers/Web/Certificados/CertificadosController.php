@@ -64,8 +64,18 @@ class CertificadosController extends Controller
     {
         $numero = Certificado::max('numero')  + 1;
 
-        $cursos = DB::connection('sqlsrv')->select('EXEC sga.kw_certificado_show ?,?', [$alumno->alumno, $alumno->escuela->id]);
-        $cursos = $this->convierteConsultaAObjeto($cursos);
+        $cursos_all = DB::connection('sqlsrv')->select('EXEC sga.kw_certificado_show ?,?', [$alumno->alumno, $alumno->escuela->id]);
+        $cursos_all = $this->convierteConsultaAObjeto($cursos_all);
+
+        $cursos_all->map(function ($c, $i){
+            if($i<33){
+                return $c->mitad = true;
+            }
+            return $c->mitad = false;
+        });
+        $cursos = collect();
+        $cursos->primera_mitad = $cursos_all->where('mitad', true);
+        $cursos->segunda_mitad = $cursos_all->where('mitad', false);
 
         $certificado = new Certificado();
         $certificado->alumno_id = $alumno->id;
@@ -74,8 +84,8 @@ class CertificadosController extends Controller
         $certificado->cursos = $cursos->count();
         $certificado->save();
 
-        $pdf = PDF::loadView('certificaciones.alumnos.print', compact('alumno', 'cursos', 'numero', 'certificado'))
-            ->setOption('margin-bottom', '20')->setPaper('A4');
+        $pdf = PDF::loadView('certificaciones.alumnos.print', compact('alumno', 'cursos', 'numero', 'certificado', 'cursos_all'))
+            ->setOption('margin-bottom', '5')->setPaper('A4');
         $pdf->save('res/certificados/' . $certificado->uuid . '.pdf', true);
 
         return $pdf->stream();
