@@ -33,7 +33,7 @@
         </div>
         <div class="row" style="page-break-after: always">
             <div class="col-xs-12">
-                <table class="table table-bordered table-condensed" style="font-size: 12px;">
+                <table class="table table-bordered table-condensed" style="font-size: 11px;">
                     <thead>
                     <tr>
                         <th class="text-center">CÓDIGO</th>
@@ -61,9 +61,9 @@
                 </table>
             </div>
         </div>
-        <div class="row" style="/*background-color: #0b5e79;*/ height: 800px !important; overflow: hidden">
+        <div class="row" style="/*background-color: #0b5e79;*/ height: 825px !important; overflow: hidden">
             <div class="col-xs-12">
-                <table class="table table-bordered table-condensed" style="font-size: 12px;">
+                <table class="table table-bordered table-condensed" style="font-size: 11px;">
                     <thead>
                     <tr>
                         <th class="text-center">CÓDIGO</th>
