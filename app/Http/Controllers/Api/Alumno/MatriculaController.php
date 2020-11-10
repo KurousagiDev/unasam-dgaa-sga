@@ -334,8 +334,8 @@ class MatriculaController extends Controller
 
         if (!user()->administrador()) {
             $materias_eliminadas = $alumno->retiros_materia()->with('rendimiento')->get();
-            $materias = $materias_eliminadas->whereLoose('Curso', $rendimiento->Curso)->count();
-            if ($materias > 1) {
+            $materias = $materias_eliminadas->whereLoose('rendimiento.Curso', $rendimiento->Curso)->count();
+            if ($materias > 0) {
                 return response([
                     'msg' => 'Solo se puede retirar una vez de cada materia'
                 ], 401);
