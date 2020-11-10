@@ -27,7 +27,7 @@ class TutoresController extends Controller
         $departamento = (integer)$departamento;
 
         if($departamento == 45){
-            $docentes = $docentes->whereLoose('tiene_carga', true);
+            $docentes = $docentes->whereLoose('tiene_carga', true)->values();
         }
         return compact('docentes', 'semestre', 'departamentos', 'semestres', 'departamento', 'semestre');
     }
