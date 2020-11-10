@@ -352,7 +352,7 @@ class MatriculaController extends Controller
             ->where('Rendimiento.Curso', $rendimiento->Curso)->where('Rendimiento.Curricula', $rendimiento->Curricula)
             ->where('Rendimiento.Seccion', $rendimiento->Seccion)->where('Rendimiento.Semestre', $rendimiento->Semestre)
             ->select('Rendimiento.Alumno')->distinct('Rendimiento.Alumno')->pluck('Alumno')->count();
-
+/*
         if (!user()->administrador()) {
             if ($matriculados - 1 < (int)$minimo) {
                 return response([
@@ -364,8 +364,9 @@ class MatriculaController extends Controller
             //if (user()->getId() != 69)
 
         }
+*/
         $rendimiento_audit = RendimientoEliminado::create($rendimiento_audit);
-
+/*
         $rendimiento->delete();
 
         $alumno->retiros_materia()->create([
@@ -381,7 +382,7 @@ class MatriculaController extends Controller
             'minimo' => $minimo,
             'matriculados' => $matriculados
         ], 200);
-        /*
+        */
                 $curso->veces = $alumno->rendimientosSinCurricula()
                     ->where('Curso', $curso->Curso)->where('Semestre', '>=', '2015-1')
                     ->where('Semestre', '!=', '2017-0')
@@ -399,7 +400,7 @@ class MatriculaController extends Controller
                         'retirador_type' => get_class(user()),
                         'semestre' => $rendimiento_audit->Semestre,
                         'rendimiento_eliminado_id' => $rendimiento_audit->Rendimiento,
-                        'motivo' => 'Retiro de materias, 10ma semana.'
+                        'motivo' => 'Retiro de materias, 14va semana.'
                     ]);
 
                     return response([
@@ -410,7 +411,7 @@ class MatriculaController extends Controller
 
                 }
 
-        */
+
         return response([
             //  'msg' => 'No se puede eliminar, no está en riesgo académico.',
             'msg' => 'No se puede eliminar.',
