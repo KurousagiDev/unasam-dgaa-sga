@@ -325,13 +325,22 @@ class MatriculaController extends Controller
 
         if (!user()->administrador()) {
             $materias_eliminadas = $alumno->retiros_materia()->where('semestre', $rendimiento->Semestre)->count();
-            if ($materias_eliminadas > 6) {
+            if ($materias_eliminadas > 3) {
+                return response([
+                    'msg' => 'Solo se puede retirar de una materia'
+                ], 401);
+            }
+        }/*
+        if (!user()->administrador()) {
+            $materias_eliminadas = $alumno->retiros_materia()->with('rendimiento')->get();
+            $materias = $materias_eliminadas->whereLoose();
+            if ($materias_eliminadas > 1) {
                 return response([
                     'msg' => 'Solo se puede retirar de una materia'
                 ], 401);
             }
         }
-
+*/
         $curso = $rendimiento->curso;
         $ciclo = $curso->ciclo ? $curso->ciclo->Valor : 1;
         $minimo = MinimoCicloAlumno::select('alumnos_requeridos')->where('escuela_id', (int)$rendimiento->Escuela)
