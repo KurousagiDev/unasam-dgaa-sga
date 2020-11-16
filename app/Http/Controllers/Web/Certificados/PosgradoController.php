@@ -7,6 +7,7 @@ use App\Models\Posgrado\Persona;
 use App\Models\Certificados\Certificado;
 use Carbon\Carbon;
 use DB;
+use Helpers\NumerosEnLetras;
 use PDF;
 use Illuminate\Http\Request;
 
@@ -90,16 +91,17 @@ class PosgradoController extends Controller
         $numero = $request->get('numero');
 
         $notas = collect(DB::connection('posgrado')->select("SELECT * FROM app.kw_rci_obtener_lista_cursos(?)", [$alumno->id]));
-
+        $letras = new NumerosEnLetras();
         $cursos = $alumno->curricula->cursos()->orderBy('codigo')->with('ciclo')->get();
         $cursos = $cursos->sortBy('ciclo.romano');
-        $cursos->map(function ($curso) use ($notas) {
+        $cursos->map(function ($curso) use ($notas, $letras) {
             $c = $notas->where('curso_id', $curso->id)->first();
             $curso->promedio_final = $c ? $c->promedio_final : 0;
             $curso->valor = $c ? $c->promedio_final * $c->numero_creditos : 0;
             $curso->condicion = $c ? ($c->promedio_final >= 14 ? 'A' : 'D') : '';
             $curso->semestre = $c ? $c->semestre : '';
             $curso->abreviacion_aprobado = $c ? $c->abreviacion_aprobado : '';
+            $curso->texto  = $letras->convertir($curso->promedio_final);
             return $curso;
         });
         $resumen = (object)[

@@ -31,7 +31,7 @@
                     continuación se indican:</p>
             </div>
         </div>
-        <div class="row" style="height: 625px">
+        <div class="row" style="height: 615px">
             <div class="col-xs-12">
                 <table class="table table-bordered table-condensed" style="font-size: 11px;">
                     <thead>
@@ -52,7 +52,7 @@
                             <td>{{$curso->nombre}}</td>
                             <td class="text-center">{{$curso->ciclo->romano}}</td>
                             <td class="text-center">{{$curso->numero_creditos}}</td>
-                            <td>{{$curso->promedio_final}}</td>
+                            <td>{{$curso->promedio_final}} ({{$curso->texto}})</td>
                             <td class="text-center">{{$curso->semestre}}</td>
                             <td></td>
                         </tr>
@@ -117,10 +117,17 @@
                 <br> <span class="signature-subtitle">Secretario General</span>
             </div-->
             <div class="col-xs-3 pad-no mar-no text-left">
-                <div style="margin-bottom: 0">{!! QrCode::errorCorrection('H')->margin(0)->size(115)->generate(config('app.url').'/certificaciones/verificar/'.$certificado->uuid) !!}</div>
+                <div style="margin-bottom: 0">{!! QrCode::errorCorrection('L')->margin(0)->size(125)->generate(config('app.url').'/certificaciones/verificar/'.$certificado->uuid) !!}</div>
             </div>
-            <div class="col-xs-9 text-right"  style="font-size: 10px">
-                <div><b> Puede verificar la validez de este certificado en la siguiente url: </b><span
+            <div class="col-xs-9 text-right"  style="font-size: 10px; vertical-align: bottom !important">
+                <br>
+                <br>
+                <br>
+                <br>
+                <br>
+                <br>
+                <br>
+                <div style=" vertical-align: bottom !important"><b> Puede verificar la validez de este certificado en la siguiente url: </b><span
                             class="text-muted">{{config('app.url').'/certificaciones/verificar/'.$certificado->uuid}}</span>
                 </div>
             </div>
