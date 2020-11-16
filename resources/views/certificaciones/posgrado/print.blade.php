@@ -22,10 +22,10 @@
                     <br></p>
             </div>
             <div class="col-xs-4 text-right">
-                <p><b>{{$alumno->Alumno}}</b></p>
+                <p><b>{{$alumno->codigo}}</b></p>
                 <p>&nbsp;</p>
                 <p>&nbsp;</p>
-                <p>Plan de estudios: <b>{{$alumno->curricula->nombre}}</b></p>
+                <!--p>Plan de estudios: <b>{{$alumno->curricula->nombre}}</b></p-->
             </div>
         </div>
         <div class="row">
