@@ -25,7 +25,6 @@
                 <p><b>{{$alumno->codigo}}</b></p>
                 <p>&nbsp;</p>
                 <p>&nbsp;</p>
-                <p>&nbsp;<b>&nbsp;</b></p>
             </div>
         </div>
         <div class="row">
