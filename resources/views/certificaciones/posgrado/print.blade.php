@@ -15,8 +15,11 @@
             <div class="col-xs-8">
                 <p>La Oficina General de Estudios CERTIFICA:</p>
                 <p>Que, don (a): <b>{{$alumno->persona->nombre_completo}}</b><br>
-                    Alumno (a) de la facultad de: <b>{{strtoupper($alumno->curricula->programa->unidad->facultad->nombre)}}</b><br>
-                    Programa de estudios: <b>{{$alumno->curricula->programa->nombre}}</b></p>
+                    Alumno (a) de la Escuela de Postgrado,  {{$alumno->curricula->programa->nivel_id === 1?'de la Maestría':'del Doctorado'}} en: <b>{{strtoupper($alumno->curricula->programa->nombre)}}</b>
+                    @if($alumno->curricula->programa->nivel_id === 1)
+                        <br>Mención: <b>{{$alumno->curricula->programa->mencion}}</b>
+                        @endif
+                    <br></p>
             </div>
             <div class="col-xs-4 text-right">
                 <p><b>{{$alumno->Alumno}}</b></p>
