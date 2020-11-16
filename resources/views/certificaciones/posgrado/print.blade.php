@@ -117,7 +117,7 @@
                 <br> <span class="signature-subtitle">Secretario General</span>
             </div-->
             <div class="col-xs-3 pad-no mar-no text-left">
-                <div style="margin-bottom: 0">{!! QrCode::margin(0)->size(115)->generate(config('app.url').'/certificaciones/verificar/'.$certificado->uuid) !!}</div>
+                <div style="margin-bottom: 0">{!! QrCode::errorCorrection('H')->margin(0)->size(115)->generate(config('app.url').'/certificaciones/verificar/'.$certificado->uuid) !!}</div>
             </div>
             <div class="col-xs-9 text-right"  style="font-size: 10px">
                 <div><b> Puede verificar la validez de este certificado en la siguiente url: </b><span

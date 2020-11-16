@@ -43,7 +43,7 @@
                                 <td>{{$curso->nombre}}</td>
                                 <td class="text-center">{{$curso->ciclo->romano}}</td>
                                 <td class="text-center">{{$curso->numero_creditos}}</td>
-                                <td>{{$curso->promedio_final}}</td>
+                                <td class="text-center">{{$curso->promedio_final}}</td>
                                 <td class="text-center">{{$curso->semestre}}</td>
                                 <td></td>
                             </tr>
