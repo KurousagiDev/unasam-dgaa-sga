@@ -2,6 +2,7 @@
 
 namespace App\Models\Certificados;
 
+use App\Models\Posgrado\Alumno;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
@@ -32,5 +33,8 @@ class Certificado extends Model
     public function alumno()
     {
         return $this->belongsTo(\App\Alumno::class, 'alumno_id', 'id');
+    }  public function alumnopg()
+    {
+        return $this->belongsTo(Alumno::class, 'alumno_id', 'id');
     }
 }

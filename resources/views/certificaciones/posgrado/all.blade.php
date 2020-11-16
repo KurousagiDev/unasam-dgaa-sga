@@ -31,8 +31,8 @@
                     @foreach($certificados as $certificado)
 
                         <tr>
-                            <td>{{$certificado->alumno->alumno}}</td>
-                            <td>{{$certificado->alumno->NombreCompleto}}</td>
+                            <td>{{$certificado->alumnopg->codigo}}</td>
+                            <td>{{$certificado->alumnopg->persona->nombre_completo}}</td>
                             <td>{{sprintf('%04d',$certificado->numero)}}</td>
                             <td class="text-center">
                                 <form action="/certificaciones/certificados/{{$certificado->id}}" method="POST">

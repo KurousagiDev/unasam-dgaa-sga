@@ -152,7 +152,7 @@
                 <br> <span class="signature-subtitle">Secretario General</span>
             </div-->
             <div class="col-xs-3 pad-no mar-no text-right">
-                <div style="margin-bottom: 0">{!! QrCode::margin(0)->size(115)->generate(config('app.url').'/certificaciones/verificar/'.$certificado->uuid) !!}</div>
+                <div style="margin-bottom: 0">{!! QrCode::errorCorrection('L')->margin(0)->size(115)->generate(config('app.url').'/certificaciones/verificar/'.$certificado->uuid) !!}</div>
             </div>
         </div>
         <div class="row" style="margin-top: 30px">
