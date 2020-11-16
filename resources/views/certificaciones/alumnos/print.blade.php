@@ -50,7 +50,7 @@
                         <tr>
                             <td class="text-center">{{$curso->curso}}</td>
                             <td>{{$curso->nombre}}</td>
-                            <td class="text-center">{{$curso->ciclete}}</td>
+                            <td class="text-center">{{$curso->ciclo}}</td>
                             <td class="text-center">{{$curso->numerocreditos}}</td>
                             <td>{{$curso->promedio}} ({{$curso->valor}})</td>
                             <td class="text-center">{{$curso->semestre}}</td>
