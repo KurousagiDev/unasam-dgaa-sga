@@ -14,7 +14,7 @@ class Certificado extends Model
     protected $connection = 'sqlsrv';
 
     protected $fillable = [
-        'numero', 'cursos', 'alumno_id', 'uuid'
+        'numero', 'cursos', 'alumno_id', 'uuid', 'tipo'
     ];
 
     protected $dates = [

@@ -37,9 +37,12 @@
                 @include('layouts.tutoria.menubar.docentes')
             @endif
             @if (guard()=='admin')
-                    <q-item-label header>Certificados</q-item-label>
+                    <q-item-label header>Pregrado</q-item-label>
                     @include('layouts.tutoria.menubar._list_item', ['title' => 'Certificados emitidos','icon' => 'list', 'route' => '/certificaciones'])
                     @include('layouts.tutoria.menubar._list_item', ['title' => 'Emisión de certificados','icon' => 'mdi-karate', 'route' => '/certificaciones/alumnos'])
+                    <q-item-label header>Posgrado</q-item-label>
+                    @include('layouts.tutoria.menubar._list_item', ['title' => 'Certificados emitidos','icon' => 'list', 'route' => '/certificaciones/posgrado'])
+                    @include('layouts.tutoria.menubar._list_item', ['title' => 'Emisión de certificados','icon' => 'mdi-karate', 'route' => '/certificaciones/posgrado/buscar'])
             @endif
             <q-item-label header>Acciones</q-item-label>
             @include('layouts.tutoria.menubar._list_item', ['title' => 'Salir','icon' => 'logout', 'route' => '/logout'])

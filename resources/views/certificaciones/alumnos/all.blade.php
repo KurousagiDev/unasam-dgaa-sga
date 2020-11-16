@@ -2,7 +2,7 @@
 @section('title')
     <div class="col-xs-7">
         <q-toolbar-title>
-           Certificados emitidos
+           Certificados emitidos - Pregrado
         </q-toolbar-title>
     </div>
     <q-space></q-space>

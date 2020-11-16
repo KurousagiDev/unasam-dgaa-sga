@@ -91,6 +91,18 @@ return [
             'schema' => 'public',
         ],
 
+        'posgrado' => [
+            'driver' => 'pgsql',
+            'host' => env('DB_HOST_PG', 'localhost'),
+            'port' => env('DB_PORT_PG', '5432'),
+            'database' => env('DB_DATABASE_PG', 'forge'),
+            'username' => env('DB_USERNAME_PG', 'forge'),
+            'password' => env('DB_PASSWORD_PG', ''),
+            'charset' => 'utf8',
+            'prefix' => '',
+            'schema' => 'app',
+        ],
+
         'sqlsrv' => [
             'driver' => 'sqlsrv',
             'host' => env('DB_HOST_MSSQL', 'localhost'),

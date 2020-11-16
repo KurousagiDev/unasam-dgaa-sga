@@ -17,7 +17,7 @@ class CertificadosController extends Controller
 
     public function getAll()
     {
-        $certificados = Certificado::latest()->get();
+        $certificados = Certificado::where('tipo','pregrado')->latest()->get();
         return view('certificaciones.alumnos.all', compact('certificados'));
 
     }
@@ -58,7 +58,7 @@ class CertificadosController extends Controller
 
     public function show(Alumno $alumno)
     {
-        $numero = Certificado::max('numero') + 1;
+        $numero = Certificado::where('tipo', 'pregrado')->max('numero') + 1;
 
         $cursos = DB::connection('sqlsrv')->select('EXEC sga.kw_certificado_show ?,?', [$alumno->alumno, $alumno->escuela->id]);
         $cursos = $this->convierteConsultaAObjeto($cursos);
@@ -89,6 +89,7 @@ class CertificadosController extends Controller
         $certificado->alumno_id = $alumno->id;
         $certificado->uuid = $alumno->id . '_' . Carbon::now()->timestamp . '_' . $numero;
         $certificado->numero = $numero;
+        $certificado->tipo = 'pregrado';
         $certificado->cursos = $cursos->count();
         $certificado->save();
 

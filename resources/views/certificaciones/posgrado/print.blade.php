@@ -1,0 +1,163 @@
+@extends('print.layout')
+@section('content')
+    <div class="container">
+        <div class="row">
+            <div class="col-xs-12">
+
+            </div>
+        </div>
+        <div class="row" style="margin-top: 50px">
+            <div class="col-xs-12 text-center">
+                <h3>CERTIFICADO DE ESTUDIOS N° CP20 - {{sprintf('%04d',$numero)}}</h3>
+            </div>
+        </div>
+        <div class="row" style="margin-top: 10px">
+            <div class="col-xs-8">
+                <p>La Oficina General de Estudios CERTIFICA:</p>
+                <p>Que, don (a): <b>{{$alumno->persona->nombre_completo}}</b><br>
+                    Alumno (a) de la facultad de: <b>{{strtoupper($alumno->curricula->programa->unidad->facultad->nombre)}}</b><br>
+                    Programa de estudios: <b>{{$alumno->curricula->programa->nombre}}</b></p>
+            </div>
+            <div class="col-xs-4 text-right">
+                <p><b>{{$alumno->Alumno}}</b></p>
+                <p>&nbsp;</p>
+                <p>&nbsp;</p>
+                <p>Plan de estudios: <b>{{$alumno->curricula->nombre}}</b></p>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-xs-12">
+                <p>Ha cursado las asignaturas siguientes habiendo obtenido como promedio las notas finales que a
+                    continuación se indican:</p>
+            </div>
+        </div>
+        <div class="row" style="height: 675px">
+            <div class="col-xs-12">
+                <table class="table table-bordered table-condensed" style="font-size: 11px;">
+                    <thead>
+                    <tr>
+                        <th class="text-center">CÓDIGO</th>
+                        <th>NOMBRE</th>
+                        <th class="text-center">CIC</th>
+                        <th class="text-center">CRE.</th>
+                        <th>NOTA</th>
+                        <th class="text-center">SEMESTRE</th>
+                        <th>OBSERVACIONES</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    @foreach($cursos as $curso)
+                        <tr>
+                            <td class="text-center">{{$curso->codigo}}</td>
+                            <td>{{$curso->nombre}}</td>
+                            <td class="text-center">{{$curso->ciclo->romano}}</td>
+                            <td class="text-center">{{$curso->numero_creditos}}</td>
+                            <td>{{$curso->promedio_final}}</td>
+                            <td class="text-center">{{$curso->semestre}}</td>
+                            <td></td>
+                        </tr>
+                    @endforeach
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-xs-12 text-center">
+                <h5><b>FIN DEL CERTIFICADO</b></h5>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-xs-12">
+                <i>Así consta en las actas de notas finales, resoluciones de convalidación o planes de estudios
+                    equivalentes.</i>
+            </div>
+        </div>
+        <hr>
+        <div class="row">
+            <div class="col-xs-6">
+                <p><b>TOTAL DE CRÉDITOS APROBADOS:</b></p>
+            </div>
+            <div class="col-xs-1">
+                <p><b>{{$resumen->creditos_obligatorios_aprobados + $resumen->creditos_electivos_aprobados}}</b></p>
+            </div>
+            <div class="col-xs-5 text-right">
+                {{--{{Carbon::now()->formatLocalized('%d de %B de %Y')}}--}}
+                <p>Huaraz, {{Carbon::now()->format('d/m/Y')}}</p>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-xs-6">
+                <p><b>PROMEDIO PONDERADO DE CURSOS APROBADOS:</b></p>
+            </div>
+            <div class="col-xs-1">
+                <p><b>{{sprintf('%.2f',$resumen->promedio_ponderado)}}</b></p>
+            </div>
+        </div>
+        <div class="row" style="margin-top: 55px">
+            <div class="col-xs-5 text-center" style="border-top: 1px solid">
+                Mag. Eva Delfina Zarzosa Márquez
+                <br> <span class="signature-subtitle">Secretaria General</span>
+            </div>
+            <!--div class="col-xs-4 text-center" style="border-top: 1px solid">
+                Ms. Erick Giovanny Flores Chacón
+                <br> <span class="signature-subtitle">Jefe de la Oficina General de Estudios</span>
+            </div-->
+            <div class="col-xs-2 text-center">
+                <h4>V°B°</h4>
+            </div>
+            <div class="col-xs-5 text-center" style="border-top: 1px solid">
+                Mag. Victoria Miriam Garro Condezo
+                <br> <span
+                        class="signature-subtitle">Directora de Registro y Certificación Académica</span>
+            </div>
+        </div>
+        <div class="row" style="margin-top: 30px">
+            <!--div class="col-xs-4 text-center" style="border-top: 1px solid">
+                Mag. Eva Delfina Zarzosa Márquez
+                <br> <span class="signature-subtitle">Secretario General</span>
+            </div-->
+            <div class="col-xs-3 pad-no mar-no text-left">
+                <div style="margin-bottom: 0">{!! QrCode::margin(0)->size(115)->generate(config('app.url').'/certificaciones/verificar/'.$certificado->uuid) !!}</div>
+            </div>
+            <div class="col-xs-9 text-right"  style="font-size: 10px">
+                <div><b> Puede verificar la validez de este certificado en la siguiente url: </b><span
+                            class="text-muted">{{config('app.url').'/certificaciones/verificar/'.$certificado->uuid}}</span>
+                </div>
+            </div>
+        </div>
+        <div class="row" style="margin-top: 30px">
+            <!--div class="col-xs-4 text-center" style="border-top: 1px solid">
+                Mag. Eva Delfina Zarzosa Márquez
+                <br> <span class="signature-subtitle">Secretario General</span>
+            </div-->
+        </div>
+    </div>
+@endsection
+@section('css')
+    <style>
+        .signature-subtitle {
+            font-size: 12px;
+        }
+
+        body {
+            color: black;
+            font-family: 'Roboto', sans;
+        }
+
+        tr, thead, tbody, table, td, th {
+            border-color: black !important;
+        }
+
+        td, th {
+            padding: 3px 2px 3px 2px !important;
+            white-space: nowrap !important;
+        }
+
+        .container {
+            padding-right: 5px !important;
+            padding-left: 5px !important;
+            margin-right: 0 !important;
+            margin-left: 0 !important;
+        }
+    </style>
+@endsection
