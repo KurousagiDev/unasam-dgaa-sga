@@ -75,9 +75,9 @@ class PosgradoController extends Controller
             return $curso;
         });
         $resumen = (object)[
-            'creditos_obligatorios_aprobados' => $cursos->where('tipo_id', 1)->where('condicion', 'A')->sum('numero_creditos'),
-            'creditos_electivos_aprobados' => $cursos->where('tipo_id', 2)->where('condicion', 'A')->sum('numero_creditos'),
-            'promedio_ponderado' => $cursos->sum('valor')/$cursos->sum('numero_creditos')
+            'creditos_obligatorios_aprobados' => $cursos->whereLoose('tipo_id', 1)->whereLoose('condicion', 'A')->sum('numero_creditos'),
+            'creditos_electivos_aprobados' => $cursos->whereLoose('tipo_id', 2)->whereLoose('condicion', 'A')->sum('numero_creditos'),
+            'promedio_ponderado' => $cursos->whereLoose('condicion', 'A')->sum('valor')/$cursos->whereLoose('condicion', 'A')->sum('numero_creditos')
         ];
 
         return view('certificaciones.posgrado.show', compact('alumno', 'cursos', 'numero', 'resumen'));
@@ -103,9 +103,9 @@ class PosgradoController extends Controller
             return $curso;
         });
         $resumen = (object)[
-            'creditos_obligatorios_aprobados' => $cursos->where('tipo_id', 1)->where('condicion', 'A')->sum('numero_creditos'),
-            'creditos_electivos_aprobados' => $cursos->where('tipo_id', 2)->where('condicion', 'A')->sum('numero_creditos'),
-            'promedio_ponderado' => $cursos->sum('valor')/$cursos->sum('numero_creditos')
+            'creditos_obligatorios_aprobados' => $cursos->whereLoose('tipo_id', 1)->whereLoose('condicion', 'A')->sum('numero_creditos'),
+            'creditos_electivos_aprobados' => $cursos->whereLoose('tipo_id', 2)->whereLoose('condicion', 'A')->sum('numero_creditos'),
+            'promedio_ponderado' => $cursos->whereLoose('condicion', 'A')->sum('valor')/$cursos->whereLoose('condicion', 'A')->sum('numero_creditos')
         ];
 
 

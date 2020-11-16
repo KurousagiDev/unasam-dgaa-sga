@@ -17,6 +17,7 @@ class CreateCertifTable extends Migration
             $table->integer('alumno_id');
             $table->integer('numero');
             $table->integer('cursos');
+            $table->string('tipo');
             $table->string('uuid');
             $table->timestamps();
             $table->softDeletes();

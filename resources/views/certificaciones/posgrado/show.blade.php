@@ -37,7 +37,7 @@
                         </tr>
                         </thead>
                         <tbody>
-                        @foreach($cursos as $curso)
+                        @foreach($cursos->whereLoose('condicion', 'A') as $curso)
                             <tr>
                                 <td class="text-center">{{$curso->codigo}}</td>
                                 <td>{{$curso->nombre}}</td>
