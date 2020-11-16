@@ -18,6 +18,8 @@
                     Alumno (a) de la Escuela de Postgrado,  {{$alumno->curricula->programa->nivel_id === 1?'de la Maestría':'del Doctorado'}} en: <b>{{strtoupper($alumno->curricula->programa->nombre)}}</b>
                     @if($alumno->curricula->programa->nivel_id === 1)
                         <br>Mención: <b>{{$alumno->curricula->programa->mencion}}</b>
+                        @else
+                        <br>--
                         @endif
                     <br></p>
             </div>
