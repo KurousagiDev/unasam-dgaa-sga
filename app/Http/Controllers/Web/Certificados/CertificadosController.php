@@ -73,7 +73,7 @@ class CertificadosController extends Controller
         $numero = $request->get('numero');
 
         $cursos_all = DB::connection('sqlsrv')->select('EXEC sga.kw_certificado_show ?,?', [$alumno->alumno, $alumno->escuela->id]);
-        $cursos_all = $this->convierteConsultaAObjeto($cursos_all);
+        $cursos_all = $this->convierteConsultaAObjeto($cursos_all)->sortBy('ciclete')->values();
 
         $cursos_all->map(function ($c, $i) {
             if ($i < 39) {

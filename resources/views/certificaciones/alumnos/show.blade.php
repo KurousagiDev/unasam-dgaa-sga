@@ -37,7 +37,7 @@
                         </tr>
                         </thead>
                         <tbody>
-                        @foreach($cursos as $curso)
+                        @foreach($cursos->sortBy('ciclete') as $curso)
                             <tr>
                                 <td class="text-center">{{$curso->curso}}</td>
                                 <td>{{$curso->nombre}}</td>
