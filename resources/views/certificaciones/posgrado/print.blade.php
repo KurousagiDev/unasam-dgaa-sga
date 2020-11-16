@@ -31,7 +31,7 @@
                     continuación se indican:</p>
             </div>
         </div>
-        <div class="row" style="height: 675px">
+        <div class="row" style="height: 625px">
             <div class="col-xs-12">
                 <table class="table table-bordered table-condensed" style="font-size: 11px;">
                     <thead>
