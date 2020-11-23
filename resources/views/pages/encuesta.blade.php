@@ -12,10 +12,10 @@
 {{--Content--}}
 @section('content')
     <div class="row">
-        <div class="col-md-6">
+        <div class="col-md-2">
             <img src="/images/bg/bg_encuesta_20201_pmsut_docentes.jpeg" style="width: 100%" alt="">
         </div>
-        <div class="col-md-6">
+        <div class="col-md-8">
             <div class="panel panel-bordered-primary" id="app">
                 <div class="panel-body">
                     <div class="row">
@@ -23,22 +23,14 @@
                             <img src="{{ asset('/images/logo_frase_md.png')}}"
                                  width="200px" height="50px" alt="Unasam">
                         </div>
-                        <div class="col-md-4 text-center">
-                            <img src="{{ asset('/images/logo_pmesut.png')}}"
-                                 width="200px" height="50px" alt="PMESUT">
-                        </div>
-                        <div class="col-md-4 text-center">
-                            <img src="{{ asset('/images/logo_british.png')}}"
-                                 width="200px" height="50px" alt="British Council">
-                        </div>
                     </div>
                     <hr>
                     <form action="{{route('lectura.store')}}" method="POST">
-                        <input type="hidden" name="anuncio_id" value="12">
+                        <input type="hidden" name="anuncio_id" value="13">
                         {{csrf_field()}}
                         <div class="row">
                             <div class="col-md-12">
-                                <iframe src="https://forms.office.com/Pages/ResponsePage.aspx?id=wXVirt3MRkCyoWJFosyj7Ews8O5z811MuzNUQPbW2wxUNVowSjI0OTdUMTI1UzRFUlhKRlJNTFk1Ti4u" width="100%" height="747" frameborder="0" marginheight="0" marginwidth="0">Cargando…</iframe>
+                                <iframe src="https://docs.google.com/forms/d/e/1FAIpQLSf20Iqca5WW5gtzXF6B2bmMlnZuut2YfW9CB7Fnu_5ufwYkcA/viewform?embedded=true" width="100%" height="747" frameborder="0" marginheight="0" marginwidth="0">Cargando…</iframe>
                             </div>
                         </div>
                         <hr>

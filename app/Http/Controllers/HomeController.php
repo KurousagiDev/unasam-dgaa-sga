@@ -59,7 +59,7 @@ class HomeController extends Controller
             if (TecnologiaDigital::where('usuario_id', user()->getId())->where('usuario_type', get_class(user()))->get()->isEmpty()) {
                 return redirect(route('evaluaciones.tecnologias.index'));
             }
-            if (Lectura::where('usuario_id', user()->getId())->where('anuncio_id', 12)->get()->isEmpty()) {
+            if (Lectura::where('usuario_id', user()->getId())->where('anuncio_id', 13)->get()->isEmpty()) {
                 return redirect(route('encuesta.index'));
             }
             if(user()->dnis()->count() === 0){
@@ -72,7 +72,7 @@ class HomeController extends Controller
             if (FichaDocente::where('usuario_id', user()->getId())->where('usuario_type', get_class(user()))->get()->isEmpty()) {
                 return redirect(route('evaluaciones.ficha_docente.index'));
             }
-            if (Lectura::where('usuario_id', user()->getId())->where('anuncio_id', 12)->get()->isEmpty()) {
+            if (Lectura::where('usuario_id', user()->getId())->where('anuncio_id', 13)->get()->isEmpty()) {
                 return redirect(route('encuesta.index'));
             }
             /*
