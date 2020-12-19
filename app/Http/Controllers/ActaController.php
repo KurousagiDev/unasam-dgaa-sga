@@ -122,13 +122,13 @@ class ActaController extends Controller
     {
         $curso_programado = CursoProgramado::find($curso);
         if (guard() == 'docente') {
-            abort(403, 'Proceso de validación finalizada');
+         //   abort(403, 'Proceso de validación finalizada');
             if ($curso_programado->TrabajadorTeoria != user()->getId()) {
                 return response('No puede acceder', 403);
-            }
+            }/*
             if(!$curso_programado->no_presencial){
                 abort(403, 'El coordinador de nivelación no ha señalado que este curso se puede dictar de manera no presencial.');
-            }
+            }*/
         }
         $formulas = Formula::where('curso_programado_id', $curso)->lists('id');
         Nota::whereIn('formula_id', $formulas)->where('valor', 21)->update([
