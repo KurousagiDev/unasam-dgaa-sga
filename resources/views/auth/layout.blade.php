@@ -13,7 +13,7 @@
         <div class="session-carousel slide" data-ride="carousel" data-interval="3000">
             <div class="carousel-inner" role="listbox">
                 <div class="item active"
-                     style="background-image:url(/images/bg/bg_elecciones_2020_6.jpg);
+                     style="background-image:url(/images/bg/bg_elecciones_2020_4.jpg);
                 background-size:contain;background-repeat: no-repeat;background-position: 50% 50%;">
                 </div>
                 <div class="item"
@@ -21,7 +21,7 @@
                 background-size:contain;background-repeat: no-repeat;background-position: 50% 50%;">
                 </div>
                 <div class="item"
-                     style="background-image:url(/images/bg/bg_elecciones_2020_4.jpg);
+                     style="background-image:url(/images/bg/bg_elecciones_2020_6.jpg);
                 background-size:contain;background-repeat: no-repeat;background-position: 50% 50%;">
                 </div>
                 <!--a class="item active" href="https://bit.ly/31tp0GG"
