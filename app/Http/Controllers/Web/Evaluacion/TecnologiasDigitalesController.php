@@ -22,7 +22,7 @@ class TecnologiasDigitalesController extends Controller
         if(!$tecnologia){
             $tecnologia = new TecnologiaDigital();
         }
-        return view('evaluaciones.tecnologias', compact('tecnologia'));
+        return view('evaluaciones.tecnologias_20202', compact('tecnologia'));
     }
 
     /**
@@ -45,6 +45,7 @@ class TecnologiasDigitalesController extends Controller
     {
         $data = $request->all();
         $data['usuario_id'] = user()->getId();
+        $data['discapacidad'] = utf8_decode($data['discapacidad']);
         $data['usuario_type'] = get_class(user());
         TecnologiaDigital::where('usuario_id', user()->getId())->where('usuario_type', get_class(user()))->delete();
         TecnologiaDigital::create($data);
