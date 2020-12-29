@@ -59,19 +59,19 @@ class CheckIfEncuestaLlena
             }
         }
         if (guard() == 'alumno') {
-
+/*
             if (EntregaDatosMoviles::where('usuario_id', user()->getId())->where('usuario_type', get_class(user()))->get()->isEmpty()) {
                 return redirect(route('evaluaciones.entrega_datos_moviles.create'));
             }
             if (ActualizacionDatos::where('usuario_id', user()->getId())->where('usuario_type', get_class(user()))->get()->isEmpty()) {
                 return redirect(route('evaluaciones.actualizacion_datos.create'));
-            }
+            }*/
             if (TecnologiaDigital::where('usuario_id', user()->getId())->where('usuario_type', get_class(user()))->get()->isEmpty()) {
                 return redirect(route('evaluaciones.tecnologias.index'));
-            }
+            }/*
             if (Lectura::where('usuario_id', user()->getId())->where('anuncio_id', 13)->get()->isEmpty()) {
                   return redirect(route('encuesta.index'));
-            }
+            }*/
             /*
             $respuestas = Respuesta::where('alumno_id', user()->getId())->where('semestre', '2019-2')->count();
             if ($respuestas < 1 && user()->escuela->id == 9) {
