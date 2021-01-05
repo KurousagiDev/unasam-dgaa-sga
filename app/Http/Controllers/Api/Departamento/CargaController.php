@@ -428,13 +428,11 @@ class CargaController extends Controller
                         'mensaje' => 'No puede eliminar o modificar la carga ya programada'
                     ], 403);
                 }
-
             }
 
             if(user()->id == 49){
                 Rendimiento::where('Curso', $curso->Curso)->where('Escuela', $curso->Escuela)->where('Curricula', $curso->Curricula)
                     ->where('Seccion', $curso->Seccion)->where('Semestre', $curso->Semestre)->where('Sede', '01')->delete();
-
             }
             /*    Rendimiento::where('Curso', $curso->Curso)->where('Escuela', $curso->Escuela)->where('Curricula', $curso->Curricula)
                     ->where('Seccion', $curso->Seccion)->where('Semestre', $curso->Semestre)->where('Sede', '01')->delete();
