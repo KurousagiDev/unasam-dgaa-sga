@@ -196,6 +196,12 @@ class ClaseController extends Controller
 
     public function regularizar(Trabajador $trabajador, $curso_programado_id, Request $request)
     {
+
+        return response([
+            'message' => 'Periodo de cambio de grupos terminado'
+        ], 403);
+
+
         $tipo = $request->get('tipo');
         $clase_id = $request->get('clase_id');
         $curso_programado_type = $request->get('curso_programado_type');
