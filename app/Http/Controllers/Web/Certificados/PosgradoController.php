@@ -62,7 +62,7 @@ class PosgradoController extends Controller
     {
         $numero = Certificado::where('tipo', 'posgrado_2021')->max('numero') + 1;
 
-        $notas = collect(DB::connection('posgrado_2021')->select("SELECT * FROM app.kw_rci_obtener_lista_cursos(?)", [$alumno->id]));
+        $notas = collect(DB::connection('posgrado')->select("SELECT * FROM app.kw_rci_obtener_lista_cursos(?)", [$alumno->id]));
 
         $cursos = $alumno->curricula->cursos()->orderBy('codigo')->with('ciclo')->get();
         $cursos = $cursos->sortBy('ciclo.romano');
@@ -90,7 +90,7 @@ class PosgradoController extends Controller
     {
         $numero = $request->get('numero');
 
-        $notas = collect(DB::connection('posgrado_2021')->select("SELECT * FROM app.kw_rci_obtener_lista_cursos(?)", [$alumno->id]));
+        $notas = collect(DB::connection('posgrado')->select("SELECT * FROM app.kw_rci_obtener_lista_cursos(?)", [$alumno->id]));
         $letras = new NumerosEnLetras();
         $cursos = $alumno->curricula->cursos()->orderBy('codigo')->with('ciclo')->get();
         $cursos = $cursos->sortBy('ciclo.romano');
