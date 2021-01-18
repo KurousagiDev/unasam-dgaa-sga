@@ -19,9 +19,9 @@
                     Escuela profesional: <b>{{$alumno->escuela->nombre}}</b></p>
             </div>
             <div class="col-xs-4 text-right">
+                <p></p>
+                <p>&nbsp;</p>
                 <p><b>{{$alumno->alumno}}</b></p>
-                <p>&nbsp;</p>
-                <p>&nbsp;</p>
                 <p>Plan de estudios: <b>{{$alumno->Curricula}}</b></p>
             </div>
         </div>
