@@ -8,7 +8,7 @@
         </div>
         <div class="row" style="margin-top: 50px">
             <div class="col-xs-12 text-center">
-                <h3>CERTIFICADO DE ESTUDIOS N° CP20 - {{sprintf('%04d',$numero)}}</h3>
+                <h3>CERTIFICADO DE ESTUDIOS N° CP21 - {{sprintf('%04d',$numero)}}</h3>
             </div>
         </div>
         <div class="row" style="margin-top: 10px">
@@ -24,9 +24,10 @@
                     <br></p>
             </div>
             <div class="col-xs-4 text-right">
+                <p></p>
+                <p>&nbsp;</p>
+                <p>&nbsp;</p>
                 <p><b>{{$alumno->codigo}}</b></p>
-                <p>&nbsp;</p>
-                <p>&nbsp;</p>
             </div>
         </div>
         <div class="row">

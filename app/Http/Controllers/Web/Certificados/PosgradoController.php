@@ -60,9 +60,9 @@ class PosgradoController extends Controller
 
     public function show(Alumno $alumno)
     {
-        $numero = Certificado::where('tipo', 'posgrado')->max('numero') + 1;
+        $numero = Certificado::where('tipo', 'posgrado_2021')->max('numero') + 1;
 
-        $notas = collect(DB::connection('posgrado')->select("SELECT * FROM app.kw_rci_obtener_lista_cursos(?)", [$alumno->id]));
+        $notas = collect(DB::connection('posgrado_2021')->select("SELECT * FROM app.kw_rci_obtener_lista_cursos(?)", [$alumno->id]));
 
         $cursos = $alumno->curricula->cursos()->orderBy('codigo')->with('ciclo')->get();
         $cursos = $cursos->sortBy('ciclo.romano');
@@ -90,7 +90,7 @@ class PosgradoController extends Controller
     {
         $numero = $request->get('numero');
 
-        $notas = collect(DB::connection('posgrado')->select("SELECT * FROM app.kw_rci_obtener_lista_cursos(?)", [$alumno->id]));
+        $notas = collect(DB::connection('posgrado_2021')->select("SELECT * FROM app.kw_rci_obtener_lista_cursos(?)", [$alumno->id]));
         $letras = new NumerosEnLetras();
         $cursos = $alumno->curricula->cursos()->orderBy('codigo')->with('ciclo')->get();
         $cursos = $cursos->sortBy('ciclo.romano');
@@ -116,7 +116,7 @@ class PosgradoController extends Controller
         $certificado->alumno_id = $alumno->id;
         $certificado->uuid = $alumno->id . '_' . Carbon::now()->timestamp . '_' . $numero;
         $certificado->numero = $numero;
-        $certificado->tipo = 'posgrado';
+        $certificado->tipo = 'posgrado_2021';
         $certificado->cursos = $cursos->count();
         $certificado->save();
 
