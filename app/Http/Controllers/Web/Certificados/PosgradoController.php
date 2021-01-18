@@ -19,7 +19,7 @@ class PosgradoController extends Controller
 
     public function getAll()
     {
-        $certificados = Certificado::where('tipo','posgrado')->latest()->get();
+        $certificados = Certificado::where('tipo','posgrado_2021')->latest()->get();
         return view('certificaciones.posgrado.all', compact('certificados'));
 
     }
