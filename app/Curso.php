@@ -6,6 +6,7 @@ use App\Models\RequerimientoMateria;
 use App\Models\Sga\AdaptacionNoPresencial;
 use App\Models\Sga\AnalisisNoPresencial;
 use App\Models\Sga\CursoAreaFormativa;
+use App\Models\Sga\CursoSemestre;
 use App\Models\Sga\EvaluacionCoherencia;
 use App\Models\Sga\ObservacionSumilla;
 use App\Models\Sga\PlanCapacidad;
@@ -88,6 +89,10 @@ class Curso extends Model
     public function requerimientos_materia()
     {
         return $this->hasMany(RequerimientoMateria::class, 'curso_id', 'id');
+    }
+    public function curso_semestre()
+    {
+        return $this->hasMany(CursoSemestre::class, 'curso_id', 'id');
     }
 
 
