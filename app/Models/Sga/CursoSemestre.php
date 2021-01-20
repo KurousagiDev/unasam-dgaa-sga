@@ -14,7 +14,7 @@ class CursoSemestre extends Model
     protected $connection = 'sqlsrv';
 
     protected $fillable = [
-        'curso_id', 'semestre_id', 'solicitante_type', 'solicitante_id', 'critico', 'programable'
+        'curso_id', 'semestre_id', 'solicitante_type', 'solicitante_id', 'critico', 'programable', 'deleted_by'
     ];
 
     protected $casts = [

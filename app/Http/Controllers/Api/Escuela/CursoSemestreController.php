@@ -152,6 +152,7 @@ class CursoSemestreController extends Controller
             return compact('mensaje');
         }
 
+        CursoSemestre::where('curso_id', $curso->curso_id)->where('semestre_id', $curso->semestre_id)->update(['deleted_by' => user()->getId()]);
         CursoSemestre::where('curso_id', $curso->curso_id)->where('semestre_id', $curso->semestre_id)->delete();
         $solicitado = false;
 
