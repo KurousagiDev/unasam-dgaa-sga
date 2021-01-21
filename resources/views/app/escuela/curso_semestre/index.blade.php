@@ -45,7 +45,7 @@
                         </div>
                         <div class="col-md-2">
                             <label>&nbsp;</label><br>
-                            <a :href="'/escuela/'+escuela_id+'/requerimientos?semestre='+semestre_id"
+                            <a :href="'/escuela/'+escuela_id+'/curso_semestre?semestre='+semestre_id"
                                class="btn btn-default">Seleccionar
                             </a>
                         </div>
