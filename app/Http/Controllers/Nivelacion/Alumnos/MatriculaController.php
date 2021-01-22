@@ -314,7 +314,7 @@ class MatriculaController extends Controller
 
         RendimientoEliminado::create($rendimiento_audit);
 
-        $rendimiento->delete();
+        //$rendimiento->delete();
     }
 
     private function checkIfMatriculaHabilitada($alumno)

@@ -226,78 +226,7 @@ class PreMatriculaController extends Controller
      */
     public function destroy(Alumno $alumno, $id)
     {
-        if (user()->esConsultas()) {
-            return response([
-                'msg' => 'No se puede modificar'
-            ], 401);
-        }
-        $rendimiento = Rendimiento::findOrFail($id);
 
-        if (!user()->administrador()) {
-
-            return response([
-                'msg' => 'No se puede modificar'
-            ], 401);
-
-        }
-        if(guard() === 'alumno'){
-            abort(403);
-        }
-        $rendimiento_audit = $rendimiento->toArray();
-        unset($rendimiento_audit['Rendimiento']);
-        $rendimiento_audit['razon_eliminacion'] = utf8_decode('Eliminado por retiro de materias 4ta semana, 10ma semana');
-        $rendimiento_audit['usuario'] = user()->getName();
-        $rendimiento_audit['fecha_eliminacion'] = Carbon::now()->toDateTimeString();
-
-        $materias_eliminadas = $alumno->retiros_materia()->where('semestre', $rendimiento->Semestre)->count();
-        if ($materias_eliminadas > 0) {
-            return response([
-                'msg' => 'Solo se puede retirar de una materia'
-            ], 401);
-        }
-
-        $curso = $rendimiento->curso;
-        $ciclo = $curso->ciclo ? $curso->ciclo->Valor : 1;
-        $minimo = MinimoCicloAlumno::select('alumnos_requeridos')->where('escuela_id', (int)$rendimiento->Escuela)
-            ->where('semestre', $rendimiento->Semestre)
-            ->where('ciclo_minimo', '<=', $ciclo)->where('ciclo_maximo', '>=', $ciclo)
-            ->first();
-
-        $minimo = $minimo ? $minimo->alumnos_requeridos : 10;
-
-        $matriculados = Rendimiento::join('CursoProgramado', function ($join) {
-            $join->on('CursoProgramado.Escuela', '=', 'Rendimiento.Escuela');
-            $join->on('CursoProgramado.Curricula', '=', 'Rendimiento.Curricula');
-            $join->on('CursoProgramado.Curso', '=', 'Rendimiento.Curso');
-            $join->on('CursoProgramado.Semestre', '=', 'Rendimiento.Semestre');
-            $join->on('CursoProgramado.Seccion', '=', "Rendimiento.Seccion");
-        })->where('Rendimiento.Semestre', $rendimiento->Semestre)
-            ->where('Rendimiento.Escuela', $alumno->Escuela)->where('Rendimiento.TipoAprobado', 'M')
-            ->where('Rendimiento.Curso', $rendimiento->Curso)->where('Rendimiento.Curricula', $rendimiento->Curricula)
-            ->where('Rendimiento.Seccion', $rendimiento->Seccion)->where('Rendimiento.Semestre', $rendimiento->Semestre)
-            ->select('Rendimiento.Alumno')->distinct('Rendimiento.Alumno')->pluck('Alumno')->count();
-
-        if (!user()->administrador()) {
-            if (user()->getId() != 69)
-                if ($matriculados - 1 < (int)$minimo) {
-                    return response([
-                        'message' => 'No se puede eliminar, el curso bajaría del número mínimo de alumnos.',
-                        'minimo' => $minimo,
-                        'matriculados' => $matriculados
-                    ], 401);
-                }
-        }
-        $rendimiento_audit = RendimientoEliminado::create($rendimiento_audit);
-        $alumno->retiros_materia()->create([
-            'retirador_id' => user()->getId(),
-            'retirador_type' => get_class(user()),
-            'semestre' => $rendimiento_audit->Semestre,
-            'rendimiento_eliminado_id' => $rendimiento_audit->Rendimiento,
-            'motivo' => 'Retiro de materias, 4ta semana.'
-        ]);
-        if ($rendimiento->Vez >= 3) {
-            $rendimiento->delete();
-        }
     }
 
     private function checkIfMatriculaHabilitada($alumno)
