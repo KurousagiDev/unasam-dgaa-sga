@@ -86,9 +86,7 @@ class PreMatriculaController extends Controller
         if (user()->esConsultas()) {
             return back();
         }
-        if (!user()->administrador()) {
-            // return abort(403);
-        }
+
         $sin_restricciones_horario = false;
         $sin_restricciones_capacidad = false;
         if (user()->administrador()) {
@@ -97,6 +95,9 @@ class PreMatriculaController extends Controller
         }
 
         $semestre = $this->inicializarSemestre($request);
+        if($semestre != config('settings.semestre')){
+            abort(403);
+        }
         $estado_alumno = $alumno->estado()->where('semestre', $semestre)->first();
         if (!$estado_alumno->puede_matricularse) {
             abort(403, 'Alumno Desactivado');
@@ -239,7 +240,9 @@ class PreMatriculaController extends Controller
             ], 401);
 
         }
-
+        if(guard() === 'alumno'){
+            abort(403);
+        }
         $rendimiento_audit = $rendimiento->toArray();
         unset($rendimiento_audit['Rendimiento']);
         $rendimiento_audit['razon_eliminacion'] = utf8_decode('Eliminado por retiro de materias 4ta semana, 10ma semana');

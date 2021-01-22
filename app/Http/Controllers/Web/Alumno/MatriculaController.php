@@ -343,7 +343,9 @@ class MatriculaController extends Controller
 
         */
         }
-
+        if($rendimiento->Semestre != config('settings.semestre')){
+            abort(403);
+        }
         $rendimiento->delete();
     }
 

@@ -254,7 +254,9 @@ class PreMatriculaController extends Controller
         $rendimiento_audit['fecha_eliminacion'] = Carbon::now()->toDateTimeString();
 
         RendimientoEliminado::create($rendimiento_audit);
-
+        if($rendimiento->Semestre != config('settings.semestre')){
+            abort(403);
+        }
         $rendimiento->delete();
     }
 

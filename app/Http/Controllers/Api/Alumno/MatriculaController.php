@@ -303,6 +303,9 @@ class MatriculaController extends Controller
 
         }
 
+        if(guard() === 'alumno'){
+            abort(403);
+        }
         $rendimiento = Rendimiento::findOrFail($id);
         /*  if ($alumno->pago == 1) {
               return response([
