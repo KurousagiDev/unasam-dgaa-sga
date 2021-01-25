@@ -149,9 +149,9 @@ class MatriculaController extends Controller
         if ($semestre == '2019-0') {
             return redirect(route('alumno.prematricula.show', [$alumno, $semestre]));
         }
-        if ($semestre == '2020-1') {
+        if ($semestre == '2020-2') {
             if (!user()->administrador()) {
-                //  abort(403, 'No se puede imprimir una ficha para la prematrícula');
+                abort(403, 'No se puede imprimir una ficha para la prematrícula');
             }
         }
         if ($semestre == '2019-2') {
