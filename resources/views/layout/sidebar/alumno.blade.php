@@ -86,14 +86,14 @@ user()), 'icon' => 'ti-bar-chart', 'text' => 'Todos los reportes', 'is_title' =>
 
 {{--Prematricula
 @include('layout.sidebar._sidebar_item', ['id' => 'evaluacion_tecno', 'url' => '/evaluaciones/entrega_datos_moviles/create', 'icon' => 'pli-check','text' => 'Entrega de datos móviles', 'is_title' => true, 'new' => true])
---}}
+
 <li>
     <a href="{{route('alumno.prematricula.create', user())}}">
         <i class="fa fa-newspaper-o"></i>
         <span class="menu-title">Prematrícula 2020-1</span>
     </a>
 </li>
-
+--}}
 {{--Sílabos--}}
 
 {{--Horarios--}}
