@@ -96,6 +96,14 @@
                         </tr>
                     @endforeach
                     </tbody>
+                    <tfooter>
+                        <tr>
+                            <th colspan="3" class="text-right"><b>Totales</b></th>
+                            <th class="text-center">{{$cursos_all->sum('numerocreditos')}}</th>
+                            <th class="text-center">{{$cursos_all->sum('horasteoria')}}</th>
+                            <th class="text-center">{{$cursos_all->sum('horaspractica')}}</th>
+                        </tr>
+                    </tfooter>
                 </table>
             </div>
         </div>
@@ -118,14 +126,9 @@
             <div class="col-xs-1">
                 <p><b>{{$cursos_all->sum('numerocreditos')}}</b></p>
             </div>
-            <div class="col-xs-2">
-                <p><b>HT: </b>{{$cursos_all->sum('horasteoria')}}</p>
+            <div class="col-xs-3">
+                <p><b>Total de horas: </b>{{$cursos_all->sum('horasteoria') + $cursos_all->sum('horaspractica')}}</p>
             </div>
-
-            <div class="col-xs-2">
-                <p><b>HP: </b>{{$cursos_all->sum('horaspractica')}}</p>
-            </div>
-
             <div class="col-xs-2 text-right">
                 {{--{{Carbon::now()->formatLocalized('%d de %B de %Y')}}--}}
                 <p>Huaraz, {{Carbon::now()->format('d/m/Y')}}</p>
