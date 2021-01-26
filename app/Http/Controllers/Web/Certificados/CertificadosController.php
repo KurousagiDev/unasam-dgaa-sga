@@ -97,7 +97,7 @@ class CertificadosController extends Controller
         if($request->has('con_horas')){
             $view = 'print_horas';
         }
-        return view('certificaciones.alumnos.'.$view, compact('alumno', 'cursos', 'numero', 'certificado', 'cursos_all'));
+       // return view('certificaciones.alumnos.'.$view, compact('alumno', 'cursos', 'numero', 'certificado', 'cursos_all'));
 
         $pdf = PDF::loadView('certificaciones.alumnos.'.$view, compact('alumno', 'cursos', 'numero', 'certificado', 'cursos_all'))
             ->setOption('margin-bottom', '5')->setPaper('A4');
