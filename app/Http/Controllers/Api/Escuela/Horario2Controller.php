@@ -140,9 +140,8 @@ class Horario2Controller extends Controller
                 ->where('CursoProgramado.tipo', '!=', 'H')
                 ->select('CargaLectivaZet.Horario')
                 ->distinct('CargaLectivaZet.Horario')
-                ->get();
-
-            dd($horas_por_dia);
+                ->get()
+                ->count();
             if ($horas_por_dia + 1 > 6) {
                 $sin_errores = false;
                 $mensaje = 'No se pueden asignar más de 6 horas a un docente por día.';
