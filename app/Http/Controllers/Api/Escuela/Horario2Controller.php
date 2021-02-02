@@ -127,8 +127,17 @@ class Horario2Controller extends Controller
 
         if (!user()->administrador() && !user()->esJefeLaboratorio()) {
             $horas_por_dia = CargaLectiva::join('Horario', 'CargaLectivaZet.Horario', '=', 'Horario.Horario')
+                ->join('CursoProgramado', function ($join) {
+                    $join->on('CursoProgramado.Sede', '=', 'CargaLectivaZet.Sede')
+                        ->on('CursoProgramado.Semestre', '=', 'CargaLectivaZet.Semestre')
+                        ->on('CursoProgramado.Escuela', '=', 'CargaLectivaZet.Escuela')
+                        ->on('CursoProgramado.Curricula', '=', 'CargaLectivaZet.Curricula')
+                        ->on('CursoProgramado.Curso', '=', 'CargaLectivaZet.Curso')
+                        ->on('CursoProgramado.Seccion', '=', 'CargaLectivaZet.Seccion');
+                })
                 ->where('CargaLectivaZet.Semestre', $curso->semestre)->where('CargaLectivaZet.Trabajador', $curso->docente_id)
                 ->where('Horario.Dia', $turno->Dia)
+                ->where('CursoProgramado.tipo', '!=', 'H')
                 ->select('CargaLectivaZet.Horario')
                 ->distinct('CargaLectivaZet.Horario')
                 ->get()
