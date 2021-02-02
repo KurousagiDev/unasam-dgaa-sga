@@ -128,12 +128,12 @@ class Horario2Controller extends Controller
         if (!user()->administrador() && !user()->esJefeLaboratorio()) {
             $horas_por_dia = CargaLectiva::join('Horario', 'CargaLectivaZet.Horario', '=', 'Horario.Horario')
                 ->join('CursoProgramado', function ($join) {
-                    $join->on('CursoProgramado.Sede', '=', 'CargaLectivaZet.Sede')
-                        ->on('CursoProgramado.Semestre', '=', 'CargaLectivaZet.Semestre')
-                        ->on('CursoProgramado.Escuela', '=', 'CargaLectivaZet.Escuela')
-                        ->on('CursoProgramado.Curricula', '=', 'CargaLectivaZet.Curricula')
-                        ->on('CursoProgramado.Curso', '=', 'CargaLectivaZet.Curso')
-                        ->on('CursoProgramado.Seccion', '=', 'CargaLectivaZet.Seccion');
+                    $join->on('CursoProgramado.Sede', '=', 'CargaLectivaZet.Sede');
+                    $join->on('CursoProgramado.Semestre', '=', 'CargaLectivaZet.Semestre');
+                    $join->on('CursoProgramado.Escuela', '=', 'CargaLectivaZet.Escuela');
+                    $join->on('CursoProgramado.Curricula', '=', 'CargaLectivaZet.Curricula');
+                    $join->on('CursoProgramado.Curso', '=', 'CargaLectivaZet.Curso');
+                    $join->on('CursoProgramado.Seccion', '=', 'CargaLectivaZet.Seccion');
                 })
                 ->where('CargaLectivaZet.Semestre', $curso->semestre)->where('CargaLectivaZet.Trabajador', $curso->docente_id)
                 ->where('Horario.Dia', $turno->Dia)
@@ -144,7 +144,7 @@ class Horario2Controller extends Controller
                 ->count();
             if ($horas_por_dia + 1 > 6) {
                 $sin_errores = false;
-                $mensaje = 'No se pueden asignar más de 6 horas a un docente por día.)';
+                $mensaje = 'No se pueden asignar más de 6 horas a un docente por día.';
             }
         }
 
