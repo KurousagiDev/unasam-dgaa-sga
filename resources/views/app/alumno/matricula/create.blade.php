@@ -252,7 +252,7 @@
             @if (guard()=='admin')
                 <div class="row text-center mar-top">
                     <div class="col-md-12">
-                        <button class="btn btn-info btn-lg hidden-print"
+                       {{-- <button class="btn btn-info btn-lg hidden-print"
                                 v-if="!validado"
                                 v-on:click="verificar()">
                             <i class="pli-security-check"></i> Validar Matrícula
@@ -261,7 +261,7 @@
                                 v-else
                                 v-on:click="verificar()">
                             <i class="pli-unlock"></i> Quitar validación
-                        </button>
+                        </button>--}}
                     </div>
                 </div>
                 <hr>
