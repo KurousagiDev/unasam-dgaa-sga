@@ -267,7 +267,7 @@
                 <hr>
                 <div class="row" style="padding-left: 5px; padding-right: 5px">
                     <div class="col-md-12">
-                        <div class="form-group">
+                     {{--  <div class="form-group">
                             <label for="boleta_matricula" class="control-label">Boleta de matrícula:</label>
                             <table class="table table-condensed table-bordered">
                                 <thead>
@@ -291,7 +291,7 @@
                                 </tbody>
                             </table>
 
-                        </div>
+                        </div>--}}
                     </div>
 
                 </div>
