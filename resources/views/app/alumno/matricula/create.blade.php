@@ -340,7 +340,7 @@
                     </div>
                 </div>
                 <div class="row" style="padding-left: 5px; padding-right: 5px">
-                    <div class="col-md-9">
+                 {{--   <div class="col-md-9">
                         <button class="btn btn-bordered-primary btn-hover-primary btn-labeled fa fa-save hidden-print"
                                 v-on:click="guardarBoleta()">
                             Guardar
@@ -349,7 +349,7 @@
                     <div class="col-md-3 text-right">
                         <button class="btn btn-bordered-danger btn-hover-danger btn-icon fa fa-trash hidden-print"
                                 v-on:click="eliminarBoleta()"></button>
-                    </div>
+                    </div>--}}
                 </div>
                 <hr>
             @endif
