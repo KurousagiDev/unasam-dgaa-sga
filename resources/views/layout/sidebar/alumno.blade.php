@@ -76,13 +76,13 @@ user()), 'icon' => 'ti-bar-chart', 'text' => 'Todos los reportes', 'is_title' =>
 
 
 <li class="list-header">Procesos</li>
-{{--Matricula
+{{--Matricula--}}
 <li>
     <a href="{{route('alumno.matricula.create', user())}}">
         <i class="fa fa-newspaper-o"></i>
-        <span class="menu-title">Matrícula 2019-1</span>
+        <span class="menu-title">Matrícula 2020-2</span>
     </a>
-</li>--}}
+</li>
 
 {{--Prematricula
 @include('layout.sidebar._sidebar_item', ['id' => 'evaluacion_tecno', 'url' => '/evaluaciones/entrega_datos_moviles/create', 'icon' => 'pli-check','text' => 'Entrega de datos móviles', 'is_title' => true, 'new' => true])
