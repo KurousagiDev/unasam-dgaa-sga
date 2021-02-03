@@ -297,6 +297,7 @@
                 </div>
                 <div class="row" style="padding-left: 5px; padding-right: 5px">
                     <div class="col-md-12">
+                        {{--
                         <div class="form-group">
                             <label for="boleta_matricula" class="control-label">Boletas de créditos:</label>
 
@@ -330,6 +331,11 @@
                                 </tr>
                                 </tbody>
                             </table>
+                        </div>
+
+                        --}}
+                        <div class="alert alert-info">
+                            <h4>La validación de matrícula se activará en breve</h4>
                         </div>
                     </div>
                 </div>
