@@ -121,8 +121,10 @@ class MatriculaController extends Controller
         /**
          * No revisar la capacidad para estos alumnos
          */
-        if ($estado_alumno->estado_id == '34') {
-            //  $sin_restricciones_capacidad = true;
+        if (guard()=='admin') {
+            if (user()->id == 25) {
+              $sin_restricciones_capacidad = true;
+            }
         }
         if (!user()->administrador()) {
             if ($alumno->pago) {
