@@ -283,11 +283,11 @@ class MatriculaController extends Controller
 
 
         if (!user()->administrador()) {
-           /* if (!$rendimiento->modificable) {
+           if (!$rendimiento->modificable) {
                 return response([
                     'message' => 'No se puede modificar'
                 ], 403);
-            }*/
+            }
             /*  abort(403);*/
         }
 

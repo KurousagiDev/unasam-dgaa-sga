@@ -113,9 +113,7 @@ class MatriculaController extends Controller
         if (!user()->administrador()) {
 
             /*if($estado_alumno->estado_id != 42){
- return response([
-                'message' => 'La matrícula no está en las fechas permitidas. Error 0x05'
-            ], 403);
+
             }*/
         }
         /**
