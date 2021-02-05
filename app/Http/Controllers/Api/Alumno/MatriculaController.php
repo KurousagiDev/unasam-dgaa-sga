@@ -122,6 +122,7 @@ class MatriculaController extends Controller
         if (guard()=='admin') {
             if (user()->id == 23) {
               $sin_restricciones_capacidad = true;
+                $sin_restricciones_horario = true;
             }
         }
         if (!user()->administrador()) {
