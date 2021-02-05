@@ -215,7 +215,7 @@ class MatriculaController extends Controller
         $paralelos = $alumno->rendimientos()->where('Semestre', $semestre)->where('Observaciones','LIKE','Paralel%')->count();
 
         if ($paralelos > 0 && $request->has('paralelo')){
-            abort(403);
+            return response(['message' => 'Solo puede seleccionar un paralelo'], 403);
         }
         $rendimiento = Rendimiento::create([
             'Alumno' => $alumno->getId(),
