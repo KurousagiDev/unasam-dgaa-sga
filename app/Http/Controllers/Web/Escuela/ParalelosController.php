@@ -26,7 +26,7 @@ class ParalelosController extends Controller
         ]);
 
         $alumnos = $this->convierteConsultaAObjeto(collect($alumnos));
-
+        $alumnos = $alumnos->whereLoose('puede_llevar_paralelos', true);
         $alumnos->map(function($a) use ($semestre) {
             $a->cursos = collect(DB::connection('sqlsrv')->select('EXEC sga.kw_escuela_paralelos_edit_listar_materias ?,?', [
                 $a->codigo, $semestre
