@@ -93,7 +93,8 @@
                         curricula: curso.curso.curricula,
                         veces: curso.veces,
                         mostrar: curso.llevable,
-                        motivo: 'Paralelos - ' + curso.justificacion
+                        motivo: 'Paralelos - ' + curso.justificacion,
+                        paralelo: true
                     }).then(function (response) {
                         swal('Completado', 'Agregado', 'success');
                         curso.matriculado = true;

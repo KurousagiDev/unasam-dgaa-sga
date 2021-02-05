@@ -210,6 +210,12 @@ class MatriculaController extends Controller
         $extra = $sin_restricciones_capacidad?'Sin restriccion capacidad. ':'';
         $extra = $extra . ($sin_restricciones_horario?'Sin restriccion horario. ':'');
 
+
+        $paralelos = $alumno->rendimientos()->where('Semestre', $semestre)->where('Observaciones','LIKE','Paralel%')->count();
+
+        if ($paralelos > 0 && $request->has('paralelo')){
+            abort(403);
+        }
         $rendimiento = Rendimiento::create([
             'Alumno' => $alumno->getId(),
             'Curso' => $request->get('curso'),
