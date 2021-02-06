@@ -27,7 +27,7 @@
                 </div>
                 <div class="col-md-4">
                     <label>&nbsp;</label><br>
-                    <a href="'/escuela/'+escuela_id+'/paralelos'" class="btn btn-primary btn-labeled fa fa-hand-o-up">
+                    <a :href="'/escuela/'+escuela_id+'/paralelos'" class="btn btn-primary btn-labeled fa fa-hand-o-up">
                         Seleccionar
                     </a>
                 </div>
