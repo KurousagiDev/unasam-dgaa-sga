@@ -12,15 +12,15 @@
     <div class="session-wrapper">
         <div class="session-carousel slide" data-ride="carousel" data-interval="3000">
             <div class="carousel-inner" role="listbox">
-                <div class="item active"
-                     style="background-image:url(/images/bg/bg_prematricula_2_20202.jpg);
-                background-size:contain;background-repeat: no-repeat;background-position: 50% 50%;">
-                </div>
-                <!--a class="item active" href="https://bit.ly/31tp0GG"
-                     style="background-image:url(/images/bg/bg_capacitacion_tutoria.png);
+                <a class="item active" href="https://bit.ly/3tHxAhm"
+                     style="background-image:url(/images/bg/bg_certificacion_curso_1.png);
                 background-size:contain;background-repeat: no-repeat;background-position: 50% 50%;">
                 </a>
-                <a href="https://drive.google.com/open?id=16CSEg6Pr0nrtHaPpfbPgisxQ6jDATq45" class="item"
+                <a class="item" href="https://bit.ly/3tHxAhm"
+                     style="background-image:url(/images/bg/bg_certificacion_curso_2.png);
+                background-size:contain;background-repeat: no-repeat;background-position: 50% 50%;">
+                </a>
+                <!--a href="https://drive.google.com/open?id=16CSEg6Pr0nrtHaPpfbPgisxQ6jDATq45" class="item"
                      style="background-image:url(/images/bg/bg_guia_capacitacion_20201.png);
                 background-size:contain;background-repeat: no-repeat;background-position: 50% 50%;">
                 </a>
