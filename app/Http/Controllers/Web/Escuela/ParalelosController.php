@@ -102,6 +102,10 @@ class ParalelosController extends Controller
             abort(403);
         }
 
+        if(!user()->administrador) {
+            abort(403);
+        }
+
         $cursos = DB::connection('sqlsrv')->select('EXEC sga.kw_escuela_paralelos_edit_listar_materias ?,?', [
             $alumno->getId(), $semestre
         ]);
