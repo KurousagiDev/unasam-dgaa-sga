@@ -13,11 +13,15 @@
         <div class="session-carousel slide" data-ride="carousel" data-interval="3000">
             <div class="carousel-inner" role="listbox">
                 <a class="item active" href="https://bit.ly/3tHxAhm"
-                     style="background-image:url(/images/bg/bg_certificacion_curso_1.png);
+                     style="background-image:url(/images/bg/bg_capacitacion_british_docentes_1.png);
                 background-size:contain;background-repeat: no-repeat;background-position: 50% 50%;">
                 </a>
                 <a class="item" href="https://bit.ly/3tHxAhm"
-                     style="background-image:url(/images/bg/bg_certificacion_curso_2.png);
+                     style="background-image:url(/images/bg/bg_capacitacion_british_docentes_2.png);
+                background-size:contain;background-repeat: no-repeat;background-position: 50% 50%;">
+                </a>
+                <a class="item" href="https://bit.ly/3tHxAhm"
+                     style="background-image:url(/images/bg/bg_capacitacion_british_docentes_3.png);
                 background-size:contain;background-repeat: no-repeat;background-position: 50% 50%;">
                 </a>
                 <!--a href="https://drive.google.com/open?id=16CSEg6Pr0nrtHaPpfbPgisxQ6jDATq45" class="item"
