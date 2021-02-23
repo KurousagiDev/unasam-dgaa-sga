@@ -9,22 +9,26 @@
 @include('layout.sidebar._sidebar_item', ['id' => 'cursos_analisis_no_presencial_index', 'url' => route('escuela.analisis_no_presencial.index', [user()->escuelas->first()]),'icon' => 'ti-file', 'text' => '1. Condiciones de la adaptación', 'is_title' => true, 'new' => true, 'class'=> 'bg-warning'])
 @include('layout.sidebar._sidebar_item', ['id' => 'cursos_adaptacion_no_presencial_index', 'url' => route('escuela.adaptacion_no_presencial.index', [user()->escuelas->first()]),'icon' => 'ti-file', 'text' => '2. Alcances de la adaptación', 'is_title' => true, 'new' => true, 'class'=> 'bg-pink'])
 --}}
-@include('layout.sidebar._sidebar_item', ['id' => 'escuela_s03_index', 'url' => route('escuela.s03.index', user()->escuelas->first()), 'icon' => 'pli-check','text' => 'Reportes de asistencia', 'is_title' => true, 'new' => true])
+
+@include('layout.sidebar._sidebar_item', ['id' => 'escuela_voucher_index', 'url' => '/escuela/' . user()->escuelas->first()->id . '/voucher', 'icon' => 'pli-receipt','text' => 'Validación de vouchers', 'is_title' => true,  'new' => true, 'class'=> 'bg-warning'])
+@include('layout.sidebar._sidebar_item', ['id' => 'escuela_s03_index', 'url' => route('escuela.s03.index', user()->escuelas->first()), 'icon' => 'pli-check','text' => 'Reportes de asistencia', 'is_title' => true])
 
 @include('layout.sidebar._sidebar_item', ['id' => 'escuela_requerimientos_index', 'url' => route('escuela.requerimientos.index', [user()->escuelas->first(),'semestre'=> config('settings.semestre')]), 'icon' => 'ti-file', 'text' => 'Requerimiento de cursos', 'is_title' => true])
 {{--
 @include('layout.sidebar._sidebar_item', ['id' => 'escuela_curso_semestre_index', 'url' => route('escuela.curso_semestre.index', [user()->escuelas->first(),'semestre'=> config('settings.semestre')]), 'icon' => 'ti-file', 'text' => 'Oferta de cursos', 'is_title' => true, 'new' => true, 'class'=> 'bg-warning'])
 --}}
 @include('layout.sidebar._sidebar_item', ['id' => 'escuela_horario_index', 'url' => route('escuela.horario.index', user()->escuelas->first()), 'icon' => 'ti-calendar','text' => 'Elaboración de horarios', 'is_title' => true])
+
+{{--Asistencia
+@include('layout.sidebar._sidebar_item', ['id' => 'escuela_suspension_iexcelndex', 'url' => route('suspension.show', user()->escuelas->first()), 'icon' => 'fa fa-calendar-times-o','text' => 'Registro de suspensión de clases', 'is_title' => true])
+
 <a href="{{route('escuela.reincorporacion.index', [user()->escuelas->first()])}}" class="active">
     <i class="fa fa-dollar"></i>
     <span class="menu-title">
         Matrícula por reincorporación
     </span>
 </a>
-@include('layout.sidebar._sidebar_item', ['id' => 'escuela_paralelos_index', 'url' => route('escuela.paralelos.index', user()->escuelas->first()), 'icon' => 'pli-arrow-inside','text' => 'Materias paralelas', 'is_title' => true,  'new' => true, 'class'=> 'bg-warning'])
-{{--Asistencia
-@include('layout.sidebar._sidebar_item', ['id' => 'escuela_suspension_iexcelndex', 'url' => route('suspension.show', user()->escuelas->first()), 'icon' => 'fa fa-calendar-times-o','text' => 'Registro de suspensión de clases', 'is_title' => true])
+@include('layout.sidebar._sidebar_item', ['id' => 'escuela_paralelos_index', 'url' => route('escuela.paralelos.index', user()->escuelas->first()), 'icon' => 'pli-arrow-inside','text' => 'Materias paralelas', 'is_title' => true])
 
 
 

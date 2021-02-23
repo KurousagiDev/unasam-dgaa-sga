@@ -11,6 +11,7 @@ use App\Models\Certificados\Solicitud;
 use App\Models\Evaluacion\Progreso;
 use App\Models\Sga\CompromisoAlumno;
 use App\Models\Sga\JustificacionEspecial;
+use App\Models\Sga\Voucher;
 use App\Models\Tutoria\Tutor;
 use App\Models\Tutoria\Tutorado;
 
@@ -106,6 +107,16 @@ class Alumno extends Authenticatable
     public function dnis()
     {
         return $this->hasMany(Models\Alumno\Dni::class, 'alumno_id', 'alumno');
+    }
+    /**
+     * Retorna los vouchers
+     *
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany
+     */
+
+    public function vouchers()
+    {
+        return $this->hasMany(Voucher::class, 'alumno_id', 'alumno');
     }
 
     /**

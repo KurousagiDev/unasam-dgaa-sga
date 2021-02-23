@@ -179,8 +179,6 @@
 @endsection
 @section('js')
     <script src="{{asset('js/plugins/lodash.js')}}"></script>
-    <script data-cfasync='false' type='text/javascript'
-            src='//p259243.clksite.com/adServe/banners?tid=259243_499314_0&tagid=2'></script>
     <script>
         new Vue({
             el: "#app",

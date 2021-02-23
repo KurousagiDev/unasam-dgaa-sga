@@ -13,6 +13,7 @@ Route::group(['middleware' => ['web', 'auth:admin']], function () {
     Route::get('departamento/{departamento}/carga/imprimir', 'Web\Departamento\CargaController@create_print')->name('departamento.carga.imprimir');
 
     Route::resource('escuela.dni', 'Web\Escuela\DniController');
+    Route::resource('escuela.voucher', 'Web\Escuela\VoucherController');
 
 
     /**

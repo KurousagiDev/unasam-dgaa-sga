@@ -62,6 +62,11 @@ Route::group(['middleware' => ['web', 'auth:admin,alumno','encuesta']], function
     Route::resource('alumno.password', 'Web\Alumno\CambioPasswordController');
     Route::resource('alumno.compromiso', 'Web\Alumno\CompromisoController');
 
+
+    Route::get('alumno/{alumno}/voucher/{semestre}', 'Web\Alumno\VoucherController@index');
+    Route::post('alumno/{alumno}/voucher/{semestre}', 'Web\Alumno\VoucherController@store');
+    Route::delete('vouchers/{voucher}', 'Web\Alumno\VoucherController@destroy');
+    Route::patch('vouchers/{voucher}', 'Web\Alumno\VoucherController@update');
     /**
      * Matrícula y Prematrícula
      */
