@@ -15,7 +15,7 @@
                                 <label class="text-light text-bold">Escuela</label>
                                 <select class="form-control" name="escuela_id" id="escuela_id" v-model="escuela_id">
                                     @foreach($escuelas as $e)
-                                        <option value="{{$e->escuela_id}}">{{$e->nombre}}</option>
+                                        <option value="{{$e->id}}">{{$e->nombre}}</option>
                                     @endforeach
                                 </select>
                             </div>
