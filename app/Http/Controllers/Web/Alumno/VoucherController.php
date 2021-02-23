@@ -18,6 +18,12 @@ class VoucherController extends Controller
         if($semestre->Semestre != config('settings.semestre')){
             abort(403);
         }
+        if(guard() == 'alumno'){
+            if(user()->getId() !== $alumno->alumno){
+               abort(403);
+            }
+        }
+
         $vouchers = $alumno->vouchers()->where('semestre', $semestre->Semestre)->with('alumno')->get();
         return view('app.alumno.voucher.index', compact('alumno','semestre','vouchers'));
     }
@@ -32,6 +38,11 @@ class VoucherController extends Controller
             'tipo' => 'required'
         ]);
 
+        if(guard() == 'alumno'){
+            if(user()->getId() !== $alumno->alumno){
+                abort(403);
+            }
+        }
         if($semestre->Semestre != config('settings.semestre')){
             abort(403);
         }
