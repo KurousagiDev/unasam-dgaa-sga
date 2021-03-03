@@ -301,38 +301,32 @@ class MatriculaController extends Controller
         }
 
         if (!user()->administrador()) {
-            return response([
+         /*   return response([
                 'message' => 'La matrícula en esta escuela no está en las fechas permitidas'
           ], 403);
-
+            */
         }
 
         if(guard() === 'alumno'){
             abort(403);
         }
         $rendimiento = Rendimiento::findOrFail($id);
-        /*  if ($alumno->pago == 1) {
+          if ($alumno->pago == 1) {
               return response([
                   'message' => 'No se puede modificar, ya está validado'
               ], 401);
           }
-        */
-        if (!user()->administrador()) {
-            /*  return response([
-                  'msg' => 'No se puede modificar'
-              ], 401);*/
 
-        }
 
         $rendimiento_audit = $rendimiento->toArray();
         //  unset($rendimiento_audit['Rendimiento']);
-        $rendimiento_audit['razon_eliminacion'] = utf8_decode('Retiro de materias 10ma semana');
+        $rendimiento_audit['razon_eliminacion'] = utf8_decode('Retiro de materias 4ta semana');
         $rendimiento_audit['usuario'] = user()->getName();
         $rendimiento_audit['fecha_eliminacion'] = Carbon::now()->toDateTimeString();
 
         if (!user()->administrador()) {
             $materias_eliminadas = $alumno->retiros_materia()->where('semestre', $rendimiento->Semestre)->count();
-            if ($materias_eliminadas > 3) {
+            if ($materias_eliminadas > 0) {
                 return response([
                     'msg' => 'Solo se puede retirar de una materia'
                 ], 401);
@@ -369,7 +363,7 @@ class MatriculaController extends Controller
             ->where('Rendimiento.Curso', $rendimiento->Curso)->where('Rendimiento.Curricula', $rendimiento->Curricula)
             ->where('Rendimiento.Seccion', $rendimiento->Seccion)->where('Rendimiento.Semestre', $rendimiento->Semestre)
             ->select('Rendimiento.Alumno')->distinct('Rendimiento.Alumno')->pluck('Alumno')->count();
-/*
+
         if (!user()->administrador()) {
             if ($matriculados - 1 < (int)$minimo) {
                 return response([
@@ -381,9 +375,9 @@ class MatriculaController extends Controller
             //if (user()->getId() != 69)
 
         }
-*/
+
         $rendimiento_audit = RendimientoEliminado::create($rendimiento_audit);
-/*
+
         $rendimiento->delete();
 
         $alumno->retiros_materia()->create([
@@ -399,7 +393,7 @@ class MatriculaController extends Controller
             'minimo' => $minimo,
             'matriculados' => $matriculados
         ], 200);
-        */
+    /*
                 $curso->veces = $alumno->rendimientosSinCurricula()
                     ->where('Curso', $curso->Curso)->where('Semestre', '>=', '2015-1')
                     ->where('Semestre', '!=', '2017-0')
@@ -428,7 +422,7 @@ class MatriculaController extends Controller
 
                 }
 
-
+        */
         return response([
             //  'msg' => 'No se puede eliminar, no está en riesgo académico.',
             'msg' => 'No se puede eliminar.',
