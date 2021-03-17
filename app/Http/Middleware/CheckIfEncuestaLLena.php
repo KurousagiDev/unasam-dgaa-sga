@@ -63,9 +63,10 @@ class CheckIfEncuestaLlena
             if (EntregaDatosMoviles::where('usuario_id', user()->getId())->where('usuario_type', get_class(user()))->get()->isEmpty()) {
                 return redirect(route('evaluaciones.entrega_datos_moviles.create'));
             }
-            if (ActualizacionDatos::where('usuario_id', user()->getId())->where('usuario_type', get_class(user()))->get()->isEmpty()) {
-                return redirect(route('evaluaciones.actualizacion_datos.create'));
             }*/
+            if (ActualizacionDatos::where('modificado', true)->where('usuario_id', user()->getId())->where('usuario_type', get_class(user()))->get()->isEmpty()) {
+                return redirect(route('evaluaciones.actualizacion_datos.create'));
+            }
             if (TecnologiaDigital::where('usuario_id', user()->getId())->where('usuario_type', get_class(user()))->get()->isEmpty()) {
                 return redirect(route('evaluaciones.tecnologias.index'));
             }/*

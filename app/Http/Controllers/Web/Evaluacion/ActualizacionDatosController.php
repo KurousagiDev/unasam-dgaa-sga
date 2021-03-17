@@ -23,6 +23,7 @@ class ActualizacionDatosController extends Controller
         $data = $request->all();
         $data['cacerio'] = utf8_encode($data['cacerio']);
         $data['direccion'] = utf8_encode($data['direccion']);
+        $data['modificado'] = true;
         $data['usuario_type'] = get_class(user());
         $data['usuario_id'] = user()->getId();
 

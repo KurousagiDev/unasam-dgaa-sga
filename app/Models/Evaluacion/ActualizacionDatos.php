@@ -12,6 +12,10 @@ class ActualizacionDatos extends Model
     protected $connection = 'sqlsrv';
 
     protected $fillable = [
-        'distrito_id', 'cacerio', 'direccion','usuario_id','usuario_type'
+        'distrito_id', 'cacerio', 'direccion','usuario_id','usuario_type','modificado'
+    ];
+
+    protected $casts = [
+        'modificado' => 'boolean'
     ];
 }
