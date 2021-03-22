@@ -38,6 +38,9 @@ class PlanPolicy
             $guard = guard();
         }
         if ($guard === 'admin') {
+            if($plan->id >= 30){
+                return false;
+            }
             return $usuario->escuelas->contains('id', $plan->escuela_id);
         }
         return false;
@@ -61,6 +64,9 @@ class PlanPolicy
             $guard = guard();
         }
         if ($guard === 'admin') {
+            if($plan->id >= 30){
+                return false;
+            }
             return $usuario->escuelas->contains('id', $plan->escuela_id);
         }
         return false;
