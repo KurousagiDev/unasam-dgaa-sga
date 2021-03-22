@@ -106,20 +106,21 @@ class PlanesController extends Controller
 
 
         list($competencias_genericas, $areas, $competencias_especificas, $cursos_coherencias, $coherencias) = $api->prepararCoherencias($plan);
-        $datos_coherencias = compact('competencias_genericas','areas','competencias_especificas','cursos_coherencias','coherencias');
+        $datos_coherencias = compact('competencias_genericas', 'areas', 'competencias_especificas', 'cursos_coherencias', 'coherencias');
 
         list($grupos, $valoraciones) = $api->prepararValoraciones($plan);
-        $datos_valoraciones = compact('grupos','valoraciones');
+        $datos_valoraciones = compact('grupos', 'valoraciones');
         //return view('plan_estudios.planes.show', compact('plan'));
 
         $curricula = $plan->escuela->curriculas()->where('Curricula', $plan->curricula)->firstOrFail();
-        if(user()->administrador() && $request->has('pdf')){
-            return view('plan_estudios.planes.show', compact('plan', 'ciclos', 'cursos','datos_coherencias','datos_valoraciones','curricula'));
+        if (user()->administrador() && $request->has('pdf')) {
+            return view('plan_estudios.planes.show', compact('plan', 'ciclos', 'cursos', 'datos_coherencias', 'datos_valoraciones', 'curricula'));
         }
-        return PDF::loadView('plan_estudios.planes.show', compact('plan', 'ciclos', 'cursos','datos_coherencias','datos_valoraciones','curricula'))
+        return PDF::loadView('plan_estudios.planes.show', compact('plan', 'ciclos', 'cursos', 'datos_coherencias', 'datos_valoraciones', 'curricula'))
             ->setPaper('A4')->stream();
     }
-    public function show_test ($plan)
+
+    public function show_test($plan)
     {
         $plan = PlanEstudio::findOrFail($plan);
         $this->authorizeForUser(user(), 'show', $plan);
@@ -137,28 +138,28 @@ class PlanesController extends Controller
 
 
         list($competencias_genericas, $areas, $competencias_especificas, $cursos_coherencias, $coherencias) = $api->prepararCoherencias($plan);
-        $datos_coherencias = compact('competencias_genericas','areas','competencias_especificas','cursos_coherencias','coherencias');
+        $datos_coherencias = compact('competencias_genericas', 'areas', 'competencias_especificas', 'cursos_coherencias', 'coherencias');
 
         list($grupos, $valoraciones) = $api->prepararValoraciones($plan);
-        $datos_valoraciones = compact('grupos','valoraciones');
+        $datos_valoraciones = compact('grupos', 'valoraciones');
         //return view('plan_estudios.planes.show', compact('plan'));
 
         $curricula = $plan->escuela->curriculas()->where('Curricula', $plan->curricula)->firstOrFail();
         $pdf = new PDFMerger();
         $pdfs = collect();
-        for ($i = 0; $i<=13;$i++){
+        for ($i = 0; $i <= 13; $i++) {
             $view = $i;
-            $var = 'show_'.$i;
-            $pdfs[$var] = PDF::loadView('plan_estudios.planes.show_test', compact('view','plan', 'ciclos', 'cursos','datos_coherencias','datos_valoraciones','curricula'))
+            $var = 'show_' . $i;
+            $pdfs[$var] = PDF::loadView('plan_estudios.planes.show_test', compact('view', 'plan', 'ciclos', 'cursos', 'datos_coherencias', 'datos_valoraciones', 'curricula'))
                 ->setPaper('A4');
-            if($i == 13){
+            if ($i == 13) {
                 $pdfs[$var]->setOrientation('landscape');
             }
-            if (Storage::exists('public/planes/' . $plan->escuela_id.'-'.$plan->curricula.'/'.$var.'.pdf')) {
-                Storage::delete('public/planes/' . $plan->escuela_id.'-'.$plan->curricula.'/'.$var.'.pdf');
+            if (Storage::exists('public/planes/' . $plan->escuela_id . '-' . $plan->curricula . '/' . $var . '.pdf')) {
+                Storage::delete('public/planes/' . $plan->escuela_id . '-' . $plan->curricula . '/' . $var . '.pdf');
             }
-            $pdfs[$var]->save(storage_path('app/public/planes/' . $plan->escuela_id.'-'.$plan->curricula.'/'.$var.'.pdf'));
-            $pdf->addPDF(storage_path('app/public/planes/' . $plan->escuela_id.'-'.$plan->curricula.'/'.$var.'.pdf'), 'all');
+            $pdfs[$var]->save(storage_path('app/public/planes/' . $plan->escuela_id . '-' . $plan->curricula . '/' . $var . '.pdf'));
+            $pdf->addPDF(storage_path('app/public/planes/' . $plan->escuela_id . '-' . $plan->curricula . '/' . $var . '.pdf'), 'all');
 
         }
 
@@ -167,7 +168,7 @@ class PlanesController extends Controller
 
         // Return binary content as response
         return response($binaryContent)
-            ->header('Content-type' , 'application/pdf');
+            ->header('Content-type', 'application/pdf');
     }
 
     public function observaciones($plan)
@@ -224,32 +225,48 @@ class PlanesController extends Controller
         return view('plan_estudios.planes.edit', compact('plan', 'datos', 'escuelas'));
     }
 
-    public function edit($plan)
+    public function edit($plan, Request $request)
     {
         $plan = PlanEstudio::findOrFail($plan);
-        $this->authorizeForUser(user(), 'edit', $plan);
-        $datos = DB::connection('sqlsrv')->select('EXEC plan_curricular.kw_plan_estudios_escuela_obtener_estadisticas2 ?', [$plan->id]);
+        $old = $request->has('old');
+        if ($old) {
+            $this->authorizeForUser(user(), 'edit_old', $plan);
+            $datos = DB::connection('sqlsrv')->select('EXEC plan_curricular.kw_plan_estudios_escuela_obtener_estadisticas_edit ?', [$plan->id]);
+            $datos = $this->convierteConsultaAObjeto($datos)->first();
 
-        $datos = $this->convierteConsultaAObjeto($datos)->first();
-        $escuelas = Escuela::where('activo', true)->get();
-        /*
-           * TODO
-           * Preparar para grupos de planes curriculares
-           * Corregir el hard code >= 30
-           */
+            $escuelas = Escuela::where('activo', true)->get();
+            $planes = PlanEstudio::select('id', 'escuela_id', 'porcentaje')->where('id', '<', 30)->get();
+            $escuelas->map(function ($escuela) use ($planes) {
+                $p = $planes->whereLoose('escuela_id', $escuela->id)->first();
+                $escuela->porcentaje = $p ? $p->porcentaje : 0;
+                $escuela->plan_id = $p ? $p->id : 0;
+                return $escuela;
+            });
 
-        $planes = PlanEstudio::select('id', 'escuela_id', 'porcentaje')->where('id', '>=', 30)->get();
-        $escuelas->map(function ($escuela) use ($planes) {
-            $p = $planes->whereLoose('escuela_id', $escuela->id)->first();
-            $escuela->porcentaje = $p ? $p->porcentaje : 0;
-            $escuela->plan_id = $p ? $p->id : 0;
-            return $escuela;
-        });
+            $escuelas = $escuelas->sortByDesc('porcentaje');
+            return view('plan_estudios.planes.edit', compact('plan', 'datos', 'escuelas'));
+        } else {
+            $this->authorizeForUser(user(), 'edit', $plan);
+            $datos = DB::connection('sqlsrv')->select('EXEC plan_curricular.kw_plan_estudios_escuela_obtener_estadisticas2 ?', [$plan->id]);
+            $datos = $this->convierteConsultaAObjeto($datos)->first();
+            $escuelas = Escuela::where('activo', true)->get();
+            /*
+               * TODO
+               * Preparar para grupos de planes curriculares
+               * Corregir el hard code >= 30
+               */
 
-        $escuelas = $escuelas->sortByDesc('porcentaje');
+            $planes = PlanEstudio::select('id', 'escuela_id', 'porcentaje')->where('id', '>=', 30)->get();
+            $escuelas->map(function ($escuela) use ($planes) {
+                $p = $planes->whereLoose('escuela_id', $escuela->id)->first();
+                $escuela->porcentaje = $p ? $p->porcentaje : 0;
+                $escuela->plan_id = $p ? $p->id : 0;
+                return $escuela;
+            });
 
-
-        return view('plan_estudios.planes.edit2', compact('plan', 'datos', 'escuelas'));
+            $escuelas = $escuelas->sortByDesc('porcentaje');
+            return view('plan_estudios.planes.edit2', compact('plan', 'datos', 'escuelas'));
+        }
     }
 
     /**
@@ -420,7 +437,7 @@ class PlanesController extends Controller
         $plan = PlanEstudio::findOrFail($plan);
         $this->authorizeForUser(user(), 'show', $plan);
 
-        return view('plan_estudios.planes.3_areas_formacion', compact('plan'));
+        return view('plan_estudios.planes.edit.5_area_general', compact('plan'));
     }
 
     public function organizacion($plan)

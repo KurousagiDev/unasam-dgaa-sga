@@ -208,7 +208,7 @@ Route::group(['prefix' => 'plan_estudios', 'middleware' => ['web', 'auth:admin,d
 
     /**Temporales*/
     Route::get('plan/{plan}/diagnostico', 'Api\PlanEstudios\PlanesController@obtenerDiagnostico')->name('plan_estudios.plan.diagnostico');
-    Route::post('plan/{plan}/diagnostico', 'Api\PlanEstudios\PlanesController@guardarDatosGenerales')->name('plan_estudios.plan.datos_generales.store');
+    Route::post('plan/{plan}/diagnostico', 'Api\PlanEstudios\PlanesController@guardarDiagnostico')->name('plan_estudios.plan.diagnostico.store');
 
     Route::get('plan/{plan}/areas_formacion', 'Api\PlanEstudios\PlanesController@obtenerAreasFormacion')->name('plan_estudios.plan.areas_formacion');
     Route::post('plan/{plan}/areas_formacion', 'Api\PlanEstudios\PlanesController@guardarAreasFormacion')->name('plan_estudios.plan.areas_formacion.store');

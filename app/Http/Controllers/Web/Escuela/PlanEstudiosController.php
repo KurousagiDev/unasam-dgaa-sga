@@ -47,7 +47,7 @@ class PlanEstudiosController extends Controller
     public function index(Escuela $escuela, Request $request)
     {
 
-        return abort(403, 'No se puede modificar');
+     //   return abort(403, 'No se puede modificar');
         $curricula = Curricula::where('Escuela', $escuela->escuela_id)->orderBy('Curricula', 'Desc')->firstOrFail();
 
         $plan = PlanEstudio::where('escuela_id', $escuela->id)->get();
@@ -715,7 +715,7 @@ class PlanEstudiosController extends Controller
 
     public function cargarplan(Escuela $escuela)
     {
-        return abort(403, 'No se puede modificar');
+      //  return abort(403, 'No se puede modificar');
         $curricula = Curricula::where('Escuela', $escuela->escuela_id)->where('actualizacion', 1)
             ->orderBy('Curricula', 'Desc')->firstOrFail();
 

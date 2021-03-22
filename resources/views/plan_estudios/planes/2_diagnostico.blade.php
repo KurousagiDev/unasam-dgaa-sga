@@ -295,7 +295,7 @@
                 },
                 guardar: function () {
                     this.loading = true;
-                    this.$http.post('/api/plan_estudios/plan/' + '{{$plan->id}}' + '/datos_generales', this.plan)
+                    this.$http.post('/api/plan_estudios/plan/' + '{{$plan->id}}' + '/diagnostico', this.plan)
                         .then(function (response) {
                             this.loading = false;
                             $.niftyNoty({

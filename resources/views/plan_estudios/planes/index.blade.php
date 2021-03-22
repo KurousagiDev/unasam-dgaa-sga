@@ -27,15 +27,19 @@
                                         <td>{{$plan->curricula}}</td>
                                         <td>{{$plan->denominacion}}</td>
                                         <td>
-                                            <ui-button color="primary" icon="edit" href="{{route('plan_estudios.plan.edit', $plan)}}">Modificar</ui-button>
                                             @if($plan->id < 30)
-                                                <ui-button color="green" type="secondary" href="/escuela/{{$plan->escuela_id}}/plan_estudios" icon="edit">Modificar con formato antiguo</ui-button>
+                                                <ui-button color="green" icon="edit" href="{{route('plan_estudios.plan.edit', [$plan, 'old' => 1])}}">Modificar</ui-button>
+                                            @else
+                                                @if(user()->can('edit', $plan))
+                                                <ui-button color="primary" icon="edit" href="{{route('plan_estudios.plan.edit', [$plan])}}">Modificar</ui-button>
+                                                <!--ui-button color="green" type="secondary" href="/escuela/{{$plan->escuela_id}}/plan_estudios" icon="edit">Modificar con formato antiguo</ui-button-->
+                                                @endif
                                             @endif
                                             @if(user()->esPlanesEstudios())
                                                 <ui-button color="green" icon="edit" href="{{route('plan_estudios.plan.observaciones', $plan)}}">Observaciones</ui-button>
                                             @endif
                                             @if($plan->id < 30)
-                                                <ui-button color="primary" type="secondary" href="/escuela/{{$plan->escuela_id}}/verplan" icon="list">Ver plan</ui-button>
+                                                <ui-button color="green" type="secondary" href="/escuela/{{$plan->escuela_id}}/verplan" icon="list">Ver plan</ui-button>
                                             @else
                                                 <ui-button color="primary" type="secondary" href="{{route('plan_estudios.plan.show', $plan)}}" icon="list">Resumen</ui-button>
                                             @endif

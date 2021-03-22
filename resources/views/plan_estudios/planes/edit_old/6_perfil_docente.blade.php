@@ -1,12 +1,12 @@
 <div class="row">
     <div class="col-md-1 text-center">
-        @include('plan_estudios.planes.show._numero_modulo', ['numero' => 6, 'porcentaje' => round($datos->dg1a12*100/12)])
+        @include('plan_estudios.planes.show_old._numero_modulo', ['numero' => 6, 'porcentaje' => round($datos->dg1a12*100/12)])
     </div>
     <div class="col-md-5">
         <div class="row">
             <div class="col-md-12">
                 <h5>Perfil docente, implementación del currículo</h5>
-                @include('plan_estudios.planes.show._porcentaje_complimiento', ['porcentaje' => round($datos->dg1a12*100/12)])
+                @include('plan_estudios.planes.show_old._porcentaje_complimiento', ['porcentaje' => round($datos->dg1a12*100/12)])
                 <p></p>
             </div>
         </div>

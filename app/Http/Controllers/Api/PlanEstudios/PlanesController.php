@@ -994,6 +994,20 @@ class PlanesController extends Controller
         return compact('plan');
     }
 
+    public function guardarDiagnostico($plan, Request $request)
+    {
+        $plan = PlanEstudio::with('cursos')->findOrFail($plan);
+        $this->authorizeForUser(user(), 'update', $plan);
+
+        $plan->update($request->only(['requisitos_ingreso']));
+        $this->guardarDetallesRelacionados($plan, $request->all(), 'competenciasacademicas', 'competencias_academicas', ['descripcion']);
+        $this->guardarDetallesRelacionados($plan, $request->all(), 'diagnosticocarrera', 'diagnosticos_carrera', ['titulo','fortalezas','debilidades','oportunidades','amenazas','tipo_foda','info_complementaria']);
+
+        $areas = $request->get('areas_desempenio');
+
+        $this->guardarAreas($plan, $areas);
+    }
+
     /**
      * AREAS DE FORMACIÓN
      */
@@ -1058,6 +1072,23 @@ class PlanesController extends Controller
         $areas = $this->convierteModelosAObjeto($areas);
 
         return compact('plan', 'areas');
+    }
+
+    public function guardarOrganizacion($plan, Request $request)
+    {
+        $plan = PlanEstudio::with('cursos')->findOrFail($plan);
+        $this->authorizeForUser(user(), 'update', $plan);
+        $cursos = $request->get('cursos');
+        foreach ($cursos as $c) {
+            $curso = $plan->cursos->whereLoose('id', $c['id'])->first();
+            $curso->update([
+                'curso_area_formativa_id' => !!$c['curso_area_formativa_id'] ? $c['curso_area_formativa_id'] : null,
+                'investigacion' => $c['componente'] == 'investigacion' ? 1 : 0,
+                'ciudadania' => $c['componente'] == 'ciudadania' ? 1 : 0,
+                'responsabilidad' => $c['componente'] == 'responsabilidad' ? 1 : 0,
+                'experienciapre' => $c['componente'] == 'experienciapre' ? 1 : 0
+            ]);
+        }
     }
 
     /**
