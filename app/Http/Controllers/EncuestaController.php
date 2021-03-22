@@ -65,7 +65,6 @@ class EncuestaController extends Controller
                 'message' => 'Fechas terminadas'
             ], 403);
             */
-
         }
         $this->validate($request, [
             'preguntas.*.respuesta' => 'required|min:1|max:5|numeric'
