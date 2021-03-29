@@ -69,7 +69,11 @@ class VoucherController extends Controller
         if(guard() == 'alumno'){
             return back();
         }
-        $voucher->update($request->all());
+        $data = $request->all();
+
+        $data['validador_id'] = user()->getId();
+        $data['validador_type'] = get_class(user());
+        $voucher->update($data);
 
         return back();
     }
