@@ -63,7 +63,7 @@
                                 <div class="form-group">
                                     <label for="monto" class="control-label">Monto: (S/.)<span
                                                 class="text-danger">*</span></label>
-                                    <input type="text" class="form-control" id="monto" name="monto" v-model="monto"
+                                    <input type="number" class="form-control" id="monto" name="monto" v-model="monto"
                                            required>
                                 </div>
                             </div>
