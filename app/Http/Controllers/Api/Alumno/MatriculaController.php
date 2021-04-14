@@ -290,7 +290,7 @@ class MatriculaController extends Controller
      *
      * @param Alumno $alumno
      * @param int $id
-     * @return \Illuminate\Http\Response
+     * @return \Illuminate\Contracts\Routing\ResponseFactory|\Illuminate\Foundation\Application|\Illuminate\Http\Response|\Symfony\Component\HttpFoundation\Response
      */
     public function destroy(Alumno $alumno, $id)
     {
@@ -301,9 +301,10 @@ class MatriculaController extends Controller
         }
 
         if (!user()->administrador()) {
-            return response([
+            /*return response([
                 'message' => 'La matrícula en esta escuela no está en las fechas permitidas'
           ], 403);
+            */
 
         }
 
@@ -312,15 +313,16 @@ class MatriculaController extends Controller
         }
         $rendimiento = Rendimiento::findOrFail($id);
           if ($alumno->pago == 1) {
-              return response([
+            /*  return response([
                   'message' => 'No se puede modificar, ya está validado'
               ], 401);
+            */
           }
 
 
         $rendimiento_audit = $rendimiento->toArray();
         //  unset($rendimiento_audit['Rendimiento']);
-        $rendimiento_audit['razon_eliminacion'] = utf8_decode('Retiro de materias 4ta semana');
+        $rendimiento_audit['razon_eliminacion'] = utf8_decode('Retiro de materias 10ma semana');
         $rendimiento_audit['usuario'] = user()->getName();
         $rendimiento_audit['fecha_eliminacion'] = Carbon::now()->toDateTimeString();
 
@@ -375,25 +377,26 @@ class MatriculaController extends Controller
             //if (user()->getId() != 69)
 
         }
+        /*
+                $rendimiento_audit = RendimientoEliminado::create($rendimiento_audit);
 
-        $rendimiento_audit = RendimientoEliminado::create($rendimiento_audit);
+                $rendimiento->delete();
 
-        $rendimiento->delete();
+                $alumno->retiros_materia()->create([
+                    'retirador_id' => user()->getId(),
+                    'retirador_type' => get_class(user()),
+                    'semestre' => $rendimiento_audit->Semestre,
+                    'rendimiento_eliminado_id' => $rendimiento_audit->Rendimiento,
+                    'motivo' => 'Retiro de materias, 5ta semana.'
+                ]);
 
-        $alumno->retiros_materia()->create([
-            'retirador_id' => user()->getId(),
-            'retirador_type' => get_class(user()),
-            'semestre' => $rendimiento_audit->Semestre,
-            'rendimiento_eliminado_id' => $rendimiento_audit->Rendimiento,
-            'motivo' => 'Retiro de materias, 5ta semana.'
-        ]);
+                return response([
+                    'msg' => 'Eliminado.',
+                    'minimo' => $minimo,
+                    'matriculados' => $matriculados
+                ], 200);
+        */
 
-        return response([
-            'msg' => 'Eliminado.',
-            'minimo' => $minimo,
-            'matriculados' => $matriculados
-        ], 200);
-    /*
                 $curso->veces = $alumno->rendimientosSinCurricula()
                     ->where('Curso', $curso->Curso)->where('Semestre', '>=', '2015-1')
                     ->where('Semestre', '!=', '2017-0')
@@ -404,6 +407,8 @@ class MatriculaController extends Controller
 
 
                 if ($curso->veces >= 3) {
+
+                    $rendimiento_audit = RendimientoEliminado::create($rendimiento_audit);
                     $rendimiento->delete();
 
                     $alumno->retiros_materia()->create([
@@ -411,7 +416,7 @@ class MatriculaController extends Controller
                         'retirador_type' => get_class(user()),
                         'semestre' => $rendimiento_audit->Semestre,
                         'rendimiento_eliminado_id' => $rendimiento_audit->Rendimiento,
-                        'motivo' => 'Retiro de materias, 14va semana.'
+                        'motivo' => 'Retiro de materias, 10ma semana.'
                     ]);
 
                     return response([
@@ -422,10 +427,9 @@ class MatriculaController extends Controller
 
                 }
 
-        */
         return response([
-            //  'msg' => 'No se puede eliminar, no está en riesgo académico.',
-            'msg' => 'No se puede eliminar.',
+            'msg' => 'No se puede eliminar, no está en riesgo académico.',
+           // 'msg' => 'No se puede eliminar.',
             'minimo' => $minimo,
             'matriculados' => $matriculados
         ], 401);

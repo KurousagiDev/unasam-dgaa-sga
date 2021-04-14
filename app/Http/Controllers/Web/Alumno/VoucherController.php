@@ -39,6 +39,7 @@ class VoucherController extends Controller
         ]);
 
         if(guard() == 'alumno'){
+            abort(403, 'Fechas terminadas');
             if(user()->getId() !== $alumno->alumno){
                 abort(403);
             }
@@ -67,6 +68,7 @@ class VoucherController extends Controller
     public function update (Voucher $voucher, Request $request)
     {
         if(guard() == 'alumno'){
+            abort(403, 'Fechas terminadas');
             return back();
         }
         $data = $request->all();
@@ -80,6 +82,7 @@ class VoucherController extends Controller
     public function destroy (Voucher $voucher)
     {
         if(guard() == 'alumno'){
+            abort(403, 'Fechas terminadas');
             if(user()->getId() === $voucher->alumno_id){
                 $voucher->delete();
             }
