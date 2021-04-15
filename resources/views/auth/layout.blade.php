@@ -12,18 +12,14 @@
     <div class="session-wrapper">
         <div class="session-carousel slide" data-ride="carousel" data-interval="3000">
             <div class="carousel-inner" role="listbox">
-                <a class="item active" href="https://bit.ly/3tHxAhm"
-                     style="background-image:url(/images/bg/bg_capacitacion_british_docentes_1.png);
+                <div class="item active"
+                     style="background-image:url(/images/bg/bg_comunicado_dbu_1.jpg);
                 background-size:contain;background-repeat: no-repeat;background-position: 50% 50%;">
-                </a>
-                <a class="item" href="https://bit.ly/3tHxAhm"
-                     style="background-image:url(/images/bg/bg_capacitacion_british_docentes_2.png);
+                </div>
+                <div class="item"
+                     style="background-image:url(/images/bg/bg_comunicado_dbu_2.jpg);
                 background-size:contain;background-repeat: no-repeat;background-position: 50% 50%;">
-                </a>
-                <a class="item" href="https://bit.ly/3tHxAhm"
-                     style="background-image:url(/images/bg/bg_capacitacion_british_docentes_3.png);
-                background-size:contain;background-repeat: no-repeat;background-position: 50% 50%;">
-                </a>
+                </div>
                 <!--a href="https://drive.google.com/open?id=16CSEg6Pr0nrtHaPpfbPgisxQ6jDATq45" class="item"
                      style="background-image:url(/images/bg/bg_guia_capacitacion_20201.png);
                 background-size:contain;background-repeat: no-repeat;background-position: 50% 50%;">
