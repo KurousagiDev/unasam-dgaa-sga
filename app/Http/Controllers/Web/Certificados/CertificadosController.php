@@ -120,7 +120,7 @@ class CertificadosController extends Controller
     public function verificar($uuid)
     {
         $certificado = Certificado::where('uuid', $uuid)->firstOrFail();
-        $archivo = storage_path('app/public/res/certificados/'. $certificado->uuid .'.pdf');
+        $archivo = public_path('res/certificados/'. $certificado->uuid .'.pdf');
         return response()->file($archivo);
     }
 }
