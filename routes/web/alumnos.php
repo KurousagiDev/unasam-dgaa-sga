@@ -119,7 +119,7 @@ Route::group(['prefix' => 'certificaciones', 'middleware' => ['administrador']],
 
 
 Route::group(['prefix' => 'certificaciones', 'middleware' => ['auth:admin']], function () {
-    // Route::resource('solicitudes', 'Certificados\Admin\SolicitudController'); Route::resource('alumno.solicitudes', 'Certificados\Alumno\SolicitudController');
+    //s Route::resource('solicitudes', 'Certificados\Admin\SolicitudController'); Route::resource('alumno.solicitudes', 'Certificados\Alumno\SolicitudController');
     Route::get('alumnos', 'Web\Certificados\CertificadosController@index');
     Route::get('/', 'Web\Certificados\CertificadosController@getAll');
     Route::get('alumnos/{alumno}/certificado/imprimir', 'Web\Certificados\CertificadosController@imprimir');
@@ -131,6 +131,9 @@ Route::group(['prefix' => 'certificaciones', 'middleware' => ['auth:admin']], fu
 
     Route::delete('/certificados/{certificado}', 'Web\Certificados\CertificadosController@destroy');
     Route::get('/certificados/{certificado}', 'Web\Certificados\CertificadosController@view');
+    Route::get('/verificar/{uuid}', 'Web\Certificados\CertificadosController@verificar');
+
+
 });
 
 /**
