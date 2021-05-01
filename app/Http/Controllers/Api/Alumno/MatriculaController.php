@@ -301,11 +301,9 @@ class MatriculaController extends Controller
         }
 
         if (!user()->administrador()) {
-            /*return response([
-                'message' => 'La matrícula en esta escuela no está en las fechas permitidas'
+            return response([
+                'message' => 'La matrícula no está en las fechas permitidas'
           ], 403);
-            */
-
         }
 
         if(guard() === 'alumno'){
@@ -397,6 +395,7 @@ class MatriculaController extends Controller
                 ], 200);
         */
 
+        /*
                 $curso->veces = $alumno->rendimientosSinCurricula()
                     ->where('Curso', $curso->Curso)->where('Semestre', '>=', '2015-1')
                     ->where('Semestre', '!=', '2017-0')
@@ -433,7 +432,7 @@ class MatriculaController extends Controller
             'minimo' => $minimo,
             'matriculados' => $matriculados
         ], 401);
-
+*/
 
     }
 

@@ -211,7 +211,7 @@ class MatriculaController extends Controller
     public function edit(Alumno $alumno, $semestre)
     {
         if (!user()->administrador()) {
-            //  abort(403, 'El proceso de matrícula no ha comenzado');
+            abort(403, 'El proceso de matrícula no ha comenzado');
         }
 
         $cursos = collect(DB::connection('sqlsrv')->select('EXEC kw_alumnos_cursos_matriculados ?,?,?', [
