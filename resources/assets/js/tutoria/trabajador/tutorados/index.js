@@ -16,6 +16,7 @@ new Vue({
                 field: row => row.alumno.nombre_completo,
                 sortable: true
             },
+            {name: 'celular', align: 'center', label: 'Celular', field: 'celular', sortable: true},
             {name: 'sexo', align: 'center', label: 'Sexo', field: 'sexo', sortable: true},
             {name: 'ficha', align: 'center', label: 'Tiene ficha', field: 'ficha', sortable: true},
             {

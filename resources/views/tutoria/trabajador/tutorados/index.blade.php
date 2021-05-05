@@ -53,6 +53,8 @@
                                     <q-td key="codigo" :props="props">@{{ props.row.alumno.codigo }}</q-td>
                                     <q-td key="nombre_completo"
                                           :props="props">@{{ props.row.alumno.nombre_completo }}</q-td>
+
+                                    <q-td key="celular" :props="props">@{{ props.row.alumno.celular }}</q-td>
                                     <q-td key="sexo" :props="props">
                                         <q-avatar square v-if="props.row.alumno.sexo == 'M'" size="24px" color="primary"
                                                   text-color="white">M
