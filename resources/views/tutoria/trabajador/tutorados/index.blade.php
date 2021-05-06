@@ -113,5 +113,5 @@
 
 @endsection
 @section('js')
-    <script src="{{asset('js/tutoria/trabajador/tutorados/index.js')}}"></script>
+    <script src="{{asset('js/tutoria/trabajador/tutorados/index.js?2')}}"></script>
 @endsection
