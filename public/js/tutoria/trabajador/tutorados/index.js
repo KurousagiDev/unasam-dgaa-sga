@@ -13,6 +13,7 @@ new Vue({
             {name: 'foto', align: 'left', label: 'Foto', field: 'foto', sortable: false, exportable: false},
             {name: 'codigo', align: 'left', label: 'Código', field: row => row.alumno.codigo, sortable: true, exportable: true},
             { name: 'nombre_completo', align: 'left', label: 'Apellidos y nombres', field: row => row.alumno.nombre_completo, sortable: true, exportable: true},
+            {name: 'celular', align: 'center', label: 'Celular', field: 'alumno.celular', sortable: true, exportable: true},
             {name: 'sexo', align: 'center', label: 'Sexo', field: 'alumno.sexo', sortable: true, exportable: true},
             {name: 'ficha', align: 'center', label: 'Tiene ficha', field: 'tiene_ficha', sortable: true, exportable: true},
             { name: 'seguimientos', align: 'center', label: 'Seguimientos', field: 'seguimientos', sortable: true, exportable: true},
