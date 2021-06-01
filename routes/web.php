@@ -221,13 +221,6 @@ Route::group(['prefix' => 'evaluacion_competencias', 'middleware' => ['web', 'ad
     Route::get('trabajador/{trabajador}/reportes/notas/{carga}', 'Web\EvaluacionCompetencias\Trabajador\ReportesController@carga')->name('evaluacion_competencias.reportes.notas.detalle');
  });
 
-/**
- * Indicadores de calidad
- */
-Route::group(['prefix' => 'calidad', 'middleware' => ['web', 'calidad']], function () {
-    Route::resource('proceso', 'Web\Calidad\ProcesosController');
-    Route::resource('proceso.indicador', 'Web\Calidad\Procesos\IndicadoresController');
-});
 
 /**
  * Biblioteca
@@ -248,3 +241,13 @@ Route::group(['prefix' => 'campus', 'middleware' => ['web']], function () {
 });
 
 Route::get('contancia_meritos/{constancia}', 'AlumnoController@constanciaVerifica')->name('app.constancia.show');
+
+
+
+ /**
+  * Route::group(['prefix' => 'calidad', 'middleware' => ['web', 'calidad']], function () {
+ Route::resource('proceso', 'Web\Calidad\ProcesosController');
+ Route::resource('proceso.indicador', 'Web\Calidad\Procesos\IndicadoresController');
+ });
+
+  */
