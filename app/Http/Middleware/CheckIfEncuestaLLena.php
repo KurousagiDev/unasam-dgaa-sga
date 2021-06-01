@@ -62,7 +62,7 @@ class CheckIfEncuestaLlena
         if (guard() == 'alumno') {
 
             if (RenovacionDatosMoviles::where('usuario_id', user()->getId())->where('usuario_type', get_class(user()))->get()->isEmpty()) {
-                return redirect(route('evaluaciones.entrega_datos_moviles.create'));
+                return redirect(route('evaluaciones.renovacion_datos_moviles.create'));
             }
 
             if (ActualizacionDatos::where('usuario_id', user()->getId())->where('usuario_type', get_class(user()))->get()->isEmpty()) {
