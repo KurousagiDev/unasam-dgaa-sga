@@ -21,7 +21,7 @@ class RenovacionDatosMovilesController extends Controller
             $entrega = new RenovacionDatosMoviles();
         }
         // dd($departamentos->first()->provincias->first());
-        return view('evaluaciones.entrega_datos_moviles.create', compact('departamentos', 'entrega'));
+        return view('evaluaciones.renovacion_datos_moviles.create', compact('departamentos', 'entrega'));
     }
 
     public function store(Request $request)
