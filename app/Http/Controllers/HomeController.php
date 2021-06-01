@@ -15,6 +15,7 @@ use App\Models\Evaluacion\Evaluacion;
 use App\Models\Evaluacion\FichaDocente;
 use App\Models\Evaluacion\NecesidadCapacitacion;
 use App\Models\Evaluacion\Progreso;
+use App\Models\Evaluacion\RenovacionDatosMoviles;
 use App\Models\Evaluacion\TecnologiaDigital;
 use App\Models\Tutoria\Alumno;
 use App\Models\Tutoria\Ficha;
@@ -49,23 +50,23 @@ class HomeController extends Controller
     public function index()
     {
         if (guard() == 'alumno') {
-/*
-            if (EntregaDatosMoviles::where('usuario_id', user()->getId())->where('usuario_type', get_class(user()))->get()->isEmpty()) {
+
+            if (RenovacionDatosMoviles::where('usuario_id', user()->getId())->where('usuario_type', get_class(user()))->get()->isEmpty()) {
                 return redirect(route('evaluaciones.entrega_datos_moviles.create'));
             }
 
-*/
+ /*
             if (ActualizacionDatos::where('modificado', true)->where('usuario_id', user()->getId())->where('usuario_type', get_class(user()))->get()->isEmpty()) {
                 return redirect(route('evaluaciones.actualizacion_datos.create'));
             }
-            /*
+
             if (TecnologiaDigital::where('usuario_id', user()->getId())->where('usuario_type', get_class(user()))->get()->isEmpty()) {
                 return redirect(route('evaluaciones.tecnologias.index'));
             }
-   */
+
             if (Lectura::where('usuario_id', user()->getId())->where('anuncio_id', 15)->get()->isEmpty()) {
                 return redirect(route('encuesta.index'));
-            }
+            }*/
 
             if(user()->dnis()->count() === 0){
               //  return redirect(route('alumno.edit', user()->getId()));

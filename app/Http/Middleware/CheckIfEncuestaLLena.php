@@ -14,6 +14,7 @@ use App\Models\Evaluacion\EntregaDatosMoviles;
 use App\Models\Evaluacion\FichaDocente;
 use App\Models\Evaluacion\NecesidadCapacitacion;
 use App\Models\Evaluacion\Progreso;
+use App\Models\Evaluacion\RenovacionDatosMoviles;
 use App\Models\Evaluacion\TecnologiaDigital;
 use App\Models\Tutoria\Ficha;
 use App\Rendimiento;
@@ -59,40 +60,11 @@ class CheckIfEncuestaLlena
             }
         }
         if (guard() == 'alumno') {
-/*
-            if (EntregaDatosMoviles::where('usuario_id', user()->getId())->where('usuario_type', get_class(user()))->get()->isEmpty()) {
+
+            if (RenovacionDatosMoviles::where('usuario_id', user()->getId())->where('usuario_type', get_class(user()))->get()->isEmpty()) {
                 return redirect(route('evaluaciones.entrega_datos_moviles.create'));
             }
-            }*/
-            if (ActualizacionDatos::where('modificado', true)->where('usuario_id', user()->getId())->where('usuario_type', get_class(user()))->get()->isEmpty()) {
-                return redirect(route('evaluaciones.actualizacion_datos.create'));
-            }
-            if (TecnologiaDigital::where('usuario_id', user()->getId())->where('usuario_type', get_class(user()))->get()->isEmpty()) {
-                return redirect(route('evaluaciones.tecnologias.index'));
-            }
-            if (Lectura::where('usuario_id', user()->getId())->where('anuncio_id', 15)->get()->isEmpty()) {
-                  return redirect(route('encuesta.index'));
-            }
-            /*
-            $respuestas = Respuesta::where('alumno_id', user()->getId())->where('semestre', '2019-2')->count();
-            if ($respuestas < 1 && user()->escuela->id == 9) {
-                return redirect(route('alumno.sondeo.create', user()->getId()));
-            }
-*/
-            /*  $respuestas = Respuesta::where('alumno_id', user()->getId())->where('semestre', '2019-1')->count();
-              if ($respuestas < 1 && user()->escuela->id == 9) {
-                  return redirect(route('alumno.sondeo.create', user()->getId()));
-              }
-            */
 
-            /*if(user()->dnis()->where('revisado', false)->orWhere('validado', true)->count() > 0){
-                return $next($request);
-            }
-            return redirect(route('alumno.edit', user()->getId()));*/
-           /* if (Lectura::where('usuario_id', user()->getId())->where('anuncio_id', 11)->get()->isEmpty()) {
-                return redirect(route('encuesta.index'));
-            }
-           */
             if (ActualizacionDatos::where('usuario_id', user()->getId())->where('usuario_type', get_class(user()))->get()->isEmpty()) {
                 return redirect(route('evaluaciones.actualizacion_datos.create'));
             }

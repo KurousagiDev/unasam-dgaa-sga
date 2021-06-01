@@ -12,7 +12,7 @@
                 <div class="panel-heading">
                     <h3 class="panel-title">ENCUESTA A LOS ESTUDIANTES PARA LA ENTREGA DE DATOS MÓVILES</h3>
                 </div>
-                <form action="{{route('evaluaciones.entrega_datos_moviles.store')}}" method="POST">
+                <form action="{{route('evaluaciones.erenovacion_datos_moviles.store')}}" method="POST">
                     {{csrf_field()}}
                     <div class="panel-body" id="panel" data-target="#panel">
                         <input type="hidden" id="departamentos" value="{{$departamentos}}">
@@ -86,6 +86,26 @@
                             </div>
                         </div>
                         <div class="row">
+                            <div class="col-md-4">
+                                <div class="form-group">
+                                    <label for="centro_poblado" class="control-label">Centro poblado: </label>
+                                    <input type="text" class="form-control" id="centro_poblado" name="centro_poblado" value="{{utf8_encode($entrega->centro_poblado)}}">
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="form-group">
+                                    <label for="cacerio" class="control-label">Cacerio: </label>
+                                    <input type="text" class="form-control" id="cacerio" name="cacerio" value="{{utf8_encode($entrega->cacerio)}}">
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="form-group">
+                                    <label for="aahh" class="control-label">AA HH: </label>
+                                    <input type="text" class="form-control" id="aahh" name="aahh" value="{{utf8_encode($entrega->aahh)}}">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
                             <div class="text-center col-md-3 col-xs-6">
                                 <input type="checkbox" class="form-control labelauty" id="claro" name="claro"
                                        data-labelauty="Claro" value="1" {{$entrega->claro?'checked':''}}>
@@ -104,7 +124,7 @@
                             </div>
                         </div>
                         <div class="row">
-                            <div class="col-md-4">
+                            <div class="col-md-6">
                                 <div class="form-group">
                                     <label for="cobertura">Tipo de cobertura del operador</label>
                                     <select name="cobertura" id="cobertura" required
@@ -112,6 +132,17 @@
                                         <option value="2g" {{$entrega->cobertura === '2g'?'selected':''}}>2G</option>
                                         <option value="3g" {{$entrega->cobertura === '3g'?'selected':''}}>3G</option>
                                         <option value="4g" {{$entrega->cobertura === '4g'?'selected':''}}>4G</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="nivel_satisfacion">Nivel de satisfacción del servicio de los Datos Móviles</label>
+                                    <select name="nivel_satisfacion" id="nivel_satisfacion" required
+                                            class="form-control">
+                                        <option value="optimo" {{$entrega->nivel_satisfacion === 'optimo'?'selected':''}}>Óptimo</option>
+                                        <option value="regular" {{$entrega->nivel_satisfacion === 'regular'?'selected':''}}>Regular</option>
+                                        <option value="deficiente" {{$entrega->nivel_satisfacion === 'deficiente'?'selected':''}}>Deficiente</option>
                                     </select>
                                 </div>
                             </div>
