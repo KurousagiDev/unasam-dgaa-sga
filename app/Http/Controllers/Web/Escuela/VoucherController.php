@@ -19,6 +19,7 @@ class VoucherController extends Controller
      */
     public function index(Escuela $escuela, Request $request)
     {
+        abort(403, 'Proceso de validación finalizado');
         $escuelas = user()->escuelas()->orderBy('nombre')->get();
         $pendientes = $request->has('pendientes')?$request->get('pendientes') == '1':true;
         $vouchers = DB::connection('sqlsrv')->select('EXEC sga.kw_escuela_vouchers_index ?', [$escuela->id]);
@@ -84,6 +85,7 @@ class VoucherController extends Controller
      */
     public function update(Request $request, Escuela $escuela, $alumno)
     {
+        abort(403, 'Proceso de validación finalizado');
         Dni::where('alumno_id', $alumno)->update($request->only(['revisado','validado']));
 
         return back();
