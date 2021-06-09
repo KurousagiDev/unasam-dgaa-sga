@@ -8,9 +8,10 @@
 {{--@include('layout.sidebar._sidebar_item', ['id' => 'cursos_virtuales_index', 'url' => route('escuela.virtuales.index', [user()->escuelas->first()]),'icon' => 'ti-file', 'text' => 'Cursos virtualizados', 'is_title' => true, 'new' => false])
 @include('layout.sidebar._sidebar_item', ['id' => 'cursos_analisis_no_presencial_index', 'url' => route('escuela.analisis_no_presencial.index', [user()->escuelas->first()]),'icon' => 'ti-file', 'text' => '1. Condiciones de la adaptación', 'is_title' => true, 'new' => true, 'class'=> 'bg-warning'])
 @include('layout.sidebar._sidebar_item', ['id' => 'cursos_adaptacion_no_presencial_index', 'url' => route('escuela.adaptacion_no_presencial.index', [user()->escuelas->first()]),'icon' => 'ti-file', 'text' => '2. Alcances de la adaptación', 'is_title' => true, 'new' => true, 'class'=> 'bg-pink'])
---}}
+
 
 @include('layout.sidebar._sidebar_item', ['id' => 'escuela_voucher_index', 'url' => '/escuela/' . user()->escuelas->first()->id . '/voucher', 'icon' => 'pli-receipt','text' => 'Validación de vouchers', 'is_title' => true,  'new' => true, 'class'=> 'bg-warning'])
+--}}
 @include('layout.sidebar._sidebar_item', ['id' => 'escuela_s03_index', 'url' => route('escuela.s03.index', user()->escuelas->first()), 'icon' => 'pli-check','text' => 'Reportes de asistencia', 'is_title' => true])
 {{--
 @include('layout.sidebar._sidebar_item', ['id' => 'escuela_requerimientos_index', 'url' => route('escuela.requerimientos.index', [user()->escuelas->first(),'semestre'=> config('settings.semestre')]), 'icon' => 'ti-file', 'text' => 'Requerimiento de cursos', 'is_title' => true])
